@@ -7,20 +7,23 @@ module
 
 public import Mathlib.ModelTheory.Types
 public import TauCeti.ModelTheory.LanguageMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturation of first-order structures
 
-`FirstOrder.Language.IsSaturated` requires realization of Mathlib complete one-types over
+{forward}`FirstOrder.Language.IsSaturated` requires realization of Mathlib complete one-types over
 small sets of parameters. It is monotone toward smaller cardinal bounds and invariant under
 equivalence of structures.
 
-Every complete type in finitely many variables over the complete theory of a nonempty
-structure `M` is finitely realized in `M`
-(`FirstOrder.Language.Theory.CompleteType.exists_forall_mem_typeOf`); saturation asks for the
-whole type to be realized. Complete types are maximal
-(`FirstOrder.Language.Theory.CompleteType.eq_of_subset`), so a complete type contained in the
-type of a tuple is that type.
+Every complete type in finitely many variables over the complete theory of a nonempty structure $`M`
+is finitely realized in $`M`
+({forward}`FirstOrder.Language.Theory.CompleteType.exists_forall_mem_typeOf`); saturation asks for
+the whole type to be realized. Complete types are maximal
+({forward}`FirstOrder.Language.Theory.CompleteType.eq_of_subset`), so a complete type contained in
+the type of a tuple is that type.
 -/
 
 public section
@@ -29,13 +32,13 @@ namespace FirstOrder.Language
 
 universe w
 
-/-- An `L`-structure is `κ`-saturated if every complete one-type over a family `a`
-with fewer than `κ` indices is realized. Types are taken over the complete theory in
+/-- An {lean}`L`-structure is {lean}`κ`-saturated if every complete one-type over a family $`a`
+with fewer than {lean}`κ` indices is realized. Types are taken over the complete theory in
 the language naming the parameters. -/
 structure IsSaturated (L : Language) (κ : Cardinal.{w}) (M : Type*) [L.Structure M] : Prop where
-  /-- Every complete one-type `p` over the parameters named by `a` belongs to
-  `Theory.realizedTypes` when there are fewer than `κ` indices. The nonemptiness witness
-  is supplied with the realization, so no nonemptiness assumption on `M` is needed. -/
+  /-- Every complete one-type {lean}`p` over the parameters named by {lean}`a` belongs to
+  {name}`Theory.realizedTypes` when there are fewer than {lean}`κ` indices. The nonemptiness witness
+  is supplied with the realization, so no nonemptiness assumption on {lean}`M` is needed. -/
   realize {ι : Type w} (a : ι → M) (ha : Cardinal.mk ι < κ) :
     letI : (constantsOn ι).Structure M := constantsOn.structure a
     ∀ p : (L[[ι]].completeTheory M).CompleteType Unit, ∃ hM : Nonempty M,
@@ -46,12 +49,12 @@ namespace IsSaturated
 
 variable {L : Language} {κ κ' : Cardinal.{w}} {M N : Type*} [L.Structure M] [L.Structure N]
 
-/-- A `κ`-saturated structure is saturated at any smaller cardinal bound. -/
+/-- A {lean}`κ`-saturated structure is saturated at any smaller cardinal bound. -/
 theorem mono (h : L.IsSaturated κ M) (hκ : κ' ≤ κ) : L.IsSaturated κ' M :=
   ⟨fun a ha => h.realize a (ha.trans_le hκ)⟩
 
-/-- In a `κ`-saturated structure, each complete one-type over a set `A` of size less
-than `κ` is the type of some element, with the constants interpreted by subtype inclusion. -/
+/-- In a {lean}`κ`-saturated structure, each complete one-type over a set {lean}`A` of size less
+than {lean}`κ` is the type of some element, with the constants interpreted by subtype inclusion. -/
 theorem realize_set {M : Type w} [L.Structure M] [Nonempty M] (h : L.IsSaturated κ M)
     {A : Set M} (hA : Cardinal.mk A < κ) (p : (L[[A]].completeTheory M).CompleteType Unit) :
     ∃ x : M, (L[[A]].completeTheory M).typeOf (fun _ : Unit => x) = p := by
@@ -59,7 +62,7 @@ theorem realize_set {M : Type w} [L.Structure M] [Nonempty M] (h : L.IsSaturated
   have heq : (fun _ : Unit => v ()) = v := funext fun i => congrArg v (Subsingleton.elim () i)
   exact ⟨v (), heq ▸ hv⟩
 
-/-- Saturation at `κ` is preserved by an equivalence of `L`-structures. -/
+/-- Saturation at {lean}`κ` is preserved by an equivalence of {lean}`L`-structures. -/
 theorem of_equiv (h : L.IsSaturated κ M) (e : M ≃[L] N) : L.IsSaturated κ N := by
   refine ⟨fun {ι} a ha => ?_⟩
   let : (constantsOn ι).Structure N := constantsOn.structure a
@@ -90,7 +93,7 @@ theorem of_equiv (h : L.IsSaturated κ M) (e : M ≃[L] N) : L.IsSaturated κ N 
 end IsSaturated
 
 -- Not `@[simp]`: neither side of the iff determines the equivalence `e`.
-/-- Equivalent `L`-structures are saturated at exactly the same cardinal bounds. -/
+/-- Equivalent {lean}`L`-structures are saturated at exactly the same cardinal bounds. -/
 theorem Equiv.isSaturated_iff {L : Language} {κ : Cardinal.{w}} {M N : Type*}
     [L.Structure M] [L.Structure N] (e : M ≃[L] N) :
     L.IsSaturated κ M ↔ L.IsSaturated κ N :=
@@ -103,9 +106,9 @@ theorem Theory.CompleteType.eq_of_subset.{u, v, w₁} {L : Language.{u, v}} {T :
   by_contra hn
   exact (q.not_mem_iff σ).1 (h ((p.not_mem_iff σ).2 hn)) hσ
 
-/-- Finitely many sentences of a complete type in finitely many variables, over the complete
-theory of a nonempty structure `M`, are realized together in `M`: the type is realized in a model
-of the theory, which is elementarily equivalent to `M`. -/
+/-- Finitely many sentences of a complete type in finitely many variables, over the complete theory
+of a nonempty structure {lean}`M`, are realized together in {lean}`M`: the type is realized in a
+model of the theory, which is elementarily equivalent to {lean}`M`. -/
 theorem Theory.CompleteType.exists_forall_mem_typeOf.{u, v, w₁, w₂}
     {L : Language.{u, v}} {M : Type w₁} [L.Structure M] [Nonempty M] {α : Type w₂} [Finite α]
     (p : (L.completeTheory M).CompleteType α) (s : Finset L[[α]].Sentence)

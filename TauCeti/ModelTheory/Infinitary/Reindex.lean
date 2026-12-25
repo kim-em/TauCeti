@@ -6,45 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Infinitary.CodedConnectives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carrier transport for infinitary formulas
 
-An infinitary formula branches over one fixed carrier. Along an index coding
-`c : IndexCoding ι κ`, a formula at carrier `ι` is transported to carrier `κ` by replacing each
-`ι`-indexed conjunction or disjunction with the corresponding coded connective at `κ`.
+An infinitary formula branches over one fixed carrier. Along an index coding $`c` of type
+{name (full := TauCeti.IndexCoding)}`IndexCoding` at carriers ι and κ, a formula at carrier $`\iota`
+is transported to carrier $`\kappa` by replacing each $`\iota`-indexed conjunction or disjunction
+with the corresponding coded connective at $`\kappa`.
 
-Transport is functorial: along the identity coding it is the identity, and along a composite
-coding it is the composite of the transports, both syntactically. It preserves realization, and
-it fixes the image of the finitary embedding. Along an equivalence of carriers it is a bijection of
-syntax, `reindexEquiv`. Along `IndexCoding.ofEncodable`, it recodes a formula over an encodable
-carrier into `L_{ω₁ω}`.
+Transport is functorial: along the identity coding it is the identity, and along a composite coding
+it is the composite of the transports, both syntactically. It preserves realization, and it fixes
+the image of the finitary embedding. Along an equivalence of carriers it is a bijection of syntax,
+{forward (full := FirstOrder.Language.BoundedFormulaInf.reindexEquiv)}`reindexEquiv`. Along
+{name (full := TauCeti.IndexCoding.ofEncodable)}`IndexCoding.ofEncodable`, it recodes a formula over
+an encodable carrier into $`L_{\omega_1\omega}`.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.reindex`: transport along an index coding.
-* `FirstOrder.Language.BoundedFormulaInf.reindexEquiv`: transport along a carrier equivalence, as
-  an equivalence of syntax.
-* `FirstOrder.Language.BoundedFormulaInf.toOmega`: recoding a formula over an encodable carrier
-  into `L_{ω₁ω}`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.reindex`: transport along an index coding.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.reindexEquiv`: transport along a carrier
+  equivalence, as an equivalence of syntax.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.toOmega`: recoding a formula over an encodable
+  carrier into $`L_{\omega_1\omega}`.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.reindex_id` and
-  `FirstOrder.Language.BoundedFormulaInf.reindex_trans`: functoriality.
-* `FirstOrder.Language.BoundedFormulaInf.realize_reindex` and
-  `FirstOrder.Language.BoundedFormulaInf.realize_toOmega`: transport preserves realization.
-* `FirstOrder.Language.BoundedFormulaInf.reindex_toInf`: transport fixes finitary formulas.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.reindex_id` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.reindex_trans`: functoriality.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_reindex` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.realize_toOmega`: transport preserves realization.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.reindex_toInf`: transport fixes finitary formulas.
 
 ## References
 
-* Ported from `cameronfreer/infinitary-logic` at commit
-  `9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, whose carrier transport is
-  `Mathlib/ModelTheory/Infinitary/Reindex.lean` in `cameronfreer/mathlib4` at commit
-  `346a4bd3f95e8591976c91259badc6d2c300f638`.
+* Ported from [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  commit
+  [9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+  whose carrier transport is
+  [Mathlib/ModelTheory/Infinitary/Reindex.lean](https://github.com/cameronfreer/mathlib4/blob/346a4bd3f95e8591976c91259badc6d2c300f638/Mathlib/ModelTheory/Infinitary/Reindex.lean)
+  in [cameronfreer/mathlib4](https://github.com/cameronfreer/mathlib4) at commit
+  [346a4bd3f95e8591976c91259badc6d2c300f638](https://github.com/cameronfreer/mathlib4/commit/346a4bd3f95e8591976c91259badc6d2c300f638).
 * Divergences from these sources: the coded connectives are in a separate module; the body of
-  `reindex` is not exposed and is used through its constructor equations; the round trip along an
-  equivalence is derived from `IndexCoding.ofEquiv_trans_ofEquiv_symm`.
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.reindex)}`reindex` is not exposed and is
+  used through its constructor equations; the round trip along an equivalence is derived from
+  {name (full := TauCeti.IndexCoding.ofEquiv_trans_ofEquiv_symm)}`IndexCoding.ofEquiv_trans_ofEquiv_symm`.
 -/
 
 public section
@@ -61,8 +70,8 @@ variable {L : Language.{u, v}} {ι : Type uι} {κ : Type uκ} {μ : Type uμ} {
 
 namespace BoundedFormulaInf
 
-/-- **Transport a formula along a coding of its carrier**: each `ι`-indexed conjunction or
-disjunction becomes the corresponding coded connective at carrier `κ`. -/
+/-- *Transport a formula along a coding of its carrier*: each {lean}`ι`-indexed conjunction or
+disjunction becomes the corresponding coded connective at carrier {lean}`κ`. -/
 def reindex (c : IndexCoding ι κ) : ∀ {n}, L.BoundedFormulaInf ι α n → L.BoundedFormulaInf κ α n
   | _, .falsum => .falsum
   | _, .equal t₁ t₂ => .equal t₁ t₂
@@ -129,13 +138,13 @@ theorem reindex_ex (φ : L.BoundedFormulaInf ι α (n + 1)) :
     reindex c φ.ex = (reindex c φ).ex :=
   (rfl)
 
-/-- Transport fixes `⊤`. -/
+/-- Transport fixes {lean}`(⊤ : L.BoundedFormulaInf ι α n)`. -/
 @[simp]
 theorem reindex_top : reindex c (⊤ : L.BoundedFormulaInf ι α n) = ⊤ := by
   rw [top_def, top_def]
   rfl
 
-/-- Transport fixes `⊥`. -/
+/-- Transport fixes {lean}`(⊥ : L.BoundedFormulaInf ι α n)`. -/
 @[simp]
 theorem reindex_bot : reindex c (⊥ : L.BoundedFormulaInf ι α n) = ⊥ := by
   rw [bot_def, bot_def]
@@ -143,7 +152,7 @@ theorem reindex_bot : reindex c (⊥ : L.BoundedFormulaInf ι α n) = ⊥ := by
 
 end ReindexEqs
 
-/-- **Transport along the identity coding is the identity**, syntactically. -/
+/-- *Transport along the identity coding is the identity*, syntactically. -/
 @[simp]
 theorem reindex_id : ∀ {n} (φ : L.BoundedFormulaInf ι α n), reindex (.id ι) φ = φ := by
   intro n φ
@@ -174,7 +183,7 @@ theorem reindex_exs (c : IndexCoding ι κ) :
   | 0, φ => by rw [exs_zero, exs_zero]
   | _ + 1, φ => by rw [exs_succ, exs_succ, reindex_exs c φ.ex, reindex_ex]
 
-/-- **Transport along a composite coding is the composite of the transports**, syntactically. -/
+/-- *Transport along a composite coding is the composite of the transports*, syntactically. -/
 theorem reindex_trans (c₁ : IndexCoding ι κ) (c₂ : IndexCoding κ μ) :
     ∀ {n} (φ : L.BoundedFormulaInf ι α n),
       reindex (c₁.trans c₂) φ = reindex c₂ (reindex c₁ φ) := by
@@ -208,13 +217,13 @@ theorem reindex_trans (c₁ : IndexCoding ι κ) (c₂ : IndexCoding κ μ) :
           rw [IndexCoding.comp_pad, reindex_top]
       _ = _ := rfl
 
-/-- **Transport along an equivalence and back is the identity**, syntactically. -/
+/-- *Transport along an equivalence and back is the identity*, syntactically. -/
 @[simp]
 theorem reindex_ofEquiv_symm_reindex_ofEquiv (e : ι ≃ κ) (φ : L.BoundedFormulaInf ι α n) :
     reindex (.ofEquiv e.symm) (reindex (.ofEquiv e) φ) = φ := by
   rw [← reindex_trans, IndexCoding.ofEquiv_trans_ofEquiv_symm, reindex_id]
 
-/-- **A carrier equivalence is an equivalence of syntax**: transport along it and along its
+/-- *A carrier equivalence is an equivalence of syntax*: transport along it and along its
 inverse are mutually inverse. -/
 def reindexEquiv (e : ι ≃ κ) : L.BoundedFormulaInf ι α n ≃ L.BoundedFormulaInf κ α n where
   toFun := reindex (.ofEquiv e)
@@ -230,12 +239,12 @@ theorem reindexEquiv_apply (e : ι ≃ κ) (φ : L.BoundedFormulaInf ι α n) :
 theorem reindexEquiv_symm_apply (e : ι ≃ κ) (φ : L.BoundedFormulaInf κ α n) :
     (reindexEquiv e).symm φ = reindex (.ofEquiv e.symm) φ := (rfl)
 
-/-- **Recode a formula over an encodable carrier into `L_{ω₁ω}`**, by transport along the coding
-`IndexCoding.ofEncodable`. -/
+/-- *Recode a formula over an encodable carrier into $`L_{\omega_1\omega}`*, by transport along the
+coding {name}`IndexCoding.ofEncodable`. -/
 def toOmega [Encodable ι] (φ : L.BoundedFormulaInf ι α n) : L.BoundedFormulaω α n :=
   reindex (.ofEncodable ι) φ
 
-/-- The recoding into `L_{ω₁ω}` is transport along `IndexCoding.ofEncodable`. -/
+/-- The recoding into $`L_{\omega_1\omega}` is transport along {name}`IndexCoding.ofEncodable`. -/
 theorem toOmega_def [Encodable ι] (φ : L.BoundedFormulaInf ι α n) :
     toOmega φ = reindex (.ofEncodable ι) φ := (rfl)
 
@@ -243,7 +252,7 @@ section Realize
 
 variable {M : Type w} [L.Structure M]
 
-/-- **Transport preserves realization.** -/
+/-- *Transport preserves realization.* -/
 @[simp]
 theorem realize_reindex (c : IndexCoding ι κ) :
     ∀ {n} (φ : L.BoundedFormulaInf ι α n) (v : α → M) (xs : Fin n → M),
@@ -270,7 +279,7 @@ theorem realize_reindex (c : IndexCoding ι κ) :
     simp only [reindex_iInf, realize_iInfAlong, realize_iInf]
     exact forall_congr' fun i ↦ ih i v xs
 
-/-- **Recoding into `L_{ω₁ω}` preserves realization.** -/
+/-- *Recoding into $`L_{\omega_1\omega}` preserves realization.* -/
 @[simp]
 theorem realize_toOmega [Encodable ι] (φ : L.BoundedFormulaInf ι α n) (v : α → M)
     (xs : Fin n → M) : (toOmega φ).Realize v xs ↔ φ.Realize v xs := by
@@ -278,8 +287,8 @@ theorem realize_toOmega [Encodable ι] (φ : L.BoundedFormulaInf ι α n) (v : �
 
 end Realize
 
-/-- **Transport fixes finitary formulas**: the finitary embedding at carrier `κ` factors through
-every coding into `κ`. -/
+/-- *Transport fixes finitary formulas*: the finitary embedding at carrier {lean}`κ` factors through
+every coding into {lean}`κ`. -/
 @[simp]
 theorem reindex_toInf (c : IndexCoding ι κ) :
     ∀ {n} (φ : L.BoundedFormula α n), reindex c (BoundedFormula.toInf φ) = BoundedFormula.toInf φ

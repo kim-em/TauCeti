@@ -8,14 +8,17 @@ module
 public import TauCeti.ModelTheory.Algebra.Group.Basic
 public import TauCeti.ModelTheory.Encoding.Term
 
+set_option doc.verso true
+
 /-!
 # Primitive encodings of group terms
 
-The three function symbols of the language of groups are coded by `Fin 3`, in the order
+The three function symbols of the language of groups are coded by {lean}`Fin 3`, in the order
 identity, inverse, multiplication, so that the code of a symbol is its arity. With Mathlib's
-encoding of terms this makes the terms of `Language.group` and of the coefficient languages
-`Language.group[[A]]` primitively encoded, for primitively encoded coefficient names `A` and
-variables.
+encoding of terms this makes the terms of {name (full := FirstOrder.Language.group)}`Language.group`
+and of the coefficient languages
+{forward_lean (ns := FirstOrder.Language)}`group[[A]]` primitively encoded, for primitively
+encoded coefficient names $`A` and variables.
 
 Two properties of the codes of group terms are recorded, for any encoded coefficient names and
 variables. The multiplication symbol alone, without its two arguments, spells no term and its
@@ -23,7 +26,7 @@ code decodes to no term: missing arguments are not filled in. The code of a vari
 Mathlib's code of the one-letter list.
 
 The language is that of Kharlampovich and Myasnikov, *Implicit function theorem over free
-groups*, §2.3; the encoding of terms is the one of `Mathlib.ModelTheory.Encoding`.
+groups*, §2.3; the encoding of terms is the one of {module}`Mathlib.ModelTheory.Encoding`.
 -/
 
 public section
@@ -68,7 +71,7 @@ theorem val_sigmaFunctionsEquiv (s : Σ n, Language.group.Functions n) :
   rcases s with ⟨_, f⟩
   cases f <;> rfl
 
-/-- The function symbols of the language of groups are coded by `Fin 3`. -/
+/-- The function symbols of the language of groups are coded by {lean}`Fin 3`. -/
 instance : Primcodable (Σ n, Language.group.Functions n) :=
   Primcodable.ofEquiv (Fin 3) sigmaFunctionsEquiv
 

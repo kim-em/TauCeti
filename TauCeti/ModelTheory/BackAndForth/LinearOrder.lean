@@ -10,31 +10,35 @@ public import TauCeti.ModelTheory.BackAndForth.Family
 public import TauCeti.ModelTheory.Order
 public import TauCeti.Order.Compare
 public import Mathlib.ModelTheory.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic types and back-and-forth equivalence in the language of orders
 
-In the language of orders, whose only symbol is `≤`, two tuples have the same atomic type exactly
-when they have the same equalities and order relations between their entries. For linear orders,
-read as structures in this language through Mathlib's `FirstOrder.Language.orderStructure`, this
-means that their entries compare in the same way under `cmp`. Back-and-forth equivalence of tuples
-of orders is carried along order isomorphisms. Between dense linear orders without endpoints, the
-finite partial isomorphisms form a back-and-forth family in the sense of `TauCeti.IsBackAndForth`.
+In the language of orders, whose only symbol is {name}`FirstOrder.Language.leSymb`, two tuples have
+the same atomic type exactly when they have the same equalities and order relations between their
+entries. For linear orders, read as structures in this language through Mathlib's
+{name}`FirstOrder.Language.orderStructure`, this means that their entries compare in the same way
+under {name}`cmp`. Back-and-forth equivalence of tuples of orders is carried along order
+isomorphisms. Between dense linear orders without endpoints, the finite partial isomorphisms form a
+back-and-forth family in the sense of {name}`TauCeti.IsBackAndForth`.
 
 ## Main results
 
-* `TauCeti.sameAtomicType_order_iff`: in the language of orders, two tuples have the same atomic
-  type exactly when they have the same equalities and order relations between their entries.
-* `TauCeti.sameAtomicType_order_iff_cmp`: tuples of linear orders have the same atomic type
+* {forward}`TauCeti.sameAtomicType_order_iff`: in the language of orders, two tuples have the same
+  atomic type exactly when they have the same equalities and order relations between their entries.
+* {forward}`TauCeti.sameAtomicType_order_iff_cmp`: tuples of linear orders have the same atomic type
   exactly when their entries compare in the same way.
-* `TauCeti.BFEquiv.orderIso_comp`: back-and-forth equivalence of tuples of orders is preserved by
-  order isomorphisms.
-* `TauCeti.BFEquiv.orderIso_congr`: the same for orders as structures, that is, for the empty
-  tuple.
-* `TauCeti.bfEquiv_of_type_lt_eq`: well-orders of the same order type are back-and-forth
+* {forward}`TauCeti.BFEquiv.orderIso_comp`: back-and-forth equivalence of tuples of orders is
+  preserved by order isomorphisms.
+* {forward}`TauCeti.BFEquiv.orderIso_congr`: the same for orders as structures, that is, for the
+  empty tuple.
+* {forward}`TauCeti.bfEquiv_of_type_lt_eq`: well-orders of the same order type are back-and-forth
   equivalent at every level.
-* `TauCeti.isBackAndForth_setOf_fg_of_dlo`: between two nonempty dense linear orders without
-  endpoints, the finite partial order isomorphisms form a back-and-forth family.
+* {forward}`TauCeti.isBackAndForth_setOf_fg_of_dlo`: between two nonempty dense linear orders
+  without endpoints, the finite partial order isomorphisms form a back-and-forth family.
 -/
 
 public section
@@ -136,8 +140,9 @@ end WellOrder
 section DenseLinearOrder
 
 /-- Between two nonempty dense linear orders without endpoints, the finitely generated (that is,
-finite) partial order isomorphisms form a back-and-forth family. For instance, this links `ℚ`
-and `ℝ`, which are elementarily equivalent as orders without being isomorphic. -/
+finite) partial order isomorphisms form a back-and-forth family. For instance, this links
+$`\mathbb{Q}` and $`\mathbb{R}`, which are elementarily equivalent as orders without being
+isomorphic. -/
 theorem isBackAndForth_setOf_fg_of_dlo (M : Type w) (N : Type w') [Language.order.Structure M]
     [Language.order.Structure N] [M ⊨ Language.order.dlo] [N ⊨ Language.order.dlo] [Nonempty M]
     [Nonempty N] : IsBackAndForth {f : M ≃ₚ[Language.order] N | f.dom.FG} :=

@@ -7,14 +7,20 @@ module
 
 public import TauCeti.ModelTheory.OMinimal.Basic
 public import TauCeti.Topology.Order.NeighborhoodBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of definable sets
 
-In the product of the order topology, `OMinimalStructure.Definable.closure` and
-`OMinimalStructure.Definable.interior` show that definability is preserved by closure and interior
-in every finite power. The closure proof uses `mem_closure_iff_forall_box_meets` to quantify over
-open boxes using only coordinates in the original order.
+In the product of the order topology,
+{forward (full := TauCeti.OMinimalStructure.Definable.closure)}`OMinimalStructure.Definable.closure`
+and
+{forward (full := TauCeti.OMinimalStructure.Definable.interior)}`OMinimalStructure.Definable.interior`
+show that definability is preserved by closure and interior in every finite power. The closure proof
+uses {name (full := TauCeti.mem_closure_iff_forall_box_meets)}`mem_closure_iff_forall_box_meets` to
+quantify over open boxes using only coordinates in the original order.
 -/
 
 open Filter Set

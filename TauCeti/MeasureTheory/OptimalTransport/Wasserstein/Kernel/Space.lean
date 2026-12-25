@@ -7,19 +7,21 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Kernel.Moment
 
+set_option doc.verso true
+
 /-!
 # Markov kernels acting on finite-moment Wasserstein spaces
 
-A Markov kernel with a pointwise Wasserstein-Lipschitz bound induces a map between
-finite-moment Wasserstein spaces for every exponent `1 ≤ p`, provided one kernel law has finite
-moment; for a finite exponent `p < ∞` this map is Lipschitz. The underlying law is the usual mixture
-`κ ∘ₘ μ`. Deterministic kernels agree with pushforward, and constant kernels give
-constant maps. The construction depends only on the kernel, not the proofs or the
-chosen Lipschitz bound.
+A Markov kernel with a pointwise Wasserstein-Lipschitz bound induces a map between finite-moment
+Wasserstein spaces for every exponent $`1 \le p`, provided one kernel law has finite moment; for a
+finite exponent $`p < \infty` this map is Lipschitz. The underlying law is the usual mixture
+$`\kappa \circ_m \mu`. Deterministic kernels agree with pushforward, and constant kernels give
+constant maps. The construction depends only on the kernel, not the proofs or the chosen Lipschitz
+bound.
 
 ## References
 
-* Y. Ollivier, *Ricci curvature of Markov chains on metric spaces*, J. Funct. Anal.
+* Y. Ollivier, _Ricci curvature of Markov chains on metric spaces_, J. Funct. Anal.
   256 (2009), 810--864.
 -/
 
@@ -85,7 +87,8 @@ section Lipschitz
 variable [StandardBorelSpace X] [SecondCountableTopology X] [BorelSpace X]
   [SecondCountableTopology Y] [BorelSpace Y]
 
-/-- A pointwise `L`-Lipschitz Markov kernel acts `L`-Lipschitzly on finite-moment laws. -/
+/-- A pointwise {lean}`L`-Lipschitz Markov kernel acts {lean}`L`-Lipschitzly on finite-moment laws.
+-/
 theorem lipschitzWith_comp {κ : Kernel X Y} [IsMarkovKernel κ] (hp : p ≠ ∞)
     (hκ : ∀ x x', wassersteinEDist p (κ x) (κ x') ≤ L * edist x x')
     (hκ₀ : ∃ x, HasFiniteMoment p (κ x)) :

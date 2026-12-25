@@ -9,64 +9,74 @@ public import TauCeti.ModelTheory.ModelExistence.ConsistencyProperty
 import TauCeti.ModelTheory.Basic
 import TauCeti.ModelTheory.Infinitary.Encoding
 import Mathlib.Data.Nat.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fair enumeration of a consistency property
 
-Let `C` be a consistency property over `L` and `s` a countable member of `C`. This file extends
-`s` along an increasing chain of members of `C`, the **stages** `C.stage s e q n`, whose union
-`C.limit s e q` contains the target of every clause of `C` whenever it contains the clause's
-trigger: one chosen component of each disjunctive sentence, every component of each conjunctive
-one, every Henkin-constant instance of a universal sentence, a witness to each negated
-universal sentence, the reflexive equations, substitution of equals into atomic sentences, and an
-equation naming each closed term by a Henkin constant. The limit contains neither `⊥` nor a
-sentence together with its negation, since each of these would already lie in a stage. The limit
-itself is not claimed to be a member of `C`. These are the properties from which the term model
-of the model existence theorem is built.
+Let $`C` be a consistency property over $`L` and $`s` a countable member of $`C`. This file extends
+$`s` along an increasing chain of members of $`C`, the *stages*
+{forward}`FirstOrder.Language.ConsistencyProperty.stage` $`n` of $`C` for $`s`, $`e` and $`q`, whose
+union {forward}`FirstOrder.Language.ConsistencyProperty.limit` of $`C` for $`s`, $`e` and $`q`
+contains the target of every clause of $`C` whenever it contains the clause's trigger: one chosen
+component of each disjunctive sentence, every component of each conjunctive one, every
+Henkin-constant instance of a universal sentence, a witness to each negated universal sentence, the
+reflexive equations, substitution of equals into atomic sentences, and an equation naming each
+closed term by a Henkin constant. The limit contains neither $`\bot` nor a sentence together with
+its negation, since each of these would already lie in a stage. The limit itself is not claimed to
+be a member of $`C`. These are the properties from which the term model of the model existence
+theorem is built.
 
-Each stage adds at most one sentence to the previous one. A **request**
-(`ConsistencyProperty.Request`) names one clause of `C` together with its parameters; the
-sentences that trigger the clause are named by *sources* `ℕ ⊕ ℕ`, where `Sum.inl j` is the `j`-th
-term of a sequence `e` enumerating `s`, and `Sum.inr m` is the `m`-th sentence added so far. Every
-sentence of the limit is therefore named by a source that keeps naming it from some stage on, so
-the requests can be enumerated in advance even though the limit is not known in advance. With
-countably many function and relation symbols there are countably many requests. The schedule
-`q : ℕ → Request L` is consulted at stage `n` at the request `q n.unpair.1`, so a surjective `q`
-fires every request at arbitrarily late stages. For a countable `s` over a language with
-countably many symbols, an enumeration `e` with `s ⊆ Set.range e` exists by
-`Set.countable_iff_exists_subset_range`, and a surjective schedule by `exists_surjective_nat`.
-A request fires by adding one target of its clause, chosen so that the stage stays a member of
-`C`; when its triggers are present, the clause of `C` guarantees that such a target exists.
+Each stage adds at most one sentence to the previous one. A *request*
+({forward (full := FirstOrder.Language.ConsistencyProperty.Request)}`ConsistencyProperty.Request`)
+names one clause of $`C` together with its parameters; the sentences that trigger the clause are
+named by _sources_ $`\mathbb{N} \oplus \mathbb{N}`, where {forward_lean}`Sum.inl j` is the $`j`-th
+term of a sequence $`e` enumerating $`s`, and {forward_lean}`Sum.inr m` is the $`m`-th sentence
+added so far. Every sentence of the limit is therefore named by a source that keeps naming it from
+some stage on, so the requests can be enumerated in advance even though the limit is not known in
+advance. With countably many function and relation symbols there are countably many requests. The
+schedule {forward_lean (ns := FirstOrder.Language.ConsistencyProperty)}`q : ℕ → Request L` is
+consulted at stage $`n` at the request $`q(\operatorname{unpair}(n)_1)`, so a surjective $`q` fires
+every request at arbitrarily late stages. For a countable $`s` over a language with countably many
+symbols, an enumeration $`e` with {forward_lean}`s ⊆ Set.range e` exists by
+{name}`Set.countable_iff_exists_subset_range`, and a surjective schedule by
+{name}`exists_surjective_nat`. A request fires by adding one target of its clause, chosen so that
+the stage stays a member of $`C`; when its triggers are present, the clause of $`C` guarantees that
+such a target exists.
 
 ## Main definitions
 
-* `FirstOrder.Language.ConsistencyProperty.Request`: the requests of the enumeration.
-* `FirstOrder.Language.ConsistencyProperty.stage`: the stages of the enumeration.
-* `FirstOrder.Language.ConsistencyProperty.limit`: their union.
+* {forward}`FirstOrder.Language.ConsistencyProperty.Request`: the requests of the enumeration.
+* {forward}`FirstOrder.Language.ConsistencyProperty.stage`: the stages of the enumeration.
+* {forward}`FirstOrder.Language.ConsistencyProperty.limit`: their union.
 
 ## Main results
 
-* `FirstOrder.Language.ConsistencyProperty.stage_mem`: every stage is a member.
-* `FirstOrder.Language.ConsistencyProperty.monotone_stage`: the stages increase.
-* `FirstOrder.Language.ConsistencyProperty.bot_notMem_limit` and
-  `FirstOrder.Language.ConsistencyProperty.not_notMem_limit`: the limit contains neither `⊥` nor
-  a sentence together with its negation.
-* `FirstOrder.Language.ConsistencyProperty.limit_imp`, …,
-  `FirstOrder.Language.ConsistencyProperty.limit_eq_name`: the limit contains the target of each
-  clause whose trigger it contains, one lemma per clause.
+* {forward}`FirstOrder.Language.ConsistencyProperty.stage_mem`: every stage is a member.
+* {forward}`FirstOrder.Language.ConsistencyProperty.monotone_stage`: the stages increase.
+* {forward}`FirstOrder.Language.ConsistencyProperty.bot_notMem_limit` and
+  {forward}`FirstOrder.Language.ConsistencyProperty.not_notMem_limit`: the limit contains neither
+  $`\bot` nor a sentence together with its negation.
+* {forward}`FirstOrder.Language.ConsistencyProperty.limit_imp`, …,
+  {forward}`FirstOrder.Language.ConsistencyProperty.limit_eq_name`: the limit contains the target of
+  each clause whose trigger it contains, one lemma per clause.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, §4.1.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971.
-* `cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  `InfinitaryLogic/Methods/Henkin/CountableCompletion/FairEnumeration.lean`, which formalizes a
-  fair enumeration of requests whose firing makes a classical choice and leaves its trigger in
-  place. Divergences from that source: the requests name their triggers through the history of
-  the enumeration rather than through a precomputed countable universe of sentences closed under
-  the decomposition targets; the requests follow the clauses of `ConsistencyProperty`, which
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, §4.1.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971.
+* [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366cba97](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  [InfinitaryLogic/Methods/Henkin/CountableCompletion/FairEnumeration.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Henkin/CountableCompletion/FairEnumeration.lean),
+  which formalizes a fair enumeration of requests whose firing makes a classical choice and leaves
+  its trigger in place. Divergences from that source: the requests name their triggers through the
+  history of the enumeration rather than through a precomputed countable universe of sentences
+  closed under the decomposition targets; the requests follow the clauses of
+  {forward_lean (ns := FirstOrder.Language.ConsistencyProperty.Request)}`ConsistencyProperty`, which
   allows function symbols and has a naming clause for closed terms; and the schedule fires the
-  request `q n.unpair.1` at stage `n` rather than sweeping prefixes.
+  request $`q(\operatorname{unpair}(n)_1)` at stage $`n` rather than sweeping prefixes.
 -/
 
 public section
@@ -83,10 +93,11 @@ namespace ConsistencyProperty
 
 variable {L : Language.{u, v}}
 
-/-- A **request** of the enumeration: a clause of `ConsistencyProperty` together with its
-parameters. The sentences triggering the clause are named by sources `ℕ ⊕ ℕ`: `Sum.inl j` names
-the `j`-th sentence of the enumeration of the starting set, and `Sum.inr m` the `m`-th sentence
-added by the enumeration. -/
+/-- A *request* of the enumeration: a clause of {name}`ConsistencyProperty` together with its
+parameters. The sentences triggering the clause are named by sources
+$`\mathbb{N} \oplus \mathbb{N}`: {forward_lean}`Sum.inl j` names the $`j`-th sentence of the
+enumeration of the starting set, and {forward_lean}`Sum.inr m` the $`m`-th sentence added by the
+enumeration. -/
 inductive Request (L : Language.{u, v}) : Type (max u v)
   /-- Decompose the implication named by the source. -/
   | imp (i : ℕ ⊕ ℕ)
@@ -94,23 +105,24 @@ inductive Request (L : Language.{u, v}) : Type (max u v)
   | notImpLeft (i : ℕ ⊕ ℕ)
   /-- Extract the negated conclusion of the negated implication named by the source. -/
   | notImpRight (i : ℕ ⊕ ℕ)
-  /-- Extract the `k`-th conjunct of the conjunction named by the source. -/
+  /-- Extract the {lean}`k`-th conjunct of the conjunction named by the source. -/
   | iInf (i : ℕ ⊕ ℕ) (k : ℕ)
   /-- Choose a negated conjunct of the negated conjunction named by the source. -/
   | notIInf (i : ℕ ⊕ ℕ)
   /-- Choose a disjunct of the disjunction named by the source. -/
   | iSup (i : ℕ ⊕ ℕ)
-  /-- Extract the negated `k`-th disjunct of the negated disjunction named by the source. -/
+  /-- Extract the negated {lean}`k`-th disjunct of the negated disjunction named by the source. -/
   | notISup (i : ℕ ⊕ ℕ) (k : ℕ)
-  /-- Instantiate the universal sentence named by the source at the Henkin constant `c`. -/
+  /-- Instantiate the universal sentence named by the source at the Henkin constant {lean}`c`. -/
   | all (i : ℕ ⊕ ℕ) (c : ℕ)
   /-- Choose a witness to the negated universal sentence named by the source. -/
   | notAll (i : ℕ ⊕ ℕ)
-  /-- Add the equation `t = t`. -/
+  /-- Add the equation $`t = t`. -/
   | eqRefl (t : L[[ℕ]].Term (Empty ⊕ Fin 0))
-  /-- Substitute the equation named by `i` into the instance of `φ` named by `j`. -/
+  /-- Substitute the equation named by {lean}`i` into the instance of {lean}`φ` named by {lean}`j`.
+-/
   | eqSubst (i j : ℕ ⊕ ℕ) (φ : {φ : L[[ℕ]].BoundedFormulaω Empty 1 // φ.IsAtomic})
-  /-- Name the closed term `t` by a Henkin constant. -/
+  /-- Name the closed term {lean}`t` by a Henkin constant. -/
   | eqName (t : L[[ℕ]].Term (Empty ⊕ Fin 0))
 
 namespace Request
@@ -155,7 +167,7 @@ private def ofData : Data L → Request L
   | .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr t)))))))))) => eqName t
 
 /-- With countably many function and relation symbols, there are countably many requests, so
-that a surjective schedule `ℕ → Request L` exists. -/
+that a surjective schedule {lean}`ℕ → Request L` exists. -/
 instance [Countable (Σ l, L.Functions l)] [Countable (Σ l, L.Relations l)] :
     Countable (Request L) := by
   exact (Function.LeftInverse.injective (f := toData) (g := ofData) fun r => by
@@ -163,8 +175,9 @@ instance [Countable (Σ l, L.Functions l)] [Countable (Σ l, L.Relations l)] :
 
 instance : Nonempty (Request L) := ⟨imp (.inl 0)⟩
 
-/-- `r.Target σ φ` says that adding `φ` answers the request `r`, when `σ` resolves its sources:
-`φ` is a target of the clause of `r` at the sentences that `σ` assigns to the sources of `r`. -/
+/-- $`r.\operatorname{Target}(\sigma, \varphi)` says that adding $`\varphi` answers the request
+$`r`, when {lean}`σ` resolves its sources: $`\varphi` is a target of the clause of $`r` at the
+sentences that {lean}`σ` assigns to the sources of $`r`. -/
 private def Target (σ : ℕ ⊕ ℕ → Option L[[ℕ]].Sentenceω) : Request L → L[[ℕ]].Sentenceω → Prop
   | imp i, φ =>
     ∃ θ ψ : L[[ℕ]].Sentenceω, σ i = some (θ.imp ψ) ∧ (φ = θ.not ∨ φ = ψ)
@@ -196,15 +209,15 @@ end Request
 
 open Request
 
-/-- The sentence named by a source, given the enumeration `e` of the starting set and the list `a`
-of sentences added so far. -/
+/-- The sentence named by a source, given the enumeration {lean}`e` of the starting set and the list
+{lean}`a` of sentences added so far. -/
 private def resolve (e : ℕ → L[[ℕ]].Sentenceω) (a : List L[[ℕ]].Sentenceω) :
     ℕ ⊕ ℕ → Option L[[ℕ]].Sentenceω
   | .inl j => some (e j)
   | .inr m => a[m]?
 
-/-- One step of the enumeration: the sentence that the request `r` adds to the set `t`, if `r` has
-a target whose addition to `t` gives a member. -/
+/-- One step of the enumeration: the sentence that the request {lean}`r` adds to the set {lean}`t`,
+if {lean}`r` has a target whose addition to {lean}`t` gives a member. -/
 private noncomputable def step (C : ConsistencyProperty L) (t : L[[ℕ]].Theoryω)
     (σ : ℕ ⊕ ℕ → Option L[[ℕ]].Sentenceω) (r : Request L) : Option L[[ℕ]].Sentenceω :=
   open Classical in
@@ -222,21 +235,21 @@ private theorem exists_step_eq_some {C : ConsistencyProperty L} {t : L[[ℕ]].Th
     (h : ∃ φ, r.Target σ φ ∧ insert φ t ∈ C.sets) : ∃ φ, C.step t σ r = some φ :=
   ⟨h.choose, by simp [step, h]⟩
 
-/-- The sentences added during the first `n` stages of the enumeration, in order. -/
+/-- The sentences added during the first $`n` stages of the enumeration, in order. -/
 private noncomputable def added (C : ConsistencyProperty L) (s : L[[ℕ]].Theoryω)
     (e : ℕ → L[[ℕ]].Sentenceω) (q : ℕ → Request L) : ℕ → List L[[ℕ]].Sentenceω
   | 0 => []
   | n + 1 => added C s e q n ++
     (C.step (s ∪ {φ | φ ∈ added C s e q n}) (resolve e (added C s e q n)) (q n.unpair.1)).toList
 
-/-- The `n`-th **stage** of the enumeration of `C` starting from `s`, where `e` enumerates `s`
-and `q` is the schedule of requests: `s` together with the sentences added by the first `n`
-requests. -/
+/-- The {lean}`n`-th *stage* of the enumeration of {lean}`C` starting from {lean}`s`, where
+{lean}`e` enumerates {lean}`s` and {lean}`q` is the schedule of requests: {lean}`s` together with
+the sentences added by the first {lean}`n` requests. -/
 noncomputable def stage (C : ConsistencyProperty L) (s : L[[ℕ]].Theoryω)
     (e : ℕ → L[[ℕ]].Sentenceω) (q : ℕ → Request L) (n : ℕ) : L[[ℕ]].Theoryω :=
   s ∪ {φ | φ ∈ added C s e q n}
 
-/-- The **limit** of the enumeration of `C` starting from `s`: the union of its stages. -/
+/-- The *limit* of the enumeration of {lean}`C` starting from {lean}`s`: the union of its stages. -/
 noncomputable def limit (C : ConsistencyProperty L) (s : L[[ℕ]].Theoryω)
     (e : ℕ → L[[ℕ]].Sentenceω) (q : ℕ → Request L) : L[[ℕ]].Theoryω :=
   ⋃ n, C.stage s e q n
@@ -292,7 +305,7 @@ theorem stage_mem (hs : s ∈ C.sets) (n : ℕ) : C.stage s e q n ∈ C.sets := 
     | some φ =>
       simpa [Set.union_singleton] using (step_spec h).2
 
-/-- The limit of the enumeration starting from a member does not contain `⊥`. -/
+/-- The limit of the enumeration starting from a member does not contain $`\bot`. -/
 theorem bot_notMem_limit (hs : s ∈ C.sets) : (⊥ : L[[ℕ]].Sentenceω) ∉ C.limit s e q := by
   rw [mem_limit]
   rintro ⟨n, hn⟩
@@ -330,8 +343,8 @@ private theorem exists_resolve_eq (he : s ⊆ Set.range e) {N : ℕ} {φ : L[[�
     obtain ⟨l, hl⟩ := exists_added_eq_append (C := C) (s := s) (e := e) (q := q) hn
     simp [resolve, hl, List.getElem?_append_left hm]
 
-/-- A request whose clause has an admissible target at every stage from `N` on adds one of its
-targets at some stage after `N`. -/
+/-- A request whose clause has an admissible target at every stage from {lean}`N` on adds one of its
+targets at some stage after {lean}`N`. -/
 private theorem exists_target_mem_stage (hq : Function.Surjective q) (r : Request L) (N : ℕ)
     (h : ∀ n, N ≤ n → ∃ φ, r.Target (resolve e (added C s e q n)) φ ∧
       insert φ (C.stage s e q n) ∈ C.sets) :
@@ -343,9 +356,9 @@ private theorem exists_target_mem_stage (hq : Function.Surjective q) (r : Reques
   rw [stage_succ, Nat.unpair_pair]
   exact .inr hφ
 
-/-- The firing of a request with one source, as used by every decomposition clause: if the
-sentence `χ` lies in the limit, and from every member containing `χ` the request `r` (built from
-a source naming `χ`) can add an admissible target, then some target lies in the limit. -/
+/-- The firing of a request with one source, as used by every decomposition clause: if the sentence
+{lean}`χ` lies in the limit, and from every member containing {lean}`χ` the request {lean}`r` (built
+from a source naming {lean}`χ`) can add an admissible target, then some target lies in the limit. -/
 private theorem exists_target_mem_limit (hs : s ∈ C.sets) (he : s ⊆ Set.range e)
     (hq : Function.Surjective q) {χ : L[[ℕ]].Sentenceω} (hχ : χ ∈ C.limit s e q)
     (r : ℕ ⊕ ℕ → Request L) (P : L[[ℕ]].Sentenceω → Prop)

@@ -8,53 +8,59 @@ module
 public import Mathlib.ModelTheory.Complexity
 import TauCeti.ModelTheory.Substructures
 import TauCeti.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexity and realization of first-order formulas
 
-Mathlib's `FirstOrder.Language.BoundedFormula.iSup` and `FirstOrder.Language.BoundedFormula.iInf`
-form the disjunction and conjunction of a finite family of formulas. This file shows that both are
-quantifier-free when every member of the family is, as are the disjunction and conjunction of a
-list of quantifier-free formulas. Conversely, an implication, a negation, a conjunction, a
-disjunction or a biconditional is quantifier-free only when its constituents are.
+Mathlib's {name}`FirstOrder.Language.BoundedFormula.iSup` and
+{name}`FirstOrder.Language.BoundedFormula.iInf` form the disjunction and conjunction of a finite
+family of formulas. This file shows that both are quantifier-free when every member of the family
+is, as are the disjunction and conjunction of a list of quantifier-free formulas. Conversely, an
+implication, a negation, a conjunction, a disjunction or a biconditional is quantifier-free only
+when its constituents are.
 
-The quantifier rank `FirstOrder.Language.BoundedFormula.foRank` of a formula is the depth of
-nesting of its quantifiers. It is `0` exactly on the quantifier-free formulas
-(`FirstOrder.Language.BoundedFormula.foRank_eq_zero_iff_isQF`), and renaming or substituting for
-variables does not change it.
+The quantifier rank {forward}`FirstOrder.Language.BoundedFormula.foRank` of a formula is the depth
+of nesting of its quantifiers. It is $`0` exactly on the quantifier-free formulas
+({forward}`FirstOrder.Language.BoundedFormula.foRank_eq_zero_iff_isQF`), and renaming or
+substituting for variables does not change it.
 
-A formula is equality-free (`FirstOrder.Language.BoundedFormula.IsEqualityFree`) when none of its
-atomic subformulas is an equation. On quantifier-free formulas this is the class whose truth is a
-purely propositional matter, since an equation `t = t` holds in every structure.
+A formula is equality-free ({forward}`FirstOrder.Language.BoundedFormula.IsEqualityFree`) when none
+of its atomic subformulas is an equation. On quantifier-free formulas this is the class whose truth
+is a purely propositional matter, since an equation $`t = t` holds in every structure.
 
-An equation of terms, `FirstOrder.Language.Term.equal`, is an atomic formula
-(`FirstOrder.Language.Formula.isAtomic_equal`). An atomic formula is neither an implication nor a
-universal formula (`FirstOrder.Language.BoundedFormula.IsAtomic.ne_imp`,
-`FirstOrder.Language.BoundedFormula.IsAtomic.ne_all`).
+An equation of terms, {name}`FirstOrder.Language.Term.equal`, is an atomic formula
+({forward}`FirstOrder.Language.Formula.isAtomic_equal`). An atomic formula is neither an implication
+nor a universal formula ({forward}`FirstOrder.Language.BoundedFormula.IsAtomic.ne_imp`,
+{forward}`FirstOrder.Language.BoundedFormula.IsAtomic.ne_all`).
 
 In an algebraic language, every atomic formula holds in a subsingleton structure: atomic
 formulas can only assert equality of terms. Every homomorphism preserves atomic formulas
-(`FirstOrder.Language.BoundedFormula.IsAtomic.realize_comp_hom`); Mathlib's
-`FirstOrder.Language.BoundedFormula.IsAtomic.realize_comp_of_injective` asks in addition for
+({forward}`FirstOrder.Language.BoundedFormula.IsAtomic.realize_comp_hom`); Mathlib's
+{name}`FirstOrder.Language.BoundedFormula.IsAtomic.realize_comp_of_injective` asks in addition for
 injectivity, which only the converse implication needs.
 
-Translating a formula along a language homomorphism (`FirstOrder.Language.LHom.onBoundedFormula`)
-keeps it atomic, quantifier-free or universal, and quantifying all bound variables of a universal
-formula (`FirstOrder.Language.BoundedFormula.alls`) gives a universal formula. These let universal
+Translating a formula along a language homomorphism
+({name}`FirstOrder.Language.LHom.onBoundedFormula`) keeps it atomic, quantifier-free or universal,
+and quantifying all bound variables of a universal formula
+({name}`FirstOrder.Language.BoundedFormula.alls`) gives a universal formula. These let universal
 sentences of a language be read in an extension by constants. Likewise, quantifying all bound
-variables of an existential formula existentially (`FirstOrder.Language.BoundedFormula.exs`) gives
-an existential formula. So a block of universal or existential quantifiers over finitely many free
-variables (`FirstOrder.Language.Formula.iAlls`, `FirstOrder.Language.Formula.iExs`) in front of a
-quantifier-free formula gives a universal or existential formula; these are the universal and
-existential normal forms of the preservation theorems. Substituting terms for the free
-variables (`FirstOrder.Language.BoundedFormula.subst`), restricting to the free variables that
-occur (`FirstOrder.Language.BoundedFormula.restrictFreeVar`), or turning its bound positions into
-free variables (`FirstOrder.Language.BoundedFormula.toFormula`), keeps a formula atomic or
-quantifier-free; the first and last also keep it equality-free. So does mapping its terms and
-relation symbols (`FirstOrder.Language.BoundedFormula.mapTermRel`); in particular a formula of
-`L[[γ]]` is quantifier-free exactly when the formula of `L` obtained by turning its constants from
-`γ` into free variables is (`FirstOrder.Language.BoundedFormula.isQF_constantsVarsEquiv_iff`). This
-is how formulas with parameters are reduced to formulas of the base language.
+variables of an existential formula existentially ({name}`FirstOrder.Language.BoundedFormula.exs`)
+gives an existential formula. So a block of universal or existential quantifiers over finitely many
+free variables ({name}`FirstOrder.Language.Formula.iAlls`, {name}`FirstOrder.Language.Formula.iExs`)
+in front of a quantifier-free formula gives a universal or existential formula; these are the
+universal and existential normal forms of the preservation theorems. Substituting terms for the free
+variables ({name}`FirstOrder.Language.BoundedFormula.subst`), restricting to the free variables that
+occur ({name}`FirstOrder.Language.BoundedFormula.restrictFreeVar`), or turning its bound positions
+into free variables ({name}`FirstOrder.Language.BoundedFormula.toFormula`), keeps a formula atomic
+or quantifier-free; the first and last also keep it equality-free. So does mapping its terms and
+relation symbols ({name}`FirstOrder.Language.BoundedFormula.mapTermRel`); in particular a formula of
+$`L[[\gamma]]` is quantifier-free exactly when the formula of $`L` obtained by turning its constants
+from $`\gamma` into free variables is
+({forward}`FirstOrder.Language.BoundedFormula.isQF_constantsVarsEquiv_iff`). This is how formulas
+with parameters are reduced to formulas of the base language.
 
 Along an embedding, universal sentences and formulas pass from the target to the source and
 existential ones from the source to the target, and so do formulas equivalent to them over a theory
@@ -63,15 +69,15 @@ in a structure as soon as it holds in the substructure generated by each finite 
 generally in a family of substructures, given by embeddings, that covers every finite subset by
 a single member.
 
-Conversely, atomic formulas determine generated substructures: if two families satisfy
-the same atomic formulas, the substructure generated by the first embeds into the
-structure of the second, sending one family to the other
-(`FirstOrder.Language.Substructure.exists_embedding_closure_range_of_isAtomic_realize_iff`). The
-construction, which sends the value of a term at the first family to its value at the second,
-follows `exists_embedding_of_agree_qf` of leanprover-community/mathlib4#41114. In particular a map
-that sends the identity of `M` to a family satisfying at least the same quantifier-free formulas
-with parameters from `M` is an embedding
-(`FirstOrder.Language.exists_embedding_eq_of_isQF_realize`).
+Conversely, atomic formulas determine generated substructures: if two families satisfy the same
+atomic formulas, the substructure generated by the first embeds into the structure of the second,
+sending one family to the other
+({forward}`FirstOrder.Language.Substructure.exists_embedding_closure_range_of_isAtomic_realize_iff`).
+The construction, which sends the value of a term at the first family to its value at the second,
+follows the corresponding embedding lemma of leanprover-community/mathlib4#41114. In particular a
+map that sends the identity of $`M` to a family satisfying at least the same quantifier-free
+formulas with parameters from $`M` is an embedding
+({forward}`FirstOrder.Language.exists_embedding_eq_of_isQF_realize`).
 -/
 
 public section
@@ -147,8 +153,9 @@ theorem isQF_not_iff : φ.not.IsQF ↔ φ.IsQF :=
 theorem isQF_iff_iff : (φ.iff ψ).IsQF ↔ φ.IsQF ∧ ψ.IsQF :=
   isQF_inf_iff.trans <| by simp only [isQF_imp_iff, and_comm (a := ψ.IsQF), and_self]
 
-/-- A formula is equality-free when none of its atomic subformulas is an equation: it is built
-from `⊥` and relation atoms by implication and universal quantification. -/
+/-- A formula is equality-free when none of its atomic subformulas is an equation: it is built from
+{lean}`(⊥ : L.BoundedFormula α n)` and relation atoms by implication and universal quantification.
+-/
 inductive IsEqualityFree : ∀ {n : ℕ}, L.BoundedFormula α n → Prop
   | falsum {n : ℕ} : IsEqualityFree (falsum : L.BoundedFormula α n)
   | rel {n l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
@@ -251,7 +258,7 @@ theorem IsAtomic.realize_comp_hom {L : Language} {α M N F : Type*} [L.Structure
 
 variable {L L' : Language} {α : Type*} {n : ℕ} {φ : L.BoundedFormula α n}
 
-/-- An equation `t₁ = t₂` of terms is an atomic formula. -/
+/-- An equation $`t_1 = t_2` of terms is an atomic formula. -/
 @[simp]
 theorem _root_.FirstOrder.Language.Formula.isAtomic_equal (t₁ t₂ : L.Term α) :
     (t₁.equal t₂).IsAtomic :=
@@ -323,7 +330,7 @@ theorem IsEqualityFree.onBoundedFormula (h : φ.IsEqualityFree) (ϕ : L →ᴸ L
   | all _ ih => exact ih.all
 
 /-- Mapping the terms and relation symbols of an equality-free formula gives an equality-free
-formula, provided the map `h` applied under each quantifier preserves equality-freeness. -/
+formula, provided the map {lean}`h` applied under each quantifier preserves equality-freeness. -/
 theorem IsEqualityFree.mapTermRel {β : Type*} {g : ℕ → ℕ}
     {ft : ∀ n, L.Term (α ⊕ Fin n) → L'.Term (β ⊕ Fin (g n))}
     {fr : ∀ n, L.Relations n → L'.Relations n}
@@ -395,7 +402,7 @@ theorem IsAtomic.mapTermRel {β : Type*} {g : ℕ → ℕ}
   | rel R ts => exact IsAtomic.rel _ _
 
 /-- Mapping the terms and relation symbols of a quantifier-free formula gives a quantifier-free
-formula. The map `h` applied under quantifiers plays no role, as there are none. -/
+formula. The map {lean}`h` applied under quantifiers plays no role, as there are none. -/
 theorem IsQF.mapTermRel {β : Type*} {g : ℕ → ℕ}
     {ft : ∀ n, L.Term (α ⊕ Fin n) → L'.Term (β ⊕ Fin (g n))}
     {fr : ∀ n, L.Relations n → L'.Relations n}
@@ -406,7 +413,7 @@ theorem IsQF.mapTermRel {β : Type*} {g : ℕ → ℕ}
   | of_isAtomic h => exact h.mapTermRel.isQF
   | imp _ _ ih₁ ih₂ => exact ih₁.imp ih₂
 
-/-- Turning the constants named from `γ` into free variables keeps a formula quantifier-free,
+/-- Turning the constants named from {lean}`γ` into free variables keeps a formula quantifier-free,
 and only quantifier-free formulas become quantifier-free. -/
 @[simp]
 theorem isQF_constantsVarsEquiv_iff {γ : Type*} {φ : L[[γ]].BoundedFormula α n} :
@@ -415,7 +422,7 @@ theorem isQF_constantsVarsEquiv_iff {γ : Type*} {φ : L[[γ]].BoundedFormula α
   rw [← constantsVarsEquiv.symm_apply_apply φ]
   exact h.mapTermRel
 
-/-- Turning free variables from `γ` into named constants keeps a formula quantifier-free, and
+/-- Turning free variables from {lean}`γ` into named constants keeps a formula quantifier-free, and
 only quantifier-free formulas become quantifier-free. -/
 @[simp]
 theorem isQF_constantsVarsEquiv_symm_iff {γ : Type*} {φ : L.BoundedFormula (γ ⊕ α) n} :
@@ -444,13 +451,13 @@ theorem IsExistential.exs (h : φ.IsExistential) : φ.exs.IsExistential := by
   | succ n ih => exact ih h.ex
 
 /-- Existentially quantifying a finite family of free variables of a quantifier-free formula
-(`FirstOrder.Language.Formula.iExs`) gives an existential formula. -/
+({name}`FirstOrder.Language.Formula.iExs`) gives an existential formula. -/
 theorem IsQF.isExistential_iExs {β : Type*} [Finite β] {θ : L.Formula (α ⊕ β)} (h : θ.IsQF) :
     (θ.iExs β).IsExistential :=
   (h.relabel _).isExistential.exs
 
 /-- Universally quantifying a finite family of free variables of a quantifier-free formula
-(`FirstOrder.Language.Formula.iAlls`) gives a universal formula. -/
+({name}`FirstOrder.Language.Formula.iAlls`) gives a universal formula. -/
 theorem IsQF.isUniversal_iAlls {β : Type*} [Finite β] {θ : L.Formula (α ⊕ β)} (h : θ.IsQF) :
     (θ.iAlls β).IsUniversal :=
   (h.relabel _).isUniversal.alls
@@ -463,30 +470,30 @@ section Embedding
 
 variable [FunLike F M N] [EmbeddingLike F M N] [L.StrongHomClass F M N]
 
-/-- Universal formulas pass to substructures: a universal formula that holds in `N` at the image of
-a tuple holds in `M` at that tuple. -/
+/-- Universal formulas pass to substructures: a universal formula that holds in {lean}`N` at the
+image of a tuple holds in {lean}`M` at that tuple. -/
 theorem IsUniversal.realize_formula_of_embedding {φ : L.Formula α} (hφ : φ.IsUniversal) (f : F)
     {v : α → M} (h : φ.Realize (f ∘ v)) : φ.Realize v :=
   hφ.realize_embedding f (xs := default) <| by
     rwa [Subsingleton.elim (f ∘ default) default]
 
-/-- Existential formulas pass to superstructures: an existential formula that holds in `M` at a
-tuple holds in `N` at the image of that tuple. -/
+/-- Existential formulas pass to superstructures: an existential formula that holds in {lean}`M` at
+a tuple holds in {lean}`N` at the image of that tuple. -/
 theorem IsExistential.realize_formula_of_embedding {φ : L.Formula α} (hφ : φ.IsExistential)
     (f : F) {v : α → M} (h : φ.Realize v) : φ.Realize (f ∘ v) := by
   have := hφ.realize_embedding f (xs := default) h
   rwa [Subsingleton.elim (f ∘ default) default] at this
 
-/-- Universal sentences pass to substructures: a universal sentence that holds in `N` holds in
-every structure that embeds into `N`. -/
+/-- Universal sentences pass to substructures: a universal sentence that holds in {lean}`N` holds in
+every structure that embeds into {lean}`N`. -/
 theorem IsUniversal.realize_sentence_of_embedding (hσ : σ.IsUniversal) (f : F) (h : N ⊨ σ) :
     M ⊨ σ :=
   -- A sentence has no free variables, so every assignment is the default one.
   hσ.realize_formula_of_embedding f (v := default) <| by
     rwa [Subsingleton.elim (f ∘ default) default]
 
-/-- Existential sentences pass to superstructures: an existential sentence that holds in `M`
-holds in every structure into which `M` embeds. -/
+/-- Existential sentences pass to superstructures: an existential sentence that holds in {lean}`M`
+holds in every structure into which {lean}`M` embeds. -/
 theorem IsExistential.realize_sentence_of_embedding (hσ : σ.IsExistential) (f : F) (h : M ⊨ σ) :
     N ⊨ σ := by
   have := hσ.realize_formula_of_embedding f (v := default) h
@@ -495,9 +502,9 @@ theorem IsExistential.realize_sentence_of_embedding (hσ : σ.IsExistential) (f 
 
 end Embedding
 
-/-- Universal sentences are local: a universal sentence holds in `M` when it holds in each member
-of a family of structures embedding into `M` such that every finite subset of `M` lies in the
-image of a single member. -/
+/-- Universal sentences are local: a universal sentence holds in {lean}`M` when it holds in each
+member of a family of structures embedding into {lean}`M` such that every finite subset of {lean}`M`
+lies in the image of a single member. -/
 theorem IsUniversal.realize_sentence_of_forall_embedding {ι : Sort*} {N : ι → Type*}
     [∀ i, L.Structure (N i)] (f : ∀ i, N i ↪[L] M)
     (hf : ∀ s : Finset M, ∃ i, (s : Set M) ⊆ Set.range (f i)) (hσ : σ.IsUniversal)
@@ -520,8 +527,8 @@ theorem IsUniversal.realize_sentence_of_forall_embedding {ι : Sort*} {N : ι �
     rw [← Fin.snoc_init_self zs]
     exact hN i (Fin.init zs) (zs (Fin.last _))
 
-/-- Universal sentences are local: a universal sentence holds in `M` when it holds in the
-substructure generated by each finite subset of `M`. -/
+/-- Universal sentences are local: a universal sentence holds in {lean}`M` when it holds in the
+substructure generated by each finite subset of {lean}`M`. -/
 theorem IsUniversal.realize_sentence_of_forall_closure (hσ : σ.IsUniversal)
     (h : ∀ s : Finset M, Substructure.closure L (s : Set M) ⊨ σ) : M ⊨ σ :=
   hσ.realize_sentence_of_forall_embedding
@@ -529,15 +536,15 @@ theorem IsUniversal.realize_sentence_of_forall_closure (hσ : σ.IsUniversal)
 
 end Sentence
 
-/-! ### Quantifier rank -/
+/-! ## Quantifier rank -/
 
 section QuantifierRank
 
 variable {β : Type*}
 
-/-- The **quantifier rank** of a first-order formula, the depth of nesting of its quantifiers:
-`0` on `⊥` and on atomic formulas, the larger of the two ranks on an implication, and one more
-than the rank of the body under `∀`. -/
+/-- The *quantifier rank* of a first-order formula, the depth of nesting of its quantifiers: $`0` on
+{lean}`(⊥ : L.BoundedFormula α n)` and on atomic formulas, the larger of the two ranks on an
+implication, and one more than the rank of the body under $`\forall`. -/
 def foRank : ∀ {n}, L.BoundedFormula α n → ℕ
   | _, falsum => 0
   | _, equal _ _ => 0
@@ -545,34 +552,34 @@ def foRank : ∀ {n}, L.BoundedFormula α n → ℕ
   | _, imp φ ψ => max φ.foRank ψ.foRank
   | _, all φ => φ.foRank + 1
 
-/-- The false formula has rank `0`. -/
+/-- The false formula has rank $`0`. -/
 @[simp]
 theorem foRank_falsum : (falsum : L.BoundedFormula α n).foRank = 0 := (rfl)
 
-/-- An equation has rank `0`. -/
+/-- An equation has rank $`0`. -/
 @[simp]
 theorem foRank_equal (t₁ t₂ : L.Term (α ⊕ Fin n)) : (equal t₁ t₂).foRank = 0 := (rfl)
 
-/-- A relation atom has rank `0`. -/
+/-- A relation atom has rank $`0`. -/
 @[simp]
 theorem foRank_rel {l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
     (rel R ts).foRank = 0 := (rfl)
 
-/-- An equation of terms has rank `0`. -/
+/-- An equation of terms has rank $`0`. -/
 @[simp]
 theorem foRank_bdEqual (t₁ t₂ : L.Term (α ⊕ Fin n)) : (t₁.bdEqual t₂).foRank = 0 := (rfl)
 
-/-- A relation applied to terms has rank `0`. -/
+/-- A relation applied to terms has rank $`0`. -/
 @[simp]
 theorem foRank_boundedFormula {l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
     (R.boundedFormula ts).foRank = 0 := (rfl)
 
-/-- A unary relation applied to a term has rank `0`. -/
+/-- A unary relation applied to a term has rank $`0`. -/
 @[simp]
 theorem foRank_boundedFormula₁ (R : L.Relations 1) (t : L.Term (α ⊕ Fin n)) :
     (R.boundedFormula₁ t).foRank = 0 := (rfl)
 
-/-- A binary relation applied to two terms has rank `0`. -/
+/-- A binary relation applied to two terms has rank $`0`. -/
 @[simp]
 theorem foRank_boundedFormula₂ (R : L.Relations 2) (t₁ t₂ : L.Term (α ⊕ Fin n)) :
     (R.boundedFormula₂ t₁ t₂).foRank = 0 := (rfl)
@@ -586,7 +593,7 @@ theorem foRank_imp (φ ψ : L.BoundedFormula α n) : (φ.imp ψ).foRank = max φ
 @[simp]
 theorem foRank_all (φ : L.BoundedFormula α (n + 1)) : φ.all.foRank = φ.foRank + 1 := (rfl)
 
-/-- `⊥` has rank `0`. -/
+/-- {lean}`(⊥ : L.BoundedFormula α n)` has rank $`0`. -/
 @[simp]
 theorem foRank_bot : (⊥ : L.BoundedFormula α n).foRank = 0 := (rfl)
 
@@ -595,7 +602,7 @@ theorem foRank_bot : (⊥ : L.BoundedFormula α n).foRank = 0 := (rfl)
 theorem foRank_not (φ : L.BoundedFormula α n) : φ.not.foRank = φ.foRank := by
   simp [BoundedFormula.not]
 
-/-- `⊤` has rank `0`. -/
+/-- {lean}`(⊤ : L.BoundedFormula α n)` has rank $`0`. -/
 @[simp]
 theorem foRank_top : (⊤ : L.BoundedFormula α n).foRank = 0 := by
   simp [top_def]
@@ -620,13 +627,13 @@ theorem foRank_iff (φ ψ : L.BoundedFormula α n) : (φ.iff ψ).foRank = max φ
 theorem foRank_ex (φ : L.BoundedFormula α (n + 1)) : φ.ex.foRank = φ.foRank + 1 := by
   simp [BoundedFormula.ex]
 
-/-- Universally quantifying all `n` bound positions raises the rank by `n`. -/
+/-- Universally quantifying all {lean}`n` bound positions raises the rank by {lean}`n`. -/
 @[simp]
 theorem foRank_alls : ∀ {n} (φ : L.BoundedFormula α n), φ.alls.foRank = φ.foRank + n
   | 0, _ => (rfl)
   | n + 1, φ => by rw [alls, foRank_alls, foRank_all, add_right_comm, add_assoc]
 
-/-- Existentially quantifying all `n` bound positions raises the rank by `n`. -/
+/-- Existentially quantifying all {lean}`n` bound positions raises the rank by {lean}`n`. -/
 @[simp]
 theorem foRank_exs : ∀ {n} (φ : L.BoundedFormula α n), φ.exs.foRank = φ.foRank + n
   | 0, _ => (rfl)
@@ -675,7 +682,7 @@ theorem foRank_subst (φ : L.BoundedFormula α n) (f : α → L.Term β) :
   rw [subst]
   exact foRank_mapTermRel (g := id) _ _ _ (fun _ _ => rfl) φ
 
-/-- A formula has rank `0` exactly when it is quantifier-free. -/
+/-- A formula has rank $`0` exactly when it is quantifier-free. -/
 theorem foRank_eq_zero_iff_isQF {φ : L.BoundedFormula α n} : φ.foRank = 0 ↔ φ.IsQF := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · induction φ with
@@ -701,9 +708,9 @@ open Structure
 
 variable {L : Language} {M N : Type*} [L.Structure M] [L.Structure N]
 
-/-- If two families `v` and `w` satisfy the same atomic formulas, the substructure generated by
-the range of `v` embeds into `N` by an embedding sending each `v i` to `w i`. This is a converse to
-`FirstOrder.Language.BoundedFormula.IsQF.realize_embedding`. -/
+/-- If two families {lean}`v` and {lean}`w` satisfy the same atomic formulas, the substructure
+generated by the range of {lean}`v` embeds into {lean}`N` by an embedding sending each $`v(i)` to
+$`w(i)`. This is a converse to {name}`FirstOrder.Language.BoundedFormula.IsQF.realize_embedding`. -/
 theorem exists_embedding_closure_range_of_isAtomic_realize_iff {α : Type*} {v : α → M}
     {w : α → N} (h : ∀ ψ : L.Formula α, ψ.IsAtomic → (ψ.Realize v ↔ ψ.Realize w)) :
     ∃ g : closure L (Set.range v) ↪[L] N,
@@ -737,8 +744,8 @@ open Structure
 
 variable {L : Language} {M N : Type*} [L.Structure M] [L.Structure N]
 
-/-- A map `z : M → N` satisfying at least the quantifier-free formulas that the identity satisfies
-in `M` is an embedding. -/
+/-- A map $`z : M \to N` satisfying at least the quantifier-free formulas that the identity
+satisfies in {lean}`M` is an embedding. -/
 theorem exists_embedding_eq_of_isQF_realize {z : M → N}
     (h : ∀ ψ : L.Formula M, ψ.IsQF → ψ.Realize id → ψ.Realize z) :
     ∃ g : M ↪[L] N, ⇑g = z := by
@@ -754,16 +761,16 @@ namespace Theory
 
 variable {T : L.Theory}
 
-/-- A formula equivalent over `T` to an existential formula passes up along embeddings between
-nonempty models of `T`. -/
+/-- A formula equivalent over {lean}`T` to an existential formula passes up along embeddings between
+nonempty models of {lean}`T`. -/
 theorem Iff.realize_comp_of_isExistential {α : Type*} {φ ψ : L.Formula α}
     (h : φ ⇔[T] ψ) (hψ : ψ.IsExistential) [M ⊨ T] [N ⊨ T] [Nonempty M] (f : M ↪[L] N)
     {x : α → M} (hx : φ.Realize x) : φ.Realize (f ∘ x) :=
   haveI : Nonempty N := .map f ‹_›
   (h.realize_iff (M := N)).2 (hψ.realize_formula_of_embedding f ((h.realize_iff (M := M)).1 hx))
 
-/-- A formula equivalent over `T` to a universal formula passes down along embeddings between
-nonempty models of `T`. -/
+/-- A formula equivalent over {lean}`T` to a universal formula passes down along embeddings between
+nonempty models of {lean}`T`. -/
 theorem Iff.realize_of_realize_comp_of_isUniversal {α : Type*} {φ ψ : L.Formula α}
     (h : φ ⇔[T] ψ) (hψ : ψ.IsUniversal) [M ⊨ T] [N ⊨ T] [Nonempty M] (f : M ↪[L] N)
     {x : α → M} (hx : φ.Realize (f ∘ x)) : φ.Realize x :=

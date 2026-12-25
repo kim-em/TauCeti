@@ -8,34 +8,41 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Interval
 public import TauCeti.SetTheory.Ordinal.Principal
 public import Mathlib.SetTheory.Ordinal.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth equivalence of ordinal multiples
 
-Read as structures in the language of orders, the well-orders `ω ^ γ * δ` and `ω ^ γ * ε` are
-back-and-forth equivalent at level `γ` whenever `δ` and `ε` are nonzero. At level `γ` the
-back-and-forth relation cannot tell apart the number of copies of `ω ^ γ`: for instance `ω ^ 2`
-and `ω ^ 2 * 2` are equivalent at level `2` without being isomorphic. This is the computation
-behind the fact that a Borel complete isomorphism relation is not Borel: well-orders of types
-`ω ^ β` and `ω ^ β * 2` are not isomorphic, yet they cannot be separated at level `β`.
+Read as structures in the language of orders, the well-orders $`\omega^{\gamma} \cdot \delta` and
+$`\omega^{\gamma} \cdot \varepsilon` are back-and-forth equivalent at level $`\gamma` whenever
+$`\delta` and $`\varepsilon` are nonzero. At level $`\gamma` the back-and-forth relation cannot tell
+apart the number of copies of $`\omega^{\gamma}`: for instance $`\omega^2` and $`\omega^2 \cdot 2`
+are equivalent at level $`2` without being isomorphic. This is the computation behind the fact that
+a Borel complete isomorphism relation is not Borel: well-orders of types $`\omega^{\beta}` and
+$`\omega^{\beta} \cdot 2` are not isomorphic, yet they cannot be separated at level $`\beta`.
 
-The proof is by induction on `γ`, for all `δ` and `ε` at once, through the interval lemma. A point
-`m` of a well-order of type `ω ^ (γ + 1) * δ` has initial segment of type `ω ^ γ * μ + ρ` with
-`ρ < ω ^ γ`, and is answered by the point of a well-order of type `ω ^ (γ + 1) * ε` whose initial
-segment has type `ω ^ γ + ρ` if `μ ≠ 0` and `ρ` otherwise. The initial segments are equivalent at
-level `γ` by the induction hypothesis and the ordered-sum law, and the final segments, both of
-type a nonzero multiple of `ω ^ (γ + 1)`, by the induction hypothesis.
+The proof is by induction on $`\gamma`, for all $`\delta` and $`\varepsilon` at once, through the
+interval lemma. A point $`m` of a well-order of type $`\omega^{\gamma + 1} \cdot \delta` has initial
+segment of type $`\omega^{\gamma} \cdot \mu + \rho` with $`\rho < \omega^{\gamma}`, and is answered
+by the point of a well-order of type $`\omega^{\gamma + 1} \cdot \varepsilon` whose initial segment
+has type $`\omega^{\gamma} + \rho` if $`\mu \ne 0` and $`\rho` otherwise. The initial segments are
+equivalent at level $`\gamma` by the induction hypothesis and the ordered-sum law, and the final
+segments, both of type a nonzero multiple of $`\omega^{\gamma + 1}`, by the induction hypothesis.
 
 ## Main results
 
-* `TauCeti.bfEquiv_of_type_lt_eq_omega0_opow_mul`: well-orders of types `ω ^ γ * δ` and
-  `ω ^ γ * ε`, with `δ` and `ε` nonzero, are back-and-forth equivalent at level `γ`.
-* `TauCeti.bfEquiv_omega0_opow_mul`: the same for the canonical well-orders
-  `(ω ^ γ * δ).ToType` and `(ω ^ γ * ε).ToType`.
+* {forward}`TauCeti.bfEquiv_of_type_lt_eq_omega0_opow_mul`: well-orders of types
+  $`\omega^{\gamma} \cdot \delta` and $`\omega^{\gamma} \cdot \varepsilon`, with $`\delta` and
+  $`\varepsilon` nonzero, are back-and-forth equivalent at level $`\gamma`.
+* {forward}`TauCeti.bfEquiv_omega0_opow_mul`: the same for the canonical well-orders
+  {forward_lean (ns := Ordinal)}`(ω ^ γ * δ).ToType` and
+  {forward_lean (ns := Ordinal)}`(ω ^ γ * ε).ToType`.
 
 ## References
 
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2, Lemma II.38,
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Part 2, Lemma II.38,
   stated there for the one-sided back-and-forth relations.
 -/
 
@@ -49,8 +56,8 @@ open FirstOrder FirstOrder.Language Fin Ordinal Order
 
 attribute [local instance] orderStructure
 
-/-- Well-orders of types `ω ^ γ * δ` and `ω ^ γ * ε`, with `δ` and `ε` nonzero, are back-and-forth
-equivalent at level `γ`. -/
+/-- Well-orders of types $`\omega^{\gamma} \cdot \delta` and $`\omega^{\gamma} \cdot \varepsilon`,
+with $`\delta` and $`\varepsilon` nonzero, are back-and-forth equivalent at level {lean}`γ`. -/
 private def OmegaPowMul (γ : Ordinal.{u}) : Prop :=
   ∀ (M N : Type u) [LinearOrder M] [LinearOrder N] [WellFoundedLT M] [WellFoundedLT N]
     (δ ε : Ordinal.{u}), δ ≠ 0 → ε ≠ 0 → typeLT M = ω ^ γ * δ → typeLT N = ω ^ γ * ε →
@@ -58,8 +65,8 @@ private def OmegaPowMul (γ : Ordinal.{u}) : Prop :=
 
 variable {M N : Type u} [LinearOrder M] [LinearOrder N] [WellFoundedLT M] [WellFoundedLT N]
 
-/-- In a well-order of type `ω ^ (γ + 1) * δ`, the final segment above a point has type a nonzero
-multiple of `ω ^ γ`. -/
+/-- In a well-order of type $`\omega^{\gamma + 1} \cdot \delta`, the final segment above a point has
+type a nonzero multiple of $`\omega^{\gamma}`. -/
 private theorem exists_type_lt_Ioi_eq {γ δ : Ordinal.{u}} (hM : typeLT M = ω ^ (γ + 1) * δ)
     (m : M) : ∃ θ ≠ 0, typeLT (Set.Ioi m) = ω ^ γ * θ := by
   -- The final segment is nonempty, as `ω ^ (γ + 1) * δ` is a limit ordinal.
@@ -84,8 +91,9 @@ private theorem exists_type_lt_Ioi_eq {γ δ : Ordinal.{u}} (hM : typeLT M = ω 
   rw [mul_zero] at hθ
   exact type_ne_zero_of_nonempty _ hθ
 
-/-- The forth step at level `γ + 1` between well-orders of types `ω ^ (γ + 1) * δ` and
-`ω ^ (γ + 1) * ε`, given the statement at level `γ`. -/
+/-- The forth step at level $`\gamma + 1` between well-orders of types
+$`\omega^{\gamma + 1} \cdot \delta` and $`\omega^{\gamma + 1} \cdot \varepsilon`, given the
+statement at level {lean}`γ`. -/
 private theorem OmegaPowMul.forth {γ : Ordinal.{u}} (ih : OmegaPowMul γ) {δ ε : Ordinal.{u}}
     (hε : ε ≠ 0) (hM : typeLT M = ω ^ (γ + 1) * δ) (hN : typeLT N = ω ^ (γ + 1) * ε) (m : M) :
     ∃ n : N, BFEquiv (L := Language.order) γ 1 (snoc (Fin.elim0 : Fin 0 → M) m)
@@ -149,17 +157,17 @@ private theorem omegaPowMul (γ : Ordinal.{u}) : OmegaPowMul γ := by
     · rw [hM, ← mul_assoc, ← opow_add, Ordinal.add_sub_cancel_of_le hβ.le]
     · rw [hN, ← mul_assoc, ← opow_add, Ordinal.add_sub_cancel_of_le hβ.le]
 
-/-- **Ordinal multiples at level `γ`.** Well-orders of types `ω ^ γ * δ` and `ω ^ γ * ε`, with `δ`
-and `ε` nonzero, are back-and-forth equivalent at level `γ` as structures in the language of
-orders. -/
+/-- *Ordinal multiples at level {lean}`γ`.* Well-orders of types $`\omega^{\gamma} \cdot \delta` and
+$`\omega^{\gamma} \cdot \varepsilon`, with {lean}`δ` and {lean}`ε` nonzero, are back-and-forth
+equivalent at level {lean}`γ` as structures in the language of orders. -/
 theorem bfEquiv_of_type_lt_eq_omega0_opow_mul {γ δ ε : Ordinal.{u}} (hδ : δ ≠ 0) (hε : ε ≠ 0)
     (hM : typeLT M = ω ^ γ * δ) (hN : typeLT N = ω ^ γ * ε) :
     BFEquiv (L := Language.order) γ 0 (Fin.elim0 : Fin 0 → M) (Fin.elim0 : Fin 0 → N) :=
   omegaPowMul γ M N δ ε hδ hε hM hN
 
-/-- **Ordinal multiples at level `γ`.** For nonzero `δ` and `ε`, the well-orders
-`(ω ^ γ * δ).ToType` and `(ω ^ γ * ε).ToType` are back-and-forth equivalent at level `γ` as
-structures in the language of orders. -/
+/-- *Ordinal multiples at level {lean}`γ`.* For nonzero {lean}`δ` and {lean}`ε`, the well-orders
+{lean}`(ω ^ γ * δ).ToType` and {lean}`(ω ^ γ * ε).ToType` are back-and-forth equivalent at level
+{lean}`γ` as structures in the language of orders. -/
 theorem bfEquiv_omega0_opow_mul (γ : Ordinal.{u}) {δ ε : Ordinal.{u}} (hδ : δ ≠ 0)
     (hε : ε ≠ 0) :
     BFEquiv (L := Language.order) γ 0 (Fin.elim0 : Fin 0 → (ω ^ γ * δ).ToType)

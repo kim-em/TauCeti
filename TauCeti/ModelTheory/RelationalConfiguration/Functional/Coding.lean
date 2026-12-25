@@ -9,84 +9,89 @@ public import TauCeti.ModelTheory.RelationalConfiguration.Isomorphism
 public import TauCeti.ModelTheory.Infinitary.GraphTranslation.Language
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functional coding space
 
-A structure on a carrier `V` in a language `L` with function symbols is coded by a *functional
-configuration*: a *function table*, giving the value at each function symbol `f` of `L` and each
-tuple of arguments in `V`, together with a relational configuration recording which atomic
-relations hold. The table space carries the product topology induced from `V`, and the functional
+A structure on a carrier $`V` in a language $`L` with function symbols is coded by a *functional
+configuration*: a _function table_, giving the value at each function symbol $`f` of $`L` and each
+tuple of arguments in $`V`, together with a relational configuration recording which atomic
+relations hold. The table space carries the product topology induced from $`V`, and the functional
 coding space the product of that with the topology of relational configurations. It is Polish when
-`V` is Polish and there are countably many table and atom coordinates, for instance on a countable
+$`V` is Polish and there are countably many table and atom coordinates, for instance on a countable
 discrete carrier with countably many symbols. It carries the Borel σ-algebra of this topology.
 
-Permutations of `V` act by transporting the decoded structure: `σ` sends a table `F` to
-`(f, v) ↦ σ (F (f, σ⁻¹ ∘ v))`, and acts on relational configurations by the logic action. For
-discrete `V` the action is continuous, and its orbits are the isomorphism classes of decoded
-structures.
+Permutations of $`V` act by transporting the decoded structure: $`\sigma` sends a table $`F` to
+$`(f, v) \mapsto \sigma (F (f, \sigma^{-1} \circ v))`, and acts on relational configurations by the
+logic action. For discrete $`V` the action is continuous, and its orbits are the isomorphism classes
+of decoded structures.
 
-The *graph code* of a functional configuration is the relational configuration, in the graph
-language `L.graphLanguage`, of the graph expansion of its decoded structure: it keeps the relations,
-and records the graph of each function symbol. The graph code is injective and equivariant,
-continuous when `V` is discrete or `L` is relational, and two functional configurations decode to
-isomorphic structures exactly when their graph codes are isomorphic. Its range is the set of codes
-in which the graph relation of every function symbol is the graph of a total function
-(`IsGraphCode`), and it is a homeomorphism onto this range whenever it is continuous. With
-countably many symbols on a countable carrier the range is a Gδ set. It is not closed when `L`
-has a function symbol and `V` is infinite: the graph codes of the configurations with constant
-table value `y` and empty base relations converge, as `y` leaves every finite set, to the
-all-false code. For a relational language it is the whole coding space.
+The _graph code_ of a functional configuration is the relational configuration, in the graph
+language $`\operatorname{graphLanguage}(L)`, of the graph expansion of its decoded structure: it
+keeps the relations, and records the graph of each function symbol. The graph code is injective and
+equivariant, continuous when $`V` is discrete or $`L` is relational, and two functional
+configurations decode to isomorphic structures exactly when their graph codes are isomorphic. Its
+range is the set of codes in which the graph relation of every function symbol is the graph of a
+total function ({forward (full := TauCeti.FunctionalConfiguration.IsGraphCode)}`IsGraphCode`), and
+it is a homeomorphism onto this range whenever it is continuous. With countably many symbols on a
+countable carrier the range is a Gδ set. It is not closed when $`L` has a function symbol and $`V`
+is infinite: the graph codes of the configurations with constant table value $`y` and empty base
+relations converge, as $`y` leaves every finite set, to the all-false code. For a relational
+language it is the whole coding space.
 
-Thus the graph code preserves and reflects isomorphism (`isoSetoid_graphCode_iff`) and is
-equivariant. On a discrete carrier it is a topological embedding onto the set of graph codes, which
-is invariant under permutations and, with countably many symbols on a countable carrier, Gδ.
+Thus the graph code preserves and reflects isomorphism
+({forward (full := TauCeti.FunctionalConfiguration.isoSetoid_graphCode_iff)}`isoSetoid_graphCode_iff`)
+and is equivariant. On a discrete carrier it is a topological embedding onto the set of graph codes,
+which is invariant under permutations and, with countably many symbols on a countable carrier, Gδ.
 
 ## Main definitions
 
-* `TauCeti.FunctionalConfiguration L V`: the functional coding space, pairs of a function table
-  and a relational configuration.
-* `TauCeti.FunctionalConfiguration.toStructure`: the decoded `L`-structure, and
-  `TauCeti.FunctionalConfiguration.ofStructure`: the configuration of an `L`-structure.
-* `TauCeti.FunctionalConfiguration.isoSetoid`: isomorphism of decoded structures, and
-  `TauCeti.FunctionalConfiguration.IsomorphismInvariant`: closure of a set under it.
-* `TauCeti.FunctionalConfiguration.graphCode`: the graph code.
-* `TauCeti.FunctionalConfiguration.IsGraphCode`: every graph relation is the graph of a total
-  function.
-* `TauCeti.FunctionalConfiguration.graphCodeHomeomorph`: the graph code as a homeomorphism onto
-  its range.
+* {forward_lean}`TauCeti.FunctionalConfiguration L V`: the functional coding space, pairs of a
+  function table and a relational configuration.
+* {forward}`TauCeti.FunctionalConfiguration.toStructure`: the decoded $`L`-structure, and
+  {forward}`TauCeti.FunctionalConfiguration.ofStructure`: the configuration of an $`L`-structure.
+* {forward}`TauCeti.FunctionalConfiguration.isoSetoid`: isomorphism of decoded structures, and
+  {forward}`TauCeti.FunctionalConfiguration.IsomorphismInvariant`: closure of a set under it.
+* {forward}`TauCeti.FunctionalConfiguration.graphCode`: the graph code.
+* {forward}`TauCeti.FunctionalConfiguration.IsGraphCode`: every graph relation is the graph of a
+  total function.
+* {forward}`TauCeti.FunctionalConfiguration.graphCodeHomeomorph`: the graph code as a homeomorphism
+  onto its range.
 
 ## Main results
 
-* `TauCeti.FunctionalConfiguration.isoSetoid_eq_orbitRel`: isomorphism is the orbit relation of
-  the action of `Equiv.Perm V`.
-* `TauCeti.FunctionalConfiguration.isomorphismInvariant_iff_isInvariantBlock`: isomorphism
-  invariance is invariance under the action of `Equiv.Perm V`; isomorphism-invariant sets are
-  closed under complements and arbitrary unions and intersections.
-* `TauCeti.FunctionalConfiguration.instContinuousSMulPerm`: for discrete `V`, the action is jointly
-  continuous.
-* `TauCeti.FunctionalConfiguration.continuous_graphCode`,
-  `TauCeti.FunctionalConfiguration.graphCode_injective` and
-  `TauCeti.FunctionalConfiguration.graphCode_perm_smul`: the graph code is continuous (for discrete
-  `V`), injective and equivariant.
-* `TauCeti.FunctionalConfiguration.isoSetoid_graphCode_iff`: graph codes are isomorphic exactly
-  when the functional configurations are.
-* `TauCeti.FunctionalConfiguration.isoSetoid_iff_isoSetoid_rel` and
-  `TauCeti.FunctionalConfiguration.isomorphismInvariant_preimage_rel`: for a relational language,
-  isomorphism is isomorphism of relational parts, so the preimage of an invariant class under the
-  relational part is invariant.
-* `TauCeti.FunctionalConfiguration.range_graphCode`,
-  `TauCeti.FunctionalConfiguration.isEmbedding_graphCode`,
-  `TauCeti.FunctionalConfiguration.isGδ_setOf_isGraphCode`,
-  `TauCeti.FunctionalConfiguration.not_isClosed_setOf_isGraphCode` and
-  `TauCeti.FunctionalConfiguration.isGraphCode_of_isRelational`: the range of the graph code, onto
-  which the graph code is a homeomorphism for discrete `V`, a Gδ set for countable `V` with
-  countably many function symbols in each arity, not closed in the presence of a function symbol
-  on an infinite carrier, and everything for a relational language.
+* {forward}`TauCeti.FunctionalConfiguration.isoSetoid_eq_orbitRel`: isomorphism is the orbit
+  relation of the action of {forward_lean}`Equiv.Perm V`.
+* {forward}`TauCeti.FunctionalConfiguration.isomorphismInvariant_iff_isInvariantBlock`: isomorphism
+  invariance is invariance under the action of {forward_lean}`Equiv.Perm V`; isomorphism-invariant
+  sets are closed under complements and arbitrary unions and intersections.
+* {forward}`TauCeti.FunctionalConfiguration.instContinuousSMulPerm`: for discrete $`V`, the action
+  is jointly continuous.
+* {forward}`TauCeti.FunctionalConfiguration.continuous_graphCode`,
+  {forward}`TauCeti.FunctionalConfiguration.graphCode_injective` and
+  {forward}`TauCeti.FunctionalConfiguration.graphCode_perm_smul`: the graph code is continuous (for
+  discrete $`V`), injective and equivariant.
+* {forward}`TauCeti.FunctionalConfiguration.isoSetoid_graphCode_iff`: graph codes are isomorphic
+  exactly when the functional configurations are.
+* {forward}`TauCeti.FunctionalConfiguration.isoSetoid_iff_isoSetoid_rel` and
+  {forward}`TauCeti.FunctionalConfiguration.isomorphismInvariant_preimage_rel`: for a relational
+  language, isomorphism is isomorphism of relational parts, so the preimage of an invariant class
+  under the relational part is invariant.
+* {forward}`TauCeti.FunctionalConfiguration.range_graphCode`,
+  {forward}`TauCeti.FunctionalConfiguration.isEmbedding_graphCode`,
+  {forward}`TauCeti.FunctionalConfiguration.isGδ_setOf_isGraphCode`,
+  {forward}`TauCeti.FunctionalConfiguration.not_isClosed_setOf_isGraphCode` and
+  {forward}`TauCeti.FunctionalConfiguration.isGraphCode_of_isRelational`: the range of the graph
+  code, onto which the graph code is a homeomorphism for discrete $`V`, a Gδ set for countable $`V`
+  with countably many function symbols in each arity, not closed in the presence of a function
+  symbol on an infinite carrier, and everything for a relational language.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995, §16.C (the space of countable
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer, 1995, §16.C (the space of countable
   structures, with function symbols coded by their graphs).
 * R. Camerlo and S. Gao, *The completeness of the isomorphism relation for countable Boolean
   algebras*, Trans. Amer. Math. Soc. 353 (2001), §1.
@@ -102,14 +107,14 @@ open RelationalConfiguration
 
 variable {L : Language} {V : Type*}
 
-/-- The arguments of the function symbols of `L` in `V`: a function symbol together with a tuple
-of arguments of its arity. -/
+/-- The arguments of the function symbols of {lean}`L` in {lean}`V`: a function symbol together with
+a tuple of arguments of its arity. -/
 @[expose] def FunctionalConfiguration.Arg (L : Language) (V : Type*) : Type _ :=
   Σ f : (Σ l, L.Functions l), Fin f.1 → V
 
-/-- The **functional coding space**: a function table, giving a value at each function symbol of
-`L` and tuple of arguments in `V`, together with a relational configuration recording which
-atomic relations hold. -/
+/-- The *functional coding space*: a function table, giving a value at each function symbol of
+{lean}`L` and tuple of arguments in {lean}`V`, together with a relational configuration recording
+which atomic relations hold. -/
 @[expose] def FunctionalConfiguration (L : Language) (V : Type*) : Type _ :=
   (FunctionalConfiguration.Arg L V → V) × RelationalConfiguration L V
 
@@ -118,10 +123,10 @@ namespace FunctionalConfiguration
 instance [∀ n, Countable (L.Functions n)] [Countable V] : Countable (Arg L V) :=
   inferInstanceAs (Countable (Σ f : (Σ l, L.Functions l), Fin f.1 → V))
 
-/-- The argument of a function symbol `f` and a tuple `v`. -/
+/-- The argument of a function symbol {lean}`f` and a tuple {lean}`v`. -/
 def arg {k : ℕ} (f : L.Functions k) (v : Fin k → V) : Arg L V := ⟨⟨k, f⟩, v⟩
 
-/-- Every argument is `arg f v` for a function symbol `f` and a tuple `v`. -/
+/-- Every argument is {forward_lean}`arg f v` for a function symbol $`f` and a tuple $`v`. -/
 @[elab_as_elim]
 theorem Arg.induction_arg {motive : Arg L V → Prop}
     (h : ∀ {k : ℕ} (f : L.Functions k) (v : Fin k → V), motive (arg f v)) (p : Arg L V) :
@@ -129,8 +134,8 @@ theorem Arg.induction_arg {motive : Arg L V → Prop}
   obtain ⟨⟨k, f⟩, v⟩ := p
   exact h f v
 
-/-- Define a function on arguments by its value at `arg f v` for each function symbol `f` and
-tuple `v`. -/
+/-- Define a function on arguments by its value at {forward_lean}`arg f v` for each function symbol
+$`f` and tuple $`v`. -/
 @[elab_as_elim]
 def Arg.recArg {motive : Arg L V → Sort*}
     (h : ∀ {k : ℕ} (f : L.Functions k) (v : Fin k → V), motive (arg f v)) (p : Arg L V) :
@@ -188,8 +193,8 @@ theorem ext {F G : FunctionalConfiguration L V} (htable : F.table = G.table)
 
 /-! ### Decoding -/
 
-/-- The `L`-structure decoded from a functional configuration: functions are read from the table,
-relations from the relational configuration. -/
+/-- The {lean}`L`-structure decoded from a functional configuration: functions are read from the
+table, relations from the relational configuration. -/
 @[instance_reducible]
 def toStructure (F : FunctionalConfiguration L V) : L.Structure V where
   funMap f v := F.table (arg f v)
@@ -206,8 +211,8 @@ theorem toStructure_relMap (F : FunctionalConfiguration L V) {k : ℕ} (R : L.Re
   Iff.rfl
 
 variable (L V) in
-/-- The functional configuration of an `L`-structure: the table records its function values and
-the relational configuration its relations. -/
+/-- The functional configuration of an {lean}`L`-structure: the table records its function values
+and the relational configuration its relations. -/
 noncomputable def ofStructure [L.Structure V] : FunctionalConfiguration L V :=
   mk (fun p => Structure.funMap p.1.2 p.2) (RelationalConfiguration.ofStructure L V)
 
@@ -244,9 +249,9 @@ theorem ofStructure_toStructure (F : FunctionalConfiguration L V) :
 
 /-! ### The action of permutations -/
 
-/-- Permutations of `V` act on functional configurations by transporting the decoded structure:
-`σ` sends the table `F` to `(f, v) ↦ σ (F (f, σ⁻¹ ∘ v))`, and acts on the relational
-configuration by the logic action. -/
+/-- Permutations of {lean}`V` act on functional configurations by transporting the decoded
+structure: $`\sigma` sends the table $`F` to $`(f, v) \mapsto \sigma (F (f, \sigma^{-1} \circ v))`,
+and acts on the relational configuration by the logic action. -/
 instance instSMulPerm : SMul (Equiv.Perm V) (FunctionalConfiguration L V) :=
   ⟨fun σ F => mk (fun p => σ (F.table (p.map ⇑σ⁻¹))) (σ • F.rel)⟩
 
@@ -271,7 +276,7 @@ instance instMulActionPerm : MulAction (Equiv.Perm V) (FunctionalConfiguration L
   mul_smul σ τ F := ext (funext fun p => by simp [table_perm_smul])
     (by rw [rel_perm_smul, rel_perm_smul, rel_perm_smul, mul_smul])
 
-/-- Relabelling by `σ` decodes to the structure transported along `σ`. -/
+/-- Relabelling by {lean}`σ` decodes to the structure transported along {lean}`σ`. -/
 @[simp]
 theorem toStructure_perm_smul (σ : Equiv.Perm V) (F : FunctionalConfiguration L V) :
     (σ • F).toStructure = @Equiv.inducedStructure L V V F.toStructure σ := by
@@ -296,8 +301,8 @@ theorem isoSetoid_apply {F G : FunctionalConfiguration L V} :
     isoSetoid L V F G ↔ Nonempty (@Language.Equiv L V V F.toStructure G.toStructure) :=
   Iff.rfl
 
-/-- A permutation `σ` relabels `F` into `G` exactly when it is an isomorphism of the decoded
-structures. -/
+/-- A permutation {lean}`σ` relabels {lean}`F` into {lean}`G` exactly when it is an isomorphism of
+the decoded structures. -/
 private theorem perm_smul_eq_iff (σ : Equiv.Perm V) (F G : FunctionalConfiguration L V) :
     σ • F = G ↔ (∀ {k} (f : L.Functions k) (v : Fin k → V),
         σ (F.table (arg f v)) = G.table (arg f (σ ∘ v))) ∧
@@ -334,7 +339,7 @@ theorem isoSetoid_iff_exists_perm_smul_eq {F G : FunctionalConfiguration L V} :
     exact ⟨@Language.Equiv.mk L V V F.toStructure G.toStructure σ
       (fun f v => by simpa using hf f v) (fun R v => by simpa using hR R v)⟩
 
-/-- **The orbits are the isomorphism classes.** Isomorphism of functional configurations is the
+/-- *The orbits are the isomorphism classes.* Isomorphism of functional configurations is the
 orbit relation of the action of the permutations of the carrier. -/
 theorem isoSetoid_eq_orbitRel :
     isoSetoid L V = MulAction.orbitRel (Equiv.Perm V) (FunctionalConfiguration L V) := by
@@ -342,12 +347,12 @@ theorem isoSetoid_eq_orbitRel :
   rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff, ← (isoSetoid L V).comm',
     isoSetoid_iff_exists_perm_smul_eq]
 
-/-- A set of functional configurations is **isomorphism-invariant** when it is closed under
+/-- A set of functional configurations is *isomorphism-invariant* when it is closed under
 isomorphism of decoded structures. -/
 def IsomorphismInvariant (K : Set (FunctionalConfiguration L V)) : Prop :=
   ∀ ⦃F G⦄, isoSetoid L V F G → F ∈ K → G ∈ K
 
-/-- Unfolding lemma for `IsomorphismInvariant`. -/
+/-- Unfolding lemma for {name}`IsomorphismInvariant`. -/
 theorem isomorphismInvariant_iff {K : Set (FunctionalConfiguration L V)} :
     IsomorphismInvariant K ↔ ∀ ⦃F G⦄, isoSetoid L V F G → F ∈ K → G ∈ K :=
   Iff.rfl
@@ -358,7 +363,7 @@ theorem IsomorphismInvariant.mem_iff {K : Set (FunctionalConfiguration L V)}
     F ∈ K ↔ G ∈ K :=
   ⟨hK h, hK ((isoSetoid L V).symm h)⟩
 
-/-- **Isomorphism invariance is invariance under the logic action**: a set of functional
+/-- *Isomorphism invariance is invariance under the logic action*: a set of functional
 configurations is isomorphism invariant exactly when every permutation of the carrier maps it into
 itself. -/
 theorem isomorphismInvariant_iff_isInvariantBlock {K : Set (FunctionalConfiguration L V)} :
@@ -467,7 +472,7 @@ end Relational
 
 /-! ### The graph code -/
 
-/-- The **graph code** of a functional configuration: the relational configuration, in the graph
+/-- The *graph code* of a functional configuration: the relational configuration, in the graph
 language, of the graph expansion of the decoded structure (function symbols coded by their graphs,
 as in Kechris, §16.C). -/
 noncomputable def graphCode (F : FunctionalConfiguration L V) :
@@ -480,8 +485,8 @@ theorem graphCode_def (F : FunctionalConfiguration L V) :
       @RelationalConfiguration.ofStructure L.graphLanguage V (@graphExpansion L V F.toStructure) :=
   (rfl)
 
-/-- The decoded structure of the graph code of `F` is the graph expansion of the decoded structure
-of `F`. -/
+/-- The decoded structure of the graph code of {lean}`F` is the graph expansion of the decoded
+structure of {lean}`F`. -/
 @[simp]
 theorem toStructure_graphCode (F : FunctionalConfiguration L V) :
     (graphCode F).toStructure = @graphExpansion L V F.toStructure := by
@@ -495,8 +500,8 @@ theorem eval_graphCode_base (F : FunctionalConfiguration L V) {n : ℕ} (R : L.R
       F.rel.eval (atom R v) := by
   simp [graphCode]
 
-/-- The graph coordinate of `f` at `w` tests whether the table value at `f` and the first `k`
-entries of `w` is the last entry of `w`. -/
+/-- The graph coordinate of {lean}`f` at {lean}`w` tests whether the table value at {lean}`f` and
+the first {lean}`k` entries of {lean}`w` is the last entry of {lean}`w`. -/
 @[simp]
 theorem eval_graphCode_graph (F : FunctionalConfiguration L V) {k : ℕ} (f : L.Functions k)
     (w : Fin (k + 1) → V) [Decidable (F.table (arg f (Fin.init w)) = w (Fin.last k))] :
@@ -504,8 +509,8 @@ theorem eval_graphCode_graph (F : FunctionalConfiguration L V) {k : ℕ} (f : L.
       decide (F.table (arg f (Fin.init w)) = w (Fin.last k)) := by
   simp [graphCode]
 
-/-- The graph coordinate of `f` at `w` holds exactly when the table value at `f` and the first `k`
-entries of `w` is the last entry of `w`. -/
+/-- The graph coordinate of {lean}`f` at {lean}`w` holds exactly when the table value at {lean}`f`
+and the first {lean}`k` entries of {lean}`w` is the last entry of {lean}`w`. -/
 @[simp]
 theorem eval_graphCode_graph_eq_true (F : FunctionalConfiguration L V) {k : ℕ}
     (f : L.Functions k) (w : Fin (k + 1) → V) :
@@ -514,15 +519,15 @@ theorem eval_graphCode_graph_eq_true (F : FunctionalConfiguration L V) {k : ℕ}
   classical
   simp
 
-/-- The graph coordinate of `f` at `Fin.snoc v y` holds exactly when the table value at `(f, v)`
-is `y`. -/
+/-- The graph coordinate of {lean}`f` at {forward_lean}`Fin.snoc v y` holds exactly when the table
+value at $`(f, v)` is {lean}`y`. -/
 theorem eval_graphCode_graph_snoc_eq_true (F : FunctionalConfiguration L V) {k : ℕ}
     (f : L.Functions k) (v : Fin k → V) (y : V) :
     (graphCode F).eval (atom (L := L.graphLanguage) (GraphRelation.graph f) (Fin.snoc v y)) =
         true ↔ F.table (arg f v) = y := by
   rw [eval_graphCode_graph_eq_true, Fin.init_snoc, Fin.snoc_last]
 
-/-- **The graph code is injective.** -/
+/-- *The graph code is injective.* -/
 theorem graphCode_injective : Function.Injective (graphCode (L := L) (V := V)) := by
   intro F G h
   refine ext (funext fun p => ?_) (RelationalConfiguration.ext fun a => ?_)
@@ -534,7 +539,7 @@ theorem graphCode_injective : Function.Injective (graphCode (L := L) (V := V)) :
   · induction a using Atom.induction_atom with
     | h R v => rw [← eval_graphCode_base, h, eval_graphCode_base]
 
-/-- **The graph code is equivariant.** -/
+/-- *The graph code is equivariant.* -/
 @[simp]
 theorem graphCode_perm_smul (σ : Equiv.Perm V) (F : FunctionalConfiguration L V) :
     graphCode (σ • F) = σ • graphCode F := by
@@ -547,7 +552,7 @@ theorem graphCode_perm_smul (σ : Equiv.Perm V) (F : FunctionalConfiguration L V
       classical
       simp [Equiv.Perm.eq_inv_iff_eq.symm, Fin.comp_init]
 
-/-- **Graph codes are isomorphic exactly when the functional configurations are.** -/
+/-- *Graph codes are isomorphic exactly when the functional configurations are.* -/
 theorem isoSetoid_graphCode_iff {F G : FunctionalConfiguration L V} :
     RelationalConfiguration.isoSetoid L.graphLanguage V (graphCode F) (graphCode G) ↔
       isoSetoid L V F G := by
@@ -556,7 +561,7 @@ theorem isoSetoid_graphCode_iff {F G : FunctionalConfiguration L V} :
 
 /-! ### The range of the graph code -/
 
-/-- A code in the graph language **is a graph code** when the graph relation of every function
+/-- A code in the graph language *is a graph code* when the graph relation of every function
 symbol is the graph of a total function: every tuple of arguments has exactly one value. -/
 def IsGraphCode (c : RelationalConfiguration L.graphLanguage V) : Prop :=
   ∀ ⦃k : ℕ⦄ (f : L.Functions k) (v : Fin k → V),
@@ -588,7 +593,7 @@ noncomputable def ofGraphCode
       { funMap f v := (c.property f v).exists.choose
         RelMap R v := c.val.eval (atom (L := L.graphLanguage) (GraphRelation.base R) v) })
 
-/-- The relations of `ofGraphCode c` are the base coordinates of `c`. -/
+/-- The relations of {lean}`ofGraphCode c` are the base coordinates of {lean}`c`. -/
 @[simp]
 theorem eval_rel_ofGraphCode
     (c : {c : RelationalConfiguration L.graphLanguage V // IsGraphCode c}) {n : ℕ}
@@ -597,8 +602,8 @@ theorem eval_rel_ofGraphCode
       c.val.eval (atom (L := L.graphLanguage) (GraphRelation.base R) v) := by
   simp [ofGraphCode]
 
-/-- The table of `ofGraphCode c` takes the value `y` at `(f, v)` exactly when the graph relation of
-`f` in `c` holds at `Fin.snoc v y`. -/
+/-- The table of {lean}`ofGraphCode c` takes the value {lean}`y` at $`(f, v)` exactly when the graph
+relation of {lean}`f` in {lean}`c` holds at {forward_lean}`Fin.snoc v y`. -/
 @[simp]
 theorem table_ofGraphCode_eq_iff
     (c : {c : RelationalConfiguration L.graphLanguage V // IsGraphCode c}) {k : ℕ}
@@ -608,8 +613,8 @@ theorem table_ofGraphCode_eq_iff
   have h := (c.property f v).exists.choose_spec
   exact ⟨fun hy => hy ▸ h, fun hy => (c.property f v).unique h hy⟩
 
-/-- The graph relation of `f` in a graph code holds at the tuple `v` and the value of the table of
-`ofGraphCode c` at `(f, v)`. -/
+/-- The graph relation of {lean}`f` in a graph code holds at the tuple {lean}`v` and the value of
+the table of {lean}`ofGraphCode c` at $`(f, v)`. -/
 @[simp]
 theorem eval_graph_snoc_table_ofGraphCode
     (c : {c : RelationalConfiguration L.graphLanguage V // IsGraphCode c}) {k : ℕ}
@@ -618,7 +623,7 @@ theorem eval_graph_snoc_table_ofGraphCode
       (Fin.snoc v ((ofGraphCode c).table (arg f v)))) = true :=
   (table_ofGraphCode_eq_iff c f v _).1 rfl
 
-/-- The graph code of `ofGraphCode c` is `c`. -/
+/-- The graph code of {lean}`ofGraphCode c` is {lean}`c`. -/
 @[simp]
 theorem graphCode_ofGraphCode
     (c : {c : RelationalConfiguration L.graphLanguage V // IsGraphCode c}) :
@@ -632,13 +637,13 @@ theorem graphCode_ofGraphCode
       rw [Bool.eq_iff_iff, eval_graphCode_graph_eq_true, table_ofGraphCode_eq_iff,
         Fin.snoc_init_self]
 
-/-- Reading back the graph code of `F` recovers `F`. -/
+/-- Reading back the graph code of {lean}`F` recovers {lean}`F`. -/
 @[simp]
 theorem ofGraphCode_graphCode (F : FunctionalConfiguration L V) :
     ofGraphCode ⟨graphCode F, isGraphCode_graphCode F⟩ = F :=
   graphCode_injective (graphCode_ofGraphCode _)
 
-/-- **The range of the graph code** is the set of graph codes. -/
+/-- *The range of the graph code* is the set of graph codes. -/
 theorem range_graphCode : range (graphCode (L := L) (V := V)) = {c | IsGraphCode c} :=
   Subset.antisymm (range_subset_iff.2 isGraphCode_graphCode)
     fun c hc => ⟨ofGraphCode ⟨c, hc⟩, graphCode_ofGraphCode _⟩
@@ -653,7 +658,7 @@ theorem range_graphCode_of_isRelational [L.IsRelational] :
     range (graphCode (L := L) (V := V)) = univ :=
   range_graphCode.trans (eq_univ_of_forall isGraphCode_of_isRelational)
 
-/-- **The graph codes are invariant under permutations** of the carrier. -/
+/-- *The graph codes are invariant under permutations* of the carrier. -/
 @[simp]
 theorem isGraphCode_perm_smul_iff (σ : Equiv.Perm V)
     {c : RelationalConfiguration L.graphLanguage V} : IsGraphCode (σ • c) ↔ IsGraphCode c := by
@@ -664,7 +669,7 @@ theorem isGraphCode_perm_smul_iff (σ : Equiv.Perm V)
     exact isGraphCode_graphCode _
   exact ⟨fun h => by simpa using key σ⁻¹ h, key σ⟩
 
-/-- **The graph codes form a Gδ set** on a countable carrier with countably many function
+/-- *The graph codes form a Gδ set* on a countable carrier with countably many function
 symbols of each arity. -/
 theorem isGδ_setOf_isGraphCode [∀ n, Countable (L.Functions n)] [Countable V] :
     IsGδ {c : RelationalConfiguration L.graphLanguage V | IsGraphCode c} := by
@@ -698,7 +703,7 @@ theorem isGδ_setOf_isGraphCode [∀ n, Countable (L.Functions n)] [Countable V]
       exact (isClopen_setOf_eval _ true).isClosed.isOpen_compl.union
         (isClopen_setOf_eval _ true).isClosed.isOpen_compl
 
-/-- **The graph codes are not closed** when `L` has a function symbol and the carrier is
+/-- *The graph codes are not closed* when {lean}`L` has a function symbol and the carrier is
 infinite. -/
 theorem not_isClosed_setOf_isGraphCode [Infinite V] {k : ℕ} (f : L.Functions k) :
     ¬IsClosed {c : RelationalConfiguration L.graphLanguage V | IsGraphCode c} := by
@@ -765,7 +770,7 @@ instance [Countable (Arg L V)] [Countable (Atom L V)] [SecondCountableTopology V
     SecondCountableTopology (FunctionalConfiguration L V) :=
   inferInstanceAs (SecondCountableTopology ((Arg L V → V) × (Atom L V → Bool)))
 
-/-- **The functional coding space is Polish** on a Polish carrier when the table and the
+/-- *The functional coding space is Polish* on a Polish carrier when the table and the
 relational configuration have countably many coordinates, for instance on a countable discrete
 carrier with countably many symbols. -/
 instance [Countable (Arg L V)] [Countable (Atom L V)] [PolishSpace V] :
@@ -842,7 +847,7 @@ theorem isEmbedding_graphCode_of_continuous (h : Continuous (graphCode (L := L) 
 
 variable [DiscreteTopology V]
 
-/-- **The action is jointly continuous** on a discrete carrier. -/
+/-- *The action is jointly continuous* on a discrete carrier. -/
 instance instContinuousSMulPerm :
     ContinuousSMul (Equiv.Perm V) (FunctionalConfiguration L V) where
   continuous_smul := by
@@ -863,7 +868,7 @@ instance instContinuousSMulPerm :
         (hread.comp ((continuous_table.comp continuous_snd).prodMk hinv)))
     · exact continuous_smul.comp (continuous_fst.prodMk (continuous_rel.comp continuous_snd))
 
-/-- **The graph code is continuous** on a discrete carrier. -/
+/-- *The graph code is continuous* on a discrete carrier. -/
 @[fun_prop]
 theorem continuous_graphCode : Continuous (graphCode (L := L) (V := V)) := by
   classical
@@ -880,7 +885,7 @@ theorem continuous_graphCode : Continuous (graphCode (L := L) (V := V)) := by
         continuous_of_discreteTopology
         ((continuous_apply (arg f (Fin.init w))).comp continuous_table)
 
-/-- **The graph code is a homeomorphism onto its range**, the graph codes, on a discrete
+/-- *The graph code is a homeomorphism onto its range*, the graph codes, on a discrete
 carrier. -/
 noncomputable def graphCodeHomeomorph :
     FunctionalConfiguration L V ≃ₜ

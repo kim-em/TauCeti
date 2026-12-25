@@ -10,19 +10,22 @@ public import Mathlib.MeasureTheory.OuterMeasure.AE
 public import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere inequalities and limits
 
-Almost everywhere inequalities pass to almost everywhere limits along countably generated
-filters in spaces with a closed order relation. The inequalities need only hold frequently,
-so the result also applies to subsequences used in integral limit arguments. In particular, an
-almost everywhere bound `g ≤ C (f + δ)` for every `δ = 1/(k + 1)` gives `g ≤ C f` almost
-everywhere.
+Almost everywhere inequalities pass to almost everywhere limits along countably generated filters in
+spaces with a closed order relation. The inequalities need only hold frequently, so the result also
+applies to subsequences used in integral limit arguments. In particular, an almost everywhere bound
+$`g \le C (f + \delta)` for every $`\delta = 1/(k + 1)` gives $`g \le C f` almost everywhere.
 
 A property holding almost everywhere holds at every point of positive mass
-(`Filter.Eventually.self_of_ae_of_measure_singleton_ne_zero`), and almost every point lies in
-none of the null sets of a countable family (`TauCeti.ae_forall_notMem_of_measure_eq_zero`).
+({forward}`Filter.Eventually.self_of_ae_of_measure_singleton_ne_zero`), and almost every point lies
+in none of the null sets of a countable family
+({forward}`TauCeti.ae_forall_notMem_of_measure_eq_zero`).
 -/
 
 public section
@@ -62,8 +65,8 @@ theorem ae_le_of_tendsto_of_tendsto_of_frequently {β : Type*} [TopologicalSpace
   filter_upwards [hlim₁, hlim₂, ae_all_iff.2 hle] with x hx₁ hx₂ hle using
     le_of_tendsto_of_tendsto' (hx₁.comp hu) (hx₂.comp hu) hle
 
-/-- **The limit `δ → 0`.** If `g ≤ C (f + δ)` almost everywhere for every `δ = 1/(k + 1)`, then
-`g ≤ C f` almost everywhere. -/
+/-- *The limit $`\delta \to 0`.* If $`g \le C (f + \delta)` almost everywhere for every
+$`\delta = 1/(k + 1)`, then $`g \le C f` almost everywhere. -/
 theorem ae_le_mul_of_forall_ae_le_mul_add_one_div {f g : α → ℝ} {C : ℝ}
     (h : ∀ k : ℕ, ∀ᵐ x ∂μ, g x ≤ C * (f x + 1 / ((k : ℝ) + 1))) : ∀ᵐ x ∂μ, g x ≤ C * f x := by
   filter_upwards [ae_all_iff.2 h] with x hx

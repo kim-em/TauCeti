@@ -8,47 +8,54 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Mixture
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein distance of mixtures
 
-For a finite nonzero exponent `p`, the `p`-th power of the `p`-Wasserstein distance is jointly
-convex in the two laws: for weights `a i`,
+For a finite nonzero exponent $`p`, the $`p`-th power of the $`p`-Wasserstein distance is jointly
+convex in the two laws: for weights $`a(i)`,
 
-`W_p (∑ i, a i • μ i, ∑ i, a i • ν i) ^ p ≤ ∑ i, a i * W_p (μ i, ν i) ^ p`.
+$`W_p\left(\sum_i a(i) \cdot \mu(i), \sum_i a(i) \cdot \nu(i)\right)^p \le \sum_i a(i) \cdot W_p(\mu(i), \nu(i))^p`.
 
-For a probability vector `a` this is the mixture bound for `W_p`. It is the transport-cost
-convexity of `TauCeti.transportCost_smul` and `TauCeti.transportCost_sum_le` read through the
-bridge `TauCeti.wassersteinEDist_rpow_eq_transportCost` for the cost `edist ^ p`.
+For a probability vector $`a` this is the mixture bound for $`W_p`. It is the transport-cost
+convexity of {name}`TauCeti.transportCost_smul` and {name}`TauCeti.transportCost_sum_le` read
+through the bridge {name}`TauCeti.wassersteinEDist_rpow_eq_transportCost` for the cost
+$`\operatorname{edist}^p`.
 
-The weights are only required to be finite and need not sum to `1`, and the laws are arbitrary
-measures. For the weighted mixture results the ground distance must be jointly measurable, since
-the transport cost is computed through it, but `1 ≤ p` is not used. The additive subadditivity
-`TauCeti.wassersteinEDist_add_rpow_le` needs no measurability hypothesis. The exponent is
-finite: at `p = ∞` the power `p.toReal` is `0`, and the corresponding estimate instead bounds
-the distance of the mixtures by the largest distance of a pair with positive weight, which is a
-different statement not proved here.
+The weights are only required to be finite and need not sum to $`1`, and the laws are arbitrary
+measures. For the weighted mixture results the ground distance must be jointly measurable, since the
+transport cost is computed through it, but $`1 \le p` is not used. The additive subadditivity
+{forward}`TauCeti.wassersteinEDist_add_rpow_le` needs no measurability hypothesis. The exponent is
+finite: at $`p = \infty` the power {name}`ENNReal.toReal` of $`p` is $`0`, and the corresponding
+estimate instead bounds the distance of the mixtures by the largest distance of a pair with positive
+weight, which is a different statement not proved here.
 
 In one argument, convexity is strict as soon as the optimal plans out of the fixed law into the
 mixture are induced by maps: a mixture of optimal plans that is itself optimal is then a graph
-plan, which forces the two mixed laws to agree (`TauCeti.transportCost_smul_add_smul_lt`).
+plan, which forces the two mixed laws to agree ({name}`TauCeti.transportCost_smul_add_smul_lt`).
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_finset_sum_smul_rpow_le` — the mixture bound for finitely many laws;
-* `TauCeti.wassersteinEDist_sum_smul_rpow_le` — the mixture bound for countably many laws, written
-  with `MeasureTheory.Measure.sum`;
-* `TauCeti.wassersteinEDist_add_rpow_le` — subadditivity of `W_p ^ p` for two pairs of measures;
-* `TauCeti.wassersteinEDist_smul_add_smul_rpow_le` — convexity of `W_p ^ p` in one argument, the
-  other being fixed;
-* `TauCeti.wassersteinEDist_smul_add_smul_rpow_lt` — on a Polish metric space, strict convexity
-  of `W_p ^ p` in one argument when the optimal plans for `edist ^ p` from the fixed law to the
-  mixture `a • ν₀ + b • ν₁` of two distinct probability laws are induced by maps.
+* {forward}`TauCeti.wassersteinEDist_finset_sum_smul_rpow_le` — the mixture bound for finitely many
+  laws;
+* {forward}`TauCeti.wassersteinEDist_sum_smul_rpow_le` — the mixture bound for countably many laws,
+  written with {name}`MeasureTheory.Measure.sum`;
+* {forward}`TauCeti.wassersteinEDist_add_rpow_le` — subadditivity of $`W_p^p` for two pairs of
+  measures;
+* {forward}`TauCeti.wassersteinEDist_smul_add_smul_rpow_le` — convexity of $`W_p^p` in one argument,
+  the other being fixed;
+* {forward}`TauCeti.wassersteinEDist_smul_add_smul_rpow_lt` — on a Polish metric space, strict
+  convexity of $`W_p^p` in one argument when the optimal plans for $`\operatorname{edist}^p` from
+  the fixed law to the mixture $`a \cdot \nu_0 + b \cdot \nu_1` of two distinct probability laws are
+  induced by maps.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 4.8, the
-  convexity of the optimal transport cost, applied here to the cost `edist ^ p`.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 4.8, the
+  convexity of the optimal transport cost, applied here to the cost $`\operatorname{edist}^p`.
 -/
 
 public section
@@ -64,9 +71,9 @@ universe u
 
 variable {X : Type u} [MeasurableSpace X] [EDist X] {p : ℝ≥0∞}
 
-/-- **The mixture bound for the Wasserstein distance.** For a finite nonzero exponent, the `p`-th
-power of the Wasserstein distance of two finite mixtures with common finite weights is at most the
-weighted sum of the `p`-th powers of the distances of the components. -/
+/-- *The mixture bound for the Wasserstein distance.* For a finite nonzero exponent, the
+{lean}`p`-th power of the Wasserstein distance of two finite mixtures with common finite weights is
+at most the weighted sum of the {lean}`p`-th powers of the distances of the components. -/
 theorem wassersteinEDist_finset_sum_smul_rpow_le
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (hp0 : p ≠ 0) (hp : p ≠ ∞) {ι : Type*}
     (s : Finset ι) {a : ι → ℝ≥0∞} (ha : ∀ i ∈ s, a i ≠ ∞) (μ ν : ι → Measure X) :
@@ -76,7 +83,7 @@ theorem wassersteinEDist_finset_sum_smul_rpow_le
   exact (transportCost_finset_sum_le s _ _ _).trans_eq
     (Finset.sum_congr rfl fun i hi ↦ transportCost_smul (ha i hi) _ _ _)
 
-/-- **The mixture bound for the Wasserstein distance**, for countable mixtures. -/
+/-- *The mixture bound for the Wasserstein distance*, for countable mixtures. -/
 theorem wassersteinEDist_sum_smul_rpow_le (hd : Measurable fun z : X × X ↦ edist z.1 z.2)
     (hp0 : p ≠ 0) (hp : p ≠ ∞) {ι : Type*} [Countable ι]
     {a : ι → ℝ≥0∞} (ha : ∀ i, a i ≠ ∞) (μ ν : ι → Measure X) :
@@ -86,10 +93,10 @@ theorem wassersteinEDist_sum_smul_rpow_le (hd : Measurable fun z : X × X ↦ ed
   simp only [wassersteinEDist_rpow_eq_transportCost hd hp0 hp, ← transportCost_smul (ha _)]
   exact transportCost_sum_le _ _ _
 
-/-- The powered Wasserstein bound is subadditive under adding measures to both arguments.
-For `p = 0` or `p = ∞`, `p.toReal = 0` and the bound reduces to `1 ≤ 1 + 1`. No measurability of
-the ground distance is needed: a coupling for which it is not almost everywhere measurable has
-objective `∞`. -/
+/-- The powered Wasserstein bound is subadditive under adding measures to both arguments. For
+$`p = 0` or $`p = \infty`, {lean}`p.toReal = 0` and the bound reduces to $`1 \le 1 + 1`. No
+measurability of the ground distance is needed: a coupling for which it is not almost everywhere
+measurable has objective $`\infty`. -/
 theorem wassersteinEDist_add_rpow_le (μ μ' ν ν' : Measure X) :
     wassersteinEDist p (μ + μ') (ν + ν') ^ p.toReal
       ≤ wassersteinEDist p μ ν ^ p.toReal + wassersteinEDist p μ' ν' ^ p.toReal := by
@@ -117,10 +124,11 @@ theorem wassersteinEDist_add_rpow_le (μ μ' ν ν' : Measure X) :
     _ ≤ _ := add_le_add h₁.le h₂.le
     _ = _ := by rw [add_add_add_comm, ENNReal.add_halves]
 
-/-- **Convexity of `W_p ^ p` in one argument.** For weights with `a + b = 1`, the `p`-th power of
-the Wasserstein distance from `μ` to the mixture `a • ν₀ + b • ν₁` is at most the mixture of the
-`p`-th powers of the distances from `μ` to `ν₀` and to `ν₁`. At the endpoints `p = 0` and
-`p = ∞` the exponent `p.toReal` is `0` and the bound reads `1 ≤ a + b`. -/
+/-- *Convexity of $`W_p^p` in one argument.* For weights with $`a + b = 1`, the {lean}`p`-th power
+of the Wasserstein distance from {lean}`μ` to the mixture $`a \cdot \nu_0 + b \cdot \nu_1` is at
+most the mixture of the {lean}`p`-th powers of the distances from {lean}`μ` to {lean}`ν₀` and to
+{lean}`ν₁`. At the endpoints $`p = 0` and $`p = \infty` the exponent {lean}`p.toReal` is $`0` and
+the bound reads $`1 \le a + b`. -/
 theorem wassersteinEDist_smul_add_smul_rpow_le (hd : Measurable fun z : X × X ↦ edist z.1 z.2)
     {a b : ℝ≥0∞} (hab : a + b = 1) (μ ν₀ ν₁ : Measure X) :
     wassersteinEDist p μ (a • ν₀ + b • ν₁) ^ p.toReal
@@ -137,11 +145,13 @@ theorem wassersteinEDist_smul_add_smul_rpow_le (hd : Measurable fun z : X × X �
         transportCost_add_le _ _ _ _ _
     _ = _ := by rw [transportCost_smul ha, transportCost_smul hb]
 
-/-- **Strict convexity of `W_p ^ p` in one argument.** On a Polish metric space, let `μ`, `ν₀`
-and `ν₁` be probability laws with `ν₀ ≠ ν₁`, and let `a, b` be nonzero weights with `a + b = 1`.
-If every optimal plan for the cost `edist ^ p` from `μ` to the mixture `a • ν₀ + b • ν₁` is the
-graph plan of a map, then the `p`-th power of the Wasserstein distance from `μ` to the mixture is
-strictly below the mixture of the `p`-th powers of the distances from `μ` to `ν₀` and to `ν₁`. -/
+/-- *Strict convexity of $`W_p^p` in one argument.* On a Polish metric space, let {lean}`μ`,
+{lean}`ν₀` and {lean}`ν₁` be probability laws with $`\nu_0 \ne \nu_1`, and let $`a, b` be nonzero
+weights with $`a + b = 1`. If every optimal plan for the cost $`\operatorname{edist}^p` from
+{lean}`μ` to the mixture $`a \cdot \nu_0 + b \cdot \nu_1` is the graph plan of a map, then the
+{lean}`p`-th power of the Wasserstein distance from {lean}`μ` to the mixture is strictly below the
+mixture of the {lean}`p`-th powers of the distances from {lean}`μ` to {lean}`ν₀` and to {lean}`ν₁`.
+-/
 theorem wassersteinEDist_smul_add_smul_rpow_lt {Y : Type*} [MetricSpace Y] [MeasurableSpace Y]
     [BorelSpace Y] [SecondCountableTopology Y] [CompleteSpace Y] (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {μ ν₀ ν₁ : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν₀]

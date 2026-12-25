@@ -13,60 +13,67 @@ import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Measure.Decomposition.Exhaustion
 import TauCeti.MeasureTheory.VectorMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators on `L¹` and the Radon–Nikodým property
+# Operators on $`L^1` and the Radon–Nikodým property
 
-Let `μ` be a σ-finite measure and `X` a Banach space. A bounded operator `T : L¹(μ) → X` on scalar
-`L¹` is *representable* if there is an essentially bounded density `g : S → X` with
-`T φ = ∫ φ • g dμ` for every `φ ∈ L¹(μ)`. This file proves that every bounded operator
-`L¹(μ) → X` is representable exactly when `X` has the Radon–Nikodým property with respect to `μ`
-(`TauCeti.hasRNPWith_iff_forall_exists_apply_eq_integral_smul`). The representing density can be
-chosen with `‖g‖ ≤ ‖T‖` almost everywhere (`TauCeti.HasRNPWith.exists_apply_eq_integral_smul`).
-In other words, the map `g ↦ T_g`, `T_g φ = ∫ φ • g dμ`, from `L∞(μ; X)` to the bounded
-operators `L¹(μ) → X` (`TauCeti.representableOperatorMap`) is onto exactly when `X` has the
-Radon–Nikodým property with respect to `μ` (`TauCeti.representableOperatorMap_surjective_iff`).
-Since a σ-finite measure is semifinite, this map is isometric
-(`TauCeti.norm_representableOperatorMap`), so under the Radon–Nikodým property it is a linear
-isometric equivalence `L∞(μ; X) ≃ₗᵢ 𝓛(L¹(μ), X)`
-(`TauCeti.representableOperatorEquivOfSurjective`).
+Let $`\mu` be a σ-finite measure and $`X` a Banach space. A bounded operator $`T : L^1(\mu) \to X`
+on scalar $`L^1` is _representable_ if there is an essentially bounded density $`g : S \to X` with
+$`T(\varphi) = \int \varphi \cdot g \, d\mu` for every $`\varphi \in L^1(\mu)`. This file proves
+that every bounded operator $`L^1(\mu) \to X` is representable exactly when $`X` has the
+Radon–Nikodým property with respect to $`\mu`
+({forward}`TauCeti.hasRNPWith_iff_forall_exists_apply_eq_integral_smul`). The representing density
+can be chosen with $`\|g\| \le \|T\|` almost everywhere
+({forward}`TauCeti.HasRNPWith.exists_apply_eq_integral_smul`). In other words, the map
+$`g \mapsto T_g`, $`T_g(\varphi) = \int \varphi \cdot g \, d\mu`, from $`L^\infty(\mu; X)` to the
+bounded operators $`L^1(\mu) \to X` ({name}`TauCeti.representableOperatorMap`) is onto exactly when
+$`X` has the Radon–Nikodým property with respect to $`\mu`
+({forward}`TauCeti.representableOperatorMap_surjective_iff`). Since a σ-finite measure is
+semifinite, this map is isometric ({name}`TauCeti.norm_representableOperatorMap`), so under the
+Radon–Nikodým property it is a linear isometric equivalence
+$`L^\infty(\mu; X) \simeq_{\ell i} \mathcal{L}(L^1(\mu), X)`
+({name}`TauCeti.representableOperatorEquivOfSurjective`).
 
-On a finite measure space this is the correspondence between bounded operators on `L¹(μ)` and
-vector measures dominated by a multiple of `μ` (`ContinuousLinearMap.toVectorMeasure` and
-`MeasureTheory.VectorMeasure.integralL1CLM`): the densities of the vector measure `s ↦ T 𝟙_s` are
-exactly the functions representing `T`. On a σ-finite measure space both directions are localized
-to pieces of finite measure.
+On a finite measure space this is the correspondence between bounded operators on $`L^1(\mu)` and
+vector measures dominated by a multiple of $`\mu` ({name}`ContinuousLinearMap.toVectorMeasure` and
+{name}`MeasureTheory.VectorMeasure.integralL1CLM`): the densities of the vector measure
+$`s \mapsto T 𝟙_s` are exactly the functions representing $`T`. On a σ-finite measure space both
+directions are localized to pieces of finite measure.
 
-* Given the Radon–Nikodým property, cut the space into disjoint measurable pieces `D n` of finite
-  measure. The operator `T` restricted to functions supported in `D n` is represented by a density
-  `g n` on `D n`, and the pieces `g n` glue to a single density `g`. Every `φ ∈ L¹(μ)` is the sum of
-  its cut-offs `𝟙_{D n} φ`, so `T φ` is the sum of the integrals of `φ • g` over the `D n`.
-* Conversely, given a vector measure `m` of finite variation with `|m| ≪ μ`, exhaust the space by
-  sets `U n` of finite measure on which `|m| ≤ n μ`. The restriction of `m` to `U n` integrates
-  scalar `L¹(μ)` functions, and a density representing this operator is a density of `m` on `U n`.
-  These densities glue to a density of `m`
-  (`MeasureTheory.VectorMeasure.exists_integrable_eq_withDensityᵥ_of_restrict`).
+* Given the Radon–Nikodým property, cut the space into disjoint measurable pieces $`D(n)` of finite
+  measure. The operator $`T` restricted to functions supported in $`D(n)` is represented by a
+  density $`g(n)` on $`D(n)`, and the pieces $`g(n)` glue to a single density $`g`. Every
+  $`\varphi \in L^1(\mu)` is the sum of its cut-offs $`𝟙_{D n} \varphi`, so $`T \varphi` is the sum
+  of the integrals of $`\varphi \cdot g` over the $`D(n)`.
+* Conversely, given a vector measure $`m` of finite variation with $`|m| \ll \mu`, exhaust the space
+  by sets $`U(n)` of finite measure on which $`|m| \le n \mu`. The restriction of $`m` to $`U(n)`
+  integrates scalar $`L^1(\mu)` functions, and a density representing this operator is a density of
+  $`m` on $`U(n)`. These densities glue to a density of $`m`
+  ({name}`MeasureTheory.VectorMeasure.exists_integrable_eq_withDensityᵥ_of_restrict`).
 
-The σ-finiteness of `μ` cannot be dropped from the converse: if `μ` gives a single point infinite
-mass, then `L¹(μ) = 0`, so every operator on it is represented by `0`, but a nonzero vector measure
-on that point has no integrable density.
+The σ-finiteness of $`\mu` cannot be dropped from the converse: if $`\mu` gives a single point
+infinite mass, then $`L^1(\mu) = 0`, so every operator on it is represented by $`0`, but a nonzero
+vector measure on that point has no integrable density.
 
 ## Main results
 
-* `TauCeti.HasRNPWith.exists_apply_eq_integral_smul`: under the Radon–Nikodým property with respect
-  to a σ-finite measure, every bounded operator `T : L¹(μ) → X` is represented by a density of
-  norm at most `‖T‖`.
-* `TauCeti.hasRNPWith_iff_forall_exists_apply_eq_integral_smul`: for a σ-finite measure, `X` has
-  the Radon–Nikodým property with respect to `μ` if and only if every bounded operator
-  `L¹(μ) → X` is represented by an essentially bounded density.
-* `TauCeti.representableOperatorMap_surjective_iff`: the same criterion for the map
-  `L∞(μ; X) → 𝓛(L¹(μ), X)`, `g ↦ T_g`.
+* {forward}`TauCeti.HasRNPWith.exists_apply_eq_integral_smul`: under the Radon–Nikodým property with
+  respect to a σ-finite measure, every bounded operator $`T : L^1(\mu) \to X` is represented by a
+  density of norm at most $`\|T\|`.
+* {forward}`TauCeti.hasRNPWith_iff_forall_exists_apply_eq_integral_smul`: for a σ-finite measure,
+  $`X` has the Radon–Nikodým property with respect to $`\mu` if and only if every bounded operator
+  $`L^1(\mu) \to X` is represented by an essentially bounded density.
+* {forward}`TauCeti.representableOperatorMap_surjective_iff`: the same criterion for the map
+  $`L^\infty(\mu; X) \to \mathcal{L}(L^1(\mu), X)`, $`g \mapsto T_g`.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American Mathematical
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American Mathematical
   Society, 1977, Chapter III, §1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Definition 1.3.15 and Theorem 1.3.16.
 -/
 
@@ -82,8 +89,8 @@ variable {𝕜 S X : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ �
   [IsScalarTower ℝ 𝕜 X] [CompleteSpace X]
 
 /-- On a finite measure space, the Radon–Nikodým property represents every bounded operator on
-scalar `L¹` by a density of norm at most the operator norm: a density of the vector measure
-`s ↦ T 𝟙_s` represents `T`. -/
+scalar $`L^1` by a density of norm at most the operator norm: a density of the vector measure
+$`s \mapsto T 𝟙_s` represents {lean}`T`. -/
 private theorem HasRNPWith.exists_apply_eq_integral_smul_of_isFiniteMeasure [IsFiniteMeasure μ]
     (h : HasRNPWith X μ) (T : Lp 𝕜 1 μ →L[𝕜] X) :
     ∃ g : S → X, Integrable g μ ∧ (∀ᵐ x ∂μ, ‖g x‖ ≤ ‖T‖) ∧
@@ -95,10 +102,11 @@ private theorem HasRNPWith.exists_apply_eq_integral_smul_of_isFiniteMeasure [IsF
   rw [eNorm_eq_nnNorm, ENNReal.coe_le_coe] at hx
   exact hx
 
-/-- **Representation of operators on `L¹` under the Radon–Nikodým property.** If `X` has the
-Radon–Nikodým property with respect to a σ-finite measure `μ`, then every bounded operator
-`T : L¹(μ) → X` on scalar `L¹` is given by an a.e. strongly measurable density `g` with
-`‖g‖ ≤ ‖T‖` almost everywhere: `T φ = ∫ φ • g dμ` for every `φ ∈ L¹(μ)`. -/
+/-- *Representation of operators on $`L^1` under the Radon–Nikodým property.* If {lean}`X` has the
+Radon–Nikodým property with respect to a σ-finite measure {lean}`μ`, then every bounded operator
+$`T : L^1(\mu) \to X` on scalar $`L^1` is given by an a.e. strongly measurable density $`g` with
+$`\|g\| \le \|T\|` almost everywhere: $`T(\varphi) = \int \varphi \cdot g \, d\mu` for every
+$`\varphi \in L^1(\mu)`. -/
 theorem HasRNPWith.exists_apply_eq_integral_smul [SigmaFinite μ] (h : HasRNPWith X μ)
     (T : Lp 𝕜 1 μ →L[𝕜] X) :
     ∃ g : S → X, AEStronglyMeasurable g μ ∧ (∀ᵐ x ∂μ, ‖g x‖ ≤ ‖T‖) ∧
@@ -152,8 +160,10 @@ theorem HasRNPWith.exists_apply_eq_integral_smul [SigmaFinite μ] (h : HasRNPWit
   filter_upwards [LpToLpRestrictCLM_coeFn 𝕜 (D n) φ, ae_restrict_mem (hD n)] with x hx hxD
   rw [hx, hg n hxD]
 
-/-- A density representing the integration operator `m.integralL1CLM` of a vector measure `m` with
-`|m| ≤ C μ` computes `m` on every measurable set of finite measure: `m t = ∫_t g dμ`. -/
+/-- A density representing the integration operator {lean}`m.integralL1CLM 𝕜 hm`
+of a vector measure {lean}`m`
+with $`|m| \le C \mu` computes {lean}`m` on every measurable set of finite measure:
+$`m(t) = \int_t g \, d\mu`. -/
 private theorem apply_eq_setIntegral_of_integralL1CLM_eq {m : VectorMeasure S X} {C : ℝ≥0}
     (hm : m.variation ≤ C • μ) {g : S → X}
     (hg : ∀ φ : Lp 𝕜 1 μ, m.integralL1CLM 𝕜 hm φ = ∫ x, φ x • g x ∂μ) {t : Set S}
@@ -162,9 +172,9 @@ private theorem apply_eq_setIntegral_of_integralL1CLM_eq {m : VectorMeasure S X}
   rw [← integral_indicatorConstLp_one_smul (𝕜 := 𝕜) (p := 1) ht hμt, ← hg,
     VectorMeasure.integralL1CLM_indicatorConstLp, one_smul]
 
-/-- A vector measure `m` of finite variation with `|m| ≪ μ` has a density with respect to a
-σ-finite measure `μ` if every bounded operator on scalar `L¹(μ)` is represented by an essentially
-bounded density. -/
+/-- A vector measure {lean}`m` of finite variation with $`|m| \ll \mu` has a density with respect to
+a σ-finite measure {lean}`μ` if every bounded operator on scalar $`L^1(\mu)` is represented by an
+essentially bounded density. -/
 private theorem hasRNPWith_of_forall_exists_apply_eq_integral_smul [SigmaFinite μ]
     (h : ∀ T : Lp 𝕜 1 μ →L[𝕜] X, ∃ g : S → X, MemLp g ∞ μ ∧
       ∀ φ : Lp 𝕜 1 μ, T φ = ∫ x, φ x • g x ∂μ) :
@@ -196,10 +206,10 @@ private theorem hasRNPWith_of_forall_exists_apply_eq_integral_smul [SigmaFinite 
         rw [withDensityᵥ_apply hgi ht, Measure.restrict_restrict ht]
 
 variable (𝕜) in
-/-- **Representable operators and the Radon–Nikodým property.** For a σ-finite measure `μ`, a
-Banach space `X` has the Radon–Nikodým property with respect to `μ` if and only if every bounded
-operator `T : L¹(μ) → X` on scalar `L¹` is represented by an essentially bounded density `g`,
-`T φ = ∫ φ • g dμ` for every `φ ∈ L¹(μ)`. -/
+/-- *Representable operators and the Radon–Nikodým property.* For a σ-finite measure {lean}`μ`, a
+Banach space {lean}`X` has the Radon–Nikodým property with respect to {lean}`μ` if and only if every
+bounded operator $`T : L^1(\mu) \to X` on scalar $`L^1` is represented by an essentially bounded
+density $`g`, $`T(\varphi) = \int \varphi \cdot g \, d\mu` for every $`\varphi \in L^1(\mu)`. -/
 theorem hasRNPWith_iff_forall_exists_apply_eq_integral_smul [SigmaFinite μ] :
     HasRNPWith X μ ↔ ∀ T : Lp 𝕜 1 μ →L[𝕜] X, ∃ g : S → X, MemLp g ∞ μ ∧
       ∀ φ : Lp 𝕜 1 μ, T φ = ∫ x, φ x • g x ∂μ := by
@@ -208,9 +218,10 @@ theorem hasRNPWith_iff_forall_exists_apply_eq_integral_smul [SigmaFinite μ] :
   exact ⟨g, memLp_top_of_bound hgm ‖T‖ hgb, hT⟩
 
 variable (𝕜) in
-/-- **Representable operators and the Radon–Nikodým property.** For a σ-finite measure `μ`, the
-map `g ↦ T_g`, `T_g φ = ∫ φ • g dμ`, from `L∞(μ; X)` to the bounded operators on scalar `L¹(μ)`
-is onto if and only if `X` has the Radon–Nikodým property with respect to `μ`. -/
+/-- *Representable operators and the Radon–Nikodým property.* For a σ-finite measure {lean}`μ`, the
+map $`g \mapsto T_g`, $`T_g(\varphi) = \int \varphi \cdot g \, d\mu`, from $`L^\infty(\mu; X)` to
+the bounded operators on scalar $`L^1(\mu)` is onto if and only if {lean}`X` has the Radon–Nikodým
+property with respect to {lean}`μ`. -/
 theorem representableOperatorMap_surjective_iff [SigmaFinite μ] :
     Function.Surjective (representableOperatorMap 𝕜 (X := X) (μ := μ)) ↔ HasRNPWith X μ := by
   rw [hasRNPWith_iff_forall_exists_apply_eq_integral_smul 𝕜]

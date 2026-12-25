@@ -7,11 +7,13 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Kernel.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite moments of Markov-kernel mixtures
 
-A mixture has finite `p`-moment exactly when its kernel's radial `Lᵖ` seminorms belong to
-`Lᵖ` on the source, for every exponent. Consequently a Wasserstein-Lipschitz
+A mixture has finite $`p`-moment exactly when its kernel's radial $`L^p` seminorms belong to
+$`L^p` on the source, for every exponent. Consequently a Wasserstein-Lipschitz
 Markov kernel preserves finite moments as soon as one of its laws has finite moment.
 The anchor law is necessary: a constant kernel with an infinite-moment law is
 Wasserstein-Lipschitz with constant zero.
@@ -21,7 +23,7 @@ Markov kernels, allowing the kernel to act on finite-moment Wasserstein spaces.
 
 ## References
 
-* Y. Ollivier, *Ricci curvature of Markov chains on metric spaces*, J. Funct. Anal.
+* Y. Ollivier, _Ricci curvature of Markov chains on metric spaces_, J. Funct. Anal.
   256 (2009), 810--864.
 -/
 
@@ -38,9 +40,9 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   [PseudoMetricSpace Y] [OpensMeasurableSpace Y]
   {p : ℝ≥0∞} {μ : Measure X} {κ : Kernel X Y}
 
-/-- A finite-kernel mixture has finite moment exactly when its radial seminorm profile
-belongs to `Lᵖ` on the source. The source measure is finite and the exponent `p` is arbitrary;
-neither a topology on the source nor a standard-Borel hypothesis is needed. -/
+/-- A finite-kernel mixture has finite moment exactly when its radial seminorm profile belongs to
+$`L^p` on the source. The source measure is finite and the exponent {lean}`p` is arbitrary; neither
+a topology on the source nor a standard-Borel hypothesis is needed. -/
 theorem hasFiniteMoment_comp_iff_memLp [IsFiniteMeasure μ] [IsFiniteKernel κ] (y : Y) :
     HasFiniteMoment p (κ ∘ₘ μ) ↔
       MemLp (fun x ↦ eLpNorm (fun z ↦ edist y z) p (κ x)) p μ := by

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Dynamics.Flow.Interval
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling error for flows
@@ -16,25 +19,26 @@ second field is uniformly Lipschitz in space, the Wasserstein distance between t
 laws is bounded by the time integral of the field error along the first flow, with the
 exponential weight from Grönwall's inequality. Only the second field needs to be Lipschitz.
 
-`TauCeti.IsFlowOn.eLpNorm_dist_le_lintegral` gives the corresponding bound for the distance
-between paired trajectories. `TauCeti.wassersteinEDist_map_flow_le` states the bound in terms
-of the field error under the transported law. All bounds take values in `ℝ≥0∞`, so no moment
-or error-integrability assumption is needed.
+{name}`TauCeti.IsFlowOn.eLpNorm_dist_le_lintegral` gives the corresponding bound for the distance
+between paired trajectories. {forward}`TauCeti.wassersteinEDist_map_flow_le` states the bound in
+terms of the field error under the transported law. All bounds take values in
+$`\mathbb{R}\ge0\infty`, so no moment or error-integrability assumption is needed.
 
-The proof combines `TauCeti.IsFlowOn.dist_le_integral`, the coupling induced by the two time
-maps, and Minkowski's integral inequality `TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`.
+The proof combines {name}`TauCeti.IsFlowOn.dist_le_integral`, the coupling induced by the two time
+maps, and Minkowski's integral inequality
+{name (scope := "TauCeti.MeasureTheory.Integral.MinkowskiIntegral")}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`.
 
 ## References
 
-The quadratic-error precedents are the following results for probability laws and `p = 2`.
-The bound here extends the constant-Lipschitz setting to every `1 ≤ p < ∞` and s-finite
+The quadratic-error precedents are the following results for probability laws and $`p = 2`.
+The bound here extends the constant-Lipschitz setting to every $`1 \le p < \infty` and s-finite
 initial measures, retaining the time-dependent exponential weight inside the integral.
 
-* J. Benton, G. Deligiannidis and A. Doucet, *Error bounds for flow matching methods*,
+* J. Benton, G. Deligiannidis and A. Doucet, _Error bounds for flow matching methods_,
   Transactions on Machine Learning Research, 2024,
   [arXiv:2305.16860v2](https://arxiv.org/abs/2305.16860v2), Theorem 1
   (which also allows a time-dependent Lipschitz constant).
-* M. S. Albergo and E. Vanden-Eijnden, *Building normalizing flows with stochastic interpolants*,
+* M. S. Albergo and E. Vanden-Eijnden, _Building normalizing flows with stochastic interpolants_,
   ICLR 2023, [arXiv:2209.15571v3](https://arxiv.org/abs/2209.15571v3), Proposition 3, equation (26).
 -/
 
@@ -50,11 +54,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {u w φ ψ : ℝ → E → E} {a b : ℝ} {K : ℝ≥0} {p : ℝ≥0∞}
   {μ : Measure E} [SFinite μ]
 
-/-- **Wasserstein sampling error.** If `φ` and `ψ` are flows of `u` and `w` on `[a, b]`, `u` is
-jointly continuous there, `φ` is jointly measurable, and `w` is continuous in time and
-`K`-Lipschitz in space, then their pushforwards of the same initial measure differ by at most
-the exponentially weighted time integral of the `Lᵖ` field error under the laws `μ.map (φ t)`.
-This holds for every s-finite initial measure and `1 ≤ p < ∞`, without moment assumptions. -/
+/-- *Wasserstein sampling error.* If {lean}`φ` and {lean}`ψ` are flows of {lean}`u` and {lean}`w` on
+$`[a, b]`, {lean}`u` is jointly continuous there, {lean}`φ` is jointly measurable, and {lean}`w` is
+continuous in time and {lean}`K`-Lipschitz in space, then their pushforwards of the same initial
+measure differ by at most the exponentially weighted time integral of the $`L^p` field error under
+the laws {lean}`fun t => μ.map (φ t)`. This holds for every s-finite initial measure and
+$`1 \le p < \infty`, without moment assumptions. -/
 theorem wassersteinEDist_map_flow_le (hφ : IsFlowOn u φ a b) (hψ : IsFlowOn w ψ a b)
     (hu : ContinuousOn (uncurry u) (Icc a b ×ˢ univ))
     (hw : ∀ x, ContinuousOn (w · x) (Icc a b))

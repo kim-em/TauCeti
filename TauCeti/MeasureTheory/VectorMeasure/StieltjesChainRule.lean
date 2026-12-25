@@ -9,24 +9,26 @@ public import TauCeti.MeasureTheory.VectorMeasure.FiniteHorizon
 public import TauCeti.MeasureTheory.VectorMeasure.RiemannSums
 public import TauCeti.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Change of variables along continuous finite-variation paths
 
-For a continuous real path `g` of bounded variation and a continuously differentiable
-function `f` on its range, the Stieltjes integral of `f' ∘ g` equals the increment of
-`f ∘ g`. The measure is constructed once on the full horizon and can be used on any
-closed subinterval. No absolute continuity of `g` is assumed: singular continuous
+For a continuous real path $`g` of bounded variation and a continuously differentiable
+function $`f` on its range, the Stieltjes integral of $`f' \circ g` equals the increment of
+$`f \circ g`. The measure is constructed once on the full horizon and can be used on any
+closed subinterval. No absolute continuity of $`g` is assumed: singular continuous
 finite-variation paths are included.
 
 This is the finite-variation chain rule used for the continuous drift coordinates in
-change-of-variables formulas. Continuity of `f` and `f'` is required only on the image
+change-of-variables formulas. Continuity of $`f` and $`f'` is required only on the image
 of the integration subinterval, and differentiability only in the interior of that image.
 
 The proof uses the tagged vector-measure sums and Mathlib's mean value theorem.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition,
   Chapter I, finite-variation integration, and Chapter II, change of variables.
 -/
 
@@ -39,8 +41,8 @@ namespace BoundedVariationOn
 
 /-- The continuous finite-variation chain rule, on a subinterval of one fixed horizon.
 The derivative measure excludes the initial atom and the path need not be absolutely
-continuous. On `g '' Icc c d`, assume continuity of `f` and `f'`, and require the
-specified derivative only in the interior. No hypotheses on `f` outside this image
+continuous. On {lean}`g '' Icc c d`, assume continuity of {lean}`f` and {lean}`f'`, and require the
+specified derivative only in the interior. No hypotheses on {lean}`f` outside this image
 are needed, even when the measure is constructed on a larger horizon. -/
 theorem setIntegral_deriv_comp_vectorMeasureIcc {g f f' : ℝ → ℝ} {a b c d : ℝ}
     (hg : BoundedVariationOn g (Icc a b)) (hab : a ≤ b)

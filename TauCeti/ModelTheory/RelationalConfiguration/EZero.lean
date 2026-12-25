@@ -10,50 +10,59 @@ public import Mathlib.Logic.Equiv.Finset
 public import TauCeti.ModelTheory.RelationalConfiguration.BorelComplete
 public import TauCeti.ModelTheory.RelationalConfiguration.Relabel
 public import TauCeti.SetTheory.Descriptive.EZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `E₀` reduces to isomorphism on every Borel complete class
+# $`E_0` reduces to isomorphism on every Borel complete class
 
-Eventual equality `E₀` of binary sequences (`TauCeti.eZero`) is Borel reducible to isomorphism of
-countable structures, and so to isomorphism on every Borel complete class. Consequently the
-isomorphism relation of such a class is not smooth: no Borel map into Cantor space gives complete
-invariants. In a language with countably many relation symbols of each arity, such a class has
-exactly continuum many isomorphism types.
+Eventual equality $`E_0` of binary sequences ({name}`TauCeti.eZero`) is Borel reducible to
+isomorphism of countable structures, and so to isomorphism on every Borel complete class.
+Consequently the isomorphism relation of such a class is not smooth: no Borel map into Cantor space
+gives complete invariants. In a language with countably many relation symbols of each arity, such a
+class has exactly continuum many isomorphism types.
 
-The reduction lives in the relational language `copiesLanguage` with one binary symbol `S` and
-two unary symbols `Z` and `P`. The code of `x : ℕ → Bool` (`copiesCode x`) has carrier
-`Finset ℕ × ℕ`: on each copy `{F} × ℕ`, `S` is the successor relation, `Z` holds at `(F, 0)` only,
-and `P` holds at `(F, n)` exactly when `x n ≠ (n ∈ F)`, so the copy of `F` reads `x` with the bits
-in `F` flipped. If `x` and `y` differ exactly on the finite set `D`, then `F ↦ F ∆ D` carries the
-copies of `x` onto the copies of `y`. Conversely, a map preserving `S`, `Z` and `P` sends the
-copy of `∅` onto a single copy `{G} × ℕ`, following `Z` and then `S`, and then `x` and `y` differ
-exactly on `G`. Relabelled along a bijection `Finset ℕ × ℕ ≃ ℕ`, this is a continuous reduction
-of `E₀` to isomorphism of codes on `ℕ`.
+The reduction lives in the relational language
+{forward (full := TauCeti.RelationalConfiguration.copiesLanguage)}`copiesLanguage` with one binary
+symbol $`S` and two unary symbols $`Z` and $`P`. The code of
+$`x : \mathbb{N} \to \operatorname{Bool}`
+({forward_lean (ns := TauCeti.RelationalConfiguration.CopiesRel)}`copiesCode x`) has carrier
+{lean}`Finset ℕ × ℕ`: on each copy $`\{F\} \times \mathbb{N}`, $`S` is the successor relation, $`Z`
+holds at $`(F, 0)` only, and $`P` holds at $`(F, n)` exactly when $`x n \ne (n \in F)`, so the copy
+of $`F` reads $`x` with the bits in $`F` flipped. If $`x` and $`y` differ exactly on the finite set
+$`D`, then $`F \mapsto F \mathbin{\Delta} D` carries the copies of $`x` onto the copies of $`y`.
+Conversely, a map preserving $`S`, $`Z` and $`P` sends the copy of $`\emptyset` onto a single copy
+$`\{G\} \times \mathbb{N}`, following $`Z` and then $`S`, and then $`x` and $`y` differ exactly on
+$`G`. Relabelled along a bijection {lean}`Finset ℕ × ℕ ≃ ℕ`, this is a continuous reduction of
+$`E_0` to isomorphism of codes on $`\mathbb{N}`.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.copiesLanguage`: the language with symbols `S`, `Z` and `P`.
-* `TauCeti.RelationalConfiguration.copiesCode x`: the code on `Finset ℕ × ℕ` of the copies of `x`.
+* {forward}`TauCeti.RelationalConfiguration.copiesLanguage`: the language with symbols $`S`, $`Z`
+  and $`P`.
+* {forward_lean}`TauCeti.RelationalConfiguration.copiesCode x`: the code on {lean}`Finset ℕ × ℕ` of
+  the copies of $`x`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.isoSetoid_copiesCode_iff`: the codes of `x` and `y` are
-  isomorphic exactly when `x` and `y` are eventually equal.
-* `TauCeti.RelationalConfiguration.exists_continuous_reduction_eZero`: a continuous map to codes
-  on `ℕ` reduces `E₀` to isomorphism.
-* `TauCeti.RelationalConfiguration.borelReducible_eZero_of_borelComplete`: `E₀` is Borel reducible
-  to isomorphism on every Borel complete class, and hence so is equality on Cantor space
-  (`TauCeti.RelationalConfiguration.borelReducible_bot_of_borelComplete`).
-* `TauCeti.RelationalConfiguration.not_isSmooth_classIso_of_borelComplete`: isomorphism on a Borel
-  complete class is not smooth.
-* `TauCeti.RelationalConfiguration.mk_quotient_classIso_of_borelComplete`: a Borel complete class
-  in a countable relational language has exactly continuum many isomorphism types.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_copiesCode_iff`: the codes of $`x` and $`y`
+  are isomorphic exactly when $`x` and $`y` are eventually equal.
+* {forward}`TauCeti.RelationalConfiguration.exists_continuous_reduction_eZero`: a continuous map to
+  codes on $`\mathbb{N}` reduces $`E_0` to isomorphism.
+* {forward}`TauCeti.RelationalConfiguration.borelReducible_eZero_of_borelComplete`: $`E_0` is Borel
+  reducible to isomorphism on every Borel complete class, and hence so is equality on Cantor space
+  ({forward}`TauCeti.RelationalConfiguration.borelReducible_bot_of_borelComplete`).
+* {forward}`TauCeti.RelationalConfiguration.not_isSmooth_classIso_of_borelComplete`: isomorphism on
+  a Borel complete class is not smooth.
+* {forward}`TauCeti.RelationalConfiguration.mk_quotient_classIso_of_borelComplete`: a Borel complete
+  class in a countable relational language has exactly continuum many isomorphism types.
 
 ## References
 
 * R. Camerlo and S. Gao, *The completeness of the isomorphism relation for countable Boolean
   algebras*, Trans. Amer. Math. Soc. 353 (2001), §1.
-* S. Gao, *Invariant Descriptive Set Theory*, CRC Press, 2009, §13.1.
+* S. Gao, _Invariant Descriptive Set Theory_, CRC Press, 2009, §13.1.
 -/
 
 public section
@@ -67,21 +76,23 @@ namespace TauCeti.RelationalConfiguration
 
 /-! ### The language of copies -/
 
-/-- The relation symbols of `copiesLanguage`: a binary successor symbol `succ` and two unary
-symbols, `zero` for the first point of a copy and `flip` for the flipped bits. -/
+/-- The relation symbols of {forward}`copiesLanguage`: a binary successor symbol
+{forward (full := TauCeti.RelationalConfiguration.CopiesRel.succ)}`succ` and two unary symbols,
+{forward (full := TauCeti.RelationalConfiguration.CopiesRel.zero)}`zero` for the first point of a
+copy and {name}`flip` for the flipped bits. -/
 inductive CopiesRel : ℕ → Type
   | succ : CopiesRel 2
   | zero : CopiesRel 1
   | flip : CopiesRel 1
 
-/-- The relational language with one binary symbol `S` and two unary symbols `Z` and `P`, in which
-`copiesCode` codes the copies of a binary sequence. -/
+/-- The relational language with one binary symbol $`S` and two unary symbols $`Z` and $`P`, in
+which {forward}`copiesCode` codes the copies of a binary sequence. -/
 @[expose] def copiesLanguage : Language.{0, 0} :=
   ⟨fun _ => Empty, CopiesRel⟩
 
 instance : copiesLanguage.IsRelational := fun _ => inferInstanceAs (IsEmpty Empty)
 
-/-- The position of a symbol among the three symbols of `copiesLanguage`. -/
+/-- The position of a symbol among the three symbols of {name}`copiesLanguage`. -/
 private def CopiesRel.index : ∀ {n : ℕ}, CopiesRel n → Fin 3
   | _, .succ => 0
   | _, .zero => 1
@@ -91,18 +102,19 @@ instance (n : ℕ) : Finite (copiesLanguage.Relations n) :=
   Finite.of_injective (β := Fin 3) CopiesRel.index fun R R' h => by
     cases R <;> cases R' <;> first | rfl | exact absurd h (by decide)
 
-/-- The successor symbol `S` of `copiesLanguage`. -/
+/-- The successor symbol $`S` of {name}`copiesLanguage`. -/
 abbrev succSymb : copiesLanguage.Relations 2 := CopiesRel.succ
 
-/-- The symbol `Z` of `copiesLanguage`, marking the first point of each copy. -/
+/-- The symbol $`Z` of {name}`copiesLanguage`, marking the first point of each copy. -/
 abbrev zeroSymb : copiesLanguage.Relations 1 := CopiesRel.zero
 
-/-- The symbol `P` of `copiesLanguage`, marking the flipped bits. -/
+/-- The symbol $`P` of {name}`copiesLanguage`, marking the flipped bits. -/
 abbrev flipSymb : copiesLanguage.Relations 1 := CopiesRel.flip
 
 /-! ### The code of the copies of a sequence -/
 
-/-- The structure on `Finset ℕ × ℕ` of the copies of `x`, read by `copiesCode`. -/
+/-- The structure on {lean}`Finset ℕ × ℕ` of the copies of {lean}`x`, read by {forward}`copiesCode`.
+-/
 @[instance_reducible]
 private def copiesStructure (x : ℕ → Bool) : copiesLanguage.Structure (Finset ℕ × ℕ) where
   RelMap
@@ -110,14 +122,15 @@ private def copiesStructure (x : ℕ → Bool) : copiesLanguage.Structure (Finse
     | CopiesRel.zero, v => (v 0).2 = 0
     | CopiesRel.flip, v => x (v 0).2 ≠ decide ((v 0).2 ∈ (v 0).1)
 
-/-- The code on `Finset ℕ × ℕ` of the copies of `x : ℕ → Bool`: on each copy `{F} × ℕ`, `S` is the
-successor relation, `Z` holds at `(F, 0)` only, and `P` holds at `(F, n)` exactly when
-`x n ≠ (n ∈ F)`, so the copy of `F` reads `x` with the bits in `F` flipped. -/
+/-- The code on {lean}`Finset ℕ × ℕ` of the copies of {lean}`x : ℕ → Bool`: on each copy
+$`\{F\} \times \mathbb{N}`, $`S` is the successor relation, $`Z` holds at $`(F, 0)` only, and $`P`
+holds at $`(F, n)` exactly when $`x n \ne (n \in F)`, so the copy of $`F` reads {lean}`x` with the
+bits in $`F` flipped. -/
 noncomputable def copiesCode (x : ℕ → Bool) :
     RelationalConfiguration copiesLanguage (Finset ℕ × ℕ) :=
   @ofStructure _ _ (copiesStructure x)
 
-/-- In `copiesCode x`, `S` relates `(F, n)` to `(F, n + 1)` and nothing else. -/
+/-- In {lean}`copiesCode x`, $`S` relates $`(F, n)` to $`(F, n + 1)` and nothing else. -/
 @[simp]
 theorem eval_copiesCode_succSymb (x : ℕ → Bool) (v : Fin 2 → Finset ℕ × ℕ) :
     (copiesCode x).eval (atom succSymb v) =
@@ -125,21 +138,21 @@ theorem eval_copiesCode_succSymb (x : ℕ → Bool) (v : Fin 2 → Finset ℕ ×
   rw [copiesCode, @eval_ofStructure _ _ (copiesStructure x)]
   exact decide_eq_decide.2 Iff.rfl
 
-/-- In `copiesCode x`, `Z` holds at the points `(F, 0)`. -/
+/-- In {lean}`copiesCode x`, $`Z` holds at the points $`(F, 0)`. -/
 @[simp]
 theorem eval_copiesCode_zeroSymb (x : ℕ → Bool) (v : Fin 1 → Finset ℕ × ℕ) :
     (copiesCode x).eval (atom zeroSymb v) = decide ((v 0).2 = 0) := by
   rw [copiesCode, @eval_ofStructure _ _ (copiesStructure x)]
   exact decide_eq_decide.2 Iff.rfl
 
-/-- In `copiesCode x`, `P` holds at `(F, n)` exactly when `x n ≠ (n ∈ F)`. -/
+/-- In {lean}`copiesCode x`, $`P` holds at $`(F, n)` exactly when $`x n \ne (n \in F)`. -/
 @[simp]
 theorem eval_copiesCode_flipSymb (x : ℕ → Bool) (v : Fin 1 → Finset ℕ × ℕ) :
     (copiesCode x).eval (atom flipSymb v) = decide (x (v 0).2 ≠ decide ((v 0).2 ∈ (v 0).1)) := by
   rw [copiesCode, @eval_ofStructure _ _ (copiesStructure x)]
   exact decide_eq_decide.2 Iff.rfl
 
-/-- **`copiesCode` is continuous.** -/
+/-- *{name}`copiesCode` is continuous.* -/
 theorem continuous_copiesCode : Continuous copiesCode := by
   -- Each coordinate is constant or reads one bit of `x`.
   refine continuous_iff.2 fun a => ?_
@@ -157,7 +170,7 @@ theorem continuous_copiesCode : Continuous copiesCode := by
 
 variable {x y : ℕ → Bool}
 
-/-- If `x` and `y` are eventually equal, their codes are isomorphic. -/
+/-- If {lean}`x` and {lean}`y` are eventually equal, their codes are isomorphic. -/
 theorem isoSetoid_copiesCode (h : eZero x y) :
     isoSetoid copiesLanguage (Finset ℕ × ℕ) (copiesCode x) (copiesCode y) := by
   -- With `D` the finite set where `x` and `y` differ, `F ↦ F ∆ D` carries the copy of `F` for `x`
@@ -178,7 +191,8 @@ theorem isoSetoid_copiesCode (h : eZero x y) :
     by_cases hF : (v 0).2 ∈ (v 0).1 <;> cases hx : x (v 0).2 <;> cases hy : y (v 0).2 <;>
       simp_all
 
-/-- If the codes of `x` and `y` are isomorphic, then `x` and `y` are eventually equal. -/
+/-- If the codes of {lean}`x` and {lean}`y` are isomorphic, then {lean}`x` and {lean}`y` are
+eventually equal. -/
 theorem eZero_of_isoSetoid_copiesCode
     (h : isoSetoid copiesLanguage (Finset ℕ × ℕ) (copiesCode x) (copiesCode y)) : eZero x y := by
   -- An isomorphism `σ` maps the copy of `∅` for `x` onto a copy `{G} × ℕ` for `y`, following `Z`
@@ -210,14 +224,15 @@ theorem eZero_of_isoSetoid_copiesCode
   rw [Finset.mem_coe] at hG
   cases hx : x n <;> cases hy : y n <;> simp_all
 
-/-- **The codes of `x` and `y` are isomorphic exactly when `x` and `y` are eventually equal.** -/
+/-- *The codes of {lean}`x` and {lean}`y` are isomorphic exactly when {lean}`x` and {lean}`y` are
+eventually equal.* -/
 theorem isoSetoid_copiesCode_iff :
     isoSetoid copiesLanguage (Finset ℕ × ℕ) (copiesCode x) (copiesCode y) ↔ eZero x y :=
   ⟨eZero_of_isoSetoid_copiesCode, isoSetoid_copiesCode⟩
 
-/-- **A continuous reduction of `E₀` to isomorphism**: relabelled along a bijection
-`Finset ℕ × ℕ ≃ ℕ`, `copiesCode` is a continuous map to codes on `ℕ` whose values at `x` and `y`
-are isomorphic exactly when `x` and `y` are eventually equal. -/
+/-- *A continuous reduction of $`E_0` to isomorphism*: relabelled along a bijection
+{lean}`Finset ℕ × ℕ ≃ ℕ`, {name}`copiesCode` is a continuous map to codes on $`\mathbb{N}` whose
+values at $`x` and $`y` are isomorphic exactly when $`x` and $`y` are eventually equal. -/
 theorem exists_continuous_reduction_eZero :
     ∃ f : (ℕ → Bool) → RelationalConfiguration copiesLanguage ℕ, Continuous f ∧
       ∀ x y, eZero x y ↔ isoSetoid copiesLanguage ℕ (f x) (f y) :=
@@ -225,7 +240,7 @@ theorem exists_continuous_reduction_eZero :
     (relabel _).continuous.comp continuous_copiesCode,
     fun _ _ => by rw [isoSetoid_relabel_iff, isoSetoid_copiesCode_iff]⟩
 
-/-- `E₀` is Borel reducible to isomorphism of codes of `copiesLanguage` on `ℕ`. -/
+/-- $`E_0` is Borel reducible to isomorphism of codes of {name}`copiesLanguage` on $`\mathbb{N}`. -/
 theorem borelReducible_eZero_isoSetoid : eZero.BorelReducible (isoSetoid copiesLanguage ℕ) :=
   let ⟨f, hf, hiso⟩ := exists_continuous_reduction_eZero
   Setoid.borelReducible_iff.2 ⟨f, hf.measurable, hiso⟩
@@ -234,7 +249,7 @@ theorem borelReducible_eZero_isoSetoid : eZero.BorelReducible (isoSetoid copiesL
 
 variable {L : Language.{u, v}} [L.IsRelational] {K : Set (RelationalConfiguration L ℕ)}
 
-/-- **`E₀` is Borel reducible to isomorphism on every Borel complete class.** -/
+/-- *$`E_0` is Borel reducible to isomorphism on every Borel complete class.* -/
 theorem borelReducible_eZero_of_borelComplete (hK : BorelComplete K) :
     eZero.BorelReducible (classIso K) :=
   borelReducible_eZero_isoSetoid.trans (borelComplete_iff_forall_isoSetoid.1 hK copiesLanguage)
@@ -244,13 +259,13 @@ theorem borelReducible_bot_of_borelComplete (hK : BorelComplete K) :
     (⊥ : Setoid (ℕ → Bool)).BorelReducible (classIso K) :=
   borelReducible_bot_eZero.trans (borelReducible_eZero_of_borelComplete hK)
 
-/-- **Isomorphism on a Borel complete class is not smooth**: no Borel map into Cantor space has
+/-- *Isomorphism on a Borel complete class is not smooth*: no Borel map into Cantor space has
 the isomorphism classes as its fibres. -/
 theorem not_isSmooth_classIso_of_borelComplete (hK : BorelComplete K) :
     ¬ (classIso K).IsSmooth :=
   not_isSmooth_of_borelReducible_eZero (borelReducible_eZero_of_borelComplete hK)
 
-/-- **A Borel complete class has exactly continuum many isomorphism types**, in a language with
+/-- *A Borel complete class has exactly continuum many isomorphism types*, in a language with
 countably many relation symbols of each arity. -/
 theorem mk_quotient_classIso_of_borelComplete [∀ n, Countable (L.Relations n)]
     (hK : BorelComplete K) : #(Quotient (classIso K)) = 𝔠 := by

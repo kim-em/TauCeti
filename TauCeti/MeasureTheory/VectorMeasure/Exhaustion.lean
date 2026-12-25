@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.Operations
 public import TauCeti.MeasureTheory.Measure.FiniteMeasuredSets
 
+set_option doc.verso true
+
 /-!
 # Approximation of a vector measure on a σ-finite carrier
 

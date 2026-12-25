@@ -8,35 +8,39 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Equivalence
 public import TauCeti.Data.Set.Card
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth equivalence of pure sets
 
 A pure set is a structure in the empty language. Tuples of two pure sets have the same atomic
 type exactly when they have the same equality pattern, and the back-and-forth levels then only
-measure how many elements lie outside each tuple. Writing `cₐ` for the number of elements, in
-`ℕ∞`, outside the range of the tuple `a`:
+measure how many elements lie outside each tuple. Writing $`c_a` for the number of elements, in
+{lean}`ℕ∞`, outside the range of the tuple $`a`:
 
-* at a finite level `k`, tuples with the same equality pattern are equivalent exactly when
-  `min cₐ k = min c_b k`: every round can use up one fresh element, and `k` rounds cannot tell
-  apart two supplies of at least `k` fresh elements;
-* at every level from `ω` on, they are equivalent exactly when `cₐ = c_b`.
+* at a finite level $`k`, tuples with the same equality pattern are equivalent exactly when
+  $`\min c_a k = \min c_b k`: every round can use up one fresh element, and $`k` rounds cannot tell
+  apart two supplies of at least $`k` fresh elements;
+* at every level from $`\omega` on, they are equivalent exactly when $`c_a = c_b`.
 
-For the empty tuples this compares the cardinalities of the two sets. In particular an infinite
-set and a finite set with `m` elements are equivalent exactly at the levels `k ≤ m`, and never at
-level `ω`. This is the basic separation of finite components from infinite ones used when
+For the empty tuples this compares the cardinalities of the two sets. In particular an infinite set
+and a finite set with $`m` elements are equivalent exactly at the levels $`k \le m`, and never at
+level $`\omega`. This is the basic separation of finite components from infinite ones used when
 structures are assembled from pure-set fibers.
 
 These are the classical Ehrenfeucht–Fraïssé computations for pure sets; see Wilfrid Hodges,
-*Model Theory* (1993), Chapter 3, for back-and-forth equivalence and its games.
+_Model Theory_ (1993), Chapter 3, for back-and-forth equivalence and its games.
 
 ## Main results
 
-* `TauCeti.sameAtomicType_empty_iff`: atomic types of pure sets are equality patterns.
-* `TauCeti.bfEquiv_empty_natCast_iff`: back-and-forth equivalence at a finite level.
-* `TauCeti.bfEquiv_empty_iff_of_omega0_le`: back-and-forth equivalence from level `ω` on.
-* `TauCeti.bfEquiv_empty_elim0_natCast_iff_le_card`: an infinite pure set and a pure set `N` are
-  equivalent at level `k` exactly when `N` has at least `k` elements.
+* {forward}`TauCeti.sameAtomicType_empty_iff`: atomic types of pure sets are equality patterns.
+* {forward}`TauCeti.bfEquiv_empty_natCast_iff`: back-and-forth equivalence at a finite level.
+* {forward}`TauCeti.bfEquiv_empty_iff_of_omega0_le`: back-and-forth equivalence from level $`\omega`
+  on.
+* {forward}`TauCeti.bfEquiv_empty_elim0_natCast_iff_le_card`: an infinite pure set and a pure set
+  $`N` are equivalent at level $`k` exactly when $`N` has at least $`k` elements.
 -/
 
 public section
@@ -49,13 +53,13 @@ open FirstOrder Fin Set
 
 variable {M : Type w} {N : Type w'} {n : ℕ} {a : Fin n → M} {b : Fin n → N}
 
-/-- Truncating at `t + 1` and then at `t` is truncating at `t`. -/
+/-- Truncating at $`t + 1` and then at {lean}`t` is truncating at {lean}`t`. -/
 private theorem min_min_add_one (c t : ℕ∞) : min (min c (t + 1)) t = min c t := by
   rw [min_assoc, min_eq_right le_self_add]
 
-/-- The forth step for pure sets: if the numbers of fresh elements agree up to `t + 1`, then
-every element of `M` has a match in `N` repeating the same entries, after which the numbers of
-fresh elements agree up to `t`. The level `t = ⊤` compares the numbers themselves. -/
+/-- The forth step for pure sets: if the numbers of fresh elements agree up to $`t + 1`, then every
+element of {lean}`M` has a match in {lean}`N` repeating the same entries, after which the numbers of
+fresh elements agree up to {lean}`t`. The level $`t = \top` compares the numbers themselves. -/
 private theorem exists_forth (hab : ∀ i j, a i = a j ↔ b i = b j) {t : ℕ∞}
     (h : min (range a)ᶜ.encard (t + 1) = min (range b)ᶜ.encard (t + 1)) (x : M) :
     ∃ y : N, (∀ i, a i = x ↔ b i = y) ∧
@@ -76,8 +80,8 @@ private theorem exists_forth (hab : ∀ i j, a i = a j ↔ b i = b j) {t : ℕ�
     simpa only [range_snoc] using ENat.add_left_injective_of_ne_top ENat.one_ne_top h
 
 /-- The converse of the forth step at a fresh element: a match repeating the same entries,
-after which the numbers of fresh elements agree up to `t`, shows that they agreed up to
-`t + 1` before. -/
+after which the numbers of fresh elements agree up to {lean}`t`, shows that they agreed up to
+$`t + 1` before. -/
 private theorem min_encard_add_one_eq_of_snoc {x : M} {y : N} (hx : x ∉ range a)
     (hxy : ∀ i, a i = x ↔ b i = y) {t : ℕ∞}
     (h : min (range (snoc a x))ᶜ.encard t = min (range (snoc b y))ᶜ.encard t) :
@@ -114,9 +118,9 @@ theorem bfEquiv_empty_of_encard_compl_range_eq (hab : ∀ i j, a i = a j ↔ b i
         (by simpa using hm.symm)⟩
   | limit α hα ih => exact (BFEquiv.limit hα a b).mpr fun β hβ => ih β hβ hab h
 
-/-- Tuples of pure sets are back-and-forth equivalent at a finite level `k` exactly when they
+/-- Tuples of pure sets are back-and-forth equivalent at a finite level {lean}`k` exactly when they
 have the same equality pattern and the numbers of elements outside their ranges agree after
-truncation at `k`. -/
+truncation at {lean}`k`. -/
 theorem bfEquiv_empty_natCast_iff (k : ℕ) (a : Fin n → M) (b : Fin n → N) :
     BFEquiv (L := Language.empty) (k : Ordinal.{o}) n a b ↔
       (∀ i j, a i = a j ↔ b i = b j) ∧
@@ -145,8 +149,8 @@ theorem bfEquiv_empty_natCast_iff (k : ℕ) (a : Fin n → M) (b : Fin n → N) 
       · obtain ⟨x, hxy, hm'⟩ := exists_forth (fun i j => (hab i j).symm) hm.symm y
         exact ⟨x, ⟨hab, fun i => (hxy i).symm⟩, hm'.symm⟩
 
-/-- From level `ω` on, tuples of pure sets are back-and-forth equivalent exactly when they have
-the same equality pattern and the same number of elements outside their ranges. -/
+/-- From level $`\omega` on, tuples of pure sets are back-and-forth equivalent exactly when they
+have the same equality pattern and the same number of elements outside their ranges. -/
 theorem bfEquiv_empty_iff_of_omega0_le {α : Ordinal.{o}} (hα : Ordinal.omega0 ≤ α)
     (a : Fin n → M) (b : Fin n → N) :
     BFEquiv (L := Language.empty) α n a b ↔
@@ -157,17 +161,17 @@ theorem bfEquiv_empty_iff_of_omega0_le {α : Ordinal.{o}} (hα : Ordinal.omega0 
   refine ⟨(hk 0).1, ENat.eq_of_forall_natCast_le_iff fun k => ?_⟩
   simp only [← min_eq_left_iff, min_comm (k : ℕ∞), (hk k).2]
 
-/-- The empty tuples of two pure sets are back-and-forth equivalent at a finite level `k`
-exactly when the sizes of the sets agree after truncation at `k`. -/
+/-- The empty tuples of two pure sets are back-and-forth equivalent at a finite level {lean}`k`
+exactly when the sizes of the sets agree after truncation at {lean}`k`. -/
 theorem bfEquiv_empty_elim0_natCast_iff (k : ℕ) :
     BFEquiv (L := Language.empty) (k : Ordinal.{o}) 0 (Fin.elim0 : Fin 0 → M)
       (Fin.elim0 : Fin 0 → N) ↔
       min (ENat.card M) k = min (ENat.card N) k := by
   simp [bfEquiv_empty_natCast_iff, range_eq_empty]
 
-/-- An infinite pure set and a pure set `N` are back-and-forth equivalent at a finite level `k`
-exactly when `N` has at least `k` elements. In particular an infinite set and a finite set with
-`m` elements are equivalent exactly at the levels `k ≤ m`. -/
+/-- An infinite pure set and a pure set {lean}`N` are back-and-forth equivalent at a finite level
+{lean}`k` exactly when {lean}`N` has at least {lean}`k` elements. In particular an infinite set and
+a finite set with $`m` elements are equivalent exactly at the levels $`k \le m`. -/
 theorem bfEquiv_empty_elim0_natCast_iff_le_card [Infinite M] (k : ℕ) :
     BFEquiv (L := Language.empty) (k : Ordinal.{o}) 0 (Fin.elim0 : Fin 0 → M)
       (Fin.elim0 : Fin 0 → N) ↔ k ≤ ENat.card N := by

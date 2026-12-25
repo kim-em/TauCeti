@@ -6,53 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.SequentCalculus.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Structural lemmas of the sequent calculus `LK`
+# Structural lemmas of the sequent calculus $`\mathrm{LK}`
 
-This file proves the structural properties of the sequent calculus `LK` with equality that
+This file proves the structural properties of the sequent calculus $`\mathrm{LK}` with equality that
 completeness and cut elimination use: substitution and weakening, inversion of the rules for
 implication and of the right universal rule, and the identity lemma. Each transformation of a
 derivation keeps its height and its cut rank (or lowers them), so it can be applied inside the
 height-bounded arguments of cut elimination.
 
-* *Substitution and weakening.* A derivation of `Γ ⇒ Δ` gives one of any sequent `Γ' ⇒ Δ'`
-  that contains the result of substituting terms for the free variables in every formula of
-  `Γ ⇒ Δ`, with the same height and cut rank. Weakening is the case of the identity substitution.
-  Eigenvariables are renamed along the way: the induction runs over all substitutions at once,
-  and at a right universal rule the substitution is updated to send the eigenvariable to a
-  variable that is fresh for the target sequent.
-* *Inversion.* From `Γ ⇒ Δ, φ → ψ` one obtains `Γ, φ ⇒ Δ, ψ`; from `Γ, φ → ψ ⇒ Δ` one obtains
-  `Γ ⇒ Δ, φ` and `Γ, ψ ⇒ Δ`; and from `Γ ⇒ Δ, ∀'φ` one obtains `Γ ⇒ Δ, φ[t]` for every term
-  `t`. In each case the principal formula is removed, and the height and the cut rank do not
-  grow. Inversion works because initial sequents share an atomic formula, never a compound one.
-* *Identity.* A sequent whose antecedent and succedent share a formula has a derivation without
+* _Substitution and weakening._ A derivation of $`\Gamma \Rightarrow \Delta` gives one of any
+  sequent $`\Gamma' \Rightarrow \Delta'` that contains the result of substituting terms for the free
+  variables in every formula of $`\Gamma \Rightarrow \Delta`, with the same height and cut rank.
+  Weakening is the case of the identity substitution. Eigenvariables are renamed along the way: the
+  induction runs over all substitutions at once, and at a right universal rule the substitution is
+  updated to send the eigenvariable to a variable that is fresh for the target sequent.
+* _Inversion._ From $`\Gamma \Rightarrow \Delta, \varphi \to \psi` one obtains
+  $`\Gamma, \varphi \Rightarrow \Delta, \psi`; from $`\Gamma, \varphi \to \psi \Rightarrow \Delta`
+  one obtains $`\Gamma \Rightarrow \Delta, \varphi` and $`\Gamma, \psi \Rightarrow \Delta`; and from
+  $`\Gamma \Rightarrow \Delta, \forall'\varphi` one obtains $`\Gamma \Rightarrow \Delta, \varphi[t]`
+  for every term $`t`. In each case the principal formula is removed, and the height and the cut
+  rank do not grow. Inversion works because initial sequents share an atomic formula, never a
+  compound one.
+* _Identity._ A sequent whose antecedent and succedent share a formula has a derivation without
   cuts.
 
-The left universal rule has no such inversion: `∀x P(x) ⇒ P(x₀)` is derivable while
-`P(x₁) ⇒ P(x₀)` is not valid, which is why the principal formula of that rule stays in its
-premise.
+The left universal rule has no such inversion: $`\forall x\, P(x) \Rightarrow P(x_0)` is derivable
+while $`P(x_1) \Rightarrow P(x_0)` is not valid, which is why the principal formula of that rule
+stays in its premise.
 
 ## Main results
 
-* `TauCeti.SequentCalculus.LKDerivation.exists_subst`: substitution of terms for free variables,
-  followed by weakening.
-* `TauCeti.SequentCalculus.LKDerivation.exists_weaken`: weakening.
-* `TauCeti.SequentCalculus.LKDerivation.exists_impR_inversion`: inversion of right implication.
-* `TauCeti.SequentCalculus.LKDerivation.exists_impL_inversion_left`,
-  `TauCeti.SequentCalculus.LKDerivation.exists_impL_inversion_right`: inversion of left
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_subst`: substitution of terms for free
+  variables, followed by weakening.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_weaken`: weakening.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_impR_inversion`: inversion of right
   implication.
-* `TauCeti.SequentCalculus.LKDerivation.exists_image_not_inversion`: negations in the antecedent
-  move to the succedent.
-* `TauCeti.SequentCalculus.LKDerivation.exists_allR_inversion`: inversion of the right universal
-  rule.
-* `TauCeti.SequentCalculus.LKDerivation.exists_cutRank_eq_zero_of_mem`: the identity lemma.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_impL_inversion_left`,
+  {forward}`TauCeti.SequentCalculus.LKDerivation.exists_impL_inversion_right`: inversion of left
+  implication.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_image_not_inversion`: negations in the
+  antecedent move to the succedent.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_allR_inversion`: inversion of the right
+  universal rule.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_cutRank_eq_zero_of_mem`: the identity lemma.
 
 ## References
 
-* Jean H. Gallier, *Logic for Computer Science: Foundations of Automatic Theorem Proving*, second
+* Jean H. Gallier, _Logic for Computer Science: Foundations of Automatic Theorem Proving_, second
   edition, Dover, 2015, Lemmas 6.4.4, 6.4.5 and 6.4.6 (weakening, substitution and inversion for
-  `G1nnf`, preserving height and cut rank).
+  $`\mathbf{G1}^{nnf}`, preserving height and cut rank).
 -/
 
 public section
@@ -68,8 +75,9 @@ variable {L : Language.{u, v}} {Γ Δ : Finset (L.Formula ℕ)}
 /-! ### Substitution and weakening -/
 
 open Classical in
-/-- If the substitution `σ` sends every formula of `Γ` into `Γ'`, then it sends every formula of
-`Γ, χ` into `Γ', χ'` for any `χ'` that `σ` sends `χ` to. -/
+/-- If the substitution {lean}`σ` sends every formula of {lean}`Γ` into {lean}`Γ'`, then it sends
+every formula of $`\Gamma, \chi` into $`\Gamma', \chi'` for any {lean}`χ'` that {lean}`σ` sends
+{lean}`χ` to. -/
 private theorem forall_mem_insert_subst {σ : ℕ → L.Term ℕ} {Γ' : Finset (L.Formula ℕ)}
     {χ χ' : L.Formula ℕ} (hχ : χ.subst σ = χ') (hΓ : ∀ φ ∈ Γ, φ.subst σ ∈ Γ') :
     ∀ φ ∈ insert χ Γ, φ.subst σ ∈ insert χ' Γ' := by
@@ -79,10 +87,11 @@ private theorem forall_mem_insert_subst {σ : ℕ → L.Term ℕ} {Γ' : Finset 
   · exact Finset.mem_insert_of_mem (hΓ φ hφ)
 
 open Classical in
-/-- Substitution and weakening: if a substitution `σ` of terms for the free variables sends every
-formula of `Γ` into `Γ'` and every formula of `Δ` into `Δ'`, then a derivation of `Γ ⇒ Δ` gives a
-derivation of `Γ' ⇒ Δ'` of the same height and cut rank. Eigenvariables of the right universal
-rule are renamed to variables fresh for the new sequent. -/
+/-- Substitution and weakening: if a substitution {lean}`σ` of terms for the free variables sends
+every formula of {lean}`Γ` into {lean}`Γ'` and every formula of {lean}`Δ` into {lean}`Δ'`, then a
+derivation of $`\Gamma \Rightarrow \Delta` gives a derivation of $`\Gamma' \Rightarrow \Delta'` of
+the same height and cut rank. Eigenvariables of the right universal rule are renamed to variables
+fresh for the new sequent. -/
 theorem exists_subst (d : LKDerivation Γ Δ) (σ : ℕ → L.Term ℕ) {Γ' Δ' : Finset (L.Formula ℕ)}
     (hΓ : ∀ φ ∈ Γ, φ.subst σ ∈ Γ') (hΔ : ∀ φ ∈ Δ, φ.subst σ ∈ Δ') :
     ∃ d' : LKDerivation Γ' Δ', d'.height = d.height ∧ d'.cutRank = d.cutRank := by
@@ -122,8 +131,9 @@ theorem exists_subst (d : LKDerivation Γ Δ) (σ : ℕ → L.Term ℕ) {Γ' Δ'
     obtain ⟨d₂, h₂, c₂⟩ := ih₂ σ (forall_mem_insert_subst rfl hΓ) hΔ
     exact ⟨cut _ d₁ d₂, by simp [h₁, h₂], by simp [c₁, c₂]⟩
 
-/-- Weakening: a derivation of `Γ ⇒ Δ` gives a derivation of the same height and cut rank of
-every sequent `Γ' ⇒ Δ'` with `Γ ⊆ Γ'` and `Δ ⊆ Δ'`. -/
+/-- Weakening: a derivation of $`\Gamma \Rightarrow \Delta` gives a derivation of the same height
+and cut rank of every sequent $`\Gamma' \Rightarrow \Delta'` with $`\Gamma \subseteq \Gamma'` and
+$`\Delta \subseteq \Delta'`. -/
 theorem exists_weaken (d : LKDerivation Γ Δ) {Γ' Δ' : Finset (L.Formula ℕ)} (hΓ : Γ ⊆ Γ')
     (hΔ : Δ ⊆ Δ') :
     ∃ d' : LKDerivation Γ' Δ', d'.height = d.height ∧ d'.cutRank = d.cutRank :=
@@ -178,7 +188,8 @@ theorem exists_cutRank_eq_zero_of_mem {φ : L.Formula ℕ} (hΓ : φ ∈ Γ) (h�
 /-! ### Inversion of the implication rules -/
 
 open Classical in
-/-- Inversion of right implication, with the succedent `Δ₀ = Δ, φ → ψ` named for induction. -/
+/-- Inversion of right implication, with the succedent $`\Delta_0 = \Delta, \varphi \to \psi` named
+for induction. -/
 private theorem exists_impR_inversion_aux {φ ψ : L.Formula ℕ} {Δ₀ : Finset (L.Formula ℕ)}
     (d : LKDerivation Γ Δ₀) (Δ : Finset (L.Formula ℕ)) (hΔ₀ : Δ₀ = insert (φ.imp ψ) Δ) :
     ∃ d' : LKDerivation (insert φ Γ) (insert ψ Δ),
@@ -228,8 +239,9 @@ private theorem exists_impR_inversion_aux {φ ψ : L.Formula ℕ} {Δ₀ : Finse
     exact ⟨cut χ d₁ d₂, by simp; omega, by simp; omega⟩
 
 open Classical in
-/-- Inversion of right implication: a derivation of `Γ ⇒ Δ, φ → ψ` gives a derivation of
-`Γ, φ ⇒ Δ, ψ` of no greater height and cut rank. -/
+/-- Inversion of right implication: a derivation of $`\Gamma \Rightarrow \Delta, \varphi \to \psi`
+gives a derivation of $`\Gamma, \varphi \Rightarrow \Delta, \psi` of no greater height and cut rank.
+-/
 theorem exists_impR_inversion {φ ψ : L.Formula ℕ} (d : LKDerivation Γ (insert (φ.imp ψ) Δ)) :
     ∃ d' : LKDerivation (insert φ Γ) (insert ψ Δ),
       d'.height ≤ d.height ∧ d'.cutRank ≤ d.cutRank :=
@@ -237,7 +249,7 @@ theorem exists_impR_inversion {φ ψ : L.Formula ℕ} (d : LKDerivation Γ (inse
 
 open Classical in
 /-- Inversion of left implication towards its left premise, with the antecedent
-`Γ₀ = Γ, φ → ψ` named for induction. -/
+$`\Gamma_0 = \Gamma, \varphi \to \psi` named for induction. -/
 private theorem exists_impL_inversion_left_aux {φ ψ : L.Formula ℕ} {Γ₀ : Finset (L.Formula ℕ)}
     (d : LKDerivation Γ₀ Δ) (Γ : Finset (L.Formula ℕ)) (hΓ₀ : Γ₀ = insert (φ.imp ψ) Γ) :
     ∃ d' : LKDerivation Γ (insert φ Δ), d'.height ≤ d.height ∧ d'.cutRank ≤ d.cutRank := by
@@ -288,16 +300,18 @@ private theorem exists_impL_inversion_left_aux {φ ψ : L.Formula ℕ} {Γ₀ : 
     exact ⟨cut χ d₁ d₂, by simp; omega, by simp; omega⟩
 
 open Classical in
-/-- Inversion of left implication towards its left premise: a derivation of `Γ, φ → ψ ⇒ Δ`
-gives a derivation of `Γ ⇒ Δ, φ` of no greater height and cut rank. -/
+/-- Inversion of left implication towards its left premise: a derivation of
+$`\Gamma, \varphi \to \psi \Rightarrow \Delta` gives a derivation of
+$`\Gamma \Rightarrow \Delta, \varphi` of no greater height and cut rank. -/
 theorem exists_impL_inversion_left {φ ψ : L.Formula ℕ} (d : LKDerivation (insert (φ.imp ψ) Γ) Δ) :
     ∃ d' : LKDerivation Γ (insert φ Δ), d'.height ≤ d.height ∧ d'.cutRank ≤ d.cutRank :=
   exists_impL_inversion_left_aux d Γ rfl
 
 open Classical in
 /-- Negations move from the antecedent to the succedent: a derivation of
-`Γ, ¬δ₁, …, ¬δₘ ⇒ Δ` gives a derivation of `Γ ⇒ Δ, δ₁, …, δₘ` of no greater height and cut rank.
-This is inversion of left implication on each `¬δᵢ = δᵢ → ⊥`. -/
+$`\Gamma, \neg\delta_1, \ldots, \neg\delta_m \Rightarrow \Delta` gives a derivation of
+$`\Gamma \Rightarrow \Delta, \delta_1, \ldots, \delta_m` of no greater height and cut rank. This is
+inversion of left implication on each $`\neg\delta_i = \delta_i \to \bot`. -/
 theorem exists_image_not_inversion (Θ : Finset (L.Formula ℕ))
     (d : LKDerivation (Γ ∪ Θ.image BoundedFormula.not) Δ) :
     ∃ d' : LKDerivation Γ (Δ ∪ Θ), d'.height ≤ d.height ∧ d'.cutRank ≤ d.cutRank := by
@@ -317,7 +331,7 @@ theorem exists_image_not_inversion (Θ : Finset (L.Formula ℕ))
 
 open Classical in
 /-- Inversion of left implication towards its right premise, with the antecedent
-`Γ₀ = Γ, φ → ψ` named for induction. -/
+$`\Gamma_0 = \Gamma, \varphi \to \psi` named for induction. -/
 private theorem exists_impL_inversion_right_aux {φ ψ : L.Formula ℕ} {Γ₀ : Finset (L.Formula ℕ)}
     (d : LKDerivation Γ₀ Δ) (Γ : Finset (L.Formula ℕ)) (hΓ₀ : Γ₀ = insert (φ.imp ψ) Γ) :
     ∃ d' : LKDerivation (insert ψ Γ) Δ, d'.height ≤ d.height ∧ d'.cutRank ≤ d.cutRank := by
@@ -368,8 +382,9 @@ private theorem exists_impL_inversion_right_aux {φ ψ : L.Formula ℕ} {Γ₀ :
     exact ⟨cut χ d₁ d₂, by simp; omega, by simp; omega⟩
 
 open Classical in
-/-- Inversion of left implication towards its right premise: a derivation of `Γ, φ → ψ ⇒ Δ`
-gives a derivation of `Γ, ψ ⇒ Δ` of no greater height and cut rank. -/
+/-- Inversion of left implication towards its right premise: a derivation of
+$`\Gamma, \varphi \to \psi \Rightarrow \Delta` gives a derivation of
+$`\Gamma, \psi \Rightarrow \Delta` of no greater height and cut rank. -/
 theorem exists_impL_inversion_right {φ ψ : L.Formula ℕ} (d : LKDerivation (insert (φ.imp ψ) Γ) Δ) :
     ∃ d' : LKDerivation (insert ψ Γ) Δ, d'.height ≤ d.height ∧ d'.cutRank ≤ d.cutRank :=
   exists_impL_inversion_right_aux d Γ rfl
@@ -377,9 +392,10 @@ theorem exists_impL_inversion_right {φ ψ : L.Formula ℕ} (d : LKDerivation (i
 /-! ### Inversion of the right universal rule -/
 
 open Classical in
-/-- Substitution for an eigenvariable: if `y` occurs free in no formula of `Γ ∪ Δ` and not in
-`χ`, then a derivation of `Γ ⇒ Δ, χ[y]` gives a derivation of `Γ ⇒ Δ, χ[s]` of the same height
-and cut rank, for every term `s`. -/
+/-- Substitution for an eigenvariable: if {lean}`y` occurs free in no formula of
+$`\Gamma \cup \Delta` and not in {lean}`χ`, then a derivation of
+$`\Gamma \Rightarrow \Delta, \chi[y]` gives a derivation of $`\Gamma \Rightarrow \Delta, \chi[s]` of
+the same height and cut rank, for every term {lean}`s`. -/
 private theorem exists_subst_eigenvariable {χ : L.BoundedFormula ℕ 1} {y : ℕ}
     (hχ : y ∉ χ.freeVarFinset) (hy : ∀ θ ∈ Γ ∪ Δ, y ∉ θ.freeVarFinset)
     (d : LKDerivation Γ (insert (χ.inst ![Term.var y]) Δ)) (s : L.Term ℕ) :
@@ -393,8 +409,8 @@ private theorem exists_subst_eigenvariable {χ : L.BoundedFormula ℕ 1} {y : �
   rw [subst_update_inst_var _ hχ, subst_var]
 
 open Classical in
-/-- Inversion of the right universal rule, by strong induction on the height `n`, with the
-succedent `Δ₀ = Δ, ∀'φ` named. -/
+/-- Inversion of the right universal rule, by strong induction on the height {lean}`n`, with the
+succedent $`\Delta_0 = \Delta, \forall'\varphi` named. -/
 private theorem exists_allR_inversion_aux (φ : L.BoundedFormula ℕ 1) (n : ℕ) :
     ∀ {Γ Δ₀ : Finset (L.Formula ℕ)} (d : LKDerivation Γ Δ₀), d.height ≤ n →
       ∀ Δ : Finset (L.Formula ℕ), Δ₀ = insert φ.all Δ → ∀ t : L.Term ℕ,
@@ -450,8 +466,9 @@ private theorem exists_allR_inversion_aux (φ : L.BoundedFormula ℕ 1) (n : ℕ
     exact ⟨cut χ d₁ d₂, by simp; omega, by simp; omega⟩
 
 open Classical in
-/-- Inversion of the right universal rule: a derivation of `Γ ⇒ Δ, ∀'φ` gives, for every term
-`t`, a derivation of `Γ ⇒ Δ, φ[t]` of no greater height and cut rank. -/
+/-- Inversion of the right universal rule: a derivation of
+$`\Gamma \Rightarrow \Delta, \forall'\varphi` gives, for every term {lean}`t`, a derivation of
+$`\Gamma \Rightarrow \Delta, \varphi[t]` of no greater height and cut rank. -/
 theorem exists_allR_inversion {φ : L.BoundedFormula ℕ 1} (d : LKDerivation Γ (insert φ.all Δ))
     (t : L.Term ℕ) :
     ∃ d' : LKDerivation Γ (insert (φ.inst ![t]) Δ),

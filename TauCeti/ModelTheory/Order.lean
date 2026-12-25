@@ -11,43 +11,48 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Ultrafilter.Basic
 import Mathlib.Order.OrderIsoNat
 import TauCeti.ModelTheory.Ultrapower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered structures from the order of a type, and non-well-founded models
 
-Mathlib's `FirstOrder.Language.orderStructure` makes a type with `≤` a structure in the language
-of orders, but it is not an instance, and neither it nor a structure in an expanded language
-`L.sum Language.order` is known to be an `OrderedStructure`. This file supplies both instances.
-Thus, after installing `orderStructure M` and an `L`-structure on `M`, for example
-`FirstOrder.Ring.compatibleRingOfRing M` for the language of rings, the expanded structure on `M`
-interprets `≤` as the order of `M`, and results stated for ordered structures apply to it.
+Mathlib's {name}`FirstOrder.Language.orderStructure` makes a type with $`\le` a structure in the
+language of orders, but it is not an instance, and neither it nor a structure in an expanded
+language {name}`FirstOrder.Language.sum` of $`L` and {name}`FirstOrder.Language.order` is known to
+be an {forward_lean (ns := FirstOrder.Language)}`OrderedStructure`. This file supplies both
+instances. Thus, after installing $`\operatorname{orderStructure}(M)` and an $`L`-structure on $`M`,
+for example $`\operatorname{compatibleRingOfRing}(M)` for the language of rings, the expanded
+structure on $`M` interprets $`\le` as the order of $`M`, and results stated for ordered structures
+apply to it.
 
-It also shows that well-foundedness is not first-order: in any ordered language `L`, every
-infinite linearly ordered `L`-structure is elementarily equivalent to a linearly ordered
-`L`-structure that is not well-founded, and when `L` has countably many symbols, to a countable
-one in any universe. An infinite linear order contains a strictly monotone or strictly antitone
-sequence, so in an ultrapower over a nonprincipal ultrafilter on `ℕ` its shifted copies form a
-strictly decreasing sequence, and by Łoś's theorem the ultrapower is elementarily equivalent to
-the original structure. When `L` is countable, a countable elementary substructure containing this
-sequence, given by the downward Löwenheim–Skolem theorem, yields the required countable model in
-any universe via `Shrink`. Consequently, for an infinite countable well-ordered `L`-structure `M`
-in a countable ordered language `L`, no first-order `L`-theory has, among countable linearly
-ordered structures, exactly the copies of `M` as its models.
+It also shows that well-foundedness is not first-order: in any ordered language $`L`, every infinite
+linearly ordered $`L`-structure is elementarily equivalent to a linearly ordered $`L`-structure that
+is not well-founded, and when $`L` has countably many symbols, to a countable one in any universe.
+An infinite linear order contains a strictly monotone or strictly antitone sequence, so in an
+ultrapower over a nonprincipal ultrafilter on $`\mathbb{N}` its shifted copies form a strictly
+decreasing sequence, and by Łoś's theorem the ultrapower is elementarily equivalent to the original
+structure. When $`L` is countable, a countable elementary substructure containing this sequence,
+given by the downward Löwenheim–Skolem theorem, yields the required countable model in any universe
+via {name}`Shrink`. Consequently, for an infinite countable well-ordered $`L`-structure $`M` in a
+countable ordered language $`L`, no first-order $`L`-theory has, among countable linearly ordered
+structures, exactly the copies of $`M` as its models.
 
 ## Main results
 
-* `FirstOrder.Language.exists_elementarilyEquivalent_not_wellFoundedLT`: every infinite linearly
-  ordered structure in an ordered language is elementarily equivalent to a linearly ordered
+* {forward}`FirstOrder.Language.exists_elementarilyEquivalent_not_wellFoundedLT`: every infinite
+  linearly ordered structure in an ordered language is elementarily equivalent to a linearly ordered
   structure in the same universe that is not well-founded.
-* `FirstOrder.Language.exists_countable_elementarilyEquivalent_not_wellFoundedLT`: in a countable
-  ordered language, every infinite linearly ordered structure is elementarily equivalent to a
-  countable linearly ordered structure, in any universe, that is not well-founded.
-* `FirstOrder.Language.not_exists_theory_model_iff_nonempty_equiv`: in a countable ordered
+* {forward}`FirstOrder.Language.exists_countable_elementarilyEquivalent_not_wellFoundedLT`: in a
+  countable ordered language, every infinite linearly ordered structure is elementarily equivalent
+  to a countable linearly ordered structure, in any universe, that is not well-founded.
+* {forward}`FirstOrder.Language.not_exists_theory_model_iff_nonempty_equiv`: in a countable ordered
   language, no first-order theory has as its countable linearly ordered models exactly the
   structures isomorphic to a given infinite countable well-ordered structure.
-* `TauCeti.not_exists_theory_model_iff_nonempty_orderIso`: for an infinite countable well-order
-  `M`, no first-order theory in the language of orders has as its countable linearly ordered
-  models exactly the orders isomorphic to `M`.
+* {forward}`TauCeti.not_exists_theory_model_iff_nonempty_orderIso`: for an infinite countable
+  well-order $`M`, no first-order theory in the language of orders has as its countable linearly
+  ordered models exactly the orders isomorphic to $`M`.
 -/
 
 public section
@@ -61,12 +66,12 @@ namespace FirstOrder.Language
 theorem finite_linearOrderTheory (L : Language) [L.IsOrdered] : L.linearOrderTheory.Finite := by
   simp [linearOrderTheory, partialOrderTheory, preorderTheory]
 
-/-- The order structure of a type interprets the order symbol `≤` as the order of the type. -/
+/-- The order structure of a type interprets the order symbol $`\le` as the order of the type. -/
 instance orderedStructure_orderStructure (M : Type*) [LE M] :
     @OrderedStructure Language.order M _ _ (orderStructure M) :=
   @OrderedStructure.mk _ _ _ _ (orderStructure M) fun _ ↦ Iff.rfl
 
-/-- Expanding a language by the order symbol preserves the interpretation of `≤`. -/
+/-- Expanding a language by the order symbol preserves the interpretation of $`\le`. -/
 instance orderedStructure_sum {L : Language} {M : Type*} [L.Structure M] [LE M]
     [Language.order.Structure M] [Language.order.OrderedStructure M] :
     (L.sum Language.order).OrderedStructure M :=
@@ -77,7 +82,7 @@ section NonWellFounded
 
 open Cardinal Filter Structure
 
-/-- **Well-foundedness is not first-order.** Every infinite linearly ordered structure in an
+/-- *Well-foundedness is not first-order.* Every infinite linearly ordered structure in an
 ordered language is elementarily equivalent to a linearly ordered structure in the same universe
 that is not well-founded. -/
 theorem exists_elementarilyEquivalent_not_wellFoundedLT (L : Language.{u, v}) [L.IsOrdered]
@@ -112,7 +117,7 @@ theorem exists_elementarilyEquivalent_not_wellFoundedLT (L : Language.{u, v}) [L
   obtain ⟨n, h₁, h₂⟩ := ((hrel _ _).mp h).and hi |>.exists
   exact h₂.not_ge h₁
 
-/-- **Well-foundedness is not first-order (countable model).** Every infinite linearly ordered
+/-- *Well-foundedness is not first-order (countable model).* Every infinite linearly ordered
 structure in a countable ordered language is elementarily equivalent to a countable linearly
 ordered structure, in any universe, that is not well-founded. -/
 theorem exists_countable_elementarilyEquivalent_not_wellFoundedLT (L : Language.{u, v})
@@ -143,10 +148,10 @@ theorem exists_countable_elementarilyEquivalent_not_wellFoundedLT (L : Language.
       (StrongHomClass.elementarilyEquivalent (equivShrink.{w'} S).inducedStructureEquiv)),
     fun _ => hwfS (orderIsoShrink.{w'} S).toOrderEmbedding.wellFoundedLT⟩
 
-/-- **Infinite well-ordered structures are not first-order axiomatizable among countable
-structures.** In any countable ordered language `L`, for an infinite countable well-ordered
-`L`-structure `M`, no first-order `L`-theory has as its countable linearly ordered models, in any
-universe, exactly the `L`-structures isomorphic to `M`. -/
+/-- *Infinite well-ordered structures are not first-order axiomatizable among countable structures.*
+In any countable ordered language {lean}`L`, for an infinite countable well-ordered
+{lean}`L`-structure {lean}`M`, no first-order {lean}`L`-theory has as its countable linearly ordered
+models, in any universe, exactly the {lean}`L`-structures isomorphic to {lean}`M`. -/
 theorem not_exists_theory_model_iff_nonempty_equiv (L : Language.{u, v}) [L.IsOrdered]
     [Countable L.Symbols] (M : Type w) [L.Structure M] [LinearOrder M] [L.OrderedStructure M]
     [WellFoundedLT M] [Infinite M] [Countable M] :
@@ -175,11 +180,13 @@ namespace TauCeti
 
 open FirstOrder FirstOrder.Language
 
-/-- **Infinite well-orders are not first-order axiomatizable among countable structures.** For
-an infinite countable well-order `M`, no first-order theory in the language of orders has as its
-countable linearly ordered models, in any universe, exactly the orders isomorphic to `M`. Contrast
-`TauCeti.exists_sentenceω_realize_iff_nonempty_orderIso` in `TauCeti.ModelTheory.Scott.WellOrder`,
-which gives a single `Lω₁ω` sentence with this property. -/
+/-- *Infinite well-orders are not first-order axiomatizable among countable structures.* For an
+infinite countable well-order {lean}`M`, no first-order theory in the language of orders has as its
+countable linearly ordered models, in any universe, exactly the orders isomorphic to {lean}`M`.
+Contrast
+{name (scope := "TauCeti.ModelTheory.Scott.WellOrder")}`TauCeti.exists_sentenceω_realize_iff_nonempty_orderIso`
+in {module -checked}`TauCeti.ModelTheory.Scott.WellOrder`, which gives a single
+$`L_{\omega_1\omega}` sentence with this property. -/
 theorem not_exists_theory_model_iff_nonempty_orderIso (M : Type w) [LinearOrder M]
     [WellFoundedLT M] [Infinite M] [Countable M] :
     ¬ ∃ T : Language.order.Theory, ∀ (N : Type w') [Language.order.Structure N] [LinearOrder N]

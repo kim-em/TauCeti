@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Polynomial.Sublevel
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.Topology.MetricSpace.Pseudo.Real
 
+set_option doc.verso true
+
 /-!
 # A uniform estimate for families of polynomial paths
 
@@ -42,7 +44,7 @@ variable {ι J : Type*} [Fintype ι] {d : ℕ} {a b r ρ δ ε : ℝ}
 /-- When two paths are small at a common time, one is a fixed multiple
 of the other for all time. -/
 structure ProportionalWhenSmall (Q : J → ℝ → ι → ℝ) (ρ : ℝ) : Prop where
-  /-- The same scalar relates the two paths at every time `u`. -/
+  /-- The same scalar relates the two paths at every time $`u`. -/
   exists_eq_smul (i j : J) (t : ℝ) :
     ‖Q i t‖ < ρ → ‖Q j t‖ < ρ → ∃ c : ℝ, ∀ u, Q j u = c • Q i u
 
@@ -61,8 +63,8 @@ private theorem common_witness_of_le
   rw [hc u t, norm_smul]
   exact (mul_le_mul_of_nonneg_right (hu v (Finset.mem_attach ..)) (norm_nonneg _)).trans hv.le
 
-/-- If one path stays below `ρ` on `S` and each sample has a path below `δ`,
-one path is bounded by `δ` throughout `S`. -/
+/-- If one path stays below {lean}`ρ` on {lean}`S` and each sample has a path below {lean}`δ`,
+one path is bounded by {lean}`δ` throughout {lean}`S`. -/
 theorem ProportionalWhenSmall.exists_common_witness
     (h : ProportionalWhenSmall Q ρ) {S : Finset ℝ}
     {i : J} (hi : ∀ t ∈ S, ‖Q i t‖ < ρ) (hS : ∀ t ∈ S, ∃ j, ‖Q j t‖ < δ) :
@@ -73,10 +75,10 @@ theorem ProportionalWhenSmall.exists_common_witness
   · exact common_witness_of_le h hδ hne hi hS
   exact ⟨i, fun t ht ↦ (hi t ht).le.trans (not_le.mp hδ).le⟩
 
-/-- For paths of degree at most `d` that are proportional when small, assume
-each path reaches `ρ` on the interval. For some `δ ∈ (0, ρ)` depending
-only on `d`, `ε` and `ρ`, the times in `[a, b]` when some `Q i` has norm below `δ`
-have volume at most `ε * (b - a)`. -/
+/-- For paths of degree at most {lean}`d` that are proportional when small, assume each path reaches
+{lean}`ρ` on the interval. For some $`\delta \in (0, \rho)` depending only on {lean}`d`, {lean}`ε`
+and {lean}`ρ`, the times in $`[a, b]` when some $`Q(i)` has norm below $`\delta` have volume at most
+$`\varepsilon \cdot (b - a)`. -/
 theorem exists_family_sublevel_bound (d : ℕ)
     (hε : 0 < ε) (hρ : 0 < ρ) :
     ∃ δ ∈ Ioo 0 ρ, ∀ {ι : Type*} [Fintype ι] {J : Type*}

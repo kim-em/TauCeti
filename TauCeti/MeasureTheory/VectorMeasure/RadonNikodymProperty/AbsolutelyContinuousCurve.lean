@@ -10,6 +10,9 @@ public import TauCeti.MeasureTheory.Function.MetricDerivative.StieltjesMeasure
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 public import TauCeti.Analysis.Sobolev.WeakDeriv.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely continuous curves in spaces with the Radon–Nikodým property
@@ -17,46 +20,48 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 In a real Banach space with the Radon–Nikodým property every absolutely continuous curve is
 differentiable almost everywhere, its derivative is Bochner integrable, and the curve is the
 indefinite integral of its derivative. The derivative is then also the weak derivative, so locally
-absolutely continuous curves belong to `W^{1,1}_loc(ℝ; X)` and locally Lipschitz curves to
-`W^{1,p}_loc(ℝ; X)` for every `p`. This is one half of the characterization of the
-Radon–Nikodým property by differentiability of absolutely continuous (equivalently, Lipschitz)
-curves; for finite-dimensional targets the same conclusions are
-`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_finiteDimensional` and
-`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_finiteDimensional`.
+absolutely continuous curves belong to $`W^{1,1}_{\mathrm{loc}}(\mathbb{R}; X)` and locally
+Lipschitz curves to $`W^{1,p}_{\mathrm{loc}}(\mathbb{R}; X)` for every $`p`. This is one half of the
+characterization of the Radon–Nikodým property by differentiability of absolutely continuous
+(equivalently, Lipschitz) curves; for finite-dimensional targets the same conclusions are
+{name}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_finiteDimensional` and
+{name}`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_finiteDimensional`.
 
-The finite-horizon Stieltjes vector measure `BoundedVariationOn.vectorMeasureIcc` of an absolutely
-continuous curve on `[a, b]` gives `f t - f s` on `(s, t]`, and its variation measure is
-absolutely continuous with respect to Lebesgue measure on `[a, b]`
-(`AbsolutelyContinuousOnInterval.variation_vectorMeasureIcc_absolutelyContinuous`). The
-Radon–Nikodým property provides a Bochner density `g` for it, so `f t = f a + ∫ u in a..t, g u`,
-and the Lebesgue differentiation theorem gives `f' = g` almost everywhere.
+The finite-horizon Stieltjes vector measure {name}`BoundedVariationOn.vectorMeasureIcc` of an
+absolutely continuous curve on $`[a, b]` gives $`f(t) - f(s)` on $`(s, t]`, and its variation
+measure is absolutely continuous with respect to Lebesgue measure on $`[a, b]`
+({name}`AbsolutelyContinuousOnInterval.variation_vectorMeasureIcc_absolutelyContinuous`). The
+Radon–Nikodým property provides a Bochner density $`g` for it, so
+$`f(t) = f(a) + \int_a^t g(u)\,du`, and the Lebesgue differentiation theorem gives $`f' = g` almost
+everywhere.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.ae_differentiableAt_of_hasRNP`: an absolutely continuous curve
-  into a space with the Radon–Nikodým property is differentiable almost everywhere on its
+* {forward}`AbsolutelyContinuousOnInterval.ae_differentiableAt_of_hasRNP`: an absolutely continuous
+  curve into a space with the Radon–Nikodým property is differentiable almost everywhere on its
   interval.
-* `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_hasRNP` and
-  `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_hasRNP`: its derivative is interval
-  integrable and integrates to the increment of the curve.
-* `TauCeti.HasRNP.ae_differentiableAt_of_forall_absolutelyContinuousOnInterval` and
-  `LocallyLipschitz.ae_differentiableAt_of_hasRNP`: locally absolutely continuous and locally
-  Lipschitz curves `ℝ → X` are differentiable almost everywhere.
-* `AbsolutelyContinuousOnInterval.ae_hasDerivAt_of_hasRNP`: an absolutely continuous curve has
-  its derivative as a derivative almost everywhere on its interval.
-* `AbsolutelyContinuousOnInterval.hasWeakLineDerivOn_of_hasRNP`: the derivative of an absolutely
-  continuous curve is its weak derivative on the open interval.
-* `TauCeti.HasRNP.memW1pLoc_of_forall_absolutelyContinuousOnInterval`: a locally absolutely
-  continuous curve `ℝ → X` with locally `Lᵖ` derivative belongs to `W^{1,p}_loc(ℝ; X)`;
-  `TauCeti.HasRNP.memW1pLoc_one_of_forall_absolutelyContinuousOnInterval` is the case `p = 1`,
-  which needs no hypothesis on the derivative, and `LocallyLipschitz.memW1pLoc_of_hasRNP` gives
-  every exponent for locally Lipschitz curves.
+* {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_hasRNP` and
+  {forward}`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_hasRNP`: its derivative is
+  interval integrable and integrates to the increment of the curve.
+* {forward}`TauCeti.HasRNP.ae_differentiableAt_of_forall_absolutelyContinuousOnInterval` and
+  {forward}`LocallyLipschitz.ae_differentiableAt_of_hasRNP`: locally absolutely continuous and
+  locally Lipschitz curves $`\mathbb{R} \to X` are differentiable almost everywhere.
+* {forward}`AbsolutelyContinuousOnInterval.ae_hasDerivAt_of_hasRNP`: an absolutely continuous curve
+  has its derivative as a derivative almost everywhere on its interval.
+* {forward}`AbsolutelyContinuousOnInterval.hasWeakLineDerivOn_of_hasRNP`: the derivative of an
+  absolutely continuous curve is its weak derivative on the open interval.
+* {forward}`TauCeti.HasRNP.memW1pLoc_of_forall_absolutelyContinuousOnInterval`: a locally absolutely
+  continuous curve $`\mathbb{R} \to X` with locally $`L^p` derivative belongs to
+  $`W^{1,p}_{\mathrm{loc}}(\mathbb{R}; X)`;
+  {forward}`TauCeti.HasRNP.memW1pLoc_one_of_forall_absolutelyContinuousOnInterval` is the case
+  $`p = 1`, which needs no hypothesis on the derivative, and
+  {forward}`LocallyLipschitz.memW1pLoc_of_hasRNP` gives every exponent for locally Lipschitz curves.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 1.3.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter III.
 * W. Arendt, C. J. K. Batty, M. Hieber and F. Neubrander, *Vector-valued Laplace Transforms
   and Cauchy Problems*, second edition, Birkhäuser, 2011, Section 1.2.
@@ -71,8 +76,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {f : ℝ → X} 
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- An absolutely continuous curve on `[a, b]` into a space with the Radon–Nikodým property has
-an interval integrable almost-everywhere derivative on `[a, b]`. -/
+/-- An absolutely continuous curve on $`[a, b]` into a space with the Radon–Nikodým property has
+an interval integrable almost-everywhere derivative on $`[a, b]`. -/
 private theorem exists_ae_hasDerivAt_of_hasRNP (hf : AbsolutelyContinuousOnInterval f a b)
     (hX : TauCeti.HasRNP X) (hab : a ≤ b) :
     ∃ g : ℝ → X, IntervalIntegrable g volume a b ∧
@@ -133,7 +138,7 @@ theorem intervalIntegrable_deriv_of_hasRNP (hf : AbsolutelyContinuousOnInterval 
   rw [uIoc_of_le hab] at hmem
   exact (ht (Ioc_subset_Icc_self hmem)).deriv.symm
 
-/-- *Fundamental theorem of calculus* for an absolutely continuous curve in a real normed space
+/-- _Fundamental theorem of calculus_ for an absolutely continuous curve in a real normed space
 with the Radon–Nikodým property: the curve is the integral of its derivative. -/
 theorem integral_deriv_eq_sub_of_hasRNP (hf : AbsolutelyContinuousOnInterval f a b)
     (hX : TauCeti.HasRNP X) : ∫ t in a..b, deriv f t = f b - f a := by
@@ -152,8 +157,8 @@ theorem hasWeakLineDerivOn_of_hasRNP (hf : AbsolutelyContinuousOnInterval f a b)
 
 end AbsolutelyContinuousOnInterval
 
-/-- In a real normed space with the Radon–Nikodým property, a curve `ℝ → X` which is absolutely
-continuous on every compact interval is differentiable almost everywhere. -/
+/-- In a real normed space with the Radon–Nikodým property, a curve $`\mathbb{R} \to X` which is
+absolutely continuous on every compact interval is differentiable almost everywhere. -/
 theorem TauCeti.HasRNP.ae_differentiableAt_of_forall_absolutelyContinuousOnInterval
     (hX : TauCeti.HasRNP X) (hf : ∀ a b, AbsolutelyContinuousOnInterval f a b) :
     ∀ᵐ t, DifferentiableAt ℝ f t := by
@@ -163,15 +168,15 @@ theorem TauCeti.HasRNP.ae_differentiableAt_of_forall_absolutelyContinuousOnInter
   obtain ⟨n, hn⟩ := exists_nat_ge |t|
   exact ht n (by rw [uIcc_of_le (by linarith [abs_nonneg t])]; exact abs_le.1 hn)
 
-/-- In a real normed space with the Radon–Nikodým property, a locally Lipschitz curve `ℝ → X`
-is differentiable almost everywhere. -/
+/-- In a real normed space with the Radon–Nikodým property, a locally Lipschitz curve
+$`\mathbb{R} \to X` is differentiable almost everywhere. -/
 theorem LocallyLipschitz.ae_differentiableAt_of_hasRNP (hf : LocallyLipschitz f)
     (hX : TauCeti.HasRNP X) : ∀ᵐ t, DifferentiableAt ℝ f t :=
   hX.ae_differentiableAt_of_forall_absolutelyContinuousOnInterval hf.absolutelyContinuousOnInterval
 
-/-- In a real normed space with the Radon–Nikodým property, a curve `ℝ → X` which is absolutely
-continuous on every compact interval and whose derivative is locally `Lᵖ` belongs to
-`W^{1,p}_loc(ℝ; X)`. -/
+/-- In a real normed space with the Radon–Nikodým property, a curve $`\mathbb{R} \to X` which is
+absolutely continuous on every compact interval and whose derivative is locally $`L^p` belongs to
+$`W^{1,p}_{\mathrm{loc}}(\mathbb{R}; X)`. -/
 theorem TauCeti.HasRNP.memW1pLoc_of_forall_absolutelyContinuousOnInterval {p : ℝ≥0∞}
     (hX : TauCeti.HasRNP X) (hf : ∀ a b, AbsolutelyContinuousOnInterval f a b)
     (hf' : TauCeti.MemLpLoc p univ (deriv f)) : TauCeti.MemW1pLoc p ⊤ f := by
@@ -185,8 +190,9 @@ theorem TauCeti.HasRNP.memW1pLoc_of_forall_absolutelyContinuousOnInterval {p : �
   rw [Module.Basis.singleton_apply]
   exact (hf _ _).hasWeakLineDerivOn_of_hasRNP hX
 
-/-- In a real normed space with the Radon–Nikodým property, a curve `ℝ → X` which is absolutely
-continuous on every compact interval belongs to `W^{1,1}_loc(ℝ; X)`. -/
+/-- In a real normed space with the Radon–Nikodým property, a curve $`\mathbb{R} \to X` which is
+absolutely continuous on every compact interval belongs to $`W^{1,1}_{\mathrm{loc}}(\mathbb{R}; X)`.
+-/
 theorem TauCeti.HasRNP.memW1pLoc_one_of_forall_absolutelyContinuousOnInterval
     (hX : TauCeti.HasRNP X) (hf : ∀ a b, AbsolutelyContinuousOnInterval f a b) :
     TauCeti.MemW1pLoc 1 ⊤ f := by
@@ -199,8 +205,9 @@ theorem TauCeti.HasRNP.memW1pLoc_one_of_forall_absolutelyContinuousOnInterval
     exact (memLp_one_iff_integrable.2
       ((intervalIntegrable_iff_integrableOn_Icc_of_le hle).1 hi)).memLpLoc
 
-/-- In a real normed space with the Radon–Nikodým property, a locally Lipschitz curve `ℝ → X`
-belongs to `W^{1,p}_loc(ℝ; X)` for every exponent `p`. -/
+/-- In a real normed space with the Radon–Nikodým property, a locally Lipschitz curve
+$`\mathbb{R} \to X` belongs to $`W^{1,p}_{\mathrm{loc}}(\mathbb{R}; X)` for every exponent
+{lean}`p`. -/
 theorem LocallyLipschitz.memW1pLoc_of_hasRNP {p : ℝ≥0∞} (hf : LocallyLipschitz f)
     (hX : TauCeti.HasRNP X) : TauCeti.MemW1pLoc p ⊤ f := by
   have := hX.completeSpace

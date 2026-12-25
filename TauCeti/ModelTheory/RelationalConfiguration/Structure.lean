@@ -7,19 +7,25 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.Basic
 public import TauCeti.ModelTheory.Infinitary.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decoding relational configurations
 
-For a relational language, `RelationalConfiguration.toStructure` and the existing
-`RelationalConfiguration.ofStructure` identify configurations with all structures on the fixed
-carrier. Decoding is explicit: different configurations describe different structures on the
-same type. Empty carriers and nullary relations are included.
+For a relational language,
+{forward (full := TauCeti.RelationalConfiguration.toStructure)}`RelationalConfiguration.toStructure`
+and the existing
+{name (full := TauCeti.RelationalConfiguration.ofStructure)}`RelationalConfiguration.ofStructure`
+identify configurations with all structures on the fixed carrier. Decoding is explicit: different
+configurations describe different structures on the same type. Empty carriers and nullary relations
+are included.
 
-`Equiv.encodeVia` represents a structure on a bijective carrier. It preserves infinitary
+{forward}`Equiv.encodeVia` represents a structure on a bijective carrier. It preserves infinitary
 sentences, so structures in arbitrary universes can be represented on standard finite or
-countably infinite carriers. Transport reuses Mathlib's `Equiv.inducedStructure` and
-`Equiv.inducedStructureEquiv`.
+countably infinite carriers. Transport reuses Mathlib's {name}`Equiv.inducedStructure` and
+{name}`Equiv.inducedStructureEquiv`.
 -/
 
 public section

@@ -8,36 +8,42 @@ module
 public import TauCeti.MeasureTheory.Measure.Haar.Hausdorff
 public import TauCeti.MeasureTheory.OptimalTransport.Brenier.SmallSet
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Mixture.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strict convexity of `W₂ ^ 2` on a Euclidean space
+# Strict convexity of $`W_2^2` on a Euclidean space
 
-On a finite-dimensional real inner product space `E`, Brenier's theorem for sources vanishing on
+On a finite-dimensional real inner product space $`E`, Brenier's theorem for sources vanishing on
 globally Lipschitz graphs over hyperplanes
-(`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_null_lipschitz_graphs`) shows that every optimal
-plan for the cost `edist ^ 2` out of such a law `μ`, into a law at finite `W₂` distance from `μ`,
-is induced by a measurable map. This discharges the map hypothesis of the general strict convexity
-theorem `TauCeti.wassersteinEDist_smul_add_smul_rpow_lt`, so `ν ↦ W₂(μ, ν) ^ 2` is strictly convex
-whenever `μ` gives zero mass to Lipschitz graphs over hyperplanes—in particular whenever `μ`
-vanishes on Borel sets with `dimH A + 1 ≤ finrank ℝ E`, whenever `μ` vanishes on small sets
-(`dimH A ≤ finrank ℝ E - 1`, Agueh–Carlier §3.1, Definition 3.2 and the proof of Proposition 3.5),
-and whenever `μ` is absolutely continuous with respect to an additive Haar measure.
+({name}`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_null_lipschitz_graphs`) shows that every
+optimal plan for the cost {name}`edist` squared out of such a law $`\mu`, into a law at finite
+$`W_2` distance from $`\mu`, is induced by a measurable map. This discharges the map hypothesis of
+the general strict convexity theorem {name}`TauCeti.wassersteinEDist_smul_add_smul_rpow_lt`, so
+$`\nu \mapsto W_2(\mu, \nu)^2` is strictly convex whenever $`\mu` gives zero mass to Lipschitz
+graphs over hyperplanes—in particular whenever $`\mu` vanishes on Borel sets with
+$`\operatorname{dimH}(A) + 1 \le \operatorname{finrank}(\mathbb{R}, E)`, whenever $`\mu` vanishes on
+small sets ($`\operatorname{dimH}(A) \le \operatorname{finrank}(\mathbb{R}, E) - 1`, Agueh–Carlier
+§3.1, Definition 3.2 and the proof of Proposition 3.5), and whenever $`\mu` is absolutely continuous
+with respect to an additive Haar measure.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt_of_null_lipschitz_graphs`,
-  `TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_add_one_le`, and
-  `TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_le` — strict convexity of
-  `ν ↦ W₂(μ, ν) ^ 2` when `μ` vanishes on Lipschitz hypersurface graphs or small sets;
-* `TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt` — strict convexity of `ν ↦ W₂(μ, ν) ^ 2`
-  for an absolutely continuous `μ`.
+* {forward}`TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt_of_null_lipschitz_graphs`,
+  {forward}`TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_add_one_le`, and
+  {forward}`TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_le` — strict convexity of
+  $`\nu \mapsto W_2(\mu, \nu)^2` when $`\mu` vanishes on Lipschitz hypersurface graphs or small
+  sets;
+* {forward}`TauCeti.wassersteinEDist_two_smul_add_smul_sq_lt` — strict convexity of
+  $`\nu \mapsto W_2(\mu, \nu)^2` for an absolutely continuous $`\mu`.
 
 ## References
 
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43 (2011),
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43 (2011),
   904–924, §3.1 (Definition 3.2 and the proof of Proposition 3.5).
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, Chapter 7,
-  for strict convexity of `ν ↦ W₂(μ, ν) ^ 2` through Brenier's theorem.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, Chapter 7,
+  for strict convexity of $`\nu \mapsto W_2(\mu, \nu)^2` through Brenier's theorem.
 -/
 
 public section
@@ -52,11 +58,13 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Strict convexity of `ν ↦ W₂(μ, ν) ^ 2` for a source vanishing on Lipschitz hypersurfaces.**
-On a finite-dimensional real inner product space `E`, let `μ` be a probability law that gives mass
-`0` to every globally Lipschitz graph over the orthogonal complement of a unit vector, and let
-`ν₀ ≠ ν₁` be probability laws at finite `W₂` distance from `μ`. For nonzero weights with
-`a + b = 1`, `W₂(μ, a • ν₀ + b • ν₁) ^ 2 < a * W₂(μ, ν₀) ^ 2 + b * W₂(μ, ν₁) ^ 2`. -/
+/-- *Strict convexity of $`\nu \mapsto W_2(\mu, \nu)^2` for a source vanishing on Lipschitz
+hypersurfaces.* On a finite-dimensional real inner product space {lean}`E`, let {lean}`μ` be a
+probability law that gives mass $`0` to every globally Lipschitz graph over the orthogonal
+complement of a unit vector, and let $`\nu_0 \ne \nu_1` be probability laws at finite $`W_2`
+distance from {lean}`μ`. For nonzero weights with $`a + b = 1`,
+$`W_2(\mu, a \cdot \nu_0 + b \cdot \nu_1)^2 < a \cdot W_2(\mu, \nu_0)^2 + b \cdot W_2(\mu, \nu_1)^2`.
+-/
 theorem wassersteinEDist_two_smul_add_smul_sq_lt_of_null_lipschitz_graphs {μ ν₀ ν₁ : Measure E}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν₀] [IsProbabilityMeasure ν₁]
     (hμ : ∀ (v : E), ‖v‖ = 1 → ∀ (K : ℝ≥0) (g : (ℝ ∙ v)ᗮ → ℝ), LipschitzWith K g →
@@ -80,10 +88,10 @@ theorem wassersteinEDist_two_smul_add_smul_sq_lt_of_null_lipschitz_graphs {μ ν
   obtain ⟨T, hT, hπT⟩ := hπ.exists_eq_graphPlan_of_null_lipschitz_graphs hμ hfin
   exact ⟨T, hT.aemeasurable, hπT⟩
 
-/-- **Strict convexity of `ν ↦ W₂(μ, ν) ^ 2` when `μ` vanishes on Borel sets with
-`dimH A + 1 ≤ finrank ℝ E`.** The hypothesis `hμ` is satisfiable by probability measures in every
-finite dimension (holding vacuously when `finrank ℝ E = 0`, where `ν₀ ≠ ν₁` is impossible for
-probability laws). -/
+/-- *Strict convexity of $`\nu \mapsto W_2(\mu, \nu)^2` when {lean}`μ` vanishes on Borel sets with
+$`\operatorname{dimH}(A) + 1 \le \operatorname{finrank}(\mathbb{R}, E)`.* The hypothesis {lean}`hμ`
+is satisfiable by probability measures in every finite dimension (holding vacuously when
+{lean}`finrank ℝ E = 0`, where $`\nu_0 \ne \nu_1` is impossible for probability laws). -/
 theorem wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_add_one_le {μ ν₀ ν₁ : Measure E}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν₀] [IsProbabilityMeasure ν₁]
     (hμ : ∀ A, MeasurableSet A → dimH A + 1 ≤ (finrank ℝ E : ℝ≥0∞) → μ A = 0)
@@ -95,9 +103,9 @@ theorem wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_add_one_le {μ ν₀ ν
     (fun _ hv _ _ hg => measure_range_add_smul_eq_zero_of_dimH_add_one_le hμ hv hg)
     hab ha hb h₀ h₁ hne
 
-/-- **Strict convexity of `ν ↦ W₂(μ, ν) ^ 2` when `μ` vanishes on small sets
-(`dimH A ≤ finrank ℝ E - 1`)** (Agueh–Carlier, §3.1, Definition 3.2 and the proof of
-Proposition 3.5). -/
+/-- *Strict convexity of $`\nu \mapsto W_2(\mu, \nu)^2` when {lean}`μ` vanishes on small sets
+($`\operatorname{dimH}(A) \le \operatorname{finrank}(\mathbb{R}, E) - 1`)* (Agueh–Carlier, §3.1,
+Definition 3.2 and the proof of Proposition 3.5). -/
 theorem wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_le {μ ν₀ ν₁ : Measure E}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν₀] [IsProbabilityMeasure ν₁]
     (hμ : ∀ A, MeasurableSet A → dimH A ≤ ((finrank ℝ E - 1 : ℕ) : ℝ≥0∞) → μ A = 0)
@@ -111,11 +119,12 @@ theorem wassersteinEDist_two_smul_add_smul_sq_lt_of_dimH_le {μ ν₀ ν₁ : Me
         ENNReal.le_sub_of_add_le_right ENNReal.one_ne_top hdim))
     hab ha hb h₀ h₁ hne
 
-/-- **Strict convexity of `ν ↦ W₂(μ, ν) ^ 2` for an absolutely continuous `μ`.** On a
-finite-dimensional real inner product space, let `μ` be a probability law absolutely continuous
-with respect to an additive Haar measure, and let `ν₀ ≠ ν₁` be probability laws at finite `W₂`
-distance from `μ`. For nonzero weights with `a + b = 1`,
-`W₂(μ, a • ν₀ + b • ν₁) ^ 2 < a * W₂(μ, ν₀) ^ 2 + b * W₂(μ, ν₁) ^ 2`. -/
+/-- *Strict convexity of $`\nu \mapsto W_2(\mu, \nu)^2` for an absolutely continuous {lean}`μ`.* On
+a finite-dimensional real inner product space, let {lean}`μ` be a probability law absolutely
+continuous with respect to an additive Haar measure, and let $`\nu_0 \ne \nu_1` be probability laws
+at finite $`W_2` distance from {lean}`μ`. For nonzero weights with $`a + b = 1`,
+$`W_2(\mu, a \cdot \nu_0 + b \cdot \nu_1)^2 < a \cdot W_2(\mu, \nu_0)^2 + b \cdot W_2(\mu, \nu_1)^2`.
+-/
 theorem wassersteinEDist_two_smul_add_smul_sq_lt {ρ : Measure E} [ρ.IsAddHaarMeasure]
     {μ ν₀ ν₁ : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν₀]
     [IsProbabilityMeasure ν₁] (hμ : μ ≪ ρ) {a b : ℝ≥0∞} (hab : a + b = 1) (ha : a ≠ 0)

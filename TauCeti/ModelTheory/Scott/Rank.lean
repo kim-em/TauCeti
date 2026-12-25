@@ -7,34 +7,41 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.AllLevels
 public import TauCeti.ModelTheory.Scott.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal Scott rank
 
-The orbit rank of a finite tuple is the least back-and-forth level at which its class
-inside its own structure agrees with its class at every ordinal level. The internal
-Scott rank is the supremum of the successors of these tuple ranks, over all tuple
-lengths. Both ranks live in the universe of the structure and are invariant under
-isomorphism between structures in the same universe (`FirstOrder.Language.Equiv.orbitRank_comp`,
-`FirstOrder.Language.Equiv.internalScottRank_eq`).
+The orbit rank of a finite tuple is the least back-and-forth level at which its class inside its own
+structure agrees with its class at every ordinal level. The internal Scott rank is the supremum of
+the successors of these tuple ranks, over all tuple lengths. Both ranks live in the universe of the
+structure and are invariant under isomorphism between structures in the same universe
+({forward}`FirstOrder.Language.Equiv.orbitRank_comp`,
+{forward}`FirstOrder.Language.Equiv.internalScottRank_eq`).
 
 The least simultaneous stabilization level is the supremum of the tuple ranks.
 Consequently the internal Scott rank lies between that level and its successor,
-and is below `ω₁` for every countable structure. No countability assumption on the
+and is below $`\omega_1` for every countable structure. No countability assumption on the
 relational language is needed for these rank comparisons.
 
 For a countable structure, the back-and-forth class of a tuple at any orbit-stable level, in
 particular at its orbit rank, is exactly its automorphism orbit.
 
-The all-levels condition in `orbitStable` is essential: a single tuple's class can
-agree at two consecutive levels and still split later. Simultaneous stabilization
-at all tuple lengths, supplied by `SelfStabilizesCompletely`, does propagate.
+The all-levels condition in {forward (full := TauCeti.orbitStable)}`orbitStable` is essential: a
+single tuple's class can agree at two consecutive levels and still split later. Simultaneous
+stabilization at all tuple lengths, supplied by {forward}`TauCeti.SelfStabilizesCompletely`, does
+propagate.
 
-The rank convention follows Cameron Freer's `cameronfreer/infinitary-logic`, checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, `InfinitaryLogic/Scott/OrbitRank.lean`
-and `InfinitaryLogic/Scott/OrbitRankStabilization.lean`. Here tuples of all lengths
-are indexed by a sigma type, and existence comes from the existing internal
-stabilization API.
+The rank convention follows Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic), checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+[InfinitaryLogic/Scott/OrbitRank.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Scott/OrbitRank.lean)
+and
+[InfinitaryLogic/Scott/OrbitRankStabilization.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Scott/OrbitRankStabilization.lean).
+Here tuples of all lengths are indexed by a sigma type, and existence comes from the existing
+internal stabilization API.
 -/
 
 public section
@@ -49,13 +56,13 @@ open scoped Ordinal
 variable {L : Language.{u, v}} [L.IsRelational]
 variable {M : Type w} [L.Structure M] {n : ℕ}
 
-/-- The levels at which the internal back-and-forth class of `a` already agrees
+/-- The levels at which the internal back-and-forth class of {lean}`a` already agrees
 with its class at every ordinal level. -/
 def orbitStable (a : Fin n → M) : Set Ordinal.{w} :=
   {α | ∀ b : Fin n → M, BFEquiv (L := L) α n a b →
     ∀ β : Ordinal.{w}, BFEquiv (L := L) β n a b}
 
-/-- Membership in `orbitStable` is the all-levels upgrade property for a tuple. -/
+/-- Membership in {name}`orbitStable` is the all-levels upgrade property for a tuple. -/
 @[simp]
 theorem mem_orbitStable_iff (a : Fin n → M) (α : Ordinal.{w}) :
     α ∈ orbitStable (L := L) a ↔
@@ -111,22 +118,22 @@ section Countable
 
 variable [Countable M]
 
-/-- In a countable structure, a level is orbit-stable for `a` exactly when every tuple
-back-and-forth equivalent to `a` at that level lies in the automorphism orbit of `a`. -/
+/-- In a countable structure, a level is orbit-stable for {lean}`a` exactly when every tuple
+back-and-forth equivalent to {lean}`a` at that level lies in the automorphism orbit of {lean}`a`. -/
 theorem mem_orbitStable_iff_of_countable (a : Fin n → M) (α : Ordinal.{w}) :
     α ∈ orbitStable (L := L) a ↔
       ∀ b : Fin n → M, BFEquiv (L := L) α n a b → ∃ σ : M ≃[L] M, σ ∘ a = b := by
   simp only [mem_orbitStable_iff, ← bfEquiv_all_iff_exists_equiv_comp_eq]
 
-/-- In a countable structure, the back-and-forth class of `a` at an orbit-stable level is the
-automorphism orbit of `a`. -/
+/-- In a countable structure, the back-and-forth class of {lean}`a` at an orbit-stable level is the
+automorphism orbit of {lean}`a`. -/
 theorem bfEquiv_iff_exists_equiv_comp_eq_of_mem_orbitStable {a b : Fin n → M}
     {α : Ordinal.{w}} (hα : α ∈ orbitStable (L := L) a) :
     BFEquiv (L := L) α n a b ↔ ∃ σ : M ≃[L] M, σ ∘ a = b :=
   ⟨(mem_orbitStable_iff_of_countable a α).mp hα b, fun ⟨σ, hσ⟩ => hσ ▸ σ.bfEquiv α a⟩
 
-/-- In a countable structure, the back-and-forth class of `a` at its orbit rank is the
-automorphism orbit of `a`. -/
+/-- In a countable structure, the back-and-forth class of {lean}`a` at its orbit rank is the
+automorphism orbit of {lean}`a`. -/
 theorem bfEquiv_orbitRank_iff_exists_equiv_comp_eq (a b : Fin n → M) :
     BFEquiv (L := L) (orbitRank (L := L) a) n a b ↔ ∃ σ : M ≃[L] M, σ ∘ a = b :=
   bfEquiv_iff_exists_equiv_comp_eq_of_mem_orbitStable (orbitRank_mem_orbitStable a)
@@ -164,8 +171,8 @@ theorem internalScottRank_def :
     internalScottRank (L := L) M =
       ⨆ p : Σ n, Fin n → M, orbitRank (L := L) p.2 + 1 := (rfl)
 
-/-- The internal Scott rank is at most `α` exactly when every finite tuple has orbit rank
-strictly below `α`. -/
+/-- The internal Scott rank is at most {lean}`α` exactly when every finite tuple has orbit rank
+strictly below {lean}`α`. -/
 @[simp]
 theorem internalScottRank_le_iff (α : Ordinal.{w}) :
     internalScottRank (L := L) M ≤ α ↔
@@ -181,8 +188,8 @@ theorem orbitRank_lt_internalScottRank (a : Fin n → M) :
   exact (lt_add_one _).trans_le
     (Ordinal.le_iSup (fun p : Σ n, Fin n → M => orbitRank (L := L) p.2 + 1) ⟨n, a⟩)
 
-/-- If every tuple is orbit-stable at `α` and some tuple has orbit rank `α`, then the
-internal Scott rank is exactly the successor of `α`. -/
+/-- If every tuple is orbit-stable at {lean}`α` and some tuple has orbit rank {lean}`α`, then the
+internal Scott rank is exactly the successor of {lean}`α`. -/
 theorem internalScottRank_eq_add_one_of_mem_orbitStable_of_orbitRank_eq {m : ℕ} {a₀ : Fin m → M}
     {α : Ordinal.{w}}
     (hα : ∀ n (a : Fin n → M), α ∈ orbitStable (L := L) a)

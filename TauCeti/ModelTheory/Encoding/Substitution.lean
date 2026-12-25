@@ -9,82 +9,107 @@ public import TauCeti.ModelTheory.Encoding.BoundedFormula
 public import TauCeti.ModelTheory.Encoding.BoundedTerm
 import TauCeti.Computability.Partrec.List
 import TauCeti.Data.List.Modify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution, relabelling and bound-variable shifting on codes of formulas
 
-Substituting terms for the free variables of a bounded formula (`BoundedFormula.subst`), relabelling
-its free variables into free variables and new bound variables (`BoundedFormula.relabel`) and
-raising its bound variables (`BoundedFormula.liftAt`) are maps of terms along Mathlib's
-`BoundedFormula.mapTermRel`, which keep the relation symbols and raise the number of bound
-variables by a constant `d` (`0`, `n` and `n'` respectively). This file shows that such maps act on
-codes of formulas (`FirstOrder.Language.BoundedFormula.code`) by explicit functions on natural
-numbers, which are primitive recursive, respectively computable, when the map of terms is.
+Substituting terms for the free variables of a bounded formula
+({name (full := FirstOrder.Language.BoundedFormula.subst)}`BoundedFormula.subst`), relabelling its
+free variables into free variables and new bound variables
+({name (full := FirstOrder.Language.BoundedFormula.relabel)}`BoundedFormula.relabel`) and raising
+its bound variables
+({name (full := FirstOrder.Language.BoundedFormula.liftAt)}`BoundedFormula.liftAt`) are maps of
+terms along Mathlib's
+{name (full := FirstOrder.Language.BoundedFormula.mapTermRel)}`BoundedFormula.mapTermRel`, which
+keep the relation symbols and raise the number of bound variables by a constant $`d` ($`0`, $`n` and
+$`n'` respectively). This file shows that such maps act on codes of formulas
+({name}`FirstOrder.Language.BoundedFormula.code`) by explicit functions on natural numbers, which
+are primitive recursive, respectively computable, when the map of terms is.
 
 ## The action on list encodings
 
-Mathlib's list encoding (`BoundedFormula.listEncode`) spells a formula with `k` bound variables
-as letters of three kinds: terms `⟨k', t⟩` with `k'` bound-variable slots, relation symbols, and
-natural numbers. A number letter is the number of bound variables of an atomic formula when it
-directly follows a relation letter; otherwise `0` marks an implication, `1` a universal
-quantifier, and `k' + 2` falsum with `k'` bound variables. A map of terms `ft` raising the number
-of bound variables by `d`, from `k'` to `g k' = k' + d`, therefore acts letter by letter: it
-replaces each term letter `⟨k', t⟩` by `⟨g k', ft k' t⟩`, keeps the relation letters, the marker
-`0` and the marker `1`, and adds `d` to the other number letters. That a number letter directly
-follows a relation letter is the only context this action depends on.
+Mathlib's list encoding
+({name (full := FirstOrder.Language.BoundedFormula.listEncode)}`BoundedFormula.listEncode`) spells a
+formula with $`k` bound variables as letters of three kinds: terms $`\langle k', t\rangle` with
+$`k'` bound-variable slots, relation symbols, and natural numbers. A number letter is the number of
+bound variables of an atomic formula when it directly follows a relation letter; otherwise $`0`
+marks an implication, $`1` a universal quantifier, and $`k' + 2` falsum with $`k'` bound variables.
+A map of terms $`ft` raising the number of bound variables by $`d`, from $`k'` to $`g(k') = k' + d`,
+therefore acts letter by letter: it replaces each term letter $`\langle k', t\rangle` by
+$`\langle g k', ft k' t\rangle`, keeps the relation letters, the marker $`0` and the marker $`1`,
+and adds $`d` to the other number letters. That a number letter directly follows a relation letter
+is the only context this action depends on.
 
 ## Main definitions
 
-* `TauCeti.FormulaCode.mapTerms`: the letter-by-letter action of a map of term letters raising
-  the number of bound variables by `d`, as an operation on codes of formulas.
-* `TauCeti.FormulaCode.subst`, `TauCeti.FormulaCode.liftAt`, `TauCeti.FormulaCode.relabel`:
-  substitution, raising bound variables and relabelling on codes.
+* {forward}`TauCeti.FormulaCode.mapTerms`: the letter-by-letter action of a map of term letters
+  raising the number of bound variables by $`d`, as an operation on codes of formulas.
+* {forward}`TauCeti.FormulaCode.subst`, {forward}`TauCeti.FormulaCode.liftAt`,
+  {forward}`TauCeti.FormulaCode.relabel`: substitution, raising bound variables and relabelling on
+  codes.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.code_mapTermRel`: the code of a formula mapped along a map of
-  terms raising the number of bound variables by `d` is `TauCeti.FormulaCode.mapTerms` applied to
-  its code.
-* `FirstOrder.Language.BoundedFormula.code_subst`, `code_liftAt`, `code_relabel`, and
-  `FirstOrder.Language.Formula.code_relabel`: the codes of substituted, lifted and relabelled
-  formulas.
-* `TauCeti.FormulaCode.primrec₂_mapTerms`, `TauCeti.FormulaCode.computable₂_mapTerms`: the
-  operation on codes is primitive recursive, respectively computable, when the map of term letters
-  and the shift are, uniformly in a parameter.
-* `TauCeti.FormulaCode.primrec₂_subst`, `TauCeti.FormulaCode.computable₂_subst` (and
-  `primrec_subst`, `computable_subst` without parameter): substitution of primitive-recursively,
-  respectively computably, given terms is primitive recursive, respectively computable, on codes;
-  `TauCeti.FormulaCode.primrec₂_subst_fin` substitutes a finite table of terms, jointly in the
-  table and the code.
-* `TauCeti.FormulaCode.primrec₂_liftAt`, `TauCeti.FormulaCode.primrec_liftAt`: raising bound
-  variables is primitive recursive on codes, jointly in the shift, the threshold and the code.
-* `TauCeti.FormulaCode.primrec₂_relabel`, `TauCeti.FormulaCode.computable₂_relabel` (and
-  `primrec_relabel`, `computable_relabel` without parameter): relabelling along a
-  primitive-recursive, respectively computable, map is primitive recursive, respectively
-  computable, on codes.
+* {forward}`FirstOrder.Language.BoundedFormula.code_mapTermRel`: the code of a formula mapped along
+  a map of terms raising the number of bound variables by $`d` is
+  {forward}`TauCeti.FormulaCode.mapTerms` applied to its code.
+* {forward}`FirstOrder.Language.BoundedFormula.code_subst`,
+  {forward (full := FirstOrder.Language.BoundedFormula.code_liftAt)}`code_liftAt`,
+  {forward (full := FirstOrder.Language.BoundedFormula.code_relabel)}`code_relabel`, and
+  {forward}`FirstOrder.Language.Formula.code_relabel`: the codes of substituted, lifted and
+  relabelled formulas.
+* {forward}`TauCeti.FormulaCode.primrec₂_mapTerms`,
+  {forward}`TauCeti.FormulaCode.computable₂_mapTerms`: the operation on codes is primitive
+  recursive, respectively computable, when the map of term letters and the shift are, uniformly in a
+  parameter.
+* {forward}`TauCeti.FormulaCode.primrec₂_subst`, {forward}`TauCeti.FormulaCode.computable₂_subst`
+  (and {forward (full := TauCeti.FormulaCode.primrec_subst)}`primrec_subst`,
+  {forward (full := TauCeti.FormulaCode.computable_subst)}`computable_subst` without parameter):
+  substitution of primitive-recursively, respectively computably, given terms is primitive
+  recursive, respectively computable, on codes; {forward}`TauCeti.FormulaCode.primrec₂_subst_fin`
+  substitutes a finite table of terms, jointly in the table and the code.
+* {forward}`TauCeti.FormulaCode.primrec₂_liftAt`, {forward}`TauCeti.FormulaCode.primrec_liftAt`:
+  raising bound variables is primitive recursive on codes, jointly in the shift, the threshold and
+  the code.
+* {forward}`TauCeti.FormulaCode.primrec₂_relabel`,
+  {forward}`TauCeti.FormulaCode.computable₂_relabel` (and
+  {forward (full := TauCeti.FormulaCode.primrec_relabel)}`primrec_relabel`,
+  {forward (full := TauCeti.FormulaCode.computable_relabel)}`computable_relabel` without parameter):
+  relabelling along a primitive-recursive, respectively computable, map is primitive recursive,
+  respectively computable, on codes.
 
-Other maps of terms along `BoundedFormula.mapTermRel` that keep the language and the relation
-symbols and raise the number of bound variables by a constant are handled by
-`FirstOrder.Language.BoundedFormula.code_mapTermRel` in the same way; maps that change the
-language or the relation symbols, such as `LHom.onBoundedFormula`, are not covered. Mathlib's
-`BoundedFormula.realize_subst`, `BoundedFormula.realize_relabel` and
-`BoundedFormula.realize_liftAt` give the semantics of the formulas these codes denote.
+Other maps of terms along
+{name (full := FirstOrder.Language.BoundedFormula.mapTermRel)}`BoundedFormula.mapTermRel` that keep
+the language and the relation symbols and raise the number of bound variables by a constant are
+handled by {forward}`FirstOrder.Language.BoundedFormula.code_mapTermRel` in the same way; maps that
+change the language or the relation symbols, such as
+{name (full := FirstOrder.Language.LHom.onBoundedFormula)}`LHom.onBoundedFormula`, are not covered.
+Mathlib's
+{name (scope := "Mathlib.ModelTheory.Semantics")}`FirstOrder.Language.BoundedFormula.realize_subst`,
+{name (scope := "Mathlib.ModelTheory.Semantics")}`FirstOrder.Language.BoundedFormula.realize_relabel`
+and
+{name (scope := "Mathlib.ModelTheory.Semantics")}`FirstOrder.Language.BoundedFormula.realize_liftAt`
+give the semantics of the formulas these codes denote.
 
 ## Implementation notes
 
-The operations on codes decode the list of letters of a code, act on it and encode the result;
-on numbers that do not decode to a list of letters they act on the empty list. They are meaningful
-on codes of formulas, where `code_mapTermRel` describes them. The letter-by-letter action is
-computed by first flagging each letter that directly follows a relation letter, by a right fold
-that does not depend on the map of terms, and then mapping over the flagged letters; so a map of
-terms that is only computable gives a computable operation on codes.
+The operations on codes decode the list of letters of a code, act on it and encode the result; on
+numbers that do not decode to a list of letters they act on the empty list. They are meaningful on
+codes of formulas, where
+{forward (full := FirstOrder.Language.BoundedFormula.code_mapTermRel)}`code_mapTermRel` describes
+them. The letter-by-letter action is computed by first flagging each letter that directly follows a
+relation letter, by a right fold that does not depend on the map of terms, and then mapping over the
+flagged letters; so a map of terms that is only computable gives a computable operation on codes.
 
 ## References
 
-The list encoding of formulas is that of `Mathlib.ModelTheory.Encoding`; the operations on bounded
-formulas are those of `Mathlib.ModelTheory.Syntax`. The language of groups with coefficients,
-whose formulas these codes are meant for, is that of Kharlampovich and Myasnikov,
-*Implicit function theorem over free groups*, §2.3.
+The list encoding of formulas is that of {module}`Mathlib.ModelTheory.Encoding`; the operations on
+bounded formulas are those of {module}`Mathlib.ModelTheory.Syntax`. The language of groups with
+coefficients, whose formulas these codes are meant for, is that of Kharlampovich and Myasnikov,
+_Implicit function theorem over free groups_, §2.3.
 -/
 
 public section
@@ -107,20 +132,21 @@ private def flagAfterRel (l : List ((Σ k, L.Term (α ⊕ Fin k)) ⊕ ((Σ n, L.
     List (((Σ k, L.Term (α ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ)) × Bool) :=
   l.foldr (fun x s => (x, false) :: cond (isRel x) (s.modifyHead fun p => (p.1, true)) s) []
 
-/-- The action of a map `T` of term letters raising the number of bound variables by `d` on a
-flagged letter: term letters are mapped by `T`, relation letters kept, and a number letter is
-raised by `d` when it follows a relation letter or is at least `2`. -/
+/-- The action of a map {lean}`T` of term letters raising the number of bound variables by {lean}`d`
+on a flagged letter: term letters are mapped by {lean}`T`, relation letters kept, and a number
+letter is raised by {lean}`d` when it follows a relation letter or is at least $`2`. -/
 private def mapLetter (T : (Σ k, L.Term (α ⊕ Fin k)) → Σ k, L.Term (β ⊕ Fin k)) (d : ℕ)
     (p : ((Σ k, L.Term (α ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ)) × Bool) :
     (Σ k, L.Term (β ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ) :=
   Sum.map T (Sum.map id fun k => if p.2 = true ∨ 2 ≤ k then k + d else k) p.1
 
-/-- The action on list encodings of formulas of a map `T` of term letters raising the number of
-bound variables by `d`: term letters are mapped by `T`, relation letters and the markers `0` of
-implication and `1` of universal quantification are kept, and the other number letters (the
-numbers of bound variables of atomic formulas, which directly follow their relation letters, and
-the letters `k + 2` of falsum) are raised by `d`. On the list encoding of a formula it is the
-action of `BoundedFormula.mapTermRel` (`listEncode_mapTermRel`). -/
+/-- The action on list encodings of formulas of a map {lean}`T` of term letters raising the number
+of bound variables by {lean}`d`: term letters are mapped by {lean}`T`, relation letters and the
+markers $`0` of implication and $`1` of universal quantification are kept, and the other number
+letters (the numbers of bound variables of atomic formulas, which directly follow their relation
+letters, and the letters $`k + 2` of falsum) are raised by {lean}`d`. On the list encoding of a
+formula it is the action of {name}`BoundedFormula.mapTermRel`
+({forward}`FirstOrder.Language.BoundedFormula.listEncode_mapTermRel`). -/
 private def mapListEncode (T : (Σ k, L.Term (α ⊕ Fin k)) → Σ k, L.Term (β ⊕ Fin k)) (d : ℕ)
     (l : List ((Σ k, L.Term (α ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ))) :
     List ((Σ k, L.Term (β ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ)) :=
@@ -217,9 +243,9 @@ private theorem isRel_getLast?_listEncode {n : ℕ} (φ : L.BoundedFormula α n)
       List.getLast?_append_of_ne_nil _ (listEncode_ne_nil φ)]
     exact ih
 
-/-- A map of terms `ft` raising the number of bound variables by `d` and keeping the relation
-symbols acts on list encodings letter by letter, by `mapListEncode` with the map
-`⟨k, t⟩ ↦ ⟨g k, ft k t⟩` of term letters. -/
+/-- A map of terms {lean}`ft` raising the number of bound variables by {lean}`d` and keeping the
+relation symbols acts on list encodings letter by letter, by {name}`mapListEncode` with the map
+$`\langle k, t\rangle \mapsto \langle g k, ft k t\rangle` of term letters. -/
 private theorem listEncode_mapTermRel {g : ℕ → ℕ} (d : ℕ) (hg : ∀ k, g k = k + d)
     (ft : ∀ k, L.Term (α ⊕ Fin k) → L.Term (β ⊕ Fin (g k)))
     (h : ∀ k, L.BoundedFormula β (g (k + 1)) → L.BoundedFormula β (g k + 1))
@@ -258,12 +284,12 @@ section Encodable
 variable [Encodable α] [Encodable β] [Encodable (Σ i, L.Functions i)]
   [Encodable (Σ i, L.Relations i)]
 
-/-- The operation on codes of formulas of a map `T` of term letters raising the number of bound
-variables by `d`. It raises the number of bound variables recorded in the code by `d`, and acts on
-the decoded list of letters (empty when the number codes no list of letters) letter by letter:
-term letters are mapped by `T`, relation letters and the markers `0` and `1` are kept, and the
-other number letters are raised by `d`. On the code of a formula it is the action of
-`BoundedFormula.mapTermRel` (`BoundedFormula.code_mapTermRel`). -/
+/-- The operation on codes of formulas of a map {lean}`T` of term letters raising the number of
+bound variables by {lean}`d`. It raises the number of bound variables recorded in the code by
+{lean}`d`, and acts on the decoded list of letters (empty when the number codes no list of letters)
+letter by letter: term letters are mapped by {lean}`T`, relation letters and the markers $`0` and
+$`1` are kept, and the other number letters are raised by {lean}`d`. On the code of a formula it is
+the action of {name}`BoundedFormula.mapTermRel` ({forward}`BoundedFormula.code_mapTermRel`). -/
 def mapTerms (T : (Σ k, L.Term (α ⊕ Fin k)) → Σ k, L.Term (β ⊕ Fin k)) (d c : ℕ) : ℕ :=
   Nat.pair (c.unpair.1 + d) (encode (mapListEncode T d
     ((decode (α := List ((Σ k, L.Term (α ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ)))
@@ -275,7 +301,8 @@ private theorem mapTerms_def (T : (Σ k, L.Term (α ⊕ Fin k)) → Σ k, L.Term
         c.unpair.2).getD []))) :=
   (rfl)
 
-/-- Substitution on codes of formulas: from the code of `φ`, the code of `φ.subst f`. -/
+/-- Substitution on codes of formulas: from the code of $`\varphi`, the code of $`\varphi`
+substituted by {name}`BoundedFormula.subst` along {lean}`f`. -/
 protected def subst (f : α → L.Term β) : ℕ → ℕ :=
   mapTerms (fun t => ⟨t.1, t.2.subst (Sum.elim (Term.relabel Sum.inl ∘ f) (var ∘ Sum.inr))⟩) 0
 
@@ -285,8 +312,9 @@ theorem subst_def (f : α → L.Term β) :
   (rfl)
 
 variable (L α) in
-/-- Raising bound variables on codes of formulas over `L` with free variables `α`: from the code
-of `φ`, the code of `φ.liftAt n' m`, whose bound variables `≥ m` are raised by `n'`. -/
+/-- Raising bound variables on codes of formulas over {lean}`L` with free variables {lean}`α`: from
+the code of $`\varphi`, the code of $`\varphi` lifted by {name}`BoundedFormula.liftAt` with
+{lean}`n'` and {lean}`m`, whose bound variables $`\ge m` are raised by {lean}`n'`. -/
 protected def liftAt (n' m : ℕ) : ℕ → ℕ :=
   mapTerms (fun t : Σ k, L.Term (α ⊕ Fin k) => ⟨t.1 + n', t.2.liftAt n' m⟩) n'
 
@@ -296,8 +324,9 @@ theorem liftAt_def (n' m : ℕ) :
   (rfl)
 
 variable (L) in
-/-- Relabelling on codes of formulas over `L`: from the code of `φ`, the code of `φ.relabel g`,
-whose free variables are relabelled along `g` into free variables and `n` new bound variables. -/
+/-- Relabelling on codes of formulas over {lean}`L`: from the code of $`\varphi`, the code of
+$`\varphi` relabelled by {name}`BoundedFormula.relabel` along {lean}`g`, whose free variables are
+relabelled along {lean}`g` into free variables and {lean}`n` new bound variables. -/
 protected def relabel {n : ℕ} (g : α → β ⊕ Fin n) : ℕ → ℕ :=
   mapTerms (fun t : Σ k, L.Term (α ⊕ Fin k) => ⟨n + t.1, t.2.relabel (relabelAux g t.1)⟩) n
 
@@ -349,7 +378,7 @@ private theorem primrec_flagAfterRel :
         ((Primrec.list_modifyHead (Primrec.pair .fst (.const true))).comp
           (Primrec.snd.comp .snd)) (Primrec.snd.comp .snd))).to₂
 
-/-- The number letters of a flagged letter, raised by `d` when flagged or at least `2`. -/
+/-- The number letters of a flagged letter, raised by $`d` when flagged or at least $`2`. -/
 private theorem primrec₂_raise :
     Primrec₂ fun (p : ℕ × Bool) (k : ℕ) => if p.2 = true ∨ 2 ≤ k then k + p.1 else k :=
   Primrec.ite (PrimrecPred.or (Primrec.eq.comp (Primrec.snd.comp .fst) (.const true))
@@ -433,21 +462,21 @@ theorem computable_subst {f : α → L.Term β} (hf : Computable f) :
     Computable (FormulaCode.subst f) :=
   (computable₂_subst (f := fun _ : Unit => f) (hf.comp .snd).to₂).comp (.const ()) .id
 
-/-- Substitution of a finite table of terms for the free variables `Fin n` is primitive recursive
-on codes of formulas, jointly in the table and the code. -/
+/-- Substitution of a finite table of terms for the free variables {lean}`Fin n` is primitive
+recursive on codes of formulas, jointly in the table and the code. -/
 theorem primrec₂_subst_fin {n : ℕ} :
     Primrec₂ fun (f : Fin n → L.Term β) => FormulaCode.subst f :=
   primrec₂_subst (f := fun f : Fin n → L.Term β => f) Primrec.fin_app
 
 variable (L α) in
 /-- Raising bound variables is primitive recursive on codes of formulas, jointly in the shift
-`n'`, the threshold `m` and the code. -/
+$`n'`, the threshold $`m` and the code. -/
 theorem primrec₂_liftAt :
     Primrec₂ fun (p : ℕ × ℕ) => FormulaCode.liftAt L α p.1 p.2 :=
   primrec₂_mapTerms Term.primrec₂_liftAt_sigma .fst
 
 variable (L α) in
-/-- Raising bound variables `≥ m` by `n'` is primitive recursive on codes of formulas. -/
+/-- Raising bound variables $`\ge m` by {lean}`n'` is primitive recursive on codes of formulas. -/
 theorem primrec_liftAt (n' m : ℕ) : Primrec (FormulaCode.liftAt L α n' m) :=
   (primrec₂_liftAt L α).comp (.const (n', m)) .id
 
@@ -485,9 +514,10 @@ variable {L : Language.{u, v}} {α : Type w} {β : Type w'}
 variable [Encodable α] [Encodable β] [Encodable (Σ i, L.Functions i)]
   [Encodable (Σ i, L.Relations i)]
 
-/-- The code of a formula mapped along a map of terms `ft` raising the number of bound variables by
-`d` and keeping the relation symbols is the operation `FormulaCode.mapTerms` of the map of term
-letters `⟨k, t⟩ ↦ ⟨g k, ft k t⟩` applied to the code of the formula. -/
+/-- The code of a formula mapped along a map of terms {lean}`ft` raising the number of bound
+variables by {lean}`d` and keeping the relation symbols is the operation
+{name}`FormulaCode.mapTerms` of the map of term letters
+$`\langle k, t\rangle \mapsto \langle g k, ft k t\rangle` applied to the code of the formula. -/
 theorem code_mapTermRel {g : ℕ → ℕ} (d : ℕ) (hg : ∀ k, g k = k + d)
     (ft : ∀ k, L.Term (α ⊕ Fin k) → L.Term (β ⊕ Fin (g k)))
     (h : ∀ k, L.BoundedFormula β (g (k + 1)) → L.BoundedFormula β (g k + 1))
@@ -501,14 +531,14 @@ theorem code_subst {n : ℕ} (φ : L.BoundedFormula α n) (f : α → L.Term β)
     (φ.subst f).code = FormulaCode.subst f φ.code :=
   code_mapTermRel (g := id) 0 (fun _ => rfl) _ (fun _ => id) (fun _ _ => rfl) φ
 
-/-- The code of a formula whose bound variables `≥ m` are raised by `n'`. -/
+/-- The code of a formula whose bound variables $`\ge m` are raised by {lean}`n'`. -/
 theorem code_liftAt {n : ℕ} (n' m : ℕ) (φ : L.BoundedFormula α n) :
     (φ.liftAt n' m).code = FormulaCode.liftAt L α n' m φ.code :=
   code_mapTermRel (g := (· + n')) n' (fun _ => rfl) _ _
     (fun _ ψ => listEncode_castLE_of_eq (by omega) ψ) φ
 
-/-- The code of a formula whose free variables are relabelled along `g` into free variables and
-`n` new bound variables. -/
+/-- The code of a formula whose free variables are relabelled along {lean}`g` into free variables
+and {lean}`n` new bound variables. -/
 theorem code_relabel {n k : ℕ} (g : α → β ⊕ Fin n) (φ : L.BoundedFormula α k) :
     (φ.relabel g).code = FormulaCode.relabel L g φ.code :=
   code_mapTermRel (g := (n + ·)) n (fun _ => Nat.add_comm _ _) _ _
@@ -524,7 +554,7 @@ variable {L : Language.{u, v}} {α : Type w} {β : Type w'}
 variable [Encodable α] [Encodable β] [Encodable (Σ i, L.Functions i)]
   [Encodable (Σ i, L.Relations i)]
 
-/-- The code of a formula whose free variables are renamed along `g`. -/
+/-- The code of a formula whose free variables are renamed along {lean}`g`. -/
 theorem code_relabel (g : α → β) (φ : L.Formula α) :
     (φ.relabel g).code = FormulaCode.relabel L (Sum.inl ∘ g : α → β ⊕ Fin 0) φ.code :=
   BoundedFormula.code_relabel _ φ

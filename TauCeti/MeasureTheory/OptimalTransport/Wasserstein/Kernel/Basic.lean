@@ -12,58 +12,65 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Duality
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.FiniteSupport
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
 import TauCeti.Probability.Kernel.Composition.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein distance under Markov kernels
 
-For Markov kernels `κ` and `η` into a common metric space, the `p`-Wasserstein distance of the two
-mixtures `κ ∘ₘ μ` and `η ∘ₘ ν` is controlled by the pointwise distances of the kernels,
-integrated against any coupling `π` of the sources:
+For Markov kernels $`\kappa` and $`\eta` into a common metric space, the $`p`-Wasserstein distance
+of the two mixtures $`\kappa \circ_{m} \mu` and $`\eta \circ_{m} \nu` is controlled by the pointwise
+distances of the kernels, integrated against any coupling $`\pi` of the sources:
 
-`W_p (κ ∘ₘ μ, η ∘ₘ ν) ≤ ‖(x, x') ↦ W_p (κ x, η x')‖_{L^p (π)}`,
+$`W_p(\kappa \circ_{m} \mu, \eta \circ_{m} \nu) \le \|(x, x') \mapsto W_p(\kappa(x), \eta(x'))\|_{L^p(\pi)}`,
 
-for every finite exponent `1 ≤ p < ∞`. In particular a Markov kernel whose laws satisfy the
-pointwise Wasserstein-Lipschitz bound `W_p (κ x, κ y) ≤ L d(x, y)` satisfies the pairwise
-inequality `W_p (κ ∘ₘ μ, κ ∘ₘ ν) ≤ L W_p (μ, ν)` when both mixtures have finite `p`-moment.
-This is the Wasserstein contraction estimate for Markov kernels that underlies Wasserstein
-contraction of Markov chains and coarse Ricci curvature.
+for every finite exponent $`1 \le p < \infty`. In particular a Markov kernel whose laws satisfy the
+pointwise Wasserstein-Lipschitz bound $`W_p(\kappa(x), \kappa(y)) \le L \, d(x, y)` satisfies the
+pairwise inequality $`W_p(\kappa \circ_{m} \mu, \kappa \circ_{m} \nu) \le L \, W_p(\mu, \nu)` when
+both mixtures have finite $`p`-moment. This is the Wasserstein contraction estimate for Markov
+kernels that underlies Wasserstein contraction of Markov chains and coarse Ricci curvature.
 
-The ground space `Y` is a separable pseudometric space whose measurable structure is
+The ground space $`Y` is a separable pseudometric space whose measurable structure is
 standard Borel and contains the open sets, for instance a Polish metric space with its Borel
 σ-algebra. The two-kernel estimate only requires measurable source spaces; the Lipschitz
 corollary also requires an extended pseudometric on the source. Both mixtures are assumed to
-have finite `p`-moment.
+have finite $`p`-moment.
 
 A Markov kernel that multiplies the Wasserstein distance between probability measures by at most
-`c` moves the law of its chain towards any probability measure `ν` up to the *one-step defect*
-`W_p (κ ∘ₘ ν, ν)` of `ν`, which vanishes when `ν` is invariant: by induction from the triangle
-inequality,
+$`c` moves the law of its chain towards any probability measure $`\nu` up to the _one-step defect_
+$`W_p(\kappa \circ_{m} \nu, \nu)` of $`\nu`, which vanishes when $`\nu` is invariant: by induction
+from the triangle inequality,
 
-`W_p ((κ ^ k) ∘ₘ μ, ν) ≤ c ^ k W_p (μ, ν) + (∑ i < k, c ^ i) W_p (κ ∘ₘ ν, ν)`.
+$`W_p(\kappa^k \circ_{m} \mu, \nu) \le c^k \, W_p(\mu, \nu) + \left(\sum_{i < k} c^i\right) W_p(\kappa \circ_{m} \nu, \nu)`.
 
-For an invariant law `π` at finite distance from `ν` the same argument gives
-`(1 - c) W_p (π, ν) ≤ W_p (κ ∘ₘ ν, ν)`, which bounds the distance from `π` to `ν` by the one-step
-defect of `ν` when `c < 1`. These two statements need only the triangle inequality, so they hold
-for every exponent `1 ≤ p` on a standard Borel extended pseudometric space with measurable distance.
+For an invariant law $`\pi` at finite distance from $`\nu` the same argument gives
+$`(1 - c) \, W_p(\pi, \nu) \le W_p(\kappa \circ_{m} \nu, \nu)`, which bounds the distance from
+$`\pi` to $`\nu` by the one-step defect of $`\nu` when $`c < 1`. These two statements need only the
+triangle inequality, so they hold for every exponent $`1 \le p` on a standard Borel extended
+pseudometric space with measurable distance.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_comp_le_eLpNorm` — the Wasserstein distance of two mixtures is at most
-  the `L^p (π)` seminorm of any almost-everywhere bound on the pointwise distances of the kernels;
-* `TauCeti.wassersteinEDist_comp_le_mul` — a Markov kernel with `W_p (κ x, κ y) ≤ L d(x, y)`
-  satisfies `W_p (κ ∘ₘ μ, κ ∘ₘ ν) ≤ L W_p (μ, ν)`;
-* `ProbabilityTheory.Kernel.wassersteinEDist_pow_comp_le` — on a bounded space, iterating gives
-  `W_p ((κ ^ t) ∘ₘ μ, (κ ^ t) ∘ₘ ν) ≤ L ^ t W_p (μ, ν)` for a Markov kernel `κ` on it.
-* `ProbabilityTheory.Kernel.wassersteinEDist_pow_comp_le_add` — the law after `k` steps is within
-  `c ^ k W_p (μ, ν)` plus a geometric sum times the one-step defect of `ν` from `ν`;
-* `ProbabilityTheory.Kernel.Invariant.one_sub_mul_wassersteinEDist_le` — the distance from an
-  invariant law to `ν`, multiplied by `1 - c`, is at most the one-step defect of `ν`.
+* {forward}`TauCeti.wassersteinEDist_comp_le_eLpNorm` — the Wasserstein distance of two mixtures is
+  at most the $`L^p (\pi)` seminorm of any almost-everywhere bound on the pointwise distances of the
+  kernels;
+* {forward}`TauCeti.wassersteinEDist_comp_le_mul` — a Markov kernel with
+  $`W_p(\kappa(x), \kappa(y)) \le L \, d(x, y)` satisfies
+  $`W_p(\kappa \circ_{m} \mu, \kappa \circ_{m} \nu) \le L \, W_p(\mu, \nu)`;
+* {forward}`ProbabilityTheory.Kernel.wassersteinEDist_pow_comp_le` — on a bounded space, iterating
+  gives $`W_p(\kappa^t \circ_{m} \mu, \kappa^t \circ_{m} \nu) \le L^t \, W_p(\mu, \nu)` for a Markov
+  kernel $`\kappa` on it.
+* {forward}`ProbabilityTheory.Kernel.wassersteinEDist_pow_comp_le_add` — the law after $`k` steps is
+  within $`c^k W_p (\mu, \nu)` plus a geometric sum times the one-step defect of $`\nu` from $`\nu`;
+* {forward}`ProbabilityTheory.Kernel.Invariant.one_sub_mul_wassersteinEDist_le` — the distance from
+  an invariant law to $`\nu`, multiplied by $`1 - c`, is at most the one-step defect of $`\nu`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapters 4 and 5,
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapters 4 and 5,
   for the gluing argument and the measurable selection of optimal plans that it replaces.
-* Y. Ollivier, *Ricci curvature of Markov chains on metric spaces*, J. Funct. Anal. 256 (2009),
+* Y. Ollivier, _Ricci curvature of Markov chains on metric spaces_, J. Funct. Anal. 256 (2009),
   810--864, for the contraction of Wasserstein distances by Markov kernels.
 -/
 
@@ -95,11 +102,11 @@ first against the kernels and then against `π` turns its dual value into
 `p`-th power of `W_p (κ x, η x')` plus the quantization displacements
 (`TauCeti.ofReal_integral_add_integral_le_wassersteinEDist_add_rpow`). -/
 
-/-- **Duality on a finite subspace.** For measurable maps `q₁`, `q₂` into a finite subspace `t`, if
-the distance of the kernel laws, enlarged by the two displacements of `q₁` and `q₂`, is almost
-everywhere at most `G`, then the Wasserstein distance of the quantized mixtures is at most the
-`L^p (π)` seminorm of `G`. This is strong Kantorovich duality for the quantized mixtures combined
-with weak duality for each pair of kernel laws. -/
+/-- *Duality on a finite subspace.* For measurable maps {lean}`q₁`, {lean}`q₂` into a finite
+subspace {lean}`t`, if the distance of the kernel laws, enlarged by the two displacements of
+{lean}`q₁` and {lean}`q₂`, is almost everywhere at most {lean}`G`, then the Wasserstein distance of
+the quantized mixtures is at most the $`L^p (\pi)` seminorm of {lean}`G`. This is strong Kantorovich
+duality for the quantized mixtures combined with weak duality for each pair of kernel laws. -/
 private theorem wassersteinEDist_map_comp_map_comp_le_eLpNorm (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {μ : Measure X} {ν : Measure X'} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {κ : Kernel X Y} {η : Kernel X' Y} [IsMarkovKernel κ] [IsMarkovKernel η]
@@ -166,9 +173,9 @@ private theorem wassersteinEDist_map_comp_map_comp_le_eLpNorm (hp1 : 1 ≤ p) (h
     (measurable_subtypeVal.comp hq₁) (measurable_subtypeVal.comp hq₂)
     (fun y y' ↦ hfeas (q₁ y) (q₂ y')) (hf₁ _) (hf₂ _)).trans (ENNReal.rpow_le_rpow hz hr.le)
 
-/-- **The quantized estimate.** For quantizers `Q₁`, `Q₂` with values in a common finite set, the
-Wasserstein distance of the quantized mixtures is at most the `L^p (π)` seminorm of a bound on the
-pointwise distances of the kernels, enlarged by the two quantization displacements. -/
+/-- *The quantized estimate.* For quantizers {lean}`Q₁`, {lean}`Q₂` with values in a common finite
+set, the Wasserstein distance of the quantized mixtures is at most the $`L^p (\pi)` seminorm of a
+bound on the pointwise distances of the kernels, enlarged by the two quantization displacements. -/
 private theorem wassersteinEDist_map_comp_map_comp_le (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {μ : Measure X} {ν : Measure X'} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {κ : Kernel X Y} {η : Kernel X' Y} [IsMarkovKernel κ] [IsMarkovKernel η]
@@ -226,12 +233,13 @@ private theorem wassersteinEDist_map_comp_map_comp_le (hp1 : 1 ≤ p) (hp : p �
 
 variable [StandardBorelSpace Y]
 
-/-- **The Wasserstein distance of two mixtures.** For Markov kernels `κ` and `η` into a
-separable pseudometric space with a standard Borel measurable structure, probability
-measures `μ` and `ν` whose mixtures have finite `p`-moment, and a finite exponent `1 ≤ p < ∞`,
-the Wasserstein distance of the mixtures `κ ∘ₘ μ` and `η ∘ₘ ν` is at most the `L^p (π)` seminorm
-of any `π`-almost-everywhere bound `g` on the pointwise distance
-`(x, x') ↦ W_p (κ x, η x')`, for every coupling `π` of `μ` and `ν`. -/
+/-- *The Wasserstein distance of two mixtures.* For Markov kernels {lean}`κ` and {lean}`η` into a
+separable pseudometric space with a standard Borel measurable structure, probability measures
+{lean}`μ` and {lean}`ν` whose mixtures have finite {lean}`p`-moment, and a finite exponent
+$`1 \le p < \infty`, the Wasserstein distance of the mixtures {lean}`κ ∘ₘ μ` and {lean}`η ∘ₘ ν` is
+at most the $`L^p (\pi)` seminorm of any {lean}`π`-almost-everywhere bound {lean}`g` on the
+pointwise distance $`(x, x') \mapsto W_p(\kappa(x), \eta(x'))`, for every coupling {lean}`π` of
+{lean}`μ` and {lean}`ν`. -/
 theorem wassersteinEDist_comp_le_eLpNorm (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {μ : Measure X} {ν : Measure X'} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {κ : Kernel X Y} {η : Kernel X' Y} [IsMarkovKernel κ] [IsMarkovKernel η]
@@ -271,11 +279,11 @@ theorem wassersteinEDist_comp_le_eLpNorm (hp1 : 1 ≤ p) (hp : p ≠ ∞)
         rw [← hδε]
         ring
 
-/-- **Wasserstein-Lipschitz Markov kernels.** If the laws of a Markov kernel `κ` into a
+/-- *Wasserstein-Lipschitz Markov kernels.* If the laws of a Markov kernel {lean}`κ` into a
 separable pseudometric space with a standard Borel measurable structure satisfy
-`W_p (κ x, κ y) ≤ L d(x, y)` for a finite exponent `1 ≤ p < ∞`, then
-`W_p (κ ∘ₘ μ, κ ∘ₘ ν) ≤ L W_p (μ, ν)` for all probability measures `μ` and `ν` whose mixtures have
-finite `p`-moment. -/
+$`W_p(\kappa(x), \kappa(y)) \le L \, d(x, y)` for a finite exponent $`1 \le p < \infty`, then
+$`W_p(\kappa \circ_{m} \mu, \kappa \circ_{m} \nu) \le L \, W_p(\mu, \nu)` for all probability
+measures {lean}`μ` and {lean}`ν` whose mixtures have finite {lean}`p`-moment. -/
 theorem wassersteinEDist_comp_le_mul [PseudoEMetricSpace X] (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {μ ν : Measure X} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {κ : Kernel X Y} [IsMarkovKernel κ]
@@ -318,11 +326,11 @@ section Defect
 variable {X : Type*} [MeasurableSpace X] [PseudoEMetricSpace X] [StandardBorelSpace X]
   {p c : ℝ≥0∞}
 
-/-- **Contraction up to the one-step defect.** Let `κ` be a Markov kernel that multiplies the
-`p`-Wasserstein distance between any two probability measures by at most `c`, with `1 ≤ p`. For
-probability measures `μ` and `ν`, the law after `k` steps from `μ` is within
-`c ^ k * W_p (μ, ν)` of `ν`, up to the geometric sum `∑ i < k, c ^ i` times the one-step defect
-`W_p (κ ∘ₘ ν, ν)` of `ν`. -/
+/-- *Contraction up to the one-step defect.* Let {lean}`κ` be a Markov kernel that multiplies the
+{lean}`p`-Wasserstein distance between any two probability measures by at most {lean}`c`, with
+$`1 \le p`. For probability measures {lean}`μ` and {lean}`ν`, the law after {lean}`k` steps from
+{lean}`μ` is within $`c^k \cdot W_p(\mu, \nu)` of {lean}`ν`, up to the geometric sum
+{lean}`∑ i < k, c ^ i` times the one-step defect $`W_p(\kappa \circ_{m} \nu, \nu)` of {lean}`ν`. -/
 theorem wassersteinEDist_pow_comp_le_add (hd : Measurable fun z : X × X ↦ edist z.1 z.2)
     (hp : 1 ≤ p) (κ : Kernel X X) [IsMarkovKernel κ]
     (hκ : ∀ (μ ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν],
@@ -349,10 +357,11 @@ theorem wassersteinEDist_pow_comp_le_add (hd : Measurable fun z : X × X ↦ edi
           rw [geom_sum_succ, pow_succ']
           ring
 
-/-- **Distance from an invariant law.** Let `π` be invariant under a finite kernel `κ`, let `ν` be
-a finite measure at finite `p`-Wasserstein distance from `π`, with `1 ≤ p`, and suppose that `κ`
-multiplies this distance by at most `c`. Then `(1 - c) * W_p (π, ν)` is at most the one-step
-defect `W_p (κ ∘ₘ ν, ν)` of `ν`; for `c < 1` this bounds the distance from `π` to `ν`. -/
+/-- *Distance from an invariant law.* Let {lean}`π` be invariant under a finite kernel {lean}`κ`,
+let {lean}`ν` be a finite measure at finite {lean}`p`-Wasserstein distance from {lean}`π`, with
+$`1 \le p`, and suppose that {lean}`κ` multiplies this distance by at most {lean}`c`. Then
+$`(1 - c) \cdot W_p(\pi, \nu)` is at most the one-step defect $`W_p(\kappa \circ_{m} \nu, \nu)` of
+{lean}`ν`; for $`c < 1` this bounds the distance from {lean}`π` to {lean}`ν`. -/
 theorem Invariant.one_sub_mul_wassersteinEDist_le
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (hp : 1 ≤ p) {κ : Kernel X X}
     [IsFiniteKernel κ] {π ν : Measure X} [IsFiniteMeasure ν] (hπ : κ.Invariant π)
@@ -373,10 +382,12 @@ variable {S : Type*} [MeasurableSpace S] [PseudoMetricSpace S] [OpensMeasurableS
   [TopologicalSpace.SeparableSpace S] [StandardBorelSpace S] [BoundedSpace S] {p : ℝ≥0∞}
   {c : ℝ≥0}
 
-/-- **Contraction of the `t`-step laws.** On a bounded separable pseudometric space with a standard
-Borel measurable structure containing the open sets, if the rows of a Markov kernel `κ` satisfy
-`W_p (κ x, κ y) ≤ c * edist x y` for all pairs, with `1 ≤ p < ∞`, then
-`W_p ((κ ^ t) ∘ₘ μ, (κ ^ t) ∘ₘ ν) ≤ c ^ t * W_p (μ, ν)` for all probability measures `μ` and `ν`. -/
+/-- *Contraction of the {lean}`t`-step laws.* On a bounded separable pseudometric space with a
+standard Borel measurable structure containing the open sets, if the rows of a Markov kernel
+{lean}`κ` satisfy $`W_p(\kappa(x), \kappa(y)) \le c \cdot \operatorname{edist}(x, y)` for all pairs,
+with $`1 \le p < \infty`, then
+$`W_p(\kappa^t \circ_{m} \mu, \kappa^t \circ_{m} \nu) \le c^t \cdot W_p(\mu, \nu)` for all
+probability measures {lean}`μ` and {lean}`ν`. -/
 theorem wassersteinEDist_pow_comp_le (κ : Kernel S S) [IsMarkovKernel κ] (hp1 : 1 ≤ p)
     (hp : p ≠ ∞) (hκ : ∀ x y, wassersteinEDist p (κ x) (κ y) ≤ c * edist x y) (t : ℕ)
     (μ ν : Measure S) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :

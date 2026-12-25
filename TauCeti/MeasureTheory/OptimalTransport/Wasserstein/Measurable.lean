@@ -9,37 +9,41 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Separable
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.LowerSemicontinuous
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.WeakConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable Wasserstein distances, including the infinite exponent
 
-We retain the Giry measurable structures on `WassersteinSpace` and `WassersteinComponent`.
-For an extended pseudometric ground space with Polish topology, Wasserstein distance is jointly
-measurable in the two laws for every exponent, including infinity. Consequently distances and
-metric balls in anchored components are measurable for the inherited structure even when their
-Wasserstein topology is nonseparable. The same holds for finite-moment spaces over
-pseudometric ground spaces with Polish topology.
-This permits integration of distances between random laws without a finite-moment assumption
-on their distribution.
+We retain the Giry measurable structures on
+{forward_lean (ns := TauCeti.WassersteinComponent)}`WassersteinSpace` and
+{name (full := TauCeti.WassersteinComponent)}`WassersteinComponent`. For an extended pseudometric
+ground space with Polish topology, Wasserstein distance is jointly measurable in the two laws for
+every exponent, including infinity. Consequently distances and metric balls in anchored components
+are measurable for the inherited structure even when their Wasserstein topology is nonseparable. The
+same holds for finite-moment spaces over pseudometric ground spaces with Polish topology. This
+permits integration of distances between random laws without a finite-moment assumption on their
+distribution.
 
 On ordinary Polish metric ground spaces, the inherited sigma algebra is contained in the metric
 Borel sigma algebra. We do not claim the reverse inclusion without separability: measurability of
-individual balls does not imply
-measurability of their arbitrary unions. At infinity no `OpensMeasurableSpace` instance is
-installed without a separability hypothesis; for separable anchored components, see
-`TauCeti.WassersteinComponent.borelSpace`. A random law measurable for the metric Borel
-structure is measurable for the inherited structure, but without separability the converse is
-not asserted.
+individual balls does not imply measurability of their arbitrary unions. At infinity no
+{name}`OpensMeasurableSpace` instance is installed without a separability hypothesis; for separable
+anchored components, see
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Borel")}`TauCeti.WassersteinComponent.borelSpace`.
+A random law measurable for the metric Borel structure is measurable for the inherited structure,
+but without separability the converse is not asserted.
 
 The anchored-component results allow infinite ground distances and make no moment assumption on
 the anchor. The set of laws at finite Wasserstein distance from any fixed anchor is itself Giry
 measurable. We keep this structure distinct from the metric Borel structure, without installing
-an `OpensMeasurableSpace` instance on a possibly nonseparable component.
+an {name}`OpensMeasurableSpace` instance on a possibly nonseparable component.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Chapter 6.
-* C. R. Givens and R. M. Shortt, *A class of Wasserstein metrics for probability distributions*,
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Chapter 6.
+* C. R. Givens and R. M. Shortt, _A class of Wasserstein metrics for probability distributions_,
   Michigan Math. J. 31 (1984), Proposition 1. The weak lower semicontinuity used here at infinity
   follows from their finite-exponent supremum formula.
 -/
@@ -80,7 +84,7 @@ section Comparison
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [StandardBorelSpace X] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The inherited Giry sigma algebra on `P_p(X)` is contained in its metric Borel sigma algebra,
+/-- The inherited Giry sigma algebra on $`P_p(X)` is contained in its metric Borel sigma algebra,
 including at infinity. This is only one direction of comparison. -/
 theorem measurableSpace_le_borel :
     (inferInstance : MeasurableSpace (WassersteinSpace p X)) ≤ borel (WassersteinSpace p X) := by
@@ -99,7 +103,7 @@ end Comparison
 variable {X : Type*} [PseudoMetricSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Extended distance on `P_p(X)` is jointly measurable for the inherited Giry structure,
+/-- Extended distance on $`P_p(X)` is jointly measurable for the inherited Giry structure,
 without assuming separability of its Wasserstein topology. -/
 theorem measurable_edist :
     Measurable fun q : WassersteinSpace p X × WassersteinSpace p X ↦ edist q.1 q.2 := by
@@ -108,19 +112,19 @@ theorem measurable_edist :
       ((measurable_toProbabilityMeasure.comp measurable_fst).prodMk
         (measurable_toProbabilityMeasure.comp measurable_snd))
 
-/-- Real distance on `P_p(X)` is jointly Giry measurable, including at infinity. -/
+/-- Real distance on $`P_p(X)` is jointly Giry measurable, including at infinity. -/
 theorem measurable_dist :
     Measurable fun q : WassersteinSpace p X × WassersteinSpace p X ↦ dist q.1 q.2 := by
   simpa only [edist_def, dist_def] using
     (measurable_edist (X := X) (p := p)).ennreal_toReal
 
-/-- A ball in `P_p(X)` is Giry measurable even at infinity. This does not assert measurability of
+/-- A ball in $`P_p(X)` is Giry measurable even at infinity. This does not assert measurability of
 arbitrary unions of balls. -/
 theorem measurableSet_ball (μ : WassersteinSpace p X) (r : ℝ) :
     MeasurableSet (Metric.ball μ r) :=
   measurableSet_lt (measurable_dist.comp (measurable_id.prodMk measurable_const)) measurable_const
 
-/-- A closed ball in `P_p(X)` is Giry measurable even at infinity. -/
+/-- A closed ball in $`P_p(X)` is Giry measurable even at infinity. -/
 theorem measurableSet_closedBall (μ : WassersteinSpace p X) (r : ℝ) :
     MeasurableSet (Metric.closedBall μ r) :=
   measurableSet_le (measurable_dist.comp (measurable_id.prodMk measurable_const)) measurable_const

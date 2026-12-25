@@ -7,6 +7,8 @@ module
 
 public import TauCeti.ModelTheory.Counting.Infinite
 
+set_option doc.verso true
+
 /-!
 # Counting countable pure sets
 
@@ -15,7 +17,7 @@ there are countably infinitely many countable pure sets up to isomorphism: one f
 cardinality (including zero), and one countably infinite class. Conjoining the infinitude
 sentence removes exactly the finite classes, leaving a count of one.
 
-The fixed-carrier calculation uses Mathlib's `FirstOrder.Language.empty.nonempty_equiv_iff`:
+The fixed-carrier calculation uses Mathlib's {name}`FirstOrder.Language.empty.nonempty_equiv_iff`:
 isomorphism in the empty language is simply a bijection of carriers.
 -/
 

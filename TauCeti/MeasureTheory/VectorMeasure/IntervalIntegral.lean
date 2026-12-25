@@ -7,22 +7,26 @@ module
 
 public import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 
+set_option doc.verso true
+
 /-!
 # Continuity of indefinite vector-measure integrals
 
 An integrable function has a continuous cumulative integral at every point which is not an
 atom of the variation measure. In particular, for an atomless vector measure, integration over
-`(a,t]` gives a continuous path on a finite horizon, even for merely L¹ integrands.
+$`(a,t]` gives a continuous path on a finite horizon, even for merely L¹ integrands.
 
 The endpoint condition concerns the variation, not just the value of the vector measure on a
 large set: cancellation does not control the integral. These results apply to signed Stieltjes
 measures and to continuous bilinear pairings with vector-valued integrators.
 
 The proof adapts the dominated-convergence argument of Mathlib's
-`intervalIntegral.continuousWithinAt_primitive` in
-`Mathlib.MeasureTheory.Integral.DominatedConvergence` to vector measures on ordered spaces.
-The finite-horizon result is the vector-measure counterpart of
-`intervalIntegral.continuousOn_primitive` and `intervalIntegral.continuousOn_primitive_Icc`.
+{name (scope := "Mathlib.MeasureTheory.Integral.DominatedConvergence")}`intervalIntegral.continuousWithinAt_primitive`
+in {module -checked}`Mathlib.MeasureTheory.Integral.DominatedConvergence` to vector measures on
+ordered spaces. The finite-horizon result is the vector-measure counterpart of
+{name (scope := "Mathlib.MeasureTheory.Integral.DominatedConvergence")}`intervalIntegral.continuousOn_primitive`
+and
+{name (scope := "Mathlib.MeasureTheory.Integral.DominatedConvergence")}`intervalIntegral.continuousOn_primitive_Icc`.
 -/
 
 public section
@@ -64,9 +68,9 @@ theorem Integrable.continuous_primitive_Iic (hf : μ.Integrable f)
     Continuous (fun t ↦ ∫ᵛ x in Iic t, f x ∂[B; μ]) :=
   continuous_iff_continuousAt.2 fun _ ↦ hf.continuousAt_primitive_Iic (measure_singleton _)
 
-/-- The indefinite integral of a function integrable only on `(a,b]` is continuous throughout
-`[a,b]` when the variation measure has no atoms in `(a,b]`. Atoms outside the integration
-horizon, including at `a`, are allowed. This includes an empty or zero-length horizon. -/
+/-- The indefinite integral of a function integrable only on $`(a,b]` is continuous throughout
+$`[a,b]` when the variation measure has no atoms in $`(a,b]`. Atoms outside the integration
+horizon, including at {lean}`a`, are allowed. This includes an empty or zero-length horizon. -/
 theorem IntegrableOn.continuousOn_Icc_primitive_Ioc {a b : α}
     (hf : μ.IntegrableOn f (Ioc a b)) (hμ : ∀ t ∈ Ioc a b, μ.variation {t} = 0) :
     ContinuousOn (fun t ↦ ∫ᵛ x in Ioc a t, f x ∂[B; μ]) (Icc a b) := by

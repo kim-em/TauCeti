@@ -11,50 +11,59 @@ public import Mathlib.ModelTheory.Substructures
 public import TauCeti.ModelTheory.Substructures.Cardinality
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The witness hull and downward Löwenheim–Skolem for fragments
 
-Let `A` be a fragment of `L_{ω₁ω}`, `M` an `L`-structure and `X ⊆ M`. Then `X` lies in an
-`A`-elementary substructure of `M`, its **witness hull**, with at most
-`max ℵ₀ |X| |A| |Σ n, L.Functions n|` elements. Neither `M` nor `X` need be nonempty. The function
-symbols enter the bound separately, because a fragment need not contain an atomic formula
-mentioning them. The three cardinals start in the universes of `M`, of the formulas and of the
-function symbols, and are compared after lifting into their common universe.
+Let $`A` be a fragment of $`L_{\omega_1\omega}`, $`M` an $`L`-structure and $`X \subseteq M`. Then
+$`X` lies in an $`A`-elementary substructure of $`M`, its *witness hull*, with at most
+$`\max(\aleph_0, |X|, |A|, |\Sigma_n \operatorname{Functions}_L(n)|)` elements. Neither $`M` nor
+$`X` need be nonempty. The function symbols enter the bound separately, because a fragment need not
+contain an atomic formula mentioning them. The three cardinals start in the universes of $`M`, of
+the formulas and of the function symbols, and are compared after lifting into their common universe.
 
-For a formation-closed fragment the bound is Marker's `max |X| |A|`. This is a corollary of the
-same construction, not a new one: such a fragment is infinite, since it contains `⊥` at every
+For a formation-closed fragment the bound is Marker's $`\max |X| |A|`. This is a corollary of the
+same construction, not a new one: such a fragment is infinite, since it contains $`\bot` at every
 arity and formulas are tagged with their arity, and it has at least as many members as there are
-function symbols, so both `ℵ₀` and the function-symbol term are absorbed by `|A|`.
+function symbols, so both {forward_lean}`ℵ₀` and the function-symbol term are absorbed by $`|A|`.
 
 ## Main definitions
 
-* `FirstOrder.Language.Fragment.witnessHull`: the witness hull of a set.
-* `FirstOrder.Language.Fragment.witness`, `FirstOrder.Language.Fragment.witnessSet` and
-  `FirstOrder.Language.Fragment.hullStage`: the chosen counterexamples and the stages of the hull.
+* {forward}`FirstOrder.Language.Fragment.witnessHull`: the witness hull of a set.
+* {forward}`FirstOrder.Language.Fragment.witness`,
+  {forward}`FirstOrder.Language.Fragment.witnessSet` and
+  {forward}`FirstOrder.Language.Fragment.hullStage`: the chosen counterexamples and the stages of
+  the hull.
 
 ## Main results
 
-* `FirstOrder.Language.Fragment.aElementary_witnessHull`: the witness hull is `A`-elementary.
-* `FirstOrder.Language.Fragment.lift_mk_witnessHull_le`: its cardinal bound.
-* `FirstOrder.Language.exists_aElementary_substructure`: downward Löwenheim–Skolem for fragments.
-* `FirstOrder.Language.exists_countable_aElementary_substructure`: the countable form.
-* `FirstOrder.Language.exists_aElementary_substructure_of_eq_univ`: the form in one universe.
-* `FirstOrder.Language.Fragment.FormationClosed.exists_aElementary_substructure`: the bound
-  `max |X| |A|` for a formation-closed fragment.
+* {forward}`FirstOrder.Language.Fragment.aElementary_witnessHull`: the witness hull is
+  $`A`-elementary.
+* {forward}`FirstOrder.Language.Fragment.lift_mk_witnessHull_le`: its cardinal bound.
+* {forward}`FirstOrder.Language.exists_aElementary_substructure`: downward Löwenheim–Skolem for
+  fragments.
+* {forward}`FirstOrder.Language.exists_countable_aElementary_substructure`: the countable form.
+* {forward}`FirstOrder.Language.exists_aElementary_substructure_of_eq_univ`: the form in one
+  universe.
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.exists_aElementary_substructure`: the bound
+  $`\max |X| |A|` for a formation-closed fragment.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 1,
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 1,
   Theorem 1.22 and Exercise 1.23.
-* Ported from `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  `InfinitaryLogic/ModelTheory/FragmentLowenheimSkolem.lean`.
-* Divergences from that source: the chosen counterexamples come from one partial choice function
-  on the members of `A` and tuples, and their number is bounded by an injection into
-  `A × List Y`, rather than by per-arity slices; the hull is the directed supremum of the stage
-  closures; the bounds are stated for an abstract infinite cardinal bounding the inputs, each lifted
-  from its own universe.
+* Ported from [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  [InfinitaryLogic/ModelTheory/FragmentLowenheimSkolem.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FragmentLowenheimSkolem.lean).
+* Divergences from that source: the chosen counterexamples come from one partial choice function on
+  the members of $`A` and tuples, and their number is bounded by an injection into
+  {forward_lean}`A × List Y`, rather than by per-arity slices; the hull is the directed supremum of
+  the stage closures; the bounds are stated for an abstract infinite cardinal bounding the inputs,
+  each lifted from its own universe.
 -/
 
 public section
@@ -72,15 +81,16 @@ namespace Fragment
 variable {L : Language.{u, v}} {M : Type w} [L.Structure M] (A : Fragment L)
 
 open Classical in
-/-- The chosen counterexample to a universal formula `∀ x, φ` at a tuple `a`, if `φ` has one; for
-every other formula, nothing. -/
+/-- The chosen counterexample to a universal formula {forward_lean}`∀ x, φ` at a tuple $`a`, if
+$`\varphi` has one; for every other formula, nothing. -/
 noncomputable def witness : (p : Σ n, L.BoundedFormulaω Empty n) → (Fin p.1 → M) → Option M
   | ⟨_, .all φ⟩, a =>
     if h : ∃ m, ¬ φ.Realize Empty.elim (Fin.snoc a m) then some h.choose else none
   | _, _ => none
 
 open Classical in
-/-- At a universal formula `∀ x, φ`, the witness is the chosen counterexample to `φ`, if any. -/
+/-- At a universal formula {forward_lean}`∀ x, φ`, the witness is the chosen counterexample to
+{lean}`φ`, if any. -/
 theorem witness_all {n : ℕ} (φ : L.BoundedFormulaω Empty (n + 1)) (a : Fin n → M) :
     witness ⟨n, φ.all⟩ a =
       if h : ∃ m, ¬ φ.Realize Empty.elim (Fin.snoc a m) then some h.choose else none :=
@@ -99,8 +109,8 @@ theorem exists_witness_all {n : ℕ} {φ : L.BoundedFormulaω Empty (n + 1)} {a 
   rw [witness_all]
   exact ⟨_, dite_eq_left hex⟩
 
-/-- A chosen witness is produced only for a universal formula `∀ x, φ`, and is then a
-counterexample to `φ`. -/
+/-- A chosen witness is produced only for a universal formula {forward_lean}`∀ x, φ`, and is then a
+counterexample to $`\varphi`. -/
 theorem exists_eq_all_of_witness_eq_some {n : ℕ} {ψ : L.BoundedFormulaω Empty n} {a : Fin n → M}
     {m : M} (h : witness ⟨n, ψ⟩ a = some m) :
     ∃ φ : L.BoundedFormulaω Empty (n + 1), ψ = φ.all ∧ ¬ φ.Realize Empty.elim (Fin.snoc a m) := by
@@ -108,25 +118,26 @@ theorem exists_eq_all_of_witness_eq_some {n : ℕ} {ψ : L.BoundedFormulaω Empt
   | all φ => exact ⟨φ, rfl, witness_all_spec h⟩
   | _ => exact absurd h (by simp [witness])
 
-/-- The chosen counterexamples for the members of `A` at the tuples from `Y`. -/
+/-- The chosen counterexamples for the members of {lean}`A` at the tuples from {lean}`Y`. -/
 def witnessSet (Y : Set M) : Set M :=
   {m | ∃ p ∈ A, ∃ a : Fin p.1 → M, (∀ i, a i ∈ Y) ∧ witness p a = some m}
 
-/-- Membership in `witnessSet`: a chosen counterexample for a member of `A` at a tuple from `Y`. -/
+/-- Membership in {name}`witnessSet`: a chosen counterexample for a member of {lean}`A` at a tuple
+from {lean}`Y`. -/
 @[simp]
 theorem mem_witnessSet {Y : Set M} {m : M} :
     m ∈ A.witnessSet Y ↔ ∃ p ∈ A, ∃ a : Fin p.1 → M, (∀ i, a i ∈ Y) ∧ witness p a = some m :=
   Iff.rfl
 
-/-- The stages of the witness hull of `X`: alternately close under the function symbols and add,
-for each universal member `∀ x, φ` of `A` and each tuple from the closure at which `φ` has a
-counterexample in `M`, a chosen counterexample. -/
+/-- The stages of the witness hull of {lean}`X`: alternately close under the function symbols and
+add, for each universal member {forward_lean}`∀ x, φ` of {lean}`A` and each tuple from the closure
+at which $`\varphi` has a counterexample in {lean}`M`, a chosen counterexample. -/
 def hullStage (X : Set M) : ℕ → Set M
   | 0 => X
   | k + 1 => (Substructure.closure L (hullStage X k) : Set M) ∪
       A.witnessSet (Substructure.closure L (hullStage X k))
 
-/-- The first stage of the witness hull of `X` is `X`. -/
+/-- The first stage of the witness hull of {lean}`X` is {lean}`X`. -/
 @[simp]
 theorem hullStage_zero (X : Set M) : A.hullStage X 0 = X := (rfl)
 
@@ -143,7 +154,7 @@ theorem monotone_closure_hullStage (X : Set M) :
     rw [hullStage_succ]
     exact Substructure.subset_closure.trans Set.subset_union_left
 
-/-- The **witness hull** of `X`: the union of the closures of its stages. -/
+/-- The *witness hull* of {lean}`X`: the union of the closures of its stages. -/
 def witnessHull (X : Set M) : L.Substructure M :=
   ⨆ k, Substructure.closure L (A.hullStage X k)
 
@@ -156,7 +167,7 @@ theorem mem_witnessHull {X : Set M} {m : M} :
 theorem subset_witnessHull (X : Set M) : X ⊆ A.witnessHull X := fun _ hm =>
   mem_witnessHull A |>.2 ⟨0, Substructure.subset_closure hm⟩
 
-/-- **The witness hull is `A`-elementary**, by the fragment Tarski–Vaught criterion. -/
+/-- *The witness hull is {lean}`A`-elementary*, by the fragment Tarski–Vaught criterion. -/
 theorem aElementary_witnessHull (X : Set M) : AElementary A (A.witnessHull X).subtype := by
   -- The Tarski–Vaught criterion holds by construction. The counterexamples are chosen from
   -- existence proofs, so no element of `M` is needed in advance.
@@ -179,16 +190,16 @@ theorem coe_witnessHull (X : Set M) :
 
 /-! ### The cardinal bound
 
-Each step is bounded by an infinite cardinal `κ` in the common universe `max u v w` that bounds
-the seed, the fragment and the function symbols; the three start in different universes, so each
-is lifted into `max u v w` from its own. -/
+Each step is bounded by an infinite cardinal $`\kappa` in the common universe $`\max(u, v, w)` that
+bounds the seed, the fragment and the function symbols; the three start in different universes, so
+each is lifted into $`\max(u, v, w)` from its own. -/
 
 section Bound
 
 variable {A} {κ : Cardinal.{max u v w}}
 
-/-- The chosen counterexamples at the tuples from a set of at most `κ` elements number at most
-`κ`, when `κ` also bounds the fragment. -/
+/-- The chosen counterexamples at the tuples from a set of at most {lean}`κ` elements number at most
+{lean}`κ`, when {lean}`κ` also bounds the fragment. -/
 theorem lift_mk_witnessSet_le (hκ : ℵ₀ ≤ κ) (hA : lift.{w} #A ≤ κ) {Y : Set M}
     (hY : lift.{max u v} #Y ≤ κ) : lift.{max u v} #(A.witnessSet Y) ≤ κ := by
   classical
@@ -211,7 +222,7 @@ theorem lift_mk_witnessSet_le (hκ : ℵ₀ ≤ κ) (hA : lift.{w} #A ≤ κ) {Y
     exact this.trans (max_le hκ hY)
   exact h1.trans ((mul_le_mul' hA hL).trans (mul_eq_self hκ).le)
 
-/-- Each stage of the witness hull of `X` has at most `κ` elements. -/
+/-- Each stage of the witness hull of {lean}`X` has at most {lean}`κ` elements. -/
 theorem lift_mk_hullStage_le (hκ : ℵ₀ ≤ κ) (hA : lift.{w} #A ≤ κ)
     (hF : lift.{max v w} #(Σ n, L.Functions n) ≤ κ) {X : Set M} (hX : lift.{max u v} #X ≤ κ)
     (k : ℕ) : lift.{max u v} #(A.hullStage X k) ≤ κ := by
@@ -224,7 +235,7 @@ theorem lift_mk_hullStage_le (hκ : ℵ₀ ≤ κ) (hA : lift.{w} #A ≤ κ)
     rw [lift_add]
     exact (add_le_add hC (lift_mk_witnessSet_le hκ hA hC)).trans (add_eq_self hκ).le
 
-/-- The witness hull of `X` has at most `κ` elements. -/
+/-- The witness hull of {lean}`X` has at most {lean}`κ` elements. -/
 theorem lift_mk_witnessHull_le (hκ : ℵ₀ ≤ κ) (hA : lift.{w} #A ≤ κ)
     (hF : lift.{max v w} #(Σ n, L.Functions n) ≤ κ) {X : Set M} (hX : lift.{max u v} #X ≤ κ) :
     lift.{max u v} #(A.witnessHull X) ≤ κ := by
@@ -241,8 +252,9 @@ end Fragment
 
 variable {L : Language.{u, v}} {M : Type w} [L.Structure M]
 
-/-- **Downward Löwenheim–Skolem for fragments.** Every subset `X` of `M` lies in an `A`-elementary
-substructure with at most `max ℵ₀ |X| |A| |Σ n, L.Functions n|` elements. -/
+/-- *Downward Löwenheim–Skolem for fragments.* Every subset {lean}`X` of {lean}`M` lies in an
+{lean}`A`-elementary substructure with at most
+$`\max(\aleph_0, |X|, |A|, |\Sigma_n \operatorname{Functions}_L(n)|)` elements. -/
 theorem exists_aElementary_substructure (A : Fragment L) (X : Set M) :
     ∃ N : L.Substructure M, X ⊆ N ∧ AElementary A N.subtype ∧
       lift.{max u v} #N ≤ max ℵ₀ (max (lift.{max u v} #X)
@@ -253,9 +265,9 @@ theorem exists_aElementary_substructure (A : Fragment L) (X : Set M) :
   · exact (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
   · exact (le_max_left _ _).trans (le_max_right _ _)
 
-/-- **Countable `A`-elementary substructures.** With countably many function symbols, a countable
-fragment and a countable `X ⊆ M`, there is a countable `A`-elementary substructure containing
-`X`. -/
+/-- *Countable {lean}`A`-elementary substructures.* With countably many function symbols, a
+countable fragment and a countable $`X \subseteq M`, there is a countable {lean}`A`-elementary
+substructure containing {lean}`X`. -/
 theorem exists_countable_aElementary_substructure [Countable (Σ n, L.Functions n)]
     (A : Fragment L) (hA : (A : Set (Σ n, L.BoundedFormulaω Empty n)).Countable) {X : Set M}
     (hX : X.Countable) :
@@ -266,7 +278,7 @@ theorem exists_countable_aElementary_substructure [Countable (Σ n, L.Functions 
   · exact mk_le_aleph0_iff.2 hA.to_subtype
   · exact lift_le_aleph0.2 mk_le_aleph0
 
-/-- **Downward Löwenheim–Skolem for fragments, in one universe.** For a language and a structure
+/-- *Downward Löwenheim–Skolem for fragments, in one universe.* For a language and a structure
 in one universe the bound needs no lifts. -/
 theorem exists_aElementary_substructure_of_eq_univ {L : Language.{u, u}} {M : Type u}
     [L.Structure M] (A : Fragment L) (X : Set M) :
@@ -274,10 +286,10 @@ theorem exists_aElementary_substructure_of_eq_univ {L : Language.{u, u}} {M : Ty
       #N ≤ max ℵ₀ (max #X (max #A #(Σ n, L.Functions n))) := by
   simpa using exists_aElementary_substructure A X
 
-/-- **Downward Löwenheim–Skolem for formation-closed fragments.** For a formation-closed fragment
-`A`, every subset `X` of `M` lies in an `A`-elementary substructure with at most `max |X| |A|`
-elements: the fragment is infinite and has at least as many members as there are function
-symbols. -/
+/-- *Downward Löwenheim–Skolem for formation-closed fragments.* For a formation-closed fragment
+{lean}`A`, every subset {lean}`X` of {lean}`M` lies in an {lean}`A`-elementary substructure with at
+most $`\max |X| |A|` elements: the fragment is infinite and has at least as many members as there
+are function symbols. -/
 theorem Fragment.FormationClosed.exists_aElementary_substructure {A : Fragment L}
     (hA : A.FormationClosed) (X : Set M) :
     ∃ N : L.Substructure M, X ⊆ N ∧ AElementary A N.subtype ∧

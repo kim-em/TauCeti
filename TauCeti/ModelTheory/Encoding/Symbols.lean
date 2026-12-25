@@ -7,24 +7,31 @@ module
 
 public import Mathlib.Computability.Primrec.Basic
 public import TauCeti.ModelTheory.LanguageMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive encodings of the function and relation symbols of a first-order language
 
-Mathlib's list encoding of terms (`Mathlib.ModelTheory.Encoding`) spells a term as a list of
-variables and function symbols, and reading such a list back uses the arity of every function
-symbol. This file records, as the class `FirstOrder.Language.PrimrecFunctionArity`, the condition
-that the arity `Sigma.fst` is primitive recursive on the primitively encoded function symbols
-`Σ n, L.Functions n`. Together with primitively encoded variables, this condition suffices for
-the encoding of terms to be primitive recursive (`FirstOrder.Language.Term.instPrimcodable`).
-The class `FirstOrder.Language.PrimrecRelationArity` records the same condition for the
-relation symbols `Σ n, L.Relations n`: reading an atomic formula `R(t₁, …, tₙ)` off Mathlib's list
-encoding of formulas uses the arity of `R` to tell where its arguments end.
+Mathlib's list encoding of terms ({module -checked}`Mathlib.ModelTheory.Encoding`) spells a term as
+a list of variables and function symbols, and reading such a list back uses the arity of every
+function symbol. This file records, as the class
+{forward}`FirstOrder.Language.PrimrecFunctionArity`, the condition that the arity {name}`Sigma.fst`
+is primitive recursive on the primitively encoded function symbols
+$`\Sigma_{n} \operatorname{Functions}_L(n)`. Together with primitively encoded variables, this
+condition suffices for the encoding of terms to be primitive recursive
+({name (scope := "TauCeti.ModelTheory.Encoding.Term")}`FirstOrder.Language.Term.instPrimcodable`).
+The class {forward}`FirstOrder.Language.PrimrecRelationArity` records the same condition for the
+relation symbols $`\Sigma_{n} \operatorname{Relations}_L(n)`: reading an atomic formula
+$`R(t_1, \ldots, t_n)` off Mathlib's list encoding of formulas uses the arity of $`R` to tell where
+its arguments end.
 
-For a language with added constants `L[[A]]`, the file codes a function symbol as a function
-symbol of `L` or a constant from `A` (`FirstOrder.Language.sigmaFunctionsWithConstantsEquiv`).
-This gives an encoding of the function symbols of `L[[A]]` for encoded `Σ n, L.Functions n` and
-`A`, which is primitive for primitively encoded ones, and the arity condition for `L[[A]]`.
+For a language with added constants $`L[[A]]`, the file codes a function symbol as a function symbol
+of $`L` or a constant from $`A` ({name}`FirstOrder.Language.sigmaFunctionsWithConstantsEquiv`). This
+gives an encoding of the function symbols of $`L[[A]]` for encoded
+$`\Sigma_{n} \operatorname{Functions}_L(n)` and $`A`, which is primitive for primitively encoded
+ones, and the arity condition for $`L[[A]]`.
 -/
 
 public section
@@ -56,12 +63,13 @@ section Encodable
 
 variable [Encodable (Σ n, L.Functions n)] [Encodable A]
 
-/-- Function symbols of `L[[A]]` are coded as function symbols of `L` or elements of `A`. -/
+/-- Function symbols of $`L[[A]]` are coded as function symbols of {lean}`L` or elements of
+{lean}`A`. -/
 instance instEncodableSigmaFunctionsWithConstants : Encodable (Σ n, L[[A]].Functions n) :=
   Encodable.ofEquiv _ (sigmaFunctionsWithConstantsEquiv A)
 
-/-- The code of a function symbol of `L[[A]]` is the code of its description as a function
-symbol of `L` or a constant from `A`. -/
+/-- The code of a function symbol of $`L[[A]]` is the code of its description as a function
+symbol of {lean}`L` or a constant from {lean}`A`. -/
 theorem encode_sigmaFunctionsWithConstants (s : Σ n, L[[A]].Functions n) :
     encode s = encode (sigmaFunctionsWithConstantsEquiv A s) :=
   encode_ofEquiv _ s
@@ -70,12 +78,13 @@ end Encodable
 
 variable [Primcodable (Σ n, L.Functions n)] [Primcodable A]
 
-/-- Function symbols of `L[[A]]` are primitively coded as function symbols of `L` or elements
-of `A`; the code is that of `FirstOrder.Language.instEncodableSigmaFunctionsWithConstants`. -/
+/-- Function symbols of $`L[[A]]` are primitively coded as function symbols of {lean}`L` or elements
+of {lean}`A`; the code is that of
+{name}`FirstOrder.Language.instEncodableSigmaFunctionsWithConstants`. -/
 instance instPrimcodableSigmaFunctionsWithConstants : Primcodable (Σ n, L[[A]].Functions n) :=
   Primcodable.ofEquiv _ (sigmaFunctionsWithConstantsEquiv A)
 
-/-- The primitive encoding of the function symbols of `L[[A]]` is their encoding. -/
+/-- The primitive encoding of the function symbols of $`L[[A]]` is their encoding. -/
 theorem toEncodable_instPrimcodableSigmaFunctionsWithConstants :
     (Primcodable.toEncodable : Encodable (Σ n, L[[A]].Functions n)) =
       instEncodableSigmaFunctionsWithConstants A :=

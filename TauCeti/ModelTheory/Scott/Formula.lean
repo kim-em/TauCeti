@@ -9,12 +9,15 @@ public import TauCeti.ModelTheory.Scott.AtomicDiagram
 public import TauCeti.ModelTheory.BackAndForth.Equivalence
 public import Mathlib.SetTheory.Cardinal.Aleph
 
+set_option doc.verso true
+
 /-!
 # Canonical Scott formulas
 
-For a tuple `a` in a countable relational structure, `scottFormula a α` describes its
-back-and-forth class at every countable ordinal `α`. The realizing structure can have arbitrary
-cardinality and lie in an independent universe. The tuple occupies bound-variable slots.
+For a tuple $`a` in a countable relational structure, $`\operatorname{scottFormula}(a, \alpha)`
+describes its back-and-forth class at every countable ordinal $`\alpha`. The realizing structure can
+have arbitrary cardinality and lie in an independent universe. The tuple occupies bound-variable
+slots.
 
 At a successor the formula retains the previous approximation and requires matching
 one-element extensions in both directions. At a countable limit it conjoins all earlier
@@ -22,11 +25,14 @@ approximations. The limit clause at uncountable ordinals is assigned the true fo
 the characteristic theorem is asserted only below the first uncountable ordinal.
 These formulas are the ingredients for sentences characterizing countable structures.
 
-The construction follows Dana Scott, *Logic with denumerably long formulas and finite strings
-of quantifiers* (1965), and Cameron Freer's `cameronfreer/infinitary-logic`,
-`InfinitaryLogic/Scott/Formula.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`. Here tuples occupy bound positions rather than
-free variables, and the ordinal universe is independent of the structure universes.
+The construction follows Dana Scott, *Logic with denumerably long formulas and finite strings of
+quantifiers* (1965), and Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Scott/Formula.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Scott/Formula.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4).
+Here tuples occupy bound positions rather than free variables, and the ordinal universe is
+independent of the structure universes.
 -/
 
 public section

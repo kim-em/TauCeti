@@ -7,6 +7,9 @@ module
 
 public import TauCeti.ModelTheory.Scott.Height
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scott height of structures in unary languages
@@ -17,17 +20,19 @@ satisfies. Two tuples with the same atomic type have the same equality pattern a
 colours entry by entry, so a colour-preserving permutation carries one to the other, and every
 colour-preserving permutation is an automorphism. Tuples with the same atomic type are therefore
 back-and-forth equivalent at every level: such a structure stabilizes internally at zero, and its
-Scott height is at most `ω`, whatever its cardinality.
+Scott height is at most $`\omega`, whatever its cardinality.
 
-The bound `ω` cannot be lowered uniformly: pure sets, the structures of the empty language, of
-`m` elements have Scott height `m + 1` (`TauCeti.scottHeight_empty_eq_natCard_add_one`).
+The bound $`\omega` cannot be lowered uniformly: pure sets, the structures of the empty language, of
+$`m` elements have Scott height $`m + 1`
+({name (scope := "TauCeti.ModelTheory.Scott.PureSet")}`TauCeti.scottHeight_empty_eq_natCard_add_one`).
 
 ## Main results
 
-* `TauCeti.exists_equiv_comp_eq_of_sameAtomicType_of_unary`: tuples with the same atomic type lie
-  in one automorphism orbit.
-* `TauCeti.selfStabilizesCompletely_zero_of_unary`: such a structure stabilizes internally at zero.
-* `TauCeti.scottHeight_le_omega0_of_unary`: its Scott height is at most `ω`.
+* {forward}`TauCeti.exists_equiv_comp_eq_of_sameAtomicType_of_unary`: tuples with the same atomic
+  type lie in one automorphism orbit.
+* {forward}`TauCeti.selfStabilizesCompletely_zero_of_unary`: such a structure stabilizes internally
+  at zero.
+* {forward}`TauCeti.scottHeight_le_omega0_of_unary`: its Scott height is at most $`\omega`.
 -/
 
 public section
@@ -42,9 +47,9 @@ open scoped Ordinal
 variable {L : Language.{u, v}} [L.IsRelational] [∀ n, IsEmpty (L.Relations (n + 2))]
   {M : Type w} [L.Structure M]
 
-/-- **Tuples of the same atomic type are automorphic in a unary language.** If every relation
-symbol of `L` has arity at most one, two tuples of `M` with the same atomic type are related by an
-automorphism of `M`: a permutation preserving the unary relations, which exists because
+/-- *Tuples of the same atomic type are automorphic in a unary language.* If every relation symbol
+of {lean}`L` has arity at most one, two tuples of {lean}`M` with the same atomic type are related by
+an automorphism of {lean}`M`: a permutation preserving the unary relations, which exists because
 corresponding entries satisfy the same unary relations and the tuples have the same equality
 pattern. -/
 theorem exists_equiv_comp_eq_of_sameAtomicType_of_unary {n : ℕ} {a b : Fin n → M}
@@ -77,8 +82,8 @@ theorem selfStabilizesCompletely_zero_of_unary :
       exact e.bfEquiv _ a,
     fun hab => hab.mono le_self_add⟩
 
-/-- **Scott height in a unary language.** A structure in a language whose relation symbols have
-arity at most one has Scott height at most `ω`, whatever its cardinality. -/
+/-- *Scott height in a unary language.* A structure in a language whose relation symbols have
+arity at most one has Scott height at most $`\omega`, whatever its cardinality. -/
 theorem scottHeight_le_omega0_of_unary : scottHeight (L := L) M ≤ ω :=
   scottHeight_le <| by
     simpa only [zero_add] using

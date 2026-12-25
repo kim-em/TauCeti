@@ -11,24 +11,32 @@ public import TauCeti.ModelTheory.Infinitary.Reindex
 public import TauCeti.ModelTheory.Infinitary.Operations
 public import TauCeti.ModelTheory.Infinitary.Substitution
 public import Mathlib.Data.Set.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symbols occurring in infinitary formulas
 
-`BoundedFormulaInf.functionsIn` and `BoundedFormulaInf.relationsIn` record the symbols
-occurring in a formula, tagged by arity, and `BoundedFormulaInf.functionsInSet` and
-`BoundedFormulaInf.relationsInSet` collect those occurring across a set of formulas. Equality
-contributes only the function symbols of its terms: it is a logical symbol. At a countable
-branching carrier the symbol sets of a formula and of any countable set of formulas are countable,
-with no restriction on the size of the language. This is the input for restricting formulas and
-theories to countable sublanguages.
+{forward (full := FirstOrder.Language.BoundedFormulaInf.functionsIn)}`BoundedFormulaInf.functionsIn`
+and
+{forward (full := FirstOrder.Language.BoundedFormulaInf.relationsIn)}`BoundedFormulaInf.relationsIn`
+record the symbols occurring in a formula, tagged by arity, and
+{forward (full := FirstOrder.Language.BoundedFormulaInf.functionsInSet)}`BoundedFormulaInf.functionsInSet`
+and
+{forward (full := FirstOrder.Language.BoundedFormulaInf.relationsInSet)}`BoundedFormulaInf.relationsInSet`
+collect those occurring across a set of formulas. Equality contributes only the function symbols of
+its terms: it is a logical symbol. At a countable branching carrier the symbol sets of a formula and
+of any countable set of formulas are countable, with no restriction on the size of the language.
+This is the input for restricting formulas and theories to countable sublanguages.
 
-`BoundedFormulaInf.realize_congr_of_agreeOn` is symbol locality: two interpretations on one
-carrier which agree on the occurring symbols give the formula the same truth value, with
-`SentenceInf.realize_congr_of_agreeOn` its form for sentences. Language
-maps take occurrence sets to their exact images; bound-variable and free-variable relabelling
-and carrier coding preserve them, and free-variable substitution preserves relation symbols and
-adds at most the function symbols of the substituted terms.
+{forward (full := FirstOrder.Language.BoundedFormulaInf.realize_congr_of_agreeOn)}`BoundedFormulaInf.realize_congr_of_agreeOn`
+is symbol locality: two interpretations on one carrier which agree on the occurring symbols give the
+formula the same truth value, with
+{forward (full := FirstOrder.Language.SentenceInf.realize_congr_of_agreeOn)}`SentenceInf.realize_congr_of_agreeOn`
+its form for sentences. Language maps take occurrence sets to their exact images; bound-variable and
+free-variable relabelling and carrier coding preserve them, and free-variable substitution preserves
+relation symbols and adds at most the function symbols of the substituted terms.
 -/
 
 public section
@@ -360,7 +368,7 @@ theorem relationsIn_reindex {κ : Type uκ} (c : TauCeti.IndexCoding ι κ)
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- **Symbol locality.** Structures on the same carrier which agree on every symbol occurring
+/-- *Symbol locality.* Structures on the same carrier which agree on every symbol occurring
 in a formula give it the same realization. No agreement on other symbols is required. -/
 theorem realize_congr_of_agreeOn {M : Type w} (φ : L.BoundedFormulaInf ι α n)
     (S S' : L.Structure M)
@@ -405,13 +413,13 @@ theorem realize_congr_of_agreeOn {M : Type w} (φ : L.BoundedFormulaInf ι α n)
       (fun f hf => hF f (Set.mem_iUnion.mpr ⟨i, hf⟩))
       (fun R hR' => hR R (Set.mem_iUnion.mpr ⟨i, hR'⟩)) xs
 
-/-! ### Symbols occurring across a set of formulas -/
+/-! ## Symbols occurring across a set of formulas -/
 
-/-- The arity-tagged function symbols occurring in at least one formula of `S`. -/
+/-- The arity-tagged function symbols occurring in at least one formula of {lean}`S`. -/
 abbrev functionsInSet (S : Set (L.BoundedFormulaInf ι α n)) : Set (Σ k, L.Functions k) :=
   ⋃ φ ∈ S, φ.functionsIn
 
-/-- The arity-tagged relation symbols occurring in at least one formula of `S`. -/
+/-- The arity-tagged relation symbols occurring in at least one formula of {lean}`S`. -/
 abbrev relationsInSet (S : Set (L.BoundedFormulaInf ι α n)) : Set (Σ k, L.Relations k) :=
   ⋃ φ ∈ S, φ.relationsIn
 
@@ -427,12 +435,14 @@ theorem relationsInSet_countable [Countable ι] {S : Set (L.BoundedFormulaInf ι
     (hS : S.Countable) : (relationsInSet S).Countable :=
   hS.biUnion fun φ _ => φ.relationsIn_countable
 
-/-- At a countable branching carrier, `functionsInSet S` is countable for any countable `S`. -/
+/-- At a countable branching carrier, {lean}`functionsInSet S` is countable for any countable
+{lean}`S`. -/
 instance countable_functionsInSet [Countable ι] (S : Set (L.BoundedFormulaInf ι α n))
     [Countable S] : Countable (functionsInSet S) :=
   (functionsInSet_countable (Set.to_countable S)).to_subtype
 
-/-- At a countable branching carrier, `relationsInSet S` is countable for any countable `S`. -/
+/-- At a countable branching carrier, {lean}`relationsInSet S` is countable for any countable
+{lean}`S`. -/
 instance countable_relationsInSet [Countable ι] (S : Set (L.BoundedFormulaInf ι α n))
     [Countable S] : Countable (relationsInSet S) :=
   (relationsInSet_countable (Set.to_countable S)).to_subtype
@@ -443,7 +453,7 @@ namespace SentenceInf
 
 variable {L : Language.{u, v}} {ι : Type uι}
 
-/-- **Symbol locality for sentences.** Structures on the same carrier which agree on every
+/-- *Symbol locality for sentences.* Structures on the same carrier which agree on every
 symbol occurring in a sentence give it the same truth value. -/
 theorem realize_congr_of_agreeOn {M : Type w} (φ : L.SentenceInf ι) (S S' : L.Structure M)
     (hF : ∀ {k} (f : L.Functions k), ⟨k, f⟩ ∈ BoundedFormulaInf.functionsIn φ →

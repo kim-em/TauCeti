@@ -9,54 +9,63 @@ public import TauCeti.Combinatorics.SimpleGraph.Clique.Tag
 public import TauCeti.Combinatorics.SimpleGraph.RelationalConfiguration
 public import TauCeti.ModelTheory.RelationalConfiguration.BorelComplete
 public import TauCeti.ModelTheory.RelationalConfiguration.IncidenceGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable graphs are Borel complete
 
-The class `graphClass` of codes of simple graphs on `ℕ`, the configurations of the language of
-graphs whose adjacency is symmetric and false on the diagonal, is an isomorphism-invariant Borel
-class, and it is Borel complete (`TauCeti.RelationalConfiguration.borelComplete_graphClass`):
-isomorphism of countable structures in any countable relational language reduces to isomorphism
-of countable graphs (Friedman–Stanley).
+The class {forward (full := TauCeti.RelationalConfiguration.graphClass)}`graphClass` of codes of
+simple graphs on $`\mathbb{N}`, the configurations of the language of graphs whose adjacency is
+symmetric and false on the diagonal, is an isomorphism-invariant Borel class, and it is Borel
+complete ({forward}`TauCeti.RelationalConfiguration.borelComplete_graphClass`): isomorphism of
+countable structures in any countable relational language reduces to isomorphism of countable graphs
+(Friedman–Stanley).
 
-The reduction sends a configuration `c` to its incidence graph (`incidenceGraph`), coloured by an
-injection of the relation symbols into `ℕ`, then to the clique-tagged graph (`cliqueTag`), which
-makes the colours part of the uncoloured graph, and finally to the code of that graph after
-relabelling its countably infinite vertex set by `ℕ`. Each adjacency of the result is constant in
-`c` or one coordinate of `c`, so the map is continuous. It preserves and reflects isomorphism:
-codes of graphs are isomorphic exactly when the graphs are
-(`TauCeti.RelationalConfiguration.isoSetoid_toRelationalConfiguration_iff`), the tagged graphs of
-the triangle-free incidence graphs are isomorphic exactly when the incidence graphs are by a
-colour-preserving isomorphism (`SimpleGraph.nonempty_iso_cliqueTag_iff`), and that happens exactly
-when the configurations are isomorphic
-(`TauCeti.RelationalConfiguration.isoSetoid_iff_exists_iso_incidenceGraph`).
+The reduction sends a configuration $`c` to its incidence graph
+({forward_lean (ns := TauCeti.RelationalConfiguration)}`incidenceGraph`), coloured by an injection
+of the relation symbols into $`\mathbb{N}`, then to the clique-tagged graph
+({name (full := SimpleGraph.cliqueTag)}`cliqueTag`), which makes the colours part of the uncoloured
+graph, and finally to the code of that graph after relabelling its countably infinite vertex set by
+$`\mathbb{N}`. Each adjacency of the result is constant in $`c` or one coordinate of $`c`, so the
+map is continuous. It preserves and reflects isomorphism: codes of graphs are isomorphic exactly
+when the graphs are
+({forward}`TauCeti.RelationalConfiguration.isoSetoid_toRelationalConfiguration_iff`), the tagged
+graphs of the triangle-free incidence graphs are isomorphic exactly when the incidence graphs are by
+a colour-preserving isomorphism ({name}`SimpleGraph.nonempty_iso_cliqueTag_iff`), and that happens
+exactly when the configurations are isomorphic
+({name}`TauCeti.RelationalConfiguration.isoSetoid_iff_exists_iso_incidenceGraph`).
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.graphClass`: the codes of simple graphs on `ℕ`.
+* {forward}`TauCeti.RelationalConfiguration.graphClass`: the codes of simple graphs on
+  $`\mathbb{N}`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.measurableSet_graphClass`,
-  `TauCeti.RelationalConfiguration.isomorphismInvariant_graphClass`: `graphClass` is an
+* {forward}`TauCeti.RelationalConfiguration.measurableSet_graphClass`,
+  {forward}`TauCeti.RelationalConfiguration.isomorphismInvariant_graphClass`:
+  {forward (full := TauCeti.RelationalConfiguration.graphClass)}`graphClass` is an
   isomorphism-invariant Borel class.
-* `TauCeti.RelationalConfiguration.isClosed_graphClass`,
-  `TauCeti.RelationalConfiguration.range_toRelationalConfiguration_eq_graphClass`,
-  `TauCeti.RelationalConfiguration.instStandardBorelSpaceGraphClass`: it is closed, it is the range
-  of the coding of simple graphs, and it is a standard Borel space.
-* `TauCeti.RelationalConfiguration.isoSetoid_toRelationalConfiguration_iff`: codes of simple
-  graphs are isomorphic exactly when the graphs are.
-* `TauCeti.RelationalConfiguration.borelComplete_graphClass`: countable graphs are Borel complete.
-* `TauCeti.RelationalConfiguration.borelComplete_iff_graphClass`: a class is Borel complete
+* {forward}`TauCeti.RelationalConfiguration.isClosed_graphClass`,
+  {forward}`TauCeti.RelationalConfiguration.range_toRelationalConfiguration_eq_graphClass`,
+  {forward}`TauCeti.RelationalConfiguration.instStandardBorelSpaceGraphClass`: it is closed, it is
+  the range of the coding of simple graphs, and it is a standard Borel space.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_toRelationalConfiguration_iff`: codes of
+  simple graphs are isomorphic exactly when the graphs are.
+* {forward}`TauCeti.RelationalConfiguration.borelComplete_graphClass`: countable graphs are Borel
+  complete.
+* {forward}`TauCeti.RelationalConfiguration.borelComplete_iff_graphClass`: a class is Borel complete
   exactly when isomorphism of countable graphs is Borel reducible to isomorphism on it.
 
 ## References
 
-* H. Friedman and L. Stanley, *A Borel reducibility theory for classes of countable structures*,
+* H. Friedman and L. Stanley, _A Borel reducibility theory for classes of countable structures_,
   J. Symbolic Logic 54 (1989), Theorem 1.
 * R. Camerlo and S. Gao, *The completeness of the isomorphism relation for countable Boolean
   algebras*, Trans. Amer. Math. Soc. 353 (2001), §1.
-* S. Gao, *Invariant Descriptive Set Theory*, CRC Press, 2009, §13.1.
+* S. Gao, _Invariant Descriptive Set Theory_, CRC Press, 2009, §13.1.
 -/
 
 public section
@@ -73,7 +82,7 @@ section Codes
 
 variable {V : Type*}
 
-/-- **Codes of simple graphs are isomorphic exactly when the graphs are.** -/
+/-- *Codes of simple graphs are isomorphic exactly when the graphs are.* -/
 theorem isoSetoid_toRelationalConfiguration_iff {G H : SimpleGraph V} :
     isoSetoid Language.graph V G.toRelationalConfiguration H.toRelationalConfiguration ↔
       Nonempty (G ≃g H) := by
@@ -89,18 +98,18 @@ theorem isoSetoid_toRelationalConfiguration_iff {G H : SimpleGraph V} :
 
 end Codes
 
-/-- The class of **codes of simple graphs** on `ℕ`: the configurations of the language of graphs
-whose adjacency is symmetric and false on the diagonal. -/
+/-- The class of *codes of simple graphs* on $`\mathbb{N}`: the configurations of the language of
+graphs whose adjacency is symmetric and false on the diagonal. -/
 def graphClass : Set (RelationalConfiguration Language.graph ℕ) :=
   {c | IsSimpleGraph c}
 
-/-- Unfolding lemma for `graphClass`. -/
+/-- Unfolding lemma for {name}`graphClass`. -/
 @[simp]
 theorem mem_graphClass {c : RelationalConfiguration Language.graph ℕ} :
     c ∈ graphClass ↔ IsSimpleGraph c :=
   Iff.rfl
 
-/-- The code of a simple graph on `ℕ` lies in `graphClass`. -/
+/-- The code of a simple graph on $`\mathbb{N}` lies in {name}`graphClass`. -/
 theorem toRelationalConfiguration_mem_graphClass (G : SimpleGraph ℕ) :
     G.toRelationalConfiguration ∈ graphClass :=
   SimpleGraph.isSimpleGraph_toRelationalConfiguration G
@@ -114,13 +123,13 @@ atoms. -/
 theorem isClosed_graphClass : IsClosed graphClass :=
   isClosed_setOf_isSimpleGraph
 
-/-- `graphClass` is the range of the coding of simple graphs on `ℕ`. -/
+/-- {name}`graphClass` is the range of the coding of simple graphs on $`\mathbb{N}`. -/
 theorem range_toRelationalConfiguration_eq_graphClass :
     Set.range (SimpleGraph.toRelationalConfiguration :
       SimpleGraph ℕ → RelationalConfiguration Language.graph ℕ) = graphClass :=
   SimpleGraph.range_toRelationalConfiguration
 
-/-- As a Borel subset of a Polish space, `graphClass` is a standard Borel space. -/
+/-- As a Borel subset of a Polish space, {name}`graphClass` is a standard Borel space. -/
 instance instStandardBorelSpaceGraphClass : StandardBorelSpace graphClass :=
   measurableSet_graphClass.standardBorel
 
@@ -138,7 +147,7 @@ section BorelComplete
 variable {L : Language.{0, 0}} [L.IsRelational] [∀ n, Countable (L.Relations n)]
 
 /-- The configurations of a countable relational language reduce to codes of graphs: the code of
-the clique-tagged incidence graph, relabelled by `e`. -/
+the clique-tagged incidence graph, relabelled by $`e`. -/
 private theorem isoSetoid_borelReducible_classIso_graphClass :
     (isoSetoid L ℕ).BorelReducible (classIso graphClass) := by
   classical
@@ -170,13 +179,13 @@ private theorem isoSetoid_borelReducible_classIso_graphClass :
 
 end BorelComplete
 
-/-- **Countable graphs are Borel complete** (Friedman–Stanley 1989, Theorem 1): isomorphism of
+/-- *Countable graphs are Borel complete* (Friedman–Stanley 1989, Theorem 1): isomorphism of
 countable structures in any countable relational language is Borel reducible to isomorphism of
 countable graphs. -/
 theorem borelComplete_graphClass : BorelComplete graphClass :=
   borelComplete_iff_forall_isoSetoid.2 fun _ _ _ => isoSetoid_borelReducible_classIso_graphClass
 
-/-- **Graphs test Borel completeness.** A class is Borel complete exactly when isomorphism of
+/-- *Graphs test Borel completeness.* A class is Borel complete exactly when isomorphism of
 countable graphs is Borel reducible to isomorphism on it (Camerlo–Gao, §1; Gao, *Invariant
 Descriptive Set Theory*, §13.1). -/
 theorem borelComplete_iff_graphClass {L : Language.{u, v}} [L.IsRelational]

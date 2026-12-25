@@ -8,37 +8,40 @@ module
 public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.MeasureTheory.Measure.SeparationQuotient
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein separation on pseudometric spaces
 
-On a pseudometric ground space, zero Wasserstein distance identifies probability laws only after
-the ground space itself is separated. This file expresses that statement using Mathlib's
-`SeparationQuotient`: for a complete second-countable pseudometric space carrying its Borel
-sigma-algebra, `W_p μ ν = 0` if and only if the pushforwards of `μ` and `ν` to the separation
-quotient agree.
+On a pseudometric ground space, zero Wasserstein distance identifies probability laws only after the
+ground space itself is separated. This file expresses that statement using Mathlib's
+{name}`SeparationQuotient`: for a complete second-countable pseudometric space carrying its Borel
+sigma-algebra, $`W_p \mu \nu = 0` if and only if the pushforwards of $`\mu` and $`\nu` to the
+separation quotient agree.
 
 The reverse implication uses a feature of the Borel measurable structure of a pseudometric space:
 every open set is saturated under zero distance, so the Borel sigma-algebra is pulled back from
-the quotient and pushforward along `SeparationQuotient.mk` is injective on Borel measures. The
+the quotient and pushforward along {name}`SeparationQuotient.mk` is injective on Borel measures. The
 forward implication contracts Wasserstein distance along the quotient map and applies metric
 separation on the complete separable metric quotient.
 
 ## Main statements
 
-* `MeasureTheory.Measure.separationQuotient` is pushforward along Mathlib's separation-quotient map,
-  carrying the quotient's Borel measurable structure.
-* `MeasureTheory.Measure.separationQuotient_inj` says that two Borel measures on a
+* {name}`MeasureTheory.Measure.separationQuotient` is pushforward along Mathlib's
+  separation-quotient map, carrying the quotient's Borel measurable structure.
+* {name}`MeasureTheory.Measure.separationQuotient_inj` says that two Borel measures on a
   topological space have the same quotient pushforward exactly when they agree.
-* `TauCeti.wassersteinEDist_eq_zero_iff_separationQuotient_eq` characterizes zero Wasserstein
-  distance by equality after pushforward to the metric separation quotient, for every nonzero
-  exponent, including `p = ∞`.
-* `TauCeti.wassersteinEDist_dirac_eq_zero_of_dist_eq_zero` records the pseudometric
+* {forward}`TauCeti.wassersteinEDist_eq_zero_iff_separationQuotient_eq` characterizes zero
+  Wasserstein distance by equality after pushforward to the metric separation quotient, for every
+  nonzero exponent, including $`p = \infty`.
+* {forward}`TauCeti.wassersteinEDist_dirac_eq_zero_of_dist_eq_zero` records the pseudometric
   regression case of two zero-distance points.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
 -/
 
 public section
@@ -55,9 +58,9 @@ namespace TauCeti
 variable {X : Type u} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] {p : ℝ≥0∞}
 
-/-- **Separation on a pseudometric base.** For every nonzero exponent, Wasserstein distance
+/-- *Separation on a pseudometric base.* For every nonzero exponent, Wasserstein distance
 vanishes exactly when the two laws have equal pushforwards to the metric separation quotient.
-The statement includes the essential-supremum endpoint `p = ∞`. -/
+The statement includes the essential-supremum endpoint $`p = \infty`. -/
 theorem wassersteinEDist_eq_zero_iff_separationQuotient_eq (hp : p ≠ 0)
     (μ ν : Measure X) [CompleteSpace X] [IsFiniteMeasure μ] :
     wassersteinEDist p μ ν = 0 ↔
@@ -84,7 +87,7 @@ theorem wassersteinEDist_eq_zero_iff_separationQuotient_eq (hp : p ≠ 0)
     subst ν
     exact wassersteinEDist_self_of_measurable_edist measurable_edist p μ
 
-/-- **Pseudometric regression.** Dirac laws at two zero-distance points have zero Wasserstein
+/-- *Pseudometric regression.* Dirac laws at two zero-distance points have zero Wasserstein
 distance for every exponent, even when the points are not equal. -/
 theorem wassersteinEDist_dirac_eq_zero_of_dist_eq_zero {x y : X} (hxy : dist x y = 0) :
     wassersteinEDist p (Measure.dirac x) (Measure.dirac y) = 0 := by

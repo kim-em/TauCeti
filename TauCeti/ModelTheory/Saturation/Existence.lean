@@ -8,25 +8,29 @@ module
 public import TauCeti.ModelTheory.Saturation.Basic
 public import Mathlib.ModelTheory.ElementaryMaps
 import TauCeti.ModelTheory.Satisfiability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary extensions realizing all types
 
-Every nonempty structure `M` has an elementary extension in which every complete one-type over
-all of `M` is realized
-(`FirstOrder.Language.exists_modelType_elementaryDiagram_forall_typeOf_eq`). The extension is a
-model of the elementary diagram `L.elementaryDiagram M`, so `M` embeds elementarily into it by
-`FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram`.
+Every nonempty structure $`M` has an elementary extension in which every complete one-type over all
+of $`M` is realized
+({forward}`FirstOrder.Language.exists_modelType_elementaryDiagram_forall_typeOf_eq`). The extension
+is a model of the elementary diagram {name}`FirstOrder.Language.elementaryDiagram` $`L` $`M`, so
+$`M` embeds elementarily into it by
+{name}`FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram`.
 
 This is the step of the construction of saturated elementary extensions by an elementary chain
-(Tent–Ziegler, *A Course in Model Theory*, Corollary 2.2.9). The proof gives each type its own
+(Tent–Ziegler, _A Course in Model Theory_, Corollary 2.2.9). The proof gives each type its own
 variable and realizes all the types together by compactness: finitely many formulas of finitely
-many types are realized in `M` itself, one type at a time.
+many types are realized in $`M` itself, one type at a time.
 
-The same extension realizes every set of formulas with parameters from `M` that is finitely
-satisfiable in `M` (`FirstOrder.Language.exists_elementaryEmbedding_forall_realize`): such a set
-extends to a complete type over `M`, which is realized. For empty `M` no such set exists. With
-parameters from a small part of `M`, this is the form each step of the chain uses.
+The same extension realizes every set of formulas with parameters from $`M` that is finitely
+satisfiable in $`M` ({forward}`FirstOrder.Language.exists_elementaryEmbedding_forall_realize`): such
+a set extends to a complete type over $`M`, which is realized. For empty $`M` no such set exists.
+With parameters from a small part of $`M`, this is the form each step of the chain uses.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace FirstOrder.Language
 
 universe u v w
 
-/-- Every nonempty structure `M` has a model of its elementary diagram, hence an elementary
-extension, in which every complete one-type over all of `M` is realized. -/
+/-- Every nonempty structure {lean}`M` has a model of its elementary diagram, hence an elementary
+extension, in which every complete one-type over all of {lean}`M` is realized. -/
 theorem exists_modelType_elementaryDiagram_forall_typeOf_eq {L : Language.{u, v}} (M : Type w)
     [L.Structure M] [Nonempty M] :
     ∃ N : Theory.ModelType.{max u w, v, max u v w} (L.elementaryDiagram M),
@@ -75,8 +79,9 @@ theorem exists_modelType_elementaryDiagram_forall_typeOf_eq {L : Language.{u, v}
     Theory.CompleteType.mem_typeOf.2
       (Formula.realize_relabel.1 (hx _ ⟨p, σ, hσ, rfl⟩))).symm⟩⟩
 
-/-- Every structure `M` has an elementary extension `f : M ↪ₑ[L] N` in which every set of formulas
-in one variable with parameters from `M` that is finitely satisfiable in `M` is realized. -/
+/-- Every structure {lean}`M` has an elementary extension $`f`, an elementary $`L`-embedding of
+{lean}`M` into a structure $`N`, in which every set of formulas in one variable with parameters from
+{lean}`M` that is finitely satisfiable in {lean}`M` is realized. -/
 theorem exists_elementaryEmbedding_forall_realize {L : Language.{u, v}} (M : Type w)
     [L.Structure M] :
     ∃ (N : Type (max u v w)) (_ : L.Structure N) (f : M ↪ₑ[L] N),

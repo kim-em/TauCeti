@@ -13,13 +13,16 @@ public import TauCeti.ModelTheory.BackAndForth.Karp
 public import TauCeti.ModelTheory.Graph.BoundedExtension
 public import TauCeti.ModelTheory.Scott.ExtensionPair
 public import TauCeti.ModelTheory.Scott.PotentialIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scott analysis of the random graph
 
-A simple graph has the *extension property* (`SimpleGraph.HasExtensionProperty`) when, for any
-two disjoint finite sets of vertices `s` and `t`, some vertex outside `t` is adjacent to every
-vertex of `s` and to no vertex of `t`. Graphs with this property are the models of the theory of
+A simple graph has the _extension property_ ({name}`SimpleGraph.HasExtensionProperty`) when, for any
+two disjoint finite sets of vertices $`s` and $`t`, some vertex outside $`t` is adjacent to every
+vertex of $`s` and to no vertex of $`t`. Graphs with this property are the models of the theory of
 the random graph. Back-and-forth for them works just as Cantor's argument does for dense linear
 orders: a finite partial isomorphism into such a graph extends to any new vertex. For graphs of
 every cardinality this gives:
@@ -27,31 +30,32 @@ every cardinality this gives:
 * between two graphs with the extension property, tuples are back-and-forth equivalent at every
   level exactly when they have the same atomic type, and the two graphs are potentially
   isomorphic;
-* any two countable graphs with the extension property are isomorphic (`ℵ₀`-categoricity);
+* any two countable graphs with the extension property are isomorphic
+  ({forward_lean}`ℵ₀`-categoricity);
 * every graph with the extension property has internal Scott rank one;
 * the extension property is invariant under potential isomorphism, and the Scott sentence of a
   countable graph with the extension property holds in a graph of any cardinality exactly when
   that graph has the extension property.
 
-The Rado graph `TauCeti.radoGraph` on `ℕ` has the extension property
-(`TauCeti.hasExtensionProperty_radoGraph`). So up to isomorphism it is the unique countable graph
-with the extension property, the countable random graph.
+The Rado graph {name}`TauCeti.radoGraph` on $`\mathbb{N}` has the extension property
+({name}`TauCeti.hasExtensionProperty_radoGraph`). So up to isomorphism it is the unique countable
+graph with the extension property, the countable random graph.
 
 ## Main results
 
-* `SimpleGraph.HasExtensionProperty.isExtensionPair`: every graph forms an extension pair with a
-  graph with the extension property.
-* `SimpleGraph.HasExtensionProperty.potentialIso` and
-  `SimpleGraph.HasExtensionProperty.nonempty_iso`.
-* `SimpleGraph.HasExtensionProperty.internalScottRank_eq_one`.
-* `SimpleGraph.HasExtensionProperty.realize_scottSentence_iff`.
-* `TauCeti.nonempty_iso_radoGraph_iff`.
+* {forward}`SimpleGraph.HasExtensionProperty.isExtensionPair`: every graph forms an extension pair
+  with a graph with the extension property.
+* {forward}`SimpleGraph.HasExtensionProperty.potentialIso` and
+  {forward}`SimpleGraph.HasExtensionProperty.nonempty_iso`.
+* {forward}`SimpleGraph.HasExtensionProperty.internalScottRank_eq_one`.
+* {forward}`SimpleGraph.HasExtensionProperty.realize_scottSentence_iff`.
+* {forward}`TauCeti.nonempty_iso_radoGraph_iff`.
 
 ## References
 
-* Richard Rado, *Universal graphs and universal functions*, Acta Arith. 9 (1964), 331–340.
-* Peter J. Cameron, *The random graph*, in *The Mathematics of Paul Erdős II*, Springer, 1997.
-* Dana Scott, *Logic with denumerably long formulas and finite strings of quantifiers*, 1965.
+* Richard Rado, _Universal graphs and universal functions_, Acta Arith. 9 (1964), 331–340.
+* Peter J. Cameron, _The random graph_, in _The Mathematics of Paul Erdős II_, Springer, 1997.
+* Dana Scott, _Logic with denumerably long formulas and finite strings of quantifiers_, 1965.
 -/
 
 public section
@@ -69,8 +73,9 @@ variable {G : SimpleGraph V} {H : SimpleGraph W}
 namespace HasExtensionProperty
 
 variable (G) in
-/-- Every graph `G` forms an extension pair with a graph `H` with the extension property: each
-finite partial isomorphism from `G` to `H` extends to any further vertex of `G`. -/
+/-- Every graph {lean}`G` forms an extension pair with a graph {lean}`H` with the extension
+property: each finite partial isomorphism from {lean}`G` to {lean}`H` extends to any further vertex
+of {lean}`G`. -/
 theorem isExtensionPair (hH : H.HasExtensionProperty) :
     letI := G.structure; letI := H.structure; Language.graph.IsExtensionPair V W :=
   letI := G.structure
@@ -98,7 +103,7 @@ theorem potentialIso (hG : G.HasExtensionProperty) (hH : H.HasExtensionProperty)
     ((sameAtomicType_iff G H _ _).mpr ⟨finZeroElim, finZeroElim⟩)).potentialIso
 
 /-- Any two countable graphs with the extension property are isomorphic: the theory of the
-random graph is `ℵ₀`-categorical. -/
+random graph is {forward_lean}`ℵ₀`-categorical. -/
 theorem nonempty_iso [Countable V] [Countable W] (hG : G.HasExtensionProperty)
     (hH : H.HasExtensionProperty) : Nonempty (G ≃g H) := by
   let := G.structure

@@ -8,46 +8,50 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Complete
 public import TauCeti.MeasureTheory.OptimalTransport.Chain
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the Wasserstein space
 
 Over a complete separable pseudometric ground space carrying its Borel structure, and for every
-exponent `1 ≤ p ≤ ∞`, the `p`-Wasserstein distance is a complete pseudometric: on the finite-moment
-laws `P_p (X)` of `TauCeti.WassersteinSpace` and, more generally, on every anchored
-finite-distance component of `TauCeti.WassersteinComponent`.
+exponent $`1 \le p \le \infty`, the $`p`-Wasserstein distance is a complete pseudometric: on the
+finite-moment laws $`P_p (X)` of {name}`TauCeti.WassersteinSpace` and, more generally, on every
+anchored finite-distance component of {name}`TauCeti.WassersteinComponent`.
 
-The measure-level result `TauCeti.exists_isProbabilityMeasure_wassersteinEDist_le_tsum` says that a
-sequence of laws whose
-consecutive Wasserstein distances are bounded by a summable sequence has a limit law, together
-with the quantitative estimate that its distance to the `n`-th term is at most the `n`-th tail of
-those bounds. It uses `TauCeti.Measure.chainMeasure` to realize consecutive couplings on one path
-space; the exponent-independent part of that argument, extracting a measurable pathwise limit
-coupled to every term, is `TauCeti.Measure.exists_measurable_isCoupling_map_chainMeasure`. The
-criterion `TauCeti.WassersteinComponent.completeSpace_of_exists_tendsto_wassersteinEDist`
-turns such a limit
-theorem into completeness of every anchored component; finite-moment laws are then handled by their
-isometric identification with a Dirac-anchored component. The `L^p` limit estimate is
-`TauCeti.exists_eLpNorm_edist_le_tsum`, which covers `p = ∞` as well; the sharper `p = ∞` chain
-theorem with weak consecutive bounds, available through optimal `W_∞` couplings, is in
-`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Complete`.
+The measure-level result {forward}`TauCeti.exists_isProbabilityMeasure_wassersteinEDist_le_tsum`
+says that a sequence of laws whose consecutive Wasserstein distances are bounded by a summable
+sequence has a limit law, together with the quantitative estimate that its distance to the $`n`-th
+term is at most the $`n`-th tail of those bounds. It uses {name}`TauCeti.Measure.chainMeasure` to
+realize consecutive couplings on one path space; the exponent-independent part of that argument,
+extracting a measurable pathwise limit coupled to every term, is
+{name}`TauCeti.Measure.exists_measurable_isCoupling_map_chainMeasure`. The criterion
+{forward}`TauCeti.WassersteinComponent.completeSpace_of_exists_tendsto_wassersteinEDist` turns such
+a limit theorem into completeness of every anchored component; finite-moment laws are then handled
+by their isometric identification with a Dirac-anchored component. The $`L^p` limit estimate is
+{name}`TauCeti.exists_eLpNorm_edist_le_tsum`, which covers $`p = \infty` as well; the sharper
+$`p = \infty` chain theorem with weak consecutive bounds, available through optimal $`W_{\infty}`
+couplings, is in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Complete`.
 
 ## Main statements
 
-* `TauCeti.exists_isProbabilityMeasure_wassersteinEDist_le_tsum` — a chain of laws with summable
-  consecutive Wasserstein distances converges, with the tail bound on the distances to its limit;
-* `TauCeti.WassersteinComponent.completeSpace_of_exists_tendsto_wassersteinEDist` — an
+* {forward}`TauCeti.exists_isProbabilityMeasure_wassersteinEDist_le_tsum` — a chain of laws with
+  summable consecutive Wasserstein distances converges, with the tail bound on the distances to its
+  limit;
+* {forward}`TauCeti.WassersteinComponent.completeSpace_of_exists_tendsto_wassersteinEDist` — an
   anchored component is complete once geometrically controlled chains converge;
-* `TauCeti.WassersteinComponent.instCompleteSpace` — every anchored finite-distance component is
-  complete;
-* `TauCeti.WassersteinSpace.instCompleteSpace` — the finite-moment Wasserstein space `P_p (X)` is
-  complete.
+* {forward}`TauCeti.WassersteinComponent.instCompleteSpace` — every anchored finite-distance
+  component is complete;
+* {forward}`TauCeti.WassersteinSpace.instCompleteSpace` — the finite-moment Wasserstein space
+  $`P_p (X)` is complete.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6, where
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6, where
   the Wasserstein space over a Polish space is proved to be Polish by this argument.
-* F. Bolley, *Separability and completeness for the Wasserstein distance*, Séminaire de
+* F. Bolley, _Separability and completeness for the Wasserstein distance_, Séminaire de
   Probabilités XLI, Lecture Notes in Mathematics 1934, Springer 2008, pp. 371--377.
 -/
 
@@ -69,10 +73,10 @@ section Limit
 variable [MeasurableSpace X] [PseudoMetricSpace X] [BorelSpace X] [SecondCountableTopology X]
   [CompleteSpace X] [StandardBorelSpace X]
 
-/-- **A chain of laws with summable Wasserstein jumps converges.** If consecutive terms of a
-sequence `μ` of probability measures have `p`-Wasserstein distance strictly below a summable
-sequence `b`, then some probability measure `ν` satisfies
-`W_p (μ n, ν) ≤ ∑' k, b (n + k)` for every `n`. -/
+/-- *A chain of laws with summable Wasserstein jumps converges.* If consecutive terms of a sequence
+{lean}`μ` of probability measures have {lean}`p`-Wasserstein distance strictly below a summable
+sequence {lean}`b`, then some probability measure $`\nu` satisfies
+$`W_p(\mu(n), \nu) \le \sum_{k} b(n + k)` for every $`n`. -/
 theorem exists_isProbabilityMeasure_wassersteinEDist_le_tsum (hp : 1 ≤ p)
     {μ : ℕ → Measure X} [∀ n, IsProbabilityMeasure (μ n)] {b : ℕ → ℝ≥0∞}
     (hb : ∑' n, b n ≠ ∞) (hμ : ∀ n, wassersteinEDist p (μ n) (μ (n + 1)) < b n) :
@@ -124,10 +128,10 @@ variable [MeasurableSpace X] [PseudoMetricSpace X] [BorelSpace X] [SecondCountab
 
 variable [Fact (1 ≤ p)] {μ₀ : ProbabilityMeasure X}
 
-/-- **Completeness from geometrically controlled chains.** An anchored Wasserstein component is
+/-- *Completeness from geometrically controlled chains.* An anchored Wasserstein component is
 complete as soon as every chain of probability laws whose consecutive distances are strictly
-below `2⁻¹ ^ n` converges in Wasserstein distance to some probability law. The completeness
-instance `TauCeti.WassersteinComponent.instCompleteSpace` applies this criterion at every
+below $`{2^{-1}}^n` converges in Wasserstein distance to some probability law. The completeness
+instance {forward}`TauCeti.WassersteinComponent.instCompleteSpace` applies this criterion at every
 exponent. -/
 theorem WassersteinComponent.completeSpace_of_exists_tendsto_wassersteinEDist
     (H : ∀ (μ : ℕ → Measure X) [∀ n, IsProbabilityMeasure (μ n)],

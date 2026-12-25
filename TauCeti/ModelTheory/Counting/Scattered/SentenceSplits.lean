@@ -10,6 +10,8 @@ public import TauCeti.ModelTheory.Counting.Scattered.Concentration
 public import TauCeti.ModelTheory.RelationalConfiguration.LevelSentence
 public import TauCeti.SetTheory.Ordinal.RankBounds
 
+set_option doc.verso true
+
 /-!
 # Finding large back-and-forth classes from small sentence cuts
 
@@ -19,14 +21,14 @@ with it. If every sentence cut has a small side, the complement of that intersec
 level classes are themselves defined by Scott approximation sentences.
 
 We instantiate this argument with smallness meaning countably many isomorphism classes or a
-rank bound below `ω₁`. Consequently a back-and-forth scattered class whose every sentence cut
+rank bound below $`\omega_1`. Consequently a back-and-forth scattered class whose every sentence cut
 has a countable side is concentrated at back-and-forth levels. No definability or isomorphism
 invariance of the class is
 needed. These are the class-selection steps in the analysis of minimally uncountable sentences.
 
 ## References
 
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2, Chapter XII,
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Part 2, Chapter XII,
   §XII.2, for the large-class selection argument for minimally unbounded sentences.
 -/
 
@@ -43,8 +45,8 @@ open RelationalConfiguration
 variable {L : Language.{u, v}} [L.IsRelational] [Countable (Σ n, L.Relations n)]
 variable {V : Type w} [Countable V] {K : Set (RelationalConfiguration L V)}
 
-/-- A non-small class with countably many classes at level `α` has a non-small level class with
-small complement, provided smallness is closed under countable unions and every sentence cut
+/-- A non-small class with countably many classes at level {lean}`α` has a non-small level class
+with small complement, provided smallness is closed under countable unions and every sentence cut
 has a small side. The centre belongs to the original class. -/
 theorem exists_bfClass_not_small_and_small_sdiff
     (small : Set (RelationalConfiguration L V) → Prop)
@@ -61,8 +63,8 @@ theorem exists_bfClass_not_small_and_small_sdiff
   simpa only [modelsOf_scottSentenceAtLevel c hα] using hsplit (c.scottSentenceAtLevel α)
 
 /-- If a class meets uncountably many isomorphism classes, has countably many classes at level
-`α`, and every sentence cut has a side meeting only countably many isomorphism classes, then
-one level-`α` class meets uncountably many, and its complement meets only countably many. -/
+{lean}`α`, and every sentence cut has a side meeting only countably many isomorphism classes, then
+one level-{lean}`α` class meets uncountably many, and its complement meets only countably many. -/
 theorem exists_bfClass_uncountable_isoClasses_and_countable_sdiff
     (hK : ¬ (Quotient.mk (isoSetoid L V) '' K).Countable)
     (hsplit : ∀ θ : L.Sentenceω,
@@ -79,7 +81,7 @@ theorem exists_bfClass_uncountable_isoClasses_and_countable_sdiff
   rw [image_sUnion, sUnion_image]
   exact hS.biUnion hs
 
-/-- For a rank-unbounded class with countably many classes at level `α`, if every sentence cut
+/-- For a rank-unbounded class with countably many classes at level {lean}`α`, if every sentence cut
 has a rank-bounded side, one level class is rank-unbounded and its complement is rank-bounded.
 The rank need not be invariant under isomorphism or isolating. -/
 theorem exists_bfClass_unboundedRankOn_and_boundedRankOn_sdiff

@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Counting.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting the count to infinite models
 
-Conjoining a sentence with `FirstOrder.Language.infiniteSentence` leaves its models on `ℕ`
-unchanged and removes all its finite models, including the empty model. Consequently the
-count of the conjunction is exactly the number of isomorphism classes on `ℕ`, and a perfect
-set of non-isomorphic countable models of the conjunction must occur on `ℕ`.
+Conjoining a sentence with {name}`FirstOrder.Language.infiniteSentence` leaves its models on
+$`\mathbb{N}` unchanged and removes all its finite models, including the empty model. Consequently
+the count of the conjunction is exactly the number of isomorphism classes on $`\mathbb{N}`, and a
+perfect set of non-isomorphic countable models of the conjunction must occur on $`\mathbb{N}`.
 
 These identities allow statements about all countable models to be specialized to countably
 infinite models without silently discarding the finite tiers. No countability assumption on
@@ -21,11 +24,11 @@ the language is needed.
 
 ## Main results
 
-* `TauCeti.countableModelCount_inf_infiniteSentence`: the count of the conjunction is the
-  cardinality of the isomorphism quotient on `ℕ`.
-* `TauCeti.hasPerfectlyManyCountableModels_inf_infiniteSentence_iff`: the conjunction has
+* {forward}`TauCeti.countableModelCount_inf_infiniteSentence`: the count of the conjunction is the
+  cardinality of the isomorphism quotient on $`\mathbb{N}`.
+* {forward}`TauCeti.hasPerfectlyManyCountableModels_inf_infiniteSentence_iff`: the conjunction has
   perfectly many countable models exactly when the original sentence has a perfect antichain
-  of models on `ℕ`.
+  of models on $`\mathbb{N}`.
 -/
 
 public section
@@ -57,8 +60,9 @@ theorem countableModelCount_inf_infiniteSentence (φ : L.Sentenceω) :
   unfold isoSetoidOn
   rw [hnat]
 
-/-- A perfect set of non-isomorphic models of the conjunction with infinitude exists exactly
-when such a set of models of the original sentence exists on `ℕ`. No finite tier can supply it. -/
+/-- A perfect set of non-isomorphic models of the conjunction with infinitude exists exactly when
+such a set of models of the original sentence exists on $`\mathbb{N}`. No finite tier can supply it.
+-/
 @[simp]
 theorem hasPerfectlyManyCountableModels_inf_infiniteSentence_iff (φ : L.Sentenceω) :
     HasPerfectlyManyCountableModels (φ ⊓ L.infiniteSentence) ↔

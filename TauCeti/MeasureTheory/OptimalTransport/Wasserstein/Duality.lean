@@ -8,24 +8,27 @@ module
 public import TauCeti.MeasureTheory.Function.LpSeminorm.EDist
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak duality for the Wasserstein distance with quantized potentials
 
 Kantorovich weak duality bounds the dual value of a feasible pair of potentials by the transport
-cost. This file records the form of that bound for the `p`-Wasserstein distance when the
-potentials are only feasible for the cost read at quantized points: if
-`f₁ y + f₂ y' ≤ d(Q₁ y, Q₂ y') ^ p` for measurable maps `Q₁`, `Q₂`, then the dual value of
-`(f₁, f₂)` against laws `A` and `B` is at most the `p`-th power of `W_p (A, B)` enlarged by the
-two `L^p` displacements `‖d(·, Q₁ ·)‖_{L^p (A)}` and `‖d(·, Q₂ ·)‖_{L^p (B)}`.
+cost. This file records the form of that bound for the $`p`-Wasserstein distance when the potentials
+are only feasible for the cost read at quantized points: if $`f_1 y + f_2 y' \le d(Q_1 y, Q_2 y')^p`
+for measurable maps $`Q_1`, $`Q_2`, then the dual value of $`(f_1, f_2)` against laws $`A` and $`B`
+is at most the $`p`-th power of $`W_p (A, B)` enlarged by the two $`L^p` displacements
+$`\|d(\cdot, Q_1 \cdot)\|_{L^p (A)}` and $`\|d(\cdot, Q_2 \cdot)\|_{L^p (B)}`.
 
 Such potentials arise from strong duality on a finite subspace onto which the laws have been
 quantized, and the bound transfers the finite dual certificate back to the original laws.
 
 ## Main statements
 
-* `TauCeti.ofReal_integral_add_integral_le_wassersteinEDist_add_rpow` — weak duality for potentials
-  that are feasible for the quantized cost.
+* {forward}`TauCeti.ofReal_integral_add_integral_le_wassersteinEDist_add_rpow` — weak duality for
+  potentials that are feasible for the quantized cost.
 -/
 
 public section
@@ -40,9 +43,10 @@ namespace TauCeti
 variable {Y : Type*} [MeasurableSpace Y] [PseudoMetricSpace Y] [OpensMeasurableSpace Y]
   [TopologicalSpace.SeparableSpace Y] {p : ℝ≥0∞}
 
-/-- **Weak duality for quantized potentials.** If `f₁ y + f₂ y'` is bounded by the `p`-th power of
-the distance between the quantized points `Q₁ y` and `Q₂ y'`, then the dual value of `(f₁, f₂)` is
-bounded by the `p`-th power of `W_p (A, B)` enlarged by the two quantization displacements. -/
+/-- *Weak duality for quantized potentials.* If $`f_1 y + f_2 y'` is bounded by the {lean}`p`-th
+power of the distance between the quantized points $`Q_1 y` and $`Q_2 y'`, then the dual value of
+$`(f_1, f_2)` is bounded by the {lean}`p`-th power of $`W_p (A, B)` enlarged by the two quantization
+displacements. -/
 theorem ofReal_integral_add_integral_le_wassersteinEDist_add_rpow (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {Q₁ Q₂ : Y → Y} (hQ₁ : Measurable Q₁) (hQ₂ : Measurable Q₂) {f₁ f₂ : Y → ℝ}
     (hf : ∀ y y', f₁ y + f₂ y' ≤ dist (Q₁ y) (Q₂ y') ^ p.toReal)

@@ -9,33 +9,38 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.ModelTheory.Order
 public import TauCeti.ModelTheory.Algebra.Ring.MvPolynomial
 public import TauCeti.ModelTheory.Complexity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantifier-free formulas of ordered rings as sign conditions
 
-A quantifier-free formula of the language of ordered rings `Language.ring.sum Language.order` is a
-Boolean combination of equations `t₁ = t₂` and inequalities `t₁ ≤ t₂` between terms, and a term is
-an integer polynomial (`FirstOrder.Language.Term.toMvPolynomial`). This file proves that such
-formulas are exactly the sign conditions on finitely many integer polynomials: conditions that
-depend only on the signs of the values of the polynomials.
+A quantifier-free formula of the language of ordered rings
+{forward_lean (ns := FirstOrder.Language.BoundedFormula.IsQF)}`Language.ring.sum Language.order` is
+a Boolean combination of equations $`t_1 = t_2` and inequalities $`t_1 \le t_2` between terms, and a
+term is an integer polynomial ({name}`FirstOrder.Language.Term.toMvPolynomial`). This file proves
+that such formulas are exactly the sign conditions on finitely many integer polynomials: conditions
+that depend only on the signs of the values of the polynomials.
 
-* `FirstOrder.Language.BoundedFormula.IsQF.exists_realize_iff_sign`: a quantifier-free formula
-  holds exactly when a fixed condition `Φ` holds of the signs of finitely many fixed integer
-  polynomials `p i` in its free and bound variables.
-* `FirstOrder.Language.BoundedFormula.exists_isQF_realize_iff_sign`: conversely, every condition
-  on the signs of finitely many integer polynomials is expressed by a quantifier-free formula,
-  built from the atomic formulas `FirstOrder.Language.Term.signFormula` saying that a term has a
-  given sign.
+* {forward}`FirstOrder.Language.BoundedFormula.IsQF.exists_realize_iff_sign`: a quantifier-free
+  formula holds exactly when a fixed condition $`\Phi` holds of the signs of finitely many fixed
+  integer polynomials $`p(i)` in its free and bound variables.
+* {forward}`FirstOrder.Language.BoundedFormula.exists_isQF_realize_iff_sign`: conversely, every
+  condition on the signs of finitely many integer polynomials is expressed by a quantifier-free
+  formula, built from the atomic formulas {forward}`FirstOrder.Language.Term.signFormula` saying
+  that a term has a given sign.
 
 The polynomials, the sign condition and the formula do not depend on the structure in which the
 formula is interpreted: the equivalences hold in every commutative ring with a compatible linear
-order, with the ring symbols and `≤` interpreted as usual. The first statement needs the order to
-be compatible with addition, since `t₁ ≤ t₂` becomes the condition that `t₁ - t₂` is not positive.
-The second needs no such compatibility, since a sign condition on `p` compares `p` with `0`.
+order, with the ring symbols and $`\le` interpreted as usual. The first statement needs the order to
+be compatible with addition, since $`t_1 \le t_2` becomes the condition that $`t_1 - t_2` is not
+positive. The second needs no such compatibility, since a sign condition on $`p` compares $`p` with
+$`0`.
 
 These are the formula-level translation laws between formulas of ordered rings and polynomial sign
 conditions. Over a fixed ring they identify semialgebraic sets with quantifier-free definable sets,
-as in `TauCeti.Geometry.RealAlgebraic.Semialgebraic.Formula`.
+as in {module -checked}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Formula`.
 
 ## References
 
@@ -54,14 +59,14 @@ namespace FirstOrder.Language.Term
 
 variable {α : Type*} {n : ℕ}
 
-/-- The quantifier-free formula saying that the value of the term `t` has sign `s`. -/
+/-- The quantifier-free formula saying that the value of the term {lean}`t` has sign $`s`. -/
 noncomputable def signFormula (t : (Language.ring.sum Language.order).Term (α ⊕ Fin n)) :
     SignType → (Language.ring.sum Language.order).BoundedFormula α n
   | .zero => t.bdEqual (func (Sum.inl Ring.zeroFunc) ![])
   | .neg => (leSymb.boundedFormula₂ (func (Sum.inl Ring.zeroFunc) ![]) t).not
   | .pos => (leSymb.boundedFormula₂ t (func (Sum.inl Ring.zeroFunc) ![])).not
 
-/-- The formula `t.signFormula s` is quantifier-free. -/
+/-- The formula {lean}`t.signFormula s` is quantifier-free. -/
 theorem isQF_signFormula (t : (Language.ring.sum Language.order).Term (α ⊕ Fin n))
     (s : SignType) : (t.signFormula s).IsQF := by
   cases s
@@ -69,7 +74,8 @@ theorem isQF_signFormula (t : (Language.ring.sum Language.order).Term (α ⊕ Fi
   · exact (BoundedFormula.IsAtomic.rel _ _).isQF.not
   · exact (BoundedFormula.IsAtomic.rel _ _).isQF.not
 
-/-- The formula `t.signFormula s` holds exactly when the value of `t` has sign `s`. -/
+/-- The formula {lean}`t.signFormula s` holds exactly when the value of {lean}`t` has sign
+{lean}`s`. -/
 @[simp]
 theorem realize_signFormula {R : Type*} [CommRing R] [Ring.CompatibleRing R]
     [Language.order.Structure R] [LinearOrder R]
@@ -90,10 +96,11 @@ namespace FirstOrder.Language.BoundedFormula
 
 variable {α : Type*} {n : ℕ}
 
-/-- A **quantifier-free formula is a sign condition**. For a quantifier-free formula `φ` of
-ordered rings there are finitely many integer polynomials `p i` in the free and bound variables of
-`φ`, and a condition `Φ` on their signs, such that in every commutative ring with a compatible
-linear order `φ` holds exactly when `Φ` holds of the signs of the values of the `p i`. -/
+/-- A *quantifier-free formula is a sign condition*. For a quantifier-free formula {lean}`φ` of
+ordered rings there are finitely many integer polynomials $`p(i)` in the free and bound variables of
+{lean}`φ`, and a condition $`\Phi` on their signs, such that in every commutative ring with a
+compatible linear order {lean}`φ` holds exactly when $`\Phi` holds of the signs of the values of the
+$`p(i)`. -/
 theorem IsQF.exists_realize_iff_sign {φ : (Language.ring.sum Language.order).BoundedFormula α n}
     (hφ : φ.IsQF) :
     ∃ (m : ℕ) (p : Fin m → MvPolynomial (α ⊕ Fin n) ℤ) (Φ : (Fin m → SignType) → Prop),
@@ -129,10 +136,10 @@ theorem IsQF.exists_realize_iff_sign {φ : (Language.ring.sum Language.order).Bo
       fun R _ _ _ _ _ _ v xs ↦ ?_⟩
     simp only [realize_imp, h₁ R v xs, h₂ R v xs, Fin.append_left, Fin.append_right]
 
-/-- A **sign condition is a quantifier-free formula**. For finitely many integer polynomials
-`p i` and a condition `Φ` on their signs there is a quantifier-free formula of ordered rings which,
-in every commutative ring with a compatible linear order, holds exactly when `Φ` holds of the signs
-of the values of the `p i`. -/
+/-- A *sign condition is a quantifier-free formula*. For finitely many integer polynomials $`p(i)`
+and a condition {lean}`Φ` on their signs there is a quantifier-free formula of ordered rings which,
+in every commutative ring with a compatible linear order, holds exactly when {lean}`Φ` holds of the
+signs of the values of the $`p(i)`. -/
 theorem exists_isQF_realize_iff_sign {ι : Type*} [Finite ι]
     (p : ι → MvPolynomial (α ⊕ Fin n) ℤ) (Φ : (ι → SignType) → Prop) :
     ∃ φ : (Language.ring.sum Language.order).BoundedFormula α n, φ.IsQF ∧

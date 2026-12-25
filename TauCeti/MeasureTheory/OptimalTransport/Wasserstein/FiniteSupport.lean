@@ -7,102 +7,110 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.Data.ENNReal.Weights
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of a finite-moment law by a finitely supported one
 
-On a separable ground space every probability measure with finite `p`-moment can be pushed within
-any prescribed Wasserstein accuracy by a quantizer, for every finite exponent `1 ≤ p < ∞`. When
-singletons are measurable, these pushforwards are measures carried by finite sets. This file also
-records the two standard consequences: the finitely supported laws are dense in
-`TauCeti.WassersteinSpace p X` under the compatible standard-Borel and second-countability
-hypotheses, and the `N`-point quantization error of a fixed law tends to `0`.
+On a separable ground space every probability measure with finite $`p`-moment can be pushed within
+any prescribed Wasserstein accuracy by a quantizer, for every finite exponent $`1 \le p < \infty`.
+When singletons are measurable, these pushforwards are measures carried by finite sets. This file
+also records the two standard consequences: the finitely supported laws are dense in
+{name}`TauCeti.WassersteinSpace` with exponent $`p` over $`X` under the compatible standard-Borel
+and second-countability hypotheses, and the $`N`-point quantization error of a fixed law tends to
+$`0`.
 
-The approximating measures are produced by a *quantizer*: a measurable map `T : X → X` with
+The approximating measures are produced by a _quantizer_: a measurable map $`T : X \to X` with
 finitely many values, approximating the identity. The displacement bound
-`TauCeti.wassersteinEDist_map_le` — the graph plan of `T` is a coupling of `μ` with `μ.map T`, so
-the Wasserstein distance between them is at most the `L^p (μ)` seminorm of `x ↦ edist x (T x)` —
-turns an estimate on the displacement into an estimate on the distance. The map itself sends `x`
-to `u i`, for the least index `i` of a dense sequence `u` with `dist x (u i) < δ` when that index
-is smaller than a cutoff `n`, and to `u 0` otherwise. The displacement is then at most `δ` off the
-tail set of points whose least index is at least `n`, and those tail sets decrease to the empty
-set, so, the finite `p`-moment about `u 0` making `μ.withDensity (edist (u 0) · ^ p)` a finite
-measure, their contribution vanishes by continuity of measure from above.
+{name}`TauCeti.wassersteinEDist_map_le` — the graph plan of $`T` is a coupling of $`\mu` with
+$`T_* \mu`, so the Wasserstein distance between them is at most the $`L^p (\mu)` seminorm of
+$`x \mapsto \operatorname{edist}(x, T(x))` — turns an estimate on the displacement into an estimate
+on the distance. The map itself sends $`x` to $`u(i)`, for the least index $`i` of a dense sequence
+$`u` with $`\operatorname{dist}(x, u(i)) < \delta` when that index is smaller than a cutoff $`n`,
+and to $`u(0)` otherwise. The displacement is then at most $`\delta` off the tail set of points
+whose least index is at least $`n`, and those tail sets decrease to the empty set, so, the finite
+$`p`-moment about $`u(0)` making the measure with density $`\operatorname{edist}(u(0), \cdot)^p`
+with respect to $`\mu` (see {name}`MeasureTheory.Measure.withDensity`) a finite measure, their
+contribution vanishes by continuity of measure from above.
 
 This file also provides the finite-support transport estimate and the approximation of a finitely
 supported law by one whose weights have a common natural denominator, the rounding of the weights
-themselves being `TauCeti.exists_nat_weights_of_sum_eq_one`, together with
+themselves being {name}`TauCeti.exists_nat_weights_of_sum_eq_one`, together with
 the companion quantization onto the terms of a prescribed dense sequence, which sends a point to
 the first term of the sequence within the prescribed accuracy of it.
 
-The construction uses a finite exponent: at `p = ∞` a displacement that is small off a set of
-small measure is not small in `L^∞`, and finitely supported laws need not be `W_∞`-dense on a
-general separable metric space (for example, on a countably infinite discrete metric space).
-The ground space is separable, which is where the dense sequence comes from.
+The construction uses a finite exponent: at $`p = \infty` a displacement that is small off a set of
+small measure is not small in $`L^{\infty}`, and finitely supported laws need not be
+$`W_{\infty}`-dense on a general separable metric space (for example, on a countably infinite
+discrete metric space). The ground space is separable, which is where the dense sequence comes from.
 
 ## Support conventions
 
-A quantizer statement — the map `T` takes finitely many values — is available on a pseudometric
-ground space, whereas the assertion that a measure gives mass `0` to the complement of a finite
-set is not: in a pseudometric space that complement need not be measurable. On an infinite type
-with the zero pseudometric and its Borel structure, no probability measure vanishes on the
-complement of a finite set. The measure-level statements therefore ask for measurable singletons,
-which a metric ground space with its Borel structure supplies for free. For the same reason the
-finite carrier is recorded as a `Finset X` whose complement is null, rather than through
-`MeasureTheory.Measure.support`: on a pseudometric space the topological support of a Dirac law is
-the whole ball of radius `0` around its atom, so it is not finite.
+A quantizer statement — the map $`T` takes finitely many values — is available on a pseudometric
+ground space, whereas the assertion that a measure gives mass $`0` to the complement of a finite set
+is not: in a pseudometric space that complement need not be measurable. On an infinite type with the
+zero pseudometric and its Borel structure, no probability measure vanishes on the complement of a
+finite set. The measure-level statements therefore ask for measurable singletons, which a metric
+ground space with its Borel structure supplies for free. For the same reason the finite carrier is
+recorded as a {forward_lean}`Finset X` whose complement is null, rather than through
+{name}`MeasureTheory.Measure.support`: on a pseudometric space the topological support of a Dirac
+law is the whole ball of radius $`0` around its atom, so it is not finite.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_map_le` — the displacement bound: `W_p (μ, T_* μ)` is at most the
-  `L^p (μ)` seminorm of `x ↦ edist x (T x)`;
-* `TauCeti.hasFiniteMoment_of_ae_mem_finset` — a law carried by a finite set has finite
-  `p`-moment for every exponent;
-* `TauCeti.wassersteinEDist_sum_smul_dirac_le` — a transport bound for perturbing the weights of a
-  finitely supported law;
-* `TauCeti.exists_nat_weights_wassersteinEDist_le` — approximation by weights with a common
+* {name}`TauCeti.wassersteinEDist_map_le` — the displacement bound: $`W_p (\mu, T_* \mu)` is at most
+  the $`L^p (\mu)` seminorm of $`x \mapsto \operatorname{edist}(x, T(x))`;
+* {name}`TauCeti.hasFiniteMoment_of_ae_mem_finset` — a law carried by a finite set has finite
+  $`p`-moment for every exponent;
+* {forward}`TauCeti.wassersteinEDist_sum_smul_dirac_le` — a transport bound for perturbing the
+  weights of a finitely supported law;
+* {forward}`TauCeti.exists_nat_weights_wassersteinEDist_le` — approximation by weights with a common
   natural denominator;
-* `TauCeti.exists_map_range_wassersteinEDist_le` — quantization onto a dense sequence: some
-  measurable map with values among the terms of a dense sequence pushes `ν` to within `δ` of
-  itself;
-* `TauCeti.exists_eLpNorm_edist_le` — the quantizer itself: some measurable map with finitely many
-  values has a displacement of arbitrarily small `L^p (μ)` seminorm;
-* `TauCeti.exists_map_wassersteinEDist_le` — the approximation theorem in quantizer form: some
-  measurable map with finitely many values pushes `μ` to within `ε` of itself;
-* `TauCeti.exists_ae_mem_finset_wassersteinEDist_le` — its measure form, with the approximating
-  law carried by a finite set and again of finite `p`-moment, assuming measurable singletons;
-* `TauCeti.WassersteinSpace.dense_setOfPred_ae_mem_finset` — the finitely supported laws are dense
-  in `P_p (X)` on a pseudometric ground space with `[StandardBorelSpace X]`, `[BorelSpace X]`,
-  and `[SecondCountableTopology X]`;
-* `TauCeti.exists_natWeights_wassersteinEDist_le` — all three steps combined: a law of finite
-  moment is within `3 * δ` of a law with natural multiplicities on finitely many terms of a dense
-  sequence.
-* `TauCeti.wassersteinQuantizationError` and `TauCeti.tendsto_wassersteinQuantizationError` — the
-  `N`-point quantization error and its convergence to `0`.
+* {forward}`TauCeti.exists_map_range_wassersteinEDist_le` — quantization onto a dense sequence: some
+  measurable map with values among the terms of a dense sequence pushes $`\nu` to within $`\delta`
+  of itself;
+* {forward}`TauCeti.exists_eLpNorm_edist_le` — the quantizer itself: some measurable map with
+  finitely many values has a displacement of arbitrarily small $`L^p (\mu)` seminorm;
+* {forward}`TauCeti.exists_map_wassersteinEDist_le` — the approximation theorem in quantizer form:
+  some measurable map with finitely many values pushes $`\mu` to within $`\varepsilon` of itself;
+* {forward}`TauCeti.exists_ae_mem_finset_wassersteinEDist_le` — its measure form, with the
+  approximating law carried by a finite set and again of finite $`p`-moment, assuming measurable
+  singletons;
+* {forward}`TauCeti.WassersteinSpace.dense_setOfPred_ae_mem_finset` — the finitely supported laws
+  are dense in $`P_p (X)` on a pseudometric ground space with {name}`StandardBorelSpace` on $`X`,
+  {name}`BorelSpace` on $`X`, and {name}`SecondCountableTopology` on $`X`;
+* {forward}`TauCeti.exists_natWeights_wassersteinEDist_le` — all three steps combined: a law of
+  finite moment is within $`3 \cdot \delta` of a law with natural multiplicities on finitely many
+  terms of a dense sequence.
+* {forward}`TauCeti.wassersteinQuantizationError` and
+  {forward}`TauCeti.tendsto_wassersteinQuantizationError` — the $`N`-point quantization error and
+  its convergence to $`0`.
 
 ## Implementation notes
 
-`TauCeti.wassersteinQuantizationError` is an infimum over competitors, so it is defined without
-any hypothesis on the ground space and carries no attainment claim: a best `N`-point quantizer
-need not exist at this generality, and the rate at which the error decays is a separate question
-with its own hypotheses. Only `TauCeti.tendsto_wassersteinQuantizationError` uses the
-approximation theorem.
+{forward}`TauCeti.wassersteinQuantizationError` is an infimum over competitors, so it is defined
+without any hypothesis on the ground space and carries no attainment claim: a best $`N`-point
+quantizer need not exist at this generality, and the rate at which the error decays is a separate
+question with its own hypotheses. Only {forward}`TauCeti.tendsto_wassersteinQuantizationError` uses
+the approximation theorem.
 
-`TauCeti.exists_map_range_wassersteinEDist_le` takes the measurability of the ground distance
-explicitly, so that a caller with a Borel structure can supply it and one without can still use
-the estimate.
+{forward}`TauCeti.exists_map_range_wassersteinEDist_le` takes the measurability of the ground
+distance explicitly, so that a caller with a Borel structure can supply it and one without can still
+use the estimate.
 
-The approximation theorem is stated with a target accuracy `ε : ℝ≥0∞` rather than as a limit
-along a sequence of quantizers, because the sequence of cutoffs is chosen after the radius and
-the two are not indexed by a single parameter.
+The approximation theorem is stated with a target accuracy $`\varepsilon : \mathbb{R}\ge0\infty`
+rather than as a limit along a sequence of quantizers, because the sequence of cutoffs is chosen
+after the radius and the two are not indexed by a single parameter.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6, where
-  the density of finitely supported laws in `P_p (X)` is used to reduce statements about general
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6, where
+  the density of finitely supported laws in $`P_p (X)` is used to reduce statements about general
   laws to finite ones.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §5.1.
-* S. Graf and H. Luschgy, *Foundations of Quantization for Probability Distributions*, Lecture
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §5.1.
+* S. Graf and H. Luschgy, _Foundations of Quantization for Probability Distributions_, Lecture
   Notes in Mathematics 1730, Springer 2000, Chapter I, for the quantization error.
 -/
 
@@ -123,10 +131,11 @@ section Perturbation
 
 variable [PseudoEMetricSpace X]
 
-/-- **Perturbing the weights of a finitely supported law.** If the weights `b` are below the
-weights `a` away from a distinguished point `x₀` (which need not lie in the carrier `s`) and the
-two total masses agree, then all the excess mass travels to `x₀`, so the transport cost is at most
-the `L^p` seminorm of the distance to `x₀` against the excess measure. -/
+/-- *Perturbing the weights of a finitely supported law.* If the weights {lean}`b` are below the
+weights {lean}`a` away from a distinguished point {lean}`x₀` (which need not lie in the carrier
+{lean}`s`) and the two total masses agree, then all the excess mass travels to {lean}`x₀`, so the
+transport cost is at most the $`L^p` seminorm of the distance to {lean}`x₀` against the excess
+measure. -/
 theorem wassersteinEDist_sum_smul_dirac_le
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (p : ℝ≥0∞) {s : Finset X} {x₀ : X}
     {a b : X → ℝ≥0∞} (hab : ∀ y ∈ s, y ≠ x₀ → b y ≤ a y)
@@ -185,10 +194,10 @@ section NatWeights
 
 variable [PseudoMetricSpace X] [MeasurableSingletonClass X]
 
-/-- **Rounding the weights to a common denominator.** A probability measure carried by a finite
-set is approximated, in `p`-Wasserstein distance and for a finite exponent `p ≠ 0`, by measures
+/-- *Rounding the weights to a common denominator.* A probability measure carried by a finite set is
+approximated, in {lean}`p`-Wasserstein distance and for a finite exponent $`p \ne 0`, by measures
 whose weights are the multiples of a common unit: those of the shape
-`(∑ m)⁻¹ • ∑ m x • δ_x` for natural multiplicities `m`. -/
+$`(\sum m)^{-1} \cdot \sum_x m(x) \cdot \delta_x` for natural multiplicities $`m`. -/
 theorem exists_nat_weights_wassersteinEDist_le
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {ν : Measure X} [IsProbabilityMeasure ν] {s : Finset X} (hν : ν ((s : Set X)ᶜ) = 0)
@@ -255,7 +264,7 @@ section DenseRange
 
 variable [PseudoMetricSpace X] {u : ℕ → X}
 
-/-- **Quantizing to a dense sequence.** A probability measure is within any prescribed accuracy
+/-- *Quantizing to a dense sequence.* A probability measure is within any prescribed accuracy
 of its pushforward along a measurable map taking values in the range of a dense sequence: sending
 a point to the first term of the sequence closer to it than the accuracy is such a map. -/
 theorem exists_map_range_wassersteinEDist_le
@@ -294,10 +303,10 @@ section Approximation
 variable [PseudoMetricSpace X] [OpensMeasurableSpace X] [TopologicalSpace.SeparableSpace X]
   {μ : Measure X} {ε : ℝ≥0∞}
 
-/-- **A quantizer with small displacement.** On a separable ground space, for a probability
-measure with finite `p`-moment and a finite exponent `1 ≤ p < ∞`, some measurable map taking
-finitely many values moves points by a displacement `x ↦ edist x (T x)` of arbitrarily small
-`L^p (μ)` seminorm. -/
+/-- *A quantizer with small displacement.* On a separable ground space, for a probability measure
+with finite {lean}`p`-moment and a finite exponent $`1 \le p < \infty`, some measurable map taking
+finitely many values moves points by a displacement $`x \mapsto \operatorname{edist}(x, T(x))` of
+arbitrarily small $`L^p (\mu)` seminorm. -/
 theorem exists_eLpNorm_edist_le (hp : 1 ≤ p) (hp_top : p ≠ ∞) [IsProbabilityMeasure μ]
     (hμ : HasFiniteMoment p μ) (hε : ε ≠ 0) :
     ∃ (s : Finset X) (T : X → X), Measurable T ∧ (∀ x, T x ∈ s) ∧
@@ -357,9 +366,9 @@ theorem exists_eLpNorm_edist_le (hp : 1 ≤ p) (hp_top : p ≠ ∞) [IsProbabili
         simp
     _ ≤ ε := (add_le_add hδε.le hδε.le).trans (ENNReal.add_halves ε).le
 
-/-- **Approximation by a quantizer.** On a separable ground space, a probability measure with
-finite `p`-moment and a finite exponent `1 ≤ p < ∞` is pushed to within any prescribed accuracy
-of itself by a measurable map taking finitely many values. -/
+/-- *Approximation by a quantizer.* On a separable ground space, a probability measure with finite
+{lean}`p`-moment and a finite exponent $`1 \le p < \infty` is pushed to within any prescribed
+accuracy of itself by a measurable map taking finitely many values. -/
 theorem exists_map_wassersteinEDist_le (hp : 1 ≤ p) (hp_top : p ≠ ∞) [IsProbabilityMeasure μ]
     (hμ : HasFiniteMoment p μ) (hε : ε ≠ 0) :
     ∃ (s : Finset X) (T : X → X), Measurable T ∧ (∀ x, T x ∈ s) ∧
@@ -369,10 +378,10 @@ theorem exists_map_wassersteinEDist_le (hp : 1 ≤ p) (hp_top : p ≠ ∞) [IsPr
 
 variable [MeasurableSingletonClass X]
 
-/-- **Approximation by a finitely supported law.** On a separable ground space with measurable
-singletons, a probability measure with finite `p`-moment and a finite exponent `1 ≤ p < ∞` is
-within any prescribed accuracy of a probability measure carried by a finite set, which again has
-finite `p`-moment. -/
+/-- *Approximation by a finitely supported law.* On a separable ground space with measurable
+singletons, a probability measure with finite {lean}`p`-moment and a finite exponent
+$`1 \le p < \infty` is within any prescribed accuracy of a probability measure carried by a finite
+set, which again has finite {lean}`p`-moment. -/
 theorem exists_ae_mem_finset_wassersteinEDist_le (hp : 1 ≤ p) (hp_top : p ≠ ∞)
     [IsProbabilityMeasure μ] (hμ : HasFiniteMoment p μ) (hε : ε ≠ 0) :
     ∃ (s : Finset X) (ν : Measure X), IsProbabilityMeasure ν ∧ ν ((s : Set X)ᶜ) = 0 ∧
@@ -393,10 +402,10 @@ namespace WassersteinSpace
 variable [PseudoMetricSpace X] [StandardBorelSpace X] [BorelSpace X]
   [SecondCountableTopology X] [Fact (1 ≤ p)]
 
-/-- **The finitely supported laws are dense in `P_p (X)`.** On a pseudometric ground space with
-`[StandardBorelSpace X]`, a compatible `[BorelSpace X]`, and `[SecondCountableTopology X]`, and
-for a finite exponent `1 ≤ p < ∞`, every finite-moment law is a Wasserstein limit of laws carried
-by finite sets. -/
+/-- *The finitely supported laws are dense in $`P_p (X)`.* On a pseudometric ground space with
+{lean}`[StandardBorelSpace X]`, a compatible {lean}`[BorelSpace X]`, and
+{lean}`[SecondCountableTopology X]`, and for a finite exponent $`1 \le p < \infty`, every
+finite-moment law is a Wasserstein limit of laws carried by finite sets. -/
 theorem dense_setOfPred_ae_mem_finset (hp_top : p ≠ ∞) :
     Dense {μ : WassersteinSpace p X |
       ∃ s : Finset X, ((μ : ProbabilityMeasure X) : Measure X) ((s : Set X)ᶜ) = 0} := by
@@ -416,10 +425,11 @@ end WassersteinSpace
 
 section NatWeightsDense
 
-/-- Approximation by laws with rational weights on a dense sequence: a law of finite `p`-moment is
-within `3 * δ` in `W_p` of a law with natural multiplicities on finitely many terms of the
-dense sequence `u`, by the three imported approximation steps (finite support, moving the atoms
-onto terms of `u`, rounding the weights) each costing `δ`. -/
+/-- Approximation by laws with rational weights on a dense sequence: a law of finite
+{lean}`p`-moment is within $`3 \cdot \delta` in $`W_p` of a law with natural multiplicities on
+finitely many terms of the dense sequence {lean}`u`, by the three imported approximation steps
+(finite support, moving the atoms onto terms of {lean}`u`, rounding the weights) each costing
+{lean}`δ`. -/
 theorem exists_natWeights_wassersteinEDist_le [PseudoMetricSpace X] [StandardBorelSpace X]
     [BorelSpace X] {u : ℕ → X} (hu : DenseRange u) (hp1 : 1 ≤ p)
     (hp_top : p ≠ ∞)
@@ -462,10 +472,11 @@ section Quantization
 
 variable [EDist X]
 
-/-- The **`N`-point quantization error** of `μ` at exponent `p`: the infimum of the Wasserstein
-distances from `μ` to the probability measures carried by a set of at most `N` points.
+/-- The *{lean}`N`-point quantization error* of {lean}`μ` at exponent {lean}`p`: the infimum of the
+Wasserstein distances from {lean}`μ` to the probability measures carried by a set of at most
+{lean}`N` points.
 
-This is an infimum, not a minimum: a best `N`-point quantizer need not exist at this
+This is an infimum, not a minimum: a best {lean}`N`-point quantizer need not exist at this
 generality. -/
 def wassersteinQuantizationError (p : ℝ≥0∞) (N : ℕ) (μ : Measure X) : ℝ≥0∞ :=
   ⨅ (ν : Measure X) (_ : IsProbabilityMeasure ν)
@@ -510,10 +521,10 @@ section QuantizationTendsto
 variable [PseudoMetricSpace X] [OpensMeasurableSpace X] [TopologicalSpace.SeparableSpace X]
   [MeasurableSingletonClass X] {μ : Measure X}
 
-/-- **The quantization error vanishes.** On a separable ground space with measurable singletons
-and for a finite exponent `1 ≤ p < ∞`, the `N`-point quantization error of a law with finite
-`p`-moment tends to `0`. No rate is claimed: a quantitative bound needs further hypotheses on the
-law. -/
+/-- *The quantization error vanishes.* On a separable ground space with measurable singletons and
+for a finite exponent $`1 \le p < \infty`, the $`N`-point quantization error of a law with finite
+{lean}`p`-moment tends to $`0`. No rate is claimed: a quantitative bound needs further hypotheses on
+the law. -/
 theorem tendsto_wassersteinQuantizationError (hp : 1 ≤ p) (hp_top : p ≠ ∞)
     [IsProbabilityMeasure μ] (hμ : HasFiniteMoment p μ) :
     Tendsto (fun N ↦ wassersteinQuantizationError p N μ) atTop (𝓝 0) := by

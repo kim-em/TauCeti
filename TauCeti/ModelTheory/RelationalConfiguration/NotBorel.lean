@@ -12,44 +12,50 @@ public import TauCeti.ModelTheory.RelationalConfiguration.BorelIsomorphism
 public import TauCeti.ModelTheory.RelationalConfiguration.OrderClass
 public import TauCeti.ModelTheory.RelationalConfiguration.Separation
 public import TauCeti.SetTheory.Descriptive.EZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel complete isomorphism relations are not Borel
 
-For a Borel complete class `K` of codes of countable structures, the set of pairs of `K × K` with
-isomorphic entries is not measurable for the product of the subtype σ-algebras
-(`TauCeti.RelationalConfiguration.not_measurableSet_classIso_of_borelComplete`).
+For a Borel complete class $`K` of codes of countable structures, the set of pairs of $`K \times K`
+with isomorphic entries is not measurable for the product of the subtype σ-algebras
+({forward}`TauCeti.RelationalConfiguration.not_measurableSet_classIso_of_borelComplete`).
 
-The witnesses are coded linear orders. For every countable ordinal `β`, the well-orders of types
-`ω ^ (1 + β)` and `ω ^ (1 + β) · 2`, coded on `ℕ`, are not isomorphic but are back-and-forth
-equivalent at depth `1 + β` (`TauCeti.bfEquiv_omega0_opow_mul`), hence at depth `β`. If isomorphism
-on `K` were Borel, so would be isomorphism on the coded linear orders, which reduces to it; the
-non-isomorphic pairs of coded linear orders would then form a Borel, hence analytic, set, and a
-single countable depth `β` would separate all of them
-(`TauCeti.RelationalConfiguration.exists_uniform_bfSeparation`), against the witnesses at `β`.
+The witnesses are coded linear orders. For every countable ordinal $`\beta`, the well-orders of
+types $`\omega^{1 + \beta}` and $`\omega^{1 + \beta} \cdot 2`, coded on $`\mathbb{N}`, are not
+isomorphic but are back-and-forth equivalent at depth $`1 + \beta`
+({name}`TauCeti.bfEquiv_omega0_opow_mul`), hence at depth $`\beta`. If isomorphism on $`K` were
+Borel, so would be isomorphism on the coded linear orders, which reduces to it; the non-isomorphic
+pairs of coded linear orders would then form a Borel, hence analytic, set, and a single countable
+depth $`\beta` would separate all of them
+({name}`TauCeti.RelationalConfiguration.exists_uniform_bfSeparation`), against the witnesses at
+$`\beta`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.exists_mem_linearOrderClass_not_isoSetoid_bfEquivSetoid`: for
-  every countable ordinal `β`, two coded linear orders on `ℕ` are not isomorphic but are
-  back-and-forth equivalent at depth `β`.
-* `TauCeti.RelationalConfiguration.not_measurableSet_classIso_of_borelComplete`: a Borel complete
-  class has non-Borel isomorphism relation.
-* `TauCeti.RelationalConfiguration.not_borelReducible_classIso_of_borelComplete`: isomorphism on
-  a Borel complete class is Borel reducible to no equivalence relation with Borel graph, in
-  particular not to `E₀` (`not_borelReducible_eZero_of_borelComplete`).
-* `TauCeti.RelationalConfiguration.exists_lt_scottHeight_of_borelComplete`: a Borel complete class
-  has codes of unbounded countable Scott height, since a bound `β < ω₁` would make isomorphism on
-  the class back-and-forth equivalence at level `β`, hence Borel.
-* `TauCeti.RelationalConfiguration.not_analyticSet_setOf_not_isoSetoid_of_borelComplete`: for a
-  Borel, Borel complete class `K`, the non-isomorphic pairs of `K` do not form an analytic set:
-  their complement is analytic, so by Suslin's theorem both would be Borel.
+* {forward}`TauCeti.RelationalConfiguration.exists_mem_linearOrderClass_not_isoSetoid_bfEquivSetoid`:
+  for every countable ordinal $`\beta`, two coded linear orders on $`\mathbb{N}` are not isomorphic
+  but are back-and-forth equivalent at depth $`\beta`.
+* {forward}`TauCeti.RelationalConfiguration.not_measurableSet_classIso_of_borelComplete`: a Borel
+  complete class has non-Borel isomorphism relation.
+* {forward}`TauCeti.RelationalConfiguration.not_borelReducible_classIso_of_borelComplete`:
+  isomorphism on a Borel complete class is Borel reducible to no equivalence relation with Borel
+  graph, in particular not to $`E_0`
+  ({forward (full := TauCeti.RelationalConfiguration.not_borelReducible_eZero_of_borelComplete)}`not_borelReducible_eZero_of_borelComplete`).
+* {forward}`TauCeti.RelationalConfiguration.exists_lt_scottHeight_of_borelComplete`: a Borel
+  complete class has codes of unbounded countable Scott height, since a bound $`\beta < \omega_1`
+  would make isomorphism on the class back-and-forth equivalence at level $`\beta`, hence Borel.
+* {forward}`TauCeti.RelationalConfiguration.not_analyticSet_setOf_not_isoSetoid_of_borelComplete`:
+  for a Borel, Borel complete class $`K`, the non-isomorphic pairs of $`K` do not form an analytic
+  set: their complement is analytic, so by Suslin's theorem both would be Borel.
 
 ## References
 
-* G. Paolini and S. Shelah, *Torsion-free abelian groups are Borel complete*, Fact 1.7.
-* S. Gao, *Invariant Descriptive Set Theory*, CRC Press, 2009, §13.1.
-* A. Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Theorem XI.3, for the
+* G. Paolini and S. Shelah, _Torsion-free abelian groups are Borel complete_, Fact 1.7.
+* S. Gao, _Invariant Descriptive Set Theory_, CRC Press, 2009, §13.1.
+* A. Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Theorem XI.3, for the
   unbounded Scott ranks of a Borel complete class.
 -/
 
@@ -61,9 +67,10 @@ namespace TauCeti.RelationalConfiguration
 
 attribute [local instance] Language.orderStructure
 
-/-- **Non-isomorphic coded linear orders at every countable depth.** For every countable ordinal
-`β`, the codes on `ℕ` of well-orders of types `ω ^ (1 + β)` and `ω ^ (1 + β) · 2` are coded linear
-orders that are not isomorphic but are back-and-forth equivalent at depth `β`. -/
+/-- *Non-isomorphic coded linear orders at every countable depth.* For every countable ordinal
+{lean}`β`, the codes on $`\mathbb{N}` of well-orders of types $`\omega^{1 + \beta}` and
+$`\omega^{1 + \beta} \cdot 2` are coded linear orders that are not isomorphic but are back-and-forth
+equivalent at depth {lean}`β`. -/
 theorem exists_mem_linearOrderClass_not_isoSetoid_bfEquivSetoid {β : Ordinal.{0}} (hβ : β < ω₁) :
     ∃ c ∈ linearOrderClass (V := ℕ), ∃ d ∈ linearOrderClass (V := ℕ),
       ¬ isoSetoid Language.order ℕ c d ∧ bfEquivSetoid Language.order ℕ β c d := by
@@ -95,9 +102,9 @@ theorem exists_mem_linearOrderClass_not_isoSetoid_bfEquivSetoid {β : Ordinal.{0
 
 variable {L : Language.{u, v}} [L.IsRelational]
 
-/-- **Borel complete isomorphism relations are not Borel.** For a Borel complete class `K`, the
-set of pairs of `K × K` with isomorphic entries is not measurable for the product of the subtype
-σ-algebras. -/
+/-- *Borel complete isomorphism relations are not Borel.* For a Borel complete class {lean}`K`, the
+set of pairs of $`K \times K` with isomorphic entries is not measurable for the product of the
+subtype σ-algebras. -/
 theorem not_measurableSet_classIso_of_borelComplete {K : Set (RelationalConfiguration L ℕ)}
     (hK : BorelComplete K) : ¬ MeasurableSet {p : K × K | classIso K p.1 p.2} := by
   intro hm
@@ -123,17 +130,18 @@ theorem not_borelReducible_classIso_of_borelComplete {K : Set (RelationalConfigu
     (hF : MeasurableSet {p : Y × Y | F p.1 p.2}) : ¬ (classIso K).BorelReducible F :=
   fun h ↦ not_measurableSet_classIso_of_borelComplete hK (h.measurableSet_setOf hF)
 
-/-- Isomorphism on a Borel complete class is not Borel reducible to `E₀`, whose graph is Borel. -/
+/-- Isomorphism on a Borel complete class is not Borel reducible to $`E_0`, whose graph is Borel. -/
 theorem not_borelReducible_eZero_of_borelComplete {K : Set (RelationalConfiguration L ℕ)}
     (hK : BorelComplete K) : ¬ (classIso K).BorelReducible eZero :=
   not_borelReducible_classIso_of_borelComplete hK measurableSet_eZero
 
 variable [∀ n, Countable (L.Relations n)]
 
-/-- **Borel complete classes have unbounded Scott height.** In a vocabulary with countably many
-relation symbols of each arity, for a Borel complete class `K` and every countable ordinal `β`,
-some code in `K` decodes to a structure of Scott height greater than `β`. Otherwise isomorphism
-on `K` would be back-and-forth equivalence at level `β`, which is Borel. -/
+/-- *Borel complete classes have unbounded Scott height.* In a vocabulary with countably many
+relation symbols of each arity, for a Borel complete class {lean}`K` and every countable ordinal
+{lean}`β`, some code in {lean}`K` decodes to a structure of Scott height greater than {lean}`β`.
+Otherwise isomorphism on {lean}`K` would be back-and-forth equivalence at level {lean}`β`, which is
+Borel. -/
 theorem exists_lt_scottHeight_of_borelComplete {K : Set (RelationalConfiguration L ℕ)}
     (hK : BorelComplete K) {β : Ordinal.{0}} (hβ : β < ω₁) :
     ∃ c ∈ K, β < @scottHeight L _ ℕ c.toStructure := by
@@ -141,12 +149,12 @@ theorem exists_lt_scottHeight_of_borelComplete {K : Set (RelationalConfiguration
   exact not_measurableSet_classIso_of_borelComplete hK
     (measurableSet_setOf_comap_isoSetoid_of_scottHeight_le hβ h)
 
-/-- **The non-isomorphic pairs of a Borel, Borel complete class are not analytic.** In a vocabulary
-with countably many relation symbols of each arity, for a Borel set `K` of codes with
-`BorelComplete K`, the set of pairs of `K × K` (in the ambient square) with non-isomorphic entries
-is not analytic. Its complement, the union of the analytic set of isomorphic pairs of `K` and the
-Borel complement of `K ×ˢ K`, is analytic, so by Suslin's theorem both would be Borel, and so
-would isomorphism on `K`. -/
+/-- *The non-isomorphic pairs of a Borel, Borel complete class are not analytic.* In a vocabulary
+with countably many relation symbols of each arity, for a Borel set {lean}`K` of codes with
+{lean}`BorelComplete K`, the set of pairs of $`K \times K` (in the ambient square) with
+non-isomorphic entries is not analytic. Its complement, the union of the analytic set of isomorphic
+pairs of {lean}`K` and the Borel complement of {lean}`K ×ˢ K`, is analytic, so by Suslin's theorem
+both would be Borel, and so would isomorphism on {lean}`K`. -/
 theorem not_analyticSet_setOf_not_isoSetoid_of_borelComplete
     {K : Set (RelationalConfiguration L ℕ)} (hK : BorelComplete K) (hKm : MeasurableSet K) :
     ¬ AnalyticSet {p : RelationalConfiguration L ℕ × RelationalConfiguration L ℕ |

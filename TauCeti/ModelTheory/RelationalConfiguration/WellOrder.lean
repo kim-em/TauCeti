@@ -8,74 +8,94 @@ module
 public import TauCeti.ModelTheory.RelationalConfiguration.LanguageMap
 public import TauCeti.SetTheory.Cardinal.AlephOne
 public import TauCeti.SetTheory.Descriptive.Tree.Descending
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coded well-orders
 
-Fix a binary relation symbol `lt` of a language `L`. Every relational configuration `c` on a
-carrier `V` assigns to `lt` a binary relation `codeRel lt c` on `V`, and `wellOrderClass lt` is the
-set of configurations for which this relation is a strict well-order of `V`. The class only
-constrains the atoms of `lt`.
+Fix a binary relation symbol $`\mathit{lt}` of a language $`L`. Every relational configuration $`c`
+on a carrier $`V` assigns to $`\mathit{lt}` a binary relation
+$`\operatorname{codeRel}(\mathit{lt}, c)` on $`V`, and
+{forward}`TauCeti.RelationalConfiguration.wellOrderClass` of $`\mathit{lt}` is the set of
+configurations for which this relation is a strict well-order of $`V`. The class only constrains the
+atoms of $`\mathit{lt}`.
 
 On a countable carrier the class is coanalytic: a strict well-order is a trichotomous relation
 without infinite descending sequences, the trichotomous relations form a closed set, and the
-relations with a descending sequence are a projection of a closed subset of the product with `ℕ → V`
-(`analyticSet_compl_wellOrderClass`, for countably many relation symbols). On a countably infinite
-carrier it is not analytic. The tree of finite descending sequences of `codeRel lt c` has clopen
-node sets in `c`, it is well-founded exactly when `codeRel lt c` is, and for a well-order its rank
-bounds the order type (`Descriptive.Tree.type_le_rank_descendingTree`). By the boundedness theorem
-for analytic families of well-founded trees, the order types of an analytic set of coded well-orders
-are bounded below `ω₁` (`exists_type_lt_omega_one_of_analyticSet`), whereas on a countably infinite
-carrier every countable infinite order type occurs (`exists_mem_wellOrderClass_type_eq`). Hence the
-class is not analytic (`not_analyticSet_wellOrderClass`), not measurable for the product σ-algebra
-(`not_measurableSet_wellOrderClass`), and not the model class of any `L_{ω₁ω}` sentence
-(`not_exists_modelsOf_eq_wellOrderClass`). The first two hold for every language and the third for
-every relational language; none of them assumes the relation symbols are countable, and none needs
-model existence.
+relations with a descending sequence are a projection of a closed subset of the product with
+$`\mathbb{N} \to V`
+({forward (full := TauCeti.RelationalConfiguration.analyticSet_compl_wellOrderClass)}`analyticSet_compl_wellOrderClass`,
+for countably many relation symbols). On a countably infinite carrier it is not analytic. The tree
+of finite descending sequences of $`\operatorname{codeRel}(\mathit{lt}, c)` has clopen node sets in
+$`c`, it is well-founded exactly when $`\operatorname{codeRel}(\mathit{lt}, c)` is, and for a
+well-order its rank bounds the order type ({name}`Descriptive.Tree.type_le_rank_descendingTree`). By
+the boundedness theorem for analytic families of well-founded trees, the order types of an analytic
+set of coded well-orders are bounded below $`\omega_1`
+({forward (full := TauCeti.RelationalConfiguration.exists_type_lt_omega_one_of_analyticSet)}`exists_type_lt_omega_one_of_analyticSet`),
+whereas on a countably infinite carrier every countable infinite order type occurs
+({forward (full := TauCeti.RelationalConfiguration.exists_mem_wellOrderClass_type_eq)}`exists_mem_wellOrderClass_type_eq`).
+Hence the class is not analytic
+({forward (full := TauCeti.RelationalConfiguration.not_analyticSet_wellOrderClass)}`not_analyticSet_wellOrderClass`),
+not measurable for the product σ-algebra
+({forward (full := TauCeti.RelationalConfiguration.not_measurableSet_wellOrderClass)}`not_measurableSet_wellOrderClass`),
+and not the model class of any $`L_{\omega_1\omega}` sentence
+({forward (full := TauCeti.RelationalConfiguration.not_exists_modelsOf_eq_wellOrderClass)}`not_exists_modelsOf_eq_wellOrderClass`).
+The first two hold for every language and the third for every relational language; none of them
+assumes the relation symbols are countable, and none needs model existence.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.codeRel`: the relation a configuration assigns to `lt`.
-* `TauCeti.RelationalConfiguration.wellOrderClass`: the configurations for which that relation is
-  a strict well-order.
+* {forward}`TauCeti.RelationalConfiguration.codeRel`: the relation a configuration assigns to
+  $`\mathit{lt}`.
+* {forward}`TauCeti.RelationalConfiguration.wellOrderClass`: the configurations for which that
+  relation is a strict well-order.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.isomorphismInvariant_setOf_codeRel`: a class defined by an
-  isomorphism-invariant property of `codeRel lt c` is isomorphism invariant.
-* `TauCeti.RelationalConfiguration.isomorphismInvariant_wellOrderClass`: the class is isomorphism
+* {forward}`TauCeti.RelationalConfiguration.isomorphismInvariant_setOf_codeRel`: a class defined by
+  an isomorphism-invariant property of $`\operatorname{codeRel}(\mathit{lt}, c)` is isomorphism
   invariant.
-* `TauCeti.RelationalConfiguration.type_eq_of_isoSetoid`: isomorphic coded well-orders have the
-  same order type.
-* `TauCeti.RelationalConfiguration.not_countable_image_mk_of_forall_exists_type_eq`: a set of coded
-  well-orders realizing uncountably many order types meets uncountably many isomorphism classes.
-* `TauCeti.RelationalConfiguration.analyticSet_compl_wellOrderClass`: the class is coanalytic.
-* `TauCeti.RelationalConfiguration.exists_mem_wellOrderClass_type_eq`: every order type `β` with
-  `ω ≤ β < ω₁` is coded on a countably infinite carrier.
-* `TauCeti.RelationalConfiguration.exists_type_lt_omega_one_of_analyticSet`: an analytic set of
-  coded well-orders has order types bounded below `ω₁`.
-* `TauCeti.RelationalConfiguration.not_analyticSet_wellOrderClass`,
-  `TauCeti.RelationalConfiguration.not_measurableSet_wellOrderClass` and
-  `TauCeti.RelationalConfiguration.not_exists_modelsOf_eq_wellOrderClass`: the class is not
+* {forward}`TauCeti.RelationalConfiguration.isomorphismInvariant_wellOrderClass`: the class is
+  isomorphism invariant.
+* {forward}`TauCeti.RelationalConfiguration.type_eq_of_isoSetoid`: isomorphic coded well-orders have
+  the same order type.
+* {forward}`TauCeti.RelationalConfiguration.not_countable_image_mk_of_forall_exists_type_eq`: a set
+  of coded well-orders realizing uncountably many order types meets uncountably many isomorphism
+  classes.
+* {forward}`TauCeti.RelationalConfiguration.analyticSet_compl_wellOrderClass`: the class is
+  coanalytic.
+* {forward}`TauCeti.RelationalConfiguration.exists_mem_wellOrderClass_type_eq`: every order type
+  $`\beta` with $`\omega \le \beta < \omega_1` is coded on a countably infinite carrier.
+* {forward}`TauCeti.RelationalConfiguration.exists_type_lt_omega_one_of_analyticSet`: an analytic
+  set of coded well-orders has order types bounded below $`\omega_1`.
+* {forward}`TauCeti.RelationalConfiguration.not_analyticSet_wellOrderClass`,
+  {forward}`TauCeti.RelationalConfiguration.not_measurableSet_wellOrderClass` and
+  {forward}`TauCeti.RelationalConfiguration.not_exists_modelsOf_eq_wellOrderClass`: the class is not
   analytic, not measurable for the product σ-algebra (so not Borel when there are countably many
   relation symbols) and not the model class of a sentence.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, lecture notes, University of Illinois at
-  Chicago, 2013: Theorem 9.27(vi) (the well-orders form a `Π¹₁` set) and Corollary 9.42(ii) (ranks
-  of a `Σ¹₁` set of well-founded trees are bounded), whose relativisations are used here.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* D. Marker, _Lectures on Infinitary Model Theory_, lecture notes, University of Illinois at
+  Chicago, 2013: Theorem 9.27(vi) (the well-orders form a $`\Pi^1_1` set) and Corollary 9.42(ii)
+  (ranks of a $`\Sigma^1_1` set of well-founded trees are bounded), whose relativisations are used
+  here.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Section 31 (the boundedness theorem for analytic sets of well-founded trees).
-* Cameron Freer's `cameronfreer/infinitary-logic` (Apache-2.0) at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, in `InfinitaryLogic/Descriptive/WellOrderClass.lean`,
-  `WellOrderNonBorel.lean` and `AnalyticWellOrderBoundedness.lean`, formalizes the same well-order
-  class, its coanalyticity and the boundedness of the order types of analytic sets of codes. This
-  file diverges from it: the source obtains non-Borelness from López–Escobar, fragment
-  Löwenheim–Skolem and the model-theoretic boundedness of well-ordered models, whereas here
-  non-analyticity, non-measurability and non-definability come from the descriptive boundedness
-  theorem for well-founded trees, on any countably infinite carrier and for languages with any
-  number of relation symbols.
+* Cameron Freer's [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic)
+  (Apache-2.0) at commit 518a366cba97b1ae8c4dc64a297a396939bc3e0b, in
+  [InfinitaryLogic/Descriptive/WellOrderClass.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/WellOrderClass.lean),
+  [WellOrderNonBorel.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/WellOrderNonBorel.lean)
+  and
+  [AnalyticWellOrderBoundedness.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/AnalyticWellOrderBoundedness.lean),
+  formalizes the same well-order class, its coanalyticity and the boundedness of the order types of
+  analytic sets of codes. This file diverges from it: the source obtains non-Borelness from
+  López–Escobar, fragment Löwenheim–Skolem and the model-theoretic boundedness of well-ordered
+  models, whereas here non-analyticity, non-measurability and non-definability come from the
+  descriptive boundedness theorem for well-founded trees, on any countably infinite carrier and for
+  languages with any number of relation symbols.
 -/
 
 public section
@@ -91,30 +111,33 @@ variable {L : Language.{u, v}} {V : Type w}
 
 /-! ### The relation of a binary symbol -/
 
-/-- The binary relation that the configuration `c` assigns to the binary relation symbol `lt`:
-`codeRel lt c x y` holds when the atom `lt(x, y)` is true in `c`. -/
+/-- The binary relation that the configuration {lean}`c` assigns to the binary relation symbol
+{lean}`lt`: {lean}`codeRel lt c x y` holds when the atom $`\mathit{lt}(x, y)` is true in {lean}`c`.
+-/
 def codeRel (lt : L.Relations 2) (c : RelationalConfiguration L V) (x y : V) : Prop :=
   c.eval (atom lt ![x, y]) = true
 
-/-- Unfolding lemma for `codeRel`. -/
+/-- Unfolding lemma for {name}`codeRel`. -/
 theorem codeRel_iff {lt : L.Relations 2} {c : RelationalConfiguration L V} {x y : V} :
     codeRel lt c x y ↔ c.eval (atom lt ![x, y]) = true :=
   Iff.rfl
 
-/-- The code of a structure assigns to `lt` the interpretation of `lt` in that structure. -/
+/-- The code of a structure assigns to {lean}`lt` the interpretation of {lean}`lt` in that
+structure. -/
 @[simp]
 theorem codeRel_ofStructure [L.Structure V] (lt : L.Relations 2) (x y : V) :
     codeRel lt (ofStructure L V) x y ↔ Structure.RelMap lt ![x, y] := by
   classical
   rw [codeRel_iff, eval_ofStructure, decide_eq_true_iff]
 
-/-- The decoded structure of a configuration interprets `lt` by `codeRel lt c`. -/
+/-- The decoded structure of a configuration interprets {lean}`lt` by {lean}`codeRel lt c`. -/
 theorem relMap_toStructure_iff_codeRel [L.IsRelational] (lt : L.Relations 2)
     (c : RelationalConfiguration L V) (x y : V) :
     @Structure.RelMap L V c.toStructure 2 lt ![x, y] ↔ codeRel lt c x y :=
   toStructure_relMap c lt ![x, y]
 
-/-- Relabelling a configuration by `σ` transports the relation of `lt` along `σ`. -/
+/-- Relabelling a configuration by {lean}`σ` transports the relation of {lean}`lt` along {lean}`σ`.
+-/
 @[simp]
 theorem codeRel_perm_smul (lt : L.Relations 2) (σ : Equiv.Perm V)
     (c : RelationalConfiguration L V) (x y : V) :
@@ -124,34 +147,34 @@ theorem codeRel_perm_smul (lt : L.Relations 2) (σ : Equiv.Perm V)
     fin_cases i <;> rfl
   rw [codeRel_iff, codeRel_iff, eval_perm_smul, Atom.map_atom, h]
 
-/-- Each instance `codeRel lt c x y` of the relation of a binary symbol is a measurable condition
-on the configuration `c`. -/
+/-- Each instance $`\operatorname{codeRel}(\mathit{lt}, c, x, y)` of the relation of a binary symbol
+is a measurable condition on the configuration $`c`. -/
 @[measurability]
 theorem measurableSet_setOf_codeRel (lt : L.Relations 2) (x y : V) :
     MeasurableSet {c : RelationalConfiguration L V | codeRel lt c x y} := by
   simpa only [codeRel_iff] using measurableSet_setOf_eval (atom lt ![x, y]) true
 
-/-- Each instance `codeRel lt c x y` of the relation of a binary symbol is a clopen condition on
-the configuration `c`. -/
+/-- Each instance $`\operatorname{codeRel}(\mathit{lt}, c, x, y)` of the relation of a binary symbol
+is a clopen condition on the configuration $`c`. -/
 theorem isClopen_setOf_codeRel (lt : L.Relations 2) (x y : V) :
     IsClopen {c : RelationalConfiguration L V | codeRel lt c x y} := by
   simpa only [codeRel_iff] using isClopen_setOf_eval (atom lt ![x, y]) true
 
 /-! ### The class of coded well-orders -/
 
-/-- The **coded well-orders**: the configurations `c` for which `codeRel lt c` is a strict
-well-order of the carrier. -/
+/-- The *coded well-orders*: the configurations $`c` for which
+$`\operatorname{codeRel}(\mathit{lt}, c)` is a strict well-order of the carrier. -/
 def wellOrderClass (lt : L.Relations 2) : Set (RelationalConfiguration L V) :=
   {c | IsWellOrder V (codeRel lt c)}
 
-/-- Unfolding lemma for `wellOrderClass`. -/
+/-- Unfolding lemma for {name}`wellOrderClass`. -/
 @[simp]
 theorem mem_wellOrderClass {lt : L.Relations 2} {c : RelationalConfiguration L V} :
     c ∈ wellOrderClass lt ↔ IsWellOrder V (codeRel lt c) :=
   Iff.rfl
 
-/-- The configurations whose relation `codeRel lt c` has a property `P` invariant under relation
-isomorphisms form an isomorphism-invariant class. -/
+/-- The configurations whose relation {lean}`codeRel lt c` has a property {lean}`P` invariant under
+relation isomorphisms form an isomorphism-invariant class. -/
 theorem isomorphismInvariant_setOf_codeRel [L.IsRelational] (lt : L.Relations 2)
     {P : (V → V → Prop) → Prop} (hP : ∀ {r s : V → V → Prop}, r ≃r s → P r → P s) :
     IsomorphismInvariant {c : RelationalConfiguration L V | P (codeRel lt c)} := by
@@ -197,8 +220,8 @@ theorem not_countable_image_mk_of_forall_exists_type_eq [L.IsRelational] {lt : L
 
 /-! ### Coanalyticity -/
 
-/-- Each node of the tree of descending sequences of `codeRel lt c` is present for a clopen set of
-configurations `c`. -/
+/-- Each node of the tree of descending sequences of $`\operatorname{codeRel}(\mathit{lt}, c)` is
+present for a clopen set of configurations $`c`. -/
 theorem isClopen_setOf_mem_descendingTree_codeRel (lt : L.Relations 2) (u : List V) :
     IsClopen {c : RelationalConfiguration L V | u ∈ descendingTree (codeRel lt c)} := by
   induction u with
@@ -258,8 +281,8 @@ theorem analyticSet_compl_wellOrderClass [∀ n, Countable (L.Relations n)] [Cou
 
 /-! ### Order types of coded well-orders -/
 
-/-- On a countably infinite carrier every order type `β` with `ω ≤ β < ω₁` is the order type of a
-coded well-order. -/
+/-- On a countably infinite carrier every order type {lean}`β` with $`\omega \le \beta < \omega_1`
+is the order type of a coded well-order. -/
 theorem exists_mem_wellOrderClass_type_eq [Countable V] [Infinite V] (lt : L.Relations 2)
     {β : Ordinal.{w}} (hωβ : ω ≤ β) (hβ : β < ω₁) :
     ∃ c : RelationalConfiguration L V, ∃ hc : c ∈ wellOrderClass lt,
@@ -275,7 +298,7 @@ theorem exists_mem_wellOrderClass_type_eq [Countable V] [Infinite V] (lt : L.Rel
   have : IsWellOrder V (codeRel lt c) := f.toRelEmbedding.isWellOrder
   exact ⟨c, mem_wellOrderClass.2 this, f.ordinalType_congr.trans (Ordinal.type_toType β)⟩
 
-/-- **Boundedness for coded well-orders.** On a countable carrier, the order types of an analytic
+/-- *Boundedness for coded well-orders.* On a countable carrier, the order types of an analytic
 set of coded well-orders are bounded by a countable ordinal. -/
 theorem exists_type_lt_omega_one_of_analyticSet [Countable V] {lt : L.Relations 2}
     {A : Set (RelationalConfiguration L V)} (hA : AnalyticSet A) (hAW : A ⊆ wellOrderClass lt) :
@@ -299,7 +322,7 @@ theorem not_analyticSet_wellOrderClass [Countable V] [Infinite V] (lt : L.Relati
     (max_lt hβ Ordinal.omega0_lt_omega_one)
   exact (hb c hc).not_ge (hcβ ▸ le_max_left β ω)
 
-/-- The countable case of `not_measurableSet_wellOrderClass`, where measurable sets are
+/-- The countable case of {forward}`not_measurableSet_wellOrderClass`, where measurable sets are
 analytic. -/
 private theorem not_measurableSet_wellOrderClass_of_countable [∀ n, Countable (L.Relations n)]
     [Countable V] [Infinite V] (lt : L.Relations 2) :
@@ -334,10 +357,10 @@ theorem not_measurableSet_wellOrderClass [Countable V] [Infinite V] (lt : L.Rela
   exact not_measurableSet_wellOrderClass_of_countable lt₁
     (hW ▸ incl.measurable_reductConfiguration hD₀)
 
-/-- **The coded well-orders are not definable.** On a countably infinite carrier, no `L_{ω₁ω}`
-sentence has the coded well-orders as its model class. Compare
-`FirstOrder.Language.wellOrdering_undefinable`, the corresponding statement about all countable
-nonempty structures. -/
+/-- *The coded well-orders are not definable.* On a countably infinite carrier, no
+$`L_{\omega_1\omega}` sentence has the coded well-orders as its model class. Compare
+{name (scope := "TauCeti.ModelTheory.WellOrdering")}`FirstOrder.Language.wellOrdering_undefinable`,
+the corresponding statement about all countable nonempty structures. -/
 theorem not_exists_modelsOf_eq_wellOrderClass [L.IsRelational] [Countable V] [Infinite V]
     (lt : L.Relations 2) : ¬ ∃ φ : L.Sentenceω, modelsOf φ = wellOrderClass (V := V) lt :=
   fun ⟨φ, hφ⟩ => not_measurableSet_wellOrderClass lt (hφ ▸ measurableSet_modelsOf φ)

@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-order language of set theory
 
 The language of pure set theory has no function symbols and a single binary relation symbol,
 membership; equality is the logical equality of first-order logic. Formulas of set theory are
-Mathlib's bounded formulas `FirstOrder.Language.BoundedFormula` over this language, so relabelling,
-lifting and substitution of variables come from Mathlib's syntax.
+Mathlib's bounded formulas {name}`FirstOrder.Language.BoundedFormula` over this language, so
+relabelling, lifting and substitution of variables come from Mathlib's syntax.
 
 ## Main declarations
 
-* `FirstOrder.Language.set`: the language of set theory.
-* `FirstOrder.Language.mem`: its membership symbol.
+* {forward}`FirstOrder.Language.set`: the language of set theory.
+* {forward}`FirstOrder.Language.mem`: its membership symbol.
 -/
 
 @[expose] public section

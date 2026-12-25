@@ -9,51 +9,57 @@ public import Mathlib.Tactic.TFAE
 public import TauCeti.ModelTheory.QuantifierElimination.Models
 import TauCeti.ModelTheory.Satisfiability
 import TauCeti.ModelTheory.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Model completeness and Robinson's test
 
-A theory `T` is model complete (`FirstOrder.Language.Theory.IsModelComplete`) when every embedding
-between nonempty models of `T` is elementary. Model completeness is the weakening of quantifier
-elimination that survives in the theories of fields met in practice when the language has no
-symbols beyond those of rings, such as real closed fields and `p`-adically closed fields.
+A theory $`T` is model complete ({forward}`FirstOrder.Language.Theory.IsModelComplete`) when every
+embedding between nonempty models of $`T` is elementary. Model completeness is the weakening of
+quantifier elimination that survives in the theories of fields met in practice when the language has
+no symbols beyond those of rings, such as real closed fields and $`p`-adically closed fields.
 
 The main results are the two preservation theorems and Robinson's test.
 
-* **Preservation theorems.** A formula `φ` is equivalent over `T` to an existential formula exactly
-  when it passes up along embeddings between models of `T`
-  (`FirstOrder.Language.Theory.exists_isExistential_iff_realize_of_embeddings`), and to a universal
-  formula exactly when it passes down
-  (`FirstOrder.Language.Theory.exists_isUniversal_iff_realize_of_embeddings`, the Łoś–Tarski
-  theorem relative to `T`). The proof is by compactness: if `φ` holds at `x` in a
-  model `M`, then `¬φ(x)` together with `T` and the quantifier-free diagram of `M` has no model, so
-  a finite part of the diagram forces `φ`; existentially quantifying the elements of `M` it
-  mentions gives an existential formula that holds at `x` and implies `φ`, and a second use of
-  compactness bounds the number of such formulas needed. The equivalents produced are in normal
-  form: a block of quantifiers over finitely many variables (`FirstOrder.Language.Formula.iExs`,
-  `FirstOrder.Language.Formula.iAlls`) in front of a quantifier-free formula. See Tent–Ziegler,
-  *A Course in Model Theory*, §3.1, for these preservation theorems.
-* **Robinson's test** (`FirstOrder.Language.Theory.isModelComplete_tfae`; Tent–Ziegler, *A Course
-  in Model Theory*, Lemma 3.2.7; Marker, *Model Theory: An Introduction*, Exercise 3.4.12). The
-  following are equivalent: `T` is model complete; existential formulas with parameters from `M`
-  pass down along every embedding `M ↪ N` of models of `T`; every formula is equivalent over `T`
-  to an existential formula; every formula is equivalent over `T` to a universal formula. The
-  passage from the second condition to the first proves elementarity by induction on formulas: at
-  a quantifier, the embedding `M ↪ N` is completed to `M ↪ N ↪ K` with `K` a model of `T` and
-  `M ↪ K` elementary, which exists by compactness because `M` is existentially closed in `N`.
+* *Preservation theorems.* A formula $`\varphi` is equivalent over $`T` to an existential formula
+  exactly when it passes up along embeddings between models of $`T`
+  ({forward}`FirstOrder.Language.Theory.exists_isExistential_iff_realize_of_embeddings`), and to a
+  universal formula exactly when it passes down
+  ({forward}`FirstOrder.Language.Theory.exists_isUniversal_iff_realize_of_embeddings`, the
+  Łoś–Tarski theorem relative to $`T`). The proof is by compactness: if $`\varphi` holds at $`x` in
+  a model $`M`, then $`\neg\varphi(x)` together with $`T` and the quantifier-free diagram of $`M`
+  has no model, so a finite part of the diagram forces $`\varphi`; existentially quantifying the
+  elements of $`M` it mentions gives an existential formula that holds at $`x` and implies
+  $`\varphi`, and a second use of compactness bounds the number of such formulas needed. The
+  equivalents produced are in normal form: a block of quantifiers over finitely many variables
+  ({name}`FirstOrder.Language.Formula.iExs`, {name}`FirstOrder.Language.Formula.iAlls`) in front of
+  a quantifier-free formula. See Tent–Ziegler, _A Course in Model Theory_, §3.1, for these
+  preservation theorems.
+* *Robinson's test* ({forward}`FirstOrder.Language.Theory.isModelComplete_tfae`; Tent–Ziegler, *A
+  Course in Model Theory*, Lemma 3.2.7; Marker, _Model Theory: An Introduction_, Exercise 3.4.12).
+  The following are equivalent: $`T` is model complete; existential formulas with parameters from
+  $`M` pass down along every embedding $`M \hookrightarrow N` of models of $`T`; every formula is
+  equivalent over $`T` to an existential formula; every formula is equivalent over $`T` to a
+  universal formula. The passage from the second condition to the first proves elementarity by
+  induction on formulas: at a quantifier, the embedding $`M \hookrightarrow N` is completed to
+  $`M \hookrightarrow N \hookrightarrow K` with $`K` a model of $`T` and $`M \hookrightarrow K`
+  elementary, which exists by compactness because $`M` is existentially closed in $`N`.
 
 Model completeness does not depend on the universe in which models are taken: a model complete
 theory has existential and universal equivalents of every formula
-(`FirstOrder.Language.Theory.IsModelComplete.exists_isExistential`,
-`FirstOrder.Language.Theory.IsModelComplete.exists_isUniversal`), and so every embedding between
-models of `T`, in any universe, is elementary
-(`FirstOrder.Language.Theory.IsModelComplete.realize_embedding`, bundled as
-`FirstOrder.Language.Theory.IsModelComplete.toElementaryEmbedding`).
+({forward}`FirstOrder.Language.Theory.IsModelComplete.exists_isExistential`,
+{forward}`FirstOrder.Language.Theory.IsModelComplete.exists_isUniversal`), and so every embedding
+between models of $`T`, in any universe, is elementary
+({forward}`FirstOrder.Language.Theory.IsModelComplete.realize_embedding`, bundled as
+{forward}`FirstOrder.Language.Theory.IsModelComplete.toElementaryEmbedding`).
 
 Quantifier elimination implies model completeness
-(`FirstOrder.Language.Theory.HasQuantifierElimination.isModelComplete`; Marker, Proposition 3.1.14),
-and a model complete theory with a model embedding into every model is complete
-(`FirstOrder.Language.Theory.IsModelComplete.isComplete_of_embedding`; Marker, Proposition 3.1.15).
+({forward}`FirstOrder.Language.Theory.HasQuantifierElimination.isModelComplete`; Marker, Proposition
+3.1.14), and a model complete theory with a model embedding into every model is complete
+({forward}`FirstOrder.Language.Theory.IsModelComplete.isComplete_of_embedding`; Marker, Proposition
+3.1.15).
 -/
 
 public section
@@ -66,18 +72,19 @@ open Structure BoundedFormula
 
 variable {L : Language.{u, v}} {T : L.Theory}
 
-/-- A theory `T` is model complete if every embedding between nonempty models of `T` is
-elementary. Models are taken in `Type (max u v)`, as for `FirstOrder.Language.Theory.IsComplete`;
-`FirstOrder.Language.Theory.IsModelComplete.realize_embedding` extends the conclusion to models in
-every universe. -/
+/-- A theory {lean}`T` is model complete if every embedding between nonempty models of {lean}`T` is
+elementary. Models are taken in {lean}`Type (max u v)`, as for
+{name}`FirstOrder.Language.Theory.IsComplete`;
+{forward}`FirstOrder.Language.Theory.IsModelComplete.realize_embedding` extends the conclusion to
+models in every universe. -/
 def IsModelComplete (T : L.Theory) : Prop :=
   ∀ {M N : Type (max u v)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
     [Nonempty N] (f : M ↪[L] N) {n : ℕ} (φ : L.Formula (Fin n)) (x : Fin n → M),
     φ.Realize (f ∘ x) ↔ φ.Realize x
 
-/-- A theory is model complete exactly when every embedding between nonempty models of `T` in
-`Type (max u v)` preserves and reflects every formula. This is not a simp lemma, so that
-simplification keeps `FirstOrder.Language.Theory.IsModelComplete` in its abstract form. -/
+/-- A theory is model complete exactly when every embedding between nonempty models of {lean}`T` in
+{lean}`Type (max u v)` preserves and reflects every formula. This is not a simp lemma, so that
+simplification keeps {name}`FirstOrder.Language.Theory.IsModelComplete` in its abstract form. -/
 theorem isModelComplete_iff (T : L.Theory) : T.IsModelComplete ↔
     ∀ {M N : Type (max u v)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
       [Nonempty N] (f : M ↪[L] N) {n : ℕ} (φ : L.Formula (Fin n)) (x : Fin n → M),
@@ -86,10 +93,11 @@ theorem isModelComplete_iff (T : L.Theory) : T.IsModelComplete ↔
 
 section Preservation
 
-/-- A quantifier-free formula `θ` with parameters from `M`, true in `M`, that forces `φ` at `x` in
-every model of `T` gives a formula in existential normal form that holds at `x` and implies `φ`
-in every model of `T`: it existentially quantifies the parameters of `θ`, tying those that are
-values of `x` at free variables of `φ` to these variables. -/
+/-- A quantifier-free formula {lean}`θ` with parameters from {lean}`M`, true in {lean}`M`, that
+forces {lean}`φ` at {lean}`x` in every model of {lean}`T` gives a formula in existential normal form
+that holds at {lean}`x` and implies {lean}`φ` in every model of {lean}`T`: it existentially
+quantifies the parameters of {lean}`θ`, tying those that are values of {lean}`x` at free variables
+of {lean}`φ` to these variables. -/
 private theorem exists_iExs_imp_of_isQF {α : Type w} {φ : L.Formula α} {M : Type (max u v w)}
     [L.Structure M] {x : α → M} {θ : L.Formula M} (hθ : θ.IsQF) (hθM : θ.Realize id)
     (hθφ : ∀ (N : ModelType.{u, v, max u v w} T) (z : M → N), θ.Realize z → φ.Realize (z ∘ x)) :
@@ -127,9 +135,9 @@ private theorem exists_iExs_imp_of_isQF {α : Type w} {φ : L.Formula α} {M : T
     refine (realize_congr_freeVarFinset (fun a ha => ?_) _).2 (hθφ N z hθz)
     exact (hi.2 ⟨a, ha⟩).trans (hz _ _).symm
 
-/-- One step of the existential preservation theorem: if `φ` passes up along embeddings between
-models of `T` and holds at `x` in a model `M`, then some formula in existential normal form holds
-at `x` and implies `φ` in every model of `T`. -/
+/-- One step of the existential preservation theorem: if {lean}`φ` passes up along embeddings
+between models of {lean}`T` and holds at {lean}`x` in a model {lean}`M`, then some formula in
+existential normal form holds at {lean}`x` and implies {lean}`φ` in every model of {lean}`T`. -/
 private theorem exists_iExs_imp_of_realize {α : Type w} {φ : L.Formula α}
     (hφ : ∀ {M N : Type (max u v w)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
       [Nonempty N] (f : M ↪[L] N) (x : α → M), φ.Realize x → φ.Realize (f ∘ x))
@@ -156,10 +164,10 @@ private theorem exists_iExs_imp_of_realize {α : Type w} {φ : L.Formula α}
   exact exists_iExs_imp_of_isQF (IsQF.iInf fun ψ => (hs ψ.property).1)
     (Formula.realize_iInf.2 fun ψ => (hs ψ.property).2) hsφ
 
-/-- **Existential normal form from preservation.** A formula that passes up along embeddings
-between models of `T` is equivalent over `T` to a formula in existential normal form. Compactness
-reduces the formulas of `exists_iExs_imp_of_realize` to finitely many, and their disjunction is
-again in existential normal form. -/
+/-- *Existential normal form from preservation.* A formula that passes up along embeddings between
+models of {lean}`T` is equivalent over {lean}`T` to a formula in existential normal form.
+Compactness reduces the formulas of {name}`exists_iExs_imp_of_realize` to finitely many, and their
+disjunction is again in existential normal form. -/
 private theorem exists_iExs_iff_of_realize {α : Type w} {φ : L.Formula α}
     (hφ : ∀ {M N : Type (max u v w)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
       [Nonempty N] (f : M ↪[L] N) (x : α → M), φ.Realize x → φ.Realize (f ∘ x)) :
@@ -207,9 +215,10 @@ private theorem exists_iExs_iff_of_realize {α : Type w} {φ : L.Formula α}
     rw [Formula.realize_relabel, Sum.elim_comp_map, Function.comp_id] at hχ
     exact hθφ χ N y (by rw [hθeq χ, Formula.realize_iExs]; exact ⟨_, hχ⟩)
 
-/-- **The existential preservation theorem.** A formula is equivalent over `T` to an existential
-formula exactly when it passes up along embeddings between models of `T`: whenever it holds at a
-tuple of a model `M`, it holds at the image of that tuple in every model into which `M` embeds. -/
+/-- *The existential preservation theorem.* A formula is equivalent over {lean}`T` to an existential
+formula exactly when it passes up along embeddings between models of {lean}`T`: whenever it holds at
+a tuple of a model $`M`, it holds at the image of that tuple in every model into which $`M` embeds.
+-/
 theorem exists_isExistential_iff_realize_of_embeddings {α : Type w} (φ : L.Formula α) :
     (∃ ψ : L.Formula α, ψ.IsExistential ∧ (φ ⇔[T] ψ)) ↔
       ∀ {M N : Type (max u v w)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
@@ -219,10 +228,10 @@ theorem exists_isExistential_iff_realize_of_embeddings {α : Type w} (φ : L.For
   · obtain ⟨γ, _, θ, hθ, hφθ⟩ := exists_iExs_iff_of_realize @h
     exact ⟨_, hθ.isExistential_iExs, hφθ⟩
 
-/-- **The Łoś–Tarski preservation theorem**, relative to a theory. A formula is equivalent over
-`T` to a universal formula exactly when it passes down along embeddings between models of `T`:
-whenever it holds at the image of a tuple of `M` in a model into which `M` embeds, it holds at
-that tuple in `M`. -/
+/-- *The Łoś–Tarski preservation theorem*, relative to a theory. A formula is equivalent over
+{lean}`T` to a universal formula exactly when it passes down along embeddings between models of
+{lean}`T`: whenever it holds at the image of a tuple of $`M` in a model into which $`M` embeds, it
+holds at that tuple in $`M`. -/
 theorem exists_isUniversal_iff_realize_of_embeddings {α : Type w} (φ : L.Formula α) :
     (∃ ψ : L.Formula α, ψ.IsUniversal ∧ (φ ⇔[T] ψ)) ↔
       ∀ {M N : Type (max u v w)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
@@ -239,8 +248,9 @@ end Preservation
 
 section Robinson
 
-/-- If `M` is existentially closed in `N` along `f`, a quantifier-free formula satisfied by the
-identity of `N` is satisfied by some map `N → M` that is a left inverse of `f`. -/
+/-- If {lean}`M` is existentially closed in {lean}`N` along {lean}`f`, a quantifier-free formula
+satisfied by the identity of {lean}`N` is satisfied by some map $`N \to M` that is a left inverse of
+{lean}`f`. -/
 private theorem exists_comp_eq_id_realize
     (hT : ∀ {M N : Type (max u v)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
       [Nonempty N] (f : M ↪[L] N) {n : ℕ} (φ : L.Formula (Fin n)), φ.IsExistential →
@@ -279,9 +289,10 @@ private theorem exists_comp_eq_id_realize
     · simp [r, z, x, Set.mem_range.1 h]
     · simp [r, z, Set.mem_range.not.1 h]
 
-/-- **Amalgamation over an existentially closed embedding.** If `M` is existentially closed in `N`
-along `f`, then `f` extends to `M ↪ N ↪ K` with `K` a model of `T` and the composite elementary.
-This is the compactness argument behind Robinson's test. -/
+/-- *Amalgamation over an existentially closed embedding.* If {lean}`M` is existentially closed in
+{lean}`N` along {lean}`f`, then {lean}`f` extends to $`M \hookrightarrow N \hookrightarrow K` with
+$`K` a model of {lean}`T` and the composite elementary. This is the compactness argument behind
+Robinson's test. -/
 private theorem exists_embedding_realize_comp
     (hT : ∀ {M N : Type (max u v)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
       [Nonempty N] (f : M ↪[L] N) {n : ℕ} (φ : L.Formula (Fin n)), φ.IsExistential →
@@ -309,8 +320,8 @@ private theorem exists_embedding_realize_comp
   have := hz _ (Or.inr ⟨χ, hχ, rfl⟩)
   rwa [Formula.realize_relabel, ← hg] at this
 
-/-- Under the hypothesis of Robinson's test, every embedding between models of `T` in
-`Type (max u v)` preserves and reflects every bounded formula. -/
+/-- Under the hypothesis of Robinson's test, every embedding between models of {lean}`T` in
+{lean}`Type (max u v)` preserves and reflects every bounded formula. -/
 private theorem realize_embedding_of_existentiallyClosed
     (hT : ∀ {M N : Type (max u v)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
       [Nonempty N] (f : M ↪[L] N) {n : ℕ} (φ : L.Formula (Fin n)), φ.IsExistential →
@@ -341,13 +352,13 @@ private theorem realize_embedding_of_existentiallyClosed
     rw [Fin.comp_snoc]
     simpa only [Function.comp_assoc, Sum.elim_comp_inl, Sum.elim_comp_inr] using hK (g b)
 
-/-- **Robinson's test** (Tent–Ziegler, *A Course in Model Theory*, Lemma 3.2.7; Marker, *Model
+/-- *Robinson's test* (Tent–Ziegler, _A Course in Model Theory_, Lemma 3.2.7; Marker, *Model
 Theory: An Introduction*, Exercise 3.4.12). The following are equivalent:
-1. `T` is model complete;
-2. for every embedding `f : M ↪ N` of models of `T`, an existential formula with parameters from
-   `M` that holds in `N` holds in `M`;
-3. every formula is equivalent over `T` to an existential formula;
-4. every formula is equivalent over `T` to a universal formula. -/
+1. {lean}`T` is model complete;
+2. for every embedding $`f : M \hookrightarrow N` of models of {lean}`T`, an existential formula
+   with parameters from $`M` that holds in $`N` holds in $`M`;
+3. every formula is equivalent over {lean}`T` to an existential formula;
+4. every formula is equivalent over {lean}`T` to a universal formula. -/
 theorem isModelComplete_tfae : List.TFAE [
     T.IsModelComplete,
     ∀ {M N : Type (max u v)} [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T] [Nonempty M]
@@ -384,8 +395,8 @@ end Robinson
 
 namespace IsModelComplete
 
-/-- A model complete theory is model complete for every larger theory, such as the union of `T`
-with further sentences. -/
+/-- A model complete theory is model complete for every larger theory, such as the union of
+{lean}`T` with further sentences. -/
 theorem mono {T' : L.Theory} (h : T.IsModelComplete) (hT : T ⊆ T') : T'.IsModelComplete :=
   by
   intro M N _ _ hM hN _ _ f n φ x
@@ -394,8 +405,8 @@ theorem mono {T' : L.Theory} (h : T.IsModelComplete) (hT : T ⊆ T') : T'.IsMode
   exact h f φ x
 
 /-- Over a model complete theory, every formula has an equivalent in existential normal form. The
-free variables of `φ` are first restricted to the finitely many that occur, so that the
-preservation theorem applies to models in `Type (max u v)`. -/
+free variables of {lean}`φ` are first restricted to the finitely many that occur, so that the
+preservation theorem applies to models in {lean}`Type (max u v)`. -/
 private theorem exists_iExs_iff (h : T.IsModelComplete) {α : Type w} (φ : L.Formula α) :
     ∃ (γ : Type (max u v)) (_ : Finite γ) (θ : L.Formula (α ⊕ γ)), θ.IsQF ∧
       (φ ⇔[T] θ.iExs γ) := by
@@ -452,9 +463,9 @@ theorem toElementaryEmbedding_toEmbedding (h : T.IsModelComplete) (f : M ↪[L] 
 
 end Embedding
 
-/-- **Completeness from model completeness** (Marker, *Model Theory: An Introduction*,
-Proposition 3.1.15). A model complete theory is complete if it has a model `A` embedding into every
-model: every model is then an elementary extension of `A`. -/
+/-- *Completeness from model completeness* (Marker, _Model Theory: An Introduction_, Proposition
+3.1.15). A model complete theory is complete if it has a model {lean}`A` embedding into every model:
+every model is then an elementary extension of {lean}`A`. -/
 theorem isComplete_of_embedding (h : T.IsModelComplete) (A : Type*) [L.Structure A] [A ⊨ T]
     [Nonempty A]
     (hA : ∀ (M : Type (max u v)) [L.Structure M] [M ⊨ T] [Nonempty M], Nonempty (A ↪[L] M)) :
@@ -468,7 +479,7 @@ theorem isComplete_of_embedding (h : T.IsModelComplete) (A : Type*) [L.Structure
 
 end IsModelComplete
 
-/-- **Quantifier elimination implies model completeness** (Marker, *Model Theory: An
+/-- *Quantifier elimination implies model completeness* (Marker, *Model Theory: An
 Introduction*, Proposition 3.1.14). -/
 theorem HasQuantifierElimination.isModelComplete (h : HasQuantifierElimination.{w} T) :
     T.IsModelComplete := by

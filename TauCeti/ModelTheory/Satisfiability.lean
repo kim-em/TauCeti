@@ -9,48 +9,58 @@ public import Mathlib.ModelTheory.Equivalence
 public import TauCeti.ModelTheory.LanguageMap
 import Mathlib.ModelTheory.Types
 import TauCeti.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entailment and completeness of first-order theories along language maps
 
-Additions to Mathlib's `Mathlib.ModelTheory.Satisfiability` describing how semantic entailment
-(`Theory.ModelsBoundedFormula`, written `T ⊨ᵇ φ`) and theory completeness (`Theory.IsComplete`)
-behave under language homomorphisms and language equivalences across arbitrary universes.
+Additions to Mathlib's {module}`Mathlib.ModelTheory.Satisfiability` describing how semantic
+entailment
+({name (full := FirstOrder.Language.Theory.ModelsBoundedFormula)}`Theory.ModelsBoundedFormula`,
+written {forward_lean}`T ⊨ᵇ φ`) and theory completeness
+({name (full := FirstOrder.Language.Theory.IsComplete)}`Theory.IsComplete`) behave under language
+homomorphisms and language equivalences across arbitrary universes.
 
-Any language homomorphism `g : L →ᴸ L'` pushes semantic entailment forward
-(`FirstOrder.Language.Theory.ModelsBoundedFormula.onTheory`): any model of `g.onTheory T` restricts
-along `g.reduct` to a model of `T`. When `g` is injective, `g.defaultExpansion` expands every
-nonempty model of `T` to a model of `g.onTheory T`, so `g` also reflects entailment
-(`FirstOrder.Language.Theory.modelsBoundedFormula_onTheory_iff`,
-`FirstOrder.Language.Theory.models_onSentence_onTheory_iff`) and reflects completeness
-(`FirstOrder.Language.Theory.IsComplete.of_onTheory`). Along a language equivalence `e : L ≃ᴸ L'`,
-`e.onSentence` is surjective on sentences as well, so satisfiability, entailment and completeness
-are preserved and reflected (`FirstOrder.Language.LEquiv.isSatisfiable_onTheory_iff`,
-`FirstOrder.Language.LEquiv.modelsBoundedFormula_onTheory_iff`,
-`FirstOrder.Language.LEquiv.isComplete_onTheory_iff`).
+Any language homomorphism {forward_lean (ns := FirstOrder.Language)}`(g : L →ᴸ L')` pushes semantic
+entailment forward ({forward}`FirstOrder.Language.Theory.ModelsBoundedFormula.onTheory`): any model
+of $`\operatorname{onTheory}(g, T)` restricts along
+{name}`FirstOrder.Language.Theory.ModelType.reduct` of $`g` to a model of $`T`. When $`g` is
+injective, {name}`FirstOrder.Language.Theory.ModelType.defaultExpansion` of $`g` expands every
+nonempty model of $`T` to a model of $`\operatorname{onTheory}(g, T)`, so $`g` also reflects
+entailment ({forward}`FirstOrder.Language.Theory.modelsBoundedFormula_onTheory_iff`,
+{forward}`FirstOrder.Language.Theory.models_onSentence_onTheory_iff`) and reflects completeness
+({forward}`FirstOrder.Language.Theory.IsComplete.of_onTheory`). Along a language equivalence
+{forward_lean (ns := FirstOrder.Language)}`(e : L ≃ᴸ L')`,
+{name}`FirstOrder.Language.LEquiv.onSentence` of $`e` is surjective on sentences as well, so
+satisfiability, entailment and completeness are preserved and reflected
+({forward}`FirstOrder.Language.LEquiv.isSatisfiable_onTheory_iff`,
+{forward}`FirstOrder.Language.LEquiv.modelsBoundedFormula_onTheory_iff`,
+{forward}`FirstOrder.Language.LEquiv.isComplete_onTheory_iff`).
 
 The file also states the compactness theorem for formulas with free variables
-(`FirstOrder.Language.Theory.exists_modelType_forall_realize_of_finset`): a set of formulas of
-which every finite subset is realized at some assignment in a model of `T` is realized, as a
-whole, at a single assignment in a single model of `T`. Its corollary
-`FirstOrder.Language.Theory.exists_modelType_forall_realize_insert` adds one formula to a set
-given through the finite conjunctions of its subsets, and
-`FirstOrder.Language.Theory.exists_realize_and_not_realize_of_not_imp` produces a countermodel to
-a failed implication modulo `T`.
+({forward}`FirstOrder.Language.Theory.exists_modelType_forall_realize_of_finset`): a set of formulas
+of which every finite subset is realized at some assignment in a model of $`T` is realized, as a
+whole, at a single assignment in a single model of $`T`. Its corollary
+{forward}`FirstOrder.Language.Theory.exists_modelType_forall_realize_insert` adds one formula to a
+set given through the finite conjunctions of its subsets, and
+{forward}`FirstOrder.Language.Theory.exists_realize_and_not_realize_of_not_imp` produces a
+countermodel to a failed implication modulo $`T`.
 
 ## Main results
 
-* `FirstOrder.Language.Theory.ModelsBoundedFormula.onTheory` and
-  `FirstOrder.Language.Theory.modelsBoundedFormula_onTheory_iff`: entailment is preserved by every
-  language map and reflected by injective ones, across arbitrary universes.
-* `FirstOrder.Language.Theory.IsComplete.of_onTheory` and
-  `FirstOrder.Language.LEquiv.isComplete_onTheory_iff`: completeness is reflected by injective
-  language maps and invariant under language equivalences.
-* `FirstOrder.Language.Theory.exists_modelType_forall_realize_of_finset` and
-  `FirstOrder.Language.Theory.exists_modelType_forall_realize_insert`: compactness for sets of
-  formulas with free variables.
-* `FirstOrder.Language.Theory.exists_realize_and_not_realize_of_not_imp`: a failed implication
-  modulo `T` has a countermodel.
+* {forward}`FirstOrder.Language.Theory.ModelsBoundedFormula.onTheory` and
+  {forward}`FirstOrder.Language.Theory.modelsBoundedFormula_onTheory_iff`: entailment is preserved
+  by every language map and reflected by injective ones, across arbitrary universes.
+* {forward}`FirstOrder.Language.Theory.IsComplete.of_onTheory` and
+  {forward}`FirstOrder.Language.LEquiv.isComplete_onTheory_iff`: completeness is reflected by
+  injective language maps and invariant under language equivalences.
+* {forward}`FirstOrder.Language.Theory.exists_modelType_forall_realize_of_finset` and
+  {forward}`FirstOrder.Language.Theory.exists_modelType_forall_realize_insert`: compactness for sets
+  of formulas with free variables.
+* {forward}`FirstOrder.Language.Theory.exists_realize_and_not_realize_of_not_imp`: a failed
+  implication modulo $`T` has a countermodel.
 -/
 
 public section
@@ -63,8 +73,9 @@ namespace Theory
 
 variable {L : Language.{u, v}} {L' : Language.{u', v'}} {T : L.Theory} {α : Type w} {n : ℕ}
 
-/-- **Language maps preserve semantic entailment.** If `T ⊨ᵇ φ`, then `g.onTheory T` models
-`g.onBoundedFormula φ` for every language map `g : L →ᴸ L'`, across arbitrary universes. -/
+/-- *Language maps preserve semantic entailment.* If {lean}`T ⊨ᵇ φ`, then {lean}`g.onTheory T`
+models {lean}`g.onBoundedFormula φ` for every language map {lean}`g : L →ᴸ L'`, across arbitrary
+universes. -/
 theorem ModelsBoundedFormula.onTheory {φ : L.BoundedFormula α n} (h : T ⊨ᵇ φ) (g : L →ᴸ L') :
     g.onTheory T ⊨ᵇ g.onBoundedFormula φ := by
   intro M v xs
@@ -72,14 +83,15 @@ theorem ModelsBoundedFormula.onTheory {φ : L.BoundedFormula α n} (h : T ⊨ᵇ
   have : M ⊨ T := (g.onTheory_model T).1 M.is_model
   exact (g.realize_onBoundedFormula φ).2 (h.realize_boundedFormula M)
 
-/-- **Language maps preserve sentence entailment.** If `T ⊨ᵇ φ` for a sentence `φ`, then
-`g.onTheory T ⊨ᵇ g.onSentence φ`. -/
+/-- *Language maps preserve sentence entailment.* If {lean}`T ⊨ᵇ φ` for a sentence {lean}`φ`, then
+{lean}`g.onTheory T ⊨ᵇ g.onSentence φ`. -/
 theorem ModelsBoundedFormula.onSentence {φ : L.Sentence} (h : T ⊨ᵇ φ) (g : L →ᴸ L') :
     g.onTheory T ⊨ᵇ g.onSentence φ :=
   h.onTheory g
 
-/-- **Injective language maps preserve and reflect semantic entailment.** For an injective language
-map `g : L →ᴸ L'`, `g.onTheory T` models `g.onBoundedFormula φ` if and only if `T` models `φ`. -/
+/-- *Injective language maps preserve and reflect semantic entailment.* For an injective language
+map {lean}`g : L →ᴸ L'`, {lean}`g.onTheory T` models {lean}`g.onBoundedFormula φ` if and only if
+{lean}`T` models {lean}`φ`. -/
 theorem modelsBoundedFormula_onTheory_iff {g : L →ᴸ L'} (hg : g.Injective)
     {φ : L.BoundedFormula α n} :
     g.onTheory T ⊨ᵇ g.onBoundedFormula φ ↔ T ⊨ᵇ φ := by
@@ -91,13 +103,13 @@ theorem modelsBoundedFormula_onTheory_iff {g : L →ᴸ L'} (hg : g.Injective)
   have : M ⊨ g.onTheory T := (g.onTheory_model T).2 M.is_model
   exact (g.realize_onBoundedFormula φ).1 (h.realize_boundedFormula M)
 
-/-- **Injective language maps preserve and reflect sentence entailment.** -/
+/-- *Injective language maps preserve and reflect sentence entailment.* -/
 theorem models_onSentence_onTheory_iff {g : L →ᴸ L'} (hg : g.Injective) {φ : L.Sentence} :
     g.onTheory T ⊨ᵇ g.onSentence φ ↔ T ⊨ᵇ φ :=
   modelsBoundedFormula_onTheory_iff hg
 
-/-- **Injective language maps reflect completeness.** If `g : L →ᴸ L'` is injective and
-`g.onTheory T` is complete, then `T` is complete. -/
+/-- *Injective language maps reflect completeness.* If {lean}`g : L →ᴸ L'` is injective and
+{lean}`g.onTheory T` is complete, then {lean}`T` is complete. -/
 theorem IsComplete.of_onTheory {g : L →ᴸ L'} (hg : g.Injective) (h : (g.onTheory T).IsComplete) :
     T.IsComplete := by
   refine ⟨isSatisfiable_of_isSatisfiable_onTheory g h.1, fun φ => ?_⟩
@@ -106,9 +118,9 @@ theorem IsComplete.of_onTheory {g : L →ᴸ L'} (hg : g.Injective) (h : (g.onTh
   · rw [← LHom.onSentence_not] at hφ
     exact .inr ((models_onSentence_onTheory_iff hg).1 hφ)
 
-/-- **Compactness for formulas with free variables.** If every finite subset of a set `Φ` of
-formulas is realized at some assignment in some model of `T`, then all of `Φ` is realized at a
-single assignment in a single model of `T`. -/
+/-- *Compactness for formulas with free variables.* If every finite subset of a set {lean}`Φ` of
+formulas is realized at some assignment in some model of {lean}`T`, then all of {lean}`Φ` is
+realized at a single assignment in a single model of {lean}`T`. -/
 theorem exists_modelType_forall_realize_of_finset (Φ : Set (L.Formula α))
     (h : ∀ s : Finset (L.Formula α), ↑s ⊆ Φ →
       ∃ (M : ModelType.{u, v, w'} T) (x : α → M), ∀ φ ∈ s, φ.Realize x) :
@@ -131,15 +143,15 @@ theorem exists_modelType_forall_realize_of_finset (Φ : Set (L.Formula α))
   obtain ⟨M, x, hx⟩ := exists_modelType_is_realized_in T p
   exact ⟨M, x, fun φ hφ => CompleteType.formula_mem_typeOf.1 (hx ▸ hp ⟨φ, hφ, rfl⟩)⟩
 
-/-- If `φ` does not imply `ψ` over `T`, then some tuple in a model of `T` satisfies `φ` but not
-`ψ`. -/
+/-- If {lean}`φ` does not imply {lean}`ψ` over {lean}`T`, then some tuple in a model of {lean}`T`
+satisfies {lean}`φ` but not {lean}`ψ`. -/
 theorem exists_realize_and_not_realize_of_not_imp {φ ψ : L.Formula α} (h : ¬φ ⟹[T] ψ) :
     ∃ (M : ModelType.{u, v, max u v w} T) (x : α → M), φ.Realize x ∧ ¬ψ.Realize x := by
   simpa [Theory.Imp, models_formula_iff, Formula.realize_imp] using h
 
-/-- **Compactness for `insert χ Γ`.** If `χ` is realized in a model of `T` together with the
-conjunction of each finite subset of `Γ`, then `χ` and all of `Γ` are realized at one tuple in one
-model of `T`. -/
+/-- *Compactness for {lean}`insert χ Γ`.* If {lean}`χ` is realized in a model of {lean}`T` together
+with the conjunction of each finite subset of {lean}`Γ`, then {lean}`χ` and all of {lean}`Γ` are
+realized at one tuple in one model of {lean}`T`. -/
 theorem exists_modelType_forall_realize_insert (χ : L.Formula α) (Γ : Set (L.Formula α))
     (h : ∀ s : Finset (L.Formula α), ↑s ⊆ Γ → ∃ (M : ModelType.{u, v, w'} T) (x : α → M),
       χ.Realize x ∧ (Formula.iInf fun ψ : s => (ψ : L.Formula α)).Realize x) :
@@ -176,7 +188,7 @@ theorem models_onSentence_onTheory_iff {φ : L.Sentence} :
     e.toLHom.onTheory T ⊨ᵇ e.toLHom.onSentence φ ↔ T ⊨ᵇ φ :=
   Theory.models_onSentence_onTheory_iff e.toLHom_injective
 
-/-- **Completeness along a language equivalence.** The image of a first-order theory along a
+/-- *Completeness along a language equivalence.* The image of a first-order theory along a
 language equivalence is complete if and only if the theory is complete. -/
 @[simp]
 theorem isComplete_onTheory_iff : (e.toLHom.onTheory T).IsComplete ↔ T.IsComplete := by

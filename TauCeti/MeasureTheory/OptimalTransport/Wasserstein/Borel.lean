@@ -9,51 +9,55 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Borel
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Separable
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.WeakConvergence
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.LowerSemicontinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein spaces are Borel spaces
 
-The finite-moment space `TauCeti.WassersteinSpace p X` and the anchored components
-`TauCeti.WassersteinComponent p μ₀` carry two structures of different origin: the measurable
-structure inherited from the Giry σ-algebra on `ProbabilityMeasure X`, and the topology of the
-Wasserstein metric. Over a Polish ground space, this file proves that the first is the Borel
-σ-algebra of the second for `P_p (X)` at finite exponents `1 ≤ p < ∞`, and for separable anchored
-components at every exponent `1 ≤ p ≤ ∞`. Consequently the open sets of the
-Wasserstein topology are measurable, and measures on the Wasserstein space — random laws, such as
-the population laws on `P_p (P_p (X))` of Wasserstein barycentre problems — may be manipulated with
-the topological and metric tools of a Borel space.
+The finite-moment space {name}`TauCeti.WassersteinSpace` $`p` $`X` and the anchored
+components {name}`TauCeti.WassersteinComponent` $`p` $`\mu_0` carry two structures of different
+origin: the measurable structure inherited from the Giry σ-algebra on
+{name}`MeasureTheory.ProbabilityMeasure` $`X`, and the topology of the Wasserstein metric. Over a
+Polish ground space, this file proves that the first is the Borel σ-algebra of the second for
+$`P_p (X)` at finite exponents $`1 \le p < \infty`, and for
+separable anchored components at every exponent $`1 \le p \le \infty`. Consequently the open sets of
+the Wasserstein topology are measurable, and measures on the Wasserstein space — random laws, such
+as the population laws on $`P_p (P_p (X))` of Wasserstein barycentre problems — may be manipulated
+with the topological and metric tools of a Borel space.
 
 The comparison goes through the weak topology, which is coarser than the Wasserstein topology.
 
-* Every Giry-measurable set is Wasserstein-Borel: the inclusion into `ProbabilityMeasure X` is
-  continuous for the Wasserstein topology
-  (`TauCeti.WassersteinSpace.continuous_toProbabilityMeasure`), and weakly continuous maps are
-  Giry measurable (`Continuous.measurable_probabilityMeasure`).
+* Every Giry-measurable set is Wasserstein-Borel: the inclusion into
+  {name}`MeasureTheory.ProbabilityMeasure` $`X` is continuous for the Wasserstein topology
+  ({name}`TauCeti.WassersteinSpace.continuous_toProbabilityMeasure`), and weakly continuous maps are
+  Giry measurable ({name}`Continuous.measurable_probabilityMeasure`).
 * Every Wasserstein-open set is Giry measurable: the space is separable
-  (`TauCeti.WassersteinSpace.separableSpace`), so every open set is a countable union of balls; a
-  ball is a strict sublevel set of `μ ↦ W_p (μ, ν)`, which is lower semicontinuous for the weak
-  topology (`TauCeti.lowerSemicontinuous_wassersteinEDist`). Hence the ball is Borel for
-  the weak topology on the set of laws in question, and that set, being separable and
-  pseudometrizable, carries the Giry σ-algebra as its weak Borel σ-algebra
-  (`TauCeti.MeasureTheory.ProbabilityMeasure.borelSpace_subtype`).
+  ({name}`TauCeti.WassersteinSpace.separableSpace`), so every open set is a countable union of
+  balls; a ball is a strict sublevel set of $`\mu \mapsto W_p (\mu, \nu)`, which is lower
+  semicontinuous for the weak topology ({name}`TauCeti.lowerSemicontinuous_wassersteinEDist`). Hence
+  the ball is Borel for the weak topology on the set of laws in question, and that set, being
+  separable and pseudometrizable, carries the Giry σ-algebra as its weak Borel σ-algebra
+  ({name}`TauCeti.MeasureTheory.ProbabilityMeasure.borelSpace_subtype`).
 
 Separability is the only property of the carrier that the argument uses. For finite exponents it
-holds for `P_p (X)`, hence for every component anchored at a law of finite `p`-moment, which is
-isometric to it. The separable-component theorem also applies at `p = ∞`, but separability must be
-supplied explicitly: `P_∞ (X)` need not be separable.
+holds for $`P_p (X)`, hence for every component anchored at a law of finite $`p`-moment, which is
+isometric to it. The separable-component theorem also applies at $`p = \infty`, but separability
+must be supplied explicitly: $`P_{\infty} (X)` need not be separable.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.borelSpace` — `P_p (X)` is a Borel space for `1 ≤ p < ∞`, with
-  `TauCeti.WassersteinSpace.instBorelSpace` its instance form;
-* `TauCeti.WassersteinComponent.borelSpace` — the Borel space instance for a separable anchored
-  component.
+* {forward}`TauCeti.WassersteinSpace.borelSpace` — $`P_p (X)` is a Borel space for
+  $`1 \le p < \infty`, with {forward}`TauCeti.WassersteinSpace.instBorelSpace` its instance form;
+* {forward}`TauCeti.WassersteinComponent.borelSpace` — the Borel space instance for a separable
+  anchored component.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd edition, Birkhäuser 2008, §7.1.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
 -/
 
 public section
@@ -70,11 +74,11 @@ universe u
 variable {X : Type u} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X] [PolishSpace X]
   {p : ℝ≥0∞}
 
-/-- A separable pseudometric space `Y` of laws on a Polish space whose distance is the
-`p`-Wasserstein distance, whose inclusion into `ProbabilityMeasure X` is
+/-- A separable pseudometric space {lean}`Y` of laws on a Polish space whose distance is the
+{lean}`p`-Wasserstein distance, whose inclusion into {lean}`ProbabilityMeasure X` is
 weakly continuous, and whose measurable structure is pulled back from the Giry σ-algebra, is a Borel
-space. This is the common argument behind `TauCeti.WassersteinSpace.borelSpace` and
-`TauCeti.WassersteinComponent.borelSpace`. -/
+space. This is the common argument behind {forward}`TauCeti.WassersteinSpace.borelSpace` and
+{forward}`TauCeti.WassersteinComponent.borelSpace`. -/
 private theorem borelSpace_of_edist_eq {Y : Type*} [PseudoMetricSpace Y] [SeparableSpace Y]
     [MeasurableSpace Y] (toPM : Y → ProbabilityMeasure X) (hcont : Continuous toPM)
     (hm : ‹MeasurableSpace Y› = .comap toPM inferInstance)
@@ -123,9 +127,9 @@ namespace WassersteinSpace
 
 variable [Fact (1 ≤ p)]
 
-/-- **`P_p (X)` is a Borel space.** For a finite exponent `1 ≤ p < ∞` and a Polish ground space,
-the measurable structure of the finite-moment Wasserstein space, inherited from the Giry σ-algebra
-on `ProbabilityMeasure X`, is the Borel σ-algebra of the Wasserstein metric. -/
+/-- *$`P_p (X)` is a Borel space.* For a finite exponent $`1 \le p < \infty` and a Polish ground
+space, the measurable structure of the finite-moment Wasserstein space, inherited from the Giry
+σ-algebra on {lean}`ProbabilityMeasure X`, is the Borel σ-algebra of the Wasserstein metric. -/
 theorem borelSpace (hp : p ≠ ∞) : BorelSpace (WassersteinSpace p X) := by
   have := separableSpace (X := X) hp
   refine borelSpace_of_edist_eq toProbabilityMeasure continuous_toProbabilityMeasure
@@ -135,7 +139,7 @@ theorem borelSpace (hp : p ≠ ∞) : BorelSpace (WassersteinSpace p X) := by
     (comap_measurable _) hasFiniteMoment
   simpa using h hs
 
-/-- `P_p (X)` as a Borel space, reading the finiteness of the exponent off a `Fact`, as its
+/-- $`P_p (X)` as a Borel space, reading the finiteness of the exponent off a {name}`Fact`, as its
 separability does. -/
 instance instBorelSpace [Fact (p ≠ ∞)] : BorelSpace (WassersteinSpace p X) :=
   borelSpace Fact.out
@@ -146,11 +150,12 @@ namespace WassersteinComponent
 
 variable [Fact (1 ≤ p)] {μ₀ : ProbabilityMeasure X}
 
-/-- **A separable Wasserstein component is a Borel space.** For `1 ≤ p ≤ ∞` and a Polish ground
-space, if the finite-distance component anchored at `μ₀` is separable, then its
-measurable structure, inherited from the Giry σ-algebra on `ProbabilityMeasure X`, is the Borel
-σ-algebra of the Wasserstein metric. At finite exponents, separability holds for every anchor of
-finite `p`-moment by `TauCeti.WassersteinComponent.separableSpace_of_hasFiniteMoment`. -/
+/-- *A separable Wasserstein component is a Borel space.* For $`1 \le p \le \infty` and a Polish
+ground space, if the finite-distance component anchored at {lean}`μ₀` is separable, then its
+measurable structure, inherited from the Giry σ-algebra on {lean}`ProbabilityMeasure X`, is the
+Borel σ-algebra of the Wasserstein metric. At finite exponents, separability holds for every anchor
+of finite {lean}`p`-moment by
+{name}`TauCeti.WassersteinComponent.separableSpace_of_hasFiniteMoment`. -/
 instance borelSpace [SeparableSpace (WassersteinComponent p μ₀)] :
     BorelSpace (WassersteinComponent p μ₀) := by
   refine borelSpace_of_edist_eq toProbabilityMeasure continuous_toProbabilityMeasure

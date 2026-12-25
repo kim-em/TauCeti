@@ -18,44 +18,48 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Kernel.Basic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Kernel.Moment
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Separable
 import TauCeti.Probability.Kernel.ProbabilityMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of population Wasserstein barycenters
 
-Let `X` be a proper metric space and `1 ≤ p < ∞`. A law `P` on the Wasserstein space `P_p(X)` with
-finite `p`-th moment has a `p`-Fréchet barycenter in `P_p(X)`, a minimizer of
-`ν ↦ ∫ W_p(ν, μ) ^ p dP(μ)`. This is the existence theorem of Le Gouic and Loubes. Its proof
-approximates `P` in `W_p` by finitely supported laws `P n`, which have barycenters `b n` by
-`TauCeti.WassersteinSpace.exists_isFrechetBarycenter_sum_smul_dirac`. The space `P_p(X)` is not
-proper, so the barycenters `b n` need not cluster for free; the main step is that they do.
+Let $`X` be a proper metric space and $`1 \le p < \infty`. A law $`P` on the Wasserstein space
+$`P_p(X)` with finite $`p`-th moment has a $`p`-Fréchet barycenter in $`P_p(X)`, a minimizer of
+$`\nu \mapsto \int W_p(\nu, \mu)^p \, dP(\mu)`. This is the existence theorem of Le Gouic and
+Loubes. Its proof approximates $`P` in $`W_p` by finitely supported laws $`P_n`, which have
+barycenters $`b_n` by {name}`TauCeti.WassersteinSpace.exists_isFrechetBarycenter_sum_smul_dirac`.
+The space $`P_p(X)` is not proper, so the barycenters $`b_n` need not cluster for free; the main
+step is that they do.
 
-The reason is a tail estimate. Let `ν` be a barycenter of `∑ j, w j • δ_{μ j}`. By
-`TauCeti.WassersteinSpace.exists_ae_isFrechetBarycenter_sum_smul_dirac`, almost every point `y`
-of `ν` is a barycenter of a weighted configuration `∑ j, w j • δ_{x j}`, where the configurations
-`x` are distributed as a multi-coupling of the laws `μ j`. Such a point satisfies
-`d(z, y) ≤ 2 (∑ j, w j * d(z, x j) ^ p) ^ (1 / p)` for every `z`. So the part of the `p`-th moment
-of `ν` beyond distance `4 R` from `z` is at most `2 ^ (p + 1)` times the part of the `p`-th moment
-of the mixture `∑ j, w j • μ j` beyond distance `R`. When `P n → P`, the mixtures converge in
-`P_p(X)` by `TauCeti.wassersteinEDist_comp_le_mul`, so their `p`-th moments are uniformly
-integrable. Hence so are those of the barycenters `b n`, which are therefore relatively compact in
-`P_p(X)`, and every limit point is a barycenter of `P` by the stability theorem
-`TauCeti.isFrechetBarycenter_of_mapClusterPt`.
+The reason is a tail estimate. Let $`\nu` be a barycenter of $`\sum_j w_j \delta_{\mu_j}`. By
+{name}`TauCeti.WassersteinSpace.exists_ae_isFrechetBarycenter_sum_smul_dirac`, almost every point
+$`y` of $`\nu` is a barycenter of a weighted configuration $`\sum_j w_j \delta_{x_j}`, where the
+configurations $`x` are distributed as a multi-coupling of the laws $`\mu j`. Such a point satisfies
+$`d(z, y) \le 2 \left(\sum_j w_j \, d(z, x_j)^p\right)^{1/p}` for every $`z`. So the part of the
+$`p`-th moment of $`\nu` beyond distance $`4 R` from $`z` is at most $`2^{p + 1}` times the part of
+the $`p`-th moment of the mixture $`\sum_j w_j \mu_j` beyond distance $`R`. When $`P n \to P`, the
+mixtures converge in $`P_p(X)` by {name}`TauCeti.wassersteinEDist_comp_le_mul`, so their $`p`-th
+moments are uniformly integrable. Hence so are those of the barycenters $`b_n`, which are therefore
+relatively compact in $`P_p(X)`, and every limit point is a barycenter of $`P` by the stability
+theorem {name}`TauCeti.isFrechetBarycenter_of_mapClusterPt`.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.setLIntegral_edist_rpow_le_of_isFrechetBarycenter_sum_smul_dirac` —
-  the tails of the `p`-th moment of a barycenter of `∑ j, w j • δ_{μ j}` are dominated by those of
-  the laws `μ j`.
-* `TauCeti.WassersteinSpace.isCompact_closure_range_of_isFrechetBarycenter` — barycenters of
-  finitely supported laws converging in `W_p` form a relatively compact sequence in `P_p(X)`.
-* `TauCeti.WassersteinSpace.exists_isFrechetBarycenter_tendsto_comp` — some subsequence of such
-  barycenters converges to a barycenter of the limit law.
-* `TauCeti.WassersteinSpace.exists_isFrechetBarycenter` — every law of finite `p`-th moment on
-  `P_p(X)` has a `p`-Fréchet barycenter.
+* {forward}`TauCeti.WassersteinSpace.setLIntegral_edist_rpow_le_of_isFrechetBarycenter_sum_smul_dirac`
+  — the tails of the $`p`-th moment of a barycenter of $`\sum_j w_j \delta_{\mu_j}` are dominated by
+  those of the laws $`\mu j`.
+* {forward}`TauCeti.WassersteinSpace.isCompact_closure_range_of_isFrechetBarycenter` — barycenters
+  of finitely supported laws converging in $`W_p` form a relatively compact sequence in $`P_p(X)`.
+* {forward}`TauCeti.WassersteinSpace.exists_isFrechetBarycenter_tendsto_comp` — some subsequence of
+  such barycenters converges to a barycenter of the limit law.
+* {forward}`TauCeti.WassersteinSpace.exists_isFrechetBarycenter` — every law of finite $`p`-th
+  moment on $`P_p(X)` has a $`p`-Fréchet barycenter.
 
 ## References
 
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Relat. Fields 168 (2017), 901--917, for the existence of population barycenters
   by approximation with finitely supported laws.
 -/
@@ -73,9 +77,10 @@ variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [ProperS
   {p : ℝ≥0∞}
 
 omit [ProperSpace X] in
-/-- A `p`-Fréchet barycenter `y` of the weighted law `∑ j, w j • δ_{x j}` lies within twice its
-Fréchet radius from any point `z`. So if `d(z, y) ≥ 4 R`, then `d(z, y) ^ p` is at most
-`2 * 2 ^ p` times the weighted sum of the `d(z, x j) ^ p` with `d(z, x j) ≥ R`. -/
+/-- A {lean}`p`-Fréchet barycenter {lean}`y` of the weighted law $`\sum_j w_j \delta_{x_j}` lies
+within twice its Fréchet radius from any point {lean}`z`. So if $`d(z, y) \ge 4 R`, then
+$`d(z, y)^p` is at most $`2 \cdot 2^p` times the weighted sum of the $`d(z, x j)^p` with
+$`d(z, x j) \ge R`. -/
 private theorem indicator_edist_rpow_le_of_isFrechetBarycenter {J : Type*} [Fintype J]
     {w : J → ℝ≥0} (hp : 1 ≤ p) (hp_top : p ≠ ∞) (hw : ∑ j, w j = 1) {x : J → X} {y : X}
     (hy : IsFrechetBarycenter p (∑ j, w j • Measure.dirac (x j)) y) (z : X) (R : ℝ≥0) :
@@ -133,11 +138,12 @@ private theorem indicator_edist_rpow_le_of_isFrechetBarycenter {J : Type*} [Fint
 
 namespace WassersteinSpace
 
-/-- **Barycenters have dominated moment tails.** On a proper metric space, for `1 ≤ p < ∞` and
-weights summing to `1`, let `ν` be a `p`-Fréchet barycenter in `P_p(X)` of the finitely supported
-law `∑ j, w j • δ_{μ j}`. Then for every point `x` and radius `R`, the part of the `p`-th moment of
-`ν` about `x` coming from distance at least `4 R` is at most `2 * 2 ^ p` times the weighted sum of
-the parts of the `p`-th moments of the laws `μ j` coming from distance at least `R`. -/
+/-- *Barycenters have dominated moment tails.* On a proper metric space, for $`1 \le p < \infty` and
+weights summing to $`1`, let {lean}`ν` be a {lean}`p`-Fréchet barycenter in $`P_p(X)` of the
+finitely supported law $`\sum_j w_j \delta_{\mu_j}`. Then for every point {lean}`x` and radius
+{lean}`R`, the part of the {lean}`p`-th moment of {lean}`ν` about {lean}`x` coming from distance at
+least $`4 R` is at most $`2 \cdot 2^p` times the weighted sum of the parts of the {lean}`p`-th
+moments of the laws $`\mu j` coming from distance at least {lean}`R`. -/
 theorem setLIntegral_edist_rpow_le_of_isFrechetBarycenter_sum_smul_dirac {J : Type*} [Fintype J]
     {w : J → ℝ≥0} [Fact (1 ≤ p)] (hp_top : p ≠ ∞) (hw : ∑ j, w j = 1)
     {μ : J → WassersteinSpace p X} {ν : WassersteinSpace p X}
@@ -176,10 +182,10 @@ theorem setLIntegral_edist_rpow_le_of_isFrechetBarycenter_sum_smul_dirac {J : Ty
           lintegral_finsetSum _ fun j _ ↦ (hm j).const_mul _]
         simp only [lintegral_const_mul _ (hm _), hmarg]
 
-/-- If laws `P n` on `P_p(X)` of finite `p`-th moment converge in `W_p` to a probability law,
-then the `p`-th moment tails of the laws they charge are uniformly small on average: the averaged
-tail is that of the mixture `∫ μ dP n(μ)` on `X`, and these mixtures converge in `P_p(X)`, since
-mixing is `1`-Lipschitz for `W_p`. -/
+/-- If laws $`P_n` on $`P_p(X)` of finite {lean}`p`-th moment converge in $`W_p` to a probability
+law, then the {lean}`p`-th moment tails of the laws they charge are uniformly small on average: the
+averaged tail is that of the mixture $`\int \mu \, dP_n(\mu)` on {lean}`X`, and these mixtures
+converge in $`P_p(X)`, since mixing is $`1`-Lipschitz for $`W_p`. -/
 private theorem exists_lintegral_setLIntegral_edist_rpow_le [Fact (1 ≤ p)] (hp_top : p ≠ ∞)
     {P : ℕ → Measure (WassersteinSpace p X)} [∀ n, IsProbabilityMeasure (P n)]
     (hPmom : ∀ n, HasFiniteMoment p (P n)) {Q : Measure (WassersteinSpace p X)}
@@ -232,10 +238,10 @@ private theorem exists_lintegral_setLIntegral_edist_rpow_le [Fact (1 ≤ p)] (hp
     at hn
   simpa only [hκ, lintegral_indicator hA] using hn
 
-/-- **Barycenters of converging finitely supported laws are relatively compact.** On a proper
-metric space and for `1 ≤ p < ∞`, let laws `P n` on `P_p(X)`, each carried by a finite set,
-converge in `W_p` to a probability law `Q`, and let `b n` be a `p`-Fréchet barycenter of `P n`.
-Then the sequence `b` is relatively compact in `P_p(X)`. -/
+/-- *Barycenters of converging finitely supported laws are relatively compact.* On a proper metric
+space and for $`1 \le p < \infty`, let laws $`P_n` on $`P_p(X)`, each carried by a finite set,
+converge in $`W_p` to a probability law {lean}`Q`, and let $`b_n` be a {lean}`p`-Fréchet barycenter
+of $`P_n`. Then the sequence {lean}`b` is relatively compact in $`P_p(X)`. -/
 theorem isCompact_closure_range_of_isFrechetBarycenter [Fact (1 ≤ p)] (hp_top : p ≠ ∞)
     {P : ℕ → Measure (WassersteinSpace p X)} [∀ n, IsProbabilityMeasure (P n)]
     (hfin : ∀ n, ∃ s : Finset (WassersteinSpace p X), ∀ᵐ μ ∂P n, μ ∈ s)
@@ -275,10 +281,11 @@ theorem isCompact_closure_range_of_isFrechetBarycenter [Fact (1 ≤ p)] (hp_top 
     _ ≤ C * (ε / C) := by gcongr
     _ = ε := ENNReal.mul_div_cancel hC0 hCtop
 
-/-- **Barycenters of converging finitely supported laws converge along a subsequence.** On a
-proper metric space and for `1 ≤ p < ∞`, let laws `P n` on `P_p(X)`, each carried by a finite set,
-converge in `W_p` to a probability law `Q`, and let `b n` be a `p`-Fréchet barycenter of `P n`.
-Then some subsequence of `b` converges in `P_p(X)` to a `p`-Fréchet barycenter of `Q`. -/
+/-- *Barycenters of converging finitely supported laws converge along a subsequence.* On a proper
+metric space and for $`1 \le p < \infty`, let laws $`P_n` on $`P_p(X)`, each carried by a finite
+set, converge in $`W_p` to a probability law {lean}`Q`, and let $`b_n` be a {lean}`p`-Fréchet
+barycenter of $`P_n`. Then some subsequence of {lean}`b` converges in $`P_p(X)` to a
+{lean}`p`-Fréchet barycenter of {lean}`Q`. -/
 theorem exists_isFrechetBarycenter_tendsto_comp [Fact (1 ≤ p)] (hp_top : p ≠ ∞)
     {P : ℕ → Measure (WassersteinSpace p X)} [∀ n, IsProbabilityMeasure (P n)]
     (hfin : ∀ n, ∃ s : Finset (WassersteinSpace p X), ∀ᵐ μ ∂P n, μ ∈ s)
@@ -293,10 +300,10 @@ theorem exists_isFrechetBarycenter_tendsto_comp [Fact (1 ≤ p)] (hp_top : p ≠
   exact ⟨c, isFrechetBarycenter_of_mapClusterPt Fact.out hPQ (.of_forall hb)
     (hlim.mapClusterPt.of_comp hφ.tendsto_atTop), φ, hφ, hlim⟩
 
-/-- **Existence of population Wasserstein barycenters** (Le Gouic–Loubes). On a proper metric
-space and for `1 ≤ p < ∞`, every probability law `P` on the Wasserstein space `P_p(X)` with finite
-`p`-th moment has a `p`-Fréchet barycenter in `P_p(X)`: a minimizer over `P_p(X)` of
-`ν ↦ ∫ W_p(ν, μ) ^ p dP(μ)` at which this value is finite. -/
+/-- *Existence of population Wasserstein barycenters* (Le Gouic–Loubes). On a proper metric space
+and for $`1 \le p < \infty`, every probability law {lean}`P` on the Wasserstein space $`P_p(X)` with
+finite {lean}`p`-th moment has a {lean}`p`-Fréchet barycenter in $`P_p(X)`: a minimizer over
+$`P_p(X)` of $`\nu \mapsto \int W_p(\nu, \mu)^p \, dP(\mu)` at which this value is finite. -/
 theorem exists_isFrechetBarycenter [Fact (1 ≤ p)] (hp_top : p ≠ ∞)
     (P : Measure (WassersteinSpace p X)) [IsProbabilityMeasure P] (hP : HasFiniteMoment p P) :
     ∃ ν : WassersteinSpace p X, IsFrechetBarycenter p P ν := by

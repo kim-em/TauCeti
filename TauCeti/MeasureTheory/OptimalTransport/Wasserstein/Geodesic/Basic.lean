@@ -11,91 +11,99 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.Function.LpSeminorm.EDist
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Basic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Superposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein geodesics from optimal dynamic plans
 
-Let `η` be a dynamic plan on a metric space `X`, concentrated on geodesic paths, whose endpoint
-law is an optimal coupling of its laws `μ = η_0` and `ν = η_1` at times `0` and `1`, at finite
-cost. Its laws at intermediate times then form a constant-speed geodesic for the `p`-Wasserstein
-distance, for every exponent `1 ≤ p ≤ ∞`:
+Let $`\eta` be a dynamic plan on a metric space $`X`, concentrated on geodesic paths, whose endpoint
+law is an optimal coupling of its laws $`\mu = \eta_0` and $`\nu = \eta_1` at times $`0` and $`1`,
+at finite cost. Its laws at intermediate times then form a constant-speed geodesic for the
+$`p`-Wasserstein distance, for every exponent $`1 \le p \le \infty`:
 
-`W_p (η_s, η_t) = |s - t| * W_p (μ, ν)`.
+$`W_p(\eta_s, \eta_t) = |s - t| \cdot W_p(\mu, \nu)`.
 
-The bound `≤` holds for any plan concentrated on geodesics
-(`TauCeti.wassersteinEDist_timeMarginal_le`). The reverse bound follows from the triangle
-inequality: `W_p (μ, ν)` is at most the sum of the three distances along `0 ≤ s ≤ t ≤ 1`, each of
-which is bounded by its share of `W_p (μ, ν)`, so none of the three bounds can be strict. In the
-same way, the joint law of the path at times `s` and `t` is an optimal coupling of `η_s` and `η_t`:
-every two-time projection of such a plan is optimal.
+The bound $`\le` holds for any plan concentrated on geodesics
+({name}`TauCeti.wassersteinEDist_timeMarginal_le`). The reverse bound follows from the triangle
+inequality: $`W_p (\mu, \nu)` is at most the sum of the three distances along
+$`0 \le s \le t \le 1`, each of which is bounded by its share of $`W_p (\mu, \nu)`, so none of the
+three bounds can be strict. In the same way, the joint law of the path at times $`s` and $`t` is an
+optimal coupling of $`\eta_s` and $`\eta_t`: every two-time projection of such a plan is optimal.
 
-On a Polish geodesic space, every pair of finite measures at finite Wasserstein distance is the
-pair of endpoint laws of such a plan, obtained by lifting an optimal coupling to geodesic paths.
-Consequently the space `P_p (X)` of probability measures with finite `p`-th moment is itself a
+On a Polish geodesic space, every pair of finite measures at finite Wasserstein distance is the pair
+of endpoint laws of such a plan, obtained by lifting an optimal coupling to geodesic paths.
+Consequently the space $`P_p (X)` of probability measures with finite $`p`-th moment is itself a
 geodesic space. On a separable Banach space no measurable selection is needed: the affine segments
-lift every optimal coupling `π`, so the laws of `(1 - t) • x + t • y` under `π` form a geodesic
-segment of `P_p (E)`.
+lift every optimal coupling $`\pi`, so the laws of $`(1 - t) \cdot x + t \cdot y` under $`\pi` form
+a geodesic segment of $`P_p (E)`.
 
-Conversely, for `1 < p < ∞` every geodesic segment of `P_p (X)` over a complete separable metric
-space arises in this way. Lisini's superposition principle represents it by a law on absolutely
-continuous paths whose expected `p`-action is the action `W_p (μ, ν) ^ p` of the curve. Every
-such path has action at least the `p`-th power of the distance between its endpoints, and the
-endpoint law couples `μ` and `ν`, so almost every path has minimal action and is therefore a
-constant-speed geodesic (`AbsolutelyContinuousOnInterval.isGeodesicSegment_of_curveAction_le`).
-The same comparison gives the dynamic formulation of the Wasserstein distance: `W_p (μ, ν) ^ p`
-is the least expected action of a dynamic plan from `μ` to `ν`.
+Conversely, for $`1 < p < \infty` every geodesic segment of $`P_p (X)` over a complete separable
+metric space arises in this way. Lisini's superposition principle represents it by a law on
+absolutely continuous paths whose expected $`p`-action is the action $`W_p (\mu, \nu)^p` of the
+curve. Every such path has action at least the $`p`-th power of the distance between its endpoints,
+and the endpoint law couples $`\mu` and $`\nu`, so almost every path has minimal action and is
+therefore a constant-speed geodesic
+({name}`AbsolutelyContinuousOnInterval.isGeodesicSegment_of_curveAction_le`). The same comparison
+gives the dynamic formulation of the Wasserstein distance: $`W_p (\mu, \nu)^p` is the least expected
+action of a dynamic plan from $`\mu` to $`\nu`.
 
-In a strictly convex separable Banach space `E` the affine segments are the only geodesics, so for
-`1 < p < ∞` the geodesic segments of `P_p (E)` from `μ` to `ν` are exactly the linear
-interpolations `t ↦ ((1 - t) • x + t • y)₊ π` of the optimal couplings `π` of `μ` and `ν`. The
-optimal coupling need not be unique.
+In a strictly convex separable Banach space $`E` the affine segments are the only geodesics, so for
+$`1 < p < \infty` the geodesic segments of $`P_p (E)` from $`\mu` to $`\nu` are exactly the linear
+interpolations $`t \mapsto ((1 - t) \cdot x + t \cdot y)_+ \pi` of the optimal couplings $`\pi` of
+$`\mu` and $`\nu`. The optimal coupling need not be unique.
 
 ## Main definitions
 
-* `TauCeti.IsDisplacementInterpolation`: a curve of probability laws induced by an optimal
+* {forward}`TauCeti.IsDisplacementInterpolation`: a curve of probability laws induced by an optimal
   dynamic plan concentrated on constant-speed geodesics, without choosing a presentation.
 
 ## Main results
 
-* `TauCeti.wassersteinEDist_timeMarginal_eq`: the laws at intermediate times of a dynamic plan
-  concentrated on geodesics, with optimal endpoint law of finite cost, form a constant-speed
+* {forward}`TauCeti.wassersteinEDist_timeMarginal_eq`: the laws at intermediate times of a dynamic
+  plan concentrated on geodesics, with optimal endpoint law of finite cost, form a constant-speed
   Wasserstein geodesic.
-* `TauCeti.eLpNorm_edist_map_eq_wassersteinEDist_timeMarginal` and
-  `TauCeti.isOptimalCoupling_map_timeMarginal`: every two-time projection of such a plan is an
-  optimal coupling of its laws at those times.
-* `TauCeti.exists_ae_mem_geodesicPaths_wassersteinEDist_timeMarginal_eq`: on a Polish geodesic
-  space, two finite measures at finite `p`-Wasserstein distance are joined by such a plan.
-* `TauCeti.WassersteinSpace.exists_isGeodesicSegment_timeMarginal`: the laws at intermediate times
-  of such a plan between two points of `P_p (X)` trace a geodesic segment of `P_p (X)`.
-* `TauCeti.WassersteinSpace.instIsGeodesicSpace`: on a Polish geodesic space, `P_p (X)` is a
-  geodesic space for every `1 ≤ p ≤ ∞`.
-* `TauCeti.WassersteinSpace.exists_ae_mem_geodesicPaths_of_isGeodesicSegment`: for `1 < p < ∞`,
-  every geodesic segment of `P_p (X)` is the curve of laws of an optimal dynamic plan concentrated
-  on geodesic paths; no geodesic structure is assumed on `X`.
-* `TauCeti.WassersteinSpace.isGeodesicSegment_iff_isDisplacementInterpolation`: for
-  `1 < p < ∞`, the geodesic segments of `P_p (X)` are exactly the curves of laws of optimal
+* {forward}`TauCeti.eLpNorm_edist_map_eq_wassersteinEDist_timeMarginal` and
+  {forward}`TauCeti.isOptimalCoupling_map_timeMarginal`: every two-time projection of such a plan is
+  an optimal coupling of its laws at those times.
+* {forward}`TauCeti.exists_ae_mem_geodesicPaths_wassersteinEDist_timeMarginal_eq`: on a Polish
+  geodesic space, two finite measures at finite $`p`-Wasserstein distance are joined by such a plan.
+* {forward}`TauCeti.WassersteinSpace.exists_isGeodesicSegment_timeMarginal`: the laws at
+  intermediate times of such a plan between two points of $`P_p (X)` trace a geodesic segment of
+  $`P_p (X)`.
+* {forward}`TauCeti.WassersteinSpace.instIsGeodesicSpace`: on a Polish geodesic space, $`P_p (X)` is
+  a geodesic space for every $`1 \le p \le \infty`.
+* {forward}`TauCeti.WassersteinSpace.exists_ae_mem_geodesicPaths_of_isGeodesicSegment`: for
+  $`1 < p < \infty`, every geodesic segment of $`P_p (X)` is the curve of laws of an optimal dynamic
+  plan concentrated on geodesic paths; no geodesic structure is assumed on $`X`.
+* {forward}`TauCeti.WassersteinSpace.isGeodesicSegment_iff_isDisplacementInterpolation`: for
+  $`1 < p < \infty`, the geodesic segments of $`P_p (X)` are exactly the curves of laws of optimal
   dynamic plans concentrated on geodesic paths.
-* `TauCeti.wassersteinEDist_rpow_le_lintegral_curveAction` and
-  `TauCeti.isLeast_wassersteinEDist_rpow_lintegral_curveAction`: `W_p (μ, ν) ^ p` is the least
-  expected `p`-action of a dynamic plan from `μ` to `ν` on a Polish geodesic space.
-* `TauCeti.WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul`: on a separable Banach
-  space, the laws of `(1 - t) • x + t • y` under an optimal coupling form a geodesic segment.
-* `TauCeti.WassersteinSpace.exists_isGeodesicSegment_isOptimalCoupling`: for a finite exponent
-  `1 ≤ p < ∞`, the coupling `(x, (1 - t) • x + t • y)₊ γ` of the source with the law at time `t`
-  is optimal.
-* `TauCeti.WassersteinSpace.exists_dist_sq_eq_integral_isGeodesicSegment_map_smul_add_smul`: for
-  the exponent `2`, the interpolated plan can be chosen with `∫ ‖x - y‖² dπ = W₂ (μ, ν)²`.
-* `TauCeti.WassersteinSpace.isGeodesicSegment_iff_exists_isOptimalCoupling`: on a strictly convex
-  separable Banach space and for `1 < p < ∞`, the geodesic segments of `P_p (E)` from `μ` to `ν`
-  are exactly the linear interpolations of the optimal couplings of `μ` and `ν`.
+* {forward}`TauCeti.wassersteinEDist_rpow_le_lintegral_curveAction` and
+  {forward}`TauCeti.isLeast_wassersteinEDist_rpow_lintegral_curveAction`: $`W_p (\mu, \nu)^p` is the
+  least expected $`p`-action of a dynamic plan from $`\mu` to $`\nu` on a Polish geodesic space.
+* {forward}`TauCeti.WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul`: on a separable
+  Banach space, the laws of $`(1 - t) \cdot x + t \cdot y` under an optimal coupling form a geodesic
+  segment.
+* {forward}`TauCeti.WassersteinSpace.exists_isGeodesicSegment_isOptimalCoupling`: for a finite
+  exponent $`1 \le p < \infty`, the coupling $`(x, (1 - t) \cdot x + t \cdot y)_+ \gamma` of the
+  source with the law at time $`t` is optimal.
+* {forward}`TauCeti.WassersteinSpace.exists_dist_sq_eq_integral_isGeodesicSegment_map_smul_add_smul`:
+  for the exponent $`2`, the interpolated plan can be chosen with
+  $`\int \|x - y\|^2 \, d\pi = W_2(\mu, \nu)^2`.
+* {forward}`TauCeti.WassersteinSpace.isGeodesicSegment_iff_exists_isOptimalCoupling`: on a strictly
+  convex separable Banach space and for $`1 < p < \infty`, the geodesic segments of $`P_p (E)` from
+  $`\mu` to $`\nu` are exactly the linear interpolations of the optimal couplings of $`\mu` and
+  $`\nu`.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, §7.2.
-* S. Lisini, *Characterization of absolutely continuous curves in Wasserstein spaces*, Calc. Var.
+* S. Lisini, _Characterization of absolutely continuous curves in Wasserstein spaces_, Calc. Var.
   Partial Differential Equations 28 (2007), 85--120.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 7.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 7.
 -/
 
 public section
@@ -113,7 +121,7 @@ variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
 
 /-- A curve of probability laws is a displacement interpolation if it is the curve of time
 marginals of a probability dynamic plan on constant-speed geodesics with optimal endpoint law.
-The optimality uses `eLpNorm`, so it includes the infinite exponent and infinite values. -/
+The optimality uses {name}`eLpNorm`, so it includes the infinite exponent and infinite values. -/
 def IsDisplacementInterpolation (p : ℝ≥0∞) (μ : I → ProbabilityMeasure X) : Prop :=
   ∃ η : Measure C(I, X), IsProbabilityMeasure η ∧
     (∀ᵐ c ∂η, c ∈ geodesicPaths X) ∧
@@ -138,7 +146,7 @@ section Interpolation
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [StandardBorelSpace X]
 
-/-- The three pieces into which times `s ≤ t` cut the unit interval add up to the whole. -/
+/-- The three pieces into which times $`s \le t` cut the unit interval add up to the whole. -/
 private theorem edist_zero_mul_add_edist_mul_add_edist_one_mul {s t : I} (hst : s ≤ t)
     (a : ℝ≥0∞) : edist 0 s * a + edist s t * a + edist t 1 * a = a := by
   have hst' : (s : ℝ) ≤ t := hst
@@ -149,10 +157,11 @@ private theorem edist_zero_mul_add_edist_mul_add_edist_one_mul {s t : I} (hst : 
     ← ENNReal.ofReal_add t.property.1 (sub_nonneg.2 t.property.2), add_sub_cancel,
         ENNReal.ofReal_one, one_mul]
 
-/-- **Wasserstein geodesics from optimal dynamic plans.** Let `η` be a finite dynamic plan
+/-- *Wasserstein geodesics from optimal dynamic plans.* Let {lean}`η` be a finite dynamic plan
 concentrated on geodesic paths whose endpoint law is an optimal coupling, at finite cost, of its
-laws at times `0` and `1`. For `1 ≤ p`, its laws at times `s` and `t` are at `p`-Wasserstein
-distance exactly `|s - t|` times that between its laws at times `0` and `1`. -/
+laws at times $`0` and $`1`. For $`1 \le p`, its laws at times {lean}`s` and {lean}`t` are at
+{lean}`p`-Wasserstein distance exactly $`|s - t|` times that between its laws at times $`0` and
+$`1`. -/
 theorem wassersteinEDist_timeMarginal_eq {η : Measure C(I, X)} [IsFiniteMeasure η]
     (hη : ∀ᵐ γ ∂η, γ ∈ geodesicPaths X) (hp : 1 ≤ p)
     (hopt : eLpNorm (fun z : X × X ↦ edist z.1 z.2) p η.endpointLaw =
@@ -189,9 +198,9 @@ theorem wassersteinEDist_timeMarginal_eq {η : Measure C(I, X)} [IsFiniteMeasure
   exact (ENNReal.add_le_add_iff_left (hfin' 0 s)).1 ((ENNReal.add_le_add_iff_right (hfin' t 1)).1
     ((edist_zero_mul_add_edist_mul_add_edist_one_mul hst W).trans_le htri))
 
-/-- **Two-time projections are optimal.** For a dynamic plan as in
-`TauCeti.wassersteinEDist_timeMarginal_eq`, the joint law at times `s` and `t` realizes the
-`p`-Wasserstein distance between the laws at those times. -/
+/-- *Two-time projections are optimal.* For a dynamic plan as in
+{name}`TauCeti.wassersteinEDist_timeMarginal_eq`, the joint law at times {lean}`s` and {lean}`t`
+realizes the {lean}`p`-Wasserstein distance between the laws at those times. -/
 theorem eLpNorm_edist_map_eq_wassersteinEDist_timeMarginal {η : Measure C(I, X)}
     [IsFiniteMeasure η] (hη : ∀ᵐ γ ∂η, γ ∈ geodesicPaths X) (hp : 1 ≤ p)
     (hopt : eLpNorm (fun z : X × X ↦ edist z.1 z.2) p η.endpointLaw =
@@ -201,10 +210,10 @@ theorem eLpNorm_edist_map_eq_wassersteinEDist_timeMarginal {η : Measure C(I, X)
       wassersteinEDist p (η.timeMarginal s) (η.timeMarginal t) := by
   rw [eLpNorm_edist_map_eq hη, hopt, wassersteinEDist_timeMarginal_eq hη hp hopt hfin s t]
 
-/-- **Two-time projections are optimal**, in the language of optimal couplings: for a finite
-exponent, the joint law at times `s` and `t` of a dynamic plan as in
-`TauCeti.wassersteinEDist_timeMarginal_eq` is an optimal coupling of its laws at those times for
-the cost `d ^ p`. -/
+/-- *Two-time projections are optimal*, in the language of optimal couplings: for a finite exponent,
+the joint law at times {lean}`s` and {lean}`t` of a dynamic plan as in
+{name}`TauCeti.wassersteinEDist_timeMarginal_eq` is an optimal coupling of its laws at those times
+for the cost $`d^p`. -/
 theorem isOptimalCoupling_map_timeMarginal {η : Measure C(I, X)} [IsFiniteMeasure η]
     (hη : ∀ᵐ γ ∂η, γ ∈ geodesicPaths X) (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hopt : eLpNorm (fun z : X × X ↦ edist z.1 z.2) p η.endpointLaw =
@@ -223,9 +232,10 @@ section Action
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X]
 
-/-- The endpoint law of a dynamic plan couples its laws at times `0` and `1`, so for a finite
-nonzero exponent `p` the `p`-th power of the `p`-Wasserstein distance between these laws is at
-most the expected `p`-th power of the distance between the endpoints of its paths. -/
+/-- The endpoint law of a dynamic plan couples its laws at times $`0` and $`1`, so for a finite
+nonzero exponent {lean}`p` the {lean}`p`-th power of the {lean}`p`-Wasserstein distance between
+these laws is at most the expected {lean}`p`-th power of the distance between the endpoints of its
+paths. -/
 theorem wassersteinEDist_timeMarginal_rpow_le_lintegral_edist (η : Measure C(I, X)) (hp0 : p ≠ 0)
     (hp : p ≠ ∞) :
     wassersteinEDist p (η.timeMarginal 0) (η.timeMarginal 1) ^ p.toReal ≤
@@ -237,9 +247,9 @@ theorem wassersteinEDist_timeMarginal_rpow_le_lintegral_edist (η : Measure C(I,
     _ = ∫⁻ c, edist (c 0) (c 1) ^ p.toReal ∂η :=
         lintegral_map (measurable_edist.pow_const _) ContinuousMap.measurable_endpoints
 
-/-- **The action bounds the transport cost.** For `1 ≤ p < ∞`, the expected `p`-action of a
-dynamic plan concentrated on paths absolutely continuous on `[0, 1]` is at least the `p`-th power
-of the `p`-Wasserstein distance between its laws at times `0` and `1`. -/
+/-- *The action bounds the transport cost.* For $`1 \le p < \infty`, the expected {lean}`p`-action
+of a dynamic plan concentrated on paths absolutely continuous on $`[0, 1]` is at least the
+{lean}`p`-th power of the {lean}`p`-Wasserstein distance between its laws at times $`0` and $`1`. -/
 theorem wassersteinEDist_rpow_le_lintegral_curveAction {η : Measure C(I, X)}
     (hη : ∀ᵐ γ : C(I, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend zero_le_one γ) 0 1)
     (hp : 1 ≤ p) (hp' : p ≠ ∞) :
@@ -249,9 +259,9 @@ theorem wassersteinEDist_rpow_le_lintegral_curveAction {η : Measure C(I, X)}
   exact (wassersteinEDist_timeMarginal_rpow_le_lintegral_edist η (zero_lt_one.trans_le hp).ne'
     hp').trans (lintegral_mono_ae (hη.mono fun γ hγ ↦ hγ.edist_rpow_le_curveAction_IccExtend hr))
 
-/-- **The action of a plan on geodesics.** For a finite nonzero exponent `p`, the expected
-`p`-action of a dynamic plan concentrated on geodesic paths is the `p`-th power of the `Lᵖ` size
-of the ground distance under its endpoint law. -/
+/-- *The action of a plan on geodesics.* For a finite nonzero exponent {lean}`p`, the expected
+{lean}`p`-action of a dynamic plan concentrated on geodesic paths is the {lean}`p`-th power of the
+$`L^p` size of the ground distance under its endpoint law. -/
 theorem lintegral_curveAction_eq_eLpNorm_rpow {η : Measure C(I, X)}
     (hη : ∀ᵐ γ ∂η, γ ∈ geodesicPaths X) (hp0 : p ≠ 0) (hp : p ≠ ∞) :
     ∫⁻ γ, curveAction p.toReal (IccExtend zero_le_one γ) 0 1 ∂η =
@@ -269,11 +279,11 @@ section Polish
 variable {X : Type*} [MetricSpace X] [CompleteSpace X] [SecondCountableTopology X]
   [MeasurableSpace X] [BorelSpace X]
 
-/-- **Existence of Wasserstein geodesics.** On a Polish geodesic space and for `1 ≤ p`, two finite
-measures `μ` and `ν` at finite `p`-Wasserstein distance are the laws at times `0` and `1` of a
-finite dynamic plan concentrated on geodesic paths, whose endpoint law is an optimal coupling of
-`μ` and `ν` and whose laws at times `s` and `t` are at distance exactly
-`|s - t| * W_p (μ, ν)`. -/
+/-- *Existence of Wasserstein geodesics.* On a Polish geodesic space and for $`1 \le p`, two finite
+measures {lean}`μ` and {lean}`ν` at finite {lean}`p`-Wasserstein distance are the laws at times $`0`
+and $`1` of a finite dynamic plan concentrated on geodesic paths, whose endpoint law is an optimal
+coupling of {lean}`μ` and {lean}`ν` and whose laws at times $`s` and $`t` are at distance exactly
+$`|s - t| \cdot W_p(\mu, \nu)`. -/
 theorem exists_ae_mem_geodesicPaths_wassersteinEDist_timeMarginal_eq [IsGeodesicSpace X]
     (hp : 1 ≤ p) (μ ν : Measure X) [IsFiniteMeasure μ] (hfin : wassersteinEDist p μ ν ≠ ∞) :
     ∃ η : Measure C(I, X), IsFiniteMeasure η ∧ (∀ᵐ γ ∂η, γ ∈ geodesicPaths X) ∧
@@ -303,11 +313,12 @@ theorem exists_ae_mem_geodesicPaths_wassersteinEDist_timeMarginal_eq [IsGeodesic
   refine ⟨η, inferInstance, hη, h0, h1, hηπ ▸ hπopt, fun s t ↦ ?_⟩
   rw [wassersteinEDist_timeMarginal_eq hη hp hopt (h0 ▸ h1 ▸ hfin), h0, h1]
 
-/-- **The dynamic formulation of the Wasserstein distance.** On a Polish geodesic space and for
-`1 ≤ p < ∞`, the `p`-th power of the `p`-Wasserstein distance between two finite measures at
-finite distance is the least expected `p`-action of a dynamic plan concentrated on paths
-absolutely continuous on `[0, 1]` with laws `μ` and `ν` at times `0` and `1`. The minimum is
-attained by the plan of `exists_ae_mem_geodesicPaths_wassersteinEDist_timeMarginal_eq`. -/
+/-- *The dynamic formulation of the Wasserstein distance.* On a Polish geodesic space and for
+$`1 \le p < \infty`, the {lean}`p`-th power of the {lean}`p`-Wasserstein distance between two finite
+measures at finite distance is the least expected {lean}`p`-action of a dynamic plan concentrated on
+paths absolutely continuous on $`[0, 1]` with laws {lean}`μ` and {lean}`ν` at times $`0` and $`1`.
+The minimum is attained by the plan of
+{name}`exists_ae_mem_geodesicPaths_wassersteinEDist_timeMarginal_eq`. -/
 theorem isLeast_wassersteinEDist_rpow_lintegral_curveAction [IsGeodesicSpace X] (hp : 1 ≤ p)
     (hp' : p ≠ ∞) (μ ν : Measure X) [IsFiniteMeasure μ] (hfin : wassersteinEDist p μ ν ≠ ∞) :
     IsLeast {A | ∃ η : Measure C(I, X),
@@ -328,10 +339,10 @@ namespace WassersteinSpace
 
 variable [Fact (1 ≤ p)]
 
-/-- **Wasserstein geodesics from optimal dynamic plans**, as geodesic segments of `P_p (X)`. The
-laws at intermediate times of a probability dynamic plan concentrated on geodesic paths, whose
-endpoint law is an optimal coupling of two laws `μ` and `ν` of finite `p`-th moment, trace a
-geodesic segment of `P_p (X)` from `μ` to `ν`. -/
+/-- *Wasserstein geodesics from optimal dynamic plans*, as geodesic segments of $`P_p (X)`. The laws
+at intermediate times of a probability dynamic plan concentrated on geodesic paths, whose endpoint
+law is an optimal coupling of two laws {lean}`μ` and {lean}`ν` of finite {lean}`p`-th moment, trace
+a geodesic segment of $`P_p (X)` from {lean}`μ` to {lean}`ν`. -/
 theorem exists_isGeodesicSegment_timeMarginal {η : Measure C(I, X)}
     (hη : ∀ᵐ γ ∂η, γ ∈ geodesicPaths X) {μ ν : WassersteinSpace p X}
     (h0 : η.timeMarginal 0 = μ) (h1 : η.timeMarginal 1 = ν)
@@ -370,10 +381,10 @@ theorem exists_isGeodesicSegment_timeMarginal {η : Measure C(I, X)}
   rw [projIcc_of_mem _ hs, projIcc_of_mem _ ht, dist_def, dist_def, hγ, hγ, hW, ENNReal.toReal_mul,
     edist_dist, ENNReal.toReal_ofReal dist_nonneg, Subtype.dist_eq, Real.dist_eq]
 
-/-- **`P_p (X)` is a geodesic space.** On a Polish geodesic space, the space of probability
-measures with finite `p`-th moment, with the `p`-Wasserstein distance, is a geodesic space for
-every `1 ≤ p ≤ ∞`: the laws at intermediate times of a dynamic plan lifting an optimal coupling
-to geodesic paths form a geodesic segment. -/
+/-- *$`P_p (X)` is a geodesic space.* On a Polish geodesic space, the space of probability measures
+with finite {lean}`p`-th moment, with the {lean}`p`-Wasserstein distance, is a geodesic space for
+every $`1 \le p \le \infty`: the laws at intermediate times of a dynamic plan lifting an optimal
+coupling to geodesic paths form a geodesic segment. -/
 instance instIsGeodesicSpace [IsGeodesicSpace X] : IsGeodesicSpace (WassersteinSpace p X) where
   exists_isGeodesicSegment μ ν := by
     obtain ⟨η, -, hη, h0, h1, hopt, -⟩ :=
@@ -382,11 +393,11 @@ instance instIsGeodesicSpace [IsGeodesicSpace X] : IsGeodesicSpace (WassersteinS
     obtain ⟨γ, hγ, -⟩ := exists_isGeodesicSegment_timeMarginal hη h0 h1 hopt
     exact ⟨γ, hγ⟩
 
-/-- **Wasserstein geodesics are induced by optimal dynamic plans.** Let `X` be a complete separable
-metric space and `1 < p < ∞`. A geodesic segment `γ` of `P_p (X)` from `μ` to `ν` is the curve of
-laws of a probability dynamic plan concentrated on geodesic paths of `X`, whose law at each time
-`t ∈ [0, 1]` is `γ t` and whose endpoint law is an optimal coupling of `μ` and `ν`. No geodesic
-structure is assumed on `X`. -/
+/-- *Wasserstein geodesics are induced by optimal dynamic plans.* Let {lean}`X` be a complete
+separable metric space and $`1 < p < \infty`. A geodesic segment {lean}`γ` of $`P_p (X)` from
+{lean}`μ` to {lean}`ν` is the curve of laws of a probability dynamic plan concentrated on geodesic
+paths of {lean}`X`, whose law at each time $`t \in [0, 1]` is $`\gamma t` and whose endpoint law is
+an optimal coupling of {lean}`μ` and {lean}`ν`. No geodesic structure is assumed on {lean}`X`. -/
 theorem exists_ae_mem_geodesicPaths_of_isGeodesicSegment (hp1 : 1 < p) (hp : p ≠ ∞)
     {γ : ℝ → WassersteinSpace p X} {μ ν : WassersteinSpace p X} (h : IsGeodesicSegment γ μ ν) :
     ∃ η : Measure C(I, X), IsProbabilityMeasure η ∧ (∀ᵐ c ∂η, c ∈ geodesicPaths X) ∧
@@ -421,10 +432,10 @@ theorem exists_ae_mem_geodesicPaths_of_isGeodesicSegment (hp1 : 1 < p) (hp : p �
   dsimp only
   rw [← lintegral_curveAction_eq_eLpNorm_rpow hgeo hp0 hp, hηA, hA]
 
-/-- **Characterization of Wasserstein geodesics.** Let `X` be a complete separable metric space
-and `1 < p < ∞`. A curve `γ` in `P_p (X)` is a geodesic segment on `[0, 1]` exactly when it is
-the curve of laws of a probability dynamic plan concentrated on geodesic paths of `X` whose
-endpoint law is an optimal coupling of `γ 0` and `γ 1`. -/
+/-- *Characterization of Wasserstein geodesics.* Let {lean}`X` be a complete separable metric space
+and $`1 < p < \infty`. A curve {lean}`γ` in $`P_p (X)` is a geodesic segment on $`[0, 1]` exactly
+when it is the curve of laws of a probability dynamic plan concentrated on geodesic paths of
+{lean}`X` whose endpoint law is an optimal coupling of {lean}`γ 0` and {lean}`γ 1`. -/
 theorem isGeodesicSegment_iff_isDisplacementInterpolation (hp1 : 1 < p) (hp : p ≠ ∞)
     {γ : ℝ → WassersteinSpace p X} :
     IsGeodesicSegment γ (γ 0) (γ 1) ↔
@@ -449,10 +460,10 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] [Fact (1 ≤ p)]
 
-/-- **Linear interpolation of an optimal plan.** On a separable Banach space `E` and for
-`1 ≤ p ≤ ∞`, let `π` be an optimal coupling of two laws `μ` and `ν` of finite `p`-th moment. The
-laws of `(1 - t) • x + t • y` under `π`, for `t ∈ [0, 1]`, trace a geodesic segment of `P_p (E)`
-from `μ` to `ν`. -/
+/-- *Linear interpolation of an optimal plan.* On a separable Banach space {lean}`E` and for
+$`1 \le p \le \infty`, let {lean}`π` be an optimal coupling of two laws {lean}`μ` and {lean}`ν` of
+finite {lean}`p`-th moment. The laws of $`(1 - t) \cdot x + t \cdot y` under {lean}`π`, for
+$`t \in [0, 1]`, trace a geodesic segment of $`P_p (E)` from {lean}`μ` to {lean}`ν`. -/
 theorem WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul {μ ν : WassersteinSpace p E}
     {π : Measure (E × E)}
     (hπ : IsCoupling π ((μ : ProbabilityMeasure E) : Measure E)
@@ -475,9 +486,10 @@ theorem WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul {μ ν : Was
     (by rw [Measure.endpointLaw_map_segmentPath, hπopt])
   exact ⟨γ, hγ, fun t ht ↦ by rw [hγt ⟨t, ht⟩, hmarg]⟩
 
-/-- The interpolation of an optimal coupling `γ` of two laws `μ` and `ν` of `P_p (E)` for the
-cost `d ^ p`, for a finite exponent `1 ≤ p < ∞`, is a geodesic segment `μ_t` from `μ` to `ν`, and
-`(x, (1 - t) • x + t • y)₊ γ` is an optimal coupling of `μ` and `μ_t`. -/
+/-- The interpolation of an optimal coupling {lean}`γ` of two laws {lean}`μ` and {lean}`ν` of
+$`P_p (E)` for the cost $`d^p`, for a finite exponent $`1 \le p < \infty`, is a geodesic segment
+$`\mu_t` from {lean}`μ` to {lean}`ν`, and $`(x, (1 - t) \cdot x + t \cdot y)_+ \gamma` is an optimal
+coupling of {lean}`μ` and $`\mu_t`. -/
 theorem WassersteinSpace.exists_isGeodesicSegment_isOptimalCoupling (hp : p ≠ ∞)
     {μ ν : WassersteinSpace p E} {γ : Measure (E × E)}
     (hγ : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ p.toReal) γ
@@ -510,11 +522,11 @@ theorem WassersteinSpace.exists_isGeodesicSegment_isOptimalCoupling (hp : p ≠ 
     simpa only [WassersteinSpace.edist_def] using hdist.symm
 
 omit [Fact (1 ≤ p)] in
-/-- **Quadratic linear interpolation.** On a separable Banach space `E`, two laws `μ` and `ν` of
-finite second moment have an optimal coupling `π` for the quadratic cost: the displacement `x - y`
-is square integrable under `π`, with `∫ ‖x - y‖² dπ = W₂ (μ, ν)²`, and the laws of
-`(1 - t) • x + t • y` under `π`, for `t ∈ [0, 1]`, trace a geodesic segment of `P₂ (E)` from `μ`
-to `ν`. -/
+/-- *Quadratic linear interpolation.* On a separable Banach space {lean}`E`, two laws {lean}`μ` and
+{lean}`ν` of finite second moment have an optimal coupling $`\pi` for the quadratic cost: the
+displacement $`x - y` is square integrable under $`\pi`, with
+$`\int \|x - y\|^2 \, d\pi = W_2(\mu, \nu)^2`, and the laws of $`(1 - t) \cdot x + t \cdot y` under
+$`\pi`, for $`t \in [0, 1]`, trace a geodesic segment of $`P_2 (E)` from {lean}`μ` to {lean}`ν`. -/
 theorem WassersteinSpace.exists_dist_sq_eq_integral_isGeodesicSegment_map_smul_add_smul
     (μ ν : WassersteinSpace 2 E) :
     ∃ π : Measure (E × E),
@@ -544,11 +556,12 @@ section StrictConvex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [StrictConvexSpace ℝ E]
   [CompleteSpace E] [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] [Fact (1 ≤ p)]
 
-/-- **The geodesics of `P_p (E)` are the linear interpolations of optimal couplings.** Let `E` be
-a strictly convex separable Banach space and `1 < p < ∞`. A curve `γ` is a geodesic segment of
-`P_p (E)` from `μ` to `ν` exactly when there is an optimal coupling `π` of `μ` and `ν` for the
-cost `d ^ p` such that for every `t ∈ [0, 1]` the law `γ t` is the law of `(1 - t) • x + t • y`
-under `π`. The optimal coupling need not be unique (Ambrosio–Gigli–Savaré, §7.2). -/
+/-- *The geodesics of $`P_p (E)` are the linear interpolations of optimal couplings.* Let {lean}`E`
+be a strictly convex separable Banach space and $`1 < p < \infty`. A curve {lean}`γ` is a geodesic
+segment of $`P_p (E)` from {lean}`μ` to {lean}`ν` exactly when there is an optimal coupling $`\pi`
+of {lean}`μ` and {lean}`ν` for the cost $`d^p` such that for every $`t \in [0, 1]` the law
+$`\gamma t` is the law of $`(1 - t) \cdot x + t \cdot y` under $`\pi`. The optimal coupling need not
+be unique (Ambrosio–Gigli–Savaré, §7.2). -/
 theorem WassersteinSpace.isGeodesicSegment_iff_exists_isOptimalCoupling (hp1 : 1 < p) (hp : p ≠ ∞)
     {μ ν : WassersteinSpace p E} {γ : ℝ → WassersteinSpace p E} :
     IsGeodesicSegment γ μ ν ↔ ∃ π, IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ p.toReal) π

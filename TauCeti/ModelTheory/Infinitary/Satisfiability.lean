@@ -7,57 +7,70 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.Theory
 public import Mathlib.ModelTheory.Satisfiability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Satisfiability and entailment of `L_{ω₁ω}` theories
+# Satisfiability and entailment of $`L_{\omega_1\omega}` theories
 
-An `L_{ω₁ω}` theory is *satisfiable* when it has a nonempty model, and it *entails* a sentence
-when every nonempty model of the theory satisfies the sentence. As in Mathlib's first-order
-`Theory.IsSatisfiable` and `Theory.ModelsBoundedFormula`, both notions quantify over models in
-the fixed universe `max u v` of a language `L : Language.{u, v}`. Any nonempty model that is
-small in that universe, in particular any countable model, witnesses satisfiability and
-satisfies every entailed sentence.
+An $`L_{\omega_1\omega}` theory is _satisfiable_ when it has a nonempty model, and it _entails_ a
+sentence when every nonempty model of the theory satisfies the sentence. As in Mathlib's first-order
+{name (full := FirstOrder.Language.Theory.IsSatisfiable)}`Theory.IsSatisfiable` and
+{name (full := FirstOrder.Language.Theory.ModelsBoundedFormula)}`Theory.ModelsBoundedFormula`, both
+notions quantify over models in the fixed universe $`\max(u, v)` of a language $`L` of type
+{name (full := FirstOrder.Language)}`Language` with universe parameters $`u` and $`v`. Any nonempty
+model that is small in that universe, in particular any countable model, witnesses satisfiability
+and satisfies every entailed sentence.
 
 Entailment is reflexive, monotone and transitive, admits cut, and is refutation of the negated
-conclusion. An entailed `¬ ∀ x, φ x` yields the entailed `∃ x, ¬ φ x`. A countable theory
-entails exactly what the conjunction of its sentences entails, so the entailments of a countable
-theory are entailments between two sentences. For first-order
-theories and sentences, embedded into `L_{ω₁ω}` by `BoundedFormula.toOmega`, satisfiability and
-entailment agree with Mathlib's first-order notions.
+conclusion. An entailed $`\neg \forall x, \varphi(x)` yields the entailed
+$`\exists x, \neg \varphi(x)`. A countable theory entails exactly what the conjunction of its
+sentences entails, so the entailments of a countable theory are entailments between two sentences.
+For first-order theories and sentences, embedded into $`L_{\omega_1\omega}` by
+{name (full := FirstOrder.Language.BoundedFormula.toOmega)}`BoundedFormula.toOmega`, satisfiability
+and entailment agree with Mathlib's first-order notions.
 
 ## Main definitions
 
-* `FirstOrder.Language.Theoryω.IsSatisfiable`: a theory has a nonempty model.
-* `FirstOrder.Language.Theoryω.Entails`: every nonempty model of a theory satisfies a sentence.
-* `FirstOrder.Language.Sentenceω.Entails`: entailment between two sentences.
+* {forward}`FirstOrder.Language.Theoryω.IsSatisfiable`: a theory has a nonempty model.
+* {forward}`FirstOrder.Language.Theoryω.Entails`: every nonempty model of a theory satisfies a
+  sentence.
+* {forward}`FirstOrder.Language.Sentenceω.Entails`: entailment between two sentences.
 
 ## Main results
 
-* `FirstOrder.Language.Theoryω.Model.isSatisfiable`: a nonempty small model witnesses
+* {forward}`FirstOrder.Language.Theoryω.Model.isSatisfiable`: a nonempty small model witnesses
   satisfiability.
-* `FirstOrder.Language.Theoryω.Entails.realize_of_small`: an entailed sentence holds in every
-  nonempty small model.
-* `FirstOrder.Language.Theoryω.entails_iff_not_isSatisfiable`: a theory entails a sentence exactly
-  when the theory together with the negation of the sentence is unsatisfiable.
-* `FirstOrder.Language.Theoryω.Entails.trans`, `FirstOrder.Language.Theoryω.Entails.cut`: the
-  transitivity and cut rules.
-* `FirstOrder.Language.Theoryω.entails_iff_conjunction_entails`: a countable theory entails what
-  its conjunction entails.
-* `FirstOrder.Language.Theoryω.isSatisfiable_image_toOmega_iff`,
-  `FirstOrder.Language.Theoryω.entails_image_toOmega_iff` and
-  `FirstOrder.Language.Sentenceω.entails_toOmega_iff`: agreement with Mathlib's
-  `Theory.IsSatisfiable` and `Theory.ModelsBoundedFormula` on first-order theories.
+* {forward}`FirstOrder.Language.Theoryω.Entails.realize_of_small`: an entailed sentence holds in
+  every nonempty small model.
+* {forward}`FirstOrder.Language.Theoryω.entails_iff_not_isSatisfiable`: a theory entails a sentence
+  exactly when the theory together with the negation of the sentence is unsatisfiable.
+* {forward}`FirstOrder.Language.Theoryω.Entails.trans`,
+  {forward}`FirstOrder.Language.Theoryω.Entails.cut`: the transitivity and cut rules.
+* {forward}`FirstOrder.Language.Theoryω.entails_iff_conjunction_entails`: a countable theory entails
+  what its conjunction entails.
+* {forward}`FirstOrder.Language.Theoryω.isSatisfiable_image_toOmega_iff`,
+  {forward}`FirstOrder.Language.Theoryω.entails_image_toOmega_iff` and
+  {forward}`FirstOrder.Language.Sentenceω.entails_toOmega_iff`: agreement with Mathlib's
+  {name (full := FirstOrder.Language.Theory.IsSatisfiable)}`Theory.IsSatisfiable` and
+  {name (full := FirstOrder.Language.Theory.ModelsBoundedFormula)}`Theory.ModelsBoundedFormula` on
+  first-order theories.
 
 ## References
 
 * The definitions and the refutation characterisation follow Mathlib's first-order
-  `Theory.IsSatisfiable`, `Theory.ModelsBoundedFormula` and `Theory.models_iff_not_satisfiable` in
-  `Mathlib/ModelTheory/Satisfiability.lean` (Aaron Anderson).
-* Divergences from Mathlib: a model of an `L_{ω₁ω}` theory is an unbundled structure together
-  with a proof of `Theoryω.Model`, so no bundled model type is introduced; a model in another
-  universe is moved into the universe `max u v` through `Small`, whereas Mathlib's first-order
-  `Theory.Model.isSatisfiable` uses downward Löwenheim–Skolem, which for `L_{ω₁ω}` holds only
-  relative to countable fragments.
+  {name (full := FirstOrder.Language.Theory.IsSatisfiable)}`Theory.IsSatisfiable`,
+  {name (full := FirstOrder.Language.Theory.ModelsBoundedFormula)}`Theory.ModelsBoundedFormula` and
+  {name (full := FirstOrder.Language.Theory.models_iff_not_satisfiable)}`Theory.models_iff_not_satisfiable`
+  in {module}`Mathlib.ModelTheory.Satisfiability` (Aaron Anderson).
+* Divergences from Mathlib: a model of an $`L_{\omega_1\omega}` theory is an unbundled structure
+  together with a proof of {name (full := FirstOrder.Language.Theoryω.Model)}`Theoryω.Model`, so no
+  bundled model type is introduced; a model in another universe is moved into the universe
+  $`\max(u, v)` through {name}`Small`, whereas Mathlib's first-order
+  {name (full := FirstOrder.Language.Theory.Model.isSatisfiable)}`Theory.Model.isSatisfiable` uses
+  downward Löwenheim–Skolem, which for $`L_{\omega_1\omega}` holds only relative to countable
+  fragments.
 -/
 
 public section
@@ -74,22 +87,23 @@ namespace Theoryω
 
 variable {T T' : L.Theoryω} {φ ψ : L.Sentenceω}
 
-/-- A theory is **satisfiable** when it has a nonempty model in the universe `max u v`, the model
-universe of Mathlib's first-order `Theory.IsSatisfiable`. -/
+/-- A theory is *satisfiable* when it has a nonempty model in the universe $`\max(u, v)`, the model
+universe of Mathlib's first-order {name}`Theory.IsSatisfiable`. -/
 def IsSatisfiable (T : L.Theoryω) : Prop :=
   ∃ (M : Type (max u v)) (_ : L.Structure M), Nonempty M ∧ T.Model M
 
-/-- A theory **entails** a sentence when every nonempty model of the theory in the universe
-`max u v` satisfies the sentence, as in Mathlib's first-order `Theory.ModelsBoundedFormula`. -/
+/-- A theory *entails* a sentence when every nonempty model of the theory in the universe
+$`\max(u, v)` satisfies the sentence, as in Mathlib's first-order
+{name}`Theory.ModelsBoundedFormula`. -/
 def Entails (T : L.Theoryω) (φ : L.Sentenceω) : Prop :=
   ∀ (M : Type (max u v)) [L.Structure M] [Nonempty M], T.Model M → SentenceInf.Realize φ M
 
-/-- Unfolding lemma for `Theoryω.IsSatisfiable`. -/
+/-- Unfolding lemma for {name}`Theoryω.IsSatisfiable`. -/
 theorem isSatisfiable_iff :
     T.IsSatisfiable ↔ ∃ (M : Type (max u v)) (_ : L.Structure M), Nonempty M ∧ T.Model M :=
   Iff.rfl
 
-/-- Unfolding lemma for `Theoryω.Entails`. -/
+/-- Unfolding lemma for {name}`Theoryω.Entails`. -/
 theorem entails_iff :
     T.Entails φ ↔ ∀ (M : Type (max u v)) [L.Structure M] [Nonempty M], T.Model M →
       SentenceInf.Realize φ M :=
@@ -97,8 +111,8 @@ theorem entails_iff :
 
 /-! ### Satisfiability -/
 
-/-- A nonempty model of a theory that is small in the universe `max u v`, for instance a countable
-model in any universe, witnesses the satisfiability of the theory. -/
+/-- A nonempty model of a theory that is small in the universe $`\max(u, v)`, for instance a
+countable model in any universe, witnesses the satisfiability of the theory. -/
 theorem Model.isSatisfiable {M : Type w} [L.Structure M] [Nonempty M] [Small.{max u v} M]
     (h : T.Model M) : T.IsSatisfiable := by
   let e := equivShrink M
@@ -129,32 +143,32 @@ theorem Entails.mono (h : T.Entails φ) (hT : T ⊆ T') : T'.Entails φ := by
   intro M _ _ hM
   exact h M (hM.mono hT)
 
-/-- A nonempty model of `T` in the universe `max u v` is a model of every theory whose sentences
-`T` entails. -/
+/-- A nonempty model of {lean}`T` in the universe $`\max(u, v)` is a model of every theory whose
+sentences {lean}`T` entails. -/
 theorem Model.of_entails {M : Type (max u v)} [L.Structure M] [Nonempty M] (hM : T.Model M)
     (hT : ∀ ψ ∈ T', T.Entails ψ) : T'.Model M :=
   model_iff.2 fun ψ hψ => hT ψ hψ M hM
 
-/-- **Transitivity of entailment.** If `T` entails every sentence of `T'`, then `T` entails every
-sentence that `T'` entails. -/
+/-- *Transitivity of entailment.* If {lean}`T` entails every sentence of {lean}`T'`, then {lean}`T`
+entails every sentence that {lean}`T'` entails. -/
 theorem Entails.trans (h : T'.Entails φ) (hT : ∀ ψ ∈ T', T.Entails ψ) : T.Entails φ := by
   intro M _ _ hM
   exact h M (hM.of_entails hT)
 
-/-- **Cut.** A sentence entailed by a theory may be used as an additional hypothesis. -/
+/-- *Cut.* A sentence entailed by a theory may be used as an additional hypothesis. -/
 theorem Entails.cut (hψ : T.Entails ψ) (h : (insert ψ T).Entails φ) : T.Entails φ :=
   h.trans fun _ hχ => hχ.elim (fun hχ => hχ ▸ hψ) entails_of_mem
 
-/-- A theory entailing `¬ ∀ x, φ x` entails `∃ x, ¬ φ x`. -/
+/-- A theory entailing $`\neg \forall x, \varphi(x)` entails $`\exists x, \neg \varphi(x)`. -/
 theorem Entails.ex_not_of_not_all {φ : L.BoundedFormulaω Empty 1} (h : T.Entails φ.all.not) :
     T.Entails φ.not.ex := by
   intro M _ _ hM
   simpa [SentenceInf.realize_def, BoundedFormulaInf.realize_ex, BoundedFormulaInf.realize_not]
     using h M hM
 
-/-- **Entailment is refutation.** A theory entails a sentence exactly when the theory together
-with the negation of the sentence is unsatisfiable. This is the `L_{ω₁ω}` form of Mathlib's
-`Theory.models_iff_not_satisfiable`. -/
+/-- *Entailment is refutation.* A theory entails a sentence exactly when the theory together with
+the negation of the sentence is unsatisfiable. This is the $`L_{\omega_1\omega}` form of Mathlib's
+{name}`Theory.models_iff_not_satisfiable`. -/
 theorem entails_iff_not_isSatisfiable : T.Entails φ ↔ ¬(insert φ.not T).IsSatisfiable := by
   simp only [entails_iff, isSatisfiable_iff, model_insert_iff, not_exists, not_and,
     SentenceInf.realize_not]
@@ -163,7 +177,7 @@ theorem entails_iff_not_isSatisfiable : T.Entails φ ↔ ¬(insert φ.not T).IsS
   exact h M _ ‹_› hφ hT
 
 /-- A sentence entailed by a theory holds in every nonempty model of the theory that is small in
-the universe `max u v`, for instance in every countable model in any universe. -/
+the universe $`\max(u, v)`, for instance in every countable model in any universe. -/
 theorem Entails.realize_of_small (h : T.Entails φ) (M : Type w) [L.Structure M] [Nonempty M]
     [Small.{max u v} M] (hM : T.Model M) : SentenceInf.Realize φ M := by
   by_contra hφ
@@ -193,8 +207,8 @@ namespace Sentenceω
 
 variable {φ ψ χ : L.Sentenceω}
 
-/-- A sentence **entails** another when the theory consisting of the first sentence entails the
-second: every nonempty model of `φ` in the universe `max u v` satisfies `ψ`. -/
+/-- A sentence *entails* another when the theory consisting of the first sentence entails the
+second: every nonempty model of {lean}`φ` in the universe $`\max(u, v)` satisfies {lean}`ψ`. -/
 def Entails (φ ψ : L.Sentenceω) : Prop :=
   Theoryω.Entails {φ} ψ
 
@@ -202,7 +216,7 @@ def Entails (φ ψ : L.Sentenceω) : Prop :=
 theorem entails_def : φ.Entails ψ ↔ Theoryω.Entails {φ} ψ :=
   Iff.rfl
 
-/-- A sentence entails another when every nonempty model of the first in the universe `max u v`
+/-- A sentence entails another when every nonempty model of the first in the universe $`\max(u, v)`
 satisfies the second. -/
 theorem entails_iff :
     φ.Entails ψ ↔ ∀ (M : Type (max u v)) [L.Structure M] [Nonempty M], SentenceInf.Realize φ M →
@@ -225,7 +239,7 @@ namespace Theoryω
 
 variable {T : L.Theoryω} {φ : L.Sentenceω}
 
-/-- **A countable theory entails what its conjunction entails.** This reduces the entailments of a
+/-- *A countable theory entails what its conjunction entails.* This reduces the entailments of a
 countable theory to entailments between two sentences. -/
 theorem entails_iff_conjunction_entails (hT : T.Countable) :
     T.Entails φ ↔ (T.conjunction hT).Entails φ := by
@@ -233,8 +247,8 @@ theorem entails_iff_conjunction_entails (hT : T.Countable) :
 
 /-! ### Agreement with first-order satisfiability and entailment -/
 
-/-- The image of a first-order theory in `L_{ω₁ω}` is satisfiable exactly when the first-order
-theory is satisfiable in the sense of Mathlib's `Theory.IsSatisfiable`. -/
+/-- The image of a first-order theory in $`L_{\omega_1\omega}` is satisfiable exactly when the
+first-order theory is satisfiable in the sense of Mathlib's {name}`Theory.IsSatisfiable`. -/
 @[simp]
 theorem isSatisfiable_image_toOmega_iff {T : L.Theory} :
     IsSatisfiable (BoundedFormula.toOmega '' T) ↔ T.IsSatisfiable := by
@@ -243,9 +257,9 @@ theorem isSatisfiable_image_toOmega_iff {T : L.Theory} :
   have : M ⊨ T := model_image_toOmega_iff.1 hM
   exact Theory.Model.isSatisfiable M
 
-/-- The image of a first-order theory in `L_{ω₁ω}` entails the image of a first-order sentence
-exactly when the first-order theory models the sentence in the sense of Mathlib's
-`Theory.ModelsBoundedFormula`. -/
+/-- The image of a first-order theory in $`L_{\omega_1\omega}` entails the image of a first-order
+sentence exactly when the first-order theory models the sentence in the sense of Mathlib's
+{name}`Theory.ModelsBoundedFormula`. -/
 @[simp]
 theorem entails_image_toOmega_iff {T : L.Theory} {φ : L.Sentence} :
     Entails (BoundedFormula.toOmega '' T) φ.toOmega ↔ T ⊨ᵇ φ := by
@@ -257,8 +271,8 @@ theorem entails_image_toOmega_iff {T : L.Theory} {φ : L.Sentence} :
 
 end Theoryω
 
-/-- Entailment between the images of two first-order sentences in `L_{ω₁ω}` is first-order
-entailment in the sense of Mathlib's `Theory.ModelsBoundedFormula`. -/
+/-- Entailment between the images of two first-order sentences in $`L_{\omega_1\omega}` is
+first-order entailment in the sense of Mathlib's {name}`Theory.ModelsBoundedFormula`. -/
 @[simp]
 theorem Sentenceω.entails_toOmega_iff {φ ψ : L.Sentence} :
     Sentenceω.Entails φ.toOmega ψ.toOmega ↔ {φ} ⊨ᵇ ψ := by

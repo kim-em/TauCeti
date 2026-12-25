@@ -8,37 +8,45 @@ module
 public import TauCeti.ModelTheory.Counting.Classes
 public import TauCeti.ModelTheory.Infinitary.SmallPresentation
 public import TauCeti.ModelTheory.RelationalConfiguration.LanguageMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting countable models along a language equivalence
 
 The number of countable models of a sentence, and the existence of a perfect set of pairwise
 non-isomorphic ones, do not depend on how the language is presented. A language equivalence
-`e : L ≃ᴸ L'` of relational languages transports configurations by a homeomorphism
-(`FirstOrder.Language.LEquiv.onConfiguration`) on every carrier, which preserves and reflects
-isomorphism and carries the model class of a sentence `φ` onto the model class of its translation
-`e.toLHom.onBoundedFormulaInf φ`. Hence:
+$`e \colon L \simeq^{L} L'` of relational languages transports configurations by a homeomorphism
+({name}`FirstOrder.Language.LEquiv.onConfiguration`) on every carrier, which preserves and reflects
+isomorphism and carries the model class of a sentence $`\varphi` onto the model class of its
+translation the image of $`\varphi` under the language map underlying $`e`. Hence:
 
-* `FirstOrder.Language.LEquiv.countableModelClassesEquiv`: the isomorphism classes of the
-  countable models of `φ` correspond, tier by tier, to those of its translation; a countable model
-  is sent to the same structure read along `e` (`countableModelClassesEquiv_classOf`);
-* `FirstOrder.Language.LEquiv.lift_countableModelCount_onBoundedFormulaInf`: the two counts agree,
-  after lifting to a common universe;
-* `FirstOrder.Language.LEquiv.hasPerfectlyManyCountableModels_onBoundedFormulaInf_iff`: one
+* {forward}`FirstOrder.Language.LEquiv.countableModelClassesEquiv`: the isomorphism classes of the
+  countable models of $`\varphi` correspond, tier by tier, to those of its translation; a countable
+  model is sent to the same structure read along $`e`
+  ({forward (full := FirstOrder.Language.LEquiv.countableModelClassesEquiv_classOf)}`countableModelClassesEquiv_classOf`);
+* {forward}`FirstOrder.Language.LEquiv.lift_countableModelCount_onBoundedFormulaInf`: the two counts
+  agree, after lifting to a common universe;
+* {forward}`FirstOrder.Language.LEquiv.hasPerfectlyManyCountableModels_onBoundedFormulaInf_iff`: one
   sentence has perfectly many countable models exactly when the other does.
 
-With the small presentation `L.smallPresentationEquiv`, every sentence of a relational language
-with countably many relation symbols has a counterpart over a relational language in
-`Language.{0, 0}` with countably many relation symbols, with the same number of countable models
-and the same perfect-set alternative (`TauCeti.exists_language_zero_countableModelCount`).
-Statements quantifying over countable languages can therefore be made over `Language.{0, 0}`
-without loss; models in other universes are handled by `TauCeti.classOf`.
+With the small presentation
+{name (scope := "TauCeti.ModelTheory.Infinitary.SmallPresentation")}`FirstOrder.Language.smallPresentationEquiv`
+of $`L`, every sentence of a relational language with countably many relation symbols has a
+counterpart over a relational language in
+{forward_lean (ns := FirstOrder.Language.LEquiv)}`Language.{0, 0}` with countably many relation
+symbols, with the same number of countable models and the same perfect-set alternative
+({forward}`TauCeti.exists_language_zero_countableModelCount`). Statements quantifying over countable
+languages can therefore be made over
+{forward_lean (ns := FirstOrder.Language.LEquiv)}`Language.{0, 0}` without loss; models in other
+universes are handled by {name}`TauCeti.classOf`.
 
 ## Main results
 
-* `FirstOrder.Language.LEquiv.lift_countableModelCount_onBoundedFormulaInf`
-* `FirstOrder.Language.LEquiv.hasPerfectlyManyCountableModels_onBoundedFormulaInf_iff`
-* `TauCeti.exists_language_zero_countableModelCount`
+* {forward}`FirstOrder.Language.LEquiv.lift_countableModelCount_onBoundedFormulaInf`
+* {forward}`FirstOrder.Language.LEquiv.hasPerfectlyManyCountableModels_onBoundedFormulaInf_iff`
+* {forward}`TauCeti.exists_language_zero_countableModelCount`
 -/
 
 public section
@@ -52,8 +60,8 @@ namespace FirstOrder.Language.LEquiv
 variable {L : Language.{u, v}} {L' : Language.{u', v'}} [L.IsRelational] [L'.IsRelational]
   (e : L ≃ᴸ L') {ι : Type uι}
 
-/-- Transport along `e` identifies the isomorphism classes of the models of `φ` on `V` with those
-of the models of its translation on `V`. -/
+/-- Transport along {lean}`e` identifies the isomorphism classes of the models of {lean}`φ` on
+{lean}`V` with those of the models of its translation on {lean}`V`. -/
 noncomputable def quotientIsoSetoidOnEquiv (V : Type w) (φ : L.SentenceInf ι) :
     Quotient (isoSetoidOn V φ) ≃ Quotient (isoSetoidOn V (e.toLHom.onBoundedFormulaInf φ)) :=
   Quotient.congr
@@ -61,7 +69,8 @@ noncomputable def quotientIsoSetoidOnEquiv (V : Type w) (φ : L.SentenceInf ι) 
       rw [← Set.mem_preimage, Homeomorph.coe_toEquiv, preimage_onConfiguration_modelsOf])
     fun _ _ => e.isoSetoid_onConfiguration_iff.symm
 
-/-- The class of a model `c` of `φ` is sent to the class of its transport along `e`. -/
+/-- The class of a model {lean}`c` of {lean}`φ` is sent to the class of its transport along
+{lean}`e`. -/
 @[simp]
 theorem quotientIsoSetoidOnEquiv_mk {V : Type w} {φ : L.SentenceInf ι} (c : modelsOf (V := V) φ) :
     e.quotientIsoSetoidOnEquiv V φ ⟦c⟧ =
@@ -69,20 +78,22 @@ theorem quotientIsoSetoidOnEquiv_mk {V : Type w} {φ : L.SentenceInf ι} (c : mo
           :=
   (rfl)
 
-/-- Transport along `e` identifies the isomorphism classes of the countable models of `φ`, tier by
-tier, with those of its translation. -/
+/-- Transport along {lean}`e` identifies the isomorphism classes of the countable models of
+{lean}`φ`, tier by tier, with those of its translation. -/
 noncomputable def countableModelClassesEquiv (φ : L.SentenceInf ι) :
     CountableModelClasses φ ≃ CountableModelClasses (e.toLHom.onBoundedFormulaInf φ) :=
   (e.quotientIsoSetoidOnEquiv ℕ φ).sumCongr
     (Equiv.sigmaCongrRight fun n => e.quotientIsoSetoidOnEquiv (Fin n) φ)
 
-/-- On the tier `ℕ`, `countableModelClassesEquiv` is transport of classes along `e`. -/
+/-- On the tier $`\mathbb{N}`, {name}`countableModelClassesEquiv` is transport of classes along
+{lean}`e`. -/
 @[simp]
 theorem countableModelClassesEquiv_inl {φ : L.SentenceInf ι} (q : Quotient (isoSetoidOn ℕ φ)) :
     e.countableModelClassesEquiv φ (.inl q) = .inl (e.quotientIsoSetoidOnEquiv ℕ φ q) :=
   (rfl)
 
-/-- On the tier `Fin n`, `countableModelClassesEquiv` is transport of classes along `e`. -/
+/-- On the tier {lean}`Fin n`, {name}`countableModelClassesEquiv` is transport of classes along
+{lean}`e`. -/
 @[simp]
 theorem countableModelClassesEquiv_inr {φ : L.SentenceInf ι} {n : ℕ}
     (q : Quotient (isoSetoidOn (Fin n) φ)) :
@@ -90,8 +101,9 @@ theorem countableModelClassesEquiv_inr {φ : L.SentenceInf ι} {n : ℕ}
       .inr ⟨n, e.quotientIsoSetoidOnEquiv (Fin n) φ q⟩ :=
   (rfl)
 
-/-- `countableModelClassesEquiv` sends the class of a countable model `M` of `φ` to the class of
-`M` read as an `L'`-structure along `e`, a model of the translation of `φ`. -/
+/-- {name}`countableModelClassesEquiv` sends the class of a countable model {lean}`M` of {lean}`φ`
+to the class of {lean}`M` read as an {lean}`L'`-structure along {lean}`e`, a model of the
+translation of {lean}`φ`. -/
 theorem countableModelClassesEquiv_classOf {φ : L.SentenceInf ι} {M : Type w} [L.Structure M]
     [Countable M] (hM : φ.Realize M)
     (hM' : @SentenceInf.Realize L' ι (e.toLHom.onBoundedFormulaInf φ) M (e.invLHom.reduct M)) :
@@ -111,7 +123,7 @@ theorem countableModelClassesEquiv_classOf {φ : L.SentenceInf ι} {M : Type w} 
       quotientIsoSetoidOnEquiv_mk]
     simp_rw [hcode]
 
-/-- **Counting along a language equivalence.** A sentence and its translation along a language
+/-- *Counting along a language equivalence.* A sentence and its translation along a language
 equivalence of relational languages have the same number of countable models, after lifting both
 counts to a common universe. -/
 theorem lift_countableModelCount_onBoundedFormulaInf (φ : L.SentenceInf ι) :
@@ -120,7 +132,7 @@ theorem lift_countableModelCount_onBoundedFormulaInf (φ : L.SentenceInf ι) :
   rw [countableModelCount_def, countableModelCount_def]
   exact lift_mk_eq'.2 ⟨e.countableModelClassesEquiv φ⟩
 
-/-- **Perfect sets along a language equivalence.** The translation of a sentence along a language
+/-- *Perfect sets along a language equivalence.* The translation of a sentence along a language
 equivalence of relational languages has perfectly many countable models exactly when the sentence
 does. -/
 theorem hasPerfectlyManyCountableModels_onBoundedFormulaInf_iff (φ : L.SentenceInf ι) :
@@ -138,11 +150,11 @@ open FirstOrder FirstOrder.Language
 
 variable {L : Language.{u, v}} [L.IsRelational] [Countable (Σ n, L.Relations n)] {ι : Type uι}
 
-/-- **Presentation in universe `0`.** A sentence of a relational language with countably many
-relation symbols has a counterpart over a relational language in `Language.{0, 0}` with countably
-many relation symbols, with the same number of countable models (after lifting) and perfectly many
-countable models exactly when the original has. The counterpart is the translation into the small
-presentation of the language. -/
+/-- *Presentation in universe $`0`.* A sentence of a relational language with countably many
+relation symbols has a counterpart over a relational language in {lean}`Language.{0, 0}` with
+countably many relation symbols, with the same number of countable models (after lifting) and
+perfectly many countable models exactly when the original has. The counterpart is the translation
+into the small presentation of the language. -/
 theorem exists_language_zero_countableModelCount (φ : L.SentenceInf ι) :
     ∃ (L₀ : Language.{0, 0}) (_ : L₀.IsRelational) (_ : Countable (Σ n, L₀.Relations n))
       (φ₀ : L₀.SentenceInf ι),

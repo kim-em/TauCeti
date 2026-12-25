@@ -10,63 +10,66 @@ public import TauCeti.MeasureTheory.OptimalTransport.Duality.Attainment
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Compact
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.FiniteSupport
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kantorovich–Rubinstein duality
 
-For probability measures `μ` and `ν` with finite first moments on a separable metric space whose
-measurable structure is standard Borel, the `1`-Wasserstein distance is the largest difference of
-expectations of a `1`-Lipschitz real function:
+For probability measures $`\mu` and $`\nu` with finite first moments on a separable metric space
+whose measurable structure is standard Borel, the $`1`-Wasserstein distance is the largest
+difference of expectations of a $`1`-Lipschitz real function:
 
-`W₁ (μ, ν) = ⨆ (f : X → ℝ) (_ : LipschitzWith 1 f), ENNReal.ofReal (∫ f ∂μ - ∫ f ∂ν)`.
+$`W_1(\mu, \nu) = \sup_{f : X \to \mathbb{R},\ \operatorname{Lip}(f) \le 1} \operatorname{ofReal}\left(\int f \, d\mu - \int f \, d\nu\right)`.
 
-This is the Kantorovich duality for the cost `edist`, in the special form that a distance cost
-allows: a single potential `f` replaces the pair `(φ, ψ)`, with `ψ = -f`. It turns `W₁` estimates
-into estimates on the expectations of Lipschitz test functions, and conversely. Since only the
-differences of expectations enter, the supremum may be restricted to the functions vanishing at a
-prescribed basepoint.
+This is the Kantorovich duality for the cost {name}`edist`, in the special form that a distance cost
+allows: a single potential $`f` replaces the pair $`(\varphi, \psi)`, with $`\psi = -f`. It turns
+$`W_1` estimates into estimates on the expectations of Lipschitz test functions, and conversely.
+Since only the differences of expectations enter, the supremum may be restricted to the functions
+vanishing at a prescribed basepoint.
 
-The inequality bounding a difference of expectations by `W₁` (weak duality) holds on an arbitrary
-extended pseudometric space, for arbitrary measures, as soon as the test function is integrable.
-On a compact pseudometric space the full formula holds for all probability measures, with no
-moment hypothesis. In general, the finite-moment hypotheses make every `1`-Lipschitz function
-integrable (`TauCeti.HasFiniteMoment.integrable_of_lipschitzWith`), so that the Bochner integrals on
-the right are the honest expectations; under them both sides are finite.
+The inequality bounding a difference of expectations by $`W_1` (weak duality) holds on an arbitrary
+extended pseudometric space, for arbitrary measures, as soon as the test function is integrable. On
+a compact pseudometric space the full formula holds for all probability measures, with no moment
+hypothesis. In general, the finite-moment hypotheses make every $`1`-Lipschitz function integrable
+({name}`TauCeti.HasFiniteMoment.integrable_of_lipschitzWith`), so that the Bochner integrals on the
+right are the honest expectations; under them both sides are finite.
 
-For finite measures of equal mass on a Polish pseudometric space and `R ≥ 0`, transport with
-cost `min (dist x y) (2 * R)` is the greatest difference of integrals over `1`-Lipschitz real
-functions bounded in absolute value by `R`. No moment assumption is needed. For probability
-measures and `R = 1`, this gives the bounded-Lipschitz (Fortet–Mourier) convention with separate
-Lipschitz and supremum-norm bounds of one, corresponding to a primal cap of **two**.
-The bounded variant uses dual attainment and centers a conjugate potential whose oscillation
-is at most `2 * R`; finite measures reduce to probability measures by normalization.
+For finite measures of equal mass on a Polish pseudometric space and $`R \ge 0`, transport with cost
+$`\min(\operatorname{dist}(x, y), 2 \cdot R)` is the greatest difference of integrals over
+$`1`-Lipschitz real functions bounded in absolute value by $`R`. No moment assumption is needed. For
+probability measures and $`R = 1`, this gives the bounded-Lipschitz (Fortet–Mourier) convention with
+separate Lipschitz and supremum-norm bounds of one, corresponding to a primal cap of *two*. The
+bounded variant uses dual attainment and centers a conjugate potential whose oscillation is at most
+$`2 \cdot R`; finite measures reduce to probability measures by normalization.
 
 ## Main statements
 
-* `TauCeti.ofReal_integral_sub_integral_le_wassersteinEDist_one` — the difference of expectations
-  of an integrable `1`-Lipschitz function is at most `W₁`, on an arbitrary extended pseudometric
-  space;
-* `TauCeti.wassersteinEDist_one_eq_iSup_of_compactSpace` — Kantorovich–Rubinstein duality for
-  probability measures on a compact pseudometric space;
-* `TauCeti.wassersteinEDist_one_eq_iSup` — Kantorovich–Rubinstein duality for probability measures
-  with finite first moments on a second-countable pseudometric space with a standard Borel
+* {forward}`TauCeti.ofReal_integral_sub_integral_le_wassersteinEDist_one` — the difference of
+  expectations of an integrable $`1`-Lipschitz function is at most $`W_1`, on an arbitrary extended
+  pseudometric space;
+* {forward}`TauCeti.wassersteinEDist_one_eq_iSup_of_compactSpace` — Kantorovich–Rubinstein duality
+  for probability measures on a compact pseudometric space;
+* {forward}`TauCeti.wassersteinEDist_one_eq_iSup` — Kantorovich–Rubinstein duality for probability
+  measures with finite first moments on a second-countable pseudometric space with a standard Borel
   measurable structure, in particular on a Polish metric space;
-* `TauCeti.wassersteinEDist_one_eq_iSup_apply_eq_zero` — the same formula with the test functions
-  normalized to vanish at a basepoint;
-* `TauCeti.exists_lipschitzWith_norm_le_integral_sub_integral_eq_transportCost_truncated_dist` —
-  bounded-Lipschitz dual attainment for finite measures of equal mass on a Polish space;
-* `TauCeti.transportCost_truncated_dist_eq_iSup` and
-  `TauCeti.transportCost_truncated_dist_eq_iSup_abs` — the signed and absolute supremum formulas
-  for the distance truncated at `2 * R`.
+* {forward}`TauCeti.wassersteinEDist_one_eq_iSup_apply_eq_zero` — the same formula with the test
+  functions normalized to vanish at a basepoint;
+* {forward}`TauCeti.exists_lipschitzWith_norm_le_integral_sub_integral_eq_transportCost_truncated_dist`
+  — bounded-Lipschitz dual attainment for finite measures of equal mass on a Polish space;
+* {forward}`TauCeti.transportCost_truncated_dist_eq_iSup` and
+  {forward}`TauCeti.transportCost_truncated_dist_eq_iSup_abs` — the signed and absolute supremum
+  formulas for the distance truncated at $`2 \cdot R`.
 
 ## References
 
-* L. V. Kantorovich and G. S. Rubinstein, *On a space of completely additive functions*, Vestnik
+* L. V. Kantorovich and G. S. Rubinstein, _On a space of completely additive functions_, Vestnik
   Leningrad. Univ. 13 (1958), no. 7, 52--59.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, AMS 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, AMS 2003,
   Theorem 1.14.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Particular
-  Case 5.16. For the bounded-Lipschitz variant, the ground distance is truncated at `2 * R`.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Particular
+  Case 5.16. For the bounded-Lipschitz variant, the ground distance is truncated at $`2 \cdot R`.
 -/
 
 public section
@@ -88,8 +91,8 @@ section WeakDuality
 
 variable [PseudoEMetricSpace X]
 
-/-- **Kantorovich–Rubinstein weak duality.** The difference of the expectations of an integrable
-`1`-Lipschitz real function under two measures is at most their `1`-Wasserstein distance. No
+/-- *Kantorovich–Rubinstein weak duality.* The difference of the expectations of an integrable
+$`1`-Lipschitz real function under two measures is at most their $`1`-Wasserstein distance. No
 measurability of the ground distance and no finiteness of the measures is needed. -/
 theorem ofReal_integral_sub_integral_le_wassersteinEDist_one {f : X → ℝ}
     (hf : LipschitzWith 1 f) (hμ : Integrable f μ) (hν : Integrable f ν) :
@@ -116,8 +119,8 @@ section Compact
 
 variable [PseudoMetricSpace X] [CompactSpace X] [OpensMeasurableSpace X]
 
-/-- The approximate form of Kantorovich–Rubinstein duality on a compact space: `W₁` is within any
-`ε > 0` of the difference of expectations of some `1`-Lipschitz function. -/
+/-- The approximate form of Kantorovich–Rubinstein duality on a compact space: $`W_1` is within any
+$`\varepsilon > 0` of the difference of expectations of some $`1`-Lipschitz function. -/
 private theorem exists_lipschitzWith_wassersteinEDist_one_le [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {ε : ℝ} (hε : 0 < ε) :
     ∃ f : X → ℝ, LipschitzWith 1 f ∧
@@ -157,9 +160,9 @@ private theorem exists_lipschitzWith_wassersteinEDist_one_le [IsProbabilityMeasu
   rw [integral_neg] at hψ
   linarith
 
-/-- **Kantorovich–Rubinstein duality on a compact space.** For probability measures on a compact
-pseudometric space whose open sets are measurable, the `1`-Wasserstein distance is the supremum
-of the differences of expectations of the `1`-Lipschitz real functions. -/
+/-- *Kantorovich–Rubinstein duality on a compact space.* For probability measures on a compact
+pseudometric space whose open sets are measurable, the $`1`-Wasserstein distance is the supremum
+of the differences of expectations of the $`1`-Lipschitz real functions. -/
 theorem wassersteinEDist_one_eq_iSup_of_compactSpace [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] :
     wassersteinEDist 1 μ ν =
@@ -186,8 +189,9 @@ section StandardBorel
 variable [PseudoMetricSpace X] [OpensMeasurableSpace X] [SecondCountableTopology X]
 
 /-- Kantorovich–Rubinstein duality for laws pushed onto a finite set, in the direction not given by
-weak duality: the `1`-Wasserstein distance of two laws supported on a common finite set is at most
-the supremum of the differences of expectations of the `1`-Lipschitz real functions on `X`. -/
+weak duality: the $`1`-Wasserstein distance of two laws supported on a common finite set is at most
+the supremum of the differences of expectations of the $`1`-Lipschitz real functions on {lean}`X`.
+-/
 private theorem wassersteinEDist_one_map_le_iSup [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {T T' : X → X} (hT : Measurable T) (hT' : Measurable T')
     {t : Finset X} (hTt : ∀ x, T x ∈ t) (hT't : ∀ x, T' x ∈ t) :
@@ -225,9 +229,10 @@ private theorem wassersteinEDist_one_map_le_iSup [IsProbabilityMeasure μ]
   refine le_iSup₂_of_le G hG (le_of_eq ?_)
   rw [hint, hint, hμU, hνU]
 
-/-- Weak duality for quantized laws: if `μ.map T` and `ν.map T'` are quantizations of `μ` and `ν`
-within `W₁` distance `δ`, then their `1`-Wasserstein distance is at most the supremum of the
-differences of expectations of the `1`-Lipschitz real functions under `μ` and `ν`, plus `δ + δ`. -/
+/-- Weak duality for quantized laws: if {lean}`μ.map T` and {lean}`ν.map T'` are quantizations of
+{lean}`μ` and {lean}`ν` within $`W_1` distance {lean}`δ`, then their $`1`-Wasserstein distance is at
+most the supremum of the differences of expectations of the $`1`-Lipschitz real functions under
+{lean}`μ` and {lean}`ν`, plus $`\delta + \delta`. -/
 private theorem wassersteinEDist_one_map_le_iSup_add [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {T T' : X → X} {s s' : Finset X} {δ : ℝ≥0∞}
     (hT : Measurable T) (hT' : Measurable T') (hTs : ∀ x, T x ∈ s) (hT's : ∀ x, T' x ∈ s')
@@ -281,10 +286,10 @@ private theorem wassersteinEDist_one_map_le_iSup_add [IsProbabilityMeasure μ]
 
 variable [StandardBorelSpace X]
 
-/-- **Kantorovich–Rubinstein duality.** For probability measures with finite first moments on a
+/-- *Kantorovich–Rubinstein duality.* For probability measures with finite first moments on a
 second-countable pseudometric space whose measurable structure is standard Borel and contains the
 open sets — in particular on a Polish metric space with its Borel σ-algebra — the
-`1`-Wasserstein distance is the supremum of the differences of expectations of the `1`-Lipschitz
+$`1`-Wasserstein distance is the supremum of the differences of expectations of the $`1`-Lipschitz
 real functions. -/
 theorem wassersteinEDist_one_eq_iSup [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : HasFiniteMoment 1 μ) (hν : HasFiniteMoment 1 ν) :
@@ -323,9 +328,9 @@ theorem wassersteinEDist_one_eq_iSup [IsProbabilityMeasure μ] [IsProbabilityMea
         rw [← hδε]
         ring
 
-/-- **Kantorovich–Rubinstein duality, normalized at a basepoint.** Under the hypotheses of
-`TauCeti.wassersteinEDist_one_eq_iSup`, the supremum may be taken over the `1`-Lipschitz real
-functions vanishing at any prescribed point `x₀`: subtracting a constant does not change a
+/-- *Kantorovich–Rubinstein duality, normalized at a basepoint.* Under the hypotheses of
+{name}`TauCeti.wassersteinEDist_one_eq_iSup`, the supremum may be taken over the $`1`-Lipschitz real
+functions vanishing at any prescribed point {lean}`x₀`: subtracting a constant does not change a
 difference of expectations under two probability measures. -/
 theorem wassersteinEDist_one_eq_iSup_apply_eq_zero [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hμ : HasFiniteMoment 1 μ) (hν : HasFiniteMoment 1 ν) (x₀ : X) :
@@ -393,8 +398,8 @@ private theorem exists_boundedLipschitz_shift {X : Type u} [PseudoMetricSpace X]
 
 variable {X : Type u} [MeasurableSpace X] {μ ν : Measure X} [PseudoMetricSpace X] {R : ℝ}
 
-/-- Bounded-Lipschitz weak duality for the truncated distance cost. The bound `R` on each
-potential produces the cap `2 * R` on the cost. -/
+/-- Bounded-Lipschitz weak duality for the truncated distance cost. The bound {lean}`R` on each
+potential produces the cap $`2 \cdot R` on the cost. -/
 theorem ofReal_integral_sub_integral_le_transportCost_truncated_dist
     [OpensMeasurableSpace X] [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     {f : X → ℝ} (hf : LipschitzWith 1 f) (hfb : ∀ x, ‖f x‖ ≤ R) :
@@ -417,7 +422,7 @@ section Polish
 
 variable [PolishSpace X] [BorelSpace X] [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- Transport with truncated distance admits a maximizing `1`-Lipschitz test function bounded
+/-- Transport with truncated distance admits a maximizing $`1`-Lipschitz test function bounded
 by half the cap. This holds for every pair of probability measures, including laws with infinite
 first moment and the zero-cap case. -/
 private theorem exists_boundedLipschitz_maximizer_probability
@@ -466,9 +471,9 @@ section PolishFinite
 
 variable [PolishSpace X] [BorelSpace X] [IsFiniteMeasure μ]
 
-/-- Transport with truncated distance admits a maximizing `1`-Lipschitz test function bounded
-by half the cap, for finite measures of equal mass. No first-moment assumption is needed, and
-zero mass and the zero-cap case are included. Finiteness of `ν` follows from that of `μ` and the
+/-- Transport with truncated distance admits a maximizing $`1`-Lipschitz test function bounded by
+half the cap, for finite measures of equal mass. No first-moment assumption is needed, and zero mass
+and the zero-cap case are included. Finiteness of {lean}`ν` follows from that of {lean}`μ` and the
 equal masses. -/
 theorem exists_lipschitzWith_norm_le_integral_sub_integral_eq_transportCost_truncated_dist
     (hR : 0 ≤ R) (hmass : μ univ = ν univ) :
@@ -515,10 +520,10 @@ theorem exists_lipschitzWith_norm_le_integral_sub_integral_eq_transportCost_trun
         (fun z : X × X ↦ ENNReal.ofReal (min (dist z.1 z.2) (2 * R))) μ' ν' := by rw [heq]
     _ = _ := by rw [← transportCost_smul hμtop, hscale μ, hscale ν]
 
-/-- **Bounded-Lipschitz Kantorovich–Rubinstein duality with attainment.** The cost capped at
-`2 * R` is the greatest difference of integrals of a `1`-Lipschitz function bounded by `R`,
-for finite measures of equal mass. Both constraints are separate; this is the maximum-norm
-convention, not their sum. -/
+/-- *Bounded-Lipschitz Kantorovich–Rubinstein duality with attainment.* The cost capped at
+$`2 \cdot R` is the greatest difference of integrals of a $`1`-Lipschitz function bounded by
+{lean}`R`, for finite measures of equal mass. Both constraints are separate; this is the
+maximum-norm convention, not their sum. -/
 theorem isGreatest_ofReal_integral_sub_integral_boundedLipschitz (hR : 0 ≤ R)
     (hmass : μ univ = ν univ) :
     IsGreatest {r : ℝ≥0∞ | ∃ f : X → ℝ, LipschitzWith 1 f ∧ (∀ x, ‖f x‖ ≤ R) ∧
@@ -530,8 +535,9 @@ theorem isGreatest_ofReal_integral_sub_integral_boundedLipschitz (hR : 0 ≤ R)
   rintro r ⟨f, hf, hfb, rfl⟩
   exact ofReal_integral_sub_integral_le_transportCost_truncated_dist hf hfb
 
-/-- **Bounded-Lipschitz duality in supremum form.** A uniform bound `R` on the test functions
-corresponds to truncation of the ground distance at `2 * R`, for finite measures of equal mass. -/
+/-- *Bounded-Lipschitz duality in supremum form.* A uniform bound {lean}`R` on the test functions
+corresponds to truncation of the ground distance at $`2 \cdot R`, for finite measures of equal mass.
+-/
 theorem transportCost_truncated_dist_eq_iSup (hmass : μ univ = ν univ) :
     transportCost (fun z : X × X ↦ ENNReal.ofReal (min (dist z.1 z.2) (2 * R))) μ ν =
       ⨆ (f : X → ℝ) (_ : LipschitzWith 1 f) (_ : ∀ x, ‖f x‖ ≤ R),

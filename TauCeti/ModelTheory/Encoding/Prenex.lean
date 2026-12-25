@@ -7,65 +7,80 @@ module
 
 public import Mathlib.ModelTheory.Complexity
 public import TauCeti.ModelTheory.Encoding.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prenex normal forms on codes of formulas
 
-Mathlib's prenex normal form `BoundedFormula.toPrenex` of a bounded formula is computed by
-structural recursion: an implication of two prenex formulas is put in prenex form by pulling the
-quantifiers of its antecedent out one at a time, turning `∀` into `∃` and back, and then those of
-its consequent, raising the bound variables of the other side by one (`BoundedFormula.liftAt 1`)
-at each step (`BoundedFormula.toPrenexImp`, `BoundedFormula.toPrenexImpRight`). This file shows
-that this operation acts on codes of formulas (`FirstOrder.Language.BoundedFormula.code`) by an
-explicit function on natural numbers, which is primitive recursive.
+Mathlib's prenex normal form
+{name (full := FirstOrder.Language.BoundedFormula.toPrenex)}`BoundedFormula.toPrenex` of a bounded
+formula is computed by structural recursion: an implication of two prenex formulas is put in prenex
+form by pulling the quantifiers of its antecedent out one at a time, turning $`\forall` into
+$`\exists` and back, and then those of its consequent, raising the bound variables of the other side
+by one
+({forward_lean (ns := FirstOrder.Language.BoundedFormula.IsPrenexWith)}`BoundedFormula.liftAt 1`) at
+each step
+({name (full := FirstOrder.Language.BoundedFormula.toPrenexImp)}`BoundedFormula.toPrenexImp`,
+{name (full := FirstOrder.Language.BoundedFormula.toPrenexImpRight)}`BoundedFormula.toPrenexImpRight`).
+This file shows that this operation acts on codes of formulas
+({name}`FirstOrder.Language.BoundedFormula.code`) by an explicit function on natural numbers, which
+is primitive recursive.
 
 ## The quantifier prefix and the matrix
 
-Every prenex formula that `toPrenex` produces is a list `q` of quantifiers (`true` for `∀`,
-`false` for `∃`) applied to a quantifier-free matrix, and it is the list and the code of the
-matrix that the operation on codes computes. For an atomic formula or falsum the list is empty
-and the matrix is the formula; for `∀ φ` the list of `φ` gets `∀` in front; and for `φ → ψ`, with
-lists `q₁`, `q₂` and matrices `M₁`, `M₂` at `n + |q₁|` and `n + |q₂|` bound variables, the list is
-`q₁` with each quantifier flipped followed by `q₂`, and the matrix is `M₁' → M₂'`, where `M₁'` is
-`M₁` raised one bound variable at a time at the thresholds `n + |q₁|, …, n + |q₁| + |q₂| - 1` and
-`M₂'` is `M₂` raised at `n, …, n + |q₁| - 1`. The prenex formula is recovered from the list and
-the code of the matrix by the quantifiers on codes `TauCeti.FormulaCode.all` and
-`TauCeti.FormulaCode.ex`.
+Every prenex formula that {forward (full := TauCeti.FormulaCode.toPrenex)}`toPrenex` produces is a
+list $`q` of quantifiers ({name}`true` for $`\forall`, {name}`false` for $`\exists`) applied to a
+quantifier-free matrix, and it is the list and the code of the matrix that the operation on codes
+computes. For an atomic formula or falsum the list is empty and the matrix is the formula; for
+$`\forall \varphi` the list of $`\varphi` gets $`\forall` in front; and for $`\varphi \to \psi`,
+with lists $`q_1`, $`q_2` and matrices $`M_1`, $`M_2` at $`n + |q_1|` and $`n + |q_2|` bound
+variables, the list is $`q_1` with each quantifier flipped followed by $`q_2`, and the matrix is
+$`M_1' \to M_2'`, where $`M_1'` is $`M_1` raised one bound variable at a time at the thresholds
+$`n + |q_1|, \ldots, n + |q_1| + |q_2| - 1` and $`M_2'` is $`M_2` raised at
+$`n, \ldots, n + |q_1| - 1`. The prenex formula is recovered from the list and the code of the
+matrix by the quantifiers on codes {name}`TauCeti.FormulaCode.all` and
+{name}`TauCeti.FormulaCode.ex`.
 
 ## Reading the list encoding
 
 The list and the code of the matrix are read off Mathlib's list encoding of the formula
-(`BoundedFormula.listEncode`), a prefix notation, by a right fold that keeps a stack of the
-already read subformulas (each recorded by its number of bound variables, its list of
-quantifiers and the code of its matrix) and of term letters. A number letter is only reduced once
-the letter before it is read: if that is a relation letter, the number is the number of bound
-variables of an atomic formula, whose arguments are the following term letters, as many as the
-arity of the relation symbol; otherwise `0` marks an implication of the next two subformulas, `1`
-a universal quantifier, and `k + 2` falsum with `k` bound variables. Two term letters that are
-read as a subformula form an equation. Reading the arity of a relation symbol off its code is the
-one step that needs an assumption on the language for primitive recursiveness: the class
-`FirstOrder.Language.PrimrecRelationArity`.
+({name (full := FirstOrder.Language.BoundedFormula.listEncode)}`BoundedFormula.listEncode`), a
+prefix notation, by a right fold that keeps a stack of the already read subformulas (each recorded
+by its number of bound variables, its list of quantifiers and the code of its matrix) and of term
+letters. A number letter is only reduced once the letter before it is read: if that is a relation
+letter, the number is the number of bound variables of an atomic formula, whose arguments are the
+following term letters, as many as the arity of the relation symbol; otherwise $`0` marks an
+implication of the next two subformulas, $`1` a universal quantifier, and $`k + 2` falsum with $`k`
+bound variables. Two term letters that are read as a subformula form an equation. Reading the arity
+of a relation symbol off its code is the one step that needs an assumption on the language for
+primitive recursiveness: the class {name}`FirstOrder.Language.PrimrecRelationArity`.
 
 ## Main definitions
 
-* `TauCeti.FormulaCode.toPrenex`: the prenex normal form on codes of formulas.
+* {forward}`TauCeti.FormulaCode.toPrenex`: the prenex normal form on codes of formulas.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.code_toPrenex`: the code of `φ.toPrenex` is
-  `TauCeti.FormulaCode.toPrenex` applied to the code of `φ`.
-* `TauCeti.FormulaCode.primrec_toPrenex`: the prenex normal form is primitive recursive on codes
-  of formulas.
+* {forward}`FirstOrder.Language.BoundedFormula.code_toPrenex`: the code of
+  $`\operatorname{toPrenex}(\varphi)` is {forward}`TauCeti.FormulaCode.toPrenex` applied to the code
+  of $`\varphi`.
+* {forward}`TauCeti.FormulaCode.primrec_toPrenex`: the prenex normal form is primitive recursive on
+  codes of formulas.
 
-Mathlib's `BoundedFormula.toPrenex_isPrenex` and `BoundedFormula.realize_toPrenex` give that the
-formula these codes denote is in prenex normal form and is equivalent to the given one in every
-nonempty structure.
+Mathlib's
+{name (full := FirstOrder.Language.BoundedFormula.toPrenex_isPrenex)}`BoundedFormula.toPrenex_isPrenex`
+and
+{name (full := FirstOrder.Language.BoundedFormula.realize_toPrenex)}`BoundedFormula.realize_toPrenex`
+give that the formula these codes denote is in prenex normal form and is equivalent to the given one
+in every nonempty structure.
 
 ## References
 
-The prenex normal form is that of `Mathlib.ModelTheory.Complexity`, and the list encoding of
-formulas that of `Mathlib.ModelTheory.Encoding`. The language of groups with coefficients, whose
-formulas these codes are meant for, is that of Kharlampovich and Myasnikov, *Implicit function
+The prenex normal form is that of {module}`Mathlib.ModelTheory.Complexity`, and the list encoding of
+formulas that of {module}`Mathlib.ModelTheory.Encoding`. The language of groups with coefficients,
+whose formulas these codes are meant for, is that of Kharlampovich and Myasnikov, *Implicit function
 theorem over free groups*, §2.3.
 -/
 
@@ -82,7 +97,7 @@ open FirstOrder Language BoundedFormula
 variable {L : Language.{u, v}} {α : Type w}
 
 /-- The data of a prenex formula read off a code: its number of bound variables, its list of
-quantifiers (`true` for `∀`) and the code of its quantifier-free matrix. -/
+quantifiers ({name}`true` for $`\forall`) and the code of its quantifier-free matrix. -/
 private abbrev Data := ℕ × List Bool × ℕ
 
 /-- The stack of the reader: term letters (by their codes) and read subformulas. -/
@@ -93,8 +108,9 @@ section Encodable
 variable [Encodable α] [Encodable (Σ i, L.Functions i)] [Encodable (Σ i, L.Relations i)]
 
 variable (L α) in
-/-- Raising the bound variables of a code one at a time, at the thresholds `m, m + 1, …,
-m + k - 1`, as `BoundedFormula.toPrenexImp` and `BoundedFormula.toPrenexImpRight` do. -/
+/-- Raising the bound variables of a code one at a time, at the thresholds
+$`m, m + 1, \ldots, m + k - 1`, as {name}`BoundedFormula.toPrenexImp` and
+{name}`BoundedFormula.toPrenexImpRight` do. -/
 private def liftIter (m k c : ℕ) : ℕ :=
   (List.range k).foldl (fun c i => FormulaCode.liftAt L α 1 (m + i) c) c
 
@@ -124,7 +140,8 @@ private def eqData (e₁ e₂ : ℕ) : Data :=
   ((e₁ / 2).unpair.1, [], Nat.pair (e₁ / 2).unpair.1 (encode [e₁, e₂]))
 
 /-- Taking a subformula off the stack: a read subformula, or an equation of two term letters
-(`popFormula_inr`, `popFormula_inl_inl`). -/
+({forward}`TauCeti.FormulaCode.popFormula_inr`, {forward}`TauCeti.FormulaCode.popFormula_inl_inl`).
+-/
 private def popFormula (S : Stack) : Data × Stack :=
   Sum.elim (fun e₁ => (eqData e₁ (Sum.elim id (fun _ => 0) S.tail.headI), S.tail.tail))
     (fun d => (d, S.tail)) S.headI
@@ -137,9 +154,9 @@ private theorem popFormula_inl_inl (e₁ e₂ : ℕ) (S : Stack) :
   (rfl)
 
 variable (L α) in
-/-- Reducing the number letter `j`, which is not the number of bound variables of an atomic
-formula, on top of the stack `S` of what follows it: `0` is an implication, `1` a universal
-quantifier and `k + 2` falsum with `k` bound variables. -/
+/-- Reducing the number letter $`j`, which is not the number of bound variables of an atomic
+formula, on top of the stack $`S` of what follows it: $`0` is an implication, $`1` a universal
+quantifier and $`k + 2` falsum with $`k` bound variables. -/
 private def reduceNumber : ℕ → Stack → Stack
   | 0, S => Sum.inr (impData L α (popFormula S).1 (popFormula (popFormula S).2).1) ::
       (popFormula (popFormula S).2).2
@@ -148,18 +165,18 @@ private def reduceNumber : ℕ → Stack → Stack
 
 variable (L α) in
 /-- Reducing a number letter on top of the stack, once the letter before it is known not to be a
-relation letter. Number letters have the codes `4 * j + 3`. -/
+relation letter. Number letters have the codes $`4 \cdot j + 3`. -/
 private def reduceTop (S : Stack) : Stack :=
   Sum.elim (fun e => if e % 4 = 3 then reduceNumber L α (e / 4) S.tail else S) (fun _ => S) S.headI
 
 variable (L) in
-/-- The arity of the relation symbol of a relation letter, from the code `4 * r + 1` of the
+/-- The arity of the relation symbol of a relation letter, from the code $`4 \cdot r + 1` of the
 letter. -/
 private def relArity (e : ℕ) : ℕ :=
   ((decode (α := Σ i, L.Relations i) (e / 4)).map Sigma.fst).getD 0
 
 variable (L) in
-/-- Reading the relation letter `e` on the stack of what follows it: the number of bound
+/-- Reading the relation letter {lean}`e` on the stack of what follows it: the number of bound
 variables on top and as many term letters below it as the arity give an atomic formula. -/
 private def pushRel (e : ℕ) (S : Stack) : Stack :=
   Sum.elim (fun c => Sum.inr (c / 4, [], Nat.pair (c / 4)
@@ -174,8 +191,8 @@ private theorem pushRel_inl (e c : ℕ) (S : Stack) :
   (rfl)
 
 variable (L α) in
-/-- Reading the letter of code `e` on the stack of what follows it. Relation letters have the
-codes `4 * r + 1`. -/
+/-- Reading the letter of code {lean}`e` on the stack of what follows it. Relation letters have the
+codes $`4 \cdot r + 1`. -/
 private def step (e : ℕ) (S : Stack) : Stack :=
   if e % 4 = 1 then pushRel L e S else Sum.inl e :: reduceTop L α S
 
@@ -188,15 +205,16 @@ private theorem run_cons (e : ℕ) (l : List ℕ) :
     run L α (e :: l) = step L α e (run L α l) :=
   (rfl)
 
-/-- The code of the prenex formula with quantifiers `q` (`true` for `∀`) and matrix of code
-`c`. -/
+/-- The code of the prenex formula with quantifiers {lean}`q` ({name}`true` for $`\forall`) and
+matrix of code {lean}`c`. -/
 private def quantify (q : List Bool) (c : ℕ) : ℕ :=
   q.foldr (fun b c => bif b then FormulaCode.all c else FormulaCode.ex c) c
 
 variable (L α) in
-/-- The prenex normal form on codes of formulas over `L` with free variables `α`: from the code of
-`φ`, the code of `φ.toPrenex` (`BoundedFormula.code_toPrenex`). On numbers that are not codes of
-formulas it takes junk values. -/
+/-- The prenex normal form on codes of formulas over {lean}`L` with free variables {lean}`α`: from
+the code of $`\varphi`, the code of $`\operatorname{toPrenex}(\varphi)`
+({forward}`BoundedFormula.code_toPrenex`). On numbers that are not codes of formulas it takes junk
+values. -/
 protected def toPrenex (c : ℕ) : ℕ :=
   quantify (popFormula (reduceTop L α (run L α (ofNat (List ℕ) c.unpair.2)))).1.2.1
     (popFormula (reduceTop L α (run L α (ofNat (List ℕ) c.unpair.2)))).1.2.2
@@ -214,8 +232,8 @@ variable [Encodable α] [Encodable (Σ i, L.Functions i)] [Encodable (Σ i, L.Re
 
 /-! ### Prenex formulas by their quantifiers and the codes of their matrices -/
 
-/-- `IsPrenexWith φ q c`: the formula `φ` is the list of quantifiers `q` (`true` for `∀`) applied
-to a quantifier-free formula of code `c`. -/
+/-- $`\operatorname{IsPrenexWith}(\varphi, q, c)`: the formula $`\varphi` is the list of quantifiers
+$`q` ({name}`true` for $`\forall`) applied to a quantifier-free formula of code $`c`. -/
 private inductive IsPrenexWith : ∀ {n : ℕ}, L.BoundedFormula α n → List Bool → ℕ → Prop
   | of_isQF {n : ℕ} {φ : L.BoundedFormula α n} : φ.IsQF → IsPrenexWith φ [] φ.code
   | all {n : ℕ} {φ : L.BoundedFormula α (n + 1)} {q : List Bool} {c : ℕ} :
@@ -287,8 +305,9 @@ private theorem IsPrenexWith.toPrenexImp {n : ℕ} {φ : L.BoundedFormula α n} 
     exact h.all
 
 /-- The data of the prenex form of a formula: its number of bound variables
-(`prenexData_fst`), the quantifiers of `φ.toPrenex` and the code of its matrix
-(`isPrenexWith_toPrenex`). -/
+({forward}`FirstOrder.Language.BoundedFormula.prenexData_fst`), the quantifiers of
+$`\operatorname{toPrenex}(\varphi)` and the code of its matrix
+({forward}`FirstOrder.Language.BoundedFormula.isPrenexWith_toPrenex`). -/
 private def prenexData : ∀ {n : ℕ}, L.BoundedFormula α n → Data
   | n, falsum => (n, [], FormulaCode.bot n)
   | n, equal t₁ t₂ => (n, [], (equal t₁ t₂).code)
@@ -366,8 +385,8 @@ private theorem reduceTop_run_cons_number (j : ℕ) (l : List ℕ) :
   congr 1
   omega
 
-/-- Reading the list encoding of a formula in front of a list `l` of letters puts the data of
-the prenex form of the formula on the stack of `l`. -/
+/-- Reading the list encoding of a formula in front of a list {lean}`l` of letters puts the data of
+the prenex form of the formula on the stack of {lean}`l`. -/
 private theorem popFormula_reduceTop_run {n : ℕ} (φ : L.BoundedFormula α n) (l : List ℕ) :
     popFormula (reduceTop L α (run L α (φ.listEncode.map encode ++ l))) =
       (prenexData φ, reduceTop L α (run L α l)) := by
@@ -408,8 +427,8 @@ private theorem popFormula_reduceTop_run {n : ℕ} (φ : L.BoundedFormula α n) 
     simp only [listEncode, List.map_cons, encode_inr_inr_letter, List.cons_append]
     rw [reduceTop_run_cons_number, reduceNumber, ih, popFormula_inr, prenexData]
 
-/-- The code of the prenex normal form of a formula is `TauCeti.FormulaCode.toPrenex` applied to
-the code of the formula. -/
+/-- The code of the prenex normal form of a formula is {name}`TauCeti.FormulaCode.toPrenex` applied
+to the code of the formula. -/
 theorem code_toPrenex {n : ℕ} (φ : L.BoundedFormula α n) :
     φ.toPrenex.code = FormulaCode.toPrenex L α φ.code := by
   have h := popFormula_reduceTop_run φ []
@@ -419,7 +438,7 @@ theorem code_toPrenex {n : ℕ} (φ : L.BoundedFormula α n) :
 
 /-! ### Checks
 
-On codes, the universal quantifier of the antecedent of `(∀ x, ⊥) → ⊥` becomes an existential
+On codes, the universal quantifier of the antecedent of {lean}`(∀ x, ⊥) → ⊥` becomes an existential
 quantifier in front of the implication. -/
 
 example : FormulaCode.toPrenex L α ((⊥ : L.BoundedFormula α 1).all.imp ⊥).code =

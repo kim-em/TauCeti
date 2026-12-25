@@ -8,36 +8,43 @@ module
 public import TauCeti.ModelTheory.BackAndForth.LinearOrder
 public import TauCeti.Order.CmpCell
 public import Mathlib.Order.Hom.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth equivalence of linear orders, interval by interval
 
 For linear orders, read as structures in the language of orders through Mathlib's
-`FirstOrder.Language.orderStructure`, back-and-forth equivalence of tuples is local: two tuples of
-the same atomic type are back-and-forth equivalent at level `γ` exactly when the intervals they cut
-out of their orders are pairwise back-and-forth equivalent at level `γ`. The intervals are indexed
-by comparison patterns. For a tuple `a : Fin n → M` and `σ : Fin n → Ordering`, the cell
-`TauCeti.cmpCell a σ` is the set of points `z` with `cmp (a i) z = σ i` for every `i`. Listing
-the distinct entries of `a` in increasing order, the cells are the open intervals between
-consecutive entries (including the two unbounded ones), the singletons of the entries, and empty
-sets; two tuples of the same atomic type have empty and singleton cells at the same patterns, so
-quantifying over all patterns is the same as quantifying over the open intervals.
+{name}`FirstOrder.Language.orderStructure`, back-and-forth equivalence of tuples is local: two
+tuples of the same atomic type are back-and-forth equivalent at level $`\gamma` exactly when the
+intervals they cut out of their orders are pairwise back-and-forth equivalent at level $`\gamma`.
+The intervals are indexed by comparison patterns. For a tuple {forward_lean}`(a : Fin n → M)` and
+$`\sigma : \operatorname{Fin}(n) \to \operatorname{Ordering}`, the cell
+$`\operatorname{cmpCell}(a, \sigma)` is the set of points $`z` with
+$`\operatorname{cmp}(a(i), z) = \sigma(i)` for every $`i`. Listing the distinct entries of $`a` in
+increasing order, the cells are the open intervals between consecutive entries (including the two
+unbounded ones), the singletons of the entries, and empty sets; two tuples of the same atomic type
+have empty and singleton cells at the same patterns, so quantifying over all patterns is the same as
+quantifying over the open intervals.
 
-As a consequence, back-and-forth equivalence at level `γ` is compatible with ordered sums: if
-`A` is equivalent to `A'` and `B` to `B'`, then `A ⊕ₗ B` is equivalent to `A' ⊕ₗ B'`. These are
-the tools for computing back-and-forth levels of well-orders, such as the equivalence of the
-ordinals `ω ^ γ * δ` and `ω ^ γ * ε` at level `γ` for nonzero `δ` and `ε`.
+As a consequence, back-and-forth equivalence at level $`\gamma` is compatible with ordered sums: if
+$`A` is equivalent to $`A'` and $`B` to $`B'`, then {forward_lean}`A ⊕ₗ B` is equivalent to
+{forward_lean}`A' ⊕ₗ B'`. These are the tools for computing back-and-forth levels of well-orders,
+such as the equivalence of the ordinals $`\omega^{\gamma} \cdot \delta` and
+$`\omega^{\gamma} \cdot \varepsilon` at level $`\gamma` for nonzero $`\delta` and $`\varepsilon`.
 
 ## Main results
 
-* `TauCeti.bfEquiv_iff_forall_cmpCell`: the interval lemma.
-* `TauCeti.bfEquiv_snoc_elim0_iff`: the interval lemma for one point, whose cells are the initial
-  and final segments it cuts out.
-* `TauCeti.BFEquiv.sumLex`: back-and-forth equivalence at level `γ` passes to ordered sums.
+* {forward}`TauCeti.bfEquiv_iff_forall_cmpCell`: the interval lemma.
+* {forward}`TauCeti.bfEquiv_snoc_elim0_iff`: the interval lemma for one point, whose cells are the
+  initial and final segments it cuts out.
+* {forward}`TauCeti.BFEquiv.sumLex`: back-and-forth equivalence at level $`\gamma` passes to ordered
+  sums.
 
 ## References
 
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2, Lemma II.37,
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Part 2, Lemma II.37,
   stated there for the one-sided back-and-forth relations.
 -/
 
@@ -57,7 +64,8 @@ section IntervalLemma
 
 variable {M : Type w} {N : Type w'} [LinearOrder M] [LinearOrder N] {n : ℕ}
 
-/-- The interval lemma at the level `γ`, for linear orders in the universes `u₁` and `u₂`. -/
+/-- The interval lemma at the level {lean}`γ`, for linear orders in the universes $`u_1` and $`u_2`.
+-/
 private def IntervalLemma (γ : Ordinal.{o}) : Prop :=
   ∀ (M : Type u₁) (N : Type u₂) [LinearOrder M] [LinearOrder N] (n : ℕ) (a : Fin n → M)
     (b : Fin n → N), BFEquiv (L := Language.order) γ n a b ↔
@@ -142,18 +150,18 @@ private theorem intervalLemma (γ : Ordinal.{o}) : IntervalLemma.{w, w'} γ := b
       fun σ β hβ => ((ih β hβ M N n a b).1 (h β hβ)).2 σ⟩, fun ⟨hs, hc⟩ β hβ => ?_⟩
     exact (ih β hβ M N n a b).2 ⟨hs, fun σ => hc σ β hβ⟩
 
-/-- **The interval lemma.** Two tuples of linear orders are back-and-forth equivalent at level
-`γ` exactly when they have the same atomic type and each cell of the first tuple is
-back-and-forth equivalent at level `γ` to the cell of the second tuple with the same comparison
-pattern. -/
+/-- *The interval lemma.* Two tuples of linear orders are back-and-forth equivalent at level
+{lean}`γ` exactly when they have the same atomic type and each cell of the first tuple is
+back-and-forth equivalent at level {lean}`γ` to the cell of the second tuple with the same
+comparison pattern. -/
 theorem bfEquiv_iff_forall_cmpCell (γ : Ordinal.{o}) (a : Fin n → M) (b : Fin n → N) :
     BFEquiv (L := Language.order) γ n a b ↔
       SameAtomicType (L := Language.order) a b ∧ ∀ σ, BFEquiv (L := Language.order) γ 0
         (Fin.elim0 : Fin 0 → cmpCell a σ) (Fin.elim0 : Fin 0 → cmpCell b σ) :=
   intervalLemma γ M N n a b
 
-/-- **The interval lemma for one point.** Two points of linear orders are back-and-forth
-equivalent at level `γ` exactly when the initial segments below them are, and so are the final
+/-- *The interval lemma for one point.* Two points of linear orders are back-and-forth
+equivalent at level {lean}`γ` exactly when the initial segments below them are, and so are the final
 segments above them. -/
 theorem bfEquiv_snoc_elim0_iff (γ : Ordinal.{o}) (x : M) (y : N) :
     BFEquiv (L := Language.order) γ 1 (snoc (Fin.elim0 : Fin 0 → M) x)
@@ -182,8 +190,8 @@ section SumLex
 
 variable {A : Type u₁} {B : Type u₃} [LinearOrder A] [LinearOrder B]
 
-/-- The proposition `p`, as a subset of a linear order, is back-and-forth equivalent to the same
-subset of an equivalent order. -/
+/-- The proposition {lean}`p`, as a subset of a linear order, is back-and-forth equivalent to the
+same subset of an equivalent order. -/
 private theorem bfEquiv_setOf_const {A' : Type u₂} [LinearOrder A'] {γ : Ordinal.{o}}
     (h : BFEquiv (L := Language.order) γ 0 (Fin.elim0 : Fin 0 → A) (Fin.elim0 : Fin 0 → A'))
     (p : Prop) : BFEquiv (L := Language.order) γ 0 (Fin.elim0 : Fin 0 → {_x : A | p})
@@ -196,8 +204,8 @@ private theorem bfEquiv_setOf_const {A' : Type u₂} [LinearOrder A'] {γ : Ordi
     have : IsEmpty {_x : A' | p} := ⟨fun x => hp x.property⟩
     exact BFEquiv.of_isEmpty γ
 
-/-- Back-and-forth equivalence of ordered sums at the level `γ`, for linear orders in the given
-universes. -/
+/-- Back-and-forth equivalence of ordered sums at the level {lean}`γ`, for linear orders in the
+given universes. -/
 private def SumLexStatement (γ : Ordinal.{o}) : Prop :=
   ∀ (A : Type u₁) (A' : Type u₂) (B : Type u₃) (B' : Type u₄) [LinearOrder A] [LinearOrder A']
     [LinearOrder B] [LinearOrder B'],
@@ -251,8 +259,9 @@ private theorem sumLexStatement (γ : Ordinal.{o}) : SumLexStatement.{u₁, u₂
     exact (BFEquiv.limit hγ _ _).2 fun β hβ => ih β hβ _ _ _ _
       ((BFEquiv.limit hγ _ _).1 hA β hβ) ((BFEquiv.limit hγ _ _).1 hB β hβ)
 
-/-- **Ordered sums.** If `A` and `A'`, and `B` and `B'`, are back-and-forth equivalent at level
-`γ` as linear orders, then so are the ordered sums `A ⊕ₗ B` and `A' ⊕ₗ B'`. -/
+/-- *Ordered sums.* If {lean}`A` and {lean}`A'`, and {lean}`B` and {lean}`B'`, are back-and-forth
+equivalent at level {lean}`γ` as linear orders, then so are the ordered sums {lean}`A ⊕ₗ B` and
+{lean}`A' ⊕ₗ B'`. -/
 theorem BFEquiv.sumLex {A' : Type u₂} {B' : Type u₄} [LinearOrder A'] [LinearOrder B']
     {γ : Ordinal.{o}}
     (hA : BFEquiv (L := Language.order) γ 0 (Fin.elim0 : Fin 0 → A) (Fin.elim0 : Fin 0 → A'))

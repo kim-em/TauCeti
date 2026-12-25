@@ -10,65 +10,107 @@ public import TauCeti.ModelTheory.Counting.Stratification
 import TauCeti.ModelTheory.BackAndForth.PureSet
 import TauCeti.ModelTheory.Scott.PureSet
 import Mathlib.SetTheory.Cardinal.Continuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A countable structure of internal Scott rank `ω` whose `ω`-class has continuum-many models
+# A countable structure of internal Scott rank $`\omega` whose $`\omega`-class has continuum-many
+models
 
-This file constructs the prefix row assembly `PrefixModel` in `lang (Label ℕ) Language.empty`, whose
-fiber labels are the nonempty finite words over `ℕ`, with pure-set fibers (`Lc = Language.empty`),
-and its Cantor-indexed family of non-isomorphic companions `CompanionModel z` (`z : ℕ → Bool`),
-proving:
+This file constructs the prefix row assembly
+{forward (full := TauCeti.RowAssembly.PrefixModel)}`PrefixModel` in
+{forward_lean (ns := TauCeti.RowAssembly)}`lang (Label ℕ) FirstOrder.Language.empty`, whose fiber
+labels are the nonempty finite words over $`\mathbb{N}`, with pure-set fibers ($`\operatorname{Lc}`
+= {name (full := FirstOrder.Language.empty)}`Language.empty`), and its Cantor-indexed family of
+non-isomorphic companions {forward_lean (ns := TauCeti.RowAssembly)}`CompanionModel z`
+({forward_lean}`(z : ℕ → Bool)`), proving:
 
-* `selfStabilizationOrdinal_prefixModel` and `internalScottRank_prefixModel`:
-  `selfStabilizationOrdinal PrefixModel = ω` and `internalScottRank PrefixModel = ω`;
-* `bfEquiv_omega0_companionModel_prefixModel`: every `CompanionModel z` is back-and-forth
-  equivalent to `PrefixModel` at ordinal level `ω`;
-* `isEmpty_equiv_companionModel_prefixModel` and `isEmpty_equiv_companionModel_of_ne`: none of the
-  `CompanionModel z` is isomorphic to `PrefixModel`, and distinct binary sequences yield
-  non-isomorphic companions;
-* `omega0_lt_scottHeight_prefixModel` and `scottHeight_prefixModel_le_omega0_add_omega0`:
-  `ω < scottHeight PrefixModel ≤ ω + ω`;
-* `exists_internalScottRank_omega_with_large_bfClass`: existential witness form;
-* `nonempty_equiv_prefixModelCode` and `nonempty_equiv_companionModelCode`: isomorphism bridges
-  between `PrefixModel` / `CompanionModel z` and their configurations `prefixModelCode` /
-  `companionModelCode z` on `ℕ`;
-* `not_isIsolatingRank_internalScottRank`: the internal Scott rank on
-  `RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ` is not an isolating rank;
-* `IsIsolatingRank.omega0_lt_prefixModelCode`,
-  `bfEquivSetoid_omega0_prefixModelCode_companionModelCode`, and
-  `mk_quotient_comap_isoSetoid_bfClass_omega0_prefixModelCode`: every isolating rank strictly
-  exceeds `ω` at `prefixModelCode`, whose `ω`-level back-and-forth class splits into `𝔠`
-  isomorphism classes.
+* {forward (full := TauCeti.RowAssembly.selfStabilizationOrdinal_prefixModel)}`selfStabilizationOrdinal_prefixModel`
+  and
+  {forward (full := TauCeti.RowAssembly.internalScottRank_prefixModel)}`internalScottRank_prefixModel`:
+  $`\operatorname{selfStabilizationOrdinal}(\operatorname{PrefixModel}) = \omega` and
+  $`\operatorname{internalScottRank}(\operatorname{PrefixModel}) = \omega`;
+* {forward (full := TauCeti.RowAssembly.bfEquiv_omega0_companionModel_prefixModel)}`bfEquiv_omega0_companionModel_prefixModel`:
+  every {forward_lean (ns := TauCeti.RowAssembly)}`CompanionModel z` is back-and-forth equivalent to
+  {forward (full := TauCeti.RowAssembly.PrefixModel)}`PrefixModel` at ordinal level $`\omega`;
+* {forward (full := TauCeti.RowAssembly.isEmpty_equiv_companionModel_prefixModel)}`isEmpty_equiv_companionModel_prefixModel`
+  and
+  {forward (full := TauCeti.RowAssembly.isEmpty_equiv_companionModel_of_ne)}`isEmpty_equiv_companionModel_of_ne`:
+  none of the {forward_lean (ns := TauCeti.RowAssembly)}`CompanionModel z` is isomorphic to
+  {forward (full := TauCeti.RowAssembly.PrefixModel)}`PrefixModel`, and distinct binary sequences
+  yield non-isomorphic companions;
+* {forward (full := TauCeti.RowAssembly.omega0_lt_scottHeight_prefixModel)}`omega0_lt_scottHeight_prefixModel`
+  and
+  {forward (full := TauCeti.RowAssembly.scottHeight_prefixModel_le_omega0_add_omega0)}`scottHeight_prefixModel_le_omega0_add_omega0`:
+  $`\omega < \operatorname{scottHeight}(\operatorname{PrefixModel}) \le \omega + \omega`;
+* {forward (full := TauCeti.RowAssembly.exists_internalScottRank_omega_with_large_bfClass)}`exists_internalScottRank_omega_with_large_bfClass`:
+  existential witness form;
+* {forward (full := TauCeti.RowAssembly.nonempty_equiv_prefixModelCode)}`nonempty_equiv_prefixModelCode`
+  and
+  {forward (full := TauCeti.RowAssembly.nonempty_equiv_companionModelCode)}`nonempty_equiv_companionModelCode`:
+  isomorphism bridges between {forward (full := TauCeti.RowAssembly.PrefixModel)}`PrefixModel` /
+  {forward_lean (ns := TauCeti.RowAssembly)}`CompanionModel z` and their configurations
+  {forward (full := TauCeti.RowAssembly.prefixModelCode)}`prefixModelCode` /
+  {forward_lean (ns := TauCeti.RowAssembly)}`companionModelCode z` on $`\mathbb{N}`;
+* {forward (full := TauCeti.RowAssembly.not_isIsolatingRank_internalScottRank)}`not_isIsolatingRank_internalScottRank`:
+  the internal Scott rank on
+  {forward_lean (ns := TauCeti.RowAssembly)}`RelationalConfiguration (lang (Label ℕ) FirstOrder.Language.empty) ℕ`
+  is not an isolating rank;
+* {forward (full := TauCeti.IsIsolatingRank.omega0_lt_prefixModelCode)}`IsIsolatingRank.omega0_lt_prefixModelCode`,
+  {forward (full := TauCeti.RowAssembly.bfEquivSetoid_omega0_prefixModelCode_companionModelCode)}`bfEquivSetoid_omega0_prefixModelCode_companionModelCode`,
+  and
+  {forward (full := TauCeti.RowAssembly.mk_quotient_comap_isoSetoid_bfClass_omega0_prefixModelCode)}`mk_quotient_comap_isoSetoid_bfClass_omega0_prefixModelCode`:
+  every isolating rank strictly exceeds $`\omega` at
+  {forward (full := TauCeti.RowAssembly.prefixModelCode)}`prefixModelCode`, whose $`\omega`-level
+  back-and-forth class splits into $`\mathfrak{c}` isomorphism classes.
 
 ## Construction
 
-An admissible row is a nondecreasing word `p : List ℕ` satisfying `p[i] ≤ i` at every index
-`i < p.length`. In `PrefixModel`, built as a row assembly with fiber label type `Label ℕ` over
-admissible rows with pure-set fibers, the fiber at `(p, τ)` (`τ : Label ℕ`, a nonempty word) is the
-finite pure set `Fin (τ.getLastD 0 + 1)` when `τ` is a prefix of `p`, and the infinite pure set `ℕ`
-otherwise. Because every admissible word `l : List ℕ` satisfies `l.getLastD 0 ≤ l.length - 1`, any
-row `p` of length `L` is pinned among rows of `PrefixModel` at back-and-forth depth `L + 2`,
-bounding every finite tuple's orbit rank below `ω`; conversely, extending `List.range (k + 1)` by
-`[k]` shows no finite level stabilizes all rows.
+An admissible row is a nondecreasing word {forward_lean}`(p : List ℕ)` satisfying $`p[i] \le i` at
+every index {forward_lean}`i < (p : List ℕ).length`. In
+{forward (full := TauCeti.RowAssembly.PrefixModel)}`PrefixModel`, built as a row assembly with fiber
+label type {forward_lean (ns := TauCeti.RowAssembly)}`Label ℕ` over admissible rows with pure-set
+fibers, the fiber at $`(p, \tau)` ({forward_lean (ns := TauCeti.RowAssembly)}`(τ : Label ℕ)`, a
+nonempty word) is the finite pure set {forward_lean}`Fin ((τ : List ℕ).getLastD 0 + 1)` when $`\tau`
+is a prefix of $`p`, and the infinite pure set $`\mathbb{N}` otherwise. Because every admissible
+word {forward_lean}`(l : List ℕ)` satisfies {forward_lean}`(l : List ℕ).getLastD 0 ≤ l.length - 1`,
+any row $`p` of length $`L` is pinned among rows of
+{forward (full := TauCeti.RowAssembly.PrefixModel)}`PrefixModel` at back-and-forth depth $`L + 2`,
+bounding every finite tuple's orbit rank below $`\omega`; conversely, extending
+{forward_lean}`List.range (k + 1)` by $`[k]` shows no finite level stabilizes all rows.
 
-Each `z : ℕ → Bool` defines a nondecreasing path `π_z` (`π_z (2 * n) = n`,
-`π_z (2 * n + 1) = n + (z n).toNat`) and adds one infinite-path row whose finite fibers sit along
-the prefixes of `π_z`. At any finite depth `m`, a Hilbert-hotel bijection absorbing the extra row
-into the length-`2 * m` prefix of `π_z` matches every fiber up to depth `m` because diverging
-fibers have `τ.getLastD 0 ≥ π_z (2 * m) = m`.
+Each {forward_lean}`(z : ℕ → Bool)` defines a nondecreasing path $`\pi_z` ($`\pi_z(2 \cdot n) = n`,
+$`\pi_z(2 \cdot n + 1) = n + \operatorname{toNat}(z(n))`) and adds one infinite-path row whose
+finite fibers sit along the prefixes of $`\pi_z`. At any finite depth $`m`, a Hilbert-hotel
+bijection absorbing the extra row into the length-$`2 \cdot m` prefix of $`\pi_z` matches every
+fiber up to depth $`m` because diverging fibers have
+$`\operatorname{getLastD}(\tau, 0) \ge \pi_z(2 \cdot m) = m`.
 
 ## References
 
-* Adapted from `InfinitaryLogic/ModelTheory/FiberPrefixDetection.lean`, `FiberProfileBound.lean`,
-  `FiberProfilePerm.lean`, `FiberIsoCarrying.lean`, `FiberOrbitBound.lean`, `FiberTwoRow.lean`,
-  `FiberExactRank.lean`, `FiberExactOmega.lean`, `FiberCompanion.lean`, `FiberCompanionShift.lean`,
-  `FiberCompanionEquiv.lean`, `FiberCompanionIso.lean`, and `FiberCantorFamily.lean` in Cameron
-  Freer's `cameronfreer/infinitary-logic` (checkpoint
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, Apache-2.0); see also David Marker, *Lectures on
-  Infinitary Model Theory*, Cambridge University Press, 2016, and Antonio Montalbán, *Computable
-  Structure Theory: Beyond the Arithmetic*, Part 2, for structures of limit Scott rank `ω` with
-  non-isomorphic `≡_ω`-companions (the high-Scott-rank / non-isolated phenomenon at limit
-  ordinals).
+* Adapted from
+  [InfinitaryLogic/ModelTheory/FiberPrefixDetection.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberPrefixDetection.lean),
+  [FiberProfileBound.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberProfileBound.lean),
+  [FiberProfilePerm.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberProfilePerm.lean),
+  [FiberIsoCarrying.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberIsoCarrying.lean),
+  [FiberOrbitBound.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberOrbitBound.lean),
+  [FiberTwoRow.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberTwoRow.lean),
+  [FiberExactRank.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberExactRank.lean),
+  [FiberExactOmega.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberExactOmega.lean),
+  [FiberCompanion.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberCompanion.lean),
+  [FiberCompanionShift.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberCompanionShift.lean),
+  [FiberCompanionEquiv.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberCompanionEquiv.lean),
+  [FiberCompanionIso.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberCompanionIso.lean),
+  and
+  [FiberCantorFamily.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberCantorFamily.lean)
+  in Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  Apache-2.0); see also David Marker, *Lectures on Infinitary Model Theory*, Cambridge University
+  Press, 2016, and Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2,
+  for structures of limit Scott rank $`\omega` with non-isomorphic $`\equiv_\omega`-companions (the
+  high-Scott-rank / non-isolated phenomenon at limit ordinals).
 -/
 
 public section
@@ -79,8 +121,10 @@ open FirstOrder FirstOrder.Language Fin Cardinal Ordinal
 
 /-! ### Pure-set fibers controlled by a Boolean flag -/
 
-/-- Pure-set fiber attached to a word `τ : List ℕ` according to a Boolean flag `b`: when `b = true`
-it is the finite set `Fin (τ.getLastD 0 + 1)`, and when `b = false` it is `ℕ`. -/
+/-- Pure-set fiber attached to a word {forward_lean}`(τ : List ℕ)` according to a Boolean flag $`b`:
+when {forward_lean}`b = true` it is the finite set
+{forward_lean}`Fin ((τ : List ℕ).getLastD 0 + 1)`, and when {forward_lean}`b = false` it is
+$`\mathbb{N}`. -/
 private def FiberType : Bool → List ℕ → Type
   | true, τ => Fin (τ.getLastD 0 + 1)
   | false, _ => ℕ
@@ -128,15 +172,15 @@ private theorem eq_of_fiberType_equiv {b₁ b₂ : Bool} {τ : List ℕ}
     exact (not_finite (FiberType false τ)).elim
   · rfl
 
-/-! ### Admissible rows and the prefix row assembly `PrefixModel` -/
+/-! ### Admissible rows and the prefix row assembly {forward}`PrefixModel` -/
 
-/-- A word `l : List ℕ` is admissible when it is nondecreasing and satisfies `l[i] ≤ i` at every
-position `i < l.length`. -/
+/-- A word {lean}`l : List ℕ` is admissible when it is nondecreasing and satisfies $`l[i] \le i` at
+every position {lean}`∀ i, i < l.length`. -/
 private def IsAdmissible (l : List ℕ) : Prop :=
   (∀ ⦃i j : ℕ⦄ (hi : i < l.length) (hj : j < l.length), i ≤ j → l[i] ≤ l[j]) ∧
     ∀ ⦃i : ℕ⦄ (hi : i < l.length), l[i] ≤ i
 
-/-- Admissible finite words over `ℕ`, indexing the rows of `PrefixModel`. -/
+/-- Admissible finite words over $`\mathbb{N}`, indexing the rows of {forward}`PrefixModel`. -/
 private abbrev Row : Type := {l : List ℕ // IsAdmissible l}
 
 private theorem isAdmissible_take {l : List ℕ} (hl : IsAdmissible l) (k : ℕ) :
@@ -165,13 +209,13 @@ private instance instInfiniteRow : Infinite Row :=
   Infinite.of_injective (fun m : ℕ => (⟨List.range m, isAdmissible_range m⟩ : Row)) fun a b h => by
     simpa using congrArg (fun r : Row => r.val.length) h
 
-/-- Component pure-set fibers of `PrefixModel`: finite of size `τ.val.getLastD 0 + 1` when
-`τ.val <+: p.val`, and `ℕ` otherwise. -/
+/-- Component pure-set fibers of {forward}`PrefixModel`: finite of size {lean}`τ.val.getLastD 0 + 1`
+when {lean}`τ.val <+: p.val`, and $`\mathbb{N}` otherwise. -/
 private abbrev BaseFiber (p : Row) (τ : Label ℕ) : Type :=
   FiberType (decide (τ.val <+: p.val)) τ.val
 
-/-- The prefix row assembly with label type `Label ℕ` and pure-set fibers, having internal Scott
-rank `ω`. -/
+/-- The prefix row assembly with label type {lean}`Label ℕ` and pure-set fibers, having internal
+Scott rank $`\omega`. -/
 def PrefixModel : Type := Carrier Row BaseFiber
 
 @[no_expose] noncomputable instance instStructurePrefixModel :
@@ -190,10 +234,10 @@ private noncomputable def prefixModelEquivCarrier :
   map_fun' := isEmptyElim
   map_rel' _ _ := Iff.rfl
 
-/-! ### Row pinning and internal Scott rank `ω` of `PrefixModel` -/
+/-! ### Row pinning and internal Scott rank $`\omega` of {forward}`PrefixModel` -/
 
-/-- Any row `p₁` of `PrefixModel` is uniquely determined among rows of `PrefixModel` by
-back-and-forth equivalence at finite depth `p₁.1.length + 2`. -/
+/-- Any row {lean}`p₁` of {name}`PrefixModel` is uniquely determined among rows of
+{name}`PrefixModel` by back-and-forth equivalence at finite depth {lean}`p₁.1.length + 2`. -/
 private theorem row_eq_of_bfEquiv {N : ℕ} {a b : Fin N → Carrier Row BaseFiber} {i₀ : Fin N}
     {p₁ p₂ : Row} (ha₀ : a i₀ = .row p₁) (hb₀ : b i₀ = .row p₂)
     (h : BFEquiv (L := lang (Label ℕ) Language.empty) ((p₁.val.length + 2 : ℕ) : Ordinal.{0}) N a b)
@@ -318,7 +362,7 @@ private theorem omega0_le_selfStabilizationOrdinal_prefixModel :
   exact ((Nat.cast_le.mpr (Nat.le_succ k)).trans hlt.le).trans
     (orbitRank_le_selfStabilizationOrdinal a)
 
-/-- The simultaneous internal stabilization ordinal of `PrefixModel` is `ω`. -/
+/-- The simultaneous internal stabilization ordinal of {name}`PrefixModel` is $`\omega`. -/
 @[simp]
 theorem selfStabilizationOrdinal_prefixModel :
     selfStabilizationOrdinal (L := lang (Label ℕ) Language.empty) PrefixModel = Ordinal.omega0 :=
@@ -327,7 +371,7 @@ theorem selfStabilizationOrdinal_prefixModel :
       (selfStabilizationOrdinal_le_internalScottRank.trans internalScottRank_prefixModel_le)
       omega0_le_selfStabilizationOrdinal_prefixModel
 
-/-- `PrefixModel` has internal Scott rank `ω`. -/
+/-- {name}`PrefixModel` has internal Scott rank $`\omega`. -/
 @[simp]
 theorem internalScottRank_prefixModel :
     internalScottRank (L := lang (Label ℕ) Language.empty) PrefixModel = Ordinal.omega0 :=
@@ -336,10 +380,10 @@ theorem internalScottRank_prefixModel :
       (omega0_le_selfStabilizationOrdinal_prefixModel.trans
         selfStabilizationOrdinal_le_internalScottRank)
 
-/-! ### Binary-sequence paths and the companion assemblies `CompanionModel z` -/
+/-! ### Binary-sequence paths and the companion assemblies {forward_lean}`CompanionModel z` -/
 
-/-- Nondecreasing path encoded by `z : ℕ → Bool`: `pathOf z (2 * n) = n` and
-`pathOf z (2 * n + 1) = n + (z n).toNat`. -/
+/-- Nondecreasing path encoded by {lean}`z : ℕ → Bool`: {lean}`∀ n, pathOf z (2 * n) = n` and
+{lean}`∀ n, pathOf z (2 * n + 1) = n + (z n).toNat`. -/
 private def pathOf (z : ℕ → Bool) (k : ℕ) : ℕ :=
   k / 2 + if k % 2 = 1 then (z (k / 2)).toNat else 0
 
@@ -368,7 +412,7 @@ private theorem pathOf_le (z : ℕ → Bool) (k : ℕ) : pathOf z k ≤ k := by
     omega
   · omega
 
-/-- The length-`m` admissible prefix of `pathOf z`. -/
+/-- The length-{lean}`m` admissible prefix of {lean}`pathOf z`. -/
 private def pathPrefix (z : ℕ → Bool) (m : ℕ) : Row :=
   ⟨(List.range m).map (pathOf z),
     ⟨fun _ _ _ _ hij => by simpa using pathOf_mono z hij,
@@ -387,8 +431,9 @@ private theorem prefix_pathPrefix_iff (z : ℕ → Bool) (l : List ℕ) (k : ℕ
   · rw [List.prefix_iff_eq_take]
     simpa [pathPrefix, ← List.map_take, min_eq_left hlen] using hl
 
-/-- Component pure-set fibers of `CompanionModel z`: `BaseFiber p` on `some p`, and finite along
-the prefixes of `pathOf z` on the extra path row `none`. -/
+/-- Component pure-set fibers of {lean}`CompanionModel z`: {name}`BaseFiber` $`p` on
+{forward_lean}`some p`, and finite along the prefixes of {lean}`pathOf z` on the extra path row
+{name}`none`. -/
 private abbrev CompanionFiber (z : ℕ → Bool) : Option Row → Label ℕ → Type
   | some p, τ => BaseFiber p τ
   | none, τ => FiberType (decide (τ.val = (pathPrefix z τ.val.length).val)) τ.val
@@ -401,7 +446,7 @@ private instance instCountableCompanionFiber (z : ℕ → Bool) (r : Option Row)
     Countable (CompanionFiber z r τ) := by
   cases r <;> infer_instance
 
-/-- The companion row assembly attached to `z : ℕ → Bool`. -/
+/-- The companion row assembly attached to {lean}`z : ℕ → Bool`. -/
 def CompanionModel (z : ℕ → Bool) : Type := Carrier (Option Row) (CompanionFiber z)
 
 @[no_expose] noncomputable instance instStructureCompanionModel (z : ℕ → Bool) :
@@ -421,7 +466,7 @@ private noncomputable def companionModelEquivCarrier (z : ℕ → Bool) :
   map_fun' := isEmptyElim
   map_rel' _ _ := Iff.rfl
 
-/-! ### Level-`ω` equivalence via Hilbert-hotel row bijections -/
+/-! ### Level-$`\omega` equivalence via Hilbert-hotel row bijections -/
 
 section HilbertRow
 
@@ -519,8 +564,8 @@ private theorem bfEquiv_companionFiber_none_pathPrefix (z : ℕ → Bool) {m k :
       hτ ((prefix_pathPrefix_iff z τ.val k).mp hp).2
     rw [decide_eq_false hτ, decide_eq_false hnp]
 
-/-- Every companion `CompanionModel z` is back-and-forth equivalent to `PrefixModel` at level
-`ω`. -/
+/-- Every companion {lean}`CompanionModel z` is back-and-forth equivalent to {name}`PrefixModel` at
+level $`\omega`. -/
 theorem bfEquiv_omega0_companionModel_prefixModel (z : ℕ → Bool) :
     BFEquiv (L := lang (Label ℕ) Language.empty) Ordinal.omega0.{0} 0
       (Fin.elim0 : Fin 0 → CompanionModel z) (Fin.elim0 : Fin 0 → PrefixModel) := by
@@ -559,9 +604,9 @@ theorem bfEquiv_omega0_companionModel_prefixModel (z : ℕ → Bool) :
 
 /-! ### Non-isomorphism and Scott-height consequences -/
 
-/-- The infinite-path row `none` in `CompanionModel z` cannot match any finite-word row `p` on all
-fibers simultaneously, because `pathPrefix z (p.1.length + 1)` has a finite fiber over `none` and an
-infinite fiber over `p`. -/
+/-- The infinite-path row {name}`none` in {lean}`CompanionModel z` cannot match any finite-word row
+{lean}`p` on all fibers simultaneously, because {lean}`pathPrefix z (p.1.length + 1)` has a finite
+fiber over {name}`none` and an infinite fiber over {lean}`p`. -/
 private theorem false_of_fiberToEquiv_none (z : ℕ → Bool) (p : Row)
     (f : ∀ τ, CompanionFiber z none τ ≃ BaseFiber p τ) : False := by
   let τ : Label ℕ := ⟨(pathPrefix z (p.val.length + 1)).val,
@@ -572,7 +617,7 @@ private theorem false_of_fiberToEquiv_none (z : ℕ → Bool) (p : Row)
   have hlen := heq.length_le
   simp at hlen
 
-/-- No companion `CompanionModel z` is isomorphic to `PrefixModel`. -/
+/-- No companion {lean}`CompanionModel z` is isomorphic to {name}`PrefixModel`. -/
 theorem isEmpty_equiv_companionModel_prefixModel (z : ℕ → Bool) :
     IsEmpty (CompanionModel z ≃[lang (Label ℕ) Language.empty] PrefixModel) :=
   ⟨fun e =>
@@ -607,7 +652,7 @@ theorem isEmpty_equiv_companionModel_of_ne {z z' : ℕ → Bool} (h : z ≠ z') 
   have : (z n).toNat = (z' n).toNat := by omega
   exact hn (by cases h1 : z n <;> cases h2 : z' n <;> simp_all)
 
-/-- The Scott height of `PrefixModel` strictly exceeds `ω`. -/
+/-- The Scott height of {name}`PrefixModel` strictly exceeds $`\omega`. -/
 theorem omega0_lt_scottHeight_prefixModel :
     Ordinal.omega0 < scottHeight (L := lang (Label ℕ) Language.empty) PrefixModel := by
   by_contra! hle
@@ -615,17 +660,17 @@ theorem omega0_lt_scottHeight_prefixModel :
     (bfEquiv_omega0_companionModel_prefixModel (fun _ => false)).symm
   exact (isEmpty_equiv_companionModel_prefixModel (fun _ => false)).false e.symm
 
-/-- The Scott height of `PrefixModel` is at most `ω + ω`. -/
+/-- The Scott height of {name}`PrefixModel` is at most $`\omega + \omega`. -/
 theorem scottHeight_prefixModel_le_omega0_add_omega0 :
     scottHeight (L := lang (Label ℕ) Language.empty) PrefixModel ≤
       Ordinal.omega0 + Ordinal.omega0 := by
   simpa using scottHeight_le_internalScottRank_add_omega0
     (L := lang (Label ℕ) Language.empty) PrefixModel
 
-/-- There is a countable `(lang (Label ℕ) Language.empty)`-structure of internal Scott rank `ω`
-(with Scott height strictly above `ω`) together with a Cantor-indexed family of pairwise
-non-isomorphic countable companions, none isomorphic to it, all back-and-forth equivalent to it at
-level `ω`. -/
+/-- There is a countable {lean}`(lang (Label ℕ) Language.empty)`-structure of internal Scott rank
+$`\omega` (with Scott height strictly above $`\omega`) together with a Cantor-indexed family of
+pairwise non-isomorphic countable companions, none isomorphic to it, all back-and-forth equivalent
+to it at level $`\omega`. -/
 theorem exists_internalScottRank_omega_with_large_bfClass :
     ∃ (M : Type) (_ : (lang (Label ℕ) Language.empty).Structure M) (_ : Countable M)
       (N : (ℕ → Bool) → Type) (_ : ∀ z, (lang (Label ℕ) Language.empty).Structure (N z))
@@ -641,33 +686,35 @@ theorem exists_internalScottRank_omega_with_large_bfClass :
     bfEquiv_omega0_companionModel_prefixModel, isEmpty_equiv_companionModel_prefixModel,
     fun _ _ h => isEmpty_equiv_companionModel_of_ne h⟩
 
-/-! ### Consequences for configurations on `ℕ` and isolating ranks -/
+/-! ### Consequences for configurations on $`\mathbb{N}` and isolating ranks -/
 
-/-- Encoding of `PrefixModel` as a relational configuration on `ℕ`. -/
+/-- Encoding of {name}`PrefixModel` as a relational configuration on $`\mathbb{N}`. -/
 noncomputable def prefixModelCode :
     RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ :=
   (nonempty_equiv_of_countable.some : PrefixModel ≃ ℕ).encodeVia
 
-/-- Encoding of `CompanionModel z` as a relational configuration on `ℕ`. -/
+/-- Encoding of {lean}`CompanionModel z` as a relational configuration on $`\mathbb{N}`. -/
 noncomputable def companionModelCode (z : ℕ → Bool) :
     RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ :=
   (nonempty_equiv_of_countable.some : CompanionModel z ≃ ℕ).encodeVia
 
-/-- `prefixModelCode` decodes to a structure on `ℕ` isomorphic to `PrefixModel`. -/
+/-- {name}`prefixModelCode` decodes to a structure on $`\mathbb{N}` isomorphic to
+{name}`PrefixModel`. -/
 theorem nonempty_equiv_prefixModelCode :
     Nonempty (@Language.Equiv (lang (Label ℕ) Language.empty) PrefixModel ℕ _
       prefixModelCode.toStructure) := by
   unfold prefixModelCode
   exact Equiv.nonempty_equiv_encodeVia _
 
-/-- `companionModelCode z` decodes to a structure on `ℕ` isomorphic to `CompanionModel z`. -/
+/-- {lean}`companionModelCode z` decodes to a structure on $`\mathbb{N}` isomorphic to
+{lean}`CompanionModel z`. -/
 theorem nonempty_equiv_companionModelCode (z : ℕ → Bool) :
     Nonempty (@Language.Equiv (lang (Label ℕ) Language.empty) (CompanionModel z) ℕ _
       (companionModelCode z).toStructure) := by
   unfold companionModelCode
   exact Equiv.nonempty_equiv_encodeVia _
 
-/-- The decoded structure of `prefixModelCode` has internal Scott rank `ω`. -/
+/-- The decoded structure of {name}`prefixModelCode` has internal Scott rank $`\omega`. -/
 theorem internalScottRank_prefixModelCode :
     (letI := prefixModelCode.toStructure;
       internalScottRank (L := lang (Label ℕ) Language.empty) ℕ) = Ordinal.omega0 := by
@@ -675,15 +722,16 @@ theorem internalScottRank_prefixModelCode :
   obtain ⟨E⟩ := nonempty_equiv_prefixModelCode
   exact E.symm.internalScottRank_eq.trans internalScottRank_prefixModel
 
-/-- Every `companionModelCode z` lies in the `ω`-level back-and-forth class of
-`prefixModelCode`. -/
+/-- Every {lean}`companionModelCode z` lies in the $`\omega`-level back-and-forth class of
+{name}`prefixModelCode`. -/
 theorem bfEquivSetoid_omega0_prefixModelCode_companionModelCode (z : ℕ → Bool) :
     RelationalConfiguration.bfEquivSetoid (lang (Label ℕ) Language.empty) ℕ Ordinal.omega0.{0}
       prefixModelCode (companionModelCode z) := by
   rw [prefixModelCode, companionModelCode, Equiv.bfEquivSetoid_encodeVia_iff]
   exact (bfEquiv_omega0_companionModel_prefixModel z).symm
 
-/-- No `companionModelCode z` is isomorphic as a configuration on `ℕ` to `prefixModelCode`. -/
+/-- No {lean}`companionModelCode z` is isomorphic as a configuration on $`\mathbb{N}` to
+{name}`prefixModelCode`. -/
 @[simp]
 theorem not_isoSetoid_prefixModelCode_companionModelCode (z : ℕ → Bool) :
     ¬ RelationalConfiguration.isoSetoid (lang (Label ℕ) Language.empty) ℕ
@@ -692,8 +740,8 @@ theorem not_isoSetoid_prefixModelCode_companionModelCode (z : ℕ → Bool) :
   rintro ⟨e⟩
   exact (isEmpty_equiv_companionModel_prefixModel z).false e.symm
 
-/-- Two companion configurations on `ℕ` are isomorphic if and only if they come from the same
-binary sequence. -/
+/-- Two companion configurations on $`\mathbb{N}` are isomorphic if and only if they come from the
+same binary sequence. -/
 @[simp]
 theorem isoSetoid_companionModelCode_iff (z z' : ℕ → Bool) :
     RelationalConfiguration.isoSetoid (lang (Label ℕ) Language.empty) ℕ
@@ -703,8 +751,8 @@ theorem isoSetoid_companionModelCode_iff (z z' : ℕ → Bool) :
   rw [companionModelCode, companionModelCode, Equiv.isoSetoid_encodeVia_iff] at hiso
   exact hiso.elim (isEmpty_equiv_companionModel_of_ne hne).false
 
-/-- Every isolating rank on `RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ` assigns to
-`prefixModelCode` a value strictly greater than `ω`. -/
+/-- Every isolating rank on {lean}`RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ`
+assigns to {name}`prefixModelCode` a value strictly greater than $`\omega`. -/
 theorem _root_.TauCeti.IsIsolatingRank.omega0_lt_prefixModelCode
     {ρ : RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ → Ordinal.{0}}
     (hρ : IsIsolatingRank ρ) :
@@ -714,8 +762,8 @@ theorem _root_.TauCeti.IsIsolatingRank.omega0_lt_prefixModelCode
     (hρ.isolates_of_le hle
       (bfEquivSetoid_omega0_prefixModelCode_companionModelCode (fun _ => false)))
 
-/-- The internal Scott rank on `RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ` is not
-an isolating rank. -/
+/-- The internal Scott rank on {lean}`RelationalConfiguration (lang (Label ℕ) Language.empty) ℕ` is
+not an isolating rank. -/
 theorem not_isIsolatingRank_internalScottRank :
     ¬ IsIsolatingRank (L := lang (Label ℕ) Language.empty)
         (fun c => letI := c.toStructure;
@@ -723,8 +771,8 @@ theorem not_isIsolatingRank_internalScottRank :
   intro h
   exact (h.omega0_lt_prefixModelCode.trans_eq internalScottRank_prefixModelCode).false
 
-/-- The single `ω`-level back-and-forth equivalence class of `prefixModelCode` splits into
-continuum-many isomorphism classes on `ℕ`. -/
+/-- The single $`\omega`-level back-and-forth equivalence class of {name}`prefixModelCode` splits
+into continuum-many isomorphism classes on $`\mathbb{N}`. -/
 theorem mk_quotient_comap_isoSetoid_bfClass_omega0_prefixModelCode :
     Cardinal.mk (Quotient
       ((RelationalConfiguration.isoSetoid (lang (Label ℕ) Language.empty) ℕ).comap

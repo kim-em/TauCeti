@@ -10,69 +10,84 @@ public import TauCeti.ModelTheory.RelationalConfiguration.OrderClass
 public import TauCeti.Order.RelCovBy
 public import TauCeti.ModelTheory.RelationalConfiguration.UnravelTree
 public import TauCeti.SetTheory.Descriptive.Tree.CoverGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked trees and the cover graph of a coded order
 
 Trees are presented in two ways in the proof that trees are Borel complete: as partial orders
-(`TauCeti.RelationalConfiguration.treeClass`), and as connected acyclic graphs with one marked
-vertex, the root. This file sets up the second presentation, defines the cover-graph map
-from coded orders to codes of marked graphs, and shows that it is a Borel reduction of
-isomorphism on `treeClass` to isomorphism on `markedTreeClass`, so that the marked trees are
-Borel complete.
+({name}`TauCeti.RelationalConfiguration.treeClass`), and as connected acyclic graphs with one marked
+vertex, the root. This file sets up the second presentation, defines the cover-graph map from coded
+orders to codes of marked graphs, and shows that it is a Borel reduction of isomorphism on
+{forward_lean (ns := TauCeti.RelationalConfiguration.MarkedGraphRel)}`treeClass` to isomorphism on
+{forward (full := TauCeti.RelationalConfiguration.markedTreeClass)}`markedTreeClass`, so that the
+marked trees are Borel complete.
 
-The language `markedGraphLanguage` has a binary symbol `adj` and a unary symbol `mark`. A code
-`c` on a carrier `V` gives the relation `codeRel .adj c` and the predicate `IsMarked c`. The
-class `markedTreeClass` consists of the codes whose relation is symmetric and irreflexive, whose
-graph `markedGraph c` is a tree (Mathlib's `SimpleGraph.IsTree`: connected and acyclic), and
-which mark exactly one vertex. It is isomorphism invariant, and on a countable carrier it is
-Borel: the graph depends measurably on the code (`measurable_markedGraph`), and being a tree is
-a measurable set of graphs (`TauCeti.measurableSet_setOf_isTree`).
+The language
+{forward (full := TauCeti.RelationalConfiguration.markedGraphLanguage)}`markedGraphLanguage` has a
+binary symbol {forward (full := TauCeti.RelationalConfiguration.MarkedGraphRel.adj)}`adj` and a
+unary symbol {forward (full := TauCeti.RelationalConfiguration.MarkedGraphRel.mark)}`mark`. A code
+$`c` on a carrier $`V` gives the relation $`\operatorname{codeRel}(\operatorname{adj}, c)` and the
+predicate {forward_lean (ns := TauCeti.RelationalConfiguration.MarkedGraphRel)}`IsMarked c`. The
+class {forward (full := TauCeti.RelationalConfiguration.markedTreeClass)}`markedTreeClass` consists
+of the codes whose relation is symmetric and irreflexive, whose graph
+{forward_lean (ns := TauCeti.RelationalConfiguration.MarkedGraphRel)}`markedGraph c` is a tree
+(Mathlib's {name}`SimpleGraph.IsTree`: connected and acyclic), and which mark exactly one vertex. It
+is isomorphism invariant, and on a countable carrier it is Borel: the graph depends measurably on
+the code
+({forward (full := TauCeti.RelationalConfiguration.measurable_markedGraph)}`measurable_markedGraph`),
+and being a tree is a measurable set of graphs ({name}`TauCeti.measurableSet_setOf_isTree`).
 
-The cover graph of a coded order `c` (`coverGraphCode c`) joins `u` and `v` when one covers the
-other, and marks the least elements. Each of its coordinates is the indicator of a closed set of
-codes (a cover relation is a countable intersection of conditions on finitely many coordinates),
-so the map is measurable. It commutes with relabelling, so it sends isomorphic codes to isomorphic
-codes.
+The cover graph of a coded order $`c`
+({forward_lean (ns := TauCeti.RelationalConfiguration.MarkedGraphRel)}`coverGraphCode c`) joins $`u`
+and $`v` when one covers the other, and marks the least elements. Each of its coordinates is the
+indicator of a closed set of codes (a cover relation is a countable intersection of conditions on
+finitely many coordinates), so the map is measurable. It commutes with relabelling, so it sends
+isomorphic codes to isomorphic codes.
 
-On `treeClass` the cover graph is a tree (`TauCeti.IsTreeOrder.isTree_fromRel_relCovBy`) with its
-least element as the only marked vertex, and the order is recovered from it as the relation of
-lying on the path from the marked vertex (`TauCeti.IsTreeOrder.mem_support_iff_rel`). So
-isomorphic cover graphs come from isomorphic coded trees (`TauCeti.IsTreeOrder.rel_iff_of_iso`),
-and with `borelComplete_treeClass` the marked trees are Borel complete. The map is Borel, not
-continuous, even on `treeClass`.
+On {forward_lean (ns := TauCeti.RelationalConfiguration.MarkedGraphRel)}`treeClass` the cover graph
+is a tree ({name}`TauCeti.IsTreeOrder.isTree_fromRel_relCovBy`) with its least element as the only
+marked vertex, and the order is recovered from it as the relation of lying on the path from the
+marked vertex ({name}`TauCeti.IsTreeOrder.mem_support_iff_rel`). So isomorphic cover graphs come
+from isomorphic coded trees ({name}`TauCeti.IsTreeOrder.rel_iff_of_iso`), and with
+{name (full := TauCeti.RelationalConfiguration.borelComplete_treeClass)}`borelComplete_treeClass`
+the marked trees are Borel complete. The map is Borel, not continuous, even on
+{forward_lean (ns := TauCeti.RelationalConfiguration.MarkedGraphRel)}`treeClass`.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.markedGraphLanguage`: one binary and one unary symbol.
-* `TauCeti.RelationalConfiguration.markedTreeClass`: the codes of connected acyclic graphs with
-  exactly one marked vertex.
-* `TauCeti.RelationalConfiguration.coverGraphCode`: the cover graph of a coded order, with its
-  least elements marked.
+* {forward}`TauCeti.RelationalConfiguration.markedGraphLanguage`: one binary and one unary symbol.
+* {forward}`TauCeti.RelationalConfiguration.markedTreeClass`: the codes of connected acyclic graphs
+  with exactly one marked vertex.
+* {forward}`TauCeti.RelationalConfiguration.coverGraphCode`: the cover graph of a coded order, with
+  its least elements marked.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.Atom.induction_markedGraph`,
-  `TauCeti.RelationalConfiguration.ext_markedGraph`: atoms are adjacency or marking atoms, so a
-  code is determined by its relation and its marked vertices.
-* `TauCeti.RelationalConfiguration.isomorphismInvariant_markedTreeClass`,
-  `TauCeti.RelationalConfiguration.measurableSet_markedTreeClass`: the class is invariant Borel.
-* `TauCeti.RelationalConfiguration.isClosed_setOf_codeRel_coverGraphCode`,
-  `TauCeti.RelationalConfiguration.measurable_coverGraphCode`: each adjacency coordinate of the
-  cover-graph map is the indicator of a closed set, and the map is measurable.
-* `TauCeti.RelationalConfiguration.coverGraphCode_perm_smul`,
-  `TauCeti.RelationalConfiguration.isoSetoid_coverGraphCode`: it commutes with relabelling and
-  preserves isomorphism.
-* `TauCeti.RelationalConfiguration.coverGraphCode_mem_markedTreeClass`: it sends coded trees to
-  marked trees.
-* `TauCeti.RelationalConfiguration.isoSetoid_coverGraphCode_iff`: on coded trees it reflects
-  isomorphism.
-* `TauCeti.RelationalConfiguration.borelComplete_markedTreeClass`: the marked trees are Borel
-  complete.
+* {forward}`TauCeti.RelationalConfiguration.Atom.induction_markedGraph`,
+  {forward}`TauCeti.RelationalConfiguration.ext_markedGraph`: atoms are adjacency or marking atoms,
+  so a code is determined by its relation and its marked vertices.
+* {forward}`TauCeti.RelationalConfiguration.isomorphismInvariant_markedTreeClass`,
+  {forward}`TauCeti.RelationalConfiguration.measurableSet_markedTreeClass`: the class is invariant
+  Borel.
+* {forward}`TauCeti.RelationalConfiguration.isClosed_setOf_codeRel_coverGraphCode`,
+  {forward}`TauCeti.RelationalConfiguration.measurable_coverGraphCode`: each adjacency coordinate of
+  the cover-graph map is the indicator of a closed set, and the map is measurable.
+* {forward}`TauCeti.RelationalConfiguration.coverGraphCode_perm_smul`,
+  {forward}`TauCeti.RelationalConfiguration.isoSetoid_coverGraphCode`: it commutes with relabelling
+  and preserves isomorphism.
+* {forward}`TauCeti.RelationalConfiguration.coverGraphCode_mem_markedTreeClass`: it sends coded
+  trees to marked trees.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_coverGraphCode_iff`: on coded trees it
+  reflects isomorphism.
+* {forward}`TauCeti.RelationalConfiguration.borelComplete_markedTreeClass`: the marked trees are
+  Borel complete.
 
 ## References
 
-* H. Friedman and L. Stanley, *A Borel reducibility theory for classes of countable structures*,
+* H. Friedman and L. Stanley, _A Borel reducibility theory for classes of countable structures_,
   J. Symbolic Logic 54 (1989), §2.
 -/
 
@@ -88,14 +103,14 @@ variable {V : Type*}
 
 /-! ### The language of marked graphs -/
 
-/-- The relation symbols of the language of marked graphs: a binary symbol `adj` and a unary
-symbol `mark`. -/
+/-- The relation symbols of the language of marked graphs: a binary symbol {name}`adj` and a unary
+symbol {forward (full := TauCeti.RelationalConfiguration.MarkedGraphRel.mark)}`mark`. -/
 inductive MarkedGraphRel : ℕ → Type
   | adj : MarkedGraphRel 2
   | mark : MarkedGraphRel 1
 
-/-- The relational language of marked graphs, with a binary symbol `adj` and a unary symbol
-`mark`. -/
+/-- The relational language of marked graphs, with a binary symbol {name}`adj` and a unary symbol
+{name (full := TauCeti.RelationalConfiguration.MarkedGraphRel.mark)}`mark`. -/
 @[expose] def markedGraphLanguage : Language := ⟨fun _ => Empty, MarkedGraphRel⟩
   deriving IsRelational
 
@@ -114,16 +129,17 @@ abbrev adjSymb : markedGraphLanguage.Relations 2 := MarkedGraphRel.adj
 /-- The marking symbol of the language of marked graphs. -/
 abbrev markSymb : markedGraphLanguage.Relations 1 := MarkedGraphRel.mark
 
-/-- A vertex is **marked** by a code of the language of marked graphs. -/
+/-- A vertex is *marked* by a code of the language of marked graphs. -/
 def IsMarked (c : RelationalConfiguration markedGraphLanguage V) (v : V) : Prop :=
   c.eval (atom markSymb ![v]) = true
 
-/-- Unfolding lemma for `IsMarked`. -/
+/-- Unfolding lemma for {name}`IsMarked`. -/
 theorem isMarked_iff {c : RelationalConfiguration markedGraphLanguage V} {v : V} :
     IsMarked c v ↔ c.eval (atom markSymb ![v]) = true :=
   Iff.rfl
 
-/-- The code of a structure marks the vertices that satisfy `mark` in that structure. -/
+/-- The code of a structure marks the vertices that satisfy
+{name (full := TauCeti.RelationalConfiguration.MarkedGraphRel.mark)}`mark` in that structure. -/
 @[simp]
 theorem isMarked_ofStructure [markedGraphLanguage.Structure V] (v : V) :
     IsMarked (ofStructure markedGraphLanguage V) v ↔ Structure.RelMap markSymb ![v] := by
@@ -136,7 +152,7 @@ theorem measurableSet_setOf_isMarked (v : V) :
     MeasurableSet {c : RelationalConfiguration markedGraphLanguage V | IsMarked c v} := by
   simpa only [isMarked_iff] using measurableSet_setOf_eval (atom markSymb ![v]) true
 
-/-- Relabelling a code by `σ` transports its marked vertices along `σ`. -/
+/-- Relabelling a code by {lean}`σ` transports its marked vertices along {lean}`σ`. -/
 @[simp]
 theorem isMarked_perm_smul (σ : Equiv.Perm V) (c : RelationalConfiguration markedGraphLanguage V)
     (v : V) : IsMarked (σ • c) v ↔ IsMarked c (σ.symm v) := by
@@ -146,9 +162,9 @@ theorem isMarked_perm_smul (σ : Equiv.Perm V) (c : RelationalConfiguration mark
     rfl
   rw [isMarked_iff, isMarked_iff, eval_perm_smul, Atom.map_atom, h]
 
-/-- The simple graph of a code of the language of marked graphs: `u` and `v` are adjacent when
-they are distinct and one is related to the other. On `markedTreeClass` the relation is already
-symmetric and irreflexive, and this is its graph. -/
+/-- The simple graph of a code of the language of marked graphs: $`u` and $`v` are adjacent when
+they are distinct and one is related to the other. On {forward}`markedTreeClass` the relation is
+already symmetric and irreflexive, and this is its graph. -/
 def markedGraph (c : RelationalConfiguration markedGraphLanguage V) : SimpleGraph V :=
   SimpleGraph.fromRel (codeRel adjSymb c)
 
@@ -158,8 +174,8 @@ theorem markedGraph_adj {c : RelationalConfiguration markedGraphLanguage V} {u v
     (markedGraph c).Adj u v ↔ u ≠ v ∧ (codeRel adjSymb c u v ∨ codeRel adjSymb c v u) :=
   SimpleGraph.fromRel_adj _ _ _
 
-/-- When the relation of a code is symmetric and irreflexive, as on `markedTreeClass`, adjacency
-in its graph is the relation itself. -/
+/-- When the relation of a code is symmetric and irreflexive, as on {forward}`markedTreeClass`,
+adjacency in its graph is the relation itself. -/
 theorem markedGraph_adj_iff_codeRel {c : RelationalConfiguration markedGraphLanguage V}
     (hsymm : ∀ u v, codeRel adjSymb c u v → codeRel adjSymb c v u)
     (hirr : ∀ v, ¬ codeRel adjSymb c v v) {u v : V} :
@@ -169,29 +185,29 @@ theorem markedGraph_adj_iff_codeRel {c : RelationalConfiguration markedGraphLang
   rintro rfl
   exact hirr u h
 
-/-- Relabelling a code by `σ` relabels its graph: `σ` is an isomorphism from the graph of `c` to
-that of `σ • c`. -/
+/-- Relabelling a code by {lean}`σ` relabels its graph: {lean}`σ` is an isomorphism from the graph
+of {lean}`c` to that of $`\sigma \cdot c`. -/
 def markedGraphIsoPermSmul (σ : Equiv.Perm V) (c : RelationalConfiguration markedGraphLanguage V) :
     markedGraph c ≃g markedGraph (σ • c) where
   toEquiv := σ
   map_rel_iff' {u v} := by simp
 
-/-- The graph isomorphism `markedGraphIsoPermSmul σ c` acts on vertices as `σ`. -/
+/-- The graph isomorphism {lean}`markedGraphIsoPermSmul σ c` acts on vertices as {lean}`σ`. -/
 @[simp]
 theorem markedGraphIsoPermSmul_apply (σ : Equiv.Perm V)
     (c : RelationalConfiguration markedGraphLanguage V) (v : V) :
     markedGraphIsoPermSmul σ c v = σ v :=
   (rfl)
 
-/-- The inverse of `markedGraphIsoPermSmul σ c` acts on vertices as `σ.symm`. -/
+/-- The inverse of {lean}`markedGraphIsoPermSmul σ c` acts on vertices as {lean}`σ.symm`. -/
 @[simp]
 theorem markedGraphIsoPermSmul_symm_apply (σ : Equiv.Perm V)
     (c : RelationalConfiguration markedGraphLanguage V) (v : V) :
     (markedGraphIsoPermSmul σ c).symm v = σ.symm v :=
   (rfl)
 
-/-- Every atom of the language of marked graphs is an adjacency atom `adj(u, v)` or a marking
-atom `mark(v)`. -/
+/-- Every atom of the language of marked graphs is an adjacency atom $`\operatorname{adj}(u, v)` or
+a marking atom $`\operatorname{mark}(v)`. -/
 @[elab_as_elim]
 theorem Atom.induction_markedGraph {motive : Atom markedGraphLanguage V → Prop}
     (adj : ∀ u v : V, motive (atom adjSymb ![u, v])) (mark : ∀ v : V, motive (atom markSymb ![v]))
@@ -225,14 +241,14 @@ theorem ext_markedGraph {c d : RelationalConfiguration markedGraphLanguage V}
 
 /-! ### Marked trees -/
 
-/-- The **marked trees**: the codes whose relation is symmetric and irreflexive, whose graph is a
+/-- The *marked trees*: the codes whose relation is symmetric and irreflexive, whose graph is a
 tree (connected and acyclic), and which mark exactly one vertex. -/
 def markedTreeClass : Set (RelationalConfiguration markedGraphLanguage V) :=
   {c | (∀ u v, codeRel adjSymb c u v → codeRel adjSymb c v u) ∧
     (∀ v, ¬ codeRel adjSymb c v v) ∧
     (markedGraph c).IsTree ∧ ∃! v, IsMarked c v}
 
-/-- Unfolding lemma for `markedTreeClass`. -/
+/-- Unfolding lemma for {name}`markedTreeClass`. -/
 theorem mem_markedTreeClass {c : RelationalConfiguration markedGraphLanguage V} :
     c ∈ markedTreeClass ↔ (∀ u v, codeRel adjSymb c u v → codeRel adjSymb c v u) ∧
     (∀ v, ¬ codeRel adjSymb c v v) ∧
@@ -302,12 +318,13 @@ end Measurable
 
 /-! ### The cover graph of a coded order -/
 
-/-- In the code of a preorder, `RelCovBy` for the relation of `leSymb` is Mathlib's `CovBy`. -/
+/-- In the code of a preorder, {name}`RelCovBy` for the relation of {name}`leSymb` is Mathlib's
+{name}`CovBy`. -/
 theorem relCovBy_codeRel_leSymb_ofStructure_orderStructure {α : Type*} [Preorder α] {u v : α} :
     RelCovBy (codeRel leSymb (@ofStructure Language.order α (orderStructure α))) u v ↔ u ⋖ v := by
   rw [codeRel_leSymb_ofStructure_orderStructure, relCovBy_le_iff_covBy]
 
-/-- The marked graph of a relation `r` read as an order: `u` and `v` are related when one
+/-- The marked graph of a relation {lean}`r` read as an order: $`u` and $`v` are related when one
 covers the other, and the least elements, those below every element, are marked. -/
 @[instance_reducible]
 def coverStructure (r : V → V → Prop) : markedGraphLanguage.Structure V where
@@ -315,26 +332,26 @@ def coverStructure (r : V → V → Prop) : markedGraphLanguage.Structure V wher
     | .adj => fun x => RelCovBy r (x 0) (x 1) ∨ RelCovBy r (x 1) (x 0)
     | .mark => fun x => ∀ w, r (x 0) w
 
-/-- The adjacency relation of `coverStructure r`: one entry covers the other. -/
+/-- The adjacency relation of {lean}`coverStructure r`: one entry covers the other. -/
 theorem coverStructure_relMap_adj (r : V → V → Prop) (x : Fin 2 → V) :
     @Structure.RelMap markedGraphLanguage V (coverStructure r) 2 adjSymb x ↔
       RelCovBy r (x 0) (x 1) ∨ RelCovBy r (x 1) (x 0) :=
   -- The `adj` branch of the pattern match defining `coverStructure`.
   Iff.rfl
 
-/-- The marking predicate of `coverStructure r`: the entry lies below every element. -/
+/-- The marking predicate of {lean}`coverStructure r`: the entry lies below every element. -/
 theorem coverStructure_relMap_mark (r : V → V → Prop) (x : Fin 1 → V) :
     @Structure.RelMap markedGraphLanguage V (coverStructure r) 1 markSymb x ↔ ∀ w, r (x 0) w :=
   -- The `mark` branch of the pattern match defining `coverStructure`.
   Iff.rfl
 
-/-- The **cover graph** of a coded order `c`, with its least elements marked: the code of
-`coverStructure (codeRel leSymb c)`. -/
+/-- The *cover graph* of a coded order {lean}`c`, with its least elements marked: the code of
+{lean}`coverStructure (codeRel leSymb c)`. -/
 noncomputable def coverGraphCode (c : RelationalConfiguration Language.order V) :
     RelationalConfiguration markedGraphLanguage V :=
   @ofStructure markedGraphLanguage V (coverStructure (codeRel leSymb c))
 
-/-- The cover graph relates `u` and `v` when one covers the other. -/
+/-- The cover graph relates {lean}`u` and {lean}`v` when one covers the other. -/
 @[simp]
 theorem codeRel_coverGraphCode (c : RelationalConfiguration Language.order V) (u v : V) :
     codeRel adjSymb (coverGraphCode c) u v ↔
@@ -349,9 +366,9 @@ theorem isMarked_coverGraphCode (c : RelationalConfiguration Language.order V) (
   rw [coverGraphCode, @isMarked_ofStructure _ (coverStructure _), coverStructure_relMap_mark,
     Matrix.cons_val_fin_one]
 
-/-- **Each adjacency coordinate of the cover-graph map is the indicator of a closed set**: the
-codes in which one of `u`, `v` lies strictly below the other with no vertex strictly between, an
-intersection, over the vertices, of conditions on finitely many coordinates. -/
+/-- *Each adjacency coordinate of the cover-graph map is the indicator of a closed set*: the codes
+in which one of {lean}`u`, {lean}`v` lies strictly below the other with no vertex strictly between,
+an intersection, over the vertices, of conditions on finitely many coordinates. -/
 theorem isClosed_setOf_codeRel_coverGraphCode (u v : V) :
     IsClosed {c : RelationalConfiguration Language.order V |
       codeRel adjSymb (coverGraphCode c) u v} := by
@@ -367,8 +384,8 @@ theorem isClosed_setOf_codeRel_coverGraphCode (u v : V) :
   simp only [codeRel_coverGraphCode, ofPred_or]
   exact (hC u v).union (hC v u)
 
-/-- **The cover-graph map is measurable** on a countable carrier: each adjacency coordinate is
-the indicator of a closed set of codes (`isClosed_setOf_codeRel_coverGraphCode`), and each marking
+/-- *The cover-graph map is measurable* on a countable carrier: each adjacency coordinate is the
+indicator of a closed set of codes ({name}`isClosed_setOf_codeRel_coverGraphCode`), and each marking
 coordinate is a countable intersection of conditions on single coordinates. -/
 theorem measurable_coverGraphCode [Countable V] :
     Measurable (coverGraphCode : RelationalConfiguration Language.order V → _) := by
@@ -381,7 +398,7 @@ theorem measurable_coverGraphCode [Countable V] :
     simp only [preimage, mem_singleton_iff, ← isMarked_iff, isMarked_coverGraphCode, ofPred_forall]
     exact MeasurableSet.iInter fun w => measurableSet_setOf_codeRel leSymb x w
 
-/-- **The cover-graph map commutes with relabelling.** -/
+/-- *The cover-graph map commutes with relabelling.* -/
 theorem coverGraphCode_perm_smul (σ : Equiv.Perm V) (c : RelationalConfiguration Language.order V) :
     coverGraphCode (σ • c) = σ • coverGraphCode c := by
   refine ext_markedGraph (fun x y => ?_) fun x => ?_
@@ -394,7 +411,7 @@ theorem coverGraphCode_perm_smul (σ : Equiv.Perm V) (c : RelationalConfiguratio
     simp only [codeRel_perm_smul]
     exact ⟨fun h w => by simpa using h (σ w), fun h w => h (σ.symm w)⟩
 
-/-- **The cover-graph map preserves isomorphism.** -/
+/-- *The cover-graph map preserves isomorphism.* -/
 theorem isoSetoid_coverGraphCode {c d : RelationalConfiguration Language.order V}
     (h : isoSetoid Language.order V c d) :
     isoSetoid markedGraphLanguage V (coverGraphCode c) (coverGraphCode d) := by
@@ -404,14 +421,15 @@ theorem isoSetoid_coverGraphCode {c d : RelationalConfiguration Language.order V
 
 /-! ### The cover graph of a coded tree -/
 
-/-- The graph of the cover-graph code of `c` is the cover graph of the relation of `c`. -/
+/-- The graph of the cover-graph code of {lean}`c` is the cover graph of the relation of {lean}`c`.
+-/
 theorem markedGraph_coverGraphCode (c : RelationalConfiguration Language.order V) :
     markedGraph (coverGraphCode c) = SimpleGraph.fromRel (RelCovBy (codeRel leSymb c)) := by
   ext u v
   rw [markedGraph_adj, SimpleGraph.fromRel_adj, codeRel_coverGraphCode, codeRel_coverGraphCode]
   tauto
 
-/-- **The cover graph of a coded tree is a marked tree**: a tree with its least element as its
+/-- *The cover graph of a coded tree is a marked tree*: a tree with its least element as its
 only marked vertex. -/
 theorem coverGraphCode_mem_markedTreeClass {c : RelationalConfiguration Language.order V}
     (hc : c ∈ treeClass) : coverGraphCode c ∈ markedTreeClass := by
@@ -429,9 +447,9 @@ theorem coverGraphCode_mem_markedTreeClass {c : RelationalConfiguration Language
   · exact (isMarked_coverGraphCode c a).2 ha
   · exact antisymm_of _ ((isMarked_coverGraphCode c b).1 hb a) (ha b)
 
-/-- **Isomorphic cover graphs come from isomorphic coded trees**: a relabelling carrying the cover
-graph of `c` to that of `d` maps the least element of `c` to that of `d`, so it is an
-isomorphism of the orders. -/
+/-- *Isomorphic cover graphs come from isomorphic coded trees*: a relabelling carrying the cover
+graph of {lean}`c` to that of {lean}`d` maps the least element of {lean}`c` to that of {lean}`d`, so
+it is an isomorphism of the orders. -/
 theorem isoSetoid_of_isoSetoid_coverGraphCode {c d : RelationalConfiguration Language.order V}
     (hc : c ∈ treeClass) (hd : d ∈ treeClass)
     (h : isoSetoid markedGraphLanguage V (coverGraphCode c) (coverGraphCode d)) :
@@ -462,7 +480,7 @@ theorem isoSetoid_of_isoSetoid_coverGraphCode {c d : RelationalConfiguration Lan
   ext x y
   rw [codeRel_perm_smul, ← hrel, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **The cover-graph map reduces isomorphism of coded trees to isomorphism of marked trees**:
+/-- *The cover-graph map reduces isomorphism of coded trees to isomorphism of marked trees*:
 two coded trees are isomorphic exactly when their cover graphs are. -/
 theorem isoSetoid_coverGraphCode_iff {c d : RelationalConfiguration Language.order V}
     (hc : c ∈ treeClass) (hd : d ∈ treeClass) :
@@ -470,8 +488,8 @@ theorem isoSetoid_coverGraphCode_iff {c d : RelationalConfiguration Language.ord
       isoSetoid Language.order V c d :=
   ⟨isoSetoid_of_isoSetoid_coverGraphCode hc hd, isoSetoid_coverGraphCode⟩
 
-/-- **Countable marked trees are Borel complete** (Friedman–Stanley): the measurable cover-graph
-map reduces isomorphism on `treeClass` to isomorphism on `markedTreeClass`. -/
+/-- *Countable marked trees are Borel complete* (Friedman–Stanley): the measurable cover-graph
+map reduces isomorphism on {name}`treeClass` to isomorphism on {name}`markedTreeClass`. -/
 theorem borelComplete_markedTreeClass : BorelComplete (markedTreeClass (V := ℕ)) :=
   borelComplete_treeClass.of_borelReducible <|
     borelReducible_classIso_of_mapsTo measurable_coverGraphCode

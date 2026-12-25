@@ -9,28 +9,34 @@ public import TauCeti.ModelTheory.Algebra.Ring.Hom
 public import TauCeti.ModelTheory.Algebra.ValuedField.Language
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.Valuation.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpreting the residue field in a valued field
 
-Let `K` be a field with a valuation subring `V`, viewed as a `valLang`-structure through
-`ValuationSubring.valStructure`, and let `k = IsLocalRing.ResidueField V`. The residue field is
-interpretable in `K` without parameters: its elements are represented by the elements of `V`,
-and two elements of `V` represent the same residue exactly when their difference is not a
-unit of `V`, that is, when it does not divide `1`.
+Let $`K` be a field with a valuation subring $`V`, viewed as a {name}`TauCeti.valLang`-structure
+through {name}`ValuationSubring.valStructure`, and let $`k` be {name}`IsLocalRing.ResidueField` of
+$`V`. The residue field is interpretable in $`K` without parameters: its elements are represented by
+the elements of $`V`, and two elements of $`V` represent the same residue exactly when their
+difference is not a unit of $`V`, that is, when it does not divide $`1`.
 
-This file makes the interpretation explicit. For a formula `φ` in the language of rings,
-`φ.toResidue` is the `valLang`-formula obtained by relativizing every quantifier to `V`,
-written `1 ∣ x`, and replacing every equation `s = t` by `¬ (s - t ∣ 1)`. It is defined by
-recursion on `φ`, uniformly in the valued field.
+This file makes the interpretation explicit. For a formula $`\varphi` in the language of rings,
+{forward_lean (ns := FirstOrder.Language.BoundedFormula)}`toResidue φ` is the
+{name}`TauCeti.valLang`-formula obtained by relativizing every quantifier to $`V`, written
+$`1 \mid x`, and replacing every equation $`s = t` by $`\neg (s - t \mid 1)`. It is defined by
+recursion on $`\varphi`, uniformly in the valued field.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.realize_toResidue`: for elements of `V`, `φ.toResidue`
-  holds in `K` exactly when `φ` holds in `k` at their residues.
-* `FirstOrder.Language.Sentence.realize_toResidue`: a ring sentence `φ` holds in `k` exactly
-  when the `valLang`-sentence `φ.toResidue` holds in `K`.
-* `FirstOrder.Language.ElementarilyEquivalent.residueField`: elementarily equivalent valued
+* {forward}`FirstOrder.Language.BoundedFormula.realize_toResidue`: for elements of $`V`,
+  {forward_lean (ns := FirstOrder.Language.BoundedFormula)}`toResidue φ` holds in $`K` exactly when
+  $`\varphi` holds in $`k` at their residues.
+* {forward}`FirstOrder.Language.Sentence.realize_toResidue`: a ring sentence $`\varphi` holds in
+  $`k` exactly when the {name}`TauCeti.valLang`-sentence
+  {forward_lean (ns := FirstOrder.Language.BoundedFormula)}`toResidue φ` holds in $`K`.
+* {forward}`FirstOrder.Language.ElementarilyEquivalent.residueField`: elementarily equivalent valued
   fields have elementarily equivalent residue fields.
 
 The interpretation is the first half of the passage from the theory of a valued field to the
@@ -39,9 +45,9 @@ compares valued fields.
 
 ## References
 
-* L. van den Dries, *Lectures on the model theory of valued fields*, in *Model Theory in Algebra,
-  Analysis and Arithmetic*, Lecture Notes in Math. 2111, Springer, 2014. The language `L_val`
-  is its Definition 3.26.
+* L. van den Dries, _Lectures on the model theory of valued fields_, in *Model Theory in Algebra,
+  Analysis and Arithmetic*, Lecture Notes in Math. 2111, Springer, 2014. The language
+  $`L_{\mathrm{val}}` is its Definition 3.26.
 -/
 
 public section
@@ -57,8 +63,8 @@ open TauCeti
 variable {α : Type*}
 
 /-- The interpretation of a ring formula in the residue field of a valued field. Quantifiers are
-relativized to the valuation ring, the elements `x` with `1 ∣ x`, and an equation `s = t`
-becomes `¬ (s - t ∣ 1)`: the difference of two elements of the valuation ring is a nonunit
+relativized to the valuation ring, the elements $`x` with $`1 \mid x`, and an equation $`s = t`
+becomes $`\neg (s - t \mid 1)`: the difference of two elements of the valuation ring is a nonunit
 exactly when they have the same residue. -/
 def toResidue : ∀ {n}, Language.ring.BoundedFormula α n → valLang.BoundedFormula α n
   | _, falsum => falsum
@@ -69,26 +75,27 @@ def toResidue : ∀ {n}, Language.ring.BoundedFormula α n → valLang.BoundedFo
   | n, all φ => ∀' (valDvd.boundedFormula₂ (LHom.sumInl.onTerm 1) (var (Sum.inr (Fin.last n))) ⟹
       φ.toResidue)
 
-/-- `toResidue` sends `⊥` to `⊥`. -/
+/-- {name}`toResidue` sends {lean}`(⊥ : Language.ring.BoundedFormula α n)` to
+{lean}`(⊥ : Language.ring.BoundedFormula α n)`. -/
 @[simp]
 theorem toResidue_falsum {n : ℕ} :
     (falsum : Language.ring.BoundedFormula α n).toResidue = falsum := by
   rw [toResidue]
 
-/-- `toResidue` sends an equation `t₁ = t₂` to `¬ (t₁ - t₂ ∣ 1)`. -/
+/-- {name}`toResidue` sends an equation $`t_1 = t_2` to $`\neg (t_1 - t_2 \mid 1)`. -/
 @[simp]
 theorem toResidue_equal {n : ℕ} (t₁ t₂ : Language.ring.Term (α ⊕ Fin n)) :
     (equal t₁ t₂).toResidue =
       ∼(valDvd.boundedFormula₂ (LHom.sumInl.onTerm (t₁ + -t₂)) (LHom.sumInl.onTerm 1)) := by
   rw [toResidue]
 
-/-- `toResidue` commutes with implication. -/
+/-- {name}`toResidue` commutes with implication. -/
 @[simp]
 theorem toResidue_imp {n : ℕ} (φ ψ : Language.ring.BoundedFormula α n) :
     (φ.imp ψ).toResidue = φ.toResidue.imp ψ.toResidue := by
   rw [toResidue]
 
-/-- `toResidue` relativizes a universal quantifier to the elements `x` with `1 ∣ x`. -/
+/-- {name}`toResidue` relativizes a universal quantifier to the elements $`x` with $`1 \mid x`. -/
 @[simp]
 theorem toResidue_all {n : ℕ} (φ : Language.ring.BoundedFormula α (n + 1)) :
     φ.all.toResidue = ∀' (valDvd.boundedFormula₂ (LHom.sumInl.onTerm 1)
@@ -97,8 +104,8 @@ theorem toResidue_all {n : ℕ} (φ : Language.ring.BoundedFormula α (n + 1)) :
 
 variable {K : Type*} [Field K] (V : ValuationSubring K)
 
-/-- Realizing a ring term of the valued field `K`, read as a `valLang`-term, at elements of `V`
-gives an element of `V`: the realization of the term in `V`. -/
+/-- Realizing a ring term of the valued field {lean}`K`, read as a {name}`valLang`-term, at elements
+of {lean}`V` gives an element of {lean}`V`: the realization of the term in {lean}`V`. -/
 private theorem realize_onTerm_val {β : Type*} (t : Language.ring.Term β) (w : β → V) :
     @Term.realize valLang K V.valStructure β (Subtype.val ∘ w) (LHom.sumInl.onTerm t) =
       (t.realize w : V) := by
@@ -108,7 +115,7 @@ private theorem realize_onTerm_val {β : Type*} (t : Language.ring.Term β) (w :
   exact HomClass.realize_term V.subtype
 
 /-- A difference of elements of a valuation ring is a nonunit exactly when the two elements have
-the same residue; in `valLang`, the difference does not divide `1`. -/
+the same residue; in {name}`valLang`, the difference does not divide $`1`. -/
 private theorem not_relMap_valDvd_sub_one_iff (x y : V) :
     ¬ @Structure.RelMap valLang K V.valStructure 2 valDvd ![(↑(x + -y) : K), ((1 : V) : K)] ↔
       IsLocalRing.residue V x = IsLocalRing.residue V y := by
@@ -118,8 +125,8 @@ private theorem not_relMap_valDvd_sub_one_iff (x y : V) :
   refine not_congr ⟨fun ⟨a, ha, h⟩ ↦ ⟨⟨a, ha⟩, Subtype.ext (by simpa using h)⟩,
     fun ⟨b, hb⟩ ↦ ⟨b, b.property, by simpa using congrArg Subtype.val hb⟩⟩
 
-/-- The relativizing guard of `toResidue`: the new variable `x` satisfies `1 ∣ x` exactly when it
-lies in `V`. -/
+/-- The relativizing guard of {name}`toResidue`: the new variable {lean}`x` satisfies $`1 \mid x`
+exactly when it lies in {lean}`V`. -/
 private theorem realize_valDvd_one_snoc_last {n : ℕ} (w : α → K) (ys : Fin n → K) (x : K) :
     @BoundedFormula.Realize valLang K V.valStructure α (n + 1)
         (valDvd.boundedFormula₂ (LHom.sumInl.onTerm 1) (var (Sum.inr (Fin.last n))))
@@ -130,9 +137,9 @@ private theorem realize_valDvd_one_snoc_last {n : ℕ} (w : α → K) (ys : Fin 
     Fin.snoc_last]
   exact V.valStructure_relMap_valDvd_one_iff x
 
-/-- **The residue field is interpretable.** For elements of the valuation ring `V`, the
-`valLang`-formula `φ.toResidue` holds in the valued field `K` exactly when the ring formula `φ`
-holds in the residue field at their residues. -/
+/-- *The residue field is interpretable.* For elements of the valuation ring {lean}`V`, the
+{name}`valLang`-formula {lean}`φ.toResidue` holds in the valued field {lean}`K` exactly when the
+ring formula {lean}`φ` holds in the residue field at their residues. -/
 @[simp]
 theorem realize_toResidue {n : ℕ} (φ : Language.ring.BoundedFormula α n) (v : α → V)
     (xs : Fin n → V) :
@@ -170,9 +177,9 @@ open TauCeti
 
 variable {α : Type*} {K : Type*} [Field K] (V : ValuationSubring K)
 
-/-- For elements of the valuation ring `V`, the `valLang`-formula `φ.toResidue` holds in the
-valued field `K` exactly when the ring formula `φ` holds in the residue field at their
-residues. -/
+/-- For elements of the valuation ring {lean}`V`, the {name}`valLang`-formula {lean}`φ.toResidue`
+holds in the valued field {lean}`K` exactly when the ring formula {lean}`φ` holds in the residue
+field at their residues. -/
 @[simp]
 theorem Formula.realize_toResidue (φ : Language.ring.Formula α) (v : α → V) :
     @Formula.Realize valLang K V.valStructure α φ.toResidue (Subtype.val ∘ v) ↔
@@ -182,8 +189,9 @@ theorem Formula.realize_toResidue (φ : Language.ring.Formula α) (v : α → V)
     ← Unique.eq_default (IsLocalRing.residue V ∘ (default : Fin 0 → V))]
   exact BoundedFormula.realize_toResidue V φ v default
 
-/-- **The residue field is interpretable.** A ring sentence `φ` holds in the residue field of a
-valued field `K` exactly when the `valLang`-sentence `φ.toResidue` holds in `K`. -/
+/-- *The residue field is interpretable.* A ring sentence {lean}`φ` holds in the residue field of a
+valued field {lean}`K` exactly when the {name}`valLang`-sentence {lean}`φ.toResidue` holds in
+{lean}`K`. -/
 @[simp]
 theorem Sentence.realize_toResidue (φ : Language.ring.Sentence) :
     @Sentence.Realize valLang K V.valStructure φ.toResidue ↔ IsLocalRing.ResidueField V ⊨ φ := by

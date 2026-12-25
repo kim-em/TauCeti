@@ -11,29 +11,33 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Rademacher
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein distances to Gaussian laws on the real line
 
-A real Gaussian law `N(m, v)` has finite moments of every finite order. So it lies in the
-finite-moment component of the `p`-Wasserstein distance for every finite `p`: by
-`TauCeti.hasFiniteMoment_iff_wassersteinEDist_ne_top_of_hasFiniteMoment`, a probability law on `ℝ`
-is at finite `W_p`-distance from `N(m, v)` exactly when it has a finite `p`-th moment.
+A real Gaussian law $`N(m, v)` has finite moments of every finite order. So it lies in the
+finite-moment component of the $`p`-Wasserstein distance for every finite $`p`: by
+{name}`TauCeti.hasFiniteMoment_iff_wassersteinEDist_ne_top_of_hasFiniteMoment`, a probability law on
+$`\mathbb{R}` is at finite $`W_p`-distance from $`N(m, v)` exactly when it has a finite $`p`-th
+moment.
 
-The distance from `N(m, v)` to the unit mass at its mean is the mean absolute deviation, so
-`W₁(δ_m, N(m, v)) = √(2v/π)`. The distance from `N(0, v)` to the Rademacher law, with masses
-`1/2` at `±1`, is `E | |X| - 1 |`, an instance of the formula
-`TauCeti.wassersteinEDist_rademacherMeasure_of_isNegInvariant` for symmetric laws. These values
-are the reference points against which bounds on the distance to the standard normal law, such as
-those of Stein's method, are tested.
+The distance from $`N(m, v)` to the unit mass at its mean is the mean absolute deviation, so
+$`W_1(\delta_m, N(m, v)) = \sqrt{2v/\pi}`. The distance from $`N(0, v)` to the Rademacher law, with
+masses $`1/2` at $`\pm1`, is $`\mathbb{E}\,\bigl|\,|X| - 1\,\bigr|`, an instance of the formula
+{name}`TauCeti.wassersteinEDist_rademacherMeasure_of_isNegInvariant` for symmetric laws. These
+values are the reference points against which bounds on the distance to the standard normal law,
+such as those of Stein's method, are tested.
 
 ## Main results
 
-* `TauCeti.hasFiniteMoment_gaussianReal`: a real Gaussian law has a finite `p`-th moment for every
-  finite `p`.
-* `TauCeti.wassersteinEDist_dirac_gaussianReal`: `W₁(δ_m, N(m, v)) = √(2v/π)`.
-* `TauCeti.wassersteinEDist_rademacherMeasure_gaussianReal`: the `W₁`-distance from the
-  Rademacher law to `N(0, v)` is `E | |X| - 1 |`.
+* {forward}`TauCeti.hasFiniteMoment_gaussianReal`: a real Gaussian law has a finite $`p`-th moment
+  for every finite $`p`.
+* {forward}`TauCeti.wassersteinEDist_dirac_gaussianReal`: $`W_1(\delta_m, N(m, v)) = \sqrt{2v/\pi}`.
+* {forward}`TauCeti.wassersteinEDist_rademacherMeasure_gaussianReal`: the $`W_1`-distance from the
+  Rademacher law to $`N(0, v)` is $`\mathbb{E}\,\bigl|\,|X| - 1\,\bigr|`.
 -/
 
 public section
@@ -43,13 +47,13 @@ open scoped NNReal ENNReal
 
 namespace TauCeti
 
-/-- A real Gaussian law has a finite `p`-th moment for every finite exponent `p`. -/
+/-- A real Gaussian law has a finite {lean}`p`-th moment for every finite exponent {lean}`p`. -/
 theorem hasFiniteMoment_gaussianReal {p : ℝ≥0∞} (hp : p ≠ ∞) (m : ℝ) (v : ℝ≥0) :
     HasFiniteMoment p (gaussianReal m v) :=
   hasFiniteMoment_iff_memLp_id.2 (memLp_id_gaussianReal' p hp)
 
-/-- The `1`-Wasserstein distance from a Gaussian law to the unit mass at its mean is its mean
-absolute deviation: `W₁(δ_m, N(m, v)) = E|X - m| = √(2v/π)`. -/
+/-- The $`1`-Wasserstein distance from a Gaussian law to the unit mass at its mean is its mean
+absolute deviation: $`W_1(\delta_m, N(m, v)) = E|X - m| = \sqrt{2v/\pi}`. -/
 theorem wassersteinEDist_dirac_gaussianReal (m : ℝ) (v : ℝ≥0) :
     wassersteinEDist 1 (Measure.dirac m) (gaussianReal m v) = ENNReal.ofReal √(2 * v / π) := by
   have hint : Integrable (fun x : ℝ => |x - m|) (gaussianReal m v) :=
@@ -62,8 +66,9 @@ theorem wassersteinEDist_dirac_gaussianReal (m : ℝ) (v : ℝ≥0) :
   refine lintegral_congr fun x => ?_
   rw [eNorm_eq_self, edist_dist, Real.dist_eq, abs_sub_comm]
 
-/-- The Rademacher law, with masses `1/2` at `±1`, is at `1`-Wasserstein distance
-`E | |X| - 1 |` from a centred Gaussian law `X ∼ N(0, v)`, for every `v`. -/
+/-- The Rademacher law, with masses $`1/2` at $`\pm1`, is at $`1`-Wasserstein distance
+$`\mathbb{E}\,\bigl|\,|X| - 1\,\bigr|` from a centred Gaussian law $`X \sim N(0, v)`, for every
+{lean}`v`. -/
 theorem wassersteinEDist_rademacherMeasure_gaussianReal (v : ℝ≥0) :
     wassersteinEDist 1 Probability.rademacherMeasure (gaussianReal 0 v) =
       ENNReal.ofReal (∫ x, |(|x| - 1)| ∂gaussianReal 0 v) :=

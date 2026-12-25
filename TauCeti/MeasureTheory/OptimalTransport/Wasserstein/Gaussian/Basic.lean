@@ -9,6 +9,9 @@ public import TauCeti.MeasureTheory.OptimalTransport.Brenier
 public import TauCeti.Probability.Distributions.Gaussian.PosDefMap
 
 import Mathlib.Probability.Distributions.Gaussian.Fernique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein distance between Gaussian laws
@@ -20,15 +23,16 @@ covariance term.
 
 ## Main results
 
-* `TauCeti.Probability.isKantorovichOptimalTransportMap_affineGeometricMean`: the standard
+* {forward}`TauCeti.Probability.isKantorovichOptimalTransportMap_affineGeometricMean`: the standard
   positive affine Gaussian map is optimal for the half squared-distance cost.
-* `TauCeti.wassersteinEDist_two_multivariateGaussian_rpow_two`: the closed formula for the square
-  of the quadratic Wasserstein distance.
-* `TauCeti.wassersteinEDist_two_multivariateGaussian`: the corresponding square-root formula.
+* {forward}`TauCeti.wassersteinEDist_two_multivariateGaussian_rpow_two`: the closed formula for the
+  square of the quadratic Wasserstein distance.
+* {forward}`TauCeti.wassersteinEDist_two_multivariateGaussian`: the corresponding square-root
+  formula.
 
 ## References
 
-* C. R. Givens and R. M. Shortt, *A class of Wasserstein metrics for probability distributions*,
+* C. R. Givens and R. M. Shortt, _A class of Wasserstein metrics for probability distributions_,
   Michigan Math. J. 31 (1984), 231–240.
 -/
 
@@ -44,15 +48,17 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The closed-form Gaussian (Bures) expression
-`‖m₁ - m₂‖² + tr S₁ + tr S₂ - 2 tr (S₁^(1/2) S₂ S₁^(1/2))^(1/2)` in the means and covariances.
-For arbitrary matrices it is only an algebraic expression; when `S₁` is positive definite and `S₂`
-is positive semidefinite it is the squared quadratic Wasserstein distance between the Gaussian
-laws with these parameters (`wassersteinEDist_two_multivariateGaussian_rpow_two`). -/
+$`\|m_1 - m_2\|^2 + \operatorname{tr} S_1 + \operatorname{tr} S_2 - 2 \operatorname{tr} (S_1^{1/2} S_2 S_1^{1/2})^{1/2}`
+in the means and covariances. For arbitrary matrices it is only an algebraic expression; when
+{lean}`S₁` is positive definite and {lean}`S₂` is positive semidefinite it is the squared quadratic
+Wasserstein distance between the Gaussian laws with these parameters
+({forward}`wassersteinEDist_two_multivariateGaussian_rpow_two`).
+-/
 def gaussianWassersteinSq (m₁ m₂ : EuclideanSpace ℝ ι) (S₁ S₂ : Matrix ι ι ℝ) : ℝ :=
   ‖m₁ - m₂‖ ^ 2 + Matrix.trace S₁ + Matrix.trace S₂ -
     2 * Matrix.trace (CFC.sqrt (CFC.sqrt S₁ * S₂ * CFC.sqrt S₁))
 
-/-- Unfolds `gaussianWassersteinSq` to its defining Bures expression. -/
+/-- Unfolds {name}`gaussianWassersteinSq` to its defining Bures expression. -/
 theorem gaussianWassersteinSq_def (m₁ m₂ : EuclideanSpace ℝ ι) (S₁ S₂ : Matrix ι ι ℝ) :
     gaussianWassersteinSq m₁ m₂ S₁ S₂ =
       ‖m₁ - m₂‖ ^ 2 + Matrix.trace S₁ + Matrix.trace S₂ -

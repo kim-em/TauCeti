@@ -10,60 +10,66 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.Analysis.Calculus.Gradient
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent space of the Wasserstein space
 
-Let `E` be a finite-dimensional real inner product space and `μ` a measure on `E`. The *tangent
-space* of the quadratic Wasserstein space at `μ` is the closure in `L²(μ; E)` of the gradients
-`∇φ` of smooth compactly supported functions `φ : E → ℝ`,
+Let $`E` be a finite-dimensional real inner product space and $`\mu` a measure on $`E`. The *tangent
+space* of the quadratic Wasserstein space at $`\mu` is the closure in $`L^2(\mu; E)` of the
+gradients $`\nabla\varphi` of smooth compactly supported functions $`\varphi : E \to \mathbb{R}`,
 
-`Tan_μ P₂(E) = closure {∇φ | φ ∈ C_c^∞(E)}`.
+$`\operatorname{Tan}_\mu P_2(E) = \overline{\{\nabla\varphi \mid \varphi \in C_c^\infty(E)\}}`.
 
-It is the space of velocity fields of the continuity equation `∂ₜ μₜ + div (vₜ μₜ) = 0` that
-are relevant to Wasserstein geometry. A field `v ∈ L²(μ; E)` enters the continuity equation
-only through its divergence `div (v μ)`, the distribution `φ ↦ -∫ ⟨∇φ, v⟩ dμ`, so two fields
-with the same divergence move `μ` in the same way. The orthogonal complement of the tangent
-space consists exactly of the fields with `div (w μ) = 0`, that is
-`∫ ⟨∇φ, w⟩ dμ = 0` for every test function `φ`. Hence the orthogonal projection onto the
-tangent space keeps the divergence of a field, and among all fields with the divergence of `v`
-the projection of `v` is the unique one of least `L²(μ)` norm. A field lies in the tangent space
-exactly when adding a divergence-free field never decreases its norm. These are the facts behind
-the minimal-velocity representation of an absolutely continuous curve of measures, and behind
-the Wasserstein subdifferential calculus built on it.
+It is the space of velocity fields of the continuity equation
+$`\partial_t \mu_t + \operatorname{div}(v_t \mu_t) = 0` that are relevant to Wasserstein geometry. A
+field $`v \in L^2(\mu; E)` enters the continuity equation only through its divergence
+$`\operatorname{div}(v(\mu))`, the distribution
+$`\varphi \mapsto -\int \langle \nabla\varphi, v\rangle \, d\mu`, so two fields with the same
+divergence move $`\mu` in the same way. The orthogonal complement of the tangent space consists
+exactly of the fields with $`\operatorname{div}(w(\mu)) = 0`, that is
+$`\int \langle \nabla\varphi, w\rangle \, d\mu = 0` for every test function $`\varphi`. Hence the
+orthogonal projection onto the tangent space keeps the divergence of a field, and among all fields
+with the divergence of $`v` the projection of $`v` is the unique one of least $`L^2(\mu)` norm. A
+field lies in the tangent space exactly when adding a divergence-free field never decreases its
+norm. These are the facts behind the minimal-velocity representation of an absolutely continuous
+curve of measures, and behind the Wasserstein subdifferential calculus built on it.
 
-Following the convention of the continuity equation, the pairing `⟨∇φ (x), w (x)⟩` is written as
-the Fréchet derivative `fderiv ℝ φ x (w x)`. As for the continuity equation, `E` is
-finite-dimensional: in infinite dimensions every compactly supported continuous function
-vanishes, and the tangent space is built from cylindrical functions instead, which is not done
-here. No moment condition on `μ` is needed for the definition, only finiteness on compact sets
-for gradients of test functions to be square integrable.
+Following the convention of the continuity equation, the pairing
+$`\langle\nabla\varphi (x), w (x)\rangle` is written as the Fréchet derivative
+$`\operatorname{fderiv}(\mathbb{R}, \varphi, x, w(x))`. As for the continuity equation, $`E` is
+finite-dimensional: in infinite dimensions every compactly supported continuous function vanishes,
+and the tangent space is built from cylindrical functions instead, which is not done here. No moment
+condition on $`\mu` is needed for the definition, only finiteness on compact sets for gradients of
+test functions to be square integrable.
 
 ## Main definitions
 
-* `TauCeti.wassersteinTangentSpace μ`: the tangent space `Tan_μ P₂(E)`, a closed subspace of
-  `L²(μ; E)`.
+* {forward}`TauCeti.wassersteinTangentSpace` $`\mu`: the tangent space
+  $`\operatorname{Tan}_\mu P_2(E)`, a closed subspace of $`L^2(\mu; E)`.
 
 ## Main results
 
-* `TauCeti.toLp_gradient_mem_wassersteinTangentSpace`: the gradient of a test function is
+* {forward}`TauCeti.toLp_gradient_mem_wassersteinTangentSpace`: the gradient of a test function is
   tangent.
-* `TauCeti.wassersteinTangentSpace_le_iff`: the tangent space is the least closed subspace of
-  `L²(μ; E)` containing the gradients of test functions.
-* `TauCeti.mem_orthogonal_wassersteinTangentSpace_iff`: the orthogonal complement of the
-  tangent space consists of the fields `w` with `div (w μ) = 0`.
-* `TauCeti.integral_fderiv_starProjection_wassersteinTangentSpace`: the projection onto the
+* {forward}`TauCeti.wassersteinTangentSpace_le_iff`: the tangent space is the least closed subspace
+  of $`L^2(\mu; E)` containing the gradients of test functions.
+* {forward}`TauCeti.mem_orthogonal_wassersteinTangentSpace_iff`: the orthogonal complement of the
+  tangent space consists of the fields $`w` with $`\operatorname{div}(w(\mu)) = 0`.
+* {forward}`TauCeti.integral_fderiv_starProjection_wassersteinTangentSpace`: the projection onto the
   tangent space preserves the divergence.
-* `TauCeti.starProjection_wassersteinTangentSpace_eq_iff`: the projection of `v` is the unique
-  tangent field with the divergence of `v`.
-* `TauCeti.starProjection_wassersteinTangentSpace_eq_of_integral_fderiv_eq`: the projection of a
-  field depends only on its divergence.
-* `TauCeti.norm_starProjection_wassersteinTangentSpace_le` and
-  `TauCeti.eq_starProjection_wassersteinTangentSpace_of_norm_le`: the projection of `v` is the
-  unique field of least norm with the divergence of `v`.
-* `TauCeti.mem_wassersteinTangentSpace_iff_forall_norm_le`: a field is tangent if and only if
-  adding a divergence-free field never decreases its norm.
-* `TauCeti.wassersteinTangentSpace_dirac`: every field is tangent at a Dirac mass.
+* {forward}`TauCeti.starProjection_wassersteinTangentSpace_eq_iff`: the projection of $`v` is the
+  unique tangent field with the divergence of $`v`.
+* {forward}`TauCeti.starProjection_wassersteinTangentSpace_eq_of_integral_fderiv_eq`: the projection
+  of a field depends only on its divergence.
+* {forward}`TauCeti.norm_starProjection_wassersteinTangentSpace_le` and
+  {forward}`TauCeti.eq_starProjection_wassersteinTangentSpace_of_norm_le`: the projection of $`v` is
+  the unique field of least norm with the divergence of $`v`.
+* {forward}`TauCeti.mem_wassersteinTangentSpace_iff_forall_norm_le`: a field is tangent if and only
+  if adding a divergence-free field never decreases its norm.
+* {forward}`TauCeti.wassersteinTangentSpace_dirac`: every field is tangent at a Dirac mass.
 
 ## References
 
@@ -81,8 +87,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   {μ : Measure E}
 
-/-- The *tangent space* `Tan_μ P₂(E)` of the quadratic Wasserstein space at `μ`: the closure in
-`L²(μ; E)` of the gradients `∇φ` of smooth compactly supported functions `φ : E → ℝ`. -/
+/-- The _tangent space_ $`\operatorname{Tan}_\mu P_2(E)` of the quadratic Wasserstein space at
+{lean}`μ`: the closure in $`L^2(\mu; E)` of the gradients $`\nabla\varphi` of smooth compactly
+supported functions $`\varphi : E \to \mathbb{R}`. -/
 noncomputable def wassersteinTangentSpace [FiniteDimensional ℝ E] (μ : Measure E) :
     Submodule ℝ (Lp E 2 μ) :=
   (Submodule.span ℝ {f : Lp E 2 μ | ∃ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ ∧ HasCompactSupport φ ∧
@@ -90,7 +97,7 @@ noncomputable def wassersteinTangentSpace [FiniteDimensional ℝ E] (μ : Measur
 
 variable [FiniteDimensional ℝ E]
 
-/-- The tangent space is a closed subspace of `L²(μ; E)`. -/
+/-- The tangent space is a closed subspace of $`L^2(\mu; E)`. -/
 theorem isClosed_wassersteinTangentSpace (μ : Measure E) :
     IsClosed (wassersteinTangentSpace μ : Set (Lp E 2 μ)) :=
   Submodule.isClosed_topologicalClosure _
@@ -99,20 +106,20 @@ theorem isClosed_wassersteinTangentSpace (μ : Measure E) :
 instance (μ : Measure E) : CompleteSpace (wassersteinTangentSpace μ) :=
   (isClosed_wassersteinTangentSpace μ).completeSpace_coe
 
-/-- An element of `L²(μ; E)` represented by the gradient of a test function is tangent. -/
+/-- An element of $`L^2(\mu; E)` represented by the gradient of a test function is tangent. -/
 theorem mem_wassersteinTangentSpace_of_ae_eq_gradient {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφc : HasCompactSupport φ) {f : Lp E 2 μ} (hf : f =ᵐ[μ] ∇ φ) :
     f ∈ wassersteinTangentSpace μ :=
   Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨φ, hφ, hφc, hf⟩)
 
-/-- The `L²(μ)` class of the gradient of a test function is tangent. When `μ` is finite on
-compact sets, `HasCompactSupport.memLp_gradient` supplies the square integrability. -/
+/-- The $`L^2(\mu)` class of the gradient of a test function is tangent. When {lean}`μ` is finite on
+compact sets, {name}`HasCompactSupport.memLp_gradient` supplies the square integrability. -/
 theorem toLp_gradient_mem_wassersteinTangentSpace {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφc : HasCompactSupport φ) (hm : MemLp (∇ φ) 2 μ) :
     hm.toLp (∇ φ) ∈ wassersteinTangentSpace μ :=
   mem_wassersteinTangentSpace_of_ae_eq_gradient hφ hφc hm.coeFn_toLp
 
-/-- The tangent space is the least closed subspace of `L²(μ; E)` containing the gradients of the
+/-- The tangent space is the least closed subspace of $`L^2(\mu; E)` containing the gradients of the
 smooth compactly supported functions. -/
 theorem wassersteinTangentSpace_le_iff {K : Submodule ℝ (Lp E 2 μ)}
     (hK : IsClosed (K : Set (Lp E 2 μ))) :
@@ -123,10 +130,11 @@ theorem wassersteinTangentSpace_le_iff {K : Submodule ℝ (Lp E 2 μ)}
   rintro f ⟨φ, hφ, hφc, hf⟩
   exact h φ hφ hφc f hf
 
-/-- **The tangent space at a Dirac mass is everything.** At `δ_x` every field is tangent:
-`Tan_{δ_x} P₂(E) = L²(δ_x; E)`, since a field in `L²(δ_x; E)` is determined by its value `c` at
-`x`, and `c` is the gradient at `x` of the smooth compactly supported function
-`y ↦ b y ⟨c, y - x⟩` for a bump function `b` equal to `1` near `x`. -/
+/-- *The tangent space at a Dirac mass is everything.* At $`\delta_x` every field is tangent:
+$`\operatorname{Tan}_{\delta_x} P_2(E) = L^2(\delta_x; E)`, since a field in $`L^2(\delta_x; E)` is
+determined by its value $`c` at {lean}`x`, and $`c` is the gradient at {lean}`x` of the smooth
+compactly supported function $`y \mapsto b y \langle c, y - x\rangle` for a bump function $`b` equal
+to $`1` near {lean}`x`. -/
 @[simp]
 theorem wassersteinTangentSpace_dirac [MeasurableSingletonClass E] (x : E) :
     wassersteinTangentSpace (Measure.dirac x) = ⊤ := by
@@ -154,8 +162,9 @@ theorem wassersteinTangentSpace_dirac [MeasurableSingletonClass E] (x : E) :
   rw [h₁, h₂, Function.const_apply, Function.const_apply, hφ]
 
 omit [FiniteDimensional ℝ E] in
-/-- The `L²(μ)` pairing of the gradient of `φ` with a field `w` is `∫ ⟨∇φ, w⟩ dμ`, written as
-`∫ fderiv ℝ φ x (w x) dμ`. -/
+/-- The $`L^2(\mu)` pairing of the gradient of {lean}`φ` with a field {lean}`w` is
+$`\int \langle \nabla\varphi, w\rangle \, d\mu`, written as
+$`\int \operatorname{fderiv}(\mathbb{R}, \varphi, x)(w(x)) \, d\mu`. -/
 theorem inner_eq_integral_fderiv_of_ae_eq_gradient [CompleteSpace E] {φ : E → ℝ} {f : Lp E 2 μ}
     (hf : f =ᵐ[μ] ∇ φ) (w : Lp E 2 μ) : ⟪f, w⟫ = ∫ x, fderiv ℝ φ x (w x) ∂μ := by
   rw [L2.inner_def]
@@ -180,8 +189,11 @@ private theorem mem_orthogonal_wassersteinTangentSpace_iff_inner {w : Lp E 2 μ}
 
 variable [OpensMeasurableSpace E] [IsFiniteMeasureOnCompacts μ]
 
-/-- Two fields `w` and `v` differ by a field orthogonal to the tangent space if and only if they
-have the same divergence: `∫ ⟨∇φ, w⟩ dμ = ∫ ⟨∇φ, v⟩ dμ` for every test function `φ`. -/
+/-- Two fields {lean}`w` and {lean}`v` differ by a field orthogonal to the tangent space if and only
+if they have the same divergence:
+$`\int \langle \nabla\varphi, w\rangle \, d\mu = \int \langle \nabla\varphi, v\rangle \, d\mu` for
+every test function $`\varphi`.
+-/
 theorem sub_mem_orthogonal_wassersteinTangentSpace_iff {w v : Lp E 2 μ} :
     w - v ∈ (wassersteinTangentSpace μ)ᗮ ↔ ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
       HasCompactSupport φ → ∫ x, fderiv ℝ φ x (w x) ∂μ = ∫ x, fderiv ℝ φ x (v x) ∂μ := by
@@ -194,7 +206,8 @@ theorem sub_mem_orthogonal_wassersteinTangentSpace_iff {w v : Lp E 2 μ} :
   · simpa only [inner_eq_integral_fderiv_of_ae_eq_gradient hf] using h φ hφ hφc
 
 /-- The orthogonal complement of the tangent space consists of the divergence-free fields: those
-`w` with `div (w μ) = 0`, that is `∫ ⟨∇φ, w⟩ dμ = 0` for every test function `φ`. -/
+{lean}`w` with $`\operatorname{div}(w(\mu)) = 0`, that is
+$`\int \langle \nabla\varphi, w\rangle \, d\mu = 0` for every test function $`\varphi`. -/
 theorem mem_orthogonal_wassersteinTangentSpace_iff {w : Lp E 2 μ} :
     w ∈ (wassersteinTangentSpace μ)ᗮ ↔ ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
       HasCompactSupport φ → ∫ x, fderiv ℝ φ x (w x) ∂μ = 0 := by
@@ -205,7 +218,8 @@ theorem mem_orthogonal_wassersteinTangentSpace_iff {w : Lp E 2 μ} :
   simpa only [sub_zero, h0] using sub_mem_orthogonal_wassersteinTangentSpace_iff (w := w) (v := 0)
 
 /-- The orthogonal projection onto the tangent space preserves the divergence:
-`∫ ⟨∇φ, P v⟩ dμ = ∫ ⟨∇φ, v⟩ dμ` for every test function `φ`. -/
+$`\int \langle \nabla\varphi, P v\rangle \, d\mu = \int \langle \nabla\varphi, v\rangle \, d\mu` for
+every test function {lean}`φ`. -/
 theorem integral_fderiv_starProjection_wassersteinTangentSpace (v : Lp E 2 μ) {φ : E → ℝ}
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ) :
     ∫ x, fderiv ℝ φ x ((wassersteinTangentSpace μ).starProjection v x) ∂μ =
@@ -213,8 +227,8 @@ theorem integral_fderiv_starProjection_wassersteinTangentSpace (v : Lp E 2 μ) {
   (sub_mem_orthogonal_wassersteinTangentSpace_iff.1
     ((wassersteinTangentSpace μ).sub_starProjection_mem_orthogonal v) φ hφ hφc).symm
 
-/-- The orthogonal projection of a field `v` onto the tangent space is the unique tangent field
-with the divergence of `v`. -/
+/-- The orthogonal projection of a field {lean}`v` onto the tangent space is the unique tangent
+field with the divergence of {lean}`v`. -/
 theorem starProjection_wassersteinTangentSpace_eq_iff {u v : Lp E 2 μ} :
     (wassersteinTangentSpace μ).starProjection v = u ↔ u ∈ wassersteinTangentSpace μ ∧
       ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
@@ -236,8 +250,8 @@ theorem starProjection_wassersteinTangentSpace_eq_of_integral_fderiv_eq
     fun φ hφ hφc ↦ (integral_fderiv_starProjection_wassersteinTangentSpace v hφ hφc).trans
       (hwv φ hφ hφc).symm⟩
 
-/-- **Minimality of the tangent velocity.** The projection of `v` onto the tangent space has the
-least `L²(μ)` norm among all fields with the divergence of `v`. -/
+/-- *Minimality of the tangent velocity.* The projection of {lean}`v` onto the tangent space has the
+least $`L^2(\mu)` norm among all fields with the divergence of {lean}`v`. -/
 theorem norm_starProjection_wassersteinTangentSpace_le {w v : Lp E 2 μ}
     (hwv : ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       ∫ x, fderiv ℝ φ x (w x) ∂μ = ∫ x, fderiv ℝ φ x (v x) ∂μ) :
@@ -245,8 +259,8 @@ theorem norm_starProjection_wassersteinTangentSpace_le {w v : Lp E 2 μ}
   rw [← starProjection_wassersteinTangentSpace_eq_of_integral_fderiv_eq hwv]
   exact Submodule.norm_starProjection_apply_le _ w
 
-/-- **Uniqueness of the tangent velocity.** A field with the divergence of `v` whose norm is at
-most that of the projection of `v` onto the tangent space is that projection. -/
+/-- *Uniqueness of the tangent velocity.* A field with the divergence of {lean}`v` whose norm is at
+most that of the projection of {lean}`v` onto the tangent space is that projection. -/
 theorem eq_starProjection_wassersteinTangentSpace_of_norm_le {w v : Lp E 2 μ}
     (hwv : ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       ∫ x, fderiv ℝ φ x (w x) ∂μ = ∫ x, fderiv ℝ φ x (v x) ∂μ)
@@ -255,9 +269,9 @@ theorem eq_starProjection_wassersteinTangentSpace_of_norm_le {w v : Lp E 2 μ}
   rw [← starProjection_wassersteinTangentSpace_eq_of_integral_fderiv_eq hwv] at hw ⊢
   exact Submodule.eq_starProjection_of_norm_le _ hw
 
-/-- **The tangent space is the space of minimal fields.** A field `v` is tangent if and only if
-adding any divergence-free field `w` does not decrease its norm: `‖v‖ ≤ ‖v + w‖` whenever
-`∫ ⟨∇φ, w⟩ dμ = 0` for every test function `φ`. -/
+/-- *The tangent space is the space of minimal fields.* A field {lean}`v` is tangent if and only if
+adding any divergence-free field $`w` does not decrease its norm: $`\|v\| \le \|v + w\|` whenever
+$`\int \langle \nabla\varphi, w\rangle \, d\mu = 0` for every test function $`\varphi`. -/
 theorem mem_wassersteinTangentSpace_iff_forall_norm_le {v : Lp E 2 μ} :
     v ∈ wassersteinTangentSpace μ ↔ ∀ w : Lp E 2 μ, (∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
       HasCompactSupport φ → ∫ x, fderiv ℝ φ x (w x) ∂μ = 0) → ‖v‖ ≤ ‖v + w‖ := by

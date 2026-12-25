@@ -8,47 +8,54 @@ module
 public import TauCeti.Data.Nat.Tower
 public import TauCeti.ModelTheory.SequentCalculus.Structural
 import TauCeti.Data.Nat.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cut elimination for the sequent calculus `LK`
+# Cut elimination for the sequent calculus $`\mathrm{LK}`
 
-This file proves Gentzen's cut elimination theorem for the sequent calculus `LK` with equality,
-with a bound on the height of the cut-free derivation: a derivation of `Γ ⇒ Δ` of height `h` and
-cut rank `c` can be replaced by a derivation of `Γ ⇒ Δ` without cuts whose height is at most the
-tower `Nat.tower c h = 2 ^ 2 ^ ⋯ ^ 2 ^ h` of `c` twos topped by `h`. The proof is syntactic, by
-three steps.
+This file proves Gentzen's cut elimination theorem for the sequent calculus $`\mathrm{LK}` with
+equality, with a bound on the height of the cut-free derivation: a derivation of
+$`\Gamma \Rightarrow \Delta` of height $`h` and cut rank $`c` can be replaced by a derivation of
+$`\Gamma \Rightarrow \Delta` without cuts whose height is at most the tower
+{forward_lean}`Nat.tower c h = 2 ^ 2 ^ ⋯ ^ 2 ^ h` of $`c` twos topped by $`h`. The proof is
+syntactic, by three steps.
 
-* *The reduction lemma.* If `Γ ⇒ Δ, A` and `Γ, A ⇒ Δ` have derivations of heights `h₁` and `h₂`
-  whose cut ranks are at most some `c ≥ depth A`, then `Γ ⇒ Δ` has a derivation of cut rank at most
-  `c` and height at most `h₁ + h₂ + 1`. The cut on `A` is pushed towards the initial sequents and
-  replaced by cuts on formulas of smaller depth: an atomic formula or `⊥` on the right is used
-  only by initial sequents, which are replaced by weakenings of the derivation of `Γ, A ⇒ Δ`; an
-  implication is removed by inverting both derivations and cutting on its two sides; and a
-  universal formula `∀'φ` on the left is removed at each left universal rule on it, with term `t`,
-  by a cut on `φ[t]` against the inversion of the derivation of `Γ ⇒ Δ, ∀'φ` at `t`.
-* *Lowering the cut rank by one.* A derivation of height `h` and cut rank at most `c + 1` can be
-  replaced by a derivation of cut rank at most `c` and height at most `2 ^ h - 1`, by applying the
-  reduction lemma to every cut of depth `c`, from the initial sequents down.
-* *Cut elimination.* Lowering the cut rank `c` times gives the tower bound.
+* _The reduction lemma._ If $`\Gamma \Rightarrow \Delta, A` and $`\Gamma, A \Rightarrow \Delta` have
+  derivations of heights $`h_1` and $`h_2` whose cut ranks are at most some
+  $`c \ge \operatorname{depth}(A)`, then $`\Gamma \Rightarrow \Delta` has a derivation of cut rank
+  at most $`c` and height at most $`h_1 + h_2 + 1`. The cut on $`A` is pushed towards the initial
+  sequents and replaced by cuts on formulas of smaller depth: an atomic formula or $`\bot` on the
+  right is used only by initial sequents, which are replaced by weakenings of the derivation of
+  $`\Gamma, A \Rightarrow \Delta`; an implication is removed by inverting both derivations and
+  cutting on its two sides; and a universal formula $`\forall'\varphi` on the left is removed at
+  each left universal rule on it, with term $`t`, by a cut on $`\varphi[t]` against the inversion of
+  the derivation of $`\Gamma \Rightarrow \Delta, \forall'\varphi` at $`t`.
+* _Lowering the cut rank by one._ A derivation of height $`h` and cut rank at most $`c + 1` can be
+  replaced by a derivation of cut rank at most $`c` and height at most $`2^h - 1`, by applying the
+  reduction lemma to every cut of depth $`c`, from the initial sequents down.
+* _Cut elimination._ Lowering the cut rank $`c` times gives the tower bound.
 
 Since sequents are sets of formulas and the principal formula of every logical rule stays in the
 premises, every case of the reduction lemma needs at most two cuts, one more than in Gallier's
-calculus `G1nnf` of formulas in negation normal form; the additional `1` in the bound
-`h₁ + h₂ + 1` absorbs the second cut, needed for an implication.
+calculus $`\mathrm{G1nnf}` of formulas in negation normal form; the additional $`1` in the bound
+$`h_1 + h_2 + 1` absorbs the second cut, needed for an implication.
 
 ## Main results
 
-* `TauCeti.SequentCalculus.LKDerivation.exists_cutRank_le_height_le_of_cut`: the reduction lemma.
-* `TauCeti.SequentCalculus.LKDerivation.exists_cutRank_le_height_lt_two_pow`: lowering the cut
-  rank by one, at the cost of an exponential in the height.
-* `TauCeti.SequentCalculus.LKDerivation.exists_cutRank_eq_zero_height_le`: cut elimination, with
-  the height of the cut-free derivation bounded by a tower of twos.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_cutRank_le_height_le_of_cut`: the reduction
+  lemma.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_cutRank_le_height_lt_two_pow`: lowering the
+  cut rank by one, at the cost of an exponential in the height.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_cutRank_eq_zero_height_le`: cut elimination,
+  with the height of the cut-free derivation bounded by a tower of twos.
 
 ## References
 
-* Jean H. Gallier, *Logic for Computer Science: Foundations of Automatic Theorem Proving*, second
-  edition, Dover, 2015, Lemma 6.4.7 (the reduction lemma for `G1nnf`) and Theorem 6.4.1 (cut
-  elimination with the bound `exp(2, c, h)`).
+* Jean H. Gallier, _Logic for Computer Science: Foundations of Automatic Theorem Proving_, second
+  edition, Dover, 2015, Lemma 6.4.7 (the reduction lemma for $`\mathrm{G1nnf}`) and Theorem 6.4.1
+  (cut elimination with the bound $`\exp(2, c, h)`).
 -/
 
 public section
@@ -64,7 +71,8 @@ variable {L : Language.{u, v}} {Γ Δ : Finset (L.Formula ℕ)}
 /-! ### The reduction lemma -/
 
 open Classical in
-/-- An initial sequent `Γ ⇒ Δ, A` whose formula `A` is not atomic stays initial without `A`. -/
+/-- An initial sequent $`\Gamma \Rightarrow \Delta, A` whose formula {lean}`A` is not atomic stays
+initial without {lean}`A`. -/
 private theorem exists_height_eq_zero_of_insert_right {A : L.Formula ℕ} (hA : ¬A.IsAtomic)
     (d : LKDerivation Γ (insert A Δ)) (hd : d.height = 0) :
     ∃ d' : LKDerivation Γ Δ, d'.cutRank = 0 ∧ d'.height = 0 := by
@@ -74,8 +82,8 @@ private theorem exists_height_eq_zero_of_insert_right {A : L.Formula ℕ} (hA : 
   · exact ⟨botL h, by simp, by simp⟩
 
 open Classical in
-/-- An initial sequent `Γ, A ⇒ Δ` whose formula `A` is neither atomic nor `⊥` stays initial
-without `A`. -/
+/-- An initial sequent $`\Gamma, A \Rightarrow \Delta` whose formula {lean}`A` is neither atomic nor
+$`\bot` stays initial without {lean}`A`. -/
 private theorem exists_height_eq_zero_of_insert_left {A : L.Formula ℕ} (hA : ¬A.IsAtomic)
     (hA' : A ≠ ⊥) (d : LKDerivation (insert A Γ) Δ) (hd : d.height = 0) :
     ∃ d' : LKDerivation Γ Δ, d'.cutRank = 0 ∧ d'.height = 0 := by
@@ -85,10 +93,11 @@ private theorem exists_height_eq_zero_of_insert_left {A : L.Formula ℕ} (hA : �
   · exact ⟨botL (Finset.mem_of_mem_insert_of_ne h hA'.symm), by simp, by simp⟩
 
 open Classical in
-/-- The reduction lemma for a cut formula `A` that is neither an implication nor a universal
-formula, by induction on the derivation `d₁` of `Γ' ⇒ Δ', A`, where `Γ ⊆ Γ'` and `Δ ⊆ Δ'`. Such a
-formula is principal on the right only in initial sequents, which are replaced by weakenings of
-the derivation `d₂` of `Γ, A ⇒ Δ`. -/
+/-- The reduction lemma for a cut formula {lean}`A` that is neither an implication nor a universal
+formula, by induction on the derivation {lean}`d₁` of $`\Gamma' \Rightarrow \Delta', A`, where
+$`\Gamma \subseteq \Gamma'` and $`\Delta \subseteq \Delta'`. Such a formula is principal on the
+right only in initial sequents, which are replaced by weakenings of the derivation {lean}`d₂` of
+$`\Gamma, A \Rightarrow \Delta`. -/
 private theorem exists_cutRank_le_height_le_of_cut_right_aux {A : L.Formula ℕ}
     (hA : ∀ φ ψ : L.Formula ℕ, A ≠ φ.imp ψ) (hA' : ∀ φ : L.BoundedFormula ℕ 1, A ≠ φ.all)
     {c : ℕ} (d₂ : LKDerivation (insert A Γ) Δ) (hc₂ : d₂.cutRank ≤ c)
@@ -142,9 +151,11 @@ private theorem exists_cutRank_le_height_le_of_cut_right_aux {A : L.Formula ℕ}
     exact ⟨cut χ d₁ d₂, by simp; omega, by simp; omega⟩
 
 open Classical in
-/-- The principal case of the reduction lemma for a universal cut formula `∀'φ`: a derivation `e`
-of `Γ', φ[t] ⇒ Δ'` and a derivation `d₁` of `Γ ⇒ Δ, ∀'φ`, with `Γ ⊆ Γ'` and `Δ ⊆ Δ'`, give a
-derivation of `Γ' ⇒ Δ'` by a cut on `φ[t]` against the inversion of `d₁` at `t`. -/
+/-- The principal case of the reduction lemma for a universal cut formula {lean}`∀'φ`: a derivation
+{lean}`e` of $`\Gamma', \varphi[t] \Rightarrow \Delta'` and a derivation {lean}`d₁` of
+$`\Gamma \Rightarrow \Delta, \forall'\varphi`, with $`\Gamma \subseteq \Gamma'` and
+$`\Delta \subseteq \Delta'`, give a derivation of $`\Gamma' \Rightarrow \Delta'` by a cut on
+$`\varphi[t]` against the inversion of {lean}`d₁` at {lean}`t`. -/
 private theorem exists_cut_inst {φ : L.BoundedFormula ℕ 1} {c : ℕ} (hφ : φ.all.depth ≤ c)
     (d₁ : LKDerivation Γ (insert φ.all Δ)) (hc₁ : d₁.cutRank ≤ c) {Γ' Δ' : Finset (L.Formula ℕ)}
     {t : L.Term ℕ} (e : LKDerivation (insert (φ.inst ![t]) Γ') Δ') (hc : e.cutRank ≤ c)
@@ -156,9 +167,11 @@ private theorem exists_cut_inst {φ : L.BoundedFormula ℕ 1} {c : ℕ} (hφ : �
   exact ⟨cut _ e₁ e, by simp; omega, by simp; omega⟩
 
 open Classical in
-/-- The reduction lemma for a universal cut formula `∀'φ`, by induction on the derivation `d₂` of
-`Γ', ∀'φ ⇒ Δ'`, where `Γ ⊆ Γ'` and `Δ ⊆ Δ'`. Each left universal rule on `∀'φ`, with a term `t`, is
-replaced by a cut on `φ[t]` against the inversion at `t` of the derivation `d₁` of `Γ ⇒ Δ, ∀'φ`. -/
+/-- The reduction lemma for a universal cut formula {lean}`∀'φ`, by induction on the derivation
+{lean}`d₂` of $`\Gamma', \forall'\varphi \Rightarrow \Delta'`, where $`\Gamma \subseteq \Gamma'` and
+$`\Delta \subseteq \Delta'`. Each left universal rule on {lean}`∀'φ`, with a term $`t`, is replaced
+by a cut on $`\varphi[t]` against the inversion at $`t` of the derivation {lean}`d₁` of
+$`\Gamma \Rightarrow \Delta, \forall'\varphi`. -/
 private theorem exists_cutRank_le_height_le_of_cut_all_aux {φ : L.BoundedFormula ℕ 1} {c : ℕ}
     (hφ : φ.all.depth ≤ c) (d₁ : LKDerivation Γ (insert φ.all Δ)) (hc₁ : d₁.cutRank ≤ c)
     {Γ₀ Γ' Δ' : Finset (L.Formula ℕ)} (d₂ : LKDerivation Γ₀ Δ') (hc₂ : d₂.cutRank ≤ c)
@@ -214,11 +227,12 @@ private theorem exists_cutRank_le_height_le_of_cut_all_aux {φ : L.BoundedFormul
     exact ⟨cut χ d₁ d₂, by simp; omega, by simp; omega⟩
 
 open Classical in
-/-- The reduction lemma: if `Γ ⇒ Δ, A` and `Γ, A ⇒ Δ` have derivations `d₁` and `d₂` whose cut
-ranks are at most some `c ≥ depth A`, then `Γ ⇒ Δ` has a derivation of cut rank at most `c` and
-height at most `d₁.height + d₂.height + 1`. In particular, a cut on `A` whose premises have
-derivations of cut rank at most `depth A` can be removed without raising the cut rank above
-`depth A`. -/
+/-- The reduction lemma: if $`\Gamma \Rightarrow \Delta, A` and $`\Gamma, A \Rightarrow \Delta` have
+derivations {lean}`d₁` and {lean}`d₂` whose cut ranks are at most some {lean}`c ≥ depth A`, then
+$`\Gamma \Rightarrow \Delta` has a derivation of cut rank at most {lean}`c` and height at most
+{lean}`d₁.height + d₂.height + 1`. In particular, a cut on {lean}`A` whose premises have derivations
+of cut rank at most {lean}`depth A` can be removed without raising the cut rank above
+{lean}`depth A`. -/
 theorem exists_cutRank_le_height_le_of_cut {A : L.Formula ℕ} {c : ℕ} (hA : A.depth ≤ c)
     (d₁ : LKDerivation Γ (insert A Δ)) (d₂ : LKDerivation (insert A Γ) Δ) (hc₁ : d₁.cutRank ≤ c)
     (hc₂ : d₂.cutRank ≤ c) :
@@ -260,9 +274,9 @@ theorem exists_cutRank_le_height_le_of_cut {A : L.Formula ℕ} {c : ℕ} (hA : A
 
 /-! ### Lowering the cut rank -/
 
-/-- Lowering the cut rank by one: a derivation of `Γ ⇒ Δ` of cut rank at most `c + 1` can be
-replaced by a derivation of `Γ ⇒ Δ` of cut rank at most `c` whose height is at most `2 ^ h - 1`,
-where `h` is the height of the given derivation. -/
+/-- Lowering the cut rank by one: a derivation of $`\Gamma \Rightarrow \Delta` of cut rank at most
+$`c + 1` can be replaced by a derivation of $`\Gamma \Rightarrow \Delta` of cut rank at most
+{lean}`c` whose height is at most $`2^h - 1`, where $`h` is the height of the given derivation. -/
 theorem exists_cutRank_le_height_lt_two_pow {c : ℕ} (d : LKDerivation Γ Δ)
     (hd : d.cutRank ≤ c + 1) :
     ∃ d' : LKDerivation Γ Δ, d'.cutRank ≤ c ∧ d'.height < 2 ^ d.height := by
@@ -301,9 +315,11 @@ theorem exists_cutRank_le_height_lt_two_pow {c : ℕ} (d : LKDerivation Γ Δ)
 
 /-! ### Cut elimination -/
 
-/-- Cut elimination with a height bound: every derivation `d` of `Γ ⇒ Δ` can be replaced by a
-derivation of `Γ ⇒ Δ` without cuts whose height is at most the tower
-`Nat.tower d.cutRank d.height = 2 ^ 2 ^ ⋯ ^ 2 ^ d.height` of `d.cutRank` twos. -/
+/-- Cut elimination with a height bound: every derivation {lean}`d` of $`\Gamma \Rightarrow \Delta`
+can be replaced by a derivation of $`\Gamma \Rightarrow \Delta` without cuts whose height is at most
+the tower {lean}`Nat.tower d.cutRank d.height`, that is
+$`2^{2^{\cdots^{2^{\operatorname{height}(d)}}}}` with {lean}`d.cutRank` twos.
+-/
 theorem exists_cutRank_eq_zero_height_le (d : LKDerivation Γ Δ) :
     ∃ d' : LKDerivation Γ Δ, d'.cutRank = 0 ∧ d'.height ≤ Nat.tower d.cutRank d.height := by
   -- Lower the cut rank one step at a time, by induction on a bound `c` for it.

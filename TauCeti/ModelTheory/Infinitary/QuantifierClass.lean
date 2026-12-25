@@ -7,14 +7,19 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.ConstantAbstraction
 public import TauCeti.ModelTheory.Infinitary.Subst.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal and existential infinitary formulas
 
-The signed predicate `BoundedFormulaInf.universalSigned` defines the `∀₁` and `∃₁` classes:
-all quantifiers have the designated polarity, while arbitrary conjunctions and disjunctions
-preserve the class. These are not prenex classes: a conjunction of existential formulas is
-existential even when its witnesses cannot be collected into a finite quantifier prefix.
+The signed predicate
+{forward (full := FirstOrder.Language.BoundedFormulaInf.universalSigned)}`BoundedFormulaInf.universalSigned`
+defines the $`\forall_1` and $`\exists_1` classes: all quantifiers have the designated polarity,
+while arbitrary conjunctions and disjunctions preserve the class. These are not prenex classes: a
+conjunction of existential formulas is existential even when its witnesses cannot be collected into
+a finite quantifier prefix.
 
 Universal formulas descend along structure embeddings, and existential formulas ascend.
 Both statements allow function symbols and empty structures; the branching carrier and all
@@ -24,8 +29,9 @@ carrier recoding, language translation, and the abstraction of constants into va
 ## References
 
 * M. Harrison-Trainor and M. Kretschmer, *Infinitary logic has no expressive efficiency over
-  finitary logic*, Journal of Symbolic Logic 89 (2024), §2, for the `∀ₙ`/`∃ₙ` hierarchy.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, 2016, Chapter 4.
+  finitary logic*, Journal of Symbolic Logic 89 (2024), §2, for the $`\forall_n`/$`\exists_n`
+  hierarchy.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, 2016, Chapter 4.
 -/
 
 public section
@@ -37,9 +43,9 @@ namespace BoundedFormulaInf
 
 variable {L : Language.{u, v}} {ι : Type uι} {α : Type uα} {n : ℕ}
 
-/-- Signed universal syntax: `true` permits only positive universal quantifiers, and `false`
-permits only negative ones. Implication flips the sign of its antecedent. Infinitary conjunctions
-and disjunctions do not count as quantifiers. -/
+/-- Signed universal syntax: {name}`true` permits only positive universal quantifiers, and
+{name}`false` permits only negative ones. Implication flips the sign of its antecedent. Infinitary
+conjunctions and disjunctions do not count as quantifiers. -/
 def universalSigned : ∀ {n}, Bool → L.BoundedFormulaInf ι α n → Prop
   | _, _, .falsum => True
   | _, _, .equal _ _ => True
@@ -49,10 +55,12 @@ def universalSigned : ∀ {n}, Bool → L.BoundedFormulaInf ι α n → Prop
   | _, s, .iSup φs => ∀ i, universalSigned s (φs i)
   | _, s, .iInf φs => ∀ i, universalSigned s (φs i)
 
-/-- The `∀₁` class of infinitary formulas, allowing conjunctions and disjunctions throughout. -/
+/-- The $`\forall_1` class of infinitary formulas, allowing conjunctions and disjunctions
+throughout. -/
 abbrev IsUniversal (φ : L.BoundedFormulaInf ι α n) : Prop := universalSigned true φ
 
-/-- The `∃₁` class of infinitary formulas, allowing conjunctions and disjunctions throughout. -/
+/-- The $`\exists_1` class of infinitary formulas, allowing conjunctions and disjunctions
+throughout. -/
 abbrev IsExistential (φ : L.BoundedFormulaInf ι α n) : Prop := universalSigned false φ
 
 @[simp]

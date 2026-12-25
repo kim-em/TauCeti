@@ -7,90 +7,126 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.Symbols
 public import TauCeti.ModelTheory.Sublanguage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitary formulas over symbol sublanguages and structure expansions
 
-A formula of `L` whose occurring symbols lie in `F` and `R` restricts to the symbol sublanguage
-`symbSublang F R` (`BoundedFormulaInf.restrictSymbols`), and translating the restriction back along
-the inclusion `symbSublangIncl F R` recovers the formula. Truth is unaffected on any carrier where
-the `L`-structure expands the `(symbSublang F R)`-structure along `symbSublangIncl F R`
-(`BoundedFormulaInf.realize_restrictSymbols`, `SentenceInf.realize_restrictSymbols`): in
-particular, both in the reduct of an `L`-structure and in `expandSymbStructure F R M`—which works
-on every nonempty carrier and, when `L` is relational, on arbitrary (possibly empty) carriers. By
-symbol locality, any two `L`-structures expanding a common `(symbSublang F R)`-structure give every
+A formula of $`L` whose occurring symbols lie in $`F` and $`R` restricts to the symbol sublanguage
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublang F R`
+({forward (full := FirstOrder.Language.BoundedFormulaInf.restrictSymbols)}`BoundedFormulaInf.restrictSymbols`),
+and translating the restriction back along the inclusion
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublangIncl F R` recovers the
+formula. Truth is unaffected on any carrier where the $`L`-structure expands the
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`(symbSublang F R)`-structure along
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublangIncl F R`
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_restrictSymbols)}`BoundedFormulaInf.realize_restrictSymbols`,
+{forward (full := FirstOrder.Language.SentenceInf.realize_restrictSymbols)}`SentenceInf.realize_restrictSymbols`):
+in particular, both in the reduct of an $`L`-structure and in
+$`\operatorname{expandSymbStructure}(F, R, M)`—which works on every nonempty carrier and, when $`L`
+is relational, on arbitrary (possibly empty) carriers. By symbol locality, any two $`L`-structures
+expanding a common
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`(symbSublang F R)`-structure give every
 such formula the same truth value
-(`BoundedFormulaInf.realize_congr_of_isExpansionOn_symbSublangIncl`), so restricting an
-`L`-structure to `symbSublang F R` and re-expanding via `expandSymbStructure` preserves
-satisfaction of all formulas whose symbols lie in `F` and `R`.
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_congr_of_isExpansionOn_symbSublangIncl)}`BoundedFormulaInf.realize_congr_of_isExpansionOn_symbSublangIncl`),
+so restricting an $`L`-structure to
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublang F R` and re-expanding via
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`expandSymbStructure` preserves
+satisfaction of all formulas whose symbols lie in $`F` and $`R`.
 
-The occurrence sets of a single formula `φ` generate its own symbol sublanguage `φ.symbSublang`,
-into which `φ` restricts as `φ.toSymbSublang` using every symbol of `φ.symbSublang`
-(`functionsIn_toSymbSublang`, `relationsIn_toSymbSublang`); at a countable branching carrier `ι`
-(such as `ℕ` for `L_{ω₁ω}`), `φ.symbSublang` has countably many function and relation symbols
-regardless of the size of `L`. Likewise, a set `S` of formulas (in particular a set of `L_{ω₁ω}`
-sentences) generates its symbol sublanguage `BoundedFormulaInf.setSymbSublang S` from the unions
-`functionsInSet S` and `relationsInSet S`, restricts to `toSetSymbSublang S` using every symbol of
-that sublanguage, and has countably many symbols whenever `ι` and `S` are countable. Together with
-`expandSymbStructure` and `Language.smallPresentation`, this moves countable families of sentences
-over arbitrary languages to countable languages in `Language.{0, 0}` and lifts models back to `L`.
+The occurrence sets of a single formula $`\varphi` generate its own symbol sublanguage
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublang φ`, into which $`\varphi`
+restricts as {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`toSymbSublang φ` using
+every symbol of {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublang φ`
+({forward (full := FirstOrder.Language.BoundedFormulaInf.functionsIn_toSymbSublang)}`functionsIn_toSymbSublang`,
+{forward (full := FirstOrder.Language.BoundedFormulaInf.relationsIn_toSymbSublang)}`relationsIn_toSymbSublang`);
+at a countable branching carrier $`\iota` (such as $`\mathbb{N}` for $`L_{\omega_1\omega}`),
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublang φ` has countably many
+function and relation symbols regardless of the size of $`L`. Likewise, a set $`S` of formulas (in
+particular a set of $`L_{\omega_1\omega}` sentences) generates its symbol sublanguage
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`BoundedFormulaInf.setSymbSublang S`
+from the unions {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`functionsInSet S` and
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`relationsInSet S`, restricts to
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`toSetSymbSublang S` using every symbol
+of that sublanguage, and has countably many symbols whenever $`\iota` and $`S` are countable.
+Together with {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`expandSymbStructure` and
+{name (scope := "TauCeti.ModelTheory.Infinitary.SmallPresentation")}`FirstOrder.Language.smallPresentation`,
+this moves countable families of sentences over arbitrary languages to countable languages in
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`Language.{0, 0}` and lifts models back
+to $`L`.
 
-The restriction also pulls formulas back along an arbitrary language map `g : L →ᴸ L'`: a formula
-of `L'` whose occurring symbols all lie in the range of `g` is the image under `g` of a formula of
-`L` (`LHom.exists_eq_onBoundedFormulaInf_of_subset_range`), without assuming `g` injective.
+The restriction also pulls formulas back along an arbitrary language map $`g` from $`L` to $`L'`: a
+formula of $`L'` whose occurring symbols all lie in the range of $`g` is the image under $`g` of a
+formula of $`L`
+({forward (full := FirstOrder.Language.LHom.exists_eq_onBoundedFormulaInf_of_subset_range)}`LHom.exists_eq_onBoundedFormulaInf_of_subset_range`),
+without assuming $`g` injective.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.restrictSymbols`: restriction of an infinitary formula to
-  a symbol sublanguage containing its symbols.
-* `FirstOrder.Language.BoundedFormulaInf.symbSublang` and
-  `FirstOrder.Language.BoundedFormulaInf.toSymbSublang`: the symbol sublanguage of a single
+* {forward}`FirstOrder.Language.BoundedFormulaInf.restrictSymbols`: restriction of an infinitary
+  formula to a symbol sublanguage containing its symbols.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.symbSublang` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.toSymbSublang`: the symbol sublanguage of a single
   formula or sentence and the formula viewed in it.
-* `FirstOrder.Language.BoundedFormulaInf.setSymbSublang`,
-  `FirstOrder.Language.BoundedFormulaInf.restrictSymbolsSet`, and
-  `FirstOrder.Language.BoundedFormulaInf.toSetSymbSublang`: the symbol sublanguage and restriction
-  of a set of formulas or sentences.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.restrictSymbolsSet`, and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.toSetSymbSublang`: the symbol sublanguage and
+  restriction of a set of formulas or sentences.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.onBoundedFormulaInf_restrictSymbols`,
-  `FirstOrder.Language.BoundedFormulaInf.realize_restrictSymbols`,
-  `FirstOrder.Language.FormulaInf.realize_restrictSymbols`, and
-  `FirstOrder.Language.SentenceInf.realize_restrictSymbols`: `symbSublangIncl F R` sends the
+* {forward}`FirstOrder.Language.BoundedFormulaInf.onBoundedFormulaInf_restrictSymbols`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.realize_restrictSymbols`,
+  {forward}`FirstOrder.Language.FormulaInf.realize_restrictSymbols`, and
+  {forward}`FirstOrder.Language.SentenceInf.realize_restrictSymbols`:
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublangIncl F R` sends the
   restriction back to the formula and preserves realization along any expansion.
-* `FirstOrder.Language.BoundedFormulaInf.realize_expandSymbStructure`,
-  `FirstOrder.Language.FormulaInf.realize_expandSymbStructure`, and
-  `FirstOrder.Language.SentenceInf.realize_expandSymbStructure`: realization in
-  `expandSymbStructure F R M` agrees with realization of the restriction in the sublanguage
-  structure, under `[Nonempty (L.Structure M)]`.
-* `FirstOrder.Language.BoundedFormulaInf.realize_congr_of_isExpansionOn_symbSublangIncl` and
-  `FirstOrder.Language.BoundedFormulaInf.realize_expandSymbStructure_reduct`: symbol locality
-  across expansions of a common `(symbSublang F R)`-structure and under reduct-then-expand.
-* `FirstOrder.Language.BoundedFormulaInf.functionsIn_toSymbSublang`,
-  `FirstOrder.Language.BoundedFormulaInf.relationsIn_toSymbSublang`,
-  `FirstOrder.Language.BoundedFormulaInf.functionsInSet_toSetSymbSublang`, and
-  `FirstOrder.Language.BoundedFormulaInf.relationsInSet_toSetSymbSublang`: exact symbol generation
-  for `φ.symbSublang` and `setSymbSublang S`.
-* `FirstOrder.Language.BoundedFormulaInf.countable_functions_symbSublang`,
-  `FirstOrder.Language.BoundedFormulaInf.countable_relations_symbSublang`,
-  `FirstOrder.Language.BoundedFormulaInf.countable_functions_setSymbSublang`, and
-  `FirstOrder.Language.BoundedFormulaInf.countable_relations_setSymbSublang`: countability of the
-  symbol sublanguage of a formula and of a countable set of formulas at a countable carrier.
-* `FirstOrder.Language.LHom.exists_eq_onBoundedFormulaInf_of_subset_range`: pullback of a formula
-  whose symbols lie in the range of an arbitrary language map.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_expandSymbStructure`,
+  {forward}`FirstOrder.Language.FormulaInf.realize_expandSymbStructure`, and
+  {forward}`FirstOrder.Language.SentenceInf.realize_expandSymbStructure`: realization in
+  $`\operatorname{expandSymbStructure}(F, R, M)` agrees with realization of the restriction in the
+  sublanguage structure, under
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`Nonempty (FirstOrder.Language.Structure L M)`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_congr_of_isExpansionOn_symbSublangIncl`
+  and {forward}`FirstOrder.Language.BoundedFormulaInf.realize_expandSymbStructure_reduct`: symbol
+  locality across expansions of a common
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`(symbSublang F R)`-structure and
+  under reduct-then-expand.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.functionsIn_toSymbSublang`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.relationsIn_toSymbSublang`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.functionsInSet_toSetSymbSublang`, and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.relationsInSet_toSetSymbSublang`: exact symbol
+  generation for {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`symbSublang φ` and
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`setSymbSublang S`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.countable_functions_symbSublang`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.countable_relations_symbSublang`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.countable_functions_setSymbSublang`, and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.countable_relations_setSymbSublang`: countability
+  of the symbol sublanguage of a formula and of a countable set of formulas at a countable carrier.
+* {forward}`FirstOrder.Language.LHom.exists_eq_onBoundedFormulaInf_of_subset_range`: pullback of a
+  formula whose symbols lie in the range of an arbitrary language map.
 
 ## References
 
 * Formula restriction, generated sublanguages of sentences and countable theories, and realization
-  transfer across `expandSymbStructure` follow `BoundedFormulaω.restrictSymbols` and the sublanguage
-  reduction pattern in `InfinitaryLogic/Methods/GeneratedSublanguage.lean` and
-  `InfinitaryLogic/Methods/SymbSublangExpansion.lean` of `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`.
-  Divergences from that source: everything is generic in the branching carrier `ι` rather than
-  specialized to `ℕ`, expansions work in arbitrary universes under `[Nonempty (L.Structure M)]`
+  transfer across {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`expandSymbStructure`
+  follow the source's formula restriction and the sublanguage reduction pattern in
+  [InfinitaryLogic/Methods/GeneratedSublanguage.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/GeneratedSublanguage.lean)
+  and
+  [InfinitaryLogic/Methods/SymbSublangExpansion.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/SymbSublangExpansion.lean)
+  of [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b).
+  Divergences from that source: everything is generic in
+  the branching carrier $`\iota` rather than specialized to $`\mathbb{N}`, expansions work in
+  arbitrary universes under
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`Nonempty (FirstOrder.Language.Structure L M)`
   (covering relational languages on empty carriers as well as nonempty carriers), and the
-  exact-generation equations `functionsIn_toSymbSublang`, `relationsIn_toSymbSublang`, and pullback
-  along arbitrary language maps are new.
+  exact-generation equations
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.functionsIn_toSymbSublang)}`functionsIn_toSymbSublang`,
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.relationsIn_toSymbSublang)}`relationsIn_toSymbSublang`,
+  and pullback along arbitrary language maps are new.
 -/
 
 public section
@@ -241,7 +277,8 @@ theorem restrictSymbols_onBoundedFormulaInf {n : ℕ}
   (symbSublangIncl_injective F R).onBoundedFormulaInf_injective
     (onBoundedFormulaInf_restrictSymbols _ hF hR)
 
-/-- Translating a restricted formula along `symbSublangInclusion` widens its symbol-set bounds. -/
+/-- Translating a restricted formula along {name}`symbSublangInclusion` widens its symbol-set
+bounds. -/
 @[simp]
 theorem onBoundedFormulaInf_symbSublangInclusion_restrictSymbols
     {F₁ F₂ : Set (Σ k, L.Functions k)} {R₁ R₂ : Set (Σ k, L.Relations k)}
@@ -253,8 +290,8 @@ theorem onBoundedFormulaInf_symbSublangInclusion_restrictSymbols
   rw [← LHom.comp_onBoundedFormulaInf, symbSublangIncl_comp_symbSublangInclusion,
     onBoundedFormulaInf_restrictSymbols, onBoundedFormulaInf_restrictSymbols]
 
-/-- A function symbol of `symbSublang F R` occurs in `φ.restrictSymbols hF hR` iff its underlying
-symbol of `L` occurs in `φ`. -/
+/-- A function symbol of {lean}`symbSublang F R` occurs in {lean}`φ.restrictSymbols hF hR` iff its
+underlying symbol of {lean}`L` occurs in {lean}`φ`. -/
 @[simp]
 theorem mem_functionsIn_restrictSymbols {n : ℕ} (φ : L.BoundedFormulaInf ι α n)
     (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R)
@@ -267,8 +304,8 @@ theorem mem_functionsIn_restrictSymbols {n : ℕ} (φ : L.BoundedFormulaInf ι �
   exact (Function.injective_id.sigma_map fun _ =>
     (symbSublangIncl_injective F R).onFunction).mem_set_image.symm
 
-/-- A relation symbol of `symbSublang F R` occurs in `φ.restrictSymbols hF hR` iff its underlying
-symbol of `L` occurs in `φ`. -/
+/-- A relation symbol of {lean}`symbSublang F R` occurs in {lean}`φ.restrictSymbols hF hR` iff its
+underlying symbol of {lean}`L` occurs in {lean}`φ`. -/
 @[simp]
 theorem mem_relationsIn_restrictSymbols {n : ℕ} (φ : L.BoundedFormulaInf ι α n)
     (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R)
@@ -283,10 +320,11 @@ theorem mem_relationsIn_restrictSymbols {n : ℕ} (φ : L.BoundedFormulaInf ι �
 
 /-! ### Realization across sublanguage expansions and symbol locality -/
 
-/-- **Realization of a restriction.** On a carrier where the `L`-structure expands the structure
+/-- *Realization of a restriction.* On a carrier where the {lean}`L`-structure expands the structure
 of the sublanguage along the inclusion, the restriction of a formula is realized exactly when the
-formula is. This applies both to the reduct of an `L`-structure (`LHom.isExpansionOn_reduct`) and
-to `expandSymbStructure F R M` (`isExpansionOn_expandSymbStructure`). -/
+formula is. This applies both to the reduct of an {lean}`L`-structure
+({name}`LHom.isExpansionOn_reduct`) and to $`\operatorname{expandSymbStructure}(F, R, M)`
+({name}`isExpansionOn_expandSymbStructure`). -/
 @[simp]
 theorem realize_restrictSymbols {M : Type w} [L.Structure M] [(symbSublang F R).Structure M]
     [(symbSublangIncl F R).IsExpansionOn M] {n : ℕ} (φ : L.BoundedFormulaInf ι α n)
@@ -294,10 +332,11 @@ theorem realize_restrictSymbols {M : Type w} [L.Structure M] [(symbSublang F R).
     (φ.restrictSymbols hF hR).Realize v xs ↔ φ.Realize v xs := by
   rw [← LHom.realize_onBoundedFormulaInf (symbSublangIncl F R), onBoundedFormulaInf_restrictSymbols]
 
-/-- **Realization in `expandSymbStructure`.** Under `[Nonempty (L.Structure M)]` (in particular on
-any nonempty carrier, or on any—possibly empty—carrier when `L` is relational), a formula whose
-symbols lie in `F` and `R` is realized in `expandSymbStructure F R M` iff its restriction is
-realized in the `(symbSublang F R)`-structure on `M`. -/
+/-- *Realization in {name}`expandSymbStructure`.* Under {lean}`[Nonempty (L.Structure M)]` (in
+particular on any nonempty carrier, or on any—possibly empty—carrier when {lean}`L` is relational),
+a formula whose symbols lie in {lean}`F` and {lean}`R` is realized in
+{lean}`expandSymbStructure F R M` iff its restriction is realized in the
+{lean}`(symbSublang F R)`-structure on {lean}`M`. -/
 theorem realize_expandSymbStructure {M : Type w} [Nonempty (L.Structure M)]
     [(symbSublang F R).Structure M] {n : ℕ} (φ : L.BoundedFormulaInf ι α n)
     (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R) (v : α → M) (xs : Fin n → M) :
@@ -306,9 +345,9 @@ theorem realize_expandSymbStructure {M : Type w} [Nonempty (L.Structure M)]
   let := expandSymbStructure F R M
   exact (φ.realize_restrictSymbols hF hR v xs).symm
 
-/-- **Symbol locality across sublanguage expansions.** Any two `L`-structures on `M` that both
-expand a common `(symbSublang F R)`-structure along `symbSublangIncl F R` agree on every formula
-whose occurring symbols lie in `F` and `R`. -/
+/-- *Symbol locality across sublanguage expansions.* Any two {lean}`L`-structures on {lean}`M` that
+both expand a common {lean}`(symbSublang F R)`-structure along {lean}`symbSublangIncl F R` agree on
+every formula whose occurring symbols lie in {lean}`F` and {lean}`R`. -/
 theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
     [S₀ : (symbSublang F R).Structure M] (S₁ S₂ : L.Structure M)
     [@LHom.IsExpansionOn (symbSublang F R) L (symbSublangIncl F R) M S₀ S₁]
@@ -319,9 +358,9 @@ theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
   (@realize_restrictSymbols L F R ι α M S₁ S₀ _ n φ hF hR v xs).symm.trans
     (@realize_restrictSymbols L F R ι α M S₂ S₀ _ n φ hF hR v xs)
 
-/-- Restricting an `L`-structure on `M` to `symbSublang F R` and re-expanding via
-`expandSymbStructure F R M` preserves the realization of every formula whose occurring symbols lie
-in `F` and `R`. -/
+/-- Restricting an {lean}`L`-structure on {lean}`M` to {lean}`symbSublang F R` and re-expanding via
+$`\operatorname{expandSymbStructure}(F, R, M)` preserves the realization of every formula whose
+occurring symbols lie in {lean}`F` and {lean}`R`. -/
 theorem realize_expandSymbStructure_reduct {M : Type w} [S : L.Structure M]
     {n : ℕ} (φ : L.BoundedFormulaInf ι α n) (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R)
     (v : α → M) (xs : Fin n → M) :
@@ -333,44 +372,44 @@ theorem realize_expandSymbStructure_reduct {M : Type w} [S : L.Structure M]
 
 /-! ### The symbol sublanguage of a single formula or sentence -/
 
-/-- The **symbol sublanguage of a formula** (or sentence): the sublanguage of `L` generated by the
-function and relation symbols occurring in `φ`. -/
+/-- The *symbol sublanguage of a formula* (or sentence): the sublanguage of {lean}`L` generated by
+the function and relation symbols occurring in {lean}`φ`. -/
 protected abbrev symbSublang {n : ℕ} (φ : L.BoundedFormulaInf ι α n) : Language.{u, v} :=
   Language.symbSublang φ.functionsIn φ.relationsIn
 
-/-- At a countable branching carrier, `φ.symbSublang` has countably many function symbols. Needed
-as a dedicated instance because projecting `.Functions` on the reducible `Language.symbSublang`
-erases `φ.relationsIn`, leaving an unassigned parameter in
-`Language.countable_functions_symbSublang`. -/
+/-- At a countable branching carrier, {lean}`φ.symbSublang` has countably many function symbols.
+Needed as a dedicated instance because projecting {name}`FirstOrder.Language.Functions` on the
+reducible {name}`Language.symbSublang` erases {lean}`φ.relationsIn`, leaving an unassigned parameter
+in {name}`Language.countable_functions_symbSublang`. -/
 protected instance countable_functions_symbSublang [Countable ι] {n : ℕ}
     (φ : L.BoundedFormulaInf ι α n) : Countable (Σ k, φ.symbSublang.Functions k) :=
   Language.countable_functions_symbSublang
 
-/-- At a countable branching carrier, `φ.symbSublang` has countably many relation symbols. Needed
-as a dedicated instance because projecting `.Relations` on the reducible `Language.symbSublang`
-erases `φ.functionsIn`, leaving an unassigned parameter in
-`Language.countable_relations_symbSublang`. -/
+/-- At a countable branching carrier, {lean}`φ.symbSublang` has countably many relation symbols.
+Needed as a dedicated instance because projecting {name}`FirstOrder.Language.Relations` on the
+reducible {name}`Language.symbSublang` erases {lean}`φ.functionsIn`, leaving an unassigned parameter
+in {name}`Language.countable_relations_symbSublang`. -/
 protected instance countable_relations_symbSublang [Countable ι] {n : ℕ}
     (φ : L.BoundedFormulaInf ι α n) : Countable (Σ k, φ.symbSublang.Relations k) :=
   Language.countable_relations_symbSublang
 
-/-- The inclusion of `φ.symbSublang` into `L`. -/
+/-- The inclusion of {lean}`φ.symbSublang` into {lean}`L`. -/
 protected abbrev symbSublangIncl {n : ℕ} (φ : L.BoundedFormulaInf ι α n) : φ.symbSublang →ᴸ L :=
   Language.symbSublangIncl φ.functionsIn φ.relationsIn
 
-/-- The formula `φ` restricted to its own symbol sublanguage `φ.symbSublang`. -/
+/-- The formula {lean}`φ` restricted to its own symbol sublanguage {lean}`φ.symbSublang`. -/
 abbrev toSymbSublang {n : ℕ} (φ : L.BoundedFormulaInf ι α n) :
     φ.symbSublang.BoundedFormulaInf ι α n :=
   φ.restrictSymbols subset_rfl subset_rfl
 
-/-- Every function symbol of `φ.symbSublang` occurs in `φ.toSymbSublang`. -/
+/-- Every function symbol of {lean}`φ.symbSublang` occurs in {lean}`φ.toSymbSublang`. -/
 @[simp]
 theorem functionsIn_toSymbSublang {n : ℕ} (φ : L.BoundedFormulaInf ι α n) :
     φ.toSymbSublang.functionsIn = Set.univ :=
   Set.eq_univ_of_forall fun s =>
     (φ.mem_functionsIn_restrictSymbols subset_rfl subset_rfl).2 s.2.property
 
-/-- Every relation symbol of `φ.symbSublang` occurs in `φ.toSymbSublang`. -/
+/-- Every relation symbol of {lean}`φ.symbSublang` occurs in {lean}`φ.toSymbSublang`. -/
 @[simp]
 theorem relationsIn_toSymbSublang {n : ℕ} (φ : L.BoundedFormulaInf ι α n) :
     φ.toSymbSublang.relationsIn = Set.univ :=
@@ -383,35 +422,37 @@ section FormulaSet
 
 variable {n : ℕ}
 
-/-- The **symbol sublanguage of a set of formulas** (in particular, of a set of sentences): the
-sublanguage of `L` generated by all function and relation symbols occurring in `S`. -/
+/-- The *symbol sublanguage of a set of formulas* (in particular, of a set of sentences): the
+sublanguage of {lean}`L` generated by all function and relation symbols occurring in {lean}`S`. -/
 abbrev setSymbSublang (S : Set (L.BoundedFormulaInf ι α n)) : Language.{u, v} :=
   Language.symbSublang (functionsInSet S) (relationsInSet S)
 
-/-- The inclusion of `setSymbSublang S` into `L`. -/
+/-- The inclusion of {lean}`setSymbSublang S` into {lean}`L`. -/
 abbrev setSymbSublangIncl (S : Set (L.BoundedFormulaInf ι α n)) : setSymbSublang S →ᴸ L :=
   Language.symbSublangIncl (functionsInSet S) (relationsInSet S)
 
-/-- At a countable branching carrier, `setSymbSublang S` has countably many function symbols for
-any countable `S`. Needed as a dedicated instance because projecting `.Functions` on the reducible
-`Language.symbSublang` erases `relationsInSet S`, leaving an unassigned parameter in
-`Language.countable_functions_symbSublang`. -/
+/-- At a countable branching carrier, {lean}`setSymbSublang S` has countably many function symbols
+for any countable {lean}`S`. Needed as a dedicated instance because projecting
+{name}`FirstOrder.Language.Functions` on the reducible {name}`Language.symbSublang` erases
+{lean}`relationsInSet S`, leaving an unassigned parameter in
+{name}`Language.countable_functions_symbSublang`. -/
 instance countable_functions_setSymbSublang [Countable ι]
     (S : Set (L.BoundedFormulaInf ι α n)) [Countable S] :
     Countable (Σ k, (setSymbSublang S).Functions k) :=
   Language.countable_functions_symbSublang
 
-/-- At a countable branching carrier, `setSymbSublang S` has countably many relation symbols for
-any countable `S`. Needed as a dedicated instance because projecting `.Relations` on the reducible
-`Language.symbSublang` erases `functionsInSet S`, leaving an unassigned parameter in
-`Language.countable_relations_symbSublang`. -/
+/-- At a countable branching carrier, {lean}`setSymbSublang S` has countably many relation symbols
+for any countable {lean}`S`. Needed as a dedicated instance because projecting
+{name}`FirstOrder.Language.Relations` on the reducible {name}`Language.symbSublang` erases
+{lean}`functionsInSet S`, leaving an unassigned parameter in
+{name}`Language.countable_relations_symbSublang`. -/
 instance countable_relations_setSymbSublang [Countable ι]
     (S : Set (L.BoundedFormulaInf ι α n)) [Countable S] :
     Countable (Σ k, (setSymbSublang S).Relations k) :=
   Language.countable_relations_symbSublang
 
-/-- The restriction of every formula in `S` to a symbol sublanguage containing `functionsInSet S`
-and `relationsInSet S`. -/
+/-- The restriction of every formula in {lean}`S` to a symbol sublanguage containing
+{lean}`functionsInSet S` and {lean}`relationsInSet S`. -/
 def restrictSymbolsSet (S : Set (L.BoundedFormulaInf ι α n))
     (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R) :
     Set ((symbSublang F R).BoundedFormulaInf ι α n) :=
@@ -419,7 +460,7 @@ def restrictSymbolsSet (S : Set (L.BoundedFormulaInf ι α n))
     φ.val.restrictSymbols ((Set.subset_biUnion_of_mem φ.property).trans hF)
       ((Set.subset_biUnion_of_mem φ.property).trans hR)
 
-/-- Unfolding equation for `restrictSymbolsSet`. -/
+/-- Unfolding equation for {name}`restrictSymbolsSet`. -/
 theorem restrictSymbolsSet_def (S : Set (L.BoundedFormulaInf ι α n))
     (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R) :
     restrictSymbolsSet S hF hR =
@@ -428,8 +469,8 @@ theorem restrictSymbolsSet_def (S : Set (L.BoundedFormulaInf ι α n))
           ((Set.subset_biUnion_of_mem φ.property).trans hR) :=
   (rfl)
 
-/-- A formula in `symbSublang F R` lies in `restrictSymbolsSet S hF hR` iff its image under
-`symbSublangIncl F R` lies in `S`. -/
+/-- A formula in {lean}`symbSublang F R` lies in {lean}`restrictSymbolsSet S hF hR` iff its image
+under {lean}`symbSublangIncl F R` lies in {lean}`S`. -/
 @[simp]
 theorem mem_restrictSymbolsSet_iff {S : Set (L.BoundedFormulaInf ι α n)}
     {hF : functionsInSet S ⊆ F} {hR : relationsInSet S ⊆ R}
@@ -442,7 +483,8 @@ theorem mem_restrictSymbolsSet_iff {S : Set (L.BoundedFormulaInf ι α n)}
     refine ⟨⟨_, hψ⟩, (symbSublangIncl_injective F R).onBoundedFormulaInf_injective ?_⟩
     rw [onBoundedFormulaInf_restrictSymbols]
 
-/-- Restricting a member `φ ∈ S` produces a member of `restrictSymbolsSet S hF hR`. -/
+/-- Restricting a member $`\varphi \in S` produces a member of {lean}`restrictSymbolsSet S hF hR`.
+-/
 theorem restrictSymbols_mem_restrictSymbolsSet {S : Set (L.BoundedFormulaInf ι α n)}
     {hF : functionsInSet S ⊆ F} {hR : relationsInSet S ⊆ R}
     {φ : L.BoundedFormulaInf ι α n} (hφ : φ ∈ S)
@@ -459,7 +501,8 @@ theorem restrictSymbolsSet_empty
   ext ψ
   simp
 
-/-- Restricting a singleton `{φ}` gives the singleton of `φ.restrictSymbols`. -/
+/-- Restricting a singleton {lean}`({φ} : Set (L.BoundedFormulaInf ι α n))` gives the singleton of
+{lean}`φ.restrictSymbols`. -/
 @[simp]
 theorem restrictSymbolsSet_singleton (φ : L.BoundedFormulaInf ι α n)
     (hF : functionsInSet ({φ} : Set (L.BoundedFormulaInf ι α n)) ⊆ F)
@@ -470,7 +513,8 @@ theorem restrictSymbolsSet_singleton (φ : L.BoundedFormulaInf ι α n)
   ext ψ
   simp [← (symbSublangIncl_injective F R).onBoundedFormulaInf_injective.eq_iff]
 
-/-- Restricting `insert φ S` inserts `φ.restrictSymbols` into the restriction of `S`. -/
+/-- Restricting {lean}`insert φ S` inserts {lean}`φ.restrictSymbols` into the restriction of
+{lean}`S`. -/
 @[simp]
 theorem restrictSymbolsSet_insert (φ : L.BoundedFormulaInf ι α n)
     (S : Set (L.BoundedFormulaInf ι α n))
@@ -499,16 +543,17 @@ theorem restrictSymbolsSet_union (S₁ S₂ : Set (L.BoundedFormulaInf ι α n))
   ext ψ
   simp
 
-/-- `restrictSymbolsSet` is monotone in the set of formulas. -/
+/-- {name}`restrictSymbolsSet` is monotone in the set of formulas. -/
 theorem restrictSymbolsSet_mono {S₁ S₂ : Set (L.BoundedFormulaInf ι α n)} (h : S₁ ⊆ S₂)
     {hF₁ : functionsInSet S₁ ⊆ F} {hR₁ : relationsInSet S₁ ⊆ R}
     {hF₂ : functionsInSet S₂ ⊆ F} {hR₂ : relationsInSet S₂ ⊆ R} :
     restrictSymbolsSet S₁ hF₁ hR₁ ⊆ restrictSymbolsSet S₂ hF₂ hR₂ :=
   fun _ hψ => mem_restrictSymbolsSet_iff.2 (h (mem_restrictSymbolsSet_iff.1 hψ))
 
-/-- Translating `restrictSymbolsSet S hF hR` along `symbSublangIncl F R` recovers `S`. For
-`T : L.Theoryω`, the left-hand side is
-`(symbSublangIncl F R).onTheoryω (restrictSymbolsSet T hF hR)`. -/
+/-- Translating {lean}`restrictSymbolsSet S hF hR` along {lean}`symbSublangIncl F R` recovers
+{lean}`S`. For an $`L`-theory $`T`, the left-hand side is
+$`\operatorname{onTheory}_\omega(\operatorname{symbSublangIncl}(F, R), \operatorname{restrictSymbolsSet}(T, hF, hR))`.
+-/
 @[simp]
 theorem image_onBoundedFormulaInf_restrictSymbolsSet (S : Set (L.BoundedFormulaInf ι α n))
     (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R) :
@@ -516,7 +561,7 @@ theorem image_onBoundedFormulaInf_restrictSymbolsSet (S : Set (L.BoundedFormulaI
   ext φ
   simp [restrictSymbolsSet_def, ← Set.range_comp]
 
-/-- Restricting the image of a formula set under `symbSublangIncl F R` recovers the original
+/-- Restricting the image of a formula set under {lean}`symbSublangIncl F R` recovers the original
 set. -/
 @[simp]
 theorem restrictSymbolsSet_image_onBoundedFormulaInf
@@ -527,7 +572,8 @@ theorem restrictSymbolsSet_image_onBoundedFormulaInf
   ext ψ
   simp [(symbSublangIncl_injective F R).onBoundedFormulaInf_injective.mem_set_image]
 
-/-- Translating `restrictSymbolsSet` along `symbSublangInclusion` widens its symbol-set bounds. -/
+/-- Translating {name}`restrictSymbolsSet` along {name}`symbSublangInclusion` widens its symbol-set
+bounds. -/
 @[simp]
 theorem image_onBoundedFormulaInf_symbSublangInclusion_restrictSymbolsSet
     {F₁ F₂ : Set (Σ k, L.Functions k)} {R₁ R₂ : Set (Σ k, L.Relations k)}
@@ -538,8 +584,8 @@ theorem image_onBoundedFormulaInf_symbSublangInclusion_restrictSymbolsSet
   ext ψ
   simp [restrictSymbolsSet_def, ← Set.range_comp]
 
-/-- A function symbol of `symbSublang F R` occurs in `restrictSymbolsSet S hF hR` iff its
-underlying symbol of `L` occurs in `S`. -/
+/-- A function symbol of {lean}`symbSublang F R` occurs in {lean}`restrictSymbolsSet S hF hR` iff
+its underlying symbol of {lean}`L` occurs in {lean}`S`. -/
 theorem mem_functionsInSet_restrictSymbolsSet (S : Set (L.BoundedFormulaInf ι α n))
     (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R)
     {s : Σ k, (symbSublang F R).Functions k} :
@@ -551,8 +597,8 @@ theorem mem_functionsInSet_restrictSymbolsSet (S : Set (L.BoundedFormulaInf ι �
   exact (Function.injective_id.sigma_map fun _ =>
     (symbSublangIncl_injective F R).onFunction).mem_set_image.symm
 
-/-- A relation symbol of `symbSublang F R` occurs in `restrictSymbolsSet S hF hR` iff its
-underlying symbol of `L` occurs in `S`. -/
+/-- A relation symbol of {lean}`symbSublang F R` occurs in {lean}`restrictSymbolsSet S hF hR` iff
+its underlying symbol of {lean}`L` occurs in {lean}`S`. -/
 theorem mem_relationsInSet_restrictSymbolsSet (S : Set (L.BoundedFormulaInf ι α n))
     (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R)
     {s : Σ k, (symbSublang F R).Relations k} :
@@ -571,14 +617,15 @@ theorem countable_restrictSymbolsSet {S : Set (L.BoundedFormulaInf ι α n)} (hS
   have := hS.to_subtype
   exact Set.countable_range _
 
-/-- The subtype of `restrictSymbolsSet S hF hR` is countable when `S` is countable. -/
+/-- The subtype of {lean}`restrictSymbolsSet S hF hR` is countable when {lean}`S` is countable. -/
 instance (S : Set (L.BoundedFormulaInf ι α n)) [Countable S]
     (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R) :
     Countable (restrictSymbolsSet S hF hR) :=
   (countable_restrictSymbolsSet (Set.to_countable S) hF hR).to_subtype
 
-/-- Along any expansion of `symbSublangIncl F R`, every formula in `restrictSymbolsSet S hF hR` is
-realized at `(v, xs)` iff every formula in `S` is. -/
+/-- Along any expansion of {lean}`symbSublangIncl F R`, every formula in
+{lean}`restrictSymbolsSet S hF hR` is realized at {lean}`(v, xs)` iff every formula in {lean}`S` is.
+-/
 theorem forall_realize_restrictSymbolsSet_iff {M : Type w} [L.Structure M]
     [(symbSublang F R).Structure M] [(symbSublangIncl F R).IsExpansionOn M]
     (S : Set (L.BoundedFormulaInf ι α n)) (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R)
@@ -586,8 +633,9 @@ theorem forall_realize_restrictSymbolsSet_iff {M : Type w} [L.Structure M]
     (∀ ψ ∈ restrictSymbolsSet S hF hR, ψ.Realize v xs) ↔ ∀ φ ∈ S, φ.Realize v xs := by
   simp only [restrictSymbolsSet_def, Set.forall_mem_range, Subtype.forall, realize_restrictSymbols]
 
-/-- In `expandSymbStructure F R M`, every formula in `S` is realized at `(v, xs)` iff every formula
-in `restrictSymbolsSet S hF hR` is realized in the `(symbSublang F R)`-structure on `M`. -/
+/-- In {lean}`expandSymbStructure F R M`, every formula in {lean}`S` is realized at {lean}`(v, xs)`
+iff every formula in {lean}`restrictSymbolsSet S hF hR` is realized in the
+{lean}`(symbSublang F R)`-structure on {lean}`M`. -/
 theorem forall_realize_expandSymbStructure_iff {M : Type w} [Nonempty (L.Structure M)]
     [(symbSublang F R).Structure M] (S : Set (L.BoundedFormulaInf ι α n))
     (hF : functionsInSet S ⊆ F) (hR : relationsInSet S ⊆ R) (v : α → M) (xs : Fin n → M) :
@@ -596,19 +644,20 @@ theorem forall_realize_expandSymbStructure_iff {M : Type w} [Nonempty (L.Structu
   let := expandSymbStructure F R M
   exact (forall_realize_restrictSymbolsSet_iff S hF hR v xs).symm
 
-/-- The set `S` restricted to its own generated symbol sublanguage `setSymbSublang S`. -/
+/-- The set {lean}`S` restricted to its own generated symbol sublanguage {lean}`setSymbSublang S`.
+-/
 abbrev toSetSymbSublang (S : Set (L.BoundedFormulaInf ι α n)) :
     Set ((setSymbSublang S).BoundedFormulaInf ι α n) :=
   restrictSymbolsSet S subset_rfl subset_rfl
 
-/-- Every function symbol of `setSymbSublang S` occurs in `toSetSymbSublang S`. -/
+/-- Every function symbol of {lean}`setSymbSublang S` occurs in {lean}`toSetSymbSublang S`. -/
 @[simp]
 theorem functionsInSet_toSetSymbSublang (S : Set (L.BoundedFormulaInf ι α n)) :
     functionsInSet (toSetSymbSublang S) = Set.univ :=
   Set.eq_univ_of_forall fun s =>
     (mem_functionsInSet_restrictSymbolsSet S subset_rfl subset_rfl).2 s.2.property
 
-/-- Every relation symbol of `setSymbSublang S` occurs in `toSetSymbSublang S`. -/
+/-- Every relation symbol of {lean}`setSymbSublang S` occurs in {lean}`toSetSymbSublang S`. -/
 @[simp]
 theorem relationsInSet_toSetSymbSublang (S : Set (L.BoundedFormulaInf ι α n)) :
     relationsInSet (toSetSymbSublang S) = Set.univ :=
@@ -625,8 +674,8 @@ namespace FormulaInf
 
 variable {ι : Type uι} {α : Type uα}
 
-/-- Along any expansion of `symbSublangIncl F R`, the restriction of an `L_{∞ω}` formula is
-realized iff the formula is. -/
+/-- Along any expansion of {lean}`symbSublangIncl F R`, the restriction of an $`L_{\infty\omega}`
+formula is realized iff the formula is. -/
 @[simp]
 theorem realize_restrictSymbols {M : Type w} [L.Structure M] [(symbSublang F R).Structure M]
     [(symbSublangIncl F R).IsExpansionOn M] (φ : L.FormulaInf ι α)
@@ -634,8 +683,9 @@ theorem realize_restrictSymbols {M : Type w} [L.Structure M] [(symbSublang F R).
     FormulaInf.Realize (φ.restrictSymbols hF hR) v ↔ FormulaInf.Realize φ v := by
   simp only [FormulaInf.realize_def, BoundedFormulaInf.realize_restrictSymbols]
 
-/-- An `L_{∞ω}` formula whose symbols lie in `F` and `R` is realized in `expandSymbStructure F R M`
-iff its restriction is realized in the `(symbSublang F R)`-structure on `M`. -/
+/-- An $`L_{\infty\omega}` formula whose symbols lie in {lean}`F` and {lean}`R` is realized in
+{lean}`expandSymbStructure F R M` iff its restriction is realized in the
+{lean}`(symbSublang F R)`-structure on {lean}`M`. -/
 theorem realize_expandSymbStructure {M : Type w} [Nonempty (L.Structure M)]
     [(symbSublang F R).Structure M] (φ : L.FormulaInf ι α)
     (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R) (v : α → M) :
@@ -644,8 +694,9 @@ theorem realize_expandSymbStructure {M : Type w} [Nonempty (L.Structure M)]
   let := expandSymbStructure F R M
   exact (realize_restrictSymbols φ hF hR v).symm
 
-/-- Two `L`-structures on `M` that both expand a common `(symbSublang F R)`-structure along
-`symbSublangIncl F R` agree on every `L_{∞ω}` formula whose symbols lie in `F` and `R`. -/
+/-- Two {lean}`L`-structures on {lean}`M` that both expand a common
+{lean}`(symbSublang F R)`-structure along {lean}`symbSublangIncl F R` agree on every
+$`L_{\infty\omega}` formula whose symbols lie in {lean}`F` and {lean}`R`. -/
 theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
     [S₀ : (symbSublang F R).Structure M] (S₁ S₂ : L.Structure M)
     [@LHom.IsExpansionOn (symbSublang F R) L (symbSublangIncl F R) M S₀ S₁]
@@ -655,9 +706,9 @@ theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
   (@realize_restrictSymbols L F R ι α M S₁ S₀ _ φ hF hR v).symm.trans
     (@realize_restrictSymbols L F R ι α M S₂ S₀ _ φ hF hR v)
 
-/-- Restricting an `L`-structure on `M` to `symbSublang F R` and re-expanding via
-`expandSymbStructure F R M` preserves the realization of every `L_{∞ω}` formula whose occurring
-symbols lie in `F` and `R`. -/
+/-- Restricting an {lean}`L`-structure on {lean}`M` to {lean}`symbSublang F R` and re-expanding via
+$`\operatorname{expandSymbStructure}(F, R, M)` preserves the realization of every
+$`L_{\infty\omega}` formula whose occurring symbols lie in {lean}`F` and {lean}`R`. -/
 theorem realize_expandSymbStructure_reduct {M : Type w} [S : L.Structure M]
     (φ : L.FormulaInf ι α) (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R) (v : α → M) :
     @FormulaInf.Realize L ι α M
@@ -673,8 +724,8 @@ namespace SentenceInf
 
 variable {ι : Type uι}
 
-/-- Along any expansion of `symbSublangIncl F R`, the restriction of an `L_{∞ω}` sentence holds iff
-the sentence does. -/
+/-- Along any expansion of {lean}`symbSublangIncl F R`, the restriction of an $`L_{\infty\omega}`
+sentence holds iff the sentence does. -/
 @[simp]
 theorem realize_restrictSymbols {M : Type w} [L.Structure M] [(symbSublang F R).Structure M]
     [(symbSublangIncl F R).IsExpansionOn M] (φ : L.SentenceInf ι)
@@ -683,8 +734,9 @@ theorem realize_restrictSymbols {M : Type w} [L.Structure M] [(symbSublang F R).
   rw [← LHom.realize_sentenceInf_onBoundedFormulaInf (symbSublangIncl F R),
     BoundedFormulaInf.onBoundedFormulaInf_restrictSymbols]
 
-/-- An `L_{∞ω}` sentence whose symbols lie in `F` and `R` holds in `expandSymbStructure F R M` iff
-its restriction holds in the `(symbSublang F R)`-structure on `M`. -/
+/-- An $`L_{\infty\omega}` sentence whose symbols lie in {lean}`F` and {lean}`R` holds in
+{lean}`expandSymbStructure F R M` iff its restriction holds in the
+{lean}`(symbSublang F R)`-structure on {lean}`M`. -/
 theorem realize_expandSymbStructure {M : Type w} [Nonempty (L.Structure M)]
     [(symbSublang F R).Structure M] (φ : L.SentenceInf ι)
     (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R) :
@@ -693,8 +745,9 @@ theorem realize_expandSymbStructure {M : Type w} [Nonempty (L.Structure M)]
   let := expandSymbStructure F R M
   exact (realize_restrictSymbols φ hF hR).symm
 
-/-- Two `L`-structures on `M` that both expand a common `(symbSublang F R)`-structure along
-`symbSublangIncl F R` satisfy the same sentences whose symbols lie in `F` and `R`. -/
+/-- Two {lean}`L`-structures on {lean}`M` that both expand a common
+{lean}`(symbSublang F R)`-structure along {lean}`symbSublangIncl F R` satisfy the same sentences
+whose symbols lie in {lean}`F` and {lean}`R`. -/
 theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
     [S₀ : (symbSublang F R).Structure M] (S₁ S₂ : L.Structure M)
     [@LHom.IsExpansionOn (symbSublang F R) L (symbSublangIncl F R) M S₀ S₁]
@@ -704,9 +757,9 @@ theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
   (@realize_restrictSymbols L F R ι M S₁ S₀ _ φ hF hR).symm.trans
     (@realize_restrictSymbols L F R ι M S₂ S₀ _ φ hF hR)
 
-/-- Restricting an `L`-structure on `M` to `symbSublang F R` and re-expanding via
-`expandSymbStructure F R M` preserves the truth value of every sentence whose occurring symbols lie
-in `F` and `R`. -/
+/-- Restricting an {lean}`L`-structure on {lean}`M` to {lean}`symbSublang F R` and re-expanding via
+$`\operatorname{expandSymbStructure}(F, R, M)` preserves the truth value of every sentence whose
+occurring symbols lie in {lean}`F` and {lean}`R`. -/
 theorem realize_expandSymbStructure_reduct {M : Type w} [S : L.Structure M]
     (φ : L.SentenceInf ι) (hF : φ.functionsIn ⊆ F) (hR : φ.relationsIn ⊆ R) :
     @SentenceInf.Realize L ι φ M
@@ -716,8 +769,9 @@ theorem realize_expandSymbStructure_reduct {M : Type w} [S : L.Structure M]
   let : (symbSublang F R).Structure M := (symbSublangIncl F R).reduct M
   exact realize_congr_of_isExpansionOn_symbSublangIncl (expandSymbStructure F R M) S φ hF hR
 
-/-- Along any expansion of `symbSublangIncl F R`, every sentence in
-`BoundedFormulaInf.restrictSymbolsSet S hF hR` holds in `M` iff every sentence in `S` does. -/
+/-- Along any expansion of {lean}`symbSublangIncl F R`, every sentence in
+{lean}`BoundedFormulaInf.restrictSymbolsSet S hF hR` holds in {lean}`M` iff every sentence in
+{lean}`S` does. -/
 theorem forall_realize_restrictSymbolsSet_iff {M : Type w} [L.Structure M]
     [(symbSublang F R).Structure M] [(symbSublangIncl F R).IsExpansionOn M]
     (S : Set (L.SentenceInf ι)) (hF : BoundedFormulaInf.functionsInSet S ⊆ F)
@@ -727,8 +781,9 @@ theorem forall_realize_restrictSymbolsSet_iff {M : Type w} [L.Structure M]
   simp only [BoundedFormulaInf.restrictSymbolsSet_def, Set.forall_mem_range, Subtype.forall,
     realize_restrictSymbols]
 
-/-- In `expandSymbStructure F R M`, every sentence in `S` holds iff every sentence in
-`BoundedFormulaInf.restrictSymbolsSet S hF hR` holds in the `(symbSublang F R)`-structure on `M`. -/
+/-- In {lean}`expandSymbStructure F R M`, every sentence in {lean}`S` holds iff every sentence in
+{lean}`BoundedFormulaInf.restrictSymbolsSet S hF hR` holds in the
+{lean}`(symbSublang F R)`-structure on {lean}`M`. -/
 theorem forall_realize_expandSymbStructure_iff {M : Type w} [Nonempty (L.Structure M)]
     [(symbSublang F R).Structure M] (S : Set (L.SentenceInf ι))
     (hF : BoundedFormulaInf.functionsInSet S ⊆ F)
@@ -745,9 +800,9 @@ namespace LHom
 
 variable {L' : Language.{u', v'}}
 
-/-- **Pulling a formula back along a language map.** An infinitary formula of `L'` whose occurring
-function and relation symbols all lie in the range of `g : L →ᴸ L'` is the image under `g` of a
-formula of `L`. No injectivity of `g` is needed. -/
+/-- *Pulling a formula back along a language map.* An infinitary formula of {lean}`L'` whose
+occurring function and relation symbols all lie in the range of {lean}`g : L →ᴸ L'` is the image
+under {lean}`g` of a formula of {lean}`L`. No injectivity of {lean}`g` is needed. -/
 theorem exists_eq_onBoundedFormulaInf_of_subset_range (g : L →ᴸ L') {ι : Type uι} {α : Type uα}
     {n : ℕ} (φ : L'.BoundedFormulaInf ι α n)
     (hF : φ.functionsIn ⊆

@@ -8,11 +8,14 @@ module
 public import Mathlib.Probability.Distributions.Bernoulli
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 
+set_option doc.verso true
+
 /-!
 # Wasserstein estimates for Bernoulli measures
 
 A two-point law on a pseudometric space has finite moments at every exponent, including infinity.
-Changing its parameter from `s` to `t` costs at most `edist s t * edist x y` in `W₁`.
+Changing its parameter from $`s` to $`t` costs at most
+$`\operatorname{edist}(s, t) \cdot \operatorname{edist}(x, y)` in $`W_1`.
 -/
 
 public section
@@ -33,7 +36,7 @@ theorem hasFiniteMoment_bernoulliMeasure {X : Type*} [PseudoMetricSpace X]
     ((hasFiniteMoment_dirac p y).smul_measure ENNReal.coe_ne_top)
 
 /-- Changing the parameter of a Bernoulli law moves only the difference in mass between
-its two atoms, giving this `W₁` bound. -/
+its two atoms, giving this $`W_1` bound. -/
 theorem wassersteinEDist_one_bernoulliMeasure_le {X : Type*} [MeasurableSpace X]
     [TopologicalSpace X] [WeakPseudoEMetricSpace X]
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (x y : X) (s t : I) :

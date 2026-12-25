@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Geodesic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Displacement interpolation as a relation
 
-`TauCeti.IsDisplacementInterpolation p μ` says that the curve of probability laws `μ`, indexed
-by the unit interval, is induced by an optimal dynamic plan concentrated on constant-speed
-geodesics. It does not select an optimal coupling or a geodesic between each pair of endpoints.
-In particular different presentations are allowed, and different interpolations can join the
-same endpoint laws.
+{forward_lean}`TauCeti.IsDisplacementInterpolation p μ` says that the curve of probability laws
+$`\mu`, indexed by the unit interval, is induced by an optimal dynamic plan concentrated on
+constant-speed geodesics. It does not select an optimal coupling or a geodesic between each pair
+of endpoints. In particular different presentations are allowed, and different interpolations can
+join the same endpoint laws.
 
-For finite endpoint distance, `IsDisplacementInterpolation.wassersteinEDist_eq` proves the
-constant-speed Wasserstein distance formula for `1 ≤ p ≤ ∞`. For the characterization of geodesic
-segments in `P_p(X)` when `1 < p < ∞`, see
-`TauCeti.WassersteinSpace.isGeodesicSegment_iff_isDisplacementInterpolation` in
-`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Geodesic.Basic`. Uniqueness of interpolation
-follows from uniqueness of the endpoint optimizer together with almost-everywhere uniqueness of
-the ground geodesics; neither condition alone is substituted for both.
+For finite endpoint distance,
+{forward (full := TauCeti.IsDisplacementInterpolation.wassersteinEDist_eq)}`IsDisplacementInterpolation.wassersteinEDist_eq`
+proves the constant-speed Wasserstein distance formula for $`1 \le p \le \infty`. For the
+characterization of geodesic segments in $`P_p(X)` when $`1 < p < \infty`, see
+{name}`TauCeti.WassersteinSpace.isGeodesicSegment_iff_isDisplacementInterpolation` in
+{module}`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Geodesic.Basic`. Uniqueness of
+interpolation follows from uniqueness of the endpoint optimizer together with almost-everywhere
+uniqueness of the ground geodesics; neither condition alone is substituted for both.
 
 On a separable real normed space the affine interpolation of an optimal coupling satisfies this
 relation. The affine interpolation induced by an optimal transport map is also a displacement
@@ -32,7 +36,7 @@ interpolation, without assuming that the transport map is everywhere measurable.
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §7.2.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 7.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 7.
 -/
 
 public section
@@ -140,7 +144,8 @@ theorem isDisplacementInterpolation_of_map_smul_add_smul
   rwa [Measure.endpointLaw_map_segmentPath]
 
 /-- The affine curve induced by an optimal transport map is a displacement interpolation.
-Transport-map feasibility is `HasLaw`, so an a.e.-measurable representative suffices. -/
+Transport-map feasibility is {name (full := ProbabilityTheory.HasLaw)}`HasLaw`, so an
+a.e.-measurable representative suffices. -/
 theorem _root_.ProbabilityTheory.HasLaw.isDisplacementInterpolation_smul_add_smul {T : E → E}
     (hT : ProbabilityTheory.HasLaw T (μ 1 : Measure E) (μ 0 : Measure E))
     (hopt : eLpNorm (fun z : E × E ↦ edist z.1 z.2) p (graphPlan T (μ 0 : Measure E)) =

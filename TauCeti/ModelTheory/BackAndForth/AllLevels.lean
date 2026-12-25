@@ -8,6 +8,8 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Countable
 public import TauCeti.ModelTheory.BackAndForth.Presentation
 
+set_option doc.verso true
+
 /-!
 # Potential isomorphism and all back-and-forth levels
 
@@ -21,11 +23,14 @@ isomorphisms: tuples are equivalent at every level exactly when an isomorphism c
 the other. Inside one countable structure, equivalence at every level is therefore the same as
 lying in one automorphism orbit.
 
-This is the all-level characterization in Carol Karp, *Finite-quantifier equivalence* (1965).
-The tuple-system formulation follows Cameron Freer's `cameronfreer/infinitary-logic`,
-`InfinitaryLogic/Karp/PotentialIso.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`. Here it is connected to the finitely generated
-partial-equivalence definition of potential isomorphism through `IsTupleBFSystem`.
+This is the all-level characterization in Carol Karp, _Finite-quantifier equivalence_ (1965). The
+tuple-system formulation follows Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Karp/PotentialIso.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Karp/PotentialIso.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4).
+Here it is connected to the finitely generated partial-equivalence definition of potential
+isomorphism through {forward}`TauCeti.IsTupleBFSystem`.
 -/
 
 public section
@@ -120,7 +125,7 @@ theorem IsTupleBFSystem.exists_equiv_comp_eq {S : Set (Σ n, (Fin n → M) × (F
   rw [Function.comp_apply, ← ha i, ← hb i, PartialEquiv.toEmbedding_apply]
   exact he
 
-/-- **Tuples in one isomorphism orbit.** Tuples of countable relational structures are
+/-- *Tuples in one isomorphism orbit.* Tuples of countable relational structures are
 back-and-forth equivalent at every level exactly when an isomorphism carries one to the
 other. -/
 theorem bfEquiv_all_iff_exists_equiv_comp_eq :

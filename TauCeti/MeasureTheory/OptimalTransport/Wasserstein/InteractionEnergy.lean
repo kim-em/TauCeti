@@ -11,99 +11,108 @@ import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Convex.Strong
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interaction energy and its displacement convexity
 
-The *interaction energy* of a measure `μ` in an interaction kernel `W : X × X → ℝ` is
-`(1 / 2) ∫∫ W(x, y) dμ(x) dμ(y)`. It is one of the three basic energies on the Wasserstein space
-(with the potential and internal energies), and the energy whose Wasserstein gradient flow is the
-aggregation equation. It is the potential energy of `W / 2` against `μ ⊗ μ`
-(`TauCeti.interactionEnergy`), so it inherits the extended-real conventions of
-`TauCeti.potentialEnergy`: the value is `⊤` when the positive part of `W` has infinite integral.
+The _interaction energy_ of a measure $`\mu` in an interaction kernel
+$`W : X \times X \to \mathbb{R}` is $`\frac{1}{2} \iint W(x, y) \, d\mu(x) \, d\mu(y)`. It is one of
+the three basic energies on the Wasserstein space (with the potential and internal energies), and
+the energy whose Wasserstein gradient flow is the aggregation equation. It is the potential energy
+of $`W / 2` against $`\mu \otimes \mu` ({forward}`TauCeti.interactionEnergy`), so it inherits the
+extended-real conventions of {name}`TauCeti.potentialEnergy`: the value is {lean}`(⊤ : EReal)` when
+the positive part of $`W` has infinite integral.
 
-On an additive group, a kernel of the form `W(x, y) = w(x - y)` gives an energy that is
-invariant under translations of `μ` (`TauCeti.interactionEnergy_map_add_right`), and that is the
-potential energy of `w / 2` against the law of `x - y` under `μ ⊗ μ`
-(`TauCeti.interactionEnergy_comp_sub`). Along the interpolation `μ_t` of a plan `π`, the law of
-`(1 - t) • x + t • y` under `π`, that difference law is the interpolation of the plan obtained by
-pairing two independent copies of `π`, so the convexity inequality of the potential energy
-applies to it. For an `m`-strongly convex `w` on a real normed space this gives
-(`StrongConvexOn.interactionEnergy_map_le`)
+On an additive group, a kernel of the form $`W(x, y) = w(x - y)` gives an energy that is invariant
+under translations of $`\mu` ({forward}`TauCeti.interactionEnergy_map_add_right`), and that is the
+potential energy of $`w / 2` against the law of $`x - y` under $`\mu \otimes \mu`
+({forward}`TauCeti.interactionEnergy_comp_sub`). Along the interpolation $`\mu_t` of a plan $`\pi`,
+the law of $`(1 - t) \cdot x + t \cdot y` under $`\pi`, that difference law is the interpolation of
+the plan obtained by pairing two independent copies of $`\pi`, so the convexity inequality of the
+potential energy applies to it. For an $`m`-strongly convex $`w` on a real normed space this gives
+({forward}`StrongConvexOn.interactionEnergy_map_le`)
 
-`I(μ_t) ≤ (1 - t) I(π.fst) + t I(π.snd) - (m / 4) t (1 - t) ∫∫ ‖(x - y) - (x' - y')‖² dπ dπ`.
+$`I(\mu_t) \le (1 - t) I(\pi_1) + t I(\pi_2) - \frac{m}{4} t (1 - t) \iint \|(x - y) - (x' - y')\|^2 \, d\pi \, d\pi`,
+with $`\pi_1` and $`\pi_2` the two marginals of $`\pi`.
 
-Convexity of `w` therefore makes the interaction energy `0`-geodesically convex on the
-`2`-Wasserstein space `P₂(E)` of a separable Banach space
-(`ConvexOn.geodesicallyConvex_interactionEnergy`). On a separable Hilbert space the double
+Convexity of $`w` therefore makes the interaction energy $`0`-geodesically convex on the
+$`2`-Wasserstein space $`P_2(E)` of a separable Banach space
+({forward}`ConvexOn.geodesicallyConvex_interactionEnergy`). On a separable Hilbert space the double
 integral is twice the variance of the displacement, and the remainder becomes
-`(m / 2) t (1 - t) (W₂(μ₀, μ₁)² - ‖∫ x dμ₀ - ∫ x dμ₁‖²)`
-(`StrongConvexOn.exists_isGeodesicSegment_interactionEnergy_le`): the modulus `m` survives only
-after subtracting the squared distance between the two means, in particular between laws with the
-same mean (`StrongConvexOn.exists_isGeodesicSegment_convexAlong_interactionEnergy`).
+$`\frac{m}{2} t (1 - t) \left(W_2(\mu_0, \mu_1)^2 - \left\|\int x \, d\mu_0 - \int x \, d\mu_1\right\|^2\right)`
+({forward}`StrongConvexOn.exists_isGeodesicSegment_interactionEnergy_le`): the modulus $`m` survives
+only after subtracting the squared distance between the two means, in particular between laws with
+the same mean ({forward}`StrongConvexOn.exists_isGeodesicSegment_convexAlong_interactionEnergy`).
 
 This loss is unavoidable. Translation invariance means the energy cannot see the distance between
-the means: if `w` is smallest at `0`, as a convex even `w` is, then for `m > 0` the interaction
-energy is never `m`-geodesically convex on `P₂(E)`, however strongly convex `w` is
-(`TauCeti.not_geodesicallyConvex_interactionEnergy`). Two Dirac masses already witness this.
+the means: if $`w` is smallest at $`0`, as a convex even $`w` is, then for $`m > 0` the interaction
+energy is never $`m`-geodesically convex on $`P_2(E)`, however strongly convex $`w` is
+({forward}`TauCeti.not_geodesicallyConvex_interactionEnergy`). Two Dirac masses already witness
+this.
 
-The first variation of the interaction energy at `μ` is described by the *interaction gradient*
-`ξ x = (1 / 2) ∫ (∇w (x - y) - ∇w (y - x)) dμ(y)` (`TauCeti.interactionGradient`), the convolution
-`∫ ∇w (x - y) dμ(y)` when `w` is even (`TauCeti.interactionGradient_of_even`). For a
-differentiable `m`-strongly convex `w`, with any real `m`, whose gradient grows at most linearly,
-the first-order condition of `w` at `x - x'` towards `y - y'`, integrated over two independent
-pairs `(x, y)` and `(x', y')` drawn from a coupling `γ` of `μ` and `ν`, gives
-(`StrongConvexOn.interactionEnergy_add_le`)
+The first variation of the interaction energy at $`\mu` is described by the _interaction gradient_
+$`\xi(x) = \frac{1}{2} \int (\nabla w(x - y) - \nabla w(y - x)) \, d\mu(y)`
+({forward}`TauCeti.interactionGradient`), the convolution $`\int \nabla w(x - y) \, d\mu(y)` when
+$`w` is even ({forward}`TauCeti.interactionGradient_of_even`). For a differentiable $`m`-strongly
+convex $`w`, with any real $`m`, whose gradient grows at most linearly, the first-order condition of
+$`w` at $`x - x'` towards $`y - y'`, integrated over two independent pairs $`(x, y)` and $`(x', y')`
+drawn from a coupling $`\gamma` of $`\mu` and $`\nu`, gives
+({forward}`StrongConvexOn.interactionEnergy_add_le`)
 
-`I(ν) ≥ I(μ) + ∫ ⟪ξ x, y - x⟫ dγ + (m / 4) ∫∫ ‖(x - y) - (x' - y')‖² dγ dγ`.
+$`I(\nu) \ge I(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma + \frac{m}{4} \iint \|(x - y) - (x' - y')\|^2 \, d\gamma \, d\gamma`.
 
 The linear term is identified by exchanging the two pairs and integrating out the second one. This
-is the inequality that makes `ξ` a Wasserstein subgradient of the interaction energy
-(`StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy`).
+is the inequality that makes $`\xi` a Wasserstein subgradient of the interaction energy
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Subdifferential")}`StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy`).
 
 ## Main definitions
 
-* `TauCeti.interactionEnergy W μ`: the interaction energy `(1 / 2) ∫∫ W d(μ ⊗ μ)`, as an extended
-  real.
-* `TauCeti.interactionGradient w μ`: the interaction gradient
-  `x ↦ (1 / 2) ∫ (∇w (x - y) - ∇w (y - x)) dμ(y)` of a kernel `w (x - y)`.
+* {forward_lean}`TauCeti.interactionEnergy W μ`: the interaction energy
+  $`\frac{1}{2} \iint W \, d(\mu \otimes \mu)`, as an extended real.
+* {forward_lean}`TauCeti.interactionGradient w μ`: the interaction gradient
+  $`x \mapsto \frac{1}{2} \int (\nabla w(x - y) - \nabla w(y - x)) \, d\mu(y)` of a kernel
+  $`w(x - y)`.
 
 ## Main results
 
-* `TauCeti.interactionEnergy_of_integrable`: for an integrable kernel, the interaction energy is
-  half the Bochner integral of the kernel.
-* `TauCeti.interactionEnergy_eq_integral_prod`: for an integrable kernel, the interaction energy
-  as an integral over two independent copies of a measure carried to the law.
-* `TauCeti.interactionEnergy_map`: the interaction energy of a pushforward measure.
-* `TauCeti.interactionEnergy_map_add_right`: the interaction energy of a difference kernel is
-  invariant under translation.
-* `StrongConvexOn.interactionEnergy_map_le`: the convexity inequality of the interaction energy of
-  an `m`-strongly convex difference kernel along the interpolation of a plan.
-* `ConvexOn.geodesicallyConvex_interactionEnergy`: the interaction energy of a convex difference
-  kernel is geodesically convex on `P₂(E)`.
-* `StrongConvexOn.exists_isGeodesicSegment_interactionEnergy_le`: on a separable Hilbert space, the
-  displacement convexity inequality with the variance-type remainder.
-* `TauCeti.not_geodesicallyConvex_interactionEnergy`: no positive modulus of geodesic convexity.
-* `TauCeti.interactionGradient_of_even`: for an even kernel the interaction gradient is the
-  convolution `∫ ∇w (x - y) dμ(y)`.
-* `TauCeti.stronglyMeasurable_interactionGradient`: the interaction gradient is strongly
+* {forward}`TauCeti.interactionEnergy_of_integrable`: for an integrable kernel, the interaction
+  energy is half the Bochner integral of the kernel.
+* {forward}`TauCeti.interactionEnergy_eq_integral_prod`: for an integrable kernel, the interaction
+  energy as an integral over two independent copies of a measure carried to the law.
+* {forward}`TauCeti.interactionEnergy_map`: the interaction energy of a pushforward measure.
+* {forward}`TauCeti.interactionEnergy_map_add_right`: the interaction energy of a difference kernel
+  is invariant under translation.
+* {forward}`StrongConvexOn.interactionEnergy_map_le`: the convexity inequality of the interaction
+  energy of an $`m`-strongly convex difference kernel along the interpolation of a plan.
+* {forward}`ConvexOn.geodesicallyConvex_interactionEnergy`: the interaction energy of a convex
+  difference kernel is geodesically convex on $`P_2(E)`.
+* {forward}`StrongConvexOn.exists_isGeodesicSegment_interactionEnergy_le`: on a separable Hilbert
+  space, the displacement convexity inequality with the variance-type remainder.
+* {forward}`TauCeti.not_geodesicallyConvex_interactionEnergy`: no positive modulus of geodesic
+  convexity.
+* {forward}`TauCeti.interactionGradient_of_even`: for an even kernel the interaction gradient is the
+  convolution $`\int \nabla w(x - y) \, d\mu(y)`.
+* {forward}`TauCeti.stronglyMeasurable_interactionGradient`: the interaction gradient is strongly
   measurable.
-* `TauCeti.memLp_interactionGradient`: the interaction gradient at a law with finite second moment
-  is square integrable.
-* `TauCeti.integrable_comp_sub_of_norm_gradient_le`: a differentiable kernel `w (x - y)` with
-  gradient of linear growth is integrable over two copies of a law with finite second moment.
-* `StrongConvexOn.interactionEnergy_add_le`: the first-order inequality of the interaction energy
-  along a coupling.
+* {forward}`TauCeti.memLp_interactionGradient`: the interaction gradient at a law with finite second
+  moment is square integrable.
+* {forward}`TauCeti.integrable_comp_sub_of_norm_gradient_le`: a differentiable kernel $`w(x - y)`
+  with gradient of linear growth is integrable over two copies of a law with finite second moment.
+* {forward}`StrongConvexOn.interactionEnergy_add_le`: the first-order inequality of the interaction
+  energy along a coupling.
 
 ## References
 
-* R. McCann, *A convexity principle for interacting gases*, Adv. Math. 128 (1997), 153--179.
+* R. McCann, _A convexity principle for interacting gases_, Adv. Math. 128 (1997), 153--179.
 * J. A. Carrillo, R. J. McCann, C. Villani, *Kinetic equilibration rates for granular media and
   related equations: entropy dissipation and mass transportation estimates*, Rev. Mat.
   Iberoamericana 19 (2003), 971--1018.
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §9.3 and §10.4.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §7.3.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §7.3.
 -/
 
 public section
@@ -120,9 +129,10 @@ section Definition
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {W W' : X × X → ℝ}
   {μ : Measure X}
 
-/-- The *interaction energy* `(1 / 2) ∫∫ W(x, y) dμ(x) dμ(y)` of a measure `μ` in an interaction
-kernel `W : X × X → ℝ`, as an extended real: the potential energy of `W / 2` against `μ ⊗ μ`. It is
-`⊤` when the positive part of `W` has infinite integral against `μ ⊗ μ`. -/
+/-- The _interaction energy_ $`\frac{1}{2} \iint W(x, y) \, d\mu(x) \, d\mu(y)` of a measure
+{lean}`μ` in an interaction kernel $`W : X \times X \to \mathbb{R}`, as an extended real: the
+potential energy of $`W / 2` against $`\mu \otimes \mu`. It is {lean}`(⊤ : EReal)` when the positive
+part of {lean}`W` has infinite integral against $`\mu \otimes \mu`. -/
 def interactionEnergy (W : X × X → ℝ) (μ : Measure X) : EReal :=
   potentialEnergy (fun z ↦ W z / 2) (μ.prod μ)
 
@@ -138,8 +148,9 @@ theorem interactionEnergy_of_integrable (h : Integrable W (μ.prod μ)) :
     interactionEnergy W μ = ((∫ z, W z ∂μ.prod μ) / 2 : ℝ) := by
   rw [interactionEnergy, potentialEnergy_of_integrable (h.div_const 2), integral_div]
 
-/-- For an integrable kernel, the interaction energy of `μ` as half the integral of the kernel over
-two independent copies of a measure `γ` carried to `μ` by a measure-preserving map `f`. -/
+/-- For an integrable kernel, the interaction energy of {lean}`μ` as half the integral of the kernel
+over two independent copies of a measure {lean}`γ` carried to {lean}`μ` by a measure-preserving map
+{lean}`f`. -/
 theorem interactionEnergy_eq_integral_prod (h : Integrable W (μ.prod μ))
     {α : Type*} [MeasurableSpace α] {γ : Measure α} [SFinite γ] {f : α → X}
     (hf : MeasurePreserving f γ μ) :
@@ -161,12 +172,12 @@ theorem le_interactionEnergy [IsProbabilityMeasure μ] {c : ℝ} (h : ∀ᵐ z �
   rwa [interactionEnergy_of_integrable (integrable_const c), integral_const, probReal_univ,
     one_smul] at hc
 
-/-- The interaction energy of the zero measure is `0`. -/
+/-- The interaction energy of the zero measure is $`0`. -/
 @[simp]
 theorem interactionEnergy_zero_measure (W : X × X → ℝ) : interactionEnergy W 0 = 0 := by
   simp [interactionEnergy]
 
-/-- The interaction energy of a Dirac mass at `x` is `W (x, x) / 2`. -/
+/-- The interaction energy of a Dirac mass at {lean}`x` is {lean}`W (x, x) / 2`. -/
 @[simp]
 theorem interactionEnergy_dirac [MeasurableSingletonClass X] (W : X × X → ℝ) (x : X) :
     interactionEnergy W (Measure.dirac x) = (W (x, x) / 2 : ℝ) := by
@@ -188,14 +199,14 @@ section AddGroup
 variable {G : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableSub₂ G] {w : G → ℝ}
   {μ : Measure G}
 
-/-- For a kernel `w (x - y)`, the interaction energy is the potential energy of `w / 2` against
-the law of `x - y` under `μ ⊗ μ`. -/
+/-- For a kernel $`w(x - y)`, the interaction energy is the potential energy of $`w / 2` against
+the law of $`x - y` under $`\mu \otimes \mu`. -/
 theorem interactionEnergy_comp_sub (hw : Measurable w) :
     interactionEnergy (fun z ↦ w (z.1 - z.2)) μ =
       potentialEnergy (fun x ↦ w x / 2) ((μ.prod μ).map fun z ↦ z.1 - z.2) := by
   rw [interactionEnergy, potentialEnergy_map (hw.div_const 2) measurable_sub.aemeasurable]
 
-/-- **Translation invariance.** For a kernel `w (x - y)`, the interaction energy is unchanged when
+/-- *Translation invariance.* For a kernel $`w(x - y)`, the interaction energy is unchanged when
 the measure is translated. -/
 theorem interactionEnergy_map_add_right [MeasurableAdd G] [SFinite μ] (hw : Measurable w)
     (a : G) :
@@ -211,8 +222,8 @@ section Growth
 
 variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E]
 
-/-- For a kernel `w (x - y)` whose negative part grows at most quadratically, the interaction
-energy of a finite measure with finite second moment is `≠ ⊥`. -/
+/-- For a kernel $`w(x - y)` whose negative part grows at most quadratically, the interaction
+energy of a finite measure with finite second moment is $`\ne \bot`. -/
 theorem interactionEnergy_ne_bot_of_hasFiniteMoment {w : E → ℝ} {μ : Measure E}
     [IsFiniteMeasure μ] (hμ : HasFiniteMoment 2 μ) {A B : ℝ}
     (hwAB : ∀ x, -(A + B * ‖x‖ ^ 2) ≤ w x) :
@@ -243,13 +254,15 @@ section Convexity
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E] {w : E → ℝ} {m : ℝ}
 
-/-- **Convexity of the interaction energy along a plan.** If `w` is `m`-strongly convex, then along
-the interpolation `t ↦ μ_t`, with `μ_t` the law of `(1 - t) • x + t • y` under a measure `π` on
-`E × E`, the interaction energy of the kernel `w (x - y)` satisfies, for `t ∈ [0, 1]`,
-`I(μ_t) ≤ (1 - t) I(π.fst) + t I(π.snd) - (m / 4) t (1 - t) ∫∫ ‖(x - y) - (x' - y')‖² dπ dπ`,
-the double integral running over two independent pairs `(x, y)` and `(x', y')` drawn from `π`.
-The interaction energies of the two marginals must not be `⊥`, and the integrand of the double
-integral must be integrable. -/
+/-- *Convexity of the interaction energy along a plan.* If {lean}`w` is {lean}`m`-strongly convex,
+then along the interpolation $`t \mapsto \mu_t`, with $`\mu_t` the law of
+$`(1 - t) \cdot x + t \cdot y` under a measure {lean}`π` on $`E \times E`, the interaction energy of
+the kernel $`w(x - y)` satisfies, for $`t \in [0, 1]`,
+$`I(\mu_t) \le (1 - t) I(\pi_1) + t I(\pi_2) - \frac{m}{4} t (1 - t) \iint \|(x - y) - (x' - y')\|^2 \, d\pi \, d\pi`,
+with $`\pi_1` and $`\pi_2` the marginals {lean}`π.fst` and {lean}`π.snd` of {lean}`π`, the
+double integral running over two independent pairs $`(x, y)` and $`(x', y')` drawn from {lean}`π`.
+The interaction energies of the two marginals must not be {lean}`(⊥ : EReal)`, and the integrand of
+the double integral must be integrable. -/
 theorem _root_.StrongConvexOn.interactionEnergy_map_le (hw : StrongConvexOn univ m w)
     (hwm : Measurable w) {π : Measure (E × E)} [SFinite π]
     (h₀ : interactionEnergy (fun z ↦ w (z.1 - z.2)) π.fst ≠ ⊥)
@@ -308,11 +321,11 @@ theorem _root_.StrongConvexOn.interactionEnergy_map_le (hw : StrongConvexOn univ
 
 variable [CompleteSpace E]
 
-/-- **Displacement convexity of the interaction energy.** On a separable Banach space `E`, the
-interaction energy of a kernel `w (x - y)`, for a convex measurable `w` whose negative part grows at
-most quadratically, is geodesically convex on the `2`-Wasserstein space `P₂(E)`: two laws are joined
-by a Wasserstein geodesic, the interpolation of an optimal plan, along which
-`I(μ_t) ≤ (1 - t) I(μ₀) + t I(μ₁)`. -/
+/-- *Displacement convexity of the interaction energy.* On a separable Banach space {lean}`E`, the
+interaction energy of a kernel $`w(x - y)`, for a convex measurable {lean}`w` whose negative part
+grows at most quadratically, is geodesically convex on the $`2`-Wasserstein space $`P_2(E)`: two
+laws are joined by a Wasserstein geodesic, the interpolation of an optimal plan, along which
+$`I(\mu_t) \le (1 - t) I(\mu_0) + t I(\mu_1)`. -/
 theorem _root_.ConvexOn.geodesicallyConvex_interactionEnergy (hw : ConvexOn ℝ univ w)
     (hwm : Measurable w) {A B : ℝ} (hwAB : ∀ x, -(A + B * ‖x‖ ^ 2) ≤ w x) :
     GeodesicallyConvex 0 fun μ : WassersteinSpace 2 E ↦
@@ -333,12 +346,12 @@ theorem _root_.ConvexOn.geodesicallyConvex_interactionEnergy (hw : ConvexOn ℝ 
   simp
 
 omit [NormedSpace ℝ E] in
-/-- **No positive modulus.** If `w` is smallest at `0`, as a convex even function is, then for
-`m > 0` the interaction energy of the kernel `w (x - y)` is not `m`-geodesically convex on the
-`2`-Wasserstein space of a nontrivial normed space, however strongly convex `w` is. The energy of
-every probability measure is at least `w 0 / 2`, the energy of each Dirac mass, while
-`m`-convexity along a geodesic between two distinct Dirac masses would force a smaller value at its
-midpoint. -/
+/-- *No positive modulus.* If {lean}`w` is smallest at $`0`, as a convex even function is, then for
+$`m > 0` the interaction energy of the kernel $`w(x - y)` is not {lean}`m`-geodesically convex on
+the $`2`-Wasserstein space of a nontrivial normed space, however strongly convex {lean}`w` is. The
+energy of every probability measure is at least {lean}`w 0 / 2`, the energy of each Dirac mass,
+while {lean}`m`-convexity along a geodesic between two distinct Dirac masses would force a smaller
+value at its midpoint. -/
 theorem not_geodesicallyConvex_interactionEnergy [Nontrivial E] (hw : ∀ x, w 0 ≤ w x)
     (hm : 0 < m) :
     ¬ GeodesicallyConvex m fun μ : WassersteinSpace 2 E ↦
@@ -378,14 +391,14 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {w : E → ℝ} {m : ℝ}
 
-/-- **Displacement convexity of the interaction energy, with the variance-type remainder.** On a
-separable Hilbert space `E`, let `w` be `m`-strongly convex and measurable, with negative part
-growing at most quadratically. Then any two laws `μ₀` and `μ₁` of `P₂(E)` are joined by a
-Wasserstein geodesic, the interpolation of an optimal plan, along which the interaction energy of
-the kernel `w (x - y)` satisfies
-`I(μ_t) ≤ (1 - t) I(μ₀) + t I(μ₁) - (m / 2) t (1 - t) (W₂(μ₀, μ₁)² - ‖∫ x dμ₀ - ∫ x dμ₁‖²)`.
-For `m > 0` the squared distance between the two means cannot be dropped from the remainder
-(`TauCeti.not_geodesicallyConvex_interactionEnergy`). -/
+/-- *Displacement convexity of the interaction energy, with the variance-type remainder.* On a
+separable Hilbert space {lean}`E`, let {lean}`w` be {lean}`m`-strongly convex and measurable, with
+negative part growing at most quadratically. Then any two laws {lean}`μ₀` and {lean}`μ₁` of
+$`P_2(E)` are joined by a Wasserstein geodesic, the interpolation of an optimal plan, along which
+the interaction energy of the kernel $`w(x - y)` satisfies
+$`I(\mu_t) \le (1 - t) I(\mu_0) + t I(\mu_1) - \frac{m}{2} t (1 - t) \left(W_2(\mu_0, \mu_1)^2 - \left\|\int x \, d\mu_0 - \int x \, d\mu_1\right\|^2\right)`.
+For $`m > 0` the squared distance between the two means cannot be dropped from the remainder
+({name}`TauCeti.not_geodesicallyConvex_interactionEnergy`). -/
 theorem _root_.StrongConvexOn.exists_isGeodesicSegment_interactionEnergy_le
     (hw : StrongConvexOn univ m w) (hwm : Measurable w) {A B : ℝ}
     (hwAB : ∀ x, -(A + B * ‖x‖ ^ 2) ≤ w x) (μ₀ μ₁ : WassersteinSpace 2 E) :
@@ -430,10 +443,10 @@ theorem _root_.StrongConvexOn.exists_isGeodesicSegment_interactionEnergy_le
   congr 2
   ring
 
-/-- **The fixed-mean class.** On a separable Hilbert space, for an `m`-strongly convex measurable
-`w` with negative part growing at most quadratically, two laws of `P₂(E)` with the same mean are
-joined by a Wasserstein geodesic along which the interaction energy of the kernel `w (x - y)` is
-`m`-convex. -/
+/-- *The fixed-mean class.* On a separable Hilbert space, for an {lean}`m`-strongly convex
+measurable {lean}`w` with negative part growing at most quadratically, two laws of $`P_2(E)` with
+the same mean are joined by a Wasserstein geodesic along which the interaction energy of the kernel
+$`w(x - y)` is {lean}`m`-convex. -/
 theorem _root_.StrongConvexOn.exists_isGeodesicSegment_convexAlong_interactionEnergy
     (hw : StrongConvexOn univ m w) (hwm : Measurable w) {A B : ℝ}
     (hwAB : ∀ x, -(A + B * ‖x‖ ^ 2) ≤ w x) {μ₀ μ₁ : WassersteinSpace 2 E}
@@ -450,12 +463,14 @@ section FirstVariation
 
 variable {C : ℝ} {μ ν : Measure E}
 
-/-- The *interaction gradient* of a kernel `w (x - y)` at a measure `μ`: the vector field
-`x ↦ (1 / 2) ∫ (∇w (x - y) - ∇w (y - x)) dμ(y)`, the gradient of the symmetrized kernel
-`(w z + w (-z)) / 2` convolved with `μ`. For a differentiable semiconvex `w` whose gradient grows
-at most linearly it is a Wasserstein subgradient of the interaction energy
-(`StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy`). For an even kernel `∇w` is
-odd, and the field is the convolution `∫ ∇w (x - y) dμ(y)` (`interactionGradient_of_even`). -/
+/-- The _interaction gradient_ of a kernel $`w(x - y)` at a measure {lean}`μ`: the vector field
+$`x \mapsto \frac{1}{2} \int (\nabla w(x - y) - \nabla w(y - x)) \, d\mu(y)`, the gradient of the
+symmetrized kernel $`\frac{w(z) + w(-z)}{2}` convolved with {lean}`μ`. For a differentiable
+semiconvex {lean}`w` whose gradient grows at most linearly it is a Wasserstein subgradient of the
+interaction energy
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Subdifferential")}`StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy`).
+For an even kernel $`\nabla w` is odd, and the field is the convolution
+$`\int \nabla w(x - y) \, d\mu(y)` ({forward}`interactionGradient_of_even`). -/
 def interactionGradient (w : E → ℝ) (μ : Measure E) (x : E) : E :=
   (2 : ℝ)⁻¹ • ∫ y, (gradient w (x - y) - gradient w (y - x)) ∂μ
 
@@ -465,7 +480,8 @@ theorem interactionGradient_def (w : E → ℝ) (μ : Measure E) (x : E) :
     interactionGradient w μ x = (2 : ℝ)⁻¹ • ∫ y, (gradient w (x - y) - gradient w (y - x)) ∂μ :=
   (rfl)
 
-/-- The interaction gradient at a Dirac mass at `a` is `(∇w (x - a) - ∇w (a - x)) / 2`. -/
+/-- The interaction gradient at a Dirac mass at {lean}`a` is
+$`(\nabla w (x - a) - \nabla w (a - x)) / 2`. -/
 @[simp]
 theorem interactionGradient_dirac (w : E → ℝ) (a x : E) :
     interactionGradient w (Measure.dirac a) x =
@@ -473,8 +489,8 @@ theorem interactionGradient_dirac (w : E → ℝ) (a x : E) :
   rw [interactionGradient_def, integral_dirac]
 
 omit [BorelSpace E] [SecondCountableTopology E] in
-/-- For an even kernel, `w (-z) = w z`, the interaction gradient is the convolution
-`x ↦ ∫ ∇w (x - y) dμ(y)`, since the gradient of an even function is odd. -/
+/-- For an even kernel, {lean}`∀ z, w (-z) = w z`, the interaction gradient is the convolution
+$`x \mapsto \int \nabla w(x - y) \, d\mu(y)`, since the gradient of an even function is odd. -/
 theorem interactionGradient_of_even (hw : ∀ z, w (-z) = w z) (μ : Measure E) (x : E) :
     interactionGradient w μ x = ∫ y, gradient w (x - y) ∂μ := by
   have h (y : E) : gradient w (x - y) - gradient w (y - x) = (2 : ℝ) • gradient w (x - y) := by
@@ -500,8 +516,8 @@ private theorem integrable_gradient_sub_sub [IsFiniteMeasure μ]
   have h₂ := (hμ.memLp_id.sub (memLp_const x)).comp_of_norm_le_mul_one_add hg hw'
   exact (h₁.integrable one_le_two).sub (h₂.integrable one_le_two)
 
-/-- For a gradient of linear growth, `‖∇w z‖ ≤ C (1 + ‖z‖)`, and a finite measure `μ` with finite
-second moment, the interaction gradient lies in `L²(μ; E)`. -/
+/-- For a gradient of linear growth, $`\|\nabla w z\| \le C (1 + \|z\|)`, and a finite measure
+{lean}`μ` with finite second moment, the interaction gradient lies in $`L^2(\mu; E)`. -/
 theorem memLp_interactionGradient [IsFiniteMeasure μ]
     (hw' : ∀ x, ‖gradient w x‖ ≤ C * (1 + ‖x‖)) (hμ : HasFiniteMoment 2 μ) :
     MemLp (interactionGradient w μ) 2 μ := by
@@ -532,9 +548,9 @@ theorem memLp_interactionGradient [IsFiniteMeasure μ]
   rw [hint] at this
   linarith
 
-/-- For a differentiable `w` whose gradient grows at most linearly, `‖∇w z‖ ≤ C (1 + ‖z‖)`, the
-difference kernel `w (x - y)` is integrable over two independent copies of a finite measure with
-finite second moment. -/
+/-- For a differentiable {lean}`w` whose gradient grows at most linearly,
+$`\|\nabla w z\| \le C (1 + \|z\|)`, the difference kernel $`w(x - y)` is integrable over two
+independent copies of a finite measure with finite second moment. -/
 theorem integrable_comp_sub_of_norm_gradient_le [IsFiniteMeasure μ] (hwd : Differentiable ℝ w)
     (hw' : ∀ x, ‖gradient w x‖ ≤ C * (1 + ‖x‖)) (hμ : HasFiniteMoment 2 μ) :
     Integrable (fun z : E × E ↦ w (z.1 - z.2)) (μ.prod μ) :=
@@ -542,8 +558,9 @@ theorem integrable_comp_sub_of_norm_gradient_le [IsFiniteMeasure μ] (hwd : Diff
     ((hμ.memLp_id.comp_fst μ).sub (hμ.memLp_id.comp_snd μ))
 
 omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
-/-- The first-order condition of the `m`-strong convexity of `w` at `x - x'` towards `y - y'`, for
-two pairs `p = ((x, y), (x', y'))`, with the linear term split along the two pairs. -/
+/-- The first-order condition of the {lean}`m`-strong convexity of {lean}`w` at $`x - x'` towards
+$`y - y'`, for two pairs $`p = ((x, y), (x', y'))`, with the linear term split along the two pairs.
+-/
 private theorem add_inner_sub_inner_add_le (hw : StrongConvexOn univ m w)
     (hwd : Differentiable ℝ w) (p : (E × E) × (E × E)) :
     w (p.1.1 - p.2.1) + (⟪gradient w (p.1.1 - p.2.1), p.1.2 - p.1.1⟫ -
@@ -560,8 +577,9 @@ private theorem add_inner_sub_inner_add_le (hw : StrongConvexOn univ m w)
   rwa [h₁, inner_sub_right, h₂] at this
 
 /-- The linear term of the first-order inequality, integrated over two independent copies of a
-finite coupling `γ` of `μ` and `ν`, is twice the pairing of the interaction gradient at `μ` with
-the displacement. The proof exchanges the two copies and applies Fubini's theorem. -/
+finite coupling {lean}`γ` of {lean}`μ` and {lean}`ν`, is twice the pairing of the interaction
+gradient at {lean}`μ` with the displacement. The proof exchanges the two copies and applies Fubini's
+theorem. -/
 private theorem integral_inner_sub_integral_inner (hw' : ∀ x, ‖gradient w x‖ ≤ C * (1 + ‖x‖))
     {γ : Measure (E × E)} [IsFiniteMeasure γ] (hγ : IsCoupling γ μ ν) (hμ : HasFiniteMoment 2 μ)
     (hH : Integrable (fun p : (E × E) × (E × E) ↦
@@ -591,13 +609,14 @@ private theorem integral_inner_sub_integral_inner (hw' : ∀ x, ‖gradient w x�
     interactionGradient_def, real_inner_smul_right]
   simp
 
-/-- **The first-order inequality of the interaction energy along a coupling.** Let `w` be a
-differentiable `m`-strongly convex function, for any real `m`, whose gradient grows at most
-linearly, `‖∇w z‖ ≤ C (1 + ‖z‖)`, and let `γ` be a finite coupling of two measures `μ` and `ν` with
-finite second moments. Then the interaction energy `I` of the kernel `w (x - y)` satisfies
-`I(ν) ≥ I(μ) + ∫ ⟪ξ x, y - x⟫ dγ + (m / 4) ∫∫ ‖(x - y) - (x' - y')‖² dγ dγ`,
-where `ξ` is the interaction gradient of `w` at `μ` and the double integral runs over two
-independent pairs `(x, y)` and `(x', y')` drawn from `γ`. -/
+/-- *The first-order inequality of the interaction energy along a coupling.* Let {lean}`w` be a
+differentiable {lean}`m`-strongly convex function, for any real {lean}`m`, whose gradient grows at
+most linearly, $`\|\nabla w z\| \le C (1 + \|z\|)`, and let {lean}`γ` be a finite coupling of two
+measures {lean}`μ` and {lean}`ν` with finite second moments. Then the interaction energy $`I` of the
+kernel $`w(x - y)` satisfies
+$`I(\nu) \ge I(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma + \frac{m}{4} \iint \|(x - y) - (x' - y')\|^2 \, d\gamma \, d\gamma`,
+where $`\xi` is the interaction gradient of {lean}`w` at {lean}`μ` and the double integral runs over
+two independent pairs $`(x, y)` and $`(x', y')` drawn from {lean}`γ`. -/
 theorem _root_.StrongConvexOn.interactionEnergy_add_le (hw : StrongConvexOn univ m w)
     (hwd : Differentiable ℝ w) (hw' : ∀ x, ‖gradient w x‖ ≤ C * (1 + ‖x‖))
     {γ : Measure (E × E)} [IsFiniteMeasure γ] (hγ : IsCoupling γ μ ν)

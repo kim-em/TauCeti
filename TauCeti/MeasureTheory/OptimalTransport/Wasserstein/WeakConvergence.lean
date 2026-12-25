@@ -8,38 +8,41 @@ module
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein convergence implies weak convergence
 
-Convergence in any `p`-Wasserstein distance with `1 ≤ p` is stronger than weak convergence of
+Convergence in any $`p`-Wasserstein distance with $`1 \le p` is stronger than weak convergence of
 probability measures. This file proves that implication through the Lévy--Prokhorov metric.
 
 The quantitative input is the classical coupling estimate: if a coupling has expected displacement
-less than `ε²`, then its marginals are at Lévy--Prokhorov distance at most `ε`. Markov's
-inequality bounds the mass of pairs whose displacement exceeds the thickening radius. Monotonicity
-of `eLpNorm` then lets the same estimate consume a `p`-Wasserstein bound for every `1 ≤ p`,
-including `p = ∞`.
+less than $`\varepsilon^2`, then its marginals are at Lévy--Prokhorov distance at most
+$`\varepsilon`. Markov's inequality bounds the mass of pairs whose displacement exceeds the
+thickening radius. Monotonicity of {name}`MeasureTheory.eLpNorm` then lets the same estimate consume
+a $`p`-Wasserstein bound for every $`1 \le p`, including $`p = \infty`.
 
 On a separable Borel pseudometric space, the Lévy--Prokhorov metric induces the weak topology.
 Consequently, the inclusions of both finite-moment Wasserstein spaces and arbitrary anchored
-finite-distance components into `ProbabilityMeasure` are continuous.
+finite-distance components into {name}`MeasureTheory.ProbabilityMeasure` are continuous.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_map_le_of_edist_le` — an almost-everywhere displacement bound for
-  the Wasserstein distance to a pushforward;
-* `TauCeti.levyProkhorovEDist_le_of_wassersteinEDist_lt_mul_self` — a quantitative comparison
-  between the two extended distances;
-* `TauCeti.WassersteinSpace.continuous_toProbabilityMeasure` — Wasserstein convergence of
+* {forward}`TauCeti.wassersteinEDist_map_le_of_edist_le` — an almost-everywhere displacement bound
+  for the Wasserstein distance to a pushforward;
+* {forward}`TauCeti.levyProkhorovEDist_le_of_wassersteinEDist_lt_mul_self` — a quantitative
+  comparison between the two extended distances;
+* {forward}`TauCeti.WassersteinSpace.continuous_toProbabilityMeasure` — Wasserstein convergence of
   finite-moment laws implies weak convergence;
-* `TauCeti.WassersteinComponent.continuous_toProbabilityMeasure` — the same implication on an
-  arbitrary finite-distance component.
+* {forward}`TauCeti.WassersteinComponent.continuous_toProbabilityMeasure` — the same implication on
+  an arbitrary finite-distance component.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
-* P. Billingsley, *Convergence of Probability Measures*, Wiley, 1999, Chapter 1.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
+* P. Billingsley, _Convergence of Probability Measures_, Wiley, 1999, Chapter 1.
 -/
 
 public section
@@ -53,8 +56,8 @@ namespace TauCeti
 
 universe u
 
-/-- If an almost-everywhere measurable map moves almost every point by at most `δ`, its
-pushforward is at most `δ` away in the first Wasserstein distance. -/
+/-- If an almost-everywhere measurable map moves almost every point by at most {lean}`δ`, its
+pushforward is at most {lean}`δ` away in the first Wasserstein distance. -/
 theorem wassersteinEDist_map_le_of_edist_le
     {Z : Type*} [PseudoMetricSpace Z] [SecondCountableTopology Z]
     [MeasurableSpace Z] [BorelSpace Z]
@@ -73,8 +76,8 @@ section Comparison
 variable {X : Type u} [PseudoEMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {p ε : ℝ≥0∞} {μ ν : Measure X} [IsProbabilityMeasure μ]
 
-/-- If the `p`-Wasserstein distance is strictly below `ε²`, then the Lévy--Prokhorov
-extended distance is at most `ε`, for `1 ≤ p`.
+/-- If the {lean}`p`-Wasserstein distance is strictly below $`\varepsilon^2`, then the
+Lévy--Prokhorov extended distance is at most {lean}`ε`, for $`1 \le p`.
 
 The square is not asserted to be an optimal modulus. It is the direct consequence of Markov's
 inequality needed to compare the Wasserstein and weak topologies. -/
@@ -141,7 +144,7 @@ private theorem continuous_toProbabilityMeasure_of_edist_eq
 
 namespace WassersteinSpace
 
-/-- The inclusion of the finite-moment `p`-Wasserstein space into probability measures is
+/-- The inclusion of the finite-moment {lean}`p`-Wasserstein space into probability measures is
 continuous when the codomain carries its weak topology. -/
 theorem continuous_toProbabilityMeasure :
     Continuous (toProbabilityMeasure : WassersteinSpace p X → ProbabilityMeasure X) :=
@@ -153,7 +156,7 @@ namespace WassersteinComponent
 
 variable {μ₀ : ProbabilityMeasure X}
 
-/-- The inclusion of an anchored finite-distance `p`-Wasserstein component into probability
+/-- The inclusion of an anchored finite-distance {lean}`p`-Wasserstein component into probability
 measures is continuous when the codomain carries its weak topology. -/
 theorem continuous_toProbabilityMeasure :
     Continuous (toProbabilityMeasure : WassersteinComponent p μ₀ → ProbabilityMeasure X) :=

@@ -8,27 +8,32 @@ module
 public import TauCeti.ModelTheory.Algebra.ValuedField.Language
 public import Mathlib.ModelTheory.Algebra.Field.Basic
 public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-order theory of valued fields
 
-`TauCeti.Theory.valuedField` adds valuation-divisibility axioms to the theory of fields.
+{forward}`TauCeti.Theory.valuedField` adds valuation-divisibility axioms to the theory of fields.
 The divisibility relation is total and transitive, is closed under addition of dividends
 and multiplication of both arguments, and does not relate zero to one. Trivial valuations
 are allowed.
 
-Every `ValuationSubring.valStructure` is a model. Conversely, a model whose ring reduct
-is equipped with its compatible field structure gives `TauCeti.valuationSubringOfModel`,
+Every {name}`ValuationSubring.valStructure` is a model. Conversely, a model whose ring reduct
+is equipped with its compatible field structure gives {forward}`TauCeti.valuationSubringOfModel`,
 with carrier the elements divisible by one. Its divisibility is exactly the original relation,
-and recovering the valuation subring of `V.valStructure` returns `V`.
+and recovering the valuation subring of the
+{name}`ValuationSubring.valStructure` of a valuation subring $`V` returns $`V`.
 
-For an abstract model, first take the ring reduct along `LHom.sumInl`, use
-`TauCeti.model_field_of_model_valuedField`, and equip it with Mathlib's
-`FirstOrder.Field.fieldOfModelField` and `FirstOrder.Field.compatibleRingOfModelField`.
+For an abstract model, first take the ring reduct along
+{name (full := FirstOrder.Language.LHom.sumInl)}`LHom.sumInl`, use
+{forward}`TauCeti.model_field_of_model_valuedField`, and equip it with Mathlib's
+{name}`FirstOrder.Field.fieldOfModelField` and {name}`FirstOrder.Field.compatibleRingOfModelField`.
 The reconstruction then applies without any additional mathematical assumptions.
 
 The axioms and correspondence follow van den Dries, *Lectures on the model theory of valued
-fields*, Definition 3.26 and Lemma 3.27. The reconstruction uses Mathlib's `ValuativeRel`
+fields*, Definition 3.26 and Lemma 3.27. The reconstruction uses Mathlib's {name}`ValuativeRel`
 and its canonical valuation, reversing the arguments to match the divisor-first convention.
 -/
 

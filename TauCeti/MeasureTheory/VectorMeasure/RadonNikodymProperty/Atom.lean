@@ -8,44 +8,47 @@ module
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms
 public import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Radon–Nikodým property on atoms
 
-Let `A` be an atom of a measure `μ` (`MeasureTheory.Measure.IsAtom`) of finite mass. A vector
-measure `m` whose variation is absolutely continuous with respect to `μ.restrict A` cannot
-distinguish the measurable subsets of `A` beyond their mass: it takes the value `m A` on those of
-full mass and `0` on the null ones. Hence `m` has the constant density `μ(A)⁻¹ • m A` with respect
-to `μ.restrict A` (`MeasureTheory.Measure.IsAtom.eq_withDensityᵥ_restrict`), and every Banach space
-has the Radon–Nikodým property with respect to `μ.restrict A`.
+Let $`A` be an atom of a measure $`\mu` ({name}`MeasureTheory.Measure.IsAtom`) of finite mass. A
+vector measure $`m` whose variation is absolutely continuous with respect to $`\mu|_A` cannot
+distinguish the measurable subsets of $`A` beyond their mass: it takes the value $`m(A)` on those of
+full mass and $`0` on the null ones. Hence $`m` has the constant density $`\mu(A)^{-1} \cdot m A`
+with respect to $`\mu|_A` ({forward}`MeasureTheory.Measure.IsAtom.eq_withDensityᵥ_restrict`),
+and every Banach space has the Radon–Nikodým property with respect to $`\mu|_A`.
 
-By locality of the Radon–Nikodým property (`TauCeti.hasRNPWith_iff_forall_restrict`), countably many
-finite-mass atoms never obstruct it: for a Banach space `X`, the property with respect to `μ` is the
-property with respect to the restriction of `μ` to the complement of their union
-(`TauCeti.hasRNPWith_iff_restrict_compl_sUnion_of_isAtom`). In particular every Banach space has the
-property with respect to a measure carried by countably many finite-mass atoms
-(`TauCeti.hasRNPWith_of_isAtom`). Choosing the atoms with
-`MeasureTheory.Measure.exists_countable_isAtom_noAtoms_restrict_compl`, whose atoms have finite mass
-when `μ` is σ-finite, reduces the Radon–Nikodým property with respect to a σ-finite measure to its
-atomless part.
+By locality of the Radon–Nikodým property ({name}`TauCeti.hasRNPWith_iff_forall_restrict`),
+countably many finite-mass atoms never obstruct it: for a Banach space $`X`, the property with
+respect to $`\mu` is the property with respect to the restriction of $`\mu` to the complement of
+their union ({forward}`TauCeti.hasRNPWith_iff_restrict_compl_sUnion_of_isAtom`). In particular every
+Banach space has the property with respect to a measure carried by countably many finite-mass atoms
+({forward}`TauCeti.hasRNPWith_of_isAtom`). Choosing the atoms with
+{name (scope := "TauCeti.MeasureTheory.Measure.Decomposition.Atomic")}`MeasureTheory.Measure.exists_countable_isAtom_noAtoms_restrict_compl`,
+whose atoms have finite mass when $`\mu` is σ-finite, reduces the Radon–Nikodým property with
+respect to a σ-finite measure to its atomless part.
 
-Completeness of `X` is needed: in an incomplete space every Bochner integral vanishes, while a
-nonzero vector `x` gives the nonzero vector measure `B ↦ μ(A)⁻¹ μ(B ∩ A) • x`.
+Completeness of $`X` is needed: in an incomplete space every Bochner integral vanishes, while a
+nonzero vector $`x` gives the nonzero vector measure $`B \mapsto \mu(A)^{-1} \mu(B \cap A) \cdot x`.
 
 ## Main results
 
-* `MeasureTheory.Measure.IsAtom.eq_withDensityᵥ_restrict`: the density of a vector measure on a
-  finite-mass atom.
-* `MeasureTheory.Measure.IsAtom.hasRNPWith_restrict`: every Banach space has the Radon–Nikodým
-  property with respect to the restriction of `μ` to a finite-mass atom.
-* `TauCeti.hasRNPWith_iff_restrict_compl_sUnion_of_isAtom`: countably many finite-mass atoms may be
-  removed.
-* `TauCeti.hasRNPWith_of_isAtom`: every Banach space has the Radon–Nikodým property with respect
-  to a measure carried by countably many finite-mass atoms.
+* {forward}`MeasureTheory.Measure.IsAtom.eq_withDensityᵥ_restrict`: the density of a vector measure
+  on a finite-mass atom.
+* {forward}`MeasureTheory.Measure.IsAtom.hasRNPWith_restrict`: every Banach space has the
+  Radon–Nikodým property with respect to the restriction of $`\mu` to a finite-mass atom.
+* {forward}`TauCeti.hasRNPWith_iff_restrict_compl_sUnion_of_isAtom`: countably many finite-mass
+  atoms may be removed.
+* {forward}`TauCeti.hasRNPWith_of_isAtom`: every Banach space has the Radon–Nikodým property with
+  respect to a measure carried by countably many finite-mass atoms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, proof of Theorem 1.3.26 (the atomic part).
 -/
 
@@ -61,9 +64,9 @@ namespace MeasureTheory.Measure.IsAtom
 
 variable {A : Set S}
 
-/-- **Densities on an atom.** A vector measure whose variation is absolutely continuous with
-respect to the restriction of `μ` to a finite-mass atom `A` has the constant density
-`μ(A)⁻¹ • m A` with respect to `μ.restrict A`. -/
+/-- *Densities on an atom.* A vector measure whose variation is absolutely continuous with
+respect to the restriction of {lean}`μ` to a finite-mass atom {lean}`A` has the constant density
+$`\mu(A)^{-1} \cdot m A` with respect to {lean}`μ.restrict A`. -/
 theorem eq_withDensityᵥ_restrict (hA : μ.IsAtom A) (hfin : μ A ≠ ∞) {m : VectorMeasure S X}
     (hac : m.variation ≪ μ.restrict A) :
     m = (μ.restrict A).withDensityᵥ fun _ ↦ (μ.real A)⁻¹ • m A := by
@@ -88,8 +91,8 @@ theorem eq_withDensityᵥ_restrict (hA : μ.IsAtom A) (hfin : μ A ≠ ∞) {m :
     · exact hvar (hB.diff hA.measurableSet) (by rw [sdiff_inter_self, measure_empty])
     · exact hvar (hA.measurableSet.diff hB) (measure_mono_null inter_subset_left hdiff)
 
-/-- Every Banach space has the Radon–Nikodým property with respect to the restriction of `μ` to a
-finite-mass atom. -/
+/-- Every Banach space has the Radon–Nikodým property with respect to the restriction of {lean}`μ`
+to a finite-mass atom. -/
 theorem hasRNPWith_restrict (hA : μ.IsAtom A) (hfin : μ A ≠ ∞) :
     TauCeti.HasRNPWith X (μ.restrict A) := by
   have : IsFiniteMeasure (μ.restrict A) := isFiniteMeasure_restrict.2 hfin
@@ -100,9 +103,9 @@ end MeasureTheory.Measure.IsAtom
 
 namespace TauCeti
 
-/-- **Atoms do not obstruct the Radon–Nikodým property.** For countably many finite-mass atoms of
-`μ`, a Banach space has the Radon–Nikodým property with respect to `μ` exactly when it has it with
-respect to the restriction of `μ` to the complement of their union. -/
+/-- *Atoms do not obstruct the Radon–Nikodým property.* For countably many finite-mass atoms of
+{lean}`μ`, a Banach space has the Radon–Nikodým property with respect to {lean}`μ` exactly when it
+has it with respect to the restriction of {lean}`μ` to the complement of their union. -/
 theorem hasRNPWith_iff_restrict_compl_sUnion_of_isAtom {𝒜 : Set (Set S)} (h𝒜 : 𝒜.Countable)
     (hatom : ∀ A ∈ 𝒜, μ.IsAtom A) (hfin : ∀ A ∈ 𝒜, μ A ≠ ∞) :
     HasRNPWith X μ ↔ HasRNPWith X (μ.restrict (⋃₀ 𝒜)ᶜ) := by

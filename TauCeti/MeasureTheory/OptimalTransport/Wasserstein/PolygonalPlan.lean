@@ -10,41 +10,45 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.Function.CurveAction.Polygonal
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.OptimalTransport.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygonal laws on paths through an absolutely continuous curve of laws
 
-Let `E` be a separable Banach space, `1 ≤ p < ∞`, and let `μ` be a curve in the finite-moment
-Wasserstein space `P_p(E)`, absolutely continuous on `[a, b]`. For every number `N ≥ 1` of steps
-this file constructs a probability measure `η` on the path space `C([a, b], E)`, concentrated on
-absolutely continuous paths, such that
+Let $`E` be a separable Banach space, $`1 \le p < \infty`, and let $`\mu` be a curve in the
+finite-moment Wasserstein space $`P_p(E)`, absolutely continuous on $`[a, b]`. For every number
+$`N \ge 1` of steps this file constructs a probability measure $`\eta` on the path space
+$`C([a, b], E)`, concentrated on absolutely continuous paths, such that
 
-* at each grid time `t_k = a + k * (b - a) / N`, the law of `γ t_k` under `η` is `μ t_k`;
-* the expected `p`-action of the paths is at most the `p`-action of the curve `μ`:
-  `∫ A_p(γ) dη(γ) ≤ A_p(μ)`.
+* at each grid time $`t_k = a + k \cdot (b - a) / N`, the law of $`\gamma t_k` under $`\eta` is
+  $`\mu t_k`;
+* the expected $`p`-action of the paths is at most the $`p`-action of the curve $`\mu`:
+  $`\int A_p(\gamma) \, d\eta(\gamma) \le A_p(\mu)`.
 
-The construction glues optimal couplings of consecutive laws `μ t_k` and `μ t_(k+1)` into a law
-on sequences (`TauCeti.Measure.chainMeasure`) and pushes it forward along the polygonal
-interpolation of a sequence on the grid (`TauCeti.polygonalInterpolation`). The expected action
-of the interpolated paths is the expected discrete action
-`∑ k < N, W_p(μ t_k, μ t_(k+1)) ^ p * h ^ (1 - p)`, with step `h = (b - a) / N`, and Hölder's
-inequality bounds each term by the action of `μ` over `[t_k, t_(k+1)]`, because
-`W_p(μ t_k, μ t_(k+1)) ≤ ∫_(t_k)^(t_(k+1)) |μ'|`.
+The construction glues optimal couplings of consecutive laws $`\mu t_k` and $`\mu t_{k+1}` into a
+law on sequences ({name}`TauCeti.Measure.chainMeasure`) and pushes it forward along the polygonal
+interpolation of a sequence on the grid ({name}`TauCeti.polygonalInterpolation`). The expected
+action of the interpolated paths is the expected discrete action
+$`\sum_{k < N} W_p(\mu t_k, \mu t_{k+1})^p \cdot h^{1 - p}`, with step $`h = (b - a) / N`, and
+Hölder's inequality bounds each term by the action of $`\mu` over $`[t_k, t_{k+1}]`, because
+$`W_p(\mu t_k, \mu t_{k+1}) \le \int_{t_k}^{t_{k+1}} |\mu'|`.
 
 These are the approximating laws in Lisini's superposition principle: along dyadic grids their
 time marginals are eventually fixed at every dyadic time and their expected actions stay bounded
-by `A_p(μ)`, which for `1 < p` makes the family tight, by the tightness criterion for laws of
+by $`A_p(\mu)`, which for $`1 < p` makes the family tight, by the tightness criterion for laws of
 curves with bounded expected action.
-The linear structure of `E` is used only to interpolate between consecutive points.
+The linear structure of $`E` is used only to interpolate between consecutive points.
 
 ## Main results
 
-* `TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_le`: the polygonal law on paths with
-  prescribed time marginals on the grid and expected action at most that of `μ`.
+* {forward}`TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_le`: the polygonal law on paths
+  with prescribed time marginals on the grid and expected action at most that of $`\mu`.
 
 ## References
 
-* S. Lisini, *Characterization of absolutely continuous curves in Wasserstein spaces*, Calc. Var.
+* S. Lisini, _Characterization of absolutely continuous curves in Wasserstein spaces_, Calc. Var.
   Partial Differential Equations 28 (2007), 85--120, proof of Theorem 5.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §8.2.
@@ -61,9 +65,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   [SecondCountableTopology E] [CompleteSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [NormedSpace ℝ E] [Fact (1 ≤ p)] in
-/-- If `π k` are `Lᵖ`-optimal couplings of consecutive laws `ν k`, `ν (k + 1)`, then in the glued
-chain law the `p`-th moment of the `k`-th jump is the `p`-th power of the Wasserstein distance
-between `ν k` and `ν (k + 1)`. -/
+/-- If {lean}`π k` are $`L^p`-optimal couplings of consecutive laws {lean}`ν k`, {lean}`ν (k + 1)`,
+then in the glued chain law the {lean}`p`-th moment of the {lean}`k`-th jump is the {lean}`p`-th
+power of the Wasserstein distance between {lean}`ν k` and {lean}`ν (k + 1)`. -/
 private theorem lintegral_edist_rpow_chainMeasure_eq_rpow (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {ν : ℕ → Measure E} {π : ℕ → Measure (E × E)} [∀ k, IsFiniteMeasure (π k)]
     (hπ : ∀ k, IsCoupling (π k) (ν k) (ν (k + 1)))
@@ -77,9 +81,9 @@ private theorem lintegral_edist_rpow_chainMeasure_eq_rpow (hp0 : p ≠ 0) (hp : 
     ← Measure.map_adjacent_chainMeasure_of_isCoupling hπ k,
     lintegral_map (measurable_edist.pow_const _) hk]
 
-/-- If the chain law `P` has jump moments given by the distances along `μ`, and `Φ` maps sequences
-to the polygonal paths through them, the expected `p`-action of those paths is at most the
-`p`-action of `μ` (Hölder, cell by cell). -/
+/-- If the chain law {lean}`P` has jump moments given by the distances along {lean}`μ`, and
+{lean}`Φ` maps sequences to the polygonal paths through them, the expected {lean}`p`-action of those
+paths is at most the {lean}`p`-action of {lean}`μ` (Hölder, cell by cell). -/
 private theorem lintegral_curveAction_map_le {μ : ℝ → WassersteinSpace p E} {a b h : ℝ}
     (hab : a < b) {N : ℕ} (hh : 0 < h) (hNh : a + N * h = b) (hr : 1 ≤ p.toReal)
     (hμ : AbsolutelyContinuousOnInterval μ a b) {P : Measure (ℕ → E)}
@@ -108,12 +112,12 @@ private theorem lintegral_curveAction_map_le {μ : ℝ → WassersteinSpace p E}
         rw [← hNh] at hμ ⊢
         exact sum_edist_rpow_mul_rpow_one_sub_le_curveAction hh hr hμ
 
-/-- **Polygonal laws on paths through an absolutely continuous curve of laws.** Let `E` be a
-separable Banach space, `1 ≤ p < ∞`, and let `μ` be a curve in `P_p(E)` absolutely continuous on
-`[a, b]`, with `a < b`. For every `N ≠ 0` there is a probability measure `η` on `C([a, b], E)`,
-concentrated on absolutely continuous paths, whose law at each grid time
-`a + k * ((b - a) / N)`, `k ≤ N`, is the value of `μ` there, and whose expected `p`-action is at
-most the `p`-action of `μ` over `[a, b]`. -/
+/-- *Polygonal laws on paths through an absolutely continuous curve of laws.* Let {lean}`E` be a
+separable Banach space, $`1 \le p < \infty`, and let {lean}`μ` be a curve in $`P_p(E)` absolutely
+continuous on $`[a, b]`, with $`a < b`. For every $`N \ne 0` there is a probability measure $`\eta`
+on $`C([a, b], E)`, concentrated on absolutely continuous paths, whose law at each grid time
+$`a + k \cdot ((b - a) / N)`, $`k \le N`, is the value of {lean}`μ` there, and whose expected
+{lean}`p`-action is at most the {lean}`p`-action of {lean}`μ` over $`[a, b]`. -/
 theorem exists_map_IccExtend_eq_lintegral_curveAction_le (hp : p ≠ ∞)
     {μ : ℝ → WassersteinSpace p E} {a b : ℝ} (hab : a < b)
     (hμ : AbsolutelyContinuousOnInterval μ a b) {N : ℕ} (hN : N ≠ 0) :

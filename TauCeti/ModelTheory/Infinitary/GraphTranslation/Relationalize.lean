@@ -7,52 +7,64 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.GraphTranslation.Language
 public import TauCeti.ModelTheory.Infinitary.Symbols
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating infinitary formulas into the graph language
 
-`BoundedFormulaInf.relationalize` translates an `L_{ω₁ω}` formula of `L` into a formula of the
-relational graph language `L.graphLanguage`. Connectives and quantifiers are translated
-structurally. An atom is flattened through its terms: an equation `t₁ = t₂` becomes
-`∃ y, (t₁ = y) ∧ (t₂ = y)`, and a relational atom `R(t₀, …, t_{l-1})` becomes
-`∃ y₀ … y_{l-1}, (⋀ᵢ tᵢ = yᵢ) ∧ R(y₀, …, y_{l-1})`, where each statement `t = y` about the value
-of a term is its term graph `Term.graphFormula`. The term graph of a variable is an equation, and
-the term graph of `f(s₀, …, s_{k-1})` existentially quantifies one witness for the value of each
-argument, states the term graphs of the arguments at these witnesses, and applies the graph
-relation of `f` to the witnesses and the value.
+{forward (full := FirstOrder.Language.BoundedFormulaInf.relationalize)}`BoundedFormulaInf.relationalize`
+translates an $`L_{\omega_1\omega}` formula of $`L` into a formula of the relational graph language
+{name (scope := "TauCeti.ModelTheory.Infinitary.GraphTranslation.Language")}`FirstOrder.Language.graphLanguage`
+of $`L`. Connectives and quantifiers are translated structurally. An atom is flattened through its
+terms: an equation $`t_1 = t_2` becomes {forward_lean}`∃ y, (t₁ = y) ∧ (t₂ = y)`, and a relational
+atom $`R(t_0, \ldots, t_{l-1})` becomes
+$`\exists y_0 \ldots y_{l-1},\ (\bigwedge_i t_i = y_i) \land R(y_0, \ldots, y_{l-1})`, where each
+statement $`t = y` about the value of a term is its term graph
+{forward (full := FirstOrder.Language.Term.graphFormula)}`Term.graphFormula`. The term graph of a
+variable is an equation, and the term graph of $`f(s_0, \ldots, s_{k-1})` existentially quantifies
+one witness for the value of each argument, states the term graphs of the arguments at these
+witnesses, and applies the graph relation of $`f` to the witnesses and the value.
 
-Over the graph expansion of an `L`-structure the translation is realized exactly when the
-original formula is (`BoundedFormulaInf.realize_relationalize`). The translation mentions no
-function symbol, and its relation symbols are exactly the graph-language symbols of the symbols of
-the original formula (`BoundedFormulaInf.relationsIn_relationalize`). Combined with
-`relSym_inter`, this bounds the shared vocabulary of two translated formulas by the translation of
-their shared vocabulary.
+Over the graph expansion of an $`L`-structure the translation is realized exactly when the original
+formula is
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_relationalize)}`BoundedFormulaInf.realize_relationalize`).
+The translation mentions no function symbol, and its relation symbols are exactly the graph-language
+symbols of the symbols of the original formula
+({forward (full := FirstOrder.Language.BoundedFormulaInf.relationsIn_relationalize)}`BoundedFormulaInf.relationsIn_relationalize`).
+Combined with {name (full := FirstOrder.Language.relSym_inter)}`relSym_inter`, this bounds the
+shared vocabulary of two translated formulas by the translation of their shared vocabulary.
 
 ## Main definitions
 
-* `FirstOrder.Language.Term.graphFormula`: the term graph `t = y` of a term, with the variables
-  of the term read through a map into the variables of the formula.
-* `FirstOrder.Language.BoundedFormulaInf.relationalize`: the translation of formulas.
+* {forward}`FirstOrder.Language.Term.graphFormula`: the term graph $`t = y` of a term, with the
+  variables of the term read through a map into the variables of the formula.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationalize`: the translation of formulas.
 
 ## Main results
 
-* `FirstOrder.Language.Term.realize_graphFormula`,
-  `FirstOrder.Language.BoundedFormulaInf.realize_relationalize`: over the graph expansion, the
-  term graph states the value of the term, and the translation of a formula is realized exactly
+* {forward}`FirstOrder.Language.Term.realize_graphFormula`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.realize_relationalize`: over the graph expansion,
+  the term graph states the value of the term, and the translation of a formula is realized exactly
   when the formula is.
-* `FirstOrder.Language.BoundedFormulaInf.relationsIn_relationalize`: the exact occurrence identity
-  `(relationalize φ).relationsIn = relSym φ.functionsIn φ.relationsIn`, with
-  `FirstOrder.Language.BoundedFormulaInf.functionsIn_relationalize`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationsIn_relationalize`: the exact occurrence
+  identity
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`(relationalize φ).relationsIn = relSym φ.functionsIn φ.relationsIn`,
+  with {forward}`FirstOrder.Language.BoundedFormulaInf.functionsIn_relationalize`.
 
 ## References
 
-* The term graph and the translation follow `termGraphAux`, `equalGraph`, `relGraph` and
-  `relationalizeFormula` of `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, in
-  `InfinitaryLogic/Methods/Interpolation/TermGraph.lean` and `Relationalize.lean`.
-  Divergences from that source: languages, variables and structures live in arbitrary universes;
-  the term graph reads the variables of a term through a map into variables rather than into
-  graph-language terms; finite conjunctions are coded conjunctions `iInfAlong`; and the atomic
+* The term graph and the translation follow the source's auxiliary term graph, its equation graph,
+  its relation graph and its formula translation of
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  518a366cba97b1ae8c4dc64a297a396939bc3e0b, in
+  [InfinitaryLogic/Methods/Interpolation/TermGraph.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/TermGraph.lean)
+  and {module}`TauCeti.ModelTheory.Infinitary.GraphTranslation.Relationalize`. Divergences from that
+  source: languages, variables and structures live in arbitrary universes; the term graph reads the
+  variables of a term through a map into variables rather than into graph-language terms; finite
+  conjunctions are coded conjunctions
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`iInfAlong`; and the atomic
   translations are not separate declarations.
 -/
 
@@ -68,11 +80,12 @@ open TauCeti
 
 variable {L : Language.{u, v}} {α : Type u'}
 
-/-- Weakening of variables along the first `n` of `n + k` bound-variable slots. -/
+/-- Weakening of variables along the first {lean}`n` of $`n + k` bound-variable slots. -/
 private abbrev liftVar {n : ℕ} (k : ℕ) : α ⊕ Fin n → α ⊕ Fin (n + k) :=
   Sum.map id (Fin.castAdd k)
 
-/-- The variable for the `i`-th of `k` new bound-variable slots after the first `n`. -/
+/-- The variable for the {lean}`i`-th of {lean}`k` new bound-variable slots after the first
+{lean}`n`. -/
 private abbrev newVar (n : ℕ) {k : ℕ} (i : Fin k) : α ⊕ Fin (n + k) :=
   Sum.inr (Fin.natAdd n i)
 
@@ -98,11 +111,11 @@ namespace Term
 
 variable {β : Type uβ}
 
-/-- The **term graph** of a term `t` of `L`: the formula of the graph language stating that the
-value of `t`, whose variables are read through `ρ`, is the value of the variable `y`. A variable
-gives an equation; an application `f(s₀, …, s_{k-1})` quantifies `k` new slots existentially,
-states the term graph of each `sᵢ` at the `i`-th new slot, and applies the graph relation of `f`
-to the new slots and `y`. -/
+/-- The *term graph* of a term $`t` of {lean}`L`: the formula of the graph language stating that the
+value of $`t`, whose variables are read through $`\rho`, is the value of the variable $`y`. A
+variable gives an equation; an application $`f(s_0, \ldots, s_{k-1})` quantifies $`k` new slots
+existentially, states the term graph of each $`s_i` at the $`i`-th new slot, and applies the graph
+relation of $`f` to the new slots and $`y`. -/
 def graphFormula : ∀ {n : ℕ}, L.Term β → (β → α ⊕ Fin n) → α ⊕ Fin n →
     L.graphLanguage.BoundedFormulaω α n
   | _, var b, ρ, y => .equal (var (ρ b)) (var y)
@@ -131,8 +144,8 @@ theorem graphFormula_func {n k : ℕ} (f : L.Functions k) (ts : Fin k → L.Term
 
 variable {M : Type w} [L.Structure M]
 
-/-- Over the graph expansion, the term graph of `t` holds exactly when the value of `t`, with its
-variables read through `ρ`, is the value of `y`. -/
+/-- Over the graph expansion, the term graph of {lean}`t` holds exactly when the value of {lean}`t`,
+with its variables read through {lean}`ρ`, is the value of {lean}`y`. -/
 @[simp]
 theorem realize_graphFormula {n : ℕ} (t : L.Term β) (ρ : β → α ⊕ Fin n) (y : α ⊕ Fin n)
     (v : α → M) (xs : Fin n → M) :
@@ -165,10 +178,11 @@ end Term
 
 namespace BoundedFormulaInf
 
-/-- The **translation into the graph language** of an `L_{ω₁ω}` formula of `L`. Connectives and
-quantifiers are translated structurally. An equation `t₁ = t₂` becomes
-`∃ y, (t₁ = y) ∧ (t₂ = y)`, and a relational atom `R(t₀, …, t_{l-1})` becomes
-`∃ y₀ … y_{l-1}, (⋀ᵢ tᵢ = yᵢ) ∧ R(y₀, …, y_{l-1})`, where each `t = y` is a term graph. -/
+/-- The *translation into the graph language* of an $`L_{\omega_1\omega}` formula of {lean}`L`.
+Connectives and quantifiers are translated structurally. An equation $`t_1 = t_2` becomes
+{forward_lean}`∃ y, (t₁ = y) ∧ (t₂ = y)`, and a relational atom $`R(t_0, \ldots, t_{l-1})` becomes
+$`\exists y_0 \ldots y_{l-1},\ (\bigwedge_i t_i = y_i) \land R(y_0, \ldots, y_{l-1})`, where each
+$`t = y` is a term graph. -/
 def relationalize : ∀ {n : ℕ}, L.BoundedFormulaω α n → L.graphLanguage.BoundedFormulaω α n
   | _, falsum => falsum
   | n, equal t₁ t₂ =>
@@ -189,15 +203,15 @@ variable {n : ℕ}
 @[simp]
 theorem relationalize_falsum : (falsum : L.BoundedFormulaω α n).relationalize = falsum := (rfl)
 
-/-- The translation of an equation `t₁ = t₂` is `∃ y, (t₁ = y) ∧ (t₂ = y)`. -/
+/-- The translation of an equation $`t_1 = t_2` is {lean}`∃ y, (t₁ = y) ∧ (t₂ = y)`. -/
 theorem relationalize_equal (t₁ t₂ : L.Term (α ⊕ Fin n)) :
     (equal t₁ t₂ : L.BoundedFormulaω α n).relationalize =
       exsLast (k := 1)
         (t₁.graphFormula (Sum.map id (Fin.castAdd 1)) (Sum.inr (Fin.natAdd n 0)) ⊓
           t₂.graphFormula (Sum.map id (Fin.castAdd 1)) (Sum.inr (Fin.natAdd n 0))) := (rfl)
 
-/-- The translation of a relational atom `R(t₀, …, t_{l-1})` is
-`∃ y₀ … y_{l-1}, (⋀ᵢ tᵢ = yᵢ) ∧ R(y₀, …, y_{l-1})`. -/
+/-- The translation of a relational atom $`R(t_0, \ldots, t_{l-1})` is
+$`\exists y_0 \ldots y_{l-1},\ (\bigwedge_i t_i = y_i) \land R(y_0, \ldots, y_{l-1})`. -/
 theorem relationalize_rel {l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
     (rel R ts : L.BoundedFormulaω α n).relationalize =
       exsLast
@@ -253,7 +267,7 @@ section Realize
 
 variable {M : Type w} [L.Structure M]
 
-/-- Over the graph expansion of an `L`-structure, the translation of an equation is realized
+/-- Over the graph expansion of an {lean}`L`-structure, the translation of an equation is realized
 exactly when the equation is. -/
 private theorem realize_relationalize_equal (t₁ t₂ : L.Term (α ⊕ Fin n)) (v : α → M)
     (xs : Fin n → M) :
@@ -266,8 +280,8 @@ private theorem realize_relationalize_equal (t₁ t₂ : L.Term (α ⊕ Fin n)) 
   exact ⟨fun ⟨_, h₁, h₂⟩ => h₁.trans h₂.symm,
     fun h => ⟨fun _ => t₂.realize (Sum.elim v xs), h, rfl⟩⟩
 
-/-- Over the graph expansion of an `L`-structure, the translation of a relational atom is realized
-exactly when the atom is. -/
+/-- Over the graph expansion of an {lean}`L`-structure, the translation of a relational atom is
+realized exactly when the atom is. -/
 private theorem realize_relationalize_rel {l : ℕ} (R : L.Relations l)
     (ts : Fin l → L.Term (α ⊕ Fin n)) (v : α → M) (xs : Fin n → M) :
     letI := graphExpansion L M
@@ -278,7 +292,7 @@ private theorem realize_relationalize_rel {l : ℕ} (R : L.Relations l)
     Term.realize_graphFormula, realize_rel, graphExpansion_relMap_base, Term.realize_var,
     sumElim_append_comp_liftVar, sumElim_append_newVar, ← funext_iff, exists_eq_left']
 
-/-- **The translation preserves truth**: over the graph expansion of an `L`-structure, the
+/-- *The translation preserves truth*: over the graph expansion of an {lean}`L`-structure, the
 translation of a formula is realized exactly when the formula is. -/
 @[simp]
 theorem realize_relationalize (φ : L.BoundedFormulaω α n) (v : α → M) (xs : Fin n → M) :
@@ -296,8 +310,8 @@ theorem realize_relationalize (φ : L.BoundedFormulaω α n) (v : α → M) (xs 
 
 end Realize
 
-/-- **The exact occurrence identity**: the relation symbols of the translation of `φ` are exactly
-the graph-language symbols of the function and relation symbols of `φ`. -/
+/-- *The exact occurrence identity*: the relation symbols of the translation of {lean}`φ` are
+exactly the graph-language symbols of the function and relation symbols of {lean}`φ`. -/
 @[simp]
 theorem relationsIn_relationalize (φ : L.BoundedFormulaω α n) :
     φ.relationalize.relationsIn = relSym φ.functionsIn φ.relationsIn := by
@@ -318,8 +332,8 @@ theorem functionsIn_relationalize (φ : L.BoundedFormulaω α n) :
 
 end BoundedFormulaInf
 
-/-- **The translation preserves truth of sentences**: over the graph expansion of an
-`L`-structure, the translation of a sentence is realized exactly when the sentence is. -/
+/-- *The translation preserves truth of sentences*: over the graph expansion of an
+{lean}`L`-structure, the translation of a sentence is realized exactly when the sentence is. -/
 @[simp]
 theorem Sentenceω.realize_relationalize {M : Type w} [L.Structure M] (φ : L.Sentenceω) :
     letI := graphExpansion L M

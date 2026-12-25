@@ -9,6 +9,9 @@ public import TauCeti.ModelTheory.Scott.Height
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.ModelTheory.BackAndForth.PureSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal stabilization and Scott height of pure sets
@@ -18,27 +21,28 @@ equality pattern are carried to one another by a permutation. The least internal
 ordinal and every tuple's orbit rank are therefore zero, for finite, infinite, and
 empty sets alike. Their internal Scott rank is one.
 
-The permutation comes from `TauCeti.exists_perm_apply_eq_of_eq_iff` with a constant fiber map:
+The permutation comes from {name}`TauCeti.exists_perm_apply_eq_of_eq_iff` with a constant fiber map:
 tuples with the same equality pattern, possibly with repeated entries, are related by a
 permutation of the whole set.
 
-The external Scott height, by contrast, sees the size of the set, because the partners of
-external stabilization range over pure sets of every countable size. A pure set `M` stabilizes
-externally at `α` exactly when `k < α` for every natural number `k` with `k ≤ |M|`
-(`TauCeti.stabilizesCompletely_empty_iff`). So a finite pure set with `m` elements has Scott
-height `m + 1` and an infinite one has Scott height `ω`. At a finite level `k ≤ |M|` the empty
-tuple of `M` is equivalent to that of a set of size `k`, or of size `k + 1` when `|M| = k`, but
-not one level higher. These pure sets show that the bound
-`TauCeti.scottHeight_le_internalScottRank_add_omega0` is attained, and that no bound of the
+The external Scott height, by contrast, sees the size of the set, because the partners of external
+stabilization range over pure sets of every countable size. A pure set $`M` stabilizes externally at
+$`\alpha` exactly when $`k < \alpha` for every natural number $`k` with $`k \le |M|`
+({forward}`TauCeti.stabilizesCompletely_empty_iff`). So a finite pure set with $`m` elements has
+Scott height $`m + 1` and an infinite one has Scott height $`\omega`. At a finite level $`k \le |M|`
+the empty tuple of $`M` is equivalent to that of a set of size $`k`, or of size $`k + 1` when
+$`|M| = k`, but not one level higher. These pure sets show that the bound
+{name}`TauCeti.scottHeight_le_internalScottRank_add_omega0` is attained, and that no bound of the
 Scott height by the internal Scott rank plus a natural number holds.
 
 ## Main results
 
-* `TauCeti.internalScottRank_empty`: every pure set has internal Scott rank one.
-* `TauCeti.stabilizesCompletely_empty_iff`: the levels at which a pure set stabilizes externally.
-* `TauCeti.scottHeight_empty_eq_natCard_add_one`: a finite pure set with `m` elements has Scott
-  height `m + 1`.
-* `TauCeti.scottHeight_empty_eq_omega0`: an infinite pure set has Scott height `ω`.
+* {forward}`TauCeti.internalScottRank_empty`: every pure set has internal Scott rank one.
+* {forward}`TauCeti.stabilizesCompletely_empty_iff`: the levels at which a pure set stabilizes
+  externally.
+* {forward}`TauCeti.scottHeight_empty_eq_natCard_add_one`: a finite pure set with $`m` elements has
+  Scott height $`m + 1`.
+* {forward}`TauCeti.scottHeight_empty_eq_omega0`: an infinite pure set has Scott height $`\omega`.
 -/
 
 public section
@@ -92,7 +96,7 @@ theorem internalScottRank_empty : internalScottRank (L := Language.empty) M = 1 
 
 variable {M}
 
-/-- A pure set does not stabilize externally at any finite level `k` at most its size. -/
+/-- A pure set does not stabilize externally at any finite level {lean}`k` at most its size. -/
 private theorem not_stabilizesCompletely_natCast_empty {k : ℕ} (hk : (k : ℕ∞) ≤ ENat.card M) :
     ¬ StabilizesCompletely (L := Language.empty) M (k : Ordinal.{o}) := by
   intro h
@@ -116,8 +120,8 @@ private theorem not_stabilizesCompletely_natCast_empty {k : ℕ} (hk : (k : ℕ�
     ENat.card_eq_coe_natCard (Fin j), Nat.card_fin] at hstep
   exact hj (hstep hjk)
 
-/-- **External stabilization of pure sets.** A pure set `M` stabilizes externally at `α` exactly
-when `α` exceeds every natural number at most the size of `M`. -/
+/-- *External stabilization of pure sets.* A pure set {lean}`M` stabilizes externally at {lean}`α`
+exactly when {lean}`α` exceeds every natural number at most the size of {lean}`M`. -/
 theorem stabilizesCompletely_empty_iff {α : Ordinal.{o}} :
     StabilizesCompletely (L := Language.empty) M α ↔
       ∀ k : ℕ, (k : ℕ∞) ≤ ENat.card M → (k : Ordinal.{o}) < α := by
@@ -139,7 +143,7 @@ theorem stabilizesCompletely_empty_iff {α : Ordinal.{o}} :
   · exact (bfEquiv_empty_iff_of_omega0_le (hα.trans le_self_add) a b).2
       ((bfEquiv_empty_iff_of_omega0_le hα a b).1 hab)
 
-/-- A finite pure set with `m` elements has Scott height `m + 1`. -/
+/-- A finite pure set with $`m` elements has Scott height $`m + 1`. -/
 @[simp]
 theorem scottHeight_empty_eq_natCard_add_one [Finite M] :
     scottHeight (L := Language.empty) M = Nat.card M + 1 := by
@@ -149,7 +153,7 @@ theorem scottHeight_empty_eq_natCard_add_one [Finite M] :
   exact ⟨fun h => h _ le_rfl,
     fun h k hk => (Nat.cast_le.2 (ENat.natCast_le_natCast.1 hk)).trans_lt h⟩
 
-/-- An infinite pure set, of any cardinality, has Scott height `ω`. -/
+/-- An infinite pure set, of any cardinality, has Scott height $`\omega`. -/
 @[simp]
 theorem scottHeight_empty_eq_omega0 [Infinite M] :
     scottHeight (L := Language.empty) M = ω := by

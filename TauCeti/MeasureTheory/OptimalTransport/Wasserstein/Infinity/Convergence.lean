@@ -7,37 +7,41 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence in the infinite-exponent Wasserstein distance
 
-On a Polish metric space, convergence in `W_∞` is exactly convergence through couplings whose
-essential-supremum displacements tend to zero. More precisely, for a filtered family of probability
-measures `μᵢ` and a probability measure `μ`, the following are equivalent:
+On a Polish metric space, convergence in $`W_{\infty}` is exactly convergence through couplings
+whose essential-supremum displacements tend to zero. More precisely, for a filtered family of
+probability measures $`\mu_i` and a probability measure $`\mu`, the following are equivalent:
 
-* `W_∞(μᵢ, μ) → 0`;
-* there are couplings `πᵢ` of `μᵢ` and `μ` for which
-  `‖(x, y) ↦ edist x y‖_{L^∞(πᵢ)} → 0`.
+* $`W_{\infty}(\mu_i, \mu) \to 0`;
+* there are couplings $`\pi_i` of $`\mu_i` and $`\mu` for which
+  $`\|(x, y) \mapsto \operatorname{edist}(x, y)\|_{L^{\infty}(\pi_i)} \to 0`.
 
 The result is stated first for bundled probability measures at the raw distance level and then as
-the convergence criterion for an arbitrary anchored finite-`W_∞` component. The latter is the
-topological form: it characterizes convergence in the component's Wasserstein metric by a family
+the convergence criterion for an arbitrary anchored finite-$`W_{\infty}` component. The latter is
+the topological form: it characterizes convergence in the component's Wasserstein metric by a family
 of transport plans.
 
 ## Main statements
 
-* `TauCeti.tendsto_wassersteinEDist_top_iff_exists_couplings` characterizes convergence of the raw
-  `W_∞` values by coupling-wise essential-supremum displacement;
-* `TauCeti.WassersteinComponent.tendsto_iff_exists_couplings_eLpNorm_top` gives the corresponding
-  characterization of convergence in every anchored finite-`W_∞` component;
-* `TauCeti.WassersteinSpace.tendsto_iff_exists_couplings_eLpNorm_top` specializes it to probability
-  measures at essentially bounded distance from a basepoint.
+* {forward}`TauCeti.tendsto_wassersteinEDist_top_iff_exists_couplings` characterizes convergence of
+  the raw $`W_{\infty}` values by coupling-wise essential-supremum displacement;
+* {forward}`TauCeti.WassersteinComponent.tendsto_iff_exists_couplings_eLpNorm_top` gives the
+  corresponding characterization of convergence in every anchored finite-$`W_{\infty}` component;
+* {forward}`TauCeti.WassersteinSpace.tendsto_iff_exists_couplings_eLpNorm_top` specializes it to
+  probability measures at essentially bounded distance from a basepoint.
 
 ## References
 
-* C. R. Givens and R. M. Shortt, *A class of Wasserstein metrics for probability distributions*,
-  Michigan Math. J. 31 (1984), 231–240, Proposition 1, for attainment of `W_∞` on Polish spaces.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
+* C. R. Givens and R. M. Shortt, _A class of Wasserstein metrics for probability distributions_,
+  Michigan Math. J. 31 (1984), 231–240, Proposition 1, for attainment of $`W_{\infty}` on Polish
+  spaces.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
 -/
 
 public section
@@ -54,12 +58,12 @@ universe u v
 variable {X : Type u} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [CompleteSpace X]
 
-/-- **Coupling characterization of `W_∞` convergence.** A filtered family of probability
-measures has `W_∞` distance to `ν` tending to zero if and only if one can choose a coupling at
-each index whose essential-supremum displacement tends to zero.
+/-- *Coupling characterization of $`W_{\infty}` convergence.* A filtered family of probability
+measures has $`W_{\infty}` distance to $`\nu` tending to zero if and only if one can choose a
+coupling at each index whose essential-supremum displacement tends to zero.
 
-No bounded-support or finite-moment hypothesis is needed, and the individual `W_∞` values are
-allowed to be infinite: only their behaviour along `l` is constrained. -/
+No bounded-support or finite-moment hypothesis is needed, and the individual $`W_{\infty}` values
+are allowed to be infinite: only their behaviour along {lean}`l` is constrained. -/
 theorem tendsto_wassersteinEDist_top_iff_exists_couplings
     {I : Type v} {l : Filter I} {mus : I → ProbabilityMeasure X}
     {nu : ProbabilityMeasure X} :
@@ -87,7 +91,7 @@ namespace WassersteinComponent
 
 variable {mu0 : ProbabilityMeasure X}
 
-/-- Convergence in an anchored finite-`W_∞` component is equivalent to the existence of
+/-- Convergence in an anchored finite-$`W_{\infty}` component is equivalent to the existence of
 couplings to the limit whose essential-supremum displacements tend to zero. -/
 theorem tendsto_iff_exists_couplings_eLpNorm_top
     {I : Type v} {l : Filter I} {mus : I → WassersteinComponent ∞ mu0}
@@ -107,7 +111,7 @@ end WassersteinComponent
 
 namespace WassersteinSpace
 
-/-- Convergence in `P_∞(X)` is equivalent to the existence of couplings to the limit whose
+/-- Convergence in $`P_{\infty}(X)` is equivalent to the existence of couplings to the limit whose
 essential-supremum displacements tend to zero. -/
 theorem tendsto_iff_exists_couplings_eLpNorm_top
     {I : Type v} {l : Filter I} {mus : I → WassersteinSpace ∞ X}

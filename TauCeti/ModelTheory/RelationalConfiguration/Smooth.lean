@@ -10,44 +10,53 @@ public import TauCeti.SetTheory.Descriptive.BorelReducibility
 import TauCeti.ModelTheory.RelationalConfiguration.Observables
 import TauCeti.ModelTheory.RelationalConfiguration.LevelSentence
 import TauCeti.SetTheory.Descriptive.Silver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of isomorphism on relational configurations
 
-On a subset `C ⊆ RelationalConfiguration L V` over a countable carrier `V`, restricted isomorphism
-`(isoSetoid L V).comap (Subtype.val : C → _)` is smooth (`Setoid.IsSmooth`) whenever a countable
-sequence `θ : ℕ → L.SentenceInf κ` of infinitary sentences with countable branching separates
-non-isomorphic members of `C` (`isSmooth_comap_isoSetoid_of_exists_sentenceTheory`). Neither
-measurability of `C` nor countability of the vocabulary `L` is needed for this implication.
+On a subset $`C \subseteq \operatorname{RelationalConfiguration}(L, V)` over a countable carrier
+$`V`, restricted isomorphism the pullback along the inclusion
+$`C \hookrightarrow \operatorname{RelationalConfiguration}(L, V)` (via {name}`Subtype.val`) of
+$`\operatorname{isoSetoid}(L, V)` ({name}`Setoid.comap`) is smooth ({name}`Setoid.IsSmooth`)
+whenever a countable sequence $`\theta : \mathbb{N} \to \operatorname{SentenceInf}(L, \kappa)` of
+infinitary sentences with countable branching separates non-isomorphic members of $`C`
+({forward (full := TauCeti.RelationalConfiguration.isSmooth_comap_isoSetoid_of_exists_sentenceTheory)}`isSmooth_comap_isoSetoid_of_exists_sentenceTheory`).
+Neither measurability of $`C` nor countability of the vocabulary $`L` is needed for this
+implication.
 
 Conversely, in a relational language with countably many relation symbols of each arity, on any
-Borel subset `C ⊆ RelationalConfiguration L V`, restricted isomorphism is smooth if and only if a
-single countable sequence `θ : ℕ → L.Sentenceω` decides isomorphism within `C`
-(`isSmooth_comap_isoSetoid_iff_exists_sentenceTheory`). Combining smoothness with thinness
-characterizes when `C` meets countably many isomorphism classes
-(`countable_quotient_comap_isoSetoid_iff_isThinOn_and_isSmooth`).
+Borel subset $`C \subseteq \operatorname{RelationalConfiguration}(L, V)`, restricted isomorphism is
+smooth if and only if a single countable sequence $`\theta` of type
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`ℕ → L.Sentenceω` decides isomorphism within
+$`C`
+({forward (full := TauCeti.RelationalConfiguration.isSmooth_comap_isoSetoid_iff_exists_sentenceTheory)}`isSmooth_comap_isoSetoid_iff_exists_sentenceTheory`).
+Combining smoothness with thinness characterizes when $`C` meets countably many isomorphism classes
+({forward (full := TauCeti.RelationalConfiguration.countable_quotient_comap_isoSetoid_iff_isThinOn_and_isSmooth)}`countable_quotient_comap_isoSetoid_iff_isThinOn_and_isSmooth`).
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.isSmooth_comap_isoSetoid_of_exists_sentenceTheory`: a countable
-  sequence of infinitary sentences with countable branching separating non-isomorphic members of
-  `C` witnesses smoothness of restricted isomorphism on `C`.
-* `TauCeti.RelationalConfiguration.isSmooth_comap_isoSetoid_iff_exists_sentenceTheory`: on a Borel
-  subset `C` of configurations over a countable carrier in a countable relational vocabulary,
-  restricted isomorphism is smooth if and only if a countable `L_{ω₁ω}` sentence sequence decides
-  isomorphism on `C`.
-* `TauCeti.RelationalConfiguration.countable_quotient_comap_isoSetoid_iff_isThinOn_and_isSmooth`: a
-  Borel set `C` meets countably many isomorphism classes if and only if it is thin for isomorphism
-  and restricted isomorphism on `C` is smooth.
+* {forward}`TauCeti.RelationalConfiguration.isSmooth_comap_isoSetoid_of_exists_sentenceTheory`: a
+  countable sequence of infinitary sentences with countable branching separating non-isomorphic
+  members of $`C` witnesses smoothness of restricted isomorphism on $`C`.
+* {forward}`TauCeti.RelationalConfiguration.isSmooth_comap_isoSetoid_iff_exists_sentenceTheory`: on
+  a Borel subset $`C` of configurations over a countable carrier in a countable relational
+  vocabulary, restricted isomorphism is smooth if and only if a countable $`L_{\omega_1\omega}`
+  sentence sequence decides isomorphism on $`C`.
+* {forward}`TauCeti.RelationalConfiguration.countable_quotient_comap_isoSetoid_iff_isThinOn_and_isSmooth`:
+  a Borel set $`C` meets countably many isomorphism classes if and only if it is thin for
+  isomorphism and restricted isomorphism on $`C` is smooth.
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*, Fundamenta
-  Mathematicae **57** (1965), 253–272.
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_, Fundamenta
+  Mathematicae *57* (1965), 253–272.
 * J. H. Silver, *Counting the number of equivalence classes of Borel and coanalytic equivalence
   relations*, Annals of Mathematical Logic 18 (1980), 1–28.
-* S. Gao, *Invariant Descriptive Set Theory*, Chapman & Hall/CRC, 2009, Chapters 5 and 11.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* S. Gao, _Invariant Descriptive Set Theory_, Chapman & Hall/CRC, 2009, Chapters 5 and 11.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, Chapter 4.
 -/
 
@@ -62,8 +71,8 @@ namespace TauCeti.RelationalConfiguration
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} [Countable V] {κ : Type uκ}
 
 /-- If a countable sequence of sentences with countable branching separates non-isomorphic members
-of `C`, then restricted isomorphism on `C` is smooth. No measurability of `C` or countability of `L`
-is required. -/
+of {lean}`C`, then restricted isomorphism on {lean}`C` is smooth. No measurability of {lean}`C` or
+countability of {lean}`L` is required. -/
 theorem isSmooth_comap_isoSetoid_of_exists_sentenceTheory [Countable κ]
     {C : Set (RelationalConfiguration L V)}
     (h : ∃ θ : ℕ → L.SentenceInf κ, ∀ c ∈ C, ∀ d ∈ C,
@@ -74,9 +83,10 @@ theorem isSmooth_comap_isoSetoid_of_exists_sentenceTheory [Countable κ]
     (measurable_sentenceTheory θ).comp measurable_subtypeVal,
     fun x y => (Setoid.comap_rel _ _ _ _).trans (hθ x.val x.property y.val y.property)⟩
 
-/-- **Smoothness via complete countable sentence lists.** On a Borel subset `C` of configurations
-over a countable carrier in a countable relational vocabulary, restricted isomorphism is smooth if
-and only if a single countable sequence `θ : ℕ → L.Sentenceω` decides isomorphism within `C`. -/
+/-- *Smoothness via complete countable sentence lists.* On a Borel subset {lean}`C` of
+configurations over a countable carrier in a countable relational vocabulary, restricted isomorphism
+is smooth if and only if a single countable sequence $`\theta` of type {lean}`ℕ → L.Sentenceω`
+decides isomorphism within {lean}`C`. -/
 theorem isSmooth_comap_isoSetoid_iff_exists_sentenceTheory [∀ n, Countable (L.Relations n)]
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C) :
     ((isoSetoid L V).comap (Subtype.val : C → _)).IsSmooth ↔
@@ -90,9 +100,10 @@ theorem isSmooth_comap_isoSetoid_iff_exists_sentenceTheory [∀ n, Countable (L.
   exact ⟨θ, fun c hc d hd =>
     (Setoid.comap_rel _ _ _ _).symm.trans ((hgE ⟨c, hc⟩ ⟨d, hd⟩).trans (hθ ⟨c, hc⟩ ⟨d, hd⟩))⟩
 
-/-- **Characterization of Borel classes with countably many isomorphism classes.** On a countable
-carrier in a countable relational vocabulary, a Borel set `C` meets countably many isomorphism
-classes if and only if `C` is thin for isomorphism and restricted isomorphism on `C` is smooth. -/
+/-- *Characterization of Borel classes with countably many isomorphism classes.* On a countable
+carrier in a countable relational vocabulary, a Borel set {lean}`C` meets countably many isomorphism
+classes if and only if {lean}`C` is thin for isomorphism and restricted isomorphism on {lean}`C` is
+smooth. -/
 theorem countable_quotient_comap_isoSetoid_iff_isThinOn_and_isSmooth
     [∀ n, Countable (L.Relations n)]
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C) :

@@ -13,52 +13,73 @@ import TauCeti.ModelTheory.Interpolation.ConstantElimination
 import TauCeti.ModelTheory.Interpolation.SignedInseparability
 import TauCeti.ModelTheory.ModelExistence.CountableModel
 import TauCeti.ModelTheory.ModelExistence.ModelExistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lyndon interpolation for `L_{ω₁ω}`
+# Lyndon interpolation for $`L_{\omega_1\omega}`
 
-López-Escobar's polarity-sensitive interpolation theorem refines Craig interpolation for `L_{ω₁ω}`
-by tracking positive and negative occurrences of relation symbols separately: whenever an `L_{ω₁ω}`
-sentence `φ` entails `ψ`, there is an `L_{ω₁ω}` sentence `θ` with `φ ⊨ θ` and `θ ⊨ ψ` such that
-every relation symbol occurring positively in `θ` occurs positively in both `φ` and `ψ`, every
-relation symbol occurring negatively in `θ` occurs negatively in both `φ` and `ψ`, and every
-function symbol occurring in `θ` occurs in both `φ` and `ψ`. Logical equality contributes to
-neither relation polarity (`BoundedFormulaInf.relationsInSigned_equal`), so `θ` may use equality
-freely; López-Escobar's separate condition on where equality occurs is not part of the statements
-here.
+López-Escobar's polarity-sensitive interpolation theorem refines Craig interpolation for
+$`L_{\omega_1\omega}` by tracking positive and negative occurrences of relation symbols separately:
+whenever an $`L_{\omega_1\omega}` sentence $`\varphi` entails $`\psi`, there is an
+$`L_{\omega_1\omega}` sentence $`\theta` with $`\varphi \models \theta` and $`\theta \models \psi`
+such that every relation symbol occurring positively in $`\theta` occurs positively in both
+$`\varphi` and $`\psi`, every relation symbol occurring negatively in $`\theta` occurs negatively in
+both $`\varphi` and $`\psi`, and every function symbol occurring in $`\theta` occurs in both
+$`\varphi` and $`\psi`. Logical equality contributes to neither relation polarity
+({name (full := FirstOrder.Language.BoundedFormulaInf.relationsInSigned_equal)}`BoundedFormulaInf.relationsInSigned_equal`),
+so $`\theta` may use equality freely; López-Escobar's separate condition on where equality occurs is
+not part of the statements here.
 
 The file establishes Lyndon interpolation in arbitrary universes for relational languages of
-arbitrary cardinality (`lyndon_interpolation_relational`), for arbitrary languages with function
-symbols (`lyndon_interpolation`), and for countable theories entailing a sentence
-(`Theoryω.lyndon_interpolation`). Unsigned Craig interpolation in
-`TauCeti.ModelTheory.Interpolation.Craig` is derived from these signed bounds.
+arbitrary cardinality
+({forward (full := FirstOrder.Language.lyndon_interpolation_relational)}`lyndon_interpolation_relational`),
+for arbitrary languages with function symbols
+({forward_lean (ns := FirstOrder.Language.Theoryω)}`lyndon_interpolation`), and for countable
+theories entailing a sentence
+({forward (full := FirstOrder.Language.Theoryω.lyndon_interpolation)}`Theoryω.lyndon_interpolation`).
+Unsigned Craig interpolation in {module -checked}`TauCeti.ModelTheory.Interpolation.Craig` is
+derived from these signed bounds.
 
 ## Main results
 
-* `FirstOrder.Language.lyndon_interpolation_relational`: relational Lyndon interpolation for
-  `L_{ω₁ω}` sentences over a relational language of arbitrary cardinality.
-* `FirstOrder.Language.lyndon_interpolation`: Lyndon interpolation for `L_{ω₁ω}` sentences over an
-  arbitrary language, bounding the function symbols and both relation polarities of the
-  interpolant.
-* `FirstOrder.Language.Theoryω.lyndon_interpolation`: Lyndon interpolation for a countable
-  `L_{ω₁ω}` theory `T` entailing a sentence `ψ`.
+* {forward}`FirstOrder.Language.lyndon_interpolation_relational`: relational Lyndon interpolation
+  for $`L_{\omega_1\omega}` sentences over a relational language of arbitrary cardinality.
+* {forward}`FirstOrder.Language.lyndon_interpolation`: Lyndon interpolation for
+  $`L_{\omega_1\omega}` sentences over an arbitrary language, bounding the function symbols and both
+  relation polarities of the interpolant.
+* {forward}`FirstOrder.Language.Theoryω.lyndon_interpolation`: Lyndon interpolation for a countable
+  $`L_{\omega_1\omega}` theory $`T` entailing a sentence $`\psi`.
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*, Fundamenta
-  Mathematicae **57** (1965), 253–272.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971, §4.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_, Fundamenta
+  Mathematicae *57* (1965), 253–272.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971, §4.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge
   University Press, 2016, §4.2.
-* Adapted from `InfinitaryLogic/Methods/Interpolation/{Craig,PairedInsepFamily,LyndonSublanguage,
-  LyndonRelationalize,LyndonArbitrary}.lean` in `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`. Divergences from `cameronfreer/infinitary-logic`:
-  the signed paired-inseparability consistency property is formulated over `L[[ℕ]]` in arbitrary
-  universes without assuming `[L.IsRelational]`, using `Theoryω.SignedInseparable` for
-  propositional decomposition and `BoundedFormulaInf.abstractConst` for polarity-preserving
-  constant elimination; symbol countability is removed by restricting to `symbSublang`; and the
-  transfer to languages with function symbols uses the exact signed occurrence identities for the
-  conjunction of `graphAxioms` paired with `BoundedFormulaInf.relationalize`.
+* Adapted from the files
+  [Craig.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/Craig.lean),
+  [PairedInsepFamily.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/PairedInsepFamily.lean),
+  [LyndonSublanguage.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/LyndonSublanguage.lean),
+  [LyndonRelationalize.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/LyndonRelationalize.lean) and
+  [LyndonArbitrary.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/LyndonArbitrary.lean)
+  in the directory InfinitaryLogic/Methods/Interpolation of
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b).
+  Divergences from
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic): the signed
+  paired-inseparability consistency property is formulated over $`L[[\mathbb{N}]]` in arbitrary
+  universes without assuming that $`L` is relational ({name}`FirstOrder.Language.IsRelational`),
+  using {name (full := FirstOrder.Language.Theoryω.SignedInseparable)}`Theoryω.SignedInseparable`
+  for propositional decomposition and
+  {name (full := FirstOrder.Language.BoundedFormulaInf.abstractConst)}`BoundedFormulaInf.abstractConst`
+  for polarity-preserving constant elimination; symbol countability is removed by restricting to
+  {forward_lean (ns := FirstOrder.Language.Theoryω)}`symbSublang`; and the transfer to languages
+  with function symbols uses the exact signed occurrence identities for the conjunction of
+  {forward_lean (ns := FirstOrder.Language.Theoryω)}`graphAxioms` paired with
+  {name (full := FirstOrder.Language.BoundedFormulaInf.relationalize)}`BoundedFormulaInf.relationalize`.
 -/
 
 public section
@@ -73,7 +94,7 @@ section Engine
 
 variable {L : Language.{u, v}}
 
-/-- Combined constant support of a pair `(Γ, Δ)` of theories over `L[[ℕ]]`. -/
+/-- Combined constant support of a pair $`(\Gamma, \Delta)` of theories over $`L[[\mathbb{N}]]`. -/
 private def pairSupport (Γ Δ : L[[ℕ]].Theoryω) : Set ℕ :=
   (⋃ χ ∈ Γ, χ.constantSupport) ∪ (⋃ χ ∈ Δ, χ.constantSupport)
 
@@ -103,9 +124,9 @@ private theorem pairSupport_insert_right_of_subset {Γ Δ : L[[ℕ]].Theoryω} {
   rw [pairSupport_comm, pairSupport_insert_left_of_subset (pairSupport_comm Γ Δ ▸ h),
     pairSupport_comm]
 
-/-- The signed relation budget of separators for a pair with left budget `B₁` and right budget
-`B₂`: a sentence entailed on the left and refuted on the right pairs polarity `s` on the left with
-the flipped polarity `!s` on the right. -/
+/-- The signed relation budget of separators for a pair with left budget {lean}`B₁` and right budget
+{lean}`B₂`: a sentence entailed on the left and refuted on the right pairs polarity {lean}`s` on the
+left with the flipped polarity {lean}`!s` on the right. -/
 private abbrev sepBudget (B₁ B₂ : Bool → Set (Σ n, L[[ℕ]].Relations n)) (s : Bool) :
     Set (Σ n, L[[ℕ]].Relations n) :=
   B₁ s ∩ B₂ (!s)
@@ -115,7 +136,8 @@ private theorem sepBudget_flip (B₁ B₂ : Bool → Set (Σ n, L[[ℕ]].Relatio
   funext s
   simp [sepBudget, Set.inter_comm]
 
-/-- A valid `(B₁, B₂)`-signed-inseparable finite pair `(Γ, Δ)` over `L[[ℕ]]`. -/
+/-- A valid $`(B_1, B_2)`-signed-inseparable finite pair $`(\Gamma, \Delta)` over
+$`L[[\mathbb{N}]]`. -/
 private structure SignedPair (B₁ B₂ : Bool → Set (Σ n, L[[ℕ]].Relations n))
     (Γ Δ : L[[ℕ]].Theoryω) : Prop where
   finite_left : Γ.Finite
@@ -133,7 +155,8 @@ variable {B₁ B₂ : Bool → Set (Σ n, L[[ℕ]].Relations n)} {Γ Δ : L[[ℕ
 private theorem finite_pairSupport (hp : SignedPair B₁ B₂ Γ Δ) : (pairSupport Γ Δ).Finite :=
   (hp.finite_left.biUnion hp.supp_left).union (hp.finite_right.biUnion hp.supp_right)
 
-/-- Swapping `(Γ, Δ)` swaps `(B₁, B₂)` because negating a separator flips its polarities. -/
+/-- Swapping $`(\Gamma, \Delta)` swaps $`(B_1, B_2)` because negating a separator flips its
+polarities. -/
 private theorem symm (hp : SignedPair B₁ B₂ Γ Δ) : SignedPair B₂ B₁ Δ Γ :=
   ⟨hp.finite_right, hp.finite_left, hp.rel_right, hp.rel_left, hp.supp_right, hp.supp_left,
     sepBudget_flip B₁ B₂ ▸ pairSupport_comm Γ Δ ▸ hp.insep.symm⟩
@@ -244,8 +267,8 @@ private theorem not_iSup_left (hp : SignedPair B₁ B₂ Γ Δ) {φs : ℕ → L
         (by simpa using subset_pairSupport_left (Δ := Δ) hniSup))
     (hp.insep.not_iSup_left hniSup k)
 
-/-- Extending the separator constant budget of `hp` by any finite set `E` preserves signed
-inseparability, via universal abstraction of the extra constants absent from `Γ`. -/
+/-- Extending the separator constant budget of {lean}`hp` by any finite set {lean}`E` preserves
+signed inseparability, via universal abstraction of the extra constants absent from {lean}`Γ`. -/
 private theorem insep_union_finite (hp : SignedPair B₁ B₂ Γ Δ) {E : Set ℕ} (hE : E.Finite) :
     Theoryω.SignedInseparable Γ Δ (sepBudget B₁ B₂) (pairSupport Γ Δ ∪ E) := by
   rw [Theoryω.signedInseparable_iff]
@@ -255,9 +278,10 @@ private theorem insep_union_finite (hp : SignedPair B₁ B₂ Γ Δ) {E : Set �
   exact Theoryω.signedInseparable_iff.1 hp.insep χ (fun s => (hχr s).trans_subset (hr s))
     hχk hΓχ hΔχ
 
-/-- Witness-introduction step on `SignedPair`: if `Γ` entails `ψ.ex` and `c` is fresh for `Γ`, `Δ`,
-`ψ`, and a finite extra constant set `E`, adjoining `ψ.inst (L.con c).term` preserves signed
-inseparability within `pairSupport Γ Δ ∪ E ∪ {c}`. -/
+/-- Witness-introduction step on {name}`SignedPair`: if {lean}`Γ` entails {lean}`ψ.ex` and {lean}`c`
+is fresh for {lean}`Γ`, {lean}`Δ`, {lean}`ψ`, and a finite extra constant set {lean}`E`, adjoining
+{lean}`ψ.inst (L.con c).term` preserves signed inseparability within
+{lean}`pairSupport Γ Δ ∪ E ∪ {c}`. -/
 private theorem insep_insert_inst_of_ex (hp : SignedPair B₁ B₂ Γ Δ) {E : Set ℕ} (hE : E.Finite)
     {ψ : L[[ℕ]].BoundedFormulaω Empty 1} {c : ℕ}
     (hc : c ∉ pairSupport Γ Δ ∪ E) (hcψ : c ∉ ψ.constantSupport) (hex : Γ.Entails ψ.ex) :
@@ -333,9 +357,9 @@ private theorem eq_subst_same (hp : SignedPair B₁ B₂ Γ Δ)
     (hp.insep.insert_left_of_entails (Theoryω.entails_iff.2 fun _ _ _ hM =>
       SentenceInf.realize_inst_of_realize_equal (hM.realize_of_mem heq) (hM.realize_of_mem hinst)))
 
-/-- Mixed equality substitution (`equal t t' ∈ Γ` and `φ.inst t ∈ Δ`): logical equality contributes
-to neither relation polarity, so `θ ↦ equal t t' ⊓ θ` transfers any signed separator of
-`(Γ, insert (φ.inst t') Δ)` back to `(Γ, Δ)`. -/
+/-- Mixed equality substitution ({lean}`equal t t' ∈ Γ` and {lean}`φ.inst t ∈ Δ`): logical equality
+contributes to neither relation polarity, so {lean}`fun θ => equal t t' ⊓ θ` transfers any signed
+separator of {lean}`(Γ, insert (φ.inst t') Δ)` back to $`(\Gamma, \Delta)`. -/
 private theorem eq_subst_cross (hp : SignedPair B₁ B₂ Γ Δ)
     {t t' : L[[ℕ]].Term (Empty ⊕ Fin 0)} {φ : L[[ℕ]].BoundedFormulaω Empty 1}
     (heq : equal t t' ∈ Γ) (hinst : φ.inst t ∈ Δ) :
@@ -397,9 +421,9 @@ private theorem eq_name_left (hp : SignedPair B₁ B₂ Γ Δ) (t : L[[ℕ]].Ter
 
 end SignedPair
 
-/-- **The signed paired-inseparability consistency property** over `L[[ℕ]]`, requiring no relational
-or countability assumption on `L`. Right-hand and symmetric mixed cases reduce to the left-hand
-clauses via `SignedPair.symm`. -/
+/-- *The signed paired-inseparability consistency property* over $`L[[\mathbb{N}]]`, requiring no
+relational or countability assumption on {lean}`L`. Right-hand and symmetric mixed cases reduce to
+the left-hand clauses via {name}`SignedPair.symm`. -/
 private def lyndonConsistencyProperty (B₁ B₂ : Bool → Set (Σ n, L[[ℕ]].Relations n)) :
     ConsistencyProperty L where
   sets := {s | ∃ Γ Δ, s = Γ ∪ Δ ∧ SignedPair B₁ B₂ Γ Δ}
@@ -469,8 +493,8 @@ section Lyndon
 
 variable {L : Language.{u, v}}
 
-/-- If `φ` and `ψ` admit no Lyndon interpolant in `L`, their images `{φ'}` and `{¬ψ'}` in `L[[ℕ]]`
-form a `SignedPair`. -/
+/-- If {lean}`φ` and {lean}`ψ` admit no Lyndon interpolant in {lean}`L`, their images
+$`\{\varphi'\}` and $`\{\neg\psi'\}` in $`L[[\mathbb{N}]]` form a {name}`SignedPair`. -/
 private theorem signedPair_root (φ ψ : L.Sentenceω)
     (hno : ¬ ∃ θ : L.Sentenceω,
       θ.relationsInSigned true ⊆ φ.relationsInSigned true ∩ ψ.relationsInSigned true ∧
@@ -509,8 +533,10 @@ private theorem signedPair_root (φ ψ : L.Sentenceω)
     by_contra hψM
     exact SentenceInf.realize_not.1 (hnot.realize M (SentenceInf.realize_not.2 hψM)) hθM
 
-/-- Countable relational core: if `L` is relational with countably many relation symbols, every
-valid entailment `φ ⊨ ψ` between `L_{ω₁ω}` sentences admits a Lyndon interpolant. -/
+/-- Countable relational core: if {lean}`L` is relational with countably many relation symbols,
+every valid entailment {lean}`φ.Entails ψ` between $`L_{\omega_1\omega}` sentences admits a Lyndon
+interpolant.
+-/
 private theorem lyndon_interpolation_relational_of_countable [L.IsRelational]
     [Countable (Σ n, L.Relations n)] (φ ψ : L.Sentenceω) (h : φ.Entails ψ) :
     ∃ θ : L.Sentenceω,
@@ -532,12 +558,13 @@ private theorem lyndon_interpolation_relational_of_countable [L.IsRelational]
   exact SentenceInf.realize_not.1 (hM.realize_of_mem (.inr (Set.mem_singleton _)))
     ((LHom.realize_sentenceInf_onBoundedFormulaInf g ψ).2 (h.realize M hφM))
 
-/-- **Relational Lyndon interpolation for `L_{ω₁ω}`.** Over any relational language `L` (of any
-cardinality and in any universes), if an `L_{ω₁ω}` sentence `φ` entails `ψ`, there is an `L_{ω₁ω}`
-sentence `θ` with `φ ⊨ θ` and `θ ⊨ ψ` whose positively occurring relation symbols lie in
-`φ.relationsInSigned true ∩ ψ.relationsInSigned true` and whose negatively occurring relation
-symbols lie in `φ.relationsInSigned false ∩ ψ.relationsInSigned false`. Logical equality may occur
-in `θ` regardless of whether it occurs in `φ` or `ψ`. -/
+/-- *Relational Lyndon interpolation for $`L_{\omega_1\omega}`.* Over any relational language
+{lean}`L` (of any cardinality and in any universes), if an $`L_{\omega_1\omega}` sentence {lean}`φ`
+entails {lean}`ψ`, there is an $`L_{\omega_1\omega}` sentence $`\theta` with
+$`\varphi \models \theta` and $`\theta \models \psi` whose positively occurring relation symbols lie
+in {lean}`φ.relationsInSigned true ∩ ψ.relationsInSigned true` and whose negatively occurring
+relation symbols lie in {lean}`φ.relationsInSigned false ∩ ψ.relationsInSigned false`. Logical
+equality may occur in $`\theta` regardless of whether it occurs in {lean}`φ` or {lean}`ψ`. -/
 theorem lyndon_interpolation_relational [L.IsRelational] (φ ψ : L.Sentenceω)
     (h : φ.Entails ψ) :
     ∃ θ : L.Sentenceω,
@@ -571,13 +598,14 @@ theorem lyndon_interpolation_relational [L.IsRelational] (φ ψ : L.Sentenceω)
     hφ₀ ▸ hφθ₀.onBoundedFormulaInf (symbSublangIncl F R),
     hψ₀ ▸ hθψ₀.onBoundedFormulaInf (symbSublangIncl F R)⟩
 
-/-- **Lyndon interpolation for `L_{ω₁ω}`.** Over any language `L` (of any cardinality, with
-function symbols, and in any universes), if an `L_{ω₁ω}` sentence `φ` entails `ψ`, there is an
-`L_{ω₁ω}` sentence `θ` with `φ ⊨ θ` and `θ ⊨ ψ` whose function symbols lie in
-`φ.functionsIn ∩ ψ.functionsIn`, whose positively occurring relation symbols lie in
-`φ.relationsInSigned true ∩ ψ.relationsInSigned true`, and whose negatively occurring relation
-symbols lie in `φ.relationsInSigned false ∩ ψ.relationsInSigned false`. Logical equality may occur
-in `θ` regardless of whether it occurs in `φ` or `ψ`. -/
+/-- *Lyndon interpolation for $`L_{\omega_1\omega}`.* Over any language {lean}`L` (of any
+cardinality, with function symbols, and in any universes), if an $`L_{\omega_1\omega}` sentence
+{lean}`φ` entails {lean}`ψ`, there is an $`L_{\omega_1\omega}` sentence $`\theta` with
+$`\varphi \models \theta` and $`\theta \models \psi` whose function symbols lie in
+{lean}`φ.functionsIn ∩ ψ.functionsIn`, whose positively occurring relation symbols lie in
+{lean}`φ.relationsInSigned true ∩ ψ.relationsInSigned true`, and whose negatively occurring relation
+symbols lie in {lean}`φ.relationsInSigned false ∩ ψ.relationsInSigned false`. Logical equality may
+occur in $`\theta` regardless of whether it occurs in {lean}`φ` or {lean}`ψ`. -/
 theorem lyndon_interpolation (φ ψ : L.Sentenceω) (h : φ.Entails ψ) :
     ∃ θ : L.Sentenceω, θ.functionsIn ⊆ φ.functionsIn ∩ ψ.functionsIn ∧
       θ.relationsInSigned true ⊆ φ.relationsInSigned true ∩ ψ.relationsInSigned true ∧
@@ -613,10 +641,11 @@ theorem lyndon_interpolation (φ ψ : L.Sentenceω) (h : φ.Entails ψ) :
   · simpa using Set.preimage_mono (f := baseRelSym) hsym_pos
   · simpa using Set.preimage_mono (f := baseRelSym) hsym_neg
 
-/-- **Countable-theory Lyndon interpolation.** If a countable `L_{ω₁ω}` theory `T` entails `ψ`,
-there is an interpolant `θ` with `T ⊨ θ` and `θ ⊨ ψ` whose occurring function symbols appear in
-both `T` and `ψ`, and whose positively (respectively negatively) occurring relation symbols appear
-positively (respectively negatively) in both some sentence of `T` and `ψ`. -/
+/-- *Countable-theory Lyndon interpolation.* If a countable $`L_{\omega_1\omega}` theory {lean}`T`
+entails {lean}`ψ`, there is an interpolant $`\theta` with $`T \models \theta` and
+$`\theta \models \psi` whose occurring function symbols appear in both {lean}`T` and {lean}`ψ`, and
+whose positively (respectively negatively) occurring relation symbols appear positively
+(respectively negatively) in both some sentence of {lean}`T` and {lean}`ψ`. -/
 theorem Theoryω.lyndon_interpolation {T : L.Theoryω} (hT : T.Countable) (ψ : L.Sentenceω)
     (h : T.Entails ψ) :
     ∃ θ : L.Sentenceω, θ.functionsIn ⊆ (⋃ φ ∈ T, φ.functionsIn) ∩ ψ.functionsIn ∧

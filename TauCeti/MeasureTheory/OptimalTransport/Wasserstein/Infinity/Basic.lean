@@ -11,48 +11,53 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 import TauCeti.MeasureTheory.Function.Lp.TendstoExponentTop
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 import TauCeti.MeasureTheory.OptimalTransport.Compactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein distance at the infinite exponent
 
-At `p = ∞` the Wasserstein distance `TauCeti.wassersteinEDist ∞ μ ν` is the infimum, over the
-couplings `π` of `μ` and `ν`, of the `π`-essential supremum of the ground distance
-(`TauCeti.wassersteinEDist_top`). On an extended pseudometric space with Polish topology, this file
-proves two facts that tie this endpoint to the finite exponents and make it usable:
+At $`p = \infty` the Wasserstein distance $`\operatorname{wassersteinEDist}(\infty, \mu, \nu)` is
+the infimum, over the couplings $`\pi` of $`\mu` and $`\nu`, of the $`\pi`-essential supremum of the
+ground distance ({name}`TauCeti.wassersteinEDist_top`). On an extended pseudometric space with
+Polish topology, this file proves two facts that tie this endpoint to the finite exponents and make
+it usable:
 
 * the infimum is attained, between any two finite measures that admit a coupling;
-* for probability measures, `W_∞ (μ, ν)` is the supremum of the finite-exponent distances
-  `W_p (μ, ν)`, and it is their limit as `p → ∞`.
+* for probability measures, $`W_{\infty} (\mu, \nu)` is the supremum of the finite-exponent
+  distances $`W_p (\mu, \nu)`, and it is their limit as $`p \to \infty`.
 
-Both are identities in `[0, ∞]`: no bounded support or moment hypothesis is needed, since a
-divergent supremum and an infinite `W_∞` are allowed on both sides. Monotonicity in the exponent,
-`TauCeti.wassersteinEDist_mono_exponent`, makes the supremum over all finite exponents the same as
-the supremum over `1 ≤ p < ∞`.
+Both are identities in $`[0, \infty]`: no bounded support or moment hypothesis is needed, since a
+divergent supremum and an infinite $`W_{\infty}` are allowed on both sides. Monotonicity in the
+exponent, {name}`TauCeti.wassersteinEDist_mono_exponent`, makes the supremum over all finite
+exponents the same as the supremum over $`1 \le p < \infty`.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_top_eq_iSup` — `W_∞ (μ, ν) = ⨆ p < ∞, W_p (μ, ν)` when `μ` is a
-  probability measure;
-* `TauCeti.tendsto_wassersteinEDist_atTop` — `W_p (μ, ν) → W_∞ (μ, ν)` as `p → ∞`;
-* `TauCeti.exists_isCoupling_eLpNorm_top_eq_wassersteinEDist` — attainment of the infimum defining
-  `W_∞`, between finite measures that admit a coupling.
+* {forward}`TauCeti.wassersteinEDist_top_eq_iSup` —
+  $`W_{\infty}(\mu, \nu) = \sup_{p < \infty} W_p(\mu, \nu)` when $`\mu` is a probability measure;
+* {forward}`TauCeti.tendsto_wassersteinEDist_atTop` — $`W_p (\mu, \nu) \to W_{\infty} (\mu, \nu)` as
+  $`p \to \infty`;
+* {forward}`TauCeti.exists_isCoupling_eLpNorm_top_eq_wassersteinEDist` — attainment of the infimum
+  defining $`W_{\infty}`, between finite measures that admit a coupling.
 
 ## Implementation notes
 
-Monotonicity gives `⨆ p < ∞, W_p ≤ W_∞`. For the other inequality, write `L` for the supremum.
-The couplings `π` with `‖d‖_{Lⁿ(π)} ≤ L` form a decreasing sequence of nonempty weakly closed
-subsets of the weakly compact set of couplings: nonempty by attainment at finite exponents, closed
-because `π ↦ ∫⁻ dⁿ ∂π` is lower semicontinuous. A coupling in their intersection has all its `Lⁿ`
-displacements at most `L`, hence its essential-supremum displacement is at most `L`, because the
-`Lⁿ` seminorms of a function converge to its essential supremum
-(`TauCeti.tendsto_eLpNorm_atTop`). That coupling attains `W_∞`, which is how attainment and the
-supremum formula come out of the same argument.
+Monotonicity gives $`\sup_{p < \infty} W_p \le W_{\infty}`. For the other inequality, write $`L` for
+the supremum. The couplings $`\pi` with $`\|d\|_{L^n(\pi)} \le L` form a decreasing sequence of
+nonempty weakly closed subsets of the weakly compact set of couplings: nonempty by attainment at
+finite exponents, closed because $`\pi \mapsto \int^{-} d^n \, \partial\pi` is lower semicontinuous.
+A coupling in their intersection has all its $`L^n` displacements at most $`L`, hence its
+essential-supremum displacement is at most $`L`, because the $`L^n` seminorms of a function converge
+to its essential supremum ({name}`TauCeti.tendsto_eLpNorm_atTop`). That coupling attains
+$`W_{\infty}`, which is how attainment and the supremum formula come out of the same argument.
 
 ## References
 
-* C. R. Givens and R. M. Shortt, *A class of Wasserstein metrics for probability distributions*,
-  Michigan Math. J. 31 (1984), 231–240, Proposition 1: on a Polish space, `W_∞` is the limit of
-  the `W_p` as `p → ∞`, and the infimum defining it is attained.
+* C. R. Givens and R. M. Shortt, _A class of Wasserstein metrics for probability distributions_,
+  Michigan Math. J. 31 (1984), 231–240, Proposition 1: on a Polish space, $`W_{\infty}` is the limit
+  of the $`W_p` as $`p \to \infty`, and the infimum defining it is attained.
 -/
 
 public section
@@ -120,10 +125,10 @@ private theorem exists_isCoupling_eLpNorm_top_le_iSup (μ ν : Measure X) [IsPro
     tendsto_eLpNorm_atTop.comp hq
   exact le_of_tendsto' hlim fun n ↦ (hiff n π).1 (hπ n).2
 
-/-- **`W_∞` is the supremum of the finite-exponent Wasserstein distances.** On an extended
-pseudometric space with Polish topology, if `μ` is a probability measure then
-`W_∞ (μ, ν) = ⨆ p < ∞, W_p (μ, ν)` in `[0, ∞]`. By
-monotonicity in the exponent the supremum may equally be taken over `1 ≤ p < ∞`. -/
+/-- *$`W_{\infty}` is the supremum of the finite-exponent Wasserstein distances.* On an extended
+pseudometric space with Polish topology, if {lean}`μ` is a probability measure then
+$`W_{\infty}(\mu, \nu) = \sup_{p < \infty} W_p(\mu, \nu)` in $`[0, \infty]`. By
+monotonicity in the exponent the supremum may equally be taken over $`1 \le p < \infty`. -/
 theorem wassersteinEDist_top_eq_iSup (μ ν : Measure X) [IsProbabilityMeasure μ] :
     wassersteinEDist ∞ μ ν = ⨆ p : ℝ≥0, wassersteinEDist p μ ν := by
   refine le_antisymm ?_
@@ -135,19 +140,18 @@ theorem wassersteinEDist_top_eq_iSup (μ ν : Measure X) [IsProbabilityMeasure �
     exact (wassersteinEDist_le hπ ∞).trans hle
   · simp [wassersteinEDist_eq_top_of_not_exists_isCoupling hcoup]
 
-/-- **`W_p` converges to `W_∞`.** On an extended pseudometric space with Polish topology, if
-`μ` is a probability measure then
-`W_p (μ, ν)` tends to `W_∞ (μ, ν)` in `[0, ∞]` as the exponent `p` tends to infinity. -/
+/-- *$`W_p` converges to $`W_{\infty}`.* On an extended pseudometric space with Polish topology, if
+{lean}`μ` is a probability measure then $`W_p (\mu, \nu)` tends to $`W_{\infty} (\mu, \nu)` in
+$`[0, \infty]` as the exponent $`p` tends to infinity. -/
 theorem tendsto_wassersteinEDist_atTop (μ ν : Measure X) [IsProbabilityMeasure μ] :
     Tendsto (fun p : ℝ≥0 ↦ wassersteinEDist p μ ν) atTop (𝓝 (wassersteinEDist ∞ μ ν)) := by
   rw [wassersteinEDist_top_eq_iSup]
   exact tendsto_atTop_iSup fun p q hpq ↦
     wassersteinEDist_mono_exponent (ENNReal.coe_le_coe.2 hpq) μ ν
 
-/-- **Attainment at the infinite exponent.** On an extended pseudometric space with Polish
-topology, the infimum defining
-`W_∞ (μ, ν)` between two finite measures that admit a coupling is a minimum: some coupling has
-essential-supremum displacement exactly `W_∞ (μ, ν)`. -/
+/-- *Attainment at the infinite exponent.* On an extended pseudometric space with Polish topology,
+the infimum defining $`W_{\infty} (\mu, \nu)` between two finite measures that admit a coupling is a
+minimum: some coupling has essential-supremum displacement exactly $`W_{\infty} (\mu, \nu)`. -/
 theorem exists_isCoupling_eLpNorm_top_eq_wassersteinEDist (μ ν : Measure X) [IsFiniteMeasure μ]
     (hcoup : ∃ π, IsCoupling π μ ν) :
     ∃ π, IsCoupling π μ ν ∧
@@ -179,8 +183,8 @@ theorem exists_isCoupling_eLpNorm_top_eq_wassersteinEDist (μ ν : Measure X) [I
   rw [eLpNorm_smul_measure_of_ne_zero hm0, ← hscale, wassersteinEDist_top_eq_iSup]
   simpa using hle
 
-/-- A bound on `W_∞` is realized by a coupling whose displacement satisfies that bound almost
-everywhere. Feasibility is explicit so the statement also holds for the bound `∞`. -/
+/-- A bound on $`W_{\infty}` is realized by a coupling whose displacement satisfies that bound
+almost everywhere. Feasibility is explicit so the statement also holds for the bound $`\infty`. -/
 theorem wassersteinEDist_top_le_iff (μ ν : Measure X) [IsFiniteMeasure μ]
     (hcoup : ∃ π, IsCoupling π μ ν) {r : ℝ≥0∞} :
     wassersteinEDist ∞ μ ν ≤ r ↔

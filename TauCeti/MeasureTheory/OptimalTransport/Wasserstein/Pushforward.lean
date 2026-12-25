@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein distance under pushforward
@@ -27,38 +30,39 @@ spaces.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_map_le_eLpNorm` bounds the distance between the laws of two
+* {forward}`TauCeti.wassersteinEDist_map_le_eLpNorm` bounds the distance between the laws of two
   a.e. strongly measurable maps from arbitrary measurable spaces into a Borel extended
   pseudometric space, using any coupling of their source measures.
-* `TauCeti.wassersteinEDist_map_le_eLpNorm_of_measurable_edist` gives the same bound for
-  a.e. measurable maps into any space with a measurable extended distance, such as `ℝ≥0∞`, which
-  is not a pseudometric space in its order topology.
-* `TauCeti.hasFiniteMoment_map_iff_memLp_edist` identifies the moment condition on a law
-  with radial `MemLp` on its source.
-* `TauCeti.exists_coe_eq_map_of_memLp` shows that the law of a map of `Lᵖ` under a probability
-  measure lies in the finite-moment Wasserstein space.
-* `TauCeti.wassersteinEDist_map_le_mul_eLpNorm` bounds the Wasserstein distance of two
+* {forward}`TauCeti.wassersteinEDist_map_le_eLpNorm_of_measurable_edist` gives the same bound for
+  a.e. measurable maps into any space with a measurable extended distance, such as
+  $`\mathbb{R}\ge0\infty`, which is not a pseudometric space in its order topology.
+* {forward}`TauCeti.hasFiniteMoment_map_iff_memLp_edist` identifies the moment condition on a law
+  with radial {name}`MeasureTheory.MemLp` on its source.
+* {forward}`TauCeti.exists_coe_eq_map_of_memLp` shows that the law of a map of $`L^p` under a
+  probability measure lies in the finite-moment Wasserstein space.
+* {forward}`TauCeti.wassersteinEDist_map_le_mul_eLpNorm` bounds the Wasserstein distance of two
   pushforwards by the Lipschitz constant times the objective of a specified source coupling.
-* `TauCeti.wassersteinEDist_map_le_mul_of_ne_zero` gives the pushforward estimate for arbitrary
-  measures and a nonzero Lipschitz constant.
-* `TauCeti.wassersteinEDist_map_le_mul_of_exists_isCoupling` gives the pushforward estimate for any
-  two measures admitting a coupling.
-* `TauCeti.wassersteinEDist_map_le_mul` is the probability-measure specialization.
-* `TauCeti.HasFiniteMoment.map` shows that Lipschitz pushforward preserves finite moments.
-* `TauCeti.WassersteinSpace.map` lifts pushforward to finite-moment probability measures.
-* `TauCeti.WassersteinSpace.lipschitzWith_map` gives the induced Lipschitz map between
+* {forward}`TauCeti.wassersteinEDist_map_le_mul_of_ne_zero` gives the pushforward estimate for
+  arbitrary measures and a nonzero Lipschitz constant.
+* {forward}`TauCeti.wassersteinEDist_map_le_mul_of_exists_isCoupling` gives the pushforward estimate
+  for any two measures admitting a coupling.
+* {forward}`TauCeti.wassersteinEDist_map_le_mul` is the probability-measure specialization.
+* {forward}`TauCeti.HasFiniteMoment.map` shows that Lipschitz pushforward preserves finite moments.
+* {forward}`TauCeti.WassersteinSpace.map` lifts pushforward to finite-moment probability measures.
+* {forward}`TauCeti.WassersteinSpace.lipschitzWith_map` gives the induced Lipschitz map between
   Wasserstein spaces.
-* `TauCeti.WassersteinSpace.isometry_map` shows that pushforward by an isometric measurable
+* {forward}`TauCeti.WassersteinSpace.isometry_map` shows that pushforward by an isometric measurable
   embedding is an isometry of finite-moment Wasserstein spaces.
-* `TauCeti.WassersteinSpace.mapIsometryEquiv` lifts measurable isometric equivalences.
-* `TauCeti.wassersteinEDist_map_eq` gives invariance under an isometric measurable embedding.
-* `TauCeti.wassersteinEDist_map_prod_le` shows that a common random nonexpansive map does not
-  increase the Wasserstein distance.
+* {forward}`TauCeti.WassersteinSpace.mapIsometryEquiv` lifts measurable isometric equivalences.
+* {forward}`TauCeti.wassersteinEDist_map_eq` gives invariance under an isometric measurable
+  embedding.
+* {forward}`TauCeti.wassersteinEDist_map_prod_le` shows that a common random nonexpansive map does
+  not increase the Wasserstein distance.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §5.1.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §5.1.
 -/
 
 public section
@@ -78,9 +82,9 @@ variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpac
   [PseudoEMetricSpace Z] [BorelSpace Z] {μ : Measure X} {ν : Measure Y}
   {π : Measure (X × Y)} {f : X → Z} {g : Y → Z} {p : ℝ≥0∞}
 
-/-- Two a.e. strongly measurable maps send a coupling to a transport plan whose cost bounds
-the Wasserstein distance of their laws. The source spaces need no topology, and the target
-need not be separable. This holds for every exponent, including `∞`, without moment assumptions. -/
+/-- Two a.e. strongly measurable maps send a coupling to a transport plan whose cost bounds the
+Wasserstein distance of their laws. The source spaces need no topology, and the target need not be
+separable. This holds for every exponent, including $`\infty`, without moment assumptions. -/
 theorem wassersteinEDist_map_le_eLpNorm (hπ : IsCoupling π μ ν)
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g ν) :
     wassersteinEDist p (μ.map f) (ν.map g) ≤
@@ -108,7 +112,8 @@ variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpac
 
 /-- Two a.e. measurable maps into a space with a measurable extended distance send a coupling to a
 transport plan whose cost bounds the Wasserstein distance of their laws. The target needs no
-topology, so this applies to `ℝ≥0∞`, which is not a pseudometric space in its order topology. -/
+topology, so this applies to $`\mathbb{R}\ge0\infty`, which is not a pseudometric space in its order
+topology. -/
 theorem wassersteinEDist_map_le_eLpNorm_of_measurable_edist (hπ : IsCoupling π μ ν)
     (hd : Measurable fun z : Z × Z ↦ edist z.1 z.2) (hf : AEMeasurable f μ)
     (hg : AEMeasurable g ν) :
@@ -133,9 +138,9 @@ section Moment
 variable {X Z : Type*} [MeasurableSpace X] [MeasurableSpace Z]
   [PseudoMetricSpace Z] [OpensMeasurableSpace Z] {μ : Measure X} {f : X → Z} {p : ℝ≥0∞}
 
-/-- The law of an a.e. measurable map has finite `p`-moment exactly when its distance from
-a specified basepoint belongs to `Lᵖ` on the source. This also covers the essential-boundedness
-condition at `p = ∞`. -/
+/-- The law of an a.e. measurable map has finite {lean}`p`-moment exactly when its distance from
+a specified basepoint belongs to $`L^p` on the source. This also covers the essential-boundedness
+condition at $`p = \infty`. -/
 theorem hasFiniteMoment_map_iff_memLp_edist [IsFiniteMeasure μ] (hf : AEMeasurable f μ)
     (z : Z) : HasFiniteMoment p (μ.map f) ↔ MemLp (fun x ↦ edist (f x) z) p μ := by
   rw [hasFiniteMoment_iff_memLp_edist (x := z)
@@ -150,8 +155,8 @@ section NormedMoment
 variable {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F] [MeasurableSpace F]
   [BorelSpace F] {p : ℝ≥0∞}
 
-/-- **Pushing a law forward by a map of `Lᵖ`.** The law of a map `T ∈ Lᵖ(ν; F)` under a
-probability measure `ν` is a law of finite `p`-moment, that is, a point of `P_p(F)`. -/
+/-- *Pushing a law forward by a map of $`L^p`.* The law of a map $`T \in L^p(\nu; F)` under a
+probability measure {lean}`ν` is a law of finite {lean}`p`-moment, that is, a point of $`P_p(F)`. -/
 theorem exists_coe_eq_map_of_memLp {ν : ProbabilityMeasure X} {T : X → F}
     (hT : MemLp T p (ν : Measure X)) :
     ∃ ν' : WassersteinSpace p F, ((ν' : ProbabilityMeasure F) : Measure F) =
@@ -198,9 +203,10 @@ theorem wassersteinEDist_map_le_mul_eLpNorm
       exact .of_forall fun z ↦ by
         simpa only [eNorm_eq_self, ENNReal.smul_def] using hLip.edist_le_mul z.1 z.2
 
-/-- A Lipschitz map contracts Wasserstein distance up to a nonzero Lipschitz constant, for
-arbitrary measures. Nothing is assumed about `μ` and `ν`: if they admit no coupling their distance
-is `⊤`, and multiplying by a nonzero constant leaves the bound at `⊤`. -/
+/-- A Lipschitz map contracts Wasserstein distance up to a nonzero Lipschitz constant, for arbitrary
+measures. Nothing is assumed about {lean}`μ` and {lean}`ν`: if they admit no coupling their distance
+is {lean}`(⊤ : ENNReal)`, and multiplying by a nonzero constant leaves the bound at
+{lean}`(⊤ : ENNReal)`. -/
 theorem wassersteinEDist_map_le_mul_of_ne_zero
     (hdY : Measurable fun z : Y × Y ↦ edist z.1 z.2) (hf : Measurable f)
     (hLip : LipschitzWith K f) (hK : K ≠ 0) (μ ν : Measure X) :
@@ -221,8 +227,8 @@ theorem wassersteinEDist_map_le_mul_of_ne_zero
   exact (not_le_of_gt hobj) hmap
 
 /-- A Lipschitz map contracts Wasserstein distance up to its Lipschitz constant, for arbitrary
-measures admitting a coupling. The existence hypothesis is needed only when the Lipschitz
-constant is zero: with Mathlib's extended-nonnegative-real convention, `0 * ∞ = 0`, whereas
+measures admitting a coupling. The existence hypothesis is needed only when the Lipschitz constant
+is zero: with Mathlib's extended-nonnegative-real convention, $`0 \cdot \infty = 0`, whereas
 measures of unequal mass have no coupling and remain at infinite distance after pushforward. -/
 theorem wassersteinEDist_map_le_mul_of_exists_isCoupling
     (hdY : Measurable fun z : Y × Y ↦ edist z.1 z.2) (hf : Measurable f)
@@ -234,8 +240,9 @@ theorem wassersteinEDist_map_le_mul_of_exists_isCoupling
     simp only [hK, ENNReal.coe_zero, zero_mul]
   · exact wassersteinEDist_map_le_mul_of_ne_zero hdY hf hLip hK μ ν
 
-/-- Pushforward by a `K`-Lipschitz measurable map is `K`-Lipschitz for the `p`-Wasserstein
-distance between probability measures. The statement includes `K = 0`, `p = 0`, and `p = ∞`. -/
+/-- Pushforward by a {lean}`K`-Lipschitz measurable map is {lean}`K`-Lipschitz for the
+{lean}`p`-Wasserstein distance between probability measures. The statement includes $`K = 0`,
+$`p = 0`, and $`p = \infty`. -/
 theorem wassersteinEDist_map_le_mul
     (hdY : Measurable fun z : Y × Y ↦ edist z.1 z.2) (hf : Measurable f)
     (hLip : LipschitzWith K f) (μ ν : Measure X) [IsProbabilityMeasure μ]
@@ -243,8 +250,8 @@ theorem wassersteinEDist_map_le_mul
     wassersteinEDist p (μ.map f) (ν.map f) ≤ K * wassersteinEDist p μ ν :=
   wassersteinEDist_map_le_mul_of_exists_isCoupling hdY hf hLip ⟨μ.prod ν, isCoupling_prod μ ν⟩
 
-/-- A Lipschitz measurable map sends a measure with finite `p`-moment to another measure with
-finite `p`-moment. -/
+/-- A Lipschitz measurable map sends a measure with finite {lean}`p`-moment to another measure with
+finite {lean}`p`-moment. -/
 theorem HasFiniteMoment.map (hμ : HasFiniteMoment p μ)
     (hdY : ∀ y : Y, Measurable fun z : Y ↦ edist y z) (hf : Measurable f)
     (hLip : LipschitzWith K f) : HasFiniteMoment p (μ.map f) := by
@@ -289,7 +296,7 @@ theorem map_id (hdX : ∀ x : X, Measurable fun z : X ↦ edist x z)
   simp only [ProbabilityMeasure.toMeasure_map, Measure.map_id]
 
 /-- Successive pushforwards are the pushforward along the composition, matching the orientation of
-`MeasureTheory.Measure.map_map`. -/
+{name}`MeasureTheory.Measure.map_map`. -/
 @[simp]
 theorem map_map {Z : Type w} [MeasurableSpace Z] [PseudoEMetricSpace Z] {g : Y → Z} {K' : ℝ≥0}
     (hdY : ∀ y : Y, Measurable fun z : Y ↦ edist y z)
@@ -383,9 +390,10 @@ section RandomNonexpansive
 
 variable {H : Type w} [MeasurableSpace H]
 
-/-- **A common random nonexpansive map does not increase the Wasserstein distance.** If every
-section `f (·, z)` is `1`-Lipschitz and `η` is a probability law, then pushing `μ ⊗ η` and `ν ⊗ η`
-forward along `f` does not increase the `p`-Wasserstein distance, for every exponent `p`. -/
+/-- *A common random nonexpansive map does not increase the Wasserstein distance.* If every section
+$`f (\cdot, z)` is $`1`-Lipschitz and {lean}`η` is a probability law, then pushing
+$`\mu \otimes \eta` and $`\nu \otimes \eta` forward along {lean}`f` does not increase the
+{lean}`p`-Wasserstein distance, for every exponent {lean}`p`. -/
 theorem wassersteinEDist_map_prod_le (hdX : Measurable fun z : X × X ↦ edist z.1 z.2)
     (hdY : Measurable fun z : Y × Y ↦ edist z.1 z.2) {f : X × H → Y} (hf : Measurable f)
     (hfi : ∀ z, LipschitzWith 1 fun x ↦ f (x, z))
@@ -418,7 +426,7 @@ variable [PseudoMetricSpace X] [PseudoMetricSpace Y]
   [StandardBorelSpace X] [StandardBorelSpace Y] [BorelSpace X] [BorelSpace Y]
   [SecondCountableTopology X] [SecondCountableTopology Y] [Fact (1 ≤ p)]
 
-/-- Pushforward by a measurable `K`-Lipschitz map is `K`-Lipschitz between finite-moment
+/-- Pushforward by a measurable {lean}`K`-Lipschitz map is {lean}`K`-Lipschitz between finite-moment
 Wasserstein spaces. -/
 theorem lipschitzWith_map (hf : Measurable f) (hLip : LipschitzWith K f) :
     LipschitzWith K (map (p := p) f (fun _ ↦ measurable_edist_right) hf hLip) := by

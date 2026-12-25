@@ -7,47 +7,53 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.LanguageMap
 import TauCeti.MeasureTheory.Measure.BooleanPartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truth sequences of families of sentences
 
-For a relational language `L`, a carrier `V` and an indexed family `θ : κ → L.SentenceInf ι` of
-infinitary sentences, the **truth sequence** `TauCeti.RelationalConfiguration.sentenceTheory θ c`
-of a configuration `c` on `V` records, at each `i : κ`, whether the decoded structure of `c`
-satisfies `θ i`. Its `i`-th coordinate is `true` exactly when `c` lies in the model class
-`modelsOf (θ i)`.
+For a relational language $`L`, a carrier $`V` and an indexed family
+{lean}`∀ {L : FirstOrder.Language} {ι κ : Type} (θ : κ → L.SentenceInf ι), True` of infinitary
+sentences, the *truth sequence* {forward}`TauCeti.RelationalConfiguration.sentenceTheory` applied to
+θ and c of a configuration $`c` on $`V` records, at each $`i : \kappa`, whether the decoded
+structure of $`c` satisfies $`\theta i`. Its $`i`-th coordinate is {name}`true` exactly when $`c`
+lies in the model class $`\operatorname{modelsOf}(\theta(i))`.
 
 On a countable carrier, for sentences with countable branching, the truth sequence is measurable
-into `κ → Bool` (and in particular into Cantor space `ℕ → Bool` when `κ = ℕ`) without any
-countability assumption on `L` or `κ`. It is invariant under isomorphism of the decoded structures
-across carriers, commutes with carrier encodings and language equivalences, and pulls back along
-language maps by translating the sentences. Truth sequences are the observables through which
-indexed families of sentences classify relational configurations.
+into {forward_lean}`κ → Bool` (and in particular into Cantor space {lean}`ℕ → Bool` when
+$`\kappa = \mathbb{N}`) without any countability assumption on $`L` or $`\kappa`. It is invariant
+under isomorphism of the decoded structures across carriers, commutes with carrier encodings and
+language equivalences, and pulls back along language maps by translating the sentences. Truth
+sequences are the observables through which indexed families of sentences classify relational
+configurations.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.sentenceTheory`: the `κ → Bool` truth sequence of a family of
-  sentences at a configuration.
+* {forward}`TauCeti.RelationalConfiguration.sentenceTheory`: the {forward_lean}`κ → Bool` truth
+  sequence of a family of sentences at a configuration.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.sentenceTheory_eq_true_iff` and
-  `TauCeti.RelationalConfiguration.sentenceTheory_eq_false_iff`: the `i`-th coordinate is `true`
-  exactly when the configuration is a model of `θ i`.
-* `TauCeti.RelationalConfiguration.sentenceTheory_eq_iff`: two configurations have the same truth
-  sequence exactly when they lie in the same model classes of the family.
-* `TauCeti.RelationalConfiguration.measurable_sentenceTheory`: on a countable carrier the truth
-  sequence is measurable.
-* `FirstOrder.Language.Equiv.sentenceTheory_eq`,
-  `TauCeti.RelationalConfiguration.sentenceTheory_eq_of_isoSetoid`, and
-  `TauCeti.RelationalConfiguration.isoSetoid_le_comap_sentenceTheory`: configurations with
+* {forward}`TauCeti.RelationalConfiguration.sentenceTheory_eq_true_iff` and
+  {forward}`TauCeti.RelationalConfiguration.sentenceTheory_eq_false_iff`: the $`i`-th coordinate is
+  {name}`true` exactly when the configuration is a model of $`\theta i`.
+* {forward}`TauCeti.RelationalConfiguration.sentenceTheory_eq_iff`: two configurations have the same
+  truth sequence exactly when they lie in the same model classes of the family.
+* {forward}`TauCeti.RelationalConfiguration.measurable_sentenceTheory`: on a countable carrier the
+  truth sequence is measurable.
+* {forward}`FirstOrder.Language.Equiv.sentenceTheory_eq`,
+  {forward}`TauCeti.RelationalConfiguration.sentenceTheory_eq_of_isoSetoid`, and
+  {forward}`TauCeti.RelationalConfiguration.isoSetoid_le_comap_sentenceTheory`: configurations with
   isomorphic decoded structures have the same truth sequence; in particular relabelling by a
   permutation of the carrier preserves it
-  (`TauCeti.RelationalConfiguration.sentenceTheory_perm_smul`).
-* `Equiv.sentenceTheory_encodeVia_eq_true_iff`,
-  `FirstOrder.Language.LHom.sentenceTheory_reductConfiguration`, and
-  `FirstOrder.Language.LEquiv.sentenceTheory_onConfiguration`: interaction of `sentenceTheory` with
-  carrier encodings, language reducts, and language equivalences.
+  ({forward}`TauCeti.RelationalConfiguration.sentenceTheory_perm_smul`).
+* {forward}`Equiv.sentenceTheory_encodeVia_eq_true_iff`,
+  {forward}`FirstOrder.Language.LHom.sentenceTheory_reductConfiguration`, and
+  {forward}`FirstOrder.Language.LEquiv.sentenceTheory_onConfiguration`: interaction of
+  {forward (full := TauCeti.RelationalConfiguration.sentenceTheory)}`sentenceTheory` with carrier
+  encodings, language reducts, and language equivalences.
 -/
 
 public section
@@ -62,28 +68,28 @@ variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} {W : Type w'}
   {ι : Type uι} {κ : Type uκ}
 
 open Classical in
-/-- The **truth sequence** of an indexed family of sentences at a configuration: its `i`-th
-coordinate records whether the decoded structure satisfies `θ i`. -/
+/-- The *truth sequence* of an indexed family of sentences at a configuration: its $`i`-th
+coordinate records whether the decoded structure satisfies $`\theta i`. -/
 noncomputable def sentenceTheory (θ : κ → L.SentenceInf ι) (c : RelationalConfiguration L V) :
     κ → Bool :=
   fun i => decide (c ∈ modelsOf (θ i))
 
-/-- The `i`-th coordinate of the truth sequence is `true` exactly when the configuration lies in
-the model class of `θ i`. -/
+/-- The {lean}`i`-th coordinate of the truth sequence is {name}`true` exactly when the configuration
+lies in the model class of {lean}`θ i`. -/
 @[simp]
 theorem sentenceTheory_eq_true_iff {θ : κ → L.SentenceInf ι} {c : RelationalConfiguration L V}
     {i : κ} : sentenceTheory θ c i = true ↔ c ∈ modelsOf (θ i) := by
   simp [sentenceTheory]
 
 open Classical in
-/-- The `i`-th coordinate of the truth sequence is the decision of membership in the model class of
-`θ i`. -/
+/-- The {lean}`i`-th coordinate of the truth sequence is the decision of membership in the model
+class of {lean}`θ i`. -/
 theorem sentenceTheory_apply (θ : κ → L.SentenceInf ι) (c : RelationalConfiguration L V) (i : κ) :
     sentenceTheory θ c i = decide (c ∈ modelsOf (θ i)) :=
   (rfl)
 
-/-- The `i`-th coordinate of the truth sequence is `false` exactly when the configuration lies
-outside the model class of `θ i`. -/
+/-- The {lean}`i`-th coordinate of the truth sequence is {name}`false` exactly when the
+configuration lies outside the model class of {lean}`θ i`. -/
 @[simp]
 theorem sentenceTheory_eq_false_iff {θ : κ → L.SentenceInf ι} {c : RelationalConfiguration L V}
     {i : κ} : sentenceTheory θ c i = false ↔ c ∉ modelsOf (θ i) := by
@@ -98,7 +104,7 @@ theorem sentenceTheory_eq_iff {θ : κ → L.SentenceInf ι} {c : RelationalConf
   rw [Bool.eq_iff_iff, sentenceTheory_eq_true_iff, sentenceTheory_eq_true_iff]
 
 /-- On a countable carrier, the truth sequence of a family of sentences with countable branching is
-measurable into `κ → Bool`. Neither `L` nor `κ` need be countable. -/
+measurable into {lean}`κ → Bool`. Neither {lean}`L` nor {lean}`κ` need be countable. -/
 @[fun_prop]
 theorem measurable_sentenceTheory [Countable ι] [Countable V] (θ : κ → L.SentenceInf ι) :
     Measurable (sentenceTheory (V := V) θ) :=
@@ -113,7 +119,7 @@ open TauCeti RelationalConfiguration
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} {W : Type w'}
   {ι : Type uι} {κ : Type uκ}
 
-/-- **Isomorphism invariance.** Configurations, on possibly different carriers, with isomorphic
+/-- *Isomorphism invariance.* Configurations, on possibly different carriers, with isomorphic
 decoded structures have the same truth sequence. -/
 theorem sentenceTheory_eq {c : RelationalConfiguration L V} {d : RelationalConfiguration L W}
     (e : @Language.Equiv L V W c.toStructure d.toStructure) (θ : κ → L.SentenceInf ι) :
@@ -139,7 +145,7 @@ theorem sentenceTheory_perm_smul (θ : κ → L.SentenceInf ι) (σ : Equiv.Perm
     (c : RelationalConfiguration L V) : sentenceTheory θ (σ • c) = sentenceTheory θ c :=
   (sentenceTheory_eq_of_isoSetoid (isoSetoid_perm_smul σ c) θ).symm
 
-/-- Isomorphism refines equality of `θ`-truth sequences. -/
+/-- Isomorphism refines equality of {lean}`θ`-truth sequences. -/
 theorem isoSetoid_le_comap_sentenceTheory (θ : κ → L.SentenceInf ι) :
     isoSetoid L V ≤ (⊥ : Setoid (κ → Bool)).comap (sentenceTheory θ) :=
   fun _ _ h => sentenceTheory_eq_of_isoSetoid h θ
@@ -153,7 +159,8 @@ open TauCeti RelationalConfiguration
 variable {L : Language.{u, v}} [L.IsRelational] {M : Type w} {V : Type w'} [L.Structure M]
   {ι : Type uι} {κ : Type uκ}
 
-/-- Encoding a structure along a bijection of carriers records its satisfaction of each `θ i`. -/
+/-- Encoding a structure along a bijection of carriers records its satisfaction of each {lean}`θ i`.
+-/
 theorem sentenceTheory_encodeVia_eq_true_iff (e : M ≃ V) (θ : κ → L.SentenceInf ι) (i : κ) :
     sentenceTheory θ (e.encodeVia (L := L)) i = true ↔ SentenceInf.Realize (θ i) M := by
   rw [sentenceTheory_eq_true_iff, mem_modelsOf, e.realize_encodeVia]

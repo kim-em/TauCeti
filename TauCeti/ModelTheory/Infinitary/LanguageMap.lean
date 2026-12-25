@@ -11,76 +11,97 @@ public import TauCeti.ModelTheory.Infinitary.Operations
 public import TauCeti.ModelTheory.Infinitary.Reindex
 public import TauCeti.ModelTheory.Infinitary.ToFormula
 import TauCeti.ModelTheory.Term.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Language maps on infinitary formulas
 
-A language homomorphism `g : L →ᴸ L'` acts on the infinitary formulas of `L`, at every carrier
-`ι`, symbol by symbol: each term is mapped by Mathlib's `LHom.onTerm`, each relation symbol by
-`g.onRelation`, and the logical structure is kept. This is the infinitary form of Mathlib's
-`LHom.onBoundedFormula`.
+A language homomorphism $`g` from $`L` to $`L'` acts on the infinitary formulas of $`L`, at every
+carrier $`\iota`, symbol by symbol: each term is mapped by Mathlib's
+{name (full := FirstOrder.Language.LHom.onTerm)}`LHom.onTerm`, each relation symbol by
+{name}`FirstOrder.Language.LHom.onRelation` of $`g`, and the logical structure is kept. This is the
+infinitary form of Mathlib's
+{name (full := FirstOrder.Language.LHom.onBoundedFormula)}`LHom.onBoundedFormula`.
 
-When an `L'`-structure on `M` expands an `L`-structure along `g` (`g.IsExpansionOn M`), the image
-of a formula is realized exactly when the formula is. Every passage between languages, such as
-adding constants or restricting to the symbols a formula mentions, transfers truth through this
-result. An injective language map acts injectively, and a language equivalence acts by an
-equivalence of formula types, so that translating along it loses no formula.
+When an $`L'`-structure on $`M` expands an $`L`-structure along $`g`
+({name}`FirstOrder.Language.LHom.IsExpansionOn` for $`g` and $`M`), the image of a formula is
+realized exactly when the formula is. Every passage between languages, such as adding constants or
+restricting to the symbols a formula mentions, transfers truth through this result. An injective
+language map acts injectively, and a language equivalence acts by an equivalence of formula types,
+so that translating along it loses no formula.
 
 ## Main definitions
 
-* `FirstOrder.Language.LHom.onBoundedFormulaInf`: the action of a language homomorphism on
+* {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf`: the action of a language homomorphism on
   infinitary formulas.
-* `FirstOrder.Language.LEquiv.onBoundedFormulaInf`: the equivalence of formula types induced by a
-  language equivalence.
+* {forward}`FirstOrder.Language.LEquiv.onBoundedFormulaInf`: the equivalence of formula types
+  induced by a language equivalence.
 
 ## Main results
 
-* `FirstOrder.Language.LHom.realize_onBoundedFormulaInf`: along an expansion, the image of a
-  formula is realized exactly when the formula is.
-* `FirstOrder.Language.LHom.realize_sentenceInf_onBoundedFormulaInf`: its form for sentences.
-* `FirstOrder.Language.LHom.id_onBoundedFormulaInf` and
-  `FirstOrder.Language.LHom.comp_onBoundedFormulaInf`: the action is functorial.
-* `FirstOrder.Language.LHom.onBoundedFormulaInf_toInf`,
-  `FirstOrder.Language.LHom.onBoundedFormulaInf_mapBound`,
-  `FirstOrder.Language.LHom.onBoundedFormulaInf_castLE`,
-  `FirstOrder.Language.LHom.onBoundedFormulaInf_reindex`,
-  `FirstOrder.Language.LHom.onBoundedFormulaInf_subst`,
-  `FirstOrder.Language.LHom.onBoundedFormulaInf_relabel` and
-  `FirstOrder.Language.LHom.onBoundedFormulaInf_toFormula`: the action commutes with the embedding
-  of finitary formulas, with relabelling and weakening of bound-variable slots, with transport
-  along a coding of carriers, with free-variable substitution and relabelling, and with opening
-  bound positions as free variables; along the way it commutes with `⊥`, `⊤`, negation, the binary
-  connectives `⊓`, `⊔` and `iff`, existential quantification, the quantifier closures `alls`, `exs`
-  and `exsLast`, and the coded connectives `iInfAlong` and `iSupAlong`, and preserves atomicity
-  (`FirstOrder.Language.LHom.isAtomic_onBoundedFormulaInf`,
-  `FirstOrder.Language.BoundedFormulaInf.IsAtomic.onBoundedFormulaInf`).
-* `FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_imp`,
-  `FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_all`,
-  `FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_iSup` and
-  `FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_iInf`: a language map reflects the
-  compound constructors onto preimages, with no injectivity hypothesis.
-* `FirstOrder.Language.LHom.Injective.onBoundedFormulaInf_injective`: an injective language map
-  acts injectively on infinitary formulas.
-* `FirstOrder.Language.LEquiv.onBoundedFormulaInf_refl` and
-  `FirstOrder.Language.LEquiv.onBoundedFormulaInf_trans`: the equivalence action respects identity
-  and composition of language equivalences.
-* `FirstOrder.Language.LEquiv.realize_onBoundedFormulaInf` and
-  `FirstOrder.Language.LEquiv.realize_sentenceInf_onBoundedFormulaInf`: realization of formulas and
-  sentences is preserved by translation along a language equivalence, the target structure being
-  the reduct along the inverse map.
+* {forward}`FirstOrder.Language.LHom.realize_onBoundedFormulaInf`: along an expansion, the image of
+  a formula is realized exactly when the formula is.
+* {forward}`FirstOrder.Language.LHom.realize_sentenceInf_onBoundedFormulaInf`: its form for
+  sentences.
+* {forward}`FirstOrder.Language.LHom.id_onBoundedFormulaInf` and
+  {forward}`FirstOrder.Language.LHom.comp_onBoundedFormulaInf`: the action is functorial.
+* {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_toInf`,
+  {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_mapBound`,
+  {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_castLE`,
+  {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_reindex`,
+  {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_subst`,
+  {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_relabel` and
+  {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_toFormula`: the action commutes with the
+  embedding of finitary formulas, with relabelling and weakening of bound-variable slots, with
+  transport along a coding of carriers, with free-variable substitution and relabelling, and with
+  opening bound positions as free variables; along the way it commutes with $`\bot`, $`\top`,
+  negation, the binary connectives $`\sqcap`, $`\sqcup` and
+  {name}`FirstOrder.Language.BoundedFormulaInf.iff`, existential quantification, the quantifier
+  closures {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`alls`,
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`exs` and
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`exsLast`, and the coded
+  connectives {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`iInfAlong` and
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`iSupAlong`, and preserves
+  atomicity ({forward}`FirstOrder.Language.LHom.isAtomic_onBoundedFormulaInf`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.IsAtomic.onBoundedFormulaInf`).
+* {forward}`FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_imp`,
+  {forward}`FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_all`,
+  {forward}`FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_iSup` and
+  {forward}`FirstOrder.Language.LHom.exists_of_onBoundedFormulaInf_eq_iInf`: a language map reflects
+  the compound constructors onto preimages, with no injectivity hypothesis.
+* {forward}`FirstOrder.Language.LHom.Injective.onBoundedFormulaInf_injective`: an injective language
+  map acts injectively on infinitary formulas.
+* {forward}`FirstOrder.Language.LEquiv.onBoundedFormulaInf_refl` and
+  {forward}`FirstOrder.Language.LEquiv.onBoundedFormulaInf_trans`: the equivalence action respects
+  identity and composition of language equivalences.
+* {forward}`FirstOrder.Language.LEquiv.realize_onBoundedFormulaInf` and
+  {forward}`FirstOrder.Language.LEquiv.realize_sentenceInf_onBoundedFormulaInf`: realization of
+  formulas and sentences is preserved by translation along a language equivalence, the target
+  structure being the reduct along the inverse map.
 
 ## References
 
-* Ported from `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`: `mapLanguage` and `realize_mapLanguage` in
-  `InfinitaryLogic/Lomega1omega/Operations.lean`.
-* Divergences from that source: the action is defined at every carrier `ι` rather than at `ℕ`,
-  between languages in arbitrary universes rather than a common one, and as a method of the
-  language homomorphism named after Mathlib's finitary `LHom.onBoundedFormula`; the functor laws,
-  commutation with mixed free/bound `relabel`, `toFormula`, `alls`, `exs`, `exsLast` and the binary
-  connectives, preservation of `IsAtomic`, constructor inversion, injectivity, and the equivalence
-  along a language equivalence (following Mathlib's finitary `LEquiv.onBoundedFormula`) are new or
-  generalized to arbitrary carriers and universes.
+* Ported from [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  commit 518a366cba97b1ae8c4dc64a297a396939bc3e0b: the source's language-mapping operation on
+  formulas and its realization lemma in
+  [InfinitaryLogic/Lomega1omega/Operations.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Lomega1omega/Operations.lean).
+* Divergences from that source: the action is defined at every carrier $`\iota` rather than at
+  $`\mathbb{N}`, between languages in arbitrary universes rather than a common one, and as a method
+  of the language homomorphism named after Mathlib's finitary
+  {name (full := FirstOrder.Language.LHom.onBoundedFormula)}`LHom.onBoundedFormula`; the functor
+  laws, commutation with mixed free/bound
+  {name (full := TauCeti.BoundedFormulaInf.relabel)}`relabel`,
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`toFormula`,
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`alls`,
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`exs`,
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`exsLast` and the binary
+  connectives, preservation of
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`IsAtomic`, constructor
+  inversion, injectivity, and the equivalence along a language equivalence (following Mathlib's
+  finitary {name (full := FirstOrder.Language.LEquiv.onBoundedFormula)}`LEquiv.onBoundedFormula`)
+  are new or generalized to arbitrary carriers and universes.
 -/
 
 public section
@@ -97,7 +118,8 @@ variable {L : Language.{u, v}} {L' : Language.{u', v'}} {L'' : Language.{u'', v'
   {ι : Type uι} {α : Type uα}
 
 /-- The action of a language homomorphism on infinitary formulas: each term is mapped by
-`g.onTerm`, each relation symbol by `g.onRelation`, and the logical structure is kept. -/
+{lean}`g.onTerm`, each relation symbol by {lean}`g.onRelation`, and the logical structure is kept.
+-/
 def onBoundedFormulaInf (g : L →ᴸ L') :
     ∀ {n : ℕ}, L.BoundedFormulaInf ι α n → L'.BoundedFormulaInf ι α n
   | _, .falsum => .falsum
@@ -205,9 +227,10 @@ theorem exists_of_onBoundedFormulaInf_eq_iInf {χ : L.BoundedFormulaInf ι α n}
 
 end ConstructorInversion
 
-/-- **Realization along an expansion.** If the `L'`-structure on `M` expands its `L`-structure
-along `g`, the image of an infinitary formula under `g` is realized exactly when the formula is.
-This is the infinitary form of Mathlib's `LHom.realize_onBoundedFormula`. -/
+/-- *Realization along an expansion.* If the {lean}`L'`-structure on {lean}`M` expands its
+{lean}`L`-structure along {lean}`g`, the image of an infinitary formula under {lean}`g` is realized
+exactly when the formula is. This is the infinitary form of Mathlib's
+{name}`LHom.realize_onBoundedFormula`. -/
 @[simp]
 theorem realize_onBoundedFormulaInf (g : L →ᴸ L') {M : Type w} [L.Structure M] [L'.Structure M]
     [g.IsExpansionOn M] {n : ℕ} (φ : L.BoundedFormulaInf ι α n) (v : α → M) (xs : Fin n → M) :
@@ -221,9 +244,9 @@ theorem realize_onBoundedFormulaInf (g : L →ᴸ L') {M : Type w} [L.Structure 
   | iSup φs ih => simp [BoundedFormulaInf.realize_iSup, ih]
   | iInf φs ih => simp [BoundedFormulaInf.realize_iInf, ih]
 
-/-- **Realization of sentences along an expansion.** If the `L'`-structure on `M` expands its
-`L`-structure along `g`, the image of an infinitary sentence under `g` holds exactly when the
-sentence does. -/
+/-- *Realization of sentences along an expansion.* If the {lean}`L'`-structure on {lean}`M` expands
+its {lean}`L`-structure along {lean}`g`, the image of an infinitary sentence under {lean}`g` holds
+exactly when the sentence does. -/
 @[simp]
 theorem realize_sentenceInf_onBoundedFormulaInf (g : L →ᴸ L') {M : Type w} [L.Structure M]
     [L'.Structure M] [g.IsExpansionOn M] (φ : L.SentenceInf ι) :
@@ -263,7 +286,7 @@ section Connectives
 
 variable (g : L →ᴸ L') {n : ℕ}
 
-/-- A language map fixes `⊥`. -/
+/-- A language map fixes $`\bot`. -/
 @[simp]
 theorem onBoundedFormulaInf_bot :
     g.onBoundedFormulaInf (⊥ : L.BoundedFormulaInf ι α n) = ⊥ := by
@@ -283,7 +306,7 @@ theorem onBoundedFormulaInf_ex (φ : L.BoundedFormulaInf ι α (n + 1)) :
   rw [BoundedFormulaInf.ex, BoundedFormulaInf.ex, onBoundedFormulaInf_not, onBoundedFormulaInf_all,
     onBoundedFormulaInf_not]
 
-/-- A language map fixes `⊤`. -/
+/-- A language map fixes $`\top`. -/
 @[simp]
 theorem onBoundedFormulaInf_top :
     g.onBoundedFormulaInf (⊤ : L.BoundedFormulaInf ι α n) = ⊤ := by
@@ -366,7 +389,7 @@ theorem onBoundedFormulaInf_exs (g : L →ᴸ L') :
     intro φ
     rw [BoundedFormulaInf.exs_succ, BoundedFormulaInf.exs_succ, ih, onBoundedFormulaInf_ex]
 
-/-- A language map commutes with existential quantification over the last `k` bound-variable
+/-- A language map commutes with existential quantification over the last {lean}`k` bound-variable
 slots. -/
 @[simp]
 theorem onBoundedFormulaInf_exsLast (g : L →ᴸ L') {n : ℕ} :
@@ -443,7 +466,7 @@ theorem onBoundedFormulaInf_reindex {κ : Type*} (g : L →ᴸ L') (c : TauCeti.
   | iInf φs ih => simp [ih]
 
 /-- A language map commutes with substituting terms for free variables, acting on each substituted
-term by `g.onTerm`. -/
+term by {lean}`g.onTerm`. -/
 @[simp]
 theorem onBoundedFormulaInf_subst {β : Type uβ} (g : L →ᴸ L') {n : ℕ}
     (φ : L.BoundedFormulaInf ι α n) (f : α → L.Term β) :
@@ -494,7 +517,7 @@ theorem onBoundedFormulaInf_toFormula (g : L →ᴸ L') {n : ℕ}
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- **Injectivity along an injective map.** An injective language map acts injectively on
+/-- *Injectivity along an injective map.* An injective language map acts injectively on
 infinitary formulas. -/
 theorem Injective.onBoundedFormulaInf_injective {g : L →ᴸ L'} (hg : g.Injective) {n : ℕ} :
     Function.Injective (g.onBoundedFormulaInf : L.BoundedFormulaInf ι α n → _) := by
@@ -558,7 +581,8 @@ variable {L : Language.{u, v}} {L' : Language.{u', v'}} {L'' : Language.{u'', v'
   {ι : Type uι} {α : Type uα}
 
 /-- A language equivalence acts on infinitary formulas by an equivalence, whose inverse is the
-action of the inverse map. This is the infinitary form of Mathlib's `LEquiv.onBoundedFormula`. -/
+action of the inverse map. This is the infinitary form of Mathlib's {name}`LEquiv.onBoundedFormula`.
+-/
 def onBoundedFormulaInf (e : L ≃ᴸ L') {n : ℕ} :
     L.BoundedFormulaInf ι α n ≃ L'.BoundedFormulaInf ι α n where
   toFun := e.toLHom.onBoundedFormulaInf
@@ -600,9 +624,9 @@ theorem onBoundedFormulaInf_trans (e : L ≃ᴸ L') (e' : L' ≃ᴸ L'') {n : �
       e.onBoundedFormulaInf.trans e'.onBoundedFormulaInf :=
   _root_.Equiv.ext (LHom.comp_onBoundedFormulaInf e'.toLHom e.toLHom)
 
-/-- **Realization along a language equivalence.** An `L`-structure, reinterpreted as an
-`L'`-structure along the inverse map, realizes the translation of an infinitary formula exactly
-when it realizes the formula. -/
+/-- *Realization along a language equivalence.* An {lean}`L`-structure, reinterpreted as an
+{lean}`L'`-structure along the inverse map, realizes the translation of an infinitary formula
+exactly when it realizes the formula. -/
 @[simp]
 theorem realize_onBoundedFormulaInf (e : L ≃ᴸ L') {M : Type w} [L.Structure M] {n : ℕ}
     (φ : L.BoundedFormulaInf ι α n) (v : α → M) (xs : Fin n → M) :
@@ -613,9 +637,9 @@ theorem realize_onBoundedFormulaInf (e : L ≃ᴸ L') {M : Type w} [L.Structure 
   rw [← LHom.realize_onBoundedFormulaInf e.invLHom, ← LHom.comp_onBoundedFormulaInf, e.left_inv,
     LHom.id_onBoundedFormulaInf]
 
-/-- **Sentence realization along a language equivalence.** An `L`-structure, reinterpreted as an
-`L'`-structure along the inverse map, satisfies the translation of an infinitary sentence exactly
-when it satisfies the sentence. -/
+/-- *Sentence realization along a language equivalence.* An {lean}`L`-structure, reinterpreted as an
+{lean}`L'`-structure along the inverse map, satisfies the translation of an infinitary sentence
+exactly when it satisfies the sentence. -/
 @[simp]
 theorem realize_sentenceInf_onBoundedFormulaInf (e : L ≃ᴸ L') {M : Type w} [L.Structure M]
     (φ : L.SentenceInf ι) :

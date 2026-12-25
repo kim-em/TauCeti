@@ -12,49 +12,57 @@ public import Mathlib.SetTheory.Ordinal.Family
 import Mathlib.SetTheory.Cardinal.Regular
 -- Non-public: `TauCeti.Ordinal.lift_iSup` moves the lift through a supremum of ranks.
 import TauCeti.SetTheory.Ordinal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantifier rank of infinitary formulas
 
-The quantifier rank of an infinitary formula is `0` on atoms, the maximum on implication, the
+The quantifier rank of an infinitary formula is $`0` on atoms, the maximum on implication, the
 successor under a quantifier, and the supremum of the branches at an infinitary conjunction or
 disjunction.
 
-The supremum ranges over the branching carrier `ι`, so the rank is valued in `Ordinal.{uι}`, the
-carrier's own ordinal universe; at `ι := ℕ` this is `Ordinal.{0}`. Ranks at different carriers live
-in different universes, and are compared after `Ordinal.lift` into a common one: carrier transport
-preserves rank up to this lift. Padding does not raise the rank, since the padding branches `⊤`
-and `⊥` have rank `0`; this includes an empty source carrier, where every branch is padding.
+The supremum ranges over the branching carrier $`\iota`, so the rank is valued in
+$`\operatorname{Ordinal}_{u_\iota}`, the carrier's own ordinal universe; at $`\iota = \mathbb{N}`
+this is {lean}`Ordinal.{0}`. Ranks at different carriers live in different universes, and are
+compared after {name}`Ordinal.lift` into a common one: carrier transport preserves rank up to this
+lift. Padding does not raise the rank, since the padding branches $`\top` and $`\bot` have rank
+$`0`; this includes an empty source carrier, where every branch is padding.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.qrank`: the quantifier rank.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.qrank`: the quantifier rank.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.qrank_alls` and
-  `FirstOrder.Language.BoundedFormulaInf.qrank_exs`: closing all `n` bound-variable slots adds `n`.
-* `FirstOrder.Language.BoundedFormulaInf.qrank_reindex`: carrier transport preserves rank, up to
-  `Ordinal.lift`.
-* `FirstOrder.Language.BoundedFormulaInf.qrank_toInf`: the rank of a finitary formula does not
-  depend on the carrier, up to `Ordinal.lift`.
-* `FirstOrder.Language.BoundedFormulaInf.qrank_toInf_eq_foRank`: the rank of a finitary formula is
-  its first-order quantifier rank `FirstOrder.Language.BoundedFormula.foRank`.
-* `FirstOrder.Language.BoundedFormulaInf.qrank_toInf_lt_omega0`: the rank of a finitary formula is
-  finite.
-* `FirstOrder.Language.BoundedFormulaInf.qrank_lt_omega_one`: the rank of an infinitary formula
-  with countable branching is countable.
-* `FirstOrder.Language.LHom.qrank_onBoundedFormulaInf`: language maps preserve quantifier rank.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.qrank_alls` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.qrank_exs`: closing all $`n` bound-variable slots
+  adds $`n`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.qrank_reindex`: carrier transport preserves rank,
+  up to {name}`Ordinal.lift`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.qrank_toInf`: the rank of a finitary formula does
+  not depend on the carrier, up to {name}`Ordinal.lift`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.qrank_toInf_eq_foRank`: the rank of a finitary
+  formula is its first-order quantifier rank {name}`FirstOrder.Language.BoundedFormula.foRank`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.qrank_toInf_lt_omega0`: the rank of a finitary
+  formula is finite.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.qrank_lt_omega_one`: the rank of an infinitary
+  formula with countable branching is countable.
+* {forward}`FirstOrder.Language.LHom.qrank_onBoundedFormulaInf`: language maps preserve quantifier
+  rank.
 
 ## References
 
-* Ported from `cameronfreer/infinitary-logic` at commit
-  `9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, whose quantifier rank is
-  `Mathlib/ModelTheory/Infinitary/QuantifierRank.lean` in `cameronfreer/mathlib4` at commit
-  `346a4bd3f95e8591976c91259badc6d2c300f638`.
-* Divergences from these sources: the body of `qrank` is not exposed and is used through its
-  constructor equations, and the proofs use only the public equations of the syntax and of carrier
-  transport.
+* Ported from [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  commit 9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4, whose quantifier rank is
+  [Mathlib/ModelTheory/Infinitary/QuantifierRank.lean](https://github.com/cameronfreer/mathlib4/blob/346a4bd3f95e8591976c91259badc6d2c300f638/Mathlib/ModelTheory/Infinitary/QuantifierRank.lean)
+  in [cameronfreer/mathlib4](https://github.com/cameronfreer/mathlib4) at commit
+  346a4bd3f95e8591976c91259badc6d2c300f638.
+* Divergences from these sources: the body of
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.qrank)}`qrank` is not exposed and is used
+  through its constructor equations, and the proofs use only the public equations of the syntax and
+  of carrier transport.
 -/
 
 public section
@@ -71,8 +79,8 @@ variable {L : Language.{u, v}} {ι : Type uι} {κ : Type uκ} {α : Type uα} {
 
 namespace BoundedFormulaInf
 
-/-- The **quantifier rank** of an infinitary formula, valued in the carrier's ordinal universe:
-`0` on atoms, the maximum on implication, the successor under `∀`, and the supremum of the
+/-- The *quantifier rank* of an infinitary formula, valued in the carrier's ordinal universe:
+$`0` on atoms, the maximum on implication, the successor under $`\forall`, and the supremum of the
 branches at an infinitary node. -/
 noncomputable def qrank : ∀ {n}, L.BoundedFormulaInf ι α n → Ordinal.{uι}
   | _, .falsum => 0
@@ -85,16 +93,16 @@ noncomputable def qrank : ∀ {n}, L.BoundedFormulaInf ι α n → Ordinal.{uι}
 
 section Equations
 
-/-- The false formula has rank `0`. -/
+/-- The false formula has rank $`0`. -/
 @[simp]
 theorem qrank_falsum : (falsum : L.BoundedFormulaInf ι α n).qrank = 0 := (rfl)
 
-/-- An equation has rank `0`. -/
+/-- An equation has rank $`0`. -/
 @[simp]
 theorem qrank_equal {t₁ t₂ : L.Term (α ⊕ Fin n)} :
     (equal t₁ t₂ : L.BoundedFormulaInf ι α n).qrank = 0 := (rfl)
 
-/-- A relational atom has rank `0`. -/
+/-- A relational atom has rank $`0`. -/
 @[simp]
 theorem qrank_rel {l : ℕ} {R : L.Relations l} {ts : Fin l → L.Term (α ⊕ Fin n)} :
     (rel R ts : L.BoundedFormulaInf ι α n).qrank = 0 := (rfl)
@@ -125,12 +133,12 @@ theorem qrank_not {φ : L.BoundedFormulaInf ι α n} : φ.not.qrank = φ.qrank :
   rw [BoundedFormulaInf.not, qrank_imp, qrank_falsum]
   exact max_eq_left zero_le
 
-/-- `⊥` has rank `0`. -/
+/-- $`\bot` has rank $`0`. -/
 @[simp]
 theorem qrank_bot : (⊥ : L.BoundedFormulaInf ι α n).qrank = 0 := by
   rw [bot_def, qrank_falsum]
 
-/-- `⊤` has rank `0`. -/
+/-- $`\top` has rank $`0`. -/
 @[simp]
 theorem qrank_top : (⊤ : L.BoundedFormulaInf ι α n).qrank = 0 := by
   rw [top_def, qrank_not, qrank_falsum]
@@ -145,7 +153,7 @@ end Equations
 
 section Closure
 
-/-- Closing all `n` bound-variable slots universally adds `n` to the rank. -/
+/-- Closing all {lean}`n` bound-variable slots universally adds {lean}`n` to the rank. -/
 @[simp]
 theorem qrank_alls : ∀ {n} {φ : L.BoundedFormulaInf ι α n}, φ.alls.qrank = φ.qrank + n
   | 0, φ => by rw [alls_zero, Nat.cast_zero, add_zero]
@@ -153,7 +161,7 @@ theorem qrank_alls : ∀ {n} {φ : L.BoundedFormulaInf ι α n}, φ.alls.qrank =
     rw [alls_succ, qrank_alls, qrank_all, Order.succ_eq_add_one, add_assoc, Nat.cast_succ,
       Nat.cast_add_one_comm]
 
-/-- Closing all `n` bound-variable slots existentially adds `n` to the rank. -/
+/-- Closing all {lean}`n` bound-variable slots existentially adds {lean}`n` to the rank. -/
 @[simp]
 theorem qrank_exs : ∀ {n} {φ : L.BoundedFormulaInf ι α n}, φ.exs.qrank = φ.qrank + n
   | 0, φ => by rw [exs_zero, Nat.cast_zero, add_zero]
@@ -165,8 +173,9 @@ end Closure
 
 section Transport
 
-/-- Padding with a rank-`0` formula does not change the lifted supremum of the ranks. Both
-infinitary cases of `qrank_reindex` are this statement, with the padding `⊤` or `⊥`. -/
+/-- Padding with a rank-$`0` formula does not change the lifted supremum of the ranks. Both
+infinitary cases of {forward}`qrank_reindex` are this statement, with the padding $`\top` or
+$`\bot`. -/
 private theorem lift_iSup_qrank_pad {n : ℕ} (c : IndexCoding ι κ)
     (d : L.BoundedFormulaInf κ α n) (hd : d.qrank = 0)
     (φs : ι → L.BoundedFormulaInf ι α n) (ψs : ι → L.BoundedFormulaInf κ α n)
@@ -184,8 +193,8 @@ private theorem lift_iSup_qrank_pad {n : ℕ} (c : IndexCoding ι κ)
     have hb := Ordinal.le_iSup (fun k => Ordinal.lift.{uι} (c.pad d ψs k).qrank) (c.encode i)
     rwa [IndexCoding.pad_encode] at hb
 
-/-- **Carrier transport preserves quantifier rank**, up to `Ordinal.lift` into a common universe,
-for every coding, including from an empty carrier. -/
+/-- *Carrier transport preserves quantifier rank*, up to {name}`Ordinal.lift` into a common
+universe, for every coding, including from an empty carrier. -/
 theorem qrank_reindex (c : IndexCoding ι κ) :
     ∀ {n} (φ : L.BoundedFormulaInf ι α n),
       Ordinal.lift.{uι} (reindex c φ).qrank = Ordinal.lift.{uκ} φ.qrank := by
@@ -212,8 +221,8 @@ end Transport
 
 section Finitary
 
-/-- **The ordinal rank of a finitary formula is its first-order rank**
-`FirstOrder.Language.BoundedFormula.foRank`, at every carrier. -/
+/-- *The ordinal rank of a finitary formula is its first-order rank*
+{name}`FirstOrder.Language.BoundedFormula.foRank`, at every carrier. -/
 @[simp]
 theorem qrank_toInf_eq_foRank : ∀ {n} (φ : L.BoundedFormula α n),
     (BoundedFormula.toInf (ι := ι) φ).qrank = φ.foRank := by
@@ -229,13 +238,13 @@ theorem qrank_toInf_eq_foRank : ∀ {n} (φ : L.BoundedFormula α n),
     rw [BoundedFormula.toInf_all, qrank_all, ih, BoundedFormula.foRank_all, Order.succ_eq_add_one,
       Nat.cast_add_one]
 
-/-- **The rank of a finitary formula does not depend on the carrier**, up to `Ordinal.lift`. -/
+/-- *The rank of a finitary formula does not depend on the carrier*, up to {name}`Ordinal.lift`. -/
 theorem qrank_toInf {n} (φ : L.BoundedFormula α n) :
     Ordinal.lift.{uκ} (BoundedFormula.toInf (ι := ι) φ).qrank =
       Ordinal.lift.{uι} (BoundedFormula.toInf (ι := κ) φ).qrank := by
   simp only [qrank_toInf_eq_foRank, Ordinal.lift_natCast]
 
-/-- **The rank of a finitary formula is finite.** -/
+/-- *The rank of a finitary formula is finite.* -/
 theorem qrank_toInf_lt_omega0 {n} (φ : L.BoundedFormula α n) :
     (BoundedFormula.toInf (ι := ι) φ).qrank < Ordinal.omega0 := by
   simpa only [qrank_toInf_eq_foRank] using Ordinal.natCast_lt_omega0 φ.foRank
@@ -244,8 +253,8 @@ end Finitary
 
 section Countable
 
-/-- **The rank of an infinitary formula with countable branching is countable.** In particular,
-every `L_{ω₁ω}` formula has quantifier rank below `ω₁`. -/
+/-- *The rank of an infinitary formula with countable branching is countable.* In particular,
+every $`L_{\omega_1\omega}` formula has quantifier rank below $`\omega_1`. -/
 theorem qrank_lt_omega_one [Countable ι] : ∀ {n} (φ : L.BoundedFormulaInf ι α n),
     φ.qrank < Ordinal.omega 1 := by
   intro n φ

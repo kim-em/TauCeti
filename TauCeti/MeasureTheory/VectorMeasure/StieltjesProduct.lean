@@ -8,11 +8,13 @@ module
 public import TauCeti.MeasureTheory.VectorMeasure.FiniteHorizon
 public import Mathlib.MeasureTheory.VectorMeasure.IntegrationByParts
 
+set_option doc.verso true
+
 /-!
 # Integration by parts on a finite horizon
 
 Continuous bounded-variation paths on a closed horizon satisfy the Stieltjes product rule
-with both endpoint terms. The integrals use `BoundedVariationOn.vectorMeasureIcc`, so they
+with both endpoint terms. The integrals use {name}`BoundedVariationOn.vectorMeasureIcc`, so they
 exclude an initial atom and require no assumptions on either path outside the horizon.
 The formula holds on every subinterval of that same horizon, without reconstructing the
 integrator's measure at each observation time. It applies to general continuous bilinear
@@ -23,12 +25,12 @@ integrating-factor arguments. It does not identify a pathwise integral with a st
 integral or assert a product rule for discontinuous paths without jump corrections.
 
 The proof applies Mathlib's
-`BoundedVariationOn.setIntegral_Ioc_leftLim_vectorMeasure_eq_sub` to the constant extensions
+{name}`BoundedVariationOn.setIntegral_Ioc_leftLim_vectorMeasure_eq_sub` to the constant extensions
 and uses their continuity to remove the one-sided limits.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition,
   Chapter I, finite-variation integration.
 -/
 
@@ -47,8 +49,8 @@ variable {α E F G : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopolog
   {f : α → E} {g : α → F} {a b c d : α}
 
 /-- Integration by parts for continuous BV paths on a finite horizon, over any subinterval.
-The measures are constructed on `[a,b]`, while the two integrals are over `(c,d]`.
-No regularity or variation bound outside `[a,b]` is required. -/
+The measures are constructed on $`[a,b]`, while the two integrals are over $`(c,d]`.
+No regularity or variation bound outside $`[a,b]` is required. -/
 theorem setIntegral_Ioc_vectorMeasureIcc_eq_sub
     (hf : BoundedVariationOn f (Icc a b)) (hg : BoundedVariationOn g (Icc a b))
     (hab : a ≤ b) (hfc : ContinuousOn f (Icc a b)) (hgc : ContinuousOn g (Icc a b))

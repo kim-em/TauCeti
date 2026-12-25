@@ -7,24 +7,29 @@ module
 
 public import Mathlib.ModelTheory.Fraisse
 import Mathlib.Data.Set.Finite.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fraïssé classes from representative families
 
-For a family `F : I → Bundled L.Structure` of concrete structures, its **isomorphism closure**
-`representativeClass F` is the class of structures isomorphic to some `F i`. It is the least
-isomorphism-invariant class containing every representative. It does not change when the
-representatives are replaced by isomorphic ones, or under surjective reindexing, so permuting or
-duplicating representatives gives the same class.
+For a family $`F : I \to \operatorname{Bundled}(\operatorname{Structure}(L))` of concrete
+structures, its *isomorphism closure*
+{forward_lean (ns := FirstOrder.Language)}`representativeClass F` is the class of structures
+isomorphic to some $`F(i)`. It is the least isomorphism-invariant class containing every
+representative. It does not change when the representatives are replaced by isomorphic ones, or
+under surjective reindexing, so permuting or duplicating representatives gives the same class.
 
 The Fraïssé conditions can be read off the representatives. Every member is finitely generated, the
 class is hereditary, and it has joint embedding or amalgamation exactly when the representatives
 satisfy the corresponding condition. For heredity, the condition is that every finitely generated
-substructure of a representative is isomorphic to a representative. A countable family has
-countably many isomorphism classes in its closure. So the closure of a countable nonempty family
-satisfying these conditions is a Fraïssé class (`isFraisse_representativeClass`).
+substructure of a representative is isomorphic to a representative. A countable family has countably
+many isomorphism classes in its closure. So the closure of a countable nonempty family satisfying
+these conditions is a Fraïssé class
+({forward (full := FirstOrder.Language.isFraisse_representativeClass)}`isFraisse_representativeClass`).
 
-When the age of a structure `M` lies in the closure, every finite tuple of `M`, repeated
+When the age of a structure $`M` lies in the closure, every finite tuple of $`M`, repeated
 coordinates allowed, factors through an embedding of some representative, and injective tuples
 factor through injective tuples. The proof takes a representative isomorphic to the substructure
 the tuple generates, as supplied by the inclusion of the age in the closure.
@@ -34,39 +39,43 @@ decision procedure for isomorphism is needed, and no canonical representative is
 
 ## Main definitions
 
-* `FirstOrder.Language.representativeClass`: the isomorphism closure of a family of structures.
+* {forward}`FirstOrder.Language.representativeClass`: the isomorphism closure of a family of
+  structures.
 
 ## Main results
 
-* `FirstOrder.Language.mem_representativeClass_congr`: membership is invariant under isomorphism.
-* `FirstOrder.Language.representativeClass_subset_iff`: the closure is the least
+* {forward}`FirstOrder.Language.mem_representativeClass_congr`: membership is invariant under
+  isomorphism.
+* {forward}`FirstOrder.Language.representativeClass_subset_iff`: the closure is the least
   isomorphism-invariant class containing the representatives.
-* `FirstOrder.Language.representativeClass_congr`: replacing the representatives by isomorphic
-  ones, in both directions, does not change the closure.
-* `FirstOrder.Language.representativeClass_comp_subset` and
-  `FirstOrder.Language.representativeClass_comp`: reindexing shrinks the closure, and surjective
-  reindexing preserves it.
-* `FirstOrder.Language.forall_mem_representativeClass_fg_iff`,
-  `FirstOrder.Language.hereditary_representativeClass_iff`,
-  `FirstOrder.Language.jointEmbedding_representativeClass_iff` and
-  `FirstOrder.Language.amalgamation_representativeClass_iff`: the Fraïssé conditions on the closure
-  are equivalent to conditions on the representatives.
-* `FirstOrder.Language.representativeClass_countable_quotient`: a countable family has countably
-  many isomorphism classes in its closure.
-* `FirstOrder.Language.isFraisse_representativeClass`: the closure of a countable nonempty family
-  satisfying the representative conditions is a Fraïssé class.
-* `FirstOrder.Language.exists_factor_tuple_of_age_subset` and
-  `FirstOrder.Language.exists_factor_embedding_of_age_subset`: when the age of a structure lies in
-  the closure, every finite tuple factors through an embedding of a representative, and an
+* {forward}`FirstOrder.Language.representativeClass_congr`: replacing the representatives by
+  isomorphic ones, in both directions, does not change the closure.
+* {forward}`FirstOrder.Language.representativeClass_comp_subset` and
+  {forward}`FirstOrder.Language.representativeClass_comp`: reindexing shrinks the closure, and
+  surjective reindexing preserves it.
+* {forward}`FirstOrder.Language.forall_mem_representativeClass_fg_iff`,
+  {forward}`FirstOrder.Language.hereditary_representativeClass_iff`,
+  {forward}`FirstOrder.Language.jointEmbedding_representativeClass_iff` and
+  {forward}`FirstOrder.Language.amalgamation_representativeClass_iff`: the Fraïssé conditions on the
+  closure are equivalent to conditions on the representatives.
+* {forward}`FirstOrder.Language.representativeClass_countable_quotient`: a countable family has
+  countably many isomorphism classes in its closure.
+* {forward}`FirstOrder.Language.isFraisse_representativeClass`: the closure of a countable nonempty
+  family satisfying the representative conditions is a Fraïssé class.
+* {forward}`FirstOrder.Language.exists_factor_tuple_of_age_subset` and
+  {forward}`FirstOrder.Language.exists_factor_embedding_of_age_subset`: when the age of a structure
+  lies in the closure, every finite tuple factors through an embedding of a representative, and an
   injective tuple through an injective tuple of a representative.
 
 ## References
 
 * The definition and the transfer of the Fraïssé conditions to the closure are ported from
-  `cameronfreer/computable-model-theory` at commit `5d5f65cef1e47776f0e3e60b3bacfda507f00aed`,
-  `ComputableModelTheory/ModelTheory/RepresentativeAge.lean`, through
-  `isFraisse_representativeClass` and the factorization of tuples, here for any finite index
-  type.
+  [cameronfreer/computable-model-theory](https://github.com/cameronfreer/computable-model-theory) at
+  commit 5d5f65cef1e47776f0e3e60b3bacfda507f00aed,
+  [ComputableModelTheory/ModelTheory/RepresentativeAge.lean](https://github.com/cameronfreer/computable-model-theory/blob/5d5f65cef1e47776f0e3e60b3bacfda507f00aed/ComputableModelTheory/ModelTheory/RepresentativeAge.lean),
+  through
+  {forward (full := FirstOrder.Language.isFraisse_representativeClass)}`isFraisse_representativeClass`
+  and the factorization of tuples, here for any finite index type.
 -/
 
 public section
@@ -79,7 +88,7 @@ open CategoryTheory FirstOrder FirstOrder.Language
 
 variable {L : Language.{u, v}} {I : Type z} {J : Type z'}
 
-/-- The **isomorphism closure** of a family of structures: the structures isomorphic to some
+/-- The *isomorphism closure* of a family of structures: the structures isomorphic to some
 member of the family. -/
 def representativeClass (F : I → Bundled.{w} L.Structure) : Set (Bundled.{w} L.Structure) :=
   {M | ∃ i, Nonempty (M ≃[L] F i)}
@@ -93,18 +102,18 @@ theorem mem_representativeClass_iff {M : Bundled.{w} L.Structure} :
   Iff.rfl
 
 /-- Each representative lies in its isomorphism closure. This simp rule takes priority over the
-unfolding `mem_representativeClass_iff`, which would leave an isomorphism to find. -/
+unfolding {name}`mem_representativeClass_iff`, which would leave an isomorphism to find. -/
 @[simp high]
 theorem mem_representativeClass (i : I) : F i ∈ representativeClass F :=
   ⟨i, ⟨Language.Equiv.refl L (F i)⟩⟩
 
-/-- **Isomorphism invariance.** Isomorphic structures are both in the isomorphism closure or both
+/-- *Isomorphism invariance.* Isomorphic structures are both in the isomorphism closure or both
 outside it. -/
 theorem mem_representativeClass_congr {M N : Bundled.{w} L.Structure}
     (h : Nonempty (M ≃[L] N)) : M ∈ representativeClass F ↔ N ∈ representativeClass F :=
   ⟨fun ⟨i, ⟨e⟩⟩ => ⟨i, ⟨e.comp h.some.symm⟩⟩, fun ⟨i, ⟨e⟩⟩ => ⟨i, ⟨e.comp h.some⟩⟩⟩
 
-/-- **Leastness.** An isomorphism-invariant class contains the isomorphism closure exactly when it
+/-- *Leastness.* An isomorphism-invariant class contains the isomorphism closure exactly when it
 contains every representative. -/
 theorem representativeClass_subset_iff {K : Set (Bundled.{w} L.Structure)}
     (hK : ∀ M N : Bundled.{w} L.Structure, Nonempty (M ≃[L] N) → M ∈ K → N ∈ K) :
@@ -123,15 +132,15 @@ theorem representativeClass_eq_empty_iff : representativeClass F = ∅ ↔ IsEmp
 theorem representativeClass_nonempty_iff : (representativeClass F).Nonempty ↔ Nonempty I :=
   ⟨fun ⟨_, i, _⟩ => ⟨i⟩, fun ⟨i⟩ => ⟨F i, mem_representativeClass i⟩⟩
 
-/-- If every representative of `F` is isomorphic to a representative of `G`, the isomorphism
-closure of `F` is contained in that of `G`. -/
+/-- If every representative of {lean}`F` is isomorphic to a representative of {lean}`G`, the
+isomorphism closure of {lean}`F` is contained in that of {lean}`G`. -/
 theorem representativeClass_subset_of_forall_exists_equiv {G : J → Bundled.{w} L.Structure}
     (h : ∀ i, ∃ j, Nonempty (F i ≃[L] G j)) : representativeClass F ⊆ representativeClass G :=
   fun _ ⟨i, ⟨e⟩⟩ =>
     let ⟨j, ⟨e'⟩⟩ := h i
     ⟨j, ⟨e'.comp e⟩⟩
 
-/-- **Replacing representatives.** Two families have the same isomorphism closure when each
+/-- *Replacing representatives.* Two families have the same isomorphism closure when each
 representative of either family is isomorphic to a representative of the other. -/
 theorem representativeClass_congr {G : J → Bundled.{w} L.Structure}
     (hFG : ∀ i, ∃ j, Nonempty (F i ≃[L] G j)) (hGF : ∀ j, ∃ i, Nonempty (G j ≃[L] F i)) :
@@ -139,13 +148,13 @@ theorem representativeClass_congr {G : J → Bundled.{w} L.Structure}
   (representativeClass_subset_of_forall_exists_equiv hFG).antisymm
     (representativeClass_subset_of_forall_exists_equiv hGF)
 
-/-- **Reindexing.** The isomorphism closure of a reindexed family is contained in the original
+/-- *Reindexing.* The isomorphism closure of a reindexed family is contained in the original
 closure. -/
 theorem representativeClass_comp_subset (g : J → I) :
     representativeClass (F ∘ g) ⊆ representativeClass F :=
   representativeClass_subset_of_forall_exists_equiv fun j => ⟨g j, ⟨Language.Equiv.refl L _⟩⟩
 
-/-- **Surjective reindexing.** Reindexing along a surjection does not change the isomorphism
+/-- *Surjective reindexing.* Reindexing along a surjection does not change the isomorphism
 closure. In particular, permuting or duplicating representatives gives the same class. -/
 theorem representativeClass_comp {g : J → I} (hg : Function.Surjective g) :
     representativeClass (F ∘ g) = representativeClass F :=
@@ -153,13 +162,13 @@ theorem representativeClass_comp {g : J → I} (hg : Function.Surjective g) :
     let ⟨j, hj⟩ := hg i
     ⟨j, ⟨hj ▸ Language.Equiv.refl L _⟩⟩
 
-/-- **Finite generation.** Every member of the isomorphism closure is finitely generated exactly
+/-- *Finite generation.* Every member of the isomorphism closure is finitely generated exactly
 when every representative is. -/
 theorem forall_mem_representativeClass_fg_iff :
     (∀ M ∈ representativeClass F, Structure.FG L M) ↔ ∀ i, Structure.FG L (F i) :=
   ⟨fun h i => h _ (mem_representativeClass i), fun h _ ⟨i, ⟨e⟩⟩ => e.fg_iff.mpr (h i)⟩
 
-/-- **Countability up to isomorphism.** A countable family has an isomorphism closure with countably
+/-- *Countability up to isomorphism.* A countable family has an isomorphism closure with countably
 many isomorphism classes. Only the index type is assumed countable. -/
 theorem representativeClass_countable_quotient [Countable I] :
     (Quotient.mk' '' representativeClass F).Countable := by
@@ -167,7 +176,7 @@ theorem representativeClass_countable_quotient [Countable I] :
   rintro _ ⟨M, ⟨i, ⟨e⟩⟩, rfl⟩
   exact ⟨i, Quotient.sound ⟨e.symm⟩⟩
 
-/-- **Hereditary property.** The isomorphism closure is hereditary exactly when every finitely
+/-- *Hereditary property.* The isomorphism closure is hereditary exactly when every finitely
 generated substructure of a representative is isomorphic to a representative. -/
 theorem hereditary_representativeClass_iff :
     Hereditary (representativeClass F) ↔
@@ -180,7 +189,7 @@ theorem hereditary_representativeClass_iff :
   obtain ⟨j, ⟨h⟩⟩ := hsub i g.toHom.range (hN.range g.toHom)
   exact ⟨j, ⟨h.comp g.equivRange⟩⟩
 
-/-- **Joint embedding.** The isomorphism closure has the joint embedding property exactly when any
+/-- *Joint embedding.* The isomorphism closure has the joint embedding property exactly when any
 two representatives embed into a common representative. -/
 theorem jointEmbedding_representativeClass_iff :
     JointEmbedding (representativeClass F) ↔
@@ -193,7 +202,7 @@ theorem jointEmbedding_representativeClass_iff :
   obtain ⟨k, ⟨g⟩, ⟨h⟩⟩ := hjep i j
   exact ⟨F k, mem_representativeClass k, ⟨g.comp e.toEmbedding⟩, ⟨h.comp f.toEmbedding⟩⟩
 
-/-- **Amalgamation.** The isomorphism closure has the amalgamation property exactly when any two
+/-- *Amalgamation.* The isomorphism closure has the amalgamation property exactly when any two
 embeddings out of a representative into representatives are amalgamated in a representative. -/
 theorem amalgamation_representativeClass_iff :
     Amalgamation (representativeClass F) ↔
@@ -215,7 +224,7 @@ theorem amalgamation_representativeClass_iff :
     Language.Equiv.symm_apply_apply] using hx
 
 variable (F) in
-/-- **Fraïssé classes from representatives.** A countable nonempty family of finitely generated
+/-- *Fraïssé classes from representatives.* A countable nonempty family of finitely generated
 structures, closed under finitely generated substructures up to isomorphism and with joint
 embedding and amalgamation among the representatives, has an isomorphism closure that is a
 Fraïssé class. No infinite structure is constructed. -/
@@ -239,10 +248,10 @@ section Factor
 
 variable {M : Type w} [L.Structure M] {ι : Type*} [Finite ι]
 
-/-- **Finite tuples factor through representatives.** If the age of `M` lies in the isomorphism
-closure of `F`, every finite tuple of `M`, repeated coordinates allowed, factors through an
-embedding of some representative. The empty tuple factors too, through a representative whose
-image contains the constants of `M`. -/
+/-- *Finite tuples factor through representatives.* If the age of {lean}`M` lies in the isomorphism
+closure of {lean}`F`, every finite tuple of {lean}`M`, repeated coordinates allowed, factors through
+an embedding of some representative. The empty tuple factors too, through a representative whose
+image contains the constants of {lean}`M`. -/
 theorem exists_factor_tuple_of_age_subset (h : L.age M ⊆ representativeClass F) (a : ι → M) :
     ∃ (i : I) (e : F i ↪[L] M) (b : ι → F i), e ∘ b = a := by
   let S := Substructure.closure L (Set.range a)
@@ -253,9 +262,9 @@ theorem exists_factor_tuple_of_age_subset (h : L.age M ⊆ representativeClass F
   funext j
   exact congrArg Subtype.val (u.symm_apply_apply _)
 
-/-- **Injective tuples factor through injective tuples.** If the age of `M` lies in the
-isomorphism closure of `F`, every injective finite tuple of `M` is an injective tuple of some
-representative followed by an embedding into `M`. -/
+/-- *Injective tuples factor through injective tuples.* If the age of {lean}`M` lies in the
+isomorphism closure of {lean}`F`, every injective finite tuple of {lean}`M` is an injective tuple of
+some representative followed by an embedding into {lean}`M`. -/
 theorem exists_factor_embedding_of_age_subset (h : L.age M ⊆ representativeClass F) (a : ι ↪ M) :
     ∃ (i : I) (e : F i ↪[L] M) (b : ι ↪ F i), b.trans e.toEmbedding = a := by
   obtain ⟨i, e, b, hb⟩ := exists_factor_tuple_of_age_subset h a

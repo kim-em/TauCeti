@@ -7,46 +7,50 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.BorelComplete
 public import TauCeti.ModelTheory.RelationalConfiguration.Functional.ClassIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel completeness for classes with function symbols
 
-A class `K` of functional configurations on `ℕ`, for a language with function symbols, is
-**Borel complete** when its image under the graph code is Borel complete in the sense of
-`TauCeti.RelationalConfiguration.BorelComplete`. Isomorphism on `K` and on its graph codes are
-Borel bireducible (`TauCeti.FunctionalConfiguration.borelBireducible_classIso_image_graphCode`),
-so a Borel complete class, relational or functional, receives isomorphism on every isomorphism
-invariant Borel class of every countable language, with or without function symbols. Conversely
-every relational class is, up to Borel bireducibility of isomorphism, a class of functional
-configurations with the empty function table. So quantifying over relational languages in the
-definition of Borel completeness loses nothing: a class is Borel complete exactly when it receives
-isomorphism on the invariant Borel classes of all countable languages.
+A class $`K` of functional configurations on $`\mathbb{N}`, for a language with function symbols, is
+*Borel complete* when its image under the graph code is Borel complete in the sense of
+{name}`TauCeti.RelationalConfiguration.BorelComplete`. Isomorphism on $`K` and on its graph codes
+are Borel bireducible
+({name}`TauCeti.FunctionalConfiguration.borelBireducible_classIso_image_graphCode`), so a Borel
+complete class, relational or functional, receives isomorphism on every isomorphism invariant Borel
+class of every countable language, with or without function symbols. Conversely every relational
+class is, up to Borel bireducibility of isomorphism, a class of functional configurations with the
+empty function table. So quantifying over relational languages in the definition of Borel
+completeness loses nothing: a class is Borel complete exactly when it receives isomorphism on the
+invariant Borel classes of all countable languages.
 
 ## Main definitions
 
-* `TauCeti.FunctionalConfiguration.BorelComplete K`: the class `K` of functional configurations
-  is Borel complete.
+* {forward_lean}`TauCeti.FunctionalConfiguration.BorelComplete K`: the class $`K` of functional
+  configurations is Borel complete.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.BorelComplete.borelReducible_functional`: a Borel complete
-  relational class receives isomorphism on every invariant Borel class of functional
+* {forward}`TauCeti.RelationalConfiguration.BorelComplete.borelReducible_functional`: a Borel
+  complete relational class receives isomorphism on every invariant Borel class of functional
   configurations, for every countable language in any universes.
-* `TauCeti.FunctionalConfiguration.BorelComplete.borelReducible`: the same for a Borel complete
-  functional class.
-* `TauCeti.FunctionalConfiguration.BorelComplete.of_borelReducible`: Borel completeness passes up
-  the Borel reducibility order.
-* `TauCeti.FunctionalConfiguration.borelComplete_preimage_rel_iff`: for a relational language, the
-  functional configurations whose relational part lies in `K` form a Borel complete class exactly
-  when `K` is Borel complete.
-* `TauCeti.RelationalConfiguration.borelComplete_iff_forall_functional` and
-  `TauCeti.FunctionalConfiguration.borelComplete_iff_forall_functional`: a class is Borel
+* {forward}`TauCeti.FunctionalConfiguration.BorelComplete.borelReducible`: the same for a Borel
+  complete functional class.
+* {forward}`TauCeti.FunctionalConfiguration.BorelComplete.of_borelReducible`: Borel completeness
+  passes up the Borel reducibility order.
+* {forward}`TauCeti.FunctionalConfiguration.borelComplete_preimage_rel_iff`: for a relational
+  language, the functional configurations whose relational part lies in $`K` form a Borel complete
+  class exactly when $`K` is Borel complete.
+* {forward}`TauCeti.RelationalConfiguration.borelComplete_iff_forall_functional` and
+  {forward}`TauCeti.FunctionalConfiguration.borelComplete_iff_forall_functional`: a class is Borel
   complete exactly when it receives isomorphism on every invariant Borel class of functional
-  configurations of every countable language in `FirstOrder.Language.{0, 0}`.
+  configurations of every countable language in {lean}`FirstOrder.Language.{0, 0}`.
 
 ## References
 
-* G. Paolini and S. Shelah, *Torsion-free abelian groups are Borel complete*, Ann. of Math. 199
+* G. Paolini and S. Shelah, _Torsion-free abelian groups are Borel complete_, Ann. of Math. 199
   (2024), arXiv:2102.12371, Definition 1.6.
 * R. Camerlo and S. Gao, *The completeness of the isomorphism relation for countable Boolean
   algebras*, Trans. Amer. Math. Soc. 353 (2001), §1.
@@ -66,13 +70,13 @@ namespace FunctionalConfiguration
 
 variable {L : Language.{u, v}}
 
-/-- A class `K` of functional configurations on `ℕ` is **Borel complete** when its image under the
-graph code, a class of configurations of the relational language `L.graphLanguage`, is Borel
-complete. -/
+/-- A class {lean}`K` of functional configurations on $`\mathbb{N}` is *Borel complete* when its
+image under the graph code, a class of configurations of the relational language
+{lean}`L.graphLanguage`, is Borel complete. -/
 def BorelComplete (K : Set (FunctionalConfiguration L ℕ)) : Prop :=
   RelationalConfiguration.BorelComplete (graphCode '' K)
 
-/-- Unfolding lemma for `FunctionalConfiguration.BorelComplete`. -/
+/-- Unfolding lemma for {name}`FunctionalConfiguration.BorelComplete`. -/
 theorem borelComplete_iff {K : Set (FunctionalConfiguration L ℕ)} :
     BorelComplete K ↔ RelationalConfiguration.BorelComplete (graphCode '' K) :=
   Iff.rfl
@@ -88,7 +92,7 @@ namespace RelationalConfiguration
 
 variable {L₀ : Language.{u, v}} [L₀.IsRelational] {K₀ : Set (RelationalConfiguration L₀ ℕ)}
 
-/-- **Function symbols lose nothing.** A Borel complete class of configurations receives
+/-- *Function symbols lose nothing.* A Borel complete class of configurations receives
 isomorphism on every isomorphism-invariant Borel class of functional configurations, for every
 language in any universes with countably many function and relation symbols of each arity. -/
 theorem BorelComplete.borelReducible_functional (hK₀ : BorelComplete K₀) {L' : Language.{u', v'}}
@@ -101,10 +105,10 @@ theorem BorelComplete.borelReducible_functional (hK₀ : BorelComplete K₀) {L'
     (hK₀.borelReducible (FunctionalConfiguration.measurableSet_image_graphCode hm)
       (FunctionalConfiguration.isomorphismInvariant_image_graphCode hi))
 
-/-- **Borel completeness through functional classes.** A class of configurations is Borel complete
+/-- *Borel completeness through functional classes.* A class of configurations is Borel complete
 exactly when it receives isomorphism on every isomorphism-invariant Borel class of functional
-configurations of every language in `FirstOrder.Language.{0, 0}` with countably many function and
-relation symbols of each arity. -/
+configurations of every language in {lean}`FirstOrder.Language.{0, 0}` with countably many function
+and relation symbols of each arity. -/
 theorem borelComplete_iff_forall_functional :
     BorelComplete K₀ ↔ ∀ (L' : Language.{0, 0}) [∀ n, Countable (L'.Functions n)]
       [∀ n, Countable (L'.Relations n)] (K' : Set (FunctionalConfiguration L' ℕ)),
@@ -124,7 +128,7 @@ namespace FunctionalConfiguration
 variable {L : Language.{u, v}} [∀ n, Countable (L.Functions n)] [∀ n, Countable (L.Relations n)]
   {K K₂ : Set (FunctionalConfiguration L ℕ)}
 
-/-- **A Borel complete functional class** receives isomorphism on every isomorphism-invariant Borel
+/-- *A Borel complete functional class* receives isomorphism on every isomorphism-invariant Borel
 class of functional configurations, for every countable language in any universes. -/
 theorem BorelComplete.borelReducible (hK : BorelComplete K) {L' : Language.{u', v'}}
     [∀ n, Countable (L'.Functions n)] [∀ n, Countable (L'.Relations n)]
@@ -133,8 +137,8 @@ theorem BorelComplete.borelReducible (hK : BorelComplete K) {L' : Language.{u', 
   (RelationalConfiguration.BorelComplete.borelReducible_functional hK hm hi).trans
     (Setoid.borelBireducible_iff.1 (borelBireducible_classIso_image_graphCode K)).2
 
-/-- **Transfer.** If isomorphism on a Borel complete functional class is Borel reducible to
-isomorphism on `K₂`, then `K₂` is Borel complete. -/
+/-- *Transfer.* If isomorphism on a Borel complete functional class is Borel reducible to
+isomorphism on {lean}`K₂`, then {lean}`K₂` is Borel complete. -/
 theorem BorelComplete.of_borelReducible (hK : BorelComplete K)
     (h : (classIso L ℕ K).BorelReducible (classIso L ℕ K₂)) : BorelComplete K₂ :=
   RelationalConfiguration.BorelComplete.of_borelReducible hK <|
@@ -150,7 +154,8 @@ theorem borelComplete_iff_of_borelBireducible
 
 /-- A functional class is Borel complete exactly when it receives isomorphism on every
 isomorphism-invariant Borel class of functional configurations of every language in
-`FirstOrder.Language.{0, 0}` with countably many function and relation symbols of each arity. -/
+{lean}`FirstOrder.Language.{0, 0}` with countably many function and relation symbols of each arity.
+-/
 theorem borelComplete_iff_forall_functional :
     BorelComplete K ↔ ∀ (L' : Language.{0, 0}) [∀ n, Countable (L'.Functions n)]
       [∀ n, Countable (L'.Relations n)] (K' : Set (FunctionalConfiguration L' ℕ)),
@@ -162,8 +167,8 @@ theorem borelComplete_iff_forall_functional :
     fun K' => forall_congr' fun _ => forall_congr' fun _ => ⟨fun h' => h'.trans h.2,
       fun h' => h'.trans h.1⟩
 
-/-- **Relational classes as functional classes.** For a relational language, the class of
-functional configurations whose relational part lies in `K₀` is Borel complete exactly when `K₀`
+/-- *Relational classes as functional classes.* For a relational language, the class of functional
+configurations whose relational part lies in {lean}`K₀` is Borel complete exactly when {lean}`K₀`
 is. -/
 theorem borelComplete_preimage_rel_iff {L₀ : Language.{u, v}} [L₀.IsRelational]
     [∀ n, Countable (L₀.Relations n)] {K₀ : Set (RelationalConfiguration L₀ ℕ)} :

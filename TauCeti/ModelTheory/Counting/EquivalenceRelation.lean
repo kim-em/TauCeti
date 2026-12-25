@@ -10,60 +10,66 @@ public import TauCeti.ModelTheory.BackAndForth.Graph
 public import TauCeti.ModelTheory.Counting.Classes
 public import TauCeti.ModelTheory.RelationalConfiguration.BackAndForth
 public import TauCeti.ModelTheory.Scott.EquivalenceRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A perfect set of countable equivalence relations
 
-An equivalence relation `r` on `V` is presented in the language of graphs by the graph
-`SimpleGraph.fromRel r`, in which two vertices are adjacent when they are distinct and
-`r`-related. The first-order sentence `TauCeti.equivalenceRelationSentence` says that adjacency is
-irreflexive, symmetric and transitive between distinct vertices; its models are exactly the graphs
-of equivalence relations (`TauCeti.realize_equivalenceRelationSentence_iff`), and its model class
-on a carrier `V` consists of the configurations of these graphs
-(`TauCeti.mem_modelsOf_equivalenceRelationSentence_iff`). Two such configurations are isomorphic
-exactly when the equivalence relations are.
+An equivalence relation $`r` on $`V` is presented in the language of graphs by the graph
+{forward_lean}`SimpleGraph.fromRel r`, in which two vertices are adjacent when they are distinct and
+$`r`-related. The first-order sentence {forward}`TauCeti.equivalenceRelationSentence` says that
+adjacency is irreflexive, symmetric and transitive between distinct vertices; its models are exactly
+the graphs of equivalence relations ({forward}`TauCeti.realize_equivalenceRelationSentence_iff`),
+and its model class on a carrier $`V` consists of the configurations of these graphs
+({forward}`TauCeti.mem_modelsOf_equivalenceRelationSentence_iff`). Two such configurations are
+isomorphic exactly when the equivalence relations are.
 
 This sentence has continuum many countable models, witnessed by an explicit perfect set of pairwise
-non-isomorphic models on `ℕ`, with no use of Silver's theorem or of the continuum hypothesis. Split
-`ℕ` into blocks `B k` with `k + 2` elements. For `z : ℕ → Bool`, the configuration
-`TauCeti.equivalenceRelationCantorFamily z` is the graph of the equivalence relation in which `B k`
-is a single class when `z k = true` and splits into singletons otherwise. Each atom depends on at
-most one bit of `z`, so the family is continuous. The classes with at least two elements are the
-blocks `B k` with `z k = true`, of size `k + 2`, so the class sizes recover `z`, and distinct `z`
-give non-isomorphic models. The range of the family is therefore a perfect set of pairwise
-non-isomorphic models: the second alternative of Morley's theorem holds for this sentence, at the
-tier `ℕ`.
+non-isomorphic models on $`\mathbb{N}`, with no use of Silver's theorem or of the continuum
+hypothesis. Split $`\mathbb{N}` into blocks $`B(k)` with $`k + 2` elements. For
+{forward_lean}`z : ℕ → Bool`, the configuration
+{forward_lean}`TauCeti.equivalenceRelationCantorFamily z` is the graph of the equivalence relation
+in which $`B(k)` is a single class when $`z(k) = \operatorname{true}` and splits into singletons
+otherwise. Each atom depends on at most one bit of $`z`, so the family is continuous. The classes
+with at least two elements are the blocks $`B(k)` with $`z(k) = \operatorname{true}`, of size
+$`k + 2`, so the class sizes recover $`z`, and distinct $`z` give non-isomorphic models. The range
+of the family is therefore a perfect set of pairwise non-isomorphic models: the second alternative
+of Morley's theorem holds for this sentence, at the tier $`\mathbb{N}`.
 
-The family is already separated at finite back-and-forth depths. When `z k = true` the block `B k`
-is a class of exactly `k + 2` elements, and when `z' k = false` no class has `k + 2` elements, so
-`equivalenceRelationCantorFamily z` and `equivalenceRelationCantorFamily z'` are not
-back-and-forth equivalent at depth `k + 3` (`Setoid.not_bfEquiv_fromRel_of_encard_eq`). Hence
-distinct parameters give codes in distinct back-and-forth classes at depth `ω`.
+The family is already separated at finite back-and-forth depths. When $`z(k) = \operatorname{true}`
+the block $`B(k)` is a class of exactly $`k + 2` elements, and when $`z'(k) = \operatorname{false}`
+no class has $`k + 2` elements, so {forward_lean (ns := TauCeti)}`equivalenceRelationCantorFamily z`
+and {forward_lean (ns := TauCeti)}`equivalenceRelationCantorFamily z'` are not back-and-forth
+equivalent at depth $`k + 3` ({name}`Setoid.not_bfEquiv_fromRel_of_encard_eq`). Hence distinct
+parameters give codes in distinct back-and-forth classes at depth $`\omega`.
 
 ## Main results
 
-* `TauCeti.realize_equivalenceRelationSentence_iff`: the models of the sentence are the graphs of
-  equivalence relations.
-* `TauCeti.isoSetoid_toRelationalConfiguration_fromRel_iff`: the configurations of the graphs of
-  two equivalence relations are isomorphic exactly when the relations are.
-* `TauCeti.isoSetoid_fromRel_iff_enatCard_eq`: on a countable carrier, the graphs of two
+* {forward}`TauCeti.realize_equivalenceRelationSentence_iff`: the models of the sentence are the
+  graphs of equivalence relations.
+* {forward}`TauCeti.isoSetoid_toRelationalConfiguration_fromRel_iff`: the configurations of the
+  graphs of two equivalence relations are isomorphic exactly when the relations are.
+* {forward}`TauCeti.isoSetoid_fromRel_iff_enatCard_eq`: on a countable carrier, the graphs of two
   equivalence relations with infinite classes are isomorphic exactly when the relations have
   equally many classes.
-* `TauCeti.isoSetoid_equivalenceRelationCantorFamily_iff`: the explicit family is injective up to
-  isomorphism.
-* `TauCeti.not_bfEquivSetoid_equivalenceRelationCantorFamily` and
-  `TauCeti.bfEquivSetoid_omega0_equivalenceRelationCantorFamily_iff`: parameters differing at `k`
-  are separated at depth `k + 3`, so the family is injective up to equivalence at depth `ω`.
-* `TauCeti.hasCantorAntichainOn_modelsOf_equivalenceRelationSentence` and
-  `TauCeti.hasPerfectlyManyCountableModels_equivalenceRelationSentence`: a Cantor family, hence a
-  perfect set, of pairwise non-isomorphic models on `ℕ`.
-* `TauCeti.countableModelCount_equivalenceRelationSentence`: exactly continuum many countable
-  models.
+* {forward}`TauCeti.isoSetoid_equivalenceRelationCantorFamily_iff`: the explicit family is injective
+  up to isomorphism.
+* {forward}`TauCeti.not_bfEquivSetoid_equivalenceRelationCantorFamily` and
+  {forward}`TauCeti.bfEquivSetoid_omega0_equivalenceRelationCantorFamily_iff`: parameters differing
+  at $`k` are separated at depth $`k + 3`, so the family is injective up to equivalence at depth
+  $`\omega`.
+* {forward}`TauCeti.hasCantorAntichainOn_modelsOf_equivalenceRelationSentence` and
+  {forward}`TauCeti.hasPerfectlyManyCountableModels_equivalenceRelationSentence`: a Cantor family,
+  hence a perfect set, of pairwise non-isomorphic models on $`\mathbb{N}`.
+* {forward}`TauCeti.countableModelCount_equivalenceRelationSentence`: exactly continuum many
+  countable models.
 
 ## References
 
-* M. Morley, *The number of countable models*, J. Symbolic Logic 35 (1970), 14–18.
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, the chapter
+* M. Morley, _The number of countable models_, J. Symbolic Logic 35 (1970), 14–18.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, the chapter
   on the space of countable models.
 -/
 
@@ -80,15 +86,15 @@ open RelationalConfiguration
 /-! ### The sentence of equivalence relations -/
 
 /-- In the language of graphs, the sentence saying that adjacency is the graph
-`SimpleGraph.fromRel r` of an equivalence relation `r`: it is irreflexive, symmetric, and
-transitive between distinct vertices. -/
+{forward_lean}`SimpleGraph.fromRel r` of an equivalence relation $`r`: it is irreflexive, symmetric,
+and transitive between distinct vertices. -/
 def equivalenceRelationSentence : Language.graph.Sentenceω :=
   (adj.irreflexive ⊓ adj.symmetric ⊓
     ∀' ∀' ∀' (adj.boundedFormula₂ &0 &1 ⟹ adj.boundedFormula₂ &1 &2 ⟹
       ∼((&0).bdEqual &2) ⟹ adj.boundedFormula₂ &0 &2)).toInf
 
-/-- A structure in the language of graphs satisfies `equivalenceRelationSentence` exactly when it
-is the graph of an equivalence relation. -/
+/-- A structure in the language of graphs satisfies {name}`equivalenceRelationSentence` exactly when
+it is the graph of an equivalence relation. -/
 theorem realize_equivalenceRelationSentence_iff {M : Type*} [S : Language.graph.Structure M] :
     SentenceInf.Realize equivalenceRelationSentence M ↔
       ∃ r : Setoid M, S = (fromRel r).structure := by
@@ -132,7 +138,7 @@ theorem realize_equivalenceRelationSentence_iff {M : Type*} [S : Language.graph.
       fun x y z hxy hyz hxz => ⟨hxz, .inl (r.trans' (hxy.2.elim id r.symm') ?_)⟩⟩
     exact hyz.2.elim id r.symm'
 
-/-- The graph of an equivalence relation satisfies `equivalenceRelationSentence`. -/
+/-- The graph of an equivalence relation satisfies {name}`equivalenceRelationSentence`. -/
 @[simp]
 theorem realize_equivalenceRelationSentence_fromRel {V : Type*} (r : Setoid V) :
     letI := (fromRel r).structure
@@ -140,8 +146,8 @@ theorem realize_equivalenceRelationSentence_fromRel {V : Type*} (r : Setoid V) :
   letI := (fromRel r).structure
   realize_equivalenceRelationSentence_iff.2 ⟨r, rfl⟩
 
-/-- The models of `equivalenceRelationSentence` on `V` are the configurations of the graphs of
-the equivalence relations on `V`. -/
+/-- The models of {name}`equivalenceRelationSentence` on {lean}`V` are the configurations of the
+graphs of the equivalence relations on {lean}`V`. -/
 theorem mem_modelsOf_equivalenceRelationSentence_iff {V : Type*}
     {c : RelationalConfiguration Language.graph V} :
     c ∈ modelsOf equivalenceRelationSentence ↔
@@ -161,7 +167,7 @@ theorem isoSetoid_toRelationalConfiguration_fromRel_iff {V : Type*} {r s : Setoi
     toStructure_toRelationalConfiguration]
 
 /-- On a countable carrier, the graphs of two equivalence relations with infinite classes are
-isomorphic exactly when the relations have equally many classes, counted in `ℕ∞`. -/
+isomorphic exactly when the relations have equally many classes, counted in {lean}`ℕ∞`. -/
 theorem isoSetoid_fromRel_iff_enatCard_eq {V : Type*} [Countable V] {r s : Setoid V}
     (hr : ∀ x : V, {x' | r x x'}.Infinite) (hs : ∀ x : V, {x' | s x x'}.Infinite) :
     isoSetoid Language.graph V (fromRel r).toRelationalConfiguration
@@ -171,17 +177,18 @@ theorem isoSetoid_fromRel_iff_enatCard_eq {V : Type*} [Countable V] {r s : Setoi
   exact ⟨fun ⟨e⟩ => ENat.card_congr (Quotient.congr e.toEquiv fun _ _ => e.map_rel_iff.symm),
     Setoid.nonempty_relIso_of_infinite hr hs⟩
 
-/-! ### An explicit perfect set of models on `ℕ` -/
+/-! ### An explicit perfect set of models on $`\mathbb{N}` -/
 
-/-- A bijection of the disjoint union of the blocks `Fin (k + 2)` with `ℕ`. -/
+/-- A bijection of the disjoint union of the blocks {forward_lean}`Fin (k + 2)` with $`\mathbb{N}`.
+-/
 private noncomputable def blockEquiv : (Σ k : ℕ, Fin (k + 2)) ≃ ℕ :=
   nonempty_equiv_of_countable.some
 
-/-- The index of the block of `ℕ` containing `n`. -/
+/-- The index of the block of $`\mathbb{N}` containing {lean}`n`. -/
 private noncomputable def block (n : ℕ) : ℕ :=
   (blockEquiv.symm n).1
 
-/-- The block `k` has `k + 2` elements. -/
+/-- The block {lean}`k` has $`k + 2` elements. -/
 private theorem encard_block_preimage (k : ℕ) : (block ⁻¹' {k}).encard = k + 2 := by
   have h : block ⁻¹' {k} = blockEquiv '' range (Sigma.mk k) := by
     ext n
@@ -189,8 +196,8 @@ private theorem encard_block_preimage (k : ℕ) : (block ⁻¹' {k}).encard = k 
   rw [h, blockEquiv.injective.encard_image, ← image_univ, sigma_mk_injective.encard_image]
   simp
 
-/-- The equivalence relation on `ℕ` in which the block `k` is a single class when `z k = true`
-and splits into singletons otherwise. -/
+/-- The equivalence relation on $`\mathbb{N}` in which the block $`k` is a single class when
+$`z(k) = \operatorname{true}` and splits into singletons otherwise. -/
 private noncomputable def blockSetoid (z : ℕ → Bool) : Setoid ℕ :=
   Setoid.ker fun n => if z (block n) then Sum.inl (block n) else Sum.inr n
 
@@ -199,14 +206,15 @@ private theorem blockSetoid_iff {z : ℕ → Bool} {m n : ℕ} :
   rw [blockSetoid, Setoid.ker_def]
   split_ifs with hm hn hn <;> grind
 
-/-- Two distinct points are adjacent in the graph of `blockSetoid z` exactly when they lie in one
-block whose bit is set. -/
+/-- Two distinct points are adjacent in the graph of {lean}`blockSetoid z` exactly when they lie in
+one block whose bit is set. -/
 private theorem fromRel_blockSetoid_adj {z : ℕ → Bool} {u v : ℕ} :
     (fromRel (blockSetoid z)).Adj u v ↔ u ≠ v ∧ block u = block v ∧ z (block u) = true := by
   simp only [fromRel_adj, blockSetoid_iff]
   grind
 
-/-- The class of `n` is its block when the bit of the block is set, and `{n}` otherwise. -/
+/-- The class of {lean}`n` is its block when the bit of the block is set, and {lean}`({n} : Set ℕ)`
+otherwise. -/
 private theorem encard_setOf_blockSetoid (z : ℕ → Bool) (n : ℕ) :
     {m | blockSetoid z n m}.encard = if z (block n) then (block n : ℕ∞) + 2 else 1 := by
   split_ifs with hn
@@ -221,15 +229,15 @@ private theorem encard_setOf_blockSetoid (z : ℕ → Bool) (n : ℕ) :
     simp only [mem_ofPred_eq, blockSetoid_iff, mem_singleton_iff]
     grind
 
-/-- **An explicit Cantor family of equivalence relations.** Split `ℕ` into blocks, the block `k`
-with `k + 2` elements. For `z : ℕ → Bool`, this is the configuration on `ℕ` of the graph of the
-equivalence relation whose classes are the blocks `k` with `z k = true` and the singletons of the
-other points. -/
+/-- *An explicit Cantor family of equivalence relations.* Split $`\mathbb{N}` into blocks, the block
+$`k` with $`k + 2` elements. For {lean}`z : ℕ → Bool`, this is the configuration on $`\mathbb{N}` of
+the graph of the equivalence relation whose classes are the blocks $`k` with
+$`z(k) = \operatorname{true}` and the singletons of the other points. -/
 noncomputable def equivalenceRelationCantorFamily (z : ℕ → Bool) :
     RelationalConfiguration Language.graph ℕ :=
   (fromRel (blockSetoid z)).toRelationalConfiguration
 
-/-- Every member of the family is a model of `equivalenceRelationSentence`. -/
+/-- Every member of the family is a model of {name}`equivalenceRelationSentence`. -/
 theorem equivalenceRelationCantorFamily_mem_modelsOf (z : ℕ → Bool) :
     equivalenceRelationCantorFamily z ∈ modelsOf equivalenceRelationSentence :=
   mem_modelsOf_equivalenceRelationSentence_iff.2 ⟨_, rfl⟩
@@ -248,9 +256,9 @@ theorem continuous_equivalenceRelationCantorFamily :
         continuous_apply (A := fun _ : ℕ => Bool) (block u)
     · simpa only [eq_false h, false_and, decide_false] using continuous_const (y := false)
 
-/-- Two members of the family whose parameters differ at `k` are not back-and-forth equivalent
-at depth `k + 3`: the block `k` is a class of `k + 2` elements on one side, and no class has
-`k + 2` elements on the other. -/
+/-- Two members of the family whose parameters differ at {lean}`k` are not back-and-forth equivalent
+at depth $`k + 3`: the block {lean}`k` is a class of $`k + 2` elements on one side, and no class has
+$`k + 2` elements on the other. -/
 theorem not_bfEquivSetoid_equivalenceRelationCantorFamily {z z' : ℕ → Bool} {k : ℕ}
     (h : z k ≠ z' k) :
     ¬ bfEquivSetoid Language.graph ℕ ((k + 3 : ℕ) : Ordinal.{o})
@@ -272,7 +280,7 @@ theorem not_bfEquivSetoid_equivalenceRelationCantorFamily {z z' : ℕ → Bool} 
     · norm_cast
       omega
 
-/-- At depth `ω`, two members of the family are back-and-forth equivalent only when their
+/-- At depth $`\omega`, two members of the family are back-and-forth equivalent only when their
 parameters are equal. -/
 @[simp]
 theorem bfEquivSetoid_omega0_equivalenceRelationCantorFamily_iff {z z' : ℕ → Bool} :
@@ -290,15 +298,16 @@ theorem isoSetoid_equivalenceRelationCantorFamily_iff {z z' : ℕ → Bool} :
   ⟨fun h => bfEquivSetoid_omega0_equivalenceRelationCantorFamily_iff.{0}.1
     (isoSetoid_le_bfEquivSetoid _ h), fun h => h ▸ (isoSetoid _ _).refl _⟩
 
-/-- The models on `ℕ` of `equivalenceRelationSentence` carry a Cantor antichain for isomorphism:
-the family `equivalenceRelationCantorFamily`. -/
+/-- The models on $`\mathbb{N}` of {name}`equivalenceRelationSentence` carry a Cantor antichain for
+isomorphism: the family {name}`equivalenceRelationCantorFamily`. -/
 theorem hasCantorAntichainOn_modelsOf_equivalenceRelationSentence :
     (isoSetoid Language.graph ℕ).HasCantorAntichainOn (modelsOf equivalenceRelationSentence) :=
   Setoid.hasCantorAntichainOn_iff.2 ⟨_, continuous_equivalenceRelationCantorFamily,
     equivalenceRelationCantorFamily_mem_modelsOf,
     fun _ _ hne h => hne (isoSetoid_equivalenceRelationCantorFamily_iff.1 h)⟩
 
-/-- `equivalenceRelationSentence` has a perfect set of pairwise non-isomorphic models on `ℕ`. -/
+/-- {name}`equivalenceRelationSentence` has a perfect set of pairwise non-isomorphic models on
+$`\mathbb{N}`. -/
 theorem hasPerfectlyManyCountableModels_equivalenceRelationSentence :
     HasPerfectlyManyCountableModels equivalenceRelationSentence :=
   .of_nat hasCantorAntichainOn_modelsOf_equivalenceRelationSentence.hasPerfectAntichainOn

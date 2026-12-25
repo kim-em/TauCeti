@@ -11,98 +11,113 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 import TauCeti.MeasureTheory.OptimalTransport.Coupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rényi entropy functional
 
-The *Rényi entropy* of a measure `μ` relative to a reference measure `m`, at positive dimension
-`N`, is
+The _Rényi entropy_ of a measure $`\mu` relative to a reference measure $`m`, at positive dimension
+$`N`, is
 
-`S_N(μ | m) = -∫⁻ ρ · ρ^{-1/N} dm`,
+$`S_N(\mu | m) = -\int^{-} \rho \cdot \rho^{-1/N} \, dm`,
 
-where `ρ = μ.rnDeriv m` (`TauCeti.renyiEntropy`). For probability measures with Lebesgue
-decomposition `μ = ρ m + μˢ`, this is `-∫ ρ^{-1/N} dμᵃᶜ` with `μᵃᶜ = ρ m`. It is the
-entropy functional of the finite-dimensional curvature-dimension conditions `CD(K, N)` and
-`CD*(K, N)` and of the measure-contraction property `MCP(K, N)` of Sturm and Lott–Villani: those
-conditions compare `S_N` along a Wasserstein geodesic with distortion coefficients (`CD(K, N)`
-with `TauCeti.distortionTau`, `CD*(K, N)` with `TauCeti.distortionSigma`), as `CD(K, ∞)` does with
-the Boltzmann entropy.
+where $`\rho` is the density {name}`MeasureTheory.Measure.rnDeriv` of $`\mu` with respect to $`m`
+({forward}`TauCeti.renyiEntropy`). For probability measures with Lebesgue decomposition
+$`\mu = \rho m + \mu^s`, this is $`-\int \rho^{-1/N} \, d\mu^{ac}` with $`\mu^{ac} = \rho m`. It is
+the entropy functional of the finite-dimensional curvature-dimension conditions $`\mathrm{CD}(K, N)`
+and $`\mathrm{CD}^*(K, N)` and of the measure-contraction property $`\mathrm{MCP}(K, N)` of Sturm
+and Lott–Villani: those conditions compare $`S_N` along a Wasserstein geodesic with distortion
+coefficients ($`\mathrm{CD}(K, N)` with
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.DistortionCoefficient")}`TauCeti.distortionTau`,
+$`\mathrm{CD}^*(K, N)` with
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.DistortionCoefficient")}`TauCeti.distortionSigma`),
+as $`\mathrm{CD}(K, \infty)` does with the Boltzmann entropy.
 
-It is the internal energy (`TauCeti.internalEnergy`) for `U(r) = -r · r^{-1/N}`, which is
-`-r^{1-1/N}` for `r > 0` and `0` at `r = 0`. For `N > 0` the recession constant of `U` is `0`, so
-the singular part of `μ` does not contribute, and since `U ≤ 0` the entropy takes values in
-`[-∞, 0]`: `S_N(μ | m) = -∫⁻ ρ · ρ^{-1/N} dm` (`TauCeti.renyiEntropy_eq_neg_lintegral`), which is
-`-∫⁻ ρ^{1-1/N} dm` when `N > 1` and `μ` is σ-finite
-(`TauCeti.renyiEntropy_eq_neg_lintegral_rpow`). For `N = 1` the integrand is the indicator of
-`{0 < ρ < ∞}` (`TauCeti.renyiEntropy_one_eq_neg_measure`): the product is zero at both `ρ = 0`
-and `ρ = ∞`. For σ-finite `μ`, the density is finite `m`-almost everywhere, so
-`S_1(μ | m) = -m {ρ > 0}`. Outside the usual uniqueness hypotheses the formula uses Mathlib's
-chosen `μ.rnDeriv m`: on an atom of infinite mass for both measures, for instance, the constants
-`1` and `∞` represent the same measure but give different pointwise products at dimension one.
-A measure singular with respect to `m`, such as a Dirac mass against Lebesgue measure, has Rényi
-entropy `0`.
+It is the internal energy ({name}`TauCeti.internalEnergy`) for $`U(r) = -r \cdot r^{-1/N}`, which is
+$`-r^{1-1/N}` for $`r > 0` and $`0` at $`r = 0`. For $`N > 0` the recession constant of $`U` is
+$`0`, so the singular part of $`\mu` does not contribute, and since $`U \le 0` the entropy takes
+values in $`[-\infty, 0]`: $`S_N(\mu | m) = -\int^{-} \rho \cdot \rho^{-1/N} \, dm`
+({forward}`TauCeti.renyiEntropy_eq_neg_lintegral`), which is $`-\int^{-} \rho^{1-1/N} \, dm` when
+$`N > 1` and $`\mu` is σ-finite ({forward}`TauCeti.renyiEntropy_eq_neg_lintegral_rpow`). For
+$`N = 1` the integrand is the indicator of $`\{0 < \rho < \infty\}`
+({forward}`TauCeti.renyiEntropy_one_eq_neg_measure`): the product is zero at both $`\rho = 0` and
+$`\rho = \infty`. For σ-finite $`\mu`, the density is finite $`m`-almost everywhere, so
+$`S_1(\mu | m) = -m \{\rho > 0\}`. Outside the usual uniqueness hypotheses the formula uses
+Mathlib's chosen density $`\rho` of $`\mu` with respect to $`m`
+({name}`MeasureTheory.Measure.rnDeriv`): on an atom of infinite mass for both measures, for
+instance, the constants $`1` and $`\infty` represent the same measure but give different
+pointwise products at dimension one. A measure singular with respect to $`m`, such as a Dirac mass
+against Lebesgue measure, has Rényi entropy $`0`.
 
-For `N ≥ 1`, Hölder's inequality bounds the entropy below by the measure of a set carrying `μ`:
-if `μ(Aᶜ) = 0`, then
+For $`N \ge 1`, Hölder's inequality bounds the entropy below by the measure of a set carrying
+$`\mu`: if $`\mu(A^c) = 0`, then
 
-`S_N(μ | m) ≥ -m(A)^{1/N} μ(X)^{1-1/N}`
+$`S_N(\mu | m) \ge -m(A)^{1/N} \mu(X)^{1-1/N}`
 
-(`TauCeti.neg_rpow_mul_rpow_le_renyiEntropy`), so the entropy of a finite measure carried by a set
-of finite `m`-measure is finite (`TauCeti.renyiEntropy_ne_bot_of_measure_compl_eq_zero`). The
-bound is sharp: the uniform law `m(A)⁻¹ m|_A` on a set of finite positive measure has
-`S_N = -m(A)^{1/N}` (`TauCeti.renyiEntropy_smul_restrict`).
+({forward}`TauCeti.neg_rpow_mul_rpow_le_renyiEntropy`), so the entropy of a finite measure carried
+by a set of finite $`m`-measure is finite
+({forward}`TauCeti.renyiEntropy_ne_bot_of_measure_compl_eq_zero`). The bound is sharp: the uniform
+law $`m(A)^{-1} m|_A` on a set of finite positive measure has $`S_N = -m(A)^{1/N}`
+({forward}`TauCeti.renyiEntropy_smul_restrict`).
 
-As `N → ∞` the Rényi entropies recover the Boltzmann entropy `Ent_m(μ)`
-(`TauCeti.boltzmannEntropy`) of `CD(K, ∞)`: for `μ` finite and carried by a set of finite
-`m`-measure,
+As $`N \to \infty` the Rényi entropies recover the Boltzmann entropy $`\operatorname{Ent}_m(\mu)`
+({name}`TauCeti.boltzmannEntropy`) of $`\mathrm{CD}(K, \infty)`: for $`\mu` finite and carried by a
+set of finite $`m`-measure,
 
-`N (S_N(μ | m) + μ(X)) → Ent_m(μ)`
+$`N (S_N(\mu | m) + \mu(X)) \to \operatorname{Ent}_m(\mu)`
 
-(`TauCeti.tendsto_mul_renyiEntropy_add_measureReal_univ_nhds_boltzmannEntropy`). The left side is
-`∫ U_N(ρ) dm` plus `N μˢ(X)`, where `U_N(r) = N (r - r^{1-1/N})` increases with `N` to `r log r`; a
-nonzero singular part makes `Ent_m(μ) = ⊤`, and the left side tends to `⊤` through the term
-`N μˢ(X)`.
+({forward}`TauCeti.tendsto_mul_renyiEntropy_add_measureReal_univ_nhds_boltzmannEntropy`). The left
+side is $`\int U_N(\rho) \, dm` plus $`N \mu^s(X)`, where $`U_N(r) = N (r - r^{1-1/N})` increases
+with $`N` to $`r \log r`; a nonzero singular part makes $`\operatorname{Ent}_m(\mu) = \top`, and the
+left side tends to {lean}`(⊤ : EReal)` through the term $`N \mu^s(X)`.
 
-The right-hand side of `CD(K, N)` and `CD*(K, N)` is the *distorted Rényi entropy*
+The right-hand side of $`\mathrm{CD}(K, N)` and $`\mathrm{CD}^*(K, N)` is the _distorted Rényi
+entropy_
 
-`T_β^{(t)}(q | m) = -∫ [β^{(1-t)}(d(x₀, x₁)) ρ₀(x₀)^{-1/N} + β^{(t)}(d(x₀, x₁)) ρ₁(x₁)^{-1/N}] dq`
+$`T_\beta^{(t)}(q | m) = -\int \left[\beta^{(1-t)}(d(x_0, x_1)) \rho_0(x_0)^{-1/N} + \beta^{(t)}(d(x_0, x_1)) \rho_1(x_1)^{-1/N}\right] dq`
 
-of a plan `q` on `X × X` whose marginals have densities `ρ₀`, `ρ₁` with respect to `m`, for a
-family `β^{(s)}(θ)` of distortion coefficients (`TauCeti.distortedRenyiEntropy`). At time `0`,
-below the critical distance, it is the Rényi entropy of the first marginal
-(`TauCeti.distortedRenyiEntropy_zero`).
+of a plan $`q` on $`X \times X` whose marginals have densities $`\rho_0`, $`\rho_1` with respect to
+$`m`, for a family $`\beta^{(s)}(\theta)` of distortion coefficients
+({forward}`TauCeti.distortedRenyiEntropy`). At time $`0`, below the critical distance, it is the
+Rényi entropy of the first marginal ({forward}`TauCeti.distortedRenyiEntropy_zero`).
 
 ## Main definitions
 
-* `TauCeti.renyiEntropy N m μ`: the Rényi entropy `S_N(μ | m)`, as an extended real.
-* `TauCeti.distortedRenyiEntropy β N m q t`: the distorted Rényi entropy `T_β^{(t)}(q | m)`.
+* {forward}`TauCeti.renyiEntropy` N m μ: the Rényi entropy $`S_N(\mu | m)`, as an extended real.
+* {forward}`TauCeti.distortedRenyiEntropy` β N m q t: the distorted Rényi entropy
+  $`T_{\beta}^{(t)}(q | m)`.
 
 ## Main results
 
-* `TauCeti.renyiEntropy_eq_neg_lintegral`, `TauCeti.renyiEntropy_eq_neg_lintegral_rpow`,
-  `TauCeti.renyiEntropy_eq_neg_lintegral_rpow_neg`: the integral formulas for `S_N`.
-* `TauCeti.renyiEntropy_nonpos`, `TauCeti.renyiEntropy_ne_top`, `TauCeti.renyiEntropy_eq_bot_iff`:
-  the entropy lies in `[-∞, 0]`, and is `-∞` exactly when `∫ ρ · ρ^{-1/N} dm` diverges.
-* `TauCeti.renyiEntropy_of_mutuallySingular`: singular measures have Rényi entropy `0`.
-* `TauCeti.neg_rpow_mul_rpow_le_renyiEntropy`: the Hölder lower bound, and
-  `TauCeti.renyiEntropy_ne_bot_of_measure_compl_eq_zero`, `TauCeti.renyiEntropy_ne_bot`: the entropy
-  of a finite measure carried by a set of finite `m`-measure, or against a finite reference, is
-  finite.
-* `TauCeti.renyiEntropy_smul_restrict`: the entropy of a uniform law.
-* `TauCeti.tendsto_mul_renyiEntropy_add_measureReal_univ_nhds_boltzmannEntropy`: the Boltzmann
-  entropy as the limit of the Rényi entropies.
-* `TauCeti.distortedRenyiEntropy_anti`, `TauCeti.distortedRenyiEntropy_zero`: the distorted Rényi
-  entropy decreases in the coefficients, and at time `0` it is the Rényi entropy of the first
-  marginal.
+* {forward}`TauCeti.renyiEntropy_eq_neg_lintegral`,
+  {forward}`TauCeti.renyiEntropy_eq_neg_lintegral_rpow`,
+  {forward}`TauCeti.renyiEntropy_eq_neg_lintegral_rpow_neg`: the integral formulas for $`S_N`.
+* {forward}`TauCeti.renyiEntropy_nonpos`, {forward}`TauCeti.renyiEntropy_ne_top`,
+  {forward}`TauCeti.renyiEntropy_eq_bot_iff`: the entropy lies in $`[-\infty, 0]`, and is $`-\infty`
+  exactly when $`\int \rho \cdot \rho^{-1/N} \, dm` diverges.
+* {forward}`TauCeti.renyiEntropy_of_mutuallySingular`: singular measures have Rényi entropy $`0`.
+* {forward}`TauCeti.neg_rpow_mul_rpow_le_renyiEntropy`: the Hölder lower bound, and
+  {forward}`TauCeti.renyiEntropy_ne_bot_of_measure_compl_eq_zero`,
+  {forward}`TauCeti.renyiEntropy_ne_bot`: the entropy of a finite measure carried by a set of finite
+  $`m`-measure, or against a finite reference, is finite.
+* {forward}`TauCeti.renyiEntropy_smul_restrict`: the entropy of a uniform law.
+* {forward}`TauCeti.tendsto_mul_renyiEntropy_add_measureReal_univ_nhds_boltzmannEntropy`: the
+  Boltzmann entropy as the limit of the Rényi entropies.
+* {forward}`TauCeti.distortedRenyiEntropy_anti`, {forward}`TauCeti.distortedRenyiEntropy_zero`: the
+  distorted Rényi entropy decreases in the coefficients, and at time $`0` it is the Rényi entropy of
+  the first marginal.
 
 ## References
 
-* [Endpoint counterexample for the entropy formula](https://github.com/TauCetiProject/TauCetiReviewSite/issues/1264).
+* [Endpoint counterexample for the entropy
+  formula](https://github.com/TauCetiProject/TauCetiReviewSite/issues/1264).
 
-* K.-T. Sturm, *On the geometry of metric measure spaces. II*, Acta Math. 196 (2006), 133–177.
-* J. Lott and C. Villani, *Ricci curvature for metric-measure spaces via optimal transport*,
+* K.-T. Sturm, _On the geometry of metric measure spaces. II_, Acta Math. 196 (2006), 133–177.
+* J. Lott and C. Villani, _Ricci curvature for metric-measure spaces via optimal transport_,
   Ann. of Math. 169 (2009), 903–991.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapters 16–17 and 29.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapters 16–17 and 29.
 -/
 
 public section
@@ -116,22 +131,23 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {N : ℝ} {m μ : Measure X}
 
-/-- The *Rényi entropy* `S_N(μ | m)` of a measure `μ` relative to a reference measure `m`: the
-internal energy for `U(r) = -r · r^{-1/N}`.
+/-- The _Rényi entropy_ $`S_N(\mu | m)` of a measure {lean}`μ` relative to a reference measure
+{lean}`m`: the internal energy for $`U(r) = -r \cdot r^{-1/N}`.
 
-For `N > 0` the singular part of `μ` does not contribute and the value lies in `[-∞, 0]`
-(`TauCeti.renyiEntropy_eq_neg_lintegral`). For `N = 1` the integrand is the indicator of
-`{0 < ρ < ∞}`, where `ρ = μ.rnDeriv m`. For σ-finite `μ` this agrees `m`-almost everywhere with
-the indicator of `{ρ > 0}`. The curvature-dimension
-theory developed here uses `N ≥ 1`. -/
+For $`N > 0` the singular part of {lean}`μ` does not contribute and the value lies in
+$`[-\infty, 0]` ({forward}`TauCeti.renyiEntropy_eq_neg_lintegral`). For $`N = 1` the integrand is
+the indicator of $`\{0 < \rho < \infty\}`, where $`\rho` is the density
+{name}`MeasureTheory.Measure.rnDeriv` of $`\mu` with respect to $`m`. For σ-finite {lean}`μ` this
+agrees {lean}`m`-almost everywhere with the indicator of $`\{\rho > 0\}`. The curvature-dimension
+theory developed here uses $`N \ge 1`. -/
 def renyiEntropy (N : ℝ) (m μ : Measure X) : EReal :=
   internalEnergy (fun r ↦ -(r * r ^ (-N⁻¹))) m μ
 
-/-- The Rényi entropy is the internal energy for `U(r) = -r · r^{-1/N}`. -/
+/-- The Rényi entropy is the internal energy for $`U(r) = -r \cdot r^{-1/N}`. -/
 theorem renyiEntropy_def (N : ℝ) (m μ : Measure X) :
     renyiEntropy N m μ = internalEnergy (fun r ↦ -(r * r ^ (-N⁻¹))) m μ := (rfl)
 
-/-- The recession constant of the Rényi integrand vanishes for `N > 0`: `-r^{-1/N} → 0`. -/
+/-- The recession constant of the Rényi integrand vanishes for $`N > 0`: $`-r^{-1/N} \to 0`. -/
 private theorem recessionConstant_neg_mul_rpow_neg (hN : 0 < N) :
     recessionConstant (fun r ↦ -(r * r ^ (-N⁻¹))) = 0 := by
   refine recessionConstant_eq_of_tendsto ?_
@@ -143,7 +159,8 @@ private theorem recessionConstant_neg_mul_rpow_neg (hN : 0 < N) :
   filter_upwards [eventually_gt_atTop 0] with s hs
   rw [neg_div, mul_div_cancel_left₀ _ hs.ne']
 
-/-- The positive part of the recession constant of the Rényi integrand vanishes, for every `N`. -/
+/-- The positive part of the recession constant of the Rényi integrand vanishes, for every
+{lean}`N`. -/
 private theorem toENNReal_recessionConstant_neg_mul_rpow_neg (N : ℝ) :
     (recessionConstant fun r : ℝ ↦ -(r * r ^ (-N⁻¹))).toENNReal = 0 := by
   refine EReal.toENNReal_of_nonpos ?_
@@ -153,10 +170,11 @@ private theorem toENNReal_recessionConstant_neg_mul_rpow_neg (N : ℝ) :
   exact_mod_cast div_nonpos_of_nonpos_of_nonneg
     (neg_nonpos.2 (mul_nonneg hs.le (Real.rpow_nonneg hs.le _))) hs.le
 
-/-- For every `N`, the Rényi entropy is the negative of a sum of two nonnegative terms: the
-integral of `ρ · ρ^{-1/N}`, the magnitude of the nonpositive energy integrand `-(ρ · ρ^{-1/N})`,
-and the singular part of `μ` weighted by the positive part of the negative recession constant.
-The positive part of the recession constant itself does not contribute. -/
+/-- For every {lean}`N`, the Rényi entropy is the negative of a sum of two nonnegative terms: the
+integral of $`\rho \cdot \rho^{-1/N}`, the magnitude of the nonpositive energy integrand
+$`-(\rho \cdot \rho^{-1/N})`, and the singular part of {lean}`μ` weighted by the positive part of
+the negative recession constant. The positive part of the recession constant itself does not
+contribute. -/
 private theorem renyiEntropy_eq_neg_lintegral_add (N : ℝ) (m μ : Measure X) :
     renyiEntropy N m μ = -((∫⁻ x, ENNReal.ofReal ((μ.rnDeriv m x).toReal *
       (μ.rnDeriv m x).toReal ^ (-N⁻¹)) ∂m + (-recessionConstant fun r : ℝ ↦
@@ -169,9 +187,9 @@ private theorem renyiEntropy_eq_neg_lintegral_add (N : ℝ) (m μ : Measure X) :
   simp only [toENNReal_recessionConstant_neg_mul_rpow_neg N, hpos, neg_neg, lintegral_zero,
     zero_mul, add_zero, ENNReal.zero_ne_top, ↓reduceIte, EReal.coe_ennreal_zero, zero_sub]
 
-/-- For `N > 0`, the Rényi entropy is `S_N(μ | m) = -∫⁻ ρ · ρ^{-1/N} dm`, where `ρ` is the
-Radon–Nikodym derivative of `μ` with respect to `m`; the singular part of `μ` does not
-contribute. -/
+/-- For $`N > 0`, the Rényi entropy is $`S_N(\mu | m) = -\int^{-} \rho \cdot \rho^{-1/N} \, dm`,
+where $`\rho` is the Radon–Nikodym derivative of {lean}`μ` with respect to {lean}`m`; the singular
+part of {lean}`μ` does not contribute. -/
 theorem renyiEntropy_eq_neg_lintegral (hN : 0 < N) :
     renyiEntropy N m μ =
       -((∫⁻ x, μ.rnDeriv m x * μ.rnDeriv m x ^ (-N⁻¹) ∂m : ℝ≥0∞) : EReal) := by
@@ -209,7 +227,8 @@ theorem renyiEntropy_one_eq_neg_measure_of_sigmaFinite [SigmaFinite μ] :
   filter_upwards [μ.rnDeriv_lt_top m] with x hx
   exact and_iff_left hx
 
-/-- For `N > 1` and σ-finite `μ`, the Rényi entropy is `S_N(μ | m) = -∫⁻ ρ^{1-1/N} dm`. -/
+/-- For $`N > 1` and σ-finite {lean}`μ`, the Rényi entropy is
+$`S_N(\mu | m) = -\int^{-} \rho^{1-1/N} \, dm`. -/
 theorem renyiEntropy_eq_neg_lintegral_rpow [SigmaFinite μ] (hN : 1 < N) :
     renyiEntropy N m μ = -((∫⁻ x, μ.rnDeriv m x ^ (1 - N⁻¹) ∂m : ℝ≥0∞) : EReal) := by
   have hN₀ : 0 < N := one_pos.trans hN
@@ -221,9 +240,9 @@ theorem renyiEntropy_eq_neg_lintegral_rpow [SigmaFinite μ] (hN : 1 < N) :
   · simp [h₀, ENNReal.zero_rpow_of_pos hq]
   · simp only [sub_eq_add_neg, ENNReal.rpow_add _ _ h₀ hx.ne, ENNReal.rpow_one]
 
-/-- **Sturm's form of the Rényi entropy.** For `N > 0` and `μ ≪ m`, the Rényi entropy is
-`S_N(μ | m) = -∫⁻ ρ^{-1/N} dμ`, where `ρ` is the Radon–Nikodym derivative of `μ` with respect
-to `m`. -/
+/-- *Sturm's form of the Rényi entropy.* For $`N > 0` and $`\mu \ll m`, the Rényi entropy is
+$`S_N(\mu | m) = -\int^{-} \rho^{-1/N} \, d\mu`, where $`\rho` is the Radon–Nikodym derivative of
+{lean}`μ` with respect to {lean}`m`. -/
 theorem renyiEntropy_eq_neg_lintegral_rpow_neg [μ.HaveLebesgueDecomposition m] (hN : 0 < N)
     (hμ : μ ≪ m) :
     renyiEntropy N m μ = -((∫⁻ x, μ.rnDeriv m x ^ (-N⁻¹) ∂μ : ℝ≥0∞) : EReal) := by
@@ -235,23 +254,24 @@ theorem renyiEntropy_nonpos : renyiEntropy N m μ ≤ 0 := by
   rw [renyiEntropy_eq_neg_lintegral_add, EReal.neg_le, neg_zero]
   exact EReal.coe_ennreal_nonneg _
 
-/-- The Rényi entropy is never `⊤`. -/
+/-- The Rényi entropy is never {lean}`(⊤ : EReal)`. -/
 theorem renyiEntropy_ne_top : renyiEntropy N m μ ≠ ⊤ :=
   (renyiEntropy_nonpos.trans_lt EReal.zero_lt_top).ne
 
-/-- For `N > 0`, the Rényi entropy is `⊥` exactly when `∫⁻ ρ · ρ^{-1/N} dm` diverges. -/
+/-- For $`N > 0`, the Rényi entropy is {lean}`(⊥ : EReal)` exactly when
+$`\int^{-} \rho \cdot \rho^{-1/N} \, dm` diverges. -/
 theorem renyiEntropy_eq_bot_iff (hN : 0 < N) :
     renyiEntropy N m μ = ⊥ ↔ ∫⁻ x, μ.rnDeriv m x * μ.rnDeriv m x ^ (-N⁻¹) ∂m = ∞ := by
   rw [renyiEntropy_eq_neg_lintegral hN, EReal.neg_eq_bot_iff, EReal.coe_ennreal_eq_top_iff]
 
-/-- The Rényi entropy of the zero measure is `0`. -/
+/-- The Rényi entropy of the zero measure is $`0`. -/
 @[simp]
 theorem renyiEntropy_zero_measure (N : ℝ) (m : Measure X) : renyiEntropy N m 0 = 0 :=
   internalEnergy_zero_measure (by simp) m
 
 /-- The Rényi entropy of an absolutely continuous measure does not depend on the choice of density:
-for every almost everywhere measurable density `f` that is finite `m`-almost everywhere or has
-`N > 0`, `S_N(f m | m) = -∫⁻ f · f^{-1/N} dm`. -/
+for every almost everywhere measurable density {lean}`f` that is finite {lean}`m`-almost everywhere
+or has $`N > 0`, $`S_N(f m | m) = -\int^{-} f \cdot f^{-1/N} \, dm`. -/
 theorem renyiEntropy_withDensity [SigmaFinite m] {f : X → ℝ≥0∞} (hf : AEMeasurable f m)
     (h : 0 < N ∨ ∀ᵐ x ∂m, f x ≠ ∞) :
     renyiEntropy N m (m.withDensity f) = -((∫⁻ x, f x * f x ^ (-N⁻¹) ∂m : ℝ≥0∞) : EReal) := by
@@ -268,7 +288,7 @@ theorem renyiEntropy_withDensity [SigmaFinite m] {f : X → ℝ≥0∞} (hf : AE
       simp only [hx]
       exact ENNReal.ofReal_toReal_mul_rpow (hx'.imp_left fun hN ↦ neg_neg_of_pos (inv_pos.2 hN))
 
-/-- For `N > 0`, a measure singular with respect to `m` has Rényi entropy `0`. -/
+/-- For $`N > 0`, a measure singular with respect to {lean}`m` has Rényi entropy $`0`. -/
 theorem renyiEntropy_of_mutuallySingular (hN : 0 < N) (h : μ ⟂ₘ m) :
     renyiEntropy N m μ = 0 := by
   have := h.haveLebesgueDecomposition
@@ -277,8 +297,8 @@ theorem renyiEntropy_of_mutuallySingular (hN : 0 < N) (h : μ ⟂ₘ m) :
       simp [hx]]
   simp
 
-/-- For `N > 1`, the Rényi integrand `x · x^{-1/N}` is at most `x^{1-1/N}`, with equality off
-`∞`. -/
+/-- For $`N > 1`, the Rényi integrand $`x \cdot x^{-1/N}` is at most $`x^{1-1/N}`, with equality off
+$`\infty`. -/
 private theorem mul_rpow_neg_le_rpow_one_sub (hN : 1 < N) (x : ℝ≥0∞) :
     x * x ^ (-N⁻¹) ≤ x ^ (1 - N⁻¹) := by
   have hq : 0 < 1 - N⁻¹ := sub_pos.2 (inv_lt_one_of_one_lt₀ hN)
@@ -288,9 +308,9 @@ private theorem mul_rpow_neg_le_rpow_one_sub (hN : 1 < N) (x : ℝ≥0∞) :
   · simp [ENNReal.zero_rpow_of_pos hq]
   rw [sub_eq_add_neg, ENNReal.rpow_add _ _ hx₀ hx, ENNReal.rpow_one]
 
-/-- For `N ≥ 1`, Hölder's inequality bounds the Rényi entropy below by the measure of any set
-carrying `μ`: if `μ(Aᶜ) = 0`, then `S_N(μ | m) ≥ -m(A)^{1/N} μ(X)^{1-1/N}`. The uniform laws attain
-the bound (`TauCeti.renyiEntropy_smul_restrict`). -/
+/-- For $`N \ge 1`, Hölder's inequality bounds the Rényi entropy below by the measure of any set
+carrying {lean}`μ`: if $`\mu(A^c) = 0`, then $`S_N(\mu | m) \ge -m(A)^{1/N} \mu(X)^{1-1/N}`. The
+uniform laws attain the bound ({forward}`TauCeti.renyiEntropy_smul_restrict`). -/
 theorem neg_rpow_mul_rpow_le_renyiEntropy (hN : 1 ≤ N) {A : Set X} (hA : μ Aᶜ = 0) :
     -((m A ^ N⁻¹ * μ univ ^ (1 - N⁻¹) : ℝ≥0∞) : EReal) ≤ renyiEntropy N m μ := by
   have hN₀ : 0 < N := one_pos.trans_le hN
@@ -339,8 +359,8 @@ theorem neg_rpow_mul_rpow_le_renyiEntropy (hN : 1 ≤ N) {A : Set X} (hA : μ A�
         · exact (sub_pos.2 (inv_lt_one_of_one_lt₀ hN₁)).le
         · exact Measure.lintegral_rnDeriv_le
 
-/-- For `N ≥ 1`, the Rényi entropy of a finite measure carried by a set of finite `m`-measure is
-never `⊥`. -/
+/-- For $`N \ge 1`, the Rényi entropy of a finite measure carried by a set of finite
+{lean}`m`-measure is never {lean}`(⊥ : EReal)`. -/
 theorem renyiEntropy_ne_bot_of_measure_compl_eq_zero [IsFiniteMeasure μ] (hN : 1 ≤ N) {A : Set X}
     (hA : μ Aᶜ = 0) (hmA : m A ≠ ∞) : renyiEntropy N m μ ≠ ⊥ := by
   refine ne_bot_of_le_ne_bot ?_ (neg_rpow_mul_rpow_le_renyiEntropy hN hA)
@@ -349,14 +369,15 @@ theorem renyiEntropy_ne_bot_of_measure_compl_eq_zero [IsFiniteMeasure μ] (hN : 
     (ENNReal.rpow_ne_top_of_nonneg (sub_nonneg.2 (inv_le_one_of_one_le₀ hN))
       (measure_ne_top μ univ))
 
-/-- For `N ≥ 1`, the Rényi entropy of a finite measure relative to a finite reference measure is
-never `⊥`. -/
+/-- For $`N \ge 1`, the Rényi entropy of a finite measure relative to a finite reference measure is
+never {lean}`(⊥ : EReal)`. -/
 theorem renyiEntropy_ne_bot [IsFiniteMeasure m] [IsFiniteMeasure μ] (hN : 1 ≤ N) :
     renyiEntropy N m μ ≠ ⊥ :=
   renyiEntropy_ne_bot_of_measure_compl_eq_zero hN (A := univ) (by simp) (measure_ne_top m univ)
 
-/-- The uniform law `m(A)⁻¹ m|_A` on a measurable set of finite positive measure has Rényi entropy
-`-m(A)^{1/N}`, so the bound `TauCeti.neg_rpow_mul_rpow_le_renyiEntropy` is attained. -/
+/-- The uniform law $`m(A)^{-1} m|_A` on a measurable set of finite positive measure has Rényi
+entropy $`-m(A)^{1/N}`, so the bound {name}`TauCeti.neg_rpow_mul_rpow_le_renyiEntropy` is attained.
+-/
 theorem renyiEntropy_smul_restrict [SigmaFinite m] {A : Set X} (hA : MeasurableSet A)
     (h₀ : m A ≠ 0) (h₁ : m A ≠ ∞) :
     renyiEntropy N m ((m A)⁻¹ • m.restrict A) = -((m A ^ N⁻¹ : ℝ≥0∞) : EReal) := by
@@ -371,8 +392,8 @@ theorem renyiEntropy_smul_restrict [SigmaFinite m] {A : Set X} (hA : MeasurableS
     mul_right_comm, ENNReal.inv_mul_cancel h₀ h₁, one_mul]
 
 open ProbabilityTheory in
-/-- The uniform law `m[|A]` on a measurable set has finite Rényi entropy: it is `-m(A)^{1/N}` when
-`0 < m(A) < ∞`, and `m[|A] = 0` otherwise. -/
+/-- The uniform law $`m[|A]` on a measurable set has finite Rényi entropy: it is $`-m(A)^{1/N}` when
+$`0 < m(A) < \infty`, and $`m[|A] = 0` otherwise. -/
 theorem renyiEntropy_cond_ne_bot [SigmaFinite m] {A : Set X} (hA : MeasurableSet A) :
     renyiEntropy N m m[|A] ≠ ⊥ := by
   by_cases h : m A = ∞ ∨ m A = 0
@@ -383,13 +404,13 @@ theorem renyiEntropy_cond_ne_bot [SigmaFinite m] {A : Set X} (hA : MeasurableSet
     EReal.coe_ennreal_eq_top_iff]
   exact ENNReal.rpow_ne_top_of_ne_zero h.2 h.1
 
-/-! ### The Boltzmann entropy as the limit `N → ∞` -/
+/-! ### The Boltzmann entropy as the limit $`N \to \infty` -/
 
-/-- The integrand `U_N(r) = N (r - r · r^{-1/N})` of `N (S_N(μ | m) + μ(X))`, which is
-`N (r - r^{1-1/N})` for `r > 0`. -/
+/-- The integrand $`U_N(r) = N (r - r \cdot r^{-1/N})` of $`N (S_N(\mu | m) + \mu(X))`, which is
+$`N (r - r^{1-1/N})` for $`r > 0`. -/
 private def renyiGap (N r : ℝ) : ℝ := N * (r - r * r ^ (-N⁻¹))
 
-/-- The integrand `U_N(r)` increases with `N > 0`. -/
+/-- The integrand $`U_N(r)` increases with $`N > 0`. -/
 private theorem renyiGap_le_renyiGap {r : ℝ} (hr : 0 ≤ r) {N N' : ℝ} (hN : 0 < N)
     (hNN' : N ≤ N') : renyiGap N r ≤ renyiGap N' r := by
   rcases hr.eq_or_lt with rfl | hr
@@ -404,7 +425,7 @@ private theorem renyiGap_le_renyiGap {r : ℝ} (hr : 0 ≤ r) {N N' : ℝ} (hN :
   simp only [renyiGap]
   nlinarith [mul_le_mul_of_nonneg_left h hr.le]
 
-/-- The integrand `U_N(r)` tends to `r log r` as `N → ∞`. -/
+/-- The integrand $`U_N(r)` tends to $`r \log r` as $`N \to \infty`. -/
 private theorem tendsto_renyiGap {r : ℝ} (hr : 0 ≤ r) :
     Tendsto (renyiGap · r) atTop (𝓝 (r * Real.log r)) := by
   rcases hr.eq_or_lt with rfl | hr
@@ -419,8 +440,8 @@ private theorem tendsto_renyiGap {r : ℝ} (hr : 0 ≤ r) :
     ← Real.rpow_neg hr.le]
   ring
 
-/-- If `μ` is carried by `A`, then for `N ≥ 1` the function `U_N(ρ) + 1_B`, with `B` the measurable
-hull of `A`, is nonnegative `m`-almost everywhere. -/
+/-- If {lean}`μ` is carried by {lean}`A`, then for $`N \ge 1` the function $`U_N(\rho) + 1_B`, with
+$`B` the measurable hull of {lean}`A`, is nonnegative {lean}`m`-almost everywhere. -/
 private theorem ae_renyiGap_add_indicator_nonneg {A : Set X} (hA : μ Aᶜ = 0) (hN : 1 ≤ N) :
     ∀ᵐ x ∂m, 0 ≤ renyiGap N (μ.rnDeriv m x).toReal + (toMeasurable m A).indicator 1 x := by
   filter_upwards [Measure.ae_rnDeriv_eq_zero_of_measure_eq_zero (ν := m)
@@ -440,13 +461,13 @@ private theorem ae_renyiGap_add_indicator_nonneg {A : Set X} (hA : μ Aᶜ = 0) 
     linarith
   · simp [renyiGap, hxB, hx hxB]
 
-/-- The indicator of the measurable hull of a set of finite `m`-measure is integrable. -/
+/-- The indicator of the measurable hull of a set of finite {lean}`m`-measure is integrable. -/
 private theorem integrable_indicator_toMeasurable {A : Set X} (hmA : m A ≠ ∞) :
     Integrable ((toMeasurable m A).indicator (1 : X → ℝ)) m :=
   (integrableOn_const (C := (1 : ℝ)) (by rwa [measure_toMeasurable])).integrable_indicator
     (measurableSet_toMeasurable m A)
 
-/-- Monotone convergence for `∫⁻ (U_N(ρ) + g)⁺ dm` as `N → ∞`. -/
+/-- Monotone convergence for $`\int^{-} (U_N(\rho) + g)^+ \, dm` as $`N \to \infty`. -/
 private theorem tendsto_lintegral_renyiGap {g : X → ℝ} (hg : Measurable g) :
     Tendsto (fun N ↦ ∫⁻ x, ENNReal.ofReal (renyiGap N (μ.rnDeriv m x).toReal + g x) ∂m) atTop
       (𝓝 (∫⁻ x, ENNReal.ofReal
@@ -478,8 +499,9 @@ private theorem tendsto_lintegral_renyiGap {g : X → ℝ} (hg : Measurable g) :
   filter_upwards [eventually_ge_atTop 1] with N hN
   simp only [Φ, max_eq_left hN]
 
-/-- For `N ≥ 1` and `μ` carried by a set `A` of finite `m`-measure, with measurable hull `B`,
-`N (S_N(μ | m) + μ(X)) = ∫⁻ (U_N(ρ) + 1_B) dm - m(B) + N μˢ(X)`. -/
+/-- For $`N \ge 1` and {lean}`μ` carried by a set {lean}`A` of finite {lean}`m`-measure, with
+measurable hull $`B`,
+$`N (S_N(\mu | m) + \mu(X)) = \int^{-} (U_N(\rho) + 1_B) \, dm - m(B) + N \mu^s(X)`. -/
 private theorem mul_renyiEntropy_add_eq [IsFiniteMeasure μ] [μ.HaveLebesgueDecomposition m]
     {A : Set X} (hA : μ Aᶜ = 0) (hmA : m A ≠ ∞) (hN : 1 ≤ N) :
     (N : EReal) * (renyiEntropy N m μ + μ.real univ) =
@@ -538,12 +560,14 @@ private theorem mul_renyiEntropy_add_eq [IsFiniteMeasure μ] [μ.HaveLebesgueDec
   norm_cast
   ring
 
-/-- As `N → ∞`, `N (S_N(μ | m) + μ(X))` tends to the Boltzmann entropy `Ent_m(μ)`, for a finite
-measure `μ` carried by a set `A` of finite `m`-measure.
+/-- As $`N \to \infty`, $`N (S_N(\mu | m) + \mu(X))` tends to the Boltzmann entropy
+$`\operatorname{Ent}_m(\mu)`, for a finite measure {lean}`μ` carried by a set {lean}`A` of finite
+{lean}`m`-measure.
 
-This is the integrated form of the pointwise limit `N (r - r^{1-1/N}) → r log r`, which is
-monotone in `N`. The limit may be `⊤`; in particular it is `⊤` when `μ` is not absolutely
-continuous with respect to `m`, since its singular mass contributes `N μˢ(X)`. -/
+This is the integrated form of the pointwise limit $`N (r - r^{1-1/N}) \to r \log r`, which is
+monotone in $`N`. The limit may be {lean}`(⊤ : EReal)`; in particular it is {lean}`(⊤ : EReal)` when
+{lean}`μ` is not absolutely continuous with respect to {lean}`m`, since its singular mass
+contributes $`N \mu^s(X)`. -/
 theorem tendsto_mul_renyiEntropy_add_measureReal_univ_nhds_boltzmannEntropy [IsFiniteMeasure μ]
     [μ.HaveLebesgueDecomposition m] {A : Set X} (hA : μ Aᶜ = 0) (hmA : m A ≠ ∞) :
     Tendsto (fun N : ℝ ↦ (N : EReal) * (renyiEntropy N m μ + μ.real univ)) atTop
@@ -599,15 +623,16 @@ section DistortedRenyiEntropy
 
 variable [PseudoMetricSpace X] {β β' : ℝ → ℝ → ℝ≥0∞} {t : ℝ} {q : Measure (X × X)}
 
-/-- The *distorted Rényi entropy* `T_β^{(t)}(q | m)` of a plan `q` on `X × X` relative to a
-reference measure `m`, for a family `β s θ = β^{(s)}(θ)` of distortion coefficients indexed by a
-time `s` and a distance `θ`:
+/-- The _distorted Rényi entropy_ $`T_{\beta}^{(t)}(q | m)` of a plan {lean}`q` on $`X \times X`
+relative to a reference measure {lean}`m`, for a family $`\beta s \theta = \beta^{(s)}(\theta)` of
+distortion coefficients indexed by a time $`s` and a distance $`\theta`:
 
-`T_β^{(t)}(q | m) = -∫ [β^{(1-t)}(d(x₀, x₁)) ρ₀(x₀)^{-1/N} + β^{(t)}(d(x₀, x₁)) ρ₁(x₁)^{-1/N}] dq`,
+$`T_\beta^{(t)}(q | m) = -\int \left[\beta^{(1-t)}(d(x_0, x_1)) \rho_0(x_0)^{-1/N} + \beta^{(t)}(d(x_0, x_1)) \rho_1(x_1)^{-1/N}\right] dq`,
 
-where `ρ₀` and `ρ₁` are the densities with respect to `m` of the two marginals of `q`. With
-`β = τ_{K,N}` it is the right-hand side of the condition `CD(K, N)`, with `β = σ_{K,N}` that of
-`CD*(K, N)`. The integral is in `[0, ∞]`, so the value lies in `[-∞, 0]`. -/
+where $`\rho_0` and $`\rho_1` are the densities with respect to {lean}`m` of the two marginals of
+{lean}`q`. With $`\beta = \tau_{K,N}` it is the right-hand side of the condition
+$`\mathrm{CD}(K, N)`, with $`\beta = \sigma_{K,N}` that of $`\mathrm{CD}^*(K, N)`. The integral is
+in $`[0, \infty]`, so the value lies in $`[-\infty, 0]`. -/
 def distortedRenyiEntropy (β : ℝ → ℝ → ℝ≥0∞) (N : ℝ) (m : Measure X) (q : Measure (X × X))
     (t : ℝ) : EReal :=
   -((∫⁻ z, (β (1 - t) (dist z.1 z.2) * q.fst.rnDeriv m z.1 ^ (-N⁻¹) +
@@ -629,10 +654,11 @@ theorem distortedRenyiEntropy_anti (h : ∀ θ, β (1 - t) θ ≤ β' (1 - t) θ
   gcongr with z
   exacts [h _, h' _]
 
-/-- **The distorted Rényi entropy at time `0`.** If `q`-almost every pair is below the critical
-distance, in the sense that `β^{(1)} = 1` and `β^{(0)} = 0` there, and the first marginal of `q` is
-absolutely continuous with respect to `m`, then `T_β^{(0)}(q | m) = S_N(q.fst | m)` is the Rényi
-entropy of that marginal. So the curvature-dimension inequalities hold with equality at time `0`.
+/-- *The distorted Rényi entropy at time $`0`.* If {lean}`q`-almost every pair is below the critical
+distance, in the sense that $`\beta^{(1)} = 1` and $`\beta^{(0)} = 0` there, and the first marginal
+of {lean}`q` is absolutely continuous with respect to {lean}`m`, then
+$`T_\beta^{(0)}(q | m) = S_N(q_0 | m)`, with $`q_0` the marginal {lean}`q.fst`, is the Rényi entropy
+of that marginal. So the curvature-dimension inequalities hold with equality at time $`0`.
 -/
 theorem distortedRenyiEntropy_zero [q.fst.HaveLebesgueDecomposition m] (hN : 0 < N) (hq : q.fst ≪ m)
     (h₁ : ∀ᵐ z ∂q, β 1 (dist z.1 z.2) = 1) (h₀ : ∀ᵐ z ∂q, β 0 (dist z.1 z.2) = 0) :
@@ -647,8 +673,8 @@ theorem distortedRenyiEntropy_zero [q.fst.HaveLebesgueDecomposition m] (hN : 0 <
   filter_upwards [h₁, h₀] with z hz₁ hz₀
   rw [sub_zero, hz₁, hz₀, one_mul, zero_mul, add_zero]
 
-/-- If the integrand of `T_β^{(t)}(q | m)` is infinite `q`-almost everywhere and `q ≠ 0`, the
-distorted Rényi entropy is `-∞`. -/
+/-- If the integrand of $`T_{\beta}^{(t)}(q | m)` is infinite {lean}`q`-almost everywhere and
+$`q \ne 0`, the distorted Rényi entropy is $`-\infty`. -/
 theorem distortedRenyiEntropy_eq_bot_of_ae (hq : q ≠ 0)
     (h : ∀ᵐ z ∂q, β (1 - t) (dist z.1 z.2) * q.fst.rnDeriv m z.1 ^ (-N⁻¹) +
       β t (dist z.1 z.2) * q.snd.rnDeriv m z.2 ^ (-N⁻¹) = ⊤) :

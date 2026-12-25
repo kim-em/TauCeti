@@ -8,30 +8,35 @@ module
 public import TauCeti.ModelTheory.Algebra.Group.TermWord
 public import TauCeti.GroupTheory.FreeGroup.EqIneqSystem.Basic
 public import TauCeti.ModelTheory.Complexity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formula of a finite system of equations and inequations
 
-A finite system of word equations `S_j(X, A) = 1` and inequations `T_k(X, A) ≠ 1` is the
-quantifier-free formula `⋀ (S_j = 1) ∧ ⋀ (T_k ≠ 1)` of the group language with coefficient
-names `A`: each word is spelled by its canonical term, an equation becomes an atomic formula and
-an inequation a negated atomic formula. In every group, and for every interpretation of the
-coefficients, an assignment realizes this formula exactly when it solves the system.
+A finite system of word equations $`S_j(X, A) = 1` and inequations $`T_k(X, A) \ne 1` is the
+quantifier-free formula $`\bigwedge_j (S_j = 1) \wedge \bigwedge_k (T_k \ne 1)` of the group
+language with coefficient names $`A`: each word is spelled by its canonical term, an equation
+becomes an atomic formula and an inequation a negated atomic formula. In every group, and for every
+interpretation of the coefficients, an assignment realizes this formula exactly when it solves the
+system.
 
 ## Main definitions and results
 
-* `TauCeti.EqIneqSystem.toFormula`: the conjunction of the atomic formulas of the equations and
-  the negated atomic formulas of the inequations.
-* `TauCeti.EqIneqSystem.realize_toFormula`: the formula is realized exactly by the solutions.
-* `TauCeti.EqIneqSystem.isQF_toFormula`: the formula is quantifier-free.
+* {forward}`TauCeti.EqIneqSystem.toFormula`: the conjunction of the atomic formulas of the equations
+  and the negated atomic formulas of the inequations.
+* {forward}`TauCeti.EqIneqSystem.realize_toFormula`: the formula is realized exactly by the
+  solutions.
+* {forward}`TauCeti.EqIneqSystem.isQF_toFormula`: the formula is quantifier-free.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, §2.3: atomic
-  formulas are equations `S(X, A) = 1`, and a conjunction of atomic formulas and their negations
-  is a system `⋀ (S_j(X, A) = 1) & ⋀ (T_k(X, A) ≠ 1)`.
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group II*,
-  Definition 9: the matrices `⋀ u_i = 1 ∧ ⋀ v_j ≠ 1` of the existential theory of a group.
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, §2.3: atomic
+  formulas are equations $`S(X, A) = 1`, and a conjunction of atomic formulas and their negations
+  is a system $`\bigwedge (S_j(X, A) = 1) \mathbin{\&} \bigwedge (T_k(X, A) \ne 1)`.
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group II_, Definition 9:
+  the matrices $`\bigwedge u_i = 1 \wedge \bigwedge v_j \ne 1` of the existential theory of a group.
 -/
 
 public section
@@ -42,8 +47,8 @@ open FirstOrder FirstOrder.Language FirstOrder.Language.group
 
 variable {X A : Type*}
 
-/-- The formula of a system: the conjunction of the atomic formulas `S = 1` over its equations
-and of the negated atomic formulas `¬(T = 1)` over its inequations, each word being spelled by
+/-- The formula of a system: the conjunction of the atomic formulas $`S = 1` over its equations
+and of the negated atomic formulas $`\neg(T = 1)` over its inequations, each word being spelled by
 its canonical term. -/
 noncomputable def toFormula (S : EqIneqSystem X A) : Language.group[[A]].Formula X :=
   (S.eqs.map fun w => (Term.ofWord w).equal 1).foldr (· ⊓ ·) ⊤ ⊓

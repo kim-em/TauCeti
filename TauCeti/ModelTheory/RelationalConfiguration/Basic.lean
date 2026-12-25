@@ -11,63 +11,70 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import TauCeti.Algebra.GroupAction.FiniteSupportPerm
 import Mathlib.MeasureTheory.Constructions.Cylinders
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relational configurations
 
-A **relational configuration** on a vertex type `V` interprets the relational part of a
-one-sorted first-order language `L`: it is a truth value for every atom `R(v₁, …, vₙ)`, an `n`-ary
-relation symbol of `L` together with an `n`-tuple of vertices. Tuple entries may repeat, so a
-configuration also records the value of `R(v, v)` and the like; nothing here assumes distinct
+A *relational configuration* on a vertex type $`V` interprets the relational part of a one-sorted
+first-order language $`L`: it is a truth value for every atom $`R(v_1, \ldots, v_n)`, an $`n`-ary
+relation symbol of $`L` together with an $`n`-tuple of vertices. Tuple entries may repeat, so a
+configuration also records the value of $`R(v, v)` and the like; nothing here assumes distinct
 coordinates.
 
 Configurations carry the product σ-algebra, with one Boolean coordinate per atom. Pulling a
-configuration back along a map of vertex types `f : V → W` reads each atom of `V` at its image
-atom of `W`. This **restriction** is measurable and functorial: restriction along the identity is
+configuration back along a map of vertex types $`f : V \to W` reads each atom of $`V` at its image
+atom of $`W`. This *restriction* is measurable and functorial: restriction along the identity is
 the identity, and restriction along a composite is the composite of the restrictions in the
 opposite order.
 
-Functoriality makes restriction along inverses a left action of the permutations of `V` by
-relabelling vertices, and each permutation acts measurably. Over the vertex set `ℕ`, the
-finitely supported permutations `TauCeti.FinitaryPerm` act in the same way; this is the action
-under which laws of random structures on `ℕ` are invariant or ergodic.
+Functoriality makes restriction along inverses a left action of the permutations of $`V` by
+relabelling vertices, and each permutation acts measurably. Over the vertex set $`\mathbb{N}`, the
+finitely supported permutations {name}`TauCeti.FinitaryPerm` act in the same way; this is the action
+under which laws of random structures on $`\mathbb{N}` are invariant or ergodic.
 
-The function symbols of `L` are permitted and play no role. A structure of `L` determines a
-configuration by deciding its relations (`ofStructure`).
+The function symbols of $`L` are permitted and play no role. A structure of $`L` determines a
+configuration by deciding its relations
+({forward (full := TauCeti.RelationalConfiguration.ofStructure)}`ofStructure`).
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.Atom L V` — a relation symbol of `L` with a tuple of vertices;
-* `TauCeti.RelationalConfiguration L V` — a truth value for every atom;
-* `TauCeti.RelationalConfiguration.equivFun` — a configuration is its truth-value function on
-  atoms;
-* `TauCeti.RelationalConfiguration.restrict` — pulling a configuration back along a vertex map;
-* `FirstOrder.Language.LHom.onAtom` — renaming the relation symbol of an atom along a language
+* {forward_lean}`TauCeti.RelationalConfiguration.Atom L V` — a relation symbol of $`L` with a tuple
+  of vertices;
+* {forward_lean}`TauCeti.RelationalConfiguration L V` — a truth value for every atom;
+* {forward}`TauCeti.RelationalConfiguration.equivFun` — a configuration is its truth-value function
+  on atoms;
+* {forward}`TauCeti.RelationalConfiguration.restrict` — pulling a configuration back along a vertex
   map;
-* `TauCeti.RelationalConfiguration.instMulActionPerm` — permutations of `V` relabel configurations
-  on `V`;
-* `TauCeti.RelationalConfiguration.instMulActionFinitaryPerm` — finitely supported permutations
-  of `ℕ` relabel configurations over `ℕ`;
-* `TauCeti.RelationalConfiguration.ofStructure` — the configuration of an `L`-structure.
+* {forward}`FirstOrder.Language.LHom.onAtom` — renaming the relation symbol of an atom along a
+  language map;
+* {forward}`TauCeti.RelationalConfiguration.instMulActionPerm` — permutations of $`V` relabel
+  configurations on $`V`;
+* {forward}`TauCeti.RelationalConfiguration.instMulActionFinitaryPerm` — finitely supported
+  permutations of $`\mathbb{N}` relabel configurations over $`\mathbb{N}`;
+* {forward}`TauCeti.RelationalConfiguration.ofStructure` — the configuration of an $`L`-structure.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.measurable_iff` — a map into configurations is measurable
-  exactly when each atom coordinate is;
-* `TauCeti.RelationalConfiguration.exists_countable_mem_iff_of_measurableSet` — a measurable set
-  of configurations is determined by countably many atoms, however many atoms there are;
-* `TauCeti.RelationalConfiguration.mk_eq_two_power` — there are `2 ^ #(Atom L V)`
-  configurations;
-* `TauCeti.RelationalConfiguration.mk_le_continuum` and
-  `TauCeti.RelationalConfiguration.mk_eq_continuum` — there are at most continuum many
+* {forward}`TauCeti.RelationalConfiguration.measurable_iff` — a map into configurations is
+  measurable exactly when each atom coordinate is;
+* {forward}`TauCeti.RelationalConfiguration.exists_countable_mem_iff_of_measurableSet` — a
+  measurable set of configurations is determined by countably many atoms, however many atoms there
+  are;
+* {forward}`TauCeti.RelationalConfiguration.mk_eq_two_power` — there are
+  $`2^{\#\operatorname{Atom}(L, V)}` configurations;
+* {forward}`TauCeti.RelationalConfiguration.mk_le_continuum` and
+  {forward}`TauCeti.RelationalConfiguration.mk_eq_continuum` — there are at most continuum many
   configurations on a countable carrier in a countable relational vocabulary, and exactly
   continuum many when the carrier is infinite and some relation symbol has positive arity;
-* `TauCeti.RelationalConfiguration.measurable_restrict` — restriction is measurable;
-* `TauCeti.RelationalConfiguration.restrict_id` and
-  `TauCeti.RelationalConfiguration.restrict_comp` — restriction is functorial;
-* `TauCeti.RelationalConfiguration.instMeasurableConstSMulPerm` and
-  `TauCeti.RelationalConfiguration.instMeasurableConstSMulFinitaryPerm` — each relabelling is
-  measurable.
+* {forward}`TauCeti.RelationalConfiguration.measurable_restrict` — restriction is measurable;
+* {forward}`TauCeti.RelationalConfiguration.restrict_id` and
+  {forward}`TauCeti.RelationalConfiguration.restrict_comp` — restriction is functorial;
+* {forward}`TauCeti.RelationalConfiguration.instMeasurableConstSMulPerm` and
+  {forward}`TauCeti.RelationalConfiguration.instMeasurableConstSMulFinitaryPerm` — each relabelling
+  is measurable.
 -/
 
 public section
@@ -78,12 +85,12 @@ namespace TauCeti
 
 open _root_.FirstOrder (Language)
 
-/-- An atom of the language `L` over the vertex type `V`: an `n`-ary relation symbol together with
-an `n`-tuple of vertices, whose entries may repeat. -/
+/-- An atom of the language {lean}`L` over the vertex type {lean}`V`: an $`n`-ary relation symbol
+together with an $`n`-tuple of vertices, whose entries may repeat. -/
 @[expose] def RelationalConfiguration.Atom (L : Language) (V : Type*) : Type _ :=
   Σ n, L.Relations n × (Fin n → V)
 
-/-- A **relational configuration** of `L` on `V`: a truth value for every atom. -/
+/-- A *relational configuration* of {lean}`L` on {lean}`V`: a truth value for every atom. -/
 @[expose] def RelationalConfiguration (L : Language) (V : Type*) : Type _ :=
   RelationalConfiguration.Atom L V → Bool
 
@@ -93,7 +100,7 @@ variable {L : Language} {V W X : Type*}
 
 /-! ### Atoms -/
 
-/-- The atom with relation symbol `R` and argument tuple `x`. -/
+/-- The atom with relation symbol {lean}`R` and argument tuple {lean}`x`. -/
 def atom {n : ℕ} (R : L.Relations n) (x : Fin n → V) : Atom L V := ⟨n, R, x⟩
 
 /-- Two atoms are equal exactly when they have the same relation symbol, together with its arity,
@@ -111,12 +118,12 @@ theorem atom_eq_atom_iff {n m : ℕ} {R : L.Relations n} {S : L.Relations m} {x 
     cases hxy
     rfl
 
-/-- Distinct argument tuples give distinct atoms `R(x)`. -/
+/-- Distinct argument tuples give distinct atoms $`R(x)`. -/
 theorem atom_injective {n : ℕ} (R : L.Relations n) :
     Function.Injective (atom R : (Fin n → V) → Atom L V) := fun _ _ h =>
   eq_of_heq (atom_eq_atom_iff.1 h).2
 
-/-- Distinct elements give distinct unary atoms `R(v)`. -/
+/-- Distinct elements give distinct unary atoms $`R(v)`. -/
 theorem atom_unary_injective (R : L.Relations 1) :
     Function.Injective fun v : V => atom R ![v] := fun v w h => by
   simpa using congrFun (atom_injective R h) 0
@@ -128,7 +135,7 @@ def Atom.symbol (a : Atom L V) : Σ n, L.Relations n := ⟨a.1, a.2.1⟩
 theorem Atom.symbol_atom {n : ℕ} (R : L.Relations n) (x : Fin n → V) :
     (atom R x).symbol = ⟨n, R⟩ := (rfl)
 
-/-- Every atom is `atom R x` for its relation symbol and tuple. -/
+/-- Every atom is {forward_lean}`atom R x` for its relation symbol and tuple. -/
 @[elab_as_elim]
 theorem Atom.induction_atom {motive : Atom L V → Prop}
     (h : ∀ {n : ℕ} (R : L.Relations n) (x : Fin n → V), motive (atom R x)) (a : Atom L V) :
@@ -149,8 +156,8 @@ theorem Atom.exists_eq_atom_of_isEmpty [IsEmpty V] (a : Atom L V) :
   | zero => exact ⟨R, by rw [Subsingleton.elim x Fin.elim0]; exact (Atom.eta _).symm⟩
   | succ n => exact isEmptyElim (x 0)
 
-/-- In a language whose relation symbols are all unary, every atom is `R(v)` for a unary symbol
-`R` and an element `v`. -/
+/-- In a language whose relation symbols are all unary, every atom is $`R(v)` for a unary symbol
+$`R` and an element $`v`. -/
 theorem Atom.exists_eq_atom_of_unary [IsEmpty (L.Relations 0)]
     [∀ n, IsEmpty (L.Relations (n + 2))] (a : Atom L V) :
     ∃ (R : L.Relations 1) (v : V), a = atom R ![v] := by
@@ -168,7 +175,7 @@ def Atom.map (f : V → W) (a : Atom L V) : Atom L W := ⟨a.1, a.2.1, f ∘ a.2
 theorem Atom.map_atom (f : V → W) {n : ℕ} (R : L.Relations n) (x : Fin n → V) :
     (atom R x).map f = atom R (f ∘ x) := (rfl)
 
-/-- Relabelling a unary atom `R(v)` along `f` gives `R(f v)`. -/
+/-- Relabelling a unary atom $`R(v)` along {lean}`f` gives $`R(f(v))`. -/
 theorem Atom.map_atom_unary (f : V → W) (R : L.Relations 1) (v : V) :
     (atom R ![v]).map f = atom R ![f v] := by
   rw [Atom.map_atom, Matrix.vec_single_eq_const, Matrix.vec_single_eq_const, Function.comp_def]
@@ -208,15 +215,16 @@ theorem _root_.FirstOrder.Language.LHom.symbol_onAtom {L' : Language} (g : L →
 theorem _root_.FirstOrder.Language.LHom.comp_onAtom {L' L'' : Language} (g : L' →ᴸ L'')
     (f : L →ᴸ L') (a : Atom L V) : (g.comp f).onAtom a = g.onAtom (f.onAtom a) := (rfl)
 
-/-- The atoms relabelled from `Fin m` are relabelled from `Fin n` for every `n ≥ m`. -/
+/-- The atoms relabelled from {lean}`Fin m` are relabelled from {lean}`Fin n` for every $`n \ge m`.
+-/
 private theorem Atom.exists_map_val_of_le {m n : ℕ} (hmn : m ≤ n) {a : Atom L ℕ}
     (ha : ∃ b : Atom L (Fin m), b.map Fin.val = a) : ∃ b : Atom L (Fin n), b.map Fin.val = a := by
   obtain ⟨b, rfl⟩ := ha
   -- `Fin.val ∘ Fin.castLE hmn` is `Fin.val` by definition; no rewrite lemma states it.
   exact ⟨b.map (Fin.castLE hmn), by rw [← Atom.map_comp]; rfl⟩
 
-/-- Every finite set of atoms over `ℕ` has its vertices below some bound `n`, so its atoms are
-relabelled from atoms of `Fin n`. -/
+/-- Every finite set of atoms over $`\mathbb{N}` has its vertices below some bound $`n`, so its
+atoms are relabelled from atoms of {forward_lean}`Fin n`. -/
 theorem Atom.exists_forall_map_val (J : Finset (Atom L ℕ)) :
     ∃ n, ∀ a ∈ J, ∃ b : Atom L (Fin n), b.map Fin.val = a := by
   classical
@@ -238,14 +246,14 @@ theorem Atom.exists_forall_map_val (J : Finset (Atom L ℕ)) :
 
 /-! ### Configurations -/
 
-/-- The value of a configuration at the atom `R(x)`. -/
+/-- The value of a configuration at the atom $`R(x)`. -/
 def eval (c : RelationalConfiguration L V) (a : Atom L V) : Bool := c a
 
 /-- Evaluation reads the underlying Boolean function at an atom. -/
 theorem eval_def (c : RelationalConfiguration L V) (a : Atom L V) : c.eval a = c a := (rfl)
 
 /-- Build a configuration from its value at every atom. A bare function on atoms only unfolds to a
-configuration, so this gives it the configuration type, with `eval_mk` to rewrite with. -/
+configuration, so this gives it the configuration type, with {forward}`eval_mk` to rewrite with. -/
 def mk (c : Atom L V → Bool) : RelationalConfiguration L V := c
 
 @[simp]
@@ -261,7 +269,7 @@ theorem ext {c d : RelationalConfiguration L V} (h : ∀ a, c.eval a = d.eval a)
 theorem mk_eval (c : RelationalConfiguration L V) : mk c.eval = c :=
   ext fun a => eval_mk _ a
 
-/-- A configuration is its truth-value function on atoms, through `eval` and `mk`. -/
+/-- A configuration is its truth-value function on atoms, through {name}`eval` and {name}`mk`. -/
 def equivFun : RelationalConfiguration L V ≃ (Atom L V → Bool) where
   toFun c := c.eval
   invFun := mk
@@ -287,7 +295,8 @@ theorem Atom.infinite_of_relations [Infinite V] {n : ℕ} (hn : n ≠ 0) (R : L.
   have := Infinite.sigma_of_right (β := fun n => L.Relations n × (Fin n → V)) (a := n)
   inferInstanceAs (Infinite (Σ n, L.Relations n × (Fin n → V)))
 
-/-- A configuration is a truth value for every atom, so there are `2 ^ #(Atom L V)` of them. -/
+/-- A configuration is a truth value for every atom, so there are $`2^{\#\operatorname{Atom}(L, V)}`
+of them. -/
 theorem mk_eq_two_power (L : Language) (V : Type*) :
     Cardinal.mk (RelationalConfiguration L V) = 2 ^ Cardinal.mk (Atom L V) := by
   rw [RelationalConfiguration, Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.lift_ofNat,
@@ -302,7 +311,7 @@ theorem mk_le_continuum (L : Language) (V : Type*)
     (Cardinal.power_le_power_left two_ne_zero Cardinal.mk_le_aleph0).trans_eq
       Cardinal.two_power_aleph0
 
-/-- **There are continuum many configurations** on a countably infinite carrier in a language
+/-- *There are continuum many configurations* on a countably infinite carrier in a language
 with countably many relation symbols of each arity, one of them of positive arity. -/
 theorem mk_eq_continuum (L : Language) (V : Type*)
     [∀ n, Countable (L.Relations n)] [Countable V] [Infinite V] {n : ℕ} (hn : n ≠ 0)
@@ -345,7 +354,7 @@ theorem measurable_iff {Ω : Type*} [MeasurableSpace Ω] {F : Ω → RelationalC
     Measurable F ↔ ∀ a, Measurable fun ω => (F ω).eval a :=
   measurable_pi_iff (X := fun _ : Atom L V => Bool)
 
-/-- **Measurable sets depend on countably many atoms.** Membership in a measurable set of
+/-- *Measurable sets depend on countably many atoms.* Membership in a measurable set of
 configurations is decided by the values at some countable set of atoms, even when there are
 uncountably many atoms. -/
 theorem exists_countable_mem_iff_of_measurableSet {S : Set (RelationalConfiguration L V)}
@@ -361,8 +370,8 @@ theorem exists_countable_mem_iff_of_measurableSet {S : Set (RelationalConfigurat
 
 /-! ### Restriction -/
 
-/-- Pull a configuration back along a vertex map: the atom `R(x)` of `V` takes the value of the
-atom `R(f ∘ x)` of `W`. -/
+/-- Pull a configuration back along a vertex map: the atom $`R(x)` of {lean}`V` takes the value of
+the atom $`R(f \circ x)` of {lean}`W`. -/
 def restrict (f : V → W) (c : RelationalConfiguration L W) : RelationalConfiguration L V :=
   mk fun a => c.eval (a.map f)
 
@@ -384,7 +393,7 @@ theorem measurable_restrict (f : V → W) :
     Measurable (restrict (L := L) f) :=
   measurable_iff.2 fun a => by simpa using measurable_eval (a.map f)
 
-/-! ### Extension by `false` -/
+/-! ### Extension by {name}`false` -/
 
 /-- Relabelling atoms along an injective vertex map is injective. -/
 theorem Atom.map_injective {f : V → W} (hf : Function.Injective f) :
@@ -395,26 +404,27 @@ theorem Atom.map_injective {f : V → W} (hf : Function.Injective f) :
   cases hf.comp_left h
   rfl
 
-/-- Extend a configuration along a vertex map `f : V → W`: an atom of `W` relabelled from an atom
-of `V` takes the value of such an atom, and every other atom is false. Along an injective map the
-relabelled atom is unique (`eval_extend_map`), so restriction undoes extension
-(`restrict_extend`). -/
+/-- Extend a configuration along a vertex map $`f : V \to W`: an atom of {lean}`W` relabelled from
+an atom of {lean}`V` takes the value of such an atom, and every other atom is false. Along an
+injective map the relabelled atom is unique ({forward}`eval_extend_map`), so restriction undoes
+extension ({forward}`restrict_extend`). -/
 noncomputable def extend (f : V → W) (c : RelationalConfiguration L V) :
     RelationalConfiguration L W :=
   mk (Function.extend (Atom.map f) c.eval fun _ => false)
 
-/-- The value of an extension at an atom, through `Function.extend`. -/
+/-- The value of an extension at an atom, through {name}`Function.extend`. -/
 theorem eval_extend (f : V → W) (c : RelationalConfiguration L V) (a : Atom L W) :
     (c.extend f).eval a = Function.extend (Atom.map f) c.eval (fun _ => false) a := (rfl)
 
-/-- Along an injective map, the relabelled atom `R(f ∘ x)` of the extension takes the value of the
-atom `R(x)`. -/
+/-- Along an injective map, the relabelled atom $`R(f \circ x)` of the extension takes the value of
+the atom $`R(x)`. -/
 @[simp]
 theorem eval_extend_map {f : V → W} (hf : Function.Injective f) (c : RelationalConfiguration L V)
     (a : Atom L V) : (c.extend f).eval (a.map f) = c.eval a := by
   rw [eval_extend, (Atom.map_injective hf).extend_apply]
 
-/-- An atom of `W` that is not relabelled from an atom of `V` is false in the extension. -/
+/-- An atom of {lean}`W` that is not relabelled from an atom of {lean}`V` is false in the extension.
+-/
 theorem eval_extend_of_forall_ne {f : V → W} (c : RelationalConfiguration L V) {a : Atom L W}
     (ha : ∀ b : Atom L V, b.map f ≠ a) : (c.extend f).eval a = false := by
   rw [eval_extend, Function.extend_apply' _ _ a fun ⟨b, hb⟩ => ha b hb]
@@ -438,7 +448,7 @@ theorem measurable_extend (f : V → W) : Measurable (extend (L := L) f) := by
 /-! ### Configurations of structures -/
 
 open Classical in
-/-- The configuration of an `L`-structure: an atom holds exactly when its relation does. -/
+/-- The configuration of an {lean}`L`-structure: an atom holds exactly when its relation does. -/
 noncomputable def ofStructure (L : Language) (V : Type*) [L.Structure V] :
     RelationalConfiguration L V :=
   mk fun a => decide (Language.Structure.RelMap a.2.1 a.2.2)
@@ -450,22 +460,23 @@ theorem eval_ofStructure [L.Structure V] {n : ℕ} (R : L.Relations n) (x : Fin 
 
 /-! ### Relabelling by permutations -/
 
-/-- Permutations of `V` relabel configurations on `V`: `σ` acts by restriction along `σ⁻¹`, so
-that relabelling is a left action. -/
+/-- Permutations of {lean}`V` relabel configurations on {lean}`V`: $`\sigma` acts by restriction
+along $`\sigma^{-1}`, so that relabelling is a left action. -/
 instance instSMulPerm : SMul (Equiv.Perm V) (RelationalConfiguration L V) :=
   ⟨fun σ c => c.restrict ⇑σ⁻¹⟩
 
-/-- Relabelling by `σ` is restriction along `σ⁻¹`. -/
+/-- Relabelling by {lean}`σ` is restriction along $`\sigma^{-1}`. -/
 theorem perm_smul_def (σ : Equiv.Perm V) (c : RelationalConfiguration L V) :
     σ • c = c.restrict ⇑σ⁻¹ := (rfl)
 
-/-- Relabelling by `σ` reads every atom at its relabelling along `σ⁻¹`. -/
+/-- Relabelling by {lean}`σ` reads every atom at its relabelling along $`\sigma^{-1}`. -/
 @[simp]
 theorem eval_perm_smul (σ : Equiv.Perm V) (c : RelationalConfiguration L V) (a : Atom L V) :
     (σ • c).eval a = c.eval (a.map σ.symm) := by
   rw [perm_smul_def, eval_restrict, Equiv.Perm.coe_inv]
 
-/-- Relabelling by `σ` reads the atom `R (σ ∘ v)` as the original configuration reads `R v`. -/
+/-- Relabelling by {lean}`σ` reads the atom $`R (\sigma \circ v)` as the original configuration
+reads $`R(v)`. -/
 theorem eval_perm_smul_atom_comp (σ : Equiv.Perm V) (c : RelationalConfiguration L V) {n : ℕ}
     (R : L.Relations n) (v : Fin n → V) : (σ • c).eval (atom R (σ ∘ v)) = c.eval (atom R v) := by
   simp [Function.comp_def]
@@ -482,33 +493,34 @@ instance instMeasurableConstSMulPerm :
     MeasurableConstSMul (Equiv.Perm V) (RelationalConfiguration L V) :=
   ⟨fun _ => measurable_restrict _⟩
 
-/-! ### Finitary relabelling of configurations over `ℕ` -/
+/-! ### Finitary relabelling of configurations over $`\mathbb{N}` -/
 
-/-- Finitely supported permutations of `ℕ` relabel configurations over `ℕ`: `g` acts by
-restriction along `g⁻¹`, so that relabelling is a left action. -/
+/-- Finitely supported permutations of $`\mathbb{N}` relabel configurations over $`\mathbb{N}`: $`g`
+acts by restriction along $`g^{-1}`, so that relabelling is a left action. -/
 instance instSMulFinitaryPerm : SMul FinitaryPerm (RelationalConfiguration L ℕ) :=
   ⟨fun g c => c.restrict ⇑(FinitaryPerm.toPerm g)⁻¹⟩
 
-/-- Relabelling by `g` is restriction along `g⁻¹`. -/
+/-- Relabelling by {lean}`g` is restriction along $`g^{-1}`. -/
 theorem finitaryPerm_smul_def (g : FinitaryPerm) (c : RelationalConfiguration L ℕ) :
     g • c = c.restrict ⇑(FinitaryPerm.toPerm g)⁻¹ := (rfl)
 
-/-- Relabelling by `g` reads every atom at its relabelling along `g⁻¹`. -/
+/-- Relabelling by {lean}`g` reads every atom at its relabelling along $`g^{-1}`. -/
 @[simp]
 theorem eval_finitaryPerm_smul (g : FinitaryPerm) (c : RelationalConfiguration L ℕ)
     (a : Atom L ℕ) : (g • c).eval a = c.eval (a.map ⇑(FinitaryPerm.toPerm g)⁻¹) := by
   rw [finitaryPerm_smul_def, eval_restrict]
 
-/-- Finitary relabelling by `g` is relabelling by the underlying permutation of `ℕ`. -/
+/-- Finitary relabelling by {lean}`g` is relabelling by the underlying permutation of $`\mathbb{N}`.
+-/
 theorem finitaryPerm_smul_eq_toPerm_smul (g : FinitaryPerm) (c : RelationalConfiguration L ℕ) :
     g • c = FinitaryPerm.toPerm g • c := (rfl)
 
-/-- Finitary relabelling is a left action on configurations over `ℕ`. -/
+/-- Finitary relabelling is a left action on configurations over $`\mathbb{N}`. -/
 instance instMulActionFinitaryPerm : MulAction FinitaryPerm (RelationalConfiguration L ℕ) where
   one_smul c := ext fun a => by simp [FinitaryPerm.toPerm_one, Atom.map_id]
   mul_smul g h c := ext fun a => by simp [FinitaryPerm.toPerm_mul, mul_inv_rev, ← Atom.map_comp]
 
-/-- Each finitary relabelling of configurations over `ℕ` is measurable. -/
+/-- Each finitary relabelling of configurations over $`\mathbb{N}` is measurable. -/
 instance instMeasurableConstSMulFinitaryPerm :
     MeasurableConstSMul FinitaryPerm (RelationalConfiguration L ℕ) :=
   ⟨fun _ => measurable_restrict _⟩

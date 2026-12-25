@@ -10,6 +10,8 @@ public import TauCeti.ModelTheory.RelationalConfiguration.Separation
 public import TauCeti.ModelTheory.Counting.Classes
 import TauCeti.ModelTheory.RelationalConfiguration.Saturation
 
+set_option doc.verso true
+
 /-!
 # Analytic splits of concentrated classes
 
@@ -18,21 +20,23 @@ isomorphism classes, provided both sides are analytic. Uniform back-and-forth se
 the split saturated at one countable level, where concentration supplies the countable side.
 The ambient class need not be invariant under isomorphism.
 
-We also give the relative Borel form and the sentence-cut form. A sentence with countable
-branching is saturated from its countable quantifier rank on, so the sentence-cut form needs no
-analyticity of the ambient class and no countability of the vocabulary. In particular, for a
-sentence whose models on `ℕ` are concentrated, every strengthening by another sentence or its
-negation has a side with countably many models up to isomorphism. This is the splitting property
-used in the characterization of minimally uncountable sentences.
+We also give the relative Borel form and the sentence-cut form. A sentence with countable branching
+is saturated from its countable quantifier rank on, so the sentence-cut form needs no analyticity of
+the ambient class and no countability of the vocabulary. In particular, for a sentence whose models
+on $`\mathbb{N}` are concentrated, every strengthening by another sentence or its negation has a
+side with countably many models up to isomorphism. This is the splitting property used in the
+characterization of minimally uncountable sentences.
 
 ## References
 
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2, Chapter XII,
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Part 2, Chapter XII,
   §XII.2 (concentration and minimally uncountable sentences).
 * The concentration argument is also formalized in Cameron Freer's
-  `cameronfreer/infinitary-logic`, `InfinitaryLogic/Descriptive/BFConcentration.lean`
-  (checkpoint `518a366`, Apache-2.0). Here we combine the existing concentration and uniform
-  separation APIs, and state the split relative to the ambient class.
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+  [InfinitaryLogic/Descriptive/BFConcentration.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/Descriptive/BFConcentration.lean)
+  (checkpoint [518a366](https://github.com/cameronfreer/infinitary-logic/commit/518a366),
+  Apache-2.0). Here we combine the existing concentration and uniform separation APIs, and state the
+  split relative to the ambient class.
 -/
 
 public section
@@ -83,8 +87,9 @@ theorem countable_isoClasses_inter_modelsOf_or_sdiff {ι : Type uι} [Countable 
     fun b hb c hc hbc => ⟨hc, (hsat α le_rfl b c hbc).1 hb.2⟩
   simpa only [Setoid.countable_quotient_comap_val_iff, sdiff_self_inter] using h
 
-/-- If the models of `φ` on `ℕ` are concentrated, then either `φ ∧ θ` or `φ ∧ ¬θ` has only
-countably many models on `ℕ` up to isomorphism. -/
+/-- If the models of {lean}`φ` on $`\mathbb{N}` are concentrated, then either
+$`\varphi \land \theta` or $`\varphi \land \neg\theta` has only countably many models on
+$`\mathbb{N}` up to isomorphism. -/
 theorem countable_quotient_isoSetoidOn_inf_or_inf_not {ι : Type uι} [Countable ι]
     {φ : L.SentenceInf ι}
     (hφ : ConcentratedAtBFLevels (modelsOf (V := ℕ) φ)) (θ : L.SentenceInf ι) :

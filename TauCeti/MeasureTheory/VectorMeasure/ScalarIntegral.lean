@@ -10,44 +10,50 @@ public import Mathlib.MeasureTheory.Measure.Complex
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 public import TauCeti.MeasureTheory.VectorMeasure.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration against scalar measures
 
-For an `RCLike` field `𝕜` and a `𝕜`-valued vector measure `μ` of finite variation, the integral
-of a function `f : X → 𝕜` is Mathlib's vector-measure integral through the multiplication
-pairing, `∫ᵛ x, f x ∂[mul ℝ 𝕜; μ]`. Mathlib proves its real-linearity in `f` and in `μ`. This
-file supplies the remaining scalar calculus of this integral: homogeneity over `𝕜`, and the
-reduction of a scalar measure to signed measures through its real and imaginary parts. These
-are the comparisons needed to treat complex measures by the Jordan decomposition of their real
-and imaginary parts, as in uniqueness theorems for measures on compact spaces.
+For an {name}`RCLike` field $`\mathbb{k}` and a $`\mathbb{k}`-valued vector measure $`\mu` of finite
+variation, the integral of a function $`f : X \to \mathbb{k}` is Mathlib's vector-measure integral
+through the multiplication pairing,
+{lean}`fun {X 𝕜 : Type} [MeasurableSpace X] [RCLike 𝕜] (μ : MeasureTheory.VectorMeasure X 𝕜) (f : X → 𝕜) => ∫ᵛ x, f x ∂[ContinuousLinearMap.mul ℝ 𝕜; μ]`.
+Mathlib proves its real-linearity in $`f` and in $`\mu`. This file supplies the remaining scalar
+calculus of this integral: homogeneity over $`\mathbb{k}`, and the reduction of a scalar measure to
+signed measures through its real and imaginary parts. These are the comparisons needed to treat
+complex measures by the Jordan decomposition of their real and imaginary parts, as in uniqueness
+theorems for measures on compact spaces.
 
-The comparisons for the real and imaginary parts and the real-to-scalar embedding are instances
-of the naturality of the vector-measure integral, `map_integral_comp_eq_integral_mapRangeL` in
-`TauCeti.MeasureTheory.VectorMeasure.Integral`.
+The comparisons for the real and imaginary parts and the real-to-scalar embedding are instances of
+the naturality of the vector-measure integral,
+{name (full := MeasureTheory.VectorMeasure.map_integral_comp_eq_integral_mapRangeL)}`map_integral_comp_eq_integral_mapRangeL`
+in {module}`TauCeti.MeasureTheory.VectorMeasure.Integral`.
 
 ## Main declarations
 
-* `MeasureTheory.VectorMeasure.integral_const_mul` and
-  `MeasureTheory.VectorMeasure.integral_smul_vectorMeasure_mul`: `𝕜`-homogeneity of the scalar
-  integral in the integrand and in the measure.
-* `MeasureTheory.VectorMeasure.scalarMeasureRealPart`,
-  `MeasureTheory.VectorMeasure.scalarMeasureImagPart`: the real and imaginary parts of a scalar
-  measure, as real-linear maps to signed measures.
-* `MeasureTheory.VectorMeasure.scalarMeasureOfReal`: a signed measure as a scalar measure.
-* `MeasureTheory.VectorMeasure.scalarMeasureOfReal_realPart_add_I_smul_imagPart`: the
-  reconstruction `μ = re μ + I • im μ`.
-* `MeasureTheory.VectorMeasure.isFiniteMeasure_variation`: every scalar measure has finite
+* {forward}`MeasureTheory.VectorMeasure.integral_const_mul` and
+  {forward}`MeasureTheory.VectorMeasure.integral_smul_vectorMeasure_mul`: $`\mathbb{k}`-homogeneity
+  of the scalar integral in the integrand and in the measure.
+* {forward}`MeasureTheory.VectorMeasure.scalarMeasureRealPart`,
+  {forward}`MeasureTheory.VectorMeasure.scalarMeasureImagPart`: the real and imaginary parts of a
+  scalar measure, as real-linear maps to signed measures.
+* {forward}`MeasureTheory.VectorMeasure.scalarMeasureOfReal`: a signed measure as a scalar measure.
+* {forward}`MeasureTheory.VectorMeasure.scalarMeasureOfReal_realPart_add_I_smul_imagPart`: the
+  reconstruction $`\mu = re \mu + I \cdot im \mu`.
+* {forward}`MeasureTheory.VectorMeasure.isFiniteMeasure_variation`: every scalar measure has finite
   variation.
-* `MeasureTheory.VectorMeasure.re_integral_ofReal`,
-  `MeasureTheory.VectorMeasure.im_integral_ofReal`: the real and imaginary parts of the integral
-  of a real function are its integrals against the real and imaginary parts of the measure.
-* `MeasureTheory.VectorMeasure.integral_mul_eq_integral_posPart_sub_integral_negPart`: the
+* {forward}`MeasureTheory.VectorMeasure.re_integral_ofReal`,
+  {forward}`MeasureTheory.VectorMeasure.im_integral_ofReal`: the real and imaginary parts of the
+  integral of a real function are its integrals against the real and imaginary parts of the measure.
+* {forward}`MeasureTheory.VectorMeasure.integral_mul_eq_integral_posPart_sub_integral_negPart`: the
   integral against a signed measure through its Jordan decomposition.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill, 1987, Chapter 6.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill, 1987, Chapter 6.
 -/
 
 public section
@@ -63,28 +69,29 @@ section RCLike
 
 variable [RCLike 𝕜]
 
-/-- The integral against a scalar measure is `𝕜`-homogeneous in the integrand. -/
+/-- The integral against a scalar measure is {lean}`𝕜`-homogeneous in the integrand. -/
 theorem integral_const_mul (μ : VectorMeasure X 𝕜) (c : 𝕜) (f : X → 𝕜) :
     ∫ᵛ x, c * f x ∂[mul ℝ 𝕜; μ] = c * ∫ᵛ x, f x ∂[mul ℝ 𝕜; μ] :=
   integral_fun_smul_of_smul_left (fun c x y => by simp [mul_assoc]) c f
 
-/-- The integral against a scalar measure is `𝕜`-homogeneous in the measure. -/
+/-- The integral against a scalar measure is {lean}`𝕜`-homogeneous in the measure. -/
 @[simp]
 theorem integral_smul_vectorMeasure_mul (μ : VectorMeasure X 𝕜) (c : 𝕜) (f : X → 𝕜) :
     ∫ᵛ x, f x ∂[mul ℝ 𝕜; c • μ] = c * ∫ᵛ x, f x ∂[mul ℝ 𝕜; μ] :=
   integral_smul_vectorMeasure_of_smul_right (fun c x y => by simp [mul_left_comm]) c f
 
-/-- The real part of a scalar measure, as a signed measure. For `𝕜 = ℂ` this is
-`MeasureTheory.ComplexMeasure.re` (`scalarMeasureRealPart_eq_re`). -/
+/-- The real part of a scalar measure, as a signed measure. For $`\mathbb{k} = \mathbb{C}` this is
+{name}`MeasureTheory.ComplexMeasure.re` ({forward}`scalarMeasureRealPart_eq_re`). -/
 noncomputable def scalarMeasureRealPart : VectorMeasure X 𝕜 →ₗ[ℝ] SignedMeasure X :=
   mapRangeL RCLike.reCLM
 
-/-- The imaginary part of a scalar measure, as a signed measure. For `𝕜 = ℂ` this is
-`MeasureTheory.ComplexMeasure.im` (`scalarMeasureImagPart_eq_im`). -/
+/-- The imaginary part of a scalar measure, as a signed measure. For $`\mathbb{k} = \mathbb{C}` this
+is {name}`MeasureTheory.ComplexMeasure.im` ({forward}`scalarMeasureImagPart_eq_im`). -/
 noncomputable def scalarMeasureImagPart : VectorMeasure X 𝕜 →ₗ[ℝ] SignedMeasure X :=
   mapRangeL RCLike.imCLM
 
-/-- A signed measure regarded as a scalar measure, through the embedding `ℝ → 𝕜`. -/
+/-- A signed measure regarded as a scalar measure, through the embedding
+$`\mathbb{R} \to \mathbb{k}`. -/
 noncomputable def scalarMeasureOfReal : SignedMeasure X →ₗ[ℝ] VectorMeasure X 𝕜 :=
   mapRangeL RCLike.ofRealCLM
 
@@ -115,20 +122,21 @@ theorem scalarMeasureImagPart_scalarMeasureOfReal (σ : SignedMeasure X) :
   ext s
   simp
 
-/-- A scalar measure is recovered from its real and imaginary parts as `re μ + I • im μ`. -/
+/-- A scalar measure is recovered from its real and imaginary parts as $`re \mu + I \cdot im \mu`.
+-/
 theorem scalarMeasureOfReal_realPart_add_I_smul_imagPart (μ : VectorMeasure X 𝕜) :
     scalarMeasureOfReal (scalarMeasureRealPart μ) +
       (RCLike.I : 𝕜) • scalarMeasureOfReal (scalarMeasureImagPart μ) = μ := by
   ext s
   simp [mul_comm RCLike.I, RCLike.re_add_im]
 
-/-- For complex measures, `scalarMeasureRealPart` is Mathlib's `ComplexMeasure.re`. -/
+/-- For complex measures, {name}`scalarMeasureRealPart` is Mathlib's {name}`ComplexMeasure.re`. -/
 theorem scalarMeasureRealPart_eq_re :
     (scalarMeasureRealPart : ComplexMeasure X →ₗ[ℝ] SignedMeasure X) = ComplexMeasure.re := by
   ext μ s
   rfl
 
-/-- For complex measures, `scalarMeasureImagPart` is Mathlib's `ComplexMeasure.im`. -/
+/-- For complex measures, {name}`scalarMeasureImagPart` is Mathlib's {name}`ComplexMeasure.im`. -/
 theorem scalarMeasureImagPart_eq_im :
     (scalarMeasureImagPart : ComplexMeasure X →ₗ[ℝ] SignedMeasure X) = ComplexMeasure.im := by
   ext μ s
@@ -259,9 +267,9 @@ theorem integral_mul_toSignedMeasure_sub {ν₁ ν₂ : Measure X} [IsFiniteMeas
     (by simpa [VectorMeasure.Integrable] using h₂), integral_mul_toSignedMeasure,
     integral_mul_toSignedMeasure]
 
-/-- **Jordan split of the integral against a signed measure.** The integral of a function
-integrable against the variation of `σ` is the difference of its Bochner integrals against the
-positive and negative parts of the Jordan decomposition of `σ`. -/
+/-- *Jordan split of the integral against a signed measure.* The integral of a function
+integrable against the variation of {lean}`σ` is the difference of its Bochner integrals against the
+positive and negative parts of the Jordan decomposition of {lean}`σ`. -/
 theorem integral_mul_eq_integral_posPart_sub_integral_negPart (σ : SignedMeasure X)
     {f : X → ℝ} (hf : σ.Integrable f) :
     ∫ᵛ x, f x ∂[mul ℝ ℝ; σ] = ∫ x, f x ∂σ.toJordanDecomposition.posPart -

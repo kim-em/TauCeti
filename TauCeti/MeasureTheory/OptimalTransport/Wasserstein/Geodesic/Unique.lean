@@ -8,61 +8,66 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Brenier
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Geodesic.DisplacementInterpolation
 import Mathlib.Analysis.InnerProductSpace.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Wasserstein geodesics
 
-Let `X` be a complete separable metric space and `1 < p < ∞`. Two laws `μ` and `ν` of finite
-`p`-th moment can be joined by several geodesic segments of `P_p (X)`, for two independent
-reasons. Two points of `X` joined by two geodesics give two geodesic segments between the Dirac
-laws at these points. In the plane, the laws `(δ_(0,0) + δ_(1,1)) / 2` and `(δ_(1,0) + δ_(0,1)) / 2`
-have several optimal couplings, since every coupling of them is optimal; among them are the two that
-match each point to either of its two neighbours, and their linear interpolations are two geodesic
-segments, although the plane is uniquely geodesic.
+Let $`X` be a complete separable metric space and $`1 < p < \infty`. Two laws $`\mu` and $`\nu` of
+finite $`p`-th moment can be joined by several geodesic segments of $`P_p (X)`, for two independent
+reasons. Two points of $`X` joined by two geodesics give two geodesic segments between the Dirac
+laws at these points. In the plane, the laws $`(\delta_{0,0} + \delta_{1,1}) / 2` and
+$`(\delta_{1,0} + \delta_{0,1}) / 2` have several optimal couplings, since every coupling of them is
+optimal; among them are the two that match each point to either of its two neighbours, and their
+linear interpolations are two geodesic segments, although the plane is uniquely geodesic.
 
-This file proves that these are the only obstructions. If the optimal coupling `π` of `μ` and `ν`
-for the cost `d ^ p` is unique, and `π`-almost every pair of points is joined by only one geodesic
-of `X`, then any two geodesic segments of `P_p (X)` from `μ` to `ν` agree on `[0, 1]`
-(`TauCeti.WassersteinSpace.eqOn_of_isGeodesicSegment_of_ae_subsingleton`). By Lisini's
-superposition principle each geodesic segment is the curve of laws of a dynamic plan concentrated
-on geodesic paths whose endpoint law is an optimal coupling of `μ` and `ν`, hence is `π`
-(`TauCeti.WassersteinSpace.exists_ae_mem_geodesicPaths_of_isGeodesicSegment`). When geodesics are
-almost surely unique such a plan is determined by its endpoint law
-(`MeasureTheory.Measure.eq_of_endpointLaw_eq_of_ae_subsingleton`), so the two geodesic segments
-have the same laws at all times.
+This file proves that these are the only obstructions. If the optimal coupling $`\pi` of $`\mu` and
+$`\nu` for the cost $`d^p` is unique, and $`\pi`-almost every pair of points is joined by only one
+geodesic of $`X`, then any two geodesic segments of $`P_p (X)` from $`\mu` to $`\nu` agree on
+$`[0, 1]` ({forward}`TauCeti.WassersteinSpace.eqOn_of_isGeodesicSegment_of_ae_subsingleton`). By
+Lisini's superposition principle each geodesic segment is the curve of laws of a dynamic plan
+concentrated on geodesic paths whose endpoint law is an optimal coupling of $`\mu` and $`\nu`, hence
+is $`\pi` ({name}`TauCeti.WassersteinSpace.exists_ae_mem_geodesicPaths_of_isGeodesicSegment`). When
+geodesics are almost surely unique such a plan is determined by its endpoint law
+({name}`MeasureTheory.Measure.eq_of_endpointLaw_eq_of_ae_subsingleton`), so the two geodesic
+segments have the same laws at all times.
 
-In a strictly convex separable Banach space `E` the geodesic segments of `P_p (E)` from `μ` to `ν`
-are exactly the linear interpolations `t ↦ ((1 - t) • x + t • y)₊ π` of the optimal couplings `π`
-of `μ` and `ν` (`TauCeti.WassersteinSpace.isGeodesicSegment_iff_exists_isOptimalCoupling`), so
-when the optimal coupling is unique they are exactly the linear interpolation of `π`. On a
+In a strictly convex separable Banach space $`E` the geodesic segments of $`P_p (E)` from $`\mu` to
+$`\nu` are exactly the linear interpolations $`t \mapsto ((1 - t) \cdot x + t \cdot y)_+ \pi` of the
+optimal couplings $`\pi` of $`\mu` and $`\nu`
+({name}`TauCeti.WassersteinSpace.isGeodesicSegment_iff_exists_isOptimalCoupling`), so when the
+optimal coupling is unique they are exactly the linear interpolation of $`\pi`. On a
 finite-dimensional real inner product space, Brenier's theorem makes the quadratic optimal coupling
-out of an absolutely continuous law `μ` unique, and the graph plan of the Brenier map `T`. Every
-geodesic segment of `P₂ (E)` out of `μ` is then McCann's displacement interpolation
-`t ↦ ((1 - t) • id + t • T)₊ μ`, and in particular there is only one.
+out of an absolutely continuous law $`\mu` unique, and the graph plan of the Brenier map $`T`. Every
+geodesic segment of $`P_2 (E)` out of $`\mu` is then McCann's displacement interpolation
+$`t \mapsto ((1 - t) \cdot id + t \cdot T)_+ \mu`, and in particular there is only one.
 
 ## Main results
 
-* `TauCeti.WassersteinSpace.eqOn_of_isGeodesicSegment_of_ae_subsingleton`: for `1 < p < ∞`, if
-  the optimal coupling of `μ` and `ν` is unique and almost surely joins points by unique
-  geodesics, then any two geodesic segments of `P_p (X)` from `μ` to `ν` agree on `[0, 1]`.
-* `TauCeti.WassersteinSpace.isGeodesicSegment_iff_coe_eq_map_smul_add_smul`: on a strictly convex
-  separable Banach space, if the optimal coupling `π` is unique, the geodesic segments of
-  `P_p (E)` from `μ` to `ν` are exactly the linear interpolation of `π`.
-* `TauCeti.WassersteinSpace.isGeodesicSegment_iff_coe_eq_map_smul_add_smul_of_absolutelyContinuous`:
-  on a finite-dimensional real inner product space, the geodesic segments of `P₂ (E)` out of an
+* {forward}`TauCeti.WassersteinSpace.eqOn_of_isGeodesicSegment_of_ae_subsingleton`: for
+  $`1 < p < \infty`, if the optimal coupling of $`\mu` and $`\nu` is unique and almost surely joins
+  points by unique geodesics, then any two geodesic segments of $`P_p (X)` from $`\mu` to $`\nu`
+  agree on $`[0, 1]`.
+* {forward}`TauCeti.WassersteinSpace.isGeodesicSegment_iff_coe_eq_map_smul_add_smul`: on a strictly
+  convex separable Banach space, if the optimal coupling $`\pi` is unique, the geodesic segments of
+  $`P_p (E)` from $`\mu` to $`\nu` are exactly the linear interpolation of $`\pi`.
+* {forward}`TauCeti.WassersteinSpace.isGeodesicSegment_iff_coe_eq_map_smul_add_smul_of_absolutelyContinuous`:
+  on a finite-dimensional real inner product space, the geodesic segments of $`P_2 (E)` out of an
   absolutely continuous law are exactly McCann's displacement interpolation of a Brenier map.
-* `TauCeti.WassersteinSpace.eqOn_of_isGeodesicSegment_of_absolutelyContinuous`: any two geodesic
-  segments of `P₂ (E)` out of an absolutely continuous law with the same endpoint agree on
-  `[0, 1]`.
+* {forward}`TauCeti.WassersteinSpace.eqOn_of_isGeodesicSegment_of_absolutelyContinuous`: any two
+  geodesic segments of $`P_2 (E)` out of an absolutely continuous law with the same endpoint agree
+  on $`[0, 1]`.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, §7.2.
-* S. Lisini, *Characterization of absolutely continuous curves in Wasserstein spaces*, Calc. Var.
+* S. Lisini, _Characterization of absolutely continuous curves in Wasserstein spaces_, Calc. Var.
   Partial Differential Equations 28 (2007), 85--120.
-* R. J. McCann, *A convexity principle for interacting gases*, Adv. Math. 128 (1997), 153--179.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 7.
+* R. J. McCann, _A convexity principle for interacting gases_, Adv. Math. 128 (1997), 153--179.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 7.
 -/
 
 public section
@@ -81,10 +86,11 @@ section Polish
 variable {X : Type*} [MetricSpace X] [CompleteSpace X] [SecondCountableTopology X]
   [MeasurableSpace X] [BorelSpace X]
 
-/-- **Uniqueness of Wasserstein geodesics.** Let `X` be a complete separable metric space and
-`1 < p < ∞`. Suppose that every optimal coupling of `μ` and `ν` for the cost `d ^ p` is `π`, and
-that `π`-almost every pair of points of `X` is joined by at most one geodesic path. Then any two
-geodesic segments of `P_p (X)` from `μ` to `ν` agree on `[0, 1]`. -/
+/-- *Uniqueness of Wasserstein geodesics.* Let {lean}`X` be a complete separable metric space and
+$`1 < p < \infty`. Suppose that every optimal coupling of {lean}`μ` and {lean}`ν` for the cost
+$`d^p` is {lean}`π`, and that {lean}`π`-almost every pair of points of {lean}`X` is joined by at
+most one geodesic path. Then any two geodesic segments of $`P_p (X)` from {lean}`μ` to {lean}`ν`
+agree on $`[0, 1]`. -/
 theorem eqOn_of_isGeodesicSegment_of_ae_subsingleton (hp1 : 1 < p) (hp : p ≠ ∞)
     {μ ν : WassersteinSpace p X} {π : Measure (X × X)}
     (hπ : ∀ π', IsOptimalCoupling (fun z : X × X ↦ edist z.1 z.2 ^ p.toReal) π'
@@ -114,10 +120,11 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [StrictConvexSpace ℝ E]
   [CompleteSpace E] [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The geodesics of `P_p (E)` under a unique optimal coupling.** Let `E` be a strictly convex
-separable Banach space and `1 < p < ∞`. If every optimal coupling of `μ` and `ν` for the cost
-`d ^ p` is `π`, then a curve `γ` is a geodesic segment of `P_p (E)` from `μ` to `ν` exactly when
-for every `t ∈ [0, 1]` the law `γ t` is the law of `(1 - t) • x + t • y` under `π`. -/
+/-- *The geodesics of $`P_p (E)` under a unique optimal coupling.* Let {lean}`E` be a strictly
+convex separable Banach space and $`1 < p < \infty`. If every optimal coupling of {lean}`μ` and
+{lean}`ν` for the cost $`d^p` is {lean}`π`, then a curve {lean}`γ` is a geodesic segment of
+$`P_p (E)` from {lean}`μ` to {lean}`ν` exactly when for every $`t \in [0, 1]` the law $`\gamma t` is
+the law of $`(1 - t) \cdot x + t \cdot y` under {lean}`π`. -/
 theorem isGeodesicSegment_iff_coe_eq_map_smul_add_smul (hp1 : 1 < p) (hp : p ≠ ∞)
     {μ ν : WassersteinSpace p E} {π : Measure (E × E)}
     (hπ : ∀ π', IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ p.toReal) π'
@@ -140,12 +147,13 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {ρ : Measure E} [ρ.IsAddHaarMeasure]
 
-/-- **Geodesics out of an absolutely continuous law are McCann's interpolation.** Let `E` be a
-finite-dimensional real inner product space, let `μ` and `ν` be laws of finite second moment with
-`μ` absolutely continuous with respect to an additive Haar measure, and let `T` be a Brenier map,
-an optimal transport map from `μ` to `ν` for the cost `‖x - y‖ ^ 2 / 2`. Then a curve `γ` is a
-geodesic segment of `P₂ (E)` from `μ` to `ν` exactly when for every `t ∈ [0, 1]` the law `γ t` is
-the image of `μ` under `x ↦ (1 - t) • x + t • T x`. -/
+/-- *Geodesics out of an absolutely continuous law are McCann's interpolation.* Let {lean}`E` be a
+finite-dimensional real inner product space, let {lean}`μ` and {lean}`ν` be laws of finite second
+moment with {lean}`μ` absolutely continuous with respect to an additive Haar measure, and let
+{lean}`T` be a Brenier map, an optimal transport map from {lean}`μ` to {lean}`ν` for the cost
+$`\|x - y\|^2 / 2`. Then a curve {lean}`γ` is a geodesic segment of $`P_2 (E)` from {lean}`μ` to
+{lean}`ν` exactly when for every $`t \in [0, 1]` the law $`\gamma t` is the image of {lean}`μ` under
+$`x \mapsto (1 - t) \cdot x + t \cdot T x`. -/
 theorem isGeodesicSegment_iff_coe_eq_map_smul_add_smul_of_absolutelyContinuous
     {μ ν : WassersteinSpace 2 E} (hμ : ((μ : ProbabilityMeasure E) : Measure E) ≪ ρ) {T : E → E}
     (hT : IsKantorovichOptimalTransportMap (fun z : E × E ↦ ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2))
@@ -169,9 +177,9 @@ theorem isGeodesicSegment_iff_coe_eq_map_smul_add_smul_of_absolutelyContinuous
   rw [graphPlan_def, AEMeasurable.map_map_of_aemeasurable (by fun_prop)
     (aemeasurable_id'.prodMk hT.aemeasurable), Function.comp_def]
 
-/-- **Uniqueness of geodesics out of an absolutely continuous law.** On a finite-dimensional real
-inner product space, if `μ` is absolutely continuous with respect to an additive Haar measure, any
-two geodesic segments of `P₂ (E)` from `μ` to `ν` agree on `[0, 1]`. -/
+/-- *Uniqueness of geodesics out of an absolutely continuous law.* On a finite-dimensional real
+inner product space, if {lean}`μ` is absolutely continuous with respect to an additive Haar measure,
+any two geodesic segments of $`P_2 (E)` from {lean}`μ` to {lean}`ν` agree on $`[0, 1]`. -/
 theorem eqOn_of_isGeodesicSegment_of_absolutelyContinuous {μ ν : WassersteinSpace 2 E}
     (hμ : ((μ : ProbabilityMeasure E) : Measure E) ≪ ρ) {γ γ' : ℝ → WassersteinSpace 2 E}
     (h : IsGeodesicSegment γ μ ν) (h' : IsGeodesicSegment γ' μ ν) : EqOn γ γ' (Icc 0 1) := by

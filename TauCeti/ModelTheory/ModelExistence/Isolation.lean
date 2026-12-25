@@ -9,60 +9,69 @@ public import TauCeti.ModelTheory.Infinitary.FirstOrderImage
 public import TauCeti.ModelTheory.ModelExistence.CountableModel
 public import TauCeti.ModelTheory.ModelExistence.Types
 public import TauCeti.ModelTheory.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isolation of partial types over an `L_{ω₁ω}` theory
+# Isolation of partial types over an $`L_{\omega_1\omega}` theory
 
-A partial type `p`, a set of formulas with `n` bound positions and no free variables, is
-**isolated over a theory `T` in a fragment `A`** when some member `φ` of `A` with `n` bound
-positions is consistent with `T` and implies every formula of `p` modulo `T`: the theory `T`
-together with `φ.exs` is satisfiable, and `T` entails `(φ.imp ψ).alls` for every `ψ ∈ p`, where
-`exs` and `alls` quantify the `n` bound positions.
+A partial type $`p`, a set of formulas with $`n` bound positions and no free variables, is *isolated
+over a theory $`T` in a fragment $`A`* when some member $`\varphi` of $`A` with $`n` bound positions
+is consistent with $`T` and implies every formula of $`p` modulo $`T`: the theory $`T` together with
+$`\operatorname{exs}(\varphi)` is satisfiable, and $`T` entails
+$`\operatorname{alls}(\varphi \to \psi)` for every $`\psi \in p`, where
+{name}`FirstOrder.Language.BoundedFormulaInf.exs` and
+{name}`FirstOrder.Language.BoundedFormulaInf.alls` quantify the $`n` bound positions.
 
 Non-isolation is the hypothesis of the omitting types theorem, by which a satisfiable theory in a
-countable formation-closed fragment has a countable model omitting countably many partial types
-none of which is isolated. An isolated type, on the other hand, is realized in some countable
-model of a countable theory, and in every structure whose `L_{ω₁ω}` theory the theory entails.
-Conversely, in a structure realizing only countably many complete `n`-types, each realized complete
+countable formation-closed fragment has a countable model omitting countably many partial types none
+of which is isolated. An isolated type, on the other hand, is realized in some countable model of a
+countable theory, and in every structure whose $`L_{\omega_1\omega}` theory the theory entails.
+Conversely, in a structure realizing only countably many complete $`n`-types, each realized complete
 type is isolated over the theory of the structure.
 
 For a first-order theory and a first-order partial type, isolation by a first-order formula is
-`Theory.IsolatesFO`, read in Mathlib's first-order semantics. It is the hypothesis of the
-first-order omitting types theorem, and it agrees with isolation in the first-order image fragment.
+{forward (full := FirstOrder.Language.Theory.IsolatesFO)}`Theory.IsolatesFO`, read in Mathlib's
+first-order semantics. It is the hypothesis of the first-order omitting types theorem, and it agrees
+with isolation in the first-order image fragment.
 
 ## Main definitions
 
-* `FirstOrder.Language.Theoryω.IsolatesIn`: a partial type is isolated over a theory in a
+* {forward}`FirstOrder.Language.Theoryω.IsolatesIn`: a partial type is isolated over a theory in a
   fragment.
-* `FirstOrder.Language.Theory.IsolatesFO`: a first-order partial type is isolated modulo a
+* {forward}`FirstOrder.Language.Theory.IsolatesFO`: a first-order partial type is isolated modulo a
   first-order theory by a first-order formula.
 
 ## Main results
 
-* `FirstOrder.Language.Theoryω.IsolatesIn.mono` and `FirstOrder.Language.Theoryω.IsolatesIn.subset`:
-  isolation passes to larger fragments and to smaller partial types.
-* `FirstOrder.Language.Theoryω.IsolatesIn.exists_model_not_omitsType` and
-  `FirstOrder.Language.Theoryω.IsolatesIn.exists_countable_model_not_omitsType`: an isolated type
-  is realized in some nonempty model of the theory, a countable one in any universe when the theory
-  is countable.
-* `FirstOrder.Language.Theoryω.IsolatesIn.not_omitsType`: a structure realizes every partial type
-  isolated over a theory that entails every sentence true in the structure.
-* `FirstOrder.Language.Theoryω.isolatesIn_top_infinitaryType`: if a structure realizes only
-  countably many complete `n`-types, the complete type of each of its `n`-tuples is isolated over
-  its `L_{ω₁ω}` theory.
-* `FirstOrder.Language.Theory.isolatesFO_empty_iff` and
-  `FirstOrder.Language.Theory.not_isolatesFO_singleton_bot`: the empty type is isolated exactly
-  over the satisfiable theories, and `{⊥}` over none.
-* `FirstOrder.Language.Theory.IsolatesFO.not_omitsFOType`: a structure realizes every first-order
-  partial type isolated modulo a theory that models every sentence true in the structure.
-* `FirstOrder.Language.Theoryω.isolatesIn_firstOrder_iff`: in the first-order image fragment,
-  isolation of a first-order partial type over a first-order theory is `Theory.IsolatesFO`.
+* {forward}`FirstOrder.Language.Theoryω.IsolatesIn.mono` and
+  {forward}`FirstOrder.Language.Theoryω.IsolatesIn.subset`: isolation passes to larger fragments and
+  to smaller partial types.
+* {forward}`FirstOrder.Language.Theoryω.IsolatesIn.exists_model_not_omitsType` and
+  {forward}`FirstOrder.Language.Theoryω.IsolatesIn.exists_countable_model_not_omitsType`: an
+  isolated type is realized in some nonempty model of the theory, a countable one in any universe
+  when the theory is countable.
+* {forward}`FirstOrder.Language.Theoryω.IsolatesIn.not_omitsType`: a structure realizes every
+  partial type isolated over a theory that entails every sentence true in the structure.
+* {forward}`FirstOrder.Language.Theoryω.isolatesIn_top_infinitaryType`: if a structure realizes only
+  countably many complete $`n`-types, the complete type of each of its $`n`-tuples is isolated over
+  its $`L_{\omega_1\omega}` theory.
+* {forward}`FirstOrder.Language.Theory.isolatesFO_empty_iff` and
+  {forward}`FirstOrder.Language.Theory.not_isolatesFO_singleton_bot`: the empty type is isolated
+  exactly over the satisfiable theories, and $`\{\bot\}` over none.
+* {forward}`FirstOrder.Language.Theory.IsolatesFO.not_omitsFOType`: a structure realizes every
+  first-order partial type isolated modulo a theory that models every sentence true in the
+  structure.
+* {forward}`FirstOrder.Language.Theoryω.isolatesIn_firstOrder_iff`: in the first-order image
+  fragment, isolation of a first-order partial type over a first-order theory is
+  {forward (full := FirstOrder.Language.Theory.IsolatesFO)}`Theory.IsolatesFO`.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 4
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 4
   (isolation over a theory in a fragment and the omitting types theorem).
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971.
 -/
 
 public section
@@ -79,15 +88,17 @@ namespace Theory
 
 variable {T : L.Theory} {n : ℕ} {p q : Set (L.BoundedFormula Empty n)}
 
-/-- A first-order partial type `p` in `n` bound positions is **isolated modulo the first-order
-theory `T`** when some first-order formula `φ` with `n` bound positions is consistent with `T`, in
-that `T` together with `φ.exs` is satisfiable, and implies every formula of `p` modulo `T`: `T`
-models `(φ.imp ψ).alls` for every `ψ ∈ p`. Satisfiability and modelhood are Mathlib's
-`Theory.IsSatisfiable` and `Theory.ModelsBoundedFormula`. -/
+/-- A first-order partial type {lean}`p` in {lean}`n` bound positions is *isolated modulo the
+first-order theory {lean}`T`* when some first-order formula $`\varphi` with {lean}`n` bound
+positions is consistent with {lean}`T`, in that {lean}`T` together with
+$`\operatorname{exs}(\varphi)` is satisfiable, and implies every formula of {lean}`p` modulo
+{lean}`T`: {lean}`T` models $`\operatorname{alls}(\varphi \to \psi)` for every $`\psi \in p`.
+Satisfiability and modelhood are Mathlib's {name}`Theory.IsSatisfiable` and
+{name}`Theory.ModelsBoundedFormula`. -/
 def IsolatesFO (T : L.Theory) (p : Set (L.BoundedFormula Empty n)) : Prop :=
   ∃ φ : L.BoundedFormula Empty n, (insert φ.exs T).IsSatisfiable ∧ ∀ ψ ∈ p, T ⊨ᵇ (φ.imp ψ).alls
 
-/-- Unfolding lemma for `Theory.IsolatesFO`. -/
+/-- Unfolding lemma for {name}`Theory.IsolatesFO`. -/
 theorem isolatesFO_iff :
     T.IsolatesFO p ↔ ∃ φ : L.BoundedFormula Empty n,
       (insert φ.exs T).IsSatisfiable ∧ ∀ ψ ∈ p, T ⊨ᵇ (φ.imp ψ).alls :=
@@ -103,7 +114,8 @@ theorem IsolatesFO.isSatisfiable (h : T.IsolatesFO p) : T.IsSatisfiable :=
   let ⟨_, hs, _⟩ := h
   hs.mono (Set.subset_insert _ _)
 
-/-- The empty partial type is isolated, by `⊤`, exactly over the satisfiable theories. -/
+/-- The empty partial type is isolated, by {lean}`(⊤ : L.BoundedFormula Empty n)`, exactly over the
+satisfiable theories. -/
 @[simp]
 theorem isolatesFO_empty_iff :
     T.IsolatesFO (∅ : Set (L.BoundedFormula Empty n)) ↔ T.IsSatisfiable := by
@@ -114,7 +126,7 @@ theorem isolatesFO_empty_iff :
         ⟨fun _ => Classical.arbitrary M, BoundedFormula.realize_top.2 trivial⟩, M.is_model⟩
   exact Model.isSatisfiable M
 
-/-- No theory isolates the partial type `{⊥}`. -/
+/-- No theory isolates the partial type $`\{\bot\}`. -/
 theorem not_isolatesFO_singleton_bot : ¬T.IsolatesFO ({⊥} : Set (L.BoundedFormula Empty n)) := by
   rintro ⟨φ, ⟨M⟩, hp⟩
   obtain ⟨hMφ, hMT⟩ := Theory.model_insert_iff.1 M.is_model
@@ -122,9 +134,10 @@ theorem not_isolatesFO_singleton_bot : ¬T.IsolatesFO ({⊥} : Set (L.BoundedFor
   exact BoundedFormula.realize_bot.1 (BoundedFormula.realize_imp.1
     ((Sentence.realize_alls _).1 ((hp ⊥ rfl).realize_sentence M) a) ha)
 
-/-- **Isolated types are realized in structures whose theory `T` models.** If `T` models every
-sentence true in `N`, for instance when `T` is the complete theory of `N`, then `N` realizes every
-first-order partial type isolated modulo `T`. The structure `N` may be empty, in any universe. -/
+/-- *Isolated types are realized in structures whose theory {lean}`T` models.* If {lean}`T` models
+every sentence true in {lean}`N`, for instance when {lean}`T` is the complete theory of {lean}`N`,
+then {lean}`N` realizes every first-order partial type isolated modulo {lean}`T`. The structure
+{lean}`N` may be empty, in any universe. -/
 theorem IsolatesFO.not_omitsFOType {N : Type w} [L.Structure N] (h : T.IsolatesFO p)
     (hN : ∀ σ : L.Sentence, N ⊨ σ → T ⊨ᵇ σ) : ¬OmitsFOType N p := by
   obtain ⟨φ, ⟨M⟩, hp⟩ := h
@@ -146,15 +159,18 @@ namespace Theoryω
 
 variable {A B : L.Fragment} {T : L.Theoryω} {n : ℕ} {p q : Set (L.BoundedFormulaω Empty n)}
 
-/-- A partial type `p` in `n` bound positions is **isolated over the theory `T` in the fragment
-`A`** when some member `φ` of `A` with `n` bound positions is consistent with `T`, in that `T`
-together with `φ.exs` is satisfiable, and implies every formula of `p` modulo `T`: `T` entails
-`(φ.imp ψ).alls` for every `ψ ∈ p`. Here `exs` and `alls` quantify the `n` bound positions. -/
+/-- A partial type {lean}`p` in {lean}`n` bound positions is *isolated over the theory {lean}`T` in
+the fragment {lean}`A`* when some member $`\varphi` of {lean}`A` with {lean}`n` bound positions is
+consistent with {lean}`T`, in that {lean}`T` together with $`\operatorname{exs}(\varphi)` is
+satisfiable, and implies every formula of {lean}`p` modulo {lean}`T`: {lean}`T` entails
+$`\operatorname{alls}(\varphi \to \psi)` for every $`\psi \in p`. Here
+{name}`FirstOrder.Language.BoundedFormulaInf.exs` and
+{name}`FirstOrder.Language.BoundedFormulaInf.alls` quantify the {lean}`n` bound positions. -/
 def IsolatesIn (A : L.Fragment) (T : L.Theoryω) (p : Set (L.BoundedFormulaω Empty n)) : Prop :=
   ∃ φ : L.BoundedFormulaω Empty n, (⟨n, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A ∧
     (insert φ.exs T).IsSatisfiable ∧ ∀ ψ ∈ p, T.Entails (φ.imp ψ).alls
 
-/-- Unfolding lemma for `Theoryω.IsolatesIn`. -/
+/-- Unfolding lemma for {name}`Theoryω.IsolatesIn`. -/
 theorem isolatesIn_iff :
     IsolatesIn A T p ↔ ∃ φ : L.BoundedFormulaω Empty n,
       (⟨n, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A ∧ (insert φ.exs T).IsSatisfiable ∧
@@ -176,8 +192,8 @@ theorem IsolatesIn.isSatisfiable (h : IsolatesIn A T p) : T.IsSatisfiable :=
   let ⟨_, _, hs, _⟩ := h
   hs.mono (Set.subset_insert _ _)
 
-/-- **Isolated types are realized.** A partial type isolated over `T` is realized in some nonempty
-model of `T` in the universe `max u v`. -/
+/-- *Isolated types are realized.* A partial type isolated over {lean}`T` is realized in some
+nonempty model of {lean}`T` in the universe $`\max(u, v)`. -/
 theorem IsolatesIn.exists_model_not_omitsType (h : IsolatesIn A T p) :
     ∃ (M : Type (max u v)) (_ : L.Structure M), Nonempty M ∧ T.Model M ∧ ¬OmitsType M p := by
   obtain ⟨φ, -, hs, hp⟩ := h
@@ -187,8 +203,9 @@ theorem IsolatesIn.exists_model_not_omitsType (h : IsolatesIn A T p) :
   exact ⟨M, _, hM, hMφ.2,
     not_omitsType_of_realize hMφ.1 fun ψ hψ => (hp ψ hψ).realize_of_small M hMφ.2⟩
 
-/-- **Isolated types are realized in countable models.** A partial type isolated over a countable
-theory `T` is realized in some countable nonempty model of `T`, in every universe `w`. -/
+/-- *Isolated types are realized in countable models.* A partial type isolated over a countable
+theory {lean}`T` is realized in some countable nonempty model of {lean}`T`, in every universe $`w`.
+-/
 theorem IsolatesIn.exists_countable_model_not_omitsType (hT : T.Countable)
     (h : IsolatesIn A T p) :
     ∃ (M : Type w) (_ : L.Structure M), Countable M ∧ Nonempty M ∧ T.Model M ∧
@@ -199,10 +216,10 @@ theorem IsolatesIn.exists_countable_model_not_omitsType (hT : T.Countable)
   exact ⟨M, _, hMc, hM, hMφ.2,
     not_omitsType_of_realize hMφ.1 fun ψ hψ => (hp ψ hψ).realize hT M hMφ.2⟩
 
-/-- **Isolated types are realized in structures whose theory `T` entails.** If `T` entails every
-sentence true in `N`, for instance when `T` is the `L_{ω₁ω}` theory of `N`, then `N` realizes every
-partial type isolated over `T`. The structure `N` may be empty and of any cardinality, in any
-universe. -/
+/-- *Isolated types are realized in structures whose theory {lean}`T` entails.* If {lean}`T` entails
+every sentence true in {lean}`N`, for instance when {lean}`T` is the $`L_{\omega_1\omega}` theory of
+{lean}`N`, then {lean}`N` realizes every partial type isolated over {lean}`T`. The structure
+{lean}`N` may be empty and of any cardinality, in any universe. -/
 theorem IsolatesIn.not_omitsType {N : Type w} [L.Structure N] (h : IsolatesIn A T p)
     (hN : ∀ σ : L.Sentenceω, SentenceInf.Realize σ N → T.Entails σ) : ¬OmitsType N p := by
   obtain ⟨φ, -, hs, hp⟩ := h
@@ -217,10 +234,10 @@ theorem IsolatesIn.not_omitsType {N : Type w} [L.Structure N] (h : IsolatesIn A 
   exact not_omitsType_of_realize (hMN _ hMφ.1) fun ψ hψ =>
     hMN _ ((hp ψ hψ).realize_of_small M hMφ.2)
 
-/-- **Realized types are isolated over the theory of the structure.** If a nonempty structure `M`,
-small in the universe `max u v`, realizes only countably many complete `n`-types, then the complete
-type of each `n`-tuple of `M` is isolated over the `L_{ω₁ω}` theory of `M` in the fragment of all
-formulas. -/
+/-- *Realized types are isolated over the theory of the structure.* If a nonempty structure
+{lean}`M`, small in the universe $`\max(u, v)`, realizes only countably many complete
+{lean}`n`-types, then the complete type of each {lean}`n`-tuple of {lean}`M` is isolated over the
+$`L_{\omega_1\omega}` theory of {lean}`M` in the fragment of all formulas. -/
 theorem isolatesIn_top_infinitaryType {M : Type w} [L.Structure M] [Nonempty M]
     [Small.{max u v} M] (h : (realizedTypes (L := L) M n).Countable) (a : Fin n → M) :
     IsolatesIn ⊤ {σ : L.Sentenceω | SentenceInf.Realize σ M} (infinitaryType M a) := by
@@ -235,9 +252,9 @@ theorem isolatesIn_top_infinitaryType {M : Type w} [L.Structure M] [Nonempty M]
     rw [← mem_infinitaryType, (hχ b).1 hb]
     exact hψ
 
-/-- **Isolation in the first-order image.** A first-order partial type is isolated over a
+/-- *Isolation in the first-order image.* A first-order partial type is isolated over a
 first-order theory in the first-order image fragment exactly when it is isolated modulo the theory
-by a first-order formula, in the sense of `Theory.IsolatesFO`. -/
+by a first-order formula, in the sense of {name}`Theory.IsolatesFO`. -/
 @[simp]
 theorem isolatesIn_firstOrder_iff {T : L.Theory} {p : Set (L.BoundedFormula Empty n)} :
     IsolatesIn (Fragment.firstOrder L) (BoundedFormula.toOmega '' T)

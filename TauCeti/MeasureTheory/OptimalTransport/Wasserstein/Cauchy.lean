@@ -11,14 +11,16 @@ import TauCeti.Probability.Distributions.Cauchy.Quantile
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Convolution
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Rearrangement
 
+set_option doc.verso true
+
 /-!
 # Wasserstein distances between Cauchy laws
 
-For every `1 ≤ p ≤ ∞`, two Cauchy laws have finite `p`-Wasserstein distance exactly when
+For every $`1 \le p \le \infty`, two Cauchy laws have finite $`p`-Wasserstein distance exactly when
 their scales agree. In that case their distance is the distance between their locations.
 This includes zero scale, where the laws are Dirac masses.
 
-A positive-scale Cauchy law has no finite `p`-moment in this range. Thus its finite-distance
+A positive-scale Cauchy law has no finite $`p`-moment in this range. Thus its finite-distance
 component is not the usual finite-moment space: it contains all translates of the law,
 although none of those translates has finite moment. Conversely, a positive-scale Cauchy law is
 at infinite distance from every probability law with a finite first moment. The distance formula
@@ -30,7 +32,7 @@ The equal-scale case uses the moment-free distance-to-a-translate theorem.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Chapter 6,
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Chapter 6,
   for Wasserstein distances and their finite-distance components.
 -/
 
@@ -52,7 +54,7 @@ theorem wassersteinEDist_cauchyMeasure_same_scale {p : ℝ≥0∞} (hp : 1 ≤ p
   rw [Probability.cauchyMeasure_map_add_const, add_sub_cancel] at h
   simpa [eDist_eq_eNorm_sub, eNorm_sub_rev] using h
 
-/-- Distinct scales force infinite Wasserstein distance, including at exponent `∞`.
+/-- Distinct scales force infinite Wasserstein distance, including at exponent $`\infty`.
 No moment condition is placed on either law. -/
 theorem wassersteinEDist_cauchyMeasure_eq_top_of_scale_ne {p : ℝ≥0∞} (hp : 1 ≤ p)
     (m n : ℝ) {γ δ : ℝ≥0} (hscale : γ ≠ δ) :
@@ -83,7 +85,7 @@ theorem wassersteinEDist_cauchyMeasure_eq_top_of_scale_ne {p : ℝ≥0∞} (hp :
   exact Probability.not_integrable_id_cauchyMeasure 0 one_ne_zero hbad
 
 /-- The exact extended Wasserstein distance between any two Cauchy laws, for every
-`1 ≤ p ≤ ∞`. The zero-scale Dirac boundary is included. -/
+$`1 \le p \le \infty`. The zero-scale Dirac boundary is included. -/
 theorem wassersteinEDist_cauchyMeasure {p : ℝ≥0∞} (hp : 1 ≤ p)
     (m n : ℝ) (γ δ : ℝ≥0) :
     wassersteinEDist p (cauchyMeasure m γ) (cauchyMeasure n δ) =
@@ -100,7 +102,7 @@ theorem wassersteinEDist_cauchyMeasure_ne_top_iff {p : ℝ≥0∞} (hp : 1 ≤ p
   rw [wassersteinEDist_cauchyMeasure hp]
   split_ifs <;> simp_all
 
-/-- For `1 ≤ p ≤ ∞`, a Cauchy law has finite `p`-moment exactly at zero scale.
+/-- For $`1 \le p \le \infty`, a Cauchy law has finite {lean}`p`-moment exactly at zero scale.
 In particular, a positive-scale Cauchy law is not in the finite-moment Wasserstein space,
 although its translates are at finite Wasserstein distance from it. -/
 @[simp]
@@ -111,8 +113,9 @@ theorem hasFiniteMoment_cauchyMeasure_iff {p : ℝ≥0∞} (hp : 1 ≤ p)
     ← cauchyMeasure_zero_scale m, wassersteinEDist_cauchyMeasure_ne_top_iff hp]
   exact eq_comm
 
-/-- A Cauchy law of positive scale is at infinite `p`-Wasserstein distance from every probability
-law with a finite first moment, for every `p ≥ 1`, since it has no finite first moment itself. -/
+/-- A Cauchy law of positive scale is at infinite {lean}`p`-Wasserstein distance from every
+probability law with a finite first moment, for every $`p \ge 1`, since it has no finite first
+moment itself. -/
 theorem wassersteinEDist_cauchyMeasure_eq_top_of_hasFiniteMoment {p : ℝ≥0∞} (hp : 1 ≤ p)
     (x₀ : ℝ) {γ : ℝ≥0} (hγ : γ ≠ 0) {ν : Measure ℝ} [IsProbabilityMeasure ν]
     (hν : HasFiniteMoment 1 ν) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.ModelTheory.Infinitary.Polarity
 public import TauCeti.ModelTheory.Infinitary.Satisfiability
 
+set_option doc.verso true
+
 /-!
 # Signed inseparability of infinitary theories
 
@@ -23,14 +25,15 @@ both polarity budgets and the constant budget exactly. Right-hand rules follow b
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas* (1965).
-* David Marker, *Lectures on Infinitary Model Theory* (2016), Chapter 4.
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_ (1965).
+* David Marker, _Lectures on Infinitary Model Theory_ (2016), Chapter 4.
 
 The countable-choice argument adapts the paired-inseparability construction of Cameron Freer's
-`cameronfreer/infinitary-logic` at checkpoint `518a366` and supplies the propositional
-decomposition steps for `TauCeti.ModelTheory.Interpolation.Lyndon`. Here the two signed relation
-budgets are independent, the constant type is arbitrary, and no finiteness of the pair or
-relationality of the language is needed for propositional decomposition.
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at checkpoint
+[518a366](https://github.com/cameronfreer/infinitary-logic/commit/518a366) and supplies the
+propositional decomposition steps for {module -checked}`TauCeti.ModelTheory.Interpolation.Lyndon`.
+Here the two signed relation budgets are independent, the constant type is arbitrary, and no
+finiteness of the pair or relationality of the language is needed for propositional decomposition.
 -/
 
 public section
@@ -45,9 +48,10 @@ variable {L : Language.{u, v}} {γ : Type z}
   {Γ Δ Γ' Δ' : L[[γ]].Theoryω}
   {R R' : Bool → Set (Σ n, L[[γ]].Relations n)} {K K' : Set γ}
 
-/-- No sentence with signed relation occurrences in `R` and constants in `K` is entailed by `Γ`
-and refuted by `Δ`. The budget `R true` is positive and `R false` is negative. Function symbols
-are unrestricted; in a relational base language the expansion has only the added constants. -/
+/-- No sentence with signed relation occurrences in {lean}`R` and constants in {lean}`K` is entailed
+by {lean}`Γ` and refuted by {lean}`Δ`. The budget {lean}`R true` is positive and {lean}`R false` is
+negative. Function symbols are unrestricted; in a relational base language the expansion has only
+the added constants. -/
 def SignedInseparable (Γ Δ : L[[γ]].Theoryω)
     (R : Bool → Set (Σ n, L[[γ]].Relations n)) (K : Set γ) : Prop :=
   ∀ θ : L[[γ]].Sentenceω, (∀ s, θ.relationsInSigned s ⊆ R s) → θ.constantSupport ⊆ K →

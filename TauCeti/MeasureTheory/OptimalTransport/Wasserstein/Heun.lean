@@ -12,38 +12,43 @@ public import TauCeti.Dynamics.Flow.Interval
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 import TauCeti.Analysis.ODE.Gronwall.Discrete
 import TauCeti.Analysis.ODE.RungeKutta.SecondOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of Heun's method along a flow
 
-Let `ψ` be a flow on `[0, b]` of a field `w` that is `K`-Lipschitz in space, and run Heun's method
-(the explicit trapezoidal method) for `w` from every initial point `x` on a mesh of `[0, b]` with
-steps in `[0, hmax]`. Suppose that along the trajectory from `x` the velocity `r ↦ w r (ψ r x)` is
-`M₂ x`-Lipschitz on `[0, b]` and has a derivative within `[0, b]` that is `M₃ x`-Lipschitz there.
-The global error bound of Heun's method, `TauCeti.ButcherTableau.heun_error_le`, controls the
-distance between `ψ b x` and the Heun iterate by
-`(M₃ x / 12 + K M₂ x / 4) hmax² · gronwallBound 0 K' 1 b`, with `K' = K (1 + hmax K / 2)`, a
-bound linear in `M₂ x` and `M₃ x`.
+Let $`\psi` be a flow on $`[0, b]` of a field $`w` that is $`K`-Lipschitz in space, and run Heun's
+method (the explicit trapezoidal method) for $`w` from every initial point $`x` on a mesh of
+$`[0, b]` with steps in $`[0, \operatorname{hmax}]`. Suppose that along the trajectory from $`x` the
+velocity $`r \mapsto w(r, \psi(r, x))` is $`M_2 x`-Lipschitz on $`[0, b]` and has a derivative
+within $`[0, b]` that is $`M_3 x`-Lipschitz there. The global error bound of Heun's method,
+{name}`TauCeti.ButcherTableau.heun_error_le`, controls the distance between $`\psi b x` and the Heun
+iterate by
+$`\left(\frac{M_3(x)}{12} + \frac{K M_2(x)}{4}\right) \operatorname{hmax}^2 \cdot \operatorname{gronwallBound}(0, K', 1, b)`,
+with $`K' = K(1 + \operatorname{hmax}(K) / 2)`, a bound linear in $`M_2 x` and $`M_3 x`.
 
-Pushing a measure `μ` forward along both maps and coupling the two laws through the common
-initial point, Minkowski's inequality in `Lᵖ(μ)` turns the pathwise bound into a bound on the
-Wasserstein distance of order `p` between the law of the flow and the law of Heun's method: it is
-`gronwallBound 0 K' ((m₃ / 12 + K m₂ / 4) hmax²) b` whenever the `Lᵖ(μ)` norms of `M₂` and `M₃`
-are at most `m₂` and `m₃`. For a standard Gaussian `μ` and `p = 2` this is the discretization
-error of a deterministic flow sampler integrated by Heun's method; it is of order `hmax²`.
+Pushing a measure $`\mu` forward along both maps and coupling the two laws through the common
+initial point, Minkowski's inequality in $`L^p(\mu)` turns the pathwise bound into a bound on the
+Wasserstein distance of order $`p` between the law of the flow and the law of Heun's method: it is
+$`\operatorname{gronwallBound}\left(0, K', \left(\frac{m_3}{12} + \frac{K m_2}{4}\right) \operatorname{hmax}^2, b\right)`
+whenever the $`L^p(\mu)` norms of $`M_2` and $`M_3` are at most $`m_2` and $`m_3`. For a standard
+Gaussian $`\mu` and $`p = 2` this is the discretization error of a deterministic flow sampler
+integrated by Heun's method; it is of order $`\operatorname{hmax}^2`.
 
 ## Main results
 
-* `TauCeti.wassersteinEDist_flow_heun_le`: the Wasserstein distance between the laws of the flow
-  and of Heun's method at time `b`.
+* {forward}`TauCeti.wassersteinEDist_flow_heun_le`: the Wasserstein distance between the laws of the
+  flow and of Heun's method at time $`b`.
 
 ## References
 
-* J. Benton, G. Deligiannidis and A. Doucet, *Error bounds for flow matching methods*,
+* J. Benton, G. Deligiannidis and A. Doucet, _Error bounds for flow matching methods_,
   Transactions on Machine Learning Research, 2024,
   [arXiv:2305.16860v2](https://arxiv.org/abs/2305.16860v2), for the coupling of a flow sampler
   through its initial point.
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford, 2022, Section 2.4, for Heun's method and its global error.
 -/
 
@@ -60,7 +65,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {w ψ : ℝ → E → E} {K : ℝ≥0} {b hmax : ℝ} {h : ℕ → ℝ} {N : ℕ}
 
 /-- The pathwise error of Heun's method along a flow, written as the linear bound
-`(M₃ / 12 + K M₂ / 4) · (hmax² · gronwallBound 0 K' 1 b)` in the two Lipschitz constants. -/
+$`\left(\frac{M_3}{12} + \frac{K M_2}{4}\right) \cdot \left(\operatorname{hmax}^2 \cdot \operatorname{gronwallBound}(0, K', 1, b)\right)`
+in the two Lipschitz constants. -/
 private theorem norm_flow_sub_heun_le (hK : ∀ t, LipschitzWith K (w t))
     (hψ : IsFlowOn w ψ 0 b) {x : E} {M₂ M₃ : ℝ≥0}
     (hM₂ : LipschitzOnWith M₂ (fun r ↦ w r (ψ r x)) (Icc 0 b))
@@ -77,9 +83,9 @@ private theorem norm_flow_sub_heun_le (hK : ∀ t, LipschitzWith K (w t))
   simp only [hψ.initial, sub_self, norm_zero, sub_zero, zero_mul, zero_add] at h
   exact h.trans_eq (by ring)
 
-/-- The factor `hmax² · gronwallBound 0 K' 1 b` of the pathwise bound is nonnegative on a mesh of
-`[0, b]` with steps in `[0, hmax]`: either the mesh is empty and `b = 0`, or it has a step and
-`0 ≤ hmax`. -/
+/-- The factor $`\operatorname{hmax}^2 \cdot \operatorname{gronwallBound}(0, K', 1, b)` of the
+pathwise bound is nonnegative on a mesh of $`[0, b]` with steps in {lean}`[0, hmax]`: either the
+mesh is empty and $`b = 0`, or it has a step and {lean}`0 ≤ hmax`. -/
 private theorem sq_mul_gronwallBound_nonneg (hh : ∀ n < N, 0 ≤ h n ∧ h n ≤ hmax)
     (hN : meshNode 0 h N = b) :
     0 ≤ hmax ^ 2 * gronwallBound 0 (K * (1 + hmax * K / 2)) 1 b := by
@@ -94,14 +100,15 @@ private theorem sq_mul_gronwallBound_nonneg (hh : ∀ n < N, 0 ≤ h n ∧ h n �
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
   {μ : Measure E} {p : ℝ≥0∞}
 
-/-- **The law of Heun's method along a flow.** Let `ψ` be a flow on `[0, b]` of a field `w` that is
-`K`-Lipschitz in space. Suppose that for `μ`-almost every `x` the velocity `r ↦ w r (ψ r x)` along
-the trajectory from `x` is `M₂ x`-Lipschitz on `[0, b]` and has a derivative within `[0, b]` that
-is `M₃ x`-Lipschitz there, and that `M₂` and `M₃` have `Lᵖ(μ)` norms at most `m₂` and `m₃`, for
-some `1 ≤ p ≤ ∞`. Then on a mesh of `[0, b]` with steps in `[0, hmax]`, the laws under `μ` of the
-flow at time `b` and of Heun's method are within
-`gronwallBound 0 (K (1 + hmax K / 2)) ((m₃ / 12 + K m₂ / 4) hmax²) b` in the Wasserstein distance
-of order `p`. -/
+/-- *The law of Heun's method along a flow.* Let {lean}`ψ` be a flow on $`[0, b]` of a field
+{lean}`w` that is {lean}`K`-Lipschitz in space. Suppose that for {lean}`μ`-almost every $`x` the
+velocity $`r \mapsto w(r, \psi(r, x))` along the trajectory from $`x` is $`M_2 x`-Lipschitz on
+$`[0, b]` and has a derivative within $`[0, b]` that is $`M_3 x`-Lipschitz there, and that
+{lean}`M₂` and {lean}`M₃` have $`L^p(\mu)` norms at most {lean}`m₂` and {lean}`m₃`, for some
+$`1 \le p \le \infty`. Then on a mesh of $`[0, b]` with steps in {lean}`[0, hmax]`, the laws under
+{lean}`μ` of the flow at time {name}`b` and of Heun's method are within
+$`\operatorname{gronwallBound}\left(0, K\left(1 + \frac{\operatorname{hmax} K}{2}\right), \left(\frac{m_3}{12} + \frac{K m_2}{4}\right) \operatorname{hmax}^2, b\right)`
+in the Wasserstein distance of order {lean}`p`. -/
 theorem wassersteinEDist_flow_heun_le (hK : ∀ t, LipschitzWith K (w t))
     (hψ : IsFlowOn w ψ 0 b) {M₂ M₃ : E → ℝ≥0} {m₂ m₃ : ℝ≥0}
     (hm₂ : eLpNorm (fun x ↦ (M₂ x : ℝ)) p μ ≤ m₂) (hm₃ : eLpNorm (fun x ↦ (M₃ x : ℝ)) p μ ≤ m₃)

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Tuple back-and-forth systems
 
@@ -17,10 +19,13 @@ and every tuple of either structure occurs in some pair of the system.
 These systems allow characteristic sentences to produce potential isomorphisms without
 requiring every finite partial isomorphism to extend.
 
-This is the tuple presentation of back-and-forth systems used in Carol Karp,
-*Finite-quantifier equivalence* (1965). See also Cameron Freer's
-`cameronfreer/infinitary-logic`, `InfinitaryLogic/Karp/PotentialIso.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`. Here the system is an explicit set of tuple pairs.
+This is the tuple presentation of back-and-forth systems used in Carol Karp, _Finite-quantifier
+equivalence_ (1965). See also Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Karp/PotentialIso.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Karp/PotentialIso.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4).
+Here the system is an explicit set of tuple pairs.
 -/
 
 public section
@@ -79,7 +84,7 @@ theorem bfEquiv (h : IsTupleBFSystem (L := L) S) (α : Ordinal.{o})
   | limit α hα ih =>
     exact (BFEquiv.limit hα a b).mpr fun β hβ => ih β hβ hab
 
-/-- Every tuple of `M` is the first component of some pair in a tuple back-and-forth system:
+/-- Every tuple of {lean}`M` is the first component of some pair in a tuple back-and-forth system:
 repeated forth moves extend the empty pair. -/
 theorem exists_snd_mem (h : IsTupleBFSystem (L := L) S) {n : ℕ} (a : Fin n → M) :
     ∃ b : Fin n → N, ⟨n, a, b⟩ ∈ S := by
@@ -90,7 +95,7 @@ theorem exists_snd_mem (h : IsTupleBFSystem (L := L) S) {n : ℕ} (a : Fin n →
     obtain ⟨y, hy⟩ := h.forth hb (a (last n))
     exact ⟨snoc b y, by rwa [snoc_init_self] at hy⟩
 
-/-- Every tuple of `N` is the second component of some pair in a tuple back-and-forth system:
+/-- Every tuple of {lean}`N` is the second component of some pair in a tuple back-and-forth system:
 repeated back moves extend the empty pair. -/
 theorem exists_fst_mem (h : IsTupleBFSystem (L := L) S) {n : ℕ} (b : Fin n → N) :
     ∃ a : Fin n → M, ⟨n, a, b⟩ ∈ S := by

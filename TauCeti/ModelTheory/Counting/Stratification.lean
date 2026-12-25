@@ -8,56 +8,68 @@ module
 public import TauCeti.ModelTheory.BackAndForth.ExtensionSpectrum
 public import TauCeti.ModelTheory.RelationalConfiguration.ScottHeight
 public import TauCeti.SetTheory.Cardinal.AlephOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isolating ranks and the stratification of isomorphism classes
 
-An isolating rank assigns a countable ordinal to each relational configuration on `ℕ`,
+An isolating rank assigns a countable ordinal to each relational configuration on $`\mathbb{N}`,
 is invariant under isomorphism, and isolates a configuration's isomorphism class at its rank.
-Isolation is one-sided: equivalence at the rank of `c` decides isomorphism with `c`.
+Isolation is one-sided: equivalence at the rank of $`c` decides isomorphism with $`c`.
 Any larger isomorphism-invariant countable rank is again isolating, so the contract does not
 determine the rank: on a set meeting uncountably many isomorphism classes, every isolating rank
-lies below one that is unbounded below `ω₁` there.
+lies below one that is unbounded below $`\omega_1` there.
 
 The Scott height of the decoded structure is an isolating rank. Isolating ranks therefore exist
 for every relational language, and the stratification bound below needs no rank as input.
 
-For an arbitrary set `K` of configurations, the rank descends to its isomorphism classes.
-The classes of rank `α` inject into the back-and-forth classes of `K` at level `α`.
-Consequently, if every countable level has at most `ℵ₁` classes, then `K` meets at most
-`ℵ₁` isomorphism classes. In particular this holds when all these levels are countable.
-No definability or invariance of `K`, and no countability of the language, is required.
+For an arbitrary set $`K` of configurations, the rank descends to its isomorphism classes. The
+classes of rank $`\alpha` inject into the back-and-forth classes of $`K` at level $`\alpha`.
+Consequently, if every countable level has at most {forward_lean}`ℵ₁` classes, then $`K` meets at
+most {forward_lean}`ℵ₁` isomorphism classes. In particular this holds when all these levels are
+countable. No definability or invariance of $`K`, and no countability of the language, is required.
 Countably many isomorphism classes also give a countable bound on every isolating rank, so
-isomorphism within `K` is then back-and-forth equivalence at a single countable level.
-Finally, if the structures decoded from `K` are small level by level (`TauCeti.BFSmall`), then
-every countable level of `K` has countably many classes, so `K` meets at most `ℵ₁` isomorphism
-classes.
+isomorphism within $`K` is then back-and-forth equivalence at a single countable level. Finally, if
+the structures decoded from $`K` are small level by level ({name}`TauCeti.BFSmall`), then every
+countable level of $`K` has countably many classes, so $`K` meets at most {forward_lean}`ℵ₁`
+isomorphism classes.
 
 ## Main results
 
-* `TauCeti.mk_isoClasses_le_aleph_one`: the stratification bound, with no rank in the statement.
-* `TauCeti.IsIsolatingRank.exists_unbounded_of_not_countable`: an isolating rank can always be
-  raised to one that is unbounded on a set meeting uncountably many classes.
-* `TauCeti.isIsolatingRank_scottHeight`: the Scott height is an isolating rank.
-* `TauCeti.exists_comap_isoSetoid_eq_bfEquivSetoid`: on a set meeting countably
+* {forward}`TauCeti.mk_isoClasses_le_aleph_one`: the stratification bound, with no rank in the
+  statement.
+* {forward}`TauCeti.IsIsolatingRank.exists_unbounded_of_not_countable`: an isolating rank can always
+  be raised to one that is unbounded on a set meeting uncountably many classes.
+* {forward}`TauCeti.isIsolatingRank_scottHeight`: the Scott height is an isolating rank.
+* {forward}`TauCeti.exists_comap_isoSetoid_eq_bfEquivSetoid`: on a set meeting countably
   many isomorphism classes, isomorphism is back-and-forth equivalence at one countable level.
-* `TauCeti.mk_isoClasses_le_aleph_one_of_countable_levels`: countable levels give at most `ℵ₁`
-  isomorphism classes, with no rank in the statement.
-* `TauCeti.BFSmall.mk_isoClasses_le_aleph_one`: level-by-level smallness of the decoded
-  structures gives at most `ℵ₁` isomorphism classes.
+* {forward}`TauCeti.mk_isoClasses_le_aleph_one_of_countable_levels`: countable levels give at most
+  {forward_lean}`ℵ₁` isomorphism classes, with no rank in the statement.
+* {forward}`TauCeti.BFSmall.mk_isoClasses_le_aleph_one`: level-by-level smallness of the decoded
+  structures gives at most {forward_lean}`ℵ₁` isomorphism classes.
 
 ## References
 
-The isolating-rank contract is adapted from Cameron Freer's `cameronfreer/infinitary-logic`,
-`InfinitaryLogic/Descriptive/ScatteredCounting.lean` (checkpoint `518a366`, Apache-2.0).
-The stratification bound is adapted from `mk_isoSetoid_subtype_le_aleph_one` in
-`InfinitaryLogic/ModelTheory/MorleyCounting.lean` at the same checkpoint, replacing Scott height
-with any isolating rank. The raising of an isolating rank to an unbounded one follows
-`IsIsolatingRank.exists_unbounded_of_not_countable` in `ScatteredCounting.lean`, and the bound
-from level-by-level smallness follows `mk_representedIn_le_aleph_one_of_bfSmall` in
-`InfinitaryLogic/ModelTheory/BFSmallCounting.lean`, both at the same checkpoint; there the rank
-instance is a stabilization ordinal rather than the Scott height. For Morley's counting argument,
-see Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Chapter XII.
+The isolating-rank contract is adapted from Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Descriptive/ScatteredCounting.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/Descriptive/ScatteredCounting.lean)
+(checkpoint [518a366](https://github.com/cameronfreer/infinitary-logic/commit/518a366), Apache-2.0).
+The stratification bound is adapted from the source's lemma bounding by $`\aleph_1` the number of
+isomorphism classes of a subtype in
+[InfinitaryLogic/ModelTheory/MorleyCounting.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/ModelTheory/MorleyCounting.lean)
+at the same checkpoint, replacing Scott height with any isolating rank. The raising of an isolating
+rank to an unbounded one follows
+{forward (full := TauCeti.IsIsolatingRank.exists_unbounded_of_not_countable)}`IsIsolatingRank.exists_unbounded_of_not_countable`
+in
+[ScatteredCounting.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/Descriptive/ScatteredCounting.lean),
+and the bound from level-by-level smallness follows the source's lemma bounding by $`\aleph_1` the
+number of represented structures under level-by-level smallness in
+[InfinitaryLogic/ModelTheory/BFSmallCounting.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/ModelTheory/BFSmallCounting.lean),
+both at the same checkpoint; there the rank instance is a stabilization ordinal rather than the
+Scott height. For Morley's counting argument, see Antonio Montalbán, _Computable Structure Theory:
+Beyond the Arithmetic_, Chapter XII.
 -/
 
 public section
@@ -84,7 +96,7 @@ structure IsIsolatingRank (ρ : RelationalConfiguration L ℕ → Ordinal.{0}) :
 
 variable {ρ σ : RelationalConfiguration L ℕ → Ordinal.{0}}
 
-/-- An isomorphism-invariant rank induced on the isomorphism classes represented in `K`. -/
+/-- An isomorphism-invariant rank induced on the isomorphism classes represented in {lean}`K`. -/
 def rankOnIsoClasses (hinv : ∀ ⦃c d⦄, isoSetoid L ℕ c d → ρ c = ρ d)
     (K : Set (RelationalConfiguration L ℕ)) :
     Quotient ((isoSetoid L ℕ).comap (Subtype.val : K → _)) → Ordinal.{0} :=
@@ -118,9 +130,9 @@ theorem of_le (h : IsIsolatingRank ρ) (hle : ρ ≤ σ)
     (hσ : ∀ c, σ c < ω₁) : IsIsolatingRank σ :=
   ⟨hinv, hσ, fun {c _} hcd => h.isolates_of_le (hle c) hcd⟩
 
-/-- **The contract does not bound the rank.** On a set `K` meeting uncountably many isomorphism
+/-- *The contract does not bound the rank.* On a set {lean}`K` meeting uncountably many isomorphism
 classes, every isolating rank lies below an isolating rank that takes values at or above every
-countable ordinal on `K`. -/
+countable ordinal on {lean}`K`. -/
 theorem exists_unbounded_of_not_countable (h : IsIsolatingRank ρ)
     {K : Set (RelationalConfiguration L ℕ)}
     (hK : ¬ Countable (Quotient ((isoSetoid L ℕ).comap (Subtype.val : K → _)))) :
@@ -147,8 +159,8 @@ theorem exists_unbounded_of_not_countable (h : IsIsolatingRank ρ)
       refine ⟨c, c.property, le_sup_of_le_right ?_⟩
       rw [hτ, hq]
 
-/-- On a set where the rank is bounded by `α`, isomorphism equals equivalence at level `α`.
-No definability or invariance of the set is needed. -/
+/-- On a set where the rank is bounded by {lean}`α`, isomorphism equals equivalence at level
+{lean}`α`. No definability or invariance of the set is needed. -/
 theorem comap_isoSetoid_eq_bfEquivSetoid (h : IsIsolatingRank ρ)
     {K : Set (RelationalConfiguration L ℕ)} {α : Ordinal.{0}}
     (hK : ∀ c ∈ K, ρ c ≤ α) :
@@ -195,9 +207,9 @@ theorem exists_rank_bound_of_countable_isoClasses
 /-! ### The Scott height as an isolating rank -/
 
 variable (L) in
-/-- **The Scott height is an isolating rank.** The Scott height of the structure decoded from a
-configuration on `ℕ` is invariant under isomorphism and countable, and back-and-forth
-equivalence of the empty tuples at the Scott height of `c` decides isomorphism with `c`. -/
+/-- *The Scott height is an isolating rank.* The Scott height of the structure decoded from a
+configuration on $`\mathbb{N}` is invariant under isomorphism and countable, and back-and-forth
+equivalence of the empty tuples at the Scott height of $`c` decides isomorphism with $`c`. -/
 theorem isIsolatingRank_scottHeight :
     IsIsolatingRank fun c : RelationalConfiguration L ℕ => @scottHeight L _ ℕ c.toStructure where
   iso_invariant c d hcd := by
@@ -207,14 +219,14 @@ theorem isIsolatingRank_scottHeight :
   isolates c d hcd := (isoSetoid_iff_bfEquivSetoid_of_scottHeight_le le_rfl).2 hcd
 
 variable (L) in
-/-- Every relational language has an isolating rank on its configurations on `ℕ`. -/
+/-- Every relational language has an isolating rank on its configurations on $`\mathbb{N}`. -/
 theorem exists_isIsolatingRank :
     ∃ ρ : RelationalConfiguration L ℕ → Ordinal.{0}, IsIsolatingRank ρ :=
   ⟨_, isIsolatingRank_scottHeight L⟩
 
-/-- If every countable level of `K` has at most `ℵ₁` classes, then `K` meets at most `ℵ₁`
-isomorphism classes. The set `K` need not be Borel or isomorphism invariant, and the language need
-not be countable. -/
+/-- If every countable level of {lean}`K` has at most {lean}`ℵ₁` classes, then {lean}`K` meets at
+most {lean}`ℵ₁` isomorphism classes. The set {lean}`K` need not be Borel or isomorphism invariant,
+and the language need not be countable. -/
 theorem mk_isoClasses_le_aleph_one (K : Set (RelationalConfiguration L ℕ))
     (hlevels : ∀ α : Ordinal.{0}, α < ω₁ →
       #(Quotient ((bfEquivSetoid L ℕ α).comap (Subtype.val : K → _))) ≤ ℵ₁) :
@@ -230,10 +242,10 @@ theorem mk_isoClasses_le_aleph_one (K : Set (RelationalConfiguration L ℕ))
     (rankOnIsoClasses_lt_omega_one h.iso_invariant h.lt_omega_one K) hfib
   rwa [mul_eq_self (aleph0_le_aleph 1)] at hb
 
-/-- **The stratification bound.** If every countable back-and-forth level of a set `K` of
-configurations on `ℕ` has countably many classes, then `K` meets at most `ℵ₁` isomorphism
-classes. The set `K` need not be Borel or isomorphism invariant, and the language need not be
-countable. -/
+/-- *The stratification bound.* If every countable back-and-forth level of a set {lean}`K` of
+configurations on $`\mathbb{N}` has countably many classes, then {lean}`K` meets at most {lean}`ℵ₁`
+isomorphism classes. The set {lean}`K` need not be Borel or isomorphism invariant, and the language
+need not be countable. -/
 theorem mk_isoClasses_le_aleph_one_of_countable_levels (K : Set (RelationalConfiguration L ℕ))
     (hlevels : ∀ α : Ordinal.{0}, α < ω₁ →
       Countable (Quotient ((bfEquivSetoid L ℕ α).comap (Subtype.val : K → _)))) :
@@ -251,9 +263,9 @@ theorem exists_comap_isoSetoid_eq_bfEquivSetoid (K : Set (RelationalConfiguratio
   obtain ⟨γ, hγ, hb⟩ := exists_rank_bound_of_countable_isoClasses h.iso_invariant h.lt_omega_one K
   exact ⟨γ, hγ, h.comap_isoSetoid_eq_bfEquivSetoid fun c hc => (hb c hc).le⟩
 
-/-- **Level-by-level smallness bounds the isomorphism classes.** If the structures decoded from a
-set `K` of configurations on `ℕ` are small level by level (`TauCeti.BFSmall`), then `K` meets at
-most `ℵ₁` isomorphism classes. -/
+/-- *Level-by-level smallness bounds the isomorphism classes.* If the structures decoded from a set
+{lean}`K` of configurations on $`\mathbb{N}` are small level by level ({name}`TauCeti.BFSmall`),
+then {lean}`K` meets at most {lean}`ℵ₁` isomorphism classes. -/
 theorem BFSmall.mk_isoClasses_le_aleph_one {K : Set (RelationalConfiguration L ℕ)}
     (h : @BFSmall L _ K (fun _ => ℕ) fun c => c.val.toStructure) :
     #(Quotient ((isoSetoid L ℕ).comap (Subtype.val : K → _))) ≤ ℵ₁ := by

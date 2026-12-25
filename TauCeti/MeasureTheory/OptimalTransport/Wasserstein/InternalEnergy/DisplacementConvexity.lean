@@ -10,68 +10,77 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.InternalEnergy.
 import TauCeti.Analysis.Convex.McCannCondition
 import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 import TauCeti.MeasureTheory.OptimalTransport.Brenier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # McCann's displacement convexity of internal energies
 
-Let `E` be a real inner product space of finite dimension `n` with an additive Haar measure
-`ρ`, and let `U : ℝ → ℝ` satisfy `U 0 = 0` and **McCann's condition**:
+Let $`E` be a real inner product space of finite dimension $`n` with an additive Haar measure
+$`\rho`, and let $`U : \mathbb{R} \to \mathbb{R}` satisfy $`U(0) = 0` and *McCann's condition*:
 
-  `s ↦ sⁿ U(s⁻ⁿ)` is convex and nonincreasing on `(0, ∞)`.
+  $`s \mapsto s^n U(s^{-n})` is convex and nonincreasing on $`(0, \infty)`.
 
-For instance `U(r) = r log r`, `U(r) = rᵐ / (m - 1)` for `m > 1`, and, when `n ≥ 2`,
-`U(r) = -r^{1 - 1/n}` satisfy it. **McCann's theorem** says that the internal energy
-`𝓤(μ) = ∫ U(dμ/dρ) dρ + U'(∞) μˢ(E)` (`TauCeti.internalEnergy`) is convex along displacement
-interpolations. Here, for a convex
-`f : E → EReal` with real representative `F` and a σ-finite measure `μ ≪ ρ` carried by the interior
-`D` of the effective domain of `f`, the interpolant at time `t ∈ [0, 1]` is `μₜ = (Tₜ)₊ μ` with
-`Tₜ x = (1 - t) • x + t • ∇F x`, and
+For instance $`U(r) = r \log r`, $`U(r) = r^m / (m - 1)` for $`m > 1`, and, when $`n \ge 2`,
+$`U(r) = -r^{1 - 1/n}` satisfy it. *McCann's theorem* says that the internal energy
+$`\mathcal{U}(\mu) = \int U(d\mu/d\rho) \, d\rho + U'(\infty) \mu^s(E)`
+({name}`TauCeti.internalEnergy`) is convex along displacement interpolations. Here, for a convex
+$`f : E \to \operatorname{EReal}` with real representative $`F` and a σ-finite measure
+$`\mu \ll \rho` carried by the interior $`D` of the effective domain of $`f`, the interpolant at
+time $`t \in [0, 1]` is $`\mu_t = (T_t)_+ \mu` with $`T_t x = (1 - t) \cdot x + t \cdot \nabla F x`,
+and
 
-  `𝓤(μₜ) ≤ (1 - t) 𝓤(μ) + t 𝓤((∇F)₊ μ)`
-  (`TauCeti.internalEnergy_map_smul_add_smul_gradient_le`),
+  $`\mathcal{U}(\mu_t) \le (1 - t) \mathcal{U}(\mu) + t \mathcal{U}((\nabla F)_+ \mu)`
+  ({forward}`TauCeti.internalEnergy_map_smul_add_smul_gradient_le`),
 
-provided neither endpoint energy `𝓤(μ)`, `𝓤((∇F)₊ μ)` is `⊥`.
+provided neither endpoint energy $`\mathcal{U}(\mu)`, $`\mathcal{U}((\nabla F)_+ \mu)` is $`\bot`.
 
-When `∇F` is the Brenier map of `μ`, these interpolants form McCann's displacement interpolation,
-the quadratic Wasserstein geodesic from `μ` to its target, so under the same restriction on the
-endpoint energies the internal energy is convex along it
-(`TauCeti.WassersteinSpace.exists_isGeodesicSegment_convexAlong_internalEnergy`). The target need
-not be absolutely continuous: its singular part is charged at the recession constant `U'(∞)`, and
-the theorem holds with that convention.
+When $`\nabla F` is the Brenier map of $`\mu`, these interpolants form McCann's displacement
+interpolation, the quadratic Wasserstein geodesic from $`\mu` to its target, so under the same
+restriction on the endpoint energies the internal energy is convex along it
+({forward}`TauCeti.WassersteinSpace.exists_isGeodesicSegment_convexAlong_internalEnergy`). The
+target need not be absolutely continuous: its singular part is charged at the recession constant
+$`U'(\infty)`, and the theorem holds with that convention.
 
-The proof moves the time dependence of `𝓤(μₜ)` into the Jacobian of `Tₜ`. Write `r` for the density
-of `μ` and `H x` for the Alexandrov Hessian of `F`. For `t < 1` the interpolant is absolutely
-continuous with `𝓤(μₜ) = ∫_D Jₜ U(r / Jₜ) dρ`, where `Jₜ x = det ((1 - t) • 1 + t • H x)`
-(`TauCeti.internalEnergy_map_smul_add_smul_gradient`), by the change of variables of
-`TauCeti.lintegral_comp_rnDeriv_map_smul_add_smul_gradient`. At `t = 1`, the gradient collapses the
-degenerate set `{det (H x) = 0}` to a null set, which carries the singular part of `(∇F)₊ μ`
-(`TauCeti.singularPart_map_gradient_apply_univ`), and `𝓤((∇F)₊ μ)` is the integral over `D` of
-`J₁ U(r / J₁)`, or of `U'(∞) r` where `J₁ = 0` (`TauCeti.internalEnergy_map_gradient`).
+The proof moves the time dependence of $`\mathcal{U}(\mu_t)` into the Jacobian of $`T_t`. Write $`r`
+for the density of $`\mu` and $`H x` for the Alexandrov Hessian of $`F`. For $`t < 1` the
+interpolant is absolutely continuous with $`\mathcal{U}(\mu_t) = \int_D J_t U(r / J_t) \, d\rho`,
+where $`J_t x = \det ((1 - t) \cdot 1 + t \cdot H x)`
+({forward}`TauCeti.internalEnergy_map_smul_add_smul_gradient`), by the change of variables of
+{name}`TauCeti.lintegral_comp_rnDeriv_map_smul_add_smul_gradient`. At $`t = 1`, the gradient
+collapses the degenerate set $`\{\det(H(x)) = 0\}` to a null set, which carries the singular part of
+$`(\nabla F)_+ \mu` ({name}`TauCeti.singularPart_map_gradient_apply_univ`), and
+$`\mathcal{U}((\nabla F)_+ \mu)` is the integral over $`D` of $`J_1 U(r / J_1)`, or of
+$`U'(\infty) r` where $`J_1 = 0` ({forward}`TauCeti.internalEnergy_map_gradient`).
 
-Pointwise, `Jₜ U(r / Jₜ) = r φ(Jₜ^{1/n} r^{-1/n})` with `φ(s) = sⁿ U(s⁻ⁿ)`. By Minkowski's
-determinant inequality `t ↦ Jₜ^{1/n}` is concave (`LinearMap.concaveOn_det_rpow`), and a convex
-nonincreasing function of a concave function is convex. When `J₁ = 0`, the value `U'(∞) r` at
-`t = 1` is the limit of `r φ(s)` as `s → 0⁺`; it suffices that it bounds `r φ` from above, which
-holds because `U'(∞)` is the upper limit of `U(r) / r` as `r → ∞` and `U(r) / r = φ(r^{-1/n})`.
+Pointwise, $`J_t U(r / J_t) = r \varphi(J_t^{1/n} r^{-1/n})` with $`\varphi(s) = s^n U(s^{-n})`. By
+Minkowski's determinant inequality $`t \mapsto J_t^{1/n}` is concave
+({name (scope := "TauCeti.Analysis.Matrix.MinkowskiDeterminant")}`LinearMap.concaveOn_det_rpow`),
+and a convex nonincreasing function of a concave function is convex. When $`J_1 = 0`, the value
+$`U'(\infty) r` at $`t = 1` is the limit of $`r \varphi(s)` as $`s \to 0^+`; it suffices that it
+bounds $`r \varphi` from above, which holds because $`U'(\infty)` is the upper limit of $`U(r) / r`
+as $`r \to \infty` and $`U(r) / r = \varphi(r^{-1/n})`.
 
 ## Main statements
 
-* `TauCeti.internalEnergy_map_smul_add_smul_gradient`: the internal energy of an interpolant at
-  time `t < 1`, as an integral over the source.
-* `TauCeti.internalEnergy_map_gradient`: the internal energy of the endpoint `(∇F)₊ μ`, as an
-  integral over the source charging the degenerate set at the recession constant.
-* `TauCeti.internalEnergy_map_smul_add_smul_gradient_le`: **McCann's displacement convexity** of
-  the internal energy, when neither endpoint energy is `⊥`.
-* `TauCeti.WassersteinSpace.exists_isGeodesicSegment_convexAlong_internalEnergy`: for laws of
-  finite second moment, the first absolutely continuous, and neither of internal energy `⊥`, the
-  internal energy is convex along a geodesic of the quadratic Wasserstein space joining them, the
-  displacement interpolation of the Brenier map.
+* {forward}`TauCeti.internalEnergy_map_smul_add_smul_gradient`: the internal energy of an
+  interpolant at time $`t < 1`, as an integral over the source.
+* {forward}`TauCeti.internalEnergy_map_gradient`: the internal energy of the endpoint
+  $`(\nabla F)_+ \mu`, as an integral over the source charging the degenerate set at the recession
+  constant.
+* {forward}`TauCeti.internalEnergy_map_smul_add_smul_gradient_le`: *McCann's displacement convexity*
+  of the internal energy, when neither endpoint energy is $`\bot`.
+* {forward}`TauCeti.WassersteinSpace.exists_isGeodesicSegment_convexAlong_internalEnergy`: for laws
+  of finite second moment, the first absolutely continuous, and neither of internal energy $`\bot`,
+  the internal energy is convex along a geodesic of the quadratic Wasserstein space joining them,
+  the displacement interpolation of the Brenier map.
 
 ## References
 
-* R. J. McCann, *A convexity principle for interacting gases*, Adv. Math. 128 (1997), 153–179,
+* R. J. McCann, _A convexity principle for interacting gases_, Adv. Math. 128 (1997), 153–179,
   Theorem 2.2.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, American
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, American
   Mathematical Society, 2003, Theorem 5.15.
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Proposition 9.3.9.
@@ -88,9 +97,9 @@ section
 
 variable {X : Type*} [MeasurableSpace X] (ρ : Measure X) {U : ℝ → ℝ}
 
-/-- For a Jacobian `J ≥ 0` almost everywhere on a measurable `D`, the change of variables integrand
-`J * Φ (r / J)` with `Φ a = ofReal (ε * U a)` integrates to the integral of
-`ofReal (ε * J * U (r / J))` on `D`. -/
+/-- For a Jacobian $`J \ge 0` almost everywhere on a measurable {lean}`D`, the change of variables
+integrand $`J \cdot \Phi(r / J)` with $`\Phi(a) = \operatorname{ofReal}(\varepsilon U(a))`
+integrates to the integral of $`\operatorname{ofReal}(\varepsilon J U(r / J))` on {lean}`D`. -/
 private theorem setLIntegral_ofReal_mul_ofReal_eq_lintegral_ofReal_indicator {D : Set X}
     (hD : MeasurableSet D) {J : X → ℝ} (hJ : ∀ᵐ x ∂ρ, x ∈ D → 0 ≤ J x) (r : X → ℝ≥0∞) (ε : ℝ) :
     ∫⁻ x in D, ENNReal.ofReal (J x) * ENNReal.ofReal (ε * U (r x / ENNReal.ofReal (J x)).toReal)
@@ -111,17 +120,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {U : ℝ → ℝ}
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The degenerate set `S ∩ {x | det (H' x) = 0}` of a measurable `H'` on a measurable `S` is
-measurable. -/
+/-- The degenerate set {lean}`S ∩ {x | (H' x).det = 0}` of a measurable {lean}`H'` on a measurable
+{lean}`S` is measurable. -/
 private theorem measurableSet_inter_setOf_det_eq_zero {S : Set E} (hSm : MeasurableSet S)
     {H' : E → E →L[ℝ] E} (hH'm : Measurable H') : MeasurableSet (S ∩ {x | (H' x).det = 0}) :=
   hSm.inter (measurableSet_eq_fun (ContinuousLinearMap.continuous_det.measurable.comp hH'm)
     measurable_const)
 
 omit [BorelSpace E] in
-/-- If `μ ≪ ρ` gives no mass to the degenerate set `{x | det (H x) = 0}`, and `H` agrees on a
-measurable `S` with a measurable `H'`, then the density of `μ` vanishes almost everywhere on
-`S ∩ {x | det (H' x) = 0}`. -/
+/-- If $`\mu \ll \rho` gives no mass to the degenerate set {lean}`{x | (H x).det = 0}`, and
+{lean}`H` agrees on a measurable {lean}`S` with a measurable {lean}`H'`, then the density of
+{lean}`μ` vanishes almost everywhere on {lean}`S ∩ {x | (H' x).det = 0}`. -/
 private theorem ae_rnDeriv_eq_zero_of_measure_setOf_det_eq_zero {S : Set E}
     (hSm : MeasurableSet S) {H H' : E → E →L[ℝ] E} (hH'm : Measurable H')
     (hHS : ∀ x ∈ S, H x = H' x) {μ : Measure E} [μ.HaveLebesgueDecomposition ρ] (hμ : μ ≪ ρ)
@@ -135,9 +144,10 @@ private theorem ae_rnDeriv_eq_zero_of_measure_setOf_det_eq_zero {S : Set E}
   exact hx ⟨hxS, hx0⟩
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [ρ.IsAddHaarMeasure] in
-/-- The integrand of `internalEnergy_map_gradient` is almost everywhere strongly measurable when
-`r ≥ 0` and `U (max · 0)` are measurable, if `D` is, up to a null set, a measurable set `S` on which
-`H` agrees with a measurable `H'` and has nonnegative determinant. -/
+/-- The integrand of {forward}`internalEnergy_map_gradient` is almost everywhere strongly measurable
+when $`r \ge 0` and $`U (\max \cdot 0)` are measurable, if {lean}`D` is, up to a null set, a
+measurable set {lean}`S` on which {lean}`H` agrees with a measurable {lean}`H'` and has nonnegative
+determinant. -/
 private theorem aestronglyMeasurable_indicator_ite_det_eq_zero {D S : Set E}
     (hSm : MeasurableSet S) (hDS : D =ᵐ[ρ] S) {H H' : E → E →L[ℝ] E} (hH'm : Measurable H')
     (hHS : ∀ x ∈ S, H x = H' x) (hdet : ∀ x ∈ S, 0 ≤ (H x).det)
@@ -159,14 +169,15 @@ private theorem aestronglyMeasurable_indicator_ite_det_eq_zero {D S : Set E}
       max_eq_left (div_nonneg (hr0 x) (hHS x hxS ▸ hdet x hxS))]
   · simp [indicator_of_notMem hxS, indicator_of_notMem (mt hx.1 hxS)]
 
-/-- **The internal energy along the interpolation of a convex gradient.** Let `f : E → EReal` be
-convex (convex real epigraph, never `⊥`), with real representative `F` and `D` the interior of its
-effective domain, and let `H x` be, for almost every `x ∈ D`, a first-order expansion of the
-subdifferential of `f` at `x` (the Alexandrov Hessian). Let `μ` be a measure, absolutely
-continuous with respect to an additive Haar measure `ρ` and carried by `D`, and let `U 0 = 0`. For
-`0 ≤ t < 1`, the internal energy of the interpolant `μₜ = (Tₜ)₊ μ`,
-`Tₜ x = (1 - t) • x + t • ∇F x`, is the potential energy against `ρ` of
-`x ↦ Jₜ x * U(dμ/dρ (x) / Jₜ x)` on `D`, where `Jₜ x = det ((1 - t) • 1 + t • H x)`. -/
+/-- *The internal energy along the interpolation of a convex gradient.* Let {lean}`f : E → EReal` be
+convex (convex real epigraph, never $`\bot`), with real representative $`F` and $`D` the interior of
+its effective domain, and let $`H x` be, for almost every $`x \in D`, a first-order expansion of the
+subdifferential of {lean}`f` at $`x` (the Alexandrov Hessian). Let {lean}`μ` be a measure,
+absolutely continuous with respect to an additive Haar measure {lean}`ρ` and carried by $`D`, and
+let {lean}`U 0 = 0`. For $`0 \le t < 1`, the internal energy of the interpolant
+$`\mu_t = (T_t)_+ \mu`, $`T_t x = (1 - t) \cdot x + t \cdot \nabla F x`, is the potential energy
+against {lean}`ρ` of $`x \mapsto J_t x \cdot U(d\mu/d\rho(x) / J_t x)` on $`D`, where
+$`J_t x = \det ((1 - t) \cdot 1 + t \cdot H x)`. -/
 theorem internalEnergy_map_smul_add_smul_gradient (hU0 : U 0 = 0)
     (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂ρ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -202,14 +213,14 @@ theorem internalEnergy_map_smul_add_smul_gradient (hU0 : U 0 = 0)
     (map_smul_add_smul_gradient_absolutelyContinuous ρ hf hbot hμ hμD ht₀ ht₁)]
   exact potentialEnergy_eq_of_lintegral_eq hpos hneg
 
-/-- **The internal energy of the endpoint of the interpolation.** Under the hypotheses of
-`internalEnergy_map_smul_add_smul_gradient`, with `μ` σ-finite, let `L` be the recession constant of
-`U`, or any real number if `μ` gives no mass to the degenerate set `{x | det (H x) = 0}`. Then the
-internal energy of `(∇F)₊ μ` is the potential energy against `ρ` of the function equal on `D` to
-`det (H x) * U(dμ/dρ (x) / det (H x))` where `det (H x) ≠ 0`, and to `L * dμ/dρ (x)` where
-`det (H x) = 0`. The degenerate set carries the singular part of `(∇F)₊ μ`
-(`singularPart_map_gradient_apply_univ`), which the internal energy charges at the recession
-constant. -/
+/-- *The internal energy of the endpoint of the interpolation.* Under the hypotheses of
+{name}`internalEnergy_map_smul_add_smul_gradient`, with {lean}`μ` σ-finite, let {lean}`L` be the
+recession constant of {lean}`U`, or any real number if {lean}`μ` gives no mass to the degenerate set
+{lean}`{x | (H x).det = 0}`. Then the internal energy of $`(\nabla F)_+ \mu` is the potential energy
+against {lean}`ρ` of the function equal on $`D` to $`\det(H(x)) \cdot U(d\mu/d\rho(x) / \det(H(x)))`
+where $`\det(H(x)) \ne 0`, and to $`L \cdot d\mu/d\rho(x)` where $`\det(H(x)) = 0`. The degenerate
+set carries the singular part of $`(\nabla F)_+ \mu` ({name}`singularPart_map_gradient_apply_univ`),
+which the internal energy charges at the recession constant. -/
 theorem internalEnergy_map_gradient (hU0 : U 0 = 0) (hf : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hbot : ∀ x, f x ≠ ⊥) {H : E → E →L[ℝ] E}
     (hH : ∀ᵐ x ∂ρ, x ∈ interior {x | f x ≠ ⊤} → ∃ y, (fun p : E × E => p.2 - y - H x (p.1 - x))
@@ -275,8 +286,9 @@ theorem internalEnergy_map_gradient (hU0 : U 0 = 0) (hf : Convex ℝ {p : E × �
   · simpa only [EReal.coe_neg, EReal.coe_one, neg_one_mul] using hsum (-1)
 
 /-- McCann's displacement convexity of internal energies, for the endpoint formula of
-`internalEnergy_map_gradient` with a real `L`: the energy of the endpoint is the potential energy
-of the potential with `L * dμ/dρ` on the degenerate set `{x | det (H x) = 0}`. -/
+{name}`internalEnergy_map_gradient` with a real {lean}`L`: the energy of the endpoint is the
+potential energy of the potential with $`L \cdot d\mu/d\rho` on the degenerate set
+{lean}`{x | (H x).det = 0}`. -/
 private theorem internalEnergy_map_smul_add_smul_gradient_le_of_hessian [Nontrivial E]
     (hU0 : U 0 = 0)
     (hc : ConvexOn ℝ (Ioi 0) fun s : ℝ => s ^ finrank ℝ E * U (s ^ finrank ℝ E)⁻¹)
@@ -352,16 +364,18 @@ private theorem internalEnergy_map_smul_add_smul_le_of_subsingleton [Subsingleto
   rw [← EReal.right_distrib_of_nonneg (EReal.coe_nonneg.2 (sub_nonneg.2 ht.2))
     (EReal.coe_nonneg.2 ht.1), ← EReal.coe_add, sub_add_cancel, EReal.coe_one, one_mul]
 
-/-- **McCann's displacement convexity of internal energies.** Let `E` be a real inner product space
-of finite dimension `n` with an additive Haar measure `ρ`, and let `U : ℝ → ℝ` satisfy
-`U 0 = 0` and McCann's condition: `s ↦ sⁿ U(s⁻ⁿ)` is convex and nonincreasing on `(0, ∞)`. Let
-`f : E → EReal` be convex (convex real epigraph, never `⊥`), with real representative `F`, and let
-`μ` be a σ-finite measure, absolutely continuous with respect to `ρ` and carried by the interior of
-the effective domain of `f`. Then the internal energy is convex along the interpolation
-`μₜ = (Tₜ)₊ μ`, `Tₜ x = (1 - t) • x + t • ∇F x`:
-`𝓤(μₜ) ≤ (1 - t) 𝓤(μ) + t 𝓤((∇F)₊ μ)` for `t ∈ [0, 1]`, provided neither endpoint has energy `⊥`.
-The endpoint `(∇F)₊ μ` need not be absolutely continuous; its singular part is charged at the
-recession constant `U'(∞)`. -/
+/-- *McCann's displacement convexity of internal energies.* Let {lean}`E` be a real inner product
+space of finite dimension $`n` with an additive Haar measure {lean}`ρ`, and let
+$`U : \mathbb{R} \to \mathbb{R}` satisfy {lean}`U 0 = 0` and McCann's condition:
+$`s \mapsto s^n U(s^{-n})` is convex and nonincreasing on $`(0, \infty)`. Let {lean}`f : E → EReal`
+be convex (convex real epigraph, never $`\bot`), with real representative $`F`, and let {lean}`μ` be
+a σ-finite measure, absolutely continuous with respect to {lean}`ρ` and carried by the interior of
+the effective domain of {lean}`f`. Then the internal energy is convex along the interpolation
+$`\mu_t = (T_t)_+ \mu`, $`T_t x = (1 - t) \cdot x + t \cdot \nabla F x`:
+$`\mathcal{U}(\mu_t) \le (1 - t) \mathcal{U}(\mu) + t \mathcal{U}((\nabla F)_+ \mu)` for
+$`t \in [0, 1]`, provided neither endpoint has energy $`\bot`. The endpoint $`(\nabla F)_+ \mu` need
+not be absolutely continuous; its singular part is charged at the recession constant $`U'(\infty)`.
+-/
 theorem internalEnergy_map_smul_add_smul_gradient_le (hU0 : U 0 = 0)
     (hc : ConvexOn ℝ (Ioi 0) fun s : ℝ => s ^ finrank ℝ E * U (s ^ finrank ℝ E)⁻¹)
     (ha : AntitoneOn (fun s : ℝ => s ^ finrank ℝ E * U (s ^ finrank ℝ E)⁻¹) (Ioi 0))
@@ -409,12 +423,12 @@ theorem internalEnergy_map_smul_add_smul_gradient_le (hU0 : U 0 = 0)
       (ne_bot_of_le_ne_bot (EReal.coe_ne_bot _)
         (pow_mul_apply_inv_pow_le_recessionConstant (finrank_pos.ne') ha one_pos))).symm
 
-/-- **McCann's displacement convexity in the quadratic Wasserstein space.** Let `E` be a real
-inner product space of finite dimension `n` with an additive Haar measure `ρ`, and let `U`
-satisfy `U 0 = 0` and McCann's condition: `s ↦ sⁿ U(s⁻ⁿ)` is convex and nonincreasing on
-`(0, ∞)`. For laws `μ, ν` of finite second moment with `μ ≪ ρ`, the internal energy is convex along
-McCann's displacement interpolation, a geodesic of `P₂(E)` from `μ` to `ν`, provided neither
-endpoint has energy `⊥`. -/
+/-- *McCann's displacement convexity in the quadratic Wasserstein space.* Let {lean}`E` be a real
+inner product space of finite dimension $`n` with an additive Haar measure {lean}`ρ`, and let
+{lean}`U` satisfy {lean}`U 0 = 0` and McCann's condition: $`s \mapsto s^n U(s^{-n})` is convex and
+nonincreasing on $`(0, \infty)`. For laws $`\mu, \nu` of finite second moment with $`\mu \ll \rho`,
+the internal energy is convex along McCann's displacement interpolation, a geodesic of $`P_2(E)`
+from {lean}`μ` to {lean}`ν`, provided neither endpoint has energy $`\bot`. -/
 theorem WassersteinSpace.exists_isGeodesicSegment_convexAlong_internalEnergy (hU0 : U 0 = 0)
     (hc : ConvexOn ℝ (Ioi 0) fun s : ℝ => s ^ finrank ℝ E * U (s ^ finrank ℝ E)⁻¹)
     (ha : AntitoneOn (fun s : ℝ => s ^ finrank ℝ E * U (s ^ finrank ℝ E)⁻¹) (Ioi 0))

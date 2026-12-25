@@ -7,41 +7,45 @@ module
 
 public import TauCeti.ModelTheory.Algebra.Group.QuantifierFree
 public import TauCeti.ModelTheory.Algebra.Group.SystemFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existential and universal group formulas as solution statements
 
-An existential formula `∃ y₁ … ∃ y_k, φ` in the group language with named coefficients, with
-`φ` quantifier-free, holds exactly when one of its finitely many systems of word equations and
-inequations `FirstOrder.Language.BoundedFormula.eqIneqSystems` has a solution, the witnesses
-`y₁, …, y_k` being variables of the systems. Dually, a universal formula `∀ y₁ … ∀ y_k, φ` holds
-exactly when none of the finitely many systems of its negation has a solution. The systems depend
-only on the formula, not on the group or on the interpretation of the coefficients.
+An existential formula $`\exists y_1 \ldots \exists y_k, \varphi` in the group language with named
+coefficients, with $`\varphi` quantifier-free, holds exactly when one of its finitely many systems
+of word equations and inequations {name}`FirstOrder.Language.BoundedFormula.eqIneqSystems` has a
+solution, the witnesses $`y_1, \ldots, y_k` being variables of the systems. Dually, a universal
+formula $`\forall y_1 \ldots \forall y_k, \varphi` holds exactly when none of the finitely many
+systems of its negation has a solution. The systems depend only on the formula, not on the group or
+on the interpretation of the coefficients.
 
 For sentences this identifies the existential and universal theories of a group with
 coefficients with solvability statements for finite families of equation–inequation systems.
 
 ## Main results
 
-* `FirstOrder.Language.group.existential_iff_systems` and
-  `FirstOrder.Language.group.universal_iff_systems`: the reductions for bounded formulas, the
-  free variables and the values of the outer bound variables being parameters.
-* `FirstOrder.Language.group.existential_iff_solution`: an existential sentence holds exactly
-  when one of its systems has a solution.
-* `FirstOrder.Language.group.universal_iff_no_solution`: a universal sentence holds exactly
+* {forward}`FirstOrder.Language.group.existential_iff_systems` and
+  {forward}`FirstOrder.Language.group.universal_iff_systems`: the reductions for bounded formulas,
+  the free variables and the values of the outer bound variables being parameters.
+* {forward}`FirstOrder.Language.group.existential_iff_solution`: an existential sentence holds
+  exactly when one of its systems has a solution.
+* {forward}`FirstOrder.Language.group.universal_iff_no_solution`: a universal sentence holds exactly
   when no system of its negation has a solution.
-* `TauCeti.EqIneqSystem.noSolutionSentence`: conversely, for a system of equations and
-  inequations in `n` variables with coefficient names `A`, a universal sentence of the group
-  language with coefficient names `A` saying that the system has no solution.
-* `TauCeti.EqIneqSystem.exists_isSolution_of_forall_isUniversal`: if every universal sentence
-  true in `H` holds in `K`, every system solvable in `K` is solvable in `H`, whatever its type of
-  variables.
-* `FirstOrder.Language.group.noSolutionSentence`: the same sentence without coefficients, for
-  finite sets of words `E` and `I` in `n` variables: no `n`-tuple satisfies `e = 1` for `e ∈ E`
-  and `i ≠ 1` for `i ∈ I`.
+* {forward}`TauCeti.EqIneqSystem.noSolutionSentence`: conversely, for a system of equations and
+  inequations in $`n` variables with coefficient names $`A`, a universal sentence of the group
+  language with coefficient names $`A` saying that the system has no solution.
+* {forward}`TauCeti.EqIneqSystem.exists_isSolution_of_forall_isUniversal`: if every universal
+  sentence true in $`H` holds in $`K`, every system solvable in $`K` is solvable in $`H`, whatever
+  its type of variables.
+* {forward}`FirstOrder.Language.group.noSolutionSentence`: the same sentence without coefficients,
+  for finite sets of words $`E` and $`I` in $`n` variables: no $`n`-tuple satisfies $`e = 1` for
+  $`e \in E` and $`i \ne 1` for $`i \in I`.
 
 The reduction of existential and universal sentences to systems of equations and inequations
-follows Kharlampovich and Myasnikov, *Implicit function theorem over free groups*, §2.3.
+follows Kharlampovich and Myasnikov, _Implicit function theorem over free groups_, §2.3.
 -/
 
 public section
@@ -52,11 +56,11 @@ open FirstOrder TauCeti
 
 variable {X A : Type*} {n : ℕ}
 
-/-- An existential group formula holds at the values `xs` of its bound variables exactly when
-some assignment `w` of the numbered variables that extends `xs` solves one of its finitely many
-systems `φ.eqIneqSystems`: the witnesses of the existential quantifiers are the further values of
-`w`. The systems depend only on the formula, so the equivalence holds uniformly in every group
-and every interpretation `c` of the coefficient names. -/
+/-- An existential group formula holds at the values {lean}`xs` of its bound variables exactly when
+some assignment $`w` of the numbered variables that extends {lean}`xs` solves one of its finitely
+many systems {lean}`φ.eqIneqSystems`: the witnesses of the existential quantifiers are the further
+values of $`w`. The systems depend only on the formula, so the equivalence holds uniformly in every
+group and every interpretation {lean}`c` of the coefficient names. -/
 theorem existential_iff_systems {φ : Language.group[[A]].BoundedFormula X n}
     (hφ : φ.IsExistential) {G : Type*} [Group G] (v : X → G) (c : A → G) (xs : Fin n → G) :
     letI : Language.group.Structure G := TauCeti.Group.structureOfGroup G
@@ -76,10 +80,10 @@ theorem existential_iff_systems {φ : Language.group[[A]].BoundedFormula X n}
   | ex _ ih =>
     simp [ih, Fin.forall_fin_succ']
 
-/-- A universal group formula holds at the values `xs` of its bound variables exactly when no
-assignment `w` of the numbered variables that extends `xs` solves one of the finitely many
-systems `φ.not.eqIneqSystems` of its negation. The systems depend only on the formula, so the
-equivalence holds uniformly in every group and every interpretation `c` of the coefficient
+/-- A universal group formula holds at the values {lean}`xs` of its bound variables exactly when no
+assignment $`w` of the numbered variables that extends {lean}`xs` solves one of the finitely many
+systems {lean}`φ.not.eqIneqSystems` of its negation. The systems depend only on the formula, so the
+equivalence holds uniformly in every group and every interpretation {lean}`c` of the coefficient
 names. -/
 theorem universal_iff_systems {φ : Language.group[[A]].BoundedFormula X n}
     (hφ : φ.IsUniversal) {G : Type*} [Group G] (v : X → G) (c : A → G) (xs : Fin n → G) :
@@ -98,8 +102,8 @@ theorem universal_iff_systems {φ : Language.group[[A]].BoundedFormula X n}
     simp only [BoundedFormula.realize_all, ih, BoundedFormula.eqIneqSystems_not_all, ← not_exists]
     exact not_congr (by simp [Fin.forall_fin_succ'])
 
-/-- For a sentence, an assignment of the numbered variables solving one of the systems `L` is the
-same as an assignment of all the variables `Empty ⊕ ℕ` solving one of them. -/
+/-- For a sentence, an assignment of the numbered variables solving one of the systems {lean}`L` is
+the same as an assignment of all the variables {lean}`Empty ⊕ ℕ` solving one of them. -/
 private theorem exists_isSolution_sumElim_default_iff {G : Type*} [Group G]
     (L : List (EqIneqSystem (Empty ⊕ ℕ) A)) (c : A → G) :
     (∃ w : ℕ → G, (∀ i : Fin 0, w i = (default : Fin 0 → G) i) ∧
@@ -110,8 +114,8 @@ private theorem exists_isSolution_sumElim_default_iff {G : Type*} [Group G]
   rwa [Subsingleton.elim default (v ∘ Sum.inl), Sum.elim_comp_inl_inr]
 
 /-- An existential group sentence holds exactly when one of its finitely many word
-equation–inequation systems `σ.eqIneqSystems` has a solution. The systems depend only on the
-sentence, not on the group or on the interpretation `c` of the coefficient names. -/
+equation–inequation systems {lean}`σ.eqIneqSystems` has a solution. The systems depend only on the
+sentence, not on the group or on the interpretation {lean}`c` of the coefficient names. -/
 theorem existential_iff_solution
     {σ : Language.group[[A]].Sentence} (hσ : σ.IsExistential) {G : Type*} [Group G] (c : A → G) :
     letI : Language.group.Structure G := TauCeti.Group.structureOfGroup G
@@ -123,8 +127,8 @@ theorem existential_iff_solution
     exists_isSolution_sumElim_default_iff]
 
 /-- A universal group sentence holds exactly when none of the finitely many word
-equation–inequation systems `σ.not.eqIneqSystems` of its negation has a solution. The systems
-depend only on the sentence, not on the group or on the interpretation `c` of the coefficient
+equation–inequation systems {lean}`σ.not.eqIneqSystems` of its negation has a solution. The systems
+depend only on the sentence, not on the group or on the interpretation {lean}`c` of the coefficient
 names. -/
 theorem universal_iff_no_solution
     {σ : Language.group[[A]].Sentence} (hσ : σ.IsUniversal) {G : Type*} [Group G] (c : A → G) :
@@ -176,24 +180,24 @@ open FirstOrder FirstOrder.Language
 
 variable {A : Type*} {n : ℕ}
 
-/-- The universal sentence of the group language with coefficient names `A` saying that the
-system `S` of equations and inequations in the variables `Fin n` has no solution: the negation
-of the formula of `S`, with its variables universally quantified. -/
+/-- The universal sentence of the group language with coefficient names {lean}`A` saying that the
+system {lean}`S` of equations and inequations in the variables {lean}`Fin n` has no solution: the
+negation of the formula of {lean}`S`, with its variables universally quantified. -/
 noncomputable def noSolutionSentence (S : EqIneqSystem (Fin n) A) : Language.group[[A]].Sentence :=
   (BoundedFormula.relabel Sum.inr S.toFormula).not.alls
 
-/-- The sentence `S.noSolutionSentence` is the negation of the formula of `S`, with its variables
-universally quantified. -/
+/-- The sentence {lean}`S.noSolutionSentence` is the negation of the formula of {lean}`S`, with its
+variables universally quantified. -/
 theorem noSolutionSentence_def (S : EqIneqSystem (Fin n) A) :
     S.noSolutionSentence = (BoundedFormula.relabel Sum.inr S.toFormula).not.alls := (rfl)
 
-/-- The sentence `S.noSolutionSentence` is universal. -/
+/-- The sentence {lean}`S.noSolutionSentence` is universal. -/
 theorem isUniversal_noSolutionSentence (S : EqIneqSystem (Fin n) A) :
     S.noSolutionSentence.IsUniversal :=
   (S.isQF_toFormula.relabel Sum.inr).not.isUniversal.alls
 
-/-- A group, with the coefficient names `A` read through `c`, satisfies `S.noSolutionSentence`
-exactly when the system `S` has no solution in it. -/
+/-- A group, with the coefficient names {lean}`A` read through {lean}`c`, satisfies
+{lean}`S.noSolutionSentence` exactly when the system {lean}`S` has no solution in it. -/
 @[simp]
 theorem realize_noSolutionSentence {G : Type*} [Group G] (S : EqIneqSystem (Fin n) A) (c : A → G) :
     letI : Language.group.Structure G := TauCeti.Group.structureOfGroup G
@@ -204,9 +208,9 @@ theorem realize_noSolutionSentence {G : Type*} [Group G] (S : EqIneqSystem (Fin 
   simp [noSolutionSentence_def, Sentence.Realize, Formula.realize_relabel_sumInr,
     -BoundedFormula.realize_relabel]
 
-/-- If every universal sentence of the group language with coefficient names `A` that holds in `H`
-also holds in `K`, then every system of equations and inequations with a solution in `K` has a
-solution in `H`. -/
+/-- If every universal sentence of the group language with coefficient names {lean}`A` that holds in
+{lean}`H` also holds in {lean}`K`, then every system of equations and inequations with a solution in
+{lean}`K` has a solution in {lean}`H`. -/
 theorem exists_isSolution_of_forall_isUniversal {X K H : Type*} [Group K] [Group H] {cK : A → K}
     {cH : A → H} (h : letI : Language.group.Structure K := TauCeti.Group.structureOfGroup K
       letI : (Language.constantsOn A).Structure K := Language.constantsOn.structure cK
@@ -248,25 +252,25 @@ open FirstOrder TauCeti
 
 variable {n : ℕ}
 
-/-- The universal sentence of the group language without coefficients saying that no `n`-tuple
-`x` of group elements satisfies the equations `e(x) = 1` for `e ∈ E` and the inequations
-`i(x) ≠ 1` for `i ∈ I`: the sentence `EqIneqSystem.noSolutionSentence` of this system with no
-coefficient names, read in the group language without constants. -/
+/-- The universal sentence of the group language without coefficients saying that no {lean}`n`-tuple
+$`x` of group elements satisfies the equations $`e(x) = 1` for $`e \in E` and the inequations
+$`i(x) \ne 1` for $`i \in I`: the sentence {name}`EqIneqSystem.noSolutionSentence` of this system
+with no coefficient names, read in the group language without constants. -/
 noncomputable def noSolutionSentence (E I : Finset (FreeGroup (Fin n))) :
     Language.group.Sentence :=
   (LEquiv.addEmptyConstants Language.group Empty).invLHom.onSentence
     (EqIneqSystem.noSolutionSentence
       ⟨E.toList.map (FreeGroup.map Sum.inl), I.toList.map (FreeGroup.map Sum.inl)⟩)
 
-/-- The sentence `noSolutionSentence E I` is the sentence `EqIneqSystem.noSolutionSentence` of
-the system with equations `E` and inequations `I` and no coefficient names, read in the group
-language without constants. -/
+/-- The sentence {lean}`noSolutionSentence E I` is the sentence
+{name}`EqIneqSystem.noSolutionSentence` of the system with equations {lean}`E` and inequations
+{lean}`I` and no coefficient names, read in the group language without constants. -/
 theorem noSolutionSentence_def (E I : Finset (FreeGroup (Fin n))) :
     noSolutionSentence E I = (LEquiv.addEmptyConstants Language.group Empty).invLHom.onSentence
       (EqIneqSystem.noSolutionSentence
         ⟨E.toList.map (FreeGroup.map Sum.inl), I.toList.map (FreeGroup.map Sum.inl)⟩) := (rfl)
 
-/-- The sentence `noSolutionSentence E I` is universal. -/
+/-- The sentence {lean}`noSolutionSentence E I` is universal. -/
 theorem isUniversal_noSolutionSentence (E I : Finset (FreeGroup (Fin n))) :
     (noSolutionSentence E I).IsUniversal :=
   (EqIneqSystem.isUniversal_noSolutionSentence _).onBoundedFormula _
@@ -275,8 +279,8 @@ section NoSolution
 
 attribute [local instance] TauCeti.Group.structureOfGroup
 
-/-- A group satisfies `noSolutionSentence E I` exactly when no tuple solves the equations `E`
-and the inequations `I`. -/
+/-- A group satisfies {lean}`noSolutionSentence E I` exactly when no tuple solves the equations
+{lean}`E` and the inequations {lean}`I`. -/
 @[simp] theorem realize_noSolutionSentence {G : Type*} [Group G]
     (E I : Finset (FreeGroup (Fin n))) :
     G ⊨ noSolutionSentence E I ↔
@@ -294,16 +298,19 @@ and the inequations `I`. -/
   rw [noSolutionSentence_def, LHom.realize_onSentence, EqIneqSystem.realize_noSolutionSentence]
   simp [EqIneqSystem.isSolution_iff, heval]
 
-/-- With a single inequation `w ≠ 1`, the sentence `noSolutionSentence E {w}` is the universal
-implication `∀ x, (⋀ e ∈ E, e(x) = 1) → w(x) = 1`: a group satisfies it exactly when `w` vanishes
-at every tuple at which all words of `E` vanish. -/
+/-- With a single inequation $`w \ne 1`, the sentence {lean}`noSolutionSentence E {w}` is the
+universal implication $`\forall x, \left(\bigwedge_{e \in E} e(x) = 1\right) \to w(x) = 1`: a group
+satisfies it exactly when {lean}`w` vanishes at every tuple at which all words of {lean}`E` vanish.
+-/
 theorem realize_noSolutionSentence_singleton {G : Type*} [Group G]
     (E : Finset (FreeGroup (Fin n))) (w : FreeGroup (Fin n)) : G ⊨ noSolutionSentence E {w} ↔
       ∀ x : Fin n → G, (∀ e ∈ E, FreeGroup.lift x e = 1) → FreeGroup.lift x w = 1 := by
   simp
 
-/-- A consequence `w` of the relators `E`, that is an element of their normal closure, vanishes
-wherever `E` does, in every group: every group satisfies `∀ x, E(x) = 1 → w(x) = 1`. -/
+/-- A consequence {lean}`w` of the relators {lean}`E`, that is an element of their normal closure,
+vanishes wherever {lean}`E` does, in every group: every group satisfies
+$`\forall x, E(x) = 1 \to w(x) = 1`.
+-/
 theorem realize_noSolutionSentence_singleton_of_mem_normalClosure {G : Type*} [Group G]
     {E : Finset (FreeGroup (Fin n))} {w : FreeGroup (Fin n)}
     (hw : w ∈ Subgroup.normalClosure (E : Set (FreeGroup (Fin n)))) :

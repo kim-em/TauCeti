@@ -7,22 +7,24 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Finite Ehrenfeucht–Fraïssé strategies
 
-`EFStrategy L k a b` is a winning strategy for Duplicator for `k` more rounds, starting with
-paired tuples `a` and `b`. At each round Spoiler chooses an element of either structure and
-Duplicator supplies a matching element and a continuation strategy. Atomic agreement is checked
-also at the initial position, so empty structures with different nullary relations cannot win
-by having no legal moves.
+{forward}`TauCeti.EFStrategy` for $`L`, $`k`, $`a` and $`b` is a winning strategy for Duplicator for
+$`k` more rounds, starting with paired tuples $`a` and $`b`. At each round Spoiler chooses an
+element of either structure and Duplicator supplies a matching element and a continuation strategy.
+Atomic agreement is checked also at the initial position, so empty structures with different nullary
+relations cannot win by having no legal moves.
 
-Existence of a strategy is equivalent to finite-level `BFEquiv`. The strategy is data, rather
-than just the alternating-quantifier condition: its branches specify responses to every move.
-Different finite lengths need not choose compatible responses; a coherent infinite strategy is
-a separate object.
+Existence of a strategy is equivalent to finite-level {name}`TauCeti.BFEquiv`. The strategy is data,
+rather than just the alternating-quantifier condition: its branches specify responses to every move.
+Different finite lengths need not choose compatible responses; a coherent infinite strategy is a
+separate object.
 
 The game interpretation is the classical Ehrenfeucht–Fraïssé interpretation of back-and-forth
-relations; see Wilfrid Hodges, *Model Theory* (1993), the treatment of back-and-forth games.
+relations; see Wilfrid Hodges, _Model Theory_ (1993), the treatment of back-and-forth games.
 -/
 
 public section
@@ -73,7 +75,7 @@ theorem dropLast_succ (h : SameAtomicType (L := L) a b) (f : M → N) (g : N →
     dropLast (.succ h f g fc gc) =
       .succ h f g (fun x => dropLast (fc x)) (fun y => dropLast (gc y)) := (rfl)
 
-/-- A winning `k`-round strategy implies back-and-forth equivalence at level `k`. -/
+/-- A winning {lean}`k`-round strategy implies back-and-forth equivalence at level {lean}`k`. -/
 theorem bfEquiv (s : EFStrategy L k a b) : BFEquiv (L := L) (k : Ordinal.{o}) n a b := by
   induction k generalizing n with
   | zero =>
@@ -103,7 +105,7 @@ theorem nonempty_iff_bfEquiv :
       (fun x => Classical.choice (ih (Classical.choose_spec (hs.2.1 x))))
       (fun y => Classical.choice (ih (Classical.choose_spec (hs.2.2 y))))⟩
 
-/-- An unrelated winning strategy for every finite length amounts only to level-`ω`
+/-- An unrelated winning strategy for every finite length amounts only to level-$`\omega`
 back-and-forth equivalence. No compatibility between these strategies is imposed. -/
 theorem nonempty_family_iff_bfEquiv_omega0 :
     Nonempty (∀ k : ℕ, EFStrategy L k a b) ↔

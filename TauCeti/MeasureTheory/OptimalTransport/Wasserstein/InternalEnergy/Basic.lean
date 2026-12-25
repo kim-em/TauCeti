@@ -10,84 +10,97 @@ public import TauCeti.Analysis.Convex.Recession.Constant
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.PotentialEnergy
 import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal energy and the signed Boltzmann entropy
 
-The *internal energy* of a measure `μ` relative to a reference measure `m`, for a density function
-`U : ℝ → ℝ`, is
+The _internal energy_ of a measure $`\mu` relative to a reference measure $`m`, for a density
+function $`U : \mathbb{R} \to \mathbb{R}`, is
 
-`∫ U(ρ) dm + U'(∞) μˢ(X)`,
+$`\int U(\rho)\, dm + U'(\infty)\, \mu^s(X)`,
 
-where `μ = ρ m + μˢ` is the Lebesgue decomposition of `μ` with respect to `m` and `U'(∞)` is the
-recession constant of `U` (`TauCeti.recessionConstant`). It is the third basic energy on the
-Wasserstein space, with the potential and interaction energies; its Wasserstein gradient flows are
-the nonlinear diffusion equations.
+where $`\mu = \rho m + \mu^s` is the Lebesgue decomposition of $`\mu` with respect to $`m` and
+$`U'(\infty)` is the recession constant of $`U` ({name}`TauCeti.recessionConstant`). It is the third
+basic energy on the Wasserstein space, with the potential and interaction energies; its Wasserstein
+gradient flows are the nonlinear diffusion equations.
 
-Neither integrand need be integrable and `U'(∞)` may be infinite, so the energy takes values in
-`EReal`, with the convention of `TauCeti.potentialEnergy`: the positive contributions
-`∫ U(ρ)⁺ dm + (U'(∞))⁺ μˢ(X)` and the negative ones `∫ U(ρ)⁻ dm + (U'(∞))⁻ μˢ(X)` are summed
-separately in `ℝ≥0∞`, and the energy is `⊤` when the positive sum is infinite and their difference
-otherwise (`TauCeti.internalEnergy`). For an absolutely continuous measure it is the potential
-energy of `U(ρ)` against `m` (`TauCeti.internalEnergy_of_absolutelyContinuous`), and it does not
-depend on the chosen density (`TauCeti.internalEnergy_withDensity`).
-Transporting the Lebesgue decomposition by a measurable equivalence gives
-`MeasurableEquiv.internalEnergy_map`.
+Neither integrand need be integrable and $`U'(\infty)` may be infinite, so the energy takes values
+in {name}`EReal`, with the convention of {name}`TauCeti.potentialEnergy`: the positive contributions
+$`\int U(\rho)^+\, dm + (U'(\infty))^+\, \mu^s(X)` and the negative ones
+$`\int U(\rho)^-\, dm + (U'(\infty))^-\, \mu^s(X)` are summed separately in $`\mathbb{R}\ge0\infty`,
+and the energy is {lean}`(⊤ : EReal)` when the positive sum is infinite and their difference
+otherwise ({forward}`TauCeti.internalEnergy`). For an absolutely continuous measure it is the
+potential energy of $`U(\rho)` against $`m`
+({forward}`TauCeti.internalEnergy_of_absolutelyContinuous`), and it does not depend on the chosen
+density ({forward}`TauCeti.internalEnergy_withDensity`). Transporting the Lebesgue decomposition by
+a measurable equivalence gives {forward}`MeasurableEquiv.internalEnergy_map`.
 
-The formula needs a Lebesgue decomposition of `μ` whose density `ρ` is finite `m`-almost
-everywhere. Both hold when `μ` and `m` are σ-finite (`Measure.rnDeriv_ne_top`), in particular for
+The formula needs a Lebesgue decomposition of $`\mu` whose density $`\rho` is finite $`m`-almost
+everywhere. Both hold when $`\mu` and $`m` are σ-finite
+({name (full := MeasureTheory.Measure.rnDeriv_ne_top)}`Measure.rnDeriv_ne_top`), in particular for
 finite measures against a finite reference or against Lebesgue measure, and this is the intended
-domain. For other measures Mathlib's `Measure.rnDeriv` and `Measure.singularPart` are junk values,
-and so is the internal energy.
+domain. For other measures Mathlib's {name (full := MeasureTheory.Measure.rnDeriv)}`Measure.rnDeriv`
+and {name (full := MeasureTheory.Measure.singularPart)}`Measure.singularPart` are junk values, and
+so is the internal energy.
 
-The *Boltzmann entropy* `Ent_m(μ)` is the internal energy for `U(r) = r log r`
-(`TauCeti.boltzmannEntropy`). Its recession constant is `⊤`. If `μ` has a Lebesgue decomposition
-with respect to `m`, a nonzero singular part gives entropy `⊤`. For an absolutely continuous input
-the entropy is `∫ ρ log ρ dm` with the conventions above. An infinite reference measure such as
-Lebesgue measure allows entropy `⊥`. Against a finite reference measure it is never `⊥`. For finite
+The _Boltzmann entropy_ $`\operatorname{Ent}_m(\mu)` is the internal energy for $`U(r) = r \log r`
+({forward}`TauCeti.boltzmannEntropy`). Its recession constant is {lean}`(⊤ : EReal)`. If $`\mu` has
+a Lebesgue decomposition with respect to $`m`, a nonzero singular part gives entropy
+{lean}`(⊤ : EReal)`. For an absolutely continuous input the entropy is $`\int \rho \log \rho\, dm`
+with the conventions above. An infinite reference measure such as Lebesgue measure allows entropy
+{lean}`(⊥ : EReal)`. Against a finite reference measure it is never {lean}`(⊥ : EReal)`. For finite
 measures it is Mathlib's Kullback–Leibler divergence up to the mass correction:
-`klDiv μ m = Ent_m(μ) + m(X) - μ(X)` (`TauCeti.klDiv_eq_boltzmannEntropy_add_sub`).
+$`\operatorname{klDiv}(\mu, m) = \operatorname{Ent}_m(\mu) + m(X) - \mu(X)`
+({forward}`TauCeti.klDiv_eq_boltzmannEntropy_add_sub`).
 
-Changing the reference measure to a Gibbs measure `m.tilted f = Z⁻¹ exp(f) m`, with
-`Z = ∫ exp f dm` finite, shifts the entropy by a potential energy and a free energy:
-`Ent_{m.tilted f}(μ) = Ent_m(μ) - ∫ f dμ + μ(X) log Z` (`TauCeti.boltzmannEntropy_tilted`). This
-is how the entropy against an infinite reference is controlled: for `f x = -a d(x, x₀)²` with
-`exp f` integrable against a nonzero `m`, the tilted reference is a probability measure, and the
-entropy of a law with finite second moment is a relative entropy minus a moment and a constant, in
-particular never `⊥`.
+Changing the reference measure to a Gibbs measure
+$`\operatorname{tilted}(m, f) = Z^{-1} \exp(f)\, m`, with $`Z = \int \exp f\, dm` finite, shifts the
+entropy by a potential energy and a free energy:
+$`\operatorname{Ent}_{\operatorname{tilted}(m, f)}(\mu) = \operatorname{Ent}_m(\mu) - \int f\, d\mu + \mu(X) \log Z`
+({forward}`TauCeti.boltzmannEntropy_tilted`). This is how the entropy against an infinite reference
+is controlled: for $`f x = -a d(x, x_0)^2` with $`\exp f` integrable against a nonzero $`m`, the
+tilted reference is a probability measure, and the entropy of a law with finite second moment is a
+relative entropy minus a moment and a constant, in particular never {lean}`(⊥ : EReal)`.
 
 ## Main definitions
 
-* `TauCeti.internalEnergy U m μ`: the internal energy of `μ` relative to `m`, as an extended real.
-* `TauCeti.boltzmannEntropy m μ`: the signed Boltzmann entropy `Ent_m(μ)`.
+* {forward_lean}`TauCeti.internalEnergy U m μ`: the internal energy of $`\mu` relative to $`m`,
+  as an extended real.
+* {forward_lean}`TauCeti.boltzmannEntropy m μ`: the signed Boltzmann entropy
+  $`\operatorname{Ent}_m(\mu)`.
 
 ## Main results
 
-* `TauCeti.internalEnergy_of_absolutelyContinuous`, `TauCeti.internalEnergy_withDensity`: the
-  internal energy of an absolutely continuous measure is the potential energy of `U(ρ)`, for any
-  density `ρ`.
-* `TauCeti.internalEnergy_eq_potentialEnergy_add`: for a real recession constant and finite singular
-  mass, the internal energy is `∫ U(ρ) dm + U'(∞) μˢ(X)`.
-* `TauCeti.boltzmannEntropy_eq_top_iff`, `TauCeti.boltzmannEntropy_eq_bot_iff`,
-  `TauCeti.integrable_mul_log_iff_boltzmannEntropy_ne_top_and_ne_bot`: when the entropy is `⊤`,
-  `⊥`, or finite.
-* `TauCeti.klDiv_eq_boltzmannEntropy_add_sub`: `klDiv μ m = Ent_m(μ) + m(X) - μ(X)` for finite
-  measures.
-* `TauCeti.boltzmannEntropy_eq_potentialEnergy_llr`: for `μ ≪ m`, the entropy is `∫ log ρ dμ`.
-* `TauCeti.boltzmannEntropy_smul_left`: rescaling the reference by `c` shifts the entropy by
-  `-μ(X) log c`.
-* `TauCeti.boltzmannEntropy_withDensity_ofReal_left`: changing the reference to `g m` shifts the
-  entropy by `-∫ log g dμ`.
-* `TauCeti.boltzmannEntropy_tilted`, `TauCeti.klDiv_tilted_eq_boltzmannEntropy`: change of
-  reference to a Gibbs measure.
-* `TauCeti.boltzmannEntropy_ne_bot_of_integrable_exp`: the entropy is not `⊥` when some `exp f`
-  is integrable against `m` and `f` is integrable against `μ`.
+* {forward}`TauCeti.internalEnergy_of_absolutelyContinuous`,
+  {forward}`TauCeti.internalEnergy_withDensity`: the internal energy of an absolutely continuous
+  measure is the potential energy of $`U(\rho)`, for any density $`\rho`.
+* {forward}`TauCeti.internalEnergy_eq_potentialEnergy_add`: for a real recession constant and finite
+  singular mass, the internal energy is $`\int U(\rho)\, dm + U'(\infty)\, \mu^s(X)`.
+* {forward}`TauCeti.boltzmannEntropy_eq_top_iff`, {forward}`TauCeti.boltzmannEntropy_eq_bot_iff`,
+  {forward}`TauCeti.integrable_mul_log_iff_boltzmannEntropy_ne_top_and_ne_bot`: when the entropy is
+  {lean}`(⊤ : EReal)`, {lean}`(⊥ : EReal)`, or finite.
+* {forward}`TauCeti.klDiv_eq_boltzmannEntropy_add_sub`:
+  $`\operatorname{klDiv}(\mu, m) = \operatorname{Ent}_m(\mu) + m(X) - \mu(X)` for finite measures.
+* {forward}`TauCeti.boltzmannEntropy_eq_potentialEnergy_llr`: for $`\mu \ll m`, the entropy is
+  $`\int \log \rho\, d\mu`.
+* {forward}`TauCeti.boltzmannEntropy_smul_left`: rescaling the reference by $`c` shifts the entropy
+  by $`-\mu(X) \log c`.
+* {forward}`TauCeti.boltzmannEntropy_withDensity_ofReal_left`: changing the reference to $`g\, m`
+  shifts the entropy by $`-\int \log g\, d\mu`.
+* {forward}`TauCeti.boltzmannEntropy_tilted`, {forward}`TauCeti.klDiv_tilted_eq_boltzmannEntropy`:
+  change of reference to a Gibbs measure.
+* {forward}`TauCeti.boltzmannEntropy_ne_bot_of_integrable_exp`: the entropy is not
+  {lean}`(⊥ : EReal)` when some $`\exp f` is integrable against $`m` and $`f` is integrable against
+  $`\mu`.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §9.3.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 17.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 17.
 -/
 
 public section
@@ -103,15 +116,18 @@ variable {X : Type*} [MeasurableSpace X] {U : ℝ → ℝ} {m μ : Measure X}
 
 section InternalEnergy
 
-/-- The *internal energy* `∫ U(ρ) dm + U'(∞) μˢ(X)` of a measure `μ` relative to a reference
-measure `m`, where `μ = ρ m + μˢ` is the Lebesgue decomposition of `μ` with respect to `m` and
-`U'(∞)` is the recession constant of `U`, as an extended real. The positive parts
-`∫ U(ρ)⁺ dm + (U'(∞))⁺ μˢ(X)` and the negative parts `∫ U(ρ)⁻ dm + (U'(∞))⁻ μˢ(X)` are summed
-separately; the energy is `⊤` when the positive sum is infinite, and otherwise the positive sum
-minus the negative one, which is `⊥` when only the latter is infinite.
+/-- The _internal energy_ $`\int U(\rho)\, dm + U'(\infty)\, \mu^s(X)` of a measure {lean}`μ`
+relative to a reference measure {lean}`m`, where $`\mu = \rho m + \mu^s` is the Lebesgue
+decomposition of {lean}`μ` with respect to {lean}`m` and $`U'(\infty)` is the recession constant of
+{lean}`U`, as an extended real. The positive parts
+$`\int U(\rho)^+\, dm + (U'(\infty))^+\, \mu^s(X)` and the negative parts
+$`\int U(\rho)^-\, dm + (U'(\infty))^-\, \mu^s(X)` are summed separately; the energy is
+{lean}`(⊤ : EReal)` when the positive sum is infinite, and otherwise the positive sum minus the
+negative one, which is {lean}`(⊥ : EReal)` when only the latter is infinite.
 
-The intended domain is σ-finite `μ` and `m`, for which `ρ` is finite `m`-almost everywhere, so
-taking `ρ` through `ENNReal.toReal` changes it only on an `m`-null set. -/
+The intended domain is σ-finite {lean}`μ` and {lean}`m`, for which $`\rho` is finite
+{lean}`m`-almost everywhere, so taking $`\rho` through {name}`ENNReal.toReal` changes it only on an
+{lean}`m`-null set. -/
 def internalEnergy (U : ℝ → ℝ) (m μ : Measure X) : EReal :=
   if ∫⁻ x, ENNReal.ofReal (U (μ.rnDeriv m x).toReal) ∂m
       + (recessionConstant U).toENNReal * μ.singularPart m univ = ∞ then ⊤
@@ -147,22 +163,23 @@ theorem _root_.MeasurableEquiv.internalEnergy_map {Y : Type*} [MeasurableSpace Y
     hIntegral (fun r ↦ ENNReal.ofReal (U r.toReal)),
     hIntegral (fun r ↦ ENNReal.ofReal (-U r.toReal))]
 
-/-- Without singular part, the internal energy is the potential energy of `U(ρ)` against `m`. -/
+/-- Without singular part, the internal energy is the potential energy of $`U(\rho)` against
+{lean}`m`. -/
 theorem internalEnergy_of_singularPart_eq_zero (h : μ.singularPart m = 0) :
     internalEnergy U m μ = potentialEnergy (fun x ↦ U (μ.rnDeriv m x).toReal) m := by
   by_cases hA : ∫⁻ x, ENNReal.ofReal (U (μ.rnDeriv m x).toReal) ∂m = ∞
   · simp [internalEnergy, h, hA, potentialEnergy_eq_top_iff.2 hA]
   · simp [internalEnergy, h, hA, potentialEnergy_of_lintegral_ne_top hA]
 
-/-- The internal energy of a measure absolutely continuous with respect to `m` is the potential
-energy of `U(ρ)` against `m`, where `ρ` is the Radon–Nikodym derivative. -/
+/-- The internal energy of a measure absolutely continuous with respect to {lean}`m` is the
+potential energy of $`U(\rho)` against {lean}`m`, where $`\rho` is the Radon–Nikodym derivative. -/
 theorem internalEnergy_of_absolutelyContinuous (h : μ ≪ m) :
     internalEnergy U m μ = potentialEnergy (fun x ↦ U (μ.rnDeriv m x).toReal) m :=
   internalEnergy_of_singularPart_eq_zero (Measure.singularPart_eq_zero_of_ac h)
 
 /-- The internal energy does not depend on the choice of density: for every almost everywhere
-measurable finite density `f`, the internal energy of `f m` is the potential energy of `U ∘ f`
-against `m`. -/
+measurable finite density {lean}`f`, the internal energy of $`f\, m` is the potential energy of
+$`U \circ f` against {lean}`m`. -/
 theorem internalEnergy_withDensity [SigmaFinite m] {f : X → ℝ≥0} (hf : AEMeasurable f m) :
     internalEnergy U m (m.withDensity fun x ↦ f x) = potentialEnergy (fun x ↦ U (f x)) m := by
   rw [internalEnergy_of_absolutelyContinuous (withDensity_absolutelyContinuous _ _)]
@@ -170,15 +187,16 @@ theorem internalEnergy_withDensity [SigmaFinite m] {f : X → ℝ≥0} (hf : AEM
     (Measure.rnDeriv_withDensity₀ m hf.coe_nnreal_ennreal).mono fun x hx ↦ by simp only [hx,
       ENNReal.coe_toReal]
 
-/-- If the recession constant of `U` is `⊤`, every measure with a nonzero singular part has
-internal energy `⊤`. -/
+/-- If the recession constant of {lean}`U` is {lean}`(⊤ : EReal)`, every measure with a nonzero
+singular part has internal energy {lean}`(⊤ : EReal)`. -/
 theorem internalEnergy_eq_top_of_recessionConstant_eq_top (hU : recessionConstant U = ⊤)
     (h : μ.singularPart m ≠ 0) : internalEnergy U m μ = ⊤ := by
   have h' : μ.singularPart m univ ≠ 0 := by simpa using h
   simp [internalEnergy, hU, ENNReal.top_mul h']
 
-/-- For a real recession constant `r` and a finite singular part, the internal energy is
-`∫ U(ρ) dm + r μˢ(X)`, with the first term the potential energy of `U(ρ)` against `m`. -/
+/-- For a real recession constant {lean}`r` and a finite singular part, the internal energy is
+$`\int U(\rho)\, dm + r\, \mu^s(X)`, with the first term the potential energy of $`U(\rho)` against
+{lean}`m`. -/
 theorem internalEnergy_eq_potentialEnergy_add {r : ℝ} (hU : recessionConstant U = r)
     (h : μ.singularPart m univ ≠ ∞) :
     internalEnergy U m μ = potentialEnergy (fun x ↦ U (μ.rnDeriv m x).toReal) m
@@ -207,9 +225,9 @@ theorem internalEnergy_eq_potentialEnergy_add {r : ℝ} (hU : recessionConstant 
   norm_cast
   linear_combination (μ.singularPart m univ).toReal * max_zero_sub_max_neg_zero_eq_self r
 
-/-- The internal energy is the potential energy of any potential `W` whose positive and negative
-parts have the integrals of the positive and negative parts occurring in the definition of the
-internal energy. -/
+/-- The internal energy is the potential energy of any potential {lean}`W` whose positive and
+negative parts have the integrals of the positive and negative parts occurring in the definition of
+the internal energy. -/
 theorem internalEnergy_eq_potentialEnergy_of_lintegral_eq {W : X → ℝ}
     (hpos : ∫⁻ x, ENNReal.ofReal (U (μ.rnDeriv m x).toReal) ∂m
       + (recessionConstant U).toENNReal * μ.singularPart m univ = ∫⁻ x, ENNReal.ofReal (W x) ∂m)
@@ -222,7 +240,7 @@ theorem internalEnergy_eq_potentialEnergy_of_lintegral_eq {W : X → ℝ}
   · simp only [h, ↓reduceIte, potentialEnergy_eq_top_iff.2 h]
   · simp only [h, ↓reduceIte, potentialEnergy_of_lintegral_ne_top h]
 
-/-- The internal energy of the zero measure is `0` when `U 0 = 0`. -/
+/-- The internal energy of the zero measure is $`0` when {lean}`U 0 = 0`. -/
 @[simp]
 theorem internalEnergy_zero_measure (hU : U 0 = 0) (m : Measure X) :
     internalEnergy U m 0 = 0 := by
@@ -235,44 +253,46 @@ end InternalEnergy
 
 section BoltzmannEntropy
 
-/-- The *signed Boltzmann entropy* `Ent_m(μ)` of a measure `μ` relative to a reference measure `m`:
-the internal energy for `U(r) = r log r`. If `μ` has a Lebesgue decomposition relative to `m`
-and is not absolutely continuous, its entropy is `⊤`
-(`TauCeti.boltzmannEntropy_of_not_absolutelyContinuous`). For absolutely continuous input it is
-`∫ ρ log ρ dm` with `ρ = μ.rnDeriv m` and the extended-real conventions of `TauCeti.potentialEnergy`
-(`TauCeti.boltzmannEntropy_of_absolutelyContinuous`). Without a Lebesgue decomposition Mathlib
-sets both the derivative and singular part to zero, giving entropy zero. -/
+/-- The _signed Boltzmann entropy_ $`\operatorname{Ent}_m(\mu)` of a measure {lean}`μ` relative to a
+reference measure {lean}`m`: the internal energy for $`U(r) = r \log r`. If {lean}`μ` has a Lebesgue
+decomposition relative to {lean}`m` and is not absolutely continuous, its entropy is
+{lean}`(⊤ : EReal)` ({forward}`TauCeti.boltzmannEntropy_of_not_absolutelyContinuous`). For
+absolutely continuous input it is $`\int \rho \log \rho\, dm` with $`\rho` = {lean}`μ.rnDeriv m` and
+the extended-real conventions of {name}`TauCeti.potentialEnergy`
+({forward}`TauCeti.boltzmannEntropy_of_absolutelyContinuous`). Without a Lebesgue decomposition
+Mathlib sets both the derivative and singular part to zero, giving entropy zero. -/
 def boltzmannEntropy (m μ : Measure X) : EReal :=
   internalEnergy (fun r ↦ r * Real.log r) m μ
 
-/-- The Boltzmann entropy is the internal energy for `U(r) = r log r`. -/
+/-- The Boltzmann entropy is the internal energy for $`U(r) = r \log r`. -/
 theorem boltzmannEntropy_def (m μ : Measure X) :
     boltzmannEntropy m μ = internalEnergy (fun r ↦ r * Real.log r) m μ := (rfl)
 
-/-- The Boltzmann entropy of a measure absolutely continuous with respect to `m` is the potential
-energy of `ρ log ρ` against `m`, where `ρ` is the Radon–Nikodym derivative. -/
+/-- The Boltzmann entropy of a measure absolutely continuous with respect to {lean}`m` is the
+potential energy of $`\rho \log \rho` against {lean}`m`, where $`\rho` is the Radon–Nikodym
+derivative. -/
 theorem boltzmannEntropy_of_absolutelyContinuous (h : μ ≪ m) :
     boltzmannEntropy m μ = potentialEnergy
       (fun x ↦ (μ.rnDeriv m x).toReal * Real.log (μ.rnDeriv m x).toReal) m :=
   internalEnergy_of_absolutelyContinuous h
 
-/-- A measure with a Lebesgue decomposition relative to `m` and a nonzero singular part has
-Boltzmann entropy `⊤`. -/
+/-- A measure with a Lebesgue decomposition relative to {lean}`m` and a nonzero singular part has
+Boltzmann entropy {lean}`(⊤ : EReal)`. -/
 theorem boltzmannEntropy_of_not_absolutelyContinuous [μ.HaveLebesgueDecomposition m]
     (h : ¬ μ ≪ m) : boltzmannEntropy m μ = ⊤ :=
   internalEnergy_eq_top_of_recessionConstant_eq_top recessionConstant_mul_log
     (mt (Measure.singularPart_eq_zero μ m).1 h)
 
 /-- The Boltzmann entropy does not depend on the choice of density: for every almost everywhere
-measurable finite density `f`, the entropy of `f m` is the potential energy of `f log f` against
-`m`. -/
+measurable finite density {lean}`f`, the entropy of $`f\, m` is the potential energy of $`f \log f`
+against {lean}`m`. -/
 theorem boltzmannEntropy_withDensity [SigmaFinite m] {f : X → ℝ≥0} (hf : AEMeasurable f m) :
     boltzmannEntropy m (m.withDensity fun x ↦ f x) =
       potentialEnergy (fun x ↦ (f x : ℝ) * Real.log (f x)) m :=
   internalEnergy_withDensity hf
 
-/-- The Boltzmann entropy is `⊤` exactly when `μ` is not absolutely continuous with respect to `m`,
-or the positive part of `ρ log ρ` has infinite integral. -/
+/-- The Boltzmann entropy is {lean}`(⊤ : EReal)` exactly when {lean}`μ` is not absolutely continuous
+with respect to {lean}`m`, or the positive part of $`\rho \log \rho` has infinite integral. -/
 theorem boltzmannEntropy_eq_top_iff [μ.HaveLebesgueDecomposition m] :
     boltzmannEntropy m μ = ⊤ ↔ (μ ≪ m → ∫⁻ x, ENNReal.ofReal
       ((μ.rnDeriv m x).toReal * Real.log (μ.rnDeriv m x).toReal) ∂m = ∞) := by
@@ -280,8 +300,9 @@ theorem boltzmannEntropy_eq_top_iff [μ.HaveLebesgueDecomposition m] :
   · simp [boltzmannEntropy_of_absolutelyContinuous h, potentialEnergy_eq_top_iff, h]
   · simp [boltzmannEntropy_of_not_absolutelyContinuous h, h]
 
-/-- The Boltzmann entropy is `⊥` exactly when `μ` is absolutely continuous with respect to `m`, the
-positive part of `ρ log ρ` has finite integral, and its negative part has infinite integral. -/
+/-- The Boltzmann entropy is {lean}`(⊥ : EReal)` exactly when {lean}`μ` is absolutely continuous
+with respect to {lean}`m`, the positive part of $`\rho \log \rho` has finite integral, and its
+negative part has infinite integral. -/
 theorem boltzmannEntropy_eq_bot_iff [μ.HaveLebesgueDecomposition m] :
     boltzmannEntropy m μ = ⊥ ↔ μ ≪ m ∧
       ∫⁻ x, ENNReal.ofReal ((μ.rnDeriv m x).toReal * Real.log (μ.rnDeriv m x).toReal) ∂m ≠ ∞ ∧
@@ -291,22 +312,22 @@ theorem boltzmannEntropy_eq_bot_iff [μ.HaveLebesgueDecomposition m] :
   · simp [boltzmannEntropy_of_absolutelyContinuous h, potentialEnergy_eq_bot_iff, h]
   · simp [boltzmannEntropy_of_not_absolutelyContinuous h, h]
 
-/-- For `μ` absolutely continuous with respect to `m`, the Boltzmann entropy is finite exactly when
-`ρ log ρ` is integrable against `m`. -/
+/-- For {lean}`μ` absolutely continuous with respect to {lean}`m`, the Boltzmann entropy is finite
+exactly when $`\rho \log \rho` is integrable against {lean}`m`. -/
 theorem integrable_mul_log_iff_boltzmannEntropy_ne_top_and_ne_bot (h : μ ≪ m) :
     Integrable (fun x ↦ (μ.rnDeriv m x).toReal * Real.log (μ.rnDeriv m x).toReal) m ↔
       boltzmannEntropy m μ ≠ ⊤ ∧ boltzmannEntropy m μ ≠ ⊥ := by
   rw [boltzmannEntropy_of_absolutelyContinuous h]
   exact integrable_iff_potentialEnergy_ne_top_and_ne_bot (by fun_prop)
 
-/-- If `ρ log ρ` is integrable against `m`, the Boltzmann entropy is its integral. -/
+/-- If $`\rho \log \rho` is integrable against {lean}`m`, the Boltzmann entropy is its integral. -/
 theorem boltzmannEntropy_of_integrable (h : μ ≪ m)
     (hi : Integrable (fun x ↦ (μ.rnDeriv m x).toReal * Real.log (μ.rnDeriv m x).toReal) m) :
     boltzmannEntropy m μ =
       ((∫ x, (μ.rnDeriv m x).toReal * Real.log (μ.rnDeriv m x).toReal ∂m : ℝ) : EReal) := by
   rw [boltzmannEntropy_of_absolutelyContinuous h, potentialEnergy_of_integrable hi]
 
-/-- Against a finite reference measure, the Boltzmann entropy is never `⊥`. -/
+/-- Against a finite reference measure, the Boltzmann entropy is never {lean}`(⊥ : EReal)`. -/
 theorem boltzmannEntropy_ne_bot [IsFiniteMeasure m] : boltzmannEntropy m μ ≠ ⊥ := by
   by_cases h : μ.singularPart m = 0
   · rw [boltzmannEntropy_def, internalEnergy_of_singularPart_eq_zero h]
@@ -316,12 +337,12 @@ theorem boltzmannEntropy_ne_bot [IsFiniteMeasure m] : boltzmannEntropy m μ ≠ 
   · simp [boltzmannEntropy_def,
       internalEnergy_eq_top_of_recessionConstant_eq_top recessionConstant_mul_log h]
 
-/-- The Boltzmann entropy of the zero measure is `0`. -/
+/-- The Boltzmann entropy of the zero measure is $`0`. -/
 @[simp]
 theorem boltzmannEntropy_zero_measure (m : Measure X) : boltzmannEntropy m 0 = 0 :=
   internalEnergy_zero_measure (by simp) m
 
-/-- The Boltzmann entropy of a σ-finite measure relative to itself is `0`. -/
+/-- The Boltzmann entropy of a σ-finite measure relative to itself is $`0`. -/
 @[simp]
 theorem boltzmannEntropy_self (m : Measure X) [SigmaFinite m] : boltzmannEntropy m m = 0 := by
   rw [boltzmannEntropy_of_absolutelyContinuous Measure.AbsolutelyContinuous.rfl]
@@ -331,7 +352,7 @@ theorem boltzmannEntropy_self (m : Measure X) [SigmaFinite m] : boltzmannEntropy
   simp
 
 /-- For finite measures, the Kullback–Leibler divergence is the Boltzmann entropy up to the mass
-correction: `klDiv μ m = Ent_m(μ) + m(X) - μ(X)`. -/
+correction: $`\operatorname{klDiv}(\mu, m) = \operatorname{Ent}_m(\mu) + m(X) - \mu(X)`. -/
 theorem klDiv_eq_boltzmannEntropy_add_sub [IsFiniteMeasure μ] [IsFiniteMeasure m] :
     (klDiv μ m : EReal) = boltzmannEntropy m μ + m.real univ - μ.real univ := by
   by_cases hac : μ ≪ m
@@ -362,8 +383,9 @@ theorem klDiv_eq_boltzmannEntropy_of_measure_univ_eq [IsFiniteMeasure μ]
   rw [klDiv_eq_boltzmannEntropy_add_sub, measureReal_def, measureReal_def, h,
     EReal.add_sub_cancel_right]
 
-/-- For `μ ≪ m`, the Boltzmann entropy `∫ ρ log ρ dm` is the potential energy `∫ log ρ dμ` of the
-log-likelihood ratio `log ρ = llr μ m` against `μ` itself. -/
+/-- For $`\mu \ll m`, the Boltzmann entropy $`\int \rho \log \rho\, dm` is the potential energy
+$`\int \log \rho\, d\mu` of the log-likelihood ratio $`\log \rho = \operatorname{llr}(\mu, m)`
+against {lean}`μ` itself. -/
 theorem boltzmannEntropy_eq_potentialEnergy_llr [SigmaFinite μ] [SigmaFinite m] (h : μ ≪ m) :
     boltzmannEntropy m μ = potentialEnergy (llr μ m) μ := by
   have key : ∀ F : ℝ → ℝ, Measurable F →
@@ -388,10 +410,12 @@ theorem boltzmannEntropy_eq_potentialEnergy_llr [SigmaFinite μ] [SigmaFinite m]
   rw [potentialEnergy_of_lintegral_ne_top hA, potentialEnergy_of_lintegral_ne_top (hpos ▸ hA),
     hpos, hneg]
 
-/-- **Change of reference to a positive density.** If `g` is positive `m`-almost everywhere and
-`log g` is integrable against `μ`, then the entropy relative to the reference `g m` is
-`Ent_{g m}(μ) = Ent_m(μ) - ∫ log g dμ`, including the infinite values. Neither `m` nor `g m` needs
-to be finite; this is how a Jacobian factor enters the entropy of an image measure. -/
+/-- *Change of reference to a positive density.* If {lean}`g` is positive {lean}`m`-almost
+everywhere and $`\log g` is integrable against {lean}`μ`, then the entropy relative to the reference
+$`g\, m` is $`\operatorname{Ent}_{g m}(\mu) = \operatorname{Ent}_m(\mu) - \int \log g\, d\mu`,
+including the infinite values. Neither {lean}`m` nor $`g\, m` needs to be finite; this is how a
+Jacobian factor enters the entropy of an image measure.
+-/
 theorem boltzmannEntropy_withDensity_ofReal_left [SigmaFinite m] [SigmaFinite μ] {g : X → ℝ}
     (hgm : AEMeasurable g m) (hg : ∀ᵐ x ∂m, 0 < g x)
     (hgμ : Integrable (fun x ↦ Real.log (g x)) μ) :
@@ -421,9 +445,11 @@ theorem boltzmannEntropy_withDensity_ofReal_left [SigmaFinite m] [SigmaFinite μ
       (measurable_llr μ m).aestronglyMeasurable hgμ.neg, integral_neg, EReal.coe_neg,
     ← sub_eq_add_neg]
 
-/-- **Rescaling the reference measure.** For a positive finite constant `c`, a σ-finite reference
-`m` and a finite measure `μ`, `Ent_{c • m}(μ) = Ent_m(μ) - μ(X) log c`, including the infinite
-values. This is the constant-density case of `TauCeti.boltzmannEntropy_withDensity_ofReal_left`. -/
+/-- *Rescaling the reference measure.* For a positive finite constant {lean}`c`, a σ-finite
+reference {lean}`m` and a finite measure {lean}`μ`,
+$`\operatorname{Ent}_{c \cdot m}(\mu) = \operatorname{Ent}_m(\mu) - \mu(X) \log c`, including the
+infinite values. This is the constant-density case of
+{name}`TauCeti.boltzmannEntropy_withDensity_ofReal_left`. -/
 theorem boltzmannEntropy_smul_left [SigmaFinite m] [IsFiniteMeasure μ] {c : ℝ≥0∞} (hc : c ≠ 0)
     (hc_top : c ≠ ∞) :
     boltzmannEntropy (c • m) μ =
@@ -432,11 +458,13 @@ theorem boltzmannEntropy_smul_left [SigmaFinite m] [IsFiniteMeasure μ] {c : ℝ
     aemeasurable_const (.of_forall fun _ ↦ ENNReal.toReal_pos hc hc_top) (integrable_const _)
   rwa [ENNReal.ofReal_toReal hc_top, withDensity_const, integral_const, smul_eq_mul] at h
 
-/-- **Change of reference for the Boltzmann entropy.** If `exp f` is integrable against `m`, so
-that the tilted measure `m.tilted f = Z⁻¹ exp(f) m` with `Z = ∫ exp f dm` is a finite reference
-measure, then for every finite measure `μ` against which `f` is integrable,
-`Ent_{m.tilted f}(μ) = Ent_m(μ) - ∫ f dμ + μ(X) log Z`. The reference `m` may be infinite. For
-`m ≠ 0` this is `TauCeti.boltzmannEntropy_withDensity_ofReal_left` with the density `exp f / Z`. -/
+/-- *Change of reference for the Boltzmann entropy.* If $`\exp f` is integrable against {lean}`m`,
+so that the tilted measure $`\operatorname{tilted}(m, f) = Z^{-1} \exp(f)\, m` with
+$`Z = \int \exp f\, dm` is a finite reference measure, then for every finite measure {lean}`μ`
+against which {lean}`f` is integrable,
+$`\operatorname{Ent}_{\operatorname{tilted}(m, f)}(\mu) = \operatorname{Ent}_m(\mu) - \int f\, d\mu + \mu(X) \log Z`.
+The reference {lean}`m` may be infinite. For $`m \ne 0` this is
+{name}`TauCeti.boltzmannEntropy_withDensity_ofReal_left` with the density $`\exp f / Z`. -/
 theorem boltzmannEntropy_tilted [IsFiniteMeasure μ] {f : X → ℝ}
     (hf : Integrable (fun x ↦ Real.exp (f x)) m) (hfμ : Integrable f μ) :
     boltzmannEntropy (m.tilted f) μ = boltzmannEntropy m μ - ((∫ x, f x ∂μ : ℝ) : EReal) +
@@ -467,12 +495,13 @@ theorem boltzmannEntropy_tilted [IsFiniteMeasure μ] {f : X → ℝ}
   congr 2
   ring
 
-/-- **Change of reference to a Gibbs measure.** If `exp f` is integrable against a nonzero
-σ-finite reference `m`, then the tilted measure `m.tilted f = Z⁻¹ exp(f) m`, with
-`Z = ∫ exp f dm`, is a probability measure, and for every finite measure `μ` against which `f` is
-integrable, `klDiv μ (m.tilted f) = Ent_m(μ) - ∫ f dμ + μ(X) log Z + 1 - μ(X)`. For
-`f x = -a d(x, x₀)²` this is the confining Gaussian reference against which the entropy of laws
-with finite second moment is controlled. -/
+/-- *Change of reference to a Gibbs measure.* If $`\exp f` is integrable against a nonzero σ-finite
+reference {lean}`m`, then the tilted measure $`\operatorname{tilted}(m, f) = Z^{-1} \exp(f)\, m`,
+with $`Z = \int \exp f\, dm`, is a probability measure, and for every finite measure {lean}`μ`
+against which {lean}`f` is integrable,
+$`\operatorname{klDiv}(\mu, \operatorname{tilted}(m, f)) = \operatorname{Ent}_m(\mu) - \int f\, d\mu + \mu(X) \log Z + 1 - \mu(X)`.
+For $`f x = -a d(x, x_0)^2` this is the confining Gaussian reference against which the entropy of
+laws with finite second moment is controlled. -/
 theorem klDiv_tilted_eq_boltzmannEntropy [NeZero m] [IsFiniteMeasure μ]
     {f : X → ℝ} (hf : Integrable (fun x ↦ Real.exp (f x)) m) (hfμ : Integrable f μ) :
     (klDiv μ (m.tilted f) : EReal) = boltzmannEntropy m μ - ((∫ x, f x ∂μ : ℝ) : EReal) +
@@ -481,9 +510,11 @@ theorem klDiv_tilted_eq_boltzmannEntropy [NeZero m] [IsFiniteMeasure μ]
   have h1 : (m.tilted f).real univ = 1 := probReal_univ
   rw [klDiv_eq_boltzmannEntropy_add_sub, boltzmannEntropy_tilted hf hfμ, h1, EReal.coe_one]
 
-/-- If `exp f` is integrable against the reference `m` and `f` is integrable against a finite
-measure `μ`, then the Boltzmann entropy of `μ` is not `⊥`, even when `m` is infinite: it is
-bounded below through the entropy against the finite reference `m.tilted f`. -/
+/-- If $`\exp f` is integrable against the reference {lean}`m` and {lean}`f` is integrable against a
+finite measure {lean}`μ`, then the Boltzmann entropy of {lean}`μ` is not {lean}`(⊥ : EReal)`, even
+when {lean}`m` is infinite: it is bounded below through the entropy against the finite reference
+{lean}`m.tilted f`.
+-/
 theorem boltzmannEntropy_ne_bot_of_integrable_exp [IsFiniteMeasure μ] {f : X → ℝ}
     (hf : Integrable (fun x ↦ Real.exp (f x)) m) (hfμ : Integrable f μ) :
     boltzmannEntropy m μ ≠ ⊥ := fun h ↦ by

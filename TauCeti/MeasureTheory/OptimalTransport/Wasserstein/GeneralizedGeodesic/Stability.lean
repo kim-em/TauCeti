@@ -8,23 +8,26 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.GeneralizedGeodesic.Convex
 import TauCeti.Data.EReal.Operations
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of convexity along generalized geodesics
 
-Convexity witnessed by some generalized-geodesic plan is not in general stable under addition:
-two energies may choose different plans. `TauCeti.ConvexAlongGeneralizedGeodesics` requires the
+Convexity witnessed by some generalized-geodesic plan is not in general stable under addition: two
+energies may choose different plans. {forward}`TauCeti.ConvexAlongGeneralizedGeodesics` requires the
 convexity inequality along every such plan based at a fixed law. On separable Banach spaces it
-implies `TauCeti.GeneralizedGeodesicallyConvex`. The every-plan condition is stable under sums
-of energies that never take `⊥`, nonnegative multiples, suprema and pointwise limits. Adding
-such an energy to a `TauCeti.GeneralizedGeodesicallyConvex` energy preserves the latter
-condition, with the sum of the convexity parameters, provided neither energy takes `⊥`.
-These rules allow composite energies to use the uniqueness theorem for the
+implies {name}`TauCeti.GeneralizedGeodesicallyConvex`. The every-plan condition is stable under sums
+of energies that never take {lean}`(⊥ : EReal)`, nonnegative multiples, suprema and pointwise
+limits. Adding such an energy to a {name}`TauCeti.GeneralizedGeodesicallyConvex` energy preserves
+the latter condition, with the sum of the convexity parameters, provided neither energy takes
+{lean}`(⊥ : EReal)`. These rules allow composite energies to use the uniqueness theorem for the
 Jordan–Kinderlehrer–Otto step without assuming a common witnessing plan.
 
 The correction uses the quadratic cost of the endpoint coupling carried by the three-plan,
 not the squared Wasserstein distance of its endpoints. In a separable Hilbert space the squared
-distance from the base law satisfies the every-plan condition with parameter `2`.
+distance from the base law satisfies the every-plan condition with parameter $`2`.
 
 ## References
 
@@ -45,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   {ν₀ ν₁ : WassersteinSpace 2 E} {γ : Measure (E × E × E)}
 
 /-- Along a fixed three-plan, convexity preserves the effective domain when both endpoint
-energies are different from `⊤`. -/
+energies are different from {lean}`(⊤ : EReal)`. -/
 theorem ConvexAlongGeneralizedGeodesicPlan.apply_ne_top
     (h : ConvexAlongGeneralizedGeodesicPlan m φ ν₀ ν₁ γ)
     (h₀ : φ ν₀ ≠ ⊤) (h₁ : φ ν₁ ≠ ⊤) {ν : WassersteinSpace 2 E}
@@ -98,7 +101,7 @@ theorem ConvexAlongGeneralizedGeodesicPlan.iSup {ι : Sort*}
     (le_iSup (fun i ↦ φs i ν₁) i) (sub_nonneg.2 ht.2) ht.1 _
 
 /-- Convexity along a fixed three-plan passes to pointwise limits whose endpoint energies
-are different from `⊤`. -/
+are different from {lean}`(⊤ : EReal)`. -/
 theorem ConvexAlongGeneralizedGeodesicPlan.of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {φs : ι → WassersteinSpace 2 E → EReal}
     (h : ∀ᶠ i in l, ConvexAlongGeneralizedGeodesicPlan m (φs i) ν₀ ν₁ γ)
@@ -112,9 +115,10 @@ theorem ConvexAlongGeneralizedGeodesicPlan.of_tendsto {ι : Type*} {l : Filter �
       (sub_nonneg.2 ht.2) ht.1 _)
     (h.mono fun i hi ↦ hi t ht ν hν)
 
-/-- The energy `φ` is `m`-convex along every quadratic generalized-geodesic plan based at `μ`
-whose endpoints have energy different from `⊤`. The remainder uses the quadratic cost of the
-endpoint coupling carried by the plan; endpoint energy `⊥` is allowed. -/
+/-- The energy {lean}`φ` is {lean}`m`-convex along every quadratic generalized-geodesic plan based
+at {lean}`μ` whose endpoints have energy different from {lean}`(⊤ : EReal)`. The remainder uses the
+quadratic cost of the endpoint coupling carried by the plan; endpoint energy {lean}`(⊥ : EReal)` is
+allowed. -/
 def ConvexAlongGeneralizedGeodesics (m : ℝ) (φ : WassersteinSpace 2 E → EReal)
     (μ : WassersteinSpace 2 E) : Prop :=
   ∀ ⦃ν₀ ν₁ : WassersteinSpace 2 E⦄, φ ν₀ ≠ ⊤ → φ ν₁ ≠ ⊤ →
@@ -148,8 +152,8 @@ theorem ConvexAlongGeneralizedGeodesics.mono (h : ConvexAlongGeneralizedGeodesic
     (hm : m' ≤ m) : ConvexAlongGeneralizedGeodesics m' φ μ :=
   fun _ _ h₀ h₁ _ hγ ↦ (h h₀ h₁ hγ).mono hm
 
-/-- Sums of energies convex along every generalized-geodesic plan have the sum parameter.
-Excluding `⊥` ensures that finite energy of the sum implies finite energy of both summands. -/
+/-- Sums of energies convex along every generalized-geodesic plan have the sum parameter. Excluding
+{lean}`(⊥ : EReal)` ensures that finite energy of the sum implies finite energy of both summands. -/
 theorem ConvexAlongGeneralizedGeodesics.add (hφ : ConvexAlongGeneralizedGeodesics m φ μ)
     (hψ : ConvexAlongGeneralizedGeodesics m' ψ μ) (hφ' : ∀ ν, φ ν ≠ ⊥)
     (hψ' : ∀ ν, ψ ν ≠ ⊥) : ConvexAlongGeneralizedGeodesics (m + m') (φ + ψ) μ :=
@@ -158,8 +162,8 @@ theorem ConvexAlongGeneralizedGeodesics.add (hφ : ConvexAlongGeneralizedGeodesi
     have h₁' := (EReal.add_ne_top_iff_ne_top₂ (hφ' ν₁) (hψ' ν₁)).1 h₁
     (hφ h₀'.1 h₁'.1 hγ).add (hψ h₀'.2 h₁'.2 hγ)
 
-/-- Adding an energy convex along every generalized-geodesic plan preserves convexity along
-some plan, using the witnessing plan of the first energy. Neither energy may take `⊥`. -/
+/-- Adding an energy convex along every generalized-geodesic plan preserves convexity along some
+plan, using the witnessing plan of the first energy. Neither energy may take {lean}`(⊥ : EReal)`. -/
 theorem GeneralizedGeodesicallyConvex.add_convexAlongGeneralizedGeodesics
     (hφ : GeneralizedGeodesicallyConvex m φ μ) (hψ : ConvexAlongGeneralizedGeodesics m' ψ μ)
     (hφ' : ∀ ν, φ ν ≠ ⊥) (hψ' : ∀ ν, ψ ν ≠ ⊥) :
@@ -194,7 +198,7 @@ theorem GeneralizedGeodesicallyConvex.const_mul (h : GeneralizedGeodesicallyConv
       fun _ hγ ↦ ⟨hγ.1, hγ.2.const_mul hc.le⟩
 
 /-- The pointwise supremum preserves convexity along every generalized-geodesic plan with a
-common parameter. This includes the empty supremum, the energy identically `⊥`. -/
+common parameter. This includes the empty supremum, the energy identically {lean}`(⊥ : EReal)`. -/
 theorem ConvexAlongGeneralizedGeodesics.iSup {ι : Sort*} {φs : ι → WassersteinSpace 2 E → EReal}
     (h : ∀ i, ConvexAlongGeneralizedGeodesics m (φs i) μ) :
     ConvexAlongGeneralizedGeodesics m (⨆ i, φs i) μ := fun ν₀ ν₁ h₀ h₁ _ hγ ↦
@@ -238,7 +242,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurabl
   [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
 
 /-- In a separable Hilbert space, the squared Wasserstein distance from the base law is
-`2`-convex along every generalized-geodesic plan based at that law. -/
+$`2`-convex along every generalized-geodesic plan based at that law. -/
 theorem convexAlongGeneralizedGeodesics_dist_sq (μ : WassersteinSpace 2 E) :
     ConvexAlongGeneralizedGeodesics 2 (fun ν ↦ ((dist μ ν ^ 2 : ℝ) : EReal)) μ := by
   intro ν₀ ν₁ _ _ γ hγ

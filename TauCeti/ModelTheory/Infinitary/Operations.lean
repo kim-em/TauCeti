@@ -8,46 +8,55 @@ module
 public import TauCeti.ModelTheory.Infinitary.Semantics
 
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bound-variable relabelling and weakening of infinitary formulas
 
-A bounded formula with `m` bound-variable slots can be relabelled along any map
-`f : Fin m → Fin n` of slots. A quantifier binds the last slot, so the relabelling extends `f`
-past each quantifier by sending the newly quantified slot to the new last slot. Quantified
-variables therefore move with their binders, and the relabelled formula is realized at a valuation
-`xs` exactly when the original is realized at `xs ∘ f`. The map `f` need not be injective:
-relabelling along it may identify bound variables.
+A bounded formula with $`m` bound-variable slots can be relabelled along any map
+$`f \colon \operatorname{Fin}(m) \to \operatorname{Fin}(n)` of slots. A quantifier binds the last
+slot, so the relabelling extends $`f` past each quantifier by sending the newly quantified slot to
+the new last slot. Quantified variables therefore move with their binders, and the relabelled
+formula is realized at a valuation $`xs` exactly when the original is realized at $`xs \circ f`. The
+map $`f` need not be injective: relabelling along it may identify bound variables.
 
-Weakening `castLE` along `m ≤ n` is relabelling along `Fin.castLE`. It corresponds to Mathlib's
-finitary weakening `BoundedFormula.liftAt` that inserts the new slots after the `m` existing ones,
-not to Mathlib's finitary `BoundedFormula.castLE`, which keeps a quantified variable at its old
-slot and so preserves realization only when `m = n`.
+Weakening {forward (full := FirstOrder.Language.BoundedFormulaInf.castLE)}`castLE` along $`m \le n`
+is relabelling along {name}`Fin.castLE`. It corresponds to Mathlib's finitary weakening
+{name (full := FirstOrder.Language.BoundedFormula.liftAt)}`BoundedFormula.liftAt` that inserts the
+new slots after the $`m` existing ones, not to Mathlib's finitary
+{name (full := FirstOrder.Language.BoundedFormula.castLE)}`BoundedFormula.castLE`, which keeps a
+quantified variable at its old slot and so preserves realization only when $`m = n`.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.mapBound`: relabelling of bound-variable slots.
-* `FirstOrder.Language.BoundedFormulaInf.castLE`: weakening along `m ≤ n`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.mapBound`: relabelling of bound-variable slots.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.castLE`: weakening along $`m \le n`.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.realize_mapBound`: relabelling along `f` is realization
-  at `xs ∘ f`.
-* `FirstOrder.Language.BoundedFormulaInf.realize_castLE`: weakening is realization at
-  `xs ∘ Fin.castLE h`, for every `m ≤ n`.
-* `FirstOrder.Language.BoundedFormulaInf.mapBound_id`,
-  `FirstOrder.Language.BoundedFormulaInf.mapBound_mapBound`,
-  `FirstOrder.Language.BoundedFormulaInf.castLE_rfl` and
-  `FirstOrder.Language.BoundedFormulaInf.castLE_castLE`: identity and composition.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_mapBound`: relabelling along $`f` is
+  realization at $`xs \circ f`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_castLE`: weakening is realization at
+  $`xs` composed with {name}`Fin.castLE` $`h`, for every $`m \le n`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.mapBound_id`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.mapBound_mapBound`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.castLE_rfl` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.castLE_castLE`: identity and composition.
 
 ## References
 
-* `cameronfreer/infinitary-logic` at commit `9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4` has
-  `castLE` at carrier `ℕ` in `InfinitaryLogic/Lomega1omega/Operations.lean`, with realization only
-  for equal slot counts.
+* [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4)
+  has
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.castLE)}`castLE` at carrier $`\mathbb{N}`
+  in
+  [InfinitaryLogic/Lomega1omega/Operations.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Lomega1omega/Operations.lean),
+  with realization only for equal slot counts.
 * Divergences from that source: weakening is defined for every carrier, through the general
-  relabelling `mapBound`, which moves quantified variables with their binders, so that realization
-  holds for every `m ≤ n`.
+  relabelling {forward (full := FirstOrder.Language.BoundedFormulaInf.mapBound)}`mapBound`, which
+  moves quantified variables with their binders, so that realization holds for every $`m \le n`.
 -/
 
 public section
@@ -79,9 +88,10 @@ private theorem extend_comp {k m n : ℕ} (g : Fin m → Fin n) (f : Fin k → F
   | last => simp [extend]
   | cast i => simp [extend]
 
-/-- **Relabel the bound-variable slots** of an infinitary formula along `f : Fin m → Fin n`. Past a
-quantifier, `f` is extended by sending the quantified slot to the new last slot, so quantified
-variables move with their binders. -/
+/-- *Relabel the bound-variable slots* of an infinitary formula along
+$`f \colon \operatorname{Fin}(m) \to \operatorname{Fin}(n)`. Past a quantifier, $`f` is extended by
+sending the quantified slot to the new last slot, so quantified variables move with their binders.
+-/
 def mapBound : ∀ {m n : ℕ}, (Fin m → Fin n) → L.BoundedFormulaInf ι α m →
     L.BoundedFormulaInf ι α n
   | _, _, _, .falsum => .falsum
@@ -134,8 +144,8 @@ theorem mapBound_iInf (φs : ι → L.BoundedFormulaInf ι α m) :
 
 end MapBoundEqs
 
-/-- Past a quantifier, relabelling along the cast `Fin m → Fin n` is relabelling along the cast
-`Fin (m + 1) → Fin (n + 1)`. -/
+/-- Past a quantifier, relabelling along the cast {lean}`Fin m → Fin n` is relabelling along the
+cast {lean}`Fin (m + 1) → Fin (n + 1)`. -/
 theorem mapBound_cast_all {m n : ℕ} (h : m = n) (φ : L.BoundedFormulaInf ι α (m + 1)) :
     mapBound (Fin.cast h) φ.all = (mapBound (Fin.cast (congrArg (· + 1) h)) φ).all := by
   rw [mapBound_all]
@@ -143,8 +153,8 @@ theorem mapBound_cast_all {m n : ℕ} (h : m = n) (φ : L.BoundedFormulaInf ι �
   funext i
   induction i using Fin.lastCases <;> simp
 
-/-- **Relabelling is realization along the slot map**: the relabelled formula is realized at `xs`
-exactly when the original is realized at `xs ∘ f`. -/
+/-- *Relabelling is realization along the slot map*: the relabelled formula is realized at
+{lean}`xs` exactly when the original is realized at $`xs \circ f`. -/
 @[simp]
 theorem realize_mapBound {M : Type w} [L.Structure M] :
     ∀ {m n : ℕ} (f : Fin m → Fin n) (φ : L.BoundedFormulaInf ι α m) (v : α → M)
@@ -182,7 +192,7 @@ theorem mapBound_id : ∀ {m : ℕ} (φ : L.BoundedFormulaInf ι α m), mapBound
   | iSup φs ih => simp [mapBound, ih]
   | iInf φs ih => simp [mapBound, ih]
 
-/-- Relabelling along `f` and then `g` is relabelling along `g ∘ f`. -/
+/-- Relabelling along {lean}`f` and then {lean}`g` is relabelling along $`g \circ f`. -/
 @[simp]
 theorem mapBound_mapBound : ∀ {k m n : ℕ} (f : Fin k → Fin m) (g : Fin m → Fin n)
     (φ : L.BoundedFormulaInf ι α k), mapBound g (mapBound f φ) = mapBound (g ∘ f) φ := by
@@ -198,27 +208,27 @@ theorem mapBound_mapBound : ∀ {k m n : ℕ} (f : Fin k → Fin m) (g : Fin m �
 
 /-! ### Weakening -/
 
-/-- **Weakening** an infinitary formula from `m` to `n ≥ m` bound-variable slots, by relabelling
-along `Fin.castLE`. Quantified variables move with their binders, so the result has the same
-meaning at every valuation of the `n` slots that agrees on the first `m`. This corresponds to
-Mathlib's finitary `BoundedFormula.liftAt` inserting the new slots after the existing ones, not
-to Mathlib's finitary `BoundedFormula.castLE`. -/
+/-- *Weakening* an infinitary formula from {lean}`m` to $`n \ge m` bound-variable slots, by
+relabelling along {name}`Fin.castLE`. Quantified variables move with their binders, so the result
+has the same meaning at every valuation of the {lean}`n` slots that agrees on the first {lean}`m`.
+This corresponds to Mathlib's finitary {name}`BoundedFormula.liftAt` inserting the new slots after
+the existing ones, not to Mathlib's finitary {name}`BoundedFormula.castLE`. -/
 def castLE {m n : ℕ} (h : m ≤ n) (φ : L.BoundedFormulaInf ι α m) : L.BoundedFormulaInf ι α n :=
   mapBound (Fin.castLE h) φ
 
-/-- Weakening is relabelling along `Fin.castLE`. -/
+/-- Weakening is relabelling along {name}`Fin.castLE`. -/
 theorem castLE_def {m n : ℕ} (h : m ≤ n) (φ : L.BoundedFormulaInf ι α m) :
     castLE h φ = mapBound (Fin.castLE h) φ := (rfl)
 
-/-- **Weakening preserves meaning**, for every `m ≤ n`: the weakened formula is realized at `xs`
-exactly when the original is realized at the first `m` slots of `xs`. -/
+/-- *Weakening preserves meaning*, for every $`m \le n`: the weakened formula is realized at
+{lean}`xs` exactly when the original is realized at the first {lean}`m` slots of {lean}`xs`. -/
 @[simp]
 theorem realize_castLE {M : Type w} [L.Structure M] {m n : ℕ} (h : m ≤ n)
     (φ : L.BoundedFormulaInf ι α m) (v : α → M) (xs : Fin n → M) :
     (castLE h φ).Realize v xs ↔ φ.Realize v (xs ∘ Fin.castLE h) :=
   realize_mapBound _ φ v xs
 
-/-- Weakening along `m ≤ m` is the identity. -/
+/-- Weakening along $`m \le m` is the identity. -/
 @[simp]
 theorem castLE_rfl {m : ℕ} (φ : L.BoundedFormulaInf ι α m) : castLE le_rfl φ = φ := by
   rw [castLE_def, Fin.castLE_rfl]

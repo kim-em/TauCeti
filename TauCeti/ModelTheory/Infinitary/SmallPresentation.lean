@@ -9,32 +9,40 @@ public import TauCeti.ModelTheory.Infinitary.LanguageMap
 public import Mathlib.Logic.Small.Defs
 public import Mathlib.Basic.Countable.Small
 public import TauCeti.ModelTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small presentation of a countable language
 
-A first-order language `L : Language.{u, v}` with countably many function symbols and countably
-many relation symbols has a copy in `Language.{0, 0}`: its **small presentation**
-`L.smallPresentation`, whose symbols of each arity are `Shrink.{0}` of those of `L`. The two are
-equivalent languages, `L.smallPresentationEquiv : L ≃ᴸ L.smallPresentation`, built from
-`equivShrink`. Function symbols are allowed.
+A first-order language {forward_lean (ns := FirstOrder.Language)}`∀ (L : Language.{u, v}), L = L`
+with countably many function symbols and countably many relation symbols has a copy in
+{forward_lean (ns := FirstOrder.Language)}`Language.{0, 0}`: its *small presentation*
+{forward}`FirstOrder.Language.smallPresentation` of $`L`, whose symbols of each arity are
+{lean}`Shrink.{0}` of those of $`L`. The two are equivalent languages,
+{forward_lean (ns := FirstOrder.Language)}`fun (L : Language.{u, v})
+[Countable (Σ n, L.Functions n)] [Countable (Σ n, L.Relations n)] =>
+(L.smallPresentationEquiv : L ≃ᴸ L.smallPresentation)`, built from {name}`equivShrink`. Function
+symbols are allowed.
 
 Translating an infinitary formula along a language equivalence preserves its meaning: an
-`L`-structure, reinterpreted along the inverse map, realizes the translated formula exactly when
-it realizes the original. For the small presentation this moves any formula of a countable
-language into `Language.{0, 0}`, where constructions that live in a fixed universe can run.
+$`L`-structure, reinterpreted along the inverse map, realizes the translated formula exactly when it
+realizes the original. For the small presentation this moves any formula of a countable language
+into {forward_lean (ns := FirstOrder.Language)}`Language.{0, 0}`, where constructions that live in a
+fixed universe can run.
 
 ## Main definitions
 
-* `FirstOrder.Language.smallPresentation`: the small presentation of a countable language.
-* `FirstOrder.Language.smallPresentationEquiv`: its equivalence with the original language.
+* {forward}`FirstOrder.Language.smallPresentation`: the small presentation of a countable language.
+* {forward}`FirstOrder.Language.smallPresentationEquiv`: its equivalence with the original language.
 
 ## Main results
 
-* `FirstOrder.Language.realize_smallPresentation`: an `L`-structure, reinterpreted along the
-  inverse map, realizes the translation of a formula into the small presentation exactly when it
-  realizes the formula. It is the case of `FirstOrder.Language.LEquiv.realize_onBoundedFormulaInf`
-  for the small presentation.
+* {forward}`FirstOrder.Language.realize_smallPresentation`: an $`L`-structure, reinterpreted along
+  the inverse map, realizes the translation of a formula into the small presentation exactly when it
+  realizes the formula. It is the case of
+  {name}`FirstOrder.Language.LEquiv.realize_onBoundedFormulaInf` for the small presentation.
 -/
 
 public section
@@ -49,26 +57,26 @@ variable {L : Language.{u, v}}
 
 variable (L) [Countable (Σ n, L.Functions n)] [Countable (Σ n, L.Relations n)]
 
-/-- The **small presentation** of a language with countably many function and relation symbols:
-the language in `Language.{0, 0}` whose symbols of each arity are `Shrink.{0}` of those of `L`.
-The definition is exposed so that the symbol maps of `smallPresentationEquiv` can be stated
-through `equivShrink`. -/
+/-- The *small presentation* of a language with countably many function and relation symbols: the
+language in {lean}`Language.{0, 0}` whose symbols of each arity are {lean}`Shrink.{0}` of those of
+{lean}`L`. The definition is exposed so that the symbol maps of {forward}`smallPresentationEquiv`
+can be stated through {name}`equivShrink`. -/
 @[expose] def smallPresentation : Language.{0, 0} where
   Functions n := Shrink.{0} (L.Functions n)
   Relations n := Shrink.{0} (L.Relations n)
 
-/-- The function symbols of the small presentation of each arity are those of `L`, shrunk. -/
+/-- The function symbols of the small presentation of each arity are those of {lean}`L`, shrunk. -/
 theorem smallPresentation_functions (n : ℕ) :
     L.smallPresentation.Functions n = Shrink.{0} (L.Functions n) :=
   (rfl)
 
-/-- The relation symbols of the small presentation of each arity are those of `L`, shrunk. -/
+/-- The relation symbols of the small presentation of each arity are those of {lean}`L`, shrunk. -/
 theorem smallPresentation_relations (n : ℕ) :
     L.smallPresentation.Relations n = Shrink.{0} (L.Relations n) :=
   (rfl)
 
 /-- The equivalence of a countable language with its small presentation, built from
-`equivShrink`. -/
+{name}`equivShrink`. -/
 noncomputable def smallPresentationEquiv : L ≃ᴸ L.smallPresentation where
   toLHom := ⟨fun {n} f => equivShrink.{0} (L.Functions n) f,
     fun {n} R => equivShrink.{0} (L.Relations n) R⟩
@@ -121,9 +129,9 @@ instance countable_relations_smallPresentation :
     Countable (Σ n, L.smallPresentation.Relations n) :=
   Countable.of_equiv _ (Equiv.sigmaCongrRight fun n => equivShrink.{0} (L.Relations n))
 
-/-- **Realization in the small presentation.** An `L`-structure, reinterpreted along the inverse
-of `L.smallPresentationEquiv`, realizes the translation of an infinitary formula exactly when it
-realizes the formula. -/
+/-- *Realization in the small presentation.* An {lean}`L`-structure, reinterpreted along the inverse
+of {lean}`L.smallPresentationEquiv`, realizes the translation of an infinitary formula exactly when
+it realizes the formula. -/
 theorem realize_smallPresentation {ι : Type uι} {α : Type uα} {M : Type w} [L.Structure M]
     {n : ℕ} (φ : L.BoundedFormulaInf ι α n) (v : α → M) (xs : Fin n → M) :
     letI := L.smallPresentationEquiv.invLHom.reduct M

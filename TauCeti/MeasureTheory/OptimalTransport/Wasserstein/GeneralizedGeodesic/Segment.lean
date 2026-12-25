@@ -7,62 +7,66 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Brenier
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.GeneralizedGeodesic.Stability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting and reparameterizing generalized geodesics
 
-Let `γ` be a measure on `E × E × E`, read as the joint law of a triple `(x, y₀, y₁)`, and write
-`y_t = (1 - t) • y₀ + t • y₁`. The *segment plan* `TauCeti.segmentPlan γ s r` is the law of
-`(x, y_s, y_r)` under `γ`. Its generalized geodesic is that of `γ` run affinely from time `s` to
-time `r`:
+Let $`\gamma` be a measure on $`E \times E \times E`, read as the joint law of a triple
+$`(x, y_0, y_1)`, and write $`y_t = (1 - t) \cdot y_0 + t \cdot y_1`. The _segment plan_
+{forward_lean}`TauCeti.segmentPlan γ s r` is the law of $`(x, y_s, y_r)` under $`\gamma`. Its
+generalized geodesic is that of $`\gamma` run affinely from time $`s` to time $`r`:
 
-`generalizedGeodesic (segmentPlan γ s r) u = generalizedGeodesic γ ((1 - u) * s + u * r)`,
+$`\operatorname{generalizedGeodesic}(\operatorname{segmentPlan}(\gamma, s, r), u) = \operatorname{generalizedGeodesic}(\gamma, (1 - u) \cdot s + u \cdot r)`,
 
-and its endpoint coupling has `(r - s) ^ 2` times the quadratic cost of that of `γ`, since
-`y_s - y_r = (r - s) • (y₀ - y₁)`. Taking `s ≤ r` restricts a generalized geodesic to a
-subinterval; taking `s = 1` and `r = 0` reverses it.
+and its endpoint coupling has $`(r - s)^2` times the quadratic cost of that of $`\gamma`, since
+$`y_s - y_r = (r - s) \cdot (y_0 - y_1)`. Taking $`s \le r` restricts a generalized geodesic to a
+subinterval; taking $`s = 1` and $`r = 0` reverses it.
 
-The substance is that this operation preserves generalized-geodesic plans. In a real inner
-product space, let `γ` be a quadratic generalized-geodesic plan from `ν₀` to `ν₁` based at `μ`,
-with finite second moments, and let `s ∈ [0, 1]`. Then the law of `(x, y_s)` under `γ` is an
-optimal coupling of `μ` and `ν_s` (`TauCeti.IsGeneralizedGeodesicPlan.isOptimalCoupling_map`).
-Indeed, the supports of the optimal couplings `(x, y₀)` and `(x, y₁)` are cyclically monotone,
-and cyclical monotonicity for the quadratic cost is linear in the targets over a fixed family of
-sources, so the closure of the set of pairs `(x, (1 - s) • y₀ + s • y₁)` is cyclically monotone
-as well and carries the law of `(x, y_s)`. Cyclically monotone plans between laws with finite
-second moments are optimal. No regularity of the base law `μ` is needed: when `μ` is absolutely
-continuous the two plans are induced by gradients of convex functions and the statement is the
-familiar convexity of Brenier potentials, but the cyclical-monotonicity argument does not use it.
+The substance is that this operation preserves generalized-geodesic plans. In a real inner product
+space, let $`\gamma` be a quadratic generalized-geodesic plan from $`\nu_0` to $`\nu_1` based at
+$`\mu`, with finite second moments, and let $`s \in [0, 1]`. Then the law of $`(x, y_s)` under
+$`\gamma` is an optimal coupling of $`\mu` and $`\nu_s`
+({forward}`TauCeti.IsGeneralizedGeodesicPlan.isOptimalCoupling_map`). Indeed, the supports of the
+optimal couplings $`(x, y_0)` and $`(x, y_1)` are cyclically monotone, and cyclical monotonicity for
+the quadratic cost is linear in the targets over a fixed family of sources, so the closure of the
+set of pairs $`(x, (1 - s) \cdot y_0 + s \cdot y_1)` is cyclically monotone as well and carries the
+law of $`(x, y_s)`. Cyclically monotone plans between laws with finite second moments are optimal.
+No regularity of the base law $`\mu` is needed: when $`\mu` is absolutely continuous the two plans
+are induced by gradients of convex functions and the statement is the familiar convexity of Brenier
+potentials, but the cyclical-monotonicity argument does not use it.
 
-Consequently, for `s, r ∈ [0, 1]`, the segment plan of a quadratic generalized-geodesic plan is a
-generalized-geodesic plan from `ν_s` to `ν_r` based at `μ`
-(`TauCeti.IsGeneralizedGeodesicPlan.segmentPlan`). An energy convex along every generalized
-geodesic based at `μ` is therefore convex along every restriction and reparameterization of one,
-with the remainder scaled by `(r - s) ^ 2`
-(`TauCeti.ConvexAlongGeneralizedGeodesics.convexAlongGeneralizedGeodesicPlan_segmentPlan` and
-`TauCeti.ConvexAlongGeneralizedGeodesics.apply_le_of_eq_generalizedGeodesic`).
+Consequently, for $`s, r \in [0, 1]`, the segment plan of a quadratic generalized-geodesic plan is a
+generalized-geodesic plan from $`\nu_s` to $`\nu_r` based at $`\mu`
+({forward}`TauCeti.IsGeneralizedGeodesicPlan.segmentPlan`). An energy convex along every generalized
+geodesic based at $`\mu` is therefore convex along every restriction and reparameterization of one,
+with the remainder scaled by $`(r - s)^2`
+({forward}`TauCeti.ConvexAlongGeneralizedGeodesics.convexAlongGeneralizedGeodesicPlan_segmentPlan`
+and {forward}`TauCeti.ConvexAlongGeneralizedGeodesics.apply_le_of_eq_generalizedGeodesic`).
 
 ## Main definitions
 
-* `TauCeti.segmentPlan γ s r`: the law of `(x, y_s, y_r)` under `γ`.
+* {forward_lean}`TauCeti.segmentPlan γ s r`: the law of $`(x, y_s, y_r)` under $`\gamma`.
 
 ## Main statements
 
-* `TauCeti.generalizedGeodesic_segmentPlan`: the generalized geodesic of a segment plan is the
-  affinely reparameterized generalized geodesic of the plan.
-* `TauCeti.integral_norm_sub_sq_snd_segmentPlan`: the endpoint cost of a segment plan.
-* `TauCeti.IsGeneralizedGeodesicPlan.isOptimalCoupling_map`: interpolating the targets of a
+* {forward}`TauCeti.generalizedGeodesic_segmentPlan`: the generalized geodesic of a segment plan is
+  the affinely reparameterized generalized geodesic of the plan.
+* {forward}`TauCeti.integral_norm_sub_sq_snd_segmentPlan`: the endpoint cost of a segment plan.
+* {forward}`TauCeti.IsGeneralizedGeodesicPlan.isOptimalCoupling_map`: interpolating the targets of a
   quadratic generalized-geodesic plan gives an optimal coupling out of the base law.
-* `TauCeti.IsGeneralizedGeodesicPlan.segmentPlan`: segment plans of quadratic
+* {forward}`TauCeti.IsGeneralizedGeodesicPlan.segmentPlan`: segment plans of quadratic
   generalized-geodesic plans are generalized-geodesic plans.
-* `TauCeti.ConvexAlongGeneralizedGeodesics.apply_le_of_eq_generalizedGeodesic`: convexity along
-  every generalized geodesic restricts to subintervals and reparameterizations.
+* {forward}`TauCeti.ConvexAlongGeneralizedGeodesics.apply_le_of_eq_generalizedGeodesic`: convexity
+  along every generalized geodesic restricts to subintervals and reparameterizations.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §9.2, Definition 9.2.2 and Definition 9.2.4.
-* R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970, §24, for cyclically
+* R. T. Rockafellar, _Convex Analysis_, Princeton University Press, 1970, §24, for cyclically
   monotone sets and sums of subdifferentials.
 -/
 
@@ -79,14 +83,16 @@ section Segment
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [MeasurableSpace E]
 
-/-- The *segment plan* of a measure `γ` on `E × E × E`, read as the joint law of `(x, y₀, y₁)`,
-between the times `s` and `r`: the law under `γ` of `(x, y_s, y_r)`, where
-`y_t = (1 - t) • y₀ + t • y₁`. Its generalized geodesic is that of `γ` run from time `s` to time
-`r` (`TauCeti.generalizedGeodesic_segmentPlan`). -/
+/-- The _segment plan_ of a measure {lean}`γ` on $`E \times E \times E`, read as the joint law of
+$`(x, y_0, y_1)`, between the times {lean}`s` and {lean}`r`: the law under {lean}`γ` of
+$`(x, y_s, y_r)`, where $`y_t = (1 - t) \cdot y_0 + t \cdot y_1`. Its generalized geodesic is that
+of {lean}`γ` run from time {lean}`s` to time {lean}`r`
+({forward}`TauCeti.generalizedGeodesic_segmentPlan`). -/
 def segmentPlan (γ : Measure (E × E × E)) (s r : ℝ) : Measure (E × E × E) :=
   γ.map fun w ↦ (w.1, (1 - s) • w.2.1 + s • w.2.2, (1 - r) • w.2.1 + r • w.2.2)
 
-/-- The segment plan is the pushforward of `γ` along `(x, y₀, y₁) ↦ (x, y_s, y_r)`. -/
+/-- The segment plan is the pushforward of {lean}`γ` along $`(x, y_0, y_1) \mapsto (x, y_s, y_r)`.
+-/
 theorem segmentPlan_def (γ : Measure (E × E × E)) (s r : ℝ) :
     segmentPlan γ s r =
       γ.map fun w ↦ (w.1, (1 - s) • w.2.1 + s • w.2.2, (1 - r) • w.2.1 + r • w.2.2) := by
@@ -105,8 +111,9 @@ instance isProbabilityMeasure_segmentPlan (γ : Measure (E × E × E)) [IsProbab
   rw [segmentPlan_def]
   infer_instance
 
-/-- The generalized geodesic of the segment plan between times `s` and `r` is the generalized
-geodesic of `γ`, reparameterized affinely so that it runs from time `s` to time `r`. -/
+/-- The generalized geodesic of the segment plan between times {lean}`s` and {lean}`r` is the
+generalized geodesic of {lean}`γ`, reparameterized affinely so that it runs from time {lean}`s` to
+time {lean}`r`. -/
 @[simp]
 theorem generalizedGeodesic_segmentPlan (γ : Measure (E × E × E)) (s r t : ℝ) :
     generalizedGeodesic (segmentPlan γ s r) t = generalizedGeodesic γ ((1 - t) * s + t * r) := by
@@ -117,7 +124,7 @@ theorem generalizedGeodesic_segmentPlan (γ : Measure (E × E × E)) (s r t : �
   simp only [Function.comp_apply]
   module
 
-/-- Segment plans compose: a segment of a segment plan is a segment plan of `γ`, between the
+/-- Segment plans compose: a segment of a segment plan is a segment plan of {lean}`γ`, between the
 reparameterized times. -/
 @[simp]
 theorem segmentPlan_segmentPlan (γ : Measure (E × E × E)) (s r s' r' : ℝ) :
@@ -130,22 +137,22 @@ theorem segmentPlan_segmentPlan (γ : Measure (E × E × E)) (s r s' r' : ℝ) :
   simp only [Function.comp_apply, Prod.mk.injEq, true_and]
   constructor <;> module
 
-/-- The first coordinate of a segment plan has the same law as under `γ`. -/
+/-- The first coordinate of a segment plan has the same law as under {lean}`γ`. -/
 @[simp]
 theorem fst_segmentPlan (γ : Measure (E × E × E)) (s r : ℝ) : (segmentPlan γ s r).fst = γ.fst := by
   rw [segmentPlan_def, Measure.fst, Measure.fst, Measure.map_map measurable_fst (by fun_prop)]
   rfl
 
-/-- The projection of a segment plan to its first two coordinates is the law of `(x, y_s)` under
-`γ`. -/
+/-- The projection of a segment plan to its first two coordinates is the law of $`(x, y_s)` under
+{lean}`γ`. -/
 theorem map_prodMap_fst_segmentPlan (γ : Measure (E × E × E)) (s r : ℝ) :
     (segmentPlan γ s r).map (Prod.map id Prod.fst) =
       γ.map fun w ↦ (w.1, (1 - s) • w.2.1 + s • w.2.2) := by
   rw [segmentPlan_def, Measure.map_map (by fun_prop) (by fun_prop)]
   rfl
 
-/-- The projection of a segment plan to its first and last coordinates is the law of `(x, y_r)`
-under `γ`. -/
+/-- The projection of a segment plan to its first and last coordinates is the law of $`(x, y_r)`
+under {lean}`γ`. -/
 theorem map_prodMap_snd_segmentPlan (γ : Measure (E × E × E)) (s r : ℝ) :
     (segmentPlan γ s r).map (Prod.map id Prod.snd) =
       γ.map fun w ↦ (w.1, (1 - r) • w.2.1 + r • w.2.2) := by
@@ -159,8 +166,9 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E]
 
-/-- The quadratic cost of the endpoint coupling of a segment plan between times `s` and `r` is
-`(r - s) ^ 2` times that of `γ`, since `y_s - y_r = (r - s) • (y₀ - y₁)`. -/
+/-- The quadratic cost of the endpoint coupling of a segment plan between times {lean}`s` and
+{lean}`r` is $`(r - s)^2` times that of {lean}`γ`, since $`y_s - y_r = (r - s) \cdot (y_0 - y_1)`.
+-/
 theorem integral_norm_sub_sq_snd_segmentPlan (γ : Measure (E × E × E)) (s r : ℝ) :
     ∫ z, ‖z.1 - z.2‖ ^ 2 ∂(segmentPlan γ s r).snd =
       (r - s) ^ 2 * ∫ z, ‖z.1 - z.2‖ ^ 2 ∂γ.snd := by
@@ -181,11 +189,11 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [SecondCountableTopology E] {γ : Measure (E × E × E)} {μ ν₀ ν₁ : Measure E}
 
-/-- **Interpolated targets of a generalized-geodesic plan are optimally coupled with the base.**
-Let `γ` be a quadratic generalized-geodesic plan from `ν₀` to `ν₁` based at a finite measure `μ`,
-the three measures having finite second moments. For `s ∈ [0, 1]`, the law of
-`(x, (1 - s) • y₀ + s • y₁)` under `γ` is an optimal coupling of `μ` and the generalized geodesic
-at time `s` for the cost `‖x - y‖ ^ 2 / 2`. -/
+/-- *Interpolated targets of a generalized-geodesic plan are optimally coupled with the base.* Let
+{lean}`γ` be a quadratic generalized-geodesic plan from {lean}`ν₀` to {lean}`ν₁` based at a finite
+measure {lean}`μ`, the three measures having finite second moments. For $`s \in [0, 1]`, the law of
+$`(x, (1 - s) \cdot y_0 + s \cdot y_1)` under {lean}`γ` is an optimal coupling of {lean}`μ` and the
+generalized geodesic at time {lean}`s` for the cost $`\|x - y\|^2 / 2`. -/
 theorem IsGeneralizedGeodesicPlan.isOptimalCoupling_map [IsFiniteMeasure μ]
     (hγ : IsGeneralizedGeodesicPlan 2 γ μ ν₀ ν₁) (hμ : MemLp id 2 μ) (hν₀ : MemLp id 2 ν₀)
     (hν₁ : MemLp id 2 ν₁) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
@@ -232,11 +240,11 @@ theorem IsGeneralizedGeodesicPlan.isOptimalCoupling_map [IsFiniteMeasure μ]
   exact hcoup.isOptimalCoupling_of_isCyclicallyMonotone_norm_sub_sq_div_two hμ hνs.memLp_id hS
     hae
 
-/-- **Segments of generalized geodesics are generalized geodesics.** Let `γ` be a quadratic
-generalized-geodesic plan from `ν₀` to `ν₁` based at a finite measure `μ`, the three measures
-having finite second moments. For `s, r ∈ [0, 1]`, the segment plan of `γ` between `s` and `r` is
-a quadratic generalized-geodesic plan from the generalized geodesic at time `s` to that at time
-`r`, based at `μ`. -/
+/-- *Segments of generalized geodesics are generalized geodesics.* Let {lean}`γ` be a quadratic
+generalized-geodesic plan from {lean}`ν₀` to {lean}`ν₁` based at a finite measure {lean}`μ`, the
+three measures having finite second moments. For $`s, r \in [0, 1]`, the segment plan of {lean}`γ`
+between {lean}`s` and {lean}`r` is a quadratic generalized-geodesic plan from the generalized
+geodesic at time {lean}`s` to that at time {lean}`r`, based at {lean}`μ`. -/
 theorem IsGeneralizedGeodesicPlan.segmentPlan [IsFiniteMeasure μ]
     (hγ : IsGeneralizedGeodesicPlan 2 γ μ ν₀ ν₁) (hμ : MemLp id 2 μ) (hν₀ : MemLp id 2 ν₀)
     (hν₁ : MemLp id 2 ν₁) {s r : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hr : r ∈ Icc (0 : ℝ) 1) :
@@ -262,10 +270,10 @@ section Convexity
 variable {m : ℝ} {φ : WassersteinSpace 2 E → EReal} {μ ν₀ ν₁ νs νr : WassersteinSpace 2 E}
   {s r : ℝ}
 
-/-- **Convexity along generalized geodesics passes to their segments.** If `φ` is `m`-convex
-along every quadratic generalized geodesic based at `μ`, and `γ` is a generalized-geodesic plan
-based at `μ` between laws of finite energy, then `φ` is `m`-convex along the segment plan of `γ`
-between any two times `s, r ∈ [0, 1]`. -/
+/-- *Convexity along generalized geodesics passes to their segments.* If {lean}`φ` is
+{lean}`m`-convex along every quadratic generalized geodesic based at {lean}`μ`, and {lean}`γ` is a
+generalized-geodesic plan based at {lean}`μ` between laws of finite energy, then {lean}`φ` is
+{lean}`m`-convex along the segment plan of {lean}`γ` between any two times $`s, r \in [0, 1]`. -/
 theorem ConvexAlongGeneralizedGeodesics.convexAlongGeneralizedGeodesicPlan_segmentPlan
     (h : ConvexAlongGeneralizedGeodesics m φ μ)
     (hγ : IsGeneralizedGeodesicPlan 2 γ ((μ : ProbabilityMeasure E) : Measure E)
@@ -280,11 +288,12 @@ theorem ConvexAlongGeneralizedGeodesics.convexAlongGeneralizedGeodesicPlan_segme
   exact hγ.segmentPlan μ.hasFiniteMoment.memLp_id ν₀.hasFiniteMoment.memLp_id
     ν₁.hasFiniteMoment.memLp_id hs hr
 
-/-- **Convexity along generalized geodesics restricts to subintervals.** If `φ` is `m`-convex along
-every quadratic generalized geodesic based at `μ`, and `ν_t` is the generalized geodesic of a
-generalized-geodesic plan `γ` based at `μ` between laws of finite energy, then for
-`s, r, u ∈ [0, 1]`,
-`φ ν_{(1 - u) s + u r} ≤ (1 - u) φ ν_s + u φ ν_r - (m / 2) u (1 - u) (r - s)² ∫ ‖y₀ - y₁‖² dγ`. -/
+/-- *Convexity along generalized geodesics restricts to subintervals.* If {lean}`φ` is
+{lean}`m`-convex along every quadratic generalized geodesic based at {lean}`μ`, and $`\nu_t` is the
+generalized geodesic of a generalized-geodesic plan {lean}`γ` based at {lean}`μ` between laws of
+finite energy, then for $`s, r, u \in [0, 1]`,
+$`\varphi(\nu_{(1 - u) s + u r}) \le (1 - u) \varphi(\nu_s) + u \varphi(\nu_r) - (m / 2) u (1 - u) (r - s)^2 \int \|y_0 - y_1\|^2 \, d\gamma`.
+-/
 theorem ConvexAlongGeneralizedGeodesics.apply_le_of_eq_generalizedGeodesic
     (h : ConvexAlongGeneralizedGeodesics m φ μ)
     (hγ : IsGeneralizedGeodesicPlan 2 γ ((μ : ProbabilityMeasure E) : Measure E)

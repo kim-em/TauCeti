@@ -10,42 +10,47 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 -- of the finite-exponent distances.
 import TauCeti.MeasureTheory.OptimalTransport.Stability
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuity of the Wasserstein distance under weak convergence
 
-On a Polish ground space the `p`-Wasserstein distance is a lower semicontinuous function of the
-pair of laws for the weak topology on `ProbabilityMeasure X × ProbabilityMeasure X`: if
-`μₙ ⇀ μ` and `νₙ ⇀ ν`, then
+On a Polish ground space the $`p`-Wasserstein distance is a lower semicontinuous function of the
+pair of laws for the weak topology on
+$`\operatorname{ProbabilityMeasure}(X) \times \operatorname{ProbabilityMeasure}(X)`: if
+$`\mu_n \rightharpoonup \mu` and $`\nu_n \rightharpoonup \nu`, then
 
-`W_p (μ, ν) ≤ liminf W_p (μₙ, νₙ)`.
+$`W_p (\mu, \nu) \le \liminf W_p (\mu_n, \nu_n)`.
 
-The inequality can be strict — for `μₙ = (1 - 1 / n) δ₀ + (1 / n) δₙ` on `ℝ` one has `μₙ ⇀ δ₀`
-while `W₁ (μₙ, δ₀) = 1` — so weak convergence does not make `W_p` continuous; that needs the
-convergence of `p`-moments as well. Lower semicontinuity is what the direct method consumes
-whenever a Wasserstein distance appears in a functional to be minimised over weakly compact sets
-of laws.
+The inequality can be strict — for $`\mu_n = (1 - 1 / n) \delta_0 + (1 / n) \delta_n` on
+$`\mathbb{R}` one has $`\mu_n \rightharpoonup \delta_0` while $`W_1 (\mu_n, \delta_0) = 1` — so weak
+convergence does not make $`W_p` continuous; that needs the convergence of $`p`-moments as well.
+Lower semicontinuity is what the direct method consumes whenever a Wasserstein distance appears in a
+functional to be minimised over weakly compact sets of laws.
 
 For a positive finite exponent the distance is a continuous increasing function of the optimal
-transport cost of `edist ^ p` (`TauCeti.wassersteinEDist_rpow_eq_transportCost`), and that cost is
-weakly lower semicontinuous in the marginals by `TauCeti.lowerSemicontinuous_transportCost`; at
-exponent zero the distance between probability measures vanishes. These arguments need only an
-extended pseudometric whose topology is Polish. In this same regime the endpoint `p = ∞` follows
-from `TauCeti.wassersteinEDist_top_eq_iSup`, since a supremum of lower semicontinuous
-functions is lower semicontinuous.
+transport cost of {name}`edist` raised to the power $`p`
+({name}`TauCeti.wassersteinEDist_rpow_eq_transportCost`), and that cost is weakly lower
+semicontinuous in the marginals by {name}`TauCeti.lowerSemicontinuous_transportCost`; at exponent
+zero the distance between probability measures vanishes. These arguments need only an extended
+pseudometric whose topology is Polish. In this same regime the endpoint $`p = \infty` follows from
+{name}`TauCeti.wassersteinEDist_top_eq_iSup`, since a supremum of lower semicontinuous functions is
+lower semicontinuous.
 
 ## Main statements
 
-* `TauCeti.lowerSemicontinuous_wassersteinEDist` — lower semicontinuity for every exponent,
-  including `p = ∞`, on an extended pseudometric space with Polish topology;
-* `TauCeti.wassersteinEDist_le_liminf` — its form along weakly convergent families of laws;
-* `TauCeti.WassersteinSpace.edist_le_liminf` — the same inequality for the distance from a fixed
-  law of the Wasserstein space `P_p (X)`, along weakly convergent families of `P_p (X)`.
+* {forward}`TauCeti.lowerSemicontinuous_wassersteinEDist` — lower semicontinuity for every exponent,
+  including $`p = \infty`, on an extended pseudometric space with Polish topology;
+* {forward}`TauCeti.wassersteinEDist_le_liminf` — its form along weakly convergent families of laws;
+* {forward}`TauCeti.WassersteinSpace.edist_le_liminf` — the same inequality for the distance from a
+  fixed law of the Wasserstein space $`P_p (X)`, along weakly convergent families of $`P_p (X)`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6, where
-  `W_p` is shown to be lower semicontinuous under weak convergence.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6, where
+  $`W_p` is shown to be lower semicontinuous under weak convergence.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd edition, Birkhäuser 2008, §7.1.
 -/
@@ -61,9 +66,10 @@ section Extended
 
 variable {X : Type*} [PseudoEMetricSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- **The Wasserstein distance is weakly lower semicontinuous**, for every exponent including
-`p = ∞`: on an extended pseudometric space with Polish topology, `(μ, ν) ↦ W_p (μ, ν)` is lower
-semicontinuous on `ProbabilityMeasure X × ProbabilityMeasure X`. -/
+/-- *The Wasserstein distance is weakly lower semicontinuous*, for every exponent including
+$`p = \infty`: on an extended pseudometric space with Polish topology,
+$`(\mu, \nu) \mapsto W_p (\mu, \nu)` is lower semicontinuous on
+{lean}`ProbabilityMeasure X × ProbabilityMeasure X`. -/
 theorem lowerSemicontinuous_wassersteinEDist (p : ℝ≥0∞) :
     LowerSemicontinuous fun q : ProbabilityMeasure X × ProbabilityMeasure X ↦
       wassersteinEDist p q.1.toMeasure q.2.toMeasure := by
@@ -99,10 +105,10 @@ theorem lowerSemicontinuous_wassersteinEDist (p : ℝ≥0∞) :
     exact lowerSemicontinuous_iSup fun q ↦ hfinite q ENNReal.coe_ne_top
   · exact hfinite p hp
 
-/-- **Weak limits do not increase the Wasserstein distance**: on an extended pseudometric space
-with Polish topology, if
-`μₙ ⇀ μ` and `νₙ ⇀ ν` along a filter `l`, then `W_p (μ, ν) ≤ liminf W_p (μₙ, νₙ)` for every
-exponent `p`, including `p = ∞`. -/
+/-- *Weak limits do not increase the Wasserstein distance*: on an extended pseudometric space with
+Polish topology, if $`\mu_n \rightharpoonup \mu` and $`\nu_n \rightharpoonup \nu` along a filter
+{lean}`l`, then $`W_p (\mu, \nu) \le \liminf W_p (\mu_n, \nu_n)` for every exponent {lean}`p`,
+including $`p = \infty`. -/
 theorem wassersteinEDist_le_liminf {ι : Type*} {l : Filter ι} {μs νs : ι → ProbabilityMeasure X}
     {μ ν : ProbabilityMeasure X} (hμ : Tendsto μs l (𝓝 μ)) (hν : Tendsto νs l (𝓝 ν))
     (p : ℝ≥0∞) :
@@ -118,10 +124,10 @@ section Metric
 
 variable {X : Type*} [PseudoMetricSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- **Weak limits do not increase the distance from a fixed law of `P_p (X)`**: on a pseudometric
-ground space with Polish topology, if the laws of a family `v` of `P_p (X)` converge weakly to the
-law of `ν` along a filter
-`l`, then `W_p (μ, ν) ≤ liminf W_p (μ, v i)` for every law `μ` of `P_p (X)`. -/
+/-- *Weak limits do not increase the distance from a fixed law of $`P_p (X)`*: on a pseudometric
+ground space with Polish topology, if the laws of a family {lean}`v` of $`P_p (X)` converge weakly
+to the law of {lean}`ν` along a filter {lean}`l`, then
+$`W_p(\mu, \nu) \le \liminf(W_p, (\mu, v(i)))` for every law {lean}`μ` of $`P_p (X)`. -/
 theorem WassersteinSpace.edist_le_liminf {p : ℝ≥0∞} [Fact (1 ≤ p)] {ι : Type*} {l : Filter ι}
     {μ ν : WassersteinSpace p X} {v : ι → WassersteinSpace p X}
     (h : Tendsto (fun i ↦ (v i : ProbabilityMeasure X)) l (𝓝 ν)) :

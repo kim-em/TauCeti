@@ -8,20 +8,26 @@ module
 public import Mathlib.Logic.Encodable.Basic
 public import Mathlib.Logic.Embedding.Basic
 public import Mathlib.Data.Set.Lattice.Indexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index codings
 
-An `IndexCoding ι κ` consists of an injection into `κ` and a decoder recovering the encoded
-indices. Padding extends an `ι`-indexed family to `κ` with a chosen default. In particular,
-true padding preserves universal quantification and false padding preserves existence; these
-are the neutral extensions used for coded infinitary conjunctions and disjunctions.
+An {forward_lean (ns := TauCeti.IndexCoding)}`IndexCoding ι κ` consists of an injection into
+$`\kappa` and a decoder recovering the encoded indices. Padding extends an $`\iota`-indexed family
+to $`\kappa` with a chosen default. In particular, true padding preserves universal quantification
+and false padding preserves existence; these are the neutral extensions used for coded infinitary
+conjunctions and disjunctions.
 
 The API provides identity and composition, codings from equivalences and explicit or inferred
-`Encodable` data, sum codings, the underlying embedding, and the padding composition laws.
+{name}`Encodable` data, sum codings, the underlying embedding, and the padding composition laws.
 
-Adapted from Cameron Freer's `Mathlib/ModelTheory/Infinitary/IndexCoding.lean` in
+Adapted from Cameron Freer's [Mathlib/ModelTheory/Infinitary/IndexCoding.lean][IndexCoding] in
 [cameronfreer/mathlib4](https://github.com/cameronfreer/mathlib4/blob/346a4bd3f95e8591976c91259badc6d2c300f638/Mathlib/ModelTheory/Infinitary/IndexCoding.lean).
+
+[IndexCoding]: https://github.com/cameronfreer/mathlib4/blob/346a4bd3f95e8591976c91259badc6d2c300f638/Mathlib/ModelTheory/Infinitary/IndexCoding.lean
 -/
 
 public section
@@ -32,10 +38,12 @@ namespace TauCeti
 
 variable {ι : Type uι} {κ : Type uκ} {μ : Type uμ} {ν : Type uν}
 
-/-- A coding of the index type `ι` into `κ`: an injection `encode` together with a decoder
-that is a left inverse on encoded values. Values outside the range of `encode` may decode to
-`none` or to duplicate source branches; the padding semantics only ever relies on
-`decode_encode`. -/
+/-- A coding of the index type {lean}`ι` into {lean}`κ`: an injection
+{forward (full := TauCeti.IndexCoding.encode)}`encode` together with a decoder that is a left
+inverse on encoded values. Values outside the range of
+{forward (full := TauCeti.IndexCoding.encode)}`encode` may decode to {name}`none` or to duplicate
+source branches; the padding semantics only ever relies on
+{forward (full := TauCeti.IndexCoding.decode_encode)}`decode_encode`. -/
 structure IndexCoding (ι : Type uι) (κ : Type uκ) where
   /-- The injection. -/
   encode : ι → κ
@@ -48,7 +56,7 @@ namespace IndexCoding
 
 attribute [simp] decode_encode
 
-/-- Two codings with the same `encode` and `decode` are equal; the coherence proof is
+/-- Two codings with the same {name}`encode` and {name}`decode` are equal; the coherence proof is
 irrelevant. -/
 @[ext]
 theorem ext {c₁ c₂ : IndexCoding ι κ} (he : c₁.encode = c₂.encode)
@@ -59,7 +67,7 @@ theorem ext {c₁ c₂ : IndexCoding ι κ} (he : c₁.encode = c₂.encode)
   cases hd
   rfl
 
-/-- `encode` is injective: `decode_encode` already provides a retraction. -/
+/-- {name}`encode` is injective: {name}`decode_encode` already provides a retraction. -/
 theorem encode_injective (c : IndexCoding ι κ) : Function.Injective c.encode := fun i j h ↦
   Option.some_injective ι (by rw [← c.decode_encode i, h, c.decode_encode])
 
@@ -81,8 +89,8 @@ theorem id_encode (i : ι) : (IndexCoding.id ι).encode i = i := (rfl)
 @[simp]
 theorem id_decode (i : ι) : (IndexCoding.id ι).decode i = some i := (rfl)
 
-/-- Forward composition of codings, in the `Equiv.trans` argument order: first `c₁ : ι → κ`,
-then `c₂ : κ → μ`. -/
+/-- Forward composition of codings, in the {name}`Equiv.trans` argument order: first
+$`c_1 : \iota \to \kappa`, then $`c_2 : \kappa \to \mu`. -/
 def trans (c₁ : IndexCoding ι κ) (c₂ : IndexCoding κ μ) : IndexCoding ι μ where
   encode := c₂.encode ∘ c₁.encode
   decode m := (c₂.decode m).bind c₁.decode
@@ -133,16 +141,17 @@ theorem sumInr_encode (k : κ) : (sumInr ι κ).encode k = Sum.inr k := (rfl)
 @[simp]
 theorem sumInr_decode (k : ι ⊕ κ) : (sumInr ι κ).decode k = k.getRight? := (rfl)
 
-/-- Explicit-data variant of `ofEncodable`: build the coding from a *given* encoding value
-rather than by instance search. Code that stores a particular `Encodable` as data (e.g. a
+/-- Explicit-data variant of {forward}`ofEncodable`: build the coding from a _given_ encoding value
+rather than by instance search. Code that stores a particular {name}`Encodable` as data (e.g. a
 coded-family presentation that must not consult ambient instances) uses this, so the compiler
 enforces that the resulting syntax depends on the stored encoding. -/
 def ofEncodableWith (e : Encodable ι) : IndexCoding ι ℕ :=
   letI := e
   ⟨Encodable.encode, Encodable.decode, Encodable.encodek⟩
 
-/-- The canonical coding of an encodable type into `ℕ`. No choice is involved; a `Countable`
-carrier can be upgraded noncomputably via `Encodable.ofCountable` at the call site. -/
+/-- The canonical coding of an encodable type into $`\mathbb{N}`. No choice is involved; a
+{name}`Countable` carrier can be upgraded noncomputably via {name}`Encodable.ofCountable` at the
+call site. -/
 def ofEncodable (ι : Type uι) [Encodable ι] : IndexCoding ι ℕ :=
   ofEncodableWith inferInstance
 
@@ -180,7 +189,7 @@ theorem ofEquiv_refl : ofEquiv (Equiv.refl ι) = IndexCoding.id ι := by
   refine ext rfl (funext fun i ↦ ?_)
   simp [ofEquiv, IndexCoding.id]
 
-/-- `ofEquiv` turns equivalence composition into coding composition. -/
+/-- {name}`ofEquiv` turns equivalence composition into coding composition. -/
 theorem ofEquiv_trans (e₁ : ι ≃ κ) (e₂ : κ ≃ μ) :
     ofEquiv (e₁.trans e₂) = (ofEquiv e₁).trans (ofEquiv e₂) := by
   refine ext rfl (funext fun m ↦ ?_)
@@ -236,7 +245,7 @@ theorem comp_pad {β γ : Sort*} (c : IndexCoding ι κ) (g : β → γ) (defaul
   simp only [Function.comp_apply, pad]
   rcases c.decode k with _ | i <;> rfl
 
-/-- Universal quantification is unchanged by padding with `True`. -/
+/-- Universal quantification is unchanged by padding with {name}`True`. -/
 @[simp]
 theorem forall_pad_true_iff (c : IndexCoding ι κ) (p : ι → Prop) :
     (∀ k, c.pad True p k) ↔ ∀ i, p i := by
@@ -248,7 +257,7 @@ theorem forall_pad_true_iff (c : IndexCoding ι κ) (p : ι → Prop) :
     | none => simp [hk]
     | some i => simpa only [pad_of_decode_some c hk] using h i
 
-/-- Existential quantification is unchanged by padding with `False`. -/
+/-- Existential quantification is unchanged by padding with {name}`False`. -/
 @[simp]
 theorem exists_pad_false_iff (c : IndexCoding ι κ) (p : ι → Prop) :
     (∃ k, c.pad False p k) ↔ ∃ i, p i := by

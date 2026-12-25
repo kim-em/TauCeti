@@ -10,69 +10,79 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.PotentialEnergy
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler–Lagrange equation of the Jordan–Kinderlehrer–Otto step
 
-Let `E` be a separable Hilbert space, `φ` an energy on the quadratic Wasserstein space `P₂(E)` and
-`τ > 0` a time step. A step of the *Jordan–Kinderlehrer–Otto scheme* (JKO scheme) from a law `μ`
-is a law `ν` minimizing
+Let $`E` be a separable Hilbert space, $`\varphi` an energy on the quadratic Wasserstein space
+$`P_2(E)` and $`\tau > 0` a time step. A step of the _Jordan–Kinderlehrer–Otto scheme_ (JKO scheme)
+from a law $`\mu` is a law $`\nu` minimizing
 
-`ρ ↦ φ ρ + W₂ (μ, ρ) ^ 2 / (2τ)`,
+$`\rho \mapsto \varphi \rho + W_2 (\mu, \rho)^2 / (2\tau)`,
 
-that is, a point of the resolvent `TauCeti.moreauYosidaResolvent φ τ μ`. This file derives the
-first-order condition satisfied by such a minimizer, by perturbing `ν` along vector fields.
+that is, a point of the resolvent {name}`TauCeti.moreauYosidaResolvent` of $`\varphi` with time
+step $`\tau` at $`\mu`. This file derives the first-order condition satisfied by such a minimizer,
+by perturbing $`\nu` along vector fields.
 
-For a vector field `ξ ∈ L²(ν; E)` and `h : ℝ`, the map `x ↦ x + h • ξ x` lies in `L²(ν; E)`, so
-its law `ν_h` under `ν` lies in `P₂(E)` (`TauCeti.exists_coe_eq_map_of_memLp`). If `γ` is a
-coupling of `ν` and `μ`, then `(x, y) ↦ (x + h • ξ x, y)` carries it to a coupling of `ν_h` and
-`μ`, whence
+For a vector field $`\xi \in L^2(\nu; E)` and $`h : \mathbb{R}`, the map
+$`x \mapsto x + h \cdot \xi x` lies in $`L^2(\nu; E)`, so its law $`\nu_h` under $`\nu` lies in
+$`P_2(E)` ({name}`TauCeti.exists_coe_eq_map_of_memLp`). If $`\gamma` is a coupling of $`\nu` and
+$`\mu`, then $`(x, y) \mapsto (x + h \cdot \xi x, y)` carries it to a coupling of $`\nu_h` and
+$`\mu`, whence
 
-`W₂ (ν_h, μ) ^ 2 ≤ ∫ ‖x - y‖² dγ + 2h ∫ ⟪x - y, ξ x⟫ dγ + h² ∫ ‖ξ‖² dν`
+$`W_2(\nu_h, \mu)^2 \le \int \|x - y\|^2 \, d\gamma + 2h \int \langle x - y, \xi x \rangle \, d\gamma + h^2 \int \|\xi\|^2 \, d\nu`
 
-(`TauCeti.wassersteinEDist_map_add_smul_sq_le`). When `γ` is an optimal coupling, the first
-integral is `W₂ (ν, μ) ^ 2` (`TauCeti.WassersteinSpace.dist_sq_eq_integral`), and comparing the
-minimizer `ν` with `ν_h` gives the variational inequality
+({forward}`TauCeti.wassersteinEDist_map_add_smul_sq_le`). When $`\gamma` is an optimal coupling, the
+first integral is $`W_2 (\nu, \mu)^2` ({name}`TauCeti.WassersteinSpace.dist_sq_eq_integral`), and
+comparing the minimizer $`\nu` with $`\nu_h` gives the variational inequality
 
-`φ ν ≤ φ ν_h + (h ∫ ⟪x - y, ξ x⟫ dγ + (h² / 2) ∫ ‖ξ‖² dν) / τ`
+$`\varphi \nu \le \varphi \nu_h + \left(h \int \langle x - y, \xi x \rangle \, d\gamma + \frac{h^2}{2} \int \|\xi\|^2 \, d\nu\right) / \tau`
 
-for every `h` (`TauCeti.apply_le_apply_add_of_mem_moreauYosidaResolvent`). If the energy has a
-derivative `D` along the perturbation, that is `φ ν_h = f h` near `h = 0` for a function `f`
-differentiable at `0` with `f' 0 = D`, then the right side minus the left has a local minimum at
-`h = 0`, and its derivative there vanishes. This is the *Euler–Lagrange equation* of the JKO step:
+for every $`h` ({forward}`TauCeti.apply_le_apply_add_of_mem_moreauYosidaResolvent`). If the energy
+has a derivative $`D` along the perturbation, that is $`\varphi \nu_h = f h` near $`h = 0` for a
+function $`f` differentiable at $`0` with $`f'(0) = D`, then the right side minus the left has a
+local minimum at $`h = 0`, and its derivative there vanishes. This is the _Euler–Lagrange equation_
+of the JKO step:
 
-`∫ ⟪x - y, ξ x⟫ dγ(x, y) = -τ D`
+$`\int \langle x - y, \xi x \rangle \, d\gamma(x, y) = -\tau D`
 
-(`TauCeti.integral_inner_eq_neg_mul_of_mem_moreauYosidaResolvent`). Heuristically
-`D = ∫ ⟪∇ (δφ/δν), ξ⟫ dν` for the first variation `δφ/δν` of the energy, and the equation is the
-weak form of `(x - y) / τ = -∇ (δφ/δν)(x)`, the displacement of the step being averaged over the
-conditional law of `y` given `x` under `γ`.
+({forward}`TauCeti.integral_inner_eq_neg_mul_of_mem_moreauYosidaResolvent`). Heuristically
+$`D = \int \langle \nabla (\delta\varphi/\delta\nu), \xi \rangle \, d\nu` for the first variation
+$`\delta\varphi/\delta\nu` of the energy, and the equation is the weak form of
+$`(x - y) / \tau = -\nabla (\delta\varphi/\delta\nu)(x)`, the displacement of the step being
+averaged over the conditional law of $`y` given $`x` under $`\gamma`.
 
-For the potential energy `ρ ↦ ∫ V dρ` of a differentiable potential whose gradient grows at most
-linearly, `‖∇V x‖ ≤ C (1 + ‖x‖)`, the potential is integrable against every law of finite second
-moment (`TauCeti.integrable_comp_of_norm_gradient_le`), and differentiating under the integral sign
-gives the derivative `∫ ⟪∇V x, ξ x⟫ dν` along the perturbation
-(`TauCeti.hasDerivAt_integral_comp_add_smul`). The Euler–Lagrange equation then reads
+For the potential energy $`\rho \mapsto \int V \, d\rho` of a differentiable potential whose
+gradient grows at most linearly, $`\|\nabla V x\| \le C (1 + \|x\|)`, the potential is integrable
+against every law of finite second moment ({name}`TauCeti.integrable_comp_of_norm_gradient_le`), and
+differentiating under the integral sign gives the derivative
+$`\int \langle \nabla V x, \xi x \rangle \, d\nu` along the perturbation
+({name}`TauCeti.hasDerivAt_integral_comp_add_smul`). The Euler–Lagrange equation then reads
 
-`∫ ⟪x - y, ξ x⟫ dγ(x, y) = -τ ∫ ⟪∇V x, ξ x⟫ dν(x)`
+$`\int \langle x - y, \xi x \rangle \, d\gamma(x, y) = -\tau \int \langle \nabla V x, \xi x \rangle \, d\nu(x)`
 
-(`TauCeti.integral_inner_eq_neg_mul_integral_inner_gradient_of_mem_moreauYosidaResolvent`). This is
-the drift part of the discrete Euler–Lagrange equation of Jordan, Kinderlehrer and Otto for the
-Fokker–Planck equation.
+({forward}`TauCeti.integral_inner_eq_neg_mul_integral_inner_gradient_of_mem_moreauYosidaResolvent`).
+This is the drift part of the discrete Euler–Lagrange equation of Jordan, Kinderlehrer and Otto for
+the Fokker–Planck equation.
 
 ## Main results
 
-* `TauCeti.wassersteinEDist_map_add_smul_sq_le`: the expansion of the squared Wasserstein distance
-  along the perturbation of a law by a vector field of `L²`, against an arbitrary coupling.
-* `TauCeti.IsCoupling.integral_inner_eq_inner` and
-  `TauCeti.IsOptimalCoupling.abs_integral_inner_le`: the pairing `∫ ⟪ξ x, y - x⟫ dγ` is an
-  `L²(γ)` inner product, at most `‖ξ‖ W₂(μ, ν)` in absolute value for an optimal coupling.
-* `TauCeti.apply_le_apply_add_of_mem_moreauYosidaResolvent`: the variational inequality of the
-  JKO step.
-* `TauCeti.integral_inner_eq_neg_mul_of_mem_moreauYosidaResolvent`: the Euler–Lagrange equation
-  of the JKO step for an energy differentiable along the perturbation.
-* `TauCeti.integral_inner_eq_neg_mul_integral_inner_gradient_of_mem_moreauYosidaResolvent`: the
-  Euler–Lagrange equation of the JKO step for the potential energy.
+* {forward}`TauCeti.wassersteinEDist_map_add_smul_sq_le`: the expansion of the squared Wasserstein
+  distance along the perturbation of a law by a vector field of $`L^2`, against an arbitrary
+  coupling.
+* {forward}`TauCeti.IsCoupling.integral_inner_eq_inner` and
+  {forward}`TauCeti.IsOptimalCoupling.abs_integral_inner_le`: the pairing
+  $`\int \langle \xi x, y - x \rangle \, d\gamma` is an $`L^2(\gamma)` inner product, at most
+  $`\|\xi\| W_2(\mu, \nu)` in absolute value for an optimal coupling.
+* {forward}`TauCeti.apply_le_apply_add_of_mem_moreauYosidaResolvent`: the variational inequality of
+  the JKO step.
+* {forward}`TauCeti.integral_inner_eq_neg_mul_of_mem_moreauYosidaResolvent`: the Euler–Lagrange
+  equation of the JKO step for an energy differentiable along the perturbation.
+* {forward}`TauCeti.integral_inner_eq_neg_mul_integral_inner_gradient_of_mem_moreauYosidaResolvent`:
+  the Euler–Lagrange equation of the JKO step for the potential energy.
 
 ## References
 
@@ -81,8 +91,8 @@ Fokker–Planck equation.
   the flow of a vector field.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Section 10.1, for the first-order condition of
-  the minimizing movement step in `P₂`.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, Section 8.3.
+  the minimizing movement step in $`P_2`.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, Section 8.3.
 -/
 
 public section
@@ -99,8 +109,8 @@ section Perturbation
 
 variable [InnerProductSpace ℝ E] {ν μ : Measure E} {γ : Measure (E × E)}
 
-/-- The pairing `⟪x - y, ξ x⟫` of the displacement of a coupling of finite quadratic cost with a
-vector field of `L²(ν)` is integrable. -/
+/-- The pairing $`\langle x - y, \xi x \rangle` of the displacement of a coupling of finite
+quadratic cost with a vector field of $`L^2(\nu)` is integrable. -/
 theorem IsCoupling.integrable_inner_sub_comp_fst (hγ : IsCoupling γ ν μ)
     (hγ₂ : Integrable (fun z : E × E ↦ ‖z.1 - z.2‖ ^ 2) γ) (hξ : MemLp ξ 2 ν) :
     Integrable (fun z : E × E ↦ ⟪z.1 - z.2, ξ z.1⟫) γ := by
@@ -114,9 +124,11 @@ theorem IsCoupling.integrable_inner_sub_comp_fst (hγ : IsCoupling γ ν μ)
   have h₁ := abs_real_inner_le_norm (z.1 - z.2) (ξ z.1)
   nlinarith [sq_nonneg (‖z.1 - z.2‖ - ‖ξ z.1‖)]
 
-/-- The quadratic cost of the perturbation `(x, y) ↦ (x + h • ξ x, y)` of a coupling `γ` of `ν`
-and `μ`, expanded in `h`: `∫ ‖x - y + h • ξ x‖² dγ` is
-`∫ ‖x - y‖² dγ + 2h ∫ ⟪x - y, ξ x⟫ dγ + h² ∫ ‖ξ‖² dν`. -/
+/-- The quadratic cost of the perturbation $`(x, y) \mapsto (x + h \cdot \xi x, y)` of a coupling
+{lean}`γ` of {lean}`ν` and {lean}`μ`, expanded in {lean}`h`:
+$`\int \|x - y + h \cdot \xi x\|^2 \, d\gamma` is
+$`\int \|x - y\|^2 \, d\gamma + 2h \int \langle x - y, \xi x \rangle \, d\gamma + h^2 \int \|\xi\|^2 \, d\nu`.
+-/
 private theorem IsCoupling.integral_norm_sub_add_smul_sq (hγ : IsCoupling γ ν μ)
     (hγ₂ : Integrable (fun z : E × E ↦ ‖z.1 - z.2‖ ^ 2) γ) (hξ : MemLp ξ 2 ν) (h : ℝ) :
     ∫ z, ‖z.1 - z.2 + h • ξ z.1‖ ^ 2 ∂γ = ∫ z, ‖z.1 - z.2‖ ^ 2 ∂γ +
@@ -136,10 +148,12 @@ private theorem IsCoupling.integral_norm_sub_add_smul_sq (hγ : IsCoupling γ ν
     integral_const_mul, integral_const_mul,
     hγ.integral_comp_fst (f := fun x ↦ ‖ξ x‖ ^ 2) (hξ.aestronglyMeasurable.norm.pow 2)]
 
-/-- **The squared Wasserstein distance along a perturbation.** Let `γ` couple `ν` and `μ` with
-finite quadratic cost and let `ξ ∈ L²(ν; E)`. The law `ν_h` of `x + h • ξ x` under `ν` satisfies
-`W₂ (ν_h, μ) ^ 2 ≤ ∫ ‖x - y‖² dγ + 2h ∫ ⟪x - y, ξ x⟫ dγ + h² ∫ ‖ξ‖² dν`, the right side being the
-quadratic cost of the coupling `(x, y) ↦ (x + h • ξ x, y)` of `ν_h` and `μ` carried by `γ`. -/
+/-- *The squared Wasserstein distance along a perturbation.* Let {lean}`γ` couple {lean}`ν` and
+{lean}`μ` with finite quadratic cost and let $`\xi \in L^2(\nu; E)`. The law $`\nu_h` of
+$`x + h \cdot \xi x` under {lean}`ν` satisfies
+$`W_2(\nu_h, \mu)^2 \le \int \|x - y\|^2 \, d\gamma + 2h \int \langle x - y, \xi x \rangle \, d\gamma + h^2 \int \|\xi\|^2 \, d\nu`,
+the right side being the quadratic cost of the coupling $`(x, y) \mapsto (x + h \cdot \xi x, y)` of
+$`\nu_h` and {lean}`μ` carried by {lean}`γ`. -/
 theorem wassersteinEDist_map_add_smul_sq_le (hγ : IsCoupling γ ν μ)
     (hγ₂ : Integrable (fun z : E × E ↦ ‖z.1 - z.2‖ ^ 2) γ) (hξ : MemLp ξ 2 ν) (h : ℝ) :
     wassersteinEDist 2 (ν.map fun x ↦ x + h • ξ x) μ ^ 2 ≤
@@ -177,8 +191,9 @@ section Pairing
 variable [InnerProductSpace ℝ E] {μ ν : Measure E} {γ : Measure (E × E)}
 
 omit [BorelSpace E] [SecondCountableTopology E] in
-/-- The pairing `∫ ⟪ξ x, y - x⟫ dγ` of a field `ξ ∈ L²(μ; E)` with the displacement of a coupling
-`γ` out of `μ` is the `L²(γ)` inner product of `ξ ∘ Prod.fst` with the displacement. -/
+/-- The pairing $`\int \langle \xi x, y - x \rangle \, d\gamma` of a field $`\xi \in L^2(\mu; E)`
+with the displacement of a coupling {lean}`γ` out of {lean}`μ` is the $`L^2(\gamma)` inner product
+of {lean}`ξ ∘ Prod.fst` with the displacement. -/
 theorem IsCoupling.integral_inner_eq_inner (hγ : IsCoupling γ μ ν)
     (hd : MemLp (fun z : E × E ↦ z.2 - z.1) 2 γ) (ξ : Lp E 2 μ) :
     ∫ z, ⟪ξ z.1, z.2 - z.1⟫ ∂γ =
@@ -206,9 +221,9 @@ theorem IsCoupling.integral_inner_smul_add_smul (hγ : IsCoupling γ μ ν)
   simp only [hγ.integral_inner_eq_inner hd, map_add, map_smul, inner_add_left,
     real_inner_smul_left]
 
-/-- Along the coupling `(x, (1 - t) • x + t • y)₊ γ` of `μ` with an interpolated law, the pairing
-of a field `ξ ∈ L²(μ; E)` with the displacement is `t` times its pairing with the displacement
-of `γ`. -/
+/-- Along the coupling $`(x, (1 - t) \cdot x + t \cdot y)_+ \gamma` of {lean}`μ` with an
+interpolated law, the pairing of a field $`\xi \in L^2(\mu; E)` with the displacement is {lean}`t`
+times its pairing with the displacement of {lean}`γ`. -/
 theorem IsCoupling.integral_inner_map_smul_add_smul {t : ℝ}
     (hγt : IsCoupling (γ.map fun z ↦ (z.1, (1 - t) • z.1 + t • z.2)) μ ν) (ξ : Lp E 2 μ) :
     ∫ z, ⟪ξ z.1, z.2 - z.1⟫ ∂(γ.map fun z ↦ (z.1, (1 - t) • z.1 + t • z.2)) =
@@ -220,8 +235,9 @@ theorem IsCoupling.integral_inner_map_smul_add_smul {t : ℝ}
   simp only [this, real_inner_smul_right]
 
 variable [CompleteSpace E] in
-/-- **Cauchy–Schwarz for the pairing.** For an optimal coupling `γ` of two laws `μ` and `ν` of
-`P₂(E)` for the quadratic cost and `ξ ∈ L²(μ; E)`, `|∫ ⟪ξ x, y - x⟫ dγ| ≤ ‖ξ‖ W₂(μ, ν)`. -/
+/-- *Cauchy–Schwarz for the pairing.* For an optimal coupling {lean}`γ` of two laws {lean}`μ` and
+{lean}`ν` of $`P_2(E)` for the quadratic cost and $`\xi \in L^2(\mu; E)`,
+$`\left|\int \langle \xi x, y - x \rangle \, d\gamma\right| \le \|\xi\| W_2(\mu, \nu)`. -/
 theorem IsOptimalCoupling.abs_integral_inner_le {μ ν : WassersteinSpace 2 E}
     (hγ : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) γ
       ((μ : ProbabilityMeasure E) : Measure E) ((ν : ProbabilityMeasure E) : Measure E))
@@ -243,10 +259,12 @@ variable [CompleteSpace E] {φ : WassersteinSpace 2 E → EReal} {τ : ℝ≥0}
 
 variable [InnerProductSpace ℝ E]
 
-/-- **The variational inequality of the JKO step.** Let `ν` be a JKO step of time step `τ > 0`
-from `μ` for the energy `φ`, let `γ` be an optimal coupling of `ν` and `μ`, and let
-`ξ ∈ L²(ν; E)`. For every `h : ℝ`, the law `ν'` of `x + h • ξ x` under `ν` satisfies
-`φ ν ≤ φ ν' + (h ∫ ⟪x - y, ξ x⟫ dγ + (h² / 2) ∫ ‖ξ‖² dν) / τ`. -/
+/-- *The variational inequality of the JKO step.* Let {lean}`ν` be a JKO step of time step
+$`\tau > 0` from {lean}`μ` for the energy {lean}`φ`, let {lean}`γ` be an optimal coupling of
+{lean}`ν` and {lean}`μ`, and let $`\xi \in L^2(\nu; E)`. For every $`h : \mathbb{R}`, the law
+{lean}`ν'` of $`x + h \cdot \xi x` under {lean}`ν` satisfies
+$`\varphi \nu \le \varphi \nu' + \left(h \int \langle x - y, \xi x \rangle \, d\gamma + \frac{h^2}{2} \int \|\xi\|^2 \, d\nu\right) / \tau`.
+-/
 theorem apply_le_apply_add_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
     (hν : ν ∈ moreauYosidaResolvent φ τ μ)
     (hγ : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) γ
@@ -291,11 +309,12 @@ theorem apply_le_apply_add_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
       rw [EReal.coe_add, add_comm ((dist μ ν ^ 2 / (2 * τ) : ℝ) : EReal), ← add_assoc,
         EReal.add_sub_cancel_right]
 
-/-- **The Euler–Lagrange equation of the JKO step.** Let `ν` be a JKO step of time step `τ > 0`
-from `μ` for the energy `φ`, let `γ` be an optimal coupling of `ν` and `μ`, and let
-`ξ ∈ L²(ν; E)`. Suppose that the energy is differentiable along the perturbation of `ν` by `ξ`:
-for `h` near `0`, the law of `x + h • ξ x` under `ν` has energy `f h`, where `f` has derivative
-`D` at `0`. Then `∫ ⟪x - y, ξ x⟫ dγ(x, y) = -τ D`. -/
+/-- *The Euler–Lagrange equation of the JKO step.* Let {lean}`ν` be a JKO step of time step
+$`\tau > 0` from {lean}`μ` for the energy {lean}`φ`, let {lean}`γ` be an optimal coupling of
+{lean}`ν` and {lean}`μ`, and let $`\xi \in L^2(\nu; E)`. Suppose that the energy is differentiable
+along the perturbation of {lean}`ν` by {lean}`ξ`: for $`h` near $`0`, the law of
+$`x + h \cdot \xi x` under {lean}`ν` has energy $`f(h)`, where {lean}`f` has derivative {lean}`D` at
+$`0`. Then $`\int \langle x - y, \xi x \rangle \, d\gamma(x, y) = -\tau D`. -/
 theorem integral_inner_eq_neg_mul_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
     (hν : ν ∈ moreauYosidaResolvent φ τ μ)
     (hγ : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) γ
@@ -337,11 +356,13 @@ variable [InnerProductSpace ℝ E] [CompleteSpace E] {V : E → ℝ} {C : ℝ}
 
 variable {τ : ℝ≥0} {μ ν : WassersteinSpace 2 E} {γ : Measure (E × E)}
 
-/-- **The Euler–Lagrange equation of the JKO step for the potential energy.** Let `V` be a
-differentiable potential whose gradient grows at most linearly, `‖∇V x‖ ≤ C (1 + ‖x‖)`. Let `ν`
-be a JKO step of time step `τ > 0` from `μ` for the potential energy `ρ ↦ ∫ V dρ`, and `γ` an
-optimal coupling of `ν` and `μ`. Then for every vector field `ξ ∈ L²(ν; E)`,
-`∫ ⟪x - y, ξ x⟫ dγ(x, y) = -τ ∫ ⟪∇V x, ξ x⟫ dν(x)`. -/
+/-- *The Euler–Lagrange equation of the JKO step for the potential energy.* Let {lean}`V` be a
+differentiable potential whose gradient grows at most linearly, $`\|\nabla V x\| \le C (1 + \|x\|)`.
+Let {lean}`ν` be a JKO step of time step $`\tau > 0` from {lean}`μ` for the potential energy
+$`\rho \mapsto \int V \, d\rho`, and {lean}`γ` an optimal coupling of {lean}`ν` and {lean}`μ`. Then
+for every vector field $`\xi \in L^2(\nu; E)`,
+$`\int \langle x - y, \xi x \rangle \, d\gamma(x, y) = -\tau \int \langle \nabla V x, \xi x \rangle \, d\nu(x)`.
+-/
 theorem integral_inner_eq_neg_mul_integral_inner_gradient_of_mem_moreauYosidaResolvent
     (hV : Differentiable ℝ V) (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖)) (hτ : 0 < τ)
     (hν : ν ∈ moreauYosidaResolvent

@@ -11,109 +11,133 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.MeasureTheory.Integral.Bochner.RelativelyCompact
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration against a vector measure with density
 
-For a measure `ν` and an integrable `g : X → F`, Mathlib's `ν.withDensityᵥ g` is the vector
-measure `s ↦ ∫ x in s, g x ∂ν`. For every `g`, its variation is at most `ν.withDensity ‖g‖ₑ`, so
-it is at most `C • ν` whenever `‖g‖ₑ ≤ C` holds `ν`-almost everywhere, and in particular at most
-`eLpNorm g ∞ ν • ν`. Here `eLpNorm g ∞ ν` is Mathlib's extended `L^∞` seminorm: it is the
-`ν`-essential supremum of `‖g‖ₑ` when `g` is `ν`-a.e. strongly measurable, and `∞` otherwise. When
-`F` is a Banach space and `g` is integrable, the variation equals `ν.withDensity ‖g‖ₑ`
-(`MeasureTheory.Measure.variation_withDensityᵥ`), and conversely a bound by `C • ν` gives
-`‖g‖ₑ ≤ C` `ν`-almost everywhere, for an arbitrary measure `ν`. The textbook form of these bounds
-assumes a σ-finite `ν`; the converse here reduces to that case through
-`MeasureTheory.withDensity_le_withDensity_iff`, since an integrable density vanishes off a set on
-which `ν` is σ-finite.
+For a measure $`\nu` and an integrable $`g : X \to F`, Mathlib's the vector measure with density
+$`g` with respect to $`\nu` ({name}`MeasureTheory.Measure.withDensityᵥ`) is the vector measure
+$`s \mapsto \int_{s} g(x) \, d\nu(x)`. For every $`g`, its variation is at most the measure with
+density $`\|g\|_e` with respect to $`\nu`, so it is at most $`C \cdot \nu` whenever $`\|g\|_e \le C`
+holds $`\nu`-almost everywhere, and in particular at most
+$`\operatorname{eLpNorm}(g, \infty, \nu) \cdot \nu`. Here $`\operatorname{eLpNorm}(g, \infty, \nu)`
+is Mathlib's extended $`L^{\infty}` seminorm: it is the $`\nu`-essential supremum of $`\|g\|_e` when
+$`g` is $`\nu`-a.e. strongly measurable, and $`\infty` otherwise. When $`F` is a Banach space and
+$`g` is integrable, the variation equals the measure with density $`\|g\|_e` with respect to $`\nu`
+({name}`MeasureTheory.Measure.variation_withDensityᵥ`), and conversely a bound by $`C \cdot \nu`
+gives $`\|g\|_e \le C` $`\nu`-almost everywhere, for an arbitrary measure $`\nu`. The textbook form
+of these bounds assumes a σ-finite $`\nu`; the converse here reduces to that case through
+{name}`MeasureTheory.withDensity_le_withDensity_iff`, since an integrable density vanishes off a set
+on which $`\nu` is σ-finite.
 
-This file computes integrals against `ν.withDensityᵥ g` through a continuous bilinear pairing
-`B : E →L[ℝ] F →L[ℝ] G`:
+This file computes integrals against the vector measure with density $`g` with respect to $`\nu`
+({name}`MeasureTheory.Measure.withDensityᵥ`) through a continuous bilinear pairing $`B`, a
+continuous $`\mathbb{R}`-linear map from $`E` to the continuous $`\mathbb{R}`-linear maps from $`F`
+to $`G`:
 
-`∫ᵛ x, f x ∂[B; ν.withDensityᵥ g] = ∫ x, B (f x) (g x) ∂ν`
+$`\int f(x) \, d[B; \operatorname{withDensity}_v(\nu, g)](x) = \int B(f(x), g(x)) \, d\nu(x)`
 
-for every `f` integrable against the variation of `ν.withDensityᵥ g`. Every `ν`-a.e. strongly
-measurable, essentially bounded `f` is such a function. So integration against a measure given by
-a density reduces to Bochner integration against the underlying positive measure.
+for every $`f` integrable against the variation of $`\operatorname{withDensity}_v(\nu, g)`. Every
+$`\nu`-a.e. strongly measurable, essentially bounded $`f` is such a function. So integration
+against a measure given by a density reduces to Bochner integration against the underlying
+positive measure.
 
-Over an `RCLike` field `𝕜` with the multiplication pairing, a finite positive measure `ν` is
-regarded as the scalar measure `ν.withDensityᵥ (fun _ => 1)`. It takes the value `ν.real s` on a
-measurable set `s` and has variation `ν`, and integration against it is Bochner integration
-against `ν`. A change of `g` on a `ν`-null set does not change `ν.withDensityᵥ g`
-(Mathlib's `MeasureTheory.WithDensityᵥEq.congr_ae`). A change of `f` on a `ν`-null set does not
-change the integral (`MeasureTheory.VectorMeasure.integral_withDensityᵥ_congr_ae`).
+Over an {name}`RCLike` field $`\mathbb{k}` with the multiplication pairing, a finite positive
+measure $`\nu` is regarded as the scalar measure $`\operatorname{withDensity}_v(\nu, x \mapsto 1)`.
+It takes the value $`\nu(s)`, as a real number ({name}`MeasureTheory.Measure.real`), on a
+measurable set $`s` and has variation $`\nu`, and integration against it is Bochner integration
+against $`\nu`. A change of $`g` on a $`\nu`-null set does not change
+$`\operatorname{withDensity}_v(\nu, g)` (Mathlib's {name}`MeasureTheory.WithDensityᵥEq.congr_ae`).
+A change of $`f` on a $`\nu`-null set does not change the integral
+({forward}`MeasureTheory.VectorMeasure.integral_withDensityᵥ_congr_ae`).
 
-The density may also be taken with respect to a vector measure `μ`: Mathlib's
-`μ.withDensity g B` is the vector measure `s ↦ ∫ᵛ x in s, g x ∂[B; μ]` when `g` is integrable
-against `μ`, and `0` otherwise. Its variation is at most `‖B‖` times `|μ|.withDensity ‖g‖ₑ`, so it
-is finite and absolutely continuous with respect to `|μ|`. For a scalar measure `μ`, consider the
-weighted measure `g · μ = μ.withDensity g (mul ℝ 𝕜)`. Its variation is at most `M • |μ|` when
-`‖g‖ ≤ M` holds `|μ|`-a.e. For a density `g` integrable against `μ`, `g · μ` has variation exactly
-`|μ|.withDensity ‖g‖ₑ` and satisfies the change-of-density formula
+The density may also be taken with respect to a vector measure $`\mu`: Mathlib's
+{name}`MeasureTheory.VectorMeasure.withDensity`, $`\operatorname{withDensity}(\mu, g, B)`, is the
+vector measure $`s \mapsto \int_{s} g(x) \, d[B; \mu](x)` when $`g` is integrable against $`\mu`,
+and $`0` otherwise. Its variation is at most $`\|B\|` times
+$`\operatorname{withDensity}(|\mu|, \|g\|_e)`, so it is finite and absolutely continuous with
+respect to $`|\mu|`. For a scalar measure $`\mu`, consider the weighted measure $`g \cdot \mu` =
+$`\operatorname{withDensity}(\mu, g, \operatorname{mul}_{\mathbb{R}, \mathbb{k}})`. Its variation
+is at most $`M \cdot |\mu|` when $`\|g\| \le M` holds $`|\mu|`-a.e. For a density $`g` integrable
+against $`\mu`, $`g \cdot \mu` has variation exactly $`\operatorname{withDensity}(|\mu|, \|g\|_e)`
+and satisfies the change-of-density formula
 
-`∫ᵛ x, f x ∂[mul ℝ 𝕜; g · μ] = ∫ᵛ x, f x * g x ∂[mul ℝ 𝕜; μ]`.
+$`\int f(x) \, d[\operatorname{mul}_{\mathbb{R}, \mathbb{k}}; g \cdot \mu](x) = \int f(x) g(x) \, d[\operatorname{mul}_{\mathbb{R}, \mathbb{k}}; \mu](x)`.
 
-Consequently `h · (g · μ) = (h * g) · μ` for such `g`, and, when `|μ|` is finite, a constant
-density `c` gives `c • μ`. A change of `g` on a `|μ|`-null set does not change `g · μ` (Mathlib's
-`MeasureTheory.VectorMeasure.withDensity_congr`). Weighted measures of this kind describe the
-matrix elements of a Borel functional calculus: the scalar measure of `⟪ξ, g(a) ψ⟫` is `g` times
-that of `⟪ξ, ψ⟫`.
+Consequently $`h \cdot (g \cdot \mu) = (h \cdot g) \cdot \mu` for such $`g`, and, when $`|\mu|` is
+finite, a constant density $`c` gives $`c \cdot \mu`. A change of $`g` on a $`|\mu|`-null set does
+not change $`g \cdot \mu` (Mathlib's {name}`MeasureTheory.VectorMeasure.withDensity_congr`).
+Weighted measures of this kind describe the matrix elements of a Borel functional calculus: the
+scalar measure of $`\langle \xi, g(a) \psi \rangle` is $`g` times that of
+$`\langle \xi, \psi \rangle`.
 
-Densities glue along countable measurable covers. If a vector measure `m` restricted to a
-measurable set `s` is `(ν.restrict s).withDensityᵥ f` for an `f` integrable on `s`, then
-`m t = ∫ x in t, f x ∂ν` and `|m| t = ∫⁻ x in t, ‖f x‖ₑ ∂ν` for measurable `t ⊆ s`.
-Consequently, a vector measure of finite variation that has a density on each set `S n` of a
-countable measurable cover of `X` has a single integrable density on `X`. A local density that
-is not integrable on `S n` gives the zero vector measure there, so it is first replaced by `0`.
-The resulting integrable local densities are glued on the disjoint pieces
-`S n \ (S 0 ∪ ⋯ ∪ S (n - 1))`, and the norm of the glued density integrates to the total
-variation of `m`. This is how densities obtained on pieces of finite measure combine
-on a σ-finite measure space.
+Densities glue along countable measurable covers. If a vector measure $`m` restricted to a
+measurable set $`s` is
+$`\operatorname{withDensity}_v(\nu|_{s}, f)` for an $`f`
+integrable on $`s`, then $`m(t) = \int_{t} f(x) \, d\nu(x)` and
+$`|m|(t) = \int^{-}_{t} \|f(x)\|_e \, d\nu(x)` for measurable $`t \subseteq s`. Consequently, a
+vector measure of finite variation that has a density on each set $`S(n)` of a countable measurable
+cover of $`X` has a single integrable density on $`X`. A local density that is not integrable on
+$`S(n)` gives the zero vector measure there, so it is first replaced by $`0`. The resulting
+integrable local densities are glued on the disjoint pieces
+$`S(n) \setminus (S(0) \cup \cdots \cup S(n - 1))`, and the norm of the glued density integrates to
+the total variation of $`m`. This is how densities obtained on pieces of finite measure combine on a
+σ-finite measure space.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.variation_withDensityᵥ_le_smul`,
-  `MeasureTheory.Measure.variation_withDensityᵥ_le_eLpNorm_top_smul` and
-  `MeasureTheory.Measure.variation_withDensityᵥ_le_smul_iff`: a density with `‖g‖ₑ ≤ C`
-  `ν`-almost everywhere gives a vector measure of variation at most `C • ν`, in particular at most
-  `eLpNorm g ∞ ν • ν`; conversely for an integrable density with values in a Banach space.
-* `MeasureTheory.VectorMeasure.integral_withDensityᵥ`: integration against `ν.withDensityᵥ g`
-  through a bilinear pairing is the Bochner integral of the pairing against `ν`.
-* `MeasureTheory.VectorMeasure.integral_mul_withDensityᵥ`: the scalar form
-  `∫ᵛ x, f x ∂[mul ℝ 𝕜; ν.withDensityᵥ g] = ∫ x, f x * g x ∂ν` for every `f`.
-* `MeasureTheory.withDensityᵥ_of_not_integrable`: the junk value of `ν.withDensityᵥ g`.
-* `MeasureTheory.Integrable.range_withDensityᵥ`: for integrable `g`, the values of
-  `ν.withDensityᵥ g` are exactly the set integrals of `g` over all sets.
-* `MeasureTheory.Measure.totallyBounded_range_withDensityᵥ` and
-  `MeasureTheory.Measure.isCompact_closure_range_withDensityᵥ`: a vector measure with a density
-  has relatively norm compact range.
-* `MeasureTheory.withDensityᵥ_one_apply`, `MeasureTheory.Measure.variation_withDensityᵥ_one` and
-  `MeasureTheory.VectorMeasure.integral_mul_withDensityᵥ_one`: a finite positive measure as a
-  scalar measure, its values, its variation, and integration against it.
-* `MeasureTheory.VectorMeasure.withDensity_of_not_integrable`,
-  `MeasureTheory.VectorMeasure.variation_withDensity_le_smul`,
-  `MeasureTheory.VectorMeasure.variation_withDensity_absolutelyContinuous` and the instance
-  `MeasureTheory.VectorMeasure.isFiniteMeasure_variation_withDensity`: the junk value of
-  `μ.withDensity g B` and control of its variation.
-* `MeasureTheory.VectorMeasure.variation_withDensity_mul` and
-  `MeasureTheory.VectorMeasure.variation_withDensity_mul_le_smul`: the variation of `g · μ` and
-  its bound.
-* `MeasureTheory.VectorMeasure.integrable_withDensity_mul_iff` and
-  `MeasureTheory.VectorMeasure.integral_withDensity_mul`: integrability and integration against
-  `g · μ`.
-* `MeasureTheory.VectorMeasure.withDensity_withDensity_mul` and
-  `MeasureTheory.VectorMeasure.withDensity_const_mul`: composition of densities and constant
-  densities.
-* `MeasureTheory.VectorMeasure.apply_eq_setIntegral_of_restrict_eq_withDensityᵥ` and
-  `MeasureTheory.VectorMeasure.variation_apply_eq_setLIntegral_of_restrict_eq_withDensityᵥ`: values
-  and variation of a vector measure on subsets of a set on which it has a density.
-* `MeasureTheory.VectorMeasure.exists_integrable_eq_withDensityᵥ_of_restrict`: gluing of densities
-  along a countable measurable cover.
+* {forward}`MeasureTheory.Measure.variation_withDensityᵥ_le_smul`,
+  {forward}`MeasureTheory.Measure.variation_withDensityᵥ_le_eLpNorm_top_smul` and
+  {forward}`MeasureTheory.Measure.variation_withDensityᵥ_le_smul_iff`: a density with
+  $`\|g\|_e \le C` $`\nu`-almost everywhere gives a vector measure of variation at most
+  $`C \cdot \nu`, in particular at most $`\operatorname{eLpNorm}(g, \infty, \nu) \cdot \nu`;
+  conversely for an integrable density with values in a Banach space.
+* {forward}`MeasureTheory.VectorMeasure.integral_withDensityᵥ`: integration against
+  $`\operatorname{withDensity}_v(\nu, g)` through a bilinear pairing
+  is the Bochner integral of the pairing against $`\nu`.
+* {forward}`MeasureTheory.VectorMeasure.integral_mul_withDensityᵥ`: the scalar form
+  $`\int f(x) \, d[\operatorname{mul}_{\mathbb{R}, \mathbb{k}}; \operatorname{withDensity}_v(\nu, g)](x) = \int f(x) g(x) \, d\nu(x)`
+  for every $`f`.
+* {forward}`MeasureTheory.withDensityᵥ_of_not_integrable`: the junk value of
+  $`\operatorname{withDensity}_v(\nu, g)`.
+* {forward}`MeasureTheory.Integrable.range_withDensityᵥ`: for integrable $`g`, the values of
+  $`\operatorname{withDensity}_v(\nu, g)` are exactly the set
+  integrals of $`g` over all sets.
+* {forward}`MeasureTheory.Measure.totallyBounded_range_withDensityᵥ` and
+  {forward}`MeasureTheory.Measure.isCompact_closure_range_withDensityᵥ`: a vector measure with a
+  density has relatively norm compact range.
+* {forward}`MeasureTheory.withDensityᵥ_one_apply`,
+  {forward}`MeasureTheory.Measure.variation_withDensityᵥ_one` and
+  {forward}`MeasureTheory.VectorMeasure.integral_mul_withDensityᵥ_one`: a finite positive measure as
+  a scalar measure, its values, its variation, and integration against it.
+* {forward}`MeasureTheory.VectorMeasure.withDensity_of_not_integrable`,
+  {forward}`MeasureTheory.VectorMeasure.variation_withDensity_le_smul`,
+  {forward}`MeasureTheory.VectorMeasure.variation_withDensity_absolutelyContinuous` and the instance
+  {forward}`MeasureTheory.VectorMeasure.isFiniteMeasure_variation_withDensity`: the junk value of
+  $`\operatorname{withDensity}(\mu, g, B)` and control of its
+  variation.
+* {forward}`MeasureTheory.VectorMeasure.variation_withDensity_mul` and
+  {forward}`MeasureTheory.VectorMeasure.variation_withDensity_mul_le_smul`: the variation of
+  $`g \cdot \mu` and its bound.
+* {forward}`MeasureTheory.VectorMeasure.integrable_withDensity_mul_iff` and
+  {forward}`MeasureTheory.VectorMeasure.integral_withDensity_mul`: integrability and integration
+  against $`g \cdot \mu`.
+* {forward}`MeasureTheory.VectorMeasure.withDensity_withDensity_mul` and
+  {forward}`MeasureTheory.VectorMeasure.withDensity_const_mul`: composition of densities and
+  constant densities.
+* {forward}`MeasureTheory.VectorMeasure.apply_eq_setIntegral_of_restrict_eq_withDensityᵥ` and
+  {forward}`MeasureTheory.VectorMeasure.variation_apply_eq_setLIntegral_of_restrict_eq_withDensityᵥ`:
+  values and variation of a vector measure on subsets of a set on which it has a density.
+* {forward}`MeasureTheory.VectorMeasure.exists_integrable_eq_withDensityᵥ_of_restrict`: gluing of
+  densities along a countable measurable cover.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill, 1987, Chapter 6.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill, 1987, Chapter 6.
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter II, §2: Theorem 4, the variation of an indefinite Bochner
   integral is the integral of the norm of the density, and the compactness of the range.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
@@ -133,15 +157,16 @@ variable {X E F G : Type*} [MeasurableSpace X] {ν : Measure X}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- A density that is not integrable against `ν` gives the zero vector measure. -/
+/-- A density that is not integrable against {lean}`ν` gives the zero vector measure. -/
 @[simp]
 theorem withDensityᵥ_of_not_integrable {g : X → F} (hg : ¬Integrable g ν) :
     ν.withDensityᵥ g = 0 := by
   rw [Measure.withDensityᵥ, dite_eq_right hg]
 
-/-- The variation of a vector measure with density `g` with respect to `ν` is at most the measure
-with density `‖g‖ₑ` with respect to `ν`. This is an equality when the space is complete and `g` is
-integrable with respect to `ν`, see `MeasureTheory.Measure.variation_withDensityᵥ`. -/
+/-- The variation of a vector measure with density {lean}`g` with respect to {lean}`ν` is at most
+the measure with density $`\|g\|_e` with respect to {lean}`ν`. This is an equality when the space is
+complete and {lean}`g` is integrable with respect to {lean}`ν`, see
+{name}`MeasureTheory.Measure.variation_withDensityᵥ`. -/
 theorem Measure.variation_withDensityᵥ_le (ν : Measure X) (g : X → F) :
     (ν.withDensityᵥ g).variation ≤ ν.withDensity fun x => ‖g x‖ₑ := by
   by_cases hg : Integrable g ν
@@ -151,35 +176,37 @@ theorem Measure.variation_withDensityᵥ_le (ν : Measure X) (g : X → F) :
   · simp only [Measure.withDensityᵥ, hg, dite_false, VectorMeasure.variation_zero]
     exact Measure.zero_le _
 
-/-- The variation of a vector measure with density with respect to `ν` is absolutely continuous
-with respect to `ν`. -/
+/-- The variation of a vector measure with density with respect to {lean}`ν` is absolutely
+continuous with respect to {lean}`ν`. -/
 theorem Measure.variation_withDensityᵥ_absolutelyContinuous (ν : Measure X) (g : X → F) :
     (ν.withDensityᵥ g).variation ≪ ν :=
   (Measure.absolutelyContinuous_of_le (Measure.variation_withDensityᵥ_le ν g)).trans
     (withDensity_absolutelyContinuous _ _)
 
-/-- If `‖g‖ₑ ≤ C` holds `ν`-almost everywhere, the variation of the vector measure with density `g`
-with respect to `ν` is at most `C • ν`. Neither integrability of `g` nor completeness is needed. -/
+/-- If $`\|g\|_e \le C` holds {lean}`ν`-almost everywhere, the variation of the vector measure with
+density {lean}`g` with respect to {lean}`ν` is at most $`C \cdot \nu`. Neither integrability of
+{lean}`g` nor completeness is needed. -/
 theorem Measure.variation_withDensityᵥ_le_smul {g : X → F} {C : ℝ≥0∞}
     (hg : ∀ᵐ x ∂ν, ‖g x‖ₑ ≤ C) : (ν.withDensityᵥ g).variation ≤ C • ν := by
   refine (Measure.variation_withDensityᵥ_le ν g).trans ?_
   rw [← withDensity_const]
   exact withDensity_mono hg
 
-/-- The variation of the vector measure with density `g` with respect to `ν` is at most
-`eLpNorm g ∞ ν • ν`. The coefficient is Mathlib's extended `L^∞` seminorm: the `ν`-essential
-supremum of `‖g‖ₑ` when `g` is `ν`-a.e. strongly measurable, and `∞` otherwise. This is the
-bound `|m|(A) ≤ ‖g‖_∞ ν(A)` that follows from Diestel–Uhl, Chapter II, §2, Theorem 4. -/
+/-- The variation of the vector measure with density {lean}`g` with respect to {lean}`ν` is at most
+{lean}`eLpNorm g ∞ ν • ν`. The coefficient is Mathlib's extended $`L^{\infty}` seminorm: the
+{lean}`ν`-essential supremum of $`\|g\|_e` when {lean}`g` is {lean}`ν`-a.e. strongly measurable, and
+$`\infty` otherwise. This is the bound $`|m|(A) \le \|g\|_{\infty} \nu(A)` that follows from
+Diestel–Uhl, Chapter II, §2, Theorem 4. -/
 theorem Measure.variation_withDensityᵥ_le_eLpNorm_top_smul (ν : Measure X) (g : X → F) :
     (ν.withDensityᵥ g).variation ≤ eLpNorm g ∞ ν • ν :=
   Measure.variation_withDensityᵥ_le_smul <|
     ae_le_eLpNormEssSup.mono fun _ hx => hx.trans eLpNormEssSup_le_eLpNorm_top
 
-/-- For an integrable density `g` with values in a Banach space, the variation of the vector
-measure with density `g` with respect to `ν` is at most `C • ν` exactly when `‖g‖ₑ ≤ C` holds
-`ν`-almost everywhere. The measure `ν` is arbitrary: the textbook argument for σ-finite `ν`
-(Diestel–Uhl, Chapter II, §2, Theorem 4) extends through
-`MeasureTheory.withDensity_le_withDensity_iff`. -/
+/-- For an integrable density {lean}`g` with values in a Banach space, the variation of the vector
+measure with density {lean}`g` with respect to {lean}`ν` is at most $`C \cdot \nu` exactly when
+$`\|g\|_e \le C` holds {lean}`ν`-almost everywhere. The measure {lean}`ν` is arbitrary: the textbook
+argument for σ-finite {lean}`ν` (Diestel–Uhl, Chapter II, §2, Theorem 4) extends through
+{name}`MeasureTheory.withDensity_le_withDensity_iff`. -/
 theorem Measure.variation_withDensityᵥ_le_smul_iff [CompleteSpace F] {g : X → F}
     (hg : Integrable g ν) {C : ℝ≥0∞} :
     (ν.withDensityᵥ g).variation ≤ C • ν ↔ ∀ᵐ x ∂ν, ‖g x‖ₑ ≤ C := by
@@ -199,8 +226,8 @@ namespace VectorMeasure
 variable [CompleteSpace F] {g : X → F} {f : X → E}
 
 omit [NormedSpace ℝ E] [CompleteSpace F] in
-/-- A `ν`-a.e. strongly measurable, essentially bounded function is integrable against the vector
-measure with density with respect to `ν`. -/
+/-- A {lean}`ν`-a.e. strongly measurable, essentially bounded function is integrable against the
+vector measure with density with respect to {lean}`ν`. -/
 theorem integrable_withDensityᵥ_of_bound (hf : AEStronglyMeasurable f ν)
     (C : ℝ) (hfC : ∀ᵐ x ∂ν, ‖f x‖ ≤ C) : (ν.withDensityᵥ g).Integrable f := by
   have hac := Measure.variation_withDensityᵥ_absolutelyContinuous ν g
@@ -213,15 +240,16 @@ theorem integrable_withDensityᵥ_of_bound (hf : AEStronglyMeasurable f ν)
   exact Integrable.of_bound (hf.mono_ac hac) C (hac.ae_le hfC)
 
 omit [CompleteSpace F] in
-/-- A change of the integrand on a `ν`-null set does not change its integral against a vector
-measure with density with respect to `ν`. -/
+/-- A change of the integrand on a {lean}`ν`-null set does not change its integral against a vector
+measure with density with respect to {lean}`ν`. -/
 theorem integral_withDensityᵥ_congr_ae (B : E →L[ℝ] F →L[ℝ] G) {f₁ f₂ : X → E}
     (h : f₁ =ᵐ[ν] f₂) :
     ∫ᵛ x, f₁ x ∂[B; ν.withDensityᵥ g] = ∫ᵛ x, f₂ x ∂[B; ν.withDensityᵥ g] :=
   integral_congr_ae ((Measure.variation_withDensityᵥ_absolutelyContinuous ν g).ae_le h)
 
-/-- The Bochner integral of `x ↦ B (f x) (g x)` against `ν` is the integral, against the variation
-`ν.withDensity ‖g‖ₑ` of `ν.withDensityᵥ g`, of the pairing of `f` with the direction of `g`. -/
+/-- The Bochner integral of {lean}`fun x => B (f x) (g x)` against {lean}`ν` is the integral,
+against the variation the measure with density $`\|g\|_e` with respect to $`\nu` of
+{lean}`ν.withDensityᵥ g`, of the pairing of {lean}`f` with the direction of {lean}`g`. -/
 private theorem integral_eq_integral_variation_withDensityᵥ (B : E →L[ℝ] F →L[ℝ] G)
     (hg : Integrable g ν) (f : X → E) :
     ∫ x, B (f x) (g x) ∂ν = ∫ x, B (f x) (‖g x‖⁻¹ • g x) ∂(ν.withDensityᵥ g).variation := by
@@ -233,10 +261,11 @@ private theorem integral_eq_integral_variation_withDensityᵥ (B : E →L[ℝ] F
   · rw [toReal_eNorm, ← (B (f x)).map_smul, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.2 hx),
       one_smul]
 
-/-- **Integration against a vector measure with density.** For an integrable density `g` with
-respect to `ν` and a function `f` integrable against the variation of `ν.withDensityᵥ g`,
-the integral of `f` against `ν.withDensityᵥ g` through a bilinear pairing `B` is the Bochner
-integral of `x ↦ B (f x) (g x)` against `ν`. -/
+/-- *Integration against a vector measure with density.* For an integrable density {lean}`g` with
+respect to {lean}`ν` and a function {lean}`f` integrable against the variation of
+{lean}`ν.withDensityᵥ g`, the integral of {lean}`f` against {lean}`ν.withDensityᵥ g` through a
+bilinear pairing {lean}`B` is the Bochner integral of {lean}`fun x => B (f x) (g x)` against
+{lean}`ν`. -/
 theorem integral_withDensityᵥ (B : E →L[ℝ] F →L[ℝ] G) (hg : Integrable g ν)
     (hf : (ν.withDensityᵥ g).Integrable f) :
     ∫ᵛ x, f x ∂[B; ν.withDensityᵥ g] = ∫ x, B (f x) (g x) ∂ν := by
@@ -284,10 +313,11 @@ theorem integral_withDensityᵥ (B : E →L[ℝ] F →L[ℝ] G) (hg : Integrable
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Integration against a scalar measure with density.** For an integrable scalar density `g`
-with respect to `ν`,
-`∫ᵛ x, f x ∂[mul ℝ 𝕜; ν.withDensityᵥ g] = ∫ x, f x * g x ∂ν`. Both sides vanish when `f` is not
-integrable against the variation of `ν.withDensityᵥ g`. -/
+/-- *Integration against a scalar measure with density.* For an integrable scalar density {lean}`g`
+with respect to {lean}`ν`,
+$`\int f(x) \, d[\operatorname{mul}_{\mathbb{R}, \mathbb{k}}; \operatorname{withDensity}_v(\nu, g)](x) = \int f(x) g(x) \, d\nu(x)`.
+Both sides vanish when {lean}`f` is not integrable against the variation of
+{lean}`ν.withDensityᵥ g`. -/
 theorem integral_mul_withDensityᵥ {g : X → 𝕜} (hg : Integrable g ν) {f : X → 𝕜} :
     ∫ᵛ x, f x ∂[ContinuousLinearMap.mul ℝ 𝕜; ν.withDensityᵥ g] = ∫ x, f x * g x ∂ν := by
   by_cases hf : (ν.withDensityᵥ g).Integrable f
@@ -314,9 +344,9 @@ end VectorMeasure
 
 section Range
 
-/-! ### The range of a vector measure with density -/
+/-! # The range of a vector measure with density -/
 
-/-- Every value of the vector measure `ν.withDensityᵥ g` is a set integral of `g`. -/
+/-- Every value of the vector measure {lean}`ν.withDensityᵥ g` is a set integral of {lean}`g`. -/
 theorem Measure.range_withDensityᵥ_subset (ν : Measure X) (g : X → F) :
     Set.range (ν.withDensityᵥ g) ⊆ Set.range fun A : Set X ↦ ∫ x in A, g x ∂ν := by
   rintro - ⟨A, rfl⟩
@@ -326,8 +356,8 @@ theorem Measure.range_withDensityᵥ_subset (ν : Measure X) (g : X → F) :
     · exact ⟨∅, by simp [withDensityᵥ_of_not_integrable hg]⟩
   · exact ⟨∅, by simp [VectorMeasure.not_measurable _ hA]⟩
 
-/-- For an integrable density `g`, the values of the vector measure `ν.withDensityᵥ g` are exactly
-the set integrals of `g` over all sets, measurable or not. -/
+/-- For an integrable density {lean}`g`, the values of the vector measure {lean}`ν.withDensityᵥ g`
+are exactly the set integrals of {lean}`g` over all sets, measurable or not. -/
 theorem Integrable.range_withDensityᵥ {g : X → F} (hg : Integrable g ν) :
     Set.range (ν.withDensityᵥ g) = Set.range fun A : Set X ↦ ∫ x in A, g x ∂ν := by
   refine (ν.range_withDensityᵥ_subset g).antisymm (Set.range_subset_iff.2 fun A ↦ ?_)
@@ -345,14 +375,14 @@ theorem Integrable.range_withDensityᵥ {g : X → F} (hg : Integrable g ν) :
     add_zero, ← Measure.restrict_restrict' ht, ← Measure.restrict_restrict' ht,
     Measure.restrict_toMeasurable_of_sfinite]
 
-/-- The range of the vector measure `ν.withDensityᵥ g` is totally bounded. -/
+/-- The range of the vector measure {lean}`ν.withDensityᵥ g` is totally bounded. -/
 theorem Measure.totallyBounded_range_withDensityᵥ (ν : Measure X) (g : X → F) :
     TotallyBounded (Set.range (ν.withDensityᵥ g)) := by
   by_cases hg : Integrable g ν
   · exact hg.range_withDensityᵥ ▸ hg.totallyBounded_range_setIntegral
   · simp [withDensityᵥ_of_not_integrable hg]
 
-/-- The range of the vector measure `ν.withDensityᵥ g` is relatively compact. -/
+/-- The range of the vector measure {lean}`ν.withDensityᵥ g` is relatively compact. -/
 theorem Measure.isCompact_closure_range_withDensityᵥ (ν : Measure X) (g : X → F) :
     IsCompact (closure (Set.range (ν.withDensityᵥ g))) := by
   by_cases hg : Integrable g ν
@@ -363,15 +393,15 @@ end Range
 
 variable {𝕜 : Type*} [RCLike 𝕜] [IsFiniteMeasure ν]
 
-/-- A finite positive measure, regarded as a scalar measure with constant density `1`, takes the
-value `ν.real s` on a measurable set `s`. -/
+/-- A finite positive measure, regarded as a scalar measure with constant density $`1`, takes the
+value {lean}`ν.real s` on a measurable set {lean}`s`. -/
 @[simp]
 theorem withDensityᵥ_one_apply {s : Set X} (hs : MeasurableSet s) :
     ν.withDensityᵥ (fun _ => (1 : 𝕜)) s = (ν.real s : 𝕜) := by
   rw [withDensityᵥ_apply (integrable_const _) hs, setIntegral_const, RCLike.real_smul_eq_coe_mul,
     mul_one]
 
-/-- A finite positive measure, regarded as a scalar measure with constant density `1`, has
+/-- A finite positive measure, regarded as a scalar measure with constant density $`1`, has
 variation the measure itself. -/
 @[simp]
 theorem Measure.variation_withDensityᵥ_one :
@@ -379,7 +409,7 @@ theorem Measure.variation_withDensityᵥ_one :
   simp [Measure.variation_withDensityᵥ (integrable_const _)]
 
 /-- Integration against a finite positive measure, regarded as a scalar measure with constant
-density `1`, is Bochner integration against the measure. Both sides vanish when `f` is not
+density $`1`, is Bochner integration against the measure. Both sides vanish when {lean}`f` is not
 integrable. -/
 @[simp]
 theorem VectorMeasure.integral_mul_withDensityᵥ_one (f : X → 𝕜) :
@@ -392,7 +422,7 @@ theorem VectorMeasure.integral_mul_withDensityᵥ_one (f : X → 𝕜) :
   · rw [integral_undef (by rwa [VectorMeasure.Integrable, Measure.variation_withDensityᵥ_one]),
       MeasureTheory.integral_undef hf]
 
-/-! ### Vector measures with density with respect to a vector measure -/
+/-! # Vector measures with density with respect to a vector measure -/
 
 namespace VectorMeasure
 
@@ -400,12 +430,12 @@ section General
 
 variable {μ : VectorMeasure X F} {g : X → E} {B : E →L[ℝ] F →L[ℝ] G}
 
-/-- A density that is not integrable against `μ` gives the zero vector measure. -/
+/-- A density that is not integrable against {lean}`μ` gives the zero vector measure. -/
 theorem withDensity_of_not_integrable (hg : ¬μ.Integrable g) : μ.withDensity g B = 0 := by
   rw [withDensity, dite_eq_right hg]
 
-/-- The variation of the vector measure `μ.withDensity g B` is at most `‖B‖` times the measure with
-density `‖g‖ₑ` with respect to the variation of `μ`. -/
+/-- The variation of the vector measure {lean}`μ.withDensity g B` is at most $`\|B\|` times the
+measure with density $`\|g\|_e` with respect to the variation of {lean}`μ`. -/
 theorem variation_withDensity_le_smul (μ : VectorMeasure X F) (g : X → E)
     (B : E →L[ℝ] F →L[ℝ] G) :
     (μ.withDensity g B).variation ≤ ‖B‖₊ • μ.variation.withDensity fun x => ‖g x‖ₑ := by
@@ -414,8 +444,8 @@ theorem variation_withDensity_le_smul (μ : VectorMeasure X F) (g : X → E)
     MeasureTheory.withDensity_apply _ hs, ← lintegral_smul_measure, ← Measure.restrict_smul]
   exact lintegral_mono' (Measure.restrict_mono le_rfl (variation_transpose_le μ B)) le_rfl
 
-/-- The variation of a vector measure with density with respect to `μ` is absolutely continuous
-with respect to the variation of `μ`. -/
+/-- The variation of a vector measure with density with respect to {lean}`μ` is absolutely
+continuous with respect to the variation of {lean}`μ`. -/
 theorem variation_withDensity_absolutelyContinuous (μ : VectorMeasure X F) (g : X → E)
     (B : E →L[ℝ] F →L[ℝ] G) : (μ.withDensity g B).variation ≪ μ.variation :=
   (Measure.absolutelyContinuous_of_le variation_WithDensity_le).trans
@@ -437,16 +467,18 @@ section Scalar
 
 variable {μ : VectorMeasure X 𝕜} {f g : X → 𝕜}
 
-/-- **The variation of a scalar measure with density.** For a density `g` integrable against a
-scalar measure `μ`, the variation of `g · μ = μ.withDensity g (mul ℝ 𝕜)` is the measure with
-density `‖g‖ₑ` with respect to the variation of `μ`. -/
+/-- *The variation of a scalar measure with density.* For a density {lean}`g` integrable against a
+scalar measure {lean}`μ`, the variation of $`g \cdot \mu`, given by
+{name}`MeasureTheory.VectorMeasure.withDensity` with the pairing {name}`ContinuousLinearMap.mul` is
+the measure with density $`\|g\|_e` with respect to the variation of {lean}`μ`. -/
 theorem variation_withDensity_mul (hg : μ.Integrable g) :
     (μ.withDensity g (ContinuousLinearMap.mul ℝ 𝕜)).variation =
       μ.variation.withDensity fun x => ‖g x‖ₑ := by
   rw [variation_withDensity hg fun x y => by simp, variation_transpose_eq _ _ fun x y => by simp]
 
-/-- If a scalar density `g` is bounded by `M` almost everywhere for the variation of `μ`, then the
-variation of `g · μ` is at most `M` times the variation of `μ`. -/
+/-- If a scalar density {lean}`g` is bounded by {lean}`M` almost everywhere for the variation of
+{lean}`μ`, then the variation of $`g \cdot \mu` is at most {lean}`M` times the variation of
+{lean}`μ`. -/
 theorem variation_withDensity_mul_le_smul {M : ℝ} (hgM : ∀ᵐ x ∂μ.variation, ‖g x‖ ≤ M) :
     (μ.withDensity g (ContinuousLinearMap.mul ℝ 𝕜)).variation ≤
       ENNReal.ofReal M • μ.variation := by
@@ -457,8 +489,8 @@ theorem variation_withDensity_mul_le_smul {M : ℝ} (hgM : ∀ᵐ x ∂μ.variat
     rw [← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal hx)
 
-/-- A function `f` is integrable against the scalar measure `g · μ` exactly when `f * g` is
-integrable against `μ`. -/
+/-- A function {lean}`f` is integrable against the scalar measure $`g \cdot \mu` exactly when
+$`f \cdot g` is integrable against {lean}`μ`. -/
 theorem integrable_withDensity_mul_iff (hg : μ.Integrable g) :
     (μ.withDensity g (ContinuousLinearMap.mul ℝ 𝕜)).Integrable f ↔
       μ.Integrable fun x => f x * g x := by
@@ -492,13 +524,15 @@ theorem integrable_withDensity_mul_iff (hg : μ.Integrable g) :
       rw [mul_assoc, mul_left_comm (g x), RCLike.mul_conj]
       field_simp
 
-/-- **Change of density for scalar measures.** For a density `g` integrable against a scalar
-measure `μ`, integrating `f` against `g · μ = μ.withDensity g (mul ℝ 𝕜)` is integrating `f * g`
-against `μ`:
+/-- *Change of density for scalar measures.* For a density {lean}`g` integrable against a scalar
+measure {lean}`μ`, integrating {lean}`f` against $`g \cdot \mu`, given by
+{name}`MeasureTheory.VectorMeasure.withDensity` with the pairing {name}`ContinuousLinearMap.mul` is
+integrating $`f \cdot g` against {lean}`μ`:
 
-`∫ᵛ x, f x ∂[mul ℝ 𝕜; g · μ] = ∫ᵛ x, f x * g x ∂[mul ℝ 𝕜; μ]`.
+$`\int f(x) \, d[\operatorname{mul}_{\mathbb{R}, \mathbb{k}}; g \cdot \mu](x) = \int f(x) g(x) \, d[\operatorname{mul}_{\mathbb{R}, \mathbb{k}}; \mu](x)`.
 
-No hypothesis on `f` is needed: when `f` is not integrable against `g · μ`, both sides vanish. -/
+No hypothesis on {lean}`f` is needed: when {lean}`f` is not integrable against $`g \cdot \mu`, both
+sides vanish. -/
 theorem integral_withDensity_mul (hg : μ.Integrable g) (f : X → 𝕜) :
     ∫ᵛ x, f x ∂[ContinuousLinearMap.mul ℝ 𝕜; μ.withDensity g (ContinuousLinearMap.mul ℝ 𝕜)] =
       ∫ᵛ x, f x * g x ∂[ContinuousLinearMap.mul ℝ 𝕜; μ] := by
@@ -542,9 +576,10 @@ theorem integral_withDensity_mul (hg : μ.Integrable g) (f : X → 𝕜) :
     · simp [hgx]
     · rw [hx (by simpa using hgx)]
 
-/-- **Composition of scalar densities.** Taking density `h` with respect to `g · μ` is taking
-density `h * g` with respect to `μ`: `h · (g · μ) = (h * g) · μ`. When `h` is not integrable
-against `g · μ`, both sides are `0`. -/
+/-- *Composition of scalar densities.* Taking density {lean}`h` with respect to $`g \cdot \mu` is
+taking density $`h \cdot g` with respect to {lean}`μ`:
+$`h \cdot (g \cdot \mu) = (h \cdot g) \cdot \mu`. When {lean}`h` is not integrable against
+$`g \cdot \mu`, both sides are $`0`. -/
 theorem withDensity_withDensity_mul (hg : μ.Integrable g) (h : X → 𝕜) :
     (μ.withDensity g (ContinuousLinearMap.mul ℝ 𝕜)).withDensity h
         (ContinuousLinearMap.mul ℝ 𝕜) =
@@ -556,7 +591,8 @@ theorem withDensity_withDensity_mul (hg : μ.Integrable g) (h : X → 𝕜) :
   rw [withDensity_apply hh, withDensity_apply ((integrable_withDensity_mul_iff hg).1 hh),
     restrict_withDensity hg, integral_withDensity_mul hg.restrict]
 
-/-- A constant density `c` with respect to a scalar measure multiplies the measure by `c`. -/
+/-- A constant density {lean}`c` with respect to a scalar measure multiplies the measure by
+{lean}`c`. -/
 @[simp]
 theorem withDensity_const_mul (c : 𝕜) :
     μ.withDensity (fun _ => c) (ContinuousLinearMap.mul ℝ 𝕜) = c • μ := by
@@ -572,16 +608,18 @@ omit [IsFiniteMeasure ν]
 
 variable {m : VectorMeasure X F} {s t : Set X} {f : X → F}
 
-/-- If a vector measure `m` restricted to a measurable set `s` has density `f` with respect to
-`ν`, where `f` is integrable on `s`, then `m t = ∫ x in t, f x ∂ν` for every measurable `t ⊆ s`. -/
+/-- If a vector measure {lean}`m` restricted to a measurable set {lean}`s` has density {lean}`f`
+with respect to {lean}`ν`, where {lean}`f` is integrable on {lean}`s`, then
+{lean}`m t = ∫ x in t, f x ∂ν` for every measurable $`t \subseteq s`. -/
 theorem apply_eq_setIntegral_of_restrict_eq_withDensityᵥ (hs : MeasurableSet s)
     (hm : m.restrict s = (ν.restrict s).withDensityᵥ f) (hf : IntegrableOn f s ν)
     (ht : MeasurableSet t) (hts : t ⊆ s) : m t = ∫ x in t, f x ∂ν := by
   rw [← Set.inter_eq_left.2 hts, ← restrict_apply m hs ht, hm, withDensityᵥ_apply hf ht,
     Measure.restrict_restrict ht]
 
-/-- If a vector measure `m` restricted to a measurable set `s` has the integrable density `f` with
-respect to `ν`, then the variation of `m` on every measurable `t ⊆ s` is `∫⁻ x in t, ‖f x‖ₑ ∂ν`. -/
+/-- If a vector measure {lean}`m` restricted to a measurable set {lean}`s` has the integrable
+density {lean}`f` with respect to {lean}`ν`, then the variation of {lean}`m` on every measurable
+$`t \subseteq s` is {lean}`∫⁻ x in t, ‖f x‖ₑ ∂ν`. -/
 theorem variation_apply_eq_setLIntegral_of_restrict_eq_withDensityᵥ [CompleteSpace F]
     (hs : MeasurableSet s) (hm : m.restrict s = (ν.restrict s).withDensityᵥ f)
     (hf : IntegrableOn f s ν) (ht : MeasurableSet t) (hts : t ⊆ s) :
@@ -593,8 +631,8 @@ theorem variation_apply_eq_setLIntegral_of_restrict_eq_withDensityᵥ [CompleteS
           MeasureTheory.withDensity_apply _ ht,
           Measure.restrict_restrict ht, Set.inter_eq_left.2 hts]
 
-/-- `MeasureTheory.VectorMeasure.exists_integrable_eq_withDensityᵥ_of_restrict` for densities that
-are integrable on their pieces. -/
+/-- {forward}`MeasureTheory.VectorMeasure.exists_integrable_eq_withDensityᵥ_of_restrict` for
+densities that are integrable on their pieces. -/
 private theorem exists_integrable_eq_withDensityᵥ_of_restrict_of_integrableOn [CompleteSpace F]
     [IsFiniteMeasure m.variation]
     {S : ℕ → Set X} (hS : ∀ n, MeasurableSet (S n)) (hcover : ⋃ n, S n = Set.univ)
@@ -638,9 +676,9 @@ private theorem exists_integrable_eq_withDensityᵥ_of_restrict_of_integrableOn 
     (Set.inter_subset_right.trans (hDS n)), withDensityᵥ_apply hgi (hAD n)]
   exact MeasureTheory.setIntegral_congr_fun (hAD n) fun x hx ↦ (hg n hx.2).symm
 
-/-- **Gluing of densities.** Let `S n` be measurable sets covering `X`. If a vector measure `m` of
-finite variation has a density `f n` with respect to `ν` on each `S n`, then it has a single
-integrable density with respect to `ν` on all of `X`. -/
+/-- *Gluing of densities.* Let $`S(n)` be measurable sets covering {lean}`X`. If a vector measure
+{lean}`m` of finite variation has a density $`f(n)` with respect to {lean}`ν` on each $`S(n)`, then
+it has a single integrable density with respect to {lean}`ν` on all of {lean}`X`. -/
 theorem exists_integrable_eq_withDensityᵥ_of_restrict [CompleteSpace F]
     [IsFiniteMeasure m.variation]
     {S : ℕ → Set X} (hS : ∀ n, MeasurableSet (S n)) (hcover : ⋃ n, S n = Set.univ)

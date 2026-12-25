@@ -9,57 +9,64 @@ public import Mathlib.ModelTheory.Complexity
 public import Mathlib.Topology.GDelta.Basic
 public import TauCeti.ModelTheory.RelationalConfiguration.Theory
 public import TauCeti.ModelTheory.RelationalConfiguration.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological complexity of first-order model classes
 
 In a relational language every term is a variable, so an atomic formula at a fixed valuation either
-does not depend on the configuration (an equation between elements of the carrier) or reads a
-single coordinate (a relation symbol applied to elements). Atomic conditions are therefore clopen in
-the product topology of `RelationalConfiguration L V`, and the syntactic complexity of a first-order
-formula bounds the topological complexity of the configurations realizing it:
+does not depend on the configuration (an equation between elements of the carrier) or reads a single
+coordinate (a relation symbol applied to elements). Atomic conditions are therefore clopen in the
+product topology of
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`RelationalConfiguration L V`, and the
+syntactic complexity of a first-order formula bounds the topological complexity of the
+configurations realizing it:
 
 * a quantifier-free formula defines a clopen set at every valuation;
 * a universal formula defines a closed set, an intersection over the carrier of the sets of its
   matrix;
 * an existential formula defines an open set;
-* on a countable carrier, the universal closure `ψ.alls` of an existential formula `ψ` (a `∀∃`
-  formula) defines a Gδ set: an intersection over the countably many tuples of the carrier of open
-  sets.
+* on a countable carrier, the universal closure $`\forall \psi` of an existential formula $`\psi` (a
+  $`\forall\exists` formula) defines a Gδ set: an intersection over the countably many tuples of the
+  carrier of open sets.
 
-For sentences this describes the model classes `modelsOf φ.toInf` of first-order sentences embedded
-in the infinitary logic. In particular the model class of a `∀∃` sentence on a countable carrier is
-a Gδ subset of configuration space, and so, by `IsGδ.polishSpace`, a Polish space in its subspace
-topology when the language has countably many relation symbols of each arity. The Gδ property of
-model classes is closed under binary and countable conjunction, and the model class of a theory all
-of whose sentences are universal is closed.
+For sentences this describes the model classes
+$`\operatorname{modelsOf}(\operatorname{toInf}(\varphi))` of first-order sentences embedded in the
+infinitary logic. In particular the model class of a $`\forall\exists` sentence on a countable
+carrier is a Gδ subset of configuration space, and so, by {name}`IsGδ.polishSpace`, a Polish space
+in its subspace topology when the language has countably many relation symbols of each arity. The Gδ
+property of model classes is closed under binary and countable conjunction, and the model class of a
+theory all of whose sentences are universal is closed.
 
 The syntactic hypotheses matter: not every model class is Gδ. In the language of one unary
-predicate, the configurations on `ℕ` with finitely many elements in the predicate form a model
-class of an `L_{ω₁ω}` sentence that is countable and dense with dense complement, so by the Baire
-category theorem it is not Gδ.
+predicate, the configurations on $`\mathbb{N}` with finitely many elements in the predicate form a
+model class of an $`L_{\omega_1\omega}` sentence that is countable and dense with dense complement,
+so by the Baire category theorem it is not Gδ.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.IsQF.isClopen_setOf_realize`,
-  `FirstOrder.Language.BoundedFormula.IsUniversal.isClosed_setOf_realize`,
-  `FirstOrder.Language.BoundedFormula.IsExistential.isOpen_setOf_realize` and
-  `FirstOrder.Language.BoundedFormula.IsExistential.isGδ_setOf_realize_alls`: realization sets of
-  quantifier-free, universal, existential and `∀∃` formulas at a fixed valuation.
-* `FirstOrder.Language.BoundedFormula.IsQF.isClopen_modelsOf_toInf`,
-  `FirstOrder.Language.BoundedFormula.IsUniversal.isClosed_modelsOf_toInf`,
-  `FirstOrder.Language.BoundedFormula.IsExistential.isOpen_modelsOf_toInf` and
-  `FirstOrder.Language.BoundedFormula.IsExistential.isGδ_modelsOf_toInf_alls`: the corresponding
-  model classes of sentences.
-* `TauCeti.RelationalConfiguration.isGδ_modelsOf_inf` and
-  `TauCeti.RelationalConfiguration.isGδ_modelsOf_iInf`: Gδ model classes are closed under binary
-  and countable conjunction.
-* `TauCeti.RelationalConfiguration.isClosed_modelsOfTheory`: universal theories have closed model
-  classes.
+* {forward}`FirstOrder.Language.BoundedFormula.IsQF.isClopen_setOf_realize`,
+  {forward}`FirstOrder.Language.BoundedFormula.IsUniversal.isClosed_setOf_realize`,
+  {forward}`FirstOrder.Language.BoundedFormula.IsExistential.isOpen_setOf_realize` and
+  {forward}`FirstOrder.Language.BoundedFormula.IsExistential.isGδ_setOf_realize_alls`: realization
+  sets of quantifier-free, universal, existential and $`\forall\exists` formulas at a fixed
+  valuation.
+* {forward}`FirstOrder.Language.BoundedFormula.IsQF.isClopen_modelsOf_toInf`,
+  {forward}`FirstOrder.Language.BoundedFormula.IsUniversal.isClosed_modelsOf_toInf`,
+  {forward}`FirstOrder.Language.BoundedFormula.IsExistential.isOpen_modelsOf_toInf` and
+  {forward}`FirstOrder.Language.BoundedFormula.IsExistential.isGδ_modelsOf_toInf_alls`: the
+  corresponding model classes of sentences.
+* {forward}`TauCeti.RelationalConfiguration.isGδ_modelsOf_inf` and
+  {forward}`TauCeti.RelationalConfiguration.isGδ_modelsOf_iInf`: Gδ model classes are closed under
+  binary and countable conjunction.
+* {forward}`TauCeti.RelationalConfiguration.isClosed_modelsOfTheory`: universal theories have closed
+  model classes.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, §16 (the space of countable structures of a relational language and the logic action).
 -/
 
@@ -120,8 +127,8 @@ theorem IsExistential.isOpen_setOf_realize {φ : L.BoundedFormula α n} (hφ : �
     exact isOpen_iUnion fun x => ih _
 
 /-- In a relational language, on a countable carrier, the configurations realizing the universal
-closure `ψ.alls` of an existential formula `ψ` (a `∀∃` formula) at a fixed valuation form a Gδ
-set. -/
+closure {lean}`ψ.alls` of an existential formula {lean}`ψ` (a $`\forall\exists` formula) at a fixed
+valuation form a Gδ set. -/
 theorem IsExistential.isGδ_setOf_realize_alls [Countable V] {ψ : L.BoundedFormula α n}
     (hψ : ψ.IsExistential) (v : α → V) :
     IsGδ {c : RelationalConfiguration L V | @ψ.alls.Realize L V c.toStructure α v} := by
@@ -149,8 +156,10 @@ theorem IsExistential.isOpen_modelsOf_toInf {ι : Type uι} {φ : L.Sentence}
   convert hφ.isOpen_setOf_realize default default using 1
   exact Set.ext fun _ => mem_modelsOf_toInf
 
-/-- In a relational language, on a countable carrier, the model class of a `∀∃` sentence, the
-universal closure `ψ.alls` of an existential formula `ψ`, is a Gδ set of configurations. -/
+/-- In a relational language, on a countable carrier, the model class of a $`\forall\exists`
+sentence, the universal closure {lean}`ψ.alls` of an existential formula {lean}`ψ`, is a Gδ set of
+configurations.
+-/
 theorem IsExistential.isGδ_modelsOf_toInf_alls [Countable V] {ι : Type uι}
     {ψ : L.BoundedFormula Empty n} (hψ : ψ.IsExistential) :
     IsGδ (modelsOf (V := V) (ψ.alls.toInf (ι := ι))) := by

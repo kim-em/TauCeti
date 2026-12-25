@@ -8,39 +8,48 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Complete
 public import TauCeti.MeasureTheory.OptimalTransport.Chain
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chains of laws with summable `W_∞` jumps
+# Chains of laws with summable $`W_{\infty}` jumps
 
 On a complete separable metric space,
-`TauCeti.exists_isProbabilityMeasure_wassersteinEDist_top_le_tsum` shows that if consecutive
-probability laws are at `W_∞`-distance at most `b n` and `b` is summable, then they converge to a
-probability law whose distance from the `n`th law is at most the corresponding tail of `b`.
+{forward}`TauCeti.exists_isProbabilityMeasure_wassersteinEDist_top_le_tsum` shows that if
+consecutive probability laws are at $`W_{\infty}`-distance at most $`b(n)` and $`b` is summable,
+then they converge to a probability law whose distance from the $`n`th law is at most the
+corresponding tail of $`b`.
 
-The exponent-uniform chain theorem `TauCeti.exists_isProbabilityMeasure_wassersteinEDist_le_tsum`
-in `TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Complete` covers `p = ∞` as well, but
-only for strict consecutive bounds; the weak bounds here are available because optimal `W_∞`
-couplings exist. Completeness of the anchored `W_∞` components and of `P_∞ (X)` is the case
-`p = ∞` of the instances `TauCeti.WassersteinComponent.instCompleteSpace` and
-`TauCeti.WassersteinSpace.instCompleteSpace` of that file.
+The exponent-uniform chain theorem
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Complete")}`TauCeti.exists_isProbabilityMeasure_wassersteinEDist_le_tsum`
+in {module -checked}`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Complete` covers
+$`p = \infty` as well, but only for strict consecutive bounds; the weak bounds here are available
+because optimal $`W_{\infty}` couplings exist. Completeness of the anchored $`W_{\infty}` components
+and of $`P_{\infty} (X)` is the case $`p = \infty` of the instances
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Complete")}`TauCeti.WassersteinComponent.instCompleteSpace`
+and
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Complete")}`TauCeti.WassersteinSpace.instCompleteSpace`
+of that file.
 
 The proof chooses an optimal coupling for every consecutive pair using
-`TauCeti.exists_isCoupling_eLpNorm_top_eq_wassersteinEDist`, then realizes all those couplings on
-one path space using `TauCeti.Measure.chainMeasure`. The essential-supremum bounds hold
+{name}`TauCeti.exists_isCoupling_eLpNorm_top_eq_wassersteinEDist`, then realizes all those couplings
+on one path space using {name}`TauCeti.Measure.chainMeasure`. The essential-supremum bounds hold
 simultaneously at every time almost surely, so almost every path is Cauchy. Its pointwise limit,
-extracted by `TauCeti.Measure.exists_measurable_isCoupling_map_chainMeasure`, provides the
+extracted by {name}`TauCeti.Measure.exists_measurable_isCoupling_map_chainMeasure`, provides the
 limiting probability law and retains the same tail bound.
 
 ## Main statements
 
-* `TauCeti.exists_isProbabilityMeasure_wassersteinEDist_top_le_tsum` — a chain of probability
-  laws with summable `W_∞` jumps has a limit law with the corresponding tail bounds.
+* {forward}`TauCeti.exists_isProbabilityMeasure_wassersteinEDist_top_le_tsum` — a chain of
+  probability laws with summable $`W_{\infty}` jumps has a limit law with the corresponding tail
+  bounds.
 
 ## References
 
-* C. R. Givens and R. M. Shortt, *A class of Wasserstein metrics for probability distributions*,
+* C. R. Givens and R. M. Shortt, _A class of Wasserstein metrics for probability distributions_,
   Michigan Math. J. 31 (1984), 231–240.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
 -/
 
 public section
@@ -61,11 +70,11 @@ section Limit
 variable [MeasurableSpace X] [MetricSpace X] [BorelSpace X] [SecondCountableTopology X]
   [CompleteSpace X]
 
-/-- **A chain of laws with summable `W_∞` jumps converges.** If consecutive probability laws
-have infinite-exponent Wasserstein distance at most `b n`, where `b` is summable, then some
-probability law `ν` is at distance at most `∑' k, b (n + k)` from the `n`th law.
+/-- *A chain of laws with summable $`W_{\infty}` jumps converges.* If consecutive probability laws
+have infinite-exponent Wasserstein distance at most $`b(n)`, where {lean}`b` is summable, then some
+probability law $`\nu` is at distance at most $`\sum_{k} b(n + k)` from the $`n`th law.
 
-The weak inequality is available because optimal `W_∞` couplings exist on Polish spaces. -/
+The weak inequality is available because optimal $`W_{\infty}` couplings exist on Polish spaces. -/
 theorem exists_isProbabilityMeasure_wassersteinEDist_top_le_tsum
     {μ : ℕ → Measure X} [∀ n, IsProbabilityMeasure (μ n)] {b : ℕ → ℝ≥0∞}
     (hb : ∑' n, b n ≠ ∞) (hμ : ∀ n, wassersteinEDist ∞ (μ n) (μ (n + 1)) ≤ b n) :

@@ -16,66 +16,75 @@ import TauCeti.Analysis.Matrix.GeometricMean
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Probability.Moments.FenchelYoung
 import TauCeti.Probability.Distributions.Gaussian.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point equation of Gaussian barycenters
 
-Let `μ j` be finitely many probability laws on `ℝⁿ` with finite second moments, means `m j` and
-covariance matrices `C j`, and let `w j` be nonnegative weights summing to `1`. Suppose that a
-positive-definite matrix `S` solves the fixed-point equation
+Let $`\mu j` be finitely many probability laws on $`\mathbb{R}^n` with finite second moments, means
+$`m(j)` and covariance matrices $`C(j)`, and let $`w(j)` be nonnegative weights summing to $`1`.
+Suppose that a positive-definite matrix $`S` solves the fixed-point equation
 
-`S = ∑ j, w j • (S^(1/2) * C j * S^(1/2))^(1/2)`.
+$`S = \sum_j w(j) \cdot (S^{1/2} C(j) S^{1/2})^{1/2}`.
 
-Then for every probability law `ν` the quadratic barycentric cost `∑ j, w j * W₂(ν, μ j) ^ 2` is
-at least the cost `∑ j, w j * B(mbar, m j, S, C j)` of the Gaussian law with mean
-`mbar = ∑ j, w j • m j` and covariance `S` computed as if every `μ j` were Gaussian, where `B` is
-the Bures expression `TauCeti.gaussianWassersteinSq`. The input laws need not be Gaussian. When they
-are, the bound is attained by that Gaussian law, so the fixed-point equation characterizes a
-Gaussian barycenter: the Gaussian law with mean `mbar` and covariance `S` is a quadratic Fréchet
-barycenter in `P₂`, and the only one as soon as an input with positive weight has a
-positive-definite covariance.
+Then for every probability law $`\nu` the quadratic barycentric cost
+$`\sum_j w(j) W_2(\nu, \mu(j))^2` is at least the cost
+$`\sum_j w(j) B(\operatorname{mbar}, m(j), S, C(j))` of the Gaussian law with mean
+$`\operatorname{mbar} = \sum_j w(j) \cdot m(j)` and covariance $`S` computed as if every $`\mu j`
+were Gaussian, where $`B` is the Bures expression {name}`TauCeti.gaussianWassersteinSq`. The input
+laws need not be Gaussian. When they are, the bound is attained by that Gaussian law, so the
+fixed-point equation characterizes a Gaussian barycenter: the Gaussian law with mean
+$`\operatorname{mbar}` and covariance $`S` is a quadratic Fréchet barycenter in $`P_2`, and the only
+one as soon as an input with positive weight has a positive-definite covariance.
 
-The matrices `A j = geometricMean S⁻¹ʳ (C j)` are the linear parts of the optimal maps out of the
-Gaussian law with covariance `S`, and `S` solves the fixed-point equation exactly when they
-average to the identity (`Matrix.PosDef.sum_smul_geometricMean_ringInverse_eq_one_iff`).
-Averaging the quadratic Fenchel–Young inequalities `⟪u, y⟫ ≤ (⟪A j y, y⟫ + ⟪(A j)⁺ u, u⟫) / 2`,
-in mean over a multi-coupling of the laws `μ j` (`TauCeti.integral_inner_sub_integral_le`),
-bounds the variance of the weighted mean of the coupling by `tr S`; the weighted variance
-decomposition and the multi-marginal formulation of the barycenter problem turn this into the
-lower bound. Singular covariances `C j` are allowed: the pseudoinverse `(A j)⁺` is used on the
-range of `A j`, which carries the centred `j`th coordinate almost surely.
+The matrices $`A(j) = \operatorname{geometricMean}(S^{-1r}, C(j))` are the linear parts of the
+optimal maps out of the Gaussian law with covariance $`S`, and $`S` solves the fixed-point equation
+exactly when they average to the identity
+({name}`Matrix.PosDef.sum_smul_geometricMean_ringInverse_eq_one_iff`). Averaging the quadratic
+Fenchel–Young inequalities
+$`\langle u, y\rangle \le (\langle A(j) y, y\rangle + \langle A(j)^+ u, u\rangle) / 2`, in mean over
+a multi-coupling of the laws $`\mu j` ({name}`TauCeti.integral_inner_sub_integral_le`), bounds the
+variance of the weighted mean of the coupling by $`\operatorname{tr} S`; the weighted variance
+decomposition and the multi-marginal formulation of the barycenter problem turn this into the lower
+bound. Singular covariances $`C(j)` are allowed: the pseudoinverse $`(A j)^+` is used on the range
+of $`A(j)`, which carries the centred $`j`th coordinate almost surely.
 
-When an input with positive weight has a positive-definite covariance, the fixed-point equation
-does have a positive-definite solution (`TauCeti.exists_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`),
-so the barycenter of the Gaussian laws `N(m j, C j)` exists, is unique, and is the Gaussian law with
-mean `mbar` and that covariance. Two positive-definite solutions give the same barycenter, hence
-the same covariance, so the solution is unique as well.
+When an input with positive weight has a positive-definite covariance, the fixed-point equation does
+have a positive-definite solution
+({name}`TauCeti.exists_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`), so the barycenter of the
+Gaussian laws $`N(m(j), C(j))` exists, is unique, and is the Gaussian law with mean
+$`\operatorname{mbar}` and that covariance. Two positive-definite solutions give the same
+barycenter, hence the same covariance, so the solution is unique as well.
 
 ## Main statements
 
-* `TauCeti.integral_norm_sum_smul_sub_integral_sq_le`: the centred weighted mean of a
-  multi-coupling has second moment at most `tr S`.
-* `TauCeti.sum_mul_ofReal_gaussianWassersteinSq_le`: the Gaussian lower bound for the
+* {forward}`TauCeti.integral_norm_sum_smul_sub_integral_sq_le`: the centred weighted mean of a
+  multi-coupling has second moment at most $`\operatorname{tr} S`.
+* {forward}`TauCeti.sum_mul_ofReal_gaussianWassersteinSq_le`: the Gaussian lower bound for the
   barycentric cost of arbitrary laws with finite second moments.
-* `TauCeti.Probability.isFrechetBarycenter_sum_smul_dirac_multivariateGaussian`: the Gaussian law
-  with mean `mbar` and covariance `S` is a barycenter of Gaussian laws.
-* `TauCeti.Probability.frechetBarycenters_sum_smul_dirac_multivariateGaussian`: it is the unique
-  barycenter when an input with positive weight is nondegenerate.
-* `TauCeti.Probability.exists_posDef_frechetBarycenters_sum_smul_dirac_multivariateGaussian`:
+* {forward}`TauCeti.Probability.isFrechetBarycenter_sum_smul_dirac_multivariateGaussian`: the
+  Gaussian law with mean $`\operatorname{mbar}` and covariance $`S` is a barycenter of Gaussian
+  laws.
+* {forward}`TauCeti.Probability.frechetBarycenters_sum_smul_dirac_multivariateGaussian`: it is the
+  unique barycenter when an input with positive weight is nondegenerate.
+* {forward}`TauCeti.Probability.exists_posDef_frechetBarycenters_sum_smul_dirac_multivariateGaussian`:
   Gaussian laws, one of them nondegenerate with a positive weight, have a unique barycenter, the
-  Gaussian law with mean `mbar` and a positive-definite covariance solving the fixed-point equation.
-* `TauCeti.existsUnique_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`: under the same hypothesis the
-  fixed-point equation has exactly one positive-definite solution.
+  Gaussian law with mean $`\operatorname{mbar}` and a positive-definite covariance solving the
+  fixed-point equation.
+* {forward}`TauCeti.existsUnique_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`: under the same
+  hypothesis the fixed-point equation has exactly one positive-definite solution.
 
 ## References
 
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43
   (2011), 904–924, Section 6, for the fixed-point characterization of Gaussian barycenters.
 * P. C. Álvarez-Esteban, E. del Barrio, J. A. Cuesta-Albertos and C. Matrán, *A fixed-point
   approach to barycenters in Wasserstein space*, J. Math. Anal. Appl. 441 (2016), 744–762, for
   the fixed-point equation of Gaussian and location-scatter barycenters.
 * M. Gelbrich, *On a formula for the L² Wasserstein metric between measures on Euclidean and
-  Hilbert spaces*, Math. Nachr. 147 (1990), 185–203, for the Gaussian lower bound on `W₂`.
+  Hilbert spaces*, Math. Nachr. 147 (1990), 185–203, for the Gaussian lower bound on $`W_2`.
 -/
 
 public section
@@ -95,11 +104,11 @@ variable {w : J → ℝ≥0} {μ : J → Measure (EuclideanSpace ℝ ι)} {S : M
   {γ : Measure (J → EuclideanSpace ℝ ι)}
 
 open scoped Classical in
-/-- **Averaging the Fenchel–Young bounds.** Let `W` be the centred weighted mean of the coordinates
-`x j - m j` (that is, `‖W x‖ ^ 2 = ∑ j, w j * ⟪x j - m j, W x⟫`), and suppose the matrices `A j`
-satisfy the quadratic Fenchel–Young bound for each `j` and average to the identity (in the form of
-the quadratic and trace identities `hquad` and `htrace`). Then
-`𝔼 ‖W‖ ^ 2 ≤ (𝔼 ‖W‖ ^ 2 + tr S) / 2`. -/
+/-- *Averaging the Fenchel–Young bounds.* Let {lean}`W` be the centred weighted mean of the
+coordinates $`x(j) - m(j)` (that is, {lean}`∀ x, ‖W x‖ ^ 2 = ∑ j, (w j : ℝ) * ⟪x j - m j, W x⟫`),
+and suppose the matrices $`A(j)` satisfy the quadratic Fenchel–Young bound for each $`j` and average
+to the identity (in the form of the quadratic and trace identities {lean}`hquad` and
+{lean}`htrace`). Then $`\mathbb{E} \|W\|^2 \le (\mathbb{E} \|W\|^2 + tr S) / 2`. -/
 private lemma integral_norm_sq_le_average_of_fenchelYoung {m : J → EuclideanSpace ℝ ι}
     {W : (J → EuclideanSpace ℝ ι) → EuclideanSpace ℝ ι} {A : J → Matrix ι ι ℝ}
     (hFY : ∀ j, ∫ x, ⟪x j - m j, W x⟫ ∂γ ≤
@@ -128,11 +137,12 @@ private lemma integral_norm_sq_le_average_of_fenchelYoung {m : J → EuclideanSp
         simp only [hquad]
 
 open scoped Classical in
-/-- **The variance of the weighted mean of a multi-coupling.** Let `μ j` be probability laws on
-`ℝⁿ` with finite second moments, means `m j` and covariance matrices `C j`, let `w j` be
-nonnegative weights, and let the positive-definite matrix `S` solve
-`S = ∑ j, w j • (S^(1/2) * C j * S^(1/2))^(1/2)`. Then under every multi-coupling of the laws
-`μ j`, the centred weighted mean `∑ j, w j • (x j - m j)` has second moment at most `tr S`. -/
+/-- *The variance of the weighted mean of a multi-coupling.* Let $`\mu j` be probability laws on
+$`\mathbb{R}^n` with finite second moments, means $`m(j)` and covariance matrices $`C(j)`, let
+$`w(j)` be nonnegative weights, and let the positive-definite matrix {lean}`S` solve
+$`S = \sum_j w(j) \cdot (S^{1/2} C(j) S^{1/2})^{1/2}`. Then under every multi-coupling of the laws
+$`\mu j`, the centred weighted mean $`\sum_j w(j) \cdot (x(j) - m(j))` has second moment at most
+$`\operatorname{tr} S`. -/
 theorem integral_norm_sum_smul_sub_integral_sq_le [∀ j, IsProbabilityMeasure (μ j)]
     (hμ : ∀ j, MemLp id 2 (μ j)) (hS : S.PosDef)
     (hfix : S = ∑ j, (w j : ℝ) • CFC.sqrt (CFC.sqrt S * covMatrix (μ j) * CFC.sqrt S))
@@ -188,8 +198,9 @@ section Gaussian
 
 variable [DecidableEq ι]
 
-/-- The weighted Bures cost of a solution `S` of the fixed-point equation, measured from the
-weighted mean `mbar` of the means: the cross terms add up to `tr S`. -/
+/-- The weighted Bures cost of a solution {lean}`S` of the fixed-point equation, measured from the
+weighted mean $`\operatorname{mbar}` of the means: the cross terms add up to $`\operatorname{tr} S`.
+-/
 private theorem sum_mul_gaussianWassersteinSq_eq (hw : ∑ j, w j = 1)
     (m : J → EuclideanSpace ℝ ι) (C : J → Matrix ι ι ℝ)
     (hfix : S = ∑ j, (w j : ℝ) • CFC.sqrt (CFC.sqrt S * C j * CFC.sqrt S)) :
@@ -209,13 +220,14 @@ private theorem sum_mul_gaussianWassersteinSq_eq (hw : ∑ j, w j = 1)
     ← Finset.sum_mul, hw', ← Finset.mul_sum, ← htrS]
   ring
 
-/-- **The Gaussian lower bound for the quadratic barycentric cost.** Let `μ j` be probability laws
-on `ℝⁿ` with finite second moments, means `m j` and covariance matrices `C j`, let `w j` be
-nonnegative weights summing to `1`, and let the positive-definite matrix `S` solve
-`S = ∑ j, w j • (S^(1/2) * C j * S^(1/2))^(1/2)`. Then for every probability law `ν`,
-`∑ j, w j * W₂(ν, μ j) ^ 2` is at least `∑ j, w j * B(mbar, m j, S, C j)`, where
-`mbar = ∑ j, w j • m j` and `B = gaussianWassersteinSq` is the Bures expression, the squared
-`W₂` distance between Gaussian laws with these means and covariances. -/
+/-- *The Gaussian lower bound for the quadratic barycentric cost.* Let $`\mu j` be probability laws
+on $`\mathbb{R}^n` with finite second moments, means $`m(j)` and covariance matrices $`C(j)`, let
+$`w(j)` be nonnegative weights summing to $`1`, and let the positive-definite matrix {lean}`S` solve
+$`S = \sum_j w(j) \cdot (S^{1/2} C(j) S^{1/2})^{1/2}`. Then for every probability law {lean}`ν`,
+$`\sum_j w(j) W_2(\nu, \mu(j))^2` is at least $`\sum_j w(j) B(\operatorname{mbar}, m(j), S, C(j))`,
+where $`\operatorname{mbar} = \sum_j w(j) \cdot m(j)` and $`B` = {name}`gaussianWassersteinSq` is
+the Bures expression, the squared $`W_2` distance between Gaussian laws with these means and
+covariances. -/
 theorem sum_mul_ofReal_gaussianWassersteinSq_le (hw : ∑ j, w j = 1)
     [∀ j, IsProbabilityMeasure (μ j)] (hμ : ∀ j, MemLp id 2 (μ j)) (hS : S.PosDef)
     (hfix : S = ∑ j, (w j : ℝ) • CFC.sqrt (CFC.sqrt S * covMatrix (μ j) * CFC.sqrt S))
@@ -263,11 +275,11 @@ theorem sum_mul_ofReal_gaussianWassersteinSq_le (hw : ∑ j, w j = 1)
         rw [hg, hIF]
         linarith
 
-/-- **Gaussian barycenters from the fixed-point equation.** Let `C j` be positive-semidefinite
-covariance matrices, `w j` nonnegative weights summing to `1`, and let the positive-definite
-matrix `S` solve `S = ∑ j, w j • (S^(1/2) * C j * S^(1/2))^(1/2)`. Then the Gaussian law with mean
-`∑ j, w j • m j` and covariance `S` is a quadratic Fréchet barycenter in `P₂` of the Gaussian laws
-with means `m j` and covariances `C j`, weighted by `w j`. -/
+/-- *Gaussian barycenters from the fixed-point equation.* Let $`C(j)` be positive-semidefinite
+covariance matrices, $`w(j)` nonnegative weights summing to $`1`, and let the positive-definite
+matrix {lean}`S` solve {lean}`S = ∑ j, w j • (S^(1/2) * C j * S^(1/2))^(1/2)`. Then the Gaussian law
+with mean {lean}`∑ j, w j • m j` and covariance {lean}`S` is a quadratic Fréchet barycenter in
+$`P_2` of the Gaussian laws with means $`m(j)` and covariances $`C(j)`, weighted by $`w(j)`. -/
 theorem Probability.isFrechetBarycenter_sum_smul_dirac_multivariateGaussian (hw : ∑ j, w j = 1)
     (m : J → EuclideanSpace ℝ ι) {C : J → Matrix ι ι ℝ} (hC : ∀ j, (C j).PosSemidef)
     (hS : S.PosDef) (hfix : S = ∑ j, (w j : ℝ) • CFC.sqrt (CFC.sqrt S * C j * CFC.sqrt S)) :
@@ -285,10 +297,11 @@ theorem Probability.isFrechetBarycenter_sum_smul_dirac_multivariateGaussian (hw 
   refine le_of_eq_of_le (Finset.sum_congr rfl fun j _ ↦ ?_) key
   rw [← ENNReal.rpow_two, wassersteinEDist_two_multivariateGaussian_rpow_two hS (hC j)]
 
-/-- **The unique Gaussian barycenter.** Under the hypotheses of
-`TauCeti.Probability.isFrechetBarycenter_sum_smul_dirac_multivariateGaussian`, if moreover one
-input law with a positive weight has a positive-definite covariance, then the Gaussian law with
-mean `∑ j, w j • m j` and covariance `S` is the only quadratic Fréchet barycenter in `P₂`. -/
+/-- *The unique Gaussian barycenter.* Under the hypotheses of
+{name}`TauCeti.Probability.isFrechetBarycenter_sum_smul_dirac_multivariateGaussian`, if moreover one
+input law with a positive weight has a positive-definite covariance, then the Gaussian law with mean
+{lean}`∑ j, w j • m j` and covariance {lean}`S` is the only quadratic Fréchet barycenter in $`P_2`.
+-/
 theorem Probability.frechetBarycenters_sum_smul_dirac_multivariateGaussian (hw : ∑ j, w j = 1)
     (m : J → EuclideanSpace ℝ ι) {C : J → Matrix ι ι ℝ} (hC : ∀ j, (C j).PosSemidef) {j₀ : J}
     (hj₀ : w j₀ ≠ 0) (hCj₀ : (C j₀).PosDef) (hS : S.PosDef)
@@ -302,11 +315,11 @@ theorem Probability.frechetBarycenters_sum_smul_dirac_multivariateGaussian (hw :
   rw [gaussianWassersteinLaw_coe, multivariateGaussian_eq_withDensity hCj₀]
   exact withDensity_absolutelyContinuous _ _
 
-/-- **The Gaussian barycenter.** Let `w j` be nonnegative weights summing to `1`, and let one of
-the Gaussian laws `N(m j, C j)` with a positive weight be nondegenerate. Then their quadratic
-Wasserstein barycenter in `P₂` is unique. It is the Gaussian law with mean `∑ j, w j • m j` and
-positive-definite covariance `S`, where `S` solves the fixed-point equation
-`S = ∑ j, w j • (S^(1/2) * C j * S^(1/2))^(1/2)`. -/
+/-- *The Gaussian barycenter.* Let $`w(j)` be nonnegative weights summing to $`1`, and let one of
+the Gaussian laws $`N(m(j), C(j))` with a positive weight be nondegenerate. Then their quadratic
+Wasserstein barycenter in $`P_2` is unique. It is the Gaussian law with mean {lean}`∑ j, w j • m j`
+and positive-definite covariance $`S`, where $`S` solves the fixed-point equation
+$`S = \sum_j w(j) \cdot (S^{1/2} C(j) S^{1/2})^{1/2}`. -/
 theorem Probability.exists_posDef_frechetBarycenters_sum_smul_dirac_multivariateGaussian
     (hw : ∑ j, w j = 1) (m : J → EuclideanSpace ℝ ι) {C : J → Matrix ι ι ℝ}
     (hC : ∀ j, (C j).PosSemidef) {j₀ : J} (hj₀ : w j₀ ≠ 0) (hCj₀ : (C j₀).PosDef) :
@@ -321,11 +334,11 @@ theorem Probability.exists_posDef_frechetBarycenters_sum_smul_dirac_multivariate
 end Gaussian
 
 open scoped Classical in
-/-- **The fixed-point equation has exactly one positive-definite solution.** Let `C j` be
-positive-semidefinite matrices and `w j` nonnegative weights summing to `1`, and suppose that some
-`C j₀` with `w j₀ ≠ 0` is positive definite. Then exactly one positive-definite matrix `S` solves
-`S = ∑ j, w j • (S^(1/2) * C j * S^(1/2))^(1/2)`: it is the covariance of the unique quadratic
-Wasserstein barycenter of the Gaussian laws with covariances `C j`. -/
+/-- *The fixed-point equation has exactly one positive-definite solution.* Let $`C(j)` be
+positive-semidefinite matrices and $`w(j)` nonnegative weights summing to $`1`, and suppose that
+some {lean}`C j₀` with {lean}`w j₀ ≠ 0` is positive definite. Then exactly one positive-definite
+matrix $`S` solves $`S = \sum_j w(j) \cdot (S^{1/2} C(j) S^{1/2})^{1/2}`: it is the covariance of
+the unique quadratic Wasserstein barycenter of the Gaussian laws with covariances $`C(j)`. -/
 theorem existsUnique_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt (hw : ∑ j, w j = 1)
     {C : J → Matrix ι ι ℝ} (hC : ∀ j, (C j).PosSemidef) {j₀ : J} (hj₀ : w j₀ ≠ 0)
     (hCj₀ : (C j₀).PosDef) :

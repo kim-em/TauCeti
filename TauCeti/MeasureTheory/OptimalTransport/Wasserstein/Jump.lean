@@ -13,20 +13,22 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Bernoulli
 import TauCeti.MeasureTheory.Measure.ContinuousMap
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
 
+set_option doc.verso true
+
 /-!
 # A Wasserstein geodesic with no continuous-path lift
 
-The curve `(1-t) δ₀ + t δ₁` is a constant-speed geodesic for the `1`-Wasserstein distance.
-Nevertheless no probability measure on continuous paths has these time marginals: almost every
-path would stay in the disconnected set `{0,1}` and hence could not join its two endpoints.
-The same marginals are realized by jumping from zero to one at a uniform random time.
-This distinguishes continuous-path superposition from the bounded-variation endpoint theory.
-The closed-range argument uses `TauCeti.ae_forall_apply_mem_of_dense`; the distance lower bound
+The curve $`(1-t) \delta_0 + t \delta_1` is a constant-speed geodesic for the $`1`-Wasserstein
+distance. Nevertheless no probability measure on continuous paths has these time marginals: almost
+every path would stay in the disconnected set $`\{0,1\}` and hence could not join its two endpoints.
+The same marginals are realized by jumping from zero to one at a uniform random time. This
+distinguishes continuous-path superposition from the bounded-variation endpoint theory. The
+closed-range argument uses {name}`TauCeti.ae_forall_apply_mem_of_dense`; the distance lower bound
 uses Kantorovich–Rubinstein weak duality with the identity function.
 
 ## References
 
-* E. Abedi, Z. Li and T. Schultz, *Absolutely continuous and BV-curves in 1-Wasserstein spaces*,
+* E. Abedi, Z. Li and T. Schultz, _Absolutely continuous and BV-curves in 1-Wasserstein spaces_,
   Calc. Var. Partial Differential Equations 63 (2024), Example 1.1.
 -/
 
@@ -37,7 +39,7 @@ open scoped ENNReal unitInterval
 
 namespace TauCeti
 
-/-- The sample path that jumps from zero to one at time `a`. -/
+/-- The sample path that jumps from zero to one at time {lean}`a`. -/
 noncomputable def jumpPath (a t : I) : ℝ := if a ≤ t then 1 else 0
 
 /-- The value of a jump path, including its value at the jump itself. -/
@@ -84,7 +86,7 @@ theorem map_jumpPath (t : I) : volume.map (fun a ↦ jumpPath a t) = Ber((1 : �
     (hasLaw_indicator_one_bernoulliMeasure
       (P := volume) (M := ℝ) (s := Iic t) measurableSet_Iic.nullMeasurableSet).map_eq
 
-/-- The exact `W₁` distance along the mixture curve: mass moves by jumps, but its law moves
+/-- The exact $`W_1` distance along the mixture curve: mass moves by jumps, but its law moves
 at constant unit speed. -/
 theorem wassersteinEDist_one_bernoulliMeasure_one_zero (s t : I) :
     wassersteinEDist 1 Ber((1 : ℝ), 0, s) Ber((1 : ℝ), 0, t) = edist s t := by
@@ -119,15 +121,15 @@ noncomputable def bernoulliMixtureCurve (t : I) : WassersteinSpace 1 ℝ :=
     ((bernoulliMixtureCurve t : ProbabilityMeasure ℝ) : Measure ℝ) = Ber((1 : ℝ), 0, t) := by
   exact congrArg ProbabilityMeasure.toMeasure (WassersteinSpace.coe_mk _ _)
 
-/-- The mixture curve is an isometric copy of the unit interval in `P₁(ℝ)`, hence a
-constant-speed Wasserstein geodesic from `δ₀` to `δ₁`. -/
+/-- The mixture curve is an isometric copy of the unit interval in $`P_1(\mathbb{R})`, hence a
+constant-speed Wasserstein geodesic from $`\delta_0` to $`\delta_1`. -/
 theorem isometry_bernoulliMixtureCurve : Isometry bernoulliMixtureCurve := by
   intro s t
   rw [WassersteinSpace.edist_def, coe_bernoulliMixtureCurve, coe_bernoulliMixtureCurve,
     wassersteinEDist_one_bernoulliMeasure_one_zero]
 
 /-- No probability law on continuous real paths has the two-point mixture as every time marginal.
-Thus even a `W₁` geodesic need not admit continuous-path superposition. -/
+Thus even a $`W_1` geodesic need not admit continuous-path superposition. -/
 theorem not_exists_timeMarginal_eq_bernoulliMeasure_one_zero :
     ¬ ∃ η : Measure C(I, ℝ), IsProbabilityMeasure η ∧
       ∀ t, η.timeMarginal t = Ber((1 : ℝ), 0, t) := by

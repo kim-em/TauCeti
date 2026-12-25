@@ -16,76 +16,83 @@ import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import TauCeti.MeasureTheory.VectorMeasure.SeparableRange
 import TauCeti.MeasureTheory.VectorMeasure.Variation.Basic
 import TauCeti.MeasureTheory.VectorMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Radon–Nikodým property
 
-A real normed space `X` has the *Radon–Nikodým property with respect to* a positive measure `μ`
-(`TauCeti.HasRNPWith X μ`) if every `X`-valued vector measure of finite total variation whose
-variation is absolutely continuous with respect to `μ` is given by a Bochner-integrable density,
-`m = μ.withDensityᵥ f`. The intrinsic property `TauCeti.HasRNP X` is the relative property for
-Lebesgue measure on the unit interval `[0, 1]`.
+A real normed space $`X` has the _Radon–Nikodým property with respect to_ a positive measure $`\mu`
+({forward_lean}`TauCeti.HasRNPWith X μ`) if every $`X`-valued vector measure of finite total
+variation whose variation is absolutely continuous with respect to $`\mu` is given by a
+Bochner-integrable density, $`m` equal to {name}`MeasureTheory.Measure.withDensityᵥ` applied to
+$`\mu` and $`f`. The intrinsic
+property {forward}`TauCeti.HasRNP` $`X` is the relative property for Lebesgue measure on the unit
+interval $`[0, 1]`.
 
 This file develops the relative property for a fixed measure. It is invariant under continuous
-linear equivalences of the target and inherited by closed subspaces. It passes from a measure to
-its restriction to a measurable set, and to every σ-finite measure `ν ≪ μ` admitting a Lebesgue
-decomposition with respect to `μ` (for instance when `μ` is also σ-finite). Equivalent σ-finite
-measures therefore give the same property. It is also transported backwards along a
-measure-preserving map whose preimages exhaust the measurable sets of its source up to null
-sets. The property is local: it holds for `μ` exactly when it holds for the restrictions of `μ`
-to the pieces of a countable measurable cover, because densities on the pieces glue. Scalar
-targets have it for every σ-finite measure, by the scalar Radon–Nikodým theorem.
+linear equivalences of the target and inherited by closed subspaces. It passes from a measure to its
+restriction to a measurable set, and to every σ-finite measure $`\nu \ll \mu` admitting a Lebesgue
+decomposition with respect to $`\mu` (for instance when $`\mu` is also σ-finite). Equivalent
+σ-finite measures therefore give the same property. It is also transported backwards along a
+measure-preserving map whose preimages exhaust the measurable sets of its source up to null sets.
+The property is local: it holds for $`\mu` exactly when it holds for the restrictions of $`\mu` to
+the pieces of a countable measurable cover, because densities on the pieces glue. Scalar targets
+have it for every σ-finite measure, by the scalar Radon–Nikodým theorem.
 
-On a countably generated measurable space, such as ℝ (on which `TauCeti.HasRNP` uses Lebesgue
-measure restricted to `[0, 1]`), the property is separably determined: `X` has it exactly when
-every closed separable subspace has it, because every vector measure there has separable range.
+On a countably generated measurable space, such as ℝ (on which {forward}`TauCeti.HasRNP` uses
+Lebesgue measure restricted to $`[0, 1]`), the property is separably determined: $`X` has it exactly
+when every closed separable subspace has it, because every vector measure there has separable range.
 
 For closed subspaces, the density of the pushed-forward measure takes values in the subspace almost
 everywhere, because its image in the quotient has vanishing set integrals. For an absolutely
-continuous measure `ν ≪ μ` the `μ`-density `f` becomes the `ν`-density `(dν/dμ)⁻¹ • f`; the set
-where `dν/dμ` vanishes is `ν`-null and hence invisible to the vector measure.
+continuous measure $`\nu \ll \mu` the $`\mu`-density $`f` becomes the $`\nu`-density
+$`(d\nu/d\mu)^{-1} \cdot f`; the set where $`d\nu/d\mu` vanishes is $`\nu`-null and hence invisible
+to the vector measure.
 
 ## Main declarations
 
-* `TauCeti.HasRNPWith`: the Radon–Nikodým property with respect to a fixed measure, with
-  `TauCeti.hasRNPWith_def` and the eliminator `TauCeti.HasRNPWith.exists_density`.
-* `TauCeti.HasRNP`: the Radon–Nikodým property with respect to Lebesgue measure on `[0, 1]`,
-  with `TauCeti.hasRNP_def`.
-* `ContinuousLinearEquiv.hasRNPWith_iff`: invariance under continuous linear equivalences.
-* `TauCeti.HasRNPWith.submodule`: inheritance by closed subspaces.
-* `TauCeti.HasRNPWith.restrict`: passage to the restriction to a measurable set.
-* `TauCeti.HasRNPWith.exists_density_of_restrict`: conversely, the property with respect to
-  `μ.restrict s` gives `μ`-integrable densities to vector measures whose variation is absolutely
-  continuous with respect to `μ.restrict s`.
-* `TauCeti.hasRNPWith_iff_forall_restrict`: locality along a countable measurable cover.
-* `TauCeti.hasRNPWith_zero`: every space has the property with respect to the zero measure.
-* `TauCeti.HasRNPWith.of_measurePreserving_of_ae_eq_preimage`: transport along a
+* {forward}`TauCeti.HasRNPWith`: the Radon–Nikodým property with respect to a fixed measure, with
+  {forward}`TauCeti.hasRNPWith_def` and the eliminator {forward}`TauCeti.HasRNPWith.exists_density`.
+* {forward}`TauCeti.HasRNP`: the Radon–Nikodým property with respect to Lebesgue measure on
+  $`[0, 1]`, with {forward}`TauCeti.hasRNP_def`.
+* {forward}`ContinuousLinearEquiv.hasRNPWith_iff`: invariance under continuous linear equivalences.
+* {forward}`TauCeti.HasRNPWith.submodule`: inheritance by closed subspaces.
+* {forward}`TauCeti.HasRNPWith.restrict`: passage to the restriction to a measurable set.
+* {forward}`TauCeti.HasRNPWith.exists_density_of_restrict`: conversely, the property with respect to
+  $`\mu|_s` gives $`\mu`-integrable densities to vector measures whose variation is absolutely
+  continuous with respect to $`\mu|_s`.
+* {forward}`TauCeti.hasRNPWith_iff_forall_restrict`: locality along a countable measurable cover.
+* {forward}`TauCeti.hasRNPWith_zero`: every space has the property with respect to the zero measure.
+* {forward}`TauCeti.HasRNPWith.of_measurePreserving_of_ae_eq_preimage`: transport along a
   measure-preserving map whose preimages exhaust the measurable sets of its source up to null
   sets.
-* `TauCeti.HasRNPWith.of_measurePreserving_of_comap_eq`: the special case of a map along which
-  the σ-algebra of the target pulls back to that of the source.
-* `TauCeti.hasRNP_iff_volume_unitInterval`: the Radon–Nikodým property is the property with
+* {forward}`TauCeti.HasRNPWith.of_measurePreserving_of_comap_eq`: the special case of a map along
+  which the σ-algebra of the target pulls back to that of the source.
+* {forward}`TauCeti.hasRNP_iff_volume_unitInterval`: the Radon–Nikodým property is the property with
   respect to Lebesgue measure on the unit interval regarded as a measure space in its own right.
-* `TauCeti.HasRNPWith.mono_ac`: passage to an absolutely continuous σ-finite measure with a
+* {forward}`TauCeti.HasRNPWith.mono_ac`: passage to an absolutely continuous σ-finite measure with a
   Lebesgue decomposition.
-* `TauCeti.hasRNPWith_congr_ac`: equivalent σ-finite measures give the same property.
-* `TauCeti.HasRNPWith.completeSpace` and `TauCeti.HasRNP.completeSpace`: the property with respect
-  to a measure dominating a nonzero finite measure, in particular the intrinsic property, forces
-  completeness.
-* `TauCeti.HasRNPWith.eq_zero_of_forall_apply_mem_of_not_completeSpace`: a vector measure with
-  values in an incomplete subspace having the property vanishes.
-* `TauCeti.HasRNPWith.exists_density_of_forall_apply_mem`: for complete `X`, a vector measure with
-  values in a subspace having the property has a density.
-* `TauCeti.hasRNPWith_iff_forall_isSeparable` and `TauCeti.hasRNP_iff_forall_isSeparable`:
-  separable determination on countably generated measurable spaces, and for Lebesgue measure on
-  `[0, 1]`.
-* `TauCeti.hasRNPWith_rclike`: real and complex scalars have the property for σ-finite measures.
+* {forward}`TauCeti.hasRNPWith_congr_ac`: equivalent σ-finite measures give the same property.
+* {forward}`TauCeti.HasRNPWith.completeSpace` and {forward}`TauCeti.HasRNP.completeSpace`: the
+  property with respect to a measure dominating a nonzero finite measure, in particular the
+  intrinsic property, forces completeness.
+* {forward}`TauCeti.HasRNPWith.eq_zero_of_forall_apply_mem_of_not_completeSpace`: a vector measure
+  with values in an incomplete subspace having the property vanishes.
+* {forward}`TauCeti.HasRNPWith.exists_density_of_forall_apply_mem`: for complete $`X`, a vector
+  measure with values in a subspace having the property has a density.
+* {forward}`TauCeti.hasRNPWith_iff_forall_isSeparable` and
+  {forward}`TauCeti.hasRNP_iff_forall_isSeparable`: separable determination on countably generated
+  measurable spaces, and for Lebesgue measure on $`[0, 1]`.
+* {forward}`TauCeti.hasRNPWith_rclike`: real and complex scalars have the property for σ-finite
+  measures.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Definition 1.3.9 and Definition 1.3.27.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Chapter III.
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Chapter III.
 -/
 
 public section
@@ -101,15 +108,16 @@ section Definitions
 
 variable (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A real normed space `X` has the *Radon–Nikodým property with respect to* the measure `μ` if
-every `X`-valued vector measure of finite total variation whose variation is absolutely continuous
-with respect to `μ` has a Bochner-integrable density with respect to `μ`. -/
+/-- A real normed space {lean}`X` has the _Radon–Nikodým property with respect to_ the measure
+{lean}`μ` if every {lean}`X`-valued vector measure of finite total variation whose variation is
+absolutely continuous with respect to {lean}`μ` has a Bochner-integrable density with respect to
+{lean}`μ`. -/
 def HasRNPWith (μ : Measure S) : Prop :=
   ∀ m : VectorMeasure S X, IsFiniteMeasure m.variation → m.variation ≪ μ →
     ∃ f : S → X, Integrable f μ ∧ m = μ.withDensityᵥ f
 
-/-- A real normed space `X` has the *Radon–Nikodým property* if it has the Radon–Nikodým property
-with respect to Lebesgue measure on the unit interval `[0, 1]`. -/
+/-- A real normed space {lean}`X` has the _Radon–Nikodým property_ if it has the Radon–Nikodým
+property with respect to Lebesgue measure on the unit interval $`[0, 1]`. -/
 def HasRNP : Prop :=
   HasRNPWith X (volume.restrict (Icc (0 : ℝ) 1))
 
@@ -118,9 +126,9 @@ end Definitions
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] {μ ν : Measure S}
 
-/-- The Radon–Nikodým property with respect to `μ` holds exactly when every vector measure of
-finite variation whose variation is absolutely continuous with respect to `μ` has a
-`μ`-integrable density. -/
+/-- The Radon–Nikodým property with respect to {lean}`μ` holds exactly when every vector measure of
+finite variation whose variation is absolutely continuous with respect to {lean}`μ` has a
+{lean}`μ`-integrable density. -/
 theorem hasRNPWith_def :
     HasRNPWith X μ ↔ ∀ m : VectorMeasure S X, IsFiniteMeasure m.variation → m.variation ≪ μ →
       ∃ f : S → X, Integrable f μ ∧ m = μ.withDensityᵥ f :=
@@ -131,14 +139,15 @@ the unit interval. -/
 theorem hasRNP_def : HasRNP X ↔ HasRNPWith X (volume.restrict (Icc (0 : ℝ) 1)) :=
   Iff.rfl
 
-/-- Under the Radon–Nikodým property with respect to `μ`, a vector measure of finite variation
-whose variation is absolutely continuous with respect to `μ` has a `μ`-integrable density. -/
+/-- Under the Radon–Nikodým property with respect to {lean}`μ`, a vector measure of finite variation
+whose variation is absolutely continuous with respect to {lean}`μ` has a {lean}`μ`-integrable
+density. -/
 theorem HasRNPWith.exists_density (h : HasRNPWith X μ) (m : VectorMeasure S X)
     [IsFiniteMeasure m.variation] (hac : m.variation ≪ μ) :
     ∃ f : S → X, Integrable f μ ∧ m = μ.withDensityᵥ f :=
   hasRNPWith_def.1 h m inferInstance hac
 
-/-- The Radon–Nikodým property with respect to `μ` passes along a continuous linear
+/-- The Radon–Nikodým property with respect to {lean}`μ` passes along a continuous linear
 equivalence. -/
 private theorem HasRNPWith.of_continuousLinearEquiv (h : HasRNPWith X μ) (e : X ≃L[ℝ] Y) :
     HasRNPWith Y μ := by
@@ -173,7 +182,7 @@ namespace TauCeti
 variable {S : Type*} [MeasurableSpace S]
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {μ ν : Measure S}
 
-/-- The Radon–Nikodým property with respect to `μ` is inherited by closed subspaces. -/
+/-- The Radon–Nikodým property with respect to {lean}`μ` is inherited by closed subspaces. -/
 theorem HasRNPWith.submodule (h : HasRNPWith X μ) (E : Submodule ℝ X)
     (hE : IsClosed (E : Set X)) : HasRNPWith E μ := by
   refine hasRNPWith_def.2 fun m _ hac => ?_
@@ -216,7 +225,7 @@ theorem HasRNPWith.submodule (h : HasRNPWith X μ) (E : Submodule ℝ X)
   simp only [Submodule.subtypeL_apply]
   exact setIntegral_congr_ae hA (hgf.mono fun s hs _ => hs.symm)
 
-/-- The Radon–Nikodým property with respect to `μ` passes to the restriction of `μ` to a
+/-- The Radon–Nikodým property with respect to {lean}`μ` passes to the restriction of {lean}`μ` to a
 measurable set. No σ-finiteness is needed. -/
 theorem HasRNPWith.restrict (h : HasRNPWith X μ) {A : Set S} (hA : MeasurableSet A) :
     HasRNPWith X (μ.restrict A) := by
@@ -232,8 +241,8 @@ theorem HasRNPWith.restrict (h : HasRNPWith X μ) {A : Set S} (hA : MeasurableSe
     Measure.restrict_restrict hB, sdiff_compl]
 
 /-- A vector measure of finite variation whose variation is absolutely continuous with respect to
-the restriction of `μ` to a measurable set `s` has a `μ`-integrable density as soon as `X` has the
-Radon–Nikodým property with respect to `μ.restrict s`. -/
+the restriction of {lean}`μ` to a measurable set {lean}`s` has a {lean}`μ`-integrable density as
+soon as {lean}`X` has the Radon–Nikodým property with respect to {lean}`μ.restrict s`. -/
 theorem HasRNPWith.exists_density_of_restrict {s : Set S} (hs : MeasurableSet s)
     (h : HasRNPWith X (μ.restrict s)) (m : VectorMeasure S X) [IsFiniteMeasure m.variation]
     (hac : m.variation ≪ μ.restrict s) :
@@ -253,9 +262,9 @@ theorem hasRNPWith_zero : HasRNPWith X (0 : Measure S) := by
   rw [Measure.absolutelyContinuous_zero_iff] at hac
   rw [VectorMeasure.variation_eq_zero.1 hac, withDensityᵥ_zero]
 
-/-- **Locality of the Radon–Nikodým property.** For a countable measurable cover `T` of the space,
-the Radon–Nikodým property with respect to `μ` holds exactly when it holds with respect to each
-restriction `μ.restrict (T n)`. -/
+/-- *Locality of the Radon–Nikodým property.* For a countable measurable cover {lean}`T` of the
+space, the Radon–Nikodým property with respect to {lean}`μ` holds exactly when it holds with respect
+to each restriction {name}`MeasureTheory.Measure.restrict` of {lean}`μ` to $`T(n)`. -/
 theorem hasRNPWith_iff_forall_restrict {T : ℕ → Set S} (hT : ∀ n, MeasurableSet (T n))
     (hcover : ⋃ n, T n = univ) : HasRNPWith X μ ↔ ∀ n, HasRNPWith X (μ.restrict (T n)) := by
   refine ⟨fun h n => h.restrict (hT n), fun h => hasRNPWith_def.2 fun m _ hac => ?_⟩
@@ -278,10 +287,11 @@ theorem hasRNPWith_iff_forall_restrict {T : ℕ → Set S} (hT : ∀ n, Measurab
   rw [← VectorMeasure.restrict_eq_self m (hT n) (hD n) (hDT n), hmf n,
     withDensityᵥ_apply (hf n) (hD n), integral_of_not_completeSpace hX]
 
-/-- **Transport of the Radon–Nikodým property along a measure-preserving map.** Let
-`F : (S, μ) → (T, ν)` be measure preserving, and suppose that every measurable set of `S` agrees
-`μ`-almost everywhere with the preimage of a measurable set of `T`. Then the Radon–Nikodým property
-with respect to `ν` gives the Radon–Nikodým property with respect to `μ`. -/
+/-- *Transport of the Radon–Nikodým property along a measure-preserving map.* Let
+$`F : (S, \mu) \to (T, \nu)` be measure preserving, and suppose that every measurable set of
+{lean}`S` agrees {lean}`μ`-almost everywhere with the preimage of a measurable set of {lean}`T`.
+Then the Radon–Nikodým property with respect to {lean}`ν` gives the Radon–Nikodým property with
+respect to {lean}`μ`. -/
 theorem HasRNPWith.of_measurePreserving_of_ae_eq_preimage {T : Type*} [MeasurableSpace T]
     {ν : Measure T} {F : S → T} (h : HasRNPWith X ν) (hF : MeasurePreserving F μ ν)
     (hgen : ∀ A, MeasurableSet A → ∃ B, MeasurableSet B ∧ A =ᵐ[μ] F ⁻¹' B) :
@@ -307,7 +317,7 @@ theorem HasRNPWith.of_measurePreserving_of_ae_eq_preimage {T : Type*} [Measurabl
     _ = μ.withDensityᵥ (g ∘ F) A := by
         rw [withDensityᵥ_apply hgF hA, setIntegral_congr_set hAB, Function.comp_def]
 
-/-- **Transport of the Radon–Nikodým property along a measure-preserving map** `F` along which
+/-- *Transport of the Radon–Nikodým property along a measure-preserving map* {lean}`F` along which
 the σ-algebra of the target pulls back to the σ-algebra of the source, so that every measurable
 set of the source is the preimage of a measurable set of the target. -/
 theorem HasRNPWith.of_measurePreserving_of_comap_eq {T : Type*} [mT : MeasurableSpace T]
@@ -317,9 +327,10 @@ theorem HasRNPWith.of_measurePreserving_of_comap_eq {T : Type*} [mT : Measurable
     obtain ⟨B, hB, rfl⟩ := MeasurableSpace.measurableSet_comap.mp (hc.symm ▸ hA)
     exact ⟨B, hB, .rfl⟩
 
-/-- The Radon–Nikodým property is the Radon–Nikodým property with respect to Lebesgue measure on
-the unit interval regarded as a measure space in its own right. The inclusion of the unit interval
-into `ℝ` and the projection of `ℝ` onto it transport the property in either direction. -/
+/-- The Radon–Nikodým property is the Radon–Nikodým property with respect to Lebesgue measure on the
+unit interval regarded as a measure space in its own right. The inclusion of the unit interval into
+$`\mathbb{R}` and the projection of $`\mathbb{R}` onto it transport the property in either
+direction. -/
 theorem hasRNP_iff_volume_unitInterval :
     HasRNP X ↔ HasRNPWith X (volume : Measure unitInterval) := by
   have hproj : MeasurePreserving (projIcc (0 : ℝ) 1 zero_le_one)
@@ -340,9 +351,11 @@ theorem hasRNP_iff_volume_unitInterval :
   refine Filter.eventuallyEqSet_iff.2 <| (ae_restrict_mem measurableSet_Icc).mono fun x hx => ?_
   simp [projIcc_of_mem _ hx]
 
-/-- The Radon–Nikodým property with respect to `μ` passes to every σ-finite measure `ν ≪ μ` that
-has a Lebesgue decomposition with respect to `μ`, for instance when `μ` is σ-finite as well. A
-`μ`-density `f` gives the `ν`-density `(dν/dμ)⁻¹ • f`. -/
+/-- The Radon–Nikodým property with respect to {lean}`μ` passes to every σ-finite measure
+$`\nu \ll \mu` that has a Lebesgue decomposition with respect to {lean}`μ`, for instance when
+{lean}`μ` is σ-finite as well. A {lean}`μ`-density $`f` gives the {lean}`ν`-density
+$`(d\nu/d\mu)^{-1} \cdot f`.
+-/
 theorem HasRNPWith.mono_ac [SigmaFinite ν] [ν.HaveLebesgueDecomposition μ]
     (h : HasRNPWith X μ) (hνμ : ν ≪ μ) : HasRNPWith X ν := by
   refine hasRNPWith_def.2 fun m _ hac => ?_
@@ -382,8 +395,8 @@ theorem HasRNP.submodule (h : HasRNP X) (E : Submodule ℝ X) (hE : IsClosed (E 
   hasRNP_def.2 ((hasRNP_def.1 h).submodule E hE)
 
 /-- In an incomplete space every Bochner integral vanishes, so the Radon–Nikodým property with
-respect to `μ` forces every vector measure of finite variation whose variation is absolutely
-continuous with respect to `μ` to vanish. -/
+respect to {lean}`μ` forces every vector measure of finite variation whose variation is absolutely
+continuous with respect to {lean}`μ` to vanish. -/
 theorem HasRNPWith.eq_zero_of_not_completeSpace (h : HasRNPWith X μ) (hX : ¬CompleteSpace X)
     (m : VectorMeasure S X) [IsFiniteMeasure m.variation] (hac : m.variation ≪ μ) : m = 0 := by
   obtain ⟨f, hf, rfl⟩ := h.exists_density m hac
@@ -391,10 +404,10 @@ theorem HasRNPWith.eq_zero_of_not_completeSpace (h : HasRNPWith X μ) (hX : ¬Co
   rw [withDensityᵥ_apply hf hA, integral_of_not_completeSpace hX]
   simp
 
-/-- The Radon–Nikodým property with respect to a measure `μ` forces completeness as soon as some
-nonzero finite measure `ν` is absolutely continuous with respect to `μ`: in an incomplete space
-no nonzero vector measure, such as `A ↦ (ν A).toReal • x` for `x ≠ 0`, has a Bochner-integrable
-density. -/
+/-- The Radon–Nikodým property with respect to a measure {lean}`μ` forces completeness as soon as
+some nonzero finite measure {lean}`ν` is absolutely continuous with respect to {lean}`μ`: in an
+incomplete space no nonzero vector measure, such as $`A \mapsto \nu(A)\, x` for $`x \ne 0`, has a
+Bochner-integrable density. -/
 theorem HasRNPWith.completeSpace (h : HasRNPWith X μ) [IsFiniteMeasure ν] (hν : ν ≠ 0)
     (hνμ : ν ≪ μ) : CompleteSpace X := by
   by_contra hX
@@ -416,17 +429,18 @@ theorem HasRNPWith.completeSpace (h : HasRNPWith X μ) [IsFiniteMeasure ν] (hν
 theorem HasRNP.completeSpace (h : HasRNP X) : CompleteSpace X :=
   (hasRNP_def.1 h).completeSpace (ν := volume.restrict (Icc 0 1)) (by simp) .rfl
 
-/-- A vector measure of finite variation, absolutely continuous with respect to `μ`, whose values
-lie in an incomplete subspace `E` with the Radon–Nikodým property with respect to `μ` vanishes. -/
+/-- A vector measure of finite variation, absolutely continuous with respect to {lean}`μ`, whose
+values lie in an incomplete subspace {lean}`E` with the Radon–Nikodým property with respect to
+{lean}`μ` vanishes. -/
 theorem HasRNPWith.eq_zero_of_forall_apply_mem_of_not_completeSpace {E : Submodule ℝ X}
     (hE : HasRNPWith E μ) (hEc : ¬CompleteSpace E) (m : VectorMeasure S X)
     [IsFiniteMeasure m.variation] (hac : m.variation ≪ μ) (hmE : ∀ s, m s ∈ E) : m = 0 :=
   VectorMeasure.codRestrict_eq_zero_iff.1 <| hE.eq_zero_of_not_completeSpace hEc _ <| by
     rwa [VectorMeasure.variation_codRestrict]
 
-/-- For complete `X`, a vector measure of finite variation, absolutely continuous with respect to
-`μ`, whose values lie in a subspace `E` with the Radon–Nikodým property with respect to `μ` has a
-`μ`-integrable density. The subspace need not be closed. -/
+/-- For complete {lean}`X`, a vector measure of finite variation, absolutely continuous with respect
+to {lean}`μ`, whose values lie in a subspace {lean}`E` with the Radon–Nikodým property with respect
+to {lean}`μ` has a {lean}`μ`-integrable density. The subspace need not be closed. -/
 theorem HasRNPWith.exists_density_of_forall_apply_mem [CompleteSpace X] {E : Submodule ℝ X}
     (hE : HasRNPWith E μ) (m : VectorMeasure S X) [IsFiniteMeasure m.variation]
     (hac : m.variation ≪ μ) (hmE : ∀ s, m s ∈ E) :
@@ -444,9 +458,9 @@ theorem HasRNPWith.exists_density_of_forall_apply_mem [CompleteSpace X] {E : Sub
   rw [VectorMeasure.mapRange_apply, withDensityᵥ_apply hg hA, withDensityᵥ_apply hg' hA]
   exact (E.subtypeL.integral_comp_comm hg.integrableOn).symm
 
-/-- **Separable determination of the Radon–Nikodým property.** On a countably generated
-measurable space, a real normed space has the Radon–Nikodým property with respect to `μ` exactly
-when each of its closed separable subspaces has it. The measure `μ` is arbitrary. -/
+/-- *Separable determination of the Radon–Nikodým property.* On a countably generated measurable
+space, a real normed space has the Radon–Nikodým property with respect to {lean}`μ` exactly when
+each of its closed separable subspaces has it. The measure {lean}`μ` is arbitrary. -/
 theorem hasRNPWith_iff_forall_isSeparable [MeasurableSpace.CountablyGenerated S] :
     HasRNPWith X μ ↔ ∀ E : Submodule ℝ X, IsClosed (E : Set X) →
       TopologicalSpace.IsSeparable (E : Set X) → HasRNPWith E μ := by
@@ -478,7 +492,7 @@ theorem hasRNPWith_iff_forall_isSeparable [MeasurableSpace.CountablyGenerated S]
   refine ⟨0, integrable_zero _ _ _, ?_⟩
   rw [hE.eq_zero_of_forall_apply_mem_of_not_completeSpace hEc m hac hmE, withDensityᵥ_zero]
 
-/-- **Separable determination of the Radon–Nikodým property.** A real normed space has the
+/-- *Separable determination of the Radon–Nikodým property.* A real normed space has the
 Radon–Nikodým property exactly when each of its closed separable subspaces has it. -/
 theorem hasRNP_iff_forall_isSeparable :
     HasRNP X ↔ ∀ E : Submodule ℝ X, IsClosed (E : Set X) →

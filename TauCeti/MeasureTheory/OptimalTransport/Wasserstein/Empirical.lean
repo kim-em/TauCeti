@@ -9,30 +9,35 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Moment
 public import TauCeti.Probability.Exchangeability.ConditionallyIID.Const
 public import TauCeti.Probability.Exchangeability.ConditionallyIID.WeakConvergence
 public import Mathlib.Probability.StrongLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empirical measures converge in the Wasserstein distance
 
-Let `Y 0, Y 1, …` be independent random points of a separable pseudometric space, each with law
-`μ`, and let `μ` have finite `p`-moment for a finite nonzero exponent `p`. Then, almost surely,
-the empirical measures `(n + 1)⁻¹ ∑_{i ≤ n} δ_{Y i}` converge to `μ` in the `p`-Wasserstein
-distance. This is the almost-sure consistency of the empirical measure as an estimator of `μ` in
-every `W_p` with `p < ∞`.
+Let $`Y 0, Y 1, \ldots` be independent random points of a separable pseudometric space, each with
+law $`\mu`, and let $`\mu` have finite $`p`-moment for a finite nonzero exponent $`p`. Then, almost
+surely, the empirical measures $`(n + 1)^{-1} \sum_{i \le n} \delta_{Y i}` converge to $`\mu` in the
+$`p`-Wasserstein distance. This is the almost-sure consistency of the empirical measure as an
+estimator of $`\mu` in every $`W_p` with $`p < \infty`.
 
-The exponent is finite: at `p = ∞` the statement fails. For the law giving mass `1 / 2` to each
-of two points at distance `1`, an odd number of samples never splits evenly between them, so some
-mass has to cross, and those empirical measures are at `W_∞` distance `1` from the law.
+The exponent is finite: at $`p = \infty` the statement fails. For the law giving mass $`1 / 2` to
+each of two points at distance $`1`, an odd number of samples never splits evenly between them, so
+some mass has to cross, and those empirical measures are at $`W_{\infty}` distance $`1` from the
+law.
 
 ## Main statements
 
-* `TauCeti.tendsto_wassersteinEDist_empiricalMeasure_ae` — almost surely, the empirical measures of
-  an i.i.d. sequence with law `μ` converge to `μ` in the `p`-Wasserstein distance.
+* {forward}`TauCeti.tendsto_wassersteinEDist_empiricalMeasure_ae` — almost surely, the empirical
+  measures of an i.i.d. sequence with law $`\mu` converge to $`\mu` in the $`p`-Wasserstein
+  distance.
 
 ## References
 
-* V. S. Varadarajan, *On the convergence of sample probability distributions*, Sankhyā 19 (1958),
+* V. S. Varadarajan, _On the convergence of sample probability distributions_, Sankhyā 19 (1958),
   23--26.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 6.9, the
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 6.9, the
   characterization of Wasserstein convergence used here.
 -/
 
@@ -49,10 +54,11 @@ variable {Ω X : Type*} [MeasurableSpace Ω] [PseudoMetricSpace X] [MeasurableSp
   [OpensMeasurableSpace X] [TopologicalSpace.SeparableSpace X]
   {P : Measure Ω} {Y : ℕ → Ω → X} {μ : ProbabilityMeasure X} {p : ℝ≥0∞}
 
-/-- **Empirical measures converge in the Wasserstein distance.** Let `Y 0, Y 1, …` be independent
-random points of a separable pseudometric space, each with law `μ`, where `μ` has finite
-`p`-moment for a finite nonzero exponent `p`. Then almost surely the `p`-Wasserstein distance from
-the empirical measure of `Y 0, …, Y n` to `μ` tends to `0`. -/
+/-- *Empirical measures converge in the Wasserstein distance.* Let $`Y 0, Y 1, \ldots` be
+independent random points of a separable pseudometric space, each with law {lean}`μ`, where
+{lean}`μ` has finite {lean}`p`-moment for a finite nonzero exponent {lean}`p`. Then almost surely
+the {lean}`p`-Wasserstein distance from the empirical measure of $`Y 0, \ldots, Y n` to {lean}`μ`
+tends to $`0`. -/
 theorem tendsto_wassersteinEDist_empiricalMeasure_ae (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hμ : HasFiniteMoment p (μ : Measure X)) (hindep : iIndepFun Y P)
     (hY : ∀ i, HasLaw (Y i) (μ : Measure X) P) :

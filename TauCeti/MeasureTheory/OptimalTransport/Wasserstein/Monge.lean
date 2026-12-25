@@ -7,16 +7,20 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Pratelli
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein distance as a Monge infimum
 
 On a second-countable pseudo-emetric space with a standard Borel structure, for instance a Polish
-metric space, the `p`-th power of the Wasserstein distance from an atomless finite measure is a
-Monge infimum over transport maps, for every finite nonzero exponent `p`
-(`TauCeti.wassersteinEDist_rpow_eq_mongeCost`). The cost `edist x y ^ p` is continuous, so this is
-a corollary of Pratelli's theorem `TauCeti.mongeCost_eq_transportCost_of_continuous`. No moment
-condition is needed: if a law has no finite `p`-moment, both sides may be `∞`.
+metric space, the $`p`-th power of the Wasserstein distance from an atomless finite measure is a
+Monge infimum over transport maps, for every finite nonzero exponent $`p`
+({forward}`TauCeti.wassersteinEDist_rpow_eq_mongeCost`). The cost $`\operatorname{edist}(x, y)^p` is
+continuous, so this is a corollary of Pratelli's theorem
+{name}`TauCeti.mongeCost_eq_transportCost_of_continuous`. No moment condition is needed: if a law
+has no finite $`p`-moment, both sides may be $`\infty`.
 
 ## References
 
@@ -37,11 +41,11 @@ variable {X : Type*} [PseudoEMetricSpace X] [SecondCountableTopology X] [Measura
   [OpensMeasurableSpace X] [StandardBorelSpace X]
   {μ : Measure X} [IsFiniteMeasure μ] [NullSingletonClass μ]
 
-/-- **The Wasserstein distance is a Monge infimum.** For an atomless finite source measure on a
-second-countable pseudo-emetric space with a standard Borel structure, for instance a Polish
-metric space, the `p`-th power of the Wasserstein distance to any measure is the infimum of
-`∫⁻ x, edist x (T x) ^ p ∂μ` over the transport maps `T`, for every finite nonzero exponent
-`p`. -/
+/-- *The Wasserstein distance is a Monge infimum.* For an atomless finite source measure on a
+second-countable pseudo-emetric space with a standard Borel structure, for instance a Polish metric
+space, the {lean}`p`-th power of the Wasserstein distance to any measure is the infimum of
+{lean}`fun T : X → X ↦ ∫⁻ x, edist x (T x) ^ p.toReal ∂μ` over the transport maps $`T`, for every
+finite nonzero exponent {lean}`p`. -/
 theorem wassersteinEDist_rpow_eq_mongeCost {p : ℝ≥0∞} {ν : Measure X} (hp0 : p ≠ 0)
     (hp : p ≠ ∞) :
     wassersteinEDist p μ ν ^ p.toReal =

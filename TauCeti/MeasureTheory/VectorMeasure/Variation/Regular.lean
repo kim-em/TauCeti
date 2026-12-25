@@ -8,46 +8,49 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 public import TauCeti.MeasureTheory.Measure.Regular
 public import TauCeti.MeasureTheory.VectorMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness and regularity of the variation of sums, scalar multiples and densities
 
-The variation `|μ|` of a vector measure is subadditive, `|μ + ν| ≤ |μ| + |ν|` and
-`|μ - ν| ≤ |μ| + |ν|`, and homogeneous, `|c • μ| = ‖c‖ • |μ|`. Finiteness of the variation
-therefore passes to sums and differences.
+The variation $`|\mu|` of a vector measure is subadditive, $`|\mu + \nu| \le |\mu| + |\nu|` and
+$`|\mu - \nu| \le |\mu| + |\nu|`, and homogeneous, $`|c \cdot \mu| = \|c\| \cdot |\mu|`. Finiteness
+of the variation therefore passes to sums and differences.
 
-Regularity passes too, on an `R₁` space with its Borel σ-algebra, for example a compact Hausdorff
-space. If `|μ|` and `|ν|` are finite and regular, then so is `|μ| + |ν|`. The variation of
-`μ + ν` or `μ - ν` is dominated by it, hence absolutely continuous with respect to it, and is
-therefore regular by `MeasureTheory.Measure.AbsolutelyContinuous.regular`. The same domination
-`|μ.restrict s| ≤ |μ|` shows that restrictions keep finite regular variation. Regularity of
-`|c • μ|` needs no hypothesis on the space. The variation of a vector measure with density
-`μ.withDensity g B` is finite and absolutely continuous with respect to `|μ|`, so it is regular
-whenever `|μ|` is finite and regular. For scalar measures this is the weighted measure `g · μ`.
-These are the closure properties used for scalar measures of finite regular variation, which are
-the dual of the space of continuous functions on a compact Hausdorff space and arise by polarizing
-positive measures.
+Regularity passes too, on an $`R_1` space with its Borel σ-algebra, for example a compact Hausdorff
+space. If $`|\mu|` and $`|\nu|` are finite and regular, then so is $`|\mu| + |\nu|`. The variation
+of $`\mu + \nu` or $`\mu - \nu` is dominated by it, hence absolutely continuous with respect to it,
+and is therefore regular by {name}`MeasureTheory.Measure.AbsolutelyContinuous.regular`. The same
+domination $`|\mu|_s| \le |\mu|` shows that restrictions keep finite regular variation. Regularity
+of $`|c \cdot \mu|` needs no hypothesis on the space. The variation of a vector measure with density
+$`\operatorname{withDensity}(\mu, g, B)` is finite and absolutely continuous with respect to
+$`|\mu|`, so it is regular whenever $`|\mu|` is finite and regular. For scalar measures this is the
+weighted measure $`g \cdot \mu`. These are the closure properties used for scalar measures of finite
+regular variation, which are the dual of the space of continuous functions on a compact Hausdorff
+space and arise by polarizing positive measures.
 
 ## Main results
 
-* `MeasureTheory.VectorMeasure.isFiniteMeasure_variation_add`,
-  `MeasureTheory.VectorMeasure.isFiniteMeasure_variation_sub`: finite variation is closed under
-  sums and differences.
-* `MeasureTheory.VectorMeasure.regular_variation_smul`: regular variation is closed under scalar
-  multiplication.
-* `MeasureTheory.VectorMeasure.regular_variation_add`,
-  `MeasureTheory.VectorMeasure.regular_variation_sub`: finite regular variation is closed under
-  sums and differences.
-* `MeasureTheory.VectorMeasure.regular_variation_restrict`: finite regular variation passes to
-  restrictions.
-* `MeasureTheory.VectorMeasure.regular_variation_withDensity`: finite regular variation passes to
-  vector measures with density.
-* `MeasureTheory.Measure.regular_variation_toSignedMeasure`: a finite regular measure, viewed as a
-  signed measure, has regular variation.
+* {forward}`MeasureTheory.VectorMeasure.isFiniteMeasure_variation_add`,
+  {forward}`MeasureTheory.VectorMeasure.isFiniteMeasure_variation_sub`: finite variation is closed
+  under sums and differences.
+* {forward}`MeasureTheory.VectorMeasure.regular_variation_smul`: regular variation is closed under
+  scalar multiplication.
+* {forward}`MeasureTheory.VectorMeasure.regular_variation_add`,
+  {forward}`MeasureTheory.VectorMeasure.regular_variation_sub`: finite regular variation is closed
+  under sums and differences.
+* {forward}`MeasureTheory.VectorMeasure.regular_variation_restrict`: finite regular variation passes
+  to restrictions.
+* {forward}`MeasureTheory.VectorMeasure.regular_variation_withDensity`: finite regular variation
+  passes to vector measures with density.
+* {forward}`MeasureTheory.Measure.regular_variation_toSignedMeasure`: a finite regular measure,
+  viewed as a signed measure, has regular variation.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill (1987), §6.1 and §6.19.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw-Hill (1987), §6.1 and §6.19.
 -/
 
 public section
@@ -68,7 +71,7 @@ instance isFiniteMeasure_variation_add [IsFiniteMeasure μ.variation]
     [IsFiniteMeasure ν.variation] : IsFiniteMeasure (μ + ν).variation :=
   isFiniteMeasure_of_le _ variation_add_le
 
-/-- On an `R₁` space with its Borel σ-algebra, the sum of two vector measures of finite regular
+/-- On an $`R_1` space with its Borel σ-algebra, the sum of two vector measures of finite regular
 variation has regular variation. -/
 instance regular_variation_add [TopologicalSpace X] [BorelSpace X] [R1Space X]
     [IsFiniteMeasure μ.variation] [IsFiniteMeasure ν.variation] [μ.variation.Regular]
@@ -76,7 +79,7 @@ instance regular_variation_add [TopologicalSpace X] [BorelSpace X] [R1Space X]
   (Measure.absolutelyContinuous_of_le variation_add_le).regular
 
 omit [ContinuousAdd V] in
-/-- On an `R₁` space with its Borel σ-algebra, the restriction of a vector measure of finite
+/-- On an $`R_1` space with its Borel σ-algebra, the restriction of a vector measure of finite
 regular variation to any set has regular variation. -/
 instance regular_variation_restrict [TopologicalSpace X] [BorelSpace X] [R1Space X] {s : Set X}
     [IsFiniteMeasure μ.variation] [μ.variation.Regular] : (μ.restrict s).variation.Regular :=
@@ -102,7 +105,7 @@ instance regular_variation_smul {𝕜 : Type*} [NormedField 𝕜] [NormedSpace �
   rw [variation_smul]
   infer_instance
 
-/-- On an `R₁` space with its Borel σ-algebra, the difference of two vector measures of finite
+/-- On an $`R_1` space with its Borel σ-algebra, the difference of two vector measures of finite
 regular variation has regular variation. -/
 instance regular_variation_sub [BorelSpace X] [R1Space X] [IsFiniteMeasure μ.variation]
     [IsFiniteMeasure ν.variation] [μ.variation.Regular] [ν.variation.Regular] :
@@ -117,7 +120,7 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCo
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] {μ : VectorMeasure X F} {g : X → E}
   {B : E →L[ℝ] F →L[ℝ] G}
 
-/-- On an `R₁` space with its Borel σ-algebra, a vector measure with density with respect to a
+/-- On an $`R_1` space with its Borel σ-algebra, a vector measure with density with respect to a
 vector measure of finite regular variation has regular variation. -/
 instance regular_variation_withDensity [TopologicalSpace X] [BorelSpace X] [R1Space X]
     [IsFiniteMeasure μ.variation] [μ.variation.Regular] : (μ.withDensity g B).variation.Regular :=

@@ -8,65 +8,75 @@ module
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.MeasureTheory.SetAlgebra
 public import Mathlib.Order.WithBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # O-minimal structures
 
-An *o-minimal structure* on a linearly ordered type `R` singles out, for every `n`, a family of
-*definable* subsets of `Rⁿ = Fin n → R`: each family is an algebra of sets, the families are
-closed under cylinders and under forgetting the coordinate `0`, they contain the diagonals and the
-strict order, and the definable subsets of `R¹` are exactly the finite unions of points and open
-intervals. These are the tame sets of o-minimal geometry: cell decomposition, dimension theory and
-definable choice are developed on top of them, and the semialgebraic sets over a real closed field
-are the basic example.
+An _o-minimal structure_ on a linearly ordered type $`R` singles out, for every $`n`, a family of
+_definable_ subsets of $`R^n = \operatorname{Fin}(n) \to R`: each family is an algebra of sets, the
+families are closed under cylinders and under forgetting the coordinate $`0`, they contain the
+diagonals and the strict order, and the definable subsets of $`R^1` are exactly the finite unions of
+points and open intervals. These are the tame sets of o-minimal geometry: cell decomposition,
+dimension theory and definable choice are developed on top of them, and the semialgebraic sets over
+a real closed field are the basic example.
 
-Coordinate `0` is the fibre coordinate of a cylinder: the point of `Rⁿ⁺¹` at height `t` over
-`x : Rⁿ` is `Fin.cons t x`, and `Fin.tail` forgets the height. Products, graphs and fibres over a
-first factor are read in `Fin.append` coordinates.
+Coordinate $`0` is the fibre coordinate of a cylinder: the point of $`R^{n+1}` at height $`t` over
+$`x : R^n` is {forward_lean}`Fin.cons t x`, and {name}`Fin.tail` forgets the height. Products,
+graphs and fibres over a first factor are read in {name}`Fin.append` coordinates.
 
 ## Main definitions
 
-* `TauCeti.OMinimalStructure R`: an o-minimal structure on `R`.
-* `TauCeti.OMinimalStructure.DefinableMapOn`: a map `Rᵐ → Rᵏ` is definable on `A` when its graph
-  over `A`, read in `Fin.append` coordinates, is definable.
-* `TauCeti.OMinimalStructure.DefinableFunOn`: the same for an `R`-valued function, read as a map
-  into `R¹`.
+* {forward}`TauCeti.OMinimalStructure` $`R`: an o-minimal structure on $`R`.
+* {forward}`TauCeti.OMinimalStructure.DefinableMapOn`: a map $`R^m \to R^k` is definable on $`A`
+  when its graph over $`A`, read in {name}`Fin.append` coordinates, is definable.
+* {forward}`TauCeti.OMinimalStructure.DefinableFunOn`: the same for an $`R`-valued function, read as
+  a map into $`R^1`.
 
 ## Main results
 
-* `TauCeti.OMinimalStructure.Definable.preimage_comp`,
-  `TauCeti.OMinimalStructure.Definable.image_comp`: definable sets are closed under preimages and
-  images by every coordinate map `x ↦ x ∘ ι`, for `ι : Fin m → Fin n`. These maps include the
-  permutations of coordinates, the coordinate projections and the diagonal embeddings.
-* `TauCeti.OMinimalStructure.Definable.image_appendEquiv_prod`: products of definable sets are
-  definable.
-* `TauCeti.OMinimalStructure.Definable.exists_append`: existential quantification over the final
-  block of coordinates preserves definability.
-* `TauCeti.OMinimalStructure.Definable.preimage_append`: the fibre `{y | Fin.append x y ∈ A}` of a
-  definable set over a point `x` is definable.
-* `TauCeti.OMinimalStructure.definable_singleton`, `TauCeti.OMinimalStructure.definable_of_finite`:
-  points, hence finite sets, are definable, so definability allows parameters from `R`.
-* `TauCeti.OMinimalStructure.DefinableMapOn.definable_image`,
-  `TauCeti.OMinimalStructure.DefinableMapOn.definable_inter_preimage`,
-  `TauCeti.OMinimalStructure.DefinableMapOn.comp`: for a map `f` definable on `A`, the image
-  `f '' A` and, for definable `B`, the preimage `A ∩ f ⁻¹' B` taken within `A` are definable, and
-  definable maps compose.
-* `TauCeti.OMinimalStructure.definableMapOn_iff_forall_definableFunOn`: on a definable set, a map
-  into `Rᵏ` is definable exactly when each of its coordinates is.
-* `TauCeti.OMinimalStructure.DefinableFunOn.comp₂`: a binary operation with definable graph
-  preserves definable functions; in particular (`TauCeti.OMinimalStructure.DefinableFunOn.add`,
-  `TauCeti.OMinimalStructure.DefinableFunOn.mul`) sums and products of definable functions are
-  definable once the graphs of addition and multiplication are.
+* {forward}`TauCeti.OMinimalStructure.Definable.preimage_comp`,
+  {forward}`TauCeti.OMinimalStructure.Definable.image_comp`: definable sets are closed under
+  preimages and images by every coordinate map $`x \mapsto x \circ \iota`, for
+  $`\iota : \operatorname{Fin}(m) \to \operatorname{Fin}(n)`. These maps include the permutations of
+  coordinates, the coordinate projections and the diagonal embeddings.
+* {forward}`TauCeti.OMinimalStructure.Definable.image_appendEquiv_prod`: products of definable sets
+  are definable.
+* {forward}`TauCeti.OMinimalStructure.Definable.exists_append`: existential quantification over the
+  final block of coordinates preserves definability.
+* {forward}`TauCeti.OMinimalStructure.Definable.preimage_append`: the fibre
+  {forward_lean}`{y | Fin.append x y ∈ A}` of a definable set over a point $`x` is definable.
+* {forward}`TauCeti.OMinimalStructure.definable_singleton`,
+  {forward}`TauCeti.OMinimalStructure.definable_of_finite`: points, hence finite sets, are
+  definable, so definability allows parameters from $`R`.
+* {forward}`TauCeti.OMinimalStructure.DefinableMapOn.definable_image`,
+  {forward}`TauCeti.OMinimalStructure.DefinableMapOn.definable_inter_preimage`,
+  {forward}`TauCeti.OMinimalStructure.DefinableMapOn.comp`: for a map $`f` definable on $`A`, the
+  image $`f '' A` and, for definable $`B`, the preimage {forward_lean}`A ∩ f ⁻¹' B` taken within
+  $`A` are definable, and definable maps compose.
+* {forward}`TauCeti.OMinimalStructure.definableMapOn_iff_forall_definableFunOn`: on a definable set,
+  a map into $`R^k` is definable exactly when each of its coordinates is.
+* {forward}`TauCeti.OMinimalStructure.DefinableFunOn.comp₂`: a binary operation with definable graph
+  preserves definable functions; in particular
+  ({forward}`TauCeti.OMinimalStructure.DefinableFunOn.add`,
+  {forward}`TauCeti.OMinimalStructure.DefinableFunOn.mul`) sums and products of definable functions
+  are definable once the graphs of addition and multiplication are.
 
 ## Implementation notes
 
-The definable sets are stored as the field `Definable'` and read through the definition
-`TauCeti.OMinimalStructure.Definable`, so that dot notation such as `hs.inter ht` works on proofs
-of definability. The other fields are restated as theorems about `Definable`.
+The definable sets are stored as the field
+{forward (full := TauCeti.OMinimalStructure.Definable')}`Definable'` and read through the definition
+{forward}`TauCeti.OMinimalStructure.Definable`, so that dot notation works on proofs of
+definability: a proof that $`s` is definable can be intersected with one for $`t` by writing
+{forward}`TauCeti.OMinimalStructure.Definable.inter` as a field of the first proof. The other
+fields are restated as theorems about
+{forward (full := TauCeti.OMinimalStructure.Definable)}`Definable`.
 
 ## References
 
-L. van den Dries, *Tame Topology and o-minimal Structures*, London Mathematical Society Lecture
+L. van den Dries, _Tame Topology and o-minimal Structures_, London Mathematical Society Lecture
 Note Series 248, Cambridge University Press, 1998, Chapter 1, §§2–3.
 -/
 
@@ -76,30 +86,34 @@ open Set
 
 namespace TauCeti
 
-/-- An **o-minimal structure** on a linearly ordered type `R` (van den Dries, *Tame Topology and
-o-minimal Structures*, Chapter 1, §§2–3). For each `n` it singles out the definable subsets of
-`Fin n → R`; coordinate `0` is the fibre coordinate of a cylinder. The one-variable condition makes
-every point definable, so definability is definability with parameters from `R`. -/
+/-- An *o-minimal structure* on a linearly ordered type {lean}`R` (van den Dries, *Tame Topology and
+o-minimal Structures*, Chapter 1, §§2–3). For each $`n` it singles out the definable subsets of
+{forward_lean}`Fin n → R`; coordinate $`0` is the fibre coordinate of a cylinder. The one-variable
+condition makes every point definable, so definability is definability with parameters from
+{lean}`R`. -/
 structure OMinimalStructure (R : Type*) [LinearOrder R] where
-  /-- The definable subsets of `Fin n → R`. Use `TauCeti.OMinimalStructure.Definable` instead. -/
+  /-- The definable subsets of {lean}`Fin n → R`. Use {forward}`TauCeti.OMinimalStructure.Definable`
+  instead. -/
   Definable' : (n : ℕ) → Set (Fin n → R) → Prop
-  /-- The definable subsets of each `Fin n → R` form an algebra of sets. -/
+  /-- The definable subsets of each {lean}`Fin n → R` form an algebra of sets. -/
   isSetAlgebra' (n : ℕ) : MeasureTheory.IsSetAlgebra {s | Definable' n s}
-  /-- The cylinder `R × A`, with the new coordinate `0`, over a definable `A` is definable. -/
+  /-- The cylinder $`R \times A`, with the new coordinate $`0`, over a definable $`A` is definable.
+-/
   definable_setOf_tail_mem' {n : ℕ} {s : Set (Fin n → R)} :
     Definable' n s → Definable' (n + 1) {x | Fin.tail x ∈ s}
-  /-- The cylinder `A × R`, with the new last coordinate, over a definable `A` is definable. -/
+  /-- The cylinder $`A \times R`, with the new last coordinate, over a definable $`A` is definable.
+-/
   definable_setOf_init_mem' {n : ℕ} {s : Set (Fin n → R)} :
     Definable' n s → Definable' (n + 1) {x | Fin.init x ∈ s}
   /-- Every diagonal is definable. -/
   definable_setOf_eq' (n : ℕ) (i j : Fin n) : Definable' n {x | x i = x j}
   /-- The strict order is definable. -/
   definable_setOf_lt' : Definable' 2 {x | x 0 < x 1}
-  /-- Forgetting coordinate `0` maps definable sets to definable sets. -/
+  /-- Forgetting coordinate $`0` maps definable sets to definable sets. -/
   definable_image_tail' {n : ℕ} {s : Set (Fin (n + 1) → R)} :
     Definable' (n + 1) s → Definable' n (Fin.tail '' s)
-  /-- The definable subsets of `Fin 1 → R` are exactly the finite unions of points and open
-  intervals with endpoints in `R ∪ {−∞}` and `R ∪ {+∞}`. -/
+  /-- The definable subsets of {lean}`Fin 1 → R` are exactly the finite unions of points and open
+  intervals with endpoints in $`R \cup \{-\infty\}` and $`R \cup \{+\infty\}`. -/
   definable_one_iff' {s : Set (Fin 1 → R)} :
     Definable' 1 s ↔ ∃ (F : Finset R) (J : Finset (WithBot R × WithTop R)),
       s = {x | x 0 ∈ F ∨ ∃ p ∈ J, p.1 < (x 0 : WithBot R) ∧ (x 0 : WithTop R) < p.2}
@@ -108,12 +122,12 @@ namespace OMinimalStructure
 
 variable {R : Type*} [LinearOrder R] (S : OMinimalStructure R) {m n k : ℕ}
 
-/-- A subset of `Fin n → R` is **definable** in the o-minimal structure `S`. -/
+/-- A subset of {lean}`Fin n → R` is *definable* in the o-minimal structure {lean}`S`. -/
 def Definable (n : ℕ) (s : Set (Fin n → R)) : Prop :=
   S.Definable' n s
 
-/-- Definability in `S` is the field `Definable'` of `S`; use this to build or unfold a concrete
-o-minimal structure. -/
+/-- Definability in {lean}`S` is the field {name}`Definable'` of {lean}`S`; use this to build or
+unfold a concrete o-minimal structure. -/
 theorem definable_def {s : Set (Fin n → R)} : S.Definable n s ↔ S.Definable' n s :=
   Iff.rfl
 
@@ -129,18 +143,18 @@ theorem ext {S T : OMinimalStructure R} (h : ∀ n s, S.Definable n s ↔ T.Defi
 
 /-! ### The axioms -/
 
-/-- The definable subsets of each `Fin n → R` form an algebra of sets. -/
+/-- The definable subsets of each {lean}`Fin n → R` form an algebra of sets. -/
 theorem isSetAlgebra (n : ℕ) : MeasureTheory.IsSetAlgebra {s | S.Definable n s} :=
   S.isSetAlgebra' n
 
 variable {S} in
-/-- The cylinder `R × A`, with the new coordinate `0`, over a definable `A` is definable. -/
+/-- The cylinder $`R \times A`, with the new coordinate $`0`, over a definable $`A` is definable. -/
 theorem Definable.setOf_tail_mem {s : Set (Fin n → R)} (hs : S.Definable n s) :
     S.Definable (n + 1) {x | Fin.tail x ∈ s} :=
   S.definable_setOf_tail_mem' hs
 
 variable {S} in
-/-- The cylinder `A × R`, with the new last coordinate, over a definable `A` is definable. -/
+/-- The cylinder $`A \times R`, with the new last coordinate, over a definable $`A` is definable. -/
 theorem Definable.setOf_init_mem {s : Set (Fin n → R)} (hs : S.Definable n s) :
     S.Definable (n + 1) {x | Fin.init x ∈ s} :=
   S.definable_setOf_init_mem' hs
@@ -151,13 +165,13 @@ theorem definable_setOf_eq (n : ℕ) (i j : Fin n) : S.Definable n {x | x i = x 
   S.definable_setOf_eq' n i j
 
 variable {S} in
-/-- Forgetting coordinate `0` maps definable sets to definable sets. -/
+/-- Forgetting coordinate $`0` maps definable sets to definable sets. -/
 theorem Definable.image_tail {s : Set (Fin (n + 1) → R)} (hs : S.Definable (n + 1) s) :
     S.Definable n (Fin.tail '' s) :=
   S.definable_image_tail' hs
 
-/-- The definable subsets of `Fin 1 → R` are exactly the finite unions of points and open
-intervals with endpoints in `R ∪ {−∞}` and `R ∪ {+∞}`. -/
+/-- The definable subsets of {lean}`Fin 1 → R` are exactly the finite unions of points and open
+intervals with endpoints in $`R \cup \{-\infty\}` and $`R \cup \{+\infty\}`. -/
 theorem definable_one_iff {s : Set (Fin 1 → R)} :
     S.Definable 1 s ↔ ∃ (F : Finset R) (J : Finset (WithBot R × WithTop R)),
       s = {x | x 0 ∈ F ∨ ∃ p ∈ J, p.1 < (x 0 : WithBot R) ∧ (x 0 : WithTop R) < p.2} :=
@@ -237,7 +251,8 @@ section Coordinate
 
 variable {S}
 
-/-- Cylinders over the first `n` coordinates of `Fin N → R`, `n ≤ N`, are definable. -/
+/-- Cylinders over the first {lean}`n` coordinates of {lean}`Fin N → R`, $`n \le N`, are definable.
+-/
 private theorem Definable.preimage_comp_castLE {s : Set (Fin n → R)} (hs : S.Definable n s) :
     ∀ {N : ℕ} (h : n ≤ N), S.Definable N ((· ∘ Fin.castLE h) ⁻¹' s) := by
   intro N h
@@ -250,14 +265,14 @@ private theorem Definable.preimage_comp_castLE {s : Set (Fin n → R)} (hs : S.D
       simp [Fin.init_def, Function.comp_def]
     exact this ▸ ih.setOf_init_mem
 
-/-- Cylinders over the last `n` coordinates of `Fin (n + k) → R` are definable. -/
+/-- Cylinders over the last {lean}`n` coordinates of {lean}`Fin (n + k) → R` are definable. -/
 private theorem Definable.preimage_comp_addNat {s : Set (Fin n → R)} (hs : S.Definable n s) :
     ∀ k : ℕ, S.Definable (n + k) ((· ∘ (Fin.addNat · k)) ⁻¹' s)
   | 0 => hs
   | k + 1 => (hs.preimage_comp_addNat k).setOf_tail_mem
 
-/-- Forgetting the first `k` coordinates of `Fin (n + k) → R` maps definable sets to definable
-sets. -/
+/-- Forgetting the first {lean}`k` coordinates of {lean}`Fin (n + k) → R` maps definable sets to
+definable sets. -/
 private theorem Definable.image_comp_addNat :
     ∀ {k : ℕ} {s : Set (Fin (n + k) → R)}, S.Definable (n + k) s →
       S.Definable n ((· ∘ (Fin.addNat · k)) '' s)
@@ -270,8 +285,8 @@ private theorem Definable.image_comp_addNat :
     exact this ▸ hs.image_tail.image_comp_addNat
 
 omit [LinearOrder R] in
-/-- A point of `Fin n → R` and a point of `Fin m → R` are the two blocks of a point of
-`Fin (m + n) → R`: the first `n` coordinates and the last `m` coordinates. -/
+/-- A point of {lean}`Fin n → R` and a point of {lean}`Fin m → R` are the two blocks of a point of
+{lean}`Fin (m + n) → R`: the first {lean}`n` coordinates and the last {lean}`m` coordinates. -/
 private theorem exists_comp_castLE_eq_and_comp_addNat_eq (x : Fin n → R) (y : Fin m → R) :
     ∃ z : Fin (m + n) → R, z ∘ Fin.castLE (n.le_add_left m) = x ∧
       z ∘ (Fin.addNat · n) = y := by
@@ -281,7 +296,8 @@ private theorem exists_comp_castLE_eq_and_comp_addNat_eq (x : Fin n → R) (y : 
   · funext j
     simp
 
-/-- The preimage of a definable set under a coordinate map `x ↦ x ∘ ι` is definable. -/
+/-- The preimage of a definable set under a coordinate map $`x \mapsto x \circ \iota` is definable.
+-/
 theorem Definable.preimage_comp {s : Set (Fin n → R)} (hs : S.Definable n s)
     (ι : Fin n → Fin m) : S.Definable m ((· ∘ ι) ⁻¹' s) := by
   have h : n ≤ m + n := n.le_add_left m
@@ -301,7 +317,7 @@ theorem Definable.preimage_comp {s : Set (Fin n → R)} (hs : S.Definable n s)
   exact ((hs.preimage_comp_castLE h).inter
     (Definable.iInter fun i => S.definable_setOf_eq _ _ _)).image_comp_addNat
 
-/-- The image of a definable set under a coordinate map `x ↦ x ∘ ι` is definable. -/
+/-- The image of a definable set under a coordinate map $`x \mapsto x \circ \iota` is definable. -/
 theorem Definable.image_comp {s : Set (Fin n → R)} (hs : S.Definable n s)
     (ι : Fin m → Fin n) : S.Definable m ((· ∘ ι) '' s) := by
   have h : n ≤ m + n := n.le_add_left m
@@ -327,7 +343,7 @@ theorem definable_preimage_comp_equiv_iff {s : Set (Fin n → R)} (e : Fin n ≃
   ext x
   simp [Function.comp_assoc]
 
-/-- The product of definable sets, read in `Fin.append` coordinates, is definable. -/
+/-- The product of definable sets, read in {name}`Fin.append` coordinates, is definable. -/
 theorem Definable.image_appendEquiv_prod {s : Set (Fin m → R)} {t : Set (Fin n → R)}
     (hs : S.Definable m s) (ht : S.Definable n t) :
     S.Definable (m + n) (Fin.appendEquiv m n '' s ×ˢ t) := by
@@ -335,7 +351,7 @@ theorem Definable.image_appendEquiv_prod {s : Set (Fin m → R)} {t : Set (Fin n
   exact (hs.preimage_comp (Fin.castAdd n)).inter (ht.preimage_comp (Fin.natAdd m))
 
 /-- Existential quantification over the final block of coordinates preserves definability,
-by `Definable.image_comp` along `Fin.castAdd`. -/
+by {name}`Definable.image_comp` along {name}`Fin.castAdd`. -/
 theorem Definable.exists_append {p : (Fin (m + n) → R) → Prop}
     (hp : S.Definable (m + n) {z | p z}) :
     S.Definable m {x | ∃ y : Fin n → R, p (Fin.append x y)} := by
@@ -392,7 +408,8 @@ variable (S) in
 theorem definable_of_finite {s : Set (Fin n → R)} (hs : s.Finite) : S.Definable n s := by
   simpa using Definable.biUnion hs fun a _ => S.definable_singleton a
 
-/-- The fibre `{y | Fin.append x y ∈ s}` of a definable set over a point `x` is definable. -/
+/-- The fibre {lean}`{y | Fin.append x y ∈ s}` of a definable set over a point {lean}`x` is
+definable. -/
 theorem Definable.preimage_append {s : Set (Fin (m + n) → R)} (hs : S.Definable (m + n) s)
     (x : Fin m → R) : S.Definable n {y | Fin.append x y ∈ s} := by
   have : {y | Fin.append x y ∈ s} = (· ∘ Fin.natAdd m) '' (s ∩ (· ∘ Fin.castAdd n) ⁻¹' {x}) := by
@@ -408,8 +425,8 @@ end Points
 
 /-! ### Definable maps -/
 
-/-- A map `f : Rᵐ → Rᵏ` is **definable on** `A` when its graph `{Fin.append x (f x) | x ∈ A}` is a
-definable subset of `Rᵐ⁺ᵏ`. -/
+/-- A map $`f : R^m \to R^k` is *definable on* {lean}`A` when its graph
+{lean}`{Fin.append x (f x) | x ∈ A}` is a definable subset of $`R^{m+k}`. -/
 def DefinableMapOn (f : (Fin m → R) → Fin k → R) (A : Set (Fin m → R)) : Prop :=
   S.Definable (m + k) ((fun x => Fin.append x (f x)) '' A)
 
@@ -417,17 +434,17 @@ namespace DefinableMapOn
 
 variable {S} {f g : (Fin m → R) → Fin k → R} {A B : Set (Fin m → R)}
 
-/-- A map is definable on `A` exactly when its graph over `A` is definable. -/
+/-- A map is definable on {lean}`A` exactly when its graph over {lean}`A` is definable. -/
 theorem _root_.TauCeti.OMinimalStructure.definableMapOn_def :
     S.DefinableMapOn f A ↔ S.Definable (m + k) ((fun x => Fin.append x (f x)) '' A) :=
   Iff.rfl
 
-/-- The graph of a map definable on `A` is definable. -/
+/-- The graph of a map definable on {lean}`A` is definable. -/
 theorem definable_graph (hf : S.DefinableMapOn f A) :
     S.Definable (m + k) ((fun x => Fin.append x (f x)) '' A) :=
   hf
 
-/-- Maps that agree on `A` are definable on `A` together. -/
+/-- Maps that agree on {lean}`A` are definable on {lean}`A` together. -/
 theorem congr (hf : S.DefinableMapOn f A) (hfg : EqOn f g A) : S.DefinableMapOn g A := by
   rw [definableMapOn_def, ← image_congr fun x hx => congrArg (Fin.append x) (hfg hx)]
   exact hf.definable_graph
@@ -444,7 +461,7 @@ theorem definable_image (hf : S.DefinableMapOn f A) : S.Definable k (f '' A) := 
   rw [image_image]
   simp [Function.comp_def]
 
-/-- The preimage of a definable set under a map definable on `A`, taken within `A`, is
+/-- The preimage of a definable set under a map definable on {lean}`A`, taken within {lean}`A`, is
 definable. -/
 theorem definable_inter_preimage (hf : S.DefinableMapOn f A) {B : Set (Fin k → R)}
     (hB : S.Definable k B) : S.Definable m (A ∩ f ⁻¹' B) := by
@@ -453,7 +470,7 @@ theorem definable_inter_preimage (hf : S.DefinableMapOn f A) {B : Set (Fin k →
   ext x
   simp [Function.comp_def, and_comm]
 
-/-- A map definable on `A` is definable on every definable subset of `A`. -/
+/-- A map definable on {lean}`A` is definable on every definable subset of {lean}`A`. -/
 theorem mono (hf : S.DefinableMapOn f A) (hB : S.Definable m B) (hBA : B ⊆ A) :
     S.DefinableMapOn f B := by
   rw [definableMapOn_def]
@@ -476,8 +493,8 @@ variable {S} {A : Set (Fin m → R)}
 theorem definableMapOn_empty (f : (Fin m → R) → Fin k → R) : S.DefinableMapOn f ∅ := by
   simp [definableMapOn_def]
 
-/-- A coordinate map `x ↦ x ∘ ι` is definable on every definable set. This includes the identity,
-the coordinate projections and the diagonal embeddings. -/
+/-- A coordinate map $`x \mapsto x \circ \iota` is definable on every definable set. This includes
+the identity, the coordinate projections and the diagonal embeddings. -/
 theorem definableMapOn_precomp (hA : S.Definable m A) (ι : Fin k → Fin m) :
     S.DefinableMapOn (· ∘ ι) A := by
   rw [definableMapOn_def]
@@ -550,18 +567,18 @@ section Functions
 variable {S} {A : Set (Fin m → R)}
 
 variable (S) in
-/-- An `R`-valued function `f` on `Rᵐ` is **definable on** `A` when its graph
-`{Fin.append x (fun _ => f x) | x ∈ A}` is a definable subset of `Rᵐ⁺¹`, that is, when the map
-`Rᵐ → R¹` it defines is definable on `A`. -/
+/-- An {lean}`R`-valued function {lean}`f` on $`R^m` is *definable on* {lean}`A` when its graph
+{lean}`{Fin.append x (fun _ => f x) | x ∈ A}` is a definable subset of $`R^{m+1}`, that is, when the
+map $`R^m \to R^1` it defines is definable on {lean}`A`. -/
 def DefinableFunOn (f : (Fin m → R) → R) (A : Set (Fin m → R)) : Prop :=
   S.DefinableMapOn (fun x (_ : Fin 1) => f x) A
 
-/-- A function is definable on `A` exactly when the map into `R¹` it defines is. -/
+/-- A function is definable on {lean}`A` exactly when the map into $`R^1` it defines is. -/
 theorem definableFunOn_def {f : (Fin m → R) → R} :
     S.DefinableFunOn f A ↔ S.DefinableMapOn (fun x (_ : Fin 1) => f x) A :=
   Iff.rfl
 
-/-- A function is definable on `A` exactly when its graph, read with the value as the last
+/-- A function is definable on {lean}`A` exactly when its graph, read with the value as the last
 coordinate, is definable. -/
 theorem definableFunOn_iff {f : (Fin m → R) → R} :
     S.DefinableFunOn f A ↔
@@ -589,16 +606,16 @@ variable {f g : (Fin m → R) → R} {B : Set (Fin m → R)}
 theorem definable (hf : S.DefinableFunOn f A) : S.Definable m A :=
   (definableFunOn_def.mp hf).definable
 
-/-- Functions that agree on `A` are definable on `A` together. -/
+/-- Functions that agree on {lean}`A` are definable on {lean}`A` together. -/
 theorem congr (hf : S.DefinableFunOn f A) (hfg : EqOn f g A) : S.DefinableFunOn g A :=
   definableFunOn_def.mpr <| (definableFunOn_def.mp hf).congr fun _ hx => funext fun _ => hfg hx
 
-/-- A function definable on `A` is definable on every definable subset of `A`. -/
+/-- A function definable on {lean}`A` is definable on every definable subset of {lean}`A`. -/
 theorem mono (hf : S.DefinableFunOn f A) (hB : S.Definable m B) (hBA : B ⊆ A) :
     S.DefinableFunOn f B :=
   definableFunOn_def.mpr <| (definableFunOn_def.mp hf).mono hB hBA
 
-/-- The image of the domain of a definable function, read as a subset of `R¹`, is definable. -/
+/-- The image of the domain of a definable function, read as a subset of $`R^1`, is definable. -/
 theorem definable_image (hf : S.DefinableFunOn f A) : S.Definable 1 {y | y 0 ∈ f '' A} := by
   convert (definableFunOn_def.mp hf).definable_image using 1
   ext y
@@ -608,8 +625,8 @@ theorem definable_image (hf : S.DefinableFunOn f A) : S.Definable 1 {y | y 0 ∈
   · rintro ⟨x, hx, rfl⟩
     exact ⟨x, hx, rfl⟩
 
-/-- The preimage of a definable subset of `R` under a function definable on `A`, taken within
-`A`, is definable. -/
+/-- The preimage of a definable subset of {lean}`R` under a function definable on {lean}`A`, taken
+within {lean}`A`, is definable. -/
 theorem definable_inter_preimage (hf : S.DefinableFunOn f A) {B : Set R}
     (hB : S.Definable 1 {y | y 0 ∈ B}) : S.Definable m (A ∩ f ⁻¹' B) :=
   (definableFunOn_def.mp hf).definable_inter_preimage hB
@@ -622,7 +639,7 @@ theorem comp {g : (Fin k → R) → R} {f : (Fin m → R) → Fin k → R} {B : 
 
 end DefinableFunOn
 
-/-- A coordinate function `x ↦ x i` is definable on every definable set. -/
+/-- A coordinate function $`x \mapsto x i` is definable on every definable set. -/
 theorem definableFunOn_apply (hA : S.Definable m A) (i : Fin m) :
     S.DefinableFunOn (fun x => x i) A :=
   definableFunOn_def.mpr <| (definableMapOn_precomp hA fun _ => i).congr fun _ _ => rfl
@@ -632,15 +649,15 @@ theorem definableFunOn_const (hA : S.Definable m A) (c : R) :
     S.DefinableFunOn (fun _ => c) A :=
   definableFunOn_def.mpr <| definableMapOn_const hA fun _ => c
 
-/-- Each coordinate of a map definable on `A` is definable on `A`. -/
+/-- Each coordinate of a map definable on {lean}`A` is definable on {lean}`A`. -/
 theorem DefinableMapOn.definableFunOn_apply {f : (Fin m → R) → Fin k → R}
     (hf : S.DefinableMapOn f A) (i : Fin k) : S.DefinableFunOn (fun x => f x i) A :=
   definableFunOn_def.mpr <|
     ((definableMapOn_precomp (S.definable_univ k) fun _ => i).comp hf (mapsTo_univ _ _)).congr
       fun _ _ => rfl
 
-/-- On a definable set, a map into `Rᵏ` is definable exactly when each of its coordinates is.
-The definability of `A` is needed only for `k = 0`, where the coordinate condition is empty. -/
+/-- On a definable set, a map into $`R^k` is definable exactly when each of its coordinates is. The
+definability of {lean}`A` is needed only for $`k = 0`, where the coordinate condition is empty. -/
 theorem definableMapOn_iff_forall_definableFunOn {f : (Fin m → R) → Fin k → R}
     (hA : S.Definable m A) :
     S.DefinableMapOn f A ↔ ∀ i, S.DefinableFunOn (fun x => f x i) A := by
@@ -666,8 +683,8 @@ theorem definableMapOn_iff_forall_definableFunOn {f : (Fin m → R) → Fin k �
       simpa [ι] using congrFun hx (Fin.castAdd 1 j)
     simpa [ι, hxz] using congrFun hx (Fin.natAdd m 0)
 
-/-- A binary operation on `R` is definable on `R²` exactly when its graph
-`{x ∈ R³ | x 2 = g (x 0) (x 1)}`, with the value in coordinate `2`, is definable. -/
+/-- A binary operation on {lean}`R` is definable on $`R^2` exactly when its graph
+$`\{x \in R^3 \mid x(2) = g(x(0), x(1))\}`, with the value in coordinate $`2`, is definable. -/
 theorem definableFunOn_univ_iff_definable_graph {g : R → R → R} :
     S.DefinableFunOn (fun y : Fin 2 → R => g (y 0) (y 1)) univ ↔
       S.Definable 3 {x | x 2 = g (x 0) (x 1)} := by
@@ -675,8 +692,8 @@ theorem definableFunOn_univ_iff_definable_graph {g : R → R → R} :
   convert Iff.rfl using 2
   simp [Fin.init]
 
-/-- A binary operation whose graph is definable, applied to two functions definable on `A`,
-gives a function definable on `A`. -/
+/-- A binary operation whose graph is definable, applied to two functions definable on {lean}`A`,
+gives a function definable on {lean}`A`. -/
 theorem DefinableFunOn.comp₂ {g : R → R → R} {f₁ f₂ : (Fin m → R) → R}
     (hg : S.DefinableFunOn (fun y : Fin 2 → R => g (y 0) (y 1)) univ)
     (hf₁ : S.DefinableFunOn f₁ A) (hf₂ : S.DefinableFunOn f₂ A) :
@@ -686,15 +703,15 @@ theorem DefinableFunOn.comp₂ {g : R → R → R} {f₁ f₂ : (Fin m → R) �
       fun i => by fin_cases i <;> simpa
   exact (hg.comp hf (mapsTo_univ _ _)).congr fun _ _ => by simp
 
-/-- The sum of two functions definable on `A` is definable on `A`, provided the graph of addition
-is definable. -/
+/-- The sum of two functions definable on {lean}`A` is definable on {lean}`A`, provided the graph of
+addition is definable. -/
 theorem DefinableFunOn.add [Add R] (hadd : S.Definable 3 {x | x 2 = x 0 + x 1})
     {f g : (Fin m → R) → R} (hf : S.DefinableFunOn f A) (hg : S.DefinableFunOn g A) :
     S.DefinableFunOn (fun x => f x + g x) A :=
   (definableFunOn_univ_iff_definable_graph.mpr hadd).comp₂ hf hg
 
-/-- The product of two functions definable on `A` is definable on `A`, provided the graph of
-multiplication is definable. -/
+/-- The product of two functions definable on {lean}`A` is definable on {lean}`A`, provided the
+graph of multiplication is definable. -/
 theorem DefinableFunOn.mul [Mul R] (hmul : S.Definable 3 {x | x 2 = x 0 * x 1})
     {f g : (Fin m → R) → R} (hf : S.DefinableFunOn f A) (hg : S.DefinableFunOn g A) :
     S.DefinableFunOn (fun x => f x * g x) A :=

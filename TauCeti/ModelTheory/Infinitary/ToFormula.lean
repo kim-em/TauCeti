@@ -6,23 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Infinitary.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opening the bound positions of an infinitary formula
 
-`BoundedFormulaInf.toFormula` turns the in-scope bound positions of a formula into additional
-free variables. Variables bound by quantifiers inside the formula remain bound. Its realization
-law allows a formula with parameters in bound positions to be used as an ordinary formula with
-free parameters, without changing its meaning. The construction works for every branching
-carrier, including the empty carrier.
+{forward (full := FirstOrder.Language.BoundedFormulaInf.toFormula)}`BoundedFormulaInf.toFormula`
+turns the in-scope bound positions of a formula into additional free variables. Variables bound by
+quantifiers inside the formula remain bound. Its realization law allows a formula with parameters in
+bound positions to be used as an ordinary formula with free parameters, without changing its
+meaning. The construction works for every branching carrier, including the empty carrier.
 
 The constructor equations and compatibility with the first-order embedding describe the syntax;
-`BoundedFormulaInf.realize_toFormula` describes the semantics.
+{forward (full := FirstOrder.Language.BoundedFormulaInf.realize_toFormula)}`BoundedFormulaInf.realize_toFormula`
+describes the semantics.
 
 The definition and the quantifier step of the realization proof follow Mathlib's
-`FirstOrder.Language.BoundedFormula.toFormula` and `BoundedFormula.realize_toFormula` in
-`Mathlib/ModelTheory/Syntax.lean` and `Mathlib/ModelTheory/Semantics.lean` (Aaron Anderson).
-The two infinitary connectives are handled componentwise.
+{name}`FirstOrder.Language.BoundedFormula.toFormula` and
+{name (full := FirstOrder.Language.BoundedFormula.realize_toFormula)}`BoundedFormula.realize_toFormula`
+in {module}`Mathlib.ModelTheory.Syntax` and {module}`Mathlib.ModelTheory.Semantics` (Aaron
+Anderson). The two infinitary connectives are handled componentwise.
 -/
 
 public section
@@ -33,7 +38,7 @@ namespace FirstOrder.Language.BoundedFormulaInf
 
 variable {L : FirstOrder.Language.{u, v}} {ι : Type uι} {α : Type uα} {n : ℕ}
 
-/-- Turn the `n` in-scope bound positions into free variables of type `α ⊕ Fin n`.
+/-- Turn the {lean}`n` in-scope bound positions into free variables of type {lean}`α ⊕ Fin n`.
 Quantifiers within the formula still bind their own variables. -/
 def toFormula : ∀ {n}, L.BoundedFormulaInf ι α n → L.FormulaInf ι (α ⊕ Fin n)
   | _, .falsum => .falsum

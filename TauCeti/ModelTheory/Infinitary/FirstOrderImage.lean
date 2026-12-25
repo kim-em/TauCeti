@@ -7,47 +7,54 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.FormationClosed
 import Mathlib.ModelTheory.Encoding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-order image fragment
 
-The finitary formulas of a language `L`, embedded into `L_{ω₁ω}` by `BoundedFormula.toOmega`,
-form a fragment: a component of the image of a finitary formula is the image of a finitary
-formula, and the image contains no infinitary conjunction or disjunction. This fragment is
-formation-closed, since it contains every atomic formula and `⊥` and is closed under implication,
-universal quantification and relabelling of bound positions. It is the least formation-closed
-fragment, since every formation-closed fragment contains the image of every finitary formula.
-Over a language with countably many function and relation symbols it is countable, because there
-are countably many finitary formulas.
+The finitary formulas of a language $`L`, embedded into $`L_{\omega_1\omega}` by
+{name (full := FirstOrder.Language.BoundedFormula.toOmega)}`BoundedFormula.toOmega`, form a
+fragment: a component of the image of a finitary formula is the image of a finitary formula, and the
+image contains no infinitary conjunction or disjunction. This fragment is formation-closed, since it
+contains every atomic formula and $`\bot` and is closed under implication, universal quantification
+and relabelling of bound positions. It is the least formation-closed fragment, since every
+formation-closed fragment contains the image of every finitary formula. Over a language with
+countably many function and relation symbols it is countable, because there are countably many
+finitary formulas.
 
 The first-order image is how results about countable formation-closed fragments, such as the
 omitting types theorem, specialize to first-order logic.
 
 ## Main definitions
 
-* `FirstOrder.Language.Fragment.firstOrder`: the fragment of images of finitary formulas.
+* {forward}`FirstOrder.Language.Fragment.firstOrder`: the fragment of images of finitary formulas.
 
 ## Main results
 
-* `FirstOrder.Language.Fragment.mem_firstOrder_iff`: the members of the first-order image are
-  exactly the images of finitary formulas.
-* `FirstOrder.Language.Fragment.formationClosed_firstOrder`: the first-order image is
+* {forward}`FirstOrder.Language.Fragment.mem_firstOrder_iff`: the members of the first-order image
+  are exactly the images of finitary formulas.
+* {forward}`FirstOrder.Language.Fragment.formationClosed_firstOrder`: the first-order image is
   formation-closed.
-* `FirstOrder.Language.Fragment.FormationClosed.firstOrder_le` and
-  `FirstOrder.Language.Fragment.formationClosure_bot`: the first-order image lies below every
-  formation-closed fragment, so it is the least one, the formation closure of the empty fragment.
-* `FirstOrder.Language.Fragment.firstOrder_countable`: over a language with countably many
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.firstOrder_le` and
+  {forward}`FirstOrder.Language.Fragment.formationClosure_bot`: the first-order image lies below
+  every formation-closed fragment, so it is the least one, the formation closure of the empty
+  fragment.
+* {forward}`FirstOrder.Language.Fragment.firstOrder_countable`: over a language with countably many
   function and relation symbols, the first-order image is countable.
-* `FirstOrder.Language.Fragment.map_firstOrder_le`,
-  `FirstOrder.Language.Fragment.firstOrder_le_comap` and
-  `FirstOrder.Language.LEquiv.map_firstOrder`: language homomorphisms map finitary formulas to
-  finitary formulas, and language equivalences preserve the first-order image.
+* {forward}`FirstOrder.Language.Fragment.map_firstOrder_le`,
+  {forward}`FirstOrder.Language.Fragment.firstOrder_le_comap` and
+  {forward}`FirstOrder.Language.LEquiv.map_firstOrder`: language homomorphisms map finitary formulas
+  to finitary formulas, and language equivalences preserve the first-order image.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 1.
-* The first-order image fragment also appears in `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, `InfinitaryLogic/Lomega1omega/FirstOrderImage.lean`.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 1.
+* The first-order image fragment also appears in
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  518a366cba97b1ae8c4dc64a297a396939bc3e0b,
+  [InfinitaryLogic/Lomega1omega/FirstOrderImage.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Lomega1omega/FirstOrderImage.lean).
 -/
 
 public section
@@ -121,8 +128,8 @@ namespace Fragment
 open BoundedFormula BoundedFormulaInf
 
 variable (L) in
-/-- The **first-order image**: the fragment of `L_{ω₁ω}` formulas that are images of finitary
-formulas under `BoundedFormula.toOmega`. -/
+/-- The *first-order image*: the fragment of $`L_{\omega_1\omega}` formulas that are images of
+finitary formulas under {name}`BoundedFormula.toOmega`. -/
 def firstOrder : Fragment L where
   toSet := {p | ∃ φ : L.BoundedFormula Empty p.1, φ.toOmega = p.2}
   imp_left_mem' := fun ⟨_, h⟩ => by
@@ -184,7 +191,7 @@ theorem FormationClosed.firstOrder_le {A : Fragment L} (hA : A.FormationClosed) 
   obtain ⟨φ, rfl⟩ := mem_firstOrder_iff.1 hφ
   exact hA.toOmega_mem φ
 
-/-- **The first-order image is the least formation-closed fragment**: it is the formation closure
+/-- *The first-order image is the least formation-closed fragment*: it is the formation closure
 of the empty fragment. -/
 @[simp]
 theorem formationClosure_bot : formationClosure (⊥ : Fragment L) = firstOrder L :=
@@ -206,7 +213,8 @@ section LanguageMap
 
 variable {L' : Language.{u', v'}}
 
-/-- Every finitary formula of `L` translates along `g : L →ᴸ L'` to a finitary formula of `L'`. -/
+/-- Every finitary formula of {lean}`L` translates along {lean}`g : L →ᴸ L'` to a finitary formula
+of {lean}`L'`. -/
 theorem firstOrder_le_comap (g : L →ᴸ L') : firstOrder L ≤ (firstOrder L').comap g :=
   (formationClosed_firstOrder.comap g).firstOrder_le
 

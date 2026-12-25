@@ -7,37 +7,44 @@ module
 
 public import Mathlib.ModelTheory.Complexity
 public import Mathlib.ModelTheory.PartialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of partial equivalences
 
-Partial equivalences `f : M ≃ₚ[L] N` and `g : N ≃ₚ[L] P` compose when the codomain of `f` lies in
-the domain of `g`. The composite has the domain of `f`, applies `f`, then `g`, and has as codomain
-the image under `g` of the codomain of `f`. It is monotone in both partial equivalences. The file
-also records the domain and codomain of the partial equivalence given by an embedding, and that
-every partial equivalence preserves quantifier-free formulas.
+Partial equivalences $`f` from $`M` to $`N` and $`g` from $`N` to $`P` (terms of
+{name}`FirstOrder.Language.PartialEquiv`) compose when the codomain of $`f` lies in the domain of
+$`g`. The composite has the domain of $`f`, applies $`f`,
+then $`g`, and has as codomain the image under $`g` of the codomain of $`f`. It is monotone in both
+partial equivalences. The file also records the domain and codomain of the partial equivalence given
+by an embedding, and that every partial equivalence preserves quantifier-free formulas.
 
 ## Main definitions
 
-* `FirstOrder.Language.PartialEquiv.comp`: the composite of compatible partial equivalences.
+* {forward}`FirstOrder.Language.PartialEquiv.comp`: the composite of compatible partial
+  equivalences.
 
 ## Main results
 
-* `FirstOrder.Language.PartialEquiv.toEquiv_apply_of_le`: a larger partial equivalence agrees
-  with a smaller one on the smaller domain.
-* `FirstOrder.Language.PartialEquiv.domRestrict_dom`: the domain of a restriction to a substructure.
-* `FirstOrder.Language.PartialEquiv.mem_cod_comp`: the codomain of a composite.
-* `FirstOrder.Language.PartialEquiv.cod_comp_eq_cod_iff`: a composite has the codomain of the
-  second partial equivalence exactly when the codomain of the first is the domain of the second.
-* `FirstOrder.Language.PartialEquiv.comp_le_comp`: composition is monotone in both arguments.
-* `FirstOrder.Language.PartialEquiv.realize_boundedFormula_of_isQF`: every partial isomorphism
-  preserves quantifier-free formulas with parameters in its domain.
-* `FirstOrder.Language.FGEquiv.exists_le_and_le_dom_of_fg`: in a family of finitely generated
-  partial equivalences closed under forth extensions, every member extends to cover any finitely
-  generated substructure.
-* `FirstOrder.Language.FGEquiv.exists_le_le_of_mem_dom` and
-  `FirstOrder.Language.FGEquiv.exists_le_le_of_mem_cod`: within a partial equivalence, a finitely
-  generated restriction extends to cover any specified element of its domain or codomain.
+* {forward}`FirstOrder.Language.PartialEquiv.toEquiv_apply_of_le`: a larger partial equivalence
+  agrees with a smaller one on the smaller domain.
+* {forward}`FirstOrder.Language.PartialEquiv.domRestrict_dom`: the domain of a restriction to a
+  substructure.
+* {forward}`FirstOrder.Language.PartialEquiv.mem_cod_comp`: the codomain of a composite.
+* {forward}`FirstOrder.Language.PartialEquiv.cod_comp_eq_cod_iff`: a composite has the codomain of
+  the second partial equivalence exactly when the codomain of the first is the domain of the second.
+* {forward}`FirstOrder.Language.PartialEquiv.comp_le_comp`: composition is monotone in both
+  arguments.
+* {forward}`FirstOrder.Language.PartialEquiv.realize_boundedFormula_of_isQF`: every partial
+  isomorphism preserves quantifier-free formulas with parameters in its domain.
+* {forward}`FirstOrder.Language.FGEquiv.exists_le_and_le_dom_of_fg`: in a family of finitely
+  generated partial equivalences closed under forth extensions, every member extends to cover any
+  finitely generated substructure.
+* {forward}`FirstOrder.Language.FGEquiv.exists_le_le_of_mem_dom` and
+  {forward}`FirstOrder.Language.FGEquiv.exists_le_le_of_mem_cod`: within a partial equivalence, a
+  finitely generated restriction extends to cover any specified element of its domain or codomain.
 -/
 
 public section
@@ -49,7 +56,7 @@ namespace FirstOrder.Language.PartialEquiv
 variable {L : Language.{u, v}} {M : Type w} {N : Type w'} {P : Type w''}
 variable [L.Structure M] [L.Structure N] [L.Structure P]
 
-/-- The domain of a partial equivalence restricted to `A` is `A`. -/
+/-- The domain of a partial equivalence restricted to {lean}`A` is {lean}`A`. -/
 @[simp]
 theorem domRestrict_dom (f : M ≃ₚ[L] N) {A : L.Substructure M} (h : A ≤ f.dom) :
     (f.domRestrict h).dom = A :=
@@ -64,8 +71,8 @@ section comp
 
 variable (g : N ≃ₚ[L] P) (f : M ≃ₚ[L] N) (h : f.cod ≤ g.dom)
 
-/-- The composite of partial equivalences `f : M ≃ₚ[L] N` and `g : N ≃ₚ[L] P` when the codomain
-of `f` lies in the domain of `g`. It has the domain of `f`. -/
+/-- The composite of partial equivalences {lean}`f : M ≃ₚ[L] N` and {lean}`g : N ≃ₚ[L] P` when the
+codomain of {lean}`f` lies in the domain of {lean}`g`. It has the domain of {lean}`f`. -/
 noncomputable def comp : M ≃ₚ[L] P where
   dom := f.dom
   cod := (g.domRestrict h).cod
@@ -122,9 +129,9 @@ theorem comp_le_comp {f f' : M ≃ₚ[L] N} {g g' : N ≃ₚ[L] P} (hf : f ≤ f
     (toEquiv_apply_of_le hg (h (f.toEquiv ⟨x, hx'⟩).property))
   simpa using toEquiv_apply_of_le hf hx'
 
-/-- A partial isomorphism preserves every quantifier-free bounded formula: for parameters and
-bound values taken in its domain, the formula holds in `M` exactly when it holds in `N` at their
-images. -/
+/-- A partial isomorphism preserves every quantifier-free bounded formula: for parameters and bound
+values taken in its domain, the formula holds in {lean}`M` exactly when it holds in {lean}`N` at
+their images. -/
 theorem realize_boundedFormula_of_isQF (f : M ≃ₚ[L] N) {α : Type*} {n : ℕ}
     {φ : L.BoundedFormula α n} (hφ : φ.IsQF) (v : α → f.dom) (xs : Fin n → f.dom) :
     φ.Realize (Subtype.val ∘ v) (Subtype.val ∘ xs) ↔
@@ -139,7 +146,7 @@ variable {L : Language.{u, v}} {M : Type w} {N : Type w'} [L.Structure M] [L.Str
 
 open PartialEquiv
 
-/-- The partial equivalence given by an embedding is defined on all of `M`. -/
+/-- The partial equivalence given by an embedding is defined on all of {lean}`M`. -/
 @[simp]
 theorem Embedding.toPartialEquiv_dom (f : M ↪[L] N) : f.toPartialEquiv.dom = ⊤ := (rfl)
 
@@ -148,8 +155,8 @@ theorem Embedding.toPartialEquiv_dom (f : M ↪[L] N) : f.toPartialEquiv.dom = �
 theorem Embedding.toPartialEquiv_cod (f : M ↪[L] N) : f.toPartialEquiv.cod = f.toHom.range :=
   (rfl)
 
-/-- A finitely generated partial equivalence below `e` extends within `e` to cover any
-element in the domain of `e`. -/
+/-- A finitely generated partial equivalence below {lean}`e` extends within {lean}`e` to cover any
+element in the domain of {lean}`e`. -/
 theorem FGEquiv.exists_le_le_of_mem_dom (f : L.FGEquiv M N)
     {e : M ≃ₚ[L] N} (h : f.val ≤ e) {m : M} (hm : m ∈ e.dom) :
     ∃ g : L.FGEquiv M N, m ∈ g.val.dom ∧ f ≤ g ∧ g.val ≤ e := by
@@ -165,8 +172,8 @@ theorem FGEquiv.exists_le_le_of_mem_dom (f : L.FGEquiv M N)
   exact ⟨⟨e.domRestrict hA, hfg⟩, hm', PartialEquiv.le_domRestrict f.val e le_sup_right hA h,
     e.domRestrict_le hA⟩
 
-/-- A finitely generated partial equivalence below `e` extends within `e` to cover any
-element in the codomain of `e`. -/
+/-- A finitely generated partial equivalence below {lean}`e` extends within {lean}`e` to cover any
+element in the codomain of {lean}`e`. -/
 theorem FGEquiv.exists_le_le_of_mem_cod (f : L.FGEquiv M N)
     {e : M ≃ₚ[L] N} (h : f.val ≤ e) {n : N} (hn : n ∈ e.cod) :
     ∃ g : L.FGEquiv M N, n ∈ g.val.cod ∧ f ≤ g ∧ g.val ≤ e := by

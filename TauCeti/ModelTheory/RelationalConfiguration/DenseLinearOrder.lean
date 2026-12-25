@@ -8,27 +8,30 @@ module
 public import Mathlib.ModelTheory.Order
 public import TauCeti.ModelTheory.RelationalConfiguration.Theory
 public import TauCeti.ModelTheory.RelationalConfiguration.WellOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The configuration space of linear orders and the dense linear order orbit
 
-The theory of linear orders in `Language.order` constrains finite sets of comparisons,
-so its model class is closed. The additional dense linear order axioms each ask for a
-witness to a finite pattern for every assignment of their universal variables. On a
-countable carrier this cuts out a Gδ subspace. On `ℕ`, Mathlib's countable categoricity of
-dense linear orders without endpoints identifies the subspace with a single orbit of the
-permutation action.
+The theory of linear orders in {name (full := FirstOrder.Language.order)}`Language.order` constrains
+finite sets of comparisons, so its model class is closed. The additional dense linear order axioms
+each ask for a witness to a finite pattern for every assignment of their universal variables. On a
+countable carrier this cuts out a Gδ subspace. On $`\mathbb{N}`, Mathlib's countable categoricity of
+dense linear orders without endpoints identifies the subspace with a single orbit of the permutation
+action.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.mem_modelsOfTheory_partialOrderTheory`,
-  `TauCeti.RelationalConfiguration.mem_modelsOfTheory_linearOrderTheory`: a code models the theory
-  of partial (linear) orders exactly when its relation `codeRel leSymb c` is a partial (linear)
-  order.
-* `TauCeti.RelationalConfiguration.isClosed_modelsOfTheory_linearOrder`
-* `TauCeti.RelationalConfiguration.isGδ_modelsOfTheory_dlo`
-* `TauCeti.RelationalConfiguration.polishSpace_modelsOfTheory_dlo`
-* `TauCeti.RelationalConfiguration.exists_modelsOfTheory_dlo_eq_orbit`
+* {forward}`TauCeti.RelationalConfiguration.mem_modelsOfTheory_partialOrderTheory`,
+  {forward}`TauCeti.RelationalConfiguration.mem_modelsOfTheory_linearOrderTheory`: a code models the
+  theory of partial (linear) orders exactly when its relation
+  $`\operatorname{codeRel}(\operatorname{leSymb}, c)` is a partial (linear) order.
+* {forward}`TauCeti.RelationalConfiguration.isClosed_modelsOfTheory_linearOrder`
+* {forward}`TauCeti.RelationalConfiguration.isGδ_modelsOfTheory_dlo`
+* {forward}`TauCeti.RelationalConfiguration.polishSpace_modelsOfTheory_dlo`
+* {forward}`TauCeti.RelationalConfiguration.exists_modelsOfTheory_dlo_eq_orbit`
 -/
 
 public section
@@ -45,7 +48,7 @@ private def leEvent (x y : V) : Set (RelationalConfiguration Language.order V) :
 private theorem isClopen_leEvent (x y : V) : IsClopen (leEvent x y) :=
   isClopen_setOf_eval _ _
 
-/-- A configuration models `Language.order.partialOrderTheory` exactly when its relation is a
+/-- A configuration models {lean}`Language.order.partialOrderTheory` exactly when its relation is a
 partial order. -/
 theorem mem_modelsOfTheory_partialOrderTheory {c : RelationalConfiguration Language.order V} :
     c ∈ modelsOfTheory Language.order.partialOrderTheory ↔
@@ -55,7 +58,7 @@ theorem mem_modelsOfTheory_partialOrderTheory {c : RelationalConfiguration Langu
     Relations.realize_transitive, relMap_toStructure_iff_codeRel]
   exact ⟨fun ⟨_, _, _⟩ => { }, fun _ => ⟨inferInstance, inferInstance, inferInstance⟩⟩
 
-/-- A configuration models `Language.order.linearOrderTheory` exactly when its relation is a
+/-- A configuration models {lean}`Language.order.linearOrderTheory` exactly when its relation is a
 linear order. -/
 theorem mem_modelsOfTheory_linearOrderTheory {c : RelationalConfiguration Language.order V} :
     c ∈ modelsOfTheory Language.order.linearOrderTheory ↔ IsLinearOrder V (codeRel leSymb c) := by
@@ -177,8 +180,8 @@ theorem modelsOfTheory_dlo_eq_orbit [Countable V]
       (@isFraisseLimit_of_countable_nonempty_dlo V c.toStructure _ hV (mem_modelsOfTheory.mp hc))
       (@isFraisseLimit_of_countable_nonempty_dlo V d.toStructure _ hV (mem_modelsOfTheory.mp hd))
 
-/-- The DLO model class on `ℕ` is a single permutation orbit, with a representative given by
-transporting the order of `ℚ`. -/
+/-- The DLO model class on $`\mathbb{N}` is a single permutation orbit, with a representative given
+by transporting the order of $`\mathbb{Q}`. -/
 theorem exists_modelsOfTheory_dlo_eq_orbit :
     ∃ c : RelationalConfiguration Language.order ℕ,
       modelsOfTheory Language.order.dlo = MulAction.orbit (Equiv.Perm ℕ) c := by

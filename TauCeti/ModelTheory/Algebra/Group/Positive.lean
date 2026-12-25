@@ -12,33 +12,37 @@ public import TauCeti.ModelTheory.Positive
 import TauCeti.GroupTheory.FreeGroup.Basic
 import TauCeti.GroupTheory.FreeGroup.CSA
 import TauCeti.GroupTheory.FreeGroup.Vaught
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive group formulas as single equations
 
-Let `𝒯` be the class of torsion-free CSA groups satisfying Vaught's condition, with two
-distinguished coefficients `a`, `b` that do not commute; it contains the nonabelian free groups.
-Over the groups of `𝒯`, Malcev's word turns a conjunction of two equations into one equation and
-a companion word does the same for a disjunction. Hence every positive quantifier-free formula
-of the group language with coefficients is equivalent, uniformly over `𝒯`, to a single equation
-`w = 1`, and every positive formula is equivalent to an alternation of quantifiers
-`∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1}` in front of a single equation. Quantifiers that are missing
-from the strict alternation are supplied by variables that do not occur in the equation.
+Let $`\mathcal{T}` be the class of torsion-free CSA groups satisfying Vaught's condition, with two
+distinguished coefficients $`a`, $`b` that do not commute; it contains the nonabelian free groups.
+Over the groups of $`\mathcal{T}`, Malcev's word turns a conjunction of two equations into one
+equation and a companion word does the same for a disjunction. Hence every positive quantifier-free
+formula of the group language with coefficients is equivalent, uniformly over $`\mathcal{T}`, to a
+single equation $`w = 1`, and every positive formula is equivalent to an alternation of quantifiers
+$`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1}` in front of a single equation.
+Quantifiers that are missing from the strict alternation are supplied by variables that do not occur
+in the equation.
 
 ## Main results
 
-* `FirstOrder.Language.group.exists_word_realize_iff_of_isPositive_of_isQF`: a positive
-  quantifier-free formula is equivalent over `𝒯` to a single equation.
-* `FirstOrder.Language.group.exists_word_realize_iff_forallExistsAlt`: a positive formula is
-  equivalent over `𝒯` to an alternation of quantifiers in front of a single equation.
-* `FirstOrder.Language.group.exists_word_realize_sentence_iff_forallExistsAlt`: the same for
-  positive sentences.
+* {forward}`FirstOrder.Language.group.exists_word_realize_iff_of_isPositive_of_isQF`: a positive
+  quantifier-free formula is equivalent over $`\mathcal{T}` to a single equation.
+* {forward}`FirstOrder.Language.group.exists_word_realize_iff_forallExistsAlt`: a positive formula
+  is equivalent over $`\mathcal{T}` to an alternation of quantifiers in front of a single equation.
+* {forward}`FirstOrder.Language.group.exists_word_realize_sentence_iff_forallExistsAlt`: the same
+  for positive sentences.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.3, §3.1 (Corollaries 3, 5 and 6), §3.3 (Lemma 9) and §4.4.
-* G. S. Makanin, *Decidability of the universal and positive theories of a free group*,
+* G. S. Makanin, _Decidability of the universal and positive theories of a free group_,
   Math. USSR Izv. 25 (1985), §4, Lemmas 3–4.
 -/
 
@@ -52,10 +56,10 @@ universe u
 
 variable {X A : Type*} {n : ℕ}
 
-/-- **Kharlampovich–Myasnikov, Corollary 6.** A positive quantifier-free formula of the group
-language with coefficients is equivalent to a single equation `w = 1`, in every torsion-free CSA
-group satisfying Vaught's condition in which the coefficients `a` and `b` do not commute. The
-word `w` does not depend on the group. -/
+/-- *Kharlampovich–Myasnikov, Corollary 6.* A positive quantifier-free formula of the group language
+with coefficients is equivalent to a single equation $`w = 1`, in every torsion-free CSA group
+satisfying Vaught's condition in which the coefficients {lean}`a` and {lean}`b` do not commute. The
+word $`w` does not depend on the group. -/
 theorem exists_word_realize_iff_of_isPositive_of_isQF
     {φ : Language.group[[A]].BoundedFormula X n} (hφ : φ.IsPositive) (hqf : φ.IsQF) (a b : A) :
     ∃ w : FreeGroup ((X ⊕ Fin n) ⊕ A),
@@ -88,15 +92,15 @@ theorem exists_word_realize_iff_of_isPositive_of_isQF
       map_malcevOrWord]
     simpa using (hV.malcevOrWord_eq_one_iff hG hab).symm
 
-/-- Reindex the last bound slot of `Fin (n + 1)` as the first quantified variable `z` of an
-alternation of length `k + 1`, shifting the other quantified variables up by one. -/
+/-- Reindex the last bound slot of {lean}`Fin (n + 1)` as the first quantified variable {lean}`z` of
+an alternation of length $`k + 1`, shifting the other quantified variables up by one. -/
 private def quantSlot (X : Type*) (n k : ℕ) (z : Fin (k + 1) ⊕ Fin (k + 1)) :
     (X ⊕ Fin (n + 1)) ⊕ (Fin k ⊕ Fin k) → (X ⊕ Fin n) ⊕ (Fin (k + 1) ⊕ Fin (k + 1)) :=
   Sum.elim (Sum.elim (Sum.inl ∘ Sum.inl) (Fin.lastCases (Sum.inr z) (Sum.inl ∘ Sum.inr)))
     (Sum.inr ∘ Sum.map Fin.succ Fin.succ)
 
-/-- Evaluating a word relabelled along `quantSlot` reads the last bound slot off the quantified
-variable `z`. -/
+/-- Evaluating a word relabelled along {name}`quantSlot` reads the last bound slot off the
+quantified variable {lean}`z`. -/
 private theorem lift_map_quantSlot {G : Type*} [Group G] {k : ℕ} (v : X → G) (c : A → G)
     (xs : Fin n → G) (x y : G) (xs' ys' : Fin k → G) (z : Fin (k + 1) ⊕ Fin (k + 1))
     (w : FreeGroup (((X ⊕ Fin (n + 1)) ⊕ (Fin k ⊕ Fin k)) ⊕ A)) :
@@ -114,9 +118,9 @@ private theorem lift_map_quantSlot {G : Type*} [Group G] {k : ℕ} (v : X → G)
   · simp [quantSlot]
   · simp [quantSlot]
 
-/-- A positive formula in prenex form is equivalent to an alternation of quantifiers in front
-of a single equation: each quantifier of the prefix becomes one pair `∀ x ∃ y` in which the
-other variable does not occur in the equation. -/
+/-- A positive formula in prenex form is equivalent to an alternation of quantifiers in front of a
+single equation: each quantifier of the prefix becomes one pair $`\forall x\, \exists y` in which
+the other variable does not occur in the equation. -/
 private theorem exists_word_realize_iff_forallExistsAlt_of_isPrenex
     {φ : Language.group[[A]].BoundedFormula X n} (hp : φ.IsPrenex) (hφ : φ.IsPositive)
     (a b : A) :
@@ -148,13 +152,16 @@ private theorem exists_word_realize_iff_forallExistsAlt_of_isPrenex
       Sum.elim_inr, Fin.cons_zero, forall_const]
     exact exists_congr fun t => h G v c (Fin.snoc xs t) hV hG hab
 
-/-- **Kharlampovich–Myasnikov, Lemma 9 and §4.4.** A positive formula of the group language with
-coefficients is equivalent to `∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1} (w = 1)` for a single word `w`, in
-every torsion-free CSA group satisfying Vaught's condition in which the coefficients `a` and `b`
-do not commute. The number `k` and the word `w` do not depend on the group. In `w` the free
-variables and the bound-variable slots are the letters `Sum.inl (Sum.inl _)`, the quantified
-variables are `x i = Sum.inl (Sum.inr (Sum.inl i))` and `y i = Sum.inl (Sum.inr (Sum.inr i))`,
-and the coefficients are the letters `Sum.inr _`. -/
+/-- *Kharlampovich–Myasnikov, Lemma 9 and §4.4.* A positive formula of the group language with
+coefficients is equivalent to
+$`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1}\, (w = 1)` for a single word
+$`w`, in every torsion-free CSA group satisfying Vaught's condition in which the coefficients
+{lean}`a` and {lean}`b` do not commute. The number $`k` and the word $`w` do not depend on the
+group. In $`w` the free variables and the bound-variable slots are the letters
+{lean}`Sum.inl (Sum.inl _)`, the quantified variables are $`x` =
+{lean}`fun i => Sum.inl (Sum.inr (Sum.inl i))` and $`y` =
+{lean}`fun i => Sum.inl (Sum.inr (Sum.inr i))`, and the coefficients are the letters
+{lean}`Sum.inr _`. -/
 theorem exists_word_realize_iff_forallExistsAlt
     {φ : Language.group[[A]].BoundedFormula X n} (hφ : φ.IsPositive) (a b : A) :
     ∃ (k : ℕ) (w : FreeGroup (((X ⊕ Fin n) ⊕ (Fin k ⊕ Fin k)) ⊕ A)),
@@ -172,10 +179,10 @@ theorem exists_word_realize_iff_forallExistsAlt
   exact e.realize_bd_iff.trans (h G v c xs hV hG hab)
 
 /-- A positive sentence of the group language with coefficients is equivalent to
-`∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1} (w = 1)` for a single word `w` in the variables
-`x i = Sum.inl (Sum.inl i)`, `y i = Sum.inl (Sum.inr i)` and the coefficients, in every
-torsion-free CSA group satisfying Vaught's condition in which the coefficients `a` and `b` do
-not commute. -/
+$`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1}\, (w = 1)` for a single word
+$`w` in the variables $`x` = {lean}`fun i => Sum.inl (Sum.inl i)`, $`y` =
+{lean}`fun i => Sum.inl (Sum.inr i)` and the coefficients, in every torsion-free CSA group
+satisfying Vaught's condition in which the coefficients {lean}`a` and {lean}`b` do not commute. -/
 theorem exists_word_realize_sentence_iff_forallExistsAlt
     {σ : Language.group[[A]].Sentence} (hσ : σ.IsPositive) (a b : A) :
     ∃ (k : ℕ) (w : FreeGroup ((Fin k ⊕ Fin k) ⊕ A)),

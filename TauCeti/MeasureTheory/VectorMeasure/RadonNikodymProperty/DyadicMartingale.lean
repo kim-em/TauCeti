@@ -12,58 +12,65 @@ public import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Basic
 import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.L1Operator
 import TauCeti.Probability.Martingale.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic martingales of vector measures and the Radon–Nikodým property
 
-Let `m` be a vector measure on the unit interval `I` with values in a Banach space `X`. Its
-*dyadic martingale* `m.dyadicMartingale` takes at step `N` the value `m D / |D|` on each atom `D` of
-the dyadic filtration `TauCeti.unitInterval.dyadicFiltration N`. It is a martingale for that
-filtration (`MeasureTheory.VectorMeasure.martingale_dyadicMartingale`), its integral over every set
-of step `N` is the mass `m` gives that set, and it is bounded by `C` when the variation of `m` is at
-most `C` times Lebesgue measure. When `m` has an integrable density `g`, the dyadic martingale is
-the sequence of dyadic conditional expectations of `g`.
+Let $`m` be a vector measure on the unit interval $`I` with values in a Banach space $`X`. Its
+_dyadic martingale_ {forward}`MeasureTheory.VectorMeasure.dyadicMartingale` of $`m` takes at step
+$`N` the value $`m(D) / |D|` on each atom $`D` of the dyadic filtration
+{forward_lean}`TauCeti.unitInterval.dyadicFiltration N`. It is a martingale for that filtration
+({forward}`MeasureTheory.VectorMeasure.martingale_dyadicMartingale`), its integral over every set of
+step $`N` is the mass $`m` gives that set, and it is bounded by $`C` when the variation of $`m` is
+at most $`C` times Lebesgue measure. When $`m` has an integrable density $`g`, the dyadic martingale
+is the sequence of dyadic conditional expectations of $`g`.
 
-The dyadic martingale detects densities: `m` has an integrable density exactly when its dyadic
-martingale converges in `L¹`, and then the limit is the density
-(`MeasureTheory.VectorMeasure.exists_eq_withDensityᵥ_iff_exists_tendsto_eLpNorm_dyadicMartingale`).
-Indeed an `L¹` limit `g` has the same integral as the martingale over each set measurable at some
-step, and these sets form a π-system generating the σ-algebra of `I`.
+The dyadic martingale detects densities: $`m` has an integrable density exactly when its dyadic
+martingale converges in $`L^1`, and then the limit is the density
+({forward}`MeasureTheory.VectorMeasure.exists_eq_withDensityᵥ_iff_exists_tendsto_eLpNorm_dyadicMartingale`).
+Indeed an $`L^1` limit $`g` has the same integral as the martingale over each set measurable at some
+step, and these sets form a π-system generating the σ-algebra of $`I`.
 
-Applied to the vector measures `s ↦ T 𝟙_s` of bounded operators `T : L¹(I) → X`, which are
-dominated by `‖T‖` times Lebesgue measure, this gives the martingale criterion for the
-Radon–Nikodým property: if every uniformly bounded `X`-valued martingale on the dyadic filtration
-converges in measure, then `X` has the Radon–Nikodým property
-(`TauCeti.hasRNP_of_forall_tendstoInMeasure`). A bounded sequence converging in measure converges
-in `L¹`, so every such `T` is represented by the limit of its dyadic martingale, and
-representability of all bounded operators on `L¹(I)` characterizes the Radon–Nikodým property
-(`TauCeti.hasRNPWith_iff_forall_exists_apply_eq_integral_smul`). Since almost everywhere convergence
-and convergence in `Lᵖ` for any `p ≠ 0` both imply convergence in measure, either of them also
-suffices (`TauCeti.hasRNP_of_forall_ae_tendsto`, `TauCeti.hasRNP_of_forall_tendsto_eLpNorm`).
+Applied to the vector measures $`s \mapsto T 𝟙_s` of bounded operators $`T : L^1(I) \to X`, which
+are dominated by $`\|T\|` times Lebesgue measure, this gives the martingale criterion for the
+Radon–Nikodým property: if every uniformly bounded $`X`-valued martingale on the dyadic filtration
+converges in measure, then $`X` has the Radon–Nikodým property
+({forward}`TauCeti.hasRNP_of_forall_tendstoInMeasure`). A bounded sequence converging in measure
+converges in $`L^1`, so every such $`T` is represented by the limit of its dyadic martingale, and
+representability of all bounded operators on $`L^1(I)` characterizes the Radon–Nikodým property
+({name}`TauCeti.hasRNPWith_iff_forall_exists_apply_eq_integral_smul`). Since almost everywhere
+convergence and convergence in $`L^p` for any $`p \ne 0` both imply convergence in measure, either
+of them also suffices ({forward}`TauCeti.hasRNP_of_forall_ae_tendsto`,
+{forward}`TauCeti.hasRNP_of_forall_tendsto_eLpNorm`).
 
 ## Main declarations
 
-* `MeasureTheory.VectorMeasure.dyadicMartingale`: the dyadic martingale of a vector measure on `I`.
-* `MeasureTheory.VectorMeasure.martingale_dyadicMartingale`: it is a martingale.
-* `MeasureTheory.VectorMeasure.setIntegral_dyadicMartingale`: its integral over a set of step `N`
-  is the value of `m` there.
-* `MeasureTheory.VectorMeasure.norm_dyadicMartingale_le`: it is bounded by `C` when
-  `m.variation ≤ C • volume`.
-* `MeasureTheory.VectorMeasure.dyadicMartingale_withDensityᵥ_ae_eq_condExp`: for a measure with
-  integrable density `g`, it is the sequence of dyadic conditional expectations of `g`.
-* `MeasureTheory.VectorMeasure.exists_eq_withDensityᵥ_iff_exists_tendsto_eLpNorm_dyadicMartingale`:
-  `m` has an integrable density exactly when its dyadic martingale converges in `L¹`.
-* `TauCeti.hasRNP_of_forall_tendstoInMeasure`, `TauCeti.hasRNP_of_forall_ae_tendsto` and
-  `TauCeti.hasRNP_of_forall_tendsto_eLpNorm`: convergence of all uniformly bounded dyadic
-  martingales in measure, almost everywhere, or in `Lᵖ` gives the Radon–Nikodým property.
+* {forward}`MeasureTheory.VectorMeasure.dyadicMartingale`: the dyadic martingale of a vector measure
+  on $`I`.
+* {forward}`MeasureTheory.VectorMeasure.martingale_dyadicMartingale`: it is a martingale.
+* {forward}`MeasureTheory.VectorMeasure.setIntegral_dyadicMartingale`: its integral over a set of
+  step $`N` is the value of $`m` there.
+* {forward}`MeasureTheory.VectorMeasure.norm_dyadicMartingale_le`: it is bounded by $`C` when
+  the variation of $`m` is at most $`C \cdot \operatorname{volume}`.
+* {forward}`MeasureTheory.VectorMeasure.dyadicMartingale_withDensityᵥ_ae_eq_condExp`: for a measure
+  with integrable density $`g`, it is the sequence of dyadic conditional expectations of $`g`.
+* {forward}`MeasureTheory.VectorMeasure.exists_eq_withDensityᵥ_iff_exists_tendsto_eLpNorm_dyadicMartingale`:
+  $`m` has an integrable density exactly when its dyadic martingale converges in $`L^1`.
+* {forward}`TauCeti.hasRNP_of_forall_tendstoInMeasure`,
+  {forward}`TauCeti.hasRNP_of_forall_ae_tendsto` and
+  {forward}`TauCeti.hasRNP_of_forall_tendsto_eLpNorm`: convergence of all uniformly bounded dyadic
+  martingales in measure, almost everywhere, or in $`L^p` gives the Radon–Nikodým property.
 
 ## References
 
-* S. D. Chatterji, *Martingale convergence and the Radon–Nikodym theorem in Banach spaces*,
+* S. D. Chatterji, _Martingale convergence and the Radon–Nikodym theorem in Banach spaces_,
   Math. Scand. 22 (1968), 21–41, Theorem 6.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American Mathematical
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American Mathematical
   Society, 1977, Chapter V, §2.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Theorem 3.3.16.
 -/
 
@@ -78,9 +85,9 @@ namespace MeasureTheory.VectorMeasure
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The **dyadic martingale** of a vector measure `m` on the unit interval: at step `N` and at a
-point `x` it is the average `m D / |D|` of `m` over the atom `D` of
-`TauCeti.unitInterval.dyadicFiltration N` containing `x`. -/
+/-- The *dyadic martingale* of a vector measure {lean}`m` on the unit interval: at step {lean}`N`
+and at a point {lean}`x` it is the average $`m(D) / |D|` of {lean}`m` over the atom $`D` of
+{lean}`TauCeti.unitInterval.dyadicFiltration N` containing {lean}`x`. -/
 def dyadicMartingale (m : VectorMeasure I X) (N : ℕ) (x : I) : X :=
   (volume.real (dyadicCell (dyadicAtom N x)))⁻¹ • m (dyadicCell (dyadicAtom N x))
 
@@ -122,8 +129,8 @@ private theorem setIntegral_preimage_dyadicAtom_singleton [CompleteSpace X] (N n
   · simp [dyadicCell_zero]
   · rw [mul_inv_cancel₀ (by rw [volume_real_dyadicCell hn]; positivity), one_smul]
 
-/-- The integral of the dyadic martingale at step `N` over a set measurable at step `N` is the
-mass `m` gives that set. -/
+/-- The integral of the dyadic martingale at step {lean}`N` over a set measurable at step {lean}`N`
+is the mass {lean}`m` gives that set. -/
 theorem setIntegral_dyadicMartingale [CompleteSpace X] {N : ℕ} {s : Set I}
     (hs : MeasurableSet[dyadicFiltration N] s) : ∫ x in s, m.dyadicMartingale N x = m s := by
   rw [dyadicFiltration_eq_comap_dyadicAtom] at hs
@@ -158,8 +165,8 @@ theorem martingale_dyadicMartingale [CompleteSpace X] :
       rw [m.setIntegral_dyadicMartingale hs,
         m.setIntegral_dyadicMartingale (dyadicFiltration.mono N.le_succ s hs)]
 
-/-- If the variation of `m` is at most `C` times Lebesgue measure, then the dyadic martingale of
-`m` is bounded by `C`. -/
+/-- If the variation of {lean}`m` is at most {lean}`C` times Lebesgue measure, then the dyadic
+martingale of {lean}`m` is bounded by {lean}`C`. -/
 theorem norm_dyadicMartingale_le {C : ℝ≥0} (hm : m.variation ≤ C • volume) (N : ℕ) (x : I) :
     ‖m.dyadicMartingale N x‖ ≤ C := by
   have hN : 0 < dyadicAtom N x := Nat.pos_of_ne_zero fun h => by
@@ -181,22 +188,22 @@ theorem norm_dyadicMartingale_le {C : ℝ≥0} (hm : m.variation ≤ C • volum
   rw [norm_smul, norm_inv, Real.norm_of_nonneg hpos.le, inv_mul_le_iff₀ hpos, mul_comm]
   exact hmD'
 
-/-- For a vector measure with integrable density `g`, the dyadic martingale at step `N` is the
-average of `g` over the atom of step `N` containing the point. -/
+/-- For a vector measure with integrable density {lean}`g`, the dyadic martingale at step {lean}`N`
+is the average of {lean}`g` over the atom of step {lean}`N` containing the point. -/
 theorem dyadicMartingale_withDensityᵥ {g : I → X} (hg : Integrable g) (N : ℕ) (x : I) :
     (volume.withDensityᵥ g).dyadicMartingale N x = ⨍ y in dyadicCell (dyadicAtom N x), g y := by
   rw [dyadicMartingale_apply, withDensityᵥ_apply hg (measurableSet_dyadicCell _), setAverage_eq]
 
-/-- For a vector measure with integrable density `g`, the dyadic martingale is the sequence of
-conditional expectations of `g` with respect to the dyadic filtration. -/
+/-- For a vector measure with integrable density {lean}`g`, the dyadic martingale is the sequence of
+conditional expectations of {lean}`g` with respect to the dyadic filtration. -/
 theorem dyadicMartingale_withDensityᵥ_ae_eq_condExp [CompleteSpace X] {g : I → X}
     (hg : Integrable g) (N : ℕ) :
     (volume.withDensityᵥ g).dyadicMartingale N =ᵐ[volume] volume[g | dyadicFiltration N] :=
   (condExp_dyadicFiltration_ae_eq N hg).trans
     (ae_of_all _ fun x => (dyadicMartingale_withDensityᵥ hg N x).symm) |>.symm
 
-/-- If the dyadic martingale of `m` converges in `L¹` to `g`, then `g` is integrable and is a
-density of `m`. -/
+/-- If the dyadic martingale of {lean}`m` converges in $`L^1` to {lean}`g`, then {lean}`g` is
+integrable and is a density of {lean}`m`. -/
 theorem integrable_and_eq_withDensityᵥ_of_tendsto_eLpNorm_dyadicMartingale [CompleteSpace X]
     {g : I → X} (h : Tendsto (fun N => eLpNorm (m.dyadicMartingale N - g) 1 volume) atTop (𝓝 0)) :
     Integrable g ∧ m = volume.withDensityᵥ g := by
@@ -229,8 +236,9 @@ theorem integrable_and_eq_withDensityᵥ_of_tendsto_eLpNorm_dyadicMartingale [Co
       (fun K => @MeasurableSpace.isPiSystem_measurableSet _ (dyadicFiltration K))
       fun i j hij s hs => dyadicFiltration.mono hij s hs
 
-/-- If the variation of `m` is at most `C` times Lebesgue measure and the dyadic martingale of `m`
-converges in measure to `g`, then `g` is integrable and is a density of `m`. -/
+/-- If the variation of {lean}`m` is at most {lean}`C` times Lebesgue measure and the dyadic
+martingale of {lean}`m` converges in measure to {lean}`g`, then {lean}`g` is integrable and is a
+density of {lean}`m`. -/
 theorem integrable_and_eq_withDensityᵥ_of_tendstoInMeasure_dyadicMartingale [CompleteSpace X]
     {C : ℝ≥0} (hm : m.variation ≤ C • volume) {g : I → X}
     (h : TendstoInMeasure volume m.dyadicMartingale atTop g) :
@@ -248,9 +256,10 @@ theorem integrable_and_eq_withDensityᵥ_of_tendstoInMeasure_dyadicMartingale [C
     (tendsto_Lp_finite_of_tendstoInMeasure le_rfl ENNReal.one_ne_top hmeas
       (memLp_one_iff_integrable.2 hg) hUI.unifIntegrable h)
 
-/-- **Densities of vector measures on the unit interval.** A vector measure `m` on `I` has an
-integrable density if and only if its dyadic martingale converges in `L¹`; the limit is then a
-density of `m` (`integrable_and_eq_withDensityᵥ_of_tendsto_eLpNorm_dyadicMartingale`). -/
+/-- *Densities of vector measures on the unit interval.* A vector measure {lean}`m` on $`I` has an
+integrable density if and only if its dyadic martingale converges in $`L^1`; the limit is then a
+density of {lean}`m` ({name}`integrable_and_eq_withDensityᵥ_of_tendsto_eLpNorm_dyadicMartingale`).
+-/
 theorem exists_eq_withDensityᵥ_iff_exists_tendsto_eLpNorm_dyadicMartingale [CompleteSpace X] :
     (∃ g : I → X, Integrable g ∧ m = volume.withDensityᵥ g) ↔
       ∃ g : I → X, Tendsto (fun N => eLpNorm (m.dyadicMartingale N - g) 1 volume) atTop (𝓝 0) := by
@@ -274,9 +283,9 @@ open MeasureTheory
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
-/-- **The martingale criterion for the Radon–Nikodým property.** If every uniformly bounded
-`X`-valued martingale on the dyadic filtration of the unit interval converges in measure, then `X`
-has the Radon–Nikodým property. -/
+/-- *The martingale criterion for the Radon–Nikodým property.* If every uniformly bounded
+{lean}`X`-valued martingale on the dyadic filtration of the unit interval converges in measure, then
+{lean}`X` has the Radon–Nikodým property. -/
 theorem hasRNP_of_forall_tendstoInMeasure
     (h : ∀ f : ℕ → I → X, Martingale f dyadicFiltration volume → (∃ C : ℝ, ∀ n x, ‖f n x‖ ≤ C) →
       ∃ g : I → X, TendstoInMeasure volume f atTop g) :
@@ -293,9 +302,9 @@ theorem hasRNP_of_forall_tendstoInMeasure
       (T.ae_eNorm_le_of_toVectorMeasure_eq_withDensityᵥ hg hTg),
     (T.toVectorMeasure_eq_withDensityᵥ_iff hg).1 hTg⟩
 
-/-- **The martingale criterion for the Radon–Nikodým property, almost everywhere form.** If every
-uniformly bounded `X`-valued martingale on the dyadic filtration of the unit interval converges
-almost everywhere, then `X` has the Radon–Nikodým property. -/
+/-- *The martingale criterion for the Radon–Nikodým property, almost everywhere form.* If every
+uniformly bounded {lean}`X`-valued martingale on the dyadic filtration of the unit interval
+converges almost everywhere, then {lean}`X` has the Radon–Nikodým property. -/
 theorem hasRNP_of_forall_ae_tendsto
     (h : ∀ f : ℕ → I → X, Martingale f dyadicFiltration volume → (∃ C : ℝ, ∀ n x, ‖f n x‖ ≤ C) →
       ∃ g : I → X, ∀ᵐ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) :
@@ -305,9 +314,9 @@ theorem hasRNP_of_forall_ae_tendsto
     ⟨g, tendstoInMeasure_of_tendsto_ae (fun n =>
       ((hf.stronglyAdapted n).mono (dyadicFiltration.le n)).aestronglyMeasurable) hg⟩
 
-/-- **The martingale criterion for the Radon–Nikodým property, `Lᵖ` form.** Let `p ≠ 0`. If every
-uniformly bounded `X`-valued martingale on the dyadic filtration of the unit interval converges in
-`Lᵖ`, then `X` has the Radon–Nikodým property. -/
+/-- *The martingale criterion for the Radon–Nikodým property, $`L^p` form.* Let $`p \ne 0`. If every
+uniformly bounded {lean}`X`-valued martingale on the dyadic filtration of the unit interval
+converges in $`L^p`, then {lean}`X` has the Radon–Nikodým property. -/
 theorem hasRNP_of_forall_tendsto_eLpNorm {p : ℝ≥0∞} (hp : p ≠ 0)
     (h : ∀ f : ℕ → I → X, Martingale f dyadicFiltration volume → (∃ C : ℝ, ∀ n x, ‖f n x‖ ≤ C) →
       ∃ g : I → X, Tendsto (fun n => eLpNorm (f n - g) p volume) atTop (𝓝 0)) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Quantization
 import TauCeti.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso true
+
 /-!
 # Wasserstein distance under upper clipping on the real line
 
@@ -24,7 +26,7 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Clipping the real line at `c` attains the nearest-point lower bound for every measure
+/-- Clipping the real line at {lean}`c` attains the nearest-point lower bound for every measure
 and every Wasserstein exponent. -/
 @[simp] theorem wassersteinEDist_map_min (μ : Measure ℝ) (p : ℝ≥0∞) (c : ℝ) :
     wassersteinEDist p μ (μ.map fun x ↦ min x c) =

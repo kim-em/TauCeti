@@ -9,27 +9,31 @@ public import TauCeti.MeasureTheory.Measure.FrechetMean.CATZero
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Quantile.Isometry
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Borel
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.PopulationBarycenter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of quadratic barycenters on the line
 
-The quantile isometry makes the quadratic Wasserstein space `P₂(ℝ)` a CAT(0) space
-(`TauCeti.WassersteinSpace.instIsCATZeroSpace`), and the CAT(0) inequality makes quadratic Fréchet
-barycenters unique. With the Le Gouic--Loubes existence theorem, every law on `P₂(ℝ)` with finite
-second moment has exactly one quadratic Wasserstein barycenter. Unlike the barycenter theory on
-`ℝⁿ` (`TauCeti.WassersteinSpace.subsingleton_frechetBarycenters_two`), this needs no absolute
-continuity of any of the averaged laws.
+The quantile isometry makes the quadratic Wasserstein space $`P_2(\mathbb{R})` a CAT(0) space
+({name}`TauCeti.WassersteinSpace.instIsCATZeroSpace`), and the CAT(0) inequality makes quadratic
+Fréchet barycenters unique. With the Le Gouic--Loubes existence theorem, every law on
+$`P_2(\mathbb{R})` with finite second moment has exactly one quadratic Wasserstein barycenter.
+Unlike the barycenter theory on $`\mathbb{R}^n`
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Barycenter.Uniqueness.Euclidean")}`TauCeti.WassersteinSpace.subsingleton_frechetBarycenters_two`),
+this needs no absolute continuity of any of the averaged laws.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.existsUnique_isFrechetBarycenter_real` — a law on `P₂(ℝ)` with finite
-  second moment has exactly one quadratic Wasserstein barycenter.
+* {forward}`TauCeti.WassersteinSpace.existsUnique_isFrechetBarycenter_real` — a law on
+  $`P_2(\mathbb{R})` with finite second moment has exactly one quadratic Wasserstein barycenter.
 
 ## References
 
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Related Fields 168 (2017), 901--917, for existence of population barycenters.
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat
   Kernels and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003),
   357--390, for barycenters in CAT(0) spaces.
 -/
@@ -45,11 +49,11 @@ namespace TauCeti
 
 namespace WassersteinSpace
 
-/-- **Population Wasserstein barycenters on the line exist and are unique.** A probability law
-`P` on `P₂(ℝ)` with finite second moment has exactly one quadratic Fréchet barycenter, a
-minimizer of `ν ↦ ∫ W₂(ν, μ)² dP(μ)`. Existence is the Le Gouic--Loubes theorem
-`TauCeti.WassersteinSpace.exists_isFrechetBarycenter`; uniqueness holds because `P₂(ℝ)` is
-CAT(0). No absolute continuity is assumed. -/
+/-- *Population Wasserstein barycenters on the line exist and are unique.* A probability law
+{lean}`P` on $`P_2(\mathbb{R})` with finite second moment has exactly one quadratic Fréchet
+barycenter, a minimizer of $`\nu \mapsto \int W_2(\nu, \mu)^2 \, dP(\mu)`. Existence is the Le
+Gouic--Loubes theorem {name}`TauCeti.WassersteinSpace.exists_isFrechetBarycenter`; uniqueness holds
+because $`P_2(\mathbb{R})` is CAT(0). No absolute continuity is assumed. -/
 theorem existsUnique_isFrechetBarycenter_real (P : Measure (WassersteinSpace 2 ℝ))
     [IsProbabilityMeasure P] (hP : HasFiniteMoment 2 P) :
     ∃! ν : WassersteinSpace 2 ℝ, IsFrechetBarycenter 2 P ν := by

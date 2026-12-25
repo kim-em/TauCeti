@@ -12,15 +12,18 @@ public import TauCeti.ModelTheory.Scott.PotentialIso
 public import Mathlib.ModelTheory.Order
 public import Mathlib.SetTheory.Cardinal.Rat
 public import Mathlib.SetTheory.Cardinal.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scott analysis of dense linear orders
 
 Dense linear orders without endpoints, the models of Mathlib's first-order theory
-`Language.order.dlo`, are the basic example of back-and-forth: by Cantor's argument
-(Mathlib's `dlo_isExtensionPair`) every finite order-preserving partial map extends to any new
-point. In the language of back-and-forth equivalence this gives, for structures of every
-cardinality:
+{lean}`FirstOrder.Language.order.dlo`, are the basic example of back-and-forth: by Cantor's argument
+(Mathlib's {name (full := FirstOrder.Language.dlo_isExtensionPair)}`dlo_isExtensionPair`) every
+finite order-preserving partial map extends to any new point. In the language of back-and-forth
+equivalence this gives, for structures of every cardinality:
 
 * between two nonempty dense linear orders without endpoints, tuples are back-and-forth
   equivalent at every level exactly when they have the same order type, and the two orders are
@@ -28,32 +31,36 @@ cardinality:
 * every dense linear order without endpoints, including the empty one, has internal Scott rank
   one;
 * the Scott sentence of a countable nonempty dense linear order without endpoints, such as
-  `ℚ`, is satisfied exactly by the nonempty models of `Language.order.dlo`, in every cardinality.
+  $`\mathbb{Q}`, is satisfied exactly by the nonempty models of
+  {lean}`FirstOrder.Language.order.dlo`, in every cardinality.
 
 For countable structures potential isomorphism is isomorphism
-(`TauCeti.countable_potentialIso_iff_iso`), so the first item refines Cantor's
-`ℵ₀`-categoricity (Mathlib's `aleph0_categorical_dlo`). For uncountable orders it is strictly
-weaker, even in a single cardinality: the lexicographic product `ω₁ ×ₗ ℚ` of `ω₁` copies of `ℚ`
-and its order dual are nonempty dense linear orders without endpoints of cardinality `ℵ₁`, hence
-potentially isomorphic and `L∞ω`-equivalent, but they are not isomorphic, because the first has
-cofinality `ℵ₁` and the second has cofinality `ℵ₀`.
+({name}`TauCeti.countable_potentialIso_iff_iso`), so the first item refines Cantor's
+{forward_lean}`ℵ₀`-categoricity (Mathlib's
+{name (full := FirstOrder.Language.aleph0_categorical_dlo)}`aleph0_categorical_dlo`). For
+uncountable orders it is strictly weaker, even in a single cardinality: the lexicographic product
+{forward_lean}`ω₁ ×ₗ ℚ` of $`\omega_1` copies of $`\mathbb{Q}` and its order dual are nonempty dense
+linear orders without endpoints of cardinality {forward_lean}`ℵ₁`, hence potentially isomorphic and
+$`L_{\infty\omega}`-equivalent, but they are not isomorphic, because the first has cofinality
+{forward_lean}`ℵ₁` and the second has cofinality {forward_lean}`ℵ₀`.
 
 ## Main results
 
-* `TauCeti.dlo_isExtensionPair_self`: the self-extension property, with no nonemptiness
+* {forward}`TauCeti.dlo_isExtensionPair_self`: the self-extension property, with no nonemptiness
   assumption.
-* `TauCeti.bfEquiv_iff_sameAtomicType_of_dlo` and `TauCeti.potentialIso_of_dlo`.
-* `TauCeti.internalScottRank_eq_one_of_dlo`.
-* `TauCeti.realize_scottSentence_iff_of_dlo`.
-* `TauCeti.isEmpty_equiv_orderDual_toType_omega_one_lex_rat` and
-  `TauCeti.exists_dlo_aleph_one_potentialIso_isEmpty_equiv`: two dense linear orders without
-  endpoints of cardinality `ℵ₁` that are potentially isomorphic but not isomorphic.
+* {forward}`TauCeti.bfEquiv_iff_sameAtomicType_of_dlo` and {forward}`TauCeti.potentialIso_of_dlo`.
+* {forward}`TauCeti.internalScottRank_eq_one_of_dlo`.
+* {forward}`TauCeti.realize_scottSentence_iff_of_dlo`.
+* {forward}`TauCeti.isEmpty_equiv_orderDual_toType_omega_one_lex_rat` and
+  {forward}`TauCeti.exists_dlo_aleph_one_potentialIso_isEmpty_equiv`: two dense linear orders
+  without endpoints of cardinality {forward_lean}`ℵ₁` that are potentially isomorphic but not
+  isomorphic.
 
 ## References
 
-* Georg Cantor, *Beiträge zur Begründung der transfiniten Mengenlehre*, 1895.
-* Dana Scott, *Logic with denumerably long formulas and finite strings of quantifiers*, 1965.
-* Carol Karp, *Finite-quantifier equivalence*, in *The Theory of Models*, 1965.
+* Georg Cantor, _Beiträge zur Begründung der transfiniten Mengenlehre_, 1895.
+* Dana Scott, _Logic with denumerably long formulas and finite strings of quantifiers_, 1965.
+* Carol Karp, _Finite-quantifier equivalence_, in _The Theory of Models_, 1965.
 -/
 
 public section
@@ -69,7 +76,7 @@ section Self
 variable (M : Type w) [Language.order.Structure M] [M ⊨ Language.order.dlo]
 
 /-- A dense linear order without endpoints has the self-extension property. Unlike Mathlib's
-`dlo_isExtensionPair`, no nonemptiness is assumed: for an empty order it holds vacuously. -/
+{name}`dlo_isExtensionPair`, no nonemptiness is assumed: for an empty order it holds vacuously. -/
 theorem dlo_isExtensionPair_self : Language.order.IsExtensionPair M M := by
   rcases isEmpty_or_nonempty M with hM | hM
   · exact fun _ m => isEmptyElim m
@@ -129,8 +136,9 @@ open scoped Ordinal
 
 attribute [local instance] orderStructure
 
-/-- The lexicographic product `ω₁ ×ₗ ℚ` is not isomorphic, as a structure in the language of
-orders, to its order dual: it has cofinality `ℵ₁`, while its order dual has cofinality `ℵ₀`. -/
+/-- The lexicographic product {forward_lean}`ω₁ ×ₗ ℚ` is not isomorphic, as a structure in the
+language of orders, to its order dual: it has cofinality {lean}`ℵ₁`, while its order dual has
+cofinality {lean}`ℵ₀`. -/
 theorem isEmpty_equiv_orderDual_toType_omega_one_lex_rat :
     IsEmpty ((ω₁ : Ordinal.{w}).ToType ×ₗ ℚ ≃[Language.order]
       ((ω₁ : Ordinal.{w}).ToType ×ₗ ℚ)ᵒᵈ) := by
@@ -164,11 +172,11 @@ theorem isEmpty_equiv_orderDual_toType_omega_one_lex_rat :
   rw [hcof, hcof_dual] at h
   exact aleph0_lt_aleph_one.ne' h
 
-/-- Potential isomorphism, and hence `L∞ω`-equivalence, does not imply isomorphism for
-uncountable structures of the same cardinality: in every universe there are two dense linear
-orders without endpoints of cardinality `ℵ₁` that are potentially isomorphic, and so
-`L∞ω`-equivalent (`TauCeti.InfEquivW`), but not isomorphic. The witnesses are `ω₁ ×ₗ ℚ` and its
-order dual. -/
+/-- Potential isomorphism, and hence $`L_{\infty\omega}`-equivalence, does not imply isomorphism for
+uncountable structures of the same cardinality: in every universe there are two dense linear orders
+without endpoints of cardinality {lean}`ℵ₁` that are potentially isomorphic, and so
+$`L_{\infty\omega}`-equivalent ({name}`TauCeti.InfEquivW`), but not isomorphic. The witnesses are
+{forward_lean}`ω₁ ×ₗ ℚ` and its order dual. -/
 theorem exists_dlo_aleph_one_potentialIso_isEmpty_equiv :
     ∃ (M N : Type w) (_ : Language.order.Structure M) (_ : Language.order.Structure N),
       M ⊨ Language.order.dlo ∧ N ⊨ Language.order.dlo ∧ #M = ℵ₁ ∧ #N = ℵ₁ ∧

@@ -11,74 +11,85 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Basic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized geodesics in the Wasserstein space
 
-The squared quadratic Wasserstein distance `ν ↦ W₂ (μ, ν) ^ 2` from a fixed law `μ` is in general
-not convex along the Wasserstein geodesics of `ℝ²`; along them it satisfies the reverse,
-semiconcavity inequality instead. It is, however, convex along a different family of curves
-joining two laws `ν₀` and `ν₁`, the
-*generalized geodesics based at `μ`*. These are built from a single measure `γ` on `X × X × X`,
-read as the joint law of a triple `(x, y₀, y₁)`, whose projection to `(x, y₀)` is an optimal
-coupling of `μ` and `ν₀` and whose projection to `(x, y₁)` is an optimal coupling of `μ` and `ν₁`
-(`TauCeti.IsGeneralizedGeodesicPlan`). Such a three-plan exists on every Polish metric space, by
-gluing two optimal couplings along their common first marginal
-(`TauCeti.exists_isGeneralizedGeodesicPlan`). In a real inner product space the generalized
-geodesic of `γ` is the curve of laws of `(1 - t) • y₀ + t • y₁` under `γ`
-(`TauCeti.generalizedGeodesic`), which runs from `ν₀` at `t = 0` to `ν₁` at `t = 1`.
+The squared quadratic Wasserstein distance $`\nu \mapsto W_2 (\mu, \nu)^2` from a fixed law $`\mu`
+is in general not convex along the Wasserstein geodesics of $`\mathbb{R}^2`; along them it satisfies
+the reverse, semiconcavity inequality instead. It is, however, convex along a different family of
+curves joining two laws $`\nu_0` and $`\nu_1`, the _generalized geodesics based at $`\mu`_. These
+are built from a single measure $`\gamma` on $`X \times X \times X`, read as the joint law of a
+triple $`(x, y_0, y_1)`, whose projection to $`(x, y_0)` is an optimal coupling of $`\mu` and
+$`\nu_0` and whose projection to $`(x, y_1)` is an optimal coupling of $`\mu` and $`\nu_1`
+({forward}`TauCeti.IsGeneralizedGeodesicPlan`). Such a three-plan exists on every Polish metric
+space, by gluing two optimal couplings along their common first marginal
+({forward}`TauCeti.exists_isGeneralizedGeodesicPlan`). In a real inner product space the generalized
+geodesic of $`\gamma` is the curve of laws of $`(1 - t) \cdot y_0 + t \cdot y_1` under $`\gamma`
+({forward}`TauCeti.generalizedGeodesic`), which runs from $`\nu_0` at $`t = 0` to $`\nu_1` at
+$`t = 1`.
 
-Along it, for `t ∈ [0, 1]`,
+Along it, for $`t \in [0, 1]`,
 
-`W₂ (μ, ν_t) ^ 2 + t (1 - t) ∫ ‖y₀ - y₁‖ ^ 2 dγ ≤ (1 - t) W₂ (μ, ν₀) ^ 2 + t W₂ (μ, ν₁) ^ 2`,
+$`W_2(\mu, \nu_t)^2 + t(1 - t) \int \|y_0 - y_1\|^2 \, d\gamma \le (1 - t) W_2(\mu, \nu_0)^2 + t W_2(\mu, \nu_1)^2`,
 
-and since `γ` projects to a coupling of `ν₀` and `ν₁`, the integral may be replaced by the smaller
-`W₂ (ν₀, ν₁) ^ 2`: the function `ν ↦ W₂ (μ, ν) ^ 2 / 2` is `1`-convex along generalized geodesics
-based at `μ`. The reason is the pointwise Hilbert identity
-`‖x - ((1 - t) a + t b)‖ ^ 2 + t (1 - t) ‖a - b‖ ^ 2 = (1 - t) ‖x - a‖ ^ 2 + t ‖x - b‖ ^ 2`
-(`TauCeti.edist_smul_add_smul_sq_add`), integrated against `γ`, together with the coupling of `μ`
-and `ν_t` that `γ` provides. All statements are inequalities in `[0, ∞]` and need no moment
-hypotheses.
+and since $`\gamma` projects to a coupling of $`\nu_0` and $`\nu_1`, the integral may be replaced by
+the smaller $`W_2 (\nu_0, \nu_1)^2`: the function $`\nu \mapsto W_2 (\mu, \nu)^2 / 2` is $`1`-convex
+along generalized geodesics based at $`\mu`. The reason is the pointwise Hilbert identity
+$`\|x - ((1 - t) a + t b)\|^2 + t (1 - t) \|a - b\|^2 = (1 - t) \|x - a\|^2 + t \|x - b\|^2`
+({name}`TauCeti.edist_smul_add_smul_sq_add`), integrated against $`\gamma`, together with the
+coupling of $`\mu` and $`\nu_t` that $`\gamma` provides. All statements are inequalities in
+$`[0, \infty]` and need no moment hypotheses.
 
 This convexity is the estimate on which the theory of minimizing movements in the quadratic
-Wasserstein space rests: for an energy that is `λ`-convex along the generalized geodesics based at
-the previous step, it makes the penalized functional of an implicit Euler step of size `τ`
-`(λ + 1 / τ)`-convex along them, hence strictly convex when `λ + 1 / τ > 0`, which is what yields
-uniqueness of the step and the discrete energy estimates.
+Wasserstein space rests: for an energy that is $`\lambda`-convex along the generalized geodesics
+based at the previous step, it makes the penalized functional of an implicit Euler step of size
+$`\tau` $`(\lambda + 1 / \tau)`-convex along them, hence strictly convex when
+$`\lambda + 1 / \tau > 0`, which is what yields uniqueness of the step and the discrete energy
+estimates.
 
 ## Main definitions
 
-* `TauCeti.IsGeneralizedGeodesicPlan p γ μ ν₀ ν₁`: the measure `γ` on `X × X × X` projects to
-  `p`-optimal couplings of `μ` with `ν₀` and of `μ` with `ν₁`.
-* `TauCeti.generalizedGeodesic γ t`: the law of `(1 - t) • y₀ + t • y₁` under `γ`.
+* {forward_lean}`TauCeti.IsGeneralizedGeodesicPlan p γ μ ν₀ ν₁`: the measure $`\gamma` on
+  $`X \times X \times X` projects to $`p`-optimal couplings of $`\mu` with $`\nu_0` and of
+  $`\mu` with $`\nu_1`.
+* {forward_lean}`TauCeti.generalizedGeodesic γ t`: the law of $`(1 - t) \cdot y_0 + t \cdot y_1`
+  under $`\gamma`.
 
 ## Main statements
 
-* `TauCeti.exists_isGeneralizedGeodesicPlan`: on a Polish metric space, every finite base measure
-  `μ` and two measures coupled with it carry such a three-plan, for every nonzero exponent.
-* `TauCeti.IsCoupling.isGeneralizedGeodesicPlan_map`: an optimal coupling `π` of `μ` and `ν`
-  gives the generalized-geodesic plan `(x, x, y)₊ π` from `μ` to `ν` based at `μ`.
-* `TauCeti.IsGeneralizedGeodesicPlan.generalizedGeodesic_zero` and
-  `TauCeti.IsGeneralizedGeodesicPlan.generalizedGeodesic_one`: the generalized geodesic runs from
-  `ν₀` to `ν₁`.
-* `TauCeti.hasFiniteMoment_generalizedGeodesic` and `TauCeti.exists_coe_eq_generalizedGeodesic`:
-  generalized geodesics between laws of finite `q`-th moment stay in laws of finite `q`-th moment,
-  so those between laws of `P₂(E)` run in `P₂(E)`.
-* `TauCeti.dist_sq_le_of_eq_generalizedGeodesic`: the squared `W₂` distance between two points
-  along a generalized geodesic at times `s` and `r` is at most `(r - s) ^ 2` times the quadratic
-  cost of the endpoint coupling.
-* `TauCeti.wassersteinEDist_generalizedGeodesic_sq_add_le`: the convexity inequality for an
-  arbitrary three-plan with first marginal `μ`, against the three transport integrals of the plan.
-* `TauCeti.IsGeneralizedGeodesicPlan.wassersteinEDist_sq_add_le` and
-  `TauCeti.IsGeneralizedGeodesicPlan.wassersteinEDist_sq_add_wassersteinEDist_sq_le`: the
-  convexity of `ν ↦ W₂ (μ, ν) ^ 2` along generalized geodesics based at `μ`.
+* {forward}`TauCeti.exists_isGeneralizedGeodesicPlan`: on a Polish metric space, every finite base
+  measure $`\mu` and two measures coupled with it carry such a three-plan, for every nonzero
+  exponent.
+* {forward}`TauCeti.IsCoupling.isGeneralizedGeodesicPlan_map`: an optimal coupling $`\pi` of $`\mu`
+  and $`\nu` gives the generalized-geodesic plan $`(x, x, y)_+ \pi` from $`\mu` to $`\nu` based at
+  $`\mu`.
+* {forward}`TauCeti.IsGeneralizedGeodesicPlan.generalizedGeodesic_zero` and
+  {forward}`TauCeti.IsGeneralizedGeodesicPlan.generalizedGeodesic_one`: the generalized geodesic
+  runs from $`\nu_0` to $`\nu_1`.
+* {forward}`TauCeti.hasFiniteMoment_generalizedGeodesic` and
+  {forward}`TauCeti.exists_coe_eq_generalizedGeodesic`: generalized geodesics between laws of finite
+  $`q`-th moment stay in laws of finite $`q`-th moment, so those between laws of $`P_2(E)` run in
+  $`P_2(E)`.
+* {forward}`TauCeti.dist_sq_le_of_eq_generalizedGeodesic`: the squared $`W_2` distance between two
+  points along a generalized geodesic at times $`s` and $`r` is at most $`(r - s)^2` times the
+  quadratic cost of the endpoint coupling.
+* {forward}`TauCeti.wassersteinEDist_generalizedGeodesic_sq_add_le`: the convexity inequality for an
+  arbitrary three-plan with first marginal $`\mu`, against the three transport integrals of the
+  plan.
+* {forward}`TauCeti.IsGeneralizedGeodesicPlan.wassersteinEDist_sq_add_le` and
+  {forward}`TauCeti.IsGeneralizedGeodesicPlan.wassersteinEDist_sq_add_wassersteinEDist_sq_le`: the
+  convexity of $`\nu \mapsto W_2 (\mu, \nu)^2` along generalized geodesics based at $`\mu`.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §7.3 for the semiconcavity along geodesics,
   §9.1 for the failure of convexity, and §9.2, Lemma 9.2.1 and Definition 9.2.2.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §7.3.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §7.3.
 -/
 
 public section
@@ -95,35 +106,36 @@ section ThreePlan
 variable {X : Type*} [MeasurableSpace X] [EDist X] {p : ℝ≥0∞} {γ : Measure (X × X × X)}
   {μ ν₀ ν₁ : Measure X}
 
-/-- A measure `γ` on `X × X × X`, read as the joint law of a triple `(x, y₀, y₁)`, is a
-*generalized-geodesic plan* from `ν₀` to `ν₁` based at `μ` for the exponent `p` if its projection
-to `(x, y₀)` is a coupling of `μ` and `ν₀` realizing `W_p (μ, ν₀)`, and its projection to
-`(x, y₁)` is a coupling of `μ` and `ν₁` realizing `W_p (μ, ν₁)`. -/
+/-- A measure {lean}`γ` on $`X \times X \times X`, read as the joint law of a triple
+$`(x, y_0, y_1)`, is a _generalized-geodesic plan_ from {lean}`ν₀` to {lean}`ν₁` based at {lean}`μ`
+for the exponent {lean}`p` if its projection to $`(x, y_0)` is a coupling of {lean}`μ` and
+{lean}`ν₀` realizing $`W_p (\mu, \nu_0)`, and its projection to $`(x, y_1)` is a coupling of
+{lean}`μ` and {lean}`ν₁` realizing $`W_p (\mu, \nu_1)`. -/
 structure IsGeneralizedGeodesicPlan (p : ℝ≥0∞) (γ : Measure (X × X × X))
     (μ ν₀ ν₁ : Measure X) : Prop where
-  /-- The projection to the first two coordinates couples `μ` and `ν₀`. -/
+  /-- The projection to the first two coordinates couples {lean}`μ` and {lean}`ν₀`. -/
   isCoupling_left : IsCoupling (γ.map (Prod.map id Prod.fst)) μ ν₀
-  /-- The projection to the first two coordinates realizes `W_p (μ, ν₀)`. -/
+  /-- The projection to the first two coordinates realizes $`W_p (\mu, \nu_0)`. -/
   eLpNorm_left :
     eLpNorm (fun z : X × X ↦ edist z.1 z.2) p (γ.map (Prod.map id Prod.fst)) =
       wassersteinEDist p μ ν₀
-  /-- The projection to the first and last coordinates couples `μ` and `ν₁`. -/
+  /-- The projection to the first and last coordinates couples {lean}`μ` and {lean}`ν₁`. -/
   isCoupling_right : IsCoupling (γ.map (Prod.map id Prod.snd)) μ ν₁
-  /-- The projection to the first and last coordinates realizes `W_p (μ, ν₁)`. -/
+  /-- The projection to the first and last coordinates realizes $`W_p (\mu, \nu_1)`. -/
   eLpNorm_right :
     eLpNorm (fun z : X × X ↦ edist z.1 z.2) p (γ.map (Prod.map id Prod.snd)) =
       wassersteinEDist p μ ν₁
 
 namespace IsGeneralizedGeodesicPlan
 
-/-- The first marginal of a generalized-geodesic plan based at `μ` is `μ`. -/
+/-- The first marginal of a generalized-geodesic plan based at {lean}`μ` is {lean}`μ`. -/
 theorem fst_eq (hγ : IsGeneralizedGeodesicPlan p γ μ ν₀ ν₁) : γ.fst = μ := by
   rw [← hγ.isCoupling_left.fst_eq, Measure.fst, Measure.fst,
     Measure.map_map measurable_fst (measurable_id.prodMap measurable_fst)]
   rfl
 
-/-- The projection of a generalized-geodesic plan to its last two coordinates couples `ν₀` and
-`ν₁`. -/
+/-- The projection of a generalized-geodesic plan to its last two coordinates couples {lean}`ν₀` and
+{lean}`ν₁`. -/
 theorem isCoupling_snd (hγ : IsGeneralizedGeodesicPlan p γ μ ν₀ ν₁) : IsCoupling γ.snd ν₀ ν₁ := by
   constructor
   · rw [← hγ.isCoupling_left.snd_eq, Measure.snd, Measure.fst, Measure.snd,
@@ -144,13 +156,14 @@ section Diagonal
 variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X] [MeasurableSpace X] {p : ℝ≥0∞}
   {π : Measure (X × X)} {μ ν : Measure X}
 
-/-- **Optimal couplings out of the base law are generalized-geodesic plans.** If `π` is a coupling
-of `μ` and `ν` realizing `W_p (μ, ν)`, then the law of `(x, x, y)` under `π` is a
-generalized-geodesic plan from `μ` to `ν` based at `μ`: its projection to the first two
-coordinates is the diagonal coupling of `μ`, of cost `0`, and its projection to the first and last
-coordinates is `π`. The ground distance only has to be almost everywhere measurable under the
-diagonal coupling; this holds when it is measurable, and also when the diagonal is measurable,
-since the distance then vanishes almost everywhere under the diagonal coupling. -/
+/-- *Optimal couplings out of the base law are generalized-geodesic plans.* If {lean}`π` is a
+coupling of {lean}`μ` and {lean}`ν` realizing $`W_p (\mu, \nu)`, then the law of $`(x, x, y)` under
+{lean}`π` is a generalized-geodesic plan from {lean}`μ` to {lean}`ν` based at {lean}`μ`: its
+projection to the first two coordinates is the diagonal coupling of {lean}`μ`, of cost $`0`, and its
+projection to the first and last coordinates is {lean}`π`. The ground distance only has to be almost
+everywhere measurable under the diagonal coupling; this holds when it is measurable, and also when
+the diagonal is measurable, since the distance then vanishes almost everywhere under the diagonal
+coupling. -/
 theorem IsCoupling.isGeneralizedGeodesicPlan_map (hπ : IsCoupling π μ ν)
     (hopt : eLpNorm (fun z : X × X ↦ edist z.1 z.2) p π = wassersteinEDist p μ ν)
     (hd : AEMeasurable (fun z : X × X ↦ edist z.1 z.2) (graphPlan id μ)) :
@@ -175,10 +188,10 @@ section Polish
 variable {X : Type*} [MetricSpace X] [CompleteSpace X] [SecondCountableTopology X]
   [MeasurableSpace X] [BorelSpace X] {p : ℝ≥0∞}
 
-/-- **Existence of generalized-geodesic plans.** On a Polish metric space and for a nonzero
-exponent `p`, a finite base measure `μ` and two measures `ν₀` and `ν₁` that are each coupled with
-it carry a generalized-geodesic plan from `ν₀` to `ν₁` based at `μ`: two optimal couplings out of
-`μ` glue along their common first marginal. -/
+/-- *Existence of generalized-geodesic plans.* On a Polish metric space and for a nonzero exponent
+{lean}`p`, a finite base measure {lean}`μ` and two measures {lean}`ν₀` and {lean}`ν₁` that are each
+coupled with it carry a generalized-geodesic plan from {lean}`ν₀` to {lean}`ν₁` based at {lean}`μ`:
+two optimal couplings out of {lean}`μ` glue along their common first marginal. -/
 theorem exists_isGeneralizedGeodesicPlan (hp : p ≠ 0) (μ ν₀ ν₁ : Measure X) [IsFiniteMeasure μ]
     (h₀ : ∃ π, IsCoupling π μ ν₀) (h₁ : ∃ π, IsCoupling π μ ν₁) :
     ∃ γ : Measure (X × X × X), IsGeneralizedGeodesicPlan p γ μ ν₀ ν₁ := by
@@ -199,21 +212,22 @@ section Interpolation
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [MeasurableSpace E]
 
-/-- The **generalized geodesic** of a measure `γ` on `E × E × E`, read as the joint law of a triple
-`(x, y₀, y₁)`: at time `t`, the law of `(1 - t) • y₀ + t • y₁` under `γ`. When `γ` is a
-generalized-geodesic plan from `ν₀` to `ν₁` based at `μ`, this is the generalized geodesic from `ν₀`
-to `ν₁` based at `μ`. -/
+/-- The *generalized geodesic* of a measure {lean}`γ` on $`E \times E \times E`, read as the joint
+law of a triple $`(x, y_0, y_1)`: at time {lean}`t`, the law of $`(1 - t) \cdot y_0 + t \cdot y_1`
+under {lean}`γ`. When {lean}`γ` is a generalized-geodesic plan from $`\nu_0` to $`\nu_1` based at
+$`\mu`, this is the generalized geodesic from $`\nu_0` to $`\nu_1` based at $`\mu`. -/
 def generalizedGeodesic (γ : Measure (E × E × E)) (t : ℝ) : Measure E :=
   γ.map fun w ↦ (1 - t) • w.2.1 + t • w.2.2
 
-/-- The generalized geodesic at time `t` is the pushforward of `γ` along
-`(x, y₀, y₁) ↦ (1 - t) • y₀ + t • y₁`. -/
+/-- The generalized geodesic at time {lean}`t` is the pushforward of {lean}`γ` along
+$`(x, y_0, y_1) \mapsto (1 - t) \cdot y_0 + t \cdot y_1`. -/
 theorem generalizedGeodesic_def (γ : Measure (E × E × E)) (t : ℝ) :
     generalizedGeodesic γ t = γ.map fun w ↦ (1 - t) • w.2.1 + t • w.2.2 := by
   rw [generalizedGeodesic]
 
-/-- The generalized geodesic at time `t` is the interpolation at time `t` of the endpoint coupling
-`γ.snd`: the law of `(1 - t) • y₀ + t • y₁` under `γ.snd`. -/
+/-- The generalized geodesic at time {lean}`t` is the interpolation at time {lean}`t` of the
+endpoint coupling {lean}`γ.snd`: the law of $`(1 - t) \cdot y_0 + t \cdot y_1` under {lean}`γ.snd`.
+-/
 theorem generalizedGeodesic_eq_map_snd [MeasurableAdd₂ E] [MeasurableConstSMul ℝ E]
     (γ : Measure (E × E × E)) (t : ℝ) :
     generalizedGeodesic γ t = γ.snd.map fun z ↦ (1 - t) • z.1 + t • z.2 := by
@@ -226,7 +240,7 @@ instance isProbabilityMeasure_generalizedGeodesic (γ : Measure (E × E × E))
   rw [generalizedGeodesic_def]
   infer_instance
 
-/-- At time `0` the generalized geodesic is the law of the middle coordinate. -/
+/-- At time $`0` the generalized geodesic is the law of the middle coordinate. -/
 @[simp]
 theorem generalizedGeodesic_zero (γ : Measure (E × E × E)) :
     generalizedGeodesic γ 0 = γ.snd.fst := by
@@ -234,7 +248,7 @@ theorem generalizedGeodesic_zero (γ : Measure (E × E × E)) :
   rw [Measure.fst, Measure.snd, Measure.map_map measurable_fst measurable_snd]
   rfl
 
-/-- At time `1` the generalized geodesic is the law of the last coordinate. -/
+/-- At time $`1` the generalized geodesic is the law of the last coordinate. -/
 @[simp]
 theorem generalizedGeodesic_one (γ : Measure (E × E × E)) :
     generalizedGeodesic γ 1 = γ.snd.snd := by
@@ -244,12 +258,12 @@ theorem generalizedGeodesic_one (γ : Measure (E × E × E)) :
 
 variable [EDist E] {p : ℝ≥0∞} {γ : Measure (E × E × E)} {μ ν₀ ν₁ : Measure E}
 
-/-- The generalized geodesic of a generalized-geodesic plan starts at `ν₀`. -/
+/-- The generalized geodesic of a generalized-geodesic plan starts at {lean}`ν₀`. -/
 theorem IsGeneralizedGeodesicPlan.generalizedGeodesic_zero
     (hγ : IsGeneralizedGeodesicPlan p γ μ ν₀ ν₁) : generalizedGeodesic γ 0 = ν₀ := by
   rw [TauCeti.generalizedGeodesic_zero, hγ.isCoupling_snd.fst_eq]
 
-/-- The generalized geodesic of a generalized-geodesic plan ends at `ν₁`. -/
+/-- The generalized geodesic of a generalized-geodesic plan ends at {lean}`ν₁`. -/
 theorem IsGeneralizedGeodesicPlan.generalizedGeodesic_one
     (hγ : IsGeneralizedGeodesicPlan p γ μ ν₀ ν₁) : generalizedGeodesic γ 1 = ν₁ := by
   rw [TauCeti.generalizedGeodesic_one, hγ.isCoupling_snd.snd_eq]
@@ -262,10 +276,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurabl
   [BorelSpace E] [SecondCountableTopology E] {γ : Measure (E × E × E)} {μ ν₀ ν₁ : Measure E}
   {t : ℝ}
 
-/-- **Convexity of the squared distance along the generalized geodesic of a three-plan.** For a
-measure `γ` on `E × E × E` whose first marginal is `μ`, and `t ∈ [0, 1]`,
-`W₂ (μ, ν_t) ^ 2 + t (1 - t) ∫ ‖y₀ - y₁‖ ^ 2 dγ ≤ (1 - t) ∫ ‖x - y₀‖ ^ 2 dγ + t ∫ ‖x - y₁‖ ^ 2 dγ`,
-where `ν_t = generalizedGeodesic γ t`. No optimality of `γ` is needed. -/
+/-- *Convexity of the squared distance along the generalized geodesic of a three-plan.* For a
+measure {lean}`γ` on $`E \times E \times E` whose first marginal is {lean}`μ`, and $`t \in [0, 1]`,
+$`W_2(\mu, \nu_t)^2 + t(1 - t) \int \|y_0 - y_1\|^2 \, d\gamma \le (1 - t) \int \|x - y_0\|^2 \, d\gamma + t \int \|x - y_1\|^2 \, d\gamma`,
+where $`\nu_t = \operatorname{generalizedGeodesic}(\gamma, t)`. No optimality of {lean}`γ` is
+needed. -/
 theorem wassersteinEDist_generalizedGeodesic_sq_add_le (hγ : γ.fst = μ) (ht : t ∈ Icc (0 : ℝ) 1) :
     wassersteinEDist 2 μ (generalizedGeodesic γ t) ^ 2 +
         ENNReal.ofReal (t * (1 - t)) * ∫⁻ w, edist w.2.1 w.2.2 ^ 2 ∂γ ≤
@@ -297,10 +312,11 @@ theorem wassersteinEDist_generalizedGeodesic_sq_add_le (hγ : γ.fst = μ) (ht :
 
 namespace IsGeneralizedGeodesicPlan
 
-/-- **The squared distance is convex along generalized geodesics.** Along the generalized geodesic
-`ν_t` of a quadratic generalized-geodesic plan `γ` from `ν₀` to `ν₁` based at `μ`, and for
-`t ∈ [0, 1]`,
-`W₂ (μ, ν_t) ^ 2 + t (1 - t) ∫ ‖y₀ - y₁‖ ^ 2 dγ ≤ (1 - t) W₂ (μ, ν₀) ^ 2 + t W₂ (μ, ν₁) ^ 2`. -/
+/-- *The squared distance is convex along generalized geodesics.* Along the generalized geodesic
+$`\nu_t` of a quadratic generalized-geodesic plan {lean}`γ` from {lean}`ν₀` to {lean}`ν₁` based at
+{lean}`μ`, and for $`t \in [0, 1]`,
+$`W_2(\mu, \nu_t)^2 + t(1 - t) \int \|y_0 - y_1\|^2 \, d\gamma \le (1 - t) W_2(\mu, \nu_0)^2 + t W_2(\mu, \nu_1)^2`.
+-/
 theorem wassersteinEDist_sq_add_le (hγ : IsGeneralizedGeodesicPlan 2 γ μ ν₀ ν₁)
     (ht : t ∈ Icc (0 : ℝ) 1) :
     wassersteinEDist 2 μ (generalizedGeodesic γ t) ^ 2 +
@@ -323,10 +339,11 @@ theorem wassersteinEDist_sq_add_le (hγ : IsGeneralizedGeodesicPlan 2 γ μ ν�
   rw [← h₀, ← h₁]
   exact wassersteinEDist_generalizedGeodesic_sq_add_le hγ.fst_eq ht
 
-/-- **`ν ↦ W₂ (μ, ν) ^ 2 / 2` is `1`-convex along generalized geodesics based at `μ`.** Along the
-generalized geodesic `ν_t` of a quadratic generalized-geodesic plan from `ν₀` to `ν₁` based at
-`μ`, and for `t ∈ [0, 1]`,
-`W₂ (μ, ν_t) ^ 2 + t (1 - t) W₂ (ν₀, ν₁) ^ 2 ≤ (1 - t) W₂ (μ, ν₀) ^ 2 + t W₂ (μ, ν₁) ^ 2`. -/
+/-- *$`\nu \mapsto W_2 (\mu, \nu)^2 / 2` is $`1`-convex along generalized geodesics based at
+{lean}`μ`.* Along the generalized geodesic $`\nu_t` of a quadratic generalized-geodesic plan from
+{lean}`ν₀` to {lean}`ν₁` based at {lean}`μ`, and for $`t \in [0, 1]`,
+$`W_2 (\mu, \nu_t)^2 + t (1 - t) W_2 (\nu_0, \nu_1)^2 \le (1 - t) W_2 (\mu, \nu_0)^2 + t W_2 (\mu, \nu_1)^2`.
+-/
 theorem wassersteinEDist_sq_add_wassersteinEDist_sq_le (hγ : IsGeneralizedGeodesicPlan 2 γ μ ν₀ ν₁)
     (ht : t ∈ Icc (0 : ℝ) 1) :
     wassersteinEDist 2 μ (generalizedGeodesic γ t) ^ 2 +
@@ -349,9 +366,9 @@ section Moment
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E] {q : ℝ≥0∞}
 
-/-- **Generalized geodesics stay in `P_q`.** If the last two marginals of a finite measure `γ` on
-`E × E × E` have finite `q`-th moment, then so does the law of `(1 - t) • y₀ + t • y₁` under `γ`,
-for every `t`. -/
+/-- *Generalized geodesics stay in $`P_q`.* If the last two marginals of a finite measure {lean}`γ`
+on $`E \times E \times E` have finite {lean}`q`-th moment, then so does the law of
+$`(1 - t) \cdot y_0 + t \cdot y_1` under {lean}`γ`, for every {lean}`t`. -/
 theorem hasFiniteMoment_generalizedGeodesic {γ : Measure (E × E × E)} [IsFiniteMeasure γ]
     (h₀ : HasFiniteMoment q γ.snd.fst) (h₁ : HasFiniteMoment q γ.snd.snd) (t : ℝ) :
     HasFiniteMoment q (generalizedGeodesic γ t) := by
@@ -364,9 +381,9 @@ theorem hasFiniteMoment_generalizedGeodesic {γ : Measure (E × E × E)} [IsFini
   rw [generalizedGeodesic_def, hasFiniteMoment_map_iff_memLp_edist (by fun_prop) 0]
   exact (memLp_congr_eNorm h.aestronglyMeasurable (by fun_prop) (.of_forall fun w ↦ by simp)).1 h
 
-/-- A measure on `E × E × E` whose last two coordinates are coupled as two laws of `P₂(E)`, for
-instance a generalized-geodesic plan between them, has its generalized geodesic in `P₂(E)`: at every
-time, `generalizedGeodesic γ t` is the law of an element of `P₂(E)`. -/
+/-- A measure on $`E \times E \times E` whose last two coordinates are coupled as two laws of
+$`P_2(E)`, for instance a generalized-geodesic plan between them, has its generalized geodesic in
+$`P_2(E)`: at every time, {lean}`generalizedGeodesic γ t` is the law of an element of $`P_2(E)`. -/
 theorem exists_coe_eq_generalizedGeodesic {γ : Measure (E × E × E)}
     {ν₀ ν₁ : WassersteinSpace 2 E}
     (hγ : IsCoupling γ.snd ((ν₀ : ProbabilityMeasure E) : Measure E)
@@ -385,9 +402,10 @@ theorem exists_coe_eq_generalizedGeodesic {γ : Measure (E × E × E)}
 
 variable [CompleteSpace E]
 
-/-- **Distance between two points along a generalized geodesic.** For a measure `γ` on `E × E × E`
-and laws `νs`, `νr` in `P₂(E)` equal to `generalizedGeodesic γ s` and `generalizedGeodesic γ r`,
-`W₂ (νs, νr) ^ 2 ≤ (r - s) ^ 2 ∫ ‖y₀ - y₁‖ ^ 2 dγ`. -/
+/-- *Distance between two points along a generalized geodesic.* For a measure {lean}`γ` on
+$`E \times E \times E` and laws {lean}`νs`, {lean}`νr` in $`P_2(E)` equal to
+{lean}`generalizedGeodesic γ s` and {lean}`generalizedGeodesic γ r`,
+$`W_2(\nu_s, \nu_r)^2 \le (r - s)^2 \int \|y_0 - y_1\|^2 \, d\gamma`. -/
 theorem dist_sq_le_of_eq_generalizedGeodesic {γ : Measure (E × E × E)} {s r : ℝ}
     {νs νr : WassersteinSpace 2 E}
     (hνs : ((νs : ProbabilityMeasure E) : Measure E) = generalizedGeodesic γ s)

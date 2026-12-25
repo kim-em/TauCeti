@@ -7,74 +7,91 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.BFTree
 public import TauCeti.SetTheory.Descriptive.Antichain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform back-and-forth separation of relational configurations
 
-On a countable carrier `V`, two relational configurations are isomorphic precisely when they are
-back-and-forth equivalent at every ordinal depth (`isoSetoid_iff_forall_bfEquivSetoid`). Pointwise,
-any non-isomorphic pair is therefore separated at some countable depth `β < ω₁`. This file proves
-the uniform descriptive counterpart (**uniform back-and-forth separation**): if `S` is an analytic
-set of pairs of configurations on `V` containing no isomorphic pair, then a single countable level
-`β < ω₁` separates every pair in `S` simultaneously (`exists_uniform_bfSeparation`).
+On a countable carrier $`V`, two relational configurations are isomorphic precisely when they are
+back-and-forth equivalent at every ordinal depth
+({name (full := TauCeti.RelationalConfiguration.isoSetoid_iff_forall_bfEquivSetoid)}`isoSetoid_iff_forall_bfEquivSetoid`).
+Pointwise, any non-isomorphic pair is therefore separated at some countable depth
+$`\beta < \omega_1`. This file proves the uniform descriptive counterpart (*uniform back-and-forth
+separation*): if $`S` is an analytic set of pairs of configurations on $`V` containing no isomorphic
+pair, then a single countable level $`\beta < \omega_1` separates every pair in $`S` simultaneously
+({forward (full := TauCeti.RelationalConfiguration.exists_uniform_bfSeparation)}`exists_uniform_bfSeparation`).
 
-No countability hypothesis is imposed on the relational language `L`, even though
-`RelationalConfiguration L V` need not be Polish or metrizable when `L` has uncountably many
-relation symbols. Given a surjection `enum : ℕ → V`, we attach to each pair `(c, d)` its **forced
-back-and-forth tree** `bfTree enum c d` on the countable alphabet `V × V`
-(`TauCeti.ModelTheory.RelationalConfiguration.BFTree`). It is well-founded whenever `c` and `d`
-are non-isomorphic, its rank lies strictly above every back-and-forth level at which `c` and `d`
-are equivalent, and its node conditions are closed in the product topology for every relational
-language `L`. Applying the Lusin–Sierpiński / Kunen–Martin analytic boundedness theorem
-(`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one_of_isClosed`) bounds the tree ranks
-strictly below `ω₁` across `S`.
+No countability hypothesis is imposed on the relational language $`L`, even though
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`RelationalConfiguration L V` need not be
+Polish or metrizable when $`L` has uncountably many relation symbols. Given a surjection
+$`\operatorname{enum} : \mathbb{N} \to V`, we attach to each pair $`(c, d)` its *forced
+back-and-forth tree* {name (full := TauCeti.RelationalConfiguration.bfTree)}`bfTree` applied to
+$`\operatorname{enum}`, $`c` and $`d` on the countable alphabet $`V \times V`
+({module}`TauCeti.ModelTheory.RelationalConfiguration.BFTree`). It is well-founded whenever $`c` and
+$`d` are non-isomorphic, its rank lies strictly above every back-and-forth level at which $`c` and
+$`d` are equivalent, and its node conditions are closed in the product topology for every relational
+language $`L`. Applying the Lusin–Sierpiński / Kunen–Martin analytic boundedness theorem
+({name}`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one_of_isClosed`) bounds the tree ranks
+strictly below $`\omega_1` across $`S`.
 
 Two consequences follow directly from uniform separation:
 
-* **Asymptotic back-and-forth saturation of analytic and Borel splits.** If `B` and `C \ B` are
-  analytic and `B` is closed under isomorphism into `C`, applying uniform separation to
-  `B ×ˢ (C \ B)` produces a countable threshold `α < ω₁` above which `bfEquivSetoid L V β` cannot
-  cross from `B` into `C \ B` (`exists_bfLevel_saturated_of_analyticSet`, together with the
-  two-sided equivalence `exists_bfLevel_mem_iff_of_analyticSet` and its Borel specialization
-  `exists_bfLevel_mem_iff_of_measurableSet`).
-* **Absence of Cantor antichains and thinness from countable back-and-forth quotients.** If `A`
-  meets only countably many classes of `bfEquivSetoid L V α` at every countable level `α < ω₁`,
-  then `A` carries no Cantor antichain for isomorphism
-  (`not_hasCantorAntichainOn_of_countable_bfEquivSetoid`), unconditionally on `L` and `A`: the
-  off-diagonal of the continuous image of Cantor space is analytic and disjoint from isomorphism,
-  so one countable level would separate the entire Cantor copy and inject `ℕ → Bool` into a
-  countable quotient. When `L` has countably many relation symbols of each arity,
-  `RelationalConfiguration L V` is Polish and `A` is therefore thin
-  (`isThinOn_of_countable_bfEquivSetoid`).
+* *Asymptotic back-and-forth saturation of analytic and Borel splits.* If $`B` and $`C \setminus B`
+  are analytic and $`B` is closed under isomorphism into $`C`, applying uniform separation to
+  {forward_lean}`B ×ˢ (C \ B)` produces a countable threshold $`\alpha < \omega_1` above which
+  $`\operatorname{bfEquivSetoid}(L, V, \beta)` cannot cross from $`B` into $`C \setminus B`
+  ({forward (full := TauCeti.RelationalConfiguration.exists_bfLevel_saturated_of_analyticSet)}`exists_bfLevel_saturated_of_analyticSet`,
+  together with the two-sided equivalence
+  {forward (full := TauCeti.RelationalConfiguration.exists_bfLevel_mem_iff_of_analyticSet)}`exists_bfLevel_mem_iff_of_analyticSet`
+  and its Borel specialization
+  {forward (full := TauCeti.RelationalConfiguration.exists_bfLevel_mem_iff_of_measurableSet)}`exists_bfLevel_mem_iff_of_measurableSet`).
+* *Absence of Cantor antichains and thinness from countable back-and-forth quotients.* If $`A` meets
+  only countably many classes of $`\operatorname{bfEquivSetoid}(L, V, \alpha)` at every countable
+  level $`\alpha < \omega_1`, then $`A` carries no Cantor antichain for isomorphism
+  ({forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_countable_bfEquivSetoid)}`not_hasCantorAntichainOn_of_countable_bfEquivSetoid`),
+  unconditionally on $`L` and $`A`: the off-diagonal of the continuous image of Cantor space is
+  analytic and disjoint from isomorphism, so one countable level would separate the entire Cantor
+  copy and inject {lean}`ℕ → Bool` into a countable quotient. When $`L` has countably many relation
+  symbols of each arity,
+  {forward_lean (ns := TauCeti.RelationalConfiguration)}`RelationalConfiguration L V` is Polish and
+  $`A` is therefore thin
+  ({forward (full := TauCeti.RelationalConfiguration.isThinOn_of_countable_bfEquivSetoid)}`isThinOn_of_countable_bfEquivSetoid`).
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.exists_uniform_bfSeparation`: an analytic set of non-isomorphic
-  pairs on a countable carrier is uniformly separated at a single countable back-and-forth level.
-* `TauCeti.RelationalConfiguration.exists_uniform_bfSeparation_prod`: two analytic classes with no
-  isomorphic members are separated at a single countable back-and-forth level.
-* `TauCeti.RelationalConfiguration.exists_bfLevel_saturated_of_analyticSet`,
-  `TauCeti.RelationalConfiguration.exists_bfLevel_mem_iff_of_analyticSet`, and
-  `TauCeti.RelationalConfiguration.exists_bfLevel_mem_iff_of_measurableSet`: asymptotic saturation
-  of isomorphism-invariant analytic and relatively Borel splits.
-* `TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_countable_bfEquivSetoid` and
-  `TauCeti.RelationalConfiguration.isThinOn_of_countable_bfEquivSetoid`: countable level quotients
-  forbid Cantor antichains unconditionally and force thinness in countable vocabularies.
+* {forward}`TauCeti.RelationalConfiguration.exists_uniform_bfSeparation`: an analytic set of
+  non-isomorphic pairs on a countable carrier is uniformly separated at a single countable
+  back-and-forth level.
+* {forward}`TauCeti.RelationalConfiguration.exists_uniform_bfSeparation_prod`: two analytic classes
+  with no isomorphic members are separated at a single countable back-and-forth level.
+* {forward}`TauCeti.RelationalConfiguration.exists_bfLevel_saturated_of_analyticSet`,
+  {forward}`TauCeti.RelationalConfiguration.exists_bfLevel_mem_iff_of_analyticSet`, and
+  {forward}`TauCeti.RelationalConfiguration.exists_bfLevel_mem_iff_of_measurableSet`: asymptotic
+  saturation of isomorphism-invariant analytic and relatively Borel splits.
+* {forward}`TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_countable_bfEquivSetoid` and
+  {forward}`TauCeti.RelationalConfiguration.isThinOn_of_countable_bfEquivSetoid`: countable level
+  quotients forbid Cantor antichains unconditionally and force thinness in countable vocabularies.
 
 ## References
 
-* David Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016.
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Cambridge University
+* David Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016.
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Cambridge University
   Press, 2021, Part 2, Chapter XII.
-* Alexander S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* Alexander S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 31.1.
 * The forced back-and-forth tree argument, analytic split saturation, and the off-diagonal
-  Cantor-antichain obstruction follow `InfinitaryLogic/Descriptive/BFSeparation.lean`,
-  `InfinitaryLogic/Descriptive/BFConcentration.lean`, and
-  `InfinitaryLogic/Descriptive/BFScattered.lean` in Cameron Freer's `cameronfreer/infinitary-logic`
-  (checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, Apache-2.0), generalized here to
-  arbitrary relational languages without countability hypotheses on the vocabulary and to arbitrary
-  countable carriers and ordinal universes.
+  Cantor-antichain obstruction follow
+  [InfinitaryLogic/Descriptive/BFSeparation.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/BFSeparation.lean),
+  [InfinitaryLogic/Descriptive/BFConcentration.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/BFConcentration.lean),
+  and
+  [InfinitaryLogic/Descriptive/BFScattered.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/BFScattered.lean)
+  in Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  Apache-2.0), generalized here to arbitrary relational languages without countability hypotheses on
+  the vocabulary and to arbitrary countable carriers and ordinal universes.
 -/
 
 public section
@@ -89,10 +106,11 @@ variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
 /-! ### Uniform back-and-forth separation -/
 
-/-- **Uniform back-and-forth separation.** Let `S` be an analytic set of pairs of relational
-configurations on a countable carrier `V` containing no isomorphic pair. Then there is a single
-countable ordinal `β < ω₁` such that no pair in `S` is back-and-forth equivalent at depth `β`. No
-countability hypothesis on `L` is required, and `β` may be chosen in any ordinal universe `o`. -/
+/-- *Uniform back-and-forth separation.* Let {lean}`S` be an analytic set of pairs of relational
+configurations on a countable carrier {lean}`V` containing no isomorphic pair. Then there is a
+single countable ordinal $`\beta < \omega_1` such that no pair in {lean}`S` is back-and-forth
+equivalent at depth $`\beta`. No countability hypothesis on {lean}`L` is required, and $`\beta` may
+be chosen in any ordinal universe $`o`. -/
 theorem exists_uniform_bfSeparation [Countable V]
     {S : Set (RelationalConfiguration L V × RelationalConfiguration L V)}
     (hS : AnalyticSet S) (hdisj : ∀ p ∈ S, ¬ isoSetoid L V p.1 p.2) :
@@ -113,10 +131,10 @@ theorem exists_uniform_bfSeparation [Countable V]
       (γ := Ordinal.lift.{w, 0} β₀) (by rw [bfEquivSetoid_lift] at hbf ⊢; exact hbf)
     exact (hlt.trans_le (hβ₀_eq ▸ (hbound p hp).le)).false
 
-/-- **Uniform back-and-forth separation of two classes.** If `B` and `C` are analytic sets of
-configurations on a countable carrier `V` and no member of `B` is isomorphic to a member of `C`,
-then a single countable ordinal `β < ω₁` makes no member of `B` back-and-forth equivalent at depth
-`β` to a member of `C`. -/
+/-- *Uniform back-and-forth separation of two classes.* If {lean}`B` and {lean}`C` are analytic sets
+of configurations on a countable carrier {lean}`V` and no member of {lean}`B` is isomorphic to a
+member of {lean}`C`, then a single countable ordinal $`\beta < \omega_1` makes no member of
+{lean}`B` back-and-forth equivalent at depth $`\beta` to a member of {lean}`C`. -/
 theorem exists_uniform_bfSeparation_prod [Countable V] {B C : Set (RelationalConfiguration L V)}
     (hB : AnalyticSet B) (hC : AnalyticSet C) (hdisj : ∀ c ∈ B, ∀ d ∈ C, ¬ isoSetoid L V c d) :
     ∃ β : Ordinal.{o}, β < ω₁ ∧ ∀ c ∈ B, ∀ d ∈ C, ¬ bfEquivSetoid L V β c d := by
@@ -126,10 +144,11 @@ theorem exists_uniform_bfSeparation_prod [Countable V] {B C : Set (RelationalCon
 
 /-! ### Asymptotic saturation of analytic and Borel splits -/
 
-/-- **Back-and-forth saturation of an analytic split** (one-sided form). Let `V` be countable and
-suppose `B` and `C \ B` are analytic sets of configurations on `V` such that isomorphism cannot
-carry a point of `B` to a point of `C \ B`. Then from some countable level `α < ω₁` onward, no
-`bfEquivSetoid L V β`-step carries a point of `B` into `C \ B`. -/
+/-- *Back-and-forth saturation of an analytic split* (one-sided form). Let {lean}`V` be countable
+and suppose {lean}`B` and {lean}`C \ B` are analytic sets of configurations on {lean}`V` such that
+isomorphism cannot carry a point of {lean}`B` to a point of {lean}`C \ B`. Then from some countable
+level $`\alpha < \omega_1` onward, no $`\operatorname{bfEquivSetoid}(L, V, \beta)`-step carries a
+point of {lean}`B` into {lean}`C \ B`. -/
 theorem exists_bfLevel_saturated_of_analyticSet [Countable V]
     {B C : Set (RelationalConfiguration L V)}
     (hB : AnalyticSet B) (hCB : AnalyticSet (C \ B))
@@ -141,9 +160,11 @@ theorem exists_bfLevel_saturated_of_analyticSet [Countable V]
   refine ⟨α, hα, fun β hαβ b hb c hc hbc => by_contra fun hnotB => ?_⟩
   exact hsep (b, c) ⟨hb, hc, hnotB⟩ (bfEquivSetoid_anti hαβ hbc)
 
-/-- **Back-and-forth saturation of an analytic split** (two-sided form). If `C ∩ B` and `C \ B` are
-analytic and `B` is closed under isomorphism within `C`, then from some countable level `α < ω₁`
-onward, `bfEquivSetoid L V β`-equivalent members of `C` lie on the same side of `B`. -/
+/-- *Back-and-forth saturation of an analytic split* (two-sided form). If $`C \cap B` and
+{lean}`C \ B` are analytic and {lean}`B` is closed under isomorphism within {lean}`C`, then from
+some countable level $`\alpha < \omega_1` onward,
+$`\operatorname{bfEquivSetoid}(L, V, \beta)`-equivalent members of {lean}`C` lie on the same side of
+{lean}`B`. -/
 theorem exists_bfLevel_mem_iff_of_analyticSet [Countable V]
     {B C : Set (RelationalConfiguration L V)}
     (hCB : AnalyticSet (C ∩ B)) (hCdiff : AnalyticSet (C \ B))
@@ -157,10 +178,11 @@ theorem exists_bfLevel_mem_iff_of_analyticSet [Countable V]
   · exact (hsat β hαβ c ⟨hc, hcB⟩ d hd hcd).2
   · exact (hsat β hαβ d ⟨hd, hdB⟩ c hc ((bfEquivSetoid L V β).symm hcd)).2
 
-/-- **Back-and-forth saturation of a Borel cut of an analytic class.** On a countable carrier in a
-vocabulary with countably many relation symbols of each arity, if `C` is analytic, `B` is Borel,
-and `B` is closed under isomorphism within `C`, then from some countable level `α < ω₁` onward,
-`bfEquivSetoid L V β`-equivalent members of `C` lie on the same side of `B`. -/
+/-- *Back-and-forth saturation of a Borel cut of an analytic class.* On a countable carrier in a
+vocabulary with countably many relation symbols of each arity, if {lean}`C` is analytic, {lean}`B`
+is Borel, and {lean}`B` is closed under isomorphism within {lean}`C`, then from some countable level
+$`\alpha < \omega_1` onward, $`\operatorname{bfEquivSetoid}(L, V, \beta)`-equivalent members of
+{lean}`C` lie on the same side of {lean}`B`. -/
 theorem exists_bfLevel_mem_iff_of_measurableSet [Countable V] [∀ n, Countable (L.Relations n)]
     {B C : Set (RelationalConfiguration L V)}
     (hC : AnalyticSet C) (hB : MeasurableSet B)
@@ -172,10 +194,11 @@ theorem exists_bfLevel_mem_iff_of_measurableSet [Countable V] [∀ n, Countable 
 
 /-! ### Cantor antichains and thinness from countable level quotients -/
 
-/-- **Countable level quotients forbid Cantor antichains.** On a countable carrier `V`, if a set
-`A` of configurations meets only countably many classes of `bfEquivSetoid L V α` at every countable
-level `α < ω₁`, then `A` carries no Cantor antichain for isomorphism. No definability or invariance
-of `A`, and no countability hypothesis on `L`, is assumed. -/
+/-- *Countable level quotients forbid Cantor antichains.* On a countable carrier {lean}`V`, if a set
+{lean}`A` of configurations meets only countably many classes of
+$`\operatorname{bfEquivSetoid}(L, V, \alpha)` at every countable level $`\alpha < \omega_1`, then
+{lean}`A` carries no Cantor antichain for isomorphism. No definability or invariance of {lean}`A`,
+and no countability hypothesis on {lean}`L`, is assumed. -/
 theorem not_hasCantorAntichainOn_of_countable_bfEquivSetoid [Countable V]
     {A : Set (RelationalConfiguration L V)}
     (hA : ∀ α : Ordinal.{o}, α < ω₁ →
@@ -201,9 +224,9 @@ theorem not_hasCantorAntichainOn_of_countable_bfEquivSetoid [Countable V]
     mk_le_aleph0
   exact Cardinal.aleph0_lt_continuum.not_ge (hcont.trans hle)
 
-/-- **Countable level quotients imply thinness.** On a countable carrier `V` in a vocabulary with
-countably many relation symbols of each arity, any set `A` of configurations meeting countably many
-classes at every countable back-and-forth level is thin for isomorphism. -/
+/-- *Countable level quotients imply thinness.* On a countable carrier {lean}`V` in a vocabulary
+with countably many relation symbols of each arity, any set {lean}`A` of configurations meeting
+countably many classes at every countable back-and-forth level is thin for isomorphism. -/
 theorem isThinOn_of_countable_bfEquivSetoid [Countable V] [∀ n, Countable (L.Relations n)]
     {A : Set (RelationalConfiguration L V)}
     (hA : ∀ α : Ordinal.{o}, α < ω₁ →

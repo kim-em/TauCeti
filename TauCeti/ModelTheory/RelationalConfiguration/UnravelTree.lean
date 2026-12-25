@@ -11,56 +11,68 @@ public import TauCeti.ModelTheory.RelationalConfiguration.GraphClass
 public import TauCeti.ModelTheory.RelationalConfiguration.OrderClass
 public import TauCeti.ModelTheory.RelationalConfiguration.Unravelling
 import Mathlib.Order.Interval.Set.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tagged tree of an unravelled graph code
 
-For a code `c : RelationalConfiguration Language.graph ℕ` with the colouring `χ_c = unravelColor c`
-of `List ℚ`, the tagged tree on `List ℚ × Option ℕ` has the original nodes `(x, none)`, ordered by
-the prefix relation, and for each `x` the tag nodes `(x, some m)`, which lie above `(x, none)` and
-above every original node below it. Among the tags of `x`, `(x, some 0)` lies below every other
-tag, the tags `(x, some m)` with `0 < m ≤ χ_c(x) + 1` form a chain in increasing order, and the
-tags with `m > χ_c(x) + 1` are leaves directly above `(x, some 0)`; tags of distinct nodes are
-incomparable. Relabelled along the fixed bijection `ℕ ≃ List ℚ × Option ℕ`, this is a code
-`unravelTreeCode c` of `Language.order`.
+For a code $`c` of type {lean}`TauCeti.RelationalConfiguration FirstOrder.Language.graph ℕ` with the
+colouring $`\chi_c = \operatorname{unravelColor}(c)` of {lean}`List ℚ`, the tagged tree on
+{lean}`List ℚ × Option ℕ` has the original nodes {forward_lean}`(x, none)`, ordered by the prefix
+relation, and for each $`x` the tag nodes {forward_lean}`(x, some m)`, which lie above
+{forward_lean}`(x, none)` and above every original node below it. Among the tags of $`x`,
+{forward_lean}`(x, some 0)` lies below every other tag, the tags {forward_lean}`(x, some m)` with
+$`0 < m \le \chi_c(x) + 1` form a chain in increasing order, and the tags with $`m > \chi_c(x) + 1`
+are leaves directly above {forward_lean}`(x, some 0)`; tags of distinct nodes are incomparable.
+Relabelled along the fixed bijection {lean}`ℕ ≃ List ℚ × Option ℕ`, this is a code
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`unravelTreeCode c` of
+{name (full := FirstOrder.Language.order)}`Language.order`.
 
-This file proves that `unravelTreeCode` is continuous, that its values are coded trees for every
-code, simple graph or not (every principal down-set is a finite chain of prefixes followed by at
-most `χ_c(x) + 2` tags), and that its images are isomorphic exactly when the codes are. A
-relabelling of the vertices is realized by an order automorphism of `ℚ`, applied entrywise to the
-nodes. Conversely, a node is original exactly when an infinite chain lies above it, so an
-isomorphism of the tagged trees maps original nodes to original nodes and induces a bijection of
-`List ℚ` preserving the prefix order, hence the parent `x ↦ x.dropLast`. The tags of `x` are the
-nodes above `(x, none)`, not original, with no original node strictly between, and exactly
-`χ_c(x) + 1` of them are not maximal, so the bijection preserves colours, and the unravelling lemma
-applies. Hence countable trees are Borel complete.
+This file proves that
+{forward (full := TauCeti.RelationalConfiguration.unravelTreeCode)}`unravelTreeCode` is continuous,
+that its values are coded trees for every code, simple graph or not (every principal down-set is a
+finite chain of prefixes followed by at most $`\chi_c(x) + 2` tags), and that its images are
+isomorphic exactly when the codes are. A relabelling of the vertices is realized by an order
+automorphism of $`\mathbb{Q}`, applied entrywise to the nodes. Conversely, a node is original
+exactly when an infinite chain lies above it, so an isomorphism of the tagged trees maps original
+nodes to original nodes and induces a bijection of {lean}`List ℚ` preserving the prefix order, hence
+the parent {lean}`fun x : List ℚ => x.dropLast`. The tags of $`x` are the nodes above
+{forward_lean}`(x, none)`, not original, with no original node strictly between, and exactly
+$`\chi_c(x) + 1` of them are not maximal, so the bijection preserves colours, and the unravelling
+lemma applies. Hence countable trees are Borel complete.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.unravelTreeRel χ`: the tagged tree order of
-  `List ℚ × Option ℕ` for a colouring `χ` of `List ℚ`.
-* `TauCeti.RelationalConfiguration.unravelTreeCode c`: the code on `ℕ` of the tagged tree for the
-  colouring `unravelColor c`.
+* {forward_lean}`TauCeti.RelationalConfiguration.unravelTreeRel χ`: the tagged tree order of
+  {lean}`List ℚ × Option ℕ` for a colouring $`\chi` of {lean}`List ℚ`.
+* {forward_lean}`TauCeti.RelationalConfiguration.unravelTreeCode c`: the code on $`\mathbb{N}` of
+  the tagged tree for the colouring
+  {forward_lean (ns := TauCeti.RelationalConfiguration)}`unravelColor c`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.isTreeOrder_unravelTreeRel`: the tagged tree order is a tree
-  order with least element `([], none)`.
-* `TauCeti.RelationalConfiguration.continuous_unravelTreeCode`: the map is continuous.
-* `TauCeti.RelationalConfiguration.unravelTreeCode_mem_treeClass`: its values are coded trees.
-* `TauCeti.RelationalConfiguration.isoSetoid_unravelTreeCode`: isomorphic codes have isomorphic
-  images.
-* `TauCeti.RelationalConfiguration.exists_perm_of_unravelTreeRel`: an isomorphism of the tagged
-  trees for two colourings induces a parent-preserving, colour-preserving bijection of `List ℚ`.
-* `TauCeti.RelationalConfiguration.isoSetoid_unravelTreeCode_iff`: the images are isomorphic
-  exactly when the codes are.
-* `TauCeti.RelationalConfiguration.borelComplete_treeClass`: countable trees are Borel complete.
+* {forward}`TauCeti.RelationalConfiguration.isTreeOrder_unravelTreeRel`: the tagged tree order is a
+  tree order with least element {lean}`([], none)`.
+* {forward}`TauCeti.RelationalConfiguration.continuous_unravelTreeCode`: the map is continuous.
+* {forward}`TauCeti.RelationalConfiguration.unravelTreeCode_mem_treeClass`: its values are coded
+  trees.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_unravelTreeCode`: isomorphic codes have
+  isomorphic images.
+* {forward}`TauCeti.RelationalConfiguration.exists_perm_of_unravelTreeRel`: an isomorphism of the
+  tagged trees for two colourings induces a parent-preserving, colour-preserving bijection of
+  {lean}`List ℚ`.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_unravelTreeCode_iff`: the images are
+  isomorphic exactly when the codes are.
+* {forward}`TauCeti.RelationalConfiguration.borelComplete_treeClass`: countable trees are Borel
+  complete.
 
 ## References
 
-* H. Friedman and L. Stanley, *A Borel reducibility theory for classes of countable structures*,
+* H. Friedman and L. Stanley, _A Borel reducibility theory for classes of countable structures_,
   J. Symbolic Logic 54 (1989), §2.
-* A. Montalbán, *Computable structure theory: within the arithmetic*, author's draft of Part 1
+* A. Montalbán, _Computable structure theory: within the arithmetic_, author's draft of Part 1
   (2019), Lemma VI.18.
 -/
 
@@ -72,12 +84,12 @@ namespace TauCeti.RelationalConfiguration
 
 /-! ### The tagged tree order -/
 
-/-- The order among the tags of a node of colour `n`: the tag `0` lies below every tag, the tags
-`1, …, n + 1` form a chain, and the tags above `n + 1` are leaves. -/
+/-- The order among the tags of a node of colour {lean}`n`: the tag $`0` lies below every tag, the
+tags $`1, \ldots, n + 1` form a chain, and the tags above $`n + 1` are leaves. -/
 def tagLE (n m m' : ℕ) : Prop :=
   m = m' ∨ m = 0 ∨ (0 < m ∧ m ≤ m' ∧ m' ≤ n + 1)
 
-/-- Unfolds `tagLE` into its three ways for a tag to lie below another. -/
+/-- Unfolds {name}`tagLE` into its three ways for a tag to lie below another. -/
 theorem tagLE_iff {n m m' : ℕ} :
     tagLE n m m' ↔ m = m' ∨ m = 0 ∨ (0 < m ∧ m ≤ m' ∧ m' ≤ n + 1) :=
   Iff.rfl
@@ -87,21 +99,22 @@ theorem tagLE_iff {n m m' : ℕ} :
 theorem tagLE_refl (n m : ℕ) : tagLE n m m :=
   Or.inl rfl
 
-/-- The tag `0` lies below every tag. -/
+/-- The tag $`0` lies below every tag. -/
 @[simp]
 theorem tagLE_zero_left (n m : ℕ) : tagLE n 0 m :=
   Or.inr (Or.inl rfl)
 
-/-- The tagged tree order in which the tags of the first node are ordered as for the colour `n`:
-original nodes are ordered by the prefix relation and lie below the tags of their extensions, a
-tag lies below no original node, and two tags are comparable only when they belong to the same
-node. -/
+/-- The tagged tree order in which the tags of the first node are ordered as for the colour
+{lean}`n`: original nodes are ordered by the prefix relation and lie below the tags of their
+extensions, a tag lies below no original node, and two tags are comparable only when they belong to
+the same node. -/
 def unravelTreeRelAt (n : ℕ) : List ℚ × Option ℕ → List ℚ × Option ℕ → Prop
   | (x, none), (y, _) => x <+: y
   | (_, some _), (_, none) => False
   | (x, some m), (y, some m') => x = y ∧ tagLE n m m'
 
-/-- The tagged tree order of `List ℚ × Option ℕ` for a colouring `χ` of `List ℚ`. -/
+/-- The tagged tree order of {lean}`List ℚ × Option ℕ` for a colouring {lean}`χ` of {lean}`List ℚ`.
+-/
 def unravelTreeRel (χ : List ℚ → ℕ) (p q : List ℚ × Option ℕ) : Prop :=
   unravelTreeRelAt (χ p.1) p q
 
@@ -163,7 +176,8 @@ private theorem unravelTreeRel_antisymm {χ : List ℚ → ℕ} {p q : List ℚ 
     have : m = m' := by omega
     rw [this]
 
-/-- The down-set of `(x, o)` consists of prefixes of `x` and tags of `x` up to `o.getD 0`. -/
+/-- The down-set of $`(x, o)` consists of prefixes of $`x` and tags of $`x` up to
+{name}`Option.getD` of $`o` with default $`0`. -/
 private theorem finite_setOf_unravelTreeRel (χ : List ℚ → ℕ) (p : List ℚ × Option ℕ) :
     {q | unravelTreeRel χ q p}.Finite := by
   obtain ⟨x, o⟩ := p
@@ -179,7 +193,8 @@ private theorem finite_setOf_unravelTreeRel (χ : List ℚ → ℕ) (p : List �
       simp only [Option.getD_some, Set.mem_Iic]
       omega
 
-/-- The down-set of a node is a chain: prefixes of `x`, below the tags of `x` up to a given one. -/
+/-- The down-set of a node is a chain: prefixes of {lean}`x`, below the tags of {lean}`x` up to a
+given one. -/
 private theorem isChain_setOf_unravelTreeRel (χ : List ℚ → ℕ) (p : List ℚ × Option ℕ) :
     IsChain (unravelTreeRel χ) {q | unravelTreeRel χ q p} := by
   obtain ⟨x, _ | m⟩ := p <;> rintro ⟨y, _ | k⟩ hy ⟨z, _ | k'⟩ hz - <;>
@@ -197,9 +212,9 @@ private theorem isChain_setOf_unravelTreeRel (χ : List ℚ → ℕ) (p : List �
     simp only [true_and, tagLE_iff] at hy hz ⊢
     omega
 
-/-- **The tagged tree order is a tree order**, with least element `([], none)`: the down-set of
-`(x, none)` is the chain of prefixes of `x`, and the down-set of a tag of `x` adds at most the tags
-of `x` up to it. -/
+/-- *The tagged tree order is a tree order*, with least element {lean}`([], none)`: the down-set of
+{forward_lean}`(x, none)` is the chain of prefixes of $`x`, and the down-set of a tag of $`x` adds
+at most the tags of $`x` up to it. -/
 theorem isTreeOrder_unravelTreeRel (χ : List ℚ → ℕ) : IsTreeOrder (unravelTreeRel χ) :=
   ⟨{ refl := unravelTreeRel_refl χ
      trans := fun _ _ _ => unravelTreeRel_trans
@@ -207,8 +222,9 @@ theorem isTreeOrder_unravelTreeRel (χ : List ℚ → ℕ) : IsTreeOrder (unrave
     ⟨([], none), fun _ => unravelTreeRel_none_left.2 List.nil_prefix⟩,
     finite_setOf_unravelTreeRel χ, isChain_setOf_unravelTreeRel χ⟩
 
-/-- Mapping the nodes entrywise by an injection `π` of `ℚ`, with `χ' (x.map π) = χ x`, carries the
-tagged tree order for `χ` to the tagged tree order for `χ'`. -/
+/-- Mapping the nodes entrywise by an injection {lean}`π` of $`\mathbb{Q}`, with
+{lean}`∀ x, χ' (x.map π) = χ x`, carries the tagged tree order for {lean}`χ` to the tagged tree
+order for {lean}`χ'`. -/
 theorem unravelTreeRel_map {χ χ' : List ℚ → ℕ} {π : ℚ → ℚ} (hπ : Function.Injective π)
     (hχ : ∀ x, χ' (x.map π) = χ x) (p q : List ℚ × Option ℕ) :
     unravelTreeRel χ' (p.1.map π, p.2) (q.1.map π, q.2) ↔ unravelTreeRel χ p q := by
@@ -224,24 +240,25 @@ theorem unravelTreeRel_map {χ χ' : List ℚ → ℕ} {π : ℚ → ℚ} (hπ :
 
 /-! ### The code -/
 
-/-- The fixed enumeration of `List ℚ × Option ℕ` by `ℕ`. -/
+/-- The fixed enumeration of {lean}`List ℚ × Option ℕ` by $`\mathbb{N}`. -/
 noncomputable def unravelTreeEquiv : ℕ ≃ List ℚ × Option ℕ :=
   (Denumerable.eqv (List ℚ × Option ℕ)).symm
 
-/-- The code on `ℕ` of the tagged tree for the colouring `unravelColor c`, relabelled along
-`unravelTreeEquiv`. -/
+/-- The code on $`\mathbb{N}` of the tagged tree for the colouring {lean}`unravelColor c`,
+relabelled along {name}`unravelTreeEquiv`. -/
 noncomputable def unravelTreeCode (c : RelationalConfiguration Language.graph ℕ) :
     RelationalConfiguration Language.order ℕ :=
   ofRel fun m n => unravelTreeRel (unravelColor c) (unravelTreeEquiv m) (unravelTreeEquiv n)
 
-/-- The code `unravelTreeCode c` reads `leSymb` as the tagged tree order for `unravelColor c`. -/
+/-- The code {lean}`unravelTreeCode c` reads {name}`leSymb` as the tagged tree order for
+{lean}`unravelColor c`. -/
 @[simp]
 theorem codeRel_unravelTreeCode (c : RelationalConfiguration Language.graph ℕ) (m n : ℕ) :
     codeRel leSymb (unravelTreeCode c) m n ↔
       unravelTreeRel (unravelColor c) (unravelTreeEquiv m) (unravelTreeEquiv n) := by
   rw [unravelTreeCode, codeRel_ofRel]
 
-/-- **The values are coded trees**, for every code of the language of graphs. -/
+/-- *The values are coded trees*, for every code of the language of graphs. -/
 theorem unravelTreeCode_mem_treeClass (c : RelationalConfiguration Language.graph ℕ) :
     unravelTreeCode c ∈ treeClass := by
   rw [mem_treeClass, unravelTreeCode, codeRel_ofRel]
@@ -250,7 +267,7 @@ theorem unravelTreeCode_mem_treeClass (c : RelationalConfiguration Language.grap
 
 /-! ### Continuity -/
 
-/-- **`unravelTreeCode` is continuous**: each coordinate compares two nodes of the tagged tree,
+/-- *{name}`unravelTreeCode` is continuous*: each coordinate compares two nodes of the tagged tree,
 which depends on the code at most through the colour of the first node. -/
 theorem continuous_unravelTreeCode : Continuous unravelTreeCode := by
   classical
@@ -270,9 +287,9 @@ theorem continuous_unravelTreeCode : Continuous unravelTreeCode := by
 
 /-! ### Isomorphic codes have isomorphic images -/
 
-/-- **Isomorphic codes have isomorphic images.** If `d = σ • c`, an order automorphism `π` of `ℚ`
-realizing `σ` on colours, applied entrywise to the nodes, carries the tagged tree of `c` to that of
-`d`. -/
+/-- *Isomorphic codes have isomorphic images.* If $`d = \sigma \cdot c`, an order automorphism
+$`\pi` of $`\mathbb{Q}` realizing $`\sigma` on colours, applied entrywise to the nodes, carries the
+tagged tree of {lean}`c` to that of {lean}`d`. -/
 theorem isoSetoid_unravelTreeCode {c d : RelationalConfiguration Language.graph ℕ}
     (h : isoSetoid Language.graph ℕ c d) :
     isoSetoid Language.order ℕ (unravelTreeCode c) (unravelTreeCode d) := by
@@ -299,7 +316,7 @@ section Converse
 
 variable {χ χ' : List ℚ → ℕ}
 
-/-- A node above a tag of `x` is a tag of `x`. -/
+/-- A node above a tag of {lean}`x` is a tag of {lean}`x`. -/
 private theorem exists_eq_some_of_unravelTreeRel {x : List ℚ} {m : ℕ} {q : List ℚ × Option ℕ}
     (h : unravelTreeRel χ (x, some m) q) : ∃ k, q = (x, some k) ∧ tagLE (χ x) m k := by
   obtain ⟨y, _ | k⟩ := q
@@ -308,8 +325,8 @@ private theorem exists_eq_some_of_unravelTreeRel {x : List ℚ} {m : ℕ} {q : L
     subst hxy
     exact ⟨k, rfl, hk⟩
 
-/-- **The original nodes are those starting an infinite chain**: some infinite chain of the tagged
-tree lies above `p` exactly when `p` is an original node. -/
+/-- *The original nodes are those starting an infinite chain*: some infinite chain of the tagged
+tree lies above {lean}`p` exactly when {lean}`p` is an original node. -/
 theorem exists_infinite_isChain_unravelTreeRel_iff {p : List ℚ × Option ℕ} :
     (∃ s : Set (List ℚ × Option ℕ), s.Infinite ∧ IsChain (unravelTreeRel χ) s ∧
       ∀ q ∈ s, unravelTreeRel χ p q) ↔ p.2 = none := by
@@ -369,19 +386,21 @@ theorem snd_eq_none_iff_of_unravelTreeRel (f : List ℚ × Option ℕ ≃ List �
     rw [← hf, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
   simpa using snd_eq_none_of_unravelTreeRel f.symm hf' h
 
-/-- The non-maximal tags of the node `p`: the nodes `q` above `p` that are not original, with no
-original node strictly between `p` and `q`, and with some node strictly above `q`. -/
+/-- The non-maximal tags of the node {lean}`p`: the nodes $`q` above {lean}`p` that are not
+original, with no original node strictly between {lean}`p` and $`q`, and with some node strictly
+above $`q`. -/
 private def nonMaximalTags (r : List ℚ × Option ℕ → List ℚ × Option ℕ → Prop)
     (p : List ℚ × Option ℕ) : Set (List ℚ × Option ℕ) :=
   {q | r p q ∧ q.2 ≠ none ∧ (∀ z, z.2 = none → r p z → r z q → z = p) ∧ ∃ t, r q t ∧ t ≠ q}
 
-/-- Unfolding lemma for `nonMaximalTags`. -/
+/-- Unfolding lemma for {name}`nonMaximalTags`. -/
 private theorem mem_nonMaximalTags {r : List ℚ × Option ℕ → List ℚ × Option ℕ → Prop}
     {p q : List ℚ × Option ℕ} : q ∈ nonMaximalTags r p ↔
       r p q ∧ q.2 ≠ none ∧ (∀ z, z.2 = none → r p z → r z q → z = p) ∧ ∃ t, r q t ∧ t ≠ q :=
   Iff.rfl
 
-/-- The non-maximal tags of `(x, none)` are the tags `(x, some k)` with `k ≤ χ x`. -/
+/-- The non-maximal tags of {lean}`(x, none)` are the tags {forward_lean}`(x, some k)` with
+$`k \le \chi x`. -/
 private theorem nonMaximalTags_unravelTreeRel (x : List ℚ) :
     nonMaximalTags (unravelTreeRel χ) (x, none) = (fun k => (x, some k)) '' Iic (χ x) := by
   ext ⟨y, o⟩
@@ -410,8 +429,8 @@ private theorem nonMaximalTags_unravelTreeRel (x : List ℚ) :
     · rw [unravelTreeRel_some_some, tagLE_iff]
       exact ⟨rfl, by omega⟩
 
-/-- **The colour is recovered from the tagged tree**: the node `(x, none)` has exactly `χ x + 1`
-non-maximal tags. -/
+/-- *The colour is recovered from the tagged tree*: the node {lean}`(x, none)` has exactly
+{lean}`χ x + 1` non-maximal tags. -/
 private theorem ncard_nonMaximalTags_unravelTreeRel (x : List ℚ) :
     (nonMaximalTags (unravelTreeRel χ) (x, none)).ncard = χ x + 1 := by
   rw [nonMaximalTags_unravelTreeRel, ncard_image_of_injective _ (fun a b h => by simpa using h),
@@ -436,9 +455,11 @@ private theorem image_nonMaximalTags (f : List ℚ × Option ℕ ≃ List ℚ ×
     obtain ⟨t, rfl⟩ := f.surjective t
     exact ⟨t, (hf _ _).1 ht, fun h => hne (h ▸ rfl)⟩
 
-/-- **Isomorphisms of tagged trees give parent- and colour-preserving bijections.** A bijection
-`f` of `List ℚ × Option ℕ` carrying the tagged tree for `χ` to the tagged tree for `χ'` gives a
-bijection `Ψ` of `List ℚ` with `Ψ x.dropLast = (Ψ x).dropLast` and `χ' ∘ Ψ = χ`. -/
+/-- *Isomorphisms of tagged trees give parent- and colour-preserving bijections.* A bijection
+{lean}`f` of {lean}`List ℚ × Option ℕ` carrying the tagged tree for {lean}`χ` to the tagged tree for
+{lean}`χ'` gives a bijection $`\Psi` of {lean}`List ℚ` with
+{lean}`fun (Ψ : Equiv.Perm (List ℚ)) (x : List ℚ) => Ψ x.dropLast = (Ψ x).dropLast` and
+$`\chi' \circ \Psi = \chi`. -/
 theorem exists_perm_of_unravelTreeRel (f : List ℚ × Option ℕ ≃ List ℚ × Option ℕ)
     (hf : ∀ p q, unravelTreeRel χ' (f p) (f q) ↔ unravelTreeRel χ p q) :
     ∃ Ψ : Equiv.Perm (List ℚ), (∀ x, Ψ x.dropLast = (Ψ x).dropLast) ∧ ∀ x, χ' (Ψ x) = χ x := by
@@ -465,7 +486,7 @@ theorem exists_perm_of_unravelTreeRel (f : List ℚ × Option ℕ ≃ List ℚ �
       ncard_nonMaximalTags_unravelTreeRel] at h
     omega
 
-/-- **Isomorphic images come from isomorphic codes.** -/
+/-- *Isomorphic images come from isomorphic codes.* -/
 theorem isoSetoid_of_isoSetoid_unravelTreeCode {c d : RelationalConfiguration Language.graph ℕ}
     (h : isoSetoid Language.order ℕ (unravelTreeCode c) (unravelTreeCode d)) :
     isoSetoid Language.graph ℕ c d := by
@@ -481,16 +502,17 @@ theorem isoSetoid_of_isoSetoid_unravelTreeCode {c d : RelationalConfiguration La
   obtain ⟨Ψ, hΨ, hχ⟩ := exists_perm_of_unravelTreeRel f hf
   exact Setoid.symm' _ <| isoSetoid_iff_exists_perm_dropLast_unravelColor.2 ⟨Ψ, hΨ, funext hχ⟩
 
-/-- **`unravelTreeCode` reduces isomorphism of graph codes to isomorphism of coded trees**: for
-all codes `c` and `d` of the language of graphs, simple graphs or not, the images are isomorphic
-exactly when `c` and `d` are. -/
+/-- *{name}`unravelTreeCode` reduces isomorphism of graph codes to isomorphism of coded trees*: for
+all codes {lean}`c` and {lean}`d` of the language of graphs, simple graphs or not, the images are
+isomorphic exactly when {lean}`c` and {lean}`d` are. -/
 theorem isoSetoid_unravelTreeCode_iff {c d : RelationalConfiguration Language.graph ℕ} :
     isoSetoid Language.order ℕ (unravelTreeCode c) (unravelTreeCode d) ↔
       isoSetoid Language.graph ℕ c d :=
   ⟨isoSetoid_of_isoSetoid_unravelTreeCode, isoSetoid_unravelTreeCode⟩
 
-/-- **Countable trees are Borel complete** (Friedman–Stanley): the continuous map
-`unravelTreeCode` reduces isomorphism on `graphClass` to isomorphism on `treeClass`. -/
+/-- *Countable trees are Borel complete* (Friedman–Stanley): the continuous map
+{name}`unravelTreeCode` reduces isomorphism on {name}`graphClass` to isomorphism on
+{name}`treeClass`. -/
 theorem borelComplete_treeClass : BorelComplete (treeClass (V := ℕ)) :=
   borelComplete_graphClass.of_borelReducible <|
     borelReducible_classIso_of_mapsTo continuous_unravelTreeCode.measurable

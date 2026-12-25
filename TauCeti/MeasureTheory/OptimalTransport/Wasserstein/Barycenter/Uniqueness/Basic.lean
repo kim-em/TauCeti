@@ -9,33 +9,38 @@ public import TauCeti.MeasureTheory.Measure.FrechetMean.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Mixture.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Wasserstein barycenters
 
-For a fixed law `μ`, the map `ν ↦ W_p(μ, ν) ^ p` is convex along mixtures `a • ν₀ + b • ν₁`
-(`TauCeti.wassersteinEDist_smul_add_smul_rpow_le`), and *strictly* convex as soon as the optimal
-plans out of `μ` are induced by maps (`TauCeti.wassersteinEDist_smul_add_smul_rpow_lt`).
+For a fixed law $`\mu`, the map $`\nu \mapsto W_p(\mu, \nu)^p` is convex along mixtures
+$`a \cdot \nu_0 + b \cdot \nu_1` ({name}`TauCeti.wassersteinEDist_smul_add_smul_rpow_le`), and
+_strictly_ convex as soon as the optimal plans out of $`\mu` are induced by maps
+({name}`TauCeti.wassersteinEDist_smul_add_smul_rpow_lt`).
 
-Strict convexity gives uniqueness of Wasserstein barycenters. If `ν₀` and `ν₁` are two Fréchet
-barycenters of a law `P` on `P_p(X)`, the mixture `2⁻¹ • ν₀ + 2⁻¹ • ν₁` has Fréchet value at most
-their common minimal value, so the convexity inequality is an equality for `P`-almost every input
-law. If `P` gives positive mass to input laws whose optimal plans are induced by maps, one of
-them sees a strict inequality unless `ν₀ = ν₁`. The quadratic Euclidean case, where Brenier's
-theorem supplies the maps for absolutely continuous input laws, is
-`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Barycenter.Uniqueness.Euclidean`.
+Strict convexity gives uniqueness of Wasserstein barycenters. If $`\nu_0` and $`\nu_1` are two
+Fréchet barycenters of a law $`P` on $`P_p(X)`, the mixture
+$`2^{-1} \cdot \nu_0 + 2^{-1} \cdot \nu_1` has Fréchet value at most their common minimal value, so
+the convexity inequality is an equality for $`P`-almost every input law. If $`P` gives positive mass
+to input laws whose optimal plans are induced by maps, one of them sees a strict inequality unless
+$`\nu_0 = \nu_1`. The quadratic Euclidean case, where Brenier's theorem supplies the maps for
+absolutely continuous input laws, is
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Barycenter.Uniqueness.Euclidean`.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.subsingleton_frechetBarycenters` — on a Polish metric space and for
-  `1 ≤ p < ∞`, a law on `P_p(X)` that gives positive mass to input laws whose optimal plans are
-  induced by maps has at most one Fréchet barycenter.
+* {forward}`TauCeti.WassersteinSpace.subsingleton_frechetBarycenters` — on a Polish metric space and
+  for $`1 \le p < \infty`, a law on $`P_p(X)` that gives positive mass to input laws whose optimal
+  plans are induced by maps has at most one Fréchet barycenter.
 
 ## References
 
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43
   (2011), 904--924, for uniqueness of finite quadratic barycenters.
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Related Fields 168 (2017), 901--917, for the population version.
 -/
 
@@ -55,10 +60,11 @@ section Polish
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [CompleteSpace X] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Uniqueness of Wasserstein barycenters.** On a Polish metric space and for `1 ≤ p < ∞`, let
-`P` be a law on `P_p(X)` that gives positive mass to the input laws `m` out of which every optimal
-plan for the cost `edist ^ p` to a law of `P_p(X)` is the graph plan of a map. Then `P` has at
-most one `p`-Fréchet barycenter in `P_p(X)`. -/
+/-- *Uniqueness of Wasserstein barycenters.* On a Polish metric space and for $`1 \le p < \infty`,
+let {lean}`P` be a law on $`P_p(X)` that gives positive mass to the input laws $`m` out of which
+every optimal plan for the cost {lean}`fun z : X × X ↦ edist z.1 z.2 ^ p.toReal` to a law of
+$`P_p(X)` is the graph plan of a map. Then {lean}`P` has at most one {lean}`p`-Fréchet barycenter in
+$`P_p(X)`. -/
 theorem subsingleton_frechetBarycenters (hp : p ≠ ∞) {P : Measure (WassersteinSpace p X)}
     (hP : P {m : WassersteinSpace p X | ∀ (ν : WassersteinSpace p X) (π : Measure (X × X)),
       IsOptimalCoupling (fun z : X × X ↦ edist z.1 z.2 ^ p.toReal) π

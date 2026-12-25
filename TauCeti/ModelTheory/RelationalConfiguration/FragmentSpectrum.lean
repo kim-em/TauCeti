@@ -15,104 +15,131 @@ import TauCeti.Data.Setoid.Basic
 import TauCeti.ModelTheory.Scott.Formula
 import TauCeti.SetTheory.Cardinal.AlephOne
 import TauCeti.SetTheory.Descriptive.Silver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fragment type spectra of relational configurations
 
-Fix a relational language `L`, a fragment `F : FirstOrder.Language.Fragment L`, and an arity
-`n : ℕ`. On any carrier `V`, a relational configuration `c : RelationalConfiguration L V` and a
-tuple `a : Fin n → V` determine a coded fragment type `F.pointedType c a : F.slice n → Prop`, namely
-the realized truth assignment `F.truthAssignment V a` in the decoded structure `c.toStructure`.
-Varying the tuple gives the realized `n`-types `c.realizedTypes F n` of `c` (the structure-level
-`F.realizedTypes V n` evaluated in `c.toStructure`), and varying both `c` across a class
-`C : Set (RelationalConfiguration L V)` and `a` across `Fin n → V` gives the **fragment type
-spectrum** `F.typeSpectrum n C`.
+Fix a relational language $`L`, a fragment $`F`, a {name}`FirstOrder.Language.Fragment` of $`L`, and
+an arity $`n : \mathbb{N}`. On any carrier $`V`, a relational configuration $`c`, a
+{name}`TauCeti.RelationalConfiguration` of $`L` on $`V` and a tuple $`a` of type
+{forward_lean}`Fin n → V` determine a coded fragment type
+{forward}`FirstOrder.Language.Fragment.pointedType` of $`F`, $`c` and $`a`, a {lean}`Prop`-valued
+function on the slice {name}`FirstOrder.Language.Fragment.slice` of $`F` at $`n`, namely the
+realized truth assignment {name}`FirstOrder.Language.Fragment.truthAssignment` of $`F`, $`V` and
+$`a` in the decoded structure {name}`TauCeti.RelationalConfiguration.toStructure` of $`c`. Varying
+the tuple gives the realized $`n`-types $`\operatorname{realizedTypes}(c, F, n)` of $`c` (the
+structure-level {name}`FirstOrder.Language.Fragment.realizedTypes` of $`F`, $`V` and $`n` evaluated
+in {name}`TauCeti.RelationalConfiguration.toStructure` of $`c`), and varying both $`c` across a
+class $`C`, a {name}`Set` of {name}`TauCeti.RelationalConfiguration`s of $`L` on $`V` and $`a`
+across {forward_lean}`Fin n → V` gives the *fragment type spectrum*
+{forward}`FirstOrder.Language.Fragment.typeSpectrum` of $`F`, $`n` and $`C`.
 
-Two configurations are **spectrum-equivalent** at `(F, n)` (`F.typeSpectrumSetoid V n`) when they
-realize the same `F`-types at arity `n`. Isomorphism of decoded structures transports pointed
-fragment types (`FirstOrder.Language.Equiv.pointedType_comp`) and therefore refines spectrum
-equivalence (`TauCeti.RelationalConfiguration.isoSetoid_le_typeSpectrumSetoid`). When `V` is
-countable, `F.pointedType c a` is measurable in `c` for each tuple `a` and jointly measurable in
-`(c, a)` whenever `V` has measurable singletons; if `F.slice n` is countable,
-`F.typeSpectrumSetoid V n` has Borel graph, with no countability hypothesis on `L`. Moreover, a
-countable slice has quantifier ranks bounded below `ω₁`, so some countable back-and-forth level
-`bfEquivSetoid L V (α + n)` refines `F.typeSpectrumSetoid V n`.
+Two configurations are *spectrum-equivalent* at $`(F, n)`
+({forward}`FirstOrder.Language.Fragment.typeSpectrumSetoid` of $`F`, $`V` and $`n`) when they
+realize the same $`F`-types at arity $`n`. Isomorphism of decoded structures transports pointed
+fragment types ({forward}`FirstOrder.Language.Equiv.pointedType_comp`) and therefore refines
+spectrum equivalence ({forward}`TauCeti.RelationalConfiguration.isoSetoid_le_typeSpectrumSetoid`).
+When $`V` is countable, {forward}`FirstOrder.Language.Fragment.pointedType` of $`F`, $`c` and $`a`
+is measurable in $`c` for each tuple $`a` and jointly measurable in $`(c, a)` whenever $`V` has
+measurable singletons; if the slice {name}`FirstOrder.Language.Fragment.slice` of $`F` at $`n` is
+countable, {forward}`FirstOrder.Language.Fragment.typeSpectrumSetoid` of $`F`, $`V` and $`n` has
+Borel graph, with no countability hypothesis on $`L`. Moreover, a countable slice has quantifier
+ranks bounded below $`\omega_1`, so some countable back-and-forth level
+$`\operatorname{bfEquivSetoid}(L, V, \alpha + n)` refines
+{forward}`FirstOrder.Language.Fragment.typeSpectrumSetoid` of $`F`, $`V` and $`n`.
 
 Combining spectrum equivalence with Silver's dichotomy and canonical Scott formulas yields two
-complementary characterizations on a countable carrier `V`:
+complementary characterizations on a countable carrier $`V`:
 
-* **Forward direction.** If `C` meets countably many classes at every countable back-and-forth
-  level, then `F.typeSpectrum n C` is countable for every fragment with countable `n`-slice, with
-  no Borelness assumption on `C` and no countability assumption on `L`
-  (`TauCeti.RelationalConfiguration.countable_typeSpectrum_of_countable_bfEquivSetoid`). In a
-  countable relational vocabulary, Silver's theorem applied directly to `F.typeSpectrumSetoid V n`
-  on a Borel class `C` shows that either `F.typeSpectrum n C` is countable or `C` carries a Cantor
-  (and hence perfect) antichain of pairwise non-isomorphic configurations
-  (`TauCeti.RelationalConfiguration.countable_typeSpectrum_or_hasCantorAntichainOn`), so thinness
-  of `C` forces `F.typeSpectrum n C` to be countable.
-* **Converse direction.** In a countable relational vocabulary, if `F.typeSpectrum n C` is countable
-  for every countable fragment `F` and every arity `n`, transfinite induction along countable levels
-  using `Fragment.firstOrder L` at depth `0` and canonical Scott formulas (together with their
-  one-variable existential closures at successors) shows that `bfTupleSetoid` on `C` has countably
-  many classes at every countable depth `α < ω₁` and every arity `n`
-  (`TauCeti.RelationalConfiguration.countable_quotient_bfTupleSetoid_of_countable_typeSpectrum`).
-  Uniform back-and-forth separation then rules out Cantor antichains and makes `C` thin, with no
-  Borelness or invariance assumption on `C`. Together with the forward direction, a Borel class `C`
-  is thin for isomorphism if and only if every countable fragment has a countable type spectrum on
-  `C` at every arity (`TauCeti.RelationalConfiguration.isThinOn_iff_countable_typeSpectrum`).
+* *Forward direction.* If $`C` meets countably many classes at every countable back-and-forth level,
+  then {forward}`FirstOrder.Language.Fragment.typeSpectrum` of $`F`, $`n` and $`C` is countable for
+  every fragment with countable $`n`-slice, with no Borelness assumption on $`C` and no countability
+  assumption on $`L`
+  ({forward}`TauCeti.RelationalConfiguration.countable_typeSpectrum_of_countable_bfEquivSetoid`). In
+  a countable relational vocabulary, Silver's theorem applied directly to
+  {forward}`FirstOrder.Language.Fragment.typeSpectrumSetoid` of $`F`, $`V` and $`n` on a Borel class
+  $`C` shows that either {forward}`FirstOrder.Language.Fragment.typeSpectrum` of $`F`, $`n` and $`C`
+  is countable or $`C` carries a Cantor (and hence perfect) antichain of pairwise non-isomorphic
+  configurations
+  ({forward}`TauCeti.RelationalConfiguration.countable_typeSpectrum_or_hasCantorAntichainOn`), so
+  thinness of $`C` forces {forward}`FirstOrder.Language.Fragment.typeSpectrum` of $`F`, $`n` and
+  $`C` to be countable.
+* *Converse direction.* In a countable relational vocabulary, if
+  {forward}`FirstOrder.Language.Fragment.typeSpectrum` of $`F`, $`n` and $`C` is countable for every
+  countable fragment $`F` and every arity $`n`, transfinite induction along countable levels using
+  {forward_lean (ns := FirstOrder.Language.Fragment)}`Fragment.firstOrder L` at depth $`0` and
+  canonical Scott formulas (together with their one-variable existential closures at successors)
+  shows that {forward_lean (ns := TauCeti.RelationalConfiguration)}`bfTupleSetoid` on $`C` has
+  countably many classes at every countable depth $`\alpha < \omega_1` and every arity $`n`
+  ({forward}`TauCeti.RelationalConfiguration.countable_quotient_bfTupleSetoid_of_countable_typeSpectrum`).
+  Uniform back-and-forth separation then rules out Cantor antichains and makes $`C` thin, with no
+  Borelness or invariance assumption on $`C`. Together with the forward direction, a Borel class
+  $`C` is thin for isomorphism if and only if every countable fragment has a countable type spectrum
+  on $`C` at every arity
+  ({forward}`TauCeti.RelationalConfiguration.isThinOn_iff_countable_typeSpectrum`).
 
 ## Main definitions
 
-* `FirstOrder.Language.Fragment.pointedType`: the coded fragment type `F.slice n → Prop` of a tuple
-  in a relational configuration.
-* `TauCeti.RelationalConfiguration.realizedTypes`: the fragment `n`-types realized in the structure
-  decoded from a single configuration.
-* `FirstOrder.Language.Fragment.typeSpectrum`: the fragment `n`-types realized across a set of
-  configurations.
-* `FirstOrder.Language.Fragment.typeSpectrumSetoid`: equivalence of configurations by having the
-  same realized fragment `n`-types.
+* {forward}`FirstOrder.Language.Fragment.pointedType`: the coded fragment type
+  $`\operatorname{slice}_F(n) \to \mathrm{Prop}` of a tuple in a relational configuration.
+* {forward}`TauCeti.RelationalConfiguration.realizedTypes`: the fragment $`n`-types realized in the
+  structure decoded from a single configuration.
+* {forward}`FirstOrder.Language.Fragment.typeSpectrum`: the fragment $`n`-types realized across a
+  set of configurations.
+* {forward}`FirstOrder.Language.Fragment.typeSpectrumSetoid`: equivalence of configurations by
+  having the same realized fragment $`n`-types.
 
 ## Main results
 
-* `FirstOrder.Language.Fragment.measurable_pointedType_left` and
-  `FirstOrder.Language.Fragment.measurable_pointedType`: measurability in the configuration and
-  joint measurability in the configuration and tuple.
-* `FirstOrder.Language.Equiv.pointedType_comp` and
-  `TauCeti.RelationalConfiguration.realizedTypes_perm_smul`: transport of coded fragment types along
-  isomorphisms and invariance of realized-type sets under the logic action.
-* `TauCeti.RelationalConfiguration.countable_image_mem_modelsOf_of_countable_typeSpectrum`: a
-  countable arity-`0` spectrum for `Fragment.ofTheory (Set.range θ)` forces countably many realized
-  sentence truth sequences for `θ`.
-* `TauCeti.RelationalConfiguration.isoSetoid_le_typeSpectrumSetoid`,
-  `TauCeti.RelationalConfiguration.bfEquivSetoid_le_typeSpectrumSetoid`, and
-  `TauCeti.RelationalConfiguration.measurableSet_setOf_typeSpectrumSetoid`: refinement by
+* {forward}`FirstOrder.Language.Fragment.measurable_pointedType_left` and
+  {forward}`FirstOrder.Language.Fragment.measurable_pointedType`: measurability in the configuration
+  and joint measurability in the configuration and tuple.
+* {forward}`FirstOrder.Language.Equiv.pointedType_comp` and
+  {forward}`TauCeti.RelationalConfiguration.realizedTypes_perm_smul`: transport of coded fragment
+  types along isomorphisms and invariance of realized-type sets under the logic action.
+* {forward}`TauCeti.RelationalConfiguration.countable_image_mem_modelsOf_of_countable_typeSpectrum`:
+  a countable arity-$`0` spectrum for
+  {forward_lean (ns := FirstOrder.Language.Fragment)}`Fragment.ofTheory (Set.range θ)` forces
+  countably many realized sentence truth sequences for $`\theta`.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_le_typeSpectrumSetoid`,
+  {forward}`TauCeti.RelationalConfiguration.bfEquivSetoid_le_typeSpectrumSetoid`, and
+  {forward}`TauCeti.RelationalConfiguration.measurableSet_setOf_typeSpectrumSetoid`: refinement by
   isomorphism and by back-and-forth levels, and Borelness of spectrum equivalence.
-* `TauCeti.RelationalConfiguration.countable_typeSpectrum_or_hasCantorAntichainOn`: Silver's
-  dichotomy for fragment type spectra on Borel classes.
-* `TauCeti.RelationalConfiguration.countable_quotient_bfTupleSetoid_of_countable_typeSpectrum` and
-  `TauCeti.RelationalConfiguration.isThinOn_iff_countable_typeSpectrum`: countable fragment spectra
-  at all arities bound all countable back-and-forth tuple quotients and characterize thin Borel
-  classes.
+* {forward}`TauCeti.RelationalConfiguration.countable_typeSpectrum_or_hasCantorAntichainOn`:
+  Silver's dichotomy for fragment type spectra on Borel classes.
+* {forward}`TauCeti.RelationalConfiguration.countable_quotient_bfTupleSetoid_of_countable_typeSpectrum`
+  and {forward}`TauCeti.RelationalConfiguration.isThinOn_iff_countable_typeSpectrum`: countable
+  fragment spectra at all arities bound all countable back-and-forth tuple quotients and
+  characterize thin Borel classes.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 1
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 1
   (countable fragments and fragment types) and the chapters on the space of countable models and
   Vaught counterexamples (scattered classes).
-* M. Morley, *The number of countable models*, J. Symbolic Logic 35 (1970), 14–18.
+* M. Morley, _The number of countable models_, J. Symbolic Logic 35 (1970), 14–18.
 * J. H. Silver, *Counting the number of equivalence classes of Borel and coanalytic equivalence
   relations*, Annals of Mathematical Logic 18 (1980), 1–28.
-* Related formalizations appear in Cameron Freer's `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, `InfinitaryLogic/Descriptive/FragmentSpectrum.lean`,
-  `InfinitaryLogic/Descriptive/RealizedSpectrum.lean`, and
-  `InfinitaryLogic/Conditional/FragmentSpectrumThin.lean` (Apache-2.0).
-* Divergences from that source: `pointedType` is the computable `Prop`-valued truth assignment on
-  `F.slice n` over an arbitrary carrier `V`; Borelness of spectrum equivalence and the forward
-  bound from countable back-and-forth levels impose no countability hypothesis on `L`; Silver's
+* Related formalizations appear in Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  [InfinitaryLogic/Descriptive/FragmentSpectrum.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/FragmentSpectrum.lean),
+  [InfinitaryLogic/Descriptive/RealizedSpectrum.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/RealizedSpectrum.lean),
+  and
+  [InfinitaryLogic/Conditional/FragmentSpectrumThin.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Conditional/FragmentSpectrumThin.lean)
+  (Apache-2.0).
+* Divergences from that source:
+  {forward (full := FirstOrder.Language.Fragment.pointedType)}`pointedType` is the computable
+  {lean}`Prop`-valued truth assignment on the slice {name}`FirstOrder.Language.Fragment.slice` of
+  $`F` at $`n` over an arbitrary carrier $`V`; Borelness of spectrum equivalence and the forward
+  bound from countable back-and-forth levels impose no countability hypothesis on $`L`; Silver's
   theorem is discharged unconditionally on arbitrary countable carriers; and the converse from
   countable fragment spectra to countable level quotients and thinness is proved unconditionally on
-  the class `C` via canonical Scott formulas and uniform back-and-forth separation, without
-  Borelness of `C` or López–Escobar separation.
+  the class $`C` via canonical Scott formulas and uniform back-and-forth separation, without
+  Borelness of $`C` or López–Escobar separation.
 -/
 
 public section
@@ -130,14 +157,15 @@ namespace Fragment
 
 /-! ### Coded pointed fragment types -/
 
-/-- The **coded fragment type** of a tuple `a : Fin n → V` in a configuration
-`c : RelationalConfiguration L V`: the realized truth assignment of `a` on `F.slice n` in the
-decoded structure `c.toStructure`. -/
+/-- The *coded fragment type* of a tuple {lean}`a : Fin n → V` in a configuration
+{lean}`c : RelationalConfiguration L V`: the realized truth assignment of {lean}`a` on
+{lean}`F.slice n` in the decoded structure {lean}`c.toStructure`. -/
 def pointedType (F : Fragment L) (c : RelationalConfiguration L V) {n : ℕ} (a : Fin n → V) :
     F.slice n → Prop :=
   @Fragment.truthAssignment L F V c.toStructure n a
 
-/-- Evaluating `F.pointedType c a` at a slice member tests realization in `c.toStructure`. -/
+/-- Evaluating {lean}`F.pointedType c a` at a slice member tests realization in
+{lean}`c.toStructure`. -/
 @[simp]
 theorem pointedType_apply (F : Fragment L) (c : RelationalConfiguration L V) (a : Fin n → V)
     (φ : F.slice n) :
@@ -145,20 +173,21 @@ theorem pointedType_apply (F : Fragment L) (c : RelationalConfiguration L V) (a 
       @BoundedFormulaInf.Realize L ℕ Empty V c.toStructure n φ.val Empty.elim a :=
   @truthAssignment_apply L V c.toStructure n F a φ
 
-/-- `F.pointedType c a` is `F.truthAssignment` in the decoded structure `c.toStructure`. -/
+/-- {lean}`F.pointedType c a` is {lean}`F.truthAssignment` in the decoded structure
+{lean}`c.toStructure`. -/
 theorem pointedType_eq_truthAssignment (F : Fragment L) (c : RelationalConfiguration L V)
     (a : Fin n → V) :
     F.pointedType c a = @Fragment.truthAssignment L F V c.toStructure n a :=
   (rfl)
 
-/-- On the slice, `F.pointedType c a` records membership in
-`@fragmentType L F V c.toStructure n a`. -/
+/-- On the slice, {lean}`F.pointedType c a` records membership in
+{lean}`@fragmentType L F V c.toStructure n a`. -/
 theorem pointedType_iff_mem_fragmentType (F : Fragment L) (c : RelationalConfiguration L V)
     (a : Fin n → V) (φ : F.slice n) :
     F.pointedType c a φ ↔ φ.val ∈ @fragmentType L F V c.toStructure n a :=
   @truthAssignment_iff_mem_fragmentType L V c.toStructure n F a φ
 
-/-- Restricting to a smaller fragment precomposes `pointedType` with the slice inclusion. -/
+/-- Restricting to a smaller fragment precomposes {name}`pointedType` with the slice inclusion. -/
 theorem pointedType_restrict {A B : Fragment L} (hAB : A ≤ B) (c : RelationalConfiguration L V)
     (a : Fin n → V) :
     A.pointedType c a = B.pointedType c a ∘ Set.inclusion (slice_mono hAB n) :=
@@ -183,8 +212,8 @@ theorem pointedType_eq_iff {F : Fragment L}
   pointedType_eq_iff_fragmentType_eq.trans
     (@fragmentType_eq_iff L V W c.toStructure d.toStructure F n a b)
 
-/-- Encoding a relational structure along a bijection transports `truthAssignment` to
-`pointedType`. -/
+/-- Encoding a relational structure along a bijection transports {name}`truthAssignment` to
+{name}`pointedType`. -/
 @[simp]
 theorem pointedType_encodeVia {M : Type w'} [L.Structure M]
     (F : Fragment L) (f : M ≃ V) (a : Fin n → M) :
@@ -192,8 +221,8 @@ theorem pointedType_encodeVia {M : Type w'} [L.Structure M]
   rw [pointedType_eq_truthAssignment, Equiv.toStructure_encodeVia]
   exact @Equiv.truthAssignment_comp L V M f.inducedStructure _ n f.inducedStructureEquiv F a
 
-/-- Encoding a relational structure on its own carrier transports `truthAssignment` to
-`pointedType`. -/
+/-- Encoding a relational structure on its own carrier transports {name}`truthAssignment` to
+{name}`pointedType`. -/
 @[simp]
 theorem pointedType_ofStructure {M : Type w} [L.Structure M]
     (F : Fragment L) (a : Fin n → M) :
@@ -209,9 +238,10 @@ theorem pointedType_perm_smul (F : Fragment L) (σ : Equiv.Perm V)
   rw [perm_smul_eq_encodeVia, @pointedType_encodeVia L _ V n V c.toStructure F σ a,
     ← F.pointedType_eq_truthAssignment]
 
-/-- On a countable carrier in a relational language, `F.pointedType c a` is measurable in the
-configuration `c` for each fixed tuple `a`, with no countability hypothesis on `L` or `F` and no
-measurable-space structure on `V`. -/
+/-- On a countable carrier in a relational language,
+{forward}`FirstOrder.Language.Fragment.pointedType` of $`F`, $`c` and $`a` is measurable in the
+configuration $`c` for each fixed tuple {lean}`a`, with no countability hypothesis on {lean}`L` or
+{lean}`F` and no measurable-space structure on {lean}`V`. -/
 @[fun_prop]
 theorem measurable_pointedType_left [Countable V] (F : Fragment L)
     (a : Fin n → V) :
@@ -219,8 +249,9 @@ theorem measurable_pointedType_left [Countable V] (F : Fragment L)
   refine Measurable.of_eval fun φ => measurableSet_setOfPred.1 ?_
   simpa only [pointedType_apply] using measurableSet_setOf_realize φ.val Empty.elim a
 
-/-- On a countable carrier with measurable singletons (such as `ℕ` or `Fin m`) in a relational
-language, `F.pointedType` is jointly measurable in the configuration and the tuple. -/
+/-- On a countable carrier with measurable singletons (such as $`\mathbb{N}` or
+{forward_lean}`Fin m`) in a relational language, {lean}`F.pointedType` is jointly measurable in the
+configuration and the tuple. -/
 @[fun_prop]
 theorem measurable_pointedType [Countable V] [MeasurableSpace V]
     [MeasurableSingletonClass V] (F : Fragment L) :
@@ -250,18 +281,21 @@ variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} {W : Type w'} {n : 
 
 /-! ### Realized fragment types of one configuration -/
 
-/-- The fragment `n`-types realized by `n`-tuples in the structure decoded from `c`. -/
+/-- The fragment {lean}`n`-types realized by {lean}`n`-tuples in the structure decoded from
+{lean}`c`. -/
 def realizedTypes (c : RelationalConfiguration L V) (F : Fragment L) (n : ℕ) :
     Set (F.slice n → Prop) :=
   @Fragment.realizedTypes L F V c.toStructure n
 
-/-- `c.realizedTypes F n` is `F.realizedTypes V n` in the decoded structure `c.toStructure`. -/
+/-- {lean}`c.realizedTypes F n` is {name}`FirstOrder.Language.Fragment.realizedTypes` of $`F`, $`V`
+and $`n` in the decoded structure {lean}`c.toStructure`. -/
 theorem realizedTypes_def (c : RelationalConfiguration L V) (F : Fragment L) (n : ℕ) :
     c.realizedTypes F n = @Fragment.realizedTypes L F V c.toStructure n :=
   (rfl)
 
-/-- A truth assignment on `F.slice n` is realized in `c` exactly when it is `F.pointedType c a` for
-some `n`-tuple `a`. -/
+/-- A truth assignment on {lean}`F.slice n` is realized in {lean}`c` exactly when it is
+{forward}`FirstOrder.Language.Fragment.pointedType` of $`F`, $`c` and $`a` for some {lean}`n`-tuple
+$`a`. -/
 @[simp]
 theorem mem_realizedTypes {c : RelationalConfiguration L V} {F : Fragment L}
     {p : F.slice n → Prop} :
@@ -269,7 +303,8 @@ theorem mem_realizedTypes {c : RelationalConfiguration L V} {F : Fragment L}
   rw [realizedTypes_def, @Fragment.mem_realizedTypes L V c.toStructure F n p]
   exact exists_congr fun a => by rw [F.pointedType_eq_truthAssignment]
 
-/-- Encoding a relational structure along a bijection preserves its realized fragment `n`-types. -/
+/-- Encoding a relational structure along a bijection preserves its realized fragment
+{lean}`n`-types. -/
 @[simp]
 theorem realizedTypes_encodeVia {M : Type w'} [L.Structure M]
     (f : M ≃ V) (F : Fragment L) (n : ℕ) :
@@ -277,14 +312,15 @@ theorem realizedTypes_encodeVia {M : Type w'} [L.Structure M]
   rw [realizedTypes_def, Equiv.toStructure_encodeVia]
   exact (@Equiv.realizedTypes_eq L M V _ f.inducedStructure f.inducedStructureEquiv F n).symm
 
-/-- Encoding a relational structure on its own carrier preserves its realized fragment `n`-types. -/
+/-- Encoding a relational structure on its own carrier preserves its realized fragment
+{lean}`n`-types. -/
 @[simp]
 theorem realizedTypes_ofStructure {M : Type w} [L.Structure M]
     (F : Fragment L) (n : ℕ) :
     (ofStructure L M).realizedTypes F n = F.realizedTypes M n := by
   rw [← Equiv.encodeVia_refl, realizedTypes_encodeVia]
 
-/-- Relabelling by a permutation leaves the realized fragment `n`-types unchanged. -/
+/-- Relabelling by a permutation leaves the realized fragment {lean}`n`-types unchanged. -/
 @[simp]
 theorem realizedTypes_perm_smul (σ : Equiv.Perm V) (c : RelationalConfiguration L V)
     (F : Fragment L) (n : ℕ) :
@@ -300,45 +336,50 @@ variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} {n : ℕ}
 
 /-! ### Fragment type spectra across a class of configurations -/
 
-/-- The **arity-`n` type spectrum** of a fragment `F` across a set `C` of relational configurations
-on `V`: the truth assignments on `F.slice n` realized by `n`-tuples in members of `C`. -/
+/-- The *arity-{lean}`n` type spectrum* of a fragment {lean}`F` across a set {lean}`C` of relational
+configurations on {lean}`V`: the truth assignments on {lean}`F.slice n` realized by {lean}`n`-tuples
+in members of {lean}`C`. -/
 def typeSpectrum (F : Fragment L) (n : ℕ) (C : Set (RelationalConfiguration L V)) :
     Set (F.slice n → Prop) :=
   ⋃ c ∈ C, c.realizedTypes F n
 
-/-- `F.typeSpectrum n C` is the union of `c.realizedTypes F n` over `c ∈ C`. -/
+/-- {lean}`F.typeSpectrum n C` is the union of $`\operatorname{realizedTypes}(c, F, n)` over
+$`c \in C`. -/
 theorem typeSpectrum_def (F : Fragment L) (n : ℕ) (C : Set (RelationalConfiguration L V)) :
     F.typeSpectrum n C = ⋃ c ∈ C, c.realizedTypes F n :=
   (rfl)
 
-/-- A truth assignment lies in `F.typeSpectrum n C` iff it is realized in some member of `C`. -/
+/-- A truth assignment lies in {lean}`F.typeSpectrum n C` iff it is realized in some member of
+{lean}`C`. -/
 theorem mem_typeSpectrum_iff_mem_realizedTypes {F : Fragment L}
     {C : Set (RelationalConfiguration L V)} {p : F.slice n → Prop} :
     p ∈ F.typeSpectrum n C ↔ ∃ c ∈ C, p ∈ c.realizedTypes F n := by
   simp only [typeSpectrum_def, Set.mem_iUnion, exists_prop]
 
-/-- A truth assignment lies in `F.typeSpectrum n C` iff it is `F.pointedType c a` for some `c ∈ C`
-and `a : Fin n → V`. -/
+/-- A truth assignment lies in {lean}`F.typeSpectrum n C` iff it is
+{forward}`FirstOrder.Language.Fragment.pointedType` of $`F`, $`c` and $`a` for some $`c \in C` and
+$`a` of type {forward_lean}`Fin n → V`. -/
 @[simp]
 theorem mem_typeSpectrum {F : Fragment L} {C : Set (RelationalConfiguration L V)}
     {p : F.slice n → Prop} :
     p ∈ F.typeSpectrum n C ↔ ∃ c ∈ C, ∃ a : Fin n → V, F.pointedType c a = p := by
   simp only [mem_typeSpectrum_iff_mem_realizedTypes, RelationalConfiguration.mem_realizedTypes]
 
-/-- The pointed type of a tuple in a member of `C` belongs to `F.typeSpectrum n C`. -/
+/-- The pointed type of a tuple in a member of {lean}`C` belongs to {lean}`F.typeSpectrum n C`. -/
 theorem pointedType_mem_typeSpectrum (F : Fragment L) {C : Set (RelationalConfiguration L V)}
     {c : RelationalConfiguration L V} (hc : c ∈ C) (a : Fin n → V) :
     F.pointedType c a ∈ F.typeSpectrum n C :=
   mem_typeSpectrum.2 ⟨c, hc, a, rfl⟩
 
-/-- The realized types of each member of `C` form a subset of `F.typeSpectrum n C`. -/
+/-- The realized types of each member of {lean}`C` form a subset of {lean}`F.typeSpectrum n C`. -/
 theorem realizedTypes_subset_typeSpectrum (F : Fragment L) {C : Set (RelationalConfiguration L V)}
     {c : RelationalConfiguration L V} (hc : c ∈ C) :
     c.realizedTypes F n ⊆ F.typeSpectrum n C := by
   rw [typeSpectrum_def]
   exact Set.subset_biUnion_of_mem (u := fun x => x.realizedTypes F n) hc
 
-/-- At arity `0`, `F.typeSpectrum 0 C` is the image of `C` under `c ↦ F.pointedType c Fin.elim0`. -/
+/-- At arity $`0`, {lean}`F.typeSpectrum 0 C` is the image of {lean}`C` under
+{lean}`fun c : RelationalConfiguration L V => F.pointedType c Fin.elim0`. -/
 theorem typeSpectrum_zero (F : Fragment L) (C : Set (RelationalConfiguration L V)) :
     F.typeSpectrum 0 C = (fun c => F.pointedType c Fin.elim0) '' C := by
   ext p
@@ -380,8 +421,8 @@ theorem typeSpectrum_mono (F : Fragment L) (n : ℕ)
     F.typeSpectrum n C₁ ⊆ F.typeSpectrum n C₂ :=
   Set.biUnion_subset_biUnion_left h
 
-/-- Restricting along a fragment inclusion `A ≤ B` surjects `B.typeSpectrum n C` onto
-`A.typeSpectrum n C`. -/
+/-- Restricting along a fragment inclusion $`A \le B` surjects {lean}`B.typeSpectrum n C` onto
+{lean}`A.typeSpectrum n C`. -/
 theorem image_restrict_typeSpectrum {A B : Fragment L} (hAB : A ≤ B) (n : ℕ)
     (C : Set (RelationalConfiguration L V)) :
     (· ∘ Set.inclusion (slice_mono hAB n)) '' B.typeSpectrum n C = A.typeSpectrum n C := by
@@ -389,8 +430,8 @@ theorem image_restrict_typeSpectrum {A B : Fragment L} (hAB : A ≤ B) (n : ℕ)
   refine Set.iUnion₂_congr fun c _ => ?_
   exact @Fragment.image_restrict_realizedTypes L A B hAB V c.toStructure n
 
-/-- If `B` has a countable arity-`n` type spectrum on `C`, then so does every subfragment
-`A ≤ B`. -/
+/-- If {lean}`B` has a countable arity-{lean}`n` type spectrum on {lean}`C`, then so does every
+subfragment $`A \le B`. -/
 theorem countable_typeSpectrum_of_le {A B : Fragment L} (hAB : A ≤ B)
     {C : Set (RelationalConfiguration L V)} (hB : (B.typeSpectrum n C).Countable) :
     (A.typeSpectrum n C).Countable := by
@@ -422,25 +463,27 @@ theorem typeSpectrum_iUnion_perm_smul (F : Fragment L) (n : ℕ)
 
 /-! ### Spectrum equivalence -/
 
-/-- **Spectrum equivalence** of relational configurations at `(F, n)`: two configurations on `V` are
-related when they realize the exact same set of `F`-types at arity `n`. -/
+/-- *Spectrum equivalence* of relational configurations at $`(F, n)`: two configurations on
+{lean}`V` are related when they realize the exact same set of {lean}`F`-types at arity {lean}`n`. -/
 def typeSpectrumSetoid (F : Fragment L) (V : Type w) (n : ℕ) :
     Setoid (RelationalConfiguration L V) :=
   Setoid.ker fun c => c.realizedTypes F n
 
-/-- `F.typeSpectrumSetoid V n` is the kernel of `c ↦ c.realizedTypes F n`. -/
+/-- {lean}`F.typeSpectrumSetoid V n` is the kernel of
+{lean}`fun c : RelationalConfiguration L V => c.realizedTypes F n`. -/
 theorem typeSpectrumSetoid_def (F : Fragment L) (V : Type w) (n : ℕ) :
     F.typeSpectrumSetoid V n = Setoid.ker fun c => c.realizedTypes F n :=
   (rfl)
 
-/-- Two configurations are spectrum-equivalent at `(F, n)` iff their realized `n`-type sets
+/-- Two configurations are spectrum-equivalent at $`(F, n)` iff their realized {lean}`n`-type sets
 agree. -/
 theorem typeSpectrumSetoid_apply {F : Fragment L} {c d : RelationalConfiguration L V} :
     F.typeSpectrumSetoid V n c d ↔ c.realizedTypes F n = d.realizedTypes F n :=
   Iff.rfl
 
-/-- Explicit back-and-forth characterization of `F.typeSpectrumSetoid V n`: every `n`-tuple on each
-side has its `F`-type matched by some `n`-tuple on the other side. -/
+/-- Explicit back-and-forth characterization of {lean}`F.typeSpectrumSetoid V n`: every
+{lean}`n`-tuple on each side has its {lean}`F`-type matched by some {lean}`n`-tuple on the other
+side. -/
 theorem typeSpectrumSetoid_iff {F : Fragment L} {c d : RelationalConfiguration L V} :
     F.typeSpectrumSetoid V n c d ↔
       (∀ a : Fin n → V, ∃ b : Fin n → V, F.pointedType c a = F.pointedType d b) ∧
@@ -450,7 +493,7 @@ theorem typeSpectrumSetoid_iff {F : Fragment L} {c d : RelationalConfiguration L
     forall_apply_eq_imp_iff]
   exact and_congr (forall_congr' fun a => exists_congr fun b => eq_comm) Iff.rfl
 
-/-- At arity `0`, spectrum equivalence is equality of the pointed types of the empty tuple. -/
+/-- At arity $`0`, spectrum equivalence is equality of the pointed types of the empty tuple. -/
 theorem typeSpectrumSetoid_zero_iff {F : Fragment L} {c d : RelationalConfiguration L V} :
     F.typeSpectrumSetoid V 0 c d ↔ F.pointedType c Fin.elim0 = F.pointedType d Fin.elim0 := by
   rw [typeSpectrumSetoid_apply, RelationalConfiguration.realizedTypes_def,
@@ -479,10 +522,10 @@ variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} {n : ℕ}
 
 /-! ### Arity-zero spectra and sentence truth sequences -/
 
-/-- **Sentence truth sequences from arity-zero fragment spectra.** For any family of sentences
-`θ : ι → L.Sentenceω`, if `Fragment.ofTheory (Set.range θ)` has a countable arity-`0` type spectrum
-on `C`, then `θ` realizes only countably many truth sequences `i ↦ c ∈ modelsOf (θ i)` across
-`C`. -/
+/-- *Sentence truth sequences from arity-zero fragment spectra.* For any family of sentences
+{lean}`θ : ι → L.Sentenceω`, if {lean}`Fragment.ofTheory (Set.range θ)` has a countable arity-$`0`
+type spectrum on {lean}`C`, then {lean}`θ` realizes only countably many truth sequences
+$`i \mapsto c \in \operatorname{modelsOf}(\theta(i))` across {lean}`C`. -/
 theorem countable_image_mem_modelsOf_of_countable_typeSpectrum {ι : Type uι}
     (θ : ι → L.Sentenceω) {C : Set (RelationalConfiguration L V)}
     (h : ((Fragment.ofTheory (Set.range θ)).typeSpectrum 0 C).Countable) :
@@ -510,8 +553,8 @@ theorem isoSetoid_le_typeSpectrumSetoid (F : Fragment L) (V : Type w) (n : ℕ) 
   rw [Fragment.typeSpectrumSetoid_apply, realizedTypes_def, realizedTypes_def]
   exact @Equiv.realizedTypes_eq L V V c.toStructure d.toStructure e F n
 
-/-- At `Fragment.firstOrder L` and arity `0`, spectrum equivalence is elementary equivalence of the
-decoded structures. -/
+/-- At {lean}`Fragment.firstOrder L` and arity $`0`, spectrum equivalence is elementary equivalence
+of the decoded structures. -/
 theorem typeSpectrumSetoid_firstOrder_zero_iff {c d : RelationalConfiguration L V} :
     (Fragment.firstOrder L).typeSpectrumSetoid V 0 c d ↔
       @ElementarilyEquivalent L V V c.toStructure d.toStructure := by
@@ -532,8 +575,8 @@ theorem typeSpectrumSetoid_firstOrder_zero_iff {c d : RelationalConfiguration L 
     obtain ⟨φ, rfl⟩ := Fragment.mem_firstOrder_iff.1 (Fragment.mem_slice.1 hψ)
     exact (hreal c φ).trans ((h φ).trans (hreal d φ).symm)
 
-/-- One-sided tuple matching along `bfEquivSetoid L V (α + n)` for a slice of quantifier rank at
-most `α`. -/
+/-- One-sided tuple matching along {lean}`bfEquivSetoid L V (α + n)` for a slice of quantifier rank
+at most {lean}`α`. -/
 private theorem exists_pointedType_eq_of_bfEquivSetoid {F : Fragment L} {α : Ordinal.{0}}
     (hF : ∀ φ ∈ F.slice n, φ.qrank ≤ α) {c d : RelationalConfiguration L V}
     (hcd : bfEquivSetoid L V (α + n) c d) (a : Fin n → V) :
@@ -552,8 +595,9 @@ private theorem exists_pointedType_eq_of_bfEquivSetoid {F : Fragment L} {α : Or
   exact @BFEquiv.realize_iff_of_qrank_le L V V c.toStructure d.toStructure _ ℕ n φ α a b hab
     (by simpa using hF φ hφ) Empty.elim Empty.elim
 
-/-- **Back-and-forth refinement of spectrum equivalence.** If every formula in `F.slice n` has
-quantifier rank at most `α`, then `bfEquivSetoid L V (α + n)` refines `F.typeSpectrumSetoid V n`. -/
+/-- *Back-and-forth refinement of spectrum equivalence.* If every formula in {lean}`F.slice n` has
+quantifier rank at most {lean}`α`, then {lean}`bfEquivSetoid L V (α + n)` refines
+{lean}`F.typeSpectrumSetoid V n`. -/
 theorem bfEquivSetoid_le_typeSpectrumSetoid (F : Fragment L) (V : Type w) {n : ℕ}
     {α : Ordinal.{0}} (hF : ∀ φ ∈ F.slice n, φ.qrank ≤ α) :
     bfEquivSetoid L V (α + n) ≤ F.typeSpectrumSetoid V n := by
@@ -563,9 +607,10 @@ theorem bfEquivSetoid_le_typeSpectrumSetoid (F : Fragment L) (V : Type w) {n : �
       (exists_pointedType_eq_of_bfEquivSetoid hF ((bfEquivSetoid L V (α + n)).symm hcd) b).imp
         fun _ h => h.symm⟩
 
-/-- **Uniform countable back-and-forth bound for a countable slice.** If `F.slice n` is countable,
-some countable level `β < ω₁` has `bfEquivSetoid L V β ≤ F.typeSpectrumSetoid V n`. No countability
-assumption on `L` or `V` is required. -/
+/-- *Uniform countable back-and-forth bound for a countable slice.* If {lean}`F.slice n` is
+countable, some countable level $`\beta < \omega_1` has
+$`\operatorname{bfEquivSetoid}(L, V, \beta) \le \operatorname{typeSpectrumSetoid}_F(V, n)`. No
+countability assumption on {lean}`L` or {lean}`V` is required. -/
 theorem exists_lt_omega_one_bfEquivSetoid_le_typeSpectrumSetoid {F : Fragment L}
     (hF : (F.slice n).Countable) (V : Type w) :
     ∃ β : Ordinal.{o}, β < ω₁ ∧ bfEquivSetoid L V β ≤ F.typeSpectrumSetoid V n := by
@@ -576,9 +621,9 @@ theorem exists_lt_omega_one_bfEquivSetoid_le_typeSpectrumSetoid {F : Fragment L}
   rw [bfEquivSetoid_lift]
   exact bfEquivSetoid_le_typeSpectrumSetoid F V fun φ hφ => (hlt φ hφ).le
 
-/-- **Spectrum equivalence has Borel graph.** On a countable carrier `V`, whenever `F.slice n` is
-countable, `F.typeSpectrumSetoid V n` has measurable graph in the product σ-algebra. No countability
-assumption on `L` is needed. -/
+/-- *Spectrum equivalence has Borel graph.* On a countable carrier {lean}`V`, whenever
+{lean}`F.slice n` is countable, {lean}`F.typeSpectrumSetoid V n` has measurable graph in the product
+σ-algebra. No countability assumption on {lean}`L` is needed. -/
 theorem measurableSet_setOf_typeSpectrumSetoid [Countable V] {F : Fragment L}
     (hF : (F.slice n).Countable) :
     MeasurableSet {p : RelationalConfiguration L V × RelationalConfiguration L V |
@@ -595,8 +640,8 @@ theorem measurableSet_setOf_typeSpectrumSetoid [Countable V] {F : Fragment L}
   exact (Measurable.forall fun a => Measurable.exists fun b => hpair a b).and
     (Measurable.forall fun b => Measurable.exists fun a => hpair a b)
 
-/-- At arity `0`, `F.typeSpectrum 0 C` is countable if and only if `C` meets countably many classes
-of `F.typeSpectrumSetoid V 0`. -/
+/-- At arity $`0`, {lean}`F.typeSpectrum 0 C` is countable if and only if {lean}`C` meets countably
+many classes of {lean}`F.typeSpectrumSetoid V 0`. -/
 theorem countable_typeSpectrum_zero_iff_countable_quotient {F : Fragment L}
     {C : Set (RelationalConfiguration L V)} :
     (F.typeSpectrum 0 C).Countable ↔
@@ -607,8 +652,9 @@ theorem countable_typeSpectrum_zero_iff_countable_quotient {F : Fragment L}
   rw [F.typeSpectrum_zero, Set.image_eq_range, ← Set.countable_coe_iff, hker,
     (Setoid.quotientKerEquivRange _).countable_iff]
 
-/-- On a countable carrier `V`, if `C` meets countably many classes of `F.typeSpectrumSetoid V n`,
-then `F.typeSpectrum n C` is countable: each class contributes one countable realized-type set. -/
+/-- On a countable carrier {lean}`V`, if {lean}`C` meets countably many classes of
+{lean}`F.typeSpectrumSetoid V n`, then {lean}`F.typeSpectrum n C` is countable: each class
+contributes one countable realized-type set. -/
 theorem countable_typeSpectrum_of_countable_quotient [Countable V] {F : Fragment L}
     {C : Set (RelationalConfiguration L V)}
     (h : Countable (Quotient ((F.typeSpectrumSetoid V n).comap (Subtype.val : C → _)))) :
@@ -623,10 +669,10 @@ theorem countable_typeSpectrum_of_countable_quotient [Countable V] {F : Fragment
   rintro _ ⟨c, rfl⟩
   simpa only [realizedTypes_def] using @Fragment.countable_realizedTypes L F V c.val.toStructure _ n
 
-/-- **Countable back-and-forth levels imply countable fragment spectra.** On a countable carrier
-`V`, if `C` meets countably many classes at every countable back-and-forth level, then
-`F.typeSpectrum n C` is countable whenever `F.slice n` is countable. Neither Borelness of `C` nor
-countability of `L` is assumed. -/
+/-- *Countable back-and-forth levels imply countable fragment spectra.* On a countable carrier
+{lean}`V`, if {lean}`C` meets countably many classes at every countable back-and-forth level, then
+{lean}`F.typeSpectrum n C` is countable whenever {lean}`F.slice n` is countable. Neither Borelness
+of {lean}`C` nor countability of {lean}`L` is assumed. -/
 theorem countable_typeSpectrum_of_countable_bfEquivSetoid [Countable V]
     {C : Set (RelationalConfiguration L V)} {F : Fragment L} (hF : (F.slice n).Countable)
     (hlevels : ∀ α : Ordinal.{o}, α < ω₁ →
@@ -644,10 +690,11 @@ section SilverDichotomy
 
 variable [Countable V] [∀ k, Countable (L.Relations k)]
 
-/-- **Silver dichotomy for spectrum equivalence (Cantor form).** On a countable carrier in a
-vocabulary with countably many relation symbols of each arity, if `C` is Borel and `F.slice n` is
-countable, then either `C` meets countably many classes of `F.typeSpectrumSetoid V n` or `C` carries
-a Cantor antichain of pairwise non-isomorphic configurations. -/
+/-- *Silver dichotomy for spectrum equivalence (Cantor form).* On a countable carrier in a
+vocabulary with countably many relation symbols of each arity, if {lean}`C` is Borel and
+{lean}`F.slice n` is countable, then either {lean}`C` meets countably many classes of
+{lean}`F.typeSpectrumSetoid V n` or {lean}`C` carries a Cantor antichain of pairwise non-isomorphic
+configurations. -/
 theorem countable_quotient_comap_typeSpectrumSetoid_or_hasCantorAntichainOn
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C) {F : Fragment L}
     (hF : (F.slice n).Countable) :
@@ -659,9 +706,9 @@ theorem countable_quotient_comap_typeSpectrumSetoid_or_hasCantorAntichainOn
     ((measurableSet_setOf_typeSpectrumSetoid hF).preimage
       (measurable_subtypeVal.prodMap measurable_subtypeVal))
 
-/-- **Silver dichotomy for spectrum equivalence (perfect-set form).** Under the same hypotheses,
-`C` either meets countably many classes of `F.typeSpectrumSetoid V n` or contains a nonempty perfect
-set of pairwise non-isomorphic configurations. -/
+/-- *Silver dichotomy for spectrum equivalence (perfect-set form).* Under the same hypotheses,
+{lean}`C` either meets countably many classes of {lean}`F.typeSpectrumSetoid V n` or contains a
+nonempty perfect set of pairwise non-isomorphic configurations. -/
 theorem countable_quotient_comap_typeSpectrumSetoid_or_hasPerfectAntichainOn
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C) {F : Fragment L}
     (hF : (F.slice n).Countable) :
@@ -670,8 +717,9 @@ theorem countable_quotient_comap_typeSpectrumSetoid_or_hasPerfectAntichainOn
   (countable_quotient_comap_typeSpectrumSetoid_or_hasCantorAntichainOn hC hF).imp_right
     Setoid.HasCantorAntichainOn.hasPerfectAntichainOn
 
-/-- **Silver dichotomy for spectrum equivalence (cardinal form).** Under the same hypotheses,
-`F.typeSpectrumSetoid V n` restricted to `C` has either at most `ℵ₀` or exactly `𝔠` classes. -/
+/-- *Silver dichotomy for spectrum equivalence (cardinal form).* Under the same hypotheses,
+{lean}`F.typeSpectrumSetoid V n` restricted to {lean}`C` has either at most {lean}`ℵ₀` or exactly
+$`\mathfrak{c}` classes. -/
 theorem mk_quotient_comap_typeSpectrumSetoid_le_aleph0_or_eq_continuum
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C) {F : Fragment L}
     (hF : (F.slice n).Countable) :
@@ -682,28 +730,28 @@ theorem mk_quotient_comap_typeSpectrumSetoid_le_aleph0_or_eq_continuum
     ((measurableSet_setOf_typeSpectrumSetoid hF).preimage
       (measurable_subtypeVal.prodMap measurable_subtypeVal))
 
-/-- **Silver dichotomy for fragment type spectra (Cantor form).** On a countable carrier in a
-vocabulary with countably many relation symbols of each arity, for Borel `C` and countable
-`F.slice n`, either `F.typeSpectrum n C` is countable or `C` carries a Cantor antichain for
-isomorphism. -/
+/-- *Silver dichotomy for fragment type spectra (Cantor form).* On a countable carrier in a
+vocabulary with countably many relation symbols of each arity, for Borel {lean}`C` and countable
+{lean}`F.slice n`, either {lean}`F.typeSpectrum n C` is countable or {lean}`C` carries a Cantor
+antichain for isomorphism. -/
 theorem countable_typeSpectrum_or_hasCantorAntichainOn {C : Set (RelationalConfiguration L V)}
     (hC : MeasurableSet C) {F : Fragment L} (hF : (F.slice n).Countable) :
     (F.typeSpectrum n C).Countable ∨ (isoSetoid L V).HasCantorAntichainOn C :=
   (countable_quotient_comap_typeSpectrumSetoid_or_hasCantorAntichainOn hC hF).imp_left
     countable_typeSpectrum_of_countable_quotient
 
-/-- **Silver dichotomy for fragment type spectra (perfect-set form).** Under the same hypotheses,
-either `F.typeSpectrum n C` is countable or `C` contains a nonempty perfect set of pairwise
-non-isomorphic configurations. -/
+/-- *Silver dichotomy for fragment type spectra (perfect-set form).* Under the same hypotheses,
+either {lean}`F.typeSpectrum n C` is countable or {lean}`C` contains a nonempty perfect set of
+pairwise non-isomorphic configurations. -/
 theorem countable_typeSpectrum_or_hasPerfectAntichainOn {C : Set (RelationalConfiguration L V)}
     (hC : MeasurableSet C) {F : Fragment L} (hF : (F.slice n).Countable) :
     (F.typeSpectrum n C).Countable ∨ (isoSetoid L V).HasPerfectAntichainOn C :=
   (countable_typeSpectrum_or_hasCantorAntichainOn hC hF).imp_right
     Setoid.HasCantorAntichainOn.hasPerfectAntichainOn
 
-/-- **Thin Borel classes have countable fragment spectra.** On a countable carrier in a countable
-relational vocabulary, if a Borel class `C` is thin for isomorphism, then `F.typeSpectrum n C` is
-countable whenever `F.slice n` is countable. -/
+/-- *Thin Borel classes have countable fragment spectra.* On a countable carrier in a countable
+relational vocabulary, if a Borel class {lean}`C` is thin for isomorphism, then
+{lean}`F.typeSpectrum n C` is countable whenever {lean}`F.slice n` is countable. -/
 theorem countable_typeSpectrum_of_isThinOn {C : Set (RelationalConfiguration L V)}
     (hC : MeasurableSet C) (hthin : (isoSetoid L V).IsThinOn C) {F : Fragment L}
     (hF : (F.slice n).Countable) :
@@ -717,14 +765,15 @@ end SilverDichotomy
 
 section Converse
 
-/-- Canonical Scott formula of a tuple `a : Fin m → V` in the structure decoded from `c`. -/
+/-- Canonical Scott formula of a tuple {lean}`a : Fin m → V` in the structure decoded from
+{lean}`c`. -/
 private noncomputable def configScottFormula [Countable V] [∀ k, Countable (L.Relations k)]
     (c : RelationalConfiguration L V) {m : ℕ} (a : Fin m → V) (α : Ordinal.{o}) :
     L.BoundedFormulaω Empty m :=
   @scottFormula L _ V c.toStructure _ m a α
 
-/-- Realization of `configScottFormula` in another configuration characterizes `BFEquiv` below
-`ω₁`. -/
+/-- Realization of {name}`configScottFormula` in another configuration characterizes {name}`BFEquiv`
+below $`\omega_1`. -/
 private theorem realize_configScottFormula_iff_bfEquiv [Countable V]
     [∀ k, Countable (L.Relations k)] (c d : RelationalConfiguration L V) {m : ℕ}
     (a b : Fin m → V) {α : Ordinal.{o}} (hα : α < ω₁) :
@@ -733,9 +782,10 @@ private theorem realize_configScottFormula_iff_bfEquiv [Countable V]
       @BFEquiv L _ V V c.toStructure d.toStructure α m a b :=
   @realize_scottFormula_iff_bfEquiv L _ V c.toStructure _ m _ V d.toStructure a b α hα
 
-/-- If `F` has a countable `m`-type spectrum on `C` and agreement on `F.pointedType` forces
-`BFEquiv α m`, then the depth-`α` tuple quotient on `C` is countable: choosing a representative of
-each class injects the quotient into `F.typeSpectrum m C`. -/
+/-- If {lean}`F` has a countable {lean}`m`-type spectrum on {lean}`C` and agreement on
+{lean}`F.pointedType` forces {name}`BFEquiv` at depth {lean}`α` and arity {lean}`m`, then the
+depth-{lean}`α` tuple quotient on {lean}`C` is countable: choosing a representative of each class
+injects the quotient into {lean}`F.typeSpectrum m C`. -/
 private theorem countable_quotient_bfTupleSetoid_of_fragment
     {C : Set (RelationalConfiguration L V)} {F : Fragment L} {α : Ordinal.{o}} {m : ℕ}
     (hcount : (F.typeSpectrum m C).Countable)
@@ -753,7 +803,7 @@ private theorem countable_quotient_bfTupleSetoid_of_fragment
   exact Quotient.sound ((@bfTupleSetoid_apply L _ C (fun _ => V) (fun c => c.val.toStructure) α m
     q₁.out q₂.out).2 (hsep q₁.out.1 q₂.out.1 q₁.out.2 q₂.out.2 (congrArg Subtype.val hq)))
 
-/-- Agreement on `Fragment.firstOrder L` forces depth-`0` back-and-forth equivalence. -/
+/-- Agreement on {lean}`Fragment.firstOrder L` forces depth-$`0` back-and-forth equivalence. -/
 private theorem bfEquiv_zero_of_firstOrder_pointedType_eq
     {c d : RelationalConfiguration L V} {m : ℕ} {a b : Fin m → V}
     (hab : (Fragment.firstOrder L).pointedType c a = (Fragment.firstOrder L).pointedType d b) :
@@ -769,8 +819,9 @@ private theorem bfEquiv_zero_of_firstOrder_pointedType_eq
     @AtomicIdx.realize_toFormula L m V d.toStructure] using
     Fragment.pointedType_eq_iff.1 hab _ hmem
 
-/-- For the `bfTupleSetoid` class `q` of `⟨c, a⟩` at depth `β < ω₁`, realizing the representative's
-canonical Scott formula at `(d, b)` is equivalent to `BFEquiv β k a b`. -/
+/-- For the {name}`bfTupleSetoid` class $`q` of $`\langle c, a\rangle` at depth $`\beta < \omega_1`,
+realizing the representative's canonical Scott formula at $`(d, b)` is equivalent to
+{name}`BFEquiv` at depth {lean}`β` and arity {lean}`k` for {lean}`a` and {lean}`b`. -/
 private theorem realize_configScottFormula_out_mk_iff_bfEquiv [Countable V]
     [∀ k, Countable (L.Relations k)] {C : Set (RelationalConfiguration L V)} {β : Ordinal.{o}}
     (hβ : β < ω₁) {k : ℕ} (c : C) (d : RelationalConfiguration L V) (a b : Fin k → V) :
@@ -789,8 +840,9 @@ private theorem realize_configScottFormula_out_mk_iff_bfEquiv [Countable V]
     fun hab => @BFEquiv.trans L _ V V V q.out.1.val.toStructure c.val.toStructure d.toStructure
       k q.out.2 a b β hq_a hab⟩
 
-/-- If `F` contains the canonical Scott formula of the depth-`β` class representative of `⟨c, a⟩`,
-then agreement on `F.pointedType` forces `BFEquiv β k a b`. -/
+/-- If {lean}`F` contains the canonical Scott formula of the depth-{lean}`β` class representative of
+$`\langle c, a\rangle`, then agreement on {lean}`F.pointedType` forces {name}`BFEquiv` at depth
+{lean}`β` and arity {lean}`k` for {lean}`a` and {lean}`b`. -/
 private theorem bfEquiv_of_pointedType_eq [Countable V] [∀ k, Countable (L.Relations k)]
     {C : Set (RelationalConfiguration L V)} {β : Ordinal.{o}} (hβ : β < ω₁) {k : ℕ}
     {F : Fragment L} {c : C} {d : RelationalConfiguration L V} {a b : Fin k → V}
@@ -806,9 +858,10 @@ private theorem bfEquiv_of_pointedType_eq [Countable V] [∀ k, Countable (L.Rel
       (realize_configScottFormula_out_mk_iff_bfEquiv hβ c c.val a a).2
         (@BFEquiv.refl L _ V c.val.toStructure k β a)
 
-/-- At successor depth `α + 1`, a fragment containing a canonical Scott formula for each depth-`α`
-`m`-tuple class and the one-variable existential closure of a canonical Scott formula for each
-depth-`α` `(m + 1)`-tuple class separates all depth-`(α + 1)` `m`-tuple classes on `C`. -/
+/-- At successor depth $`\alpha + 1`, a fragment containing a canonical Scott formula for each
+depth-{lean}`α` {lean}`m`-tuple class and the one-variable existential closure of a canonical Scott
+formula for each depth-{lean}`α` $`(m + 1)`-tuple class separates all depth-$`(\alpha + 1)`
+{lean}`m`-tuple classes on {lean}`C`. -/
 private theorem bfEquiv_add_one_of_pointedType_eq [Countable V] [∀ k, Countable (L.Relations k)]
     {C : Set (RelationalConfiguration L V)} {α : Ordinal.{o}} (hα : α < ω₁) {m : ℕ}
     {F : Fragment L}
@@ -837,11 +890,12 @@ private theorem bfEquiv_add_one_of_pointedType_eq [Countable V] [∀ k, Countabl
   exact ⟨x, @BFEquiv.symm L _ V V d.val.toStructure c.val.toStructure (m + 1)
     (Fin.snoc b y) (Fin.snoc a x) α hx⟩
 
-/-- **Countable fragment spectra bound all countable back-and-forth tuple quotients.** On a
-countable carrier `V` in a vocabulary with countably many relation symbols of each arity, if
-`F.typeSpectrum m C` is countable for every countable fragment `F` and every arity `m`, then
-`bfTupleSetoid` on `C` has countably many classes at every countable depth `α < ω₁` and every arity
-`n`. No Borelness or isomorphism invariance of `C` is required. -/
+/-- *Countable fragment spectra bound all countable back-and-forth tuple quotients.* On a countable
+carrier {lean}`V` in a vocabulary with countably many relation symbols of each arity, if
+{name}`FirstOrder.Language.Fragment.typeSpectrum` of $`F`, $`m` and {lean}`C` is countable for every
+countable fragment $`F` and every arity $`m`, then {name}`bfTupleSetoid` on {lean}`C` has countably
+many classes at every countable depth $`\alpha < \omega_1` and every arity {lean}`n`. No Borelness
+or isomorphism invariance of {lean}`C` is required. -/
 theorem countable_quotient_bfTupleSetoid_of_countable_typeSpectrum [Countable V]
     [∀ k, Countable (L.Relations k)] {C : Set (RelationalConfiguration L V)}
     (hspec : ∀ F : Fragment L,
@@ -893,9 +947,10 @@ theorem countable_quotient_bfTupleSetoid_of_countable_typeSpectrum [Countable V]
           bfEquiv_of_pointedType_eq (hβ.trans hα)
             (Fragment.subset_generated seed ⟨⟨⟨β, hβ⟩, _⟩, rfl⟩) hab
 
-/-- On a countable carrier `V` in a vocabulary with countably many relation symbols of each arity,
-if every countable fragment has countable type spectra on `C` at all arities, then `C` meets
-countably many classes of `bfEquivSetoid L V α` at every countable level `α < ω₁`. -/
+/-- On a countable carrier {lean}`V` in a vocabulary with countably many relation symbols of each
+arity, if every countable fragment has countable type spectra on {lean}`C` at all arities, then
+{lean}`C` meets countably many classes of {lean}`bfEquivSetoid L V α` at every countable level
+$`\alpha < \omega_1`. -/
 theorem countable_quotient_comap_bfEquivSetoid_of_countable_typeSpectrum [Countable V]
     [∀ k, Countable (L.Relations k)] {C : Set (RelationalConfiguration L V)}
     (hspec : ∀ F : Fragment L,
@@ -907,10 +962,10 @@ theorem countable_quotient_comap_bfEquivSetoid_of_countable_typeSpectrum [Counta
   rw [comap_bfEquivSetoid_eq_comap_bfTupleSetoid]
   exact Countable.of_equiv _ (Setoid.comapQuotientEquiv _ _).symm
 
-/-- **Countable fragment spectra forbid Cantor antichains.** On a countable carrier `V` in a
+/-- *Countable fragment spectra forbid Cantor antichains.* On a countable carrier {lean}`V` in a
 vocabulary with countably many relation symbols of each arity, if every countable fragment has a
-countable type spectrum on `C` at every arity, then `C` carries no Cantor antichain for isomorphism.
-No Borelness or invariance hypothesis on `C` is needed. -/
+countable type spectrum on {lean}`C` at every arity, then {lean}`C` carries no Cantor antichain for
+isomorphism. No Borelness or invariance hypothesis on {lean}`C` is needed. -/
 theorem not_hasCantorAntichainOn_of_countable_typeSpectrum [Countable V]
     [∀ k, Countable (L.Relations k)] {C : Set (RelationalConfiguration L V)}
     (hspec : ∀ F : Fragment L,
@@ -920,8 +975,8 @@ theorem not_hasCantorAntichainOn_of_countable_typeSpectrum [Countable V]
   not_hasCantorAntichainOn_of_countable_bfEquivSetoid.{u, v, w, 0} fun _ hα =>
     countable_quotient_comap_bfEquivSetoid_of_countable_typeSpectrum hspec hα
 
-/-- **Countable fragment spectra imply thinness.** Under the same hypotheses, `C` is thin for
-isomorphism, without assuming `C` is Borel or isomorphism invariant. -/
+/-- *Countable fragment spectra imply thinness.* Under the same hypotheses, {lean}`C` is thin for
+isomorphism, without assuming {lean}`C` is Borel or isomorphism invariant. -/
 theorem isThinOn_of_countable_typeSpectrum [Countable V] [∀ k, Countable (L.Relations k)]
     {C : Set (RelationalConfiguration L V)}
     (hspec : ∀ F : Fragment L,
@@ -931,10 +986,10 @@ theorem isThinOn_of_countable_typeSpectrum [Countable V] [∀ k, Countable (L.Re
   isThinOn_of_countable_bfEquivSetoid.{u, v, w, 0} fun _ hα =>
     countable_quotient_comap_bfEquivSetoid_of_countable_typeSpectrum hspec hα
 
-/-- **Thin Borel classes are exactly those with countable fragment type spectra.** On a countable
-carrier `V` in a vocabulary with countably many relation symbols of each arity, a Borel class `C` of
-relational configurations is thin for isomorphism if and only if every countable fragment `F` has a
-countable arity-`n` type spectrum on `C` for every `n : ℕ`. -/
+/-- *Thin Borel classes are exactly those with countable fragment type spectra.* On a countable
+carrier {lean}`V` in a vocabulary with countably many relation symbols of each arity, a Borel class
+{lean}`C` of relational configurations is thin for isomorphism if and only if every countable
+fragment $`F` has a countable arity-$`n` type spectrum on {lean}`C` for every $`n : \mathbb{N}`. -/
 theorem isThinOn_iff_countable_typeSpectrum [Countable V] [∀ k, Countable (L.Relations k)]
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C) :
     (isoSetoid L V).IsThinOn C ↔

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.Separated
 public import TauCeti.MeasureTheory.Measure.Lebesgue.IntervalEstimates
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+
 /-!
 # Small values of polynomial paths
 
@@ -28,10 +30,10 @@ namespace TauCeti.Polynomial
 
 variable {ε r ρ : ℝ}
 
-/-- There is a `δ ∈ (0, r)` that depends only on `d`, `ε` and `r`.
-Each subset `s` of `[a, b]` with volume greater than `ε (b - a)` contains a nonempty
-finite sample `S` with the following property. If a polynomial path `Q` of degree
-at most `d` satisfies `‖Q t‖ ≤ δ` on `S`, then `‖Q t‖ < r` on `[a, b]`. -/
+/-- There is a $`\delta \in (0, r)` that depends only on {lean}`d`, {lean}`ε` and {lean}`r`.
+Each subset $`s` of $`[a, b]` with volume greater than $`\varepsilon (b - a)` contains a nonempty
+finite sample $`S` with the following property. If a polynomial path $`Q` of degree
+at most {lean}`d` satisfies $`\|Q t\| \le \delta` on $`S`, then $`\|Q t\| < r` on $`[a, b]`. -/
 theorem exists_interpolation_scale (d : ℕ) (hε : 0 < ε) (hr : 0 < r) :
     ∃ δ ∈ Ioo 0 r, ∀ {a b : ℝ}, ∀ s ⊆ Icc a b,
       ENNReal.ofReal (ε * (b - a)) < volume s →
@@ -70,7 +72,7 @@ theorem exists_interpolation_scale (d : ℕ) (hε : 0 < ε) (hr : 0 < r) :
     _ ≤ r / 2 := (le_div_iff₀ hC).mp (min_le_right ..)
     _ < r := half_lt_self hr
 
-/-- A real polynomial path which attains norm `r` or greater on an interval
+/-- A real polynomial path which attains norm {lean}`r` or greater on an interval
 can be small on at most a prescribed fraction of that interval. -/
 theorem exists_polynomial_sublevel_bound (d : ℕ) (hε : 0 < ε) (hr : 0 < r) :
     ∃ δ ∈ Ioo 0 r, ∀ {ι : Type*} [Fintype ι] {a b : ℝ},
@@ -83,9 +85,9 @@ theorem exists_polynomial_sublevel_bound (d : ℕ) (hε : 0 < ε) (hr : 0 < r) :
   obtain ⟨S, _, hs, hS⟩ := h {x ∈ Icc a b | ‖Q x‖ < δ} (fun _ hx ↦ hx.1) hv
   exact ht'.not_gt (hS Q hQ (fun x hx ↦ (hs x hx).2.le) t ht)
 
-/-- If a polynomial path of degree at most `d` reaches norm `ρ` or greater, its norm reaches
-a positive threshold depending only on `d` and `ρ` on every
-subinterval of at least half the length. -/
+/-- If a polynomial path of degree at most {lean}`d` reaches norm {lean}`ρ` or greater, its norm
+reaches a positive threshold depending only on {lean}`d` and {lean}`ρ` on every subinterval of at
+least half the length. -/
 theorem exists_half_interval_scale (d : ℕ) (hρ : 0 < ρ) :
     ∃ r ∈ Ioo 0 ρ, ∀ {ι : Type*} [Fintype ι] {a b c e : ℝ},
       a < b → Icc c e ⊆ Icc a b → (b - a) / 2 ≤ e - c →

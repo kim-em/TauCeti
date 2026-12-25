@@ -10,69 +10,79 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.OptimalTransport.Brenier
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong Wasserstein subdifferential
 
-Let `E` be a separable Hilbert space and `φ : P₂(E) → EReal` an energy on the quadratic
-Wasserstein space. A vector field `ξ ∈ L²(μ; E)` is a *strong subgradient* of `φ` at a law `μ` of
-finite energy if, as the displacement field `v` tends to `0` in `L²(μ; E)`,
+Let $`E` be a separable Hilbert space and $`\varphi : P_2(E) \to \operatorname{EReal}` an energy on
+the quadratic Wasserstein space. A vector field $`\xi \in L^2(\mu; E)` is a _strong subgradient_ of
+$`\varphi` at a law $`\mu` of finite energy if, as the displacement field $`v` tends to $`0` in
+$`L^2(\mu; E)`,
 
-`φ ((id + v)₊ μ) ≥ φ μ + ∫ ⟪ξ x, v x⟫ dμ + o(‖v‖_{L²(μ)})`.
+$`\varphi((\operatorname{id} + v)_+ \mu) \ge \varphi(\mu) + \int \langle \xi(x), v(x) \rangle \, d\mu + o(\|v\|_{L^2(\mu)})`.
 
-The set of strong subgradients is the *strong Wasserstein subdifferential*
-`∂ₛφ(μ) ⊆ L²(μ; E)` (`TauCeti.wassersteinStrongSubdifferential`). Writing `t = id + v`, this is the
-condition `φ (t₊ μ) ≥ φ μ + ∫ ⟪ξ, t - id⟫ dμ + o(‖t - id‖_{L²(μ)})` as `t → id`, tested against
-every map `t ∈ L²(μ; E)`, optimal or not. The Fréchet subdifferential
-`TauCeti.wassersteinSubdifferential` tests instead against optimal couplings only, with the error
-measured by `W₂(μ, t₊ μ) ≤ ‖t - id‖_{L²(μ)}`.
+The set of strong subgradients is the _strong Wasserstein subdifferential_
+$`\partial_s \varphi(\mu) \subseteq L^2(\mu; E)`
+({forward}`TauCeti.wassersteinStrongSubdifferential`). Writing $`t = \operatorname{id} + v`, this is
+the condition
+$`\varphi(t_+ \mu) \ge \varphi(\mu) + \int \langle \xi, t - \operatorname{id} \rangle \, d\mu + o(\|t - \operatorname{id}\|_{L^2(\mu)})`
+as $`t \to id`, tested against every map $`t \in L^2(\mu; E)`, optimal or not. The Fréchet
+subdifferential {name}`TauCeti.wassersteinSubdifferential` tests instead against optimal couplings
+only, with the error measured by $`W_2(\mu, t_+ \mu) \le \|t - id\|_{L^2(\mu)}`.
 
-The pairing `∫ ⟪ξ x, v x⟫ dμ` is the inner product of `L²(μ; E)`, so `∂ₛφ(μ)` is a closed convex
-subset of `L²(μ; E)`. Unlike the Fréchet subdifferential, it sees every direction of
-perturbation: along `v = h • ζ` for a fixed `ζ ∈ L²(μ; E)`, a strong subgradient satisfies
-`φ ((id + h • ζ)₊ μ) ≥ φ μ + h ⟪ξ, ζ⟫ - o(h)` for `h` of both signs. So if `φ` is differentiable
-along this perturbation with derivative `D` at `h = 0`, then `⟪ξ, ζ⟫ = D`
-(`TauCeti.inner_eq_of_mem_wassersteinStrongSubdifferential`), and an energy that is
+The pairing $`\int \langle \xi(x), v(x) \rangle \, d\mu` is the inner product of $`L^2(\mu; E)`, so
+$`\partial_s \varphi(\mu)` is a closed convex subset of $`L^2(\mu; E)`. Unlike the Fréchet
+subdifferential, it sees every direction of perturbation: along $`v = h \cdot \zeta` for a fixed
+$`\zeta \in L^2(\mu; E)`, a strong subgradient satisfies
+$`\varphi((\operatorname{id} + h \cdot \zeta)_+ \mu) \ge \varphi(\mu) + h \langle \xi, \zeta \rangle - o(h)`
+for $`h` of both signs. So if $`\varphi` is differentiable along this perturbation with derivative
+$`D` at $`h = 0`, then $`\langle \xi, \zeta \rangle = D`
+({forward}`TauCeti.inner_eq_of_mem_wassersteinStrongSubdifferential`), and an energy that is
 differentiable along every perturbation has at most one strong subgradient
-(`TauCeti.subsingleton_wassersteinStrongSubdifferential`). For a constant energy the strong
-subdifferential is `{0}` at every law.
+({forward}`TauCeti.subsingleton_wassersteinStrongSubdifferential`). For a constant energy the strong
+subdifferential is $`\{0\}` at every law.
 
-When every optimal coupling out of `μ` is induced by a map `T`, as Brenier's theorem guarantees
-for a law `μ` absolutely continuous with respect to Lebesgue measure on a finite-dimensional
-space, the optimal coupling of `μ` and `ν` is `(id, T)₊ μ` with `‖T - id‖_{L²(μ)} = W₂(μ, ν)`, and
-every strong subgradient is a Fréchet subgradient
-(`TauCeti.wassersteinStrongSubdifferential_subset_wassersteinSubdifferential` and its corollary
-`wassersteinStrongSubdifferential_subset_wassersteinSubdifferential_of_absolutelyContinuous`).
+When every optimal coupling out of $`\mu` is induced by a map $`T`, as Brenier's theorem guarantees
+for a law $`\mu` absolutely continuous with respect to Lebesgue measure on a finite-dimensional
+space, the optimal coupling of $`\mu` and $`\nu` is $`(id, T)_+ \mu` with
+$`\|T - id\|_{L^2(\mu)} = W_2(\mu, \nu)`, and every strong subgradient is a Fréchet subgradient
+({forward}`TauCeti.wassersteinStrongSubdifferential_subset_wassersteinSubdifferential` and its
+corollary
+{forward (full := TauCeti.wassersteinStrongSubdifferential_subset_wassersteinSubdifferential_of_absolutelyContinuous)}`wassersteinStrongSubdifferential_subset_wassersteinSubdifferential_of_absolutelyContinuous`).
 
-For the potential energy `ν ↦ ∫ V dν` of a differentiable `m`-strongly convex potential `V` whose
-gradient grows at most linearly, the gradient `∇V` is a strong subgradient at every law, by the
-first-order condition `V (x + v x) ≥ V x + ⟪∇V x, v x⟫ + (m / 2) ‖v x‖²` integrated against `μ`;
-differentiability of the potential energy along perturbations makes it the only one.
+For the potential energy $`\nu \mapsto \int V \, d\nu` of a differentiable $`m`-strongly convex
+potential $`V` whose gradient grows at most linearly, the gradient $`\nabla V` is a strong
+subgradient at every law, by the first-order condition
+$`V(x + v(x)) \ge V(x) + \langle \nabla V(x), v(x) \rangle + (m / 2) \|v(x)\|^2` integrated against
+$`\mu`; differentiability of the potential energy along perturbations makes it the only one.
 
 ## Main definitions
 
-* `TauCeti.wassersteinStrongSubdifferential φ μ`: the set of strong subgradients of `φ` at `μ`, a
-  subset of `L²(μ; E)`.
+* {forward}`TauCeti.wassersteinStrongSubdifferential` φ μ: the set of strong subgradients of
+  $`\varphi` at $`\mu`, a subset of $`L^2(\mu; E)`.
 
 ## Main results
 
-* `TauCeti.convex_wassersteinStrongSubdifferential` and
-  `TauCeti.isClosed_wassersteinStrongSubdifferential`: the strong subdifferential is a closed
-  convex subset of `L²(μ; E)`.
-* `TauCeti.mem_wassersteinStrongSubdifferential_of_forall_le`: a global subgradient inequality with
-  a quadratic error term gives a strong subgradient.
-* `TauCeti.inner_eq_of_mem_wassersteinStrongSubdifferential`: a strong subgradient pairs with each
-  direction of perturbation as the derivative of the energy along it.
-* `TauCeti.subsingleton_wassersteinStrongSubdifferential`: an energy differentiable along every
-  perturbation has at most one strong subgradient; for a constant energy the strong
-  subdifferential is `{0}` (`TauCeti.wassersteinStrongSubdifferential_const`).
-* `TauCeti.wassersteinStrongSubdifferential_subset_wassersteinSubdifferential` and
-  `wassersteinStrongSubdifferential_subset_wassersteinSubdifferential_of_absolutelyContinuous`:
+* {forward}`TauCeti.convex_wassersteinStrongSubdifferential` and
+  {forward}`TauCeti.isClosed_wassersteinStrongSubdifferential`: the strong subdifferential is a
+  closed convex subset of $`L^2(\mu; E)`.
+* {forward}`TauCeti.mem_wassersteinStrongSubdifferential_of_forall_le`: a global subgradient
+  inequality with a quadratic error term gives a strong subgradient.
+* {forward}`TauCeti.inner_eq_of_mem_wassersteinStrongSubdifferential`: a strong subgradient pairs
+  with each direction of perturbation as the derivative of the energy along it.
+* {forward}`TauCeti.subsingleton_wassersteinStrongSubdifferential`: an energy differentiable along
+  every perturbation has at most one strong subgradient; for a constant energy the strong
+  subdifferential is $`\{0\}` ({forward}`TauCeti.wassersteinStrongSubdifferential_const`).
+* {forward}`TauCeti.wassersteinStrongSubdifferential_subset_wassersteinSubdifferential` and
+  {forward (full := TauCeti.wassersteinStrongSubdifferential_subset_wassersteinSubdifferential_of_absolutelyContinuous)}`wassersteinStrongSubdifferential_subset_wassersteinSubdifferential_of_absolutelyContinuous`:
   where optimal couplings are induced by maps, in particular at absolutely continuous laws on a
   finite-dimensional space, strong subgradients are Fréchet subgradients.
-* `StrongConvexOn.mem_wassersteinStrongSubdifferential_potentialEnergy` and
-  `TauCeti.subsingleton_wassersteinStrongSubdifferential_potentialEnergy`: the gradient of a
-  strongly convex potential is the unique strong subgradient of its potential energy.
+* {forward}`StrongConvexOn.mem_wassersteinStrongSubdifferential_potentialEnergy` and
+  {forward}`TauCeti.subsingleton_wassersteinStrongSubdifferential_potentialEnergy`: the gradient of
+  a strongly convex potential is the unique strong subgradient of its potential energy.
 
 ## References
 
@@ -93,12 +103,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurabl
 variable {φ : WassersteinSpace 2 E → EReal} {μ : WassersteinSpace 2 E}
   {ξ : Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)}
 
-/-- The **strong Wasserstein subdifferential** `∂ₛφ(μ)` of an energy `φ` on `P₂(E)` at a law `μ`:
-the set of fields `ξ ∈ L²(μ; E)` such that `φ μ` is finite and
-`φ ((id + v)₊ μ) ≥ φ μ + ∫ ⟪ξ x, v x⟫ dμ + o(‖v‖)` as `v → 0` in `L²(μ; E)`. The little-o is
-written out: for every `ε > 0`, eventually as `v → 0`, every law `ν` of `P₂(E)` equal to the law of
-`x + v x` under `μ` satisfies `φ μ + ⟪ξ, v⟫ - ε ‖v‖ ≤ φ ν`, where `⟪ξ, v⟫ = ∫ ⟪ξ x, v x⟫ dμ` is
-the inner product of `L²(μ; E)`. -/
+/-- The *strong Wasserstein subdifferential* $`\partial_s \varphi(\mu)` of an energy {lean}`φ` on
+$`P_2(E)` at a law {lean}`μ`: the set of fields $`\xi \in L^2(\mu; E)` such that {lean}`φ μ` is
+finite and
+$`\varphi((\operatorname{id} + v)_+ \mu) \ge \varphi(\mu) + \int \langle \xi(x), v(x) \rangle \, d\mu + o(\|v\|)`
+as $`v \to 0` in $`L^2(\mu; E)`. The little-o is written out: for every $`\varepsilon > 0`,
+eventually as $`v \to 0`, every law $`\nu` of $`P_2(E)` equal to the law of $`x + v(x)` under
+{lean}`μ` satisfies $`\varphi(\mu) + \langle \xi, v \rangle - \varepsilon \|v\| \le \varphi(\nu)`,
+where $`\langle \xi, v \rangle = \int \langle \xi(x), v(x) \rangle \, d\mu` is the inner product of
+$`L^2(\mu; E)`. -/
 def wassersteinStrongSubdifferential (φ : WassersteinSpace 2 E → EReal)
     (μ : WassersteinSpace 2 E) : Set (Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)) :=
   {ξ | φ μ ≠ ⊥ ∧ φ μ ≠ ⊤ ∧ ∀ ε > 0,
@@ -116,12 +129,12 @@ theorem mem_wassersteinStrongSubdifferential_iff :
         φ μ + ((⟪ξ, v⟫ - ε * ‖v‖ : ℝ) : EReal) ≤ φ ν :=
   Iff.rfl
 
-/-- An energy with a strong subgradient at `μ` is not `⊥` there. -/
+/-- An energy with a strong subgradient at {lean}`μ` is not {lean}`(⊥ : EReal)` there. -/
 theorem ne_bot_of_mem_wassersteinStrongSubdifferential
     (hξ : ξ ∈ wassersteinStrongSubdifferential φ μ) : φ μ ≠ ⊥ :=
   hξ.1
 
-/-- An energy with a strong subgradient at `μ` is not `⊤` there. -/
+/-- An energy with a strong subgradient at {lean}`μ` is not {lean}`(⊤ : EReal)` there. -/
 theorem ne_top_of_mem_wassersteinStrongSubdifferential
     (hξ : ξ ∈ wassersteinStrongSubdifferential φ μ) : φ μ ≠ ⊤ :=
   hξ.2.1
@@ -144,7 +157,7 @@ theorem convex_wassersteinStrongSubdifferential (φ : WassersteinSpace 2 E → E
   · exact le_trans (add_le_add le_rfl (EReal.coe_le_coe_iff.2
       (by nlinarith [mul_le_mul_of_nonneg_left h hb]))) h₁
 
-/-- The strong Wasserstein subdifferential is closed in `L²(μ; E)`. -/
+/-- The strong Wasserstein subdifferential is closed in $`L^2(\mu; E)`. -/
 theorem isClosed_wassersteinStrongSubdifferential (φ : WassersteinSpace 2 E → EReal)
     (μ : WassersteinSpace 2 E) : IsClosed (wassersteinStrongSubdifferential φ μ) := by
   refine isClosed_of_closure_subset fun ξ hξ ↦ ?_
@@ -161,9 +174,10 @@ theorem isClosed_wassersteinStrongSubdifferential (φ : WassersteinSpace 2 E →
     exact hdist.le
   nlinarith [mul_le_mul_of_nonneg_right h₂ (norm_nonneg v)]
 
-/-- **A global subgradient inequality gives a strong subgradient.** If `φ μ` is finite and, for
-some `m : ℝ`, `φ ν ≥ φ μ + ⟪ξ, v⟫ + (m / 2) ‖v‖²` for every field `v ∈ L²(μ; E)` and the law `ν`
-of `x + v x` under `μ`, then `ξ ∈ ∂ₛφ(μ)`. -/
+/-- *A global subgradient inequality gives a strong subgradient.* If {lean}`φ μ` is finite and, for
+some $`m : \mathbb{R}`, $`\varphi(\nu) \ge \varphi(\mu) + \langle \xi, v \rangle + (m / 2) \|v\|^2`
+for every field $`v \in L^2(\mu; E)` and the law $`\nu` of $`x + v(x)` under {lean}`μ`, then
+$`\xi \in \partial_s \varphi(\mu)`. -/
 theorem mem_wassersteinStrongSubdifferential_of_forall_le {m : ℝ} (hbot : φ μ ≠ ⊥)
     (htop : φ μ ≠ ⊤)
     (h : ∀ (v : Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)) (ν : WassersteinSpace 2 E),
@@ -181,7 +195,8 @@ theorem mem_wassersteinStrongSubdifferential_of_forall_le {m : ℝ} (hbot : φ �
   have hm : |m| * ‖v‖ ≤ 2 * ε := by nlinarith
   nlinarith [neg_abs_le m, mul_le_mul_of_nonneg_right hm hd]
 
-/-- The law of `μ` displaced by the class of `h • ζ` is the law of `x + h • ζ x`. -/
+/-- The law of {lean}`μ` displaced by the class of $`h \cdot \zeta` is the law of
+$`x + h \cdot \zeta x`. -/
 private theorem map_add_coeFn_smul (ζ : Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)) (h : ℝ) :
     ((μ : ProbabilityMeasure E) : Measure E).map (fun x ↦ x + (h • ζ) x) =
       ((μ : ProbabilityMeasure E) : Measure E).map (fun x ↦ x + h • ζ x) :=
@@ -189,9 +204,10 @@ private theorem map_add_coeFn_smul (ζ : Lp E 2 ((μ : ProbabilityMeasure E) : M
 
 variable [BorelSpace E] [SecondCountableTopology E]
 
-/-- Along the perturbation `x ↦ x + h • ζ x` of `μ`, a strong subgradient `ξ` bounds the energy
-from below: for every `ε > 0` and `h` near `0`, `f h ≥ f 0 + h ⟪ξ, ζ⟫ - ε |h| ‖ζ‖`, where `f h`
-is the energy of the perturbed law. -/
+/-- Along the perturbation $`x \mapsto x + h \cdot \zeta x` of {lean}`μ`, a strong subgradient
+{lean}`ξ` bounds the energy from below: for every $`\varepsilon > 0` and $`h` near $`0`,
+$`f(h) \ge f(0) + h \langle \xi, \zeta \rangle - \varepsilon |h| \|\zeta\|`, where $`f(h)` is the
+energy of the perturbed law. -/
 private theorem eventually_add_sub_le_of_mem_wassersteinStrongSubdifferential
     (hξ : ξ ∈ wassersteinStrongSubdifferential φ μ)
     (ζ : Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)) {f : ℝ → ℝ}
@@ -211,10 +227,11 @@ private theorem eventually_add_sub_le_of_mem_wassersteinStrongSubdifferential
     Real.norm_eq_abs] at hle
   exact hle
 
-/-- **Strong subgradients and directional derivatives.** Let `ξ ∈ ∂ₛφ(μ)` and
-`ζ ∈ L²(μ; E)`. Suppose that the energy is differentiable along the perturbation of `μ` by `ζ`:
-for `h` near `0`, the law of `x + h • ζ x` under `μ` has energy `f h`, where `f` has derivative
-`D` at `0`. Then `⟪ξ, ζ⟫ = D`, that is, `∫ ⟪ξ x, ζ x⟫ dμ = D`. -/
+/-- *Strong subgradients and directional derivatives.* Let $`\xi \in \partial_s \varphi(\mu)` and
+$`\zeta \in L^2(\mu; E)`. Suppose that the energy is differentiable along the perturbation of
+{lean}`μ` by {lean}`ζ`: for $`h` near $`0`, the law of $`x + h \cdot \zeta x` under {lean}`μ` has
+energy $`f(h)`, where {lean}`f` has derivative {lean}`D` at $`0`. Then {lean}`⟪ξ, ζ⟫ = D`, that is,
+$`\int \langle \xi(x), \zeta(x) \rangle \, d\mu = D`. -/
 theorem inner_eq_of_mem_wassersteinStrongSubdifferential
     (hξ : ξ ∈ wassersteinStrongSubdifferential φ μ)
     (ζ : Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)) {f : ℝ → ℝ} {D : ℝ}
@@ -245,10 +262,10 @@ theorem inner_eq_of_mem_wassersteinStrongSubdifferential
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   nlinarith [norm_nonneg ζ]
 
-/-- **Uniqueness of strong subgradients.** If the energy `φ` is differentiable at `μ` along every
-perturbation, that is, for each `ζ ∈ L²(μ; E)` the energy of the law of `x + h • ζ x` under `μ` is,
-for `h` near `0`, a function of `h` differentiable at `0`, then `φ` has at most one strong
-subgradient at `μ`. -/
+/-- *Uniqueness of strong subgradients.* If the energy {lean}`φ` is differentiable at {lean}`μ`
+along every perturbation, that is, for each $`\zeta \in L^2(\mu; E)` the energy of the law of
+$`x + h \cdot \zeta x` under {lean}`μ` is, for $`h` near $`0`, a function of $`h` differentiable at
+$`0`, then {lean}`φ` has at most one strong subgradient at {lean}`μ`. -/
 theorem subsingleton_wassersteinStrongSubdifferential
     (hφ : ∀ ζ : Lp E 2 ((μ : ProbabilityMeasure E) : Measure E), ∃ f : ℝ → ℝ, ∃ D : ℝ,
       (∀ᶠ h in 𝓝 0, ∀ ν : WassersteinSpace 2 E, ((ν : ProbabilityMeasure E) : Measure E) =
@@ -262,7 +279,7 @@ theorem subsingleton_wassersteinStrongSubdifferential
     inner_eq_of_mem_wassersteinStrongSubdifferential hξ ζ hf hD,
     inner_eq_of_mem_wassersteinStrongSubdifferential hξ' ζ hf hD]
 
-/-- The strong subdifferential of a constant energy is `{0}` at every law. -/
+/-- The strong subdifferential of a constant energy is $`\{0\}` at every law. -/
 @[simp]
 theorem wassersteinStrongSubdifferential_const (c : ℝ) (μ : WassersteinSpace 2 E) :
     wassersteinStrongSubdifferential (fun _ ↦ (c : EReal)) μ = {0} := by
@@ -274,8 +291,8 @@ theorem wassersteinStrongSubdifferential_const (c : ℝ) (μ : WassersteinSpace 
   exact subsingleton_wassersteinStrongSubdifferential
     (fun _ ↦ ⟨fun _ ↦ c, 0, .of_forall fun _ _ _ ↦ rfl, hasDerivAt_const 0 c⟩) hξ h₀
 
-/-- Integrating the pairing of a field `ξ` with the displacement `z.2 - z.1` against the graph plan
-of `T` is integrating `⟪ξ x, T x - x⟫` against `ρ`. -/
+/-- Integrating the pairing of a field {lean}`ξ` with the displacement $`z_2 - z_1` against the
+graph plan of {lean}`T` is integrating {lean}`fun x => ⟪ξ x, T x - x⟫` against {lean}`ρ`. -/
 private theorem integral_inner_graphPlan {ρ : Measure E} {ξ T : E → E}
     (hξ : AEStronglyMeasurable ξ ρ) (hT : AEMeasurable T ρ) :
     ∫ z, ⟪ξ z.1, z.2 - z.1⟫ ∂graphPlan T ρ = ∫ x, ⟪ξ x, T x - x⟫ ∂ρ :=
@@ -284,10 +301,10 @@ private theorem integral_inner_graphPlan {ρ : Measure E} {ξ T : E → E}
 
 variable [CompleteSpace E]
 
-/-- **Strong subgradients are Fréchet subgradients where optimal plans are induced by maps.**
-Suppose that every optimal coupling for the quadratic cost of `μ` with a law `ν` of `P₂(E)` is the
-graph plan `(id, T)₊ μ` of a map `T`. Then every strong subgradient of `φ` at `μ` is a Fréchet
-subgradient. -/
+/-- *Strong subgradients are Fréchet subgradients where optimal plans are induced by maps.* Suppose
+that every optimal coupling for the quadratic cost of {lean}`μ` with a law $`\nu` of $`P_2(E)` is
+the graph plan $`(id, T)_+ \mu` of a map $`T`. Then every strong subgradient of {lean}`φ` at
+{lean}`μ` is a Fréchet subgradient. -/
 theorem wassersteinStrongSubdifferential_subset_wassersteinSubdifferential
     (hmap : ∀ (ν : WassersteinSpace 2 E) (γ : Measure (E × E)),
       IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) γ
@@ -323,10 +340,11 @@ theorem wassersteinStrongSubdifferential_subset_wassersteinSubdifferential
   have := hball (y := hv.toLp _) (by rwa [dist_zero_right, hnorm, dist_comm]) ν hmapv
   rwa [hpair, hnorm] at this
 
-/-- **Strong subgradients are Fréchet subgradients at absolutely continuous laws.** On a
-finite-dimensional real inner product space, let `μ ∈ P₂(E)` be absolutely continuous with respect
-to an additive Haar measure. Then every strong subgradient of an energy `φ` at `μ` is a Fréchet
-subgradient: by Brenier's theorem every optimal coupling out of `μ` is induced by a map. -/
+/-- *Strong subgradients are Fréchet subgradients at absolutely continuous laws.* On a
+finite-dimensional real inner product space, let $`\mu \in P_2(E)` be absolutely continuous with
+respect to an additive Haar measure. Then every strong subgradient of an energy {lean}`φ` at
+{lean}`μ` is a Fréchet subgradient: by Brenier's theorem every optimal coupling out of {lean}`μ` is
+induced by a map. -/
 theorem wassersteinStrongSubdifferential_subset_wassersteinSubdifferential_of_absolutelyContinuous
     [FiniteDimensional ℝ E] {ρ : Measure E} [ρ.IsAddHaarMeasure]
     (hμ : ((μ : ProbabilityMeasure E) : Measure E) ≪ ρ) :
@@ -341,10 +359,11 @@ section PotentialEnergy
 
 variable {V : E → ℝ} {m C : ℝ}
 
-/-- **The gradient of a strongly convex potential is a strong subgradient of its potential
-energy.** Let `V` be a differentiable `m`-strongly convex potential whose gradient grows at most
-linearly, `‖∇V x‖ ≤ C (1 + ‖x‖)`. At every law `μ` of `P₂(E)`, every field `ξ ∈ L²(μ; E)` equal to
-`∇V` almost everywhere is a strong subgradient of the potential energy `ν ↦ ∫ V dν`. -/
+/-- *The gradient of a strongly convex potential is a strong subgradient of its potential energy.*
+Let {lean}`V` be a differentiable {lean}`m`-strongly convex potential whose gradient grows at most
+linearly, $`\|\nabla V x\| \le C (1 + \|x\|)`. At every law {lean}`μ` of $`P_2(E)`, every field
+$`\xi \in L^2(\mu; E)` equal to $`\nabla V` almost everywhere is a strong subgradient of the
+potential energy $`\nu \mapsto \int V \, d\nu`. -/
 theorem _root_.StrongConvexOn.mem_wassersteinStrongSubdifferential_potentialEnergy
     (hV : StrongConvexOn univ m V) (hVd : Differentiable ℝ V)
     (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖))
@@ -368,10 +387,10 @@ theorem _root_.StrongConvexOn.mem_wassersteinStrongSubdifferential_potentialEner
     ← Lp.integral_norm_sq_eq_norm_sq]
   exact h
 
-/-- **The strong subgradient of a potential energy is unique.** Let `V` be a differentiable
-potential whose gradient grows at most linearly, `‖∇V x‖ ≤ C (1 + ‖x‖)`. At every law `μ` of
-`P₂(E)` the potential energy `ν ↦ ∫ V dν` has at most one strong subgradient: the potential energy
-is differentiable along every perturbation of `μ`. -/
+/-- *The strong subgradient of a potential energy is unique.* Let {lean}`V` be a differentiable
+potential whose gradient grows at most linearly, $`\|\nabla V x\| \le C (1 + \|x\|)`. At every law
+{lean}`μ` of $`P_2(E)` the potential energy $`\nu \mapsto \int V \, d\nu` has at most one strong
+subgradient: the potential energy is differentiable along every perturbation of {lean}`μ`. -/
 theorem subsingleton_wassersteinStrongSubdifferential_potentialEnergy
     (hVd : Differentiable ℝ V) (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖))
     (μ : WassersteinSpace 2 E) :

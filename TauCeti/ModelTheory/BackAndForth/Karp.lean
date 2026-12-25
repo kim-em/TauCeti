@@ -10,59 +10,69 @@ public import TauCeti.ModelTheory.Infinitary.QuantifierRank
 
 import TauCeti.ModelTheory.BackAndForth.Countable
 import TauCeti.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitary equivalence and Karp's theorem
 
-`InfEquivAt κ M N` says that `M` and `N` satisfy the same `L_{∞ω}` sentences whose conjunctions and
-disjunctions are indexed by the carrier `κ`. Agreement transports contravariantly along index
-codings: agreement at `κ` gives agreement at every carrier `ι` coded into `κ`, since recoding a
-sentence along an `IndexCoding ι κ` preserves its meaning.
+At a carrier $`\kappa`, {forward (full := TauCeti.InfEquivAt)}`InfEquivAt` says that $`M` and $`N`
+satisfy the same $`L_{\infty\omega}` sentences whose conjunctions and disjunctions are indexed by
+$`\kappa`. Agreement transports
+contravariantly along index codings: agreement at $`\kappa` gives agreement at every carrier
+$`\iota` coded into $`\kappa`, since recoding a sentence along an
+{forward_lean (ns := TauCeti.SameAtomicType)}`IndexCoding ι κ` preserves its meaning.
 
-Karp's theorem says that structures in a relational language are potentially isomorphic exactly
-when they satisfy the same infinitary sentences. The forward direction holds at every carrier, and
-the converse at any carrier `κ` into which the second structure is coded. Full infinitary
-equivalence `InfEquivW` quantifies, outside the syntax, over all carriers in the universe of
-`M ⊕ N`, and the carrier `M ⊕ N` packages the converse. No countability is assumed, and the
-carrier and the universes of the two structures are independent. For countable structures, which
-are coded into `ℕ`, agreement on the `L_{ω₁ω}` sentences is therefore isomorphism.
+Karp's theorem says that structures in a relational language are potentially isomorphic exactly when
+they satisfy the same infinitary sentences. The forward direction holds at every carrier, and the
+converse at any carrier $`\kappa` into which the second structure is coded. Full infinitary
+equivalence {forward (full := TauCeti.InfEquivW)}`InfEquivW` quantifies, outside the syntax, over
+all carriers in the universe of $`M \oplus N`, and the carrier $`M \oplus N` packages the converse.
+No countability is assumed, and the carrier and the universes of the two structures are independent.
+For countable structures, which are coded into $`\mathbb{N}`, agreement on the $`L_{\omega_1\omega}`
+sentences is therefore isomorphism.
 
-The theorem is Carol Karp's, *Finite-quantifier equivalence* (1965). Cameron Freer's
-`cameronfreer/infinitary-logic`, `InfinitaryLogic/Karp/CarrierTheorem.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, proves both directions at a common carrier.
+The theorem is Carol Karp's, _Finite-quantifier equivalence_ (1965). Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Karp/CarrierTheorem.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Karp/CarrierTheorem.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+proves both directions at a common carrier.
 
 ## Main definitions
 
-* `TauCeti.InfEquivAt`: agreement on all sentences with a given branching carrier.
-* `TauCeti.InfEquivW`: agreement at every carrier in the universe of `M ⊕ N`.
+* {forward}`TauCeti.InfEquivAt`: agreement on all sentences with a given branching carrier.
+* {forward}`TauCeti.InfEquivW`: agreement at every carrier in the universe of $`M \oplus N`.
 
 ## Main results
 
-* `TauCeti.InfEquivAt.of_reindex`: agreement transports contravariantly along index codings.
-* `TauCeti.IsTupleBFSystem.realize_iff`: the tuples of a pair in a tuple back-and-forth system
-  satisfy the same infinitary formulas.
-* `TauCeti.BFEquiv.realize_iff_of_qrank_le`: tuples that are back-and-forth equivalent at level
-  `α` satisfy the same infinitary formulas of quantifier rank at most `α`.
-* `TauCeti.BFEquiv.elementarilyEquivalent`: back-and-forth equivalence of the empty tuples at
-  level `ω` gives elementary equivalence.
-* `TauCeti.InfEquivAt.elementarilyEquivalent`: agreement on the infinitary sentences at any carrier
-  gives elementary equivalence.
-* `TauCeti.PotentialIso.infEquivAt`: potentially isomorphic structures satisfy the same
+* {forward}`TauCeti.InfEquivAt.of_reindex`: agreement transports contravariantly along index
+  codings.
+* {forward}`TauCeti.IsTupleBFSystem.realize_iff`: the tuples of a pair in a tuple back-and-forth
+  system satisfy the same infinitary formulas.
+* {forward}`TauCeti.BFEquiv.realize_iff_of_qrank_le`: tuples that are back-and-forth equivalent at
+  level $`\alpha` satisfy the same infinitary formulas of quantifier rank at most $`\alpha`.
+* {forward}`TauCeti.BFEquiv.elementarilyEquivalent`: back-and-forth equivalence of the empty tuples
+  at level $`\omega` gives elementary equivalence.
+* {forward}`TauCeti.InfEquivAt.elementarilyEquivalent`: agreement on the infinitary sentences at any
+  carrier gives elementary equivalence.
+* {forward}`TauCeti.PotentialIso.infEquivAt`: potentially isomorphic structures satisfy the same
   infinitary sentences at every carrier.
-* `TauCeti.exists_forall_realize_snoc_iff_of_forall_realize_iff` and
-  `TauCeti.exists_forall_realize_snoc_iff_of_forall_realize_iff_right`: tuples agreeing on every
-  formula with a carrier into which the second structure is coded admit matching one-element
+* {forward}`TauCeti.exists_forall_realize_snoc_iff_of_forall_realize_iff` and
+  {forward}`TauCeti.exists_forall_realize_snoc_iff_of_forall_realize_iff_right`: tuples agreeing on
+  every formula with a carrier into which the second structure is coded admit matching one-element
   extensions, forth and back.
-* `TauCeti.InfEquivAt.potentialIso`: the converse direction, agreement at a carrier into which the
-  second structure is coded gives potential isomorphism.
-* `TauCeti.karp_theorem_at`: Karp's theorem at a carrier into which the second structure is
+* {forward}`TauCeti.InfEquivAt.potentialIso`: the converse direction, agreement at a carrier into
+  which the second structure is coded gives potential isomorphism.
+* {forward}`TauCeti.karp_theorem_at`: Karp's theorem at a carrier into which the second structure is
   coded.
-* `TauCeti.karp_theorem`: Karp's theorem for full infinitary equivalence.
-* `TauCeti.InfEquivAt.infEquivW` and `TauCeti.InfEquivW.infEquivAt`: agreement at one carrier
-  coding the second structure gives full infinitary equivalence, which gives agreement at carriers
-  in every universe.
-* `TauCeti.countable_infEquivAt_nat_iff_iso`: on countable structures, agreement on the
-  `L_{ω₁ω}` sentences is isomorphism.
+* {forward}`TauCeti.karp_theorem`: Karp's theorem for full infinitary equivalence.
+* {forward}`TauCeti.InfEquivAt.infEquivW` and {forward}`TauCeti.InfEquivW.infEquivAt`: agreement at
+  one carrier coding the second structure gives full infinitary equivalence, which gives agreement
+  at carriers in every universe.
+* {forward}`TauCeti.countable_infEquivAt_nat_iff_iso`: on countable structures, agreement on the
+  $`L_{\omega_1\omega}` sentences is isomorphism.
 -/
 
 public section
@@ -75,18 +85,18 @@ open FirstOrder FirstOrder.Language
 
 variable {L : Language.{u, v}} {M : Type w} {N : Type w'} [L.Structure M] [L.Structure N]
 
-/-- `M` and `N` satisfy the same `L_{∞ω}` sentences whose conjunctions and disjunctions are indexed
-by `κ`. -/
+/-- {lean}`M` and {lean}`N` satisfy the same $`L_{\infty\omega}` sentences whose conjunctions and
+disjunctions are indexed by {lean}`κ`. -/
 def InfEquivAt (κ : Type uκ) (M : Type w) (N : Type w') [L.Structure M] [L.Structure N] : Prop :=
   ∀ φ : L.SentenceInf κ, φ.Realize M ↔ φ.Realize N
 
-/-- Agreement at `κ` means agreement on every sentence with branching carrier `κ`. -/
+/-- Agreement at {lean}`κ` means agreement on every sentence with branching carrier {lean}`κ`. -/
 theorem infEquivAt_iff {κ : Type uκ} :
     InfEquivAt (L := L) κ M N ↔ ∀ φ : L.SentenceInf κ, φ.Realize M ↔ φ.Realize N :=
   Iff.rfl
 
-/-- Agreement at `κ` is agreement on the formulas with carrier `κ`, no free variables, and no
-bound-variable slots, under the empty valuations. -/
+/-- Agreement at {lean}`κ` is agreement on the formulas with carrier {lean}`κ`, no free variables,
+and no bound-variable slots, under the empty valuations. -/
 theorem infEquivAt_iff_forall_realize {κ : Type uκ} :
     InfEquivAt (L := L) κ M N ↔ ∀ φ : L.BoundedFormulaInf κ Empty 0,
       φ.Realize Empty.elim (Fin.elim0 : Fin 0 → M) ↔
@@ -95,17 +105,18 @@ theorem infEquivAt_iff_forall_realize {κ : Type uκ} :
     Subsingleton.elim (default : Fin 0 → M) Fin.elim0,
     Subsingleton.elim (default : Fin 0 → N) Fin.elim0]
 
-/-- `M` and `N` satisfy the same `L_{∞ω}` sentences at every carrier in the universe of `M ⊕ N`.
-The carriers are quantified outside the syntax. -/
+/-- {lean}`M` and {lean}`N` satisfy the same $`L_{\infty\omega}` sentences at every carrier in the
+universe of $`M \oplus N`. The carriers are quantified outside the syntax. -/
 def InfEquivW (M : Type w) (N : Type w') [L.Structure M] [L.Structure N] : Prop :=
   ∀ κ : Type (max w w'), InfEquivAt (L := L) κ M N
 
-/-- Full infinitary equivalence is agreement at every carrier in the universe of `M ⊕ N`. -/
+/-- Full infinitary equivalence is agreement at every carrier in the universe of $`M \oplus N`. -/
 theorem infEquivW_iff :
     InfEquivW (L := L) M N ↔ ∀ κ : Type (max w w'), InfEquivAt (L := L) κ M N :=
   Iff.rfl
 
-/-- Agreement at a carrier `κ` gives agreement at every carrier `ι` coded into `κ`. -/
+/-- Agreement at a carrier {lean}`κ` gives agreement at every carrier {lean}`ι` coded into
+{lean}`κ`. -/
 theorem InfEquivAt.of_reindex {ι : Type uι} {κ : Type uκ} (c : IndexCoding ι κ)
     (h : InfEquivAt (L := L) κ M N) : InfEquivAt (L := L) ι M N := by
   intro φ
@@ -133,9 +144,9 @@ private theorem exists_realize_not_realize_of_not_forall_realize_iff {κ : Type 
   · refine ⟨φ.not, by simpa using hu, ?_⟩
     simpa using fun hv => hφ (iff_of_false hu hv)
 
-/-- **Matching one more element.** If two tuples agree on every infinitary formula with carrier
-`κ` and the second structure is coded into `κ`, then every one-element extension of the first
-tuple is matched by a one-element extension of the second that again agrees on every such
+/-- *Matching one more element.* If two tuples agree on every infinitary formula with carrier
+{lean}`κ` and the second structure is coded into {lean}`κ`, then every one-element extension of the
+first tuple is matched by a one-element extension of the second that again agrees on every such
 formula. -/
 theorem exists_forall_realize_snoc_iff_of_forall_realize_iff {κ : Type uκ} (cN : IndexCoding N κ)
     {n : ℕ} {a : Fin n → M} {b : Fin n → N}
@@ -154,10 +165,10 @@ theorem exists_forall_realize_snoc_iff_of_forall_realize_iff {κ : Type uκ} (cN
   obtain ⟨y, hy⟩ := this.1 ⟨x, hψa⟩
   exact hψb y (hy y)
 
-/-- **Matching one more element, backwards.** If two tuples agree on every infinitary formula with
-carrier `κ` and the second structure is coded into `κ`, then every one-element extension of the
-second tuple is matched by a one-element extension of the first that again agrees on every such
-formula. Only the second structure needs a coding. -/
+/-- *Matching one more element, backwards.* If two tuples agree on every infinitary formula with
+carrier {lean}`κ` and the second structure is coded into {lean}`κ`, then every one-element extension
+of the second tuple is matched by a one-element extension of the first that again agrees on every
+such formula. Only the second structure needs a coding. -/
 theorem exists_forall_realize_snoc_iff_of_forall_realize_iff_right {κ : Type uκ}
     (cN : IndexCoding N κ) {n : ℕ} {a : Fin n → M} {b : Fin n → N}
     (hab : ∀ φ : L.BoundedFormulaInf κ Empty n, φ.Realize Empty.elim a ↔ φ.Realize Empty.elim b)
@@ -188,10 +199,10 @@ theorem exists_forall_realize_snoc_iff_of_forall_realize_iff_right {κ : Type u�
   · exact (hf x φ).trans (h φ).symm
   · exact absurd ((hf x _).1 (hx (f x))) h
 
-/-- **Carrier transfer for tuples.** If two tuples agree on every infinitary formula with carrier
-`κ` and the second structure is coded into `κ`, then they agree on every infinitary formula, with
-a carrier `μ` in any universe. No relational hypothesis is needed: the atomic formulas of `μ` are
-formulas with carrier `κ`. -/
+/-- *Carrier transfer for tuples.* If two tuples agree on every infinitary formula with carrier
+{lean}`κ` and the second structure is coded into {lean}`κ`, then they agree on every infinitary
+formula, with a carrier {lean}`μ` in any universe. No relational hypothesis is needed: the atomic
+formulas of {lean}`μ` are formulas with carrier {lean}`κ`. -/
 theorem realize_iff_of_forall_realize_iff {κ : Type uκ} {μ : Type uμ} (cN : IndexCoding N κ)
     {n : ℕ} {a : Fin n → M} {b : Fin n → N}
     (hab : ∀ φ : L.BoundedFormulaInf κ Empty n, φ.Realize Empty.elim a ↔ φ.Realize Empty.elim b)
@@ -237,10 +248,10 @@ private theorem SameAtomicType.realize_rel_iff (h : SameAtomicType (L := L) a b)
 
 end Atomic
 
-/-- The quantifier step of `BFEquiv.realize_iff_of_qrank_le`: if back-and-forth equivalence at
-every level reaching the rank of `φ` preserves `φ`, then back-and-forth equivalence at a level `α`
-reaching the rank of `φ.all` preserves `φ.all`, through the forth and back clauses at a level
-below `α`. -/
+/-- The quantifier step of {forward}`BFEquiv.realize_iff_of_qrank_le`: if back-and-forth equivalence
+at every level reaching the rank of {lean}`φ` preserves {lean}`φ`, then back-and-forth equivalence
+at a level {lean}`α` reaching the rank of {lean}`φ.all` preserves {lean}`φ.all`, through the forth
+and back clauses at a level below {lean}`α`. -/
 private theorem BFEquiv.realize_all_iff {κ : Type uκ} {n : ℕ}
     {φ : L.BoundedFormulaInf κ Empty (n + 1)}
     (ih : ∀ {α : Ordinal.{o}} {a : Fin (n + 1) → M} {b : Fin (n + 1) → N},
@@ -265,10 +276,10 @@ private theorem BFEquiv.realize_all_iff {κ : Type uκ} {n : ℕ}
     obtain ⟨y, hy⟩ := hforth x
     exact (ih hy hβ.symm.le v w).2 (h y)
 
-/-- **Back-and-forth equivalence at level `α` gives agreement up to quantifier rank `α`.** Tuples
-that are back-and-forth equivalent at level `α` satisfy the same infinitary formulas of quantifier
-rank at most `α`, at every carrier. The rank and the level are compared after lifting them to a
-common universe. -/
+/-- *Back-and-forth equivalence at level {lean}`α` gives agreement up to quantifier rank {lean}`α`.*
+Tuples that are back-and-forth equivalent at level {lean}`α` satisfy the same infinitary formulas of
+quantifier rank at most {lean}`α`, at every carrier. The rank and the level are compared after
+lifting them to a common universe. -/
 theorem BFEquiv.realize_iff_of_qrank_le {κ : Type uκ} :
     ∀ {n} (φ : L.BoundedFormulaInf κ Empty n) {α : Ordinal.{o}} {a : Fin n → M}
       {b : Fin n → N}, BFEquiv (L := L) α n a b →
@@ -302,8 +313,8 @@ theorem BFEquiv.realize_iff_of_qrank_le {κ : Type uκ} :
     exact forall_congr' fun i => ih i hab ((Ordinal.lift_le.mpr
       (BoundedFormulaInf.qrank_iInf (φs := φs) ▸ Ordinal.le_iSup _ i)).trans hrank) v w
 
-/-- **Back-and-forth equivalence at level `ω` gives elementary equivalence.** Relational
-structures whose empty tuples are back-and-forth equivalent at level `ω` satisfy the same
+/-- *Back-and-forth equivalence at level $`\omega` gives elementary equivalence.* Relational
+structures whose empty tuples are back-and-forth equivalent at level $`\omega` satisfy the same
 first-order sentences, since a first-order sentence has finite quantifier rank. -/
 theorem BFEquiv.elementarilyEquivalent
     (h : BFEquiv (L := L) (Ordinal.omega0 : Ordinal.{o}) 0 (Fin.elim0 : Fin 0 → M)
@@ -321,7 +332,7 @@ theorem BFEquiv.elementarilyEquivalent
     Subsingleton.elim default (Fin.elim0 : Fin 0 → N)] using
     h.realize_iff_of_qrank_le (BoundedFormula.toInf φ) hrank Empty.elim Empty.elim
 
-/-- **Pairs in a tuple back-and-forth system satisfy the same infinitary formulas**, at every
+/-- *Pairs in a tuple back-and-forth system satisfy the same infinitary formulas*, at every
 carrier. -/
 theorem IsTupleBFSystem.realize_iff {S : Set (Σ n, (Fin n → M) × (Fin n → N))}
     (hS : IsTupleBFSystem (L := L) S) {κ : Type uκ} :
@@ -331,7 +342,7 @@ theorem IsTupleBFSystem.realize_iff {S : Set (Σ n, (Fin n → M) × (Fin n → 
   -- the quantifier rank of the formula.
   fun φ _ _ hab => (hS.bfEquiv φ.qrank hab).realize_iff_of_qrank_le φ le_rfl
 
-/-- **Karp's theorem, forward direction.** Potentially isomorphic structures in a relational
+/-- *Karp's theorem, forward direction.* Potentially isomorphic structures in a relational
 language satisfy the same infinitary sentences, at every carrier. -/
 theorem PotentialIso.infEquivAt (h : PotentialIso (L := L) M N) (κ : Type uκ) :
     InfEquivAt (L := L) κ M N := by
@@ -343,8 +354,8 @@ theorem PotentialIso.infEquivAt (h : PotentialIso (L := L) M N) (κ : Type uκ) 
 
 variable {κ : Type uκ}
 
-/-- **Karp's theorem, converse direction.** Structures in a relational language that satisfy the
-same infinitary sentences with a carrier `κ` into which the second structure is coded are
+/-- *Karp's theorem, converse direction.* Structures in a relational language that satisfy the
+same infinitary sentences with a carrier {lean}`κ` into which the second structure is coded are
 potentially isomorphic. -/
 theorem InfEquivAt.potentialIso (cN : IndexCoding N κ)
     (h : InfEquivAt (L := L) κ M N) : PotentialIso (L := L) M N := by
@@ -363,15 +374,15 @@ theorem InfEquivAt.potentialIso (cN : IndexCoding N κ)
   · intro n a b hab y
     exact exists_forall_realize_snoc_iff_of_forall_realize_iff_right cN hab y
 
-/-- **Karp's theorem at a carrier.** Structures in a relational language, the second coded into
-`κ`, are potentially isomorphic exactly when they satisfy the same infinitary sentences with
-carrier `κ`. -/
+/-- *Karp's theorem at a carrier.* Structures in a relational language, the second coded into
+{lean}`κ`, are potentially isomorphic exactly when they satisfy the same infinitary sentences with
+carrier {lean}`κ`. -/
 theorem karp_theorem_at (cN : IndexCoding N κ) :
     PotentialIso (L := L) M N ↔ InfEquivAt (L := L) κ M N :=
   ⟨fun h => h.infEquivAt κ, InfEquivAt.potentialIso cN⟩
 
-/-- **Karp's theorem.** Structures in a relational language are potentially isomorphic exactly when
-they satisfy the same infinitary sentences. The converse uses the carrier `M ⊕ N`. -/
+/-- *Karp's theorem.* Structures in a relational language are potentially isomorphic exactly when
+they satisfy the same infinitary sentences. The converse uses the carrier $`M \oplus N`. -/
 theorem karp_theorem : PotentialIso (L := L) M N ↔ InfEquivW (L := L) M N :=
   ⟨fun h κ => h.infEquivAt κ,
     fun h => (h (M ⊕ N)).potentialIso (IndexCoding.sumInr M N)⟩
@@ -391,9 +402,9 @@ theorem InfEquivW.infEquivAt (h : InfEquivW (L := L) M N) (μ : Type uμ) :
   infEquivAt_iff_forall_realize.2 (realize_iff_of_forall_realize_iff (IndexCoding.sumInr M N)
     (infEquivAt_iff_forall_realize.1 (h (M ⊕ N))))
 
-/-- **Karp's theorem for countable structures.** Countable structures in a relational language are
-isomorphic exactly when they satisfy the same `L_{ω₁ω}` sentences, the infinitary sentences whose
-conjunctions and disjunctions are indexed by `ℕ`. -/
+/-- *Karp's theorem for countable structures.* Countable structures in a relational language are
+isomorphic exactly when they satisfy the same $`L_{\omega_1\omega}` sentences, the infinitary
+sentences whose conjunctions and disjunctions are indexed by $`\mathbb{N}`. -/
 theorem countable_infEquivAt_nat_iff_iso [Countable M] [Countable N] :
     InfEquivAt (L := L) ℕ M N ↔ Nonempty (M ≃[L] N) := by
   -- The second structure is coded into `ℕ`, so Karp's theorem applies at that carrier.

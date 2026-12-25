@@ -15,49 +15,55 @@ import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.DominatedApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functionals on Bochner spaces under the Radon–Nikodým property
 
-Let `1 ≤ p < ∞` and let `q` be the Hölder conjugate exponent. For a normed space `X` over `ℝ` or
-`ℂ`, integration `g ↦ (f ↦ ∫ g(s) (f(s)) dμ(s))` maps `L^q(μ; X⋆)` into the dual of `Lᵖ(μ; X)`;
-this is `TauCeti.bochnerDualMap 𝕜 X μ p q`. This file proves that
-on a σ-finite measure space every functional on `Lᵖ(μ; X)` arises in this way, with a density of
-`L^q` norm at most the norm of the functional, as soon as the dual `X⋆` has the Radon–Nikodým
-property with respect to `μ`.
+Let $`1 \le p < \infty` and let $`q` be the Hölder conjugate exponent. For a normed space $`X` over
+$`\mathbb{R}` or $`\mathbb{C}`, integration $`g \mapsto (f \mapsto \int g(s)(f(s)) \, d\mu(s))` maps
+$`L^q(\mu; X^\star)` into the dual of $`L^p(\mu; X)`; this is {name}`TauCeti.bochnerDualMap` applied
+to 𝕜, X, μ, p and q. This file proves that on a σ-finite measure space every functional on
+$`L^p(\mu; X)` arises in this way, with a density of $`L^q` norm at most the norm of the functional,
+as soon as the dual $`X^\star` has the Radon–Nikodým property with respect to $`\mu`.
 
-Fix a functional `Φ` on `Lᵖ(μ; X)` and a measurable set `T` of finite measure. The sets
-`A ↦ (x ↦ Φ(𝟙_{A ∩ T} x))` form an `X⋆`-valued vector measure. It is countably additive in norm
-because `‖Φ(𝟙_B ·)‖ ≤ ‖Φ‖ μ(B) ^ (1 / p)` and `p < ∞`. Testing `Φ` on the functions
-`∑ᵢ 𝟙_{Aᵢ ∩ T} xᵢ`, with `Aᵢ` disjoint and `‖xᵢ‖ ≤ 1` chosen to almost norm the values of the
-vector measure, bounds its total variation by `‖Φ‖ μ(T) ^ (1 / p)`. Its variation vanishes on null
-sets, so the Radon–Nikodým property gives an integrable density `G_T` with
-`Φ(𝟙_A x) = ∫_A G_T(s) x dμ(s)` for measurable `A ⊆ T`. Two such densities agree almost
-everywhere on the intersection of their sets, because their set integrals agree there, so the
-densities on the spanning sets of `μ` glue to one a.e. strongly measurable function `G`.
+Fix a functional $`\Phi` on $`L^p(\mu; X)` and a measurable set $`T` of finite measure. The sets
+$`A \mapsto (x \mapsto \Phi(𝟙_{A \cap T} x))` form an $`X^\star`-valued vector measure. It is
+countably additive in norm because $`\|\Phi(𝟙_B \cdot)\| \le \|\Phi\| \mu(B)^{1 / p}` and
+$`p < \infty`. Testing $`\Phi` on the functions $`\sum_i \mathbb{1}_{A_i \cap T} x_i`, with $`A_i`
+disjoint and $`\|x_i\| \le 1` chosen to almost norm the values of the vector measure, bounds its
+total variation by $`\|\Phi\| \mu(T)^{1 / p}`. Its variation vanishes on null sets, so the
+Radon–Nikodým property gives an integrable density $`G_T` with
+$`\Phi(\mathbb{1}_A x) = \int_A G_T(s) x \, d\mu(s)` for measurable $`A \subseteq T`. Two such
+densities agree almost everywhere on the intersection of their sets, because their set integrals
+agree there, so the densities on the spanning sets of $`\mu` glue to one a.e. strongly measurable
+function $`G`.
 
-The `L^q` bound on `G` comes from testing `Φ` on `φ • u`, where `φ ≥ 0` is a scalar simple
-function vanishing off `T` and `u` is a simple function of norm at most one that almost norms
-`G_T` pointwise; `u` is obtained by selecting norming vectors for the values of simple
-approximations of `G_T`. Dominated convergence gives `∫ φ ‖G‖ dμ ≤ ‖Φ‖ ‖φ‖_p`, and the scalar
-norming lemmas for `L^q` turn this into `‖G‖_q ≤ ‖Φ‖`. Both sides of
-`Φ(f) = ∫ G(s) (f(s)) dμ(s)` are then continuous in `f`, and they agree on the indicator classes,
-whose span is dense.
+The $`L^q` bound on $`G` comes from testing $`\Phi` on $`\varphi \cdot u`, where $`\varphi \ge 0` is
+a scalar simple function vanishing off $`T` and $`u` is a simple function of norm at most one that
+almost norms $`G_T` pointwise; $`u` is obtained by selecting norming vectors for the values of
+simple approximations of $`G_T`. Dominated convergence gives
+$`\int \varphi \|G\| \, d\mu \le \|\Phi\| \|\varphi\|_p`, and the scalar norming lemmas for $`L^q`
+turn this into $`\|G\|_q \le \|\Phi\|`. Both sides of $`\Phi(f) = \int G(s)(f(s)) \, d\mu(s)` are
+then continuous in $`f`, and they agree on the indicator classes, whose span is dense.
 
 ## Main results
 
-* `TauCeti.HasRNPWith.exists_bochnerDualMap_eq`: on a σ-finite measure space, if `X⋆` has the
-  Radon–Nikodým property with respect to `μ`, every functional `Φ` on `Lᵖ(μ; X)` is the pairing
-  with some `g ∈ L^q(μ; X⋆)` with `‖g‖ ≤ ‖Φ‖`.
-* `TauCeti.HasRNPWith.bochnerDualMap_surjective`: the integral pairing
-  `L^q(μ; X⋆) → (Lᵖ(μ; X))⋆` is onto under the same hypotheses. This is the converse of
-  `TauCeti.hasRNPWith_strongDual_of_bochnerDualMap_surjective`.
+* {forward}`TauCeti.HasRNPWith.exists_bochnerDualMap_eq`: on a σ-finite measure space, if $`X^\star`
+  has the Radon–Nikodým property with respect to $`\mu`, every functional $`\Phi` on $`L^p(\mu; X)`
+  is the pairing with some $`g \in L^q(\mu; X^\star)` with $`\|g\| \le \|\Phi\|`.
+* {forward}`TauCeti.HasRNPWith.bochnerDualMap_surjective`: the integral pairing
+  $`L^q(\mu; X^\star) \to (L^p(\mu; X))^\star` is onto under the same hypotheses. This is the
+  converse of
+  {name (scope := "TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.BochnerDual")}`TauCeti.hasRNPWith_strongDual_of_bochnerDualMap_surjective`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Theorem 1.3.10.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American Mathematical
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American Mathematical
   Society, 1977, Chapter IV, §1.
 -/
 
@@ -72,8 +78,9 @@ variable {S 𝕜 X : Type*} [MeasurableSpace S] {μ : Measure S} [RCLike 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 variable (μ) in
-/-- The vector measure `A ↦ (x ↦ Φ (𝟙_{A ∩ T} x))` with values in `X⋆` of a functional `Φ` on
-`Lᵖ(μ; X)`, localized to a measurable set `T` of finite measure, for a finite exponent `p`. -/
+/-- The vector measure $`A \mapsto (x \mapsto \Phi (𝟙_{A \cap T} x))` with values in $`X^\star` of a
+functional {lean}`Φ` on $`L^p(\mu; X)`, localized to a measurable set {lean}`T` of finite measure,
+for a finite exponent {lean}`p`. -/
 private noncomputable def lpDualVectorMeasure (hp : p ≠ ∞) (Φ : StrongDual 𝕜 (Lp X p μ))
     {T : Set S} (hT : MeasurableSet T) (hμT : μ T ≠ ∞) :
     -- The additive structure is the one induced by the norm, as for the vector measures in
@@ -99,8 +106,8 @@ private noncomputable def lpDualVectorMeasure (hp : p ≠ ∞) (Φ : StrongDual 
     rw [← indicatorConstLpL_congr (iUnion_inter T s) ((MeasurableSet.iUnion hs).inter hT)] at h
     exact h.mapL (ContinuousLinearMap.compL 𝕜 X (Lp X p μ) 𝕜 Φ)
 
-/-- The localized vector measure of `Φ` takes the value `x ↦ Φ (𝟙_{A ∩ T} x)` on a measurable
-set `A`. -/
+/-- The localized vector measure of {lean}`Φ` takes the value $`x \mapsto \Phi (𝟙_{A \cap T} x)` on
+a measurable set {lean}`A`. -/
 private theorem lpDualVectorMeasure_apply (hp : p ≠ ∞) (Φ : StrongDual 𝕜 (Lp X p μ))
     {T : Set S} (hT : MeasurableSet T) (hμT : μ T ≠ ∞) {A : Set S} (hA : MeasurableSet A)
     (x : X) :
@@ -108,8 +115,8 @@ private theorem lpDualVectorMeasure_apply (hp : p ≠ ∞) (Φ : StrongDual 𝕜
       (ne_top_of_le_ne_top hμT (measure_mono inter_subset_right)) x) := by
   simp [lpDualVectorMeasure, VectorMeasure.coe_mk, hA]
 
-/-- On a measurable subset `A` of `T`, the localized vector measure of `Φ` takes the value
-`x ↦ Φ (𝟙_A x)`. -/
+/-- On a measurable subset {lean}`A` of {lean}`T`, the localized vector measure of {lean}`Φ` takes
+the value $`x \mapsto \Phi(\mathbb{1}_A x)`. -/
 private theorem lpDualVectorMeasure_apply_of_subset (hp : p ≠ ∞) (Φ : StrongDual 𝕜 (Lp X p μ))
     {T : Set S} (hT : MeasurableSet T) (hμT : μ T ≠ ∞) {A : Set S} (hA : MeasurableSet A)
     (hμA : μ A ≠ ∞) (hAT : A ⊆ T) (x : X) :
@@ -117,8 +124,8 @@ private theorem lpDualVectorMeasure_apply_of_subset (hp : p ≠ ∞) (Φ : Stron
   rw [lpDualVectorMeasure_apply hp Φ hT hμT hA, ← indicatorConstLpL_apply (𝕜 := 𝕜),
     indicatorConstLpL_congr (inter_eq_left.2 hAT) _ hA _ hμA, indicatorConstLpL_apply]
 
-/-- Testing a functional on `∑ᵢ 𝟙_{Aᵢ ∩ T} xᵢ` bounds the sum of the norms of its localized vector
-measure on finitely many disjoint measurable sets. -/
+/-- Testing a functional on $`\sum_i \mathbb{1}_{A_i \cap T} x_i` bounds the sum of the norms of its
+localized vector measure on finitely many disjoint measurable sets. -/
 private theorem sum_norm_lpDualVectorMeasure_le (hp : p ≠ ∞) (Φ : StrongDual 𝕜 (Lp X p μ))
     {T : Set S} (hT : MeasurableSet T) (hμT : μ T ≠ ∞) {P : Finset (Set S)}
     (hPm : ∀ A ∈ P, MeasurableSet A) (hPd : (P : Set (Set S)).PairwiseDisjoint id) :
@@ -171,7 +178,7 @@ private theorem sum_norm_lpDualVectorMeasure_le (hp : p ≠ ∞) (Φ : StrongDua
         rw [mul_div_assoc', div_le_iff₀ (by positivity)]
         nlinarith
 
-/-- The localized vector measure of a functional on `Lᵖ(μ; X)` has finite total variation. -/
+/-- The localized vector measure of a functional on $`L^p(\mu; X)` has finite total variation. -/
 private theorem isFiniteMeasure_variation_lpDualVectorMeasure (hp : p ≠ ∞)
     (Φ : StrongDual 𝕜 (Lp X p μ)) {T : Set S} (hT : MeasurableSet T) (hμT : μ T ≠ ∞) :
     IsFiniteMeasure (lpDualVectorMeasure μ hp Φ hT hμT).variation := by
@@ -186,8 +193,8 @@ private theorem isFiniteMeasure_variation_lpDualVectorMeasure (hp : p ≠ ∞)
   exact (ENNReal.ofReal_le_ofReal (sum_norm_lpDualVectorMeasure_le hp Φ hT hμT hPm hPd)).not_gt
     hlt
 
-/-- The variation of the localized vector measure of a functional on `Lᵖ(μ; X)` vanishes on
-`μ`-null sets. -/
+/-- The variation of the localized vector measure of a functional on $`L^p(\mu; X)` vanishes on
+{lean}`μ`-null sets. -/
 private theorem variation_lpDualVectorMeasure_absolutelyContinuous (hp : p ≠ ∞)
     (Φ : StrongDual 𝕜 (Lp X p μ)) {T : Set S} (hT : MeasurableSet T) (hμT : μ T ≠ ∞) :
     (lpDualVectorMeasure μ hp Φ hT hμT).variation ≪ μ := by
@@ -201,9 +208,9 @@ private theorem variation_lpDualVectorMeasure_absolutelyContinuous (hp : p ≠ �
       map_zero, zero_apply]
   simp [this]
 
-/-- If `X⋆` has the Radon–Nikodým property with respect to `μ`, then on every measurable set `T` of
-finite measure a functional `Φ` on `Lᵖ(μ; X)` has an integrable density: `Φ (𝟙_A x) = ∫_A G x dμ`
-for all measurable `A ⊆ T` and all `x`. -/
+/-- If $`X^\star` has the Radon–Nikodým property with respect to {lean}`μ`, then on every measurable
+set {lean}`T` of finite measure a functional {lean}`Φ` on $`L^p(\mu; X)` has an integrable density:
+$`\Phi(\mathbb{1}_A x) = \int_A G x \, d\mu` for all measurable $`A \subseteq T` and all $`x`. -/
 private theorem HasRNPWith.exists_integrable_apply_indicatorConstLp_eq
     (h : HasRNPWith (StrongDual 𝕜 X) μ) (hp : p ≠ ∞) (Φ : StrongDual 𝕜 (Lp X p μ)) {T : Set S}
     (hT : MeasurableSet T) (hμT : μ T ≠ ∞) :
@@ -216,8 +223,9 @@ private theorem HasRNPWith.exists_integrable_apply_indicatorConstLp_eq
   rw [← lpDualVectorMeasure_apply_of_subset hp Φ hT hμT hA hμA hAT, hFG,
     withDensityᵥ_apply hG hA, ContinuousLinearMap.integral_apply hG.integrableOn]
 
-/-- If `Φ (𝟙_A x) = ∫_A G s x dμ` for all measurable `A ⊆ T` and all `x`, then
-`Φ f = ∫ G s (f s) dμ` for every simple function `f` vanishing off `T`. -/
+/-- If $`\Phi(\mathbb{1}_A x) = \int_A G(s) x \, d\mu` for all measurable $`A \subseteq T` and all
+$`x`, then $`\Phi(f) = \int G(s)(f(s)) \, d\mu` for every simple function {lean}`f` vanishing off
+{lean}`T`. -/
 private theorem apply_toLp_simpleFunc_eq_integral {Φ : StrongDual 𝕜 (Lp X p μ)}
     {G : S → StrongDual 𝕜 X} (hG : Integrable G μ) {T : Set S}
     (hΦG : ∀ A (hA : MeasurableSet A) (hμA : μ A ≠ ∞), A ⊆ T → ∀ x,
@@ -255,9 +263,12 @@ private theorem apply_toLp_simpleFunc_eq_integral {Φ : StrongDual 𝕜 (Lp X p 
       (f.measurableSet_fiber _)]
   exact Finset.sum_congr rfl fun w _ ↦ (integral_indicator (f.measurableSet_fiber _)).symm
 
-/-- If `Φ (𝟙_A x) = ∫_A G s x dμ` for all measurable `A ⊆ T` and all `x`, then testing `Φ` on
-`φ • u` gives `∫ φ re (G u) dμ ≤ ‖Φ‖ ‖φ‖_p`, for every nonnegative simple function `φ` vanishing
-off `T` and every simple function `u` of norm at most one. -/
+/-- If $`\Phi(\mathbb{1}_A x) = \int_A G(s) x \, d\mu` for all measurable $`A \subseteq T` and all
+$`x`, then testing {lean}`Φ` on $`\varphi \cdot u` gives
+$`\int \varphi \operatorname{re}(G(u)) \, d\mu \le \|\Phi\| \|\varphi\|_p`, for every nonnegative
+simple function {lean}`φ` vanishing off {lean}`T` and every simple function {lean}`u` of norm at
+most one.
+-/
 private theorem integral_mul_re_apply_le {Φ : StrongDual 𝕜 (Lp X p μ)}
     {G : S → StrongDual 𝕜 X} (hG : Integrable G μ) {T : Set S} (hμT : μ T ≠ ∞)
     (hΦG : ∀ A (hA : MeasurableSet A) (hμA : μ A ≠ ∞), A ⊆ T → ∀ x,
@@ -289,8 +300,9 @@ private theorem integral_mul_re_apply_le {Φ : StrongDual 𝕜 (Lp X p μ)}
   rw [hf, norm_smul, norm_ofReal, abs_of_nonneg (hφ s)]
   exact mul_le_of_le_one_right (hφ s) (hu s)
 
-/-- **The key estimate.** If `Φ (𝟙_A x) = ∫_A G s x dμ` for all measurable `A ⊆ T` and all `x`,
-then `∫ φ ‖G‖ dμ ≤ ‖Φ‖ ‖φ‖_p` for every nonnegative simple function `φ` vanishing off `T`. -/
+/-- *The key estimate.* If $`\Phi(\mathbb{1}_A x) = \int_A G(s) x \, d\mu` for all measurable
+$`A \subseteq T` and all $`x`, then $`\int \varphi \|G\| \, d\mu \le \|\Phi\| \|\varphi\|_p` for
+every nonnegative simple function {lean}`φ` vanishing off {lean}`T`. -/
 private theorem integral_mul_norm_le {Φ : StrongDual 𝕜 (Lp X p μ)} {G : S → StrongDual 𝕜 X}
     (hG : Integrable G μ) {T : Set S} (hμT : μ T ≠ ∞)
     (hΦG : ∀ A (hA : MeasurableSet A) (hμA : μ A ≠ ∞), A ⊆ T → ∀ x,
@@ -342,10 +354,10 @@ private theorem ae_eq_restrict_inter_of_apply_indicatorConstLp_eq {Φ : StrongDu
     ← hΦG _ hBT hμBT (inter_subset_right.trans inter_subset_left),
     ← hΦG' _ hBT hμBT (inter_subset_right.trans inter_subset_right)]
 
-/-- If `X⋆` has the Radon–Nikodým property with respect to a σ-finite measure `μ`, a functional
-`Φ` on `Lᵖ(μ; X)` has an a.e. strongly measurable density `G`: on each measurable set `T` of
-finite measure, `G` agrees almost everywhere with an integrable `G'` such that
-`Φ (𝟙_A x) = ∫_A G' x dμ` for all measurable `A ⊆ T`. -/
+/-- If $`X^\star` has the Radon–Nikodým property with respect to a σ-finite measure {lean}`μ`, a
+functional {lean}`Φ` on $`L^p(\mu; X)` has an a.e. strongly measurable density $`G`: on each
+measurable set $`T` of finite measure, $`G` agrees almost everywhere with an integrable $`G'` such
+that $`\Phi(\mathbb{1}_A x) = \int_A G' x \, d\mu` for all measurable $`A \subseteq T`. -/
 private theorem HasRNPWith.exists_aestronglyMeasurable_density [SigmaFinite μ]
     (h : HasRNPWith (StrongDual 𝕜 X) μ) (hp : p ≠ ∞) (Φ : StrongDual 𝕜 (Lp X p μ)) :
     ∃ G : S → StrongDual 𝕜 X, AEStronglyMeasurable G μ ∧
@@ -373,7 +385,8 @@ private theorem HasRNPWith.exists_aestronglyMeasurable_density [SigmaFinite μ]
   exact aestronglyMeasurable_of_forall_restrict fun T hT hμT ↦
     (hD _ _ _).aestronglyMeasurable.restrict.congr (hG T hT hμT.ne).symm
 
-/-- The `L^q` bound for a density of a functional on `Lᵖ(μ; X)`, on a σ-finite measure space. -/
+/-- The $`L^q` bound for a density of a functional on $`L^p(\mu; X)`, on a σ-finite measure space.
+-/
 private theorem eLpNorm_le_of_forall_ae_eq [SigmaFinite μ] [p.HolderConjugate q]
     {Φ : StrongDual 𝕜 (Lp X p μ)} {G : S → StrongDual 𝕜 X} (hGm : AEStronglyMeasurable G μ)
     (hG : ∀ T, MeasurableSet T → μ T ≠ ∞ → ∃ G' : S → StrongDual 𝕜 X, Integrable G' μ ∧
@@ -417,10 +430,11 @@ private theorem eLpNorm_le_of_forall_ae_eq [SigmaFinite μ] [p.HolderConjugate q
   · exact hGm.norm.eLpNorm_le_of_forall_enorm_integral_inner_simpleFunc_le
       (𝕜 := ℝ) hq fun g hg ↦ by simpa [RCLike.inner_apply', mul_comm] using hkey g hg
 
-/-- **Functionals on Bochner spaces under the Radon–Nikodým property.** Let `μ` be a σ-finite
-measure, `1 ≤ p < ∞` and `q` the Hölder conjugate exponent. If the dual `X⋆` has the
-Radon–Nikodým property with respect to `μ`, then every functional `Φ` on `Lᵖ(μ; X)` is given by
-integration against some `g ∈ L^q(μ; X⋆)`, `Φ f = ∫ g(s) (f(s)) dμ(s)`, with `‖g‖ ≤ ‖Φ‖`. -/
+/-- *Functionals on Bochner spaces under the Radon–Nikodým property.* Let {lean}`μ` be a σ-finite
+measure, $`1 \le p < \infty` and {lean}`q` the Hölder conjugate exponent. If the dual $`X^\star` has
+the Radon–Nikodým property with respect to {lean}`μ`, then every functional {lean}`Φ` on
+$`L^p(\mu; X)` is given by integration against some $`g \in L^q(\mu; X^\star)`,
+$`\Phi(f) = \int g(s)(f(s)) \, d\mu(s)`, with $`\|g\| \le \|\Phi\|`. -/
 theorem HasRNPWith.exists_bochnerDualMap_eq [SigmaFinite μ] (h : HasRNPWith (StrongDual 𝕜 X) μ)
     (hp : p ≠ ∞) [p.HolderConjugate q] (Φ : StrongDual 𝕜 (Lp X p μ)) :
     ∃ g : Lp (StrongDual 𝕜 X) q μ,
@@ -440,9 +454,11 @@ theorem HasRNPWith.exists_bochnerDualMap_eq [SigmaFinite μ] (h : HasRNPWith (St
   rw [Lp.norm_toLp]
   exact ENNReal.toReal_le_of_le_ofReal (norm_nonneg _) (hle.trans_eq (ofReal_norm _).symm)
 
-/-- On a σ-finite measure space, if the dual `X⋆` has the Radon–Nikodým property with respect to
-`μ`, then for `1 ≤ p < ∞` the integral pairing `L^q(μ; X⋆) → (Lᵖ(μ; X))⋆` is onto. This is the
-converse of `TauCeti.hasRNPWith_strongDual_of_bochnerDualMap_surjective`. -/
+/-- On a σ-finite measure space, if the dual $`X^\star` has the Radon–Nikodým property with respect
+to {lean}`μ`, then for $`1 \le p < \infty` the integral pairing
+$`L^q(\mu; X^\star) \to (L^p(\mu; X))^\star` is onto. This is the converse of
+{name (scope := "TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.BochnerDual")}`TauCeti.hasRNPWith_strongDual_of_bochnerDualMap_surjective`.
+-/
 theorem HasRNPWith.bochnerDualMap_surjective [SigmaFinite μ] (h : HasRNPWith (StrongDual 𝕜 X) μ)
     (hp : p ≠ ∞) [p.HolderConjugate q] :
     Function.Surjective (bochnerDualMap 𝕜 X μ p q) :=

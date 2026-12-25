@@ -8,14 +8,17 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Equivalence
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Data.Set.Finite.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of back-and-forth chains
 
-Let `M 0, M 1, …` be countably infinite structures in a relational language and let `α` be a
-monotone sequence of ordinals such that consecutive structures are back-and-forth equivalent at
-depth `α i + ω`. Then there is a single structure on `ℕ` that is back-and-forth equivalent to
-each `M i` at depth `α i`, with no loss in the ordinal.
+Let $`M 0, M 1, \ldots` be countably infinite structures in a relational language and let $`\alpha`
+be a monotone sequence of ordinals such that consecutive structures are back-and-forth equivalent at
+depth $`\alpha i + \omega`. Then there is a single structure on $`\mathbb{N}` that is back-and-forth
+equivalent to each $`M(i)` at depth $`\alpha i`, with no loss in the ordinal.
 
 This is the limit step in the Harnik–Makkai construction of minimal counterexamples to
 Vaught's conjecture: a branch through a tree of models whose levels approximate one another
@@ -23,36 +26,36 @@ ever more closely has a limit model approximating every model on the branch.
 
 ## Implementation notes
 
-The limit is assembled from finite injective tuples `a k` in `M k`, of nondecreasing lengths
-`n k`. Consecutive tuples are linked: the first `n k` entries of `a (k + 1)` are back-and-forth
-equivalent to `a k` at depth `α k + 1`. Since `M k` and `M (k + 1)` are equivalent at
-`α k + 1 + n k < α k + ω`, a link is found by `n k` forth steps from the empty tuples
-(`TauCeti.BFEquiv.exists_bfEquiv_append`). Each pair
-`(j, x)`, with `x` in `M j`, is scheduled at the stage after `Nat.pair j m`, where `x` is the
-`m`-th element of `M j`: composing the links from `j` on gives an equivalence at depth
-`α j + 1` between `a j` and an initial segment of the new tuple, and one more forth step finds a
-partner of `x`, appended unless it already occurs. The positions of the tuples exhaust `ℕ`
-because every `M j` is infinite. The limit structure on `ℕ` reads each relation on a list of
-positions from any tuple long enough to contain them; the links preserve atomic types, so the
-reading does not depend on the tuple. An induction on the depth `γ` then shows that, whenever
-`γ ≤ α i`, the tuple `a i` is equivalent at depth `γ` to the first `n i` positions of the limit:
-forth uses the scheduled partner, and back uses a link from `a i` to a tuple containing the
-given position.
+The limit is assembled from finite injective tuples $`a(k)` in $`M(k)`, of nondecreasing lengths
+$`n(k)`. Consecutive tuples are linked: the first $`n(k)` entries of $`a(k + 1)` are back-and-forth
+equivalent to $`a(k)` at depth $`\alpha k + 1`. Since $`M(k)` and $`M(k + 1)` are equivalent at
+$`\alpha k + 1 + n k < \alpha k + \omega`, a link is found by $`n(k)` forth steps from the empty
+tuples ({name}`TauCeti.BFEquiv.exists_bfEquiv_append`). Each pair $`(j, x)`, with $`x` in $`M(j)`,
+is scheduled at the stage after {forward_lean}`Nat.pair j m`, where $`x` is the $`m`-th element of
+$`M(j)`: composing the links from $`j` on gives an equivalence at depth $`\alpha j + 1` between
+$`a(j)` and an initial segment of the new tuple, and one more forth step finds a partner of $`x`,
+appended unless it already occurs. The positions of the tuples exhaust $`\mathbb{N}` because every
+$`M(j)` is infinite. The limit structure on $`\mathbb{N}` reads each relation on a list of positions
+from any tuple long enough to contain them; the links preserve atomic types, so the reading does not
+depend on the tuple. An induction on the depth $`\gamma` then shows that, whenever
+$`\gamma \le \alpha i`, the tuple $`a(i)` is equivalent at depth $`\gamma` to the first $`n(i)`
+positions of the limit: forth uses the scheduled partner, and back uses a link from $`a(i)` to a
+tuple containing the given position.
 
 ## Main results
 
-* `TauCeti.exists_structure_bfEquiv_of_bfEquiv_chain` — the limit of a chain of countably
-  infinite structures, as a structure on `ℕ`.
+* {forward}`TauCeti.exists_structure_bfEquiv_of_bfEquiv_chain` — the limit of a chain of countably
+  infinite structures, as a structure on $`\mathbb{N}`.
 
-The form for configurations on `ℕ` is
-`TauCeti.RelationalConfiguration.exists_limit_of_bfEquiv_chain`.
+The form for configurations on $`\mathbb{N}` is
+{name (scope := "TauCeti.ModelTheory.RelationalConfiguration.BackAndForth")}`TauCeti.RelationalConfiguration.exists_limit_of_bfEquiv_chain`.
 
 ## References
 
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2, Chapter XII,
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Part 2, Chapter XII,
   §2 (the limit model in the proof of the Harnik–Makkai theorem, there stated for a different
   back-and-forth hierarchy).
-* Victor Harnik and Michael Makkai, *A tree argument in infinitary model theory*, Proc. Amer.
+* Victor Harnik and Michael Makkai, _A tree argument in infinitary model theory_, Proc. Amer.
   Math. Soc. 67 (1977).
 -/
 
@@ -72,12 +75,12 @@ namespace ChainLimit
 /-! ### The construction -/
 
 /-- A stage of the construction: a finite tuple, stored as its length and a sequence whose first
-`len` entries are the tuple. -/
+{name (full := TauCeti.ChainLimit.Stage.len)}`len` entries are the tuple. -/
 private structure Stage (X : Type w) where
   len : ℕ
   pt : ℕ → X
 
-/-- The tuple of a stage, restricted to its first `m` positions. -/
+/-- The tuple of a stage, restricted to its first {lean}`m` positions. -/
 private abbrev Stage.tuple {X : Type w} (s : Stage X) (m : ℕ) : Fin m → X := s.pt ∘ Fin.val
 
 /-- Restricting a tuple further is restriction to fewer positions. -/
@@ -85,7 +88,8 @@ private theorem Stage.tuple_comp_castLE {X : Type w} (s : Stage X) {m n : ℕ} (
     s.tuple n ∘ Fin.castLE h = s.tuple m :=
   funext fun _ => (rfl)
 
-/-- Append `y` to the first `n` entries of `b`, unless it already occurs among them. -/
+/-- Append {lean}`y` to the first {lean}`n` entries of {lean}`b`, unless it already occurs among
+them. -/
 private noncomputable def extend {X : Type w} (n : ℕ) (b : ℕ → X) (y : X) : Stage X :=
   open Classical in
   if ∃ p < n, b p = y then ⟨n, b⟩ else ⟨n + 1, Function.update b n y⟩
@@ -146,22 +150,24 @@ private theorem injective_extend_tuple {X : Type w} {n : ℕ} {b : ℕ → X} (y
 variable (L)
 variable {M : ℕ → Type w} [∀ i, L.Structure (M i)] [∀ i, Nonempty (M i)]
 
-/-- A tuple in `M (k + 1)` equivalent to the tuple of `s` at depth `α k + 1`, when there is one. -/
+/-- A tuple in {lean}`M (k + 1)` equivalent to the tuple of {lean}`s` at depth {lean}`α k + 1`, when
+there is one. -/
 private noncomputable def linkPt (α : ℕ → Ordinal.{o}) (k : ℕ) (s : Stage (M k)) :
     ℕ → M (k + 1) :=
   Classical.epsilon fun b : ℕ → M (k + 1) =>
     BFEquiv (L := L) (α k + 1) s.len (s.tuple s.len) (b ∘ Fin.val)
 
-/-- A partner in `M (k + 1)` for `x`, extending the restriction of `b` to the length of `s`, at
-depth `α j`, when there is one. -/
+/-- A partner in {lean}`M (k + 1)` for {lean}`x`, extending the restriction of {lean}`b` to the
+length of {lean}`s`, at depth {lean}`α j`, when there is one. -/
 private noncomputable def matchPt (α : ℕ → Ordinal.{o}) {j : ℕ} (s : Stage (M j)) (x : M j)
     {k : ℕ} (b : ℕ → M (k + 1)) : M (k + 1) :=
   Classical.epsilon fun y : M (k + 1) =>
     BFEquiv (L := L) (α j) (s.len + 1) (snoc (s.tuple s.len) x) (snoc (b ∘ Fin.val) y)
 
-/-- One step of the construction. The stage `s` at `k` is linked to `M (k + 1)`, and the element
-of `M j` with index `(Nat.unpair k).2`, where `j = (Nat.unpair k).1`, receives a partner relative
-to the stage `s'` at `j`. -/
+/-- One step of the construction. The stage {lean}`s` at {lean}`k` is linked to {lean}`M (k + 1)`,
+and the element of $`M(j)` with index {lean}`(Nat.unpair k).2`, where
+{forward_lean}`j = (Nat.unpair k).1`, receives a partner relative to the stage {lean}`s'` at $`j`.
+-/
 private noncomputable def step (α : ℕ → Ordinal.{o}) (e : ∀ i, ℕ → M i) (k : ℕ) (s : Stage (M k))
     (s' : Stage (M (Nat.unpair k).1)) : Stage (M (k + 1)) :=
   extend s.len (linkPt L α k s)
@@ -184,8 +190,8 @@ private theorem stage_succ (α : ℕ → Ordinal.{o}) (e : ∀ i, ℕ → M i) (
     stage L α e (k + 1) = step L α e k (stage L α e k) (stage L α e (Nat.unpair k).1) := by
   rw [stage]
 
-/-- The limit structure on `ℕ`: a relation holds on a list of positions when it holds on their
-entries in some tuple containing all of them. -/
+/-- The limit structure on $`\mathbb{N}`: a relation holds on a list of positions when it holds on
+their entries in some tuple containing all of them. -/
 @[instance_reducible]
 private noncomputable def limitStructure (α : ℕ → Ordinal.{o}) (e : ∀ i, ℕ → M i) :
     L.Structure ℕ where
@@ -218,7 +224,7 @@ private theorem linkPt_spec (k : ℕ) (s : Stage (M k)) :
   refine ⟨fun p => if hp : p < s.len then y ⟨p, hp⟩ else Classical.arbitrary _, ?_⟩
   convert hy' using 1 <;> funext q <;> simp [q.isLt]
 
-/-- Consecutive stages are linked at depth `α k + 1`, and the lengths do not decrease. -/
+/-- Consecutive stages are linked at depth {lean}`α k + 1`, and the lengths do not decrease. -/
 private theorem link (k : ℕ) :
     (stage L α e k).len ≤ (stage L α e (k + 1)).len ∧
       BFEquiv (L := L) (α k + 1) (stage L α e k).len ((stage L α e k).tuple _)
@@ -253,7 +259,8 @@ private theorem injective_tuple (k : ℕ) :
     refine injective_extend_tuple _ fun p q hpq => ih ?_
     exact ((linkPt_spec hchain k _).sameAtomicType.eq_iff p q).mpr hpq
 
-/-- The element of `M j` scheduled at stage `k + 1` has a partner in the tuple of that stage. -/
+/-- The element of {lean}`M j` scheduled at stage $`k + 1` has a partner in the tuple of that stage.
+-/
 private theorem exists_partner (hα : Monotone α) {k j t : ℕ} (hk : Nat.unpair k = (j, t)) :
     ∃ p < (stage L α e (k + 1)).len,
       BFEquiv (L := L) (α j) ((stage L α e j).len + 1)
@@ -332,8 +339,8 @@ private theorem relMap_limit_iff {k l : ℕ} (R : L.Relations l) (p : Fin l → 
   refine ⟨fun ⟨k', hk', h⟩ => ?_, fun h => ⟨k, hp, h⟩⟩
   exact (agree (le_max_left k k') hp).mpr ((agree (le_max_right k k') hk').mp h)
 
-/-- Matching an element of `M i` with a position of the limit, through a stage `k ≥ i` that the
-position lies in. -/
+/-- Matching an element of {lean}`M i` with a position of the limit, through a stage $`k \ge i` that
+the position lies in. -/
 private theorem bfEquiv_snoc {i k : ℕ} (hik : i ≤ k) {γ : Ordinal.{o}} (hγ : γ ≤ α i)
     (hk : @BFEquiv L _ (M _) ℕ _ (limitStructure L α e) γ (stage L α e k).len
       ((stage L α e k).tuple _) Fin.val)
@@ -350,8 +357,8 @@ private theorem bfEquiv_snoc {i k : ℕ} (hik : i ≤ k) {γ : Ordinal.{o}} (hγ
   -- `(stage L α e k).tuple _ ⟨p, hp⟩` to `(stage L α e k).pt p`.
   exact (hx.mono hγ).trans h
 
-/-- Whenever `γ ≤ α i`, the tuple of stage `i` is equivalent at depth `γ` to the first positions
-of the limit. -/
+/-- Whenever {lean}`γ ≤ α i`, the tuple of stage {lean}`i` is equivalent at depth {lean}`γ` to the
+first positions of the limit. -/
 private theorem bfEquiv_limit [∀ i, Infinite (M i)] (he : ∀ i, Function.Surjective (e i))
     (γ : Ordinal.{o}) :
     ∀ i, γ ≤ α i → @BFEquiv L _ (M _) ℕ _ (limitStructure L α e) γ (stage L α e i).len
@@ -389,10 +396,10 @@ end Limit
 end ChainLimit
 
 open ChainLimit in
-/-- **The limit of a back-and-forth chain.** Let `M i` be countably infinite structures and `α` a
-monotone sequence of ordinals such that `M i` and `M (i + 1)` are back-and-forth equivalent at
-depth `α i + ω`. Then some structure on `ℕ` is back-and-forth equivalent to every `M i` at depth
-`α i`. -/
+/-- *The limit of a back-and-forth chain.* Let $`M(i)` be countably infinite structures and
+{lean}`α` a monotone sequence of ordinals such that $`M(i)` and $`M(i + 1)` are back-and-forth
+equivalent at depth $`\alpha i + \omega`. Then some structure on $`\mathbb{N}` is back-and-forth
+equivalent to every $`M(i)` at depth $`\alpha i`. -/
 theorem exists_structure_bfEquiv_of_bfEquiv_chain {M : ℕ → Type w}
     [hM : ∀ i, L.Structure (M i)] [∀ i, Countable (M i)] [∀ i, Infinite (M i)]
     {α : ℕ → Ordinal.{o}} (hα : Monotone α)

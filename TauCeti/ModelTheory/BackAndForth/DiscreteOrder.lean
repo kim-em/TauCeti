@@ -18,54 +18,60 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Data.Finset.Max
 
 import TauCeti.ModelTheory.BackAndForth.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth for discrete linear orders without endpoints
 
-A discrete linear order without endpoints is a linear order in which every element has an
-immediate successor and an immediate predecessor and there is no least or greatest element; in
-Mathlib terms, a linear order with `SuccOrder`, `PredOrder`, `NoMaxOrder` and `NoMinOrder`. The
-integers `ℤ` are the basic example, and so is `ℤ ⊕ₗ ℤ`, two copies of `ℤ` one after the other.
+A discrete linear order without endpoints is a linear order in which every element has an immediate
+successor and an immediate predecessor and there is no least or greatest element; in Mathlib terms,
+a linear order with {name}`SuccOrder`, {name}`PredOrder`, {name}`NoMaxOrder` and {name}`NoMinOrder`.
+The integers $`\mathbb{Z}` are the basic example, and so is {lean}`ℤ ⊕ₗ ℤ`, two copies of
+$`\mathbb{Z}` one after the other.
 
 Any two nonempty discrete linear orders without endpoints are back-and-forth equivalent at every
 finite level, hence elementarily equivalent. The proof is the classical Ehrenfeucht–Fraïssé
-argument: at level `k` it suffices that the entries of two tuples compare in the same way after
-shifting each of them by at most `4 ^ k` successor steps. A new element within `4 ^ (k - 1)` steps
+argument: at level $`k` it suffices that the entries of two tuples compare in the same way after
+shifting each of them by at most $`4^k` successor steps. A new element within $`4^{k - 1}` steps
 of an old entry is answered at the same offset from the matching entry, and an element far from
 every old entry is answered by an element far from every matching entry, in the same gap.
 
-These orders are not all isomorphic, even among countable ones: `ℤ` and `ℤ ⊕ₗ ℤ` are countable,
-elementarily equivalent and not isomorphic, since every bounded interval of `ℤ` is finite while
-the interval between the two copies of `0` in `ℤ ⊕ₗ ℤ` is infinite. By Karp's theorem for
-countable structures they are therefore not even `L_{ω₁ω}`-equivalent: elementary equivalence is
-strictly weaker than infinitary equivalence.
+These orders are not all isomorphic, even among countable ones: $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` are
+countable, elementarily equivalent and not isomorphic, since every bounded interval of $`\mathbb{Z}`
+is finite while the interval between the two copies of $`0` in {lean}`ℤ ⊕ₗ ℤ` is infinite. By Karp's
+theorem for countable structures they are therefore not even $`L_{\omega_1\omega}`-equivalent:
+elementary equivalence is strictly weaker than infinitary equivalence.
 
 The same pair shows that winning Ehrenfeucht–Fraïssé strategies for every finite length, chosen
 separately, need not assemble into one coherent strategy for the infinite game: Duplicator wins
-every finite game between `ℤ` and `ℤ ⊕ₗ ℤ`, but has no coherent infinite strategy, since such a
-strategy would make them potentially isomorphic.
+every finite game between $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ`, but has no coherent infinite strategy,
+since such a strategy would make them potentially isomorphic.
 
 ## Main results
 
-* `TauCeti.bfEquiv_omega0_of_succOrder_of_predOrder`: nonempty discrete linear orders without
-  endpoints are back-and-forth equivalent at level `ω`.
-* `TauCeti.elementarilyEquivalent_of_succOrder_of_predOrder`: nonempty discrete linear orders
-  without endpoints are elementarily equivalent.
-* `TauCeti.nonempty_efStrategy_family_of_succOrder_of_predOrder`: Duplicator wins every finite
-  Ehrenfeucht–Fraïssé game between nonempty discrete linear orders without endpoints.
-* `TauCeti.isEmpty_equiv_int_sumLex_int`, `TauCeti.elementarilyEquivalent_int_sumLex_int` and
-  `TauCeti.not_infEquivAt_nat_int_sumLex_int`: `ℤ` and `ℤ ⊕ₗ ℤ` are elementarily equivalent but
-  neither isomorphic nor `L_{ω₁ω}`-equivalent.
-* `TauCeti.not_potentialIso_int_sumLex_int` and `TauCeti.isEmpty_coherentEFStrategy_int_sumLex_int`:
-  `ℤ` and `ℤ ⊕ₗ ℤ` are not potentially isomorphic, so Duplicator has no coherent strategy for the
-  infinite Ehrenfeucht–Fraïssé game between them.
+* {forward}`TauCeti.bfEquiv_omega0_of_succOrder_of_predOrder`: nonempty discrete linear orders
+  without endpoints are back-and-forth equivalent at level $`\omega`.
+* {forward}`TauCeti.elementarilyEquivalent_of_succOrder_of_predOrder`: nonempty discrete linear
+  orders without endpoints are elementarily equivalent.
+* {forward}`TauCeti.nonempty_efStrategy_family_of_succOrder_of_predOrder`: Duplicator wins every
+  finite Ehrenfeucht–Fraïssé game between nonempty discrete linear orders without endpoints.
+* {forward}`TauCeti.isEmpty_equiv_int_sumLex_int`,
+  {forward}`TauCeti.elementarilyEquivalent_int_sumLex_int` and
+  {forward}`TauCeti.not_infEquivAt_nat_int_sumLex_int`: $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` are
+  elementarily equivalent but neither isomorphic nor $`L_{\omega_1\omega}`-equivalent.
+* {forward}`TauCeti.not_potentialIso_int_sumLex_int` and
+  {forward}`TauCeti.isEmpty_coherentEFStrategy_int_sumLex_int`: $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` are
+  not potentially isomorphic, so Duplicator has no coherent strategy for the infinite
+  Ehrenfeucht–Fraïssé game between them.
 
 ## References
 
 * Andrzej Ehrenfeucht, *An application of games to the completeness problem for formalized
   theories*, Fundamenta Mathematicae 49, 1961.
-* Wilfrid Hodges, *Model Theory*, Cambridge University Press, 1993, Section 3.3.
-* David Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016.
+* Wilfrid Hodges, _Model Theory_, Cambridge University Press, 1993, Section 3.3.
+* David Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016.
 -/
 
 public section
@@ -81,8 +87,8 @@ section Discrete
 variable {M : Type w} {N : Type w'} [LinearOrder M] [SuccOrder M] [LinearOrder N] [SuccOrder N]
 variable {K K' n : ℕ} {a : Fin n → M} {b : Fin n → N}
 
-/-- The entries of two tuples compare in the same way after shifting each of them by at most `K`
-successor steps. -/
+/-- The entries of two tuples compare in the same way after shifting each of them by at most
+{lean}`K` successor steps. -/
 private def ShiftAgree (K : ℕ) (a : Fin n → M) (b : Fin n → N) : Prop :=
   ∀ i j (d e : ℕ), d ≤ K → e ≤ K →
     (succ^[d] (a i) ≤ succ^[e] (a j) ↔ succ^[d] (b i) ≤ succ^[e] (b j))
@@ -98,7 +104,8 @@ private theorem ShiftAgree.le_iff (h : ShiftAgree K a b) (i j : Fin n) :
     a i ≤ a j ↔ b i ≤ b j := by
   simpa using h i j 0 0 K.zero_le K.zero_le
 
-/-- If `succ^[c] x = u`, comparisons of shifts of `x` are comparisons of shifts of `u`. -/
+/-- If {lean}`succ^[c] x = u`, comparisons of shifts of {lean}`x` are comparisons of shifts of
+{lean}`u`. -/
 private theorem succ_iterate_le_iff_of_succ_iterate_eq {P : Type*} [LinearOrder P] [SuccOrder P]
     [NoMaxOrder P] {x u y : P} {c : ℕ} (hx : succ^[c] x = u) (d e : ℕ) :
     (succ^[d] x ≤ succ^[e] y ↔ succ^[d] u ≤ succ^[e + c] y) ∧
@@ -110,8 +117,8 @@ private theorem succ_iterate_le_iff_of_succ_iterate_eq {P : Type*} [LinearOrder 
 
 variable [NoMaxOrder M] [NoMaxOrder N]
 
-/-- To extend agreeing tuples by `m` and `m'`, it suffices to compare the shifts of the new
-entries with the shifts of the old ones. -/
+/-- To extend agreeing tuples by {lean}`m` and {lean}`m'`, it suffices to compare the shifts of the
+new entries with the shifts of the old ones. -/
 private theorem ShiftAgree.snoc (h : ShiftAgree K a b) (hK : K' ≤ K) {m : M} {m' : N}
     (hm : ∀ j (d e : ℕ), d ≤ K' → e ≤ K' →
       (succ^[d] m ≤ succ^[e] (a j) ↔ succ^[d] m' ≤ succ^[e] (b j)) ∧
@@ -128,9 +135,9 @@ private theorem ShiftAgree.snoc (h : ShiftAgree K a b) (hK : K' ≤ K) {m : M} {
 
 variable [PredOrder N] [NoMinOrder N]
 
-/-- **The far case of the forth step.** If every entry of `a` lies more than `K'` steps from `m`,
-there is an element of `N` in the same position relative to the entries of `b`, again more than
-`K'` steps away from each of them. -/
+/-- *The far case of the forth step.* If every entry of {lean}`a` lies more than {lean}`K'` steps
+from {lean}`m`, there is an element of {lean}`N` in the same position relative to the entries of
+{lean}`b`, again more than {lean}`K'` steps away from each of them. -/
 private theorem ShiftAgree.exists_far [Nonempty N] (h : ShiftAgree K a b) (hK : 2 * K' + 2 ≤ K)
     {m : M} (hbelow : ∀ j, a j < m → succ^[K' + 1] (a j) ≤ m)
     (habove : ∀ j, m < a j → succ^[K' + 1] m ≤ a j) :
@@ -164,9 +171,9 @@ private theorem ShiftAgree.exists_far [Nonempty N] (h : ShiftAgree K a b) (hK : 
       exact ⟨Classical.arbitrary N, fun j =>
         ⟨fun hj => absurd hj (hL j).not_gt, fun hj => absurd hj (hU j).not_gt⟩⟩
 
-/-- **The forth step.** If the entries of two tuples agree on shifts by at most `2 * K' + 2`
-steps, every new element of `M` has an answer in `N` keeping agreement on shifts by at most
-`K'` steps. -/
+/-- *The forth step.* If the entries of two tuples agree on shifts by at most $`2 \cdot K' + 2`
+steps, every new element of {lean}`M` has an answer in {lean}`N` keeping agreement on shifts by at
+most {lean}`K'` steps. -/
 private theorem ShiftAgree.exists_snoc [Nonempty N] (h : ShiftAgree K a b)
     (hK : 2 * K' + 2 ≤ K) (m : M) : ∃ m' : N, ShiftAgree K' (Fin.snoc a m) (Fin.snoc b m') := by
   classical
@@ -216,8 +223,8 @@ variable [PredOrder M] [NoMinOrder M]
 variable [Language.order.Structure M] [Language.order.OrderedStructure M]
 variable [Language.order.Structure N] [Language.order.OrderedStructure N]
 
-/-- Tuples whose entries agree on shifts by at most `4 ^ k` steps are back-and-forth equivalent at
-level `k`. -/
+/-- Tuples whose entries agree on shifts by at most $`4^k` steps are back-and-forth equivalent at
+level {lean}`k`. -/
 private theorem ShiftAgree.bfEquiv [Nonempty M] [Nonempty N] (k : ℕ) {n : ℕ} {a : Fin n → M}
     {b : Fin n → N} (h : ShiftAgree (4 ^ k) a b) :
     BFEquiv (L := Language.order) (k : Ordinal.{o}) n a b := by
@@ -240,7 +247,7 @@ private theorem ShiftAgree.bfEquiv [Nonempty M] [Nonempty N] (k : ℕ) {n : ℕ}
 
 variable (M N) [Nonempty M] [Nonempty N]
 
-/-- **Discrete linear orders without endpoints are back-and-forth equivalent at level `ω`.** In
+/-- *Discrete linear orders without endpoints are back-and-forth equivalent at level $`\omega`.* In
 any two nonempty linear orders with successors and predecessors and without endpoints, the empty
 tuples are back-and-forth equivalent at every finite level. -/
 theorem bfEquiv_omega0_of_succOrder_of_predOrder :
@@ -250,14 +257,14 @@ theorem bfEquiv_omega0_of_succOrder_of_predOrder :
   obtain ⟨k, rfl⟩ := Ordinal.lt_omega0.mp hβ
   exact ShiftAgree.bfEquiv k fun i => i.elim0
 
-/-- **Discrete linear orders without endpoints are elementarily equivalent.** Any two nonempty
+/-- *Discrete linear orders without endpoints are elementarily equivalent.* Any two nonempty
 linear orders with successors and predecessors and without endpoints satisfy the same first-order
 sentences in the language of orders. -/
 theorem elementarilyEquivalent_of_succOrder_of_predOrder : M ≅[Language.order] N :=
   (bfEquiv_omega0_of_succOrder_of_predOrder.{w, w', 0} M N).elementarilyEquivalent
 
-/-- **Duplicator wins every finite Ehrenfeucht–Fraïssé game between discrete linear orders
-without endpoints.** In any two nonempty linear orders with successors and predecessors and
+/-- *Duplicator wins every finite Ehrenfeucht–Fraïssé game between discrete linear orders
+without endpoints.* In any two nonempty linear orders with successors and predecessors and
 without endpoints, Duplicator has a winning strategy from the empty position for each finite
 number of rounds. The strategies for different lengths are not required to be compatible. -/
 theorem nonempty_efStrategy_family_of_succOrder_of_predOrder :
@@ -274,8 +281,9 @@ open Sum
 
 attribute [local instance] orderStructure
 
-/-- `ℤ` and `ℤ ⊕ₗ ℤ` are not isomorphic as orders: the interval between the two copies of `0` in
-`ℤ ⊕ₗ ℤ` is infinite, while every bounded interval of `ℤ` is finite. -/
+/-- $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` are not isomorphic as orders: the interval between the two
+copies of $`0` in {lean}`ℤ ⊕ₗ ℤ` is infinite, while every bounded interval of $`\mathbb{Z}` is
+finite. -/
 theorem isEmpty_equiv_int_sumLex_int : IsEmpty (ℤ ≃[Language.order] (ℤ ⊕ₗ ℤ)) := by
   refine ⟨fun e => ?_⟩
   let := StrongHomClass.toOrderIsoClass Language.order ℤ (ℤ ⊕ₗ ℤ) (ℤ ≃[Language.order] (ℤ ⊕ₗ ℤ))
@@ -288,32 +296,36 @@ theorem isEmpty_equiv_int_sumLex_int : IsEmpty (ℤ ≃[Language.order] (ℤ ⊕
   · simpa using hkl
   · exact ⟨Lex.inl_le_inl_iff.mpr (Int.natCast_nonneg k), Lex.inl_le_inr _ _⟩
 
-/-- `ℤ` and `ℤ ⊕ₗ ℤ` satisfy the same first-order sentences in the language of orders. -/
+/-- $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` satisfy the same first-order sentences in the language of
+orders. -/
 theorem elementarilyEquivalent_int_sumLex_int : ℤ ≅[Language.order] (ℤ ⊕ₗ ℤ) :=
   have : Nonempty (ℤ ⊕ₗ ℤ) := ⟨toLex (inl 0)⟩
   elementarilyEquivalent_of_succOrder_of_predOrder ℤ (ℤ ⊕ₗ ℤ)
 
-/-- **Elementary equivalence is strictly weaker than infinitary equivalence.** The countable
-orders `ℤ` and `ℤ ⊕ₗ ℤ` are elementarily equivalent (`elementarilyEquivalent_int_sumLex_int`),
-but some `L_{ω₁ω}` sentence distinguishes them. A fortiori they are not `L_{∞ω}`-equivalent, since
-`TauCeti.InfEquivW.infEquivAt` turns `L_{∞ω}`-equivalence into agreement at `ℕ`. -/
+/-- *Elementary equivalence is strictly weaker than infinitary equivalence.* The countable orders
+$`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` are elementarily equivalent
+({name}`elementarilyEquivalent_int_sumLex_int`), but some $`L_{\omega_1\omega}` sentence
+distinguishes them. A fortiori they are not $`L_{\infty\omega}`-equivalent, since
+{name}`TauCeti.InfEquivW.infEquivAt` turns $`L_{\infty\omega}`-equivalence into agreement at
+$`\mathbb{N}`. -/
 theorem not_infEquivAt_nat_int_sumLex_int : ¬ InfEquivAt (L := Language.order) ℕ ℤ (ℤ ⊕ₗ ℤ) := by
   have : Countable (ℤ ⊕ₗ ℤ) := inferInstanceAs (Countable (ℤ ⊕ ℤ))
   rw [countable_infEquivAt_nat_iff_iso]
   exact not_nonempty_iff.mpr isEmpty_equiv_int_sumLex_int
 
-/-- `ℤ` and `ℤ ⊕ₗ ℤ` are not potentially isomorphic as orders, although they are back-and-forth
-equivalent at level `ω` (`bfEquiv_omega0_of_succOrder_of_predOrder`). -/
+/-- $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` are not potentially isomorphic as orders, although they are
+back-and-forth equivalent at level $`\omega` ({name}`bfEquiv_omega0_of_succOrder_of_predOrder`). -/
 theorem not_potentialIso_int_sumLex_int : ¬ PotentialIso (L := Language.order) ℤ (ℤ ⊕ₗ ℤ) := by
   have : Countable (ℤ ⊕ₗ ℤ) := inferInstanceAs (Countable (ℤ ⊕ ℤ))
   rw [countable_potentialIso_iff_iso]
   exact not_nonempty_iff.mpr isEmpty_equiv_int_sumLex_int
 
-/-- **Finite strategies do not assemble into a coherent infinite strategy.** Duplicator has no
-coherent winning strategy for the infinite Ehrenfeucht–Fraïssé game between `ℤ` and `ℤ ⊕ₗ ℤ`,
-although by `nonempty_efStrategy_family_of_succOrder_of_predOrder` Duplicator wins the game of
-every finite length. Thus level-`ω` back-and-forth equivalence, which says exactly that a winning
-strategy exists for each finite length separately, does not give a coherent strategy. -/
+/-- *Finite strategies do not assemble into a coherent infinite strategy.* Duplicator has no
+coherent winning strategy for the infinite Ehrenfeucht–Fraïssé game between $`\mathbb{Z}` and
+{lean}`ℤ ⊕ₗ ℤ`, although by {name}`nonempty_efStrategy_family_of_succOrder_of_predOrder` Duplicator
+wins the game of every finite length. Thus level-$`\omega` back-and-forth equivalence, which says
+exactly that a winning strategy exists for each finite length separately, does not give a coherent
+strategy. -/
 theorem isEmpty_coherentEFStrategy_int_sumLex_int :
     IsEmpty (CoherentEFStrategy Language.order (Fin.elim0 : Fin 0 → ℤ)
       (Fin.elim0 : Fin 0 → ℤ ⊕ₗ ℤ)) :=

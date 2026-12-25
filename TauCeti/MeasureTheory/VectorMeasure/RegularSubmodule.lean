@@ -11,43 +11,56 @@ public import TauCeti.MeasureTheory.Measure.Regular
 public import TauCeti.MeasureTheory.VectorMeasure.BoundedContinuousFunction
 public import TauCeti.MeasureTheory.VectorMeasure.Uniqueness
 public import TauCeti.MeasureTheory.VectorMeasure.Variation.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normed space of scalar measures of regular variation
 
-Let `X` be a topological space with its Borel σ-algebra and let `𝕜` be `ℝ` or `ℂ` (any `RCLike`
-field). The `𝕜`-valued measures `μ` on `X` whose variation `|μ|` is regular form a submodule
-`MeasureTheory.VectorMeasure.regularSubmodule X 𝕜` of `VectorMeasure X 𝕜`, written `M(X)` below,
-as soon as `X` is an `R₁` space. The variation of a scalar measure is always finite, so this is
-the space of scalar measures of finite regular variation. It is a normed space for the
-total-variation norm `‖μ‖ = |μ|(X)`, and it contains the Dirac measures `δₓ`, of norm one.
+Let $`X` be a topological space with its Borel σ-algebra and let $`\mathbb{k}` be $`\mathbb{R}` or
+$`\mathbb{C}` (any {name}`RCLike` field). The $`\mathbb{k}`-valued measures $`\mu` on $`X` whose
+variation $`|\mu|` is regular form a submodule
+{forward}`MeasureTheory.VectorMeasure.regularSubmodule` (applied to $`X` and $`\mathbb{k}`) of the
+space {name (full := MeasureTheory.VectorMeasure)}`VectorMeasure` of $`\mathbb{k}`-valued measures
+on $`X`, written $`M(X)` below, as soon as $`X` is an $`R_1` space. The variation of a
+scalar measure is always finite, so this is the space of scalar measures of finite regular
+variation. It is a normed space for the total-variation norm $`\|\mu\| = |\mu|(X)`, and it contains
+the Dirac measures $`\delta_x`, of norm one.
 
-When `X` is compact, integration of continuous functions against a scalar measure `μ` is a
-continuous linear functional `f ↦ ∫ f dμ` on `C(X, 𝕜)` of norm at most `|μ|(X)`. On a compact
-Hausdorff space this gives a contractive injective linear map
-`M(X) →L[𝕜] StrongDual 𝕜 C(X, 𝕜)` sending `δₓ` to evaluation at `x`. Injectivity is the
-uniqueness theorem for scalar measures of regular variation,
-`MeasureTheory.VectorMeasure.ext_of_integral_eq_on_continuousMap`. This is the map of the Riesz
-representation theorem, not proved here, which states that it is an isometric isomorphism onto
-the dual.
+When $`X` is compact, integration of continuous functions against a scalar measure $`\mu` is a
+continuous linear functional $`f \mapsto \int f \, d\mu` on $`C(X, \mathbb{k})` of norm at most
+$`|\mu|(X)`. On a compact Hausdorff space this gives a contractive injective linear map from $`M(X)`
+to the strong dual of $`C(X, \mathbb{k})` (continuous and $`\mathbb{k}`-linear) sending $`\delta_x`
+to evaluation at $`x`. Injectivity is the uniqueness theorem for scalar measures of regular
+variation, {name}`MeasureTheory.VectorMeasure.ext_of_integral_eq_on_continuousMap`. This is the map
+of the Riesz representation theorem, not proved here, which states that it is an isometric
+isomorphism onto the dual.
 
 ## Main declarations
 
-* `MeasureTheory.VectorMeasure.integralContinuousMap`: the functional `f ↦ ∫ f dμ` on `C(X, 𝕜)`
-  of a scalar measure `μ` on a compact space, with `‖∫ f dμ‖ ≤ ‖f‖ |μ|(X)`.
-* `MeasureTheory.VectorMeasure.regularSubmodule`: the submodule `M(X)` of scalar measures of
-  regular variation.
-* `MeasureTheory.VectorMeasure.regularSubmodule.norm_def`: `M(X)` is normed by the total
-  variation `|μ|(X)`.
-* `MeasureTheory.VectorMeasure.regularSubmodule.dirac`: the Dirac measure `δₓ ∈ M(X)`, of norm
-  one (`MeasureTheory.VectorMeasure.regularSubmodule.norm_dirac`).
-* `MeasureTheory.VectorMeasure.regularSubmodule.toDual`: the integration map
-  `M(X) →L[𝕜] StrongDual 𝕜 C(X, 𝕜)`, which is contractive (`norm_toDual_le`) and injective
-  (`toDual_injective`), and sends `δₓ` to evaluation at `x` (`toDual_dirac`).
+* {forward}`MeasureTheory.VectorMeasure.integralContinuousMap`: the functional
+  $`f \mapsto \int f \, d\mu` on $`C(X, \mathbb{k})` of a scalar measure $`\mu` on a compact space,
+  with $`\|\int f \, d\mu\| \le \|f\| \, |\mu|(X)`.
+* {forward}`MeasureTheory.VectorMeasure.regularSubmodule`: the submodule $`M(X)` of scalar measures
+  of regular variation.
+* {forward}`MeasureTheory.VectorMeasure.regularSubmodule.norm_def`: $`M(X)` is normed by the total
+  variation $`|\mu|(X)`.
+* {forward}`MeasureTheory.VectorMeasure.regularSubmodule.dirac`: the Dirac measure
+  $`\delta_x \in M(X)`, of norm one
+  ({forward}`MeasureTheory.VectorMeasure.regularSubmodule.norm_dirac`).
+* {forward}`MeasureTheory.VectorMeasure.regularSubmodule.toDual`: the integration map from $`M(X)`
+  to the strong dual of $`C(X, \mathbb{k})` (continuous and $`\mathbb{k}`-linear), which is
+  contractive
+  ({forward (full := MeasureTheory.VectorMeasure.regularSubmodule.norm_toDual_le)}`norm_toDual_le`)
+  and injective
+  ({forward (full := MeasureTheory.VectorMeasure.regularSubmodule.toDual_injective)}`toDual_injective`),
+  and sends $`\delta_x` to evaluation at $`x`
+  ({forward (full := MeasureTheory.VectorMeasure.regularSubmodule.toDual_dirac)}`toDual_dirac`).
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill (1987), §6.1 and Theorem 6.19.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill (1987), §6.1 and Theorem 6.19.
 -/
 
 public section
@@ -66,8 +79,8 @@ section Integral
 
 variable [CompactSpace X] [OpensMeasurableSpace X]
 
-/-- Integration of continuous functions against a scalar measure `μ` on a compact space, as a
-continuous linear functional `f ↦ ∫ f dμ` on `C(X, 𝕜)`. -/
+/-- Integration of continuous functions against a scalar measure {lean}`μ` on a compact space, as a
+continuous linear functional $`f \mapsto \int f \, d\mu` on $`C(X, \mathbb{k})`. -/
 def integralContinuousMap (μ : VectorMeasure X 𝕜) : StrongDual 𝕜 C(X, 𝕜) :=
   μ.integralBoundedContinuousFunction.comp
     (ContinuousMap.linearIsometryBoundedOfCompact X 𝕜 𝕜).toLinearIsometry.toContinuousLinearMap
@@ -77,7 +90,8 @@ theorem integralContinuousMap_apply (μ : VectorMeasure X 𝕜) (f : C(X, 𝕜))
     μ.integralContinuousMap f = ∫ᵛ x, f x ∂[mul ℝ 𝕜; μ] := by
   simp [integralContinuousMap]
 
-/-- The functional of a scalar measure `μ` on `C(X, 𝕜)` has norm at most `|μ|(X)`. -/
+/-- The functional of a scalar measure {lean}`μ` on $`C(X, \mathbb{k})` has norm at most
+$`|\mu|(X)`. -/
 theorem norm_integralContinuousMap_le (μ : VectorMeasure X 𝕜) :
     ‖μ.integralContinuousMap‖ ≤ μ.variation.real univ := by
   rw [integralContinuousMap, LinearIsometryEquiv.toContinuousLinearMap_toLinearIsometry]
@@ -100,13 +114,15 @@ theorem integralContinuousMap_smul (c : 𝕜) (μ : VectorMeasure X 𝕜) :
     (c • μ).integralContinuousMap = c • μ.integralContinuousMap := by
   simp [integralContinuousMap]
 
-/-- The functional of the Dirac measure `δₓ` with weight `c` is `f ↦ f x * c`. -/
+/-- The functional of the Dirac measure $`\delta_x` with weight {lean}`c` is
+{lean}`fun f : C(X, 𝕜) ↦ f x * c`. -/
 theorem integralContinuousMap_dirac_apply (x : X) (c : 𝕜) (f : C(X, 𝕜)) :
     (dirac x c).integralContinuousMap f = f x * c := by
   simpa [integralContinuousMap] using integralBoundedContinuousFunction_dirac_apply x c
     (ContinuousMap.linearIsometryBoundedOfCompact X 𝕜 𝕜 f)
 
-/-- The functional of the Dirac measure `δₓ` with weight `c` is `c` times evaluation at `x`. -/
+/-- The functional of the Dirac measure $`\delta_x` with weight {lean}`c` is {lean}`c` times
+evaluation at {lean}`x`. -/
 @[simp]
 theorem integralContinuousMap_dirac (x : X) (c : 𝕜) :
     (dirac x c).integralContinuousMap = c • ContinuousMap.evalCLM 𝕜 x := by
@@ -122,11 +138,11 @@ section Submodule
 
 variable (X 𝕜) [BorelSpace X] [R1Space X]
 
-/-- The scalar measures `μ` whose variation `|μ|` is regular, as a submodule of
-`VectorMeasure X 𝕜`. The variation of a scalar measure is always finite
-(`MeasureTheory.VectorMeasure.isFiniteMeasure_variation`), so these are the scalar measures of
-finite regular variation. On an `R₁` space they are closed under sums since `|μ + ν|` is dominated
-by `|μ| + |ν|`. -/
+/-- The scalar measures $`\mu` whose variation $`|\mu|` is regular, as a submodule of
+{lean}`VectorMeasure X 𝕜`. The variation of a scalar measure is always finite
+({name}`MeasureTheory.VectorMeasure.isFiniteMeasure_variation`), so these are the scalar measures of
+finite regular variation. On an $`R_1` space they are closed under sums since $`|\mu + \nu|` is
+dominated by $`|\mu| + |\nu|`. -/
 def regularSubmodule : Submodule 𝕜 (VectorMeasure X 𝕜) where
   carrier := {μ | μ.variation.Regular}
   add_mem' {μ ν} (_ : μ.variation.Regular) (_ : ν.variation.Regular) :=
@@ -148,7 +164,7 @@ namespace regularSubmodule
 instance (μ : regularSubmodule X 𝕜) : (μ : VectorMeasure X 𝕜).variation.Regular :=
   μ.property
 
-/-- The total-variation norm `‖μ‖ = |μ|(X)`. -/
+/-- The total-variation norm $`\|\mu\| = |\mu|(X)`. -/
 instance : Norm (regularSubmodule X 𝕜) where
   norm μ := (μ : VectorMeasure X 𝕜).variation.real univ
 
@@ -184,7 +200,7 @@ theorem norm_apply_le (μ : regularSubmodule X 𝕜) (s : Set X) :
     ‖(μ : VectorMeasure X 𝕜) s‖ ≤ ‖μ‖ :=
   (norm_measure_le_variation).trans (measureReal_mono (subset_univ s))
 
-/-- The Dirac measure `δₓ` with unit weight, as a scalar measure of regular variation. -/
+/-- The Dirac measure $`\delta_x` with unit weight, as a scalar measure of regular variation. -/
 def dirac (x : X) : regularSubmodule X 𝕜 :=
   ⟨VectorMeasure.dirac x 1, by
     rw [mem_regularSubmodule, variation_dirac, eNorm_one, one_smul]
@@ -199,13 +215,14 @@ theorem coe_dirac (x : X) :
 theorem norm_dirac (x : X) : ‖(dirac x : regularSubmodule X 𝕜)‖ = 1 := by
   simp [norm_def, coe_dirac]
 
-/-! ### The integration map into the dual of `C(X, 𝕜)` -/
+/-! ### The integration map into the dual of $`C(X, \mathbb{k})` -/
 
 variable [CompactSpace X]
 
 variable (X 𝕜) in
 /-- Integration of continuous functions, as a contractive linear map from the scalar measures of
-regular variation to the dual of `C(X, 𝕜)`: `toDual μ f = ∫ f dμ`. -/
+regular variation to the dual of $`C(X, \mathbb{k})`:
+$`\operatorname{toDual}(\mu)(f) = \int f \, d\mu`. -/
 def toDual : regularSubmodule X 𝕜 →L[𝕜] StrongDual 𝕜 C(X, 𝕜) :=
   LinearMap.mkContinuous
     { toFun μ := (μ : VectorMeasure X 𝕜).integralContinuousMap
@@ -232,14 +249,14 @@ theorem norm_toDual_le (μ : regularSubmodule X 𝕜) : ‖toDual X 𝕜 μ‖ �
 theorem norm_toDual_le_one : ‖toDual X 𝕜‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The functional of the Dirac measure `δₓ` is evaluation at `x`. -/
+/-- The functional of the Dirac measure $`\delta_x` is evaluation at {lean}`x`. -/
 @[simp]
 theorem toDual_dirac (x : X) : toDual X 𝕜 (dirac x) = ContinuousMap.evalCLM 𝕜 x := by
   ext f
   rw [toDual_apply, coe_dirac, ← integralContinuousMap_apply, integralContinuousMap_dirac_apply,
     mul_one, ContinuousMap.evalCLM_apply]
 
-/-- The Dirac measure `δₓ` integrates a continuous function to its value at `x`. -/
+/-- The Dirac measure $`\delta_x` integrates a continuous function to its value at {lean}`x`. -/
 theorem toDual_dirac_apply (x : X) (f : C(X, 𝕜)) : toDual X 𝕜 (dirac x) f = f x := by
   simp
 

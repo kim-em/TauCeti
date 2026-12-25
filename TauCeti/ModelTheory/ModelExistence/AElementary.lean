@@ -7,51 +7,60 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.Fragment
 public import TauCeti.ModelTheory.Infinitary.Theory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementarity relative to a fragment and the Tarski–Vaught criterion
 
-Let `A` be a fragment of `L_{ω₁ω}`. An embedding `f : N ↪[L] M` is **`A`-elementary** when every
-member `⟨n, φ⟩` of `A` holds of `f ∘ a` in `M` exactly when it holds of `a` in `N`, for every tuple
-`a : Fin n → N`. It is stated as an equivalence, since a fragment need not contain negations.
+Let $`A` be a fragment of $`L_{\omega_1\omega}`. An embedding $`f : N \hookrightarrow[L] M` is
+*$`A`-elementary* when every member $`\langle n, \varphi\rangle` of $`A` holds of $`f \circ a` in
+$`M` exactly when it holds of $`a` in $`N`, for every tuple $`a : \operatorname{Fin}(n) \to N`. It
+is stated as an equivalence, since a fragment need not contain negations.
 
-The fragment Tarski–Vaught criterion upgrades a witness condition to `A`-elementarity: if, for
-every universal member `∀ x, φ` of `A` and every tuple from `N`, whenever `φ` has a counterexample
-in `M` at that tuple it has one in the image of `N`, then `f` is `A`-elementary. The witnesses
-are elements, so no substitution of terms enters the induction, which uses exactly the component
-closure of `A`. No formation closure of `A`, countability of the language or nonemptiness of the
-carriers is needed.
+The fragment Tarski–Vaught criterion upgrades a witness condition to $`A`-elementarity: if, for
+every universal member {forward_lean}`∀ x, φ` of $`A` and every tuple from $`N`, whenever $`\varphi`
+has a counterexample in $`M` at that tuple it has one in the image of $`N`, then $`f` is
+$`A`-elementary. The witnesses are elements, so no substitution of terms enters the induction, which
+uses exactly the component closure of $`A`. No formation closure of $`A`, countability of the
+language or nonemptiness of the carriers is needed.
 
 ## Main definitions
 
-* `FirstOrder.Language.AElementary A f`: `f` is `A`-elementary.
+* {forward}`FirstOrder.Language.AElementary` applied to $`A` and $`f`: $`f` is $`A`-elementary.
 
 ## Main results
 
-* `FirstOrder.Language.AElementary.refl`, `FirstOrder.Language.AElementary.comp` and
-  `FirstOrder.Language.AElementary.of_comp`: identity, composition, and the two-out-of-three
-  lemma.
-* `FirstOrder.Language.AElementary.mono`: `A`-elementarity passes to smaller fragments.
-* `FirstOrder.Language.Equiv.aElementary`: an isomorphism is `A`-elementary for every `A`.
-* `FirstOrder.Language.AElementary.realize_sentenceInf_iff` and
-  `FirstOrder.Language.AElementary.theoryω_model_iff`: sentences and theories of `A` hold in `N`
-  exactly when they hold in `M`.
-* `FirstOrder.Language.OmitsType.of_aElementary`: omission of a partial type in `A` passes along
-  `A`-elementary embeddings.
-* `FirstOrder.Language.aElementary_of_tarskiVaught`: the fragment Tarski–Vaught criterion.
-* `FirstOrder.Language.AElementary.comap`, `FirstOrder.Language.aElementary_map_iff` and
-  `FirstOrder.Language.aElementary_map_iff_exists`: transport of fragment elementarity along
-  expansions by a language homomorphism.
+* {forward}`FirstOrder.Language.AElementary.refl`, {forward}`FirstOrder.Language.AElementary.comp`
+  and {forward}`FirstOrder.Language.AElementary.of_comp`: identity, composition, and the
+  two-out-of-three lemma.
+* {forward}`FirstOrder.Language.AElementary.mono`: $`A`-elementarity passes to smaller fragments.
+* {forward}`FirstOrder.Language.Equiv.aElementary`: an isomorphism is $`A`-elementary for every
+  $`A`.
+* {forward}`FirstOrder.Language.AElementary.realize_sentenceInf_iff` and
+  {forward}`FirstOrder.Language.AElementary.theoryω_model_iff`: sentences and theories of $`A` hold
+  in $`N` exactly when they hold in $`M`.
+* {forward}`FirstOrder.Language.OmitsType.of_aElementary`: omission of a partial type in $`A` passes
+  along $`A`-elementary embeddings.
+* {forward}`FirstOrder.Language.aElementary_of_tarskiVaught`: the fragment Tarski–Vaught criterion.
+* {forward}`FirstOrder.Language.AElementary.comap`,
+  {forward}`FirstOrder.Language.aElementary_map_iff` and
+  {forward}`FirstOrder.Language.aElementary_map_iff_exists`: transport of fragment elementarity
+  along expansions by a language homomorphism.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 1.
-* Ported from `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, `InfinitaryLogic/ModelTheory/AElementary.lean`.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 1.
+* Ported from [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  commit [518a366cba97b1ae8c4dc64a297a396939bc3e0b][infinitary-logic-518a366],
+  [InfinitaryLogic/ModelTheory/AElementary.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/AElementary.lean).
 * Divergences from that source: monotonicity in the fragment, isomorphism transport, and transport
   along language homomorphisms are added; the atomic cases are proved from Mathlib's term
   realization along homomorphisms. As in the source, the language and the carriers live in
   independent universes.
+
+[infinitary-logic-518a366]: https://github.com/cameronfreer/infinitary-logic/tree/518a366cba97b1ae8c4dc64a297a396939bc3e0b
 -/
 
 public section
@@ -65,13 +74,14 @@ namespace Language
 variable {L : Language.{u, v}} {M : Type w} {N : Type w'} {P : Type w''}
   [L.Structure M] [L.Structure N] [L.Structure P]
 
-/-- An embedding `f : N ↪[L] M` is **`A`-elementary** for a fragment `A` when every member of `A`
-holds of `f ∘ a` in `M` exactly when it holds of `a` in `N`, at every tuple `a` from `N`. -/
+/-- An embedding $`f : N \hookrightarrow[L] M` is *{lean}`A`-elementary* for a fragment {lean}`A`
+when every member of {lean}`A` holds of $`f \circ a` in {lean}`M` exactly when it holds of $`a` in
+{lean}`N`, at every tuple $`a` from {lean}`N`. -/
 def AElementary (A : Fragment L) (f : N ↪[L] M) : Prop :=
   ∀ {n : ℕ} (φ : L.BoundedFormulaω Empty n), (⟨n, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A →
     ∀ a : Fin n → N, φ.Realize Empty.elim (f ∘ a) ↔ φ.Realize Empty.elim a
 
-/-- Unfolding lemma for `AElementary`. -/
+/-- Unfolding lemma for {name}`AElementary`. -/
 theorem aElementary_iff {A : Fragment L} {f : N ↪[L] M} :
     AElementary A f ↔ ∀ {n : ℕ} (φ : L.BoundedFormulaω Empty n),
       (⟨n, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A →
@@ -82,31 +92,32 @@ namespace AElementary
 
 variable {A B : Fragment L}
 
-/-- An `A`-elementary embedding preserves and reflects every member of `A` at every tuple. -/
+/-- An {lean}`A`-elementary embedding preserves and reflects every member of {lean}`A` at every
+tuple. -/
 theorem realize_iff {f : N ↪[L] M} (h : AElementary A f) {n : ℕ} {φ : L.BoundedFormulaω Empty n}
     (hφ : (⟨n, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) (a : Fin n → N) :
     φ.Realize Empty.elim (f ∘ a) ↔ φ.Realize Empty.elim a :=
   h φ hφ a
 
-/-- The identity embedding is `A`-elementary. -/
+/-- The identity embedding is {lean}`A`-elementary. -/
 theorem refl (A : Fragment L) : AElementary A (Embedding.refl L M) :=
   fun _ _ _ => Iff.rfl
 
-/-- `A`-elementary embeddings compose. -/
+/-- {lean}`A`-elementary embeddings compose. -/
 theorem comp {f : N ↪[L] M} {g : P ↪[L] N} (hf : AElementary A f) (hg : AElementary A g) :
     AElementary A (f.comp g) :=
   fun _ hφ a => (hf.realize_iff hφ (g ∘ a)).trans (hg.realize_iff hφ a)
 
-/-- **Two out of three.** If `f` and `f ∘ g` are `A`-elementary, so is `g`. -/
+/-- *Two out of three.* If {lean}`f` and $`f \circ g` are {lean}`A`-elementary, so is {lean}`g`. -/
 theorem of_comp {f : N ↪[L] M} {g : P ↪[L] N} (hf : AElementary A f)
     (hfg : AElementary A (f.comp g)) : AElementary A g :=
   fun _ hφ a => (hf.realize_iff hφ (g ∘ a)).symm.trans (hfg.realize_iff hφ a)
 
-/-- `A`-elementarity passes to smaller fragments. -/
+/-- {lean}`A`-elementarity passes to smaller fragments. -/
 theorem mono {f : N ↪[L] M} (hAB : A ≤ B) (h : AElementary B f) : AElementary A f :=
   fun _ hφ a => h.realize_iff (IsMemLE.le_iff_mem_imp_mem.1 hAB hφ) a
 
-/-- **Sentences of `A`** hold in `N` exactly when they hold in `M`. -/
+/-- *Sentences of {lean}`A`* hold in {lean}`N` exactly when they hold in {lean}`M`. -/
 theorem realize_sentenceInf_iff {f : N ↪[L] M} (h : AElementary A f) {φ : L.Sentenceω}
     (hφ : (⟨0, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) :
     SentenceInf.Realize φ M ↔ SentenceInf.Realize φ N := by
@@ -115,7 +126,7 @@ theorem realize_sentenceInf_iff {f : N ↪[L] M} (h : AElementary A f) {φ : L.S
   -- the empty tuples of `M` agree
   exact Iff.of_eq (congrArg _ (Subsingleton.elim _ _))
 
-/-- **Theories of `A`** hold in `N` exactly when they hold in `M`. -/
+/-- *Theories of {lean}`A`* hold in {lean}`N` exactly when they hold in {lean}`M`. -/
 theorem theoryω_model_iff {f : N ↪[L] M} (h : AElementary A f) {T : L.Theoryω}
     (hT : ∀ φ ∈ T, (⟨0, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) :
     T.Model M ↔ T.Model N := by
@@ -124,8 +135,9 @@ theorem theoryω_model_iff {f : N ↪[L] M} (h : AElementary A f) {T : L.Theory�
 
 end AElementary
 
-/-- **Omission passes along `A`-elementary embeddings.** If `M` omits a partial type whose members
-lie in `A`, so does every structure embedded in `M` by an `A`-elementary embedding. -/
+/-- *Omission passes along {lean}`A`-elementary embeddings.* If {lean}`M` omits a partial type whose
+members lie in {lean}`A`, so does every structure embedded in {lean}`M` by an {lean}`A`-elementary
+embedding. -/
 theorem OmitsType.of_aElementary {A : Fragment L} {f : N ↪[L] M} (hf : AElementary A f) {n : ℕ}
     {p : Set (L.BoundedFormulaω Empty n)}
     (hp : ∀ φ ∈ p, (⟨n, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) (h : OmitsType M p) :
@@ -134,16 +146,17 @@ theorem OmitsType.of_aElementary {A : Fragment L} {f : N ↪[L] M} (hf : AElemen
     let ⟨φ, hφp, hφ⟩ := omitsType_iff.1 h (f ∘ a)
     ⟨φ, hφp, fun hr => hφ ((hf.realize_iff (hp φ hφp) a).2 hr)⟩
 
-/-- An isomorphism is `A`-elementary for every fragment `A`. -/
+/-- An isomorphism is {lean}`A`-elementary for every fragment {lean}`A`. -/
 theorem Equiv.aElementary (A : Fragment L) (e : N ≃[L] M) : AElementary A e.toEmbedding := by
   intro n φ _ a
   -- the empty valuation of the free variables is transported along `e` as well
   have h := StrongHomClass.realize_boundedFormulaInf e φ (v := (Empty.elim : Empty → N)) (xs := a)
   rwa [Subsingleton.elim (e ∘ (Empty.elim : Empty → N)) Empty.elim] at h
 
-/-- **The fragment Tarski–Vaught criterion.** If, for every universal member `∀ x, φ` of `A` and
-every tuple `a` from `N`, whenever `φ` has a counterexample at `f ∘ a` in `M` it has one in the
-image of `f`, then `f` is `A`-elementary. -/
+/-- *The fragment Tarski–Vaught criterion.* If, for every universal member {forward_lean}`∀ x, φ` of
+{lean}`A` and every tuple {lean}`a` from {lean}`N`, whenever {lean}`φ` has a counterexample at
+$`f \circ a` in {lean}`M` it has one in the image of {lean}`f`, then {lean}`f` is
+{lean}`A`-elementary. -/
 theorem aElementary_of_tarskiVaught {A : Fragment L} (f : N ↪[L] M)
     (htv : ∀ {n : ℕ} (φ : L.BoundedFormulaω Empty (n + 1)),
       (⟨n, φ.all⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A → ∀ a : Fin n → N,
@@ -197,9 +210,10 @@ section LanguageMap
 
 variable {L' : Language.{u', v'}} [L'.Structure M] [L'.Structure N]
 
-/-- Pulling back elementarity along a language homomorphism: if `M` and `N` expand along
-`g : L →ᴸ L'` and `f' : N ↪[L'] M` has the same underlying map as `f : N ↪[L] M`, then
-`B`-elementarity of `f'` gives `(B.comap g)`-elementarity of `f`. -/
+/-- Pulling back elementarity along a language homomorphism: if {lean}`M` and {lean}`N` expand along
+{lean}`g : L →ᴸ L'` and $`f' : N \hookrightarrow[L'] M` has the same underlying map as
+$`f : N \hookrightarrow[L] M`, then {lean}`B`-elementarity of {lean}`f'` gives
+{lean}`(B.comap g)`-elementarity of {lean}`f`. -/
 theorem AElementary.comap {B : Fragment L'} (g : L →ᴸ L')
     [g.IsExpansionOn M] [g.IsExpansionOn N] {f : N ↪[L] M} {f' : N ↪[L'] M}
     (hf : ⇑f' = ⇑f) (h : AElementary B f') : AElementary (B.comap g) f := by
@@ -211,9 +225,10 @@ theorem AElementary.comap {B : Fragment L'} (g : L →ᴸ L')
           h.realize_iff (Fragment.mem_comap.1 hφ) a
     _ ↔ φ.Realize Empty.elim a := g.realize_onBoundedFormulaInf _ _ _
 
-/-- **Elementarity of a mapped fragment.** Along expansions of `M` and `N` by `g : L →ᴸ L'`, an
-`L'`-embedding `f'` with the same underlying map as `f : N ↪[L] M` is `(A.map g)`-elementary
-exactly when `f` is `A`-elementary. No injectivity of `g` is needed. -/
+/-- *Elementarity of a mapped fragment.* Along expansions of {lean}`M` and {lean}`N` by
+{lean}`g : L →ᴸ L'`, an {lean}`L'`-embedding {lean}`f'` with the same underlying map as
+$`f : N \hookrightarrow[L] M` is {lean}`(A.map g)`-elementary exactly when {lean}`f` is
+{lean}`A`-elementary. No injectivity of {lean}`g` is needed. -/
 theorem aElementary_map_iff {A : Fragment L} {g : L →ᴸ L'}
     [g.IsExpansionOn M] [g.IsExpansionOn N] {f : N ↪[L] M} {f' : N ↪[L'] M}
     (hf : ⇑f' = ⇑f) : AElementary (A.map g) f' ↔ AElementary A f := by
@@ -224,8 +239,9 @@ theorem aElementary_map_iff {A : Fragment L} {g : L →ᴸ L'}
   rw [hf, g.realize_onBoundedFormulaInf, g.realize_onBoundedFormulaInf]
   exact h.realize_iff hφ a
 
-/-- Along expansions of `M` and `N` by `g : L →ᴸ L'`, an `L'`-embedding `f'` is
-`(A.map g)`-elementary iff its underlying map is an `A`-elementary `L`-embedding. -/
+/-- Along expansions of {lean}`M` and {lean}`N` by {lean}`g : L →ᴸ L'`, an {lean}`L'`-embedding
+{lean}`f'` is {lean}`(A.map g)`-elementary iff its underlying map is an {lean}`A`-elementary
+{lean}`L`-embedding. -/
 theorem aElementary_map_iff_exists {A : Fragment L} {g : L →ᴸ L'}
     [g.IsExpansionOn M] [g.IsExpansionOn N] (f' : N ↪[L'] M) :
     AElementary (A.map g) f' ↔ ∃ f : N ↪[L] M, ⇑f' = ⇑f ∧ AElementary A f := by

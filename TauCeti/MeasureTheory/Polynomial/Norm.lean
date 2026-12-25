@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Measure.Lebesgue.UnmarkedTimes
 public import TauCeti.MeasureTheory.Polynomial.Sublevel
 public import TauCeti.Analysis.Polynomial.VectorPathNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublevel set bounds for polynomial norms
@@ -17,10 +20,10 @@ the norm at any prescribed time. Only this property is needed to bound
 sublevel sets. Thus the target space, its dimension and its norm may
 vary with the candidate.
 
-This file supplies `UniformSublevelBounds` for the marking argument in
-`TauCeti.MeasureTheory.Measure.Lebesgue.UnmarkedTimes`. For the interpolation
-step, see Kleinbock and Margulis, *Flows on homogeneous spaces and
-Diophantine approximation on manifolds* (1998), Proposition 3.2.
+This file supplies {forward_lean (ns := TauCeti.Polynomial)}`UniformSublevelBounds` for the marking
+argument in {module}`TauCeti.MeasureTheory.Measure.Lebesgue.UnmarkedTimes`. For the interpolation
+step, see Kleinbock and Margulis, *Flows on homogeneous spaces and Diophantine approximation on
+manifolds* (1998), Proposition 3.2.
 -/
 
 public section

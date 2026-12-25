@@ -11,15 +11,19 @@ public import TauCeti.ModelTheory.Infinitary.Semantics
 import Mathlib.Data.Fin.Tuple.Basic
 import TauCeti.ModelTheory.BackAndForth.Graph
 import TauCeti.ModelTheory.Infinitary.Theory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-order theory of the random graph
 
-The extension axiom with parameters `m` and `n` asks for a vertex adjacent to the first `m`
-vertices and distinct from and nonadjacent to the next `n`, whenever the two tuples have disjoint
+The extension axiom with parameters $`m` and $`n` asks for a vertex adjacent to the first $`m`
+vertices and distinct from and nonadjacent to the next $`n`, whenever the two tuples have disjoint
 ranges. Together with the simple-graph axioms these sentences axiomatize the extension property.
-Their countable conjunction `randomGraphSentence` packages the theory as a single `L_{ω₁ω}`
-sentence.
+Their countable conjunction
+{forward (full := FirstOrder.Language.randomGraphSentence)}`randomGraphSentence` packages the theory
+as a single $`L_{\omega_1\omega}` sentence.
 -/
 
 public section
@@ -28,8 +32,9 @@ open FirstOrder
 
 namespace FirstOrder.Language
 
-/-- The extension axiom for a positive tuple of length `m` and a negative tuple of length `n`.
-Whenever the two tuples are disjoint, some vertex has the prescribed adjacency pattern. -/
+/-- The extension axiom for a positive tuple of length {lean}`m` and a negative tuple of length
+{lean}`n`. Whenever the two tuples are disjoint, some vertex has the prescribed adjacency pattern.
+-/
 noncomputable def graphExtensionAxiom (m n : ℕ) : Language.graph.Sentence :=
   let disjoint : Language.graph.BoundedFormula Empty (m + n) :=
     BoundedFormula.iInf fun p : Fin m × Fin n =>
@@ -43,8 +48,9 @@ noncomputable def graphExtensionAxiom (m n : ℕ) : Language.graph.Sentence :=
         (adj.boundedFormula₂ (&z) (&(j.natAdd m).castSucc)).not
   (disjoint.imp (positive ⊓ negative).ex).alls
 
-/-- A graph-language structure satisfies the extension axiom for `m` and `n` exactly when every
-pair of disjoint tuples of those lengths has a witness to their prescribed adjacency pattern. -/
+/-- A graph-language structure satisfies the extension axiom for {lean}`m` and {lean}`n` exactly
+when every pair of disjoint tuples of those lengths has a witness to their prescribed adjacency
+pattern. -/
 theorem realize_graphExtensionAxiom {V : Type*} [Language.graph.Structure V] (m n : ℕ) :
     V ⊨ graphExtensionAxiom m n ↔
       ∀ a : Fin m → V, ∀ b : Fin n → V, (∀ i j, a i ≠ b j) →
@@ -82,8 +88,8 @@ theorem Theory.mem_randomGraph {φ : Language.graph.Sentence} :
     φ ∈ Theory.randomGraph ↔ φ ∈ Theory.simpleGraph ∨ ∃ m n, graphExtensionAxiom m n = φ := by
   simp only [Theory.randomGraph, Set.mem_union, Set.mem_range, Prod.exists]
 
-/-- Each extension axiom belongs to the random-graph theory. The priority lets `simp` discharge
-explicit axiom membership before expanding the general membership characterization. -/
+/-- Each extension axiom belongs to the random-graph theory. The priority lets {tactic}`simp`
+discharge explicit axiom membership before expanding the general membership characterization. -/
 @[simp high]
 theorem Theory.graphExtensionAxiom_mem_randomGraph (m n : ℕ) :
     graphExtensionAxiom m n ∈ Theory.randomGraph :=

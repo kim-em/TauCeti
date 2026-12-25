@@ -8,12 +8,14 @@ module
 public import TauCeti.MeasureTheory.VectorMeasure.RiemannSums
 public import TauCeti.MeasureTheory.VectorMeasure.FiniteHorizon
 
+set_option doc.verso true
+
 /-!
 # Uniform approximation of accumulated Stieltjes integrals
 
-Clip each cell of a finite grid at an observation time `t`, keeping its original tag.
+Clip each cell of a finite grid at an observation time $`t`, keeping its original tag.
 For a continuous integrand and a finite-variation vector measure, these sums converge
-uniformly over the entire horizon to the accumulated integral on `(a,t]`. The estimate
+uniformly over the entire horizon to the accumulated integral on $`(a,t]`. The estimate
 uses only the integrand's oscillation on the original cells and the variation on the
 full horizon; the number of cells does not enter it.
 
@@ -25,7 +27,7 @@ not assert uniform convergence of sums whose last cell overshoots the observatio
 
 ## References
 
-* Philip Protter, *Stochastic Integration and Differential Equations*, second edition,
+* Philip Protter, _Stochastic Integration and Differential Equations_, second edition,
   Chapter I, finite-variation integration.
 -/
 

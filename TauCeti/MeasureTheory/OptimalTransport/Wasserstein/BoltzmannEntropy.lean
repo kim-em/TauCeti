@@ -9,54 +9,59 @@ public import TauCeti.InformationTheory.KullbackLeibler.Variational
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.InternalEnergy.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Moment
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuity and coercivity of the Boltzmann entropy on Wasserstein spaces
 
-The Boltzmann entropy `Ent_m(μ) = ∫ ρ log ρ dm` against an infinite reference measure `m`, such as
-Lebesgue measure on `ℝⁿ`, is neither bounded below nor lower semicontinuous for the weak topology
-of probability measures: mass escaping to infinity can drive it to `-∞`. Moments address the two
-defects separately. Under the integrability condition below, a finite `p`-moment only prevents
-each individual value from being `⊥`: the entropy may still be `⊤`, for instance for a law that is
-not absolutely continuous with respect to `m`, and for Lebesgue measure it remains unbounded below
-on `P_p(X)`. Lower semicontinuity comes from the stronger `p`-Wasserstein
-topology, in which the `p`-moment is continuous; a uniform bound on the moment is what yields
-coercivity (below).
+The Boltzmann entropy $`\operatorname{Ent}_m(\mu) = \int \rho \log \rho \, dm` against an infinite
+reference measure $`m`, such as Lebesgue measure on $`\mathbb{R}^n`, is neither bounded below nor
+lower semicontinuous for the weak topology of probability measures: mass escaping to infinity can
+drive it to $`-\infty`. Moments address the two defects separately. Under the integrability
+condition below, a finite $`p`-moment only prevents each individual value from being
+{lean}`(⊥ : EReal)`: the entropy may still be {lean}`(⊤ : EReal)`, for instance for a law that is
+not absolutely continuous with respect to $`m`, and for Lebesgue measure it remains unbounded below
+on $`P_p(X)`. Lower semicontinuity comes from the stronger $`p`-Wasserstein topology, in which the
+$`p`-moment is continuous; a uniform bound on the moment is what yields coercivity (below).
 
-Suppose the confining weight `exp (-a d(x, x₀)^p)` is integrable against `m`, for some real `a`
-and basepoint `x₀`. If moreover `m ≠ 0`, then the tilted reference
-`m_a = Z⁻¹ exp (-a d(x, x₀)^p) m` is a probability measure, and for every law `μ` with finite
-`p`-moment the change of reference `TauCeti.boltzmannEntropy_tilted` gives
+Suppose the confining weight $`\exp (-a d(x, x_0)^p)` is integrable against $`m`, for some real $`a`
+and basepoint $`x_0`. If moreover $`m \ne 0`, then the tilted reference
+$`m_a = Z^{-1} \exp (-a d(x, x_0)^p) m` is a probability measure, and for every law $`\mu` with
+finite $`p`-moment the change of reference {name}`TauCeti.boltzmannEntropy_tilted` gives
 
-`Ent_m(μ) = klDiv μ m_a - a ∫ d(x, x₀)^p dμ - log Z`.
+$`\operatorname{Ent}_m(\mu) = \operatorname{klDiv}(\mu, m_a) - a \int d(x, x_0)^p \, d\mu - \log Z`.
 
-The relative entropy `klDiv μ m_a` is weakly lower semicontinuous
-(`TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`), and on the `p`-Wasserstein space the
-`p`-moment is continuous (`TauCeti.WassersteinSpace.continuous_lintegral_edist_rpow`). Hence the
-Boltzmann entropy is lower semicontinuous on `P_p(X)` for the `p`-Wasserstein distance. The
-lower-semicontinuity theorem also covers `m = 0`, where every law has entropy `⊤`.
+The relative entropy $`\operatorname{klDiv}(\mu, m_a)` is weakly lower semicontinuous
+({name}`TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`), and on the $`p`-Wasserstein space
+the $`p`-moment is continuous ({name}`TauCeti.WassersteinSpace.continuous_lintegral_edist_rpow`).
+Hence the Boltzmann entropy is lower semicontinuous on $`P_p(X)` for the $`p`-Wasserstein distance.
+The lower-semicontinuity theorem also covers $`m = 0`, where every law has entropy
+{lean}`(⊤ : EReal)`.
 
-The same identity gives coercivity once the moment enters with a coefficient `b ≥ a`.
-Along a set of laws on which `Ent_m(μ) + b ∫ d(x, x₀)^p dμ ≤ C`, the relative entropy against the
-fixed probability measure `m_a` stays bounded, so the set is tight on a complete separable metric
-space (`TauCeti.isTightMeasureSet_setOf_klDiv_le`), and for `b > a` the `p`-moments are uniformly
-bounded. For `p = 2` and Lebesgue measure on `ℝⁿ` (any `a > 0`) these are the lower
-semicontinuity and compactness properties of the entropy on which the Wasserstein gradient-flow
-theory of the heat and Fokker–Planck equations rests.
+The same identity gives coercivity once the moment enters with a coefficient $`b \ge a`. Along a set
+of laws on which $`\operatorname{Ent}_m(\mu) + b \int d(x, x_0)^p \, d\mu \le C`, the relative
+entropy against the fixed probability measure $`m_a` stays bounded, so the set is tight on a
+complete separable metric space ({name}`TauCeti.isTightMeasureSet_setOf_klDiv_le`), and for $`b > a`
+the $`p`-moments are uniformly bounded. For $`p = 2` and Lebesgue measure on $`\mathbb{R}^n` (any
+$`a > 0`) these are the lower semicontinuity and compactness properties of the entropy on which the
+Wasserstein gradient-flow theory of the heat and Fokker–Planck equations rests.
 
 ## Main results
 
-* `TauCeti.WassersteinSpace.boltzmannEntropy_eq_klDiv_tilted_add`: the change-of-reference
-  identity on `P_p(X)`.
-* `TauCeti.WassersteinSpace.boltzmannEntropy_ne_bot`: the entropy of a law with finite `p`-moment
-  is not `⊥`. For an additive Haar measure on a finite-dimensional real normed space and
-  `1 ≤ p < ∞` the integrability condition always holds
-  (`TauCeti.WassersteinSpace.boltzmannEntropy_volume_ne_bot`).
-* `TauCeti.WassersteinSpace.lowerSemicontinuous_boltzmannEntropy`: the Boltzmann entropy is lower
-  semicontinuous on the `p`-Wasserstein space.
-* `TauCeti.WassersteinSpace.isTightMeasureSet_of_boltzmannEntropy_add_le` and
-  `TauCeti.WassersteinSpace.integral_dist_rpow_le_of_boltzmannEntropy_add_le`: sublevel sets of
-  `Ent_m + b ∫ d(·, x₀)^p` are tight for `a ≤ b`, with bounded `p`-moments for `a < b`.
+* {forward}`TauCeti.WassersteinSpace.boltzmannEntropy_eq_klDiv_tilted_add`: the change-of-reference
+  identity on $`P_p(X)`.
+* {forward}`TauCeti.WassersteinSpace.boltzmannEntropy_ne_bot`: the entropy of a law with finite
+  $`p`-moment is not {lean}`(⊥ : EReal)`. For an additive Haar measure on a finite-dimensional real
+  normed space and $`1 \le p < \infty` the integrability condition always holds
+  ({forward}`TauCeti.WassersteinSpace.boltzmannEntropy_volume_ne_bot`).
+* {forward}`TauCeti.WassersteinSpace.lowerSemicontinuous_boltzmannEntropy`: the Boltzmann entropy is
+  lower semicontinuous on the $`p`-Wasserstein space.
+* {forward}`TauCeti.WassersteinSpace.isTightMeasureSet_of_boltzmannEntropy_add_le` and
+  {forward}`TauCeti.WassersteinSpace.integral_dist_rpow_le_of_boltzmannEntropy_add_le`: sublevel
+  sets of $`\operatorname{Ent}_m + b \int d(\cdot, x_0)^p` are tight for $`a \le b`, with bounded
+  $`p`-moments for $`a < b`.
 
 ## References
 
@@ -81,10 +86,11 @@ variable {X : Type*} {p : ℝ≥0∞} [PseudoMetricSpace X] [MeasurableSpace X] 
 variable {m : Measure X} {a : ℝ} {x₀ : X}
 
 omit [Fact (1 ≤ p)] in
-/-- **Change of reference on `P_p(X)`.** If `m ≠ 0` and `exp (-a d(x, x₀)^p)` is integrable
-against `m`, then for every law `μ` with finite `p`-moment,
-`Ent_m(μ) = klDiv μ m_a - a ∫ d(x, x₀)^p dμ - log Z`, where `m_a = Z⁻¹ exp (-a d(x, x₀)^p) m` is
-the tilted reference and `Z = ∫ exp (-a d(x, x₀)^p) dm`. -/
+/-- *Change of reference on $`P_p(X)`.* If $`m \ne 0` and $`\exp (-a d(x, x_0)^p)` is integrable
+against {lean}`m`, then for every law {lean}`μ` with finite {lean}`p`-moment,
+$`\operatorname{Ent}_m(\mu) = \operatorname{klDiv}(\mu, m_a) - a \int d(x, x_0)^p \, d\mu - \log Z`,
+where $`m_a = Z^{-1} \exp (-a d(x, x_0)^p) m` is the tilted reference and
+$`Z = \int \exp(-a d(x, x_0)^p) \, dm`. -/
 theorem boltzmannEntropy_eq_klDiv_tilted_add
     (hm : Integrable (fun x ↦ Real.exp (-(a * dist x x₀ ^ p.toReal))) m) [NeZero m]
     (μ : WassersteinSpace p X) :
@@ -105,8 +111,9 @@ theorem boltzmannEntropy_eq_klDiv_tilted_add
   rw [EReal.coe_zero, add_zero]
 
 omit [Fact (1 ≤ p)] in
-/-- If `exp (-a d(x, x₀)^p)` is integrable against the reference `m`, the Boltzmann entropy of a
-law with finite `p`-moment is not `⊥`, even when `m` is infinite. -/
+/-- If $`\exp (-a d(x, x_0)^p)` is integrable against the reference {lean}`m`, the Boltzmann entropy
+of a law with finite {lean}`p`-moment is not {lean}`(⊥ : EReal)`, even when {lean}`m` is infinite.
+-/
 theorem boltzmannEntropy_ne_bot
     (hm : Integrable (fun x ↦ Real.exp (-(a * dist x x₀ ^ p.toReal))) m)
     (μ : WassersteinSpace p X) :
@@ -114,8 +121,9 @@ theorem boltzmannEntropy_ne_bot
   boltzmannEntropy_ne_bot_of_integrable_exp hm ((integrable_dist_rpow μ x₀).const_mul a).neg
 
 omit [Fact (1 ≤ p)] in
-/-- A bound `Ent_m(μ) + b ∫ d(x, x₀)^p dμ ≤ C` bounds the relative entropy against the tilted
-reference and the moment together: `klDiv μ m_a + (b - a) ∫ d(x, x₀)^p dμ ≤ C + log Z`. -/
+/-- A bound $`\operatorname{Ent}_m(\mu) + b \int d(x, x_0)^p \, d\mu \le C` bounds the relative
+entropy against the tilted reference and the moment together:
+$`\operatorname{klDiv}(\mu, m_a) + (b - a) \int d(x, x_0)^p \, d\mu \le C + \log Z`. -/
 private theorem klDiv_ne_top_and_toReal_klDiv_add_le
     (hm : Integrable (fun x ↦ Real.exp (-(a * dist x x₀ ^ p.toReal))) m) [NeZero m] {b C : ℝ}
     {μ : WassersteinSpace p X}
@@ -139,9 +147,10 @@ private theorem klDiv_ne_top_and_toReal_klDiv_add_le
   linarith
 
 omit [Fact (1 ≤ p)] in
-/-- **Moment bound on entropy sublevels.** If `m ≠ 0`, `exp (-a d(x, x₀)^p)` is integrable against
-`m` and `b > a`, then `Ent_m(μ) + b ∫ d(x, x₀)^p dμ ≤ C` bounds the `p`-moment:
-`∫ d(x, x₀)^p dμ ≤ (C + log Z) / (b - a)`, where `Z = ∫ exp (-a d(x, x₀)^p) dm`. -/
+/-- *Moment bound on entropy sublevels.* If $`m \ne 0`, $`\exp (-a d(x, x_0)^p)` is integrable
+against {lean}`m` and $`b > a`, then $`\operatorname{Ent}_m(\mu) + b \int d(x, x_0)^p \, d\mu \le C`
+bounds the {lean}`p`-moment: $`\int d(x, x_0)^p \, d\mu \le (C + \log Z) / (b - a)`, where
+$`Z = \int \exp(-a d(x, x_0)^p) \, dm`. -/
 theorem integral_dist_rpow_le_of_boltzmannEntropy_add_le
     (hm : Integrable (fun x ↦ Real.exp (-(a * dist x x₀ ^ p.toReal))) m) [NeZero m] {b C : ℝ}
     (hab : a < b) {μ : WassersteinSpace p X}
@@ -156,11 +165,11 @@ theorem integral_dist_rpow_le_of_boltzmannEntropy_add_le
     (m.tilted fun x ↦ -(a * dist x x₀ ^ p.toReal)))]
 
 omit [Fact (1 ≤ p)] in
-/-- **Tightness of entropy sublevels.** On a complete separable metric space, if `m ≠ 0`,
-`exp (-a d(x, x₀)^p)` is integrable against `m` and `a ≤ b`, then every set of laws with finite
-`p`-moment along which `Ent_m(μ) + b ∫ d(x, x₀)^p dμ` is bounded above is tight. For an infinite
-reference such as Lebesgue measure, an entropy bound alone does not give tightness; the moment term
-is what confines the mass. -/
+/-- *Tightness of entropy sublevels.* On a complete separable metric space, if $`m \ne 0`,
+$`\exp (-a d(x, x_0)^p)` is integrable against {lean}`m` and $`a \le b`, then every set of laws with
+finite {lean}`p`-moment along which $`\operatorname{Ent}_m(\mu) + b \int d(x, x_0)^p \, d\mu` is
+bounded above is tight. For an infinite reference such as Lebesgue measure, an entropy bound alone
+does not give tightness; the moment term is what confines the mass. -/
 theorem isTightMeasureSet_of_boltzmannEntropy_add_le [SecondCountableTopology X]
     [TopologicalSpace.IsCompletelyPseudoMetrizableSpace X]
     (hm : Integrable (fun x ↦ Real.exp (-(a * dist x x₀ ^ p.toReal))) m) [NeZero m] {b C : ℝ}
@@ -185,10 +194,10 @@ theorem isTightMeasureSet_of_boltzmannEntropy_add_le [SecondCountableTopology X]
 
 variable [SecondCountableTopology X] [StandardBorelSpace X]
 
-/-- **Lower semicontinuity of the Boltzmann entropy.** If `exp (-a d(x, x₀)^p)` is integrable
-against the reference `m` for some real `a` and basepoint `x₀`, then for every exponent
-`1 ≤ p` the Boltzmann entropy `μ ↦ Ent_m(μ)` is lower semicontinuous on the `p`-Wasserstein
-space. -/
+/-- *Lower semicontinuity of the Boltzmann entropy.* If $`\exp (-a d(x, x_0)^p)` is integrable
+against the reference {lean}`m` for some real {lean}`a` and basepoint {lean}`x₀`, then for every
+exponent $`1 \le p` the Boltzmann entropy $`\mu \mapsto \operatorname{Ent}_m(\mu)` is lower
+semicontinuous on the {lean}`p`-Wasserstein space. -/
 theorem lowerSemicontinuous_boltzmannEntropy
     (hm : Integrable (fun x ↦ Real.exp (-(a * dist x x₀ ^ p.toReal))) m) :
     LowerSemicontinuous fun μ : WassersteinSpace p X ↦
@@ -223,9 +232,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasureSpace E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
 
 omit [Fact (1 ≤ p)] in
-/-- On a finite-dimensional real normed space with an additive Haar measure `volume`, such as
-Lebesgue measure on `ℝⁿ`, every law of finite `p`-moment with `1 ≤ p < ∞` has Boltzmann entropy
-relative to `volume` different from `⊥`: the weight `exp (-‖x‖ᵖ) ≤ e exp (-‖x‖)` is integrable. -/
+/-- On a finite-dimensional real normed space with an additive Haar measure {name}`volume`, such as
+Lebesgue measure on $`\mathbb{R}^n`, every law of finite {lean}`p`-moment with $`1 \le p < \infty`
+has Boltzmann entropy relative to {name}`volume` different from {lean}`(⊥ : EReal)`: the weight
+$`\exp(-\|x\|^p) \le e \exp(-\|x\|)` is integrable. -/
 theorem boltzmannEntropy_volume_ne_bot (hp : 1 ≤ p.toReal) (μ : WassersteinSpace p E) :
     boltzmannEntropy volume ((μ : ProbabilityMeasure E) : Measure E) ≠ ⊥ := by
   refine boltzmannEntropy_ne_bot (a := 1) (x₀ := 0) ?_ μ

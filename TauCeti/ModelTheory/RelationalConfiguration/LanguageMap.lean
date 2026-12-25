@@ -9,73 +9,87 @@ public import TauCeti.ModelTheory.RelationalConfiguration.Isomorphism
 public import TauCeti.ModelTheory.Infinitary.LanguageMap
 public import TauCeti.ModelTheory.RelationalConfiguration.ModelsOf
 public import TauCeti.ModelTheory.Sublanguage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relational configurations along language maps
 
-A language map `g : L →ᴸ L'` renames relation symbols arity by arity, so it renames the atoms
-`R(v₁, …, vₙ)` over a carrier `V` (`LHom.onAtom`), and every configuration of `L'` on `V` pulls
-back to a configuration of `L` on `V` (`LHom.reductConfiguration`): the atom `R(x)` of the reduct
-takes the value of the atom `(g R)(x)`. For relational languages this is the coded form of
-Mathlib's `LHom.reduct`: the reduct configuration decodes to the reduct of the decoded structure.
-It is continuous and measurable on every carrier, commutes with relabelling by permutations of
-the carrier, preserves isomorphism, and the reduct satisfies an infinitary formula `φ` of `L`
-exactly when the original configuration satisfies its translation `g.onBoundedFormulaInf φ`.
+A language map $`g` from $`L` to $`L'` renames relation symbols arity by arity, so it renames the
+atoms $`R(v_1, \ldots, v_n)` over a carrier $`V`
+({name (full := FirstOrder.Language.LHom.onAtom)}`LHom.onAtom`), and every configuration of $`L'` on
+$`V` pulls back to a configuration of $`L` on $`V`
+({forward (full := FirstOrder.Language.LHom.reductConfiguration)}`LHom.reductConfiguration`): the
+atom $`R(x)` of the reduct takes the value of the atom $`(g(R))(x)`. For relational languages this
+is the coded form of Mathlib's {name (full := FirstOrder.Language.LHom.reduct)}`LHom.reduct`: the
+reduct configuration decodes to the reduct of the decoded structure. It is continuous and measurable
+on every carrier, commutes with relabelling by permutations of the carrier, preserves isomorphism,
+and the reduct satisfies an infinitary formula $`\varphi` of $`L` exactly when the original
+configuration satisfies its translation $`\operatorname{onBoundedFormulaInf}_g(\varphi)`.
 
-A language equivalence `e : L ≃ᴸ L'` transports configurations both ways
-(`LEquiv.onConfiguration`, the reduct along `e.invLHom`), giving a homeomorphism of configuration
-spaces that preserves and reflects isomorphism and carries the configurations satisfying a
-formula of `L` exactly onto those satisfying its translation. These are the facts that make
-counting the models of a sentence up to isomorphism, or finding perfect sets of non-isomorphic
-ones, independent of the presentation of the language; with `smallPresentationEquiv`, every
-countable relational language can be presented in universe `0`.
+A language equivalence $`e` from $`L` to $`L'` transports configurations both ways
+({forward (full := FirstOrder.Language.LEquiv.onConfiguration)}`LEquiv.onConfiguration`, the reduct
+along {name (full := FirstOrder.Language.LEquiv.invLHom)}`LEquiv.invLHom` of $`e`), giving a
+homeomorphism of configuration spaces that preserves and reflects isomorphism and carries the
+configurations satisfying a formula of $`L` exactly onto those satisfying its translation. These are
+the facts that make counting the models of a sentence up to isomorphism, or finding perfect sets of
+non-isomorphic ones, independent of the presentation of the language; with
+{forward}`FirstOrder.Language.smallPresentationEquiv`, every countable relational language can be
+presented in universe $`0`.
 
-For symbol sublanguages `symbSublang F R`, the reduct map along `symbSublangIncl F R` is
-surjective on configurations (`reductConfiguration_symbSublang_surjective`), and every measurable
-set in the product σ-algebra on `RelationalConfiguration L V` is the preimage of a measurable set
-in some countable relational symbol sublanguage (`exists_countable_sublanguage_of_measurableSet`).
+For symbol sublanguages {forward_lean (ns := FirstOrder.Language.LEquiv)}`symbSublang F R`, the
+reduct map along {forward_lean (ns := FirstOrder.Language.LEquiv)}`symbSublangIncl F R` is
+surjective on configurations
+({forward (full := TauCeti.RelationalConfiguration.reductConfiguration_symbSublang_surjective)}`reductConfiguration_symbSublang_surjective`),
+and every measurable set in the product σ-algebra on
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`RelationalConfiguration L V` is the preimage
+of a measurable set in some countable relational symbol sublanguage
+({forward (full := TauCeti.RelationalConfiguration.exists_countable_sublanguage_of_measurableSet)}`exists_countable_sublanguage_of_measurableSet`).
 Disjoint analytic classes also have disjoint reducts in a countable sublanguage. On a countable
 carrier the reduction can preserve disjointness of orbits.
 
 ## Main definitions
 
-* `FirstOrder.Language.LHom.reductConfiguration`: the reduct of a configuration along a language
-  map.
-* `FirstOrder.Language.LEquiv.onConfiguration`: the homeomorphism of configuration spaces induced
-  by a language equivalence.
-* `FirstOrder.Language.LEquiv.onConfigurationMeasurableEquiv`: the same transport, as a measurable
-  equivalence.
+* {forward}`FirstOrder.Language.LHom.reductConfiguration`: the reduct of a configuration along a
+  language map.
+* {forward}`FirstOrder.Language.LEquiv.onConfiguration`: the homeomorphism of configuration spaces
+  induced by a language equivalence.
+* {forward}`FirstOrder.Language.LEquiv.onConfigurationMeasurableEquiv`: the same transport, as a
+  measurable equivalence.
 
 ## Main results
 
-* `FirstOrder.Language.LHom.toStructure_reductConfiguration`: the reduct configuration decodes to
-  the reduct structure.
-* `FirstOrder.Language.LHom.reductConfiguration_perm_smul`: reducts commute with the logic action.
-* `FirstOrder.Language.LHom.isoSetoid_reductConfiguration`: reducts preserve isomorphism.
-* `FirstOrder.Language.LHom.realize_reductConfiguration` and
-  `FirstOrder.Language.LHom.realize_sentenceInf_reductConfiguration`: the reduct realizes a
+* {forward}`FirstOrder.Language.LHom.toStructure_reductConfiguration`: the reduct configuration
+  decodes to the reduct structure.
+* {forward}`FirstOrder.Language.LHom.reductConfiguration_perm_smul`: reducts commute with the logic
+  action.
+* {forward}`FirstOrder.Language.LHom.isoSetoid_reductConfiguration`: reducts preserve isomorphism.
+* {forward}`FirstOrder.Language.LHom.realize_reductConfiguration` and
+  {forward}`FirstOrder.Language.LHom.realize_sentenceInf_reductConfiguration`: the reduct realizes a
   formula exactly when the configuration realizes its translation.
-* `FirstOrder.Language.LHom.modelsOf_onBoundedFormulaInf`: model classes of translated sentences
-  are preimages along reduct maps.
-* `FirstOrder.Language.LHom.reductConfiguration_encodeVia`: reducts commute with encoding a
+* {forward}`FirstOrder.Language.LHom.modelsOf_onBoundedFormulaInf`: model classes of translated
+  sentences are preimages along reduct maps.
+* {forward}`FirstOrder.Language.LHom.reductConfiguration_encodeVia`: reducts commute with encoding a
   structure along a bijection of carriers.
-* `FirstOrder.Language.LEquiv.isoSetoid_onConfiguration_iff`: transport along a language
+* {forward}`FirstOrder.Language.LEquiv.isoSetoid_onConfiguration_iff`: transport along a language
   equivalence preserves and reflects isomorphism.
-* `FirstOrder.Language.LEquiv.realize_onConfiguration` and
-  `FirstOrder.Language.LEquiv.realize_sentenceInf_onConfiguration`: the transported
+* {forward}`FirstOrder.Language.LEquiv.realize_onConfiguration` and
+  {forward}`FirstOrder.Language.LEquiv.realize_sentenceInf_onConfiguration`: the transported
   configuration realizes the translation of a formula exactly when the original realizes the
   formula.
-* `FirstOrder.Language.LEquiv.preimage_onConfiguration_modelsOf` and
-  `FirstOrder.Language.LEquiv.image_onConfiguration_modelsOf`: transport carries the model class
-  of a sentence exactly onto the model class of its translation.
-* `TauCeti.RelationalConfiguration.reductConfiguration_symbSublang_surjective`: the reduct map
-  along a symbol-sublanguage inclusion is surjective on configurations.
-* `TauCeti.RelationalConfiguration.exists_countable_sublanguage_of_measurableSet`: every measurable
-  set of configurations is the preimage of a measurable set in a countable relational symbol
-  sublanguage.
-* `TauCeti.RelationalConfiguration.exists_countable_sublanguage_separating` and
-  `TauCeti.RelationalConfiguration.exists_countable_sublanguage_separating_orbits`: a countable
-  symbol sublanguage can preserve disjointness or disjointness of orbits of analytic classes.
+* {forward}`FirstOrder.Language.LEquiv.preimage_onConfiguration_modelsOf` and
+  {forward}`FirstOrder.Language.LEquiv.image_onConfiguration_modelsOf`: transport carries the model
+  class of a sentence exactly onto the model class of its translation.
+* {forward}`TauCeti.RelationalConfiguration.reductConfiguration_symbSublang_surjective`: the reduct
+  map along a symbol-sublanguage inclusion is surjective on configurations.
+* {forward}`TauCeti.RelationalConfiguration.exists_countable_sublanguage_of_measurableSet`: every
+  measurable set of configurations is the preimage of a measurable set in a countable relational
+  symbol sublanguage.
+* {forward}`TauCeti.RelationalConfiguration.exists_countable_sublanguage_separating` and
+  {forward}`TauCeti.RelationalConfiguration.exists_countable_sublanguage_separating_orbits`: a
+  countable symbol sublanguage can preserve disjointness or disjointness of orbits of analytic
+  classes.
 -/
 
 public section
@@ -94,12 +108,12 @@ variable (g : L →ᴸ L')
 
 /-! ### Reducts of configurations -/
 
-/-- The reduct of a configuration of `L'` along a language map `g : L →ᴸ L'`: the configuration of
-`L` whose atom `R(x)` takes the value of the atom `(g R)(x)`. -/
+/-- The reduct of a configuration of {lean}`L'` along a language map {lean}`g : L →ᴸ L'`: the
+configuration of {lean}`L` whose atom $`R(x)` takes the value of the atom $`(g(R))(x)`. -/
 def reductConfiguration (c : RelationalConfiguration L' V) : RelationalConfiguration L V :=
   RelationalConfiguration.mk fun a => c.eval (g.onAtom a)
 
-/-- The reduct reads each atom at its renaming along `g`. -/
+/-- The reduct reads each atom at its renaming along {lean}`g`. -/
 @[simp]
 theorem eval_reductConfiguration (c : RelationalConfiguration L' V) (a : Atom L V) :
     (g.reductConfiguration c).eval a = c.eval (g.onAtom a) :=
@@ -150,7 +164,7 @@ theorem reductConfiguration_encodeVia {M : Type w'} [L'.Structure M] (f : M ≃ 
 
 variable [L.IsRelational] [L'.IsRelational]
 
-/-- The reduct configuration decodes to the reduct of the decoded structure along `g`. -/
+/-- The reduct configuration decodes to the reduct of the decoded structure along {lean}`g`. -/
 theorem toStructure_reductConfiguration (c : RelationalConfiguration L' V) :
     (g.reductConfiguration c).toStructure = @LHom.reduct L L' g V c.toStructure := by
   apply Structure.ext
@@ -170,8 +184,8 @@ theorem isoSetoid_reductConfiguration {c d : RelationalConfiguration L' V}
   rw [reductConfiguration_perm_smul]
   exact isoSetoid_perm_smul σ _
 
-/-- **Realization in a reduct.** A configuration realizes the translation of an infinitary formula
-along `g` exactly when its reduct realizes the formula. -/
+/-- *Realization in a reduct.* A configuration realizes the translation of an infinitary formula
+along {lean}`g` exactly when its reduct realizes the formula. -/
 theorem realize_reductConfiguration {ι : Type uι} {α : Type uα} {n : ℕ}
     (c : RelationalConfiguration L' V) (φ : L.BoundedFormulaInf ι α n) (v : α → V)
     (xs : Fin n → V) :
@@ -182,8 +196,8 @@ theorem realize_reductConfiguration {ι : Type uι} {α : Type uα} {n : ℕ}
   let := g.reduct V
   exact g.realize_onBoundedFormulaInf φ v xs
 
-/-- **Model classes of reducts.** A configuration satisfies the translation of an infinitary
-sentence along `g` exactly when its reduct satisfies the sentence. -/
+/-- *Model classes of reducts.* A configuration satisfies the translation of an infinitary
+sentence along {lean}`g` exactly when its reduct satisfies the sentence. -/
 theorem realize_sentenceInf_reductConfiguration {ι : Type uι} (c : RelationalConfiguration L' V)
     (φ : L.SentenceInf ι) :
     @SentenceInf.Realize L' ι (g.onBoundedFormulaInf φ) V c.toStructure ↔
@@ -191,8 +205,8 @@ theorem realize_sentenceInf_reductConfiguration {ι : Type uι} (c : RelationalC
   simp only [SentenceInf.realize_def, FormulaInf.realize_def]
   exact g.realize_reductConfiguration c φ _ _
 
-/-- The models of the translation of a sentence along `g` are the configurations whose reduct
-along `g` models the sentence. -/
+/-- The models of the translation of a sentence along {lean}`g` are the configurations whose reduct
+along {lean}`g` models the sentence. -/
 theorem modelsOf_onBoundedFormulaInf {ι : Type uι} (φ : L.SentenceInf ι) :
     modelsOf (V := V) (g.onBoundedFormulaInf φ) = g.reductConfiguration ⁻¹' modelsOf φ :=
   Set.ext fun c => by
@@ -206,10 +220,10 @@ variable (e : L ≃ᴸ L')
 
 /-! ### Transport along a language equivalence -/
 
-/-- A language equivalence transports configurations: the atom `(e R)(x)` of the image takes the
-value of the atom `R(x)`. The transport is the reduct along `e.invLHom`
-(`coe_onConfiguration`), and on every carrier it is a homeomorphism of configuration spaces, with
-inverse the transport along `e.symm`. -/
+/-- A language equivalence transports configurations: the atom $`(e(R))(x)` of the image takes the
+value of the atom $`R(x)`. The transport is the reduct along {lean}`e.invLHom`
+({forward}`coe_onConfiguration`), and on every carrier it is a homeomorphism of configuration
+spaces, with inverse the transport along {lean}`e.symm`. -/
 def onConfiguration : RelationalConfiguration L V ≃ₜ RelationalConfiguration L' V where
   toFun := e.invLHom.reductConfiguration
   invFun := e.toLHom.reductConfiguration
@@ -218,23 +232,23 @@ def onConfiguration : RelationalConfiguration L V ≃ₜ RelationalConfiguration
   continuous_toFun := e.invLHom.continuous_reductConfiguration
   continuous_invFun := e.toLHom.continuous_reductConfiguration
 
-/-- Transport along `e` is the reduct along the inverse map `e.invLHom`. -/
+/-- Transport along {lean}`e` is the reduct along the inverse map {lean}`e.invLHom`. -/
 theorem coe_onConfiguration :
     ⇑(e.onConfiguration (V := V)) = e.invLHom.reductConfiguration := (rfl)
 
-/-- The transported configuration reads each atom at its renaming back along `e`. -/
+/-- The transported configuration reads each atom at its renaming back along {lean}`e`. -/
 @[simp]
 theorem eval_onConfiguration (c : RelationalConfiguration L V) (a : Atom L' V) :
     (e.onConfiguration c).eval a = c.eval (e.invLHom.onAtom a) :=
   e.invLHom.eval_reductConfiguration c a
 
-/-- The reduct along `e.toLHom` undoes transport along `e`. -/
+/-- The reduct along {lean}`e.toLHom` undoes transport along {lean}`e`. -/
 @[simp]
 theorem toLHom_reductConfiguration_onConfiguration (c : RelationalConfiguration L V) :
     e.toLHom.reductConfiguration (e.onConfiguration c) = c :=
   e.onConfiguration.symm_apply_apply c
 
-/-- Transport along `e` undoes the reduct along `e.toLHom`. -/
+/-- Transport along {lean}`e` undoes the reduct along {lean}`e.toLHom`. -/
 @[simp]
 theorem onConfiguration_toLHom_reductConfiguration (d : RelationalConfiguration L' V) :
     e.onConfiguration (e.toLHom.reductConfiguration d) = d :=
@@ -256,26 +270,26 @@ theorem onConfiguration_trans (e' : L' ≃ᴸ L'') :
   Homeomorph.ext fun c => LHom.comp_reductConfiguration e'.invLHom e.invLHom c
 
 /-- Transport is measurable for the product σ-algebras, on every carrier. Its inverse is the
-transport along `e.symm`, so it is measurable too. -/
+transport along {lean}`e.symm`, so it is measurable too. -/
 @[fun_prop]
 theorem measurable_onConfiguration : Measurable (e.onConfiguration (V := V)) :=
   e.invLHom.measurable_reductConfiguration
 
 /-- Transport along a language equivalence, as a measurable equivalence of configuration spaces
-on every carrier, with inverse the transport along `e.symm`. -/
+on every carrier, with inverse the transport along {lean}`e.symm`. -/
 def onConfigurationMeasurableEquiv :
     RelationalConfiguration L V ≃ᵐ RelationalConfiguration L' V where
   toEquiv := e.onConfiguration.toEquiv
   measurable_toFun := e.measurable_onConfiguration
   measurable_invFun := e.symm.measurable_onConfiguration
 
-/-- The measurable equivalence is transport along `e`. -/
+/-- The measurable equivalence is transport along {lean}`e`. -/
 @[simp]
 theorem coe_onConfigurationMeasurableEquiv :
     ⇑(e.onConfigurationMeasurableEquiv (V := V)) = e.onConfiguration :=
   (rfl)
 
-/-- The inverse of the measurable equivalence is transport along `e.symm`. -/
+/-- The inverse of the measurable equivalence is transport along {lean}`e.symm`. -/
 @[simp]
 theorem coe_onConfigurationMeasurableEquiv_symm :
     ⇑(e.onConfigurationMeasurableEquiv (V := V)).symm = e.symm.onConfiguration :=
@@ -289,7 +303,7 @@ theorem isoSetoid_onConfiguration_iff {c d : RelationalConfiguration L V} :
   refine ⟨fun h => ?_, e.invLHom.isoSetoid_reductConfiguration⟩
   simpa using e.toLHom.isoSetoid_reductConfiguration h
 
-/-- **Realization along transport.** The transported configuration realizes the translation of an
+/-- *Realization along transport.* The transported configuration realizes the translation of an
 infinitary formula exactly when the original configuration realizes the formula. -/
 @[simp]
 theorem realize_onConfiguration {ι : Type uι} {α : Type uα} {n : ℕ}
@@ -300,7 +314,7 @@ theorem realize_onConfiguration {ι : Type uι} {α : Type uα} {n : ℕ}
       @BoundedFormulaInf.Realize L ι α V c.toStructure n φ v xs := by
   rw [e.toLHom.realize_reductConfiguration, toLHom_reductConfiguration_onConfiguration]
 
-/-- **Model classes along transport.** The transported configuration satisfies the translation of
+/-- *Model classes along transport.* The transported configuration satisfies the translation of
 an infinitary sentence exactly when the original configuration satisfies the sentence. -/
 @[simp]
 theorem realize_sentenceInf_onConfiguration {ι : Type uι} (c : RelationalConfiguration L V)
@@ -311,15 +325,16 @@ theorem realize_sentenceInf_onConfiguration {ι : Type uι} (c : RelationalConfi
   simp only [SentenceInf.realize_def, FormulaInf.realize_def]
   exact e.realize_onConfiguration c φ _ _
 
-/-- The configurations whose transport along `e` is a model of the translation of `φ` form the
-model class of `φ`. -/
+/-- The configurations whose transport along {lean}`e` is a model of the translation of {lean}`φ`
+form the model class of {lean}`φ`. -/
 @[simp]
 theorem preimage_onConfiguration_modelsOf {ι : Type uι} (φ : L.SentenceInf ι) :
     e.onConfiguration ⁻¹' modelsOf (V := V) (e.toLHom.onBoundedFormulaInf φ) = modelsOf φ :=
   Set.ext fun c => by
     rw [Set.mem_preimage, mem_modelsOf, mem_modelsOf, e.realize_sentenceInf_onConfiguration]
 
-/-- Transport along `e` carries the model class of `φ` onto the model class of its translation. -/
+/-- Transport along {lean}`e` carries the model class of {lean}`φ` onto the model class of its
+translation. -/
 @[simp]
 theorem image_onConfiguration_modelsOf {ι : Type uι} (φ : L.SentenceInf ι) :
     e.onConfiguration '' modelsOf (V := V) φ = modelsOf (e.toLHom.onBoundedFormulaInf φ) := by
@@ -359,7 +374,7 @@ theorem reductConfiguration_symbSublang_surjective
         fun hc => ⟨x, r.property, rfl, hc⟩⟩
     simp [LHom.eval_reductConfiguration, @eval_ofStructure L (Option V) S, hiff]
 
-/-- Every set in the product σ-algebra on `RelationalConfiguration L V` is the preimage of a
+/-- Every set in the product σ-algebra on {lean}`RelationalConfiguration L V` is the preimage of a
 measurable set in a countable relational symbol sublanguage. -/
 theorem exists_countable_sublanguage_of_measurableSet
     {D : Set (RelationalConfiguration L V)} (hD : MeasurableSet D) :

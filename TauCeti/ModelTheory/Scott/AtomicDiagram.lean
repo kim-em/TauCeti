@@ -7,23 +7,27 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.AtomicType
 public import TauCeti.ModelTheory.Infinitary.CodedConnectives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic diagrams of finite tuples
 
-`atomicDiagram a` is the countable conjunction of the atomic tests true of `a` and the
-negations of the tests false of `a`. For a relational language, a tuple in any other structure
+$`\operatorname{atomicDiagram}(a)` is the countable conjunction of the atomic tests true of $`a` and
+the negations of the tests false of $`a`. For a relational language, a tuple in any other structure
 realizes this formula exactly when it has the same atomic type. The tuple occupies bound-variable
 slots, with no free variables. Nullary relations are retained even when the tuple is empty.
 
-This is the initial approximation in the construction of characteristic formulas for tuples.
-For a finite relation language, `firstOrderAtomicDiagram a` is the same conjunction as a
-first-order formula.
-The construction follows the atomic-diagram construction in Cameron Freer's
-`cameronfreer/infinitary-logic`, `InfinitaryLogic/Scott/AtomicDiagram.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`; here tuples occupy bound positions rather than
-free variables. See also Dana Scott, *Logic with denumerably long formulas and finite strings
-of quantifiers* (1965).
+This is the initial approximation in the construction of characteristic formulas for tuples. For a
+finite relation language, $`\operatorname{firstOrderAtomicDiagram}(a)` is the same conjunction as a
+first-order formula. The construction follows the atomic-diagram construction in Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Scott/AtomicDiagram.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Scott/AtomicDiagram.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4);
+here tuples occupy bound positions rather than free variables. See also Dana Scott, *Logic with
+denumerably long formulas and finite strings of quantifiers* (1965).
 -/
 
 public section
@@ -62,7 +66,7 @@ section FirstOrder
 variable [Finite (Σ k, L.Relations k)]
 
 /-- For a finite relation language, the finite conjunction of the atomic tests true of a tuple
-and the negations of the tests false of it. Unlike `atomicDiagram`, this is a first-order
+and the negations of the tests false of it. Unlike {forward}`atomicDiagram`, this is a first-order
 formula. -/
 noncomputable def firstOrderAtomicDiagram (a : Fin n → M) : L.BoundedFormula Empty n := by
   classical

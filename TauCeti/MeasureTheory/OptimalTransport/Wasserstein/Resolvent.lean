@@ -10,58 +10,65 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.PotentialEnergy
 import TauCeti.Analysis.GradientFlow.MoreauYosida.Existence
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Compactness
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.LowerSemicontinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the Jordan–Kinderlehrer–Otto step
 
-Let `φ` be an energy on the Wasserstein space `P_p(X)` of a complete separable metric space `X`,
-and `τ > 0` a time step. One step of the *Jordan–Kinderlehrer–Otto scheme* (JKO scheme) for the
-Wasserstein gradient flow of `φ`, started at a law `μ`, chooses a minimizer of
+Let $`\varphi` be an energy on the Wasserstein space $`P_p(X)` of a complete separable metric space
+$`X`, and $`\tau > 0` a time step. One step of the _Jordan–Kinderlehrer–Otto scheme_ (JKO scheme)
+for the Wasserstein gradient flow of $`\varphi`, started at a law $`\mu`, chooses a minimizer of
 
-`ν ↦ φ ν + W_p (μ, ν) ^ 2 / (2τ)`,
+$`\nu \mapsto \varphi \nu + W_p (\mu, \nu)^2 / (2\tau)`,
 
-that is, a point of the resolvent `TauCeti.moreauYosidaResolvent φ τ μ` of the metric theory of
-gradient flows (for the quadratic scheme, `p = 2`). This file proves that such a step exists, and
-hence that the JKO scheme can be run from every law, by the direct method of the calculus of
-variations (`TauCeti.moreauYosidaResolvent_nonempty`).
+that is, a point of the resolvent {name}`TauCeti.moreauYosidaResolvent` φ τ μ of the metric theory
+of gradient flows (for the quadratic scheme, $`p = 2`). This file proves that such a step exists,
+and hence that the JKO scheme can be run from every law, by the direct method of the calculus of
+variations ({name}`TauCeti.moreauYosidaResolvent_nonempty`).
 
-The direct method cannot use the topology of `W_p` itself: bounded sets of `P_p(X)` are not
-relatively compact, even when `X = ℝ`. It uses narrow convergence instead, that is, convergence
-of the underlying probability measures against bounded continuous functions, for which the
-following hold (see `TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Compactness`).
+The direct method cannot use the topology of $`W_p` itself: bounded sets of $`P_p(X)` are not
+relatively compact, even when $`X = \mathbb{R}`. It uses narrow convergence instead, that is,
+convergence of the underlying probability measures against bounded continuous functions, for which
+the following hold (see {module}`TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Compactness`).
 
 * The Wasserstein distance is narrowly lower semicontinuous
-  (`TauCeti.wassersteinEDist_le_liminf`), so a narrow limit of a bounded sequence of `P_p(X)` still
-  has finite `p`-moment (`TauCeti.WassersteinSpace.hasFiniteMoment_of_isBounded_of_tendsto`).
-* A bounded tight sequence of `P_p(X)` has a narrowly convergent subsequence, by Prokhorov's
+  ({name}`TauCeti.wassersteinEDist_le_liminf`), so a narrow limit of a bounded sequence of $`P_p(X)`
+  still has finite $`p`-moment
+  ({name}`TauCeti.WassersteinSpace.hasFiniteMoment_of_isBounded_of_tendsto`).
+* A bounded tight sequence of $`P_p(X)` has a narrowly convergent subsequence, by Prokhorov's
   theorem
-  (`TauCeti.WassersteinSpace.exists_strictMono_tendsto_of_isBounded_of_isTightMeasureSet`).
-* On a proper space, every bounded set of `P_p(X)` is tight, by Markov's inequality
-  (`TauCeti.WassersteinSpace.isTightMeasureSet_of_isBounded`). This is the case of `X = ℝⁿ`.
+  ({name}`TauCeti.WassersteinSpace.exists_strictMono_tendsto_of_isBounded_of_isTightMeasureSet`).
+* On a proper space, every bounded set of $`P_p(X)` is tight, by Markov's inequality
+  ({name}`TauCeti.WassersteinSpace.isTightMeasureSet_of_isBounded`). This is the case of
+  $`X = \mathbb{R}^n`.
 
-The hypotheses on the energy are those of Ambrosio–Gigli–Savaré for the narrow topology: `φ` is
-narrowly lower semicontinuous along bounded sequences, bounded sequences along which it is bounded
-above are tight (automatic on a proper space), and it is coercive, `φ_{τ₀}(μ₀) > -∞` for some time
-step `τ₀` and law `μ₀`. Then the resolvent is nonempty for every `τ < τ₀` and every law
-(`TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty`), and every law starts a JKO sequence
-(`TauCeti.WassersteinSpace.exists_forall_mem_moreauYosidaResolvent`). Uniqueness of the step is a
-separate matter, settled by convexity along generalized geodesics
-(`TauCeti.GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent`).
+The hypotheses on the energy are those of Ambrosio–Gigli–Savaré for the narrow topology: $`\varphi`
+is narrowly lower semicontinuous along bounded sequences, bounded sequences along which it is
+bounded above are tight (automatic on a proper space), and it is coercive,
+$`\varphi_{\tau_0}(\mu_0) > -\infty` for some time step $`\tau_0` and law $`\mu_0`. Then the
+resolvent is nonempty for every $`\tau < \tau_0` and every law
+({forward}`TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty`), and every law starts a JKO
+sequence ({forward}`TauCeti.WassersteinSpace.exists_forall_mem_moreauYosidaResolvent`). Uniqueness
+of the step is a separate matter, settled by convexity along generalized geodesics
+({name}`TauCeti.GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent`).
 
-The potential energy `ν ↦ ∫ V dν` of a lower semicontinuous potential `V` bounded below meets
-these hypotheses on a proper space, so its JKO step exists for every time step
-(`TauCeti.WassersteinSpace.moreauYosidaResolvent_potentialEnergy_nonempty`).
+The potential energy $`\nu \mapsto \int V \, d\nu` of a lower semicontinuous potential $`V` bounded
+below meets these hypotheses on a proper space, so its JKO step exists for every time step
+({forward}`TauCeti.WassersteinSpace.moreauYosidaResolvent_potentialEnergy_nonempty`).
 
 ## Main results
 
-* `TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty`: existence of the JKO step for a
-  narrowly lower semicontinuous coercive energy whose bounded sequences with bounded energy are
+* {forward}`TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty`: existence of the JKO step for
+  a narrowly lower semicontinuous coercive energy whose bounded sequences with bounded energy are
   tight.
-* `TauCeti.WassersteinSpace.exists_forall_mem_moreauYosidaResolvent`: existence of JKO sequences.
-* `TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty_of_properSpace`: on a proper space,
-  existence of the JKO step for a narrowly lower semicontinuous coercive energy.
-* `TauCeti.WassersteinSpace.moreauYosidaResolvent_potentialEnergy_nonempty`: existence of the JKO
-  step for the potential energy of a lower semicontinuous potential bounded below.
+* {forward}`TauCeti.WassersteinSpace.exists_forall_mem_moreauYosidaResolvent`: existence of JKO
+  sequences.
+* {forward}`TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty_of_properSpace`: on a proper
+  space, existence of the JKO step for a narrowly lower semicontinuous coercive energy.
+* {forward}`TauCeti.WassersteinSpace.moreauYosidaResolvent_potentialEnergy_nonempty`: existence of
+  the JKO step for the potential energy of a lower semicontinuous potential bounded below.
 
 ## References
 
@@ -102,16 +109,17 @@ private theorem exists_strictMono_tendsto_comap {φ : WassersteinSpace p X → E
     (htight c hv' hc)
   exact ⟨ν, ψ, hψ, tendsto_comap_iff.2 hlim⟩
 
-/-- **Existence of the Jordan–Kinderlehrer–Otto step.** Let `X` be a complete separable metric
-space, `1 ≤ p`, and `φ` an energy on `P_p (X)` such that
+/-- *Existence of the Jordan–Kinderlehrer–Otto step.* Let {lean}`X` be a complete separable metric
+space, $`1 \le p`, and {lean}`φ` an energy on $`P_p (X)` such that
 
-* `φ` is narrowly lower semicontinuous along bounded sequences: if a bounded sequence `v` of
-  `P_p (X)` converges narrowly to `ν`, then `φ ν ≤ liminf φ (v n)`;
-* bounded sequences of `P_p (X)` along which `φ` is bounded above are tight;
-* `φ` is coercive: `φ_{τ₀}(μ₀) > -∞` for some time step `τ₀` and law `μ₀`.
+* {lean}`φ` is narrowly lower semicontinuous along bounded sequences: if a bounded sequence $`v` of
+  $`P_p (X)` converges narrowly to $`\nu`, then $`\varphi(\nu) \le \liminf_{n} \varphi(v(n))`;
+* bounded sequences of $`P_p (X)` along which {lean}`φ` is bounded above are tight;
+* {lean}`φ` is coercive: $`\varphi_{\tau_0}(\mu_0) > -\infty` for some time step {lean}`τ₀` and law
+  {lean}`μ₀`.
 
-Then for every time step `τ < τ₀` and every law `μ` of `P_p (X)`, some law `ν` minimizes
-`φ ν + W_p (μ, ν) ^ 2 / (2τ)`. -/
+Then for every time step $`\tau < \tau_0` and every law {lean}`μ` of $`P_p (X)`, some law $`\nu`
+minimizes $`\varphi \nu + W_p (\mu, \nu)^2 / (2\tau)`. -/
 theorem moreauYosidaResolvent_nonempty {φ : WassersteinSpace p X → EReal} {τ τ₀ : ℝ≥0}
     {μ₀ : WassersteinSpace p X}
     (hφ : ∀ ⦃v : ℕ → WassersteinSpace p X⦄ ⦃ν : WassersteinSpace p X⦄,
@@ -128,10 +136,10 @@ theorem moreauYosidaResolvent_nonempty {φ : WassersteinSpace p X → EReal} {τ
     (fun _ _ hv h ↦ hφ (Metric.isBounded_iff_ediam_ne_top.2 hv) (tendsto_comap_iff.1 h))
     (exists_strictMono_tendsto_comap htight) hττ₀ (edist_ne_top μ μ₀) h₀
 
-/-- **Existence of Jordan–Kinderlehrer–Otto sequences.** Under the hypotheses of
-`TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty`, every law `μ` of `P_p (X)` starts a
-sequence `u` with `u 0 = μ` in which each `u (n + 1)` is a JKO step of time step `τ` from
-`u n`. -/
+/-- *Existence of Jordan–Kinderlehrer–Otto sequences.* Under the hypotheses of
+{name}`TauCeti.WassersteinSpace.moreauYosidaResolvent_nonempty`, every law {lean}`μ` of $`P_p (X)`
+starts a sequence $`u` with $`u 0 = \mu` in which each $`u(n + 1)` is a JKO step of time step
+{lean}`τ` from $`u(n)`. -/
 theorem exists_forall_mem_moreauYosidaResolvent {φ : WassersteinSpace p X → EReal}
     {τ τ₀ : ℝ≥0} {μ₀ : WassersteinSpace p X}
     (hφ : ∀ ⦃v : ℕ → WassersteinSpace p X⦄ ⦃ν : WassersteinSpace p X⦄,
@@ -157,11 +165,11 @@ section Proper
 variable {X : Type*} {p : ℝ≥0∞} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [ProperSpace X] [Fact (1 ≤ p)]
 
-/-- **Existence of the Jordan–Kinderlehrer–Otto step on a proper space.** On a proper metric
-space, such as `ℝⁿ`, bounded sets of `P_p (X)` are tight, so the JKO step exists for every energy
-that is narrowly lower semicontinuous along bounded sequences and coercive,
-`φ_{τ₀}(μ₀) > -∞`: for every time step `τ < τ₀` and every law `μ`, some law `ν` minimizes
-`φ ν + W_p (μ, ν) ^ 2 / (2τ)`. -/
+/-- *Existence of the Jordan–Kinderlehrer–Otto step on a proper space.* On a proper metric space,
+such as $`\mathbb{R}^n`, bounded sets of $`P_p (X)` are tight, so the JKO step exists for every
+energy that is narrowly lower semicontinuous along bounded sequences and coercive,
+$`\varphi_{\tau_0}(\mu_0) > -\infty`: for every time step $`\tau < \tau_0` and every law {lean}`μ`,
+some law $`\nu` minimizes $`\varphi \nu + W_p (\mu, \nu)^2 / (2\tau)`. -/
 theorem moreauYosidaResolvent_nonempty_of_properSpace {φ : WassersteinSpace p X → EReal}
     {τ τ₀ : ℝ≥0} {μ₀ : WassersteinSpace p X}
     (hφ : ∀ ⦃v : ℕ → WassersteinSpace p X⦄ ⦃ν : WassersteinSpace p X⦄,
@@ -172,9 +180,10 @@ theorem moreauYosidaResolvent_nonempty_of_properSpace {φ : WassersteinSpace p X
     (moreauYosidaResolvent φ τ μ).Nonempty :=
   moreauYosidaResolvent_nonempty hφ (fun _ _ hv _ ↦ isTightMeasureSet_of_isBounded hv) hττ₀ h₀ μ
 
-/-- **The JKO step for a potential energy.** On a proper complete separable metric space, let `V`
-be a lower semicontinuous potential bounded below. Then for every time step `τ` and every law
-`μ` of `P_p (X)`, some law `ν` of `P_p (X)` minimizes `∫ V dν + W_p (μ, ν) ^ 2 / (2τ)`. -/
+/-- *The JKO step for a potential energy.* On a proper complete separable metric space, let
+{lean}`V` be a lower semicontinuous potential bounded below. Then for every time step {lean}`τ` and
+every law {lean}`μ` of $`P_p (X)`, some law $`\nu` of $`P_p (X)` minimizes
+$`\int V \, d\nu + W_p(\mu, \nu)^2 / (2\tau)`. -/
 theorem moreauYosidaResolvent_potentialEnergy_nonempty {V : X → ℝ}
     (hV : LowerSemicontinuous V) (hb : BddBelow (range V)) {τ : ℝ≥0}
     (μ : WassersteinSpace p X) :

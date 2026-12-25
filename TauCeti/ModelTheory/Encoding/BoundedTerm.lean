@@ -8,61 +8,73 @@ module
 public import TauCeti.Computability.Primrec.Basic
 public import TauCeti.Logic.Encodable.Basic
 public import TauCeti.ModelTheory.Encoding.Term
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive-recursive codes of terms with bound-variable slots
 
-Mathlib's list encoding of bounded formulas (`FirstOrder.Language.BoundedFormula.listEncode`)
-spells the terms of a formula as letters `⟨k, t⟩` of the dependent-pair type
-`Σ k, L.Term (α ⊕ Fin k)`: a number `k` of bound-variable slots together with a term over the
-free variables `α` and the slots `Fin k`. These letters are coded by Mathlib's `Encodable`
-instances for dependent pairs and for terms. This file shows that this encoding is primitive
-recursive, uniformly in the number of slots, and that the operations which substitution,
-relabelling and shifting of bound variables perform on the terms of a formula are primitive
-recursive on these letters.
+Mathlib's list encoding of bounded formulas ({name}`FirstOrder.Language.BoundedFormula.listEncode`)
+spells the terms of a formula as letters $`\langle k, t\rangle` of the dependent-pair type
+$`\Sigma_k\, L.\operatorname{Term}(\alpha \oplus \operatorname{Fin}(k))`: a number $`k` of
+bound-variable slots together with a term over the free variables $`\alpha` and the slots
+{forward_lean}`Fin k`. These letters are coded by Mathlib's {name}`Encodable` instances for
+dependent pairs and for terms. This file shows that this encoding is primitive recursive, uniformly
+in the number of slots, and that the operations which substitution, relabelling and shifting of
+bound variables perform on the terms of a formula are primitive recursive on these letters.
 
 ## Main results
 
-* `FirstOrder.Language.Term.encode_sigma`: the code of `⟨k, t⟩` is the code of the pair of `k`
-  and the term `t` with its slots read as natural numbers.
-* `FirstOrder.Language.Term.instPrimcodableSigma`: the `Primcodable` structure on
-  `Σ k, L.Term (α ⊕ Fin k)`; its encoding and decoding functions are those of Mathlib's
-  `Encodable` instance for dependent pairs, only the proof that they are primitive recursive is
-  new.
-* `FirstOrder.Language.Term.primrec_sigma_iff`, `FirstOrder.Language.Term.computable_sigma_iff`:
-  a function into terms with slots is primitive recursive, respectively computable, exactly when
-  its number of slots and its term with slots read as numbers are. Forming `⟨k, t⟩`
-  (`FirstOrder.Language.Term.primrec_sigma_mk`) and its two projections
-  (`FirstOrder.Language.Term.primrec_sigma_fst`,
-  `FirstOrder.Language.Term.primrec_relabel_sigma_val`) are primitive recursive.
-* `FirstOrder.Language.Term.primrec₂_liftAt_sigma`,
-  `FirstOrder.Language.Term.primrec₂_relabel_castLE_sigma`,
-  `FirstOrder.Language.Term.primrec₂_relabel_relabelAux_sigma`,
-  `FirstOrder.Language.Term.primrec₂_subst_sigma`: shifting slots (`Term.liftAt`), enlarging the
-  number of slots (as in `BoundedFormula.castLE`), relabelling free variables into free variables
-  and new slots (as in `BoundedFormula.relabel`) and substituting terms for free variables (as in
-  `BoundedFormula.subst`) are primitive recursive.
-* `FirstOrder.Language.Term.computable₂_relabel_relabelAux_sigma`,
-  `FirstOrder.Language.Term.computable₂_subst_sigma`: relabelling free variables into free
+* {forward}`FirstOrder.Language.Term.encode_sigma`: the code of $`\langle k, t\rangle` is the code
+  of the pair of $`k` and the term $`t` with its slots read as natural numbers.
+* {forward}`FirstOrder.Language.Term.instPrimcodableSigma`: the {name}`Primcodable` structure on
+  $`\Sigma_k\, L.\operatorname{Term}(\alpha \oplus \operatorname{Fin}(k))`; its encoding and
+  decoding functions are those of Mathlib's {name}`Encodable` instance for dependent pairs, only the
+  proof that they are primitive recursive is new.
+* {forward}`FirstOrder.Language.Term.primrec_sigma_iff`,
+  {forward}`FirstOrder.Language.Term.computable_sigma_iff`: a function into terms with slots is
+  primitive recursive, respectively computable, exactly when its number of slots and its term with
+  slots read as numbers are. Forming $`\langle k, t\rangle`
+  ({forward}`FirstOrder.Language.Term.primrec_sigma_mk`) and its two projections
+  ({forward}`FirstOrder.Language.Term.primrec_sigma_fst`,
+  {forward}`FirstOrder.Language.Term.primrec_relabel_sigma_val`) are primitive recursive.
+* {forward}`FirstOrder.Language.Term.primrec₂_liftAt_sigma`,
+  {forward}`FirstOrder.Language.Term.primrec₂_relabel_castLE_sigma`,
+  {forward}`FirstOrder.Language.Term.primrec₂_relabel_relabelAux_sigma`,
+  {forward}`FirstOrder.Language.Term.primrec₂_subst_sigma`: shifting slots
+  ({name (full := FirstOrder.Language.Term.liftAt)}`Term.liftAt`), enlarging the number of slots (as
+  in {name (full := FirstOrder.Language.BoundedFormula.castLE)}`BoundedFormula.castLE`), relabelling
+  free variables into free variables and new slots (as in
+  {name (full := FirstOrder.Language.BoundedFormula.relabel)}`BoundedFormula.relabel`) and
+  substituting terms for free variables (as in
+  {name (full := FirstOrder.Language.BoundedFormula.subst)}`BoundedFormula.subst`) are primitive
+  recursive.
+* {forward}`FirstOrder.Language.Term.computable₂_relabel_relabelAux_sigma`,
+  {forward}`FirstOrder.Language.Term.computable₂_subst_sigma`: relabelling free variables into free
   variables and new slots along a computable map, and substituting computably given terms for free
   variables, are computable.
 
 ## Implementation notes
 
-A slot `i : Fin k` has the same code as the number `i`, so reading slots as numbers
-(`Term.relabel (Sum.map id Fin.val)`) embeds `Σ k, L.Term (α ⊕ Fin k)` into
-`ℕ × L.Term (α ⊕ ℕ)` without changing codes; its image consists of the pairs `(k, s)` all of
-whose slot letters are below `k`. Primitive recursiveness is reduced along this embedding to
-`FirstOrder.Language.Term.instPrimcodable` with variables `α ⊕ ℕ`; the identities
-`FirstOrder.Language.Term.relabel_val_liftAt`, `FirstOrder.Language.Term.relabel_val_relabelAux`
-and `FirstOrder.Language.Term.relabel_sumMap_subst` describe the operations on the image.
+A slot {forward_lean (ns := FirstOrder.Language)}`(i : Fin k)` has the same code as the number $`i`,
+so reading slots as numbers
+({forward_lean (ns := FirstOrder.Language.Term)}`Term.relabel (Sum.map id Fin.val)`) embeds
+$`\Sigma_k\, L.\operatorname{Term}(\alpha \oplus \operatorname{Fin}(k))` into
+$`\mathbb{N} \times L.\operatorname{Term}(\alpha \oplus \mathbb{N})` without changing codes; its
+image consists of the pairs $`(k, s)` all of whose slot letters are below $`k`. Primitive
+recursiveness is reduced along this embedding to {name}`FirstOrder.Language.Term.instPrimcodable`
+with variables $`\alpha \oplus \mathbb{N}`; the identities
+{name}`FirstOrder.Language.Term.relabel_val_liftAt`,
+{name}`FirstOrder.Language.Term.relabel_val_relabelAux` and
+{name}`FirstOrder.Language.Term.relabel_sumMap_subst` describe the operations on the image.
 
 ## References
 
-The encoding of terms and formulas is that of `Mathlib.ModelTheory.Encoding`; the operations on
-bounded formulas are those of `Mathlib.ModelTheory.Syntax`. The language of groups with
+The encoding of terms and formulas is that of {module}`Mathlib.ModelTheory.Encoding`; the operations
+on bounded formulas are those of {module}`Mathlib.ModelTheory.Syntax`. The language of groups with
 coefficients, whose formulas these letters are meant to code, is that of Kharlampovich and
-Myasnikov, *Implicit function theorem over free groups*, §2.3.
+Myasnikov, _Implicit function theorem over free groups_, §2.3.
 -/
 
 public section
@@ -89,13 +101,14 @@ theorem encode_sigma (t : Σ k, L.Term (α ⊕ Fin k)) :
   -- A slot `i : Fin k` is coded by its value, so reading slots as numbers keeps all codes.
   rw [encode_sigma_val, encode_prod_val, encode_relabel fun x => by rcases x with a | i <;> simp]
 
-/-- The test that every slot letter of a letter of a term over `α ⊕ ℕ` is below `k`. -/
+/-- The test that every slot letter of a letter of a term over $`\alpha \oplus \mathbb{N}` is below
+{lean}`k`. -/
 private def slotLT (k : ℕ) : (α ⊕ ℕ) ⊕ (Σ i, L.Functions i) → Bool :=
   Sum.elim (Sum.elim (fun _ => true) fun i => decide (i < k)) fun _ => true
 
-/-- Decoding a list of letters of terms with `k` slots and reading the slots as numbers is
-decoding a list of letters of terms over `α ⊕ ℕ` and keeping it when its slot letters are below
-`k`. -/
+/-- Decoding a list of letters of terms with {lean}`k` slots and reading the slots as numbers is
+decoding a list of letters of terms over $`\alpha \oplus \mathbb{N}` and keeping it when its slot
+letters are below {lean}`k`. -/
 private theorem map_decode_list_letters (k n : ℕ) :
     (decode (α := List ((α ⊕ Fin k) ⊕ Σ i, L.Functions i)) n).map
         (List.map (Sum.map (Sum.map id Fin.val) id)) =
@@ -105,8 +118,9 @@ private theorem map_decode_list_letters (k n : ℕ) :
     (fun n => by cases decode (α := α) n <;> rfl) (map_val_decode_fin k))
     (fun n => by cases decode (α := Σ i, L.Functions i) n <;> rfl)) n
 
-/-- Decoding a term with `k` slots and reading its slots as numbers is reading the first term
-from the decoded list of letters over `α ⊕ ℕ`, when its slot letters are below `k`. -/
+/-- Decoding a term with {lean}`k` slots and reading its slots as numbers is reading the first term
+from the decoded list of letters over $`\alpha \oplus \mathbb{N}`, when its slot letters are below
+{lean}`k`. -/
 private theorem map_relabel_decode (k n : ℕ) :
     (decode (α := L.Term (α ⊕ Fin k)) n).map (relabel (Sum.map id Fin.val)) =
       ((decode (α := List ((α ⊕ ℕ) ⊕ Σ i, L.Functions i)) n).filter
@@ -118,7 +132,7 @@ private theorem map_relabel_decode (k n : ℕ) :
   simp only [Function.comp_apply, listDecode_map_sumMap, List.head?_map]
 
 /-- The code of the decoded term with bound-variable slots, computed from terms over
-`α ⊕ ℕ`. -/
+$`\alpha \oplus \mathbb{N}`. -/
 private theorem encode_decode_sigma (c : ℕ) :
     encode (decode (α := Σ k, L.Term (α ⊕ Fin k)) c) =
       encode ((((decode (α := List ((α ⊕ ℕ) ⊕ Σ i, L.Functions i)) c.unpair.2).filter
@@ -165,8 +179,8 @@ private theorem primrec_encode_decode_sigma :
     fun c => (encode_decode_sigma c).symm
 
 /-- Mathlib's encoding of terms with a varying number of bound-variable slots is primitive
-recursive: the encoding and decoding functions of Mathlib's `Encodable` instance for dependent
-pairs of terms form a `Primcodable` structure. -/
+recursive: the encoding and decoding functions of Mathlib's {name}`Encodable` instance for dependent
+pairs of terms form a {name}`Primcodable` structure. -/
 instance instPrimcodableSigma : Primcodable (Σ k, L.Term (α ⊕ Fin k)) :=
   { (inferInstance : Encodable (Σ k, L.Term (α ⊕ Fin k))) with
     prim := by exact Primrec.nat_iff.1 primrec_encode_decode_sigma }
@@ -193,8 +207,8 @@ theorem computable_sigma_iff {β : Type*} [Primcodable β] {f : β → Σ k, L.T
     fun h => Computable.encode_iff.1 <|
       (Computable.encode.comp h).of_eq fun b => (encode_sigma (f b)).symm⟩
 
-/-- Forming the term with `k` bound-variable slots from a term over `α ⊕ Fin k` is primitive
-recursive. -/
+/-- Forming the term with {lean}`k` bound-variable slots from a term over {lean}`α ⊕ Fin k` is
+primitive recursive. -/
 theorem primrec_sigma_mk (k : ℕ) :
     Primrec fun t : L.Term (α ⊕ Fin k) => (⟨k, t⟩ : Σ n, L.Term (α ⊕ Fin n)) :=
   primrec_sigma_iff.2 <| (Primrec.const k).pair (primrec_relabel (.sumMap .id .fin_val))
@@ -208,8 +222,8 @@ theorem primrec_relabel_sigma_val :
     Primrec fun t : Σ k, L.Term (α ⊕ Fin k) => t.2.relabel (Sum.map id Fin.val) :=
   Primrec.snd.comp (primrec_sigma_iff.1 .id)
 
-/-- Raising the bound-variable slots `≥ m` by `n'` (`Term.liftAt n' m`) is primitive recursive,
-jointly in `(n', m)` and the term. -/
+/-- Raising the bound-variable slots $`\ge m` by $`n'` ({forward_lean}`Term.liftAt n' m`) is
+primitive recursive, jointly in $`(n', m)` and the term. -/
 theorem primrec₂_liftAt_sigma :
     Primrec₂ fun (p : ℕ × ℕ) (t : Σ k, L.Term (α ⊕ Fin k)) =>
       (⟨t.1 + p.1, t.2.liftAt p.1 p.2⟩ : Σ k, L.Term (α ⊕ Fin k)) := by
@@ -225,10 +239,10 @@ theorem primrec₂_liftAt_sigma :
     fun p => ?_
   rw [relabel_val_liftAt]
 
-/-- Enlarging the number of bound-variable slots of a term to `n` along `Fin.castLE` is primitive
-recursive, jointly in `n` and the term; terms with more than `n` slots are left unchanged. This is
-what `BoundedFormula.castLE` does to the terms of a formula, with `n + r` in place of `n` for a
-term under `r` quantifiers. -/
+/-- Enlarging the number of bound-variable slots of a term to $`n` along {name}`Fin.castLE` is
+primitive recursive, jointly in $`n` and the term; terms with more than $`n` slots are left
+unchanged. This is what {name}`BoundedFormula.castLE` does to the terms of a formula, with $`n + r`
+in place of $`n` for a term under $`r` quantifiers. -/
 theorem primrec₂_relabel_castLE_sigma :
     Primrec₂ fun (n : ℕ) (t : Σ k, L.Term (α ⊕ Fin k)) =>
       (if h : t.1 ≤ n then ⟨n, t.2.relabel (Sum.map id (Fin.castLE h))⟩ else t :
@@ -245,8 +259,8 @@ theorem primrec₂_relabel_castLE_sigma :
   · rw [dite_eq_right h]
     simp [Nat.le_of_not_le h]
 
-/-- Relabelling the free variables of a term into free variables and `n` new bound-variable
-slots, as `BoundedFormula.relabel` does on the terms of a formula, is primitive recursive,
+/-- Relabelling the free variables of a term into free variables and {lean}`n` new bound-variable
+slots, as {name}`BoundedFormula.relabel` does on the terms of a formula, is primitive recursive,
 uniformly in a parameter on which the relabelling depends primitive recursively. -/
 theorem primrec₂_relabel_relabelAux_sigma {γ β : Type*} [Primcodable γ] [Primcodable β] {n : ℕ}
     {g : γ → α → β ⊕ Fin n} (hg : Primrec₂ g) :
@@ -263,9 +277,9 @@ theorem primrec₂_relabel_relabelAux_sigma {γ β : Type*} [Primcodable γ] [Pr
     fun p => ?_
   rw [relabel_val_relabelAux]
 
-/-- Relabelling the free variables of a term into free variables and `n` new bound-variable
-slots, as `BoundedFormula.relabel` does on the terms of a formula, is computable, uniformly in a
-parameter on which the relabelling depends computably. -/
+/-- Relabelling the free variables of a term into free variables and {lean}`n` new bound-variable
+slots, as {name}`BoundedFormula.relabel` does on the terms of a formula, is computable, uniformly in
+a parameter on which the relabelling depends computably. -/
 theorem computable₂_relabel_relabelAux_sigma {γ β : Type*} [Primcodable γ] [Primcodable β]
     {n : ℕ} {g : γ → α → β ⊕ Fin n} (hg : Computable₂ g) :
     Computable₂ fun c (t : Σ k, L.Term (α ⊕ Fin k)) =>
@@ -283,7 +297,7 @@ theorem computable₂_relabel_relabelAux_sigma {γ β : Type*} [Primcodable γ] 
   rw [relabel_val_relabelAux]
 
 /-- Substituting terms for the free variables of a term with bound-variable slots, as
-`BoundedFormula.subst` does on the terms of a formula, is primitive recursive, uniformly in a
+{name}`BoundedFormula.subst` does on the terms of a formula, is primitive recursive, uniformly in a
 parameter on which the substituted terms depend primitive recursively. -/
 theorem primrec₂_subst_sigma {γ β : Type*} [Primcodable γ] [Primcodable β]
     {f : γ → α → L.Term β} (hf : Primrec₂ f) :
@@ -299,8 +313,8 @@ theorem primrec₂_subst_sigma {γ β : Type*} [Primcodable γ] [Primcodable β]
   rw [relabel_sumMap_subst]
 
 /-- Substituting terms for the free variables of a term with bound-variable slots, as
-`BoundedFormula.subst` does on the terms of a formula, is computable, uniformly in a parameter on
-which the substituted terms depend computably. -/
+{name}`BoundedFormula.subst` does on the terms of a formula, is computable, uniformly in a parameter
+on which the substituted terms depend computably. -/
 theorem computable₂_subst_sigma {γ β : Type*} [Primcodable γ] [Primcodable β]
     {f : γ → α → L.Term β} (hf : Computable₂ f) :
     Computable₂ fun c (t : Σ k, L.Term (α ⊕ Fin k)) =>

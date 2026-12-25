@@ -20,51 +20,56 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.WeakConvergence
 import TauCeti.Topology.Instances.Real.DyadicGrid
 import TauCeti.Topology.MetricSpace.Kuratowski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lisini's superposition principle
 
-Let `X` be a complete separable metric space and `1 < p < ∞`. A curve `μ` in the finite-moment
-Wasserstein space `P_p(X)` that is absolutely continuous on `[a, b]` with finite `p`-action
-`A_p(μ)` is the curve of time marginals of a law on paths: there is a probability measure `η` on
-the path space `C([a, b], X)`, concentrated on absolutely continuous paths, such that
+Let $`X` be a complete separable metric space and $`1 < p < \infty`. A curve $`\mu` in the
+finite-moment Wasserstein space $`P_p(X)` that is absolutely continuous on $`[a, b]` with finite
+$`p`-action $`A_p(\mu)` is the curve of time marginals of a law on paths: there is a probability
+measure $`\eta` on the path space $`C([a, b], X)`, concentrated on absolutely continuous paths, such
+that
 
-* the law of `γ t` under `η` is `μ t` for every `t ∈ [a, b]`;
-* the expected `p`-action of the paths is the `p`-action of the curve, `∫ A_p(γ) dη = A_p(μ)`;
+* the law of $`\gamma t` under $`\eta` is $`\mu t` for every $`t \in [a, b]`;
+* the expected $`p`-action of the paths is the $`p`-action of the curve,
+  $`\int A_p(\gamma)\, d\eta = A_p(\mu)`;
 * the averaged speed of the paths is the metric speed of the curve,
-  `|μ'|(t) ^ p = ∫ |γ'|(t) ^ p dη(γ)` for almost every `t ∈ [a, b]`.
+  $`|\mu'|(t)^p = \int |\gamma'|(t)^p \, d\eta(\gamma)` for almost every $`t \in [a, b]`.
 
-Every law on absolutely continuous paths with time marginals `μ` has expected action at least
-`A_p(μ)` (`TauCeti.curveAction_le_lintegral_of_coe_eq_map_IccExtend`), so `η` is a representation
-of minimal action.
+Every law on absolutely continuous paths with time marginals $`\mu` has expected action at least
+$`A_p(\mu)` ({name}`TauCeti.curveAction_le_lintegral_of_coe_eq_map_IccExtend`), so $`\eta` is a
+representation of minimal action.
 
-The theorem is first proved in a separable Banach space `E`. There `η` is a narrow limit of the
-polygonal laws on the dyadic grids of `[a, b]`
-(`TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_le`), whose expected actions are at most
-`A_p(μ)` and whose time marginals at each dyadic time are eventually the value of `μ` there. For
-`1 < p` this family is tight
-(`isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`),
-and the laws concentrated on absolutely continuous paths with expected action at most `A_p(μ)`
+The theorem is first proved in a separable Banach space $`E`. There $`\eta` is a narrow limit of the
+polygonal laws on the dyadic grids of $`[a, b]`
+({name}`TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_le`), whose expected actions are at
+most $`A_p(\mu)` and whose time marginals at each dyadic time are eventually the value of $`\mu`
+there. For $`1 < p` this family is tight
+({name (full := TauCeti.isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le)}`isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`),
+and the laws concentrated on absolutely continuous paths with expected action at most $`A_p(\mu)`
 form a weakly closed set
-(`isClosed_setOfPred_ae_absolutelyContinuousOnInterval_and_lintegral_le`), so Prokhorov's theorem
-provides a limit law with the same properties. Its time marginals agree with
-`μ` at the dyadic times, hence everywhere on `[a, b]` by continuity.
+({name (full := TauCeti.isClosed_setOfPred_ae_absolutelyContinuousOnInterval_and_lintegral_le)}`isClosed_setOfPred_ae_absolutelyContinuousOnInterval_and_lintegral_le`),
+so Prokhorov's theorem provides a limit law with the same properties. Its time marginals agree with
+$`\mu` at the dyadic times, hence everywhere on $`[a, b]` by continuity.
 
-A complete separable metric space `X` embeds isometrically, as a closed subset, into a separable
-Banach space `E` (`TauCeti.exists_isometry_separableSpace_completeSpace`). Pushforward along the
-embedding is an isometry of Wasserstein spaces, so it carries `μ` to a curve in `P_p(E)` with the
-same metric derivative and action. The law on paths in `E` that represents this curve is
-concentrated on paths with values in the closed image of `X`, because its time marginals are, and
-so it is the image of a law on `C([a, b], X)`, which represents `μ`.
+A complete separable metric space $`X` embeds isometrically, as a closed subset, into a separable
+Banach space $`E` ({name}`TauCeti.exists_isometry_separableSpace_completeSpace`). Pushforward along
+the embedding is an isometry of Wasserstein spaces, so it carries $`\mu` to a curve in $`P_p(E)`
+with the same metric derivative and action. The law on paths in $`E` that represents this curve is
+concentrated on paths with values in the closed image of $`X`, because its time marginals are, and
+so it is the image of a law on $`C([a, b], X)`, which represents $`\mu`.
 
 ## Main results
 
-* `TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_eq`: **Lisini's superposition
-  principle** in a complete separable metric space.
+* {forward}`TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_eq`: *Lisini's superposition
+  principle* in a complete separable metric space.
 
 ## References
 
-* S. Lisini, *Characterization of absolutely continuous curves in Wasserstein spaces*, Calc. Var.
+* S. Lisini, _Characterization of absolutely continuous curves in Wasserstein spaces_, Calc. Var.
   Partial Differential Equations 28 (2007), 85--120, Theorem 5.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Theorem 8.2.1, for the Euclidean case.
@@ -82,11 +87,12 @@ section Superposition
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E] [CompleteSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The limit step of the superposition principle in a separable Banach space: a curve `μ`
-in `P_p(E)`, absolutely continuous on `[a, b]` with finite `p`-action, has a probability measure
-`ηlim` on `C([a, b], E)`, concentrated on absolutely continuous paths, of expected `p`-action at
-most that of `μ`, whose time marginals are those of `μ` on a dense set of times (the dyadic times
-of `[a, b]`, where the polygonal approximations are exact). -/
+/-- The limit step of the superposition principle in a separable Banach space: a curve {lean}`μ` in
+$`P_p(E)`, absolutely continuous on $`[a, b]` with finite {lean}`p`-action, has a probability
+measure $`\eta_{\mathrm{lim}}` on $`C([a, b], E)`, concentrated on absolutely continuous paths, of
+expected {lean}`p`-action at most that of {lean}`μ`, whose time marginals are those of {lean}`μ` on
+a dense set of times (the dyadic times of $`[a, b]`, where the polygonal approximations are exact).
+-/
 private theorem exists_dense_eqOn_map_eval_lintegral_curveAction_le (hp1 : 1 < p)
     (hp : p ≠ ∞)
     {μ : ℝ → WassersteinSpace p E} {a b : ℝ} (hab : a < b)
@@ -155,11 +161,12 @@ private theorem exists_dense_eqOn_map_eval_lintegral_curveAction_le (hp1 : 1 < p
     exact (hm (φ n) (hn.trans (hφ.id_le n))).symm
   exact ⟨D, hDd, ηlim, hAClim, hlelim, hmargD⟩
 
-/-- In a separable Banach space `E`, a curve `μ` in `P_p(E)`, absolutely continuous on `[a, b]` with
-finite `p`-action, is the curve of time marginals of a probability measure on `C([a, b], E)`
-concentrated on absolutely continuous paths, whose expected `p`-action is the `p`-action of `μ`.
-The metric version `TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_eq` follows by an
-isometric embedding, and also adds the averaged-speed identity. -/
+/-- In a separable Banach space {lean}`E`, a curve {lean}`μ` in $`P_p(E)`, absolutely continuous on
+$`[a, b]` with finite {lean}`p`-action, is the curve of time marginals of a probability measure on
+$`C([a, b], E)` concentrated on absolutely continuous paths, whose expected {lean}`p`-action is the
+{lean}`p`-action of {lean}`μ`. The metric version
+{forward}`TauCeti.exists_map_IccExtend_eq_lintegral_curveAction_eq` follows by an isometric
+embedding, and also adds the averaged-speed identity. -/
 private theorem exists_map_IccExtend_eq_lintegral_curveAction_eq_of_normedSpace (hp1 : 1 < p)
     (hp : p ≠ ∞)
     {μ : ℝ → WassersteinSpace p E} {a b : ℝ} (hab : a < b)
@@ -198,12 +205,13 @@ section MetricSpace
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [CompleteSpace X] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Lisini's superposition principle** in a complete separable metric space. Let `1 < p < ∞`
-and let `μ` be a curve in `P_p(X)`, absolutely continuous on `[a, b]` with finite `p`-action,
-where `a < b`. There is a probability measure `η` on `C([a, b], X)`, concentrated on absolutely
-continuous paths, whose law at each time `t ∈ [a, b]` is `μ t`, whose expected `p`-action is the
-`p`-action of `μ`, and whose averaged speed is the metric speed of `μ`:
-`|μ'|(t) ^ p = ∫ |γ'|(t) ^ p dη` at almost every `t ∈ [a, b]`. -/
+/-- *Lisini's superposition principle* in a complete separable metric space. Let $`1 < p < \infty`
+and let {lean}`μ` be a curve in $`P_p(X)`, absolutely continuous on $`[a, b]` with finite
+{lean}`p`-action, where $`a < b`. There is a probability measure $`\eta` on $`C([a, b], X)`,
+concentrated on absolutely continuous paths, whose law at each time $`t \in [a, b]` is $`\mu t`,
+whose expected {lean}`p`-action is the {lean}`p`-action of {lean}`μ`, and whose averaged speed is
+the metric speed of {lean}`μ`: $`|\mu'|(t)^p = \int |\gamma'|(t)^p \, d\eta` at almost every
+$`t \in [a, b]`. -/
 theorem exists_map_IccExtend_eq_lintegral_curveAction_eq (hp1 : 1 < p) (hp : p ≠ ∞)
     {μ : ℝ → WassersteinSpace p X} {a b : ℝ} (hab : a < b)
     (hμ : AbsolutelyContinuousOnInterval μ a b) (hA : curveAction p.toReal μ a b ≠ ∞) :

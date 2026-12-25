@@ -11,75 +11,85 @@ public import TauCeti.ModelTheory.RelationalConfiguration.Isomorphism
 public import TauCeti.SetTheory.Descriptive.BorelAction
 import Mathlib.Topology.Baire.CompleteMetrizable
 import TauCeti.SetTheory.Descriptive.VaughtTransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The universal language and the coding of `S∞`-spaces
+# The universal language and the coding of $`S_\infty`-spaces
 
-The *universal language* `universalLanguage` has no function symbols and exactly one relation
-symbol of each arity. Every second countable T₃ space `X` with a jointly continuous action of
-`S∞ = Equiv.Perm ℕ` embeds equivariantly into the codes of this language on `ℕ`, by a Borel
-injection (Becker and Kechris).
+The _universal language_
+{forward (full := TauCeti.RelationalConfiguration.universalLanguage)}`universalLanguage` has no
+function symbols and exactly one relation symbol of each arity. Every second countable T₃ space $`X`
+with a jointly continuous action of $`S_\infty`, that is {lean}`Equiv.Perm ℕ` embeds equivariantly
+into the codes of this language on $`\mathbb{N}`, by a Borel injection (Becker and Kechris).
 
-Fix a sequence `S : ℕ → Set X`. Say that a permutation `g` *anchors* a tuple `a : Fin k → ℕ` when
-`g (a i) = i` for every `i`. In the code `universalCode S x`, the symbol of arity `m`, with
-`Nat.unpair m = (n, k)`, holds of `b : Fin m → ℕ` when some permutation anchoring the first `k`
-entries of `b` moves `x` into `S n`; the remaining entries of `b` are ignored, and since
-`k ≤ m` (`Nat.unpair_right_le`) a single symbol of each arity carries every pair `(n, k)`.
+Fix a sequence {forward_lean (ns := TauCeti.RelationalConfiguration)}`S : ℕ → Set X`. Say that a
+permutation $`g` _anchors_ a tuple
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`a : Fin k → ℕ` when $`g(a(i)) = i` for every
+$`i`. In the code {forward}`TauCeti.RelationalConfiguration.universalCode` applied to $`S` and $`x`,
+the symbol of arity $`m`, with {forward_lean}`Nat.unpair m = (n, k)`, holds of
+{forward_lean}`b : Fin m → ℕ` when some permutation anchoring the first $`k` entries of $`b` moves
+$`x` into $`S(n)`; the remaining entries of $`b` are ignored, and since $`k \le m`
+({name}`Nat.unpair_right_le`) a single symbol of each arity carries every pair $`(n, k)`.
 
-* The map `x ↦ universalCode S x` is equivariant for the logic action: replacing `x` by `h • x`
-  and the anchoring permutation `g` by `g * h` turns the condition at `x` and `h⁻¹ ∘ b` into the
-  condition at `h • x` and `b`.
-* For open sets `S n` and continuous translations, each coordinate of the code is the indicator
-  of an open set, the union of the translates `g⁻¹ • S n` over the anchoring permutations `g`; so
-  the coding is Borel.
-* For a countable basis `S` of a T₃ space with a jointly continuous action, the coding is
-  injective. If `x ≠ y`, choose `S n ∋ x` whose closure misses `y`. The tuple `(0, …, k - 1)` is
-  anchored exactly by the pointwise stabilizers of `{0, …, k - 1}`, which shrink to the identity
-  (`Equiv.Perm.hasBasis_nhds_one_fixingSubgroup`); if the codes of `x` and `y` agreed, such
-  permutations would move `y` into `S n` and, by continuity, put `y` in the closure of `S n`.
+* The map $`x \mapsto \operatorname{universalCode}(S, x)` is equivariant for the logic action:
+  replacing $`x` by $`h \cdot x` and the anchoring permutation $`g` by $`g \cdot h` turns the
+  condition at $`x` and $`h^{-1} \circ b` into the condition at $`h \cdot x` and $`b`.
+* For open sets $`S(n)` and continuous translations, each coordinate of the code is the indicator of
+  an open set, the union of the translates $`g^{-1} \cdot S n` over the anchoring permutations $`g`;
+  so the coding is Borel.
+* For a countable basis $`S` of a T₃ space with a jointly continuous action, the coding is
+  injective. If $`x \ne y`, choose $`S n \ni x` whose closure misses $`y`. The tuple
+  $`(0, \ldots, k - 1)` is anchored exactly by the pointwise stabilizers of $`\{0, \ldots, k - 1\}`,
+  which shrink to the identity ({name}`Equiv.Perm.hasBasis_nhds_one_fixingSubgroup`); if the codes
+  of $`x` and $`y` agreed, such permutations would move $`y` into $`S(n)` and, by continuity, put
+  $`y` in the closure of $`S(n)`.
 
 So the orbit relation of such a space, with all open sets measurable, is Borel reducible to
 isomorphism of codes of the universal language. On a standard Borel space a measurable injection
 into the coding space is a measurable embedding (Lusin–Souslin), so a standard Borel such space
 embeds equivariantly onto a Borel set of codes, which is isomorphism invariant as the range of an
-equivariant map (`TauCeti.RelationalConfiguration.isomorphismInvariant_range`).
+equivariant map ({name}`TauCeti.RelationalConfiguration.isomorphismInvariant_range`).
 
-A *Borel `S∞`-space*, a standard Borel space with a jointly measurable action, need not carry a
-topology, but it carries one to which the coding applies (Becker and Kechris). Fix a countable
-basis `b` of `S∞` and a countable Boolean algebra `F` of Borel sets, closed under the Vaught
-transforms over members of `b` and generating a Polish topology with the given Borel sets
-(`TauCeti.exists_booleanSubalgebra_polishSpace_vaughtTransform_mem`); so the members of `F` are
-Borel and separate points. The topology generated by the transforms `A^{ΔU}` with `A ∈ F` and
-`U ∈ b` (`Set.vaughtTopology`) is second countable and regular, separates points, makes the action
-jointly continuous, and has Borel open sets. So every Borel `S∞`-space embeds equivariantly into
-the codes of the universal language.
+A _Borel $`S_\infty`-space_, a standard Borel space with a jointly measurable action, need not carry
+a topology, but it carries one to which the coding applies (Becker and Kechris). Fix a countable
+basis $`b` of $`S_\infty` and a countable Boolean algebra $`F` of Borel sets, closed under the
+Vaught transforms over members of $`b` and generating a Polish topology with the given Borel sets
+({name}`TauCeti.exists_booleanSubalgebra_polishSpace_vaughtTransform_mem`); so the members of $`F`
+are Borel and separate points. The topology generated by the transforms $`A^{\Delta U}` with
+$`A \in F` and $`U \in b` ({name}`Set.vaughtTopology`) is second countable and regular, separates
+points, makes the action jointly continuous, and has Borel open sets. So every Borel
+$`S_\infty`-space embeds equivariantly into the codes of the universal language.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.universalLanguage`: one relation symbol of each arity.
-* `TauCeti.RelationalConfiguration.universalCode S`: the equivariant coding map defined by `S`.
+* {forward}`TauCeti.RelationalConfiguration.universalLanguage`: one relation symbol of each arity.
+* {forward}`TauCeti.RelationalConfiguration.universalCode` applied to $`S`: the equivariant coding
+  map defined by $`S`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.isOpen_setOf_eval_universalCode` and
-  `TauCeti.RelationalConfiguration.measurable_universalCode`: for open `S n`, each coordinate is
-  open, so the coding is measurable.
-* `TauCeti.RelationalConfiguration.universalCode_injective`: for a countable basis `S` of a T₃
-  space with a jointly continuous action, the coding is injective.
-* `TauCeti.RelationalConfiguration.exists_measurableEmbedding_universalCode`: a continuous
-  `S∞`-space that is standard Borel embeds equivariantly into the codes of the universal language.
-* `TauCeti.RelationalConfiguration.borelReducible_orbitRel_isoSetoid_universalLanguage`: the orbit
-  relation is Borel reducible to isomorphism of codes of the universal language.
-* `TauCeti.RelationalConfiguration.exists_measurableEmbedding_universalCode_of_measurableSMul₂`
+* {forward}`TauCeti.RelationalConfiguration.isOpen_setOf_eval_universalCode` and
+  {forward}`TauCeti.RelationalConfiguration.measurable_universalCode`: for open $`S(n)`, each
+  coordinate is open, so the coding is measurable.
+* {forward}`TauCeti.RelationalConfiguration.universalCode_injective`: for a countable basis $`S` of
+  a T₃ space with a jointly continuous action, the coding is injective.
+* {forward}`TauCeti.RelationalConfiguration.exists_measurableEmbedding_universalCode`: a continuous
+  $`S_\infty`-space that is standard Borel embeds equivariantly into the codes of the universal
+  language.
+* {forward}`TauCeti.RelationalConfiguration.borelReducible_orbitRel_isoSetoid_universalLanguage`:
+  the orbit relation is Borel reducible to isomorphism of codes of the universal language.
+* {forward}`TauCeti.RelationalConfiguration.exists_measurableEmbedding_universalCode_of_measurableSMul₂`
   and, in the same namespace,
-  `borelReducible_orbitRel_isoSetoid_universalLanguage_of_measurableSMul₂`: the same for every Borel
-  `S∞`-space.
+  {forward (full := TauCeti.RelationalConfiguration.borelReducible_orbitRel_isoSetoid_universalLanguage_of_measurableSMul₂)}`borelReducible_orbitRel_isoSetoid_universalLanguage_of_measurableSMul₂`:
+  the same for every Borel $`S_\infty`-space.
 
 ## References
 
-* H. Becker and A. S. Kechris, *Borel actions of Polish groups*, arXiv:math/9304208; Bull. Amer.
+* H. Becker and A. S. Kechris, _Borel actions of Polish groups_, arXiv:math/9304208; Bull. Amer.
   Math. Soc. 28 (1993), Theorem 2.1 and Corollary 2.2.
-* H. Becker and A. S. Kechris, *The Descriptive Set Theory of Polish Group Actions*, London Math.
+* H. Becker and A. S. Kechris, _The Descriptive Set Theory of Polish Group Actions_, London Math.
   Soc. Lecture Note Ser. 232, Cambridge Univ. Press, 1996, §2.6, §2.7 and §5.1.
 -/
 
@@ -108,9 +118,9 @@ instance (n : ℕ) : Countable (universalLanguage.Relations n) :=
 
 variable {X : Type*} [MulAction (Equiv.Perm ℕ) X]
 
-/-- The structure on `ℕ` read by `universalCode S x`: the symbol of arity `m`, with
-`Nat.unpair m = (n, k)`, holds of `b` when some permutation sends each of the first `k` entries of
-`b` to its index and moves `x` into `S n`. -/
+/-- The structure on $`\mathbb{N}` read by {lean}`universalCode S x`: the symbol of arity $`m`, with
+{forward_lean}`Nat.unpair m = (n, k)`, holds of $`b` when some permutation sends each of the first
+$`k` entries of $`b` to its index and moves {lean}`x` into $`S(n)`. -/
 @[instance_reducible]
 private def universalStructure (S : ℕ → Set X) (x : X) : universalLanguage.Structure ℕ where
   funMap f := isEmptyElim f
@@ -127,10 +137,10 @@ private theorem eval_ofStructure_universalStructure_eq_true_iff (S : ℕ → Set
   rw [@eval_ofStructure _ _ (universalStructure S x)]
   exact decide_eq_true_iff
 
-/-- The universal coding defined by a sequence `S` of sets: in the code of `x`, the symbol of
-arity `m`, with `Nat.unpair m = (n, k)`, holds of `b : Fin m → ℕ` exactly when some permutation `g`
-sends each of the first `k` entries `b i` to its index `i` and moves `x` into `S n`. The map is
-equivariant for the logic action. -/
+/-- The universal coding defined by a sequence {lean}`S` of sets: in the code of $`x`, the symbol of
+arity $`m`, with {forward_lean}`Nat.unpair m = (n, k)`, holds of {forward_lean}`b : Fin m → ℕ`
+exactly when some permutation $`g` sends each of the first $`k` entries $`b(i)` to its index $`i`
+and moves $`x` into $`S(n)`. The map is equivariant for the logic action. -/
 noncomputable def universalCode (S : ℕ → Set X) :
     X →[Equiv.Perm ℕ] RelationalConfiguration universalLanguage ℕ where
   toFun x := @ofStructure _ _ (universalStructure S x)
@@ -149,9 +159,9 @@ noncomputable def universalCode (S : ℕ → Set X) :
 
 variable {S : ℕ → Set X}
 
-/-- The value of the universal code at an atom: the symbol of arity `m`, with
-`Nat.unpair m = (n, k)`, holds of `b` exactly when some permutation sends each of the first `k`
-entries of `b` to its index and moves `x` into `S n`. -/
+/-- The value of the universal code at an atom: the symbol of arity {lean}`m`, with
+{forward_lean}`Nat.unpair m = (n, k)`, holds of {lean}`b` exactly when some permutation sends each
+of the first $`k` entries of {lean}`b` to its index and moves {lean}`x` into $`S(n)`. -/
 @[simp]
 theorem eval_universalCode_atom_eq_true_iff (x : X) {m : ℕ} (R : universalLanguage.Relations m)
     (b : Fin m → ℕ) :
@@ -162,8 +172,8 @@ theorem eval_universalCode_atom_eq_true_iff (x : X) {m : ℕ} (R : universalLang
 
 /-! ### Measurability -/
 
-/-- For open sets `S n` and continuous translations, each coordinate of the universal code is the
-indicator of an open set: the union of the translates `g⁻¹ • S n` over the permutations `g`
+/-- For open sets $`S(n)` and continuous translations, each coordinate of the universal code is the
+indicator of an open set: the union of the translates $`g^{-1} \cdot S n` over the permutations $`g`
 anchoring the tuple. -/
 theorem isOpen_setOf_eval_universalCode [TopologicalSpace X]
     [ContinuousConstSMul (Equiv.Perm ℕ) X] (hS : ∀ n, IsOpen (S n))
@@ -179,7 +189,7 @@ theorem isOpen_setOf_eval_universalCode [TopologicalSpace X]
     rw [this]
     exact isOpen_biUnion fun g _ => (hS _).preimage (continuous_const_smul g)
 
-/-- For open sets `S n` and continuous translations, the universal coding is measurable. -/
+/-- For open sets $`S(n)` and continuous translations, the universal coding is measurable. -/
 theorem measurable_universalCode [TopologicalSpace X] [ContinuousConstSMul (Equiv.Perm ℕ) X]
     [MeasurableSpace X] [OpensMeasurableSpace X] (hS : ∀ n, IsOpen (S n)) :
     Measurable (universalCode S) :=
@@ -188,8 +198,8 @@ theorem measurable_universalCode [TopologicalSpace X] [ContinuousConstSMul (Equi
 
 /-! ### Injectivity -/
 
-/-- For a countable basis `S` of a T₃ space with a jointly continuous action, the universal coding
-is injective. -/
+/-- For a countable basis {lean}`S` of a T₃ space with a jointly continuous action, the universal
+coding is injective. -/
 theorem universalCode_injective [TopologicalSpace X] [T3Space X]
     [ContinuousSMul (Equiv.Perm ℕ) X] (hS : IsTopologicalBasis (range S)) :
     Function.Injective (universalCode S) := by
@@ -222,9 +232,9 @@ theorem universalCode_injective [TopologicalSpace X] [T3Space X]
 
 /-! ### The universal embedding -/
 
-/-- Every second countable T₃ space with a jointly continuous action of `S∞`, standard Borel with
-every open set measurable, embeds equivariantly into the codes of the universal language on `ℕ`
-by a measurable embedding. -/
+/-- Every second countable T₃ space with a jointly continuous action of $`S_\infty`, standard Borel
+with every open set measurable, embeds equivariantly into the codes of the universal language on
+$`\mathbb{N}` by a measurable embedding. -/
 theorem exists_measurableEmbedding_universalCode [TopologicalSpace X]
     [SecondCountableTopology X] [T3Space X] [ContinuousSMul (Equiv.Perm ℕ) X] [MeasurableSpace X]
     [OpensMeasurableSpace X] [StandardBorelSpace X] :
@@ -233,9 +243,9 @@ theorem exists_measurableEmbedding_universalCode [TopologicalSpace X]
   exact ⟨S, (measurable_universalCode fun n => hS.isOpen (mem_range_self n)).measurableEmbedding
     (universalCode_injective hS)⟩
 
-/-- The orbit relation of a second countable T₃ space with a jointly continuous action of `S∞`,
-with every open set measurable, is Borel reducible to isomorphism of codes of the universal
-language. -/
+/-- The orbit relation of a second countable T₃ space with a jointly continuous action of
+$`S_\infty`, with every open set measurable, is Borel reducible to isomorphism of codes of the
+universal language. -/
 theorem borelReducible_orbitRel_isoSetoid_universalLanguage [TopologicalSpace X]
     [SecondCountableTopology X] [T3Space X] [ContinuousSMul (Equiv.Perm ℕ) X] [MeasurableSpace X]
     [OpensMeasurableSpace X] :
@@ -245,11 +255,11 @@ theorem borelReducible_orbitRel_isoSetoid_universalLanguage [TopologicalSpace X]
   exact borelReducible_orbitRel (measurable_universalCode fun n => hS.isOpen (mem_range_self n))
     (universalCode_injective hS)
 
-/-! ### Borel `S∞`-spaces -/
+/-! ### Borel $`S_\infty`-spaces -/
 
-/-- **The universal embedding of Borel `S∞`-spaces** (Becker and Kechris). Every standard Borel
-space with a jointly measurable action of `S∞` embeds equivariantly into the codes of the universal
-language on `ℕ` by a measurable embedding. -/
+/-- *The universal embedding of Borel $`S_\infty`-spaces* (Becker and Kechris). Every standard Borel
+space with a jointly measurable action of $`S_\infty` embeds equivariantly into the codes of the
+universal language on $`\mathbb{N}` by a measurable embedding. -/
 theorem exists_measurableEmbedding_universalCode_of_measurableSMul₂ [MeasurableSpace X]
     [StandardBorelSpace X] [MeasurableSMul₂ (Equiv.Perm ℕ) X] :
     ∃ S : ℕ → Set X, MeasurableEmbedding (universalCode S) := by
@@ -278,8 +288,8 @@ theorem exists_measurableEmbedding_universalCode_of_measurableSMul₂ [Measurabl
   have : OpensMeasurableSpace X := ⟨borel_vaughtTopology_le hFc hbc hFm hbm⟩
   exact exists_measurableEmbedding_universalCode
 
-/-- The orbit relation of a standard Borel space with a jointly measurable action of `S∞` is Borel
-reducible to isomorphism of codes of the universal language. -/
+/-- The orbit relation of a standard Borel space with a jointly measurable action of $`S_\infty` is
+Borel reducible to isomorphism of codes of the universal language. -/
 theorem borelReducible_orbitRel_isoSetoid_universalLanguage_of_measurableSMul₂
     [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSMul₂ (Equiv.Perm ℕ) X] :
     (MulAction.orbitRel (Equiv.Perm ℕ) X).BorelReducible (isoSetoid universalLanguage ℕ) := by

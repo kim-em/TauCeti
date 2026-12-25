@@ -8,45 +8,50 @@ module
 public import TauCeti.Analysis.Normed.Lp.MeasurableSpace
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Product
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensorization of the Wasserstein distance
 
-The `p`-Wasserstein distance of two product laws is computed by the two factors:
+The $`p`-Wasserstein distance of two product laws is computed by the two factors:
 
-`W_p (μ₁ ⊗ μ₂, ν₁ ⊗ ν₂) ^ p = W_p (μ₁, ν₁) ^ p + W_p (μ₂, ν₂) ^ p`.
+$`W_p (\mu_1 \otimes \mu_2, \nu_1 \otimes \nu_2)^p = W_p (\mu_1, \nu_1)^p + W_p (\mu_2, \nu_2)^p`.
 
-The identity is a statement about a *specific* ground distance on the product: the `ℓ^p` product
-of the two ground distances, which in Lean is the one carried by `WithLp p (X × Y)` and not the
-supremum distance that `X × Y` carries by default. Accordingly the product law appears here as
-`(μ₁.prod μ₂).map (WithLp.toLp p)`, the product measure read on the `ℓ^p` type synonym; the
-measurable structure of `WithLp p (X × Y)` is the one pulled back from `X × Y`, so this pushforward
-changes nothing but the distance.
+The identity is a statement about a _specific_ ground distance on the product: the $`\mathcal{l}^p`
+product of the two ground distances, which in Lean is the one carried by
+{forward_lean}`WithLp p (X × Y)` and not the supremum distance that $`X \times Y` carries by
+default. Accordingly the product law appears here as
+{forward_lean}`(μ₁.prod μ₂).map (WithLp.toLp p)`, the product measure read on the
+$`\mathcal{l}^p` type synonym; the measurable structure of {forward_lean}`WithLp p (X × Y)` is
+the one pulled back from $`X \times Y`, so this pushforward changes nothing but the distance.
 
-Tensorization holds because raising the `ℓ^p` product distance to the power `p` makes the ground
-cost additively separable across the two factors, so the two coordinates of a transport problem on
-the product never interact. The identity holds in `ℝ≥0∞`, with no finiteness assumption on either
-factor distance.
+Tensorization holds because raising the $`\mathcal{l}^p` product distance to the power $`p` makes
+the ground cost additively separable across the two factors, so the two coordinates of a transport
+problem on the product never interact. The identity holds in $`\mathbb{R}\ge0\infty`, with no
+finiteness assumption on either factor distance.
 
-The exponent is finite throughout. At `p = ∞` the `ℓ^p` product distance is the maximum of the two
-factor distances rather than an `ℓ^p` sum, so tensorization there is a maximum formula and a
-separate statement; it is not obtained from the identity below.
+The exponent is finite throughout. At $`p = \infty` the $`\mathcal{l}^p` product distance is the
+maximum of the two factor distances rather than an $`\mathcal{l}^p` sum, so tensorization there is a
+maximum formula and a separate statement; it is not obtained from the identity below.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_map_toLp_prod_rpow` and `TauCeti.wassersteinEDist_map_toLp_prod` — the
-  tensorization identity, in its `p`-th power form and its root form;
-* `TauCeti.wassersteinEDist_map_toLp_prod_left` and
-  `TauCeti.wassersteinEDist_map_toLp_prod_right` — tensorizing two laws with a common first, resp.
-  second, factor leaves their Wasserstein distance unchanged;
-* `TauCeti.hasFiniteMoment_map_toLp_prod_iff` — a product law has finite `p`-moment exactly when
-  both factors do.
+* {forward}`TauCeti.wassersteinEDist_map_toLp_prod_rpow` and
+  {forward}`TauCeti.wassersteinEDist_map_toLp_prod` — the tensorization identity, in its $`p`-th
+  power form and its root form;
+* {forward}`TauCeti.wassersteinEDist_map_toLp_prod_left` and
+  {forward}`TauCeti.wassersteinEDist_map_toLp_prod_right` — tensorizing two laws with a common
+  first, resp. second, factor leaves their Wasserstein distance unchanged;
+* {forward}`TauCeti.hasFiniteMoment_map_toLp_prod_iff` — a product law has finite $`p`-moment
+  exactly when both factors do.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6, where
-  tensorization of `W_p` is recorded for the `ℓ^p` product distance.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, Chapter 5.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6, where
+  tensorization of $`W_p` is recorded for the $`\mathcal{l}^p` product distance.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, Chapter 5.
 -/
 
 public section
@@ -69,11 +74,12 @@ variable {μ₁ ν₁ : Measure X} {μ₂ ν₂ : Measure Y}
   [IsProbabilityMeasure μ₁] [IsProbabilityMeasure ν₁]
   [IsProbabilityMeasure μ₂] [IsProbabilityMeasure ν₂]
 
-/-- **Tensorization of the Wasserstein distance.** For the `ℓ^p` product distance and a finite
-exponent, the `p`-th power of the `p`-Wasserstein distance of two product laws is the sum of the
-`p`-th powers of the two factor distances.
+/-- *Tensorization of the Wasserstein distance.* For the $`\mathcal{l}^p` product distance and a
+finite exponent, the {lean}`p`-th power of the {lean}`p`-Wasserstein distance of two product laws is
+the sum of the {lean}`p`-th powers of the two factor distances.
 
-Both sides are `∞` as soon as one factor distance is, so no finiteness hypothesis is needed. -/
+Both sides are $`\infty` as soon as one factor distance is, so no finiteness hypothesis is needed.
+-/
 theorem wassersteinEDist_map_toLp_prod_rpow (hp : p ≠ ∞)
     (hdX : Measurable fun z : X × X ↦ edist z.1 z.2)
     (hdY : Measurable fun z : Y × Y ↦ edist z.1 z.2) :
@@ -99,7 +105,7 @@ theorem wassersteinEDist_map_toLp_prod_rpow (hp : p ≠ ∞)
   rw [hsep]
   exact transportCost_prod_add hcX hcY
 
-/-- **Tensorization of the Wasserstein distance**, in root form. -/
+/-- *Tensorization of the Wasserstein distance*, in root form. -/
 theorem wassersteinEDist_map_toLp_prod (hp : p ≠ ∞)
     (hdX : Measurable fun z : X × X ↦ edist z.1 z.2)
     (hdY : Measurable fun z : Y × Y ↦ edist z.1 z.2) :
@@ -111,7 +117,7 @@ theorem wassersteinEDist_map_toLp_prod (hp : p ≠ ∞)
     mul_one_div_cancel hr.ne', ENNReal.rpow_one]
 
 omit [IsProbabilityMeasure ν₁] in
-/-- Tensorizing two laws with a common first factor leaves their `p`-Wasserstein distance
+/-- Tensorizing two laws with a common first factor leaves their {lean}`p`-Wasserstein distance
 unchanged: the common factor contributes a vanishing term to the tensorization identity. -/
 theorem wassersteinEDist_map_toLp_prod_left (hp : p ≠ ∞)
     (hdX : Measurable fun z : X × X ↦ edist z.1 z.2)
@@ -125,7 +131,7 @@ theorem wassersteinEDist_map_toLp_prod_left (hp : p ≠ ∞)
   exact ENNReal.rpow_left_injective hr.ne' h
 
 omit [IsProbabilityMeasure ν₂] in
-/-- Tensorizing two laws with a common second factor leaves their `p`-Wasserstein distance
+/-- Tensorizing two laws with a common second factor leaves their {lean}`p`-Wasserstein distance
 unchanged: the common factor contributes a vanishing term to the tensorization identity. -/
 theorem wassersteinEDist_map_toLp_prod_right (hp : p ≠ ∞)
     (hdX : Measurable fun z : X × X ↦ edist z.1 z.2)
@@ -138,8 +144,8 @@ theorem wassersteinEDist_map_toLp_prod_right (hp : p ≠ ∞)
   rw [wassersteinEDist_self_of_measurable_edist hdY, ENNReal.zero_rpow_of_pos hr, add_zero] at h
   exact ENNReal.rpow_left_injective hr.ne' h
 
-/-- A product law has finite `p`-moment for the `ℓ^p` product distance exactly when both of its
-factors do. -/
+/-- A product law has finite {lean}`p`-moment for the $`\mathcal{l}^p` product distance exactly when
+both of its factors do. -/
 @[simp]
 theorem hasFiniteMoment_map_toLp_prod_iff (hp : p ≠ ∞)
     (hdX : Measurable fun z : X × X ↦ edist z.1 z.2)

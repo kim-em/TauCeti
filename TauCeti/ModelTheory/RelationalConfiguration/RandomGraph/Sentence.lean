@@ -10,11 +10,13 @@ public import TauCeti.ModelTheory.Graph.Random
 public import TauCeti.ModelTheory.RelationalConfiguration.ModelsOf
 import TauCeti.ModelTheory.Scott.RandomGraph
 
+set_option doc.verso true
+
 /-!
 # The random-graph model class
 
-On `ℕ`, the configurations satisfying the conjunction of the simple-graph and extension axioms
-are exactly the codes of graphs isomorphic to the Rado graph.
+On $`\mathbb{N}`, the configurations satisfying the conjunction of the simple-graph and extension
+axioms are exactly the codes of graphs isomorphic to the Rado graph.
 -/
 
 public section

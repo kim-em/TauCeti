@@ -10,50 +10,65 @@ public import TauCeti.ModelTheory.Counting.LanguageEquiv
 public import TauCeti.ModelTheory.Counting.Morley
 public import TauCeti.ModelTheory.Counting.Infinite
 import TauCeti.ModelTheory.LanguageMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vaught's conjecture and its cardinal form
 
-`HasVaughtDichotomy φ` says that `φ` has countably many countable models up to isomorphism,
-finite models included, or a perfect set of pairwise non-isomorphic countable models.
-`HasVaughtCount φ` replaces the perfect-set alternative by a count of continuum many models.
-The universally quantified statements for countable relational languages in universe zero are
-`VaughtConjecture` and `CardinalVaughtConjecture`.
+{forward (full := TauCeti.HasVaughtDichotomy)}`HasVaughtDichotomy` $`\varphi` says that $`\varphi`
+has countably many countable models up to isomorphism, finite models included, or a perfect set
+of pairwise non-isomorphic countable models.
+{forward (full := TauCeti.HasVaughtCount)}`HasVaughtCount` $`\varphi` replaces the perfect-set
+alternative by a count of continuum many models. The
+universally quantified statements for countable relational languages in universe zero are
+{forward (full := TauCeti.VaughtConjecture)}`VaughtConjecture` and
+{forward (full := TauCeti.CardinalVaughtConjecture)}`CardinalVaughtConjecture`.
 
 Morley's theorem characterizes a counterexample to the witnessed dichotomy as a sentence with
-exactly `ℵ₁` countable models and no perfect set. Without assuming CH or its negation, any such
-counterexample has a sharp structural profile on its countable models: it has countably many
-finite models across all finite tiers `Fin n`, its model class on `ℕ` is thin and therefore
-back-and-forth scattered (meeting only countably many classes at every countable back-and-forth
-level `α < ω₁`), it has `ℵ₁` countably infinite models up to isomorphism, and every isolating
-rank has countable fibres on its models on `ℕ` while being unbounded below `ω₁` there. A
-counterexample to the cardinal dichotomy instead has `ℵ₁` countable models with `ℵ₁ < 𝔠`.
-Consequently CH proves the cardinal conjecture, not the perfect-set conjecture; under `ℵ₁ < 𝔠`
-the two conjectures are equivalent. None of the results here proves or refutes the perfect-set
-conjecture.
+exactly {forward_lean}`ℵ₁` countable models and no perfect set. Without assuming CH or its negation,
+any such counterexample has a sharp structural profile on its countable models: it has countably
+many finite models across all finite tiers {forward_lean}`Fin n`, its model class on $`\mathbb{N}`
+is thin and therefore back-and-forth scattered (meeting only countably many classes at every
+countable back-and-forth level $`\alpha < \omega_1`), it has {forward_lean}`ℵ₁` countably infinite
+models up to isomorphism, and every isolating rank has countable fibres on its models on
+$`\mathbb{N}` while being unbounded below $`\omega_1` there. A counterexample to the cardinal
+dichotomy instead has {forward_lean}`ℵ₁` countable models with $`\aleph_1 < \mathfrak{c}`.
+Consequently CH proves the cardinal conjecture, not the perfect-set conjecture; under
+$`\aleph_1 < \mathfrak{c}` the two conjectures are equivalent. None of the results here proves or
+refutes the perfect-set conjecture.
 
-The infinitude reduction `hasVaughtDichotomy_inf_infiniteSentence_iff` specializes the witnessed
-statement to the tier `ℕ`. The finite-carrier dichotomy then gives `vaughtConjecture_iff_nat`,
-so quantifying over all countable models is equivalent to quantifying over countably infinite
-models. The reduction does not silently omit the finite tiers of an arbitrary sentence.
+The infinitude reduction
+{forward (full := TauCeti.hasVaughtDichotomy_inf_infiniteSentence_iff)}`hasVaughtDichotomy_inf_infiniteSentence_iff`
+specializes the witnessed statement to the tier $`\mathbb{N}`. The finite-carrier dichotomy then
+gives {forward (full := TauCeti.vaughtConjecture_iff_nat)}`vaughtConjecture_iff_nat`, so quantifying
+over all countable models is equivalent to quantifying over countably infinite models. The reduction
+does not silently omit the finite tiers of an arbitrary sentence.
 
-Finally, `HasVaughtDichotomy` and `HasVaughtCount` are invariant under language equivalences across
-arbitrary universes. Combining `smallPresentationEquiv` (shrinking any countable language to
-`Language.{0, 0}`) with `uliftEquiv` (lifting `Language.{0, 0}` into any target universes) shows
-that `VaughtConjecture` and `CardinalVaughtConjecture` are equivalent to their statements quantified
-over countable relational languages in any universe (`vaughtConjecture_iff_forall_universe`,
-`cardinalVaughtConjecture_iff_forall_universe`).
+Finally, {forward (full := TauCeti.HasVaughtDichotomy)}`HasVaughtDichotomy` and
+{forward (full := TauCeti.HasVaughtCount)}`HasVaughtCount` are invariant under language equivalences
+across arbitrary universes. Combining
+{forward_lean (ns := FirstOrder.Language.LEquiv)}`smallPresentationEquiv` (shrinking any countable
+language to {forward_lean (ns := FirstOrder.Language.LEquiv)}`Language.{0, 0}`) with
+{forward_lean (ns := FirstOrder.Language.LEquiv)}`uliftEquiv` (lifting
+{forward_lean (ns := FirstOrder.Language.LEquiv)}`Language.{0, 0}` into any target universes) shows
+that {forward (full := TauCeti.VaughtConjecture)}`VaughtConjecture` and
+{forward (full := TauCeti.CardinalVaughtConjecture)}`CardinalVaughtConjecture` are equivalent to
+their statements quantified over countable relational languages in any universe
+({forward (full := TauCeti.vaughtConjecture_iff_forall_universe)}`vaughtConjecture_iff_forall_universe`,
+{forward (full := TauCeti.cardinalVaughtConjecture_iff_forall_universe)}`cardinalVaughtConjecture_iff_forall_universe`).
 
 ## References
 
-* R. L. Vaught, *Denumerable models of complete theories*, in Infinitistic Methods (1961),
+* R. L. Vaught, _Denumerable models of complete theories_, in Infinitistic Methods (1961),
   303–321, for the original first-order cardinal conjecture.
-* J. R. Steel, *On Vaught's conjecture*, Cabal Seminar 76–77, Lecture Notes in Mathematics 689
+* J. R. Steel, _On Vaught's conjecture_, Cabal Seminar 76–77, Lecture Notes in Mathematics 689
   (1978), 193–208, for the perfect-set form.
 * U. Andrews, I. Goldbring, S. Hachtman, H. J. Keisler and D. Marker,
-  *Scattered sentences have few separable randomizations*, §§1–2, for the distinction between
+  _Scattered sentences have few separable randomizations_, §§1–2, for the distinction between
   the cardinal, absolute and strong forms and their relationship to CH.
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, the chapter
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, the chapter
   on Vaught counterexamples, and A. Montalbán, *Computable Structure Theory: Beyond the
   Arithmetic*, Part 2, Chapter XII, §XII.1, for the scatteredness and rank profile of a Vaught
   counterexample.
@@ -98,7 +113,7 @@ theorem HasVaughtDichotomy.cardinal [∀ n, Countable (L.Relations n)]
   hasVaughtCount_iff.2 <| (hasVaughtDichotomy_iff.1 h).imp_right
     HasPerfectlyManyCountableModels.countableModelCount_eq
 
-/-- A counterexample to the perfect-set dichotomy has exactly `ℵ₁` countable models and no
+/-- A counterexample to the perfect-set dichotomy has exactly {lean}`ℵ₁` countable models and no
 perfect set of pairwise non-isomorphic countable models. No CH hypothesis is needed. -/
 theorem not_hasVaughtDichotomy_iff [∀ n, Countable (L.Relations n)] [Countable ι]
     {φ : L.SentenceInf ι} :
@@ -112,7 +127,7 @@ theorem not_hasVaughtDichotomy_iff [∀ n, Countable (L.Relations n)] [Countable
   · rintro ⟨hcount, hperfect⟩
     exact ⟨hcount ▸ aleph0_lt_aleph_one, hperfect⟩
 
-/-- A counterexample to the cardinal dichotomy has exactly `ℵ₁` countable models, strictly
+/-- A counterexample to the cardinal dichotomy has exactly {lean}`ℵ₁` countable models, strictly
 fewer than continuum. In particular such a counterexample refutes CH. -/
 theorem not_hasVaughtCount_iff [∀ n, Countable (L.Relations n)] [Countable ι]
     {φ : L.SentenceInf ι} :
@@ -134,7 +149,7 @@ theorem hasVaughtCount_of_aleph_one_eq_continuum [∀ n, Countable (L.Relations 
   by_contra h
   exact (not_hasVaughtCount_iff.1 h).2.ne hCH
 
-/-- When `ℵ₁ < 𝔠`, the cardinal dichotomy for one sentence implies the witnessed dichotomy.
+/-- When {lean}`ℵ₁ < 𝔠`, the cardinal dichotomy for one sentence implies the witnessed dichotomy.
 Morley's witnessed theorem supplies the perfect set, not a cardinality argument alone. -/
 theorem hasVaughtCount_iff_hasVaughtDichotomy [∀ n, Countable (L.Relations n)] [Countable ι]
     (hc : ℵ₁ < (𝔠 : Cardinal.{v})) {φ : L.SentenceInf ι} :
@@ -173,19 +188,20 @@ theorem hasVaughtDichotomy_of_nat [∀ n, Countable (L.Relations n)] [Countable 
 
 section CounterexampleProfile
 
-/-- A sentence failing `HasVaughtDichotomy` has no perfect set of pairwise non-isomorphic countable
-models at any tier. No countability hypothesis on the language or branching is needed. -/
+/-- A sentence failing {name}`HasVaughtDichotomy` has no perfect set of pairwise non-isomorphic
+countable models at any tier. No countability hypothesis on the language or branching is needed. -/
 theorem not_hasPerfectlyManyCountableModels_of_not_hasVaughtDichotomy {φ : L.SentenceInf ι}
     (h : ¬ HasVaughtDichotomy φ) : ¬ HasPerfectlyManyCountableModels φ :=
   fun hp => h (hasVaughtDichotomy_iff.2 (.inr hp))
 
-/-- A counterexample to `HasVaughtDichotomy` has thin models on `ℕ`. -/
+/-- A counterexample to {name}`HasVaughtDichotomy` has thin models on $`\mathbb{N}`. -/
 theorem isThinOnNatModels_of_not_hasVaughtDichotomy {φ : L.SentenceInf ι}
     (h : ¬ HasVaughtDichotomy φ) : IsThinOnNatModels φ :=
   .of_not_hasPerfectlyManyCountableModels
     (not_hasPerfectlyManyCountableModels_of_not_hasVaughtDichotomy h)
 
-/-- A counterexample to `HasVaughtDichotomy` has thin models on every finite carrier `Fin n`. -/
+/-- A counterexample to {name}`HasVaughtDichotomy` has thin models on every finite carrier
+{lean}`Fin n`. -/
 theorem isThinOn_fin_modelsOf_of_not_hasVaughtDichotomy {φ : L.SentenceInf ι}
     (h : ¬ HasVaughtDichotomy φ) (n : ℕ) : (isoSetoid L (Fin n)).IsThinOn (modelsOf φ) :=
   (not_hasPerfectlyManyCountableModels_iff.1
@@ -193,43 +209,44 @@ theorem isThinOn_fin_modelsOf_of_not_hasVaughtDichotomy {φ : L.SentenceInf ι}
 
 variable [∀ n, Countable (L.Relations n)] [Countable ι] {φ : L.SentenceInf ι}
 
-/-- A counterexample to `HasVaughtDichotomy` has back-and-forth scattered models on `ℕ`. -/
+/-- A counterexample to {name}`HasVaughtDichotomy` has back-and-forth scattered models on
+$`\mathbb{N}`. -/
 theorem bfScattered_modelsOf_of_not_hasVaughtDichotomy (h : ¬ HasVaughtDichotomy φ) :
     BFScattered (modelsOf (V := ℕ) φ) :=
   (isThinOnNatModels_of_not_hasVaughtDichotomy h).bfScattered_modelsOf
 
-/-- A counterexample to `HasVaughtDichotomy` has countably many depth-`α` back-and-forth classes on
-`ℕ` at every countable ordinal `α < ω₁`. -/
+/-- A counterexample to {name}`HasVaughtDichotomy` has countably many depth-{lean}`α` back-and-forth
+classes on $`\mathbb{N}` at every countable ordinal $`\alpha < \omega_1`. -/
 theorem countable_quotient_bfEquivSetoidOn_of_not_hasVaughtDichotomy
     (h : ¬ HasVaughtDichotomy φ) {α : Ordinal.{o}} (hα : α < ω₁) :
     Countable (Quotient (bfEquivSetoidOn ℕ φ α)) :=
   (isThinOnNatModels_of_not_hasVaughtDichotomy h).countable_quotient_bfEquivSetoidOn hα
 
-/-- A counterexample to `HasVaughtDichotomy` has countably many models up to isomorphism on each
-finite carrier `Fin n`. -/
+/-- A counterexample to {name}`HasVaughtDichotomy` has countably many models up to isomorphism on
+each finite carrier {lean}`Fin n`. -/
 theorem countable_quotient_isoSetoidOn_fin_of_not_hasVaughtDichotomy
     (h : ¬ HasVaughtDichotomy φ) (n : ℕ) :
     Countable (Quotient (isoSetoidOn (Fin n) φ)) :=
   countable_quotient_isoSetoidOn_fin_of_not_hasPerfectlyManyCountableModels
     (not_hasPerfectlyManyCountableModels_of_not_hasVaughtDichotomy h) n
 
-/-- Across all finite carriers `Fin n` combined, a counterexample to `HasVaughtDichotomy` has
-only countably many finite models up to isomorphism. -/
+/-- Across all finite carriers {forward_lean}`Fin n` combined, a counterexample to
+{name}`HasVaughtDichotomy` has only countably many finite models up to isomorphism. -/
 theorem countable_sigma_quotient_isoSetoidOn_fin_of_not_hasVaughtDichotomy
     (h : ¬ HasVaughtDichotomy φ) :
     Countable (Σ n : ℕ, Quotient (isoSetoidOn (Fin n) φ)) :=
   have := countable_quotient_isoSetoidOn_fin_of_not_hasVaughtDichotomy h
   inferInstance
 
-/-- A counterexample to `HasVaughtDichotomy` has uncountably many countably infinite models on `ℕ`
-up to isomorphism. -/
+/-- A counterexample to {name}`HasVaughtDichotomy` has uncountably many countably infinite models on
+$`\mathbb{N}` up to isomorphism. -/
 theorem not_countable_quotient_isoSetoidOn_nat_of_not_hasVaughtDichotomy
     (h : ¬ HasVaughtDichotomy φ) :
     ¬ Countable (Quotient (isoSetoidOn ℕ φ)) :=
   fun hc => h (hasVaughtDichotomy_of_nat (.inl hc))
 
-/-- A counterexample to `HasVaughtDichotomy` has `ℵ₁` countably infinite models on `ℕ` up to
-isomorphism, without assuming CH or its negation. -/
+/-- A counterexample to {name}`HasVaughtDichotomy` has {lean}`ℵ₁` countably infinite models on
+$`\mathbb{N}` up to isomorphism, without assuming CH or its negation. -/
 theorem mk_quotient_isoSetoidOn_nat_eq_aleph_one_of_not_hasVaughtDichotomy
     (h : ¬ HasVaughtDichotomy φ) :
     #(Quotient (isoSetoidOn ℕ φ)) = ℵ₁ := by
@@ -237,16 +254,16 @@ theorem mk_quotient_isoSetoidOn_nat_eq_aleph_one_of_not_hasVaughtDichotomy
     not_countable_iff.1 (not_countable_quotient_isoSetoidOn_nat_of_not_hasVaughtDichotomy h)
   exact (isThinOnNatModels_of_not_hasVaughtDichotomy h).mk_quotient_isoSetoidOn_eq_aleph_one
 
-/-- On a counterexample to `HasVaughtDichotomy`, every isolating rank has countable fibres on the
-isomorphism classes of models on `ℕ`. -/
+/-- On a counterexample to {name}`HasVaughtDichotomy`, every isolating rank has countable fibres on
+the isomorphism classes of models on $`\mathbb{N}`. -/
 theorem IsIsolatingRank.countable_rankOnIsoClasses_preimage_of_not_hasVaughtDichotomy
     {ρ : RelationalConfiguration L ℕ → Ordinal.{0}} (hρ : IsIsolatingRank ρ)
     (h : ¬ HasVaughtDichotomy φ) (α : Ordinal.{0}) :
     (rankOnIsoClasses hρ.iso_invariant (modelsOf (V := ℕ) φ) ⁻¹' {α}).Countable :=
   hρ.countable_rankOnIsoClasses_preimage (bfScattered_modelsOf_of_not_hasVaughtDichotomy h) α
 
-/-- On a counterexample to `HasVaughtDichotomy`, no countable ordinal bounds any isolating rank on
-the models on `ℕ`. -/
+/-- On a counterexample to {name}`HasVaughtDichotomy`, no countable ordinal bounds any isolating
+rank on the models on $`\mathbb{N}`. -/
 theorem IsIsolatingRank.not_exists_rank_bound_of_not_hasVaughtDichotomy
     {ρ : RelationalConfiguration L ℕ → Ordinal.{0}} (hρ : IsIsolatingRank ρ)
     (h : ¬ HasVaughtDichotomy φ) :
@@ -255,9 +272,10 @@ theorem IsIsolatingRank.not_exists_rank_bound_of_not_hasVaughtDichotomy
     ((isThinOnNatModels_of_not_hasVaughtDichotomy h).countable_quotient_isoSetoidOn_iff_bounded
       hρ).2 hb
 
-/-- **Every isolating rank is unbounded below `ω₁` on a Vaught counterexample.** If `φ` fails
-`HasVaughtDichotomy`, then for every isolating rank `ρ` and every countable ordinal `β < ω₁`, some
-model of `φ` on `ℕ` has rank strictly above `β`. -/
+/-- *Every isolating rank is unbounded below $`\omega_1` on a Vaught counterexample.* If {lean}`φ`
+fails {name}`HasVaughtDichotomy`, then for every isolating rank {lean}`ρ` and every countable
+ordinal $`\beta < \omega_1`, some model of {lean}`φ` on $`\mathbb{N}` has rank strictly above
+{lean}`β`. -/
 theorem IsIsolatingRank.exists_gt_of_not_hasVaughtDichotomy
     {ρ : RelationalConfiguration L ℕ → Ordinal.{0}} (hρ : IsIsolatingRank ρ)
     (h : ¬ HasVaughtDichotomy φ) {β : Ordinal.{0}} (hβ : β < ω₁) :
@@ -268,10 +286,10 @@ theorem IsIsolatingRank.exists_gt_of_not_hasVaughtDichotomy
     exact (bfScattered_modelsOf_of_not_hasVaughtDichotomy h).countable_quotient hβ
   exact not_countable_quotient_isoSetoidOn_nat_of_not_hasVaughtDichotomy h hcount
 
-/-- **Internal Scott rank is unbounded below `ω₁` on a Vaught counterexample.** Even though
-`internalScottRank` only bounds `scottHeight` up to `+ ω` rather than being an isolating rank
-directly, for every `β < ω₁` some model of `φ` on `ℕ` has internal Scott rank strictly above
-`β`. -/
+/-- *Internal Scott rank is unbounded below $`\omega_1` on a Vaught counterexample.* Even though
+{name}`internalScottRank` only bounds {name}`scottHeight` up to $`+ \omega` rather than being an
+isolating rank directly, for every $`\beta < \omega_1` some model of {lean}`φ` on $`\mathbb{N}` has
+internal Scott rank strictly above {lean}`β`. -/
 theorem exists_lt_internalScottRank_of_not_hasVaughtDichotomy
     (h : ¬ HasVaughtDichotomy φ) {β : Ordinal.{0}} (hβ : β < ω₁) :
     ∃ c ∈ modelsOf (V := ℕ) φ, β < @internalScottRank L _ ℕ c.toStructure := by
@@ -294,9 +312,9 @@ open TauCeti
 variable {L : Language.{u, v}} {L' : Language.{u', v'}} [L.IsRelational] [L'.IsRelational]
   (e : L ≃ᴸ L') {ι : Type uι}
 
-/-- **Vaught's witnessed dichotomy along a language equivalence.** The translation of an infinitary
-sentence along a language equivalence of relational languages satisfies `HasVaughtDichotomy` if and
-only if the sentence does, with no countability assumptions on the languages or branching. -/
+/-- *Vaught's witnessed dichotomy along a language equivalence.* The translation of an infinitary
+sentence along a language equivalence of relational languages satisfies {name}`HasVaughtDichotomy`
+if and only if the sentence does, with no countability assumptions on the languages or branching. -/
 @[simp]
 theorem hasVaughtDichotomy_onBoundedFormulaInf_iff (φ : L.SentenceInf ι) :
     HasVaughtDichotomy (e.toLHom.onBoundedFormulaInf φ) ↔ HasVaughtDichotomy φ := by
@@ -304,9 +322,9 @@ theorem hasVaughtDichotomy_onBoundedFormulaInf_iff (φ : L.SentenceInf ι) :
     ← Cardinal.lift_le_aleph0.{v', v}, ← e.lift_countableModelCount_onBoundedFormulaInf φ,
     Cardinal.lift_le_aleph0, e.hasPerfectlyManyCountableModels_onBoundedFormulaInf_iff φ]
 
-/-- **Vaught's cardinal dichotomy along a language equivalence.** The translation of an infinitary
-sentence along a language equivalence of relational languages satisfies `HasVaughtCount` if and
-only if the sentence does, with no countability assumptions on the languages or branching. -/
+/-- *Vaught's cardinal dichotomy along a language equivalence.* The translation of an infinitary
+sentence along a language equivalence of relational languages satisfies {name}`HasVaughtCount` if
+and only if the sentence does, with no countability assumptions on the languages or branching. -/
 @[simp]
 theorem hasVaughtCount_onBoundedFormulaInf_iff (φ : L.SentenceInf ι) :
     HasVaughtCount (e.toLHom.onBoundedFormulaInf φ) ↔ HasVaughtCount φ := by
@@ -327,9 +345,9 @@ open RelationalConfiguration
 
 /-! ### Global statements and universe invariance -/
 
-/-- Vaught's conjecture in perfect-set form for all countable relational languages in universe
-zero and all `L_{ω₁ω}` sentences. The count includes all finite carriers and the empty carrier.
-This is an open conjecture, not an assertion made by the library. -/
+/-- Vaught's conjecture in perfect-set form for all countable relational languages in universe zero
+and all $`L_{\omega_1\omega}` sentences. The count includes all finite carriers and the empty
+carrier. This is an open conjecture, not an assertion made by the library. -/
 def VaughtConjecture : Prop :=
   ∀ (L : Language.{0, 0}) [L.IsRelational] [Countable (Σ n, L.Relations n)]
     (φ : L.Sentenceω), HasVaughtDichotomy φ
@@ -363,7 +381,7 @@ theorem cardinalVaughtConjecture_of_aleph_one_eq_continuum
   intro L _ _ φ
   exact hasVaughtCount_of_aleph_one_eq_continuum hCH φ
 
-/-- Under `ℵ₁ < 𝔠`, the cardinal and perfect-set Vaught conjectures are equivalent. -/
+/-- Under {lean}`ℵ₁ < 𝔠`, the cardinal and perfect-set Vaught conjectures are equivalent. -/
 theorem cardinalVaughtConjecture_iff_vaughtConjecture (hc : ℵ₁ < (𝔠 : Cardinal.{0})) :
     CardinalVaughtConjecture ↔ VaughtConjecture := by
   refine ⟨fun h L _ _ φ => ?_, VaughtConjecture.cardinal⟩
@@ -383,9 +401,9 @@ theorem vaughtConjecture_iff_nat :
   · intro h L _ _ φ
     exact hasVaughtDichotomy_of_nat (h L φ)
 
-/-- **Universe invariance of Vaught's conjecture.** Quantifying over countable relational languages
+/-- *Universe invariance of Vaught's conjecture.* Quantifying over countable relational languages
 in universe zero is equivalent to quantifying over countable relational languages in any fixed pair
-of universes `u, v`. -/
+of universes $`u, v`. -/
 theorem vaughtConjecture_iff_forall_universe :
     VaughtConjecture ↔ ∀ (L : Language.{u, v}) [L.IsRelational]
       [Countable (Σ n, L.Relations n)] (φ : L.Sentenceω), HasVaughtDichotomy φ := by
@@ -397,9 +415,9 @@ theorem vaughtConjecture_iff_forall_universe :
     exact (L₀.uliftEquiv.{u, v}.hasVaughtDichotomy_onBoundedFormulaInf_iff φ₀).1
       (h (L₀.ulift.{u, v}) (L₀.uliftEquiv.{u, v}.toLHom.onBoundedFormulaInf φ₀))
 
-/-- **Universe invariance of the cardinal Vaught conjecture.** Quantifying over countable
+/-- *Universe invariance of the cardinal Vaught conjecture.* Quantifying over countable
 relational languages in universe zero is equivalent to quantifying over countable relational
-languages in any fixed pair of universes `u, v`. -/
+languages in any fixed pair of universes $`u, v`. -/
 theorem cardinalVaughtConjecture_iff_forall_universe :
     CardinalVaughtConjecture ↔ ∀ (L : Language.{u, v}) [L.IsRelational]
       [Countable (Σ n, L.Relations n)] (φ : L.Sentenceω), HasVaughtCount φ := by

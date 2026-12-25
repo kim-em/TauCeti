@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Tautology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valid sequents and valid formulas
 
-A sequent `Γ ⇒ Δ` of first-order formulas, with `Γ` and `Δ` finite sets of formulas whose free
-variables are natural numbers, is read as "the conjunction of `Γ` implies the disjunction of
-`Δ`". It is *valid* when, in every structure on a carrier in the universe `max u v` of the
-language, every assignment of the free variables that makes all of `Γ` true makes some formula of
-`Δ` true. An assignment `ℕ → M` exists only when `M` is nonempty, so validity is decided on
-nonempty structures, as Mathlib's `FirstOrder.Language.Theory.ModelsBoundedFormula` is. Validity
-is the semantic notion against which a sequent calculus is shown sound and complete.
+A sequent $`\Gamma \Rightarrow \Delta` of first-order formulas, with $`\Gamma` and $`\Delta` finite
+sets of formulas whose free variables are natural numbers, is read as "the conjunction of $`\Gamma`
+implies the disjunction of $`\Delta`". It is _valid_ when, in every structure on a carrier in the
+universe $`\max(u, v)` of the language, every assignment of the free variables that makes all of
+$`\Gamma` true makes some formula of $`\Delta` true. An assignment $`\mathbb{N} \to M` exists only
+when $`M` is nonempty, so validity is decided on nonempty structures, as Mathlib's
+{name}`FirstOrder.Language.Theory.ModelsBoundedFormula` is. Validity is the semantic notion against
+which a sequent calculus is shown sound and complete.
 
 A formula is valid when the sequent with empty antecedent and the formula as its only succedent
 formula is valid. Every tautology is valid, and a quantifier-free formula without equations is
 valid exactly when it is a tautology: validity of such a formula is a purely propositional
-matter. With equations this fails, since `t = t` is valid but not a tautology.
+matter. With equations this fails, since $`t = t` is valid but not a tautology.
 
 ## Main definitions
 
-* `TauCeti.SequentCalculus.Valid`: validity of a sequent.
-* `FirstOrder.Language.BoundedFormula.IsValid`: validity of a formula.
+* {forward}`TauCeti.SequentCalculus.Valid`: validity of a sequent.
+* {forward}`FirstOrder.Language.BoundedFormula.IsValid`: validity of a formula.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.IsTautology.isValid`: a tautology is valid.
-* `FirstOrder.Language.BoundedFormula.isValid_iff_isTautology`: a quantifier-free, equality-free
-  formula is valid exactly when it is a tautology.
+* {forward}`FirstOrder.Language.BoundedFormula.IsTautology.isValid`: a tautology is valid.
+* {forward}`FirstOrder.Language.BoundedFormula.isValid_iff_isTautology`: a quantifier-free,
+  equality-free formula is valid exactly when it is a tautology.
 
 ## References
 
-* Samuel R. Buss, *An introduction to proof theory*, in *Handbook of Proof Theory*, Elsevier,
+* Samuel R. Buss, _An introduction to proof theory_, in _Handbook of Proof Theory_, Elsevier,
   1998, §2.3 (validity of sequents) and the paragraph after the proof of Theorem 2.5.1.
 -/
 
@@ -50,9 +54,9 @@ namespace TauCeti.SequentCalculus
 
 variable {L : Language.{u, v}} {Γ Γ' Δ Δ' : Finset (L.Formula ℕ)}
 
-/-- A sequent `Γ ⇒ Δ` is valid when, in every structure on a carrier in the universe `max u v`,
-every assignment of the free variables that makes every formula of `Γ` true makes some formula of
-`Δ` true. -/
+/-- A sequent $`\Gamma \Rightarrow \Delta` is valid when, in every structure on a carrier in the
+universe $`\max(u, v)`, every assignment of the free variables that makes every formula of {lean}`Γ`
+true makes some formula of {lean}`Δ` true. -/
 def Valid (Γ Δ : Finset (L.Formula ℕ)) : Prop :=
   ∀ (M : Type (max u v)) [L.Structure M] (v : ℕ → M), (∀ φ ∈ Γ, φ.Realize v) →
     ∃ ψ ∈ Δ, ψ.Realize v
@@ -71,7 +75,7 @@ theorem Valid.mono (h : Valid Γ Δ) (hΓ : Γ ⊆ Γ') (hΔ : Δ ⊆ Δ') : Val
 theorem valid_of_mem_of_mem {φ : L.Formula ℕ} (hΓ : φ ∈ Γ) (hΔ : φ ∈ Δ) : Valid Γ Δ :=
   fun _ _ _ hv => ⟨φ, hΔ, hv φ hΓ⟩
 
-/-- A sequent with `⊥` in its antecedent is valid. -/
+/-- A sequent with {lean}`(⊥ : L.Formula ℕ)` in its antecedent is valid. -/
 theorem valid_of_bot_mem (h : (⊥ : L.Formula ℕ) ∈ Γ) : Valid Γ Δ :=
   fun _ _ v hv => (Formula.realize_bot (v := v)).1 (hv ⊥ h) |>.elim
 
@@ -84,7 +88,7 @@ variable {L : Language.{u, v}}
 open TauCeti.SequentCalculus
 
 /-- A formula is valid when the sequent with empty antecedent and the formula as its only
-succedent formula is valid: it holds in every structure on a carrier in the universe `max u v`
+succedent formula is valid: it holds in every structure on a carrier in the universe $`\max(u, v)`
 under every assignment of its free variables. -/
 def BoundedFormula.IsValid (φ : L.Formula ℕ) : Prop :=
   Valid ∅ {φ}
@@ -93,12 +97,12 @@ theorem BoundedFormula.isValid_iff_valid {φ : L.Formula ℕ} : φ.IsValid ↔ V
   Iff.rfl
 
 /-- A formula is valid exactly when it holds in every structure on a carrier in the universe
-`max u v` under every assignment. -/
+$`\max(u, v)` under every assignment. -/
 theorem BoundedFormula.isValid_iff {φ : L.Formula ℕ} :
     φ.IsValid ↔ ∀ (M : Type (max u v)) [L.Structure M] (v : ℕ → M), φ.Realize v := by
   simp [IsValid, valid_iff]
 
-/-- `⊥` is not valid. -/
+/-- {lean}`(⊥ : L.Formula ℕ)` is not valid. -/
 theorem BoundedFormula.not_isValid_bot : ¬(⊥ : L.Formula ℕ).IsValid := fun h =>
   letI : L.Structure (ULift.{max u v} Unit) := Inhabited.trivialStructure L
   (Formula.realize_bot (v := fun _ => ULift.up ())).1 (isValid_iff.1 h _ _)

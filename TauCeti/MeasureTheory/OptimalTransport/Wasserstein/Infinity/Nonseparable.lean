@@ -9,19 +9,22 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Bernoulli
 import Mathlib.Analysis.Real.Cardinality
 
+set_option doc.verso true
+
 /-!
 # A nonseparable infinite-exponent Wasserstein space
 
 Even when the ground space is complete and separable, its finite-moment Wasserstein space at
-exponent `∞` need not be separable. On `ℕ`, the Bernoulli laws supported on `{0, 1}` form an
-uncountable family whose distinct members are at least unit distance apart in `W_∞`: every
-coupling that moves mass less than one unit almost everywhere must be diagonal, and therefore
-has equal marginals. Thus `P_∞(ℕ)` contains uncountably many disjoint open balls.
+exponent $`\infty` need not be separable. On $`\mathbb{N}`, the Bernoulli laws supported on
+$`\{0, 1\}` form an uncountable family whose distinct members are at least unit distance apart in
+$`W_{\infty}`: every coupling that moves mass less than one unit almost everywhere must be diagonal,
+and therefore has equal marginals. Thus $`P_{\infty}(\mathbb{N})` contains uncountably many disjoint
+open balls.
 
 The separation argument uses
-`TauCeti.eq_of_pairwise_edist_ge_of_wassersteinEDist_top_lt`, which applies to any
+{name}`TauCeti.eq_of_pairwise_edist_ge_of_wassersteinEDist_top_lt`, which applies to any
 uniformly separated metric space. This example explains why the finite-exponent
-separability and Borel-space arguments cannot simply be used at exponent `∞`.
+separability and Borel-space arguments cannot simply be used at exponent $`\infty`.
 -/
 
 public section
@@ -61,8 +64,9 @@ private theorem bernoulliLaw_separated {p q : unitInterval} (hpq : p ≠ q) :
   apply Subtype.ext
   simpa using hv
 
-/-- The infinite-exponent Wasserstein space of laws on `ℕ` is not separable. The Bernoulli
-laws on `{0, 1}` supply an uncountable family with pairwise `W_∞` distance at least one. -/
+/-- The infinite-exponent Wasserstein space of laws on $`\mathbb{N}` is not separable. The Bernoulli
+laws on $`\{0, 1\}` supply an uncountable family with pairwise $`W_{\infty}` distance at least one.
+-/
 theorem WassersteinSpace.not_separableSpace_top_nat :
     ¬ TopologicalSpace.SeparableSpace (WassersteinSpace ∞ ℕ) := by
   intro hs

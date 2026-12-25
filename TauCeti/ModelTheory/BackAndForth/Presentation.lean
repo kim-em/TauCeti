@@ -7,6 +7,9 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.PotentialIso
 public import TauCeti.ModelTheory.BackAndForth.TupleSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two presentations of back-and-forth systems
@@ -18,11 +21,15 @@ equivalence preserves the atomic type of every tuple in its domain. Neither coun
 nonemptiness of the structures is required; nullary relations are retained. When the first
 tuple is onto its structure, matching atomic types even give an embedding of the whole structure.
 
-The comparison is the relational back-and-forth argument of Carol Karp,
-*Finite-quantifier equivalence* (1965). The tuple presentation also appears in Cameron Freer's
-`cameronfreer/infinitary-logic`, `InfinitaryLogic/Karp/PotentialIso.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`. Here potential isomorphism uses Mathlib's
-`FGEquiv`, and the comparison with tuple systems is explicit.
+The comparison is the relational back-and-forth argument of Carol Karp, _Finite-quantifier
+equivalence_ (1965). The tuple presentation also appears in Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Karp/PotentialIso.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Karp/PotentialIso.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4).
+Here potential isomorphism uses Mathlib's
+{forward_lean (ns := FirstOrder.Language.PartialEquiv)}`FGEquiv`, and the comparison with tuple
+systems is explicit.
 -/
 
 public section
@@ -48,8 +55,9 @@ theorem _root_.FirstOrder.Language.PartialEquiv.sameAtomicType (f : M ≃ₚ[L] 
       (f.toEmbedding.map_rel r (a ∘ g)).symm
 
 omit [L.IsRelational] in
-/-- If the domain of a partial equivalence `f` is enumerated by a tuple `a` that `f` sends to `b`,
-then every partial equivalence sending `a` to `b` extends `f`. -/
+/-- If the domain of a partial equivalence {lean}`f` is enumerated by a tuple {lean}`a` that
+{lean}`f` sends to {lean}`b`, then every partial equivalence sending {lean}`a` to {lean}`b` extends
+{lean}`f`. -/
 theorem _root_.FirstOrder.Language.PartialEquiv.le_of_dom_eq_range {f g : M ≃ₚ[L] N} {n : ℕ}
     {a : Fin n → M} {b : Fin n → N} (a' : Fin n → f.dom) (ha : ∀ i, (a' i : M) = a i)
     (hb : ∀ i, f.toEmbedding (a' i) = b i) (hd : (f.dom : Set M) = Set.range a)
@@ -105,9 +113,9 @@ theorem SameAtomicType.exists_fgEquiv {n : ℕ} {a : Fin n → M} {b : Fin n →
   intro i
   exact (e.equivRange_apply (a' i)).trans (hmap i (a' i) rfl)
 
-/-- If a tuple onto `M` has the same atomic type as a tuple `b` of `N`, then sending each entry
-to the corresponding entry of `b` is an embedding of `M` into `N`. Repeated entries are
-allowed. -/
+/-- If a tuple onto {lean}`M` has the same atomic type as a tuple {lean}`b` of {lean}`N`, then
+sending each entry to the corresponding entry of {lean}`b` is an embedding of {lean}`M` into
+{lean}`N`. Repeated entries are allowed. -/
 theorem SameAtomicType.exists_embedding_comp_eq {n : ℕ} {a : Fin n → M} {b : Fin n → N}
     (h : SameAtomicType (L := L) a b) (ha : Function.Surjective a) :
     ∃ f : M ↪[L] N, f ∘ a = b := by

@@ -11,60 +11,69 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Quantile.Basic
 -- `L^∞` seminorm as the limit of the `Lᵖ` seminorms.
 import TauCeti.MeasureTheory.Function.Lp.TendstoExponentTop
 import TauCeti.MeasureTheory.Integral.LayerCake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monotone rearrangement is optimal for every Wasserstein exponent
 
-For two probability laws `μ` and `ν` on `ℝ` and every exponent `1 ≤ p ≤ ∞`,
+For two probability laws $`\mu` and $`\nu` on $`\mathbb{R}` and every exponent
+$`1 \le p \le \infty`,
 
-`W_p (μ, ν) = ‖μ.quantile - ν.quantile‖_{Lᵖ (0, 1)}`,
+$`W_p(\mu, \nu) = \|\operatorname{quantile}(\mu) - \operatorname{quantile}(\nu)\|_{L^p(0, 1)}`,
 
-and the monotone coupling `MeasureTheory.Measure.quantileCoupling` attains it. For `p < ∞` the
-right-hand side is `(∫₀¹ |μ.quantile t - ν.quantile t| ^ p dt) ^ (1 / p)`, and at `p = ∞` it is
-the essential supremum of `|μ.quantile - ν.quantile|` on `(0, 1)`, by the `eLpNorm` convention. All
-of these are identities in `[0, ∞]` and need no moment hypothesis.
+and the monotone coupling {name}`MeasureTheory.Measure.quantileCoupling` attains it. For
+$`p < \infty` the right-hand side is
+$`\left(\int_0^1 |\operatorname{quantile}(\mu, t) - \operatorname{quantile}(\nu, t)|^p \, dt\right)^{1 / p}`,
+and at $`p = \infty` it is the essential supremum of
+$`|\operatorname{quantile}(\mu) - \operatorname{quantile}(\nu)|` on $`(0, 1)`, by the
+{name}`MeasureTheory.eLpNorm` convention. All of these are identities in $`[0, \infty]` and need no
+moment hypothesis.
 
-The upper bound is `TauCeti.wassersteinEDist_le_eLpNorm_quantile_sub`; the content here is the
-lower bound, a rearrangement inequality for the costs `|x - y| ^ p`. It rests on two facts.
+The upper bound is {name}`TauCeti.wassersteinEDist_le_eLpNorm_quantile_sub`; the content here is the
+lower bound, a rearrangement inequality for the costs $`|x - y|^p`. It rests on two facts.
 
-* **The Fréchet–Hoeffding bound.** Every plan of `μ` and `ν` puts mass at least
-  `cdf μ a - cdf ν b` on the quadrant `Iic a ×ˢ Ioi b`, and the monotone coupling puts exactly the
-  positive part of that gap there. By the level-set formula for a positive part, the monotone
-  coupling therefore has the least expected *hinge cost* `(y - x - r)⁺` for every threshold `r`,
-  and symmetrically for `(x - y - r)⁺`.
-* **Powers are mixtures of hinges.** For `1 < p`, `|x - y| ^ p` is the integral over `r > 0` of
-  `p (p - 1) r ^ (p - 2) ((y - x - r)⁺ + (x - y - r)⁺)`, and for `p = 1` it is the sum of the two
-  hinges at `r = 0` (`TauCeti.edist_rpow_eq_lintegral` and
-  `TauCeti.ofReal_sub_sub_add_ofReal_sub_sub`). Integrating the hinge inequalities against this
-  nonnegative weight gives the inequality for the power cost.
+* *The Fréchet–Hoeffding bound.* Every plan of $`\mu` and $`\nu` puts mass at least
+  $`\operatorname{cdf}(\mu, a) - \operatorname{cdf}(\nu, b)` on the quadrant
+  {forward_lean (ns := TauCeti)}`Set.Iic (a : ℝ) ×ˢ Set.Ioi (b : ℝ)`, and the monotone coupling puts
+  exactly the positive part of that gap there. By the level-set formula for a positive part, the
+  monotone coupling therefore has the least expected _hinge cost_ $`(y - x - r)^+` for every
+  threshold $`r`, and symmetrically for $`(x - y - r)^+`.
+* *Powers are mixtures of hinges.* For $`1 < p`, $`|x - y|^p` is the integral over $`r > 0` of
+  $`p (p - 1) r^{p - 2} ((y - x - r)^+ + (x - y - r)^+)`, and for $`p = 1` it is the sum of the two
+  hinges at $`r = 0` ({name}`TauCeti.edist_rpow_eq_lintegral` and
+  {name}`TauCeti.ofReal_sub_sub_add_ofReal_sub_sub`). Integrating the hinge inequalities against
+  this nonnegative weight gives the inequality for the power cost.
 
-The exponent `∞` then follows from the finite exponents: both sides are limits of their
-finite-exponent values, by `TauCeti.tendsto_wassersteinEDist_atTop` and
-`TauCeti.tendsto_eLpNorm_atTop`.
+The exponent $`\infty` then follows from the finite exponents: both sides are limits of their
+finite-exponent values, by {name}`TauCeti.tendsto_wassersteinEDist_atTop` and
+{name}`TauCeti.tendsto_eLpNorm_atTop`.
 
 ## Main statements
 
-* `TauCeti.ofReal_cdf_sub_le_measure` — the Fréchet–Hoeffding bound on quadrants, attained by
-  the monotone coupling (`MeasureTheory.Measure.quantileCoupling_Iic_prod_Ioi`);
-* `TauCeti.lintegral_ofReal_sub_sub_quantileCoupling_le` — the monotone coupling minimizes every
-  hinge cost;
-* `TauCeti.lintegral_edist_rpow_quantileCoupling_le` and
-  `MeasureTheory.Measure.isOptimalCoupling_quantileCoupling` — the monotone coupling is an optimal
-  plan for the cost `|x - y| ^ p` whenever `1 ≤ p`;
-* `TauCeti.wassersteinEDist_eq_eLpNorm_quantile_sub` — the quantile formula for `W_p`, for every
-  `1 ≤ p ≤ ∞`, unfolded at the two kinds of exponent as
-  `TauCeti.wassersteinEDist_eq_lintegral_rpow_enorm_quantile_sub` (the integral and root, for
-  `p < ∞`, with `p`-th power `TauCeti.wassersteinEDist_rpow_eq_lintegral_rpow_enorm_quantile_sub`)
-  and `TauCeti.wassersteinEDist_top_eq_essSup_enorm_quantile_sub` (the essential supremum, for
-  `p = ∞`).
+* {forward}`TauCeti.ofReal_cdf_sub_le_measure` — the Fréchet–Hoeffding bound on quadrants, attained
+  by the monotone coupling ({name}`MeasureTheory.Measure.quantileCoupling_Iic_prod_Ioi`);
+* {forward}`TauCeti.lintegral_ofReal_sub_sub_quantileCoupling_le` — the monotone coupling minimizes
+  every hinge cost;
+* {forward}`TauCeti.lintegral_edist_rpow_quantileCoupling_le` and
+  {forward}`MeasureTheory.Measure.isOptimalCoupling_quantileCoupling` — the monotone coupling is an
+  optimal plan for the cost $`|x - y|^p` whenever $`1 \le p`;
+* {forward}`TauCeti.wassersteinEDist_eq_eLpNorm_quantile_sub` — the quantile formula for $`W_p`, for
+  every $`1 \le p \le \infty`, unfolded at the two kinds of exponent as
+  {forward}`TauCeti.wassersteinEDist_eq_lintegral_rpow_enorm_quantile_sub` (the integral and root,
+  for $`p < \infty`, with $`p`-th power
+  {forward}`TauCeti.wassersteinEDist_rpow_eq_lintegral_rpow_enorm_quantile_sub`) and
+  {forward}`TauCeti.wassersteinEDist_top_eq_essSup_enorm_quantile_sub` (the essential supremum, for
+  $`p = \infty`).
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, GSM 58, AMS 2003, §2.2, where the monotone
-  rearrangement is shown optimal for the costs `h (x - y)` with `h` convex.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §2.2.
-* S. Cambanis, G. Simons and W. Stout, *Inequalities for `E k(X, Y)` when the marginals are fixed*,
-  Z. Wahrscheinlichkeitstheorie verw. Gebiete 36 (1976), 285–294.
+* C. Villani, _Topics in Optimal Transportation_, GSM 58, AMS 2003, §2.2, where the monotone
+  rearrangement is shown optimal for the costs $`h(x - y)` with $`h` convex.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §2.2.
+* S. Cambanis, G. Simons and W. Stout, _Inequalities for $`E\, k(X, Y)` when the marginals are
+  fixed_, Z. Wahrscheinlichkeitstheorie verw. Gebiete 36 (1976), 285–294.
 -/
 
 public section
@@ -80,9 +89,10 @@ section Quadrant
 
 variable {μ ν : Measure ℝ} [IsProbabilityMeasure μ] {π : Measure (ℝ × ℝ)}
 
-/-- **The Fréchet–Hoeffding bound on a quadrant.** Every transport plan of two real laws gives the
-quadrant `Iic a ×ˢ Ioi b` mass at least `cdf μ a - cdf ν b`: the pairs with first coordinate at most
-`a` carry mass `cdf μ a`, and at most `cdf ν b` of it has second coordinate at most `b`. -/
+/-- *The Fréchet–Hoeffding bound on a quadrant.* Every transport plan of two real laws gives the
+quadrant {lean}`Iic a ×ˢ Ioi b` mass at least {lean}`cdf μ a - cdf ν b`: the pairs with first
+coordinate at most {lean}`a` carry mass {lean}`cdf μ a`, and at most {lean}`cdf ν b` of it has
+second coordinate at most {lean}`b`. -/
 theorem ofReal_cdf_sub_le_measure (hπ : IsCoupling π μ ν) (a b : ℝ) :
     ENNReal.ofReal (cdf μ a - cdf ν b) ≤ π (Iic a ×ˢ Ioi b) := by
   have : IsProbabilityMeasure ν := hπ.isProbabilityMeasure_right
@@ -93,8 +103,9 @@ theorem ofReal_cdf_sub_le_measure (hπ : IsCoupling π μ ν) (a b : ℝ) :
   simp only [mem_prod, mem_Iic, mem_univ, and_true, true_and, mem_union, mem_Ioi] at hz ⊢
   exact (le_or_gt z.2 b).symm.imp (⟨hz, ·⟩) id
 
-/-- **The monotone coupling minimizes every hinge cost.** For every threshold `r`, no transport plan
-of two real laws has smaller expected hinge cost `(y - x - r)⁺` than the monotone coupling. -/
+/-- *The monotone coupling minimizes every hinge cost.* For every threshold {lean}`r`, no transport
+plan of two real laws has smaller expected hinge cost $`(y - x - r)^+` than the monotone coupling.
+-/
 theorem lintegral_ofReal_sub_sub_quantileCoupling_le (hπ : IsCoupling π μ ν) (r : ℝ) :
     ∫⁻ z, ENNReal.ofReal (z.2 - z.1 - r) ∂μ.quantileCoupling ν
       ≤ ∫⁻ z, ENNReal.ofReal (z.2 - z.1 - r) ∂π := by
@@ -103,8 +114,8 @@ theorem lintegral_ofReal_sub_sub_quantileCoupling_le (hπ : IsCoupling π μ ν)
   exact lintegral_mono fun a ↦ (Measure.quantileCoupling_Iic_prod_Ioi μ ν a (a + r)).trans_le
     (ofReal_cdf_sub_le_measure hπ a (a + r))
 
-/-- The sum of the two hinge costs of a plan with threshold `r` is minimized by the monotone
-coupling: the hinge `(x - y - r)⁺` is the hinge `(y - x - r)⁺` of the swapped plan. -/
+/-- The sum of the two hinge costs of a plan with threshold {lean}`r` is minimized by the monotone
+coupling: the hinge $`(x - y - r)^+` is the hinge $`(y - x - r)^+` of the swapped plan. -/
 private theorem lintegral_hinge_add_hinge_quantileCoupling_le (hπ : IsCoupling π μ ν) (r : ℝ) :
     ∫⁻ z, ENNReal.ofReal (z.2 - z.1 - r) ∂μ.quantileCoupling ν
         + ∫⁻ z, ENNReal.ofReal (z.1 - z.2 - r) ∂μ.quantileCoupling ν
@@ -123,8 +134,8 @@ section Power
 
 variable {μ ν : Measure ℝ} [IsProbabilityMeasure μ] {π : Measure (ℝ × ℝ)}
 
-/-- **The rearrangement inequality for powers of the distance.** For every exponent `1 ≤ p`, no
-transport plan of two real laws has a smaller expected cost `|x - y| ^ p` than the monotone
+/-- *The rearrangement inequality for powers of the distance.* For every exponent $`1 \le p`, no
+transport plan of two real laws has a smaller expected cost $`|x - y|^p` than the monotone
 coupling. -/
 theorem lintegral_edist_rpow_quantileCoupling_le (hπ : IsCoupling π μ ν) {p : ℝ} (hp : 1 ≤ p) :
     ∫⁻ z, edist z.1 z.2 ^ p ∂μ.quantileCoupling ν ≤ ∫⁻ z, edist z.1 z.2 ^ p ∂π := by
@@ -148,9 +159,10 @@ end Power
 
 section Wasserstein
 
-/-- **The one-dimensional quantile formula.** For every exponent `1 ≤ p ≤ ∞`, the `p`-Wasserstein
-distance of two probability laws on `ℝ` is the `Lᵖ (0, 1)` distance of their quantile functions.
-The identity holds in `[0, ∞]`, without moment hypotheses. -/
+/-- *The one-dimensional quantile formula.* For every exponent $`1 \le p \le \infty`, the
+{lean}`p`-Wasserstein distance of two probability laws on $`\mathbb{R}` is the $`L^p (0, 1)`
+distance of their quantile functions. The identity holds in $`[0, \infty]`, without moment
+hypotheses. -/
 theorem wassersteinEDist_eq_eLpNorm_quantile_sub {p : ℝ≥0∞} (hp : 1 ≤ p) (μ ν : Measure ℝ)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     wassersteinEDist p μ ν
@@ -178,8 +190,10 @@ theorem wassersteinEDist_eq_eLpNorm_quantile_sub {p : ℝ≥0∞} (hp : 1 ≤ p)
     exact hfin q (by exact_mod_cast hq) ENNReal.coe_ne_top
   · exact hfin p hp hp_top
 
-/-- **The quantile formula at a finite exponent.** For `1 ≤ p < ∞`, the `p`-Wasserstein distance of
-two probability laws on `ℝ` is `(∫₀¹ |μ.quantile t - ν.quantile t| ^ p dt) ^ (1 / p)`. -/
+/-- *The quantile formula at a finite exponent.* For $`1 \le p < \infty`, the {lean}`p`-Wasserstein
+distance of two probability laws on $`\mathbb{R}` is
+$`\left(\int_0^1 |\operatorname{quantile}(\mu, t) - \operatorname{quantile}(\nu, t)|^p \, dt\right)^{1 / p}`.
+-/
 theorem wassersteinEDist_eq_lintegral_rpow_enorm_quantile_sub {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hp_top : p ≠ ∞) (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     wassersteinEDist p μ ν
@@ -190,9 +204,10 @@ theorem wassersteinEDist_eq_lintegral_rpow_enorm_quantile_sub {p : ℝ≥0∞} (
   rw [wassersteinEDist_eq_eLpNorm_quantile_sub hp,
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (zero_lt_one.trans_le hp).ne' hp_top hq]
 
-/-- **The quantile formula for the transport cost.** For `1 ≤ p < ∞`, the `p`-th power of the
-`p`-Wasserstein distance of two probability laws on `ℝ` is
-`∫₀¹ |μ.quantile t - ν.quantile t| ^ p dt`. At `p = ∞`, where `p.toReal = 0`, both sides are `1`. -/
+/-- *The quantile formula for the transport cost.* For $`1 \le p < \infty`, the {lean}`p`-th power
+of the {lean}`p`-Wasserstein distance of two probability laws on $`\mathbb{R}` is
+$`\int_0^1 |\operatorname{quantile}(\mu, t) - \operatorname{quantile}(\nu, t)|^p \, dt`. At
+$`p = \infty`, where {lean}`p.toReal = 0`, both sides are $`1`. -/
 theorem wassersteinEDist_rpow_eq_lintegral_rpow_enorm_quantile_sub {p : ℝ≥0∞} (hp : 1 ≤ p)
     (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     wassersteinEDist p μ ν ^ p.toReal
@@ -202,8 +217,9 @@ theorem wassersteinEDist_rpow_eq_lintegral_rpow_enorm_quantile_sub {p : ℝ≥0�
   rw [wassersteinEDist_eq_lintegral_rpow_enorm_quantile_sub hp hp_top, one_div,
     ENNReal.rpow_inv_rpow (ENNReal.toReal_pos (zero_lt_one.trans_le hp).ne' hp_top).ne']
 
-/-- **The quantile formula at the exponent `∞`.** The `∞`-Wasserstein distance of two probability
-laws on `ℝ` is the essential supremum of `|μ.quantile - ν.quantile|` on `(0, 1)`. -/
+/-- *The quantile formula at the exponent $`\infty`.* The $`\infty`-Wasserstein distance of two
+probability laws on $`\mathbb{R}` is the essential supremum of {lean}`|μ.quantile - ν.quantile|` on
+$`(0, 1)`. -/
 theorem wassersteinEDist_top_eq_essSup_enorm_quantile_sub (μ ν : Measure ℝ)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     wassersteinEDist ∞ μ ν
@@ -219,8 +235,8 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- **The monotone rearrangement is optimal.** For every exponent `1 ≤ p`, the monotone coupling of
-two real laws is an optimal transport plan for the cost `|x - y| ^ p`. -/
+/-- *The monotone rearrangement is optimal.* For every exponent $`1 \le p`, the monotone coupling of
+two real laws is an optimal transport plan for the cost $`|x - y|^p`. -/
 theorem isOptimalCoupling_quantileCoupling (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {p : ℝ} (hp : 1 ≤ p) :
     TauCeti.IsOptimalCoupling (fun z : ℝ × ℝ ↦ edist z.1 z.2 ^ p) (μ.quantileCoupling ν) μ ν where

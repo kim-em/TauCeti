@@ -9,32 +9,39 @@ public import Mathlib.MeasureTheory.Integral.SetToL1.ChangeMeasure
 public import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 public import TauCeti.MeasureTheory.VectorMeasure.Variation.Basic
 import Mathlib.Topology.EMetricSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality, homogeneity and uniform approximation of vector-measure integrals
 
-The integral `∫ᵛ x, f x ∂[B; μ]` of Mathlib is natural in the measure: a continuous linear map `φ`
-applied to the values of `μ` corresponds to a continuous linear map applied to the integral,
-whenever the pairings are compatible (`map_integral_comp_eq_integral_mapRangeL`). As consequences,
-the integral is homogeneous for scalars acting on the integrand or on the measure, whenever the
-pairing is linear over those scalars.
+The integral $`\int^{v} x,\ f(x) \,\partial[B; \mu]` of Mathlib is natural in the measure: a
+continuous linear map $`\varphi` applied to the values of $`\mu` corresponds to a continuous linear
+map applied to the integral, whenever the pairings are compatible
+({forward (full := MeasureTheory.VectorMeasure.map_integral_comp_eq_integral_mapRangeL)}`map_integral_comp_eq_integral_mapRangeL`).
+As consequences, the integral is homogeneous for scalars acting on the integrand or on the measure,
+whenever the pairing is linear over those scalars.
 
-Convergence in L¹ of the variation measure gives convergence of set integrals uniformly
-over all sets (`tendstoUniformly_setIntegral_of_L1`). In particular this controls an entire
-indefinite integral, including all its observation times, with one error estimate.
+Convergence in L¹ of the variation measure gives convergence of set integrals uniformly over all
+sets
+({forward (full := MeasureTheory.VectorMeasure.tendstoUniformly_setIntegral_of_L1)}`tendstoUniformly_setIntegral_of_L1`).
+In particular this controls an entire indefinite integral, including all its observation times, with
+one error estimate.
 
 ## Main declarations
 
-* `MeasureTheory.VectorMeasure.map_integral_comp_eq_integral_mapRangeL`: naturality of the
+* {forward}`MeasureTheory.VectorMeasure.map_integral_comp_eq_integral_mapRangeL`: naturality of the
   vector-measure integral under continuous linear maps of the values.
-* `MeasureTheory.VectorMeasure.integral_fun_smul_of_smul_left` and
-  `MeasureTheory.VectorMeasure.integral_smul_vectorMeasure_of_smul_right`: homogeneity in the
-  integrand and in the measure.
-* `MeasureTheory.VectorMeasure.dominatedFinMeasAdditive_transpose_of_variation_le`: if
-  `|μ| ≤ C ν`, the set function `s ↦ B (·) (μ s)` is dominated by `C ‖B‖ ν`.
-* `MeasureTheory.VectorMeasure.transpose_lsmul_apply`: the set function `s ↦ (c ↦ c • μ s)`
-  underlying integration of scalar functions.
-* `MeasureTheory.VectorMeasure.tendstoUniformly_setIntegral_of_L1`: uniform convergence of
+* {forward}`MeasureTheory.VectorMeasure.integral_fun_smul_of_smul_left` and
+  {forward}`MeasureTheory.VectorMeasure.integral_smul_vectorMeasure_of_smul_right`: homogeneity in
+  the integrand and in the measure.
+* {forward}`MeasureTheory.VectorMeasure.dominatedFinMeasAdditive_transpose_of_variation_le`: if
+  $`|\mu| \le C \nu`, the set function $`s \mapsto B (\cdot) (\mu s)` is dominated by
+  $`C \|B\| \nu`.
+* {forward}`MeasureTheory.VectorMeasure.transpose_lsmul_apply`: the set function
+  $`s \mapsto (c \mapsto c \cdot \mu s)` underlying integration of scalar functions.
+* {forward}`MeasureTheory.VectorMeasure.tendstoUniformly_setIntegral_of_L1`: uniform convergence of
   set integrals under L¹ convergence for the variation measure.
 -/
 
@@ -50,11 +57,12 @@ variable {X E₀ E F F' G G' 𝕜 : Type*} [MeasurableSpace X]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup F'] [NormedSpace ℝ F']
   [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup G'] [NormedSpace ℝ G']
 
-/-- **Naturality of the vector-measure integral.** Let `ψ`, `φ` and `L` be continuous linear maps
-on the integrand, on the values of the measure and on the values of the integral, compatible with
-the pairings `B` and `B'` in the sense that `L (B (ψ x) y) = B' x (φ y)`. Then for `f` integrable
-against `μ`, applying `L` to the integral of `ψ ∘ f` against `μ` gives the integral of `f` against
-the measure `φ ∘ μ`. -/
+/-- *Naturality of the vector-measure integral.* Let {lean}`ψ`, {lean}`φ` and {lean}`L` be
+continuous linear maps on the integrand, on the values of the measure and on the values of the
+integral, compatible with the pairings {lean}`B` and {lean}`B'` in the sense that
+{lean}`∀ x y, L (B (ψ x) y) = B' x (φ y)`. Then for {lean}`f` integrable against {lean}`μ`, applying
+{lean}`L` to the integral of $`\psi \circ f` against {lean}`μ` gives the integral of {lean}`f`
+against the measure $`\varphi \circ \mu`. -/
 theorem map_integral_comp_eq_integral_mapRangeL [CompleteSpace G] [CompleteSpace G']
     (μ : VectorMeasure X F) {f : X → E₀} (hf : μ.Integrable f) (ψ : E₀ →L[ℝ] E)
     (φ : F →L[ℝ] F') (L : G →L[ℝ] G') {B : E →L[ℝ] F →L[ℝ] G} {B' : E₀ →L[ℝ] F' →L[ℝ] G'}
@@ -72,8 +80,8 @@ theorem map_integral_comp_eq_integral_mapRangeL [CompleteSpace G] [CompleteSpace
       (hT ▸ dominatedFinMeasAdditive_cbmApplyMeasure (mapRangeL φ μ) B') f hf]
   exact setToFun_congr_left _ _ (congrArg _ hT) f
 
-/-- The vector-measure integral is homogeneous for scalars of a normed division ring `𝕜` acting
-on the integrand, when the pairing is `𝕜`-linear in its first argument. -/
+/-- The vector-measure integral is homogeneous for scalars of a normed division ring {lean}`𝕜`
+acting on the integrand, when the pairing is {lean}`𝕜`-linear in its first argument. -/
 theorem integral_fun_smul_of_smul_left [NormedDivisionRing 𝕜] [Module 𝕜 E] [NormSMulClass 𝕜 E]
     [Module 𝕜 G] [NormSMulClass 𝕜 G] {μ : VectorMeasure X F} {B : E →L[ℝ] F →L[ℝ] G}
     (hB : ∀ (c : 𝕜) x y, B (c • x) y = c • B x y) (c : 𝕜) (f : X → E) :
@@ -81,10 +89,10 @@ theorem integral_fun_smul_of_smul_left [NormedDivisionRing 𝕜] [Module 𝕜 E]
   simp only [integral_eq_setToFun]
   exact setToFun_smul _ (fun c s x => by simp [transpose_eq_cbmApplyMeasure, hB]) c f
 
-/-- The vector-measure integral is homogeneous for scalars of a normed field `𝕜` acting on the
-measure, when the pairing is `𝕜`-linear in its second argument.
+/-- The vector-measure integral is homogeneous for scalars of a normed field {lean}`𝕜` acting on the
+measure, when the pairing is {lean}`𝕜`-linear in its second argument.
 
-This generalizes Mathlib's `MeasureTheory.VectorMeasure.integral_smul_vectorMeasure` (real
+This generalizes Mathlib's {name}`MeasureTheory.VectorMeasure.integral_smul_vectorMeasure` (real
 scalars). -/
 theorem integral_smul_vectorMeasure_of_smul_right [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F] [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G]
@@ -111,7 +119,8 @@ theorem integral_smul_vectorMeasure_of_smul_right [NormedField 𝕜] [NormedAlge
         integrable_smul_measure (by simpa using hc) ENNReal.coe_ne_top]
     rw [integral_undef hf, integral_undef hf', smul_zero]
 
-/-- If `|μ| ≤ C ν`, the set function `s ↦ B (·) (μ s)` is dominated by `C ‖B‖ ν`. -/
+/-- If $`|\mu| \le C \nu`, the set function $`s \mapsto B (\cdot) (\mu s)` is dominated by
+$`C \|B\| \nu`. -/
 theorem dominatedFinMeasAdditive_transpose_of_variation_le (μ : VectorMeasure X F)
     (B : E →L[ℝ] F →L[ℝ] G) {ν : Measure X} {C : ℝ≥0} (hμ : μ.variation ≤ C • ν) :
     DominatedFinMeasAdditive ν (μ.transpose B) (C * ‖B‖) := by
@@ -123,8 +132,8 @@ section lsmul
 variable [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
   [IsScalarTower ℝ 𝕜 F] (μ : VectorMeasure X F)
 
-/-- Transposing `μ` against the scalar multiplication `lsmul` gives the set function
-`s ↦ (c ↦ c • μ s)`. -/
+/-- Transposing {lean}`μ` against the scalar multiplication {name}`lsmul` gives the set function
+$`s \mapsto (c \mapsto c \cdot \mu s)`. -/
 @[simp]
 theorem transpose_lsmul_apply (s : Set X) (c : 𝕜) : μ.transpose (lsmul ℝ 𝕜) s c = c • μ s := by
   rw [transpose_eq_cbmApplyMeasure, cbmApplyMeasure_apply, lsmul_apply]

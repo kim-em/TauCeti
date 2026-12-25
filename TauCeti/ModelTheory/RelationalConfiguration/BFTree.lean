@@ -8,58 +8,80 @@ module
 public import TauCeti.ModelTheory.RelationalConfiguration.BackAndForth
 public import TauCeti.ModelTheory.RelationalConfiguration.Topology
 public import TauCeti.SetTheory.Descriptive.WellFoundedTree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The forced back-and-forth tree of two relational configurations
 
-Fix a relational language `L`, a carrier `V` and an enumeration `enum : ℕ → V`. The **forced
-back-and-forth tree** `TauCeti.RelationalConfiguration.bfTree enum c d` of two configurations `c`
-and `d` is a descriptive tree on the alphabet `V × V`. A node is a finite list of pairs
-`(xᵢ, yᵢ)` such that
+Fix a relational language $`L`, a carrier $`V` and an enumeration
+$`\operatorname{enum} : \mathbb{N} \to V`. The *forced back-and-forth tree*
+{forward}`TauCeti.RelationalConfiguration.bfTree` applied to $`\operatorname{enum}`, $`c` and $`d`,
+written $`\operatorname{bfTree}(\operatorname{enum}, c, d)`, of two configurations $`c` and $`d` is
+a descriptive tree on the alphabet $`V \times V`. A node is a finite list of pairs $`(x_i, y_i)`
+such that
 
-* the schedule is respected: at an even step `i` the left entry is `enum (i / 2)`, and at an odd
-  step `i` the right entry is `enum (i / 2)`; so the even steps query the elements of the left
-  structure in the order of `enum` and the odd steps those of the right one;
-* the tuples `(xᵢ)` and `(yᵢ)` have the same atomic type in the decoded structures
-  `c.toStructure` and `d.toStructure`.
+* the schedule is respected: at an even step $`i` the left entry is $`\operatorname{enum}(i / 2)`,
+  and at an odd step $`i` the right entry is $`\operatorname{enum}(i / 2)`; so the even steps query
+  the elements of the left structure in the order of $`\operatorname{enum}` and the odd steps those
+  of the right one;
+* the tuples $`(x_i)` and $`(y_i)` have the same atomic type in the decoded structures
+  {name (scope := "TauCeti.ModelTheory.RelationalConfiguration.Structure")}`TauCeti.RelationalConfiguration.toStructure`
+  of $`c` and
+  {name (scope := "TauCeti.ModelTheory.RelationalConfiguration.Structure")}`TauCeti.RelationalConfiguration.toStructure`
+  of $`d`.
 
-A branch answers every query of both sides, so when `enum` is surjective it is an isomorphism
-between the decoded structures, and conversely every isomorphism gives a branch
-(`body_bfTree_nonempty_iff`). Each node condition is an intersection of clopen conditions on the
-pair of configurations, so it is closed for every relational language (`isClosed_setOf_mem_bfTree`)
-and clopen when there are finitely many relation symbols (`isClopen_setOf_mem_bfTree`). When the
-tree is well-founded, back-and-forth equivalence at level `γ` of the empty tuples forces its rank
-above `γ` (`lt_rank_bfTree`), because the rank of a node bounds the back-and-forth level of its
-tuples (`lt_rank_subAt_bfTree`).
+A branch answers every query of both sides, so when $`\operatorname{enum}` is surjective it is an
+isomorphism between the decoded structures, and conversely every isomorphism gives a branch
+({forward (full := TauCeti.RelationalConfiguration.body_bfTree_nonempty_iff)}`body_bfTree_nonempty_iff`).
+Each node condition is an intersection of clopen conditions on the pair of configurations, so it is
+closed for every relational language
+({forward (full := TauCeti.RelationalConfiguration.isClosed_setOf_mem_bfTree)}`isClosed_setOf_mem_bfTree`)
+and clopen when there are finitely many relation symbols
+({forward (full := TauCeti.RelationalConfiguration.isClopen_setOf_mem_bfTree)}`isClopen_setOf_mem_bfTree`).
+When the tree is well-founded, back-and-forth equivalence at level $`\gamma` of the empty tuples
+forces its rank above $`\gamma`
+({forward (full := TauCeti.RelationalConfiguration.lt_rank_bfTree)}`lt_rank_bfTree`), because the
+rank of a node bounds the back-and-forth level of its tuples
+({forward (full := TauCeti.RelationalConfiguration.lt_rank_subAt_bfTree)}`lt_rank_subAt_bfTree`).
 
 These facts let the boundedness theorem for analytic families of well-founded trees with closed
 node sets bound back-and-forth levels uniformly; this is how uniform back-and-forth separation is
-proved in `TauCeti.ModelTheory.RelationalConfiguration.Separation`.
+proved in {module -checked}`TauCeti.ModelTheory.RelationalConfiguration.Separation`.
 
 ## Main definitions and results
 
-* `TauCeti.RelationalConfiguration.bfTree`: the forced back-and-forth tree, with its membership
-  lemma `mem_bfTree`, its root (`nil_mem_bfTree_iff`, `nil_mem_bfTree`) and the empty-tree criteria
-  `bfTree_eq_bot_iff` and `bfTree_eq_bot_of_eval_ne`.
-* `TauCeti.RelationalConfiguration.body_bfTree_nonempty_iff` and
-  `TauCeti.RelationalConfiguration.isWellFounded_bfTree_iff`: the tree has a branch exactly when
-  the configurations are isomorphic.
-* `TauCeti.RelationalConfiguration.isClosed_setOf_mem_bfTree` and
-  `TauCeti.RelationalConfiguration.isClopen_setOf_mem_bfTree`: node conditions are closed, and
-  clopen for finitely many relation symbols.
-* `TauCeti.RelationalConfiguration.lt_rank_bfTree`: back-and-forth equivalence of the empty tuples
-  bounds the rank of a well-founded forced tree from below.
+* {forward}`TauCeti.RelationalConfiguration.bfTree`: the forced back-and-forth tree, with its
+  membership lemma {forward (full := TauCeti.RelationalConfiguration.mem_bfTree)}`mem_bfTree`, its
+  root ({forward (full := TauCeti.RelationalConfiguration.nil_mem_bfTree_iff)}`nil_mem_bfTree_iff`,
+  {forward (full := TauCeti.RelationalConfiguration.nil_mem_bfTree)}`nil_mem_bfTree`) and the
+  empty-tree criteria
+  {forward (full := TauCeti.RelationalConfiguration.bfTree_eq_bot_iff)}`bfTree_eq_bot_iff` and
+  {forward (full := TauCeti.RelationalConfiguration.bfTree_eq_bot_of_eval_ne)}`bfTree_eq_bot_of_eval_ne`.
+* {forward}`TauCeti.RelationalConfiguration.body_bfTree_nonempty_iff` and
+  {forward}`TauCeti.RelationalConfiguration.isWellFounded_bfTree_iff`: the tree has a branch exactly
+  when the configurations are isomorphic.
+* {forward}`TauCeti.RelationalConfiguration.isClosed_setOf_mem_bfTree` and
+  {forward}`TauCeti.RelationalConfiguration.isClopen_setOf_mem_bfTree`: node conditions are closed,
+  and clopen for finitely many relation symbols.
+* {forward}`TauCeti.RelationalConfiguration.lt_rank_bfTree`: back-and-forth equivalence of the empty
+  tuples bounds the rank of a well-founded forced tree from below.
 
 ## References
 
-* Alexander S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* Alexander S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 31.1.
-* David Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016.
-* The forced back-and-forth tree follows `InfinitaryLogic/Descriptive/BFSeparation.lean` in
-  Cameron Freer's `cameronfreer/infinitary-logic` (checkpoint
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, Apache-2.0), generalized here to arbitrary
-  relational languages and carriers. The converse direction of `body_bfTree_nonempty_iff`, the
-  root and empty-tree lemmas, and clopenness for finite languages are additions.
+* David Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016.
+* The forced back-and-forth tree follows
+  [InfinitaryLogic/Descriptive/BFSeparation.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/BFSeparation.lean)
+  in Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  Apache-2.0), generalized here to arbitrary relational languages and carriers. The converse
+  direction of
+  {forward (full := TauCeti.RelationalConfiguration.body_bfTree_nonempty_iff)}`body_bfTree_nonempty_iff`,
+  the root and empty-tree lemmas, and clopenness for finite languages are additions.
 -/
 
 public section
@@ -74,7 +96,8 @@ variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
 /-! ### Projected tuples of a list of pairs -/
 
-/-- Projection of a finite list of pairs along `g : V × V → V` as a tuple of length `w.length`. -/
+/-- Projection of a finite list of pairs along $`g : V \times V \to V` as a tuple of length
+{lean}`w.length`. -/
 private def tupleMap (g : V × V → V) (w : List (V × V)) (i : Fin w.length) : V :=
   g w[i]
 
@@ -113,14 +136,16 @@ private theorem tupleMap_ofFn_comp_cast (g : V × V → V) {N : ℕ} (f : Fin N 
 
 /-! ### The forced back-and-forth tree -/
 
-/-- Schedule constraint along an enumeration `enum : ℕ → V`: even positions prescribe the left
-entry `enum (i / 2)` and odd positions prescribe the right entry `enum (i / 2)`. -/
+/-- Schedule constraint along an enumeration {lean}`enum : ℕ → V`: even positions prescribe the left
+entry $`\operatorname{enum}(i / 2)` and odd positions prescribe the right entry
+$`\operatorname{enum}(i / 2)`. -/
 private def bfSchedule (enum : ℕ → V) (w : List (V × V)) : Prop :=
   ∀ i : Fin w.length, if Even i.val then (w[i]).1 = enum (i.val / 2) else (w[i]).2 = enum
       (i.val / 2)
 
-/-- Membership condition for the forced back-and-forth tree of `(c, d)` along `enum`: the schedule
-is respected and the projected tuples have the same atomic type in `c` and `d`. -/
+/-- Membership condition for the forced back-and-forth tree of $`(c, d)` along {lean}`enum`: the
+schedule is respected and the projected tuples have the same atomic type in {lean}`c` and {lean}`d`.
+-/
 private def bfNode (enum : ℕ → V) (c d : RelationalConfiguration L V) (w : List (V × V)) : Prop :=
   bfSchedule enum w ∧
     @SameAtomicType L w.length V V c.toStructure d.toStructure _
@@ -137,10 +162,11 @@ private theorem bfNode_of_append_singleton {enum : ℕ → V} {c d : RelationalC
       (tupleMap Prod.fst (w ++ [p])) (tupleMap Prod.snd (w ++ [p])) h.2 w.length
       fun i => ⟨i.val, by simp⟩
 
-/-- The **forced back-and-forth tree** of the configurations `c` and `d` along `enum : ℕ → V`: the
-finite lists of pairs `(xᵢ, yᵢ)` whose even steps answer the left query `xᵢ = enum (i / 2)`, whose
-odd steps answer the right query `yᵢ = enum (i / 2)`, and whose tuples `(xᵢ)` and `(yᵢ)` have the
-same atomic type in the decoded structures of `c` and `d`. -/
+/-- The *forced back-and-forth tree* of the configurations {lean}`c` and {lean}`d` along
+{lean}`enum : ℕ → V`: the finite lists of pairs $`(x_i, y_i)` whose even steps answer the left query
+$`x_i = \operatorname{enum}(i / 2)`, whose odd steps answer the right query
+$`y_i = \operatorname{enum}(i / 2)`, and whose tuples $`(x_i)` and $`(y_i)` have the same atomic
+type in the decoded structures of {lean}`c` and {lean}`d`. -/
 def bfTree (enum : ℕ → V) (c d : RelationalConfiguration L V) : Descriptive.tree (V × V) :=
   ⟨{w | bfNode enum c d w}, fun _ _ => bfNode_of_append_singleton⟩
 
@@ -151,7 +177,7 @@ private theorem mem_bfTree_iff_bfNode {w : List (V × V)} :
   Iff.rfl
 
 /-- A list of pairs is a node of the forced back-and-forth tree when it follows the schedule of
-`enum` and its two projected tuples have the same atomic type. -/
+{lean}`enum` and its two projected tuples have the same atomic type. -/
 theorem mem_bfTree {w : List (V × V)} :
     w ∈ bfTree enum c d ↔
       (∀ i : Fin w.length,
@@ -218,8 +244,9 @@ private theorem isClopen_setOf_holds_iff_holds (w : List (V × V)) (idx : Atomic
     exact (isClopen_discrete {p : Bool × Bool | p.1 = p.2}).preimage
       (((continuous_eval _).comp continuous_fst).prodMk ((continuous_eval _).comp continuous_snd))
 
-/-- For any fixed finite list `w`, the set of pairs `(c, d)` whose forced back-and-forth tree
-contains `w` is closed in the product topology, with no countability assumption on `L` or `V`. -/
+/-- For any fixed finite list {lean}`w`, the set of pairs $`(c, d)` whose forced back-and-forth tree
+contains {lean}`w` is closed in the product topology, with no countability assumption on {lean}`L`
+or {lean}`V`. -/
 theorem isClosed_setOf_mem_bfTree (enum : ℕ → V) (w : List (V × V)) :
     IsClosed {q : RelationalConfiguration L V × RelationalConfiguration L V |
       w ∈ bfTree enum q.1 q.2} := by
@@ -227,8 +254,8 @@ theorem isClosed_setOf_mem_bfTree (enum : ℕ → V) (w : List (V × V)) :
   exact isClosed_const.inter
     (isClosed_iInter fun idx => (isClopen_setOf_holds_iff_holds w idx).isClosed)
 
-/-- With finitely many relation symbols, the set of pairs `(c, d)` whose forced back-and-forth tree
-contains a fixed list `w` is clopen. -/
+/-- With finitely many relation symbols, the set of pairs $`(c, d)` whose forced back-and-forth tree
+contains a fixed list {lean}`w` is clopen. -/
 theorem isClopen_setOf_mem_bfTree [Finite (Σ k, L.Relations k)] (enum : ℕ → V)
     (w : List (V × V)) :
     IsClopen {q : RelationalConfiguration L V × RelationalConfiguration L V |
@@ -239,8 +266,9 @@ theorem isClopen_setOf_mem_bfTree [Finite (Σ k, L.Relations k)] (enum : ℕ →
 
 /-! ### Branches and isomorphisms -/
 
-/-- If every finite prefix of `f` belongs to `bfTree enum c d`, then for each `N` the first `N`
-projected entries of `f` have the same atomic type in `c` and `d`. -/
+/-- If every finite prefix of {lean}`f` belongs to {lean}`bfTree enum c d`, then for each {lean}`N`
+the first {lean}`N` projected entries of {lean}`f` have the same atomic type in {lean}`c` and
+{lean}`d`. -/
 private theorem sameAtomicType_ofFn_of_forall_mem_bfTree {f : ℕ → V × V}
     (hf : ∀ n, List.ofFn (fun i : Fin n => f i) ∈ bfTree enum c d) (N : ℕ) :
     @SameAtomicType L N V V c.toStructure d.toStructure _
@@ -251,8 +279,8 @@ private theorem sameAtomicType_ofFn_of_forall_mem_bfTree {f : ℕ → V × V}
     (Fin.cast List.length_ofFn.symm)
   rwa [tupleMap_ofFn_comp_cast, tupleMap_ofFn_comp_cast] at hcomp
 
-/-- Reindexing an infinite branch of `bfTree enum c d` along any finite tuple of indices `idx`
-preserves atomic type between `c` and `d`. -/
+/-- Reindexing an infinite branch of {lean}`bfTree enum c d` along any finite tuple of indices
+{lean}`idx` preserves atomic type between {lean}`c` and {lean}`d`. -/
 private theorem sameAtomicType_of_forall_mem_bfTree {f : ℕ → V × V}
     (hf : ∀ n, List.ofFn (fun i : Fin n => f i) ∈ bfTree enum c d) {k : ℕ} (idx : Fin k → ℕ) :
     @SameAtomicType L k V V c.toStructure d.toStructure _
@@ -340,7 +368,7 @@ theorem body_bfTree_nonempty_of_isoSetoid (enum : ℕ → V) (h : isoSetoid L V 
     rw [Function.comp_apply, hi]
     exact hf i
 
-/-- **Branches of the forced tree are isomorphisms.** Along a surjective enumeration, the forced
+/-- *Branches of the forced tree are isomorphisms.* Along a surjective enumeration, the forced
 back-and-forth tree of two configurations has a branch exactly when they are isomorphic. -/
 theorem body_bfTree_nonempty_iff (henum : Function.Surjective enum) :
     (body (bfTree enum c d)).Nonempty ↔ isoSetoid L V c d :=
@@ -357,8 +385,8 @@ theorem isWellFounded_bfTree_iff (henum : Function.Surjective enum) :
 /-! ### Ranks and back-and-forth levels -/
 
 /-- One step of the forced game: if the tuples of a node are back-and-forth equivalent at level
-`δ + 1`, the forth or back clause, as the schedule dictates, extends the node by one pair to a node
-whose tuples are equivalent at level `δ`. -/
+$`\delta + 1`, the forth or back clause, as the schedule dictates, extends the node by one pair to a
+node whose tuples are equivalent at level {lean}`δ`. -/
 private theorem exists_append_mem_bfTree {w : List (V × V)} (hw : w ∈ bfTree enum c d)
     {δ : Ordinal.{w}}
     (hbf : @BFEquiv L _ V V c.toStructure d.toStructure (δ + 1) w.length
@@ -418,9 +446,9 @@ theorem lt_rank_subAt_bfTree (hwf : IsWellFounded (bfTree enum c d)) {γ : Ordin
     rw [tupleMap_eq, tupleMap_eq] at hpbf
     exact (ih δ hδlt hmem hpbf).not_ge hple
 
-/-- **Back-and-forth levels lie below the rank of the forced tree.** If the forced back-and-forth
-tree of `c` and `d` is well-founded and `c` and `d` are back-and-forth equivalent at level `γ`,
-then `γ` is strictly below the rank of the tree. -/
+/-- *Back-and-forth levels lie below the rank of the forced tree.* If the forced back-and-forth tree
+of {lean}`c` and {lean}`d` is well-founded and {lean}`c` and {lean}`d` are back-and-forth equivalent
+at level {lean}`γ`, then {lean}`γ` is strictly below the rank of the tree. -/
 theorem lt_rank_bfTree (hwf : IsWellFounded (bfTree enum c d)) {γ : Ordinal.{w}}
     (h : bfEquivSetoid L V γ c d) : γ < Tree.rank (bfTree enum c d) := by
   have h0 := bfEquivSetoid_apply.1 h

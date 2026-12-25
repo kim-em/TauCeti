@@ -8,15 +8,17 @@ module
 public import TauCeti.MeasureTheory.VectorMeasure.BoundedContinuousFunction
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar measures as functionals on functions vanishing at infinity
 
-Integration against a finite scalar measure defines a bounded linear functional on `C₀`.
+Integration against a finite scalar measure defines a bounded linear functional on $`C_0`.
 Its norm is at most the total variation. This construction needs neither compactness of the
-underlying space nor regularity of the measure, and lets weak-* compactness in the dual of
-`C₀` be applied to families of scalar measures.
+underlying space nor regularity of the measure, and lets weak-\* compactness in the dual of
+$`C_0` be applied to families of scalar measures.
 
-The functional restricts `MeasureTheory.VectorMeasure.integralBoundedContinuousFunction`
+The functional restricts {name}`MeasureTheory.VectorMeasure.integralBoundedContinuousFunction`
 to functions vanishing at infinity.
 -/
 
@@ -30,7 +32,7 @@ namespace MeasureTheory.VectorMeasure
 variable {X 𝕜 : Type*} [TopologicalSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X] [RCLike 𝕜]
 
-/-- Integration against a scalar measure as a bounded functional on `C₀`. -/
+/-- Integration against a scalar measure as a bounded functional on $`C_0`. -/
 def integralZeroAtInfty (μ : VectorMeasure X 𝕜) : StrongDual 𝕜 C₀(X, 𝕜) :=
   μ.integralBoundedContinuousFunction.comp
     (ZeroAtInftyContinuousMap.toBCFₗᵢ 𝕜).toContinuousLinearMap
@@ -40,7 +42,7 @@ theorem integralZeroAtInfty_apply (μ : VectorMeasure X 𝕜) (f : C₀(X, 𝕜)
     μ.integralZeroAtInfty f = ∫ᵛ x, f x ∂[mul ℝ 𝕜; μ] := by
   simp [integralZeroAtInfty]
 
-/-- Integration on `C₀` has norm at most the total variation of the measure. -/
+/-- Integration on $`C_0` has norm at most the total variation of the measure. -/
 theorem norm_integralZeroAtInfty_le (μ : VectorMeasure X 𝕜) :
     ‖μ.integralZeroAtInfty‖ ≤ μ.variation.real univ := by
   unfold integralZeroAtInfty
@@ -64,7 +66,7 @@ theorem integralZeroAtInfty_smul (c : 𝕜) (μ : VectorMeasure X 𝕜) :
     (c • μ).integralZeroAtInfty = c • μ.integralZeroAtInfty := by
   simp [integralZeroAtInfty]
 
-/-- A Dirac measure acts on `C₀` by weighted evaluation. -/
+/-- A Dirac measure acts on $`C_0` by weighted evaluation. -/
 theorem integralZeroAtInfty_dirac_apply (x : X) (c : 𝕜) (f : C₀(X, 𝕜)) :
     (dirac x c).integralZeroAtInfty f = f x * c := by
   simpa [integralZeroAtInfty] using

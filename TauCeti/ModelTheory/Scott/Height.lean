@@ -8,64 +8,75 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Countable
 public import TauCeti.ModelTheory.Scott.Rank
 public import Mathlib.SetTheory.Cardinal.Ordinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External stabilization and the Scott height
 
-A structure `M` **stabilizes completely** at `α` when, for every countable structure `N` in
-`Type`, finite or empty ones included, and for tuples of every length, back-and-forth equivalence
-at `α` between a tuple of `M` and a tuple of `N` upgrades to equivalence at `α + 1`. Unlike
-the internal stabilization `SelfStabilizesCompletely`, the partner tuple lies in another
-structure. The **Scott height** `scottHeight M` is the least such level, an ordinal in the universe
-of `M`.
+A structure $`M` *stabilizes completely* at $`\alpha` when, for every countable structure $`N` in
+{lean}`Type`, finite or empty ones included, and for tuples of every length, back-and-forth
+equivalence at $`\alpha` between a tuple of $`M` and a tuple of $`N` upgrades to equivalence at
+$`\alpha + 1`. Unlike the internal stabilization {name}`TauCeti.SelfStabilizesCompletely`, the
+partner tuple lies in another structure. The *Scott height* {forward}`TauCeti.scottHeight` of $`M`
+is the least such level, an ordinal in the universe of $`M`.
 
-The height is what makes back-and-forth equivalence of countable structures decide
-isomorphism at a single level: for countable `M` and `N`, `M ≅ N` exactly when their empty
-tuples are equivalent at `scottHeight M`. It is an isomorphism invariant, and it is countable
-for countable `M`, because it lies within `ω` of the internal stabilization level: if `M`
-stabilizes internally at `α`, it stabilizes externally at every limit level above `α`, in
-particular at `α + ω`. Hence `scottHeight M ≤ internalScottRank M + ω`. Conversely, for countable
-`M` the Scott height is at least the internal stabilization level, so
-`internalScottRank M ≤ scottHeight M + 1`.
+The height is what makes back-and-forth equivalence of countable structures decide isomorphism at a
+single level: for countable $`M` and $`N`, $`M \cong N` exactly when their empty tuples are
+equivalent at {forward}`TauCeti.scottHeight` of $`M`. It is an isomorphism invariant, and it is
+countable for countable $`M`, because it lies within $`\omega` of the internal stabilization level:
+if $`M` stabilizes internally at $`\alpha`, it stabilizes externally at every limit level above
+$`\alpha`, in particular at $`\alpha + \omega`. Hence
+$`\operatorname{scottHeight}(M) \le \operatorname{internalScottRank}(M) + \omega`. Conversely, for
+countable $`M` the Scott height is at least the internal stabilization level, so
+$`\operatorname{internalScottRank}(M) \le \operatorname{scottHeight}(M) + 1`.
 
-The comparison partners range over countable structures in `Type` only. Every countable
+The comparison partners range over countable structures in {lean}`Type` only. Every countable
 structure in any universe is isomorphic to one of these, so quantifying over the countable
 structures of any other universe gives the same predicate, and the isomorphism criterion holds
 for countable partners in every universe.
 
 ## Main definitions
 
-* `TauCeti.StabilizesCompletely M α`: external one-step stabilization of `M` at `α`.
-* `TauCeti.scottHeight M`: the least externally stabilizing level.
+* {forward}`TauCeti.StabilizesCompletely` $`M` $`\alpha`: external one-step stabilization of
+  $`M` at $`\alpha`.
+* {forward}`TauCeti.scottHeight` $`M`: the least externally stabilizing level.
 
 ## Main results
 
-* `TauCeti.stabilizesCompletely_iff_univ`: external stabilization does not depend on the universe
-  of the countable partners.
-* `TauCeti.StabilizesCompletely.bfEquiv_of_le`: external stabilization propagates to all later
-  levels.
-* `TauCeti.SelfStabilizesCompletely.stabilizesCompletely_of_isSuccLimit`: internal stabilization
-  at `α` gives external stabilization at every limit above `α`.
-* `TauCeti.scottHeight_le_internalScottRank_add_omega0` and `TauCeti.scottHeight_lt_omega_one`.
-* `TauCeti.selfStabilizationOrdinal_le_scottHeight`,
-  `TauCeti.internalScottRank_le_scottHeight_add_one` and `TauCeti.orbitRank_le_scottHeight`: for a
-  countable structure the Scott height bounds the internal ordinals, since a countable copy of the
-  structure in `Type` is among the partners of external stabilization.
-* `FirstOrder.Language.Equiv.scottHeight_eq`: the Scott height is an isomorphism invariant.
-* `TauCeti.nonempty_equiv_of_bfEquiv_of_scottHeight_le` and
-  `TauCeti.nonempty_equiv_iff_bfEquiv_scottHeight`: for countable structures, equivalence at the
-  Scott height decides isomorphism.
+* {forward}`TauCeti.stabilizesCompletely_iff_univ`: external stabilization does not depend on the
+  universe of the countable partners.
+* {forward}`TauCeti.StabilizesCompletely.bfEquiv_of_le`: external stabilization propagates to all
+  later levels.
+* {forward}`TauCeti.SelfStabilizesCompletely.stabilizesCompletely_of_isSuccLimit`: internal
+  stabilization at $`\alpha` gives external stabilization at every limit above $`\alpha`.
+* {forward}`TauCeti.scottHeight_le_internalScottRank_add_omega0` and
+  {forward}`TauCeti.scottHeight_lt_omega_one`.
+* {forward}`TauCeti.selfStabilizationOrdinal_le_scottHeight`,
+  {forward}`TauCeti.internalScottRank_le_scottHeight_add_one` and
+  {forward}`TauCeti.orbitRank_le_scottHeight`: for a countable structure the Scott height bounds the
+  internal ordinals, since a countable copy of the structure in {lean}`Type` is among the partners
+  of external stabilization.
+* {forward}`FirstOrder.Language.Equiv.scottHeight_eq`: the Scott height is an isomorphism invariant.
+* {forward}`TauCeti.nonempty_equiv_of_bfEquiv_of_scottHeight_le` and
+  {forward}`TauCeti.nonempty_equiv_iff_bfEquiv_scottHeight`: for countable structures, equivalence
+  at the Scott height decides isomorphism.
 
 ## References
 
 * Dana Scott, Logic with denumerably long formulas and finite strings of quantifiers, 1965.
-* Cameron Freer's `cameronfreer/infinitary-logic`, checkpoint
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, `InfinitaryLogic/Scott/Height/Defs.lean` and
-  `InfinitaryLogic/Scott/InternalRankBounds.lean`, defines a Scott height by external
-  stabilization against countable partners in the universe of the structure and proves
-  `lift_scottHeight_le_internalScottRank_add_omega0`. Here the partners live in `Type`, the
-  height lives in the universe of the structure, and the bound by the internal rank plus `ω`
-  comes from a direct back-and-forth argument.
+* Cameron Freer's [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+  checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  [InfinitaryLogic/Scott/Height/Defs.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Scott/Height/Defs.lean)
+  and
+  [InfinitaryLogic/Scott/InternalRankBounds.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Scott/InternalRankBounds.lean),
+  defines a Scott height by external stabilization against countable partners in the universe of the
+  structure and proves the source's lemma bounding the lifted Scott height by the internal Scott
+  rank plus $`\omega`. Here the partners live in {lean}`Type`, the height lives in the universe of
+  the structure, and the bound by the internal rank plus $`\omega` comes from a direct
+  back-and-forth argument.
 -/
 
 public section
@@ -81,22 +92,22 @@ variable {L : Language.{u, v}} [L.IsRelational]
 variable {M : Type w} [L.Structure M]
 
 variable (M) in
-/-- `M` stabilizes completely at `α`: for every countable structure `N` in `Type` and tuples of
-every length, back-and-forth equivalence at `α` between a tuple of `M` and a tuple of `N`
-implies equivalence at `α + 1`. -/
+/-- {lean}`M` stabilizes completely at {lean}`α`: for every countable structure $`N` in {lean}`Type`
+and tuples of every length, back-and-forth equivalence at {lean}`α` between a tuple of {lean}`M` and
+a tuple of $`N` implies equivalence at $`\alpha + 1`. -/
 def StabilizesCompletely (α : Ordinal.{o}) : Prop :=
   ∀ (N : Type) [L.Structure N] [Countable N] (n : ℕ) (a : Fin n → M) (b : Fin n → N),
     BFEquiv (L := L) α n a b → BFEquiv (L := L) (α + 1) n a b
 
 variable (M) in
 /-- External stabilization is one-step stabilization against every countable structure in
-`Type`, at every tuple length. -/
+{lean}`Type`, at every tuple length. -/
 theorem stabilizesCompletely_def (α : Ordinal.{o}) :
     StabilizesCompletely (L := L) M α ↔
       ∀ (N : Type) [L.Structure N] [Countable N] (n : ℕ) (a : Fin n → M) (b : Fin n → N),
         BFEquiv (L := L) α n a b → BFEquiv (L := L) (α + 1) n a b := Iff.rfl
 
-/-- One-step stabilization of `M` against every countable structure in one universe gives it
+/-- One-step stabilization of {lean}`M` against every countable structure in one universe gives it
 against every countable structure in any other universe, through a countable copy. -/
 private theorem bfEquiv_add_one_of_forall_countable {α : Ordinal.{o}}
     (h : ∀ (N : Type w') [L.Structure N] [Countable N] (n : ℕ) (a : Fin n → M) (b : Fin n → N),
@@ -112,8 +123,8 @@ private theorem bfEquiv_add_one_of_forall_countable {α : Ordinal.{o}}
 
 variable (M) in
 /-- External stabilization does not depend on the universe of the partners: quantifying over the
-countable structures in any universe `Type w'` gives the same predicate as quantifying over those
-in `Type`. -/
+countable structures in any universe {lean}`Type w'` gives the same predicate as quantifying over
+those in {lean}`Type`. -/
 theorem stabilizesCompletely_iff_univ (α : Ordinal.{o}) :
     StabilizesCompletely (L := L) M α ↔
       ∀ (N : Type w') [L.Structure N] [Countable N] (n : ℕ) (a : Fin n → M) (b : Fin n → N),
@@ -123,15 +134,15 @@ theorem stabilizesCompletely_iff_univ (α : Ordinal.{o}) :
 
 namespace StabilizesCompletely
 
-/-- External stabilization at `α` upgrades equivalence at `α` with a tuple of a countable
-structure in any universe to equivalence at `α + 1`. -/
+/-- External stabilization at {lean}`α` upgrades equivalence at {lean}`α` with a tuple of a
+countable structure in any universe to equivalence at $`\alpha + 1`. -/
 theorem bfEquiv_add_one {α : Ordinal.{o}} (h : StabilizesCompletely (L := L) M α)
     {N : Type w'} [L.Structure N] [Countable N] {n : ℕ} {a : Fin n → M} {b : Fin n → N}
     (hab : BFEquiv (L := L) α n a b) : BFEquiv (L := L) (α + 1) n a b :=
   (stabilizesCompletely_iff_univ M α).1 h N n a b hab
 
-/-- External stabilization at `α` makes equivalence at `α` with a countable structure, in any
-universe, persist at every later level. -/
+/-- External stabilization at {lean}`α` makes equivalence at {lean}`α` with a countable structure,
+in any universe, persist at every later level. -/
 theorem bfEquiv_of_le {α β : Ordinal.{o}} (h : StabilizesCompletely (L := L) M α) (hαβ : α ≤ β)
     {N : Type w'} [L.Structure N] [Countable N] {n : ℕ} {a : Fin n → M} {b : Fin n → N}
     (hab : BFEquiv (L := L) α n a b) : BFEquiv (L := L) β n a b :=
@@ -142,8 +153,8 @@ theorem mono {α β : Ordinal.{o}} (h : StabilizesCompletely (L := L) M α) (hα
     StabilizesCompletely (L := L) M β :=
   fun _ _ _ _ _ _ hab => h.bfEquiv_of_le (hαβ.trans le_self_add) (hab.mono hαβ)
 
-/-- For a countable structure, external stabilization at `α` gives internal stabilization at
-`α`: `M` itself is one of the countable partners. -/
+/-- For a countable structure, external stabilization at {lean}`α` gives internal stabilization at
+{lean}`α`: {lean}`M` itself is one of the countable partners. -/
 theorem selfStabilizesCompletely [Countable M] {α : Ordinal.{o}}
     (h : StabilizesCompletely (L := L) M α) : SelfStabilizesCompletely (L := L) M α :=
   (selfStabilizesCompletely_def M α).2 fun _ _ _ =>
@@ -155,13 +166,14 @@ namespace SelfStabilizesCompletely
 
 variable {α : Ordinal.{o}}
 
-/-- Internal stabilization at `α` gives external stabilization at every limit above `α`. -/
+/-- Internal stabilization at {lean}`α` gives external stabilization at every limit above {lean}`α`.
+-/
 theorem stabilizesCompletely_of_isSuccLimit (h : SelfStabilizesCompletely (L := L) M α)
     {β : Ordinal.{o}} (hβ : Order.IsSuccLimit β) (hαβ : α < β) :
     StabilizesCompletely (L := L) M β :=
   fun _ _ _ _ _ _ hab => h.bfEquiv_add_one_of_isSuccLimit hβ hαβ hab
 
-/-- Internal stabilization at `α` gives external stabilization at `α + ω`. -/
+/-- Internal stabilization at {lean}`α` gives external stabilization at $`\alpha + \omega`. -/
 theorem stabilizesCompletely_add_omega0 (h : SelfStabilizesCompletely (L := L) M α) :
     StabilizesCompletely (L := L) M (α + ω) :=
   h.stabilizesCompletely_of_isSuccLimit (Ordinal.isSuccLimit_add α Ordinal.isSuccLimit_omega0)
@@ -176,8 +188,8 @@ theorem exists_stabilizesCompletely : ∃ α : Ordinal.{w}, StabilizesCompletely
   ⟨_,
     (selfStabilizesCompletely_selfStabilizationOrdinal (L := L) M).stabilizesCompletely_add_omega0⟩
 
-/-- The **Scott height** of `M`: the least ordinal, in the universe of `M`, at which `M`
-stabilizes externally against every countable structure in `Type`. -/
+/-- The *Scott height* of {lean}`M`: the least ordinal, in the universe of {lean}`M`, at which
+{lean}`M` stabilizes externally against every countable structure in {lean}`Type`. -/
 noncomputable def scottHeight : Ordinal.{w} :=
   sInf {α | StabilizesCompletely (L := L) M α}
 
@@ -207,13 +219,13 @@ theorem scottHeight_le_iff {α : Ordinal.{w}} :
     scottHeight (L := L) M ≤ α ↔ StabilizesCompletely (L := L) M α :=
   ⟨(stabilizesCompletely_scottHeight (L := L) M).mono, scottHeight_le⟩
 
-/-- The Scott height is within `ω` of the least internal stabilization level. -/
+/-- The Scott height is within $`\omega` of the least internal stabilization level. -/
 theorem scottHeight_le_selfStabilizationOrdinal_add_omega0 :
     scottHeight (L := L) M ≤ selfStabilizationOrdinal (L := L) M + ω :=
   scottHeight_le
     (selfStabilizesCompletely_selfStabilizationOrdinal (L := L) M).stabilizesCompletely_add_omega0
 
-/-- The Scott height is within `ω` of the internal Scott rank. -/
+/-- The Scott height is within $`\omega` of the internal Scott rank. -/
 theorem scottHeight_le_internalScottRank_add_omega0 :
     scottHeight (L := L) M ≤ internalScottRank (L := L) M + ω :=
   (scottHeight_le_selfStabilizationOrdinal_add_omega0 M).trans
@@ -247,9 +259,9 @@ theorem scottHeight_lt_omega_one [Countable M] : scottHeight (L := L) M < ω₁ 
 
 variable {M}
 
-/-- **Equivalence at the Scott height decides isomorphism.** If `M` and `N` are countable, in
-any universes, and their empty tuples are back-and-forth equivalent at a level at least the
-Scott height of `M`, then `M` and `N` are isomorphic. -/
+/-- *Equivalence at the Scott height decides isomorphism.* If {lean}`M` and {lean}`N` are countable,
+in any universes, and their empty tuples are back-and-forth equivalent at a level at least the Scott
+height of {lean}`M`, then {lean}`M` and {lean}`N` are isomorphic. -/
 theorem nonempty_equiv_of_bfEquiv_of_scottHeight_le [Countable M] {N : Type w'}
     [L.Structure N] [Countable N] {β : Ordinal.{w}} (hβ : scottHeight (L := L) M ≤ β)
     (h : BFEquiv (L := L) β 0 (Fin.elim0 : Fin 0 → M) (Fin.elim0 : Fin 0 → N)) :
@@ -270,7 +282,7 @@ theorem nonempty_equiv_of_bfEquiv_of_scottHeight_le [Countable M] {N : Type w'}
   obtain ⟨g⟩ := countable_potentialIso_iff_iso.mp (potentialIso_iff_bfEquiv_all.mpr hall)
   exact ⟨f.symm.comp g⟩
 
-/-- **Isomorphism is equivalence at the Scott height.** Two countable structures, in any
+/-- *Isomorphism is equivalence at the Scott height.* Two countable structures, in any
 universes, are isomorphic exactly when their empty tuples are back-and-forth equivalent at the
 Scott height of the first. -/
 theorem nonempty_equiv_iff_bfEquiv_scottHeight [Countable M] {N : Type w'} [L.Structure N]

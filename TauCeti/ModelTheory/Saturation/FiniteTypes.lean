@@ -8,6 +8,8 @@ module
 public import TauCeti.ModelTheory.Saturation.Basic
 import TauCeti.ModelTheory.Satisfiability
 
+set_option doc.verso true
+
 /-!
 # Finite types in saturated structures
 
@@ -17,7 +19,7 @@ parameter family. By compactness, it also realizes every finitely satisfiable pa
 finitely many variables over that family.
 
 The one-element extension is the type-realization argument used in Marker,
-*Model Theory: An Introduction*, Lemma 4.3.17.
+_Model Theory: An Introduction_, Lemma 4.3.17.
 -/
 
 public section
@@ -95,8 +97,8 @@ private theorem exists_realize_formula_iff_sum_fin (h : L.IsSaturated κ M)
       funext i <;> rcases i with i | i
     all_goals first | rfl | induction i using Fin.lastCases <;> simp [f, Fin.init]
 
-/-- Every complete type in finitely many variables over fewer than `κ` named parameters is
-realized in a `κ`-saturated structure when `κ` is infinite. -/
+/-- Every complete type in finitely many variables over fewer than {lean}`κ` named parameters is
+realized in a {lean}`κ`-saturated structure when {lean}`κ` is infinite. -/
 theorem realize_fin [Nonempty M] (h : L.IsSaturated κ M) (hκ : ℵ₀ ≤ κ)
     {ι : Type w} (a : ι → M) (hι : Cardinal.mk ι < κ) {n : ℕ} :
     letI : (constantsOn ι).Structure M := constantsOn.structure a
@@ -120,8 +122,8 @@ theorem realize_fin [Nonempty M] (h : L.IsSaturated κ M) (hκ : ℵ₀ ≤ κ)
     ((hy (BoundedFormula.constantsVarsEquiv φ)).symm.trans
       BoundedFormula.realize_constantsVarsEquiv)
 
-/-- Every finitely satisfiable partial type in finitely many variables over fewer than `κ` named
-parameters is realized in a `κ`-saturated structure when `κ` is infinite. -/
+/-- Every finitely satisfiable partial type in finitely many variables over fewer than {lean}`κ`
+named parameters is realized in a {lean}`κ`-saturated structure when {lean}`κ` is infinite. -/
 theorem realize_partial_fin (h : L.IsSaturated κ M) (hκ : ℵ₀ ≤ κ)
     {ι : Type w} (a : ι → M) (hι : Cardinal.mk ι < κ) {n : ℕ} :
     letI : (constantsOn ι).Structure M := constantsOn.structure a

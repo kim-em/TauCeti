@@ -7,56 +7,61 @@ module
 
 public import TauCeti.ModelTheory.SetTheory.Function
 public import TauCeti.ModelTheory.SetTheory.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The well-ordering theorem in a transitive model of ZFC
 
-Let `M` be a transitive set satisfying ZF, with the inherited membership. This file proves the
-well-ordering theorem inside `M`: if `M` satisfies the Axiom of Choice, then each element `E` of
-`M` injects into an ordinal of `M` by an injection whose graph belongs to `M`
-(`ZFSet.IsTransitive.exists_mem_isInjFunc_toZFSet`). Conversely, a transitive set satisfying
-Separation and Union in which every element injects in this way into an ordinal satisfies Choice
-(`ZFSet.IsTransitive.realize_choice_of_forall_exists_mem_isInjFunc`), so for a transitive model of
-ZF the two conditions are equivalent (`ZFSet.IsTransitive.realize_choice_iff`).
+Let $`M` be a transitive set satisfying ZF, with the inherited membership. This file proves the
+well-ordering theorem inside $`M`: if $`M` satisfies the Axiom of Choice, then each element $`E` of
+$`M` injects into an ordinal of $`M` by an injection whose graph belongs to $`M`
+({forward}`ZFSet.IsTransitive.exists_mem_isInjFunc_toZFSet`). Conversely, a transitive set
+satisfying Separation and Union in which every element injects in this way into an ordinal satisfies
+Choice ({forward}`ZFSet.IsTransitive.realize_choice_of_forall_exists_mem_isInjFunc`), so for a
+transitive model of ZF the two conditions are equivalent
+({forward}`ZFSet.IsTransitive.realize_choice_iff`).
 
-The injection is a well-ordering of `E` that `M` contains, and it well-orders every subset of `E`,
-not only those belonging to `M`: through it, a set that `M` does not see, such as a set of
-elements of `E` defined from a filter generic over `M`, still has a least element. This is how
+The injection is a well-ordering of $`E` that $`M` contains, and it well-orders every subset of
+$`E`, not only those belonging to $`M`: through it, a set that $`M` does not see, such as a set of
+elements of $`E` defined from a filter generic over $`M`, still has a least element. This is how
 Choice passes from a ground model to a generic extension, whose sets are indexed by names of the
-ground. A choice function in `M` does not suffice for that purpose, since it chooses only from
-the sets that belong to `M`.
+ground. A choice function in $`M` does not suffice for that purpose, since it chooses only from the
+sets that belong to $`M`.
 
-The proof is Zermelo's. Choice in `M` gives a function `c ∈ M` choosing, for each subset `S ∈ M` of
-`E` other than `E`, an element of `E` outside `S` (`ZFSet.IsTransitive.exists_mem_isFunc_subset`).
-The sets enumerated by `c` before an ordinal `α`, defined by the `∈`-recursion
-`A(y) = ⋃_{z ∈ y} (A(z) ∪ {c(A(z))})`, consist of the values `c(A(β))` for `β < α`, which are
-distinct. The recursion step is definable over `M`, so `M` contains `A(α)` for each of its
-ordinals `α`, and the graph of `A` is definable over `M`
-(`ZFSet.IsTransitive.apply_mem_of_recursion`). If `A(α)` were different from `E` for every ordinal
-`α` of `M`, then the value `c(A(α))` would be defined for each of them, and Replacement in `M`,
-applied to `E` and the inverse of `α ↦ c(A(α))`, would put the set of all ordinals of `M`, which
-has the rank of `M`, inside an element of `M`. Hence `A(λ) = E` for some ordinal `λ` of `M`, and
-`E` injects into `λ` by sending `c(A(α))` to `α`.
+The proof is Zermelo's. Choice in $`M` gives a function $`c \in M` choosing, for each subset
+$`S \in M` of $`E` other than $`E`, an element of $`E` outside $`S`
+({name}`ZFSet.IsTransitive.exists_mem_isFunc_subset`). The sets enumerated by $`c` before an ordinal
+$`\alpha`, defined by the $`\in`-recursion $`A(y) = \bigcup_{z \in y} (A(z) \cup \{c(A(z))\})`,
+consist of the values $`c(A(\beta))` for $`\beta < \alpha`, which are distinct. The recursion step
+is definable over $`M`, so $`M` contains $`A(\alpha)` for each of its ordinals $`\alpha`, and the
+graph of $`A` is definable over $`M` ({name}`ZFSet.IsTransitive.apply_mem_of_recursion`). If
+$`A(\alpha)` were different from $`E` for every ordinal $`\alpha` of $`M`, then the value
+$`c(A(\alpha))` would be defined for each of them, and Replacement in $`M`, applied to $`E` and the
+inverse of $`\alpha \mapsto c(A(\alpha))`, would put the set of all ordinals of $`M`, which has the
+rank of $`M`, inside an element of $`M`. Hence $`A(\lambda) = E` for some ordinal $`\lambda` of
+$`M`, and $`E` injects into $`\lambda` by sending $`c(A(\alpha))` to $`\alpha`.
 
 ## Main declarations
 
-* `ZFSet.IsTransitive.exists_mem_isInjFunc_toZFSet`: **the well-ordering theorem in a transitive
-  model of ZFC**, every element of the model injects into one of its ordinals by an injection in
-  the model.
-* `ZFSet.IsTransitive.realize_choice_of_forall_exists_mem_isInjFunc`: a transitive set satisfying
-  Separation and Union, each of whose elements injects into an ordinal by an injection in the set,
-  satisfies Choice.
-* `ZFSet.IsTransitive.realize_choice_iff`: a transitive model of ZF satisfies Choice exactly when
-  each of its elements injects in this way into one of its ordinals.
+* {forward}`ZFSet.IsTransitive.exists_mem_isInjFunc_toZFSet`: *the well-ordering theorem in a
+  transitive model of ZFC*, every element of the model injects into one of its ordinals by an
+  injection in the model.
+* {forward}`ZFSet.IsTransitive.realize_choice_of_forall_exists_mem_isInjFunc`: a transitive set
+  satisfying Separation and Union, each of whose elements injects into an ordinal by an injection in
+  the set, satisfies Choice.
+* {forward}`ZFSet.IsTransitive.realize_choice_iff`: a transitive model of ZF satisfies Choice
+  exactly when each of its elements injects in this way into one of its ordinals.
 
 ## References
 
-* Ernst Zermelo, *Beweis, daß jede Menge wohlgeordnet werden kann*, Mathematische Annalen 59
+* Ernst Zermelo, _Beweis, daß jede Menge wohlgeordnet werden kann_, Mathematische Annalen 59
   (1904), the well-ordering theorem from a choice function.
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Theorem 5.1 (the
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Theorem 5.1 (the
   well-ordering theorem) and Chapter 14 (Choice in a generic extension, from a well-ordering of the
   names in the ground model).
-* Kenneth Kunen, *Set Theory*, Studies in Logic 34, College Publications (2011), Section I.12 (the
+* Kenneth Kunen, _Set Theory_, Studies in Logic 34, College Publications (2011), Section I.12 (the
   well-ordering theorem from the Axiom of Choice) and Chapter II.4 (functions defined by
   recursion in transitive models).
 -/
@@ -73,14 +78,16 @@ variable {M E c : ZFSet.{u}}
 
 /-! ### The sets enumerated by a choice function -/
 
-/-- The step of the enumeration of `E` by a function `c` on subsets of `E`: from the set `C` of the
-sets enumerated so far, it forms their union together with the values of `c` at them. -/
+/-- The step of the enumeration of {lean}`E` by a function {lean}`c` on subsets of {lean}`E`: from
+the set {lean}`C` of the sets enumerated so far, it forms their union together with the values of
+{lean}`c` at them. -/
 private noncomputable def enumStep (E c C : ZFSet.{u}) : ZFSet.{u} :=
   ⋃₀ C ∪ E.sep fun b ↦ ∃ S ∈ C, pair S b ∈ c
 
-/-- The sets enumerated by `c`: `enum E c y` is defined by `∈`-recursion as the union of the sets
-`enum E c z`, for `z ∈ y`, with the values of `c` at these sets. At a von Neumann ordinal `α` it
-consists of the values of `c` at the sets enumerated before `α`. -/
+/-- The sets enumerated by {lean}`c`: {lean}`enum E c y` is defined by $`\in`-recursion as the union
+of the sets $`\operatorname{enum}(E, c, z)`, for $`z \in y`, with the values of {lean}`c` at these
+sets. At a von Neumann ordinal $`\alpha` it consists of the values of {lean}`c` at the sets
+enumerated before $`\alpha`. -/
 private noncomputable def enum (E c : ZFSet.{u}) (y : ZFSet.{u}) : ZFSet.{u} :=
   enumStep E c (range fun z : y ↦ enum E c z.val)
 termination_by y
@@ -91,8 +98,8 @@ private theorem enum_eq (y : ZFSet.{u}) :
     enum E c y = enumStep E c (range fun z : y ↦ enum E c z.val) := by
   rw [enum]
 
-/-- A quantifier over the sets enumerated before a von Neumann ordinal `o` is a quantifier over
-the ordinals smaller than `o`. -/
+/-- A quantifier over the sets enumerated before a von Neumann ordinal {lean}`o` is a quantifier
+over the ordinals smaller than {lean}`o`. -/
 private theorem exists_mem_range_enum_iff {o : Ordinal.{u}} {p : ZFSet.{u} → Prop} :
     (∃ S ∈ range (fun z : o.toZFSet ↦ enum E c z.val), p S) ↔
       ∃ a < o, p (enum E c a.toZFSet) := by
@@ -105,13 +112,13 @@ private theorem exists_mem_range_enum_iff {o : Ordinal.{u}} {p : ZFSet.{u} → P
 
 section Choice
 
-/-! Throughout, `c` relates a set `S` only to elements of `E` outside `S`. -/
+/-! Throughout, $`c` relates a set $`S` only to elements of $`E` outside $`S`. -/
 
 variable (hc : ∀ S b, pair S b ∈ c → b ∈ E ∧ b ∉ S)
 include hc
 
-/-- At a von Neumann ordinal `o`, the sets enumerated by `c` consist of the values of `c` at the
-sets enumerated before `o`. -/
+/-- At a von Neumann ordinal {lean}`o`, the sets enumerated by {lean}`c` consist of the values of
+{lean}`c` at the sets enumerated before {lean}`o`. -/
 private theorem mem_enum_toZFSet_iff {o : Ordinal.{u}} {b : ZFSet.{u}} :
     b ∈ enum E c o.toZFSet ↔ ∃ a < o, pair (enum E c a.toZFSet) b ∈ c := by
   induction o using WellFoundedLT.induction generalizing b with
@@ -126,13 +133,14 @@ private theorem mem_enum_toZFSet_iff {o : Ordinal.{u}} {b : ZFSet.{u}} :
     · rintro ⟨a, ha, hb⟩
       exact Or.inr ⟨(hc _ _ hb).1, a, ha, hb⟩
 
-/-- The sets enumerated by `c` at von Neumann ordinals are subsets of `E`. -/
+/-- The sets enumerated by {lean}`c` at von Neumann ordinals are subsets of {lean}`E`. -/
 private theorem enum_toZFSet_subset (o : Ordinal.{u}) : enum E c o.toZFSet ⊆ E := fun _ hb ↦ by
   obtain ⟨a, -, hb⟩ := (mem_enum_toZFSet_iff hc).1 hb
   exact (hc _ _ hb).1
 
-/-- The values of `c` at the sets enumerated at distinct ordinals are distinct: a value at the
-sets enumerated before `a` is enumerated before every larger ordinal, where `c` avoids it. -/
+/-- The values of {lean}`c` at the sets enumerated at distinct ordinals are distinct: a value at the
+sets enumerated before {lean}`a` is enumerated before every larger ordinal, where {lean}`c` avoids
+it. -/
 private theorem eq_of_pair_enum_mem {a a' : Ordinal.{u}} {b : ZFSet.{u}}
     (h : pair (enum E c a.toZFSet) b ∈ c) (h' : pair (enum E c a'.toZFSet) b ∈ c) : a = a' := by
   rcases lt_trichotomy a a' with ha | rfl | ha
@@ -144,9 +152,9 @@ end Choice
 
 /-! ### The enumeration in a transitive model -/
 
-/-- The ordinal indexing a value of `c` in the enumeration: the union of the von Neumann ordinals
-`α` of `M` at which `b` is the value of `c` at the sets enumerated before `α`. It is that ordinal
-when there is one, and the empty set otherwise. -/
+/-- The ordinal indexing a value of {lean}`c` in the enumeration: the union of the von Neumann
+ordinals $`\alpha` of {lean}`M` at which {lean}`b` is the value of {lean}`c` at the sets enumerated
+before $`\alpha`. It is that ordinal when there is one, and the empty set otherwise. -/
 private noncomputable def enumIndex (M E c b : ZFSet.{u}) : ZFSet.{u} :=
   ⋃₀ (M.sep fun a ↦ a = (rank a).toZFSet ∧ pair (enum E c a) b ∈ c)
 
@@ -156,8 +164,8 @@ variable (hM : M.IsTransitive) [M ⊨ Theory.zf] (hE : E ∈ M) (hcM : c ∈ M)
 include hM hE hcM
 
 omit [M ⊨ Theory.zf] in
-/-- In a transitive set containing `E` and `c`, the graph of the step of the enumeration, taken
-as a function of an ignored argument `v 0` and of `C = v 1`, is definable. -/
+/-- In a transitive set containing {lean}`E` and {lean}`c`, the graph of the step of the
+enumeration, taken as a function of an ignored argument $`v(0)` and of $`C = v(1)`, is definable. -/
 private theorem definable_eq_enumStep :
     (Set.univ : Set M).Definable Language.set
       {v : Fin 3 → M | (v 2 : ZFSet.{u}) = enumStep E c (v 1)} := by
@@ -185,20 +193,20 @@ private theorem definable_eq_enumStep :
   simp only [enumStep, mem_union, mem_sUnion, mem_sep, Subtype.exists, exists_prop,
     hM.exists_mem_and_iff_exists_mem (v 1).prop]
 
-/-- A transitive model of ZF containing `E` and `c` is closed under the step of the
+/-- A transitive model of ZF containing {lean}`E` and {lean}`c` is closed under the step of the
 enumeration. -/
 private theorem enumStep_mem {C : ZFSet.{u}} (hC : C ∈ M) : enumStep E c C ∈ M :=
   hM.union_mem (hM.sUnion_mem hC) (hM.sep_mem_of_definable
     (hM.definable_exists_mem hC (hM.definable_pair_mem_const hcM _ _)) hE)
 
-/-- A transitive model of ZF containing `E` and `c` contains the sets they enumerate at its
-elements. -/
+/-- A transitive model of ZF containing {lean}`E` and {lean}`c` contains the sets they enumerate at
+its elements. -/
 private theorem enum_mem {y : ZFSet.{u}} (hy : y ∈ M) : enum E c y ∈ M :=
   hM.apply_mem_of_recursion enum_eq (definable_eq_enumStep hM hE hcM)
     (fun _ _ _ hC ↦ enumStep_mem hM hE hcM hC) hy
 
-/-- In a transitive model of ZF containing `E` and `c`, the condition that `v j` is the value of
-`c` at the set enumerated at `v i` is definable. -/
+/-- In a transitive model of ZF containing {lean}`E` and {lean}`c`, the condition that $`v(j)` is
+the value of {lean}`c` at the set enumerated at $`v(i)` is definable. -/
 private theorem definable_pair_enum_mem {α : Type*} (i j : α) :
     (Set.univ : Set M).Definable Language.set
       {v : α → M | pair (enum E c (v i)) (v j : ZFSet.{u}) ∈ c} := by
@@ -216,8 +224,8 @@ private theorem definable_pair_enum_mem {α : Type*} (i j : α) :
   rintro ⟨S, hS, h⟩
   rwa [hS] at h
 
-/-- In a transitive model of ZF containing `E` and `c`, the graph of `enumIndex` is
-definable. -/
+/-- In a transitive model of ZF containing {lean}`E` and {lean}`c`, the graph of {name}`enumIndex`
+is definable. -/
 private theorem definable_eq_enumIndex :
     (Set.univ : Set M).Definable Language.set
       {v : Fin 2 → M | (v 1 : ZFSet.{u}) = enumIndex M E c (v 0)} := by
@@ -244,8 +252,8 @@ variable (hc : ∀ S b, pair S b ∈ c → b ∈ E ∧ b ∉ S)
 include hc
 
 omit hE hcM in
-/-- When `b` is the value of `c` at the sets enumerated before an ordinal `o` of `M`, the ordinal
-indexing `b` is `o`. -/
+/-- When {lean}`b` is the value of {lean}`c` at the sets enumerated before an ordinal {lean}`o` of
+{lean}`M`, the ordinal indexing {lean}`b` is {lean}`o`. -/
 private theorem enumIndex_eq {o : Ordinal.{u}} (ho : o < rank M) {b : ZFSet.{u}}
     (hb : pair (enum E c o.toZFSet) b ∈ c) : enumIndex M E c b = o.toZFSet := by
   ext t
@@ -273,9 +281,10 @@ private theorem enumIndex_mem (b : ZFSet.{u}) : enumIndex M E c b ∈ M := by
     rw [ha] at haM
     exact (hM.toZFSet_mem_iff _).1 haM
 
-/-- **The enumeration exhausts `E`.** If `c` is defined at every subset of `E` that belongs to `M`
-other than `E`, then `E` is the set enumerated at some ordinal of `M`. Otherwise the inverse of
-the enumeration would map an element of `M`, a subset of `E`, onto all the ordinals of `M`. -/
+/-- *The enumeration exhausts {lean}`E`.* If {lean}`c` is defined at every subset of {lean}`E` that
+belongs to {lean}`M` other than {lean}`E`, then {lean}`E` is the set enumerated at some ordinal of
+{lean}`M`. Otherwise the inverse of the enumeration would map an element of {lean}`M`, a subset of
+{lean}`E`, onto all the ordinals of {lean}`M`. -/
 private theorem exists_enum_toZFSet_eq
     (hcX : ∀ S ∈ M, S ⊆ E → S ≠ E → ∃ b, pair S b ∈ c) :
     ∃ o < rank M, enum E c o.toZFSet = E := by
@@ -299,17 +308,17 @@ end Model
 
 /-! ### Selectors from injections into ordinals -/
 
-/-- The selector of a family `F` by a function `f` with ordinal values: the elements `z` of the
-union of `F` lying in a member `X` of `F` at whose elements `f` takes values no smaller than at
-`z`. The quantifiers over elements and values range over `M`, which contains them when `M` is
-transitive and contains `f`. -/
+/-- The selector of a family {lean}`F` by a function {lean}`f` with ordinal values: the elements
+$`z` of the union of {lean}`F` lying in a member $`X` of {lean}`F` at whose elements {lean}`f` takes
+values no smaller than at $`z`. The quantifiers over elements and values range over {lean}`M`, which
+contains them when {lean}`M` is transitive and contains {lean}`f`. -/
 private noncomputable def leastSelector (M F f : ZFSet.{u}) : ZFSet.{u} :=
   (⋃₀ F).sep fun z ↦ ∃ X ∈ F, z ∈ X ∧ ∀ z' : M, (z' : ZFSet.{u}) ∈ X → ∀ a a' : M,
     pair z (a : ZFSet.{u}) ∈ f → pair (z' : ZFSet.{u}) (a' : ZFSet.{u}) ∈ f →
       (a : ZFSet.{u}) ⊆ (a' : ZFSet.{u})
 
-/-- Each nonempty member `X` of `F` contains an element of the selector: one at which `f` takes its
-least value on `X`. -/
+/-- Each nonempty member {lean}`X` of {lean}`F` contains an element of the selector: one at which
+{lean}`f` takes its least value on {lean}`X`. -/
 private theorem exists_mem_leastSelector {F f X : ZFSet.{u}} {o : Ordinal.{u}}
     (hf : IsFunc (⋃₀ F) o.toZFSet f) (hX : X ∈ F) (hne : X.Nonempty) :
     ∃ z ∈ X, z ∈ leastSelector M F f := by
@@ -330,8 +339,9 @@ section WellOrdering
 variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
-/-- In a transitive model `M` of ZF satisfying Choice, an element `E` of `M` has a function
-`c ∈ M` choosing, at each subset `S ∈ M` of `E` other than `E`, an element of `E` outside `S`. -/
+/-- In a transitive model {lean}`M` of ZF satisfying Choice, an element {lean}`E` of {lean}`M` has a
+function $`c \in M` choosing, at each subset $`S \in M` of {lean}`E` other than {lean}`E`, an
+element of {lean}`E` outside $`S`. -/
 private theorem exists_mem_choice (hC : M ⊨ set.choice) (hE : E ∈ M) :
     ∃ c ∈ M, (∀ S b, pair S b ∈ c → b ∈ E ∧ b ∉ S) ∧
       (∀ S b b', pair S b ∈ c → pair S b' ∈ c → b = b') ∧
@@ -360,9 +370,10 @@ private theorem exists_mem_choice (hC : M ⊨ set.choice) (hE : E ∈ M) :
   obtain ⟨b, -, hb⟩ := hcf.exists_mem hS
   exact ⟨b, hb⟩
 
-/-- **The well-ordering theorem in a transitive model of ZFC.** Let `M` be a transitive model of
-ZF satisfying the Axiom of Choice. Each element `E` of `M` injects into an ordinal of `M`, a von
-Neumann ordinal smaller than the rank of `M`, by an injection whose graph belongs to `M`. -/
+/-- *The well-ordering theorem in a transitive model of ZFC.* Let {lean}`M` be a transitive model of
+ZF satisfying the Axiom of Choice. Each element {lean}`E` of {lean}`M` injects into an ordinal of
+{lean}`M`, a von Neumann ordinal smaller than the rank of {lean}`M`, by an injection whose graph
+belongs to {lean}`M`. -/
 theorem IsTransitive.exists_mem_isInjFunc_toZFSet (hC : M ⊨ set.choice) (hE : E ∈ M) :
     ∃ o < rank M, ∃ f ∈ M, IsInjFunc E o.toZFSet f := by
   obtain ⟨c, hcM, hc, hcu, hcX⟩ := exists_mem_choice hM hC hE
@@ -400,7 +411,7 @@ end WellOrdering
 
 section ChoiceOfWellOrdering
 
-/-! The converse needs only Separation and Union in `M`. -/
+/-! The converse needs only Separation and Union in $`M`. -/
 
 variable (hM : M.IsTransitive)
   (hsep : ∀ n (φ : Language.set.Formula (Fin n ⊕ Fin 1)), M ⊨ set.separation φ)
@@ -408,8 +419,8 @@ variable (hM : M.IsTransitive)
 include hM
 
 include hsep hU in
-/-- In a transitive set satisfying Separation and Union and containing `F` and `f`, the selector of
-`F` by `f` is an element of the set. -/
+/-- In a transitive set satisfying Separation and Union and containing {lean}`F` and {lean}`f`, the
+selector of {lean}`F` by {lean}`f` is an element of the set. -/
 private theorem leastSelector_mem {F f : ZFSet.{u}} (hF : F ∈ M) (hfM : f ∈ M) :
     leastSelector M F f ∈ M :=
   hM.sep_mem_of_definable_of_separation hsep
@@ -420,8 +431,9 @@ private theorem leastSelector_mem {F f : ZFSet.{u}} (hF : F ∈ M) (hfM : f ∈ 
             (hM.definable_pair_mem_const hfM _ _).ofPred_imp (hM.definable_subset _ _ _))
     (hM.sUnion_mem_of_union hsep hU hF)
 
-/-- For a family `F` of pairwise disjoint sets, at an element `z` of the selector lying in a member
-`X` of `F`, the value of `f` is at most its value at each element of `X`. -/
+/-- For a family {lean}`F` of pairwise disjoint sets, at an element {lean}`z` of the selector lying
+in a member {lean}`X` of {lean}`F`, the value of {lean}`f` is at most its value at each element of
+{lean}`X`. -/
 private theorem le_of_mem_leastSelector {F f X z z' : ZFSet.{u}} (hfM : f ∈ M)
     (hdisj : ∀ X ∈ F, ∀ Y ∈ F, (∃ z ∈ X, z ∈ Y) → X = Y) (hX : X ∈ F)
     (hz : z ∈ leastSelector M F f) (hzX : z ∈ X) (hz'X : z' ∈ X) {a a' : Ordinal.{u}}
@@ -434,10 +446,11 @@ private theorem le_of_mem_leastSelector {F f X z z' : ZFSet.{u}} (hfM : f ∈ M)
     ⟨_, hM.mem_of_pair_mem_right hfa⟩ ⟨_, hM.mem_of_pair_mem_right hfa'⟩ ha ha'
 
 include hsep hU in
-/-- **Choice from well-orderings in a transitive set.** If each element of a transitive set `M`
+/-- *Choice from well-orderings in a transitive set.* If each element of a transitive set {lean}`M`
 satisfying Separation and Union injects into a von Neumann ordinal by an injection whose graph
-belongs to `M`, then `M` satisfies the Axiom of Choice: from each member of a family of nonempty
-pairwise disjoint sets, the injection on their union selects the element with the least value. -/
+belongs to {lean}`M`, then {lean}`M` satisfies the Axiom of Choice: from each member of a family of
+nonempty pairwise disjoint sets, the injection on their union selects the element with the least
+value. -/
 theorem IsTransitive.realize_choice_of_forall_exists_mem_isInjFunc
     (h : ∀ E ∈ M, ∃ o : Ordinal.{u}, ∃ f ∈ M, IsInjFunc E o.toZFSet f) : M ⊨ set.choice := by
   refine set.realize_choice.2 fun F hne hdisj ↦ ?_
@@ -462,9 +475,9 @@ theorem IsTransitive.realize_choice_of_forall_exists_mem_isInjFunc
 
 end ChoiceOfWellOrdering
 
-/-- **Choice in a transitive model of ZF.** A transitive model `M` of ZF satisfies the Axiom of
-Choice exactly when each of its elements injects into an ordinal of `M` by an injection whose graph
-belongs to `M`. -/
+/-- *Choice in a transitive model of ZF.* A transitive model {lean}`M` of ZF satisfies the Axiom of
+Choice exactly when each of its elements injects into an ordinal of {lean}`M` by an injection whose
+graph belongs to {lean}`M`. -/
 theorem IsTransitive.realize_choice_iff (hM : M.IsTransitive) [M ⊨ Theory.zf] :
     M ⊨ set.choice ↔ ∀ E ∈ M, ∃ o < rank M, ∃ f ∈ M, IsInjFunc E o.toZFSet f :=
   ⟨fun hC _ hE ↦ hM.exists_mem_isInjFunc_toZFSet hC hE,

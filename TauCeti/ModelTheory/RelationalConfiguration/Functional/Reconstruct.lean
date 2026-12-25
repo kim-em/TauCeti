@@ -7,41 +7,44 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.Functional.Coding
 public import TauCeti.ModelTheory.Infinitary.GraphTranslation.Reconstruct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph codes, the graph axioms and the reconstruction
 
-The graph code of a functional configuration `F` is the code of the graph expansion of its decoded
-structure (`TauCeti.FunctionalConfiguration.toStructure_graphCode`). This file compares the range
-of the graph code, and the configuration read off a graph code, with the model-theoretic
+The graph code of a functional configuration $`F` is the code of the graph expansion of its decoded
+structure ({name}`TauCeti.FunctionalConfiguration.toStructure_graphCode`). This file compares the
+range of the graph code, and the configuration read off a graph code, with the model-theoretic
 description of the same objects by the graph axioms and the reconstruction of a structure from the
 graphs of its functions.
 
 * A code of the graph language is a graph code exactly when its decoded structure is a model of
   the graph axioms of all function symbols: totality and functionality of every graph relation.
   So the range of the graph code is the class of models of these axioms.
-* On a nonempty carrier, decoding the functional configuration read off a graph code `c` (the
-  inverse image of `c` under the graph code) gives the reconstruction
-  `FirstOrder.Language.reconstructStructure` of the decoded structure of `c`: relations are read
-  from the base relations and each function from its graph.
-* On a graph code, the relational translation of an `L_{ω₁ω}` formula holds in the decoded
-  structure exactly when the formula holds in the decoded functional configuration.
+* On a nonempty carrier, decoding the functional configuration read off a graph code $`c` (the
+  inverse image of $`c` under the graph code) gives the reconstruction
+  {name}`FirstOrder.Language.reconstructStructure` of the decoded structure of $`c`: relations are
+  read from the base relations and each function from its graph.
+* On a graph code, the relational translation of an $`L_{\omega_1\omega}` formula holds in the
+  decoded structure exactly when the formula holds in the decoded functional configuration.
 
 ## Main results
 
-* `TauCeti.FunctionalConfiguration.isGraphCode_iff_model_graphAxioms` and
-  `TauCeti.FunctionalConfiguration.range_graphCode_eq_setOf_model_graphAxioms`: the graph codes
-  are the codes whose decoded structure models the graph axioms of all function symbols.
-* `TauCeti.FunctionalConfiguration.toStructure_ofGraphCode`: the decoded structure of the
+* {forward}`TauCeti.FunctionalConfiguration.isGraphCode_iff_model_graphAxioms` and
+  {forward}`TauCeti.FunctionalConfiguration.range_graphCode_eq_setOf_model_graphAxioms`: the graph
+  codes are the codes whose decoded structure models the graph axioms of all function symbols.
+* {forward}`TauCeti.FunctionalConfiguration.toStructure_ofGraphCode`: the decoded structure of the
   functional configuration read off a graph code is the reconstruction of the decoded structure of
   the code.
-* `TauCeti.FunctionalConfiguration.realize_relationalize_iff_realize_ofGraphCode`: on a graph
-  code, the relational translation of a formula holds exactly when the formula holds in the
+* {forward}`TauCeti.FunctionalConfiguration.realize_relationalize_iff_realize_ofGraphCode`: on a
+  graph code, the relational translation of a formula holds exactly when the formula holds in the
   decoded functional configuration.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995, §16.C (function symbols
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer, 1995, §16.C (function symbols
   coded by their graphs in the space of countable structures).
 -/
 
@@ -64,7 +67,7 @@ theorem isGraphCode_iff_model_graphAxioms {c : RelationalConfiguration L.graphLa
   rw [model_graphAxioms_iff, isGraphCode_iff]
   simp only [mem_univ, forall_const, Sigma.forall, RelationalConfiguration.toStructure_relMap]
 
-/-- **The range of the graph code** is the class of codes whose decoded structure is a model of
+/-- *The range of the graph code* is the class of codes whose decoded structure is a model of
 the graph axioms of all function symbols. -/
 theorem range_graphCode_eq_setOf_model_graphAxioms :
     range (graphCode (L := L) (V := V)) =
@@ -72,11 +75,11 @@ theorem range_graphCode_eq_setOf_model_graphAxioms :
   ext c
   rw [mem_range_graphCode_iff, isGraphCode_iff_model_graphAxioms, mem_ofPred_eq]
 
-/-- **Decoding the inverse of the graph code is reconstruction.** On a nonempty carrier, the
-decoded structure of the functional configuration read off a graph code `c` is the reconstruction
-of the decoded structure of `c`: the base relations of `c` interpret the relation symbols, and the
-graph relation of each function symbol, a total function by the graph axioms, interprets that
-symbol. -/
+/-- *Decoding the inverse of the graph code is reconstruction.* On a nonempty carrier, the decoded
+structure of the functional configuration read off a graph code {lean}`c` is the reconstruction of
+the decoded structure of {lean}`c`: the base relations of {lean}`c` interpret the relation symbols,
+and the graph relation of each function symbol, a total function by the graph axioms, interprets
+that symbol. -/
 theorem toStructure_ofGraphCode [Nonempty V]
     (c : {c : RelationalConfiguration L.graphLanguage V // IsGraphCode c}) :
     (ofGraphCode c).toStructure = @reconstructStructure L V c.val.toStructure _ := by
@@ -84,9 +87,9 @@ theorem toStructure_ofGraphCode [Nonempty V]
   let := (ofGraphCode c).toStructure
   exact reconstructStructure_graphExpansion.symm
 
-/-- **Formulas on graph codes.** The relational translation of an `L_{ω₁ω}` formula holds in the
-decoded structure of a graph code `c` exactly when the formula holds in the decoded structure of
-the functional configuration read off `c`. -/
+/-- *Formulas on graph codes.* The relational translation of an $`L_{\omega_1\omega}` formula holds
+in the decoded structure of a graph code {lean}`c` exactly when the formula holds in the decoded
+structure of the functional configuration read off {lean}`c`. -/
 theorem realize_relationalize_iff_realize_ofGraphCode
     (c : {c : RelationalConfiguration L.graphLanguage V // IsGraphCode c}) {α : Type*} {n : ℕ}
     (φ : L.BoundedFormulaω α n) (v : α → V) (xs : Fin n → V) :

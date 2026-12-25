@@ -8,72 +8,80 @@ module
 public import TauCeti.ModelTheory.Infinitary.NegationClosed
 import Mathlib.ModelTheory.Encoding
 import TauCeti.ModelTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Formation-closed fragments of `L_{ω₁ω}`
+# Formation-closed fragments of $`L_{\omega_1\omega}`
 
-A fragment of `L_{ω₁ω}` is only required to be closed under taking components. A
-**formation-closed** fragment is also closed under forming formulas: it contains every atomic
-formula and `⊥` at every arity, and it is closed under implication, universal quantification and
-relabelling of bound positions (`BoundedFormulaInf.mapBound`, which includes weakening
-`BoundedFormulaInf.castLE`). Formation-closed fragments play the role of the fragments of Marker's
-*Lectures on Infinitary Model Theory*; they are the fragments over which consistency properties
-built from satisfiable theories and the omitting types theorem are set up, since forming the
-negation, the existential closure or a relabelling of a member must stay inside the fragment.
+A fragment of $`L_{\omega_1\omega}` is only required to be closed under taking components. A
+*formation-closed* fragment is also closed under forming formulas: it contains every atomic formula
+and $`\bot` at every arity, and it is closed under implication, universal quantification and
+relabelling of bound positions
+({name (full := FirstOrder.Language.BoundedFormulaInf.mapBound)}`BoundedFormulaInf.mapBound`, which
+includes weakening
+{name (full := FirstOrder.Language.BoundedFormulaInf.castLE)}`BoundedFormulaInf.castLE`).
+Formation-closed fragments play the role of the fragments of Marker's _Lectures on Infinitary Model
+Theory_; they are the fragments over which consistency properties built from satisfiable theories
+and the omitting types theorem are set up, since forming the negation, the existential closure or a
+relabelling of a member must stay inside the fragment.
 
 Marker's fragments are also closed under a formal negation and under substitution of terms. The
-syntax here has no formal negation: `¬φ` is `φ.imp ⊥`, so closure under implication and
-containing `⊥` already give closure under negation. Closure under substitution of terms does not
-follow from the other conditions (substituting into a countable conjunction of members need not
-give a member), and it is not imposed because nothing built on formation-closed fragments here
-uses it.
+syntax here has no formal negation: $`\neg\varphi` is $`\varphi \to \bot`, so closure under
+implication and containing $`\bot` already give closure under negation. Closure under substitution
+of terms does not follow from the other conditions (substituting into a countable conjunction of
+members need not give a member), and it is not imposed because nothing built on formation-closed
+fragments here uses it.
 
 Unlike a fragment, a formation-closed fragment determines the size of the language: every function
 and relation symbol occurs in an atomic member. So a formation-closed fragment has at least as many
 members as there are function symbols, and at least as many as there are relation symbols, and the
 formation closure of a countable fragment is countable exactly over languages with countably many
 function and relation symbols. A formation-closed fragment is also infinite, whatever the
-language: formulas are tagged with their arity, so the members `⊥` at different arities are
+language: formulas are tagged with their arity, so the members $`\bot` at different arities are
 distinct.
 
 ## Main definitions
 
-* `FirstOrder.Language.Fragment.FormationClosed`: a fragment containing the atomic formulas and
-  `⊥` and closed under implication, universal quantification and relabelling.
-* `FirstOrder.Language.Fragment.formationClosure`: the closure operator sending a fragment to the
-  least formation-closed fragment containing it.
+* {forward}`FirstOrder.Language.Fragment.FormationClosed`: a fragment containing the atomic formulas
+  and $`\bot` and closed under implication, universal quantification and relabelling.
+* {forward}`FirstOrder.Language.Fragment.formationClosure`: the closure operator sending a fragment
+  to the least formation-closed fragment containing it.
 
 ## Main results
 
-* `FirstOrder.Language.Fragment.FormationClosed.not_mem_iff`,
-  `FirstOrder.Language.Fragment.FormationClosed.ex_mem`,
-  `FirstOrder.Language.Fragment.FormationClosed.alls_mem` and their companions: the derived
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.not_mem_iff`,
+  {forward}`FirstOrder.Language.Fragment.FormationClosed.ex_mem`,
+  {forward}`FirstOrder.Language.Fragment.FormationClosed.alls_mem` and their companions: the derived
   connectives and quantifier closures of members are members.
-* `FirstOrder.Language.Fragment.FormationClosed.negationClosed` and
-  `FirstOrder.Language.Fragment.negationClosure_le_formationClosure`: a formation-closed fragment
-  is negation-closed, so the negation closure lies below the formation closure.
-* `FirstOrder.Language.Fragment.isClosed_formationClosure`: the closed fragments of the formation
-  closure are the formation-closed ones.
-* `FirstOrder.Language.Fragment.formationClosure_countable`: over a language with countably many
-  function and relation symbols, a countable fragment has a countable formation closure.
-* `FirstOrder.Language.Fragment.FormationClosed.aleph0_le_mk`: a formation-closed fragment is
-  infinite.
-* `FirstOrder.Language.Fragment.FormationClosed.lift_mk_functions_le` and
-  `FirstOrder.Language.Fragment.FormationClosed.lift_mk_relations_le`: a formation-closed fragment
-  has at least as many members as there are function symbols, and as there are relation symbols.
-* `FirstOrder.Language.Fragment.FormationClosed.countable_functions` and
-  `FirstOrder.Language.Fragment.FormationClosed.countable_relations`: conversely, a countable
-  formation-closed fragment forces countably many function and relation symbols.
-* `FirstOrder.Language.BoundedFormulaInf.countable_setOf_isAtomic`: over a countable language and
-  countably many free variables, there are countably many atomic formulas of each arity.
-* `FirstOrder.Language.Fragment.FormationClosed.comap`,
-  `FirstOrder.Language.LEquiv.formationClosed_map_iff` and
-  `FirstOrder.Language.LEquiv.map_formationClosure`: formation closure pulls back along any
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.negationClosed` and
+  {forward}`FirstOrder.Language.Fragment.negationClosure_le_formationClosure`: a formation-closed
+  fragment is negation-closed, so the negation closure lies below the formation closure.
+* {forward}`FirstOrder.Language.Fragment.isClosed_formationClosure`: the closed fragments of the
+  formation closure are the formation-closed ones.
+* {forward}`FirstOrder.Language.Fragment.formationClosure_countable`: over a language with countably
+  many function and relation symbols, a countable fragment has a countable formation closure.
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.aleph0_le_mk`: a formation-closed fragment
+  is infinite.
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.lift_mk_functions_le` and
+  {forward}`FirstOrder.Language.Fragment.FormationClosed.lift_mk_relations_le`: a formation-closed
+  fragment has at least as many members as there are function symbols, and as there are relation
+  symbols.
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.countable_functions` and
+  {forward}`FirstOrder.Language.Fragment.FormationClosed.countable_relations`: conversely, a
+  countable formation-closed fragment forces countably many function and relation symbols.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.countable_setOf_isAtomic`: over a countable
+  language and countably many free variables, there are countably many atomic formulas of each
+  arity.
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.comap`,
+  {forward}`FirstOrder.Language.LEquiv.formationClosed_map_iff` and
+  {forward}`FirstOrder.Language.LEquiv.map_formationClosure`: formation closure pulls back along any
   language homomorphism and is preserved and reflected by language equivalences.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 1.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 1.
 -/
 
 public section
@@ -89,7 +97,7 @@ variable {L : Language.{u, v}}
 namespace BoundedFormulaInf
 
 /-- Over a language with countably many function and relation symbols and a countable type of
-free variables, there are countably many atomic formulas with `n` bound positions. -/
+free variables, there are countably many atomic formulas with {lean}`n` bound positions. -/
 theorem countable_setOf_isAtomic {ι : Type uι} {α : Type u'} {n : ℕ} [Countable α]
     [Countable (Σ l, L.Functions l)] [Countable (Σ l, L.Relations l)] :
     {φ : L.BoundedFormulaInf ι α n | φ.IsAtomic}.Countable := by
@@ -108,11 +116,11 @@ namespace Fragment
 
 open BoundedFormulaInf
 
-/-- A fragment is **formation-closed** when it contains every atomic formula and `⊥` at every
+/-- A fragment is *formation-closed* when it contains every atomic formula and $`\bot` at every
 arity, and is closed under implication, universal quantification and relabelling of bound
 positions. -/
 structure FormationClosed (A : Fragment L) : Prop where
-  /-- `⊥` is a member at every arity. -/
+  /-- {lean}`(⊥ : L.BoundedFormulaω Empty n)` is a member at every arity. -/
   bot_mem (n : ℕ) : (⟨n, ⊥⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A
   /-- Every atomic formula is a member. -/
   atomic_mem {n : ℕ} {φ : L.BoundedFormulaω Empty n} (h : φ.IsAtomic) :
@@ -162,7 +170,8 @@ theorem not_mem_iff {φ : L.BoundedFormulaω Empty n} :
 theorem negationClosed : A.NegationClosed :=
   ⟨hA.not_mem_iff.2⟩
 
-/-- `⊤` is a member of a formation-closed fragment at every arity. -/
+/-- {lean}`(⊤ : L.BoundedFormulaω Empty n)` is a member of a formation-closed fragment at every
+arity. -/
 @[simp]
 theorem top_mem (n : ℕ) : (⟨n, ⊤⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A := by
   rw [top_def]
@@ -268,7 +277,7 @@ theorem castLE_mem {m : ℕ} {φ : L.BoundedFormulaω Empty m} (hmn : m ≤ n)
   exact hA.mapBound_mem _ h
 
 open Cardinal in
-/-- **A formation-closed fragment is infinite.** It contains `⊥` at every arity, and these
+/-- *A formation-closed fragment is infinite.* It contains $`\bot` at every arity, and these
 members are distinct because each formula is tagged with its arity. -/
 theorem aleph0_le_mk : ℵ₀ ≤ #A := by
   have h : Function.Injective fun n : ℕ => (⟨⟨n, ⊥⟩, hA.bot_mem n⟩ : A) := fun m n h => by
@@ -276,9 +285,9 @@ theorem aleph0_le_mk : ℵ₀ ≤ #A := by
   simpa using lift_mk_le_lift_mk_of_injective h
 
 open Cardinal in
-/-- **The function symbols are absorbed by a formation-closed fragment.** There are at most as many
-function symbols as members: a symbol `f` of arity `l` is recovered from the atomic member
-`f(x₀, …, xₗ₋₁) = f(x₀, …, xₗ₋₁)`. -/
+/-- *The function symbols are absorbed by a formation-closed fragment.* There are at most as many
+function symbols as members: a symbol $`f` of arity $`l` is recovered from the atomic member
+$`f(x_0, \ldots, x_{l-1}) = f(x_0, \ldots, x_{l-1})`. -/
 theorem lift_mk_functions_le : lift.{v} #(Σ l, L.Functions l) ≤ #A := by
   -- the term applying a function symbol to its bound positions
   let t : (Σ l, L.Functions l) → Σ l, L.Term (Empty ⊕ Fin l) :=
@@ -300,9 +309,9 @@ theorem countable_functions (hc : (A : Set (Σ n, L.BoundedFormulaω Empty n)).C
   mk_le_aleph0_iff.1 (lift_le_aleph0.1 (hA.lift_mk_functions_le.trans hc.le_aleph0))
 
 open Cardinal in
-/-- **The relation symbols are absorbed by a formation-closed fragment.** There are at most as many
-relation symbols as members: a symbol `R` of arity `l` is recovered from the atomic member
-`R(x₀, …, xₗ₋₁)`. -/
+/-- *The relation symbols are absorbed by a formation-closed fragment.* There are at most as many
+relation symbols as members: a symbol $`R` of arity $`l` is recovered from the atomic member
+$`R(x_0, \ldots, x_{l-1})`. -/
 theorem lift_mk_relations_le : lift.{u} #(Σ l, L.Relations l) ≤ #A := by
   have h : Function.Injective fun R : Σ l, L.Relations l =>
       (⟨⟨R.1, rel R.2 fun i => .var (.inr i)⟩, hA.atomic_mem (.rel _ _)⟩ : A) := by
@@ -347,9 +356,9 @@ theorem FormationClosed.inf {A B : Fragment L} (hA : A.FormationClosed) (hB : B.
 
 /-! ### The formation closure -/
 
-/-- The **formation closure** of a fragment: the least formation-closed fragment containing it.
-It is built with Mathlib's `ClosureOperator.ofCompletePred` from `FormationClosed.sInf`, and
-leastness, monotonicity and idempotence come from the `ClosureOperator` API. -/
+/-- The *formation closure* of a fragment: the least formation-closed fragment containing it. It is
+built with Mathlib's {name}`ClosureOperator.ofCompletePred` from {name}`FormationClosed.sInf`, and
+leastness, monotonicity and idempotence come from the {name}`ClosureOperator` API. -/
 def formationClosure : ClosureOperator (Fragment L) :=
   .ofCompletePred FormationClosed fun _ => FormationClosed.sInf
 
@@ -364,8 +373,8 @@ theorem formationClosed_formationClosure (A : Fragment L) :
     (formationClosure A).FormationClosed :=
   isClosed_formationClosure.1 (formationClosure.isClosed_closure A)
 
-/-- A formula belongs to the formation closure of `A` exactly when it belongs to every
-formation-closed fragment containing `A`. -/
+/-- A formula belongs to the formation closure of {lean}`A` exactly when it belongs to every
+formation-closed fragment containing {lean}`A`. -/
 theorem mem_formationClosure {A : Fragment L} {p : Σ n, L.BoundedFormulaω Empty n} :
     p ∈ formationClosure A ↔ ∀ B : Fragment L, B.FormationClosed → A ≤ B → p ∈ B :=
   ⟨fun hp _ hB hAB => formationClosure.closure_min hAB (isClosed_formationClosure.2 hB) hp,
@@ -380,12 +389,12 @@ theorem negationClosure_le_formationClosure (A : Fragment L) :
 /-! ### Countability of the formation closure
 
 The formation closure of a countable fragment is the union of countably many countable stages:
-start from the fragment, the atomic formulas and `⊥` at every arity, and at each stage add the
+start from the fragment, the atomic formulas and $`\bot` at every arity, and at each stage add the
 implications, universal quantifications and relabellings of members of the previous stage, closing
 under components. -/
 
 /-- One stage of formation: the implications, universal quantifications and relabellings of
-members of `X`, together with `X`, closed under components. -/
+members of {lean}`X`, together with {lean}`X`, closed under components. -/
 private def formationStep (X : Set (Σ n, L.BoundedFormulaω Empty n)) : Fragment L :=
   generated (X ∪
     (⋃ n, Set.image2 (fun φ ψ => (⟨n, φ.imp ψ⟩ : Σ n, L.BoundedFormulaω Empty n))
@@ -410,7 +419,7 @@ private theorem formationStep_countable {X : Set (Σ n, L.BoundedFormulaω Empty
         (Set.countable_iUnion fun m => Set.countable_iUnion fun _ => Set.countable_iUnion fun _ =>
           (hX.preimage (sigma_mk_injective (i := m))).image _))
 
-/-- The stages of the formation closure of `S`. -/
+/-- The stages of the formation closure of {lean}`S`. -/
 private def formationStage (S : Set (Σ n, L.BoundedFormulaω Empty n)) :
     ℕ → Set (Σ n, L.BoundedFormulaω Empty n)
   | 0 => S ∪ {p | p.2.IsAtomic} ∪ Set.range fun n => ⟨n, ⊥⟩
@@ -432,7 +441,7 @@ private theorem formationStage_countable [Countable (Σ l, L.Functions l)]
       (Set.countable_range _)
   | succ k ih => exact formationStep_countable ih
 
-/-- The union of the stages of the formation closure of `S`, as a fragment. -/
+/-- The union of the stages of the formation closure of {lean}`S`, as a fragment. -/
 private def formationLimit (S : Set (Σ n, L.BoundedFormulaω Empty n)) : Fragment L :=
   ⨆ k, formationStep (formationStage S k)
 
@@ -460,7 +469,7 @@ private theorem formationClosed_formationLimit (S : Set (Σ n, L.BoundedFormula�
     exact mem_formationLimit.2 ⟨i + 1, subset_generated _ (Or.inr (Set.mem_iUnion.2 ⟨_,
       Set.mem_iUnion.2 ⟨_, Set.mem_iUnion.2 ⟨f, Set.mem_image_of_mem _ hi⟩⟩⟩))⟩
 
-/-- **Countability.** Over a language with countably many function and relation symbols, the
+/-- *Countability.* Over a language with countably many function and relation symbols, the
 formation closure of a countable fragment is countable. -/
 theorem formationClosure_countable [Countable (Σ l, L.Functions l)]
     [Countable (Σ l, L.Relations l)] {A : Fragment L}
@@ -499,9 +508,9 @@ theorem FormationClosed.comap {B : Fragment L'} (hB : B.FormationClosed) (g : L 
     rw [LHom.onBoundedFormulaInf_mapBound]
     exact hB.mapBound_mem f (mem_comap.1 hφ))
 
-/-- The image of a formation closure along a language homomorphism lies inside the formation
-closure of the image. Equality need not hold when `g` misses symbols of `L'`, since the formation
-closure in `L'` contains atomic formulas in those symbols. -/
+/-- The image of a formation closure along a language homomorphism lies inside the formation closure
+of the image. Equality need not hold when {lean}`g` misses symbols of {lean}`L'`, since the
+formation closure in {lean}`L'` contains atomic formulas in those symbols. -/
 theorem map_formationClosure_le (g : L →ᴸ L') (A : Fragment L) :
     (formationClosure A).map g ≤ formationClosure (A.map g) :=
   map_le_iff_le_comap.2 (formationClosure.closure_min

@@ -12,55 +12,61 @@ public import TauCeti.MeasureTheory.OptimalTransport.Cost.WeakConvergence
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.WeakConvergence
 public import TauCeti.Topology.MetricSpace.DisplacementTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein convergence and convergence of moments
 
-For a finite exponent `1 ≤ p < ∞`, convergence in the `p`-Wasserstein distance is weak convergence
-of probability measures together with convergence of the `p`-moments. This file proves both
-halves of this classical characterization and assembles them on the finite-moment Wasserstein
-space `TauCeti.WassersteinSpace p X` over a separable Borel pseudometric space.
+For a finite exponent $`1 \le p < \infty`, convergence in the $`p`-Wasserstein distance is weak
+convergence of probability measures together with convergence of the $`p`-moments. This file proves
+both halves of this classical characterization and assembles them on the finite-moment Wasserstein
+space {name}`TauCeti.WassersteinSpace` of $`p` and $`X` over a separable Borel pseudometric space.
 
-The moment of a law about a basepoint `x` is its Wasserstein distance from the Dirac law at `x`
-(`TauCeti.wassersteinEDist_dirac_left`), so the triangle inequality makes it a continuous
-function on the Wasserstein space; this holds for every exponent, including `p = ∞`, in its
-`eLpNorm` form. Together with `TauCeti.WassersteinSpace.continuous_toProbabilityMeasure`, which
-gives weak convergence, this is the necessity half. Uniform integrability of the tails then follows
-from the general criterion `TauCeti.exists_setLIntegral_le_of_tendsto_lintegral` for integrals of
-unbounded continuous functions along weakly convergent families.
+The moment of a law about a basepoint $`x` is its Wasserstein distance from the Dirac law at $`x`
+({name}`TauCeti.wassersteinEDist_dirac_left`), so the triangle inequality makes it a continuous
+function on the Wasserstein space; this holds for every exponent, including $`p = \infty`, in its
+{name}`MeasureTheory.eLpNorm` form. Together with
+{name}`TauCeti.WassersteinSpace.continuous_toProbabilityMeasure`, which gives weak convergence, this
+is the necessity half. Uniform integrability of the tails then follows from the general criterion
+{name}`TauCeti.exists_setLIntegral_le_of_tendsto_lintegral` for integrals of unbounded continuous
+functions along weakly convergent families.
 
-For the sufficiency half, a displacement larger than `2 R` forces one of the two endpoints to lie
-at distance at least `R` from the basepoint, and then the displacement is at most twice that
-distance. The `p`-th power of the displacement is therefore at most its truncation at `2 R` plus
-`2 ^ p` times the `p`-moment tails beyond `R` of the two marginals
-(`TauCeti.edist_rpow_le_min_add_indicator`). The tails are uniformly small
+For the sufficiency half, a displacement larger than $`2R` forces one of the two endpoints to lie
+at distance at least $`R` from the basepoint, and then the displacement is at most twice that
+distance. The $`p`-th power of the displacement is therefore at most its truncation at $`2R` plus
+$`2^p` times the $`p`-moment tails beyond $`R` of the two marginals
+({name}`TauCeti.edist_rpow_le_min_add_indicator`). The tails are uniformly small
 by the uniform integrability just described, and the transport cost of the bounded truncated cost
-tends to `0` along weak convergence by
-`TauCeti.tendsto_transportCost_of_tendsto_probabilityMeasure`.
+tends to $`0` along weak convergence by
+{name}`TauCeti.tendsto_transportCost_of_tendsto_probabilityMeasure`.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.continuous_eLpNorm_edist` — the `L^p` norm of the distance to a
-  basepoint is continuous on the Wasserstein space;
-* `TauCeti.WassersteinSpace.continuous_lintegral_edist_rpow` — so is the `p`-moment
-  `∫⁻ y, edist x y ^ p` (constantly `1` for `p = ∞`, where `p.toReal = 0`);
-* `TauCeti.WassersteinSpace.continuous_integral_dist_rpow` — the same for the real-valued
-  `p`-moment `∫ y, dist y x ^ p`, which is integrable by
-  `TauCeti.WassersteinSpace.integrable_dist_rpow`;
-* `TauCeti.exists_setLIntegral_edist_rpow_le_of_tendsto_lintegral` — along a weakly convergent
-  family whose `p`-moments converge to a finite limit, the `p`-moments have uniformly small tails;
-* `TauCeti.WassersteinSpace.exists_setLIntegral_edist_rpow_le` — in particular, the `p`-moments
-  have uniformly small tails along a `W_p`-convergent family;
-* `TauCeti.tendsto_wassersteinEDist_of_tendsto_probabilityMeasure_of_tendsto_lintegral` — on a
-  separable pseudometric space, weak convergence together with convergence of the `p`-moments to
-  a finite limit gives convergence in the `p`-Wasserstein distance, for every finite nonzero
+* {forward}`TauCeti.WassersteinSpace.continuous_eLpNorm_edist` — the $`L^p` norm of the distance to
+  a basepoint is continuous on the Wasserstein space;
+* {forward}`TauCeti.WassersteinSpace.continuous_lintegral_edist_rpow` — so is the $`p`-moment
+  $`\int^{-} \operatorname{edist}(x, y)^p` (constantly $`1` for $`p = \infty`, where
+  $`\operatorname{toReal}(p) = 0`);
+* {forward}`TauCeti.WassersteinSpace.continuous_integral_dist_rpow` — the same for the real-valued
+  $`p`-moment $`\int \operatorname{dist}(y, x)^p`, which is integrable by
+  {forward}`TauCeti.WassersteinSpace.integrable_dist_rpow`;
+* {forward}`TauCeti.exists_setLIntegral_edist_rpow_le_of_tendsto_lintegral` — along a weakly
+  convergent family whose $`p`-moments converge to a finite limit, the $`p`-moments have uniformly
+  small tails;
+* {forward}`TauCeti.WassersteinSpace.exists_setLIntegral_edist_rpow_le` — in particular, the
+  $`p`-moments have uniformly small tails along a $`W_p`-convergent family;
+* {forward}`TauCeti.tendsto_wassersteinEDist_of_tendsto_probabilityMeasure_of_tendsto_lintegral` —
+  on a separable pseudometric space, weak convergence together with convergence of the $`p`-moments
+  to a finite limit gives convergence in the $`p`-Wasserstein distance, for every finite nonzero
   exponent;
-* `TauCeti.WassersteinSpace.tendsto_iff_tendsto_toProbabilityMeasure_and_lintegral` — the
+* {forward}`TauCeti.WassersteinSpace.tendsto_iff_tendsto_toProbabilityMeasure_and_lintegral` — the
   characterization of convergence in the Wasserstein space.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Definition 6.8
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Definition 6.8
   and Theorem 6.9.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd edition, Birkhäuser 2008, Proposition 7.1.5.
@@ -80,12 +86,12 @@ variable {X : Type*} [PseudoMetricSpace X]
 variable [MeasurableSpace X] [OpensMeasurableSpace X]
   {p : ℝ≥0∞} {γ : Type*} {L : Filter γ} {μs : γ → ProbabilityMeasure X} {μ : ProbabilityMeasure X}
 
-/-- **Uniformly small moment tails.** Along a weakly convergent family of probability measures
-whose `p`-moments about a basepoint converge to the finite `p`-moment of the limit, the
-`p`-moments have uniformly small tails: for every `ε > 0` there is a radius `R` such that
-eventually the part of the `p`-moment coming from distance at least `R` is at most `ε`. For
-`p = 0` and `p = ∞`, where `p.toReal = 0`, it says that eventually the measures put mass at most
-`ε` outside some ball about `x`. -/
+/-- *Uniformly small moment tails.* Along a weakly convergent family of probability measures whose
+{lean}`p`-moments about a basepoint converge to the finite {lean}`p`-moment of the limit, the
+{lean}`p`-moments have uniformly small tails: for every $`\varepsilon > 0` there is a radius $`R`
+such that eventually the part of the {lean}`p`-moment coming from distance at least $`R` is at most
+{lean}`ε`. For $`p = 0` and $`p = \infty`, where {lean}`p.toReal = 0`, it says that eventually the
+measures put mass at most {lean}`ε` outside some ball about {lean}`x`. -/
 theorem exists_setLIntegral_edist_rpow_le_of_tendsto_lintegral
     (h : Tendsto μs L (𝓝 μ)) (x : X) (hμ : ∫⁻ y, edist x y ^ p.toReal ∂(μ : Measure X) ≠ ∞)
     (hlim : Tendsto (fun i ↦ ∫⁻ y, edist x y ^ p.toReal ∂(μs i : Measure X)) L
@@ -128,7 +134,7 @@ theorem lowerSemicontinuous_setLIntegral_edist_rpow {q : ℝ} (x : X) (r : ℝ�
   by_cases hy : r < nnDist x y <;> simp [hy]
 
 omit [OpensMeasurableSpace X] in
-/-- A moment of a probability measure is at most the `q`-th power of a radius plus the part of
+/-- A moment of a probability measure is at most the {lean}`q`-th power of a radius plus the part of
 the moment coming from the open region beyond that radius. -/
 theorem lintegral_edist_rpow_le_add {q : ℝ} (hq : 0 ≤ q) (ν : Measure X)
     [IsProbabilityMeasure ν] (x : X) (r : ℝ≥0) :
@@ -147,8 +153,9 @@ theorem lintegral_edist_rpow_le_add {q : ℝ} (hq : 0 ≤ q) (ν : Measure X)
         rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one]
         exact add_le_add le_rfl (lintegral_indicator_le _ _)
 
-/-- Along a weakly convergent family of laws whose `q`-moments have uniformly small tails over the
-open regions beyond some radii, the `q`-moments converge to the `q`-moment of the limit. -/
+/-- Along a weakly convergent family of laws whose {lean}`q`-moments have uniformly small tails over
+the open regions beyond some radii, the {lean}`q`-moments converge to the {lean}`q`-moment of the
+limit. -/
 theorem tendsto_lintegral_edist_rpow {q : ℝ} (hq : 0 < q) {γ : Type*} {L : Filter γ}
     {μs : γ → ProbabilityMeasure X} {μ : ProbabilityMeasure X} (h : Tendsto μs L (𝓝 μ)) (x : X)
     (htail : ∀ ε : ℝ≥0∞, 0 < ε → ∃ r : ℝ≥0, ∀ᶠ i in L,
@@ -173,9 +180,9 @@ namespace WassersteinSpace
 variable {X : Type*} {p : ℝ≥0∞} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [StandardBorelSpace X] [Fact (1 ≤ p)]
 
-/-- The `L^p` norm of the distance to a basepoint, that is the `p`-th root of the `p`-moment
-about that basepoint, is continuous on the Wasserstein space: it is the Wasserstein distance from
-the Dirac law at the basepoint. -/
+/-- The $`L^p` norm of the distance to a basepoint, that is the {lean}`p`-th root of the
+{lean}`p`-moment about that basepoint, is continuous on the Wasserstein space: it is the Wasserstein
+distance from the Dirac law at the basepoint. -/
 theorem continuous_eLpNorm_edist (x : X) :
     Continuous fun μ : WassersteinSpace p X ↦
       eLpNorm (fun y ↦ edist x y) p ((μ : ProbabilityMeasure X) : Measure X) := by
@@ -184,8 +191,9 @@ theorem continuous_eLpNorm_edist (x : X) :
     ← wassersteinEDist_dirac_left measurable_edist]
   exact wassersteinEDist_triangle measurable_edist Fact.out _ _ _
 
-/-- The `p`-moment `∫⁻ y, edist x y ^ p.toReal` about a basepoint is a continuous function on the
-`p`-Wasserstein space. For `p = ∞` it is the constant `1`, since `p.toReal = 0`. -/
+/-- The {lean}`p`-moment $`\int^{-} \operatorname{edist}(x, y)^{\operatorname{toReal}(p)}` about a
+basepoint is a continuous function on the {lean}`p`-Wasserstein space. For $`p = \infty` it is the
+constant $`1`, since {lean}`p.toReal = 0`. -/
 theorem continuous_lintegral_edist_rpow (x : X) :
     Continuous fun μ : WassersteinSpace p X ↦
       ∫⁻ y, edist x y ^ p.toReal ∂((μ : ProbabilityMeasure X) : Measure X) := by
@@ -204,8 +212,8 @@ theorem continuous_lintegral_edist_rpow (x : X) :
   exact (ENNReal.continuous_rpow_const).comp (continuous_eLpNorm_edist x)
 
 omit [SecondCountableTopology X] [StandardBorelSpace X] in
-/-- The `p`-moment of a finite-moment law about any basepoint is finite. For `p = ∞` it is the
-constant `1`, since `p.toReal = 0`. -/
+/-- The {lean}`p`-moment of a finite-moment law about any basepoint is finite. For $`p = \infty` it
+is the constant $`1`, since {lean}`p.toReal = 0`. -/
 private theorem lintegral_edist_rpow_ne_top (μ : WassersteinSpace p X) (x : X) :
     ∫⁻ y, edist x y ^ p.toReal ∂((μ : ProbabilityMeasure X) : Measure X) ≠ ∞ := by
   rcases eq_or_ne p ∞ with rfl | hp
@@ -214,8 +222,9 @@ private theorem lintegral_edist_rpow_ne_top (μ : WassersteinSpace p X) (x : X) 
   exact hasFiniteMoment_iff_lintegral_edist_rpow_ne_top hp0 hp x _ |>.1 (hasFiniteMoment μ)
 
 omit [SecondCountableTopology X] [StandardBorelSpace X] [Fact (1 ≤ p)] in
-/-- The `p`-th power of the distance to a basepoint is integrable against every law with finite
-`p`-moment. For `p = 0` and `p = ∞`, where `p.toReal = 0`, it is the constant `1`. -/
+/-- The {lean}`p`-th power of the distance to a basepoint is integrable against every law with
+finite {lean}`p`-moment. For $`p = 0` and $`p = \infty`, where {lean}`p.toReal = 0`, it is the
+constant $`1`. -/
 theorem integrable_dist_rpow (μ : WassersteinSpace p X) (x : X) :
     Integrable (fun y ↦ dist y x ^ p.toReal) ((μ : ProbabilityMeasure X) : Measure X) := by
   by_cases hq : p.toReal = 0
@@ -227,9 +236,9 @@ theorem integrable_dist_rpow (μ : WassersteinSpace p X) (x : X) :
     (memLp_dist_iff_memLp_edist.2 ((hasFiniteMoment μ).memLp
       measurable_edist_right.aestronglyMeasurable)).integrable_norm_rpow hp0 hp
 
-/-- The integral `∫ d(y, x)^p dμ(y)` of the `p`-th power of the distance to a basepoint is a
-continuous real function on the `p`-Wasserstein space. For `p = ∞` it is the constant `1`, since
-`p.toReal = 0`. -/
+/-- The integral $`\int d(y, x)^p \, d\mu(y)` of the {lean}`p`-th power of the distance to a
+basepoint is a continuous real function on the {lean}`p`-Wasserstein space. For $`p = \infty` it is
+the constant $`1`, since {lean}`p.toReal = 0`. -/
 theorem continuous_integral_dist_rpow (x : X) :
     Continuous fun μ : WassersteinSpace p X ↦
       ∫ y, dist y x ^ p.toReal ∂((μ : ProbabilityMeasure X) : Measure X) := by
@@ -247,11 +256,12 @@ theorem continuous_integral_dist_rpow (x : X) :
   exact ENNReal.continuousOn_toReal.comp_continuous (continuous_lintegral_edist_rpow x)
     fun μ ↦ lintegral_edist_rpow_ne_top μ x
 
-/-- **Uniform integrability of moments along a `W_p`-convergent family.** For `1 ≤ p`, along a
-family converging in the `p`-Wasserstein distance the `p`-moments about any basepoint have
-uniformly small tails: for every `ε > 0` there is a radius `R` such that eventually the part of the
-`p`-moment coming from distance at least `R` is at most `ε`. For `p = ∞` the integrand is `1`, and
-the conclusion bounds the mass outside the ball of radius `R` rather than an infinite moment. -/
+/-- *Uniform integrability of moments along a $`W_p`-convergent family.* For $`1 \le p`, along a
+family converging in the {lean}`p`-Wasserstein distance the {lean}`p`-moments about any basepoint
+have uniformly small tails: for every $`\varepsilon > 0` there is a radius $`R` such that eventually
+the part of the {lean}`p`-moment coming from distance at least $`R` is at most {lean}`ε`. For
+$`p = \infty` the integrand is $`1`, and the conclusion bounds the mass outside the ball of radius
+$`R` rather than an infinite moment. -/
 theorem exists_setLIntegral_edist_rpow_le {γ : Type*} {L : Filter γ}
     {μs : γ → WassersteinSpace p X} {μ : WassersteinSpace p X} (h : Tendsto μs L (𝓝 μ)) (x : X)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -268,8 +278,9 @@ section Sufficiency
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {p : ℝ≥0∞} {γ : Type*} {L : Filter γ} {μs : γ → ProbabilityMeasure X} {μ : ProbabilityMeasure X}
 
-/-- The `2 ^ q`-multiple of the `q`-moment of `ν` beyond radius `R` is at most `2 ^ q * τ`, if the
-`q`-moment of `ν` beyond some smaller radius `R'` is at most `τ`. -/
+/-- The $`2^q`-multiple of the {lean}`q`-moment of {lean}`ν` beyond radius {lean}`R` is at most
+$`2^q \cdot \tau`, if the {lean}`q`-moment of {lean}`ν` beyond some smaller radius {lean}`R'` is at
+most {lean}`τ`. -/
 private theorem lintegral_const_mul_indicator_edist_rpow_le {q : ℝ} (hq : 0 ≤ q) (x : X)
     {R R' : ℝ≥0} (hR' : R' ≤ R) {ν : Measure X} {τ : ℝ≥0∞}
     (hν : ∫⁻ y in {y | R' ≤ nnDist x y}, edist x y ^ q ∂ν ≤ τ) :
@@ -282,10 +293,11 @@ private theorem lintegral_const_mul_indicator_edist_rpow_le {q : ℝ} (hq : 0 �
   exact (lintegral_mono_set (s := {y | R ≤ nnDist x y}) (t := {y | R' ≤ nnDist x y})
     fun y (hy : R ≤ nnDist x y) ↦ hR'.trans hy).trans hν
 
-/-- **Weak convergence and convergence of moments give Wasserstein convergence.** On a separable
-pseudometric space, let probability measures `μᵢ` converge weakly to `μ`, and let their
-`p`-moments about a basepoint `x` converge to the finite `p`-moment of `μ`. Then for every finite
-nonzero exponent `p` the `p`-Wasserstein distance from `μᵢ` to `μ` tends to `0`. -/
+/-- *Weak convergence and convergence of moments give Wasserstein convergence.* On a separable
+pseudometric space, let probability measures $`\mu_i` converge weakly to {lean}`μ`, and let their
+{lean}`p`-moments about a basepoint {lean}`x` converge to the finite {lean}`p`-moment of {lean}`μ`.
+Then for every finite nonzero exponent {lean}`p` the {lean}`p`-Wasserstein distance from $`\mu_i` to
+{lean}`μ` tends to $`0`. -/
 theorem tendsto_wassersteinEDist_of_tendsto_probabilityMeasure_of_tendsto_lintegral
     [TopologicalSpace.SeparableSpace X] (hp0 : p ≠ 0) (hp : p ≠ ∞) (h : Tendsto μs L (𝓝 μ)) (x : X)
     (hμ : ∫⁻ y, edist x y ^ p.toReal ∂(μ : Measure X) ≠ ∞)
@@ -349,9 +361,10 @@ namespace WassersteinSpace
 variable {X : Type*} {p : ℝ≥0∞} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [StandardBorelSpace X] [Fact (1 ≤ p)]
 
-/-- **Convergence in the Wasserstein space.** For a finite exponent `1 ≤ p < ∞` and any
-basepoint `x`, a family of finite-moment laws converges in the `p`-Wasserstein distance exactly
-when it converges weakly and its `p`-moments about `x` converge to the `p`-moment of the limit. -/
+/-- *Convergence in the Wasserstein space.* For a finite exponent $`1 \le p < \infty` and any
+basepoint {lean}`x`, a family of finite-moment laws converges in the {lean}`p`-Wasserstein distance
+exactly when it converges weakly and its {lean}`p`-moments about {lean}`x` converge to the
+{lean}`p`-moment of the limit. -/
 theorem tendsto_iff_tendsto_toProbabilityMeasure_and_lintegral (hp : p ≠ ∞) {γ : Type*}
     {L : Filter γ} {μs : γ → WassersteinSpace p X} {μ : WassersteinSpace p X} (x : X) :
     Tendsto μs L (𝓝 μ) ↔

@@ -9,36 +9,55 @@ public import TauCeti.ModelTheory.RowAssembly.Basic
 public import TauCeti.ModelTheory.BackAndForth.Equivalence
 import Mathlib.Data.Fintype.Sets
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth transfer for row assemblies
 
-This file relates ordinal back-and-forth equivalence `BFEquiv` on row assemblies `Carrier R C` in
-the assembled language `lang ι Lc` to component `Lc`-back-and-forth equivalence on the individual
-fibers `C r τ`.
+This file relates ordinal back-and-forth equivalence {name (full := TauCeti.BFEquiv)}`BFEquiv` on
+row assemblies {forward_lean (ns := TauCeti.RowAssembly.MatchedBF)}`Carrier R C` in the assembled
+language $`\operatorname{lang}(\iota, \mathit{Lc})` to component $`\mathit{Lc}`-back-and-forth
+equivalence on the individual fibers $`C r \tau`.
 
 There are three tools:
-* **Assembly (`MatchedBF.bfEquiv`)**: if `a` and `b` correspond along a row bijection `σ : R₁ ≃ R₂`
-  with matching optional labels and fiberwise `Lc`-back-and-forth equivalence at depth `α` on every
-  fiber (including empty tuples on unoccupied fibers), then `a` and `b` are `(lang ι Lc)`-equivalent
-  at depth `α`. Specializing to empty tuples gives `bfEquiv_elim0_of_bfEquiv_elim0`, and
-  specializing to tuples of rows gives `bfEquiv_row_of_bfEquiv_elim0`.
-* **Pointed fiber restriction (`bfEquiv_fiber_of_eq_row`)**: if `(lang ι Lc)`-equivalent tuples `a`
-  and `b` at depth `β` explicitly name row elements `a i₀ = Carrier.row r₁` and
-  `b i₀ = Carrier.row r₂`, then any subtuples of `a` and `b` at matching positions `idx` landing in
-  `(r₁, τ)` and `(r₂, τ)` are `Lc`-equivalent at depth `β`.
-* **Owner-row extension (`bfEquiv_append_ownerRow`)**: `n` forth steps from depth `β + n` append
-  the owner rows `Carrier.row (a i).ownerRow` and force the matching entries on the right to be
-  `Carrier.row (b i).ownerRow`.
+* *Assembly ({forward (full := TauCeti.RowAssembly.MatchedBF.bfEquiv)}`MatchedBF.bfEquiv`)*: if $`a`
+  and $`b` correspond along a row bijection $`\sigma : R_1 \simeq R_2` with matching optional labels
+  and fiberwise $`\mathit{Lc}`-back-and-forth equivalence at depth $`\alpha` on every fiber
+  (including empty tuples on unoccupied fibers), then $`a` and $`b` are
+  $`(\operatorname{lang}(\iota, \mathit{Lc}))`-equivalent at depth $`\alpha`. Specializing to empty
+  tuples gives
+  {forward (full := TauCeti.RowAssembly.bfEquiv_elim0_of_bfEquiv_elim0)}`bfEquiv_elim0_of_bfEquiv_elim0`,
+  and specializing to tuples of rows gives
+  {forward (full := TauCeti.RowAssembly.bfEquiv_row_of_bfEquiv_elim0)}`bfEquiv_row_of_bfEquiv_elim0`.
+* *Pointed fiber restriction
+  ({forward (full := TauCeti.RowAssembly.bfEquiv_fiber_of_eq_row)}`bfEquiv_fiber_of_eq_row`)*: if
+  $`(\operatorname{lang}(\iota, \mathit{Lc}))`-equivalent tuples $`a` and $`b` at depth $`\beta`
+  explicitly name row elements
+  {forward_lean (ns := TauCeti.RowAssembly)}`(a : Fin N → Carrier R₁ C₁) i₀ = Carrier.row r₁` and
+  {forward_lean (ns := TauCeti.RowAssembly)}`(b : Fin N → Carrier R₂ C₂) i₀ = Carrier.row r₂`, then
+  any subtuples of $`a` and $`b` at matching positions $`\mathit{idx}` landing in $`(r_1, \tau)` and
+  $`(r_2, \tau)` are $`\mathit{Lc}`-equivalent at depth $`\beta`.
+* *Owner-row extension
+  ({forward (full := TauCeti.RowAssembly.bfEquiv_append_ownerRow)}`bfEquiv_append_ownerRow`)*: $`n`
+  forth steps from depth $`\beta + n` append the owner rows {name}`TauCeti.RowAssembly.Carrier.row`
+  of {name}`TauCeti.RowAssembly.Carrier.ownerRow` of $`a(i)` and force the matching entries on the
+  right to be {name}`TauCeti.RowAssembly.Carrier.row` of
+  {name}`TauCeti.RowAssembly.Carrier.ownerRow` of $`b(i)`.
 
 ## References
 
-* Adapted from `InfinitaryLogic/ModelTheory/FiberBFAssembly.lean`,
-  `InfinitaryLogic/ModelTheory/FiberBFRestriction.lean`, and
-  `InfinitaryLogic/ModelTheory/FiberOwnerRows.lean` in Cameron Freer's
-  `cameronfreer/infinitary-logic` (checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
+* Adapted from
+  [InfinitaryLogic/ModelTheory/FiberBFAssembly.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberBFAssembly.lean),
+  [InfinitaryLogic/ModelTheory/FiberBFRestriction.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberBFRestriction.lean),
+  and
+  [InfinitaryLogic/ModelTheory/FiberOwnerRows.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberOwnerRows.lean)
+  in Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
   Apache-2.0), generalized here via universe polymorphism in the row-assembly parameters (with an
-  arbitrary fiber label type `ι`) and the ordinal universe `Ordinal.{o}`.
+  arbitrary fiber label type $`\iota`) and the ordinal universe {forward_lean}`Ordinal.{o}`.
 -/
 
 public section
@@ -57,7 +76,7 @@ variable {ι : Type u} {Lc : Language.{u₁, v₁}}
 variable {R₁ : Type w₁} {C₁ : R₁ → ι → Type w₂} [∀ r τ, Lc.Structure (C₁ r τ)]
 variable {R₂ : Type w₁'} {C₂ : R₂ → ι → Type w₂'} [∀ r τ, Lc.Structure (C₂ r τ)]
 
-/-- Tuples with the same `(lang ι Lc)`-atomic type have the same optional fiber label at every
+/-- Tuples with the same {lean}`(lang ι Lc)`-atomic type have the same optional fiber label at every
 position. -/
 theorem label?_eq_of_sameAtomicType {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
@@ -71,8 +90,9 @@ theorem label?_eq_of_sameAtomicType {n : ℕ}
     have hb := (h.rel_iff (Sym.lab τ) (fun _ => i)).mp ((relMap_lab_iff τ _).mpr ha)
     exact ((relMap_lab_iff τ _).mp hb).symm
 
-/-- If two tuples have the same `(lang ι Lc)`-atomic type and position `j` is a row owning
-position `i` on the left, then position `j` also owns position `i` on the right. -/
+/-- If two tuples have the same {lean}`(lang ι Lc)`-atomic type and position {lean}`j` is a row
+owning position {lean}`i` on the left, then position {lean}`j` also owns position {lean}`i` on the
+right. -/
 private theorem ownerRow_eq_of_sameAtomicType {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
     (h : SameAtomicType (L := lang ι Lc) a b) {i j : Fin n}
@@ -91,9 +111,9 @@ private theorem ownerRow_eq_of_sameAtomicType {n : ℕ}
     simp only [relMap_own_iff, Function.comp_apply, f, cons_zero, cons_one] at hrel'
     exact hrel'.2.2
 
-/-- Appending the owner rows of an `n`-tuple consumes `n` back-and-forth levels and forces the
-matching entries on the right to be the owner rows of `b`. The component language `Lc` need not be
-relational. -/
+/-- Appending the owner rows of an {lean}`n`-tuple consumes {lean}`n` back-and-forth levels and
+forces the matching entries on the right to be the owner rows of {lean}`b`. The component language
+{lean}`Lc` need not be relational. -/
 theorem bfEquiv_append_ownerRow {β : Ordinal.{o}} {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
     (h : BFEquiv (L := lang ι Lc) (β + n) n a b) :
@@ -126,20 +146,25 @@ variable {ι : Type u} {Lc : Language.{u₁, v₁}} [Lc.IsRelational]
 variable {R₁ : Type w₁} {C₁ : R₁ → ι → Type w₂} [∀ r τ, Lc.Structure (C₁ r τ)]
 variable {R₂ : Type w₁'} {C₂ : R₂ → ι → Type w₂'} [∀ r τ, Lc.Structure (C₂ r τ)]
 
-/-- Fiberwise back-and-forth matching of `n`-tuples `a` in `Carrier R₁ C₁` and `b` in
-`Carrier R₂ C₂` at ordinal depth `α` along a row bijection `σ : R₁ ≃ R₂`:
-* `(b i).ownerRow = σ (a i).ownerRow` and `(b i).label? = (a i).label?` at every position `i`;
-* for every fiber `(r, τ)` and any tuple of positions `idx : Fin m → Fin n` whose entries in `a`
-  and `b` are presented as fiber points `xs` and `ys`, `BFEquiv α m xs ys` holds in `Lc`.
+/-- Fiberwise back-and-forth matching of {lean}`n`-tuples {lean}`a` in {lean}`Carrier R₁ C₁` and
+{lean}`b` in {lean}`Carrier R₂ C₂` at ordinal depth {lean}`α` along a row bijection
+$`\sigma : R_1 \simeq R_2`:
+* {lean}`∀ i, (b i).ownerRow = σ (a i).ownerRow` and {lean}`∀ i, (b i).label? = (a i).label?` at
+  every position $`i`;
+* for every fiber $`(r, \tau)` and any tuple of positions
+  $`\mathit{idx} : \operatorname{Fin}(m) \to \operatorname{Fin}(n)` whose entries in {lean}`a` and
+  {lean}`b` are presented as fiber points $`xs` and $`ys`,
+  $`\operatorname{BFEquiv}(\alpha, m, xs, ys)` holds in {lean}`Lc`.
 
-Taking `m = 0` (`Fin.elim0`) includes empty-tuple `Lc`-equivalence on every fiber `(r, τ)`. -/
+Taking $`m = 0` ({name}`Fin.elim0`) includes empty-tuple {lean}`Lc`-equivalence on every fiber
+$`(r, \tau)`. -/
 structure MatchedBF (σ : R₁ ≃ R₂) (α : Ordinal.{o}) {n : ℕ}
     (a : Fin n → Carrier R₁ C₁) (b : Fin n → Carrier R₂ C₂) : Prop where
-  /-- Owner rows correspond under `σ`. -/
+  /-- Owner rows correspond under {lean}`σ`. -/
   ownerRow_eq : ∀ i, (b i).ownerRow = σ (a i).ownerRow
   /-- Optional fiber labels agree pointwise. -/
   label?_eq : ∀ i, (b i).label? = (a i).label?
-  /-- Subtuples landing in a common fiber are `Lc`-equivalent at depth `α`. -/
+  /-- Subtuples landing in a common fiber are {lean}`Lc`-equivalent at depth {lean}`α`. -/
   fiber_bfEquiv : ∀ (r : R₁) (τ : ι) {m : ℕ} (idx : Fin m → Fin n)
       (xs : Fin m → C₁ r τ) (ys : Fin m → C₂ (σ r) τ),
       (∀ k, a (idx k) = .pt r τ (xs k)) →
@@ -148,7 +173,7 @@ structure MatchedBF (σ : R₁ ≃ R₂) (α : Ordinal.{o}) {n : ℕ}
 
 namespace MatchedBF
 
-/-- Monotonicity of `MatchedBF` in the ordinal depth. -/
+/-- Monotonicity of {name}`MatchedBF` in the ordinal depth. -/
 theorem mono {σ : R₁ ≃ R₂} {α β : Ordinal.{o}} {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
     (h : MatchedBF (Lc := Lc) σ β a b) (hαβ : α ≤ β) :
@@ -156,7 +181,7 @@ theorem mono {σ : R₁ ≃ R₂} {α β : Ordinal.{o}} {n : ℕ}
   ⟨h.ownerRow_eq, h.label?_eq, fun r τ {_} idx xs ys hxs hys =>
     (h.fiber_bfEquiv r τ idx xs ys hxs hys).mono hαβ⟩
 
-/-- Symmetry of `MatchedBF` along `σ.symm`. -/
+/-- Symmetry of {name}`MatchedBF` along {lean}`σ.symm`. -/
 theorem symm {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
     (h : MatchedBF (Lc := Lc) σ α a b) :
@@ -237,7 +262,8 @@ private theorem rel_imp {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n k : ℕ}
       (by rwa [Subsingleton.elim (Fin.elim0 ∘ Fin.elim0) Fin.elim0])
     rwa [Subsingleton.elim (Fin.elim0 ∘ Fin.elim0) Fin.elim0] at hR'
 
-/-- Tuples related by `MatchedBF` at any depth have the same `(lang ι Lc)`-atomic type. -/
+/-- Tuples related by {name}`MatchedBF` at any depth have the same {lean}`(lang ι Lc)`-atomic type.
+-/
 theorem sameAtomicType {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
     (h : MatchedBF (Lc := Lc) σ α a b) :
@@ -314,7 +340,7 @@ private theorem forth_pt {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n : ℕ}
   · exact (h.mono le_self_add).fiber_bfEquiv_snoc_of_ne
       (fun _ hpt => by injection hpt with hr hτ _; exact hrt ⟨hr.symm, hτ.symm⟩) idx xs ys hxs hys
 
-/-- Forth step for `MatchedBF` from depth `α + 1` to depth `α`. -/
+/-- Forth step for {name}`MatchedBF` from depth $`\alpha + 1` to depth {lean}`α`. -/
 theorem forth {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
     (h : MatchedBF (Lc := Lc) σ (α + 1) a b) (u : Carrier R₁ C₁) :
@@ -325,8 +351,8 @@ theorem forth {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n : ℕ}
     obtain ⟨y₀, hy₀⟩ := h.forth_pt r₀ τ₀ x₀
     exact ⟨.pt (σ r₀) τ₀ y₀, hy₀⟩
 
-/-- Fiberwise back-and-forth matching along `σ` at ordinal depth `α` implies `(lang ι Lc)`
-back-and-forth equivalence at depth `α`. -/
+/-- Fiberwise back-and-forth matching along {lean}`σ` at ordinal depth {lean}`α` implies
+{lean}`(lang ι Lc)` back-and-forth equivalence at depth {lean}`α`. -/
 theorem bfEquiv {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n : ℕ}
     {a : Fin n → Carrier R₁ C₁} {b : Fin n → Carrier R₂ C₂}
     (h : MatchedBF (Lc := Lc) σ α a b) :
@@ -346,9 +372,10 @@ theorem bfEquiv {σ : R₁ ≃ R₂} {α : Ordinal.{o}} {n : ℕ}
 
 end MatchedBF
 
-/-- If a row bijection `σ : R₁ ≃ R₂` matches every fiber `(r, τ)` with `(σ r, τ)` at empty-tuple
-`Lc`-depth `α`, then any tuple of rows `rs : Fin n → R₁` is `(lang ι Lc)`-equivalent at depth `α`
-to `σ ∘ rs`. -/
+/-- If a row bijection $`\sigma : R_1 \simeq R_2` matches every fiber $`(r, \tau)` with
+$`(\sigma r, \tau)` at empty-tuple {lean}`Lc`-depth {lean}`α`, then any tuple of rows
+{lean}`rs : Fin n → R₁` is {lean}`(lang ι Lc)`-equivalent at depth {lean}`α` to $`\sigma \circ rs`.
+-/
 theorem bfEquiv_row_of_bfEquiv_elim0 (σ : R₁ ≃ R₂) (α : Ordinal.{o}) {n : ℕ} (rs : Fin n → R₁)
     (hf : ∀ r τ, BFEquiv (L := Lc) α 0
       (Fin.elim0 : Fin 0 → C₁ r τ) (Fin.elim0 : Fin 0 → C₂ (σ r) τ)) :
@@ -365,9 +392,9 @@ theorem bfEquiv_row_of_bfEquiv_elim0 (σ : R₁ ≃ R₂) (α : Ordinal.{o}) {n 
     have hbad := hxs 0
     cases hbad
 
-/-- If a row bijection `σ : R₁ ≃ R₂` matches every fiber `(r, τ)` with `(σ r, τ)` at empty-tuple
-`Lc`-depth `α`, then the assembled structures are `(lang ι Lc)`-equivalent on empty tuples at
-depth `α`. -/
+/-- If a row bijection $`\sigma : R_1 \simeq R_2` matches every fiber $`(r, \tau)` with
+$`(\sigma r, \tau)` at empty-tuple {lean}`Lc`-depth {lean}`α`, then the assembled structures are
+{lean}`(lang ι Lc)`-equivalent on empty tuples at depth {lean}`α`. -/
 theorem bfEquiv_elim0_of_bfEquiv_elim0 (σ : R₁ ≃ R₂) (α : Ordinal.{o})
     (hf : ∀ r τ, BFEquiv (L := Lc) α 0
       (Fin.elim0 : Fin 0 → C₁ r τ) (Fin.elim0 : Fin 0 → C₂ (σ r) τ)) :
@@ -417,10 +444,11 @@ private theorem forth_fiber_of_eq_row {β : Ordinal.{o}} {N m : ℕ}
 
 variable [Lc.IsRelational]
 
-/-- **Pointed fiber restriction**: if `(lang ι Lc)`-equivalent tuples `a` and `b` at depth `β`
-contain row elements `a i₀ = Carrier.row r₁` and `b i₀ = Carrier.row r₂`, then any subtuples `xs`
-and `ys` of fiber points over `(r₁, τ)` and `(r₂, τ)` at matching positions `idx` are
-`Lc`-equivalent at depth `β`. -/
+/-- *Pointed fiber restriction*: if {lean}`(lang ι Lc)`-equivalent tuples {lean}`a` and {lean}`b` at
+depth {lean}`β` contain row elements {lean}`a i₀ = Carrier.row r₁` and
+{lean}`b i₀ = Carrier.row r₂`, then any subtuples {lean}`xs` and {lean}`ys` of fiber points over
+$`(r_1, \tau)` and $`(r_2, \tau)` at matching positions {lean}`idx` are {lean}`Lc`-equivalent at
+depth {lean}`β`. -/
 theorem bfEquiv_fiber_of_eq_row {β : Ordinal.{o}} {N m : ℕ}
     {a : Fin N → Carrier R₁ C₁} {b : Fin N → Carrier R₂ C₂}
     (h : BFEquiv (L := lang ι Lc) β N a b)
@@ -460,9 +488,10 @@ theorem bfEquiv_fiber_of_eq_row {β : Ordinal.{o}} {N m : ℕ}
     exact (BFEquiv.limit hβ xs ys).mpr fun γ hγ =>
       ih γ hγ ((BFEquiv.limit hβ a b).mp h γ hγ) ha₀ hb₀ idx xs ys hxs hys
 
-/-- Special case of `bfEquiv_fiber_of_eq_row` for empty fiber tuples: when `a i₀ = Carrier.row r₁`
-and `b i₀ = Carrier.row r₂` correspond at depth `β`, every fiber `(r₁, τ)` is `Lc`-equivalent on
-empty tuples at depth `β` to `(r₂, τ)`. -/
+/-- Special case of {name}`bfEquiv_fiber_of_eq_row` for empty fiber tuples: when
+{lean}`a i₀ = Carrier.row r₁` and {lean}`b i₀ = Carrier.row r₂` correspond at depth {lean}`β`, every
+fiber $`(r_1, \tau)` is {lean}`Lc`-equivalent on empty tuples at depth {lean}`β` to $`(r_2, \tau)`.
+-/
 theorem bfEquiv_fiber_elim0_of_eq_row {β : Ordinal.{o}} {N : ℕ}
     {a : Fin N → Carrier R₁ C₁} {b : Fin N → Carrier R₂ C₂}
     (h : BFEquiv (L := lang ι Lc) β N a b)

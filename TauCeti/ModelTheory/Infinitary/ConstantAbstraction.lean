@@ -11,37 +11,63 @@ public import TauCeti.ModelTheory.Infinitary.Semantics
 public import TauCeti.ModelTheory.Infinitary.Symbols
 public import TauCeti.ModelTheory.LanguageMap
 public import TauCeti.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abstracting constants in infinitary formulas
 
-`BoundedFormulaInf.constantsVarsEquiv` exchanges the added constants of `L[[γ]]` for free
-variables indexed by `γ`, leaving the bound positions unchanged. Its inverse interprets those
-free variables as constants. `BoundedFormulaInf.abstractConst c φ` abstracts a single added
-constant `L.con c` of `φ : L[[γ]].BoundedFormulaInf ι α n` into the new outermost bound slot
-`Fin.last n`, leaving all other constants, free variables and bound slots unchanged. This allows
-parameters in a sentence to be abstracted before quantifying them, as in witness elimination and
-omitting-types arguments.
+{forward (full := FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv)}`BoundedFormulaInf.constantsVarsEquiv`
+exchanges the added constants of $`L[[\gamma]]` for free variables indexed by $`\gamma`, leaving the
+bound positions unchanged. Its inverse interprets those free variables as constants.
+{forward_lean (ns := FirstOrder.Language)}`BoundedFormulaInf.abstractConst c φ` abstracts a
+single added constant
+{forward_lean (ns := FirstOrder.Language)}`(L : FirstOrder.Language).con c` of
+{forward_lean (ns := FirstOrder.Language)}`(φ : (L : FirstOrder.Language)[[γ]].BoundedFormulaInf ι α n)`
+into the new outermost bound slot {forward_lean}`Fin.last n`, leaving all other constants, free
+variables and bound slots unchanged. This allows parameters in a sentence to be abstracted before
+quantifying them, as in witness elimination and omitting-types arguments.
 
 The equivalence and single-constant abstraction work for any connective carrier, language and
-variable universes. In an expansion along `lhomWithConstants`, abstraction preserves realization
-when the new free variables or bound slot are assigned the interpretations of the corresponding
-constants, while preserving occurring relation and non-constant function symbols and removing `c`
-from the constant support. Instantiating the abstracted slot at a term substitutes that term for
-the constant (`realize_inst_abstractConst`). Both `constantsVarsEquiv` and `abstractConst` commute
-with extending a language map by `LHom.addConstants`, and `constantsVarsEquiv` interacts naturally
-with `lhomWithConstants` and `lhomWithConstantsMap`. Restoring constants commutes with
-substituting terms for bound positions (`constantsVarsEquiv_symm_substBounds`), so instances of a
-formula with free variables become instances of the formula with constants.
+variable universes. In an expansion along
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`lhomWithConstants`, abstraction
+preserves realization when the new free variables or bound slot are assigned the interpretations of
+the corresponding constants, while preserving occurring relation and non-constant function symbols
+and removing $`c` from the constant support. Instantiating the abstracted slot at a term substitutes
+that term for the constant
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_inst_abstractConst)}`realize_inst_abstractConst`).
+Both
+{forward (full := FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv)}`constantsVarsEquiv` and
+{forward (full := FirstOrder.Language.BoundedFormulaInf.abstractConst)}`abstractConst` commute with
+extending a language map by
+{name (full := FirstOrder.Language.LHom.addConstants)}`LHom.addConstants`, and
+{forward (full := FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv)}`constantsVarsEquiv`
+interacts naturally with
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`lhomWithConstants` and
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`lhomWithConstantsMap`. Restoring
+constants commutes with substituting terms for bound positions
+({forward (full := FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv_symm_substBounds)}`constantsVarsEquiv_symm_substBounds`),
+so instances of a formula with free variables become instances of the formula with constants.
 
-The construction of `constantsVarsEquiv` follows Mathlib's `BoundedFormula.constantsVarsEquiv`,
-reusing `Term.constantsVarsEquivLeft` on atoms. The infinitary conjunction and disjunction cases
-act componentwise; `constantsVarsEquiv_toInf` verifies agreement with the finitary construction.
-Single-constant abstraction `abstractConst` corresponds to `abstractJConst` of
-`cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-`InfinitaryLogic/Methods/Interpolation/ConstantElimination.lean`, generalized here to arbitrary
-carriers, constant types, free-variable types, bound arities and language universes by factoring
-through `constantsVarsEquiv` and `TauCeti.BoundedFormulaInf.relabel`.
+The construction of
+{forward (full := FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv)}`constantsVarsEquiv`
+follows Mathlib's
+{name (full := FirstOrder.Language.BoundedFormula.constantsVarsEquiv)}`BoundedFormula.constantsVarsEquiv`,
+reusing
+{name (full := FirstOrder.Language.Term.constantsVarsEquivLeft)}`Term.constantsVarsEquivLeft` on
+atoms. The infinitary conjunction and disjunction cases act componentwise;
+{forward (full := FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv_toInf)}`constantsVarsEquiv_toInf`
+verifies agreement with the finitary construction. Single-constant abstraction
+{forward (full := FirstOrder.Language.BoundedFormulaInf.abstractConst)}`abstractConst` corresponds
+to the source's single-constant abstraction of
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+[518a366c](https://github.com/cameronfreer/infinitary-logic/tree/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+[InfinitaryLogic/Methods/Interpolation/ConstantElimination.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/ConstantElimination.lean),
+generalized here to arbitrary carriers, constant types, free-variable types, bound arities and
+language universes by factoring through
+{forward (full := FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv)}`constantsVarsEquiv` and
+{name}`TauCeti.BoundedFormulaInf.relabel`.
 -/
 
 public section
@@ -74,8 +100,8 @@ private def restoreConstants : ∀ {n : ℕ}, L.BoundedFormulaInf ι (γ ⊕ α)
   | _, .iSup φs => .iSup fun i => restoreConstants (φs i)
   | _, .iInf φs => .iInf fun i => restoreConstants (φs i)
 
-/-- Exchange the added constants indexed by `γ` for free variables indexed by `γ`, preserving
-all bound positions. The inverse replaces those free variables by their constants. -/
+/-- Exchange the added constants indexed by {lean}`γ` for free variables indexed by {lean}`γ`,
+preserving all bound positions. The inverse replaces those free variables by their constants. -/
 def constantsVarsEquiv {n : ℕ} :
     L[[γ]].BoundedFormulaInf ι α n ≃ L.BoundedFormulaInf ι (γ ⊕ α) n where
   toFun := abstractConstants
@@ -325,9 +351,9 @@ theorem realize_constantsVarsEquiv_symm {M : Type w} [L.Structure M] [L[[γ]].St
   rw [constantsVarsEquiv.apply_symm_apply] at h
   exact h
 
-/-! ### Occurring symbols and supports under constant abstraction -/
+/-! ## Occurring symbols and supports under constant abstraction -/
 
-/-- Abstracting constants projects the occurring relation symbols to `L`. -/
+/-- Abstracting constants projects the occurring relation symbols to {lean}`L`. -/
 @[simp]
 theorem relationsIn_constantsVarsEquiv (φ : L[[γ]].BoundedFormulaInf ι α n) :
     (constantsVarsEquiv φ).relationsIn =
@@ -350,7 +376,7 @@ private theorem constantsVarsEquiv_symm_rel_onRelation {l : ℕ} (R : L.Relation
   have h := lhomWithConstants_onRelation_sumEmpty (L := L) (γ := γ) ((Equiv.sumEmpty _ _).symm R)
   rwa [_root_.Equiv.apply_symm_apply] at h
 
-/-- Restoring constants embeds the occurring relation symbols along `lhomWithConstants`. -/
+/-- Restoring constants embeds the occurring relation symbols along {name}`lhomWithConstants`. -/
 @[simp]
 theorem relationsIn_constantsVarsEquiv_symm (φ : L.BoundedFormulaInf ι (γ ⊕ α) n) :
     (constantsVarsEquiv.symm φ).relationsIn =
@@ -380,7 +406,7 @@ private theorem constantsVarsEquivLeft_symm_func {β : Type*} {l : ℕ} (f : L.F
   rw [Term.constantsVarsEquivLeft_symm_apply]
   rfl
 
-/-- Restoring constants embeds the occurring function symbols of `L` and adds the constants
+/-- Restoring constants embeds the occurring function symbols of {lean}`L` and adds the constants
 corresponding to the left free variables. -/
 @[simp]
 theorem functionsIn_constantsVarsEquiv_symm (φ : L.BoundedFormulaInf ι (γ ⊕ α) n) :
@@ -478,7 +504,7 @@ theorem freeVarSupport_constantsVarsEquiv (φ : L[[γ]].BoundedFormulaInf ι α 
   rw [constantsVarsEquiv.symm_apply_apply] at hc ha
   ext (_ | _) <;> simp [hc, ha]
 
-/-- Abstracting constants keeps the non-constant function symbols of `φ`. -/
+/-- Abstracting constants keeps the non-constant function symbols of {lean}`φ`. -/
 @[simp]
 theorem functionsIn_constantsVarsEquiv (φ : L[[γ]].BoundedFormulaInf ι α n) :
     (constantsVarsEquiv φ).functionsIn =
@@ -496,9 +522,9 @@ theorem functionsIn_constantsVarsEquiv (φ : L[[γ]].BoundedFormulaInf ι α n) 
 
 /-! ### Abstracting a single constant into the outermost bound slot -/
 
-/-- Abstract a single added constant `L.con c` of `φ : L[[γ]].BoundedFormulaInf ι α n` into the
-new outermost bound slot `Fin.last n`, keeping all other constants, free variables and bound
-positions unchanged. -/
+/-- Abstract a single added constant {lean}`L.con c` of {lean}`φ : L[[γ]].BoundedFormulaInf ι α n`
+into the new outermost bound slot {lean}`Fin.last n`, keeping all other constants, free variables
+and bound positions unchanged. -/
 def abstractConst [DecidableEq γ] (c : γ) (φ : L[[γ]].BoundedFormulaInf ι α n) :
     L[[γ]].BoundedFormulaInf ι α (n + 1) :=
   constantsVarsEquiv.symm
@@ -508,7 +534,7 @@ def abstractConst [DecidableEq γ] (c : γ) (φ : L[[γ]].BoundedFormulaInf ι �
           (Sum.inl ∘ Sum.inr))
         (constantsVarsEquiv φ)))
 
-/-- Unfolding lemma for `BoundedFormulaInf.abstractConst`. -/
+/-- Unfolding lemma for {name}`BoundedFormulaInf.abstractConst`. -/
 theorem abstractConst_def [DecidableEq γ] (c : γ) (φ : L[[γ]].BoundedFormulaInf ι α n) :
     abstractConst c φ =
       constantsVarsEquiv.symm
@@ -574,7 +600,8 @@ theorem relationsIn_abstractConst [DecidableEq γ] (c : γ) (φ : L[[γ]].Bounde
         Σ k, L[[γ]].Relations k)) = id from funext fun ⟨_, R⟩ =>
       Sigma.ext rfl (heq_of_eq (lhomWithConstants_onRelation_sumEmpty R)), Set.image_id]
 
-/-- Abstracting `c` removes `c` from the constant support and keeps all other constants. -/
+/-- Abstracting {lean}`c` removes {lean}`c` from the constant support and keeps all other constants.
+-/
 @[simp]
 theorem constantSupport_abstractConst [DecidableEq γ] (c : γ)
     (φ : L[[γ]].BoundedFormulaInf ι α n) :
@@ -588,8 +615,8 @@ theorem constantSupport_abstractConst [DecidableEq γ] (c : γ)
   · by_cases hdc : d' = c <;> simp_all
   · simp at hx
 
-/-- Abstracting `c` removes `⟨0, L.con c⟩` from the occurring function symbols and keeps all other
-function symbols. -/
+/-- Abstracting {lean}`c` removes {lean}`(⟨0, L.con c⟩ : Σ l, L[[γ]].Functions l)` from the
+occurring function symbols and keeps all other function symbols. -/
 @[simp]
 theorem functionsIn_abstractConst [DecidableEq γ] (c : γ)
     (φ : L[[γ]].BoundedFormulaInf ι α n) :
@@ -631,9 +658,9 @@ theorem freeVarSupport_abstractConst [DecidableEq γ] (c : γ)
   · by_cases hdc : d' = c <;> simp [hdc] at hx
   · simp_all
 
-/-- **Realization of single-constant abstraction.** Evaluating the new outermost bound slot of
-`abstractConst c φ` at `m` under the constant interpretation `e` is equivalent to realizing `φ`
-under `Function.update e c m`. -/
+/-- *Realization of single-constant abstraction.* Evaluating the new outermost bound slot of
+{lean}`abstractConst c φ` at {lean}`m` under the constant interpretation {lean}`e` is equivalent to
+realizing {lean}`φ` under {lean}`Function.update e c m`. -/
 @[simp]
 theorem realize_abstractConst [DecidableEq γ] {M : Type w} [L.Structure M] (e : γ → M) (c : γ)
     (φ : L[[γ]].BoundedFormulaInf ι α n) (v : α → M) (xs : Fin n → M) (m : M) :
@@ -667,9 +694,9 @@ theorem realize_abstractConst [DecidableEq γ] {M : Type w} [L.Structure M] (e :
     · rfl
   rw [h₀, realize_mapBound, TauCeti.BoundedFormulaInf.realize_relabel, hcast, hnat, hval, h₁]
 
-/-- **Substituting a term for a constant.** Instantiating the abstracted constant `c` of `φ` at a
-term `t` gives a formula that holds exactly when `φ` holds with `c` reinterpreted as the value of
-`t`. -/
+/-- *Substituting a term for a constant.* Instantiating the abstracted constant {lean}`c` of
+{lean}`φ` at a term {lean}`t` gives a formula that holds exactly when {lean}`φ` holds with {lean}`c`
+reinterpreted as the value of {lean}`t`. -/
 theorem realize_inst_abstractConst [DecidableEq γ] {M : Type w} [L.Structure M] (e : γ → M)
     (c : γ) (φ : L[[γ]].FormulaInf ι α) (t : L[[γ]].Term (α ⊕ Fin 0)) (v : α → M) :
     @FormulaInf.Realize _ ι α M (@withConstantsStructure L M _ γ (constantsOn.structure e))
@@ -685,8 +712,8 @@ theorem realize_inst_abstractConst [DecidableEq γ] {M : Type w} [L.Structure M]
 
 /-! ### Commutation with language homomorphisms -/
 
-/-- Abstracting the added constants of a formula coming from `L` injects its free variables into
-the right summand of `γ ⊕ α`. -/
+/-- Abstracting the added constants of a formula coming from {lean}`L` injects its free variables
+into the right summand of $`\gamma \oplus \alpha`. -/
 @[simp]
 theorem constantsVarsEquiv_lhomWithConstants_onBoundedFormulaInf
     (φ : L.BoundedFormulaInf ι α n) :
@@ -712,8 +739,8 @@ theorem constantsVarsEquiv_lhomWithConstants_onBoundedFormulaInf
   | iSup _ ih => simp [ih]
   | iInf _ ih => simp [ih]
 
-/-- Restoring constants after injecting free variables into the right summand of `γ ⊕ α` embeds the
-formula along `lhomWithConstants`. -/
+/-- Restoring constants after injecting free variables into the right summand of
+$`\gamma \oplus \alpha` embeds the formula along {name}`lhomWithConstants`. -/
 @[simp]
 theorem constantsVarsEquiv_symm_subst_inr (φ : L.BoundedFormulaInf ι α n) :
     constantsVarsEquiv.symm
@@ -722,8 +749,8 @@ theorem constantsVarsEquiv_symm_subst_inr (φ : L.BoundedFormulaInf ι α n) :
   rw [← constantsVarsEquiv_lhomWithConstants_onBoundedFormulaInf,
     constantsVarsEquiv.symm_apply_apply]
 
-/-- Abstracting constants after mapping them along `f` substitutes `Sum.map f id` into the free
-variables of the abstracted formula. -/
+/-- Abstracting constants after mapping them along {lean}`f` substitutes {lean}`Sum.map f id` into
+the free variables of the abstracted formula. -/
 @[simp]
 theorem constantsVarsEquiv_lhomWithConstantsMap_onBoundedFormulaInf {δ : Type*}
     (φ : L[[γ]].BoundedFormulaInf ι α n) (f : γ → δ) :
@@ -746,8 +773,8 @@ theorem constantsVarsEquiv_lhomWithConstantsMap_onBoundedFormulaInf {δ : Type*}
   | iSup _ ih => simp [ih]
   | iInf _ ih => simp [ih]
 
-/-- Mapping constants along `f` after restoring constants from free variables restores constants
-after substituting `Term.var ∘ Sum.map f id` for the free variables. -/
+/-- Mapping constants along {lean}`f` after restoring constants from free variables restores
+constants after substituting {lean}`Term.var ∘ Sum.map f id` for the free variables. -/
 @[simp]
 theorem lhomWithConstantsMap_onBoundedFormulaInf_constantsVarsEquiv_symm {δ : Type*}
     (φ : L.BoundedFormulaInf ι (γ ⊕ α) n) (f : γ → δ) :
@@ -793,7 +820,7 @@ namespace FirstOrder.Language.LHom
 variable {L : FirstOrder.Language.{u, v}} {L' : FirstOrder.Language}
   {ι : Type uι} {α : Type uα} {γ : Type uγ} {n : ℕ}
 
-/-- Constant abstraction commutes with extending a language map by `addConstants`. -/
+/-- Constant abstraction commutes with extending a language map by {name}`addConstants`. -/
 @[simp]
 theorem constantsVarsEquiv_addConstants_onBoundedFormulaInf (g : L →ᴸ L')
     (φ : L[[γ]].BoundedFormulaInf ι α n) :
@@ -808,7 +835,7 @@ theorem constantsVarsEquiv_addConstants_onBoundedFormulaInf (g : L →ᴸ L')
   | iSup _ ih => simp [ih]
   | iInf _ ih => simp [ih]
 
-/-- Inverse constant abstraction commutes with extending a language map by `addConstants`. -/
+/-- Inverse constant abstraction commutes with extending a language map by {name}`addConstants`. -/
 @[simp]
 theorem addConstants_onBoundedFormulaInf_constantsVarsEquiv_symm (g : L →ᴸ L')
     (φ : L.BoundedFormulaInf ι (γ ⊕ α) n) :
@@ -817,7 +844,7 @@ theorem addConstants_onBoundedFormulaInf_constantsVarsEquiv_symm (g : L →ᴸ L
   apply BoundedFormulaInf.constantsVarsEquiv.injective
   simp
 
-/-- Single-constant abstraction commutes with extending a language map by `addConstants`. -/
+/-- Single-constant abstraction commutes with extending a language map by {name}`addConstants`. -/
 @[simp]
 theorem addConstants_onBoundedFormulaInf_abstractConst [DecidableEq γ] (g : L →ᴸ L') (c : γ)
     (φ : L[[γ]].BoundedFormulaInf ι α n) :

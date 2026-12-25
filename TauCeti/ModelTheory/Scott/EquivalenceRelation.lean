@@ -15,48 +15,52 @@ public import TauCeti.ModelTheory.Scott.ExtensionPair
 public import TauCeti.ModelTheory.Scott.PotentialIso
 
 import TauCeti.ModelTheory.BackAndForth.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scott analysis of equivalence relations
 
-An equivalence relation `r` on `V` is presented in the language of graphs by the graph
-`SimpleGraph.fromRel r`, in which two vertices are adjacent when they are distinct and
-`r`-related. This graph is the disjoint union of complete graphs on the classes of `r`, and two
+An equivalence relation $`r` on $`V` is presented in the language of graphs by the graph
+{forward_lean}`SimpleGraph.fromRel r`, in which two vertices are adjacent when they are distinct and
+$`r`-related. This graph is the disjoint union of complete graphs on the classes of $`r`, and two
 tuples have the same atomic type in it exactly when they have the same equalities and the same
-`r`-relations between their entries (`Setoid.sameAtomicType_fromRel_iff`). So back-and-forth
+$`r`-relations between their entries ({name}`Setoid.sameAtomicType_fromRel_iff`). So back-and-forth
 equivalence for these graphs is back-and-forth equivalence for equivalence relations.
 
 When every class is infinite, back-and-forth works as for pure sets: a new element related to an
 old one is answered by a fresh element of the matching class, and a new element in a new class by
 an element of a class not yet met. The only invariant is the number of classes, counted in
-`ℕ∞`, so that all infinite numbers of classes count alike. For equivalence relations of every
+{lean}`ℕ∞`, so that all infinite numbers of classes count alike. For equivalence relations of every
 cardinality this gives:
 
 * if all classes of both relations are infinite and the two relations have the same number of
-  classes in `ℕ∞`, tuples are back-and-forth equivalent at every level exactly when they have the
-  same atomic type, and the two structures are potentially isomorphic;
+  classes in {lean}`ℕ∞`, tuples are back-and-forth equivalent at every level exactly when they have
+  the same atomic type, and the two structures are potentially isomorphic;
 * two countable equivalence relations with infinite classes and the same number of classes are
   isomorphic;
 * an equivalence relation with infinite classes has internal Scott rank one;
-* the number of classes in `ℕ∞` is invariant under potential isomorphism, and so is infiniteness
-  of all classes, so the Scott sentence of a countable equivalence relation with infinite classes
-  holds in an equivalence relation of any cardinality exactly when that relation has infinite
-  classes and the same number of classes in `ℕ∞`.
+* the number of classes in {lean}`ℕ∞` is invariant under potential isomorphism, and so is
+  infiniteness of all classes, so the Scott sentence of a countable equivalence relation with
+  infinite classes holds in an equivalence relation of any cardinality exactly when that relation
+  has infinite classes and the same number of classes in {lean}`ℕ∞`.
 
-For a countable type `ι`, the relation on `ι × ℕ` of having the same first coordinate has one
-infinite class for each element of `ι`. Up to isomorphism it is the unique countable equivalence
-relation with infinite classes and `ENat.card ι` classes: `ι := Fin k` gives `k` infinite
-classes and `ι := ℕ` gives countably many.
+For a countable type $`\iota`, the relation on $`\iota \times \mathbb{N}` of having the same first
+coordinate has one infinite class for each element of $`\iota`. Up to isomorphism it is the unique
+countable equivalence relation with infinite classes and {forward_lean}`ENat.card ι` classes:
+$`\iota := \operatorname{Fin}(k)` gives $`k` infinite classes and $`\iota :=` {lean}`ℕ` gives
+countably many.
 
 For classes of arbitrary sizes, the complete invariant is the number of classes of each size: for
-every `κ : ℕ∞`, the number `{c ∈ r.classes | c.encard = κ}.encard` of classes with `κ` elements.
-A back-and-forth system matches entries of tuples lying in classes of equal sizes, so it
-preserves these numbers. Conversely, when they agree, the pairs of tuples with the same atomic
-type whose matching entries lie in classes of equal sizes form a back-and-forth system: a new
-element of an old class is answered by an element of the matching class, which has the same size
-and as many entries of the tuple, and an element of a new class of size `κ` by an element of a
-class of size `κ` not yet met, since both relations have met equally many such classes. For
-equivalence relations of every cardinality this gives:
+every $`\kappa` in {lean}`ℕ∞`, the number $`\#\{c \in \operatorname{classes}(r) \mid \#c = \kappa\}`
+of classes with $`\kappa` elements. A back-and-forth system matches entries of tuples lying in
+classes of equal sizes, so it preserves these numbers. Conversely, when they agree, the pairs of
+tuples with the same atomic type whose matching entries lie in classes of equal sizes form a
+back-and-forth system: a new element of an old class is answered by an element of the matching
+class, which has the same size and as many entries of the tuple, and an element of a new class of
+size $`\kappa` by an element of a class of size $`\kappa` not yet met, since both relations have met
+equally many such classes. For equivalence relations of every cardinality this gives:
 
 * two equivalence relations are potentially isomorphic exactly when they have equally many
   classes of each size, so two countable equivalence relations are isomorphic exactly when they
@@ -64,28 +68,29 @@ equivalence relations of every cardinality this gives:
 * the Scott sentence of a countable equivalence relation holds in an equivalence relation of any
   cardinality exactly when the two have equally many classes of each size.
 
-A single class of finite size is already seen at a finite depth: if `r` has a class of exactly
-`m` elements and `s` has none, the two graphs are not back-and-forth equivalent at depth `m + 1`.
+A single class of finite size is already seen at a finite depth: if $`r` has a class of exactly
+$`m` elements and $`s` has none, the two graphs are not back-and-forth equivalent at depth $`m + 1`.
 
 ## Main results
 
-* `Setoid.isExtensionPair_fromRel`: a relation with no more classes than a relation with
+* {forward}`Setoid.isExtensionPair_fromRel`: a relation with no more classes than a relation with
   infinite classes forms an extension pair with it.
-* `Setoid.potentialIso_fromRel` and `Setoid.nonempty_relIso_of_infinite`.
-* `Setoid.internalScottRank_fromRel_eq_one`.
-* `Setoid.enatCard_quotient_eq_of_potentialIso` and `Setoid.infinite_of_potentialIso`.
-* `Setoid.realize_scottSentence_fromRel_iff_of_infinite`.
-* `TauCeti.nonempty_relIso_ker_fst_iff`.
-* `Setoid.not_bfEquiv_fromRel_of_encard_eq`: a class of `m` elements that has no counterpart of
-  the same size is seen at depth `m + 1`.
-* `Setoid.potentialIso_fromRel_iff` and `Setoid.nonempty_relIso_iff`: classification by the
-  number of classes of each size.
-* `Setoid.realize_scottSentence_fromRel_iff`.
+* {forward}`Setoid.potentialIso_fromRel` and {forward}`Setoid.nonempty_relIso_of_infinite`.
+* {forward}`Setoid.internalScottRank_fromRel_eq_one`.
+* {forward}`Setoid.enatCard_quotient_eq_of_potentialIso` and
+  {forward}`Setoid.infinite_of_potentialIso`.
+* {forward}`Setoid.realize_scottSentence_fromRel_iff_of_infinite`.
+* {forward}`TauCeti.nonempty_relIso_ker_fst_iff`.
+* {forward}`Setoid.not_bfEquiv_fromRel_of_encard_eq`: a class of $`m` elements that has no
+  counterpart of the same size is seen at depth $`m + 1`.
+* {forward}`Setoid.potentialIso_fromRel_iff` and {forward}`Setoid.nonempty_relIso_iff`:
+  classification by the number of classes of each size.
+* {forward}`Setoid.realize_scottSentence_fromRel_iff`.
 
 ## References
 
-* Dana Scott, *Logic with denumerably long formulas and finite strings of quantifiers*, 1965.
-* David Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016.
+* Dana Scott, _Logic with denumerably long formulas and finite strings of quantifiers_, 1965.
+* David Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016.
 -/
 
 public section
@@ -126,8 +131,9 @@ private theorem encard_range_mk_eq {n : ℕ} {a : Fin n → V} {b : Fin n → W}
   simpa only [Set.image_univ] using Set.encard_image_eq_encard_image_of_eq_iff (I := Set.univ)
     fun i _ j _ => by simpa [Quotient.eq] using hrel i j
 
-/-- If `s` has at least as many classes as `r`, a new class of `r` beyond those met by `a` is
-matched by a class of `s` beyond those met by a tuple `b` with the same atomic type. -/
+/-- If {lean}`s` has at least as many classes as {name}`r`, a new class of {name}`r` beyond those
+met by {lean}`a` is matched by a class of {lean}`s` beyond those met by a tuple {lean}`b` with the
+same atomic type. -/
 private theorem exists_forall_not_rel {n : ℕ} {a : Fin n → V} {b : Fin n → W}
     (h : letI := (fromRel r).structure; letI := (fromRel s).structure
       SameAtomicType (L := Language.graph) a b)
@@ -144,8 +150,8 @@ private theorem exists_forall_not_rel {n : ℕ} {a : Fin n → V} {b : Fin n →
   refine hlt.not_ge (Set.encard_le_card.trans (hcard.trans ?_))
   rw [encard_range_mk_eq h, hsurj, Set.encard_univ]
 
-/-- If `s` has infinite classes and at least as many classes as `r`, tuples with the same atomic
-type have matching one-point extensions on the `r` side. -/
+/-- If {lean}`s` has infinite classes and at least as many classes as {name}`r`, tuples with the
+same atomic type have matching one-point extensions on the {name}`r` side. -/
 theorem exists_sameAtomicType_snoc_fromRel (hs : ∀ y : W, {y' | s y y'}.Infinite)
     (hcard : ENat.card (Quotient r) ≤ ENat.card (Quotient s)) {n : ℕ} {a : Fin n → V}
     {b : Fin n → W}
@@ -175,8 +181,8 @@ theorem exists_sameAtomicType_snoc_fromRel (hs : ∀ y : W, {y' | s y y'}.Infini
     refine ⟨y, sameAtomicType_snoc h (fun j => ?_) (fun j => iff_of_false (hc j) (hy j))⟩
     exact iff_of_false (hx j) fun hj => hy j (hj ▸ s.refl' _)
 
-/-- An equivalence relation with no more classes than an equivalence relation `s` with infinite
-classes forms an extension pair with it, in the language of graphs. -/
+/-- An equivalence relation with no more classes than an equivalence relation {lean}`s` with
+infinite classes forms an extension pair with it, in the language of graphs. -/
 theorem isExtensionPair_fromRel (hs : ∀ y : W, {y' | s y y'}.Infinite)
     (hcard : ENat.card (Quotient r) ≤ ENat.card (Quotient s)) :
     letI := (fromRel r).structure
@@ -201,8 +207,8 @@ theorem bfEquiv_fromRel_iff_sameAtomicType (hr : ∀ x : V, {x' | r x x'}.Infini
   ⟨BFEquiv.sameAtomicType, fun h => h.bfEquiv_of_isExtensionPair
     (isExtensionPair_fromRel hs hcard.le) (isExtensionPair_fromRel hr hcard.ge) α⟩
 
-/-- Equivalence relations with infinite classes and equally many classes in `ℕ∞` are potentially
-isomorphic, whatever their cardinalities. -/
+/-- Equivalence relations with infinite classes and equally many classes in {lean}`ℕ∞` are
+potentially isomorphic, whatever their cardinalities. -/
 theorem potentialIso_fromRel (hr : ∀ x : V, {x' | r x x'}.Infinite)
     (hs : ∀ y : W, {y' | s y y'}.Infinite)
     (hcard : ENat.card (Quotient r) = ENat.card (Quotient s)) :
@@ -259,16 +265,16 @@ private theorem encard_ofPred_rel_inter_range_eq {n : ℕ} {a : Fin n → V} {b 
     Set.encard_image_eq_encard_image_of_eq_iff fun i _ j _ => heq i j]
   simp only [Set.preimage_ofPred_eq, hrel]
 
-/-- Extending a tuple by `w` removes `w` from the elements of the class of an old entry that are
-not entries of the tuple. -/
+/-- Extending a tuple by {lean}`w` removes {lean}`w` from the elements of the class of an old entry
+that are not entries of the tuple. -/
 private theorem ofPred_rel_snoc_sdiff_range {α : Type*} {t : Setoid α} {n : ℕ} (c : Fin n → α)
     (w : α) (i : Fin n) :
     {z | t z ((snoc c w : Fin (n + 1) → α) i.castSucc)} \
         Set.range (snoc c w : Fin (n + 1) → α) = ({z | t z (c i)} \ Set.range c) \ {w} := by
   rw [snoc_castSucc, range_snoc, ← Set.union_singleton, ← Set.sdiff_sdiff]
 
-/-- A tuple back-and-forth system from `r` to `s` transfers every lower bound on the number of
-elements of the class of an entry that are not entries of the tuple. -/
+/-- A tuple back-and-forth system from {name}`r` to {lean}`s` transfers every lower bound on the
+number of elements of the class of an entry that are not entries of the tuple. -/
 private theorem le_encard_ofPred_rel_sdiff_range {S : Set (Σ n, (Fin n → V) × (Fin n → W))}
     (hS : letI := (fromRel r).structure; letI := (fromRel s).structure
       IsTupleBFSystem (L := Language.graph) S) (m : ℕ) {n : ℕ} {a : Fin n → V} {b : Fin n → W}
@@ -300,8 +306,8 @@ private theorem le_encard_ofPred_rel_sdiff_range {S : Set (Σ n, (Fin n → V) �
     push_cast
     gcongr
 
-/-- A tuple back-and-forth system from `r` to `s` matches entries of a tuple with entries in
-classes of the same size, counted in `ℕ∞`. -/
+/-- A tuple back-and-forth system from {name}`r` to {lean}`s` matches entries of a tuple with
+entries in classes of the same size, counted in {lean}`ℕ∞`. -/
 private theorem encard_ofPred_rel_eq_of_isTupleBFSystem
     {S : Set (Σ n, (Fin n → V) × (Fin n → W))}
     (hS : letI := (fromRel r).structure; letI := (fromRel s).structure
@@ -320,8 +326,8 @@ private theorem encard_ofPred_rel_eq_of_isTupleBFSystem
         le_encard_ofPred_rel_sdiff_range (r := s) (s := r) hS.symm m (a := b) (b := a) hab i)
   · exact encard_ofPred_rel_inter_range_eq (hS.sameAtomicType hab) i
 
-/-- A tuple back-and-forth system from `r` to `s` matches every finite family of classes of `r`
-with sizes in `K` with as many classes of `s` with sizes in `K`. -/
+/-- A tuple back-and-forth system from {name}`r` to {lean}`s` matches every finite family of classes
+of {name}`r` with sizes in {lean}`K` with as many classes of {lean}`s` with sizes in {lean}`K`. -/
 private theorem encard_classes_le_of_isTupleBFSystem {S : Set (Σ n, (Fin n → V) × (Fin n → W))}
     (hS : letI := (fromRel r).structure; letI := (fromRel s).structure
       IsTupleBFSystem (L := Language.graph) S) (K : Set ℕ∞) :
@@ -349,7 +355,7 @@ private theorem encard_classes_le_of_isTupleBFSystem {S : Set (Σ n, (Fin n → 
   rw [← encard_ofPred_rel_eq_of_isTupleBFSystem hS hab i, ha]
   exact (ht (t.equivFin.symm i).property).2
 
-/-- Potentially isomorphic equivalence relations have equally many classes in `ℕ∞`, whatever
+/-- Potentially isomorphic equivalence relations have equally many classes in {lean}`ℕ∞`, whatever
 their cardinalities. -/
 theorem enatCard_quotient_eq_of_potentialIso
     (h : letI := (fromRel r).structure; letI := (fromRel s).structure
@@ -385,7 +391,7 @@ theorem infinite_of_potentialIso (hr : ∀ x : V, {x' | r x x'}.Infinite)
 variable (s) in
 /-- The Scott sentence of a countable equivalence relation with infinite classes holds in an
 equivalence relation of any cardinality exactly when that relation has infinite classes and
-equally many classes in `ℕ∞`. -/
+equally many classes in {lean}`ℕ∞`. -/
 theorem realize_scottSentence_fromRel_iff_of_infinite [Countable V]
     (hr : ∀ x : V, {x' | r x x'}.Infinite) :
     letI := (fromRel r).structure
@@ -402,9 +408,9 @@ theorem realize_scottSentence_fromRel_iff_of_infinite [Countable V]
 
 /-! ### A class of a given finite size is seen at a finite depth -/
 
-/-- **A class of `m` elements is seen at depth `m + 1`.** If some class of `r` has exactly `m`
-elements and no class of `s` does, the graphs of `r` and `s` are not back-and-forth equivalent at
-depth `m + 1`. -/
+/-- *A class of {lean}`m` elements is seen at depth $`m + 1`.* If some class of {name}`r` has
+exactly {lean}`m` elements and no class of {lean}`s` does, the graphs of {name}`r` and {lean}`s` are
+not back-and-forth equivalent at depth $`m + 1`. -/
 theorem not_bfEquiv_fromRel_of_encard_eq {m : ℕ} {x : V} (hx : {x' | r x x'}.encard = m)
     (hs : ∀ y : W, {y' | s y y'}.encard ≠ m) :
     letI := (fromRel r).structure
@@ -464,10 +470,11 @@ theorem not_bfEquiv_fromRel_of_encard_eq {m : ℕ} {x : V} (hx : {x' | r x x'}.e
 
 /-! ### Classification by the number of classes of each size -/
 
-/-- If no size of class occurs more often in `r` than in `s`, the class of an element not related
-to any entry of `a` is matched by a class of the same size not met by a tuple `b` with the same
-atomic type whose matching entries lie in classes of equal sizes: the classes of that size met by
-`a` and by `b` are equally many, and those met by `a` miss the class of `x`. -/
+/-- If no size of class occurs more often in {name}`r` than in {lean}`s`, the class of an element
+not related to any entry of {lean}`a` is matched by a class of the same size not met by a tuple
+{lean}`b` with the same atomic type whose matching entries lie in classes of equal sizes: the
+classes of that size met by {lean}`a` and by {lean}`b` are equally many, and those met by {lean}`a`
+miss the class of {lean}`x`. -/
 private theorem exists_forall_not_rel_encard_eq
     (hcount : ∀ κ : ℕ∞,
       {c ∈ r.classes | c.encard = κ}.encard ≤ {c ∈ s.classes | c.encard = κ}.encard)
@@ -497,9 +504,9 @@ private theorem exists_forall_not_rel_encard_eq
   simp only [I, Set.mem_ofPred_eq]
   rw [hsize i, ofPred_rel_eq_iff.mpr hi, hyκ]
 
-/-- If no size of class occurs more often in `r` than in `s`, tuples with the same atomic type
-whose matching entries lie in classes of equal sizes have matching one-point extensions on the `r`
-side with the same property. -/
+/-- If no size of class occurs more often in {name}`r` than in {lean}`s`, tuples with the same
+atomic type whose matching entries lie in classes of equal sizes have matching one-point extensions
+on the {name}`r` side with the same property. -/
 private theorem exists_snoc_of_encard_classes_le
     (hcount : ∀ κ : ℕ∞,
       {c ∈ r.classes | c.encard = κ}.encard ≤ {c ∈ s.classes | c.encard = κ}.encard)
@@ -547,8 +554,8 @@ private theorem exists_snoc_of_encard_classes_le
       (fun h => hy i (by subst h; exact s.refl' _)), fun i => iff_of_false (hc i) (hy i), hxy⟩
 
 /-- Two equivalence relations, of any cardinalities, are potentially isomorphic in the language of
-graphs exactly when, for every `κ : ℕ∞`, they have equally many classes with `κ` elements, counted
-in `ℕ∞`. -/
+graphs exactly when, for every $`\kappa` in {lean}`ℕ∞`, they have equally many classes with
+$`\kappa` elements, counted in {lean}`ℕ∞`. -/
 theorem potentialIso_fromRel_iff :
     (letI := (fromRel r).structure; letI := (fromRel s).structure
       PotentialIso (L := Language.graph) V W) ↔
@@ -572,8 +579,8 @@ theorem potentialIso_fromRel_iff :
       (fun κ => (hcount κ).ge) h.symm (fun i => (hsize i).symm) y
     exact ⟨x, h'.symm, fun i => (hsize' i).symm⟩
 
-/-- Two countable equivalence relations are isomorphic exactly when, for every `κ : ℕ∞`, they have
-equally many classes with `κ` elements, counted in `ℕ∞`. -/
+/-- Two countable equivalence relations are isomorphic exactly when, for every $`\kappa` in
+{lean}`ℕ∞`, they have equally many classes with $`\kappa` elements, counted in {lean}`ℕ∞`. -/
 theorem nonempty_relIso_iff [Countable V] [Countable W] :
     Nonempty (⇑r ≃r ⇑s) ↔
       ∀ κ : ℕ∞, {c ∈ r.classes | c.encard = κ}.encard = {c ∈ s.classes | c.encard = κ}.encard :=
@@ -582,8 +589,8 @@ theorem nonempty_relIso_iff [Countable V] [Countable W] :
 
 variable (s) in
 /-- The Scott sentence of a countable equivalence relation holds in an equivalence relation of any
-cardinality exactly when, for every `κ : ℕ∞`, the two relations have equally many classes with
-`κ` elements, counted in `ℕ∞`. -/
+cardinality exactly when, for every $`\kappa` in {lean}`ℕ∞`, the two relations have equally many
+classes with $`\kappa` elements, counted in {lean}`ℕ∞`. -/
 theorem realize_scottSentence_fromRel_iff [Countable V] :
     letI := (fromRel r).structure
     letI := (fromRel s).structure
@@ -605,8 +612,8 @@ open _root_.Setoid
 variable {ι : Type u''}
 
 /-- A countable equivalence relation is isomorphic to the relation of having the same first
-coordinate on `ι × ℕ`, for a countable type `ι`, exactly when all its classes are infinite and it
-has `ENat.card ι` classes. -/
+coordinate on $`\iota \times \mathbb{N}`, for a countable type {lean}`ι`, exactly when all its
+classes are infinite and it has {lean}`ENat.card ι` classes. -/
 theorem nonempty_relIso_ker_fst_iff [Countable V] [Countable ι] {r : Setoid V} :
     Nonempty (⇑r ≃r ⇑(ker (Prod.fst : ι × ℕ → ι))) ↔
       (∀ x : V, {x' | r x x'}.Infinite) ∧ ENat.card (Quotient r) = ENat.card ι := by

@@ -7,27 +7,32 @@ module
 
 public import TauCeti.ModelTheory.ModelExistence.AElementary
 public import TauCeti.ModelTheory.ModelExistence.Types
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Types and truth assignments relative to a fragment
 
-The fragment type of a tuple consists of the formulas in a fragment's arity slice that hold of
-that tuple. Equivalently, the tuple determines a truth assignment on the slice, and varying the
-tuple gives the realized fragment `n`-types `A.realizedTypes M n` of a structure `M`. These two
-views carry the same information, including for fragments that are not closed under negation.
+The fragment type of a tuple consists of the formulas in a fragment's arity slice that hold of that
+tuple. Equivalently, the tuple determines a truth assignment on the slice, and varying the tuple
+gives the realized fragment $`n`-types $`\operatorname{realizedTypes}_A(M, n)` of a structure $`M`.
+These two views carry the same information, including for fragments that are not closed under
+negation.
 
 Restriction to a smaller fragment intersects the type with its slice, or precomposes the truth
 assignment with the slice inclusion and surjects the realized fragment types onto those of the
 smaller fragment. Fragment-elementary embeddings preserve both descriptions; conversely,
 preservation of the fragment types characterizes fragment elementarity. In particular, isomorphisms
-preserve fragment types, truth assignments, and realized fragment types, and along an expansion by
-a language homomorphism `g`, fragment types pull back along `Fragment.comap g` and push forward
-along `Fragment.map g`. No countability, formation closure, injectivity of `g`, or nonemptiness
-assumption is needed.
+preserve fragment types, truth assignments, and realized fragment types, and along an expansion by a
+language homomorphism $`g`, fragment types pull back along
+{forward_lean (ns := FirstOrder.Language.Fragment)}`Fragment.comap g` and push forward along
+{forward_lean (ns := FirstOrder.Language.Fragment)}`Fragment.map g`. No countability, formation
+closure, injectivity of $`g`, or nonemptiness assumption is needed.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 1
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 1
   (fragments and elementarity relative to a fragment).
 -/
 
@@ -88,7 +93,7 @@ theorem fragmentType_eq_iff {a : Fin n → M} {b : Fin n → N} :
     (Set.sep_ext_iff (s := A.slice n) (p := fun φ => φ ∈ infinitaryType M a)
       (q := fun φ => φ ∈ infinitaryType N b))
 
-/-- An `A`-elementary embedding preserves the type of every tuple relative to `A`. -/
+/-- An {lean}`A`-elementary embedding preserves the type of every tuple relative to {lean}`A`. -/
 @[simp]
 theorem AElementary.fragmentType_comp {f : N ↪[L] M} (hf : AElementary A f)
     (a : Fin n → N) : fragmentType A M (f ∘ a) = fragmentType A N a :=
@@ -121,7 +126,8 @@ theorem truthAssignment_iff_mem_fragmentType (A : Fragment L) (a : Fin n → M) 
   simp only [truthAssignment_apply, mem_fragmentType, mem_slice.1 φ.property, true_and]
 
 /-- The truth assignment restricts along fragment inclusion by precomposition with the slice map.
-The slice map is Mathlib's `Set.inclusion`, so its identity and composition laws apply directly. -/
+The slice map is Mathlib's {name}`Set.inclusion`, so its identity and composition laws apply
+directly. -/
 theorem truthAssignment_restrict (hAB : A ≤ B) (a : Fin n → M) :
     A.truthAssignment M a = B.truthAssignment M a ∘ Set.inclusion (slice_mono hAB n) := (rfl)
 
@@ -131,42 +137,44 @@ theorem truthAssignment_eq_iff {a : Fin n → M} {b : Fin n → N} :
   rw [fragmentType_eq_iff, funext_iff]
   simp only [truthAssignment_apply, Subtype.forall, propext_iff]
 
-/-- The fragment `n`-types realized in `M`: the truth assignments on `A.slice n` of the `n`-tuples
-of `M`. -/
+/-- The fragment {lean}`n`-types realized in {lean}`M`: the truth assignments on {lean}`A.slice n`
+of the {lean}`n`-tuples of {lean}`M`. -/
 def realizedTypes (A : Fragment L) (M : Type w) [L.Structure M] (n : ℕ) :
     Set (A.slice n → Prop) :=
   Set.range (A.truthAssignment M (n := n))
 
-/-- `A.realizedTypes M n` is the range of `A.truthAssignment M` at arity `n`. -/
+/-- {lean}`A.realizedTypes M n` is the range of {lean}`A.truthAssignment M` at arity {lean}`n`. -/
 theorem realizedTypes_def (A : Fragment L) (M : Type w) [L.Structure M] (n : ℕ) :
     A.realizedTypes M n = Set.range (A.truthAssignment M (n := n)) :=
   (rfl)
 
-/-- A truth assignment on `A.slice n` is realized in `M` exactly when it is the truth assignment of
-some `n`-tuple of `M`. -/
+/-- A truth assignment on {lean}`A.slice n` is realized in {lean}`M` exactly when it is the truth
+assignment of some {lean}`n`-tuple of {lean}`M`. -/
 @[simp]
 theorem mem_realizedTypes {p : A.slice n → Prop} :
     p ∈ A.realizedTypes M n ↔ ∃ a : Fin n → M, A.truthAssignment M a = p :=
   Iff.rfl
 
-/-- The truth assignment of any `n`-tuple of `M` belongs to `A.realizedTypes M n`. -/
+/-- The truth assignment of any {lean}`n`-tuple of {lean}`M` belongs to {lean}`A.realizedTypes M n`.
+-/
 theorem truthAssignment_mem_realizedTypes (A : Fragment L) (a : Fin n → M) :
     A.truthAssignment M a ∈ A.realizedTypes M n :=
   ⟨a, rfl⟩
 
-/-- At arity `0`, the only realized fragment type is the truth assignment of the empty tuple. -/
+/-- At arity $`0`, the only realized fragment type is the truth assignment of the empty tuple. -/
 theorem realizedTypes_zero (A : Fragment L) (M : Type w) [L.Structure M] :
     A.realizedTypes M 0 = {A.truthAssignment M Fin.elim0} := by
   rw [realizedTypes_def, Set.range_unique, Subsingleton.elim default Fin.elim0]
 
-/-- On a countable carrier `M`, a structure realizes only countably many fragment `n`-types. -/
+/-- On a countable carrier {lean}`M`, a structure realizes only countably many fragment
+{lean}`n`-types. -/
 theorem countable_realizedTypes (A : Fragment L) (M : Type w) [L.Structure M] [Countable M]
     (n : ℕ) :
     (A.realizedTypes M n).Countable :=
   Set.countable_range _
 
-/-- Restricting along a fragment inclusion `A ≤ B` surjects `B.realizedTypes M n` onto
-`A.realizedTypes M n`. -/
+/-- Restricting along a fragment inclusion $`A \le B` surjects {lean}`B.realizedTypes M n` onto
+{lean}`A.realizedTypes M n`. -/
 theorem image_restrict_realizedTypes (hAB : A ≤ B) (M : Type w) [L.Structure M] (n : ℕ) :
     (· ∘ Set.inclusion (slice_mono hAB n)) '' B.realizedTypes M n = A.realizedTypes M n := by
   rw [realizedTypes_def, realizedTypes_def, ← Set.range_comp]
@@ -174,7 +182,8 @@ theorem image_restrict_realizedTypes (hAB : A ≤ B) (M : Type w) [L.Structure M
 
 end Fragment
 
-/-- An `A`-elementary embedding preserves the realized truth assignment on every arity slice. -/
+/-- An {lean}`A`-elementary embedding preserves the realized truth assignment on every arity slice.
+-/
 @[simp]
 theorem AElementary.truthAssignment_comp {f : N ↪[L] M} (hf : AElementary A f)
     (a : Fin n → N) : A.truthAssignment M (f ∘ a) = A.truthAssignment N a :=
@@ -192,7 +201,7 @@ theorem Equiv.truthAssignment_comp (e : N ≃[L] M) (A : Fragment L) (a : Fin n 
     A.truthAssignment M (e ∘ a) = A.truthAssignment N a :=
   (e.aElementary A).truthAssignment_comp a
 
-/-- Isomorphic structures realize the same fragment `n`-types. -/
+/-- Isomorphic structures realize the same fragment {lean}`n`-types. -/
 theorem Equiv.realizedTypes_eq (e : M ≃[L] N) (A : Fragment L) (n : ℕ) :
     A.realizedTypes M n = A.realizedTypes N n := by
   ext p
@@ -206,8 +215,8 @@ section LanguageMap
 
 variable {L' : Language.{u', v'}}
 
-/-- Along an expansion, the fragment type relative to `B.comap g` is the preimage under `g` of the
-fragment type relative to `B`. -/
+/-- Along an expansion, the fragment type relative to {lean}`B.comap g` is the preimage under
+{lean}`g` of the fragment type relative to {lean}`B`. -/
 @[simp]
 theorem LHom.fragmentType_comap (g : L →ᴸ L') (B : Fragment L')
     [L'.Structure M] [g.IsExpansionOn M] (a : Fin n → M) :
@@ -215,8 +224,8 @@ theorem LHom.fragmentType_comap (g : L →ᴸ L') (B : Fragment L')
   rw [fragmentType_eq_inter, fragmentType_eq_inter, Set.preimage_inter, Fragment.slice_comap,
     g.preimage_onBoundedFormulaInf_infinitaryType]
 
-/-- Along an expansion, the fragment type relative to `A.map g` is the image under `g` of the
-fragment type relative to `A`. No injectivity of `g` is needed. -/
+/-- Along an expansion, the fragment type relative to {lean}`A.map g` is the image under {lean}`g`
+of the fragment type relative to {lean}`A`. No injectivity of {lean}`g` is needed. -/
 @[simp]
 theorem LHom.fragmentType_map (g : L →ᴸ L') (A : Fragment L)
     [L'.Structure M] [g.IsExpansionOn M] (a : Fin n → M) :
@@ -224,8 +233,8 @@ theorem LHom.fragmentType_map (g : L →ᴸ L') (A : Fragment L)
   rw [fragmentType_eq_inter, Fragment.slice_map, ← Set.image_inter_preimage,
     g.preimage_onBoundedFormulaInf_infinitaryType, ← fragmentType_eq_inter]
 
-/-- Along an expansion, the truth assignment on `(B.comap g).slice n` factors through
-`g.onBoundedFormulaInf` into the truth assignment on `B.slice n`. -/
+/-- Along an expansion, the truth assignment on {lean}`(B.comap g).slice n` factors through
+{lean}`g.onBoundedFormulaInf` into the truth assignment on {lean}`B.slice n`. -/
 theorem Fragment.truthAssignment_comap (g : L →ᴸ L') (B : Fragment L')
     [L'.Structure M] [g.IsExpansionOn M] (a : Fin n → M) :
     (B.comap g).truthAssignment M a =
@@ -234,8 +243,8 @@ theorem Fragment.truthAssignment_comap (g : L →ᴸ L') (B : Fragment L')
   ext φ
   simp [LHom.realize_onBoundedFormulaInf]
 
-/-- Along a language equivalence, reinterpreting `M` along the inverse map transports fragment
-types by `e.onBoundedFormulaInf`. -/
+/-- Along a language equivalence, reinterpreting {lean}`M` along the inverse map transports fragment
+types by {lean}`e.onBoundedFormulaInf`. -/
 theorem LEquiv.fragmentType_reduct (e : L ≃ᴸ L') (A : Fragment L) (a : Fin n → M) :
     letI := e.invLHom.reduct M
     fragmentType (A.map e.toLHom) M a = e.onBoundedFormulaInf '' fragmentType A M a := by

@@ -8,55 +8,76 @@ module
 public import TauCeti.ModelTheory.Infinitary.Theory
 public import TauCeti.ModelTheory.RelationalConfiguration.LanguageMap
 import Mathlib.ModelTheory.Encoding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Model classes of first-order theories
 
-For a relational language `L`, a carrier `V` and a first-order theory `T : L.Theory`, the **model
-class** `TauCeti.RelationalConfiguration.modelsOfTheory T` is the set of configurations on `V`
-whose decoded structures model `T`. It is the intersection over `φ ∈ T` of the single-sentence
-model classes `modelsOf φ.toOmega`, so it turns unions of theories into intersections of model
-classes, is antitone in the theory, and is invariant under isomorphism of decoded structures.
+For a relational language $`L`, a carrier $`V` and a first-order theory $`T`, a
+{name}`FirstOrder.Language.Theory` of $`L`, the *model class*
+{forward}`TauCeti.RelationalConfiguration.modelsOfTheory` of $`T` is the set of configurations on
+$`V` whose decoded structures model $`T`. It is the intersection over $`\varphi \in T` of the
+single-sentence model classes {name}`TauCeti.RelationalConfiguration.modelsOf` of the images
+of $`\varphi` under {name}`FirstOrder.Language.BoundedFormula.toOmega`, so it turns unions of
+theories into intersections of model classes, is antitone in the theory, and is invariant under
+isomorphism of decoded structures.
 
-When the image of `T` in `L_{ω₁ω}` is countable—in particular for every first-order theory when `L`
-has countably many relation symbols of each arity, by Mathlib's countability of finitary
-formulas—`modelsOfTheory T` coincides with the model class `modelsOf` of one `L_{ω₁ω}` sentence,
-the coded conjunction `Theoryω.conjunction (BoundedFormula.toOmega '' T)`. On a countable carrier,
-the model class of any countable theory (hence of any theory in a countable relational vocabulary)
-is a Borel subset of configuration space, and therefore a standard Borel space when the vocabulary
-is countable.
+When the image of $`T` in $`L_{\omega_1\omega}` is countable—in particular for every first-order
+theory when $`L` has countably many relation symbols of each arity, by Mathlib's countability of
+finitary formulas—{name (full := TauCeti.RelationalConfiguration.modelsOfTheory)}`modelsOfTheory` of
+$`T` coincides with the model class {name}`TauCeti.RelationalConfiguration.modelsOf` of one
+$`L_{\omega_1\omega}` sentence, the coded conjunction
+{forward_lean (ns := FirstOrder.Language.LEquiv)}`Theoryω.conjunction (BoundedFormula.toOmega '' T)`.
+On a countable carrier, the model class of any countable theory (hence of any theory in a countable
+relational vocabulary) is a Borel subset of configuration space, and therefore a standard Borel
+space when the vocabulary is countable.
 
-Along a language map `g : L →ᴸ L'`, a configuration models `g.onTheory T` exactly when its reduct
-`g.reductConfiguration` models `T`. Along a language equivalence `e : L ≃ᴸ L'`, the configuration
-homeomorphism `e.onConfiguration` carries `modelsOfTheory T` onto
-`modelsOfTheory (e.toLHom.onTheory T)` and identifies their isomorphism quotients.
+Along a language map $`g` from $`L` to $`L'` (a {name}`FirstOrder.Language.LHom`), a configuration
+models the image {name}`FirstOrder.Language.LHom.onTheory` of $`T` under $`g` exactly when its
+reduct
+{name (scope := "TauCeti.ModelTheory.RelationalConfiguration.LanguageMap")}`FirstOrder.Language.LHom.reductConfiguration`
+along $`g` models $`T`. Along a language equivalence $`e` from $`L` to $`L'` (a
+{name}`FirstOrder.Language.LEquiv`), the configuration homeomorphism
+{name (scope := "TauCeti.ModelTheory.RelationalConfiguration.LanguageMap")}`FirstOrder.Language.LEquiv.onConfiguration`
+of $`e` carries {name (full := TauCeti.RelationalConfiguration.modelsOfTheory)}`modelsOfTheory` of
+$`T` onto {name (full := TauCeti.RelationalConfiguration.modelsOfTheory)}`modelsOfTheory` of the
+image {name}`FirstOrder.Language.LHom.onTheory` of $`T` under
+{name}`FirstOrder.Language.LEquiv.toLHom` of $`e` and identifies their isomorphism quotients.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.modelsOfTheory`: the configurations on `V` decoding to models of
-  a first-order theory `T`.
+* {forward}`TauCeti.RelationalConfiguration.modelsOfTheory`: the configurations on $`V` decoding to
+  models of a first-order theory $`T`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.modelsOfTheory_eq_biInter`, `modelsOfTheory_empty`,
-  `modelsOfTheory_singleton`, `modelsOfTheory_insert`, `modelsOfTheory_union`,
-  `modelsOfTheory_iUnion`, and `modelsOfTheory_anti`: set-theoretic laws for model classes of
-  theories.
-* `TauCeti.RelationalConfiguration.modelsOfTheory_eq_modelsOf_conjunction`: every first-order
-  theory whose `L_{ω₁ω}` image is countable (in particular every theory in a countable relational
-  vocabulary, by `Set.to_countable`) has the same model class as a single `L_{ω₁ω}` sentence.
-* `TauCeti.RelationalConfiguration.measurableSet_modelsOfTheory_of_countable`,
-  `TauCeti.RelationalConfiguration.measurableSet_modelsOfTheory`, and
-  `TauCeti.RelationalConfiguration.standardBorelSpace_modelsOfTheory`: Borel measurability and
-  standard Borel structure on countable carriers.
-* `FirstOrder.Language.Equiv.mem_modelsOfTheory_iff`,
-  `TauCeti.RelationalConfiguration.isomorphismInvariant_modelsOfTheory`, and
-  `Equiv.encodeVia_mem_modelsOfTheory_iff`: invariance under isomorphism and carrier bijections.
-* `FirstOrder.Language.LHom.mem_modelsOfTheory_reductConfiguration_iff`,
-  `FirstOrder.Language.LEquiv.preimage_onConfiguration_modelsOfTheory`,
-  `FirstOrder.Language.LEquiv.image_onConfiguration_modelsOfTheory`, and
-  `FirstOrder.Language.LEquiv.quotientIsoSetoidModelsOfTheoryEquiv`: transport along language maps
-  and language equivalences.
+* {forward}`TauCeti.RelationalConfiguration.modelsOfTheory_eq_biInter`,
+  {forward (full := TauCeti.RelationalConfiguration.modelsOfTheory_empty)}`modelsOfTheory_empty`,
+  {forward (full := TauCeti.RelationalConfiguration.modelsOfTheory_singleton)}`modelsOfTheory_singleton`,
+  {forward (full := TauCeti.RelationalConfiguration.modelsOfTheory_insert)}`modelsOfTheory_insert`,
+  {forward (full := TauCeti.RelationalConfiguration.modelsOfTheory_union)}`modelsOfTheory_union`,
+  {forward (full := TauCeti.RelationalConfiguration.modelsOfTheory_iUnion)}`modelsOfTheory_iUnion`,
+  and {forward (full := TauCeti.RelationalConfiguration.modelsOfTheory_anti)}`modelsOfTheory_anti`:
+  set-theoretic laws for model classes of theories.
+* {forward}`TauCeti.RelationalConfiguration.modelsOfTheory_eq_modelsOf_conjunction`: every
+  first-order theory whose $`L_{\omega_1\omega}` image is countable (in particular every theory in a
+  countable relational vocabulary, by {name}`Set.to_countable`) has the same model class as a single
+  $`L_{\omega_1\omega}` sentence.
+* {forward}`TauCeti.RelationalConfiguration.measurableSet_modelsOfTheory_of_countable`,
+  {forward}`TauCeti.RelationalConfiguration.measurableSet_modelsOfTheory`, and
+  {forward}`TauCeti.RelationalConfiguration.standardBorelSpace_modelsOfTheory`: Borel measurability
+  and standard Borel structure on countable carriers.
+* {forward}`FirstOrder.Language.Equiv.mem_modelsOfTheory_iff`,
+  {forward}`TauCeti.RelationalConfiguration.isomorphismInvariant_modelsOfTheory`, and
+  {forward}`Equiv.encodeVia_mem_modelsOfTheory_iff`: invariance under isomorphism and carrier
+  bijections.
+* {forward}`FirstOrder.Language.LHom.mem_modelsOfTheory_reductConfiguration_iff`,
+  {forward}`FirstOrder.Language.LEquiv.preimage_onConfiguration_modelsOfTheory`,
+  {forward}`FirstOrder.Language.LEquiv.image_onConfiguration_modelsOfTheory`, and
+  {forward}`FirstOrder.Language.LEquiv.quotientIsoSetoidModelsOfTheoryEquiv`: transport along
+  language maps and language equivalences.
 -/
 
 public section
@@ -69,24 +90,26 @@ namespace TauCeti.RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
-/-- The **model class** of a first-order theory: the configurations on `V` whose decoded structures
-satisfy every sentence of `T`. -/
+/-- The *model class* of a first-order theory: the configurations on {lean}`V` whose decoded
+structures satisfy every sentence of {lean}`T`. -/
 def modelsOfTheory (T : L.Theory) : Set (RelationalConfiguration L V) :=
   {c | @Theory.Model L V c.toStructure T}
 
-/-- A configuration lies in `modelsOfTheory T` exactly when its decoded structure models `T`. -/
+/-- A configuration lies in {lean}`modelsOfTheory T` exactly when its decoded structure models
+{lean}`T`. -/
 @[simp]
 theorem mem_modelsOfTheory {T : L.Theory} {c : RelationalConfiguration L V} :
     c ∈ modelsOfTheory T ↔ @Theory.Model L V c.toStructure T :=
   Iff.rfl
 
-/-- Membership in `modelsOfTheory T` unpacked as realization of every sentence of `T`. -/
+/-- Membership in {lean}`modelsOfTheory T` unpacked as realization of every sentence of {lean}`T`.
+-/
 theorem mem_modelsOfTheory_iff_forall {T : L.Theory} {c : RelationalConfiguration L V} :
     c ∈ modelsOfTheory T ↔ ∀ φ ∈ T, @Sentence.Realize L V c.toStructure φ :=
   @Theory.model_iff L V c.toStructure T
 
 /-- The model class of a first-order theory is the intersection of the model classes of its
-sentences embedded into `L_{ω₁ω}`. -/
+sentences embedded into $`L_{\omega_1\omega}`. -/
 theorem modelsOfTheory_eq_biInter (T : L.Theory) :
     modelsOfTheory (V := V) T = ⋂ φ ∈ T, modelsOf φ.toOmega := by
   ext c
@@ -98,14 +121,16 @@ theorem modelsOfTheory_empty : modelsOfTheory (V := V) (∅ : L.Theory) = Set.un
   ext c
   simp [modelsOfTheory_eq_biInter]
 
-/-- The model class of a singleton theory `{φ}` is the model class of `φ.toOmega`. -/
+/-- The model class of a singleton theory {lean}`({φ} : L.Theory)` is the model class of
+{lean}`φ.toOmega`. -/
 @[simp]
 theorem modelsOfTheory_singleton (φ : L.Sentence) :
     modelsOfTheory (V := V) {φ} = modelsOf φ.toOmega := by
   ext c
   simp [modelsOfTheory_eq_biInter]
 
-/-- Adding a sentence `φ` to a theory intersects its model class with `modelsOf φ.toOmega`. -/
+/-- Adding a sentence {lean}`φ` to a theory intersects its model class with
+{lean}`modelsOf φ.toOmega`. -/
 @[simp]
 theorem modelsOfTheory_insert (φ : L.Sentence) (T : L.Theory) :
     modelsOfTheory (V := V) (insert φ T) = modelsOf φ.toOmega ∩ modelsOfTheory T := by
@@ -129,10 +154,10 @@ theorem modelsOfTheory_iUnion {κ : Sort*} (Ts : κ → L.Theory) :
 theorem modelsOfTheory_anti : Antitone (modelsOfTheory (L := L) (V := V)) :=
   fun _ _ h c hc => @Theory.Model.mono L V c.toStructure _ _ hc h
 
-/-! ### Reduction of countable theories to one `L_{ω₁ω}` sentence -/
+/-! ### Reduction of countable theories to one $`L_{\omega_1\omega}` sentence -/
 
-/-- **A countable first-order theory has the model class of one `L_{ω₁ω}` sentence**: the coded
-conjunction of the images of its sentences under `BoundedFormula.toOmega`. -/
+/-- *A countable first-order theory has the model class of one $`L_{\omega_1\omega}` sentence*: the
+coded conjunction of the images of its sentences under {name}`BoundedFormula.toOmega`. -/
 theorem modelsOfTheory_eq_modelsOf_conjunction {T : L.Theory}
     (hT : (BoundedFormula.toOmega '' T).Countable) :
     modelsOfTheory (V := V) T =
@@ -201,8 +226,8 @@ open TauCeti RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {M : Type w} {V : Type w'} [L.Structure M]
 
-/-- Encoding a structure along a bijection of carriers lands in `modelsOfTheory T` if and only if
-the structure models `T`. -/
+/-- Encoding a structure along a bijection of carriers lands in {lean}`modelsOfTheory T` if and only
+if the structure models {lean}`T`. -/
 theorem encodeVia_mem_modelsOfTheory_iff (e : M ≃ V) (T : L.Theory) :
     e.encodeVia (L := L) ∈ modelsOfTheory T ↔ M ⊨ T := by
   simp only [modelsOfTheory_eq_biInter, Set.mem_iInter, mem_modelsOf, e.realize_encodeVia,
@@ -221,8 +246,8 @@ variable {L : Language.{u, v}} {L' : Language.{u', v'}} [L.IsRelational] [L'.IsR
 
 namespace LHom
 
-/-- A configuration models the translated theory `g.onTheory T` if and only if its reduct
-configuration along `g` models `T`. -/
+/-- A configuration models the translated theory {lean}`g.onTheory T` if and only if its reduct
+configuration along {lean}`g` models {lean}`T`. -/
 theorem mem_modelsOfTheory_reductConfiguration_iff (g : L →ᴸ L') (c : RelationalConfiguration L' V)
     (T : L.Theory) :
     c ∈ modelsOfTheory (g.onTheory T) ↔ g.reductConfiguration c ∈ modelsOfTheory T := by
@@ -237,29 +262,32 @@ namespace LEquiv
 
 variable (e : L ≃ᴸ L')
 
-/-- Transporting a configuration along `e` lands in `modelsOfTheory (e.toLHom.onTheory T)` if and
-only if the configuration lies in `modelsOfTheory T`. -/
+/-- Transporting a configuration along {lean}`e` lands in
+{lean}`modelsOfTheory (e.toLHom.onTheory T)` if and only if the configuration lies in
+{lean}`modelsOfTheory T`. -/
 theorem mem_modelsOfTheory_onConfiguration_iff (c : RelationalConfiguration L V) (T : L.Theory) :
     e.onConfiguration c ∈ modelsOfTheory (e.toLHom.onTheory T) ↔ c ∈ modelsOfTheory T := by
   rw [e.toLHom.mem_modelsOfTheory_reductConfiguration_iff,
     toLHom_reductConfiguration_onConfiguration]
 
-/-- Pulling back `modelsOfTheory (e.toLHom.onTheory T)` along `e.onConfiguration` recovers
-`modelsOfTheory T`. -/
+/-- Pulling back {lean}`modelsOfTheory (e.toLHom.onTheory T)` along {lean}`e.onConfiguration`
+recovers {lean}`modelsOfTheory T`. -/
 @[simp]
 theorem preimage_onConfiguration_modelsOfTheory (T : L.Theory) :
     e.onConfiguration ⁻¹' modelsOfTheory (V := V) (e.toLHom.onTheory T) = modelsOfTheory T :=
   Set.ext fun c => e.mem_modelsOfTheory_onConfiguration_iff c T
 
-/-- `e.onConfiguration` carries `modelsOfTheory T` onto `modelsOfTheory (e.toLHom.onTheory T)`. -/
+/-- {lean}`e.onConfiguration` carries {lean}`modelsOfTheory T` onto
+{lean}`modelsOfTheory (e.toLHom.onTheory T)`. -/
 @[simp]
 theorem image_onConfiguration_modelsOfTheory (T : L.Theory) :
     e.onConfiguration '' modelsOfTheory (V := V) T = modelsOfTheory (e.toLHom.onTheory T) := by
   rw [← e.preimage_onConfiguration_modelsOfTheory T,
     Set.image_preimage_eq _ e.onConfiguration.surjective]
 
-/-- Transport along `e` identifies the isomorphism classes of the models of a first-order theory
-`T` on `V` with those of its translation `e.toLHom.onTheory T` on `V`. -/
+/-- Transport along {lean}`e` identifies the isomorphism classes of the models of a first-order
+theory {lean}`T` on {lean}`V` with those of its translation {lean}`e.toLHom.onTheory T` on
+{lean}`V`. -/
 noncomputable def quotientIsoSetoidModelsOfTheoryEquiv (V : Type w) (T : L.Theory) :
     Quotient ((isoSetoid L V).comap (Subtype.val : modelsOfTheory T → _)) ≃
       Quotient ((isoSetoid L' V).comap
@@ -269,8 +297,8 @@ noncomputable def quotientIsoSetoidModelsOfTheoryEquiv (V : Type w) (T : L.Theor
       rw [← Set.mem_preimage, Homeomorph.coe_toEquiv, preimage_onConfiguration_modelsOfTheory])
     fun _ _ => e.isoSetoid_onConfiguration_iff.symm
 
-/-- `quotientIsoSetoidModelsOfTheoryEquiv` sends the class of a model `c` of `T` to the class of
-its transport along `e`. -/
+/-- {name}`quotientIsoSetoidModelsOfTheoryEquiv` sends the class of a model {lean}`c` of {lean}`T`
+to the class of its transport along {lean}`e`. -/
 @[simp]
 theorem quotientIsoSetoidModelsOfTheoryEquiv_mk {T : L.Theory} (c : modelsOfTheory (V := V) T) :
     e.quotientIsoSetoidModelsOfTheoryEquiv V T ⟦c⟧ =

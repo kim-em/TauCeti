@@ -8,13 +8,15 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Infinity.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
 
+set_option doc.verso true
+
 /-!
 # Products and mixtures for the infinite Wasserstein distance
 
-For the usual supremum metric on a product, the `W_∞` distance of product probability laws is
-the maximum of the distances of the factors. For mixtures with common weights it is at most
-the supremum of the distances of the components with positive weight. Zero weights do not
-contribute, even if the corresponding component distance is infinite.
+For the usual supremum metric on a product, the $`W_{\infty}` distance of product probability laws
+is the maximum of the distances of the factors. For mixtures with common weights it is at most the
+supremum of the distances of the components with positive weight. Zero weights do not contribute,
+even if the corresponding component distance is infinite.
 
 These are extended-valued statements on Polish metric spaces, without moment or bounded-support
 assumptions. The mixture theorem allows countably many pairs and arbitrary nonnegative weights,
@@ -23,8 +25,8 @@ probability mixtures.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Chapters 4 and 6.
-* C. R. Givens and R. M. Shortt, *A class of Wasserstein metrics for probability distributions*,
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Chapters 4 and 6.
+* C. R. Givens and R. M. Shortt, _A class of Wasserstein metrics for probability distributions_,
   Michigan Math. J. 31 (1984), 231–240, Proposition 1, for attainment at the infinite exponent.
 -/
 
@@ -40,7 +42,7 @@ variable {X Y : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
   [SecondCountableTopology Y] [CompleteSpace Y]
 
-/-- For the supremum product metric, `W_∞` of product probability laws is the maximum of the
+/-- For the supremum product metric, $`W_{\infty}` of product probability laws is the maximum of the
 two factor distances. Infinite distances are allowed. -/
 theorem wassersteinEDist_top_prod (μ₁ ν₁ : Measure X) (μ₂ ν₂ : Measure Y)
     [IsProbabilityMeasure μ₁] [IsProbabilityMeasure ν₁]
@@ -67,7 +69,7 @@ theorem wassersteinEDist_top_prod (μ₁ ν₁ : Measure X) (μ₂ ν₂ : Measu
     · simpa using wassersteinEDist_map_le_mul (p := ∞) measurable_edist measurable_snd
         LipschitzWith.prod_snd (μ₁.prod μ₂) (ν₁.prod ν₂)
 
-/-- Mixing countably many pairs with common weights bounds `W_∞` by the supremum of the
+/-- Mixing countably many pairs with common weights bounds $`W_{\infty}` by the supremum of the
 component distances with positive weight. Only positive-weight pairs must be finite and have
 equal mass. Neither the weights nor the total mass need be normalized or finite. -/
 theorem wassersteinEDist_top_sum_smul_le {ι : Type*} [Countable ι]
@@ -96,7 +98,7 @@ theorem wassersteinEDist_top_sum_smul_le {ι : Type*} [Countable ι]
   simpa only [eNorm_eq_self] using Measure.ae_sum_iff.mpr hb
 
 /-- The maximum-form bound for finite mixtures, requiring finite, equal-mass pairs only at
-positive weights in `s`. The supremum over an empty set of positive weights is zero, so this
+positive weights in {lean}`s`. The supremum over an empty set of positive weights is zero, so this
 includes the zero mixture. -/
 theorem wassersteinEDist_top_finset_sum_smul_le {ι : Type*} (s : Finset ι)
     (a : ι → ℝ≥0∞) (μ ν : ι → Measure X)

@@ -11,13 +11,15 @@ public import TauCeti.Combinatorics.SimpleGraph.RelationalConfiguration
 public import TauCeti.ModelTheory.RelationalConfiguration.Topology
 import TauCeti.ModelTheory.Scott.RandomGraph
 
+set_option doc.verso true
+
 /-!
 # The Rado graph isomorphism class is Gδ
 
 On a countable vertex type, the simple graphs with the extension property form a Gδ set in
 the topology induced by the graph coding. Each extension axiom asks for a vertex satisfying
 a finite adjacency pattern, so its satisfaction set is open. Taking all the extension axioms
-together gives a countable intersection of open sets. On `ℕ` these axioms characterize the
+together gives a countable intersection of open sets. On $`\mathbb{N}` these axioms characterize the
 Rado graph up to isomorphism.
 -/
 
@@ -51,8 +53,8 @@ end SimpleGraph
 
 namespace TauCeti
 
-/-- The isomorphism class of the Rado graph is Gδ in the topology on `SimpleGraph ℕ` induced by
-`SimpleGraph.toRelationalConfiguration`. -/
+/-- The isomorphism class of the Rado graph is Gδ in the topology on {lean}`SimpleGraph ℕ` induced
+by {name}`SimpleGraph.toRelationalConfiguration`. -/
 theorem isGδ_setOf_nonempty_iso_radoGraph :
     @IsGδ (SimpleGraph ℕ) (.induced SimpleGraph.toRelationalConfiguration inferInstance)
       {G | Nonempty (G ≃g radoGraph)} := by

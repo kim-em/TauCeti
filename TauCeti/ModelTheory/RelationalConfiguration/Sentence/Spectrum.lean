@@ -10,55 +10,73 @@ public import TauCeti.SetTheory.Descriptive.Antichain
 import TauCeti.Data.Set.Countable
 import TauCeti.ModelTheory.RelationalConfiguration.Observables
 import TauCeti.SetTheory.Descriptive.Silver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sentence-spectrum characterization of thinness and single-sentence splits
 
-On a countable carrier `V`, this module characterizes when a set
-`C : Set (RelationalConfiguration L V)` carries no Cantor antichain or is thin for isomorphism in
-terms of `L_{ω₁ω}` sentence truth sequences (`sentenceTheory`):
+On a countable carrier $`V`, this module characterizes when a set
+$`C \subseteq \operatorname{RelationalConfiguration}(L, V)` carries no Cantor antichain or is thin
+for isomorphism in terms of $`L_{\omega_1\omega}` sentence truth sequences
+({name (full := TauCeti.RelationalConfiguration.sentenceTheory)}`sentenceTheory`):
 
-1. **Sentence-spectrum characterization.** In an arbitrary relational vocabulary, if every countable
-   sequence `θ : ℕ → L.Sentenceω` realizes only countably many truth sequences on `C`, then `C`
-   carries no Cantor antichain for isomorphism
-   (`not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory`). When `L` has countably
-   many relation symbols of each arity, `C` is thin
-   (`isThinOn_of_forall_countable_image_sentenceTheory`), and for Borel `C` this characterizes
-   thinness (`isThinOn_iff_countable_image_sentenceTheory`). Neither measurability nor isomorphism
-   invariance of `C` is required for the reverse direction.
-2. **Single-sentence splits.** If `classOf : C → Q` presents `C` so that truth of `L_{ω₁ω}`
-   sentences factors through `classOf` and every single sentence has a truth side meeting only
-   countably many points of `Q`, then every countable sentence list realizes countably many truth
-   sequences on `C` (`countable_image_sentenceTheory_of_splits_along`), so `C` carries no Cantor
-   antichain in an arbitrary relational vocabulary (`not_hasCantorAntichainOn_of_splits_along`,
-   `not_hasCantorAntichainOn_of_holds_splits`, `not_hasCantorAntichainOn_of_sentence_splits`, and
-   `not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not`), and `C` is thin
-   when `L` is countable (`isThinOn_of_splits_along`, `isThinOn_of_holds_splits`,
-   `isThinOn_of_sentence_splits`, and
-   `isThinOn_modelsOf_of_countable_quotient_inf_or_inf_not`). Neither measurability nor
-   isomorphism invariance of `C`, nor any topology, σ-algebra, or surjectivity on `Q`, is assumed.
+1. *Sentence-spectrum characterization.* In an arbitrary relational vocabulary, if every countable
+   sequence $`\theta : \mathbb{N} \to \operatorname{Sentence}_\omega(L)` realizes only countably
+   many truth sequences on $`C`, then $`C` carries no Cantor antichain for isomorphism
+   ({forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory)}`not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory`).
+   When $`L` has countably many relation symbols of each arity, $`C` is thin
+   ({forward (full := TauCeti.RelationalConfiguration.isThinOn_of_forall_countable_image_sentenceTheory)}`isThinOn_of_forall_countable_image_sentenceTheory`),
+   and for Borel $`C` this characterizes thinness
+   ({forward (full := TauCeti.RelationalConfiguration.isThinOn_iff_countable_image_sentenceTheory)}`isThinOn_iff_countable_image_sentenceTheory`).
+   Neither measurability nor isomorphism invariance of $`C` is required for the reverse direction.
+2. *Single-sentence splits.* If $`\operatorname{classOf} : C \to Q` presents $`C` so that truth of
+   $`L_{\omega_1\omega}` sentences factors through $`\operatorname{classOf}` and every single
+   sentence has a truth side meeting only countably many points of $`Q`, then every countable
+   sentence list realizes countably many truth sequences on $`C`
+   ({forward (full := TauCeti.RelationalConfiguration.countable_image_sentenceTheory_of_splits_along)}`countable_image_sentenceTheory_of_splits_along`),
+   so $`C` carries no Cantor antichain in an arbitrary relational vocabulary
+   ({forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_splits_along)}`not_hasCantorAntichainOn_of_splits_along`,
+   {forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_holds_splits)}`not_hasCantorAntichainOn_of_holds_splits`,
+   {forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_sentence_splits)}`not_hasCantorAntichainOn_of_sentence_splits`,
+   and
+   {forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not)}`not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not`),
+   and $`C` is thin when $`L` is countable
+   ({forward (full := TauCeti.RelationalConfiguration.isThinOn_of_splits_along)}`isThinOn_of_splits_along`,
+   {forward (full := TauCeti.RelationalConfiguration.isThinOn_of_holds_splits)}`isThinOn_of_holds_splits`,
+   {forward (full := TauCeti.RelationalConfiguration.isThinOn_of_sentence_splits)}`isThinOn_of_sentence_splits`,
+   and
+   {forward (full := TauCeti.RelationalConfiguration.isThinOn_modelsOf_of_countable_quotient_inf_or_inf_not)}`isThinOn_modelsOf_of_countable_quotient_inf_or_inf_not`).
+   Neither measurability nor isomorphism invariance of $`C`, nor any topology, σ-algebra, or
+   surjectivity on $`Q`, is assumed.
 
 ## Main results
 
-* Sentence-spectrum criteria in `TauCeti.RelationalConfiguration`:
-  `not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory` and
-  `isThinOn_iff_countable_image_sentenceTheory`.
+* Sentence-spectrum criteria in {name}`TauCeti.RelationalConfiguration`:
+  {forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory)}`not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory`
+  and
+  {forward (full := TauCeti.RelationalConfiguration.isThinOn_iff_countable_image_sentenceTheory)}`isThinOn_iff_countable_image_sentenceTheory`.
 * Cantor-antichain exclusion from single-sentence countable splits in arbitrary vocabularies:
-  `TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_splits_along`,
-  `not_hasCantorAntichainOn_of_holds_splits`, `not_hasCantorAntichainOn_of_sentence_splits`, and
-  `not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not`.
+  {forward}`TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_splits_along`,
+  {forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_holds_splits)}`not_hasCantorAntichainOn_of_holds_splits`,
+  {forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_of_sentence_splits)}`not_hasCantorAntichainOn_of_sentence_splits`,
+  and
+  {forward (full := TauCeti.RelationalConfiguration.not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not)}`not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not`.
 * Thinness from single-sentence countable splits:
-  `TauCeti.RelationalConfiguration.isThinOn_of_splits_along`,
-  `isThinOn_of_holds_splits`, `isThinOn_of_sentence_splits`, and
-  `isThinOn_modelsOf_of_countable_quotient_inf_or_inf_not`.
+  {forward}`TauCeti.RelationalConfiguration.isThinOn_of_splits_along`,
+  {forward (full := TauCeti.RelationalConfiguration.isThinOn_of_holds_splits)}`isThinOn_of_holds_splits`,
+  {forward (full := TauCeti.RelationalConfiguration.isThinOn_of_sentence_splits)}`isThinOn_of_sentence_splits`,
+  and
+  {forward (full := TauCeti.RelationalConfiguration.isThinOn_modelsOf_of_countable_quotient_inf_or_inf_not)}`isThinOn_modelsOf_of_countable_quotient_inf_or_inf_not`.
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*, Fundamenta
-  Mathematicae **57** (1965), 253–272.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_, Fundamenta
+  Mathematicae *57* (1965), 253–272.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, Chapters 4–5.
-* S. Gao, *Invariant Descriptive Set Theory*, Chapman & Hall/CRC, 2009, Chapters 5 and 11.
+* S. Gao, _Invariant Descriptive Set Theory_, Chapman & Hall/CRC, 2009, Chapters 5 and 11.
 -/
 
 public section
@@ -76,9 +94,9 @@ section ThinSpectrum
 variable {L : Language.{u, v}} [L.IsRelational]
 variable {V : Type w} [Countable V] {ι : Type uι} {κ : Type uκ}
 
-/-- If every countable sequence of `L_{ω₁ω}` sentences realizes only countably many truth sequences
-on `C`, then `C` carries no Cantor antichain for isomorphism. Neither measurability nor invariance
-of `C`, nor vocabulary countability of `L`, is required. -/
+/-- If every countable sequence of $`L_{\omega_1\omega}` sentences realizes only countably many
+truth sequences on {lean}`C`, then {lean}`C` carries no Cantor antichain for isomorphism. Neither
+measurability nor invariance of {lean}`C`, nor vocabulary countability of {lean}`L`, is required. -/
 theorem not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory
     {C : Set (RelationalConfiguration L V)}
     (h : ∀ θ : ℕ → L.Sentenceω, (sentenceTheory θ '' C).Countable) :
@@ -93,8 +111,9 @@ theorem not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory
 
 variable [∀ n, Countable (L.Relations n)]
 
-/-- If every countable sequence of `L_{ω₁ω}` sentences realizes only countably many truth sequences
-on `C`, then `C` is thin for isomorphism. No measurability or invariance of `C` is required. -/
+/-- If every countable sequence of $`L_{\omega_1\omega}` sentences realizes only countably many
+truth sequences on {lean}`C`, then {lean}`C` is thin for isomorphism. No measurability or invariance
+of {lean}`C` is required. -/
 theorem isThinOn_of_forall_countable_image_sentenceTheory
     {C : Set (RelationalConfiguration L V)}
     (h : ∀ θ : ℕ → L.Sentenceω, (sentenceTheory θ '' C).Countable) :
@@ -102,7 +121,7 @@ theorem isThinOn_of_forall_countable_image_sentenceTheory
   Setoid.isThinOn_iff_not_hasCantorAntichainOn.2
     (not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory h)
 
-/-- On a thin Borel set `C`, every countable family of infinitary sentences with countable
+/-- On a thin Borel set {lean}`C`, every countable family of infinitary sentences with countable
 branching realizes only countably many truth sequences. -/
 theorem countable_image_sentenceTheory_of_isThinOn [Countable ι] [Countable κ]
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C)
@@ -121,10 +140,11 @@ theorem countable_image_sentenceTheory_of_isThinOn [Countable ι] [Countable κ]
   rw [Set.image_eq_range]
   exact Set.countable_coe_iff.1 hrange
 
-/-- **Sentence-spectrum characterization of thinness.** On a countable carrier in a countable
-relational vocabulary, a Borel set `C` of configurations is thin for isomorphism if and only if
-every countable sequence `θ : ℕ → L.Sentenceω` realizes only countably many truth sequences on `C`.
-No isomorphism invariance of `C` is assumed. -/
+/-- *Sentence-spectrum characterization of thinness.* On a countable carrier in a countable
+relational vocabulary, a Borel set {lean}`C` of configurations is thin for isomorphism if and only
+if every countable sequence $`\theta : \mathbb{N} \to \operatorname{Sentence}_\omega(L)` realizes
+only countably many truth sequences on {lean}`C`. No isomorphism invariance of {lean}`C` is assumed.
+-/
 theorem isThinOn_iff_countable_image_sentenceTheory
     {C : Set (RelationalConfiguration L V)} (hC : MeasurableSet C) :
     (isoSetoid L V).IsThinOn C ↔ ∀ θ : ℕ → L.Sentenceω, (sentenceTheory θ '' C).Countable :=
@@ -139,11 +159,11 @@ section Splits
 
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} {ι : Type uι}
 
-/-- If a presentation `classOf : C → Q` determines the truth of `L_{ω₁ω}` sentences on `C` and
-every single sentence has a truth side meeting only countably many points of `Q`, then every
-countable family `θ : ι → L.Sentenceω` realizes only countably many truth sequences on `C`. No
-topology, σ-algebra, or surjectivity on `Q`, and no measurability, invariance, or vocabulary
-countability on `C` or `L`, is required. -/
+/-- If a presentation {lean}`classOf : C → Q` determines the truth of $`L_{\omega_1\omega}`
+sentences on {lean}`C` and every single sentence has a truth side meeting only countably many points
+of {lean}`Q`, then every countable family {lean}`θ : ι → L.Sentenceω` realizes only countably many
+truth sequences on {lean}`C`. No topology, σ-algebra, or surjectivity on {lean}`Q`, and no
+measurability, invariance, or vocabulary countability on {lean}`C` or {lean}`L`, is required. -/
 theorem countable_image_sentenceTheory_of_splits_along [Countable ι]
     {C : Set (RelationalConfiguration L V)} {Q : Type*} (classOf : C → Q)
     (htruth : ∀ ⦃c d : C⦄, classOf c = classOf d → ∀ φ : L.Sentenceω,
@@ -169,11 +189,12 @@ theorem countable_image_sentenceTheory_of_splits_along [Countable ι]
   rw [Set.image_eq_range, hg, rangeFactorization_surjective.range_comp]
   exact hg_count
 
-/-- **Cantor-antichain exclusion from single-sentence splits along a presentation.** On a countable
-carrier `V` in an arbitrary relational vocabulary, if `classOf : C → Q` determines `L_{ω₁ω}` truth
-on `C` and every sentence has a truth side with countably many images in `Q`, then `C` carries no
-Cantor antichain for isomorphism. Neither measurability, invariance, or vocabulary countability, nor
-any structure or surjectivity on `Q`, is assumed. -/
+/-- *Cantor-antichain exclusion from single-sentence splits along a presentation.* On a countable
+carrier {lean}`V` in an arbitrary relational vocabulary, if {lean}`classOf : C → Q` determines
+$`L_{\omega_1\omega}` truth on {lean}`C` and every sentence has a truth side with countably many
+images in {lean}`Q`, then {lean}`C` carries no Cantor antichain for isomorphism. Neither
+measurability, invariance, or vocabulary countability, nor any structure or surjectivity on
+{lean}`Q`, is assumed. -/
 theorem not_hasCantorAntichainOn_of_splits_along [Countable V]
     {C : Set (RelationalConfiguration L V)} {Q : Type*} (classOf : C → Q)
     (htruth : ∀ ⦃c d : C⦄, classOf c = classOf d → ∀ φ : L.Sentenceω,
@@ -185,11 +206,11 @@ theorem not_hasCantorAntichainOn_of_splits_along [Countable V]
   not_hasCantorAntichainOn_of_forall_countable_image_sentenceTheory
     (countable_image_sentenceTheory_of_splits_along classOf htruth hsplit)
 
-/-- **Thinness from single-sentence splits along a presentation.** In a countable relational
-vocabulary on a countable carrier, if `classOf : C → Q` determines `L_{ω₁ω}` truth on `C` and
-every sentence has a truth side with countably many images in `Q`, then `C` is thin for
-isomorphism. Neither measurability nor invariance of `C`, nor any structure or surjectivity on `Q`,
-is assumed. -/
+/-- *Thinness from single-sentence splits along a presentation.* In a countable relational
+vocabulary on a countable carrier, if {lean}`classOf : C → Q` determines $`L_{\omega_1\omega}` truth
+on {lean}`C` and every sentence has a truth side with countably many images in {lean}`Q`, then
+{lean}`C` is thin for isomorphism. Neither measurability nor invariance of {lean}`C`, nor any
+structure or surjectivity on {lean}`Q`, is assumed. -/
 theorem isThinOn_of_splits_along [∀ n, Countable (L.Relations n)] [Countable V]
     {C : Set (RelationalConfiguration L V)} {Q : Type*} (classOf : C → Q)
     (htruth : ∀ ⦃c d : C⦄, classOf c = classOf d → ∀ φ : L.Sentenceω,
@@ -201,10 +222,10 @@ theorem isThinOn_of_splits_along [∀ n, Countable (L.Relations n)] [Countable V
   Setoid.isThinOn_iff_not_hasCantorAntichainOn.2
     (not_hasCantorAntichainOn_of_splits_along classOf htruth hsplit)
 
-/-- Presentation form with an explicit truth predicate `holds : L.Sentenceω → Q → Prop`: in an
-arbitrary relational vocabulary on a countable carrier, if truth on `C` is read through `holds`
-along `classOf : C → Q` and each sentence holds or fails on only countably many points of `Q`, then
-`C` carries no Cantor antichain for isomorphism. -/
+/-- Presentation form with an explicit truth predicate {lean}`holds : L.Sentenceω → Q → Prop`: in an
+arbitrary relational vocabulary on a countable carrier, if truth on {lean}`C` is read through
+{lean}`holds` along {lean}`classOf : C → Q` and each sentence holds or fails on only countably many
+points of {lean}`Q`, then {lean}`C` carries no Cantor antichain for isomorphism. -/
 theorem not_hasCantorAntichainOn_of_holds_splits [Countable V]
     {C : Set (RelationalConfiguration L V)} {Q : Type*}
     (classOf : C → Q) (holds : L.Sentenceω → Q → Prop)
@@ -221,9 +242,10 @@ theorem not_hasCantorAntichainOn_of_holds_splits [Countable V]
     rintro _ ⟨c, hc, rfl⟩
     exact mt (hholds φ c).2 hc
 
-/-- Presentation form with an explicit truth predicate `holds : L.Sentenceω → Q → Prop`: if truth
-on `C` is read through `holds` along `classOf : C → Q` and each sentence holds or fails on only
-countably many points of `Q`, then `C` is thin for isomorphism. -/
+/-- Presentation form with an explicit truth predicate {lean}`holds : L.Sentenceω → Q → Prop`: if
+truth on {lean}`C` is read through {lean}`holds` along {lean}`classOf : C → Q` and each sentence
+holds or fails on only countably many points of {lean}`Q`, then {lean}`C` is thin for isomorphism.
+-/
 theorem isThinOn_of_holds_splits [∀ n, Countable (L.Relations n)] [Countable V]
     {C : Set (RelationalConfiguration L V)} {Q : Type*}
     (classOf : C → Q) (holds : L.Sentenceω → Q → Prop)
@@ -233,11 +255,11 @@ theorem isThinOn_of_holds_splits [∀ n, Countable (L.Relations n)] [Countable V
   Setoid.isThinOn_iff_not_hasCantorAntichainOn.2
     (not_hasCantorAntichainOn_of_holds_splits classOf holds hholds hsplit)
 
-/-- **Cantor-antichain exclusion from single-sentence isomorphism-class cuts.** On a countable
-carrier in an arbitrary relational vocabulary, if for every `L_{ω₁ω}` sentence `θ` either
-`C ∩ modelsOf θ` or `C \ modelsOf θ` meets only countably many isomorphism classes, then `C`
-carries no Cantor antichain for isomorphism. Neither measurability nor isomorphism invariance of `C`
-is required. -/
+/-- *Cantor-antichain exclusion from single-sentence isomorphism-class cuts.* On a countable carrier
+in an arbitrary relational vocabulary, if for every $`L_{\omega_1\omega}` sentence $`\theta` either
+$`C \cap \operatorname{modelsOf}(\theta)` or $`C \setminus \operatorname{modelsOf}(\theta)` meets
+only countably many isomorphism classes, then {lean}`C` carries no Cantor antichain for isomorphism.
+Neither measurability nor isomorphism invariance of {lean}`C` is required. -/
 theorem not_hasCantorAntichainOn_of_sentence_splits [Countable V]
     {C : Set (RelationalConfiguration L V)}
     (hsplit : ∀ θ : L.Sentenceω,
@@ -257,9 +279,11 @@ theorem not_hasCantorAntichainOn_of_sentence_splits [Countable V]
   rw [himg (modelsOf θ), hcompl, himg (modelsOf θ)ᶜ, ← Set.sdiff_eq]
   exact hsplit θ
 
-/-- **Thinness from single-sentence isomorphism-class cuts.** If for every `L_{ω₁ω}` sentence `θ`
-either `C ∩ modelsOf θ` or `C \ modelsOf θ` meets only countably many isomorphism classes, then `C`
-is thin for isomorphism. Neither measurability nor isomorphism invariance of `C` is required. -/
+/-- *Thinness from single-sentence isomorphism-class cuts.* If for every $`L_{\omega_1\omega}`
+sentence $`\theta` either $`C \cap \operatorname{modelsOf}(\theta)` or
+$`C \setminus \operatorname{modelsOf}(\theta)` meets only countably many isomorphism classes, then
+{lean}`C` is thin for isomorphism. Neither measurability nor isomorphism invariance of {lean}`C` is
+required. -/
 theorem isThinOn_of_sentence_splits [∀ n, Countable (L.Relations n)] [Countable V]
     {C : Set (RelationalConfiguration L V)}
     (hsplit : ∀ θ : L.Sentenceω,
@@ -269,10 +293,11 @@ theorem isThinOn_of_sentence_splits [∀ n, Countable (L.Relations n)] [Countabl
   Setoid.isThinOn_iff_not_hasCantorAntichainOn.2
     (not_hasCantorAntichainOn_of_sentence_splits hsplit)
 
-/-- **Single-sentence `φ ⊓ θ` / `φ ⊓ θ.not` cuts forbid Cantor antichains.** On a countable carrier
-`V` in an arbitrary relational vocabulary, if for every `L_{ω₁ω}` sentence `θ` either `φ ⊓ θ` or
-`φ ⊓ θ.not` has countably many models on `V` up to isomorphism, then `modelsOf (V := V) φ` carries
-no Cantor antichain for isomorphism. -/
+/-- *Single-sentence $`\varphi \sqcap \theta` / $`\varphi \sqcap \operatorname{not}(\theta)` cuts
+forbid Cantor antichains.* On a countable carrier {lean}`V` in an arbitrary relational vocabulary,
+if for every $`L_{\omega_1\omega}` sentence $`\theta` either $`\varphi \sqcap \theta` or
+$`\varphi \sqcap \operatorname{not}(\theta)` has countably many models on {lean}`V` up to
+isomorphism, then {lean}`modelsOf (V := V) φ` carries no Cantor antichain for isomorphism. -/
 theorem not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not
     [Countable V] {φ : L.Sentenceω}
     (h : ∀ θ : L.Sentenceω,
@@ -282,10 +307,11 @@ theorem not_hasCantorAntichainOn_modelsOf_of_countable_quotient_inf_or_inf_not
   not_hasCantorAntichainOn_of_sentence_splits fun θ =>
     (countable_quotient_isoSetoidOn_inf_or_inf_not_iff φ θ).1 (h θ)
 
-/-- **Single-sentence `φ ⊓ θ` / `φ ⊓ θ.not` cuts force thinness.** On a countable carrier `V` in a
-countable relational vocabulary, if for every `L_{ω₁ω}` sentence `θ` either `φ ⊓ θ` or `φ ⊓ θ.not`
-has countably many models on `V` up to isomorphism, then `modelsOf (V := V) φ` is thin for
-isomorphism. -/
+/-- *Single-sentence $`\varphi \sqcap \theta` / $`\varphi \sqcap \operatorname{not}(\theta)` cuts
+force thinness.* On a countable carrier {lean}`V` in a countable relational vocabulary, if for every
+$`L_{\omega_1\omega}` sentence $`\theta` either $`\varphi \sqcap \theta` or
+$`\varphi \sqcap \operatorname{not}(\theta)` has countably many models on {lean}`V` up to
+isomorphism, then {lean}`modelsOf (V := V) φ` is thin for isomorphism. -/
 theorem isThinOn_modelsOf_of_countable_quotient_inf_or_inf_not
     [∀ n, Countable (L.Relations n)] [Countable V] {φ : L.Sentenceω}
     (h : ∀ θ : L.Sentenceω,

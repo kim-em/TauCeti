@@ -7,32 +7,38 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.Game.Finite
 public import TauCeti.ModelTheory.BackAndForth.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent infinite Ehrenfeucht–Fraïssé strategies
 
-`CoherentEFStrategy L a b` records the paired tuples after every finite history of Spoiler
-moves, preserving atomic type and extending the preceding position by exactly the chosen move
-and its response. Histories list the most recent move first. An `M ⊕ N` move specifies both
-which structure Spoiler plays in and the chosen element. Every such history is legal, so the
+{forward}`TauCeti.CoherentEFStrategy` L a b records the paired tuples after every finite history of
+Spoiler moves, preserving atomic type and extending the preceding position by exactly the chosen
+move and its response. Histories list the most recent move first. An $`M \oplus N` move specifies
+both which structure Spoiler plays in and the chosen element. Every such history is legal, so the
 strategy carries no arbitrary values on unreachable histories.
 
 Existence of a coherent strategy from the empty tuples is equivalent to potential isomorphism.
 A tuple back-and-forth system constructs a strategy by recursively choosing responses within
 the same system; conversely, the reached positions of one strategy form a system.
 
-There is a genuine quantifier-order distinction: `BFEquiv ω` gives a winning strategy for each
-finite length, allowing the response to depend on that length. A coherent strategy must fix a
-response before knowing how many further moves will be made. The former condition does not
-supply the latter: a response that works for every finite continuation must be chosen once,
-not separately for each length. `EFStrategy.nonempty_family_iff_bfEquiv_omega0` states precisely
-what the unrelated family expresses, while `potentialIso_iff_nonempty_coherentEFStrategy`
-characterizes the coherent object. The orders `ℤ` and `ℤ ⊕ₗ ℤ` separate the two notions: see
-`TauCeti.isEmpty_coherentEFStrategy_int_sumLex_int` in
-`TauCeti.ModelTheory.BackAndForth.DiscreteOrder`.
+There is a genuine quantifier-order distinction: {name (full := TauCeti.BFEquiv)}`BFEquiv` ω gives a
+winning strategy for each finite length, allowing the response to depend on that length. A coherent
+strategy must fix a response before knowing how many further moves will be made. The former
+condition does not supply the latter: a response that works for every finite continuation must be
+chosen once, not separately for each length.
+{name (full := TauCeti.EFStrategy.nonempty_family_iff_bfEquiv_omega0)}`EFStrategy.nonempty_family_iff_bfEquiv_omega0`
+states precisely what the unrelated family expresses, while
+{forward (full := TauCeti.potentialIso_iff_nonempty_coherentEFStrategy)}`potentialIso_iff_nonempty_coherentEFStrategy`
+characterizes the coherent object. The orders $`\mathbb{Z}` and {lean}`ℤ ⊕ₗ ℤ` separate the two
+notions: see
+{name (scope := "TauCeti.ModelTheory.BackAndForth.DiscreteOrder")}`TauCeti.isEmpty_coherentEFStrategy_int_sumLex_int`
+in {module -checked}`TauCeti.ModelTheory.BackAndForth.DiscreteOrder`.
 
-See Wilfrid Hodges, *Model Theory* (1993), for back-and-forth games, and Carol Karp,
-*Finite-quantifier equivalence* (1965), for back-and-forth systems. This construction uses the
+See Wilfrid Hodges, _Model Theory_ (1993), for back-and-forth games, and Carol Karp,
+_Finite-quantifier equivalence_ (1965), for back-and-forth systems. This construction uses the
 existing tuple-system API, not a family of unrelated finite strategies.
 -/
 
@@ -55,9 +61,9 @@ structure CoherentEFStrategy where
   left : (h : List (M ⊕ N)) → Fin (n + h.length) → M
   /-- The second tuple after the same history. -/
   right : (h : List (M ⊕ N)) → Fin (n + h.length) → N
-  /-- The first tuple starts at `a`. -/
+  /-- The first tuple starts at {lean}`a`. -/
   left_nil : left [] = a
-  /-- The second tuple starts at `b`. -/
+  /-- The second tuple starts at {lean}`b`. -/
   right_nil : right [] = b
   /-- A move in the first structure appends exactly the element played. -/
   forth_left (h : List (M ⊕ N)) (x : M) : left (.inl x :: h) = snoc (left h) x

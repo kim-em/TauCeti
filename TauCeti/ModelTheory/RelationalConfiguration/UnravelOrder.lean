@@ -11,55 +11,64 @@ public import TauCeti.ModelTheory.RelationalConfiguration.OrderClass
 public import TauCeti.ModelTheory.RelationalConfiguration.Unravelling
 public import TauCeti.Order.Condensation
 import Mathlib.Order.Interval.Set.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear order of an unravelled graph code
 
-For a code `c : RelationalConfiguration Language.graph ℕ` with the colouring `χ_c = unravelColor c`
-of `List ℚ`, order `List ℚ × ℕ` lexicographically, first by the `List ℚ` coordinate and then,
-inside the block of `x`, by the order of type `ω + (χ_c(x) + 2)` on `ℕ` that puts the indices
-`≥ χ_c(x) + 2` first, in increasing order, and then the indices `< χ_c(x) + 2`, in increasing
-order. Relabelled along the fixed bijection `ℕ ≃ List ℚ × ℕ`, this is a code
-`unravelOrderCode c` of `Language.order`.
+For a code $`c` of type {lean}`TauCeti.RelationalConfiguration FirstOrder.Language.graph ℕ` with the
+colouring $`\chi_c = \operatorname{unravelColor}(c)` of {lean}`List ℚ`, order {lean}`List ℚ × ℕ`
+lexicographically, first by the {lean}`List ℚ` coordinate and then, inside the block of $`x`, by the
+order of type $`\omega + (\chi_c(x) + 2)` on $`\mathbb{N}` that puts the indices
+$`\ge \chi_c(x) + 2` first, in increasing order, and then the indices $`< \chi_c(x) + 2`, in
+increasing order. Relabelled along the fixed bijection {lean}`ℕ ≃ List ℚ × ℕ`, this is a code
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`unravelOrderCode c` of
+{name (full := FirstOrder.Language.order)}`Language.order`.
 
-This file proves that `unravelOrderCode` is continuous, that its values are coded linear orders
-for every code, simple graph or not, and that its images are isomorphic exactly when the codes
-are. An order automorphism `Φ` of `List ℚ` with `χ_d ∘ Φ = χ_c`, given by the unravelling lemma,
-extends block by block. Conversely, call two points near (`TauCeti.IsNear`) when the interval
-between them is finite: the points near a point of the `ω`-part of a block are infinitely many,
-and the points near a point of the finite part are that finite part, of size `χ_c(x) + 2`, because
-the order of `List ℚ` is dense. An isomorphism of the images preserves nearness, so it maps finite
-parts to finite parts of the same size, in order, and induces a colour-preserving order
-automorphism of `List ℚ`. Hence countable linear orders are Borel complete.
+This file proves that
+{forward (full := TauCeti.RelationalConfiguration.unravelOrderCode)}`unravelOrderCode` is
+continuous, that its values are coded linear orders for every code, simple graph or not, and that
+its images are isomorphic exactly when the codes are. An order automorphism $`\Phi` of
+{lean}`List ℚ` with $`\chi_d \circ \Phi = \chi_c`, given by the unravelling lemma, extends block by
+block. Conversely, call two points near ({name}`TauCeti.IsNear`) when the interval between them is
+finite: the points near a point of the $`\omega`-part of a block are infinitely many, and the points
+near a point of the finite part are that finite part, of size $`\chi_c(x) + 2`, because the order of
+{lean}`List ℚ` is dense. An isomorphism of the images preserves nearness, so it maps finite parts to
+finite parts of the same size, in order, and induces a colour-preserving order automorphism of
+{lean}`List ℚ`. Hence countable linear orders are Borel complete.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.unravelOrderRel χ`: the order of `List ℚ × ℕ` for a colouring
-  `χ` of `List ℚ`.
-* `TauCeti.RelationalConfiguration.unravelOrderCode c`: the code on `ℕ` of the order for the
-  colouring `unravelColor c`.
+* {forward_lean}`TauCeti.RelationalConfiguration.unravelOrderRel χ`: the order of {lean}`List ℚ × ℕ`
+  for a colouring $`\chi` of {lean}`List ℚ`.
+* {forward_lean}`TauCeti.RelationalConfiguration.unravelOrderCode c`: the code on $`\mathbb{N}` of
+  the order for the colouring
+  {forward_lean (ns := TauCeti.RelationalConfiguration)}`unravelColor c`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.continuous_unravelOrderCode`: the map is continuous.
-* `TauCeti.RelationalConfiguration.unravelOrderCode_mem_linearOrderClass`: its values are coded
-  linear orders.
-* `TauCeti.RelationalConfiguration.isoSetoid_unravelOrderCode`: isomorphic codes have isomorphic
-  images.
-* `TauCeti.RelationalConfiguration.exists_orderIso_of_unravelOrderRel`: an isomorphism of the
-  orders for two colourings induces a colour-preserving order automorphism of `List ℚ`.
-* `TauCeti.RelationalConfiguration.isoSetoid_unravelOrderCode_iff`: the images are isomorphic
-  exactly when the codes are.
-* `TauCeti.RelationalConfiguration.exists_continuous_reduction_linearOrderClass`: a continuous map
-  to coded linear orders reduces isomorphism of graph codes to isomorphism of its values.
-* `TauCeti.RelationalConfiguration.borelComplete_linearOrderClass`: countable linear orders are
-  Borel complete.
+* {forward}`TauCeti.RelationalConfiguration.continuous_unravelOrderCode`: the map is continuous.
+* {forward}`TauCeti.RelationalConfiguration.unravelOrderCode_mem_linearOrderClass`: its values are
+  coded linear orders.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_unravelOrderCode`: isomorphic codes have
+  isomorphic images.
+* {forward}`TauCeti.RelationalConfiguration.exists_orderIso_of_unravelOrderRel`: an isomorphism of
+  the orders for two colourings induces a colour-preserving order automorphism of {lean}`List ℚ`.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_unravelOrderCode_iff`: the images are
+  isomorphic exactly when the codes are.
+* {forward}`TauCeti.RelationalConfiguration.exists_continuous_reduction_linearOrderClass`: a
+  continuous map to coded linear orders reduces isomorphism of graph codes to isomorphism of its
+  values.
+* {forward}`TauCeti.RelationalConfiguration.borelComplete_linearOrderClass`: countable linear orders
+  are Borel complete.
 
 ## References
 
-* H. Friedman and L. Stanley, *A Borel reducibility theory for classes of countable structures*,
+* H. Friedman and L. Stanley, _A Borel reducibility theory for classes of countable structures_,
   J. Symbolic Logic 54 (1989), §2.
-* A. Montalbán, *Computable structure theory: within the arithmetic*, author's draft of Part 1
+* A. Montalbán, _Computable structure theory: within the arithmetic_, author's draft of Part 1
   (2019), Lemma VI.18.
 -/
 
@@ -69,10 +78,11 @@ open FirstOrder FirstOrder.Language Set
 
 namespace TauCeti.RelationalConfiguration
 
-/-! ### The block order and the order of `List ℚ × ℕ` -/
+/-! ### The block order and the order of {lean}`List ℚ × ℕ` -/
 
-/-- The position of the index `i` in a block of colour `n`, ordered as `ω + (n + 2)`: the indices
-`≥ n + 2` come first, in increasing order, and then the indices `< n + 2`. -/
+/-- The position of the index {lean}`i` in a block of colour {lean}`n`, ordered as
+$`\omega + (n + 2)`: the indices $`\ge n + 2` come first, in increasing order, and then the indices
+$`< n + 2`. -/
 def blockKey (n i : ℕ) : Lex (Bool × ℕ) :=
   toLex (decide (i < n + 2), i)
 
@@ -80,8 +90,8 @@ def blockKey (n i : ℕ) : Lex (Bool × ℕ) :=
 theorem blockKey_injective (n : ℕ) : Function.Injective (blockKey n) := fun i j h => by
   simpa [blockKey] using congrArg (fun p => (ofLex p).2) h
 
-/-- In a block of colour `n`, `i` comes before `j` exactly when `i ≥ n + 2` and `j < n + 2`, or
-`i` and `j` are on the same side of `n + 2` and `i ≤ j`. -/
+/-- In a block of colour {lean}`n`, {lean}`i` comes before {lean}`j` exactly when $`i \ge n + 2` and
+$`j < n + 2`, or {lean}`i` and {lean}`j` are on the same side of $`n + 2` and $`i \le j`. -/
 @[simp]
 theorem blockKey_le_blockKey_iff {n i j : ℕ} :
     blockKey n i ≤ blockKey n j ↔ n + 2 ≤ i ∧ j < n + 2 ∨ (i < n + 2 ↔ j < n + 2) ∧ i ≤ j := by
@@ -89,8 +99,9 @@ theorem blockKey_le_blockKey_iff {n i j : ℕ} :
   rcases lt_or_ge i (n + 2) with hi | hi <;> rcases lt_or_ge j (n + 2) with hj | hj <;>
     simp [hi, hj, hi.not_gt, hj.not_gt]
 
-/-- In a block of colour `n`, `i` comes strictly before `j` exactly when `i ≥ n + 2` and
-`j < n + 2`, or `i` and `j` are on the same side of `n + 2` and `i < j`. -/
+/-- In a block of colour {lean}`n`, {lean}`i` comes strictly before {lean}`j` exactly when
+$`i \ge n + 2` and $`j < n + 2`, or {lean}`i` and {lean}`j` are on the same side of $`n + 2` and
+$`i < j`. -/
 @[simp]
 theorem blockKey_lt_blockKey_iff {n i j : ℕ} :
     blockKey n i < blockKey n j ↔ n + 2 ≤ i ∧ j < n + 2 ∨ (i < n + 2 ↔ j < n + 2) ∧ i < j := by
@@ -98,8 +109,8 @@ theorem blockKey_lt_blockKey_iff {n i j : ℕ} :
   rcases lt_or_ge i (n + 2) with hi | hi <;> rcases lt_or_ge j (n + 2) with hj | hj <;>
     simp [hi, hj, hi.not_gt, hj.not_gt]
 
-/-- The position of a point `(x, i)` of `List ℚ × ℕ` for the colouring `χ`: first `x`, then the
-position of `i` in the block of colour `χ x`. -/
+/-- The position of a point $`(x, i)` of {lean}`List ℚ × ℕ` for the colouring {lean}`χ`: first $`x`,
+then the position of $`i` in the block of colour $`\chi x`. -/
 private def unravelOrderKey (χ : List ℚ → ℕ) (p : List ℚ × ℕ) : Lex (List ℚ × Lex (Bool × ℕ)) :=
   toLex (p.1, blockKey (χ p.1) p.2)
 
@@ -111,13 +122,13 @@ private theorem unravelOrderKey_injective (χ : List ℚ → ℕ) :
   obtain ⟨rfl, h⟩ := h
   rw [blockKey_injective _ h]
 
-/-- The order of `List ℚ × ℕ` for a colouring `χ` of `List ℚ`: the lexicographic sum over the
-order of `List ℚ` of the blocks `ω + (χ x + 2)`. -/
+/-- The order of {lean}`List ℚ × ℕ` for a colouring {lean}`χ` of {lean}`List ℚ`: the lexicographic
+sum over the order of {lean}`List ℚ` of the blocks $`\omega + (\chi x + 2)`. -/
 def unravelOrderRel (χ : List ℚ → ℕ) (p q : List ℚ × ℕ) : Prop :=
   unravelOrderKey χ p ≤ unravelOrderKey χ q
 
-/-- Points of distinct blocks compare by their `List ℚ` coordinates; two points of the block of
-`x` compare by their positions in the block of colour `χ x`. -/
+/-- Points of distinct blocks compare by their {lean}`List ℚ` coordinates; two points of the block
+of $`x` compare by their positions in the block of colour $`\chi x`. -/
 theorem unravelOrderRel_iff {χ : List ℚ → ℕ} {p q : List ℚ × ℕ} :
     unravelOrderRel χ p q ↔
       p.1 < q.1 ∨ p.1 = q.1 ∧ blockKey (χ p.1) p.2 ≤ blockKey (χ p.1) q.2 := by
@@ -134,14 +145,14 @@ theorem unravelOrderRel_iff {χ : List ℚ → ℕ} {p q : List ℚ × ℕ} :
       dsimp only
       rwa [← h]
 
-/-- The order of `List ℚ × ℕ` for a colouring is a linear order, being the pullback of a linear
-order along an injective map. -/
+/-- The order of {lean}`List ℚ × ℕ` for a colouring is a linear order, being the pullback of a
+linear order along an injective map. -/
 instance isLinearOrder_unravelOrderRel (χ : List ℚ → ℕ) :
     IsLinearOrder (List ℚ × ℕ) (unravelOrderRel χ) :=
   (RelEmbedding.preimage ⟨_, unravelOrderKey_injective χ⟩ (· ≤ ·)).isLinearOrder
 
-/-- An order automorphism `Φ` of `List ℚ` with `χ' ∘ Φ = χ`, applied to the `List ℚ`
-coordinate, carries the order for `χ` to the order for `χ'`. -/
+/-- An order automorphism {lean}`Φ` of {lean}`List ℚ` with $`\chi' \circ \Phi = \chi`, applied to
+the {lean}`List ℚ` coordinate, carries the order for {lean}`χ` to the order for {lean}`χ'`. -/
 theorem unravelOrderRel_map {χ χ' : List ℚ → ℕ} (Φ : List ℚ ≃o List ℚ) (hΦ : ∀ x, χ' (Φ x) = χ x)
     (p q : List ℚ × ℕ) :
     unravelOrderRel χ' (Φ p.1, p.2) (Φ q.1, q.2) ↔ unravelOrderRel χ p q := by
@@ -149,24 +160,25 @@ theorem unravelOrderRel_map {χ χ' : List ℚ → ℕ} (Φ : List ℚ ≃o List
 
 /-! ### The code -/
 
-/-- The fixed enumeration of `List ℚ × ℕ` by `ℕ`. -/
+/-- The fixed enumeration of {lean}`List ℚ × ℕ` by $`\mathbb{N}`. -/
 noncomputable def unravelOrderEquiv : ℕ ≃ List ℚ × ℕ :=
   (Denumerable.eqv (List ℚ × ℕ)).symm
 
-/-- The code on `ℕ` of the order of `List ℚ × ℕ` for the colouring `unravelColor c`, relabelled
-along `unravelOrderEquiv`. -/
+/-- The code on $`\mathbb{N}` of the order of {lean}`List ℚ × ℕ` for the colouring
+{lean}`unravelColor c`, relabelled along {name}`unravelOrderEquiv`. -/
 noncomputable def unravelOrderCode (c : RelationalConfiguration Language.graph ℕ) :
     RelationalConfiguration Language.order ℕ :=
   ofRel fun m n => unravelOrderRel (unravelColor c) (unravelOrderEquiv m) (unravelOrderEquiv n)
 
-/-- The code `unravelOrderCode c` reads `leSymb` as the order for `unravelColor c`. -/
+/-- The code {lean}`unravelOrderCode c` reads {name}`leSymb` as the order for
+{lean}`unravelColor c`. -/
 @[simp]
 theorem codeRel_unravelOrderCode (c : RelationalConfiguration Language.graph ℕ) (m n : ℕ) :
     codeRel leSymb (unravelOrderCode c) m n ↔
       unravelOrderRel (unravelColor c) (unravelOrderEquiv m) (unravelOrderEquiv n) := by
   rw [unravelOrderCode, codeRel_ofRel]
 
-/-- **The values are coded linear orders**, for every code of the language of graphs. -/
+/-- *The values are coded linear orders*, for every code of the language of graphs. -/
 theorem unravelOrderCode_mem_linearOrderClass (c : RelationalConfiguration Language.graph ℕ) :
     unravelOrderCode c ∈ linearOrderClass := by
   rw [mem_linearOrderClass, unravelOrderCode, codeRel_ofRel]
@@ -175,8 +187,8 @@ theorem unravelOrderCode_mem_linearOrderClass (c : RelationalConfiguration Langu
 
 /-! ### Continuity -/
 
-/-- **`unravelOrderCode` is continuous**: each coordinate compares two points of `List ℚ × ℕ`,
-which depends on the code at most through the colour of their common block. -/
+/-- *{name}`unravelOrderCode` is continuous*: each coordinate compares two points of
+{lean}`List ℚ × ℕ`, which depends on the code at most through the colour of their common block. -/
 theorem continuous_unravelOrderCode : Continuous unravelOrderCode := by
   classical
   refine continuous_iff.2 fun a => ?_
@@ -196,9 +208,10 @@ theorem continuous_unravelOrderCode : Continuous unravelOrderCode := by
 
 /-! ### Isomorphic codes have isomorphic images -/
 
-/-- **Isomorphic codes have isomorphic images.** By the unravelling lemma an isomorphism gives an
-order automorphism `Φ` of `List ℚ` with `χ_d ∘ Φ = χ_c`; applied to the `List ℚ` coordinate and
-relabelled to `ℕ`, it carries the order of `c` to the order of `d`. -/
+/-- *Isomorphic codes have isomorphic images.* By the unravelling lemma an isomorphism gives an
+order automorphism $`\Phi` of {lean}`List ℚ` with $`\chi_d \circ \Phi = \chi_c`; applied to the
+{lean}`List ℚ` coordinate and relabelled to $`\mathbb{N}`, it carries the order of {lean}`c` to the
+order of {lean}`d`. -/
 theorem isoSetoid_unravelOrderCode {c d : RelationalConfiguration Language.graph ℕ}
     (h : isoSetoid Language.graph ℕ c d) :
     isoSetoid Language.order ℕ (unravelOrderCode c) (unravelOrderCode d) := by
@@ -220,13 +233,14 @@ theorem isoSetoid_unravelOrderCode {c d : RelationalConfiguration Language.graph
 
 variable {χ : List ℚ → ℕ}
 
-/-- Two points of the block of `x` compare by their positions in the block of colour `χ x`. -/
+/-- Two points of the block of {lean}`x` compare by their positions in the block of colour
+{lean}`χ x`. -/
 @[simp]
 theorem unravelOrderRel_mk_mk_iff {x : List ℚ} {i j : ℕ} :
     unravelOrderRel χ (x, i) (x, j) ↔ blockKey (χ x) i ≤ blockKey (χ x) j := by
   simp [unravelOrderRel_iff]
 
-/-- The order for `χ` refines the order of the `List ℚ` coordinate. -/
+/-- The order for {lean}`χ` refines the order of the {lean}`List ℚ` coordinate. -/
 theorem fst_le_of_unravelOrderRel {p q : List ℚ × ℕ} (h : unravelOrderRel χ p q) : p.1 ≤ q.1 := by
   rcases unravelOrderRel_iff.1 h with h | ⟨h, -⟩
   · exact h.le
@@ -240,8 +254,8 @@ private theorem fst_eq_of_between {p q z : List ℚ × ℕ} (hq : q.1 = p.1)
   · exact le_antisymm (hq ▸ fst_le_of_unravelOrderRel h₂) (fst_le_of_unravelOrderRel h₁)
   · exact le_antisymm (fst_le_of_unravelOrderRel h₂) (hq ▸ fst_le_of_unravelOrderRel h₁)
 
-/-- Two points of one block on the same side of `χ x + 2`, both in the `ω`-part or both in the
-finite part, are near. -/
+/-- Two points of one block on the same side of {lean}`χ x + 2`, both in the $`\omega`-part or both
+in the finite part, are near. -/
 private theorem isNear_mk_mk {x : List ℚ} {i j : ℕ} (h : i < χ x + 2 ↔ j < χ x + 2) :
     IsNear (unravelOrderRel χ) (x, i) (x, j) := by
   refine isNear_iff.2 <|
@@ -284,14 +298,14 @@ theorem isNear_unravelOrderRel_iff {p q : List ℚ × ℕ} (hp : p.2 < χ p.1 + 
   · subst y
     exact isNear_mk_mk (by omega)
 
-/-- The points near a point `p` of the finite part of its block form that finite part. -/
+/-- The points near a point {lean}`p` of the finite part of its block form that finite part. -/
 theorem setOf_isNear_unravelOrderRel_eq {p : List ℚ × ℕ} (hp : p.2 < χ p.1 + 2) :
     {q | IsNear (unravelOrderRel χ) p q} = (fun k => (p.1, k)) '' Iio (χ p.1 + 2) := by
   ext q
   rw [mem_ofPred_eq, isNear_unravelOrderRel_iff hp]
   exact ⟨fun ⟨h₁, h₂⟩ => ⟨q.2, h₂, by rw [← h₁]⟩, by rintro ⟨k, hk, rfl⟩; exact ⟨rfl, hk⟩⟩
 
-/-- A point of the `ω`-part of a block is near infinitely many points. -/
+/-- A point of the $`\omega`-part of a block is near infinitely many points. -/
 theorem infinite_setOf_isNear_unravelOrderRel {p : List ℚ × ℕ} (hp : χ p.1 + 2 ≤ p.2) :
     {q | IsNear (unravelOrderRel χ) p q}.Infinite := by
   obtain ⟨x, i⟩ := p
@@ -309,17 +323,18 @@ theorem finite_setOf_isNear_unravelOrderRel_iff {p : List ℚ × ℕ} :
   · rw [setOf_isNear_unravelOrderRel_eq hp]
     exact (finite_Iio _).image _
 
-/-- For a point `p` of the finite part of its block, the points near `p` are `χ p.1 + 2` in
-number: they form the finite part of the block of `p.1`. -/
+/-- For a point {lean}`p` of the finite part of its block, the points near {lean}`p` are
+{lean}`χ p.1 + 2` in number: they form the finite part of the block of {lean}`p.1`. -/
 theorem ncard_setOf_isNear_unravelOrderRel {p : List ℚ × ℕ} (hp : p.2 < χ p.1 + 2) :
     {q | IsNear (unravelOrderRel χ) p q}.ncard = χ p.1 + 2 := by
   rw [setOf_isNear_unravelOrderRel_eq hp, ncard_image_of_injective _ (Prod.mk_right_injective _),
     ncard_Iio_nat]
 
-/-- **Order isomorphisms of the unravelled orders give colour-preserving automorphisms.** A
-relation isomorphism `f` from the order for `χ` to the order for `χ'` on `List ℚ × ℕ` maps the
-finite condensation classes, the finite parts of the blocks, to finite condensation classes of the
-same size, in order; so it induces an order automorphism `Φ` of `List ℚ` with `χ' ∘ Φ = χ`. -/
+/-- *Order isomorphisms of the unravelled orders give colour-preserving automorphisms.* A relation
+isomorphism {lean}`f` from the order for {lean}`χ` to the order for {lean}`χ'` on {lean}`List ℚ × ℕ`
+maps the finite condensation classes, the finite parts of the blocks, to finite condensation classes
+of the same size, in order; so it induces an order automorphism $`\Phi` of {lean}`List ℚ` with
+$`\chi' \circ \Phi = \chi`. -/
 theorem exists_orderIso_of_unravelOrderRel {χ χ' : List ℚ → ℕ}
     (f : unravelOrderRel χ ≃r unravelOrderRel χ') :
     ∃ Φ : List ℚ ≃o List ℚ, ∀ x, χ' (Φ x) = χ x := by
@@ -350,7 +365,7 @@ theorem exists_orderIso_of_unravelOrderRel {χ χ' : List ℚ → ℕ}
     exact ⟨p.1, h.1⟩
   exact ⟨StrictMono.orderIsoOfSurjective Φ₀ hmono hsurj, hχ⟩
 
-/-- **Isomorphic images come from isomorphic codes.** -/
+/-- *Isomorphic images come from isomorphic codes.* -/
 theorem isoSetoid_of_isoSetoid_unravelOrderCode {c d : RelationalConfiguration Language.graph ℕ}
     (h : isoSetoid Language.order ℕ (unravelOrderCode c) (unravelOrderCode d)) :
     isoSetoid Language.graph ℕ c d := by
@@ -365,15 +380,15 @@ theorem isoSetoid_of_isoSetoid_unravelOrderCode {c d : RelationalConfiguration L
   obtain ⟨Φ, hΦ⟩ := exists_orderIso_of_unravelOrderRel ⟨f, hf _ _⟩
   exact Setoid.symm' _ <| isoSetoid_iff_exists_orderIso_unravelColor.2 ⟨Φ, funext hΦ⟩
 
-/-- **`unravelOrderCode` reduces isomorphism of graph codes to isomorphism of coded linear
-orders**: for all codes `c` and `d` of the language of graphs, simple graphs or not, the images
-are isomorphic exactly when `c` and `d` are. -/
+/-- *{name}`unravelOrderCode` reduces isomorphism of graph codes to isomorphism of coded linear
+orders*: for all codes {lean}`c` and {lean}`d` of the language of graphs, simple graphs or not, the
+images are isomorphic exactly when {lean}`c` and {lean}`d` are. -/
 theorem isoSetoid_unravelOrderCode_iff {c d : RelationalConfiguration Language.graph ℕ} :
     isoSetoid Language.order ℕ (unravelOrderCode c) (unravelOrderCode d) ↔
       isoSetoid Language.graph ℕ c d :=
   ⟨isoSetoid_of_isoSetoid_unravelOrderCode, isoSetoid_unravelOrderCode⟩
 
-/-- **A continuous reduction to coded linear orders**: a continuous map, `unravelOrderCode`,
+/-- *A continuous reduction to coded linear orders*: a continuous map, {name}`unravelOrderCode`,
 sends every code of the language of graphs to a coded linear order, and two codes are isomorphic
 exactly when their images are. -/
 theorem exists_continuous_reduction_linearOrderClass :
@@ -383,9 +398,9 @@ theorem exists_continuous_reduction_linearOrderClass :
   ⟨unravelOrderCode, continuous_unravelOrderCode, unravelOrderCode_mem_linearOrderClass,
     fun _ _ => isoSetoid_unravelOrderCode_iff.symm⟩
 
-/-- **Countable linear orders are Borel complete** (Friedman–Stanley): the continuous reduction
-`exists_continuous_reduction_linearOrderClass` reduces isomorphism on `graphClass` to isomorphism
-on `linearOrderClass`. -/
+/-- *Countable linear orders are Borel complete* (Friedman–Stanley): the continuous reduction
+{name}`exists_continuous_reduction_linearOrderClass` reduces isomorphism on {name}`graphClass` to
+isomorphism on {name}`linearOrderClass`. -/
 theorem borelComplete_linearOrderClass : BorelComplete (linearOrderClass (V := ℕ)) :=
   let ⟨_, hc, hmem, hiso⟩ := exists_continuous_reduction_linearOrderClass
   borelComplete_graphClass.of_borelReducible <|

@@ -9,60 +9,68 @@ public import TauCeti.ModelTheory.RelationalConfiguration.Isomorphism
 public import TauCeti.ModelTheory.BackAndForth.AllLevels
 public import TauCeti.ModelTheory.BackAndForth.ChainLimit
 public import TauCeti.ModelTheory.BackAndForth.ExtensionSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth levels of relational configurations
 
-For a relational language `L` and an ordinal `α`, two configurations on a carrier `V` are
-`α`-equivalent when the empty tuples of their decoded structures are back-and-forth equivalent at
-depth `α`. This is the setoid `TauCeti.RelationalConfiguration.bfEquivSetoid L V α`. The levels
-decrease as `α` grows, each one is coarser than isomorphism, and on a countable carrier their
-intersection over all ordinals is isomorphism, by Scott's back-and-forth argument.
+For a relational language $`L` and an ordinal $`\alpha`, two configurations on a carrier $`V` are
+$`\alpha`-equivalent when the empty tuples of their decoded structures are back-and-forth equivalent
+at depth $`\alpha`. This is the setoid $`\operatorname{bfEquivSetoid}(L, V, \alpha)`. The
+levels decrease as $`\alpha` grows, each one is coarser than isomorphism, and on a countable carrier
+their intersection over all ordinals is isomorphism, by Scott's back-and-forth argument.
 
 On a countable carrier, in a vocabulary with countably many relation symbols of each arity, every
-countable level is Borel: back-and-forth equivalence of any two tuples at a depth `α < ω₁` is a
-Borel condition on the pair of configurations. Level zero is a countable conjunction of atomic
-tests, a successor quantifies over the countably many one-point extensions, and a limit below
-`ω₁` is a countable conjunction of earlier levels. These levels stratify isomorphism into Borel
-equivalence relations, which is what descriptive dichotomies such as Silver's theorem consume when
-counting the countable models of an infinitary sentence.
+countable level is Borel: back-and-forth equivalence of any two tuples at a depth
+$`\alpha < \omega_1` is a Borel condition on the pair of configurations. Level zero is a countable
+conjunction of atomic tests, a successor quantifies over the countably many one-point extensions,
+and a limit below $`\omega_1` is a countable conjunction of earlier levels. These levels stratify
+isomorphism into Borel equivalence relations, which is what descriptive dichotomies such as Silver's
+theorem consume when counting the countable models of an infinitary sentence.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.bfEquivSetoid L V α` — back-and-forth equivalence at depth `α`
-  of the decoded structures, as a setoid on the configurations on `V`.
+* $`\operatorname{bfEquivSetoid}(L, V, \alpha)` — back-and-forth equivalence at depth
+  $`\alpha` of the decoded structures, as a setoid on the configurations on $`V`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.bfEquivSetoid_anti` — the levels decrease with `α`;
-* `TauCeti.RelationalConfiguration.bfEquivSetoid_lift` — lifting `α` across universes leaves
-  `bfEquivSetoid` unchanged;
-* `TauCeti.RelationalConfiguration.comap_bfEquivSetoid_eq_comap_bfTupleSetoid` — restricting
-  `bfEquivSetoid` to a set of configurations pulls back the arity-`0` `bfTupleSetoid`;
-* `TauCeti.RelationalConfiguration.finite_quotient_bfEquivSetoid_natCast` — with finitely many
-  relation symbols, each finite level has finitely many classes;
-* `TauCeti.RelationalConfiguration.isoSetoid_le_bfEquivSetoid` — isomorphic configurations are
-  equivalent at every level;
-* `Equiv.bfEquivSetoid_encodeVia_iff` — encodings of two structures on a common carrier are
-  `α`-equivalent exactly when the structures are;
-* `TauCeti.RelationalConfiguration.isoSetoid_iff_bfEquivSetoid_of_isEmpty` — on an empty carrier,
-  every back-and-forth level coincides with isomorphism;
-* `TauCeti.RelationalConfiguration.isoSetoid_iff_forall_bfEquivSetoid` — on a countable carrier,
-  isomorphism is equivalence at every level;
-* `TauCeti.RelationalConfiguration.measurableSet_setOf_bfEquiv` and
-  `TauCeti.RelationalConfiguration.measurableSet_setOf_bfEquivSetoid` — below `ω₁`, back-and-forth
-  equivalence of tuples, and hence each level, has Borel graph;
-* `TauCeti.RelationalConfiguration.exists_limit_of_bfEquiv_chain` — a chain of configurations on
-  `ℕ` whose consecutive members are equivalent at depth `α i + ω`, for a monotone `α`, has a limit
-  configuration equivalent to its `i`-th member at depth `α i`.
+* {forward}`TauCeti.RelationalConfiguration.bfEquivSetoid_anti` — the levels decrease with
+  $`\alpha`;
+* {forward}`TauCeti.RelationalConfiguration.bfEquivSetoid_lift` — lifting $`\alpha` across universes
+  leaves {forward (full := TauCeti.RelationalConfiguration.bfEquivSetoid)}`bfEquivSetoid` unchanged;
+* {forward}`TauCeti.RelationalConfiguration.comap_bfEquivSetoid_eq_comap_bfTupleSetoid` —
+  restricting {forward (full := TauCeti.RelationalConfiguration.bfEquivSetoid)}`bfEquivSetoid` to a
+  set of configurations pulls back the arity-$`0`
+  {forward_lean (ns := TauCeti.RelationalConfiguration)}`bfTupleSetoid`;
+* {forward}`TauCeti.RelationalConfiguration.finite_quotient_bfEquivSetoid_natCast` — with finitely
+  many relation symbols, each finite level has finitely many classes;
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_le_bfEquivSetoid` — isomorphic configurations
+  are equivalent at every level;
+* {forward}`Equiv.bfEquivSetoid_encodeVia_iff` — encodings of two structures on a common carrier are
+  $`\alpha`-equivalent exactly when the structures are;
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_iff_bfEquivSetoid_of_isEmpty` — on an empty
+  carrier, every back-and-forth level coincides with isomorphism;
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_iff_forall_bfEquivSetoid` — on a countable
+  carrier, isomorphism is equivalence at every level;
+* {forward}`TauCeti.RelationalConfiguration.measurableSet_setOf_bfEquiv` and
+  {forward}`TauCeti.RelationalConfiguration.measurableSet_setOf_bfEquivSetoid` — below $`\omega_1`,
+  back-and-forth equivalence of tuples, and hence each level, has Borel graph;
+* {forward}`TauCeti.RelationalConfiguration.exists_limit_of_bfEquiv_chain` — a chain of
+  configurations on $`\mathbb{N}` whose consecutive members are equivalent at depth
+  $`\alpha i + \omega`, for a monotone $`\alpha`, has a limit configuration equivalent to its
+  $`i`-th member at depth $`\alpha i`.
 
 ## References
 
-* David Marker, *Lectures on Infinitary Model Theory*, the chapter on the space of countable
+* David Marker, _Lectures on Infinitary Model Theory_, the chapter on the space of countable
   models.
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Chapter XII.
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Chapter XII.
 * The back-and-forth setoid on codes also appears in Cameron Freer's
-  `cameronfreer/infinitary-logic`, `InfinitaryLogic/ModelTheory/MorleyCounting.lean`.
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic), file
+  InfinitaryLogic/ModelTheory/MorleyCounting.lean.
 -/
 
 public section
@@ -75,9 +83,9 @@ namespace TauCeti.RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
-/-- Below `ω₁`, on a countable carrier and in a vocabulary with countably many relation symbols of
-each arity, back-and-forth equivalence at depth `α` of two fixed tuples is a Borel condition on the
-pair of decoded configurations. -/
+/-- Below $`\omega_1`, on a countable carrier and in a vocabulary with countably many relation
+symbols of each arity, back-and-forth equivalence at depth {lean}`α` of two fixed tuples is a Borel
+condition on the pair of decoded configurations. -/
 theorem measurableSet_setOf_bfEquiv [Countable V] [∀ n, Countable (L.Relations n)]
     {α : Ordinal.{o}} (hα : α < Ordinal.omega 1) {n : ℕ} (a b : Fin n → V) :
     MeasurableSet {p : RelationalConfiguration L V × RelationalConfiguration L V |
@@ -111,9 +119,9 @@ theorem measurableSet_setOf_bfEquiv [Countable V] [∀ n, Countable (L.Relations
     simpa only [Subtype.forall, Set.mem_Iio] using h
 
 variable (L V) in
-/-- Back-and-forth equivalence at depth `α`, as a setoid on the configurations on `V`: two
-configurations are related when the empty tuples of their decoded structures are back-and-forth
-equivalent at depth `α`. -/
+/-- Back-and-forth equivalence at depth {lean}`α`, as a setoid on the configurations on {lean}`V`:
+two configurations are related when the empty tuples of their decoded structures are back-and-forth
+equivalent at depth {lean}`α`. -/
 def bfEquivSetoid (α : Ordinal.{o}) : Setoid (RelationalConfiguration L V) where
   r c d := @BFEquiv L _ V V c.toStructure d.toStructure α 0 Fin.elim0 Fin.elim0
   iseqv :=
@@ -122,15 +130,16 @@ def bfEquivSetoid (α : Ordinal.{o}) : Setoid (RelationalConfiguration L V) wher
       trans {c d e} h h' := @BFEquiv.trans L _ V V V c.toStructure d.toStructure e.toStructure
         0 Fin.elim0 Fin.elim0 Fin.elim0 α h h' }
 
-/-- Two configurations are `α`-equivalent exactly when the empty tuples of their decoded
-structures are back-and-forth equivalent at depth `α`. -/
+/-- Two configurations are {lean}`α`-equivalent exactly when the empty tuples of their decoded
+structures are back-and-forth equivalent at depth {lean}`α`. -/
 theorem bfEquivSetoid_apply {α : Ordinal.{o}} {c d : RelationalConfiguration L V} :
     bfEquivSetoid L V α c d ↔
       @BFEquiv L _ V V c.toStructure d.toStructure α 0 Fin.elim0 Fin.elim0 :=
   Iff.rfl
 
-/-- Restricting `bfEquivSetoid L V α` to a set `C` of configurations coincides with pulling back
-the arity-`0` `bfTupleSetoid` of the decoded structures along `c ↦ ⟨c, Fin.elim0⟩`. -/
+/-- Restricting {lean}`bfEquivSetoid L V α` to a set {lean}`C` of configurations coincides with
+pulling back the arity-$`0` {name}`bfTupleSetoid` of the decoded structures along
+{lean}`(fun c => ⟨c, Fin.elim0⟩ : C → (_ : C) × (Fin 0 → V))`. -/
 theorem comap_bfEquivSetoid_eq_comap_bfTupleSetoid (C : Set (RelationalConfiguration L V))
     (α : Ordinal.{o}) :
     (bfEquivSetoid L V α).comap (Subtype.val : C → _) =
@@ -147,7 +156,7 @@ theorem bfEquivSetoid_anti : Antitone (bfEquivSetoid L V : Ordinal.{o} → _) :=
   fun α β hαβ c d h =>
     @BFEquiv.mono L _ V V c.toStructure d.toStructure 0 Fin.elim0 Fin.elim0 α β h hαβ
 
-/-- Lifting the ordinal depth across universes does not change `bfEquivSetoid`. -/
+/-- Lifting the ordinal depth across universes does not change {name}`bfEquivSetoid`. -/
 @[simp]
 theorem bfEquivSetoid_lift (α : Ordinal.{o}) :
     bfEquivSetoid L V (Ordinal.lift.{o'} α) = bfEquivSetoid L V α := by
@@ -174,8 +183,8 @@ theorem isoSetoid_le_bfEquivSetoid (α : Ordinal.{o}) : isoSetoid L V ≤ bfEqui
     have h := @Language.Equiv.bfEquiv L _ V V c.toStructure d.toStructure e α 0 Fin.elim0
     rwa [Subsingleton.elim (e ∘ Fin.elim0) Fin.elim0] at h
 
-/-- Structures transported to a common carrier have `α`-equivalent encodings exactly when their
-empty tuples are back-and-forth equivalent at depth `α`, whatever their universes. -/
+/-- Structures transported to a common carrier have {lean}`α`-equivalent encodings exactly when
+their empty tuples are back-and-forth equivalent at depth {lean}`α`, whatever their universes. -/
 theorem _root_.Equiv.bfEquivSetoid_encodeVia_iff {M : Type w'} {N : Type w''} [L.Structure M]
     [L.Structure N] (e : M ≃ V) (f : N ≃ V) {α : Ordinal.{o}} :
     bfEquivSetoid L V α (e.encodeVia (L := L)) (f.encodeVia (L := L)) ↔
@@ -229,17 +238,18 @@ theorem isoSetoid_iff_forall_bfEquivSetoid [Countable V] {c d : RelationalConfig
   exact (@countable_potentialIso_iff_iso L V V c.toStructure d.toStructure _ _).symm.trans
     (@potentialIso_iff_bfEquiv_all L _ V V c.toStructure d.toStructure)
 
-/-- Below `ω₁`, on a countable carrier and in a vocabulary with countably many relation symbols of
-each arity, each back-and-forth level has Borel graph. -/
+/-- Below $`\omega_1`, on a countable carrier and in a vocabulary with countably many relation
+symbols of each arity, each back-and-forth level has Borel graph. -/
 theorem measurableSet_setOf_bfEquivSetoid [Countable V] [∀ n, Countable (L.Relations n)]
     {α : Ordinal.{o}} (hα : α < Ordinal.omega 1) :
     MeasurableSet {p : RelationalConfiguration L V × RelationalConfiguration L V |
       bfEquivSetoid L V α p.1 p.2} :=
   measurableSet_setOf_bfEquiv hα Fin.elim0 Fin.elim0
 
-/-- **The limit of a back-and-forth chain of configurations.** If `α` is monotone and
-`bfEquivSetoid (α i + ω)` relates `c i` and `c (i + 1)` for every `i`, then some configuration on
-`ℕ` is related to every `c i` by `bfEquivSetoid (α i)`. -/
+/-- *The limit of a back-and-forth chain of configurations.* If {lean}`α` is monotone and
+$`\operatorname{bfEquivSetoid}(\alpha(i) + \omega)` relates $`c(i)` and $`c(i + 1)` for every $`i`,
+then some configuration on $`\mathbb{N}` is related to every $`c(i)` by
+$`\operatorname{bfEquivSetoid}(\alpha(i))`. -/
 theorem exists_limit_of_bfEquiv_chain {c : ℕ → RelationalConfiguration L ℕ}
     {α : ℕ → Ordinal.{o}} (hα : Monotone α)
     (h : ∀ i, bfEquivSetoid L ℕ (α i + Ordinal.omega0) (c i) (c (i + 1))) :

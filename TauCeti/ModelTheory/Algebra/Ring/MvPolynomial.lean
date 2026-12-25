@@ -8,35 +8,44 @@ module
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.ModelTheory.Algebra.Ring.Basic
 import TauCeti.Algebra.MvPolynomial.IntegerModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terms of relational expansions of the ring language as polynomials
 
-Let `L` be a relational language, such as the language `Language.order` with the single
-relation symbol `≤`. The terms of `Language.ring.sum L` use only the ring operations `+`, `*`,
-`-`, `0`, `1`, so a term with variables in `α` is an integer polynomial in `α`. For
-`L = Language.order`, `Language.ring.sum L` is the first-order language of ordered rings.
+Let $`L` be a relational language, such as the language
+{name (scope := "Mathlib.ModelTheory.Order")}`FirstOrder.Language.order` with the single relation
+symbol $`\le`. The terms of {forward_lean (ns := FirstOrder.Language.Term)}`Language.ring.sum L` use
+only the ring operations $`+`, $`*`, $`-`, $`0`, $`1`, so a term with variables in $`\alpha` is an
+integer polynomial in $`\alpha`. For $`L` equal to
+{name (scope := "Mathlib.ModelTheory.Order")}`FirstOrder.Language.order`,
+{forward_lean (ns := FirstOrder.Language.Term)}`Language.ring.sum L` is the first-order language of
+ordered rings.
 
-This file defines that polynomial, `FirstOrder.Language.Term.toMvPolynomial`, with its equations
-for variables and the ring operations, and proves:
+This file defines that polynomial, {forward}`FirstOrder.Language.Term.toMvPolynomial`, with its
+equations for variables and the ring operations, and proves:
 
-* `FirstOrder.Language.Term.realize_eq_aeval_toMvPolynomial`: in a commutative ring whose ring
-  symbols have their usual meaning (`FirstOrder.Ring.CompatibleRing`), realizing a term is
-  evaluating its polynomial, and `FirstOrder.Language.Term.realize_eq_eval_map_toMvPolynomial`
-  states the same with the polynomial mapped to `R`;
-* `FirstOrder.Language.Term.toMvPolynomial_surjective`: every integer polynomial comes from a term;
-* `MvPolynomial.exists_term_realize_eq_eval`: a polynomial with coefficients in `R` is realized by
-  a term whose extra variables are assigned the coefficients, that is, by a term with parameters
-  from `R`.
+* {forward}`FirstOrder.Language.Term.realize_eq_aeval_toMvPolynomial`: in a commutative ring whose
+  ring symbols have their usual meaning ({name}`FirstOrder.Ring.CompatibleRing`), realizing a term
+  is evaluating its polynomial, and
+  {forward}`FirstOrder.Language.Term.realize_eq_eval_map_toMvPolynomial` states the same with the
+  polynomial mapped to $`R`;
+* {forward}`FirstOrder.Language.Term.toMvPolynomial_surjective`: every integer polynomial comes from
+  a term;
+* {forward}`MvPolynomial.exists_term_realize_eq_eval`: a polynomial with coefficients in $`R` is
+  realized by a term whose extra variables are assigned the coefficients, that is, by a term with
+  parameters from $`R`.
 
 For ordered rings, these are the term-level translation laws between formulas and polynomial
 sign conditions, used to identify semialgebraic sets with quantifier-free definable sets.
 
 ## Implementation notes
 
-The construction of a term realizing a given polynomial follows the corresponding construction
-for `FreeCommRing` in Mathlib's `Mathlib/ModelTheory/Algebra/Ring/FreeCommRing.lean`, by Chris
-Hughes.
+The construction of a term realizing a given polynomial follows the corresponding construction for
+{name (scope := "Mathlib.RingTheory.FreeCommRing")}`FreeCommRing` in Mathlib's
+{module -checked}`Mathlib.ModelTheory.Algebra.Ring.FreeCommRing`, by Chris Hughes.
 -/
 
 public section
@@ -48,7 +57,7 @@ namespace FirstOrder.Language.Term
 variable {L : Language} [L.IsRelational] {α β : Type*}
 
 /-- The integer polynomial computed by a term of the ring language expanded by the relation
-symbols of `L`. -/
+symbols of {lean}`L`. -/
 noncomputable def toMvPolynomial : (Language.ring.sum L).Term α → MvPolynomial α ℤ
   | var a => X a
   | func (Sum.inl .add) ts => toMvPolynomial (ts 0) + toMvPolynomial (ts 1)
@@ -84,13 +93,13 @@ theorem toMvPolynomial_func_neg (ts : Fin 1 → (Language.ring.sum L).Term α) :
     (func (Sum.inl Ring.negFunc) ts).toMvPolynomial = -(ts 0).toMvPolynomial := by
   simp [toMvPolynomial]
 
-/-- The polynomial of the constant `0` is `0`. -/
+/-- The polynomial of the constant $`0` is $`0`. -/
 @[simp]
 theorem toMvPolynomial_func_zero (ts : Fin 0 → (Language.ring.sum L).Term α) :
     (func (Sum.inl Ring.zeroFunc) ts).toMvPolynomial = 0 := by
   simp [toMvPolynomial]
 
-/-- The polynomial of the constant `1` is `1`. -/
+/-- The polynomial of the constant $`1` is $`1`. -/
 @[simp]
 theorem toMvPolynomial_func_one (ts : Fin 0 → (Language.ring.sum L).Term α) :
     (func (Sum.inl Ring.oneFunc) ts).toMvPolynomial = 1 := by
@@ -106,7 +115,7 @@ theorem toMvPolynomial_relabel (t : (Language.ring.sum L).Term α) (g : α → �
     · cases f <;> simp [Term.relabel, ih]
     · exact isEmptyElim f
 
-/-- Every integer polynomial is the polynomial of a term of `Language.ring.sum L`. -/
+/-- Every integer polynomial is the polynomial of a term of {lean}`Language.ring.sum L`. -/
 theorem toMvPolynomial_surjective :
     Function.Surjective (toMvPolynomial : (Language.ring.sum L).Term α → _) := by
   -- The polynomials of terms form a subring containing every variable.
@@ -134,7 +143,7 @@ theorem toMvPolynomial_surjective :
 variable {R : Type*} [CommRing R] [Ring.CompatibleRing R] [L.Structure R]
 
 /-- In a commutative ring whose ring symbols have their usual meaning, realizing a term of
-`Language.ring.sum L` is evaluating its integer polynomial. -/
+{lean}`Language.ring.sum L` is evaluating its integer polynomial. -/
 theorem realize_eq_aeval_toMvPolynomial (t : (Language.ring.sum L).Term α)
     (v : α → R) : t.realize v = aeval v t.toMvPolynomial := by
   induction t with
@@ -147,7 +156,7 @@ theorem realize_eq_aeval_toMvPolynomial (t : (Language.ring.sum L).Term α)
     · exact isEmptyElim f
 
 /-- In a commutative ring whose ring symbols have their usual meaning, realizing a term of
-`Language.ring.sum L` is evaluating its integer polynomial mapped to `R`. -/
+{lean}`Language.ring.sum L` is evaluating its integer polynomial mapped to {lean}`R`. -/
 theorem realize_eq_eval_map_toMvPolynomial (t : (Language.ring.sum L).Term α)
     (v : α → R) : t.realize v = eval v (t.toMvPolynomial.map (Int.castRingHom R)) := by
   simp [realize_eq_aeval_toMvPolynomial, aeval_def, eval_map]
@@ -159,8 +168,9 @@ namespace MvPolynomial
 variable {L : Language} [L.IsRelational] {σ R : Type*} [CommRing R] [Ring.CompatibleRing R]
   [L.Structure R]
 
-/-- Every polynomial over `R` is realized by a term of `Language.ring.sum L` with parameters from
-`R`: the variables `Sum.inl r` of the term are assigned the values `r`. -/
+/-- Every polynomial over {lean}`R` is realized by a term of {lean}`Language.ring.sum L` with
+parameters from {lean}`R`: the variables {forward_lean}`Sum.inl r` of the term are assigned the
+values $`r`. -/
 theorem exists_term_realize_eq_eval (p : MvPolynomial σ R) :
     ∃ t : (Language.ring.sum L).Term (R ⊕ σ),
       ∀ v : σ → R, t.realize (Sum.elim id v) = eval v p := by

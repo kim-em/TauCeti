@@ -9,53 +9,61 @@ public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Basic
 import TauCeti.MeasureTheory.MeasurableSpace.CountablyGenerated
 import TauCeti.Probability.Martingale.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Radon–Nikodým property from countably generated sub-σ-algebras
 
-Let `μ` be a finite measure on a measurable space `(S, 𝒜)`. This file shows that a real normed
-space `X` has the Radon–Nikodým property with respect to `μ` as soon as it has it with respect to
-the trimmed measure `μ.trim hm` on every countably generated sub-σ-algebra `m ≤ 𝒜`
-(`TauCeti.hasRNPWith_of_forall_countablyGenerated_trim`). No separability of `X` and no countable
-generation of `𝒜` is assumed. For a σ-finite measure, the Radon–Nikodým property is that of the
-equivalent finite measure `μ.toFinite` (`TauCeti.hasRNPWith_congr_ac`), to which the theorem
-applies.
+Let $`\mu` be a finite measure on a measurable space $`(S, \mathcal{A})`. This file shows that a
+real normed space $`X` has the Radon–Nikodým property with respect to $`\mu` as soon as it has it
+with respect to the trimmed measure $`\mu` trimmed to $`m` ({name}`MeasureTheory.Measure.trim`) on
+every countably generated sub-σ-algebra $`m \le \mathcal{A}`
+({forward}`TauCeti.hasRNPWith_of_forall_countablyGenerated_trim`). No separability of $`X` and no
+countable generation of $`\mathcal{A}` is assumed. For a σ-finite measure, the Radon–Nikodým
+property is that of the equivalent finite measure
+{name (scope := "Mathlib.MeasureTheory.Measure.WithDensityFinite")}`MeasureTheory.Measure.toFinite`
+of $`\mu` ({name}`TauCeti.hasRNPWith_congr_ac`), to which the theorem applies.
 
 On a countably generated measurable space every vector measure has separable range, so there the
-Radon–Nikodým property only concerns separable subspaces of `X`. On a general measurable space a
+Radon–Nikodým property only concerns separable subspaces of $`X`. On a general measurable space a
 vector measure of finite variation can have nonseparable range. This theorem is the limit argument
 that glues the densities obtained on the countably generated sub-σ-algebras, so the Radon–Nikodým
 property with respect to an arbitrary finite measure is determined by the countably generated
-measure spaces `(S, m, μ.trim hm)`.
+measure spaces $`(S, m)` with {name}`MeasureTheory.Measure.trim` of $`\mu` along $`hm`.
 
 ## The argument
 
-Let `v` be an `X`-valued vector measure of finite variation with `|v| ≪ μ`. For a countably
-generated `m ≤ 𝒜` the trimmed vector measure `v.trim hm` has variation at most `|v|.trim hm`, so the
-hypothesis gives an `m`-measurable density `G m` of `v` on `m`: `∫_A G m dμ = v A` for every
-`m`-measurable `A`. These densities are a martingale: if `m₁ ≤ m₂` then
-`G m₁ = μ[G m₂ | m₁]` almost everywhere, since both sides are `m₁`-measurable with the same
-integrals over `m₁`-measurable sets.
+Let $`v` be an $`X`-valued vector measure of finite variation with $`|v| \ll \mu`. For a countably
+generated $`m \le \mathcal{A}` the trimmed vector measure {name}`MeasureTheory.VectorMeasure.trim`
+of $`v` along $`hm` has variation at most {name}`MeasureTheory.Measure.trim` of $`|v|` along $`hm`,
+so the hypothesis gives an $`m`-measurable density $`G(m)` of $`v` on $`m`:
+$`\int_A G(m)\,d\mu = v(A)` for every $`m`-measurable $`A`. These densities are a martingale: if
+$`m_1 \le m_2` then $`G m_1 = \mu[G m_2 | m_1]` almost everywhere, since both sides are
+$`m_1`-measurable with the same integrals over $`m_1`-measurable sets.
 
-The densities stabilize in `L¹(μ; X)`. If they did not, there would be `ε > 0` and an increasing
-sequence `m₀ ≤ m₁ ≤ ⋯` of countably generated sub-σ-algebras with `‖G mₙ₊₁ - G mₙ‖₁ > ε`. The
-σ-algebra `m∞ = ⨆ₙ mₙ` is countably generated too, and `G mₙ = μ[G m∞ | mₙ]` converges to `G m∞`
-in `L¹` by Lévy's upward theorem for Banach-valued functions
-(`MeasureTheory.MemLp.tendsto_eLpNorm_condExp`), a contradiction. Taking the supremum
-`M` of countably many σ-algebras beyond which the densities move by less than `1 / k`, the density
-`G m` agrees with `G M` almost everywhere for every countably generated `m ≥ M`. For a measurable
-set `A`, the σ-algebra `M ⊔ σ(A)` is countably generated and contains `A`, so
-`v A = ∫_A G (M ⊔ σ(A)) dμ = ∫_A G M dμ`: the function `G M` is a density of `v`.
+The densities stabilize in $`L^1(\mu; X)`. If they did not, there would be $`\varepsilon > 0` and an
+increasing sequence $`m_0 \le m_1 \le \cdots` of countably generated sub-σ-algebras with
+$`\|G(m_{n+1}) - G(m_n)\|_1 > \varepsilon`. The σ-algebra $`m_\infty = \bigsqcup_n m_n` is countably
+generated too, and $`G(m_n) = \mu[G(m_\infty) \mid m_n]` converges to $`G(m_\infty)` in $`L^1` by
+Lévy's upward theorem for Banach-valued functions
+({name}`MeasureTheory.MemLp.tendsto_eLpNorm_condExp`), a contradiction. Taking the supremum $`M` of
+countably many σ-algebras beyond which the densities move by less than $`1 / k`, the density $`G(m)`
+agrees with $`G(M)` almost everywhere for every countably generated $`m \ge M`. For a measurable set
+$`A`, the σ-algebra $`M \sqcup \sigma(A)` is countably generated and contains $`A`, so
+$`v(A) = \int_A G(M \sqcup \sigma(A))\,d\mu = \int_A G(M)\,d\mu`: the function $`G(M)` is a density
+of $`v`.
 
 ## Main results
 
-* `TauCeti.hasRNPWith_of_forall_countablyGenerated_trim`: for a finite measure `μ`, the
-  Radon–Nikodým property with respect to the trims of `μ` to all countably generated
-  sub-σ-algebras gives the Radon–Nikodým property with respect to `μ`.
+* {forward}`TauCeti.hasRNPWith_of_forall_countablyGenerated_trim`: for a finite measure $`\mu`, the
+  Radon–Nikodým property with respect to the trims of $`\mu` to all countably generated
+  sub-σ-algebras gives the Radon–Nikodým property with respect to $`\mu`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §1.3: Lemma 1.3.17, Theorem 1.3.18 and the proof of Theorem 1.3.26.
 -/
 
@@ -69,14 +77,16 @@ namespace TauCeti
 variable {S X : Type*} {m0 : MeasurableSpace S} [NormedAddCommGroup X] [NormedSpace ℝ X]
   {μ : Measure S} {v : VectorMeasure S X}
 
-/-- A density of the vector measure `v` on the sub-σ-algebra `m`: an `m`-strongly measurable
-`μ`-integrable function whose integrals over `m`-measurable sets are the values of `v`. -/
+/-- A density of the vector measure {lean}`v` on the sub-σ-algebra {lean}`m`: an {lean}`m`-strongly
+measurable {lean}`μ`-integrable function whose integrals over {lean}`m`-measurable sets are the
+values of {lean}`v`. -/
 private def IsTrimDensity (μ : Measure S) (v : VectorMeasure S X) (m : MeasurableSpace S)
     (g : S → X) : Prop :=
   StronglyMeasurable[m] g ∧ Integrable g μ ∧ ∀ A, MeasurableSet[m] A → ∫ x in A, g x ∂μ = v A
 
-/-- The Radon–Nikodým property with respect to `μ.trim hm` gives a density of a vector measure on
-the sub-σ-algebra `m`. The trimmed vector measure has variation at most the trimmed variation. -/
+/-- The Radon–Nikodým property with respect to {lean}`μ.trim hm` gives a density of a vector measure
+on the sub-σ-algebra {lean}`m`. The trimmed vector measure has variation at most the trimmed
+variation. -/
 private theorem exists_isTrimDensity {m : MeasurableSpace S} (hm : m ≤ m0)
     (h : @HasRNPWith S m X _ _ (μ.trim hm)) [IsFiniteMeasure v.variation]
     (hac : v.variation ≪ μ) : ∃ g, IsTrimDensity μ v m g := by
@@ -110,7 +120,7 @@ private theorem IsTrimDensity.ae_eq_condExp {m₁ m₂ : MeasurableSpace S} (h�
     (fun _ _ _ => hg₁.2.1.integrableOn)
     (fun s hs _ => by rw [hg₁.2.2 s hs, hg₂.2.2 s (h₁₂ s hs)]) hg₁.1.aestronglyMeasurable
 
-/-- Along an increasing sequence of sub-σ-algebras, the densities converge in `L¹` to the density
+/-- Along an increasing sequence of sub-σ-algebras, the densities converge in $`L^1` to the density
 on their supremum, by Lévy's upward theorem. -/
 private theorem tendsto_eLpNorm_sub_of_isTrimDensity {T : ℕ → MeasurableSpace S}
     (hT : Monotone T) (hT0 : ∀ n, T n ≤ m0) {G : ℕ → S → X} {G' : S → X}
@@ -125,11 +135,11 @@ private theorem tendsto_eLpNorm_sub_of_isTrimDensity {T : ℕ → MeasurableSpac
   filter_upwards [(hG n).ae_eq_condExp (le_iSup T n) hsup hG'] with x hx
   simp [hx]
 
-/-- **Stabilization of the densities.** For every `ε > 0` there is a countably generated
-sub-σ-algebra `m₁` such that on every countably generated `m ≥ m₁` the density is within `ε` of
-the density on `m₁` in `L¹`. Otherwise an increasing sequence of countably generated
-sub-σ-algebras would have densities moving by more than `ε` at each step, although they converge
-to the density on the supremum. -/
+/-- *Stabilization of the densities.* For every $`\varepsilon > 0` there is a countably generated
+sub-σ-algebra $`m_1` such that on every countably generated $`m \ge m_1` the density is within
+{lean}`ε` of the density on $`m_1` in $`L^1`. Otherwise an increasing sequence of countably
+generated sub-σ-algebras would have densities moving by more than {lean}`ε` at each step, although
+they converge to the density on the supremum. -/
 private theorem exists_forall_eLpNorm_sub_le {D : MeasurableSpace S → S → X}
     (hD : ∀ m, m ≤ m0 → @CountablyGenerated S m → IsTrimDensity μ v m (D m))
     {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -165,8 +175,8 @@ private theorem exists_forall_eLpNorm_sub_le {D : MeasurableSpace S → S → X}
   obtain ⟨n, hn⟩ := (hstep.eventually (gt_mem_nhds hε)).exists
   exact (hn.trans (hTsucc n ▸ (hnext _ (hT n)).2.2.2)).false
 
-/-- Beyond the supremum `M` of countably many stabilizing σ-algebras, with tolerances `1 / n`, the
-density no longer changes: it agrees almost everywhere with the density on `M`. -/
+/-- Beyond the supremum $`M` of countably many stabilizing σ-algebras, with tolerances $`1 / n`, the
+density no longer changes: it agrees almost everywhere with the density on $`M`. -/
 private theorem exists_forall_ae_eq {D : MeasurableSpace S → S → X}
     (hD : ∀ m, m ≤ m0 → @CountablyGenerated S m → IsTrimDensity μ v m (D m)) :
     ∃ M, M ≤ m0 ∧ @CountablyGenerated S M ∧ ∀ m, M ≤ m → m ≤ m0 →
@@ -189,11 +199,12 @@ private theorem exists_forall_ae_eq {D : MeasurableSpace S → S → X}
 
 end Complete
 
-/-- **The Radon–Nikodým property from countably generated sub-σ-algebras.** Let `μ` be a finite
-measure. If a real normed space `X` has the Radon–Nikodým property with respect to the trimmed
-measure `μ.trim hm` for every countably generated sub-σ-algebra `m`, then it has the Radon–Nikodým
-property with respect to `μ`. Neither `X` nor the σ-algebra of `S` needs to be separable or
-countably generated, and `X` need not be complete. -/
+/-- *The Radon–Nikodým property from countably generated sub-σ-algebras.* Let {lean}`μ` be a finite
+measure. If a real normed space {lean}`X` has the Radon–Nikodým property with respect to the trimmed
+measure $`\mu` trimmed to $`m` ({name}`MeasureTheory.Measure.trim`) for every countably generated
+sub-σ-algebra {lean}`m`, then it has the Radon–Nikodým property with respect to {lean}`μ`. Neither
+{lean}`X` nor the σ-algebra of {lean}`S` needs to be separable or countably generated, and {lean}`X`
+need not be complete. -/
 theorem hasRNPWith_of_forall_countablyGenerated_trim [IsFiniteMeasure μ]
     (h : ∀ (m : MeasurableSpace S) (hm : m ≤ m0), @CountablyGenerated S m →
       @HasRNPWith S m X _ _ (μ.trim hm)) :

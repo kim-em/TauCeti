@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
 import TauCeti.Order.SymmDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimates in symmetric-difference outer measure
@@ -15,19 +18,19 @@ For sets of finite outer measure, the mass of a set changes by at most the mass 
 difference with another set. The intersection estimate follows by containing its symmetric
 difference in the union of the two input symmetric differences, and likewise for the
 intersections of two finite families of sets. Consequently, sets of a common
-mass `c` that converge to `s` in symmetric-difference mass force `s` to have mass `c`.
+mass $`c` that converge to $`s` in symmetric-difference mass force $`s` to have mass $`c`.
 
 These statements use only monotonicity and subadditivity, so they are stated for
-`OuterMeasureClass`, which covers both outer measures and measures without requiring a measurable
-space. They supply the approximation estimates for the Hewitt–Savage zero-one criterion in
-`TauCeti/MeasureTheory/Measure/ZeroOne.lean`.
+{name}`MeasureTheory.OuterMeasureClass`, which covers both outer measures and measures without
+requiring a measurable space. They supply the approximation estimates for the Hewitt–Savage zero-one
+criterion in {module -checked}`TauCeti.MeasureTheory.Measure.ZeroOne`.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.abs_toReal_sub_le_toReal_symmDiff`
-* `TauCeti.MeasureTheory.abs_toReal_inter_sub_le_toReal_symmDiff_add`
-* `TauCeti.MeasureTheory.abs_toReal_iInter_sub_le_sum_toReal_symmDiff`
-* `TauCeti.MeasureTheory.measure_eq_of_tendsto_measure_symmDiff`
+* {forward}`TauCeti.MeasureTheory.abs_toReal_sub_le_toReal_symmDiff`
+* {forward}`TauCeti.MeasureTheory.abs_toReal_inter_sub_le_toReal_symmDiff_add`
+* {forward}`TauCeti.MeasureTheory.abs_toReal_iInter_sub_le_sum_toReal_symmDiff`
+* {forward}`TauCeti.MeasureTheory.measure_eq_of_tendsto_measure_symmDiff`
 -/
 
 public section
@@ -42,8 +45,11 @@ variable {Ω F : Type*} [FunLike F (Set Ω) ℝ≥0∞] [OuterMeasureClass F Ω]
 /-- For sets of finite outer measure, the difference of their masses is bounded by the mass
 of their symmetric difference. No measurability or additivity is needed.
 
-This generalizes Mathlib's `MeasureTheory.abs_measureReal_sub_le_measureReal_symmDiff'`
-and its finite-measure wrapper `MeasureTheory.abs_measureReal_sub_le_measureReal_symmDiff`. -/
+This generalizes Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Measure.Typeclasses.Finite")}`MeasureTheory.abs_measureReal_sub_le_measureReal_symmDiff'`
+and its finite-measure wrapper
+{name (scope := "Mathlib.MeasureTheory.Measure.Typeclasses.Finite")}`MeasureTheory.abs_measureReal_sub_le_measureReal_symmDiff`.
+-/
 theorem abs_toReal_sub_le_toReal_symmDiff {s t : Set Ω} (hs : μ s ≠ ∞) (ht : μ t ≠ ∞) :
     |(μ s).toReal - (μ t).toReal| ≤ (μ (s ∆ t)).toReal := by
   have hle (a b : Set Ω) (ha : μ a ≠ ∞) (hb : μ b ≠ ∞) :
@@ -58,9 +64,10 @@ theorem abs_toReal_sub_le_toReal_symmDiff {s t : Set Ω} (hs : μ s ≠ ∞) (ht
   rw [symmDiff_comm t s] at hts
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-/-- If the two symmetric differences with `s` have finite outer measure, the mass of `A ∩ B`
-is within their summed symmetric-difference masses of the mass of `s`. When `s` has infinite
-outer measure, so does `A ∩ B`, and both masses are the junk value `0`. -/
+/-- If the two symmetric differences with {lean}`s` have finite outer measure, the mass of
+$`A \cap B` is within their summed symmetric-difference masses of the mass of {lean}`s`. When
+{lean}`s` has infinite outer measure, so does $`A \cap B`, and both masses are the junk value $`0`.
+-/
 theorem abs_toReal_inter_sub_le_toReal_symmDiff_add {A B s : Set Ω}
     (hA : μ (A ∆ s) ≠ ∞) (hB : μ (B ∆ s) ≠ ∞) :
     |(μ (A ∩ B)).toReal - (μ s).toReal| ≤ (μ (A ∆ s)).toReal + (μ (B ∆ s)).toReal := by
@@ -94,7 +101,7 @@ theorem abs_toReal_inter_sub_le_toReal_symmDiff_add {A B s : Set Ω}
 /-- If the pointwise symmetric differences of two finite families of sets have finite outer
 measure, the masses of their intersections differ by at most the sum of the masses of these
 symmetric differences. When one intersection has infinite outer measure, so does the other, and
-both masses are the junk value `0`. -/
+both masses are the junk value $`0`. -/
 theorem abs_toReal_iInter_sub_le_sum_toReal_symmDiff {ι : Type*} [Fintype ι] {s t : ι → Set Ω}
     (h : ∀ i, μ (s i ∆ t i) ≠ ∞) :
     |(μ (⋂ i, s i)).toReal - (μ (⋂ i, t i)).toReal| ≤ ∑ i, (μ (s i ∆ t i)).toReal := by
@@ -121,8 +128,8 @@ theorem abs_toReal_iInter_sub_le_sum_toReal_symmDiff {ι : Type*} [Fintype ι] {
   · have ht : μ (⋂ i, t i) ≠ ∞ := hmass _ _ (by rwa [symmDiff_comm]) hs
     exact (abs_toReal_sub_le_toReal_symmDiff hs ht).trans (ENNReal.toReal_mono hfin hle)
 
-/-- If the sets `t i` eventually have mass `c` and converge to `s` in symmetric-difference mass,
-then `s` has mass `c`. -/
+/-- If the sets $`t(i)` eventually have mass {lean}`c` and converge to {lean}`s` in
+symmetric-difference mass, then {lean}`s` has mass {lean}`c`. -/
 theorem measure_eq_of_tendsto_measure_symmDiff {ι : Type*} {l : Filter ι} [l.NeBot]
     {t : ι → Set Ω} {s : Set Ω} {c : ℝ≥0∞} (ht : ∀ᶠ i in l, μ (t i) = c)
     (h : Tendsto (fun i ↦ μ (t i ∆ s)) l (𝓝 0)) : μ s = c := by

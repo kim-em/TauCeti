@@ -8,24 +8,36 @@ module
 public import TauCeti.ModelTheory.RelationalConfiguration.Isomorphism
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The incidence graph of a relational configuration
 
-A configuration `c` of a relational language `L` on a carrier `V` is coded by a vertex-coloured
-graph, its *incidence graph*. The vertices, which do not depend on `c`, are of four sorts:
+A configuration $`c` of a relational language $`L` on a carrier $`V` is coded by a vertex-coloured
+graph, its _incidence graph_. The vertices, which do not depend on $`c`, are of four sorts:
 
-* a *point* `point a` for every `a : V`;
-* a *tuple vertex* `tuple q` for every atom `q`;
-* a *position vertex* `position R x j` for every atom `q = atom R x` of an `n`-ary symbol `R` and
-  every argument position `j < n`;
-* a *truth vertex* `truth q` for every atom `q`.
+* a _point_ {forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`point a` for
+  every $`a : V`;
+* a _tuple vertex_ {forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`tuple q`
+  for every atom $`q`;
+* a _position vertex_
+  {forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`position R x j` for every
+  atom {forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`q = atom R x` of an
+  $`n`-ary symbol $`R` and every argument position $`j < n`;
+* a _truth vertex_ {forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`truth q`
+  for every atom $`q`.
 
-The edges join the tuple vertex of `atom R x` to each `position R x j`, join `position R x j` to
-the point `x j`, and join `tuple q` to `truth q` exactly when `c` makes `q` true. Only these last
-edges depend on `c`, each on a single coordinate. A vertex is coloured by a natural number
-recording its sort, the index of a position vertex, and, through an injection `ι` of the relation
-symbols into `ℕ`, the symbol of a tuple vertex.
+The edges join the tuple vertex of
+{forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`atom R x` to each
+{forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`position R x j`, join
+{forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`position R x j` to the point
+$`x(j)`, and join {forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`tuple q` to
+{forward_lean (ns := TauCeti.RelationalConfiguration.IncidenceVertex)}`truth q` exactly when $`c`
+makes $`q` true. Only these last edges depend on $`c`, each on a single coordinate. A vertex is
+coloured by a natural number recording its sort, the index of a position vertex, and, through an
+injection $`\iota` of the relation symbols into $`\mathbb{N}`, the symbol of a tuple vertex.
 
 The graph is bipartite, with the points and tuple vertices on one side, so it has no triangles.
 The point of the coding is that it forgets nothing: two configurations are relabellings of one
@@ -37,29 +49,31 @@ countable graphs are Borel complete.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.IncidenceVertex L V`: the vertices of the incidence graphs.
-* `TauCeti.RelationalConfiguration.IncidenceVertex.color ι`: the colouring of the vertices.
-* `TauCeti.RelationalConfiguration.incidenceGraph c`: the incidence graph of `c`.
-* `TauCeti.RelationalConfiguration.incidenceGraphPermSmulIso σ c`: relabelling by `σ` moves the
-  incidence graph of `c` onto that of `σ • c`.
+* {forward_lean}`TauCeti.RelationalConfiguration.IncidenceVertex L V`: the vertices of the incidence
+  graphs.
+* {forward_lean}`TauCeti.RelationalConfiguration.IncidenceVertex.color ι`: the colouring of the
+  vertices.
+* {forward_lean}`TauCeti.RelationalConfiguration.incidenceGraph c`: the incidence graph of $`c`.
+* {forward_lean}`TauCeti.RelationalConfiguration.incidenceGraphPermSmulIso σ c`: relabelling by
+  $`\sigma` moves the incidence graph of $`c` onto that of $`\sigma \cdot c`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.isBipartite_incidenceGraph` and
-  `TauCeti.RelationalConfiguration.cliqueFree_incidenceGraph`: the incidence graph is bipartite,
-  hence triangle-free.
-* `TauCeti.RelationalConfiguration.exists_perm_smul_eq_iff_exists_iso_incidenceGraph` and
-  `TauCeti.RelationalConfiguration.isoSetoid_iff_exists_iso_incidenceGraph`: two configurations
-  are isomorphic exactly when their incidence graphs are isomorphic by a colour-preserving
-  isomorphism.
-* `TauCeti.RelationalConfiguration.continuous_incidenceGraph_adj`: each adjacency of the incidence
-  graph depends continuously on the configuration.
+* {forward}`TauCeti.RelationalConfiguration.isBipartite_incidenceGraph` and
+  {forward}`TauCeti.RelationalConfiguration.cliqueFree_incidenceGraph`: the incidence graph is
+  bipartite, hence triangle-free.
+* {forward}`TauCeti.RelationalConfiguration.exists_perm_smul_eq_iff_exists_iso_incidenceGraph` and
+  {forward}`TauCeti.RelationalConfiguration.isoSetoid_iff_exists_iso_incidenceGraph`: two
+  configurations are isomorphic exactly when their incidence graphs are isomorphic by a
+  colour-preserving isomorphism.
+* {forward}`TauCeti.RelationalConfiguration.continuous_incidenceGraph_adj`: each adjacency of the
+  incidence graph depends continuously on the configuration.
 
 ## References
 
-* H. Friedman and L. Stanley, *A Borel reducibility theory for classes of countable structures*,
+* H. Friedman and L. Stanley, _A Borel reducibility theory for classes of countable structures_,
   J. Symbolic Logic 54 (1989), Theorem 1 (countable structures code into countable graphs).
-* A. Montalbán, *Computable Structure Theory: Within the Arithmetic*, Cambridge University Press
+* A. Montalbán, _Computable Structure Theory: Within the Arithmetic_, Cambridge University Press
   (2021), Theorem VI.27 (a coding of structures into graphs, with different gadgets).
 -/
 
@@ -73,15 +87,15 @@ namespace TauCeti.RelationalConfiguration
 
 variable {L : Language.{u, v}} {V : Type w}
 
-/-- The vertices of the incidence graphs of configurations of `L` on `V`: a point for every
-element of `V`, and for every atom `q` a tuple vertex, a position vertex for each argument
-position of `q`, and a truth vertex. -/
+/-- The vertices of the incidence graphs of configurations of {lean}`L` on {lean}`V`: a point for
+every element of {lean}`V`, and for every atom $`q` a tuple vertex, a position vertex for each
+argument position of $`q`, and a truth vertex. -/
 inductive IncidenceVertex (L : Language.{u, v}) (V : Type w)
   /-- The point of an element of the carrier. -/
   | point (a : V)
   /-- The tuple vertex of an atom. -/
   | tuple (q : Atom L V)
-  /-- The vertex of the argument position `j` of the atom `atom R x`. -/
+  /-- The vertex of the argument position {lean}`j` of the atom {lean}`atom R x`. -/
   | position {n : ℕ} (R : L.Relations n) (x : Fin n → V) (j : Fin n)
   /-- The truth vertex of an atom, adjacent to its tuple vertex exactly when the atom holds. -/
   | truth (q : Atom L V)
@@ -92,9 +106,9 @@ variable {n : ℕ} {R : L.Relations n} {x : Fin n → V}
 
 /-! ### Colours -/
 
-/-- The colour of a vertex, given an injection `ι` of the relation symbols into `ℕ`: `0` for
-points, `1` for truth vertices, `2 * j + 2` for the vertex of the argument position `j`, and
-`2 * ι R + 3` for the tuple vertex of an atom with relation symbol `R`. -/
+/-- The colour of a vertex, given an injection {lean}`ι` of the relation symbols into $`\mathbb{N}`:
+$`0` for points, $`1` for truth vertices, $`2 \cdot j + 2` for the vertex of the argument position
+$`j`, and $`2 \cdot \iota(R) + 3` for the tuple vertex of an atom with relation symbol $`R`. -/
 def color (ι : (Σ n, L.Relations n) → ℕ) : IncidenceVertex L V → ℕ
   | point _ => 0
   | truth _ => 1
@@ -119,17 +133,17 @@ theorem color_position (ι : (Σ n, L.Relations n) → ℕ) (R : L.Relations n) 
 theorem color_tuple (ι : (Σ n, L.Relations n) → ℕ) (q : Atom L V) :
     color ι (tuple q) = 2 * ι q.symbol + 3 := (rfl)
 
-/-- The vertices of colour `0` are the points. -/
+/-- The vertices of colour $`0` are the points. -/
 private theorem color_eq_zero_iff {v : IncidenceVertex L V} :
     color ι v = 0 ↔ ∃ a, v = point a := by
   cases v <;> simp
 
-/-- The vertices of colour `1` are the truth vertices. -/
+/-- The vertices of colour $`1` are the truth vertices. -/
 private theorem color_eq_one_iff {v : IncidenceVertex L V} :
     color ι v = 1 ↔ ∃ q, v = truth q := by
   cases v <;> simp
 
-/-- The vertices of colour `2 * k + 2` are the vertices of the argument position `k`. -/
+/-- The vertices of colour $`2 \cdot k + 2` are the vertices of the argument position {lean}`k`. -/
 private theorem color_eq_two_mul_add_two_iff {v : IncidenceVertex L V} {k : ℕ} :
     color ι v = 2 * k + 2 ↔ ∃ (m : ℕ) (S : L.Relations m) (y : Fin m → V) (j : Fin m),
       v = position S y j ∧ (j : ℕ) = k := by
@@ -142,8 +156,8 @@ private theorem color_eq_two_mul_add_two_iff {v : IncidenceVertex L V} {k : ℕ}
   | tuple q => simp; omega
   | _ => simp
 
-/-- For injective `ι`, the vertices of colour `2 * ι s + 3` are the tuple vertices of the atoms
-with relation symbol `s`. -/
+/-- For injective {lean}`ι`, the vertices of colour {lean}`2 * ι s + 3` are the tuple vertices of
+the atoms with relation symbol {lean}`s`. -/
 private theorem color_eq_two_mul_add_three_iff (hι : Function.Injective ι)
     {v : IncidenceVertex L V} {s : Σ n, L.Relations n} :
     color ι v = 2 * ι s + 3 ↔
@@ -233,7 +247,7 @@ private def IncidenceRel (c : RelationalConfiguration L V) :
   | tuple q, truth r => q = r ∧ c.eval q = true
   | _, _ => False
 
-/-- The **incidence graph** of a configuration: each tuple vertex is joined to the vertices of
+/-- The *incidence graph* of a configuration: each tuple vertex is joined to the vertices of
 the argument positions of its atom, each such vertex to the point in that position, and the tuple
 vertex of an atom to its truth vertex exactly when the configuration makes the atom true. -/
 def incidenceGraph (c : RelationalConfiguration L V) : SimpleGraph (IncidenceVertex L V) :=
@@ -319,7 +333,7 @@ theorem not_incidenceGraph_adj_truth_truth : ¬c.incidenceGraph.Adj (truth q) (t
   simp [incidenceGraph, IncidenceRel]
 
 open Classical in
-/-- **Each adjacency of the incidence graph is continuous** in the configuration: it is constant,
+/-- *Each adjacency of the incidence graph is continuous* in the configuration: it is constant,
 except between a tuple vertex and the truth vertex of its atom, where it is the value of that
 atom. -/
 theorem continuous_incidenceGraph_adj (v w : IncidenceVertex L V) :
@@ -348,8 +362,8 @@ theorem cliqueFree_incidenceGraph (c : RelationalConfiguration L V) :
     c.incidenceGraph.CliqueFree 3 :=
   (isBipartite_incidenceGraph c).cliqueFree (by norm_num)
 
-/-- An atom holds in `c` exactly when its tuple vertex has a neighbour of colour `1`, which is
-then its truth vertex. -/
+/-- An atom holds in {lean}`c` exactly when its tuple vertex has a neighbour of colour $`1`, which
+is then its truth vertex. -/
 private theorem eval_eq_true_iff_exists_adj_color_eq_one (ι : (Σ n, L.Relations n) → ℕ) :
     c.eval q = true ↔ ∃ v, c.incidenceGraph.Adj (tuple q) v ∧ color ι v = 1 := by
   simp only [color_eq_one_iff]
@@ -360,7 +374,8 @@ private theorem eval_eq_true_iff_exists_adj_color_eq_one (ι : (Σ n, L.Relation
 
 /-! ### Relabelling the incidence graph -/
 
-/-- Relabelling vertices by `σ` maps the incidence graph of `c` onto that of `σ • c`. -/
+/-- Relabelling vertices by {lean}`σ` maps the incidence graph of {lean}`c` onto that of
+$`\sigma \cdot c`. -/
 theorem incidenceGraph_perm_smul_adj_map_iff (σ : Equiv.Perm V) {v w : IncidenceVertex L V} :
     (σ • c).incidenceGraph.Adj (v.map σ) (w.map σ) ↔ c.incidenceGraph.Adj v w := by
   have hq (q : Atom L V) : (q.map σ).map σ.symm = q := by
@@ -373,8 +388,8 @@ theorem incidenceGraph_perm_smul_adj_map_iff (σ : Equiv.Perm V) {v w : Incidenc
   rcases v with a | q | ⟨R, x, j⟩ | q <;> rcases w with b | r | ⟨S, y, k⟩ | r <;>
     simp [hσq, hσa, hq]
 
-/-- Relabelling by `σ`, as an isomorphism from the incidence graph of `c` onto that of
-`σ • c`. -/
+/-- Relabelling by {lean}`σ`, as an isomorphism from the incidence graph of {lean}`c` onto that of
+$`\sigma \cdot c`. -/
 def incidenceGraphPermSmulIso (σ : Equiv.Perm V) (c : RelationalConfiguration L V) :
     c.incidenceGraph ≃g (σ • c).incidenceGraph where
   toFun := map σ
@@ -412,8 +427,8 @@ private theorem exists_perm_apply_point :
     cases this
     rfl
 
-/-- If the points move along `σ`, a colour-preserving isomorphism of incidence graphs moves the
-tuple vertex of each atom to that of the relabelled atom: the symbol is read off the colour, and
+/-- If the points move along {lean}`σ`, a colour-preserving isomorphism of incidence graphs moves
+the tuple vertex of each atom to that of the relabelled atom: the symbol is read off the colour, and
 each argument through the position vertex of that index. -/
 private theorem apply_tuple_eq (hι : Function.Injective ι) {σ : Equiv.Perm V}
     (hσ : ∀ a, f (point a) = point (σ a)) (q : Atom L V) : f (tuple q) = tuple (q.map σ) := by
@@ -457,9 +472,9 @@ private theorem exists_perm_smul_eq_of_iso (hι : Function.Injective ι) :
 
 end Recover
 
-/-- **Incidence graphs.** For an injection `ι` of the relation symbols into `ℕ`, two
+/-- *Incidence graphs.* For an injection {lean}`ι` of the relation symbols into $`\mathbb{N}`, two
 configurations are relabellings of one another exactly when some isomorphism of their incidence
-graphs preserves the colours given by `ι`. -/
+graphs preserves the colours given by {lean}`ι`. -/
 theorem exists_perm_smul_eq_iff_exists_iso_incidenceGraph {ι : (Σ n, L.Relations n) → ℕ}
     (hι : Function.Injective ι) :
     (∃ σ : Equiv.Perm V, σ • c = d) ↔
@@ -468,9 +483,9 @@ theorem exists_perm_smul_eq_iff_exists_iso_incidenceGraph {ι : (Σ n, L.Relatio
   rintro ⟨σ, rfl⟩
   exact ⟨incidenceGraphPermSmulIso σ c, fun v => by simp⟩
 
-/-- **Incidence graphs.** For an injection `ι` of the relation symbols into `ℕ`, two
+/-- *Incidence graphs.* For an injection {lean}`ι` of the relation symbols into $`\mathbb{N}`, two
 configurations of a relational language are isomorphic exactly when some isomorphism of their
-incidence graphs preserves the colours given by `ι`. -/
+incidence graphs preserves the colours given by {lean}`ι`. -/
 theorem isoSetoid_iff_exists_iso_incidenceGraph [L.IsRelational]
     {ι : (Σ n, L.Relations n) → ℕ} (hι : Function.Injective ι) :
     isoSetoid L V c d ↔

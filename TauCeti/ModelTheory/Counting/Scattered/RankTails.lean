@@ -10,24 +10,28 @@ public import TauCeti.SetTheory.Descriptive.ThinRank
 import TauCeti.ModelTheory.RelationalConfiguration.Observables
 import TauCeti.SetTheory.Cardinal.AlephOne
 
+set_option doc.verso true
+
 /-!
 # Thinness from countable spectra on rank tails
 
 Suppose every countable list of sentences has countable spectrum on some tail of a rank
-`r` below `ω₁`. The threshold may depend on the list. On a Borel Cantor antichain of
+$`r` below $`\omega_1`. The threshold may depend on the list. On a Borel Cantor antichain of
 configurations, choose a list whose truth sequences recover the Cantor parameters. Only
 countably many parameters can then lie above the threshold, and their ranks are bounded below
-`ω₁`. Thus the entire antichain has bounded rank.
+$`\omega_1`. Thus the entire antichain has bounded rank.
 
-Together with countability of fixed-rank antichains, this gives a `Setoid.IsThinRankOn` for
+Together with countability of fixed-rank antichains, this gives a {name}`Setoid.IsThinRankOn` for
 isomorphism, and hence thinness. Neither the rank nor the ambient class is required to be Borel.
 One way of supplying the tail hypothesis is to prove that each individual sentence eventually
 has constant truth as the rank increases.
 
 ## References
 
-* Adapted from Cameron Freer's `cameronfreer/infinitary-logic`,
-  `InfinitaryLogic/Descriptive/FragmentTail.lean` (commit `518a366`, Apache-2.0).
+* Adapted from Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+  [InfinitaryLogic/Descriptive/FragmentTail.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/Descriptive/FragmentTail.lean)
+  (commit 518a366, Apache-2.0).
 -/
 
 public section
@@ -54,9 +58,9 @@ theorem exists_countable_image_sentenceTheory_tail_of_eventually_constant
 
 variable [Countable V] [∀ n, Countable (L.Relations n)]
 
-/-- Countable sentence spectra on rank tails force the rank to be bounded below `ω₁` on the
-range of any measurable family of pairwise non-isomorphic configurations in `C` parametrized
-by Cantor space. Neither the rank nor `C` need be measurable or isomorphism invariant. -/
+/-- Countable sentence spectra on rank tails force the rank to be bounded below $`\omega_1` on the
+range of any measurable family of pairwise non-isomorphic configurations in {lean}`C` parametrized
+by Cantor space. Neither the rank nor {lean}`C` need be measurable or isomorphism invariant. -/
 theorem boundedRankOn_range_of_countable_image_sentenceTheory_tails
     (htail : ∀ θ : ℕ → L.Sentenceω,
       ∃ b < ω₁, (sentenceTheory θ '' {c ∈ C | b ≤ r c}).Countable)

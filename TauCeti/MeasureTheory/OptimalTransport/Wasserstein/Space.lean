@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Support
 public import Mathlib.Probability.ConditionalProbability
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-distance Wasserstein spaces
@@ -17,64 +20,72 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 The Wasserstein distance can be infinite, even between probability measures. This file isolates
 the parts on which it is finite and hence defines an ordinary pseudometric:
 
-* `TauCeti.WassersteinComponent p μ₀` consists of the probability measures at finite
-  `p`-Wasserstein distance from the anchor `μ₀`;
-* `TauCeti.WassersteinSpace p X` consists of the probability measures on `X` with finite
-  `p`-moment.
+* {forward}`TauCeti.WassersteinComponent` $`p` $`\mu_0` consists of the probability measures at
+  finite $`p`-Wasserstein distance from the anchor $`\mu_0`;
+* {forward}`TauCeti.WassersteinSpace` $`p` $`X` consists of the probability measures on $`X` with
+  finite $`p`-moment.
 
-Every pseudoemetric and pseudometric structure below needs `1 ≤ p`, since that is the range in
+Every pseudoemetric and pseudometric structure below needs $`1 \le p`, since that is the range in
 which the Wasserstein triangle inequality holds; the abstract constructors take it as an explicit
-hypothesis and the instances read it off `Fact (1 ≤ p)`. For such `p`, on a standard Borel extended
-pseudometric space with measurable ground distance, every anchored component carries the
-Wasserstein pseudoemetric, and hence the real-valued Wasserstein pseudometric, because distances
+hypothesis and the instances read it off {forward_lean}`Fact (1 ≤ p)`. For such $`p`, on a standard
+Borel extended pseudometric space with measurable ground distance, every anchored component carries
+the Wasserstein pseudoemetric, and hence the real-valued Wasserstein pseudometric, because distances
 inside a single component are finite. On an ordinary pseudometric space, finite moment about one
-point is equivalent to finite Wasserstein distance from the Dirac mass at any point.
-Consequently `WassersteinSpace p X` is canonically equivalent, after choosing a point `x₀`, to
-the component anchored at `δ_[x₀]`, and it carries the same Wasserstein pseudometric without a
-basepoint appearing in its definition. More generally, every finite-moment probability measure
-anchors exactly the same carrier; this identification is measurable in both directions and is an
-isometry for the Wasserstein pseudometrics.
+point is equivalent to finite Wasserstein distance from the Dirac mass at any point. Consequently
+{forward (full := TauCeti.WassersteinSpace)}`WassersteinSpace` $`p` $`X` is canonically equivalent,
+after choosing a point $`x_0`, to the component anchored at $`\delta_{x_0}`, and it carries the same
+Wasserstein pseudometric without a basepoint appearing in its definition. More generally, every
+finite-moment probability measure anchors exactly the same carrier; this identification is
+measurable in both directions and is an isometry for the Wasserstein pseudometrics.
 
-When moreover the ground space is Polish and its distance separates points, both pseudometrics
-are metrics. The measurable structures are the subtype structures inherited from
-`ProbabilityMeasure`; no second measurable-space instance is introduced. Identifying these
-measurable structures with the Borel sigma algebras of the Wasserstein metrics is a separate
-topological result.
+When moreover the ground space is Polish and its distance separates points, both pseudometrics are
+metrics. The measurable structures are the subtype structures inherited from
+{name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure`; no second measurable-space
+instance is introduced. Identifying these measurable structures with the Borel sigma algebras of the
+Wasserstein metrics is a separate topological result.
 
-Neither carrier exposes its subtype body: elements are built with `TauCeti.WassersteinComponent.mk`
-and `TauCeti.WassersteinSpace.mk`, and taken apart with `toProbabilityMeasure` together with
-`TauCeti.WassersteinComponent.wassersteinEDist_anchor_ne_top` and
-`TauCeti.WassersteinSpace.hasFiniteMoment`. The identification `equivComponent` leaves the
-underlying probability measure unchanged, hence is an isometry for the two Wasserstein
-pseudometrics and is measurable in both directions.
+Neither carrier exposes its subtype body: elements are built with
+{forward}`TauCeti.WassersteinComponent.mk` and {forward}`TauCeti.WassersteinSpace.mk`, and taken
+apart with
+{forward (full := TauCeti.WassersteinComponent.toProbabilityMeasure)}`toProbabilityMeasure` (and
+{forward (full := TauCeti.WassersteinSpace.toProbabilityMeasure)}`toProbabilityMeasure`) together
+with {forward}`TauCeti.WassersteinComponent.wassersteinEDist_anchor_ne_top` and
+{forward}`TauCeti.WassersteinSpace.hasFiniteMoment`. The identification
+{forward (full := TauCeti.WassersteinSpace.equivComponent)}`equivComponent` leaves the underlying
+probability measure unchanged, hence is an isometry for the two Wasserstein pseudometrics and is
+measurable in both directions.
 
 ## Main definitions
 
-* `TauCeti.WassersteinComponent p μ₀` — the finite-distance component of an anchor law;
-* `TauCeti.WassersteinSpace p X` — probability laws with finite `p`-moment;
-* `TauCeti.WassersteinSpace.equivComponent` — identification with a Dirac-anchored component.
-* `TauCeti.WassersteinSpace.isometryEquivComponent` — the isometric form of that identification.
-* `TauCeti.WassersteinSpace.measurableEquivComponentOfFiniteMoment` — identification with the
-  component of an arbitrary finite-moment anchor;
-* `TauCeti.WassersteinSpace.isometryEquivComponentOfFiniteMoment` — its isometric form.
+* {forward}`TauCeti.WassersteinComponent` $`p` $`\mu_0` — the finite-distance component of an
+  anchor law;
+* {forward}`TauCeti.WassersteinSpace` $`p` $`X` — probability laws with finite $`p`-moment;
+* {forward}`TauCeti.WassersteinSpace.equivComponent` — identification with a Dirac-anchored
+  component.
+* {forward}`TauCeti.WassersteinSpace.isometryEquivComponent` — the isometric form of that
+  identification.
+* {forward}`TauCeti.WassersteinSpace.measurableEquivComponentOfFiniteMoment` — identification with
+  the component of an arbitrary finite-moment anchor;
+* {forward}`TauCeti.WassersteinSpace.isometryEquivComponentOfFiniteMoment` — its isometric form.
 
 ## Main results
 
-* `TauCeti.WassersteinSpace.exists_coe_eq_smul_add_smul` — convexity of `P_p(X)`;
-* `TauCeti.WassersteinSpace.sum_mul_wassersteinEDist_rpow_ne_top` — finiteness of weighted
-  `p`-Wasserstein costs against finitely many laws of `P_p(X)`;
-* `TauCeti.transportCost_norm_sub_sq_div_two_ne_top` — finite quadratic transport cost between
-  laws of `P₂(E)`;
-* `TauCeti.WassersteinSpace.dist_sq_le_integral` and `TauCeti.WassersteinSpace.dist_sq_eq_integral`
-  — the squared distance is the minimal quadratic cost of a coupling, attained by optimal couplings;
-* `TauCeti.WassersteinSpace.isOptimalCoupling_of_integral_le_dist_sq` — the converse: a coupling
-  of at most that cost is optimal;
-* `TauCeti.WassersteinSpace.norm_toLp_sub_eq_dist` — the `L²` norm of the displacement of an
-  optimal coupling is the distance.
+* {forward}`TauCeti.WassersteinSpace.exists_coe_eq_smul_add_smul` — convexity of $`P_p(X)`;
+* {forward}`TauCeti.WassersteinSpace.sum_mul_wassersteinEDist_rpow_ne_top` — finiteness of weighted
+  $`p`-Wasserstein costs against finitely many laws of $`P_p(X)`;
+* {forward}`TauCeti.transportCost_norm_sub_sq_div_two_ne_top` — finite quadratic transport cost
+  between laws of $`P_2(E)`;
+* {forward}`TauCeti.WassersteinSpace.dist_sq_le_integral` and
+  {forward}`TauCeti.WassersteinSpace.dist_sq_eq_integral` — the squared distance is the minimal
+  quadratic cost of a coupling, attained by optimal couplings;
+* {forward}`TauCeti.WassersteinSpace.isOptimalCoupling_of_integral_le_dist_sq` — the converse: a
+  coupling of at most that cost is optimal;
+* {forward}`TauCeti.WassersteinSpace.norm_toLp_sub_eq_dist` — the $`L^2` norm of the displacement of
+  an optimal coupling is the distance.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
 -/
 
 public section
@@ -90,21 +101,23 @@ universe u
 
 variable {X : Type u} {p : ℝ≥0∞}
 
-/-- Probability measures at finite `p`-Wasserstein distance from the anchor `μ₀`.
+/-- Probability measures at finite {lean}`p`-Wasserstein distance from the anchor {lean}`μ₀`.
 
-This is a type synonym for a subtype, so it can carry the Wasserstein topology independently of
-the weak topology already present on `ProbabilityMeasure`. Its measurable structure is still the
+This is a type synonym for a subtype, so it can carry the Wasserstein topology independently of the
+weak topology already present on {name}`ProbabilityMeasure`. Its measurable structure is still the
 canonical subtype structure. The subtype body is not exposed: use
-`TauCeti.WassersteinComponent.mk` and `TauCeti.WassersteinComponent.toProbabilityMeasure`. -/
+{forward}`TauCeti.WassersteinComponent.mk` and
+{forward}`TauCeti.WassersteinComponent.toProbabilityMeasure`. -/
 def WassersteinComponent [MeasurableSpace X] [PseudoEMetricSpace X]
     (p : ℝ≥0∞) (μ₀ : ProbabilityMeasure X) :=
   {μ : ProbabilityMeasure X //
     wassersteinEDist p (μ₀ : Measure X) (μ : Measure X) ≠ ∞}
 
-/-- Probability measures on `X` with finite `p`-moment.
+/-- Probability measures on {lean}`X` with finite {lean}`p`-moment.
 
-As for `TauCeti.WassersteinComponent`, the subtype body is not exposed: use
-`TauCeti.WassersteinSpace.mk` and `TauCeti.WassersteinSpace.toProbabilityMeasure`. -/
+As for {name}`TauCeti.WassersteinComponent`, the subtype body is not exposed: use
+{forward}`TauCeti.WassersteinSpace.mk` and {forward}`TauCeti.WassersteinSpace.toProbabilityMeasure`.
+-/
 def WassersteinSpace (p : ℝ≥0∞) (X : Type u) [MeasurableSpace X] [PseudoEMetricSpace X] :=
   {μ : ProbabilityMeasure X // HasFiniteMoment p (μ : Measure X)}
 
@@ -114,8 +127,8 @@ section Basic
 
 variable [MeasurableSpace X] [PseudoEMetricSpace X] {μ₀ : ProbabilityMeasure X}
 
-/-- The element of the component anchored at `μ₀` given by a probability measure at finite
-`p`-Wasserstein distance from `μ₀`. -/
+/-- The element of the component anchored at {lean}`μ₀` given by a probability measure at finite
+{lean}`p`-Wasserstein distance from {lean}`μ₀`. -/
 def mk (μ : ProbabilityMeasure X)
     (hμ : wassersteinEDist p (μ₀ : Measure X) (μ : Measure X) ≠ ∞) :
     WassersteinComponent p μ₀ :=
@@ -150,7 +163,7 @@ theorem measurable_toProbabilityMeasure :
     Measurable (toProbabilityMeasure : WassersteinComponent p μ₀ → ProbabilityMeasure X) :=
   measurable_subtypeVal
 
-/-- The probability measure underlying `TauCeti.WassersteinComponent.mk μ hμ` is `μ`. -/
+/-- The probability measure underlying {lean}`TauCeti.WassersteinComponent.mk μ hμ` is {lean}`μ`. -/
 @[simp]
 theorem coe_mk (μ : ProbabilityMeasure X) (hμ) :
     toProbabilityMeasure (mk (p := p) (μ₀ := μ₀) μ hμ) = μ :=
@@ -164,9 +177,9 @@ theorem measurable_mk {Y : Type*} [MeasurableSpace Y] {f : Y → ProbabilityMeas
     Measurable fun y ↦ mk (f y) (hmem y) :=
   hf.subtype_mk
 
-/-- Every element of the component anchored at `μ₀` is at finite Wasserstein distance from `μ₀`;
-together with `TauCeti.WassersteinComponent.mk` this characterises the elements of the
-component. -/
+/-- Every element of the component anchored at {lean}`μ₀` is at finite Wasserstein distance from
+{lean}`μ₀`; together with {name}`TauCeti.WassersteinComponent.mk` this characterises the elements of
+the component. -/
 theorem wassersteinEDist_anchor_ne_top (μ : WassersteinComponent p μ₀) :
     wassersteinEDist p (μ₀ : Measure X) ((μ : ProbabilityMeasure X) : Measure X) ≠ ∞ :=
   μ.property
@@ -186,7 +199,7 @@ variable [MeasurableSpace X] [PseudoEMetricSpace X] [StandardBorelSpace X]
   {μ₀ : ProbabilityMeasure X}
 
 /-- The Wasserstein extended distance equips every anchored finite-distance component with a
-pseudoemetric space structure whenever the ground extended distance is measurable and `1 ≤ p`. -/
+pseudoemetric space structure whenever the ground extended distance is measurable and $`1 \le p`. -/
 @[instance_reducible]
 def pseudoEMetricSpace
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (hp : 1 ≤ p) :
@@ -273,12 +286,13 @@ section Basic
 
 variable [MeasurableSpace X] [PseudoEMetricSpace X]
 
-/-- The element of `WassersteinSpace p X` given by a probability measure of finite `p`-moment. -/
+/-- The element of {lean}`WassersteinSpace p X` given by a probability measure of finite
+{lean}`p`-moment. -/
 def mk (μ : ProbabilityMeasure X) (hμ : HasFiniteMoment p (μ : Measure X)) :
     WassersteinSpace p X :=
   ⟨μ, hμ⟩
 
-/-- The probability measure underlying an element of `WassersteinSpace p X`. -/
+/-- The probability measure underlying an element of {lean}`WassersteinSpace p X`. -/
 @[coe]
 def toProbabilityMeasure (μ : WassersteinSpace p X) : ProbabilityMeasure X := μ.val
 
@@ -296,7 +310,8 @@ theorem ext {μ ν : WassersteinSpace p X}
     (h : (μ : ProbabilityMeasure X) = (ν : ProbabilityMeasure X)) : μ = ν :=
   toProbabilityMeasure_injective h
 
-/-- `WassersteinSpace p X` inherits the Giry measurable structure from probability measures. -/
+/-- {lean}`WassersteinSpace p X` inherits the Giry measurable structure from probability measures.
+-/
 instance instMeasurableSpace : MeasurableSpace (WassersteinSpace p X) :=
   inferInstanceAs (MeasurableSpace
     {μ : ProbabilityMeasure X // HasFiniteMoment p (μ : Measure X)})
@@ -306,7 +321,7 @@ theorem measurable_toProbabilityMeasure :
     Measurable (toProbabilityMeasure : WassersteinSpace p X → ProbabilityMeasure X) :=
   measurable_subtypeVal
 
-/-- The probability measure underlying `TauCeti.WassersteinSpace.mk μ hμ` is `μ`. -/
+/-- The probability measure underlying {lean}`TauCeti.WassersteinSpace.mk μ hμ` is {lean}`μ`. -/
 @[simp]
 theorem coe_mk (μ : ProbabilityMeasure X) (hμ) :
     toProbabilityMeasure (mk (p := p) μ hμ) = μ :=
@@ -319,14 +334,14 @@ theorem measurable_mk {Y : Type*} [MeasurableSpace Y] {f : Y → ProbabilityMeas
     Measurable fun y ↦ mk (f y) (hmem y) :=
   hf.subtype_mk
 
-/-- Every law in `WassersteinSpace p X` has finite `p`-moment; together with
-`TauCeti.WassersteinSpace.mk` this characterises its elements. -/
+/-- Every law in {lean}`WassersteinSpace p X` has finite {lean}`p`-moment; together with
+{name}`TauCeti.WassersteinSpace.mk` this characterises its elements. -/
 theorem hasFiniteMoment (μ : WassersteinSpace p X) :
     HasFiniteMoment p ((μ : ProbabilityMeasure X) : Measure X) :=
   μ.property
 
-/-- Rebuilding an element of `WassersteinSpace p X` from its underlying probability measure and
-its finite `p`-moment returns the element. -/
+/-- Rebuilding an element of {lean}`WassersteinSpace p X` from its underlying probability measure
+and its finite {lean}`p`-moment returns the element. -/
 @[simp]
 theorem mk_coe (μ : WassersteinSpace p X) :
     mk (μ : ProbabilityMeasure X) (hasFiniteMoment μ) = μ :=
@@ -355,14 +370,15 @@ def equivComponent (x₀ : X) : WassersteinSpace p X ≃ WassersteinComponent p 
   left_inv _ := ext (rfl)
   right_inv _ := WassersteinComponent.ext (rfl)
 
-/-- The identification `equivComponent` leaves the underlying probability measure unchanged. -/
+/-- The identification {name}`equivComponent` leaves the underlying probability measure unchanged.
+-/
 @[simp]
 theorem coe_equivComponent (x₀ : X) (μ : WassersteinSpace p X) :
     WassersteinComponent.toProbabilityMeasure (equivComponent x₀ μ) =
       (μ : ProbabilityMeasure X) :=
   (rfl)
 
-/-- The inverse of `equivComponent` leaves the underlying probability measure unchanged. -/
+/-- The inverse of {name}`equivComponent` leaves the underlying probability measure unchanged. -/
 @[simp]
 theorem coe_equivComponent_symm (x₀ : X) (μ : WassersteinComponent p (diracProba x₀)) :
     toProbabilityMeasure ((equivComponent x₀).symm μ) =
@@ -389,7 +405,7 @@ variable [MeasurableSpace X] [PseudoMetricSpace X] {μ₀ : ProbabilityMeasure X
 /-- A finite-moment anchor identifies the usual finite-moment Wasserstein space with its
 finite-distance component. The equivalence leaves the underlying probability measure unchanged,
 hence is measurable in both directions: both carriers inherit the measurable structure of
-`ProbabilityMeasure`. -/
+{name}`ProbabilityMeasure`. -/
 def measurableEquivComponentOfFiniteMoment
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (hμ₀ : HasFiniteMoment p (μ₀ : Measure X)) :
     WassersteinSpace p X ≃ᵐ WassersteinComponent p μ₀ where
@@ -444,8 +460,8 @@ theorem wassersteinEDist_ne_top
   (hasFiniteMoment_iff_wassersteinEDist_ne_top_of_hasFiniteMoment hd
     (hasFiniteMoment μ)).1 (hasFiniteMoment ν)
 
-/-- **`P_p(X)` is convex.** For weights with `a + b = 1`, the mixture `a • μ + b • ν` of two laws
-of `P_p(X)` is again a law of `P_p(X)`. -/
+/-- *$`P_p(X)` is convex.* For weights with $`a + b = 1`, the mixture $`a \cdot \mu + b \cdot \nu`
+of two laws of $`P_p(X)` is again a law of $`P_p(X)`. -/
 theorem exists_coe_eq_smul_add_smul [OpensMeasurableSpace X] {a b : ℝ≥0∞} (hab : a + b = 1)
     (μ ν : WassersteinSpace p X) :
     ∃ ρ : WassersteinSpace p X, ((ρ : ProbabilityMeasure X) : Measure X) =
@@ -460,9 +476,10 @@ theorem exists_coe_eq_smul_add_smul [OpensMeasurableSpace X] {a b : ℝ≥0∞} 
     (by rwa [ProbabilityMeasure.toMeasure_convexComb]), by simp⟩
 
 open ProbabilityTheory in
-/-- **Uniform laws on bounded sets lie in `P_p(X)`.** The normalised restriction `m[|s]` of a
-measure `m` to a bounded measurable set `s` of positive, finite measure is a law of `P_p(X)`. It
-is carried by `s`, so it has bounded support and is absolutely continuous with respect to `m`. -/
+/-- *Uniform laws on bounded sets lie in $`P_p(X)`.* The normalised restriction $`m[|s]` of a
+measure {lean}`m` to a bounded measurable set {lean}`s` of positive, finite measure is a law of
+$`P_p(X)`. It is carried by {lean}`s`, so it has bounded support and is absolutely continuous with
+respect to {lean}`m`. -/
 theorem exists_coe_eq_cond [OpensMeasurableSpace X] {m : Measure X} {s : Set X}
     (hs : MeasurableSet s) (hb : Bornology.IsBounded s) (h₀ : m s ≠ 0) (hfin : m s ≠ ∞) :
     ∃ μ : WassersteinSpace p X, ((μ : ProbabilityMeasure X) : Measure X) = m[|s] ∧
@@ -486,8 +503,8 @@ theorem exists_coe_eq_cond [OpensMeasurableSpace X] {m : Measure X} {s : Set X}
   exacts [Metric.isBounded_closedBall.subset
     (Measure.support_subset_of_isClosed Metric.isClosed_closedBall hae), cond_absolutelyContinuous]
 
-/-- The weighted `p`-Wasserstein cost against finitely many points of `P_p(X)` is finite at every
-point of `P_p(X)`. -/
+/-- The weighted {lean}`p`-Wasserstein cost against finitely many points of $`P_p(X)` is finite at
+every point of $`P_p(X)`. -/
 theorem sum_mul_wassersteinEDist_rpow_ne_top [BorelSpace X] [SecondCountableTopology X]
     {J : Type*} [Fintype J] {w : J → ℝ≥0} (μ : J → WassersteinSpace p X)
     (z : WassersteinSpace p X) :
@@ -500,7 +517,7 @@ theorem sum_mul_wassersteinEDist_rpow_ne_top [BorelSpace X] [SecondCountableTopo
 variable [StandardBorelSpace X]
 
 /-- The Wasserstein extended distance equips finite-moment laws with a pseudoemetric space
-structure whenever the ground distance is measurable and `1 ≤ p`. -/
+structure whenever the ground distance is measurable and $`1 \le p`. -/
 @[instance_reducible]
 def pseudoEMetricSpace
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (hp : 1 ≤ p) :
@@ -555,12 +572,12 @@ theorem edist_equivComponent (x₀ : X) (μ ν : WassersteinSpace p X) :
     edist (equivComponent x₀ μ) (equivComponent x₀ ν) = edist μ ν := by
   rw [WassersteinComponent.edist_def, edist_def, coe_equivComponent, coe_equivComponent]
 
-/-- Choosing a basepoint identifies `WassersteinSpace p X` isometrically with the finite-distance
-component anchored at the Dirac law of that basepoint. -/
+/-- Choosing a basepoint identifies {lean}`WassersteinSpace p X` isometrically with the
+finite-distance component anchored at the Dirac law of that basepoint. -/
 theorem isometry_equivComponent (x₀ : X) : Isometry (equivComponent (p := p) x₀) :=
   edist_equivComponent x₀
 
-/-- Choosing a basepoint gives an isometric equivalence from `WassersteinSpace p X` to the
+/-- Choosing a basepoint gives an isometric equivalence from {lean}`WassersteinSpace p X` to the
 finite-distance component anchored at the Dirac law of that basepoint. -/
 def isometryEquivComponent (x₀ : X) :
     WassersteinSpace p X ≃ᵢ WassersteinComponent p (diracProba x₀) :=
@@ -588,7 +605,7 @@ theorem isometry_measurableEquivComponentOfFiniteMoment {μ₀ : ProbabilityMeas
     Isometry (measurableEquivComponentOfFiniteMoment measurable_edist hμ₀) :=
   edist_measurableEquivComponentOfFiniteMoment hμ₀
 
-/-- A finite-moment anchor gives an isometric equivalence from `P_p(X)` to its finite-distance
+/-- A finite-moment anchor gives an isometric equivalence from $`P_p(X)` to its finite-distance
 component. -/
 def isometryEquivComponentOfFiniteMoment {μ₀ : ProbabilityMeasure X}
     (hμ₀ : HasFiniteMoment p (μ₀ : Measure X)) :
@@ -650,8 +667,8 @@ section SecondMoment
 variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E]
 
-/-- Laws with finite second moment have finite transport cost for `‖x - y‖ ^ 2 / 2`: the cost is
-at most `‖x - y‖ ^ 2`, whose transport cost is the square of their finite `2`-Wasserstein
+/-- Laws with finite second moment have finite transport cost for $`\|x - y\|^2 / 2`: the cost is
+at most $`\|x - y\|^2`, whose transport cost is the square of their finite $`2`-Wasserstein
 distance. -/
 theorem transportCost_norm_sub_sq_div_two_ne_top (μ ν : WassersteinSpace 2 E) :
     transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2))
@@ -668,7 +685,7 @@ theorem transportCost_norm_sub_sq_div_two_ne_top (μ ν : WassersteinSpace 2 E) 
     exact ENNReal.ofReal_le_ofReal (half_le_self (by positivity))
 
 /-- Probability measures carried almost everywhere by bounded sets have finite transport cost for
-`‖x - y‖ ^ 2 / 2`. -/
+$`\|x - y\|^2 / 2`. -/
 theorem transportCost_norm_sub_sq_div_two_ne_top_of_ae_mem_of_isBounded
     {μ ν : Measure E} {X Y : Set E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hXb : Bornology.IsBounded X) (hYb : Bornology.IsBounded Y)
@@ -683,7 +700,7 @@ theorem transportCost_norm_sub_sq_div_two_ne_top_of_ae_mem_of_isBounded
     ProbabilityMeasure.coe_mk, ProbabilityMeasure.coe_mk] at hfin
 
 /-- Probability measures given by densities on bounded sets have finite transport cost for
-`‖x - y‖ ^ 2 / 2`. Neither set need be measurable. -/
+$`\|x - y\|^2 / 2`. Neither set need be measurable. -/
 theorem transportCost_norm_sub_sq_div_two_ne_top_of_withDensity_isBounded
     {ρ₁ ρ₂ : Measure E} {X Y : Set E} {f g : E → ℝ≥0∞}
     (hXb : Bornology.IsBounded X) (hYb : Bornology.IsBounded Y)
@@ -701,8 +718,8 @@ theorem transportCost_norm_sub_sq_div_two_ne_top_of_withDensity_isBounded
 
 variable [CompleteSpace E]
 
-/-- The squared quadratic Wasserstein distance between two laws of `P₂(E)` is at most the
-quadratic cost `∫ ‖x - y‖² dπ` of any of their couplings `π`. -/
+/-- The squared quadratic Wasserstein distance between two laws of $`P_2(E)` is at most the
+quadratic cost $`\int \|x - y\|^2 \, d\pi` of any of their couplings {lean}`π`. -/
 theorem WassersteinSpace.dist_sq_le_integral {ν₀ ν₁ : WassersteinSpace 2 E}
     {π : Measure (E × E)}
     (hπ : IsCoupling π ((ν₀ : ProbabilityMeasure E) : Measure E)
@@ -717,8 +734,9 @@ theorem WassersteinSpace.dist_sq_le_integral {ν₀ ν₁ : WassersteinSpace 2 E
     ← ENNReal.ofReal_pow dist_nonneg] at hW
   exact (ENNReal.ofReal_le_ofReal_iff (integral_nonneg fun _ ↦ by positivity)).1 hW
 
-/-- An optimal coupling `π` of two laws of `P₂(E)` for the quadratic cost realizes their squared
-quadratic Wasserstein distance as its quadratic cost: `dist ν₀ ν₁ ^ 2 = ∫ ‖x - y‖² dπ`. -/
+/-- An optimal coupling {lean}`π` of two laws of $`P_2(E)` for the quadratic cost realizes their
+squared quadratic Wasserstein distance as its quadratic cost:
+$`\operatorname{dist}(\nu_0, \nu_1)^2 = \int \|x - y\|^2 \, d\pi`. -/
 theorem WassersteinSpace.dist_sq_eq_integral {ν₀ ν₁ : WassersteinSpace 2 E}
     {π : Measure (E × E)}
     (hπ : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) π
@@ -737,9 +755,9 @@ theorem WassersteinSpace.dist_sq_eq_integral {ν₀ ν₁ : WassersteinSpace 2 E
   exact ((ENNReal.ofReal_eq_ofReal_iff (integral_nonneg fun _ ↦ by positivity)
     (sq_nonneg _)).1 hW).symm
 
-/-- A coupling `π` of two laws of `P₂(E)` whose quadratic cost `∫ ‖x - y‖² dπ` is at most their
-squared quadratic Wasserstein distance is an optimal coupling for the quadratic cost. This is the
-converse of `TauCeti.WassersteinSpace.dist_sq_eq_integral`. -/
+/-- A coupling {lean}`π` of two laws of $`P_2(E)` whose quadratic cost $`\int \|x - y\|^2 \, d\pi`
+is at most their squared quadratic Wasserstein distance is an optimal coupling for the quadratic
+cost. This is the converse of {name}`TauCeti.WassersteinSpace.dist_sq_eq_integral`. -/
 theorem WassersteinSpace.isOptimalCoupling_of_integral_le_dist_sq {ν₀ ν₁ : WassersteinSpace 2 E}
     {π : Measure (E × E)}
     (hπ : IsCoupling π ((ν₀ : ProbabilityMeasure E) : Measure E)
@@ -758,8 +776,9 @@ theorem WassersteinSpace.isOptimalCoupling_of_integral_le_dist_sq {ν₀ ν₁ :
   rw [lintegral_edist_sq_eq_ofReal_integral hi, lintegral_edist_sq_eq_ofReal_integral hiσ]
   exact ENNReal.ofReal_le_ofReal (h.trans (WassersteinSpace.dist_sq_le_integral hσ))
 
-/-- The `L²(π)` norm of the displacement `(x, y) ↦ y - x` of an optimal coupling `π` of two laws of
-`P₂(E)` for the quadratic cost is their quadratic Wasserstein distance. -/
+/-- The $`L^2(\pi)` norm of the displacement $`(x, y) \mapsto y - x` of an optimal coupling
+{lean}`π` of two laws of $`P_2(E)` for the quadratic cost is their quadratic Wasserstein distance.
+-/
 theorem WassersteinSpace.norm_toLp_sub_eq_dist {ν₀ ν₁ : WassersteinSpace 2 E}
     {π : Measure (E × E)}
     (hπ : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) π

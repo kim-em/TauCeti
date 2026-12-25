@@ -8,13 +8,15 @@ module
 public import TauCeti.ModelTheory.ModelExistence.AElementary
 public import Mathlib.ModelTheory.DirectLimit
 
+set_option doc.verso true
+
 /-!
 # Direct limits of fragment-elementary embeddings
 
-A directed system whose transition embeddings are elementary for a fragment `A` has
-`A`-elementary maps into its direct limit. More generally, the same holds for any compatible
+A directed system whose transition embeddings are elementary for a fragment $`A` has
+$`A`-elementary maps into its direct limit. More generally, the same holds for any compatible
 cocone of embeddings that jointly cover its target. Consequently sentences and theories in
-`A` hold in the limit exactly when they hold in any component. Neither countability nor
+$`A` hold in the limit exactly when they hold in any component. Neither countability nor
 formation closure of the fragment is required.
 
 The covering-cocone statement is useful without choosing a particular construction of the
@@ -24,11 +26,11 @@ back to the original component.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016,
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016,
   Chapter 1 (elementary chains).
 
 The direct limit and its canonical embeddings are Mathlib's
-`FirstOrder.Language.DirectLimit` and `FirstOrder.Language.DirectLimit.of`.
+{name}`FirstOrder.Language.DirectLimit` and {name}`FirstOrder.Language.DirectLimit.of`.
 -/
 
 public section
@@ -70,8 +72,8 @@ private theorem realize_all_of_cocone
     simpa only [Fin.comp_snoc, htuple, hg] using hbody
 
 /-- A jointly covering compatible cocone of embeddings from a directed system of
-`A`-elementary transition embeddings has `A`-elementary cocone maps. No directed-system
-laws need to be supplied separately: compatibility with the embeddings into `M` suffices. -/
+{lean}`A`-elementary transition embeddings has {lean}`A`-elementary cocone maps. No directed-system
+laws need to be supplied separately: compatibility with the embeddings into {lean}`M` suffices. -/
 theorem aElementary_of_cocone
     (g : ∀ i, G i ↪[L] M)
     (hg : ∀ i j hij x, g j (f i j hij x) = g i x)
@@ -111,7 +113,7 @@ section DirectLimit
 variable [Nonempty ι] [DirectedSystem G fun i j h => f i j h]
 
 /-- Each canonical embedding into the direct limit of a directed system of
-`A`-elementary embeddings is `A`-elementary. -/
+{lean}`A`-elementary embeddings is {lean}`A`-elementary. -/
 theorem aElementary_directLimit_of (hf : ∀ i j hij, AElementary A (f i j hij)) (i : ι) :
     AElementary A (DirectLimit.of L ι G f i) :=
   aElementary_of_cocone (DirectLimit.of L ι G f)
@@ -119,14 +121,14 @@ theorem aElementary_directLimit_of (hf : ∀ i j hij, AElementary A (f i j hij))
 
 namespace DirectLimit
 
-/-- A sentence in `A` holds in a direct limit of `A`-elementary embeddings exactly
+/-- A sentence in {lean}`A` holds in a direct limit of {lean}`A`-elementary embeddings exactly
 when it holds in any specified component. -/
 theorem realize_sentenceInf_iff (hf : ∀ i j hij, AElementary A (f i j hij))
     {φ : L.Sentenceω} (hφ : (⟨0, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) (i : ι) :
     SentenceInf.Realize φ (DirectLimit G f) ↔ SentenceInf.Realize φ (G i) :=
   AElementary.realize_sentenceInf_iff (aElementary_directLimit_of hf i) hφ
 
-/-- A theory of sentences in `A` holds in a direct limit of `A`-elementary embeddings
+/-- A theory of sentences in {lean}`A` holds in a direct limit of {lean}`A`-elementary embeddings
 exactly when it holds in any specified component. -/
 theorem theoryω_model_iff (hf : ∀ i j hij, AElementary A (f i j hij))
     {T : L.Theoryω} (hT : ∀ φ ∈ T, (⟨0, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) (i : ι) :

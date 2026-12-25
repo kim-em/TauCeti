@@ -7,37 +7,42 @@ module
 
 public import TauCeti.ModelTheory.SetTheory.Definable
 public import TauCeti.SetTheory.ZFC.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # `∈`-recursion in a transitive model of ZF
 
-Let `M` be a transitive set satisfying ZF, and let `F` be a function on sets defined by
-`∈`-recursion from a step function `H`: the value of `F` at `y` is `H y C`, where `C` is the set
-of values of `F` at the elements of `y`. If `M` is closed under `H` and the graph of `H` is
-definable over `M`, then `M` is closed under `F`, and the graph of `F` is definable over `M`
-(`ZFSet.IsTransitive.apply_mem_of_recursion`, `ZFSet.IsTransitive.definable_eq_apply_of_recursion`).
-This is the internal recursion theorem by which constructions such as the canonical names of
-ground sets, defined by recursion in the universe of sets, are shown to belong to a ground model.
+Let $`M` be a transitive set satisfying ZF, and let $`F` be a function on sets defined by
+`∈`-recursion from a step function $`H`: the value of $`F` at $`y` is `H y C`, where $`C` is the set
+of values of $`F` at the elements of $`y`. If $`M` is closed under $`H` and the graph of $`H` is
+definable over $`M`, then $`M` is closed under $`F`, and the graph of $`F` is definable over $`M`
+({forward}`ZFSet.IsTransitive.apply_mem_of_recursion`,
+{forward}`ZFSet.IsTransitive.definable_eq_apply_of_recursion`). This is the internal recursion
+theorem by which constructions such as the canonical names of ground sets, defined by recursion in
+the universe of sets, are shown to belong to a ground model.
 
-The graph of `F` is defined over `M` through *approximations*: sets `R` of ordered pairs
-`⟨u, a⟩` satisfying the recursion clause `a = H u C`, `C` being the set of second entries of the
-pairs of `R` whose first entry belongs to `u`, whose first entries have all their elements among
-the first entries. Over a transitive `M` this property of `R` is definable, and an approximation
-in `M` consists of pairs `⟨u, F u⟩`. By `∈`-induction each `y ∈ M` has an approximation in `M`
-containing `⟨y, F y⟩`: the least approximations of the elements of `y` are collected by
-Replacement, their union is an approximation by Union, and the pair `⟨y, F y⟩` is added to it.
-So `w = F y` holds exactly when some approximation in `M` contains `⟨y, w⟩`.
+The graph of $`F` is defined over $`M` through _approximations_: sets $`R` of ordered pairs
+$`\langle u, a\rangle` satisfying the recursion clause `a = H u C`, $`C` being the set of second
+entries of the pairs of $`R` whose first entry belongs to $`u`, whose first entries have all their
+elements among the first entries. Over a transitive $`M` this property of $`R` is definable, and an
+approximation in $`M` consists of pairs $`\langle u, F u\rangle`. By `∈`-induction each $`y \in M`
+has an approximation in $`M` containing $`\langle y, F y\rangle`: the least approximations of the
+elements of $`y` are collected by Replacement, their union is an approximation by Union, and the
+pair $`\langle y, F y\rangle` is added to it. So `w = F y` holds exactly when some approximation in
+$`M` contains $`\langle y, w\rangle`.
 
 ## Main declarations
 
-* `ZFSet.IsTransitive.apply_mem_of_recursion`: a transitive model of ZF is closed under a
+* {forward}`ZFSet.IsTransitive.apply_mem_of_recursion`: a transitive model of ZF is closed under a
   function defined by `∈`-recursion from a definable step function under which it is closed.
-* `ZFSet.IsTransitive.definable_eq_apply_of_recursion`: the graph of such a function is definable
-  over the model.
+* {forward}`ZFSet.IsTransitive.definable_eq_apply_of_recursion`: the graph of such a function is
+  definable over the model.
 
 ## References
 
-* Kenneth Kunen, *Set Theory*, Studies in Logic 34, College Publications (2011), Theorem I.9.11
+* Kenneth Kunen, _Set Theory_, Studies in Logic 34, College Publications (2011), Theorem I.9.11
   (definitions by well-founded recursion) and Chapter II.4 (absoluteness of functions defined by
   recursion for transitive models).
 -/
@@ -53,15 +58,16 @@ namespace ZFSet
 variable {M : ZFSet.{u}} {F : ZFSet.{u} → ZFSet.{u}} {H : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
   {α : Type*}
 
-/-- A set `R` *approximates* `F` when each of its ordered pairs `⟨u, a⟩` has `a = F u`, and every
-element of such a first entry `u` is itself the first entry of a pair of `R`. -/
+/-- A set {lean}`R` _approximates_ {lean}`F` when each of its ordered pairs $`\langle u, a\rangle`
+has `a = F u`, and every element of such a first entry $`u` is itself the first entry of a pair of
+{lean}`R`. -/
 private def IsApprox (F : ZFSet.{u} → ZFSet.{u}) (R : ZFSet.{u}) : Prop :=
   ∀ u a, pair u a ∈ R → a = F u ∧ ∀ x ∈ u, ∃ b, pair x b ∈ R
 
-/-- The property of being an approximation, as `M` sees it, expressed through the step function
-`H`: every pair `⟨u, a⟩` of `R` with `u, a ∈ M` has `a = H u C`, with `C ∈ M` the set of second
-entries of the pairs of `R` whose first entry belongs to `u`, and every element of `u` is the
-first entry of such a pair. -/
+/-- The property of being an approximation, as {lean}`M` sees it, expressed through the step
+function {lean}`H`: every pair $`\langle u, a\rangle` of {lean}`R` with $`u, a \in M` has
+`a = H u C`, with $`C \in M` the set of second entries of the pairs of {lean}`R` whose first entry
+belongs to $`u`, and every element of $`u` is the first entry of such a pair. -/
 private def IsApproxIn (M : ZFSet.{u}) (H : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (R : ZFSet.{u}) :
     Prop :=
   ∀ u a : M, pair (u : ZFSet.{u}) a ∈ R →
@@ -70,8 +76,8 @@ private def IsApproxIn (M : ZFSet.{u}) (H : ZFSet.{u} → ZFSet.{u} → ZFSet.{u
       ∃ x : M, (x : ZFSet.{u}) ∈ (u : ZFSet.{u}) ∧ pair (x : ZFSet.{u}) b ∈ R) ∧
       (a : ZFSet.{u}) = H u C
 
-/-- The least approximation of `F` in `M` whose domain contains `z`: the intersection, taken
-inside `M`, of all of them. -/
+/-- The least approximation of {lean}`F` in {lean}`M` whose domain contains {lean}`z`: the
+intersection, taken inside {lean}`M`, of all of them. -/
 private noncomputable def leastApprox (M : ZFSet.{u}) (F : ZFSet.{u} → ZFSet.{u}) (z : ZFSet.{u}) :
     ZFSet.{u} :=
   M.sep fun p ↦ ∀ R ∈ M, IsApprox F R → (∃ b, pair z b ∈ R) → p ∈ R
@@ -125,8 +131,8 @@ section Model
 variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
-/-- The values of `F` at the elements of `y` form an element of `M` when they are the second
-entries of pairs of an approximation in `M`. -/
+/-- The values of {lean}`F` at the elements of {lean}`y` form an element of {lean}`M` when they are
+the second entries of pairs of an approximation in {lean}`M`. -/
 private theorem range_mem_of_isApprox {R y : ZFSet.{u}} (hRM : R ∈ M) (hyM : y ∈ M)
     (hR : IsApprox F R) (hy : ∀ z ∈ y, ∃ b, pair z b ∈ R) : (range fun z : y ↦ F z) ∈ M := by
   -- The values are the second entries `b ∈ ⋃₀ ⋃₀ R` of pairs `⟨x, b⟩ ∈ R` with `x ∈ y`.
@@ -150,9 +156,9 @@ private theorem range_mem_of_isApprox {R y : ZFSet.{u}} (hRM : R ∈ M) (hyM : y
   exact hM.sep_mem_of_definable (hM.definable_exists_mem hyM hpair)
     (hM.sUnion_mem (hM.sUnion_mem hRM))
 
-/-- An element of `M` is an approximation of `F` exactly when `M` sees it as an approximation:
-the recursion clause `a = H u C` of a pair `⟨u, a⟩` then says `a = F u`, by `∈`-induction on
-`u`. -/
+/-- An element of {lean}`M` is an approximation of {lean}`F` exactly when {lean}`M` sees it as an
+approximation: the recursion clause `a = H u C` of a pair $`\langle u, a\rangle` then says
+`a = F u`, by `∈`-induction on $`u`. -/
 private theorem isApproxIn_iff (hF : ∀ y, F y = H y (range fun z : y ↦ F z)) {R : ZFSet.{u}}
     (hRM : R ∈ M) : IsApproxIn M H R ↔ IsApprox F R := by
   have hpair {x b : ZFSet.{u}} (h : pair x b ∈ R) : x ∈ M ∧ b ∈ M :=
@@ -195,8 +201,8 @@ private theorem isApproxIn_iff (hF : ∀ y, F y = H y (range fun z : y ↦ F z))
       · rintro ⟨x, -, hx, hxb⟩
         exact ⟨x, hx, (hR x b hxb).1.symm⟩
 
-/-- A condition on the approximations of `F` in `M` whose domain contains `z` is the same
-condition stated inside `M`. -/
+/-- A condition on the approximations of {lean}`F` in {lean}`M` whose domain contains {lean}`z` is
+the same condition stated inside {lean}`M`. -/
 private theorem forall_isApproxIn_iff (hF : ∀ y, F y = H y (range fun z : y ↦ F z))
     {z p : ZFSet.{u}} :
     (∀ R : M, IsApproxIn M H R → (∃ b : M, pair z b ∈ (R : ZFSet.{u})) → p ∈ (R : ZFSet.{u})) ↔
@@ -211,7 +217,7 @@ variable (hF : ∀ y, F y = H y (range fun z : y ↦ F z))
   (hHM : ∀ y ∈ M, ∀ C ∈ M, H y C ∈ M)
 include hF hH
 
-/-- The graph of the least approximation is definable over `M`. -/
+/-- The graph of the least approximation is definable over {lean}`M`. -/
 private theorem definable_eq_leastApprox :
     (Set.univ : Set M).Definable Language.set
       {v : Fin 2 → M | (v 1 : ZFSet.{u}) = leastApprox M F (v 0)} := by
@@ -226,8 +232,8 @@ private theorem definable_eq_leastApprox :
   simp only [Set.mem_ofPred_eq, hM.coe_eq_iff_forall_mem (v 1) sep_subset, leastApprox, mem_sep,
     forall_isApproxIn_iff hM hF, SetLike.coe_mem, true_and]
 
-/-- If some approximation of `F` in `M` contains `⟨z, F z⟩`, then the least one is an element of
-`M`, is an approximation, and contains `⟨z, F z⟩`. -/
+/-- If some approximation of {lean}`F` in {lean}`M` contains $`\langle z, F z\rangle`, then the
+least one is an element of {lean}`M`, is an approximation, and contains $`\langle z, F z\rangle`. -/
 private theorem leastApprox_spec {z R : ZFSet.{u}} (hRM : R ∈ M) (hR : IsApprox F R)
     (hzR : pair z (F z) ∈ R) :
     leastApprox M F z ∈ M ∧ IsApprox F (leastApprox M F z) ∧ pair z (F z) ∈ leastApprox M F z := by
@@ -262,7 +268,8 @@ private theorem leastApprox_spec {z R : ZFSet.{u}} (hRM : R ∈ M) (hR : IsAppro
       rwa [(hR' x b hb).1] at hb
 
 include hHM in
-/-- Each element `y` of `M` has an approximation of `F` in `M` containing `⟨y, F y⟩`. -/
+/-- Each element {lean}`y` of {lean}`M` has an approximation of {lean}`F` in {lean}`M` containing
+$`\langle y, F y\rangle`. -/
 private theorem exists_isApprox {y : ZFSet.{u}} (hy : y ∈ M) :
     ∃ R ∈ M, IsApprox F R ∧ pair y (F y) ∈ R := by
   induction y using ZFSet.inductionOn with
@@ -293,20 +300,20 @@ private theorem exists_isApprox {y : ZFSet.{u}} (hy : y ∈ M) :
       exact ⟨b, mem_insert_of_mem _ hb⟩
 
 include hHM in
-/-- **`∈`-recursion in a transitive model of ZF.** Let `F` be defined by `∈`-recursion from `H`:
-`F y = H y C`, with `C` the set of values of `F` at the elements of `y`. If a transitive model `M`
-of ZF is closed under `H` and the graph of `H` is definable over `M`, then `M` is closed
-under `F`. -/
+/-- *`∈`-recursion in a transitive model of ZF.* Let {lean}`F` be defined by `∈`-recursion from
+{lean}`H`: `F y = H y C`, with $`C` the set of values of {lean}`F` at the elements of {lean}`y`. If
+a transitive model {lean}`M` of ZF is closed under {lean}`H` and the graph of {lean}`H` is definable
+over {lean}`M`, then {lean}`M` is closed under {lean}`F`. -/
 theorem IsTransitive.apply_mem_of_recursion {y : ZFSet.{u}} (hy : y ∈ M) : F y ∈ M := by
   obtain ⟨R, hRM, -, hyR⟩ := exists_isApprox hM hF hH hHM hy
   exact hM.mem_of_pair_mem_right (hM.mem_trans hyR hRM)
 
 include hHM in
-/-- **`∈`-recursion in a transitive model of ZF.** Let `F` be defined by `∈`-recursion from `H`:
-`F y = H y C`, with `C` the set of values of `F` at the elements of `y`. If a transitive model `M`
-of ZF is closed under `H` and the graph of `H` is definable over `M`, then the graph of `F` is
-definable over `M`: `w = F y` holds exactly when some approximation of `F` in `M` contains
-`⟨y, w⟩`. -/
+/-- *`∈`-recursion in a transitive model of ZF.* Let {lean}`F` be defined by `∈`-recursion from
+{lean}`H`: `F y = H y C`, with $`C` the set of values of {lean}`F` at the elements of $`y`. If a
+transitive model {lean}`M` of ZF is closed under {lean}`H` and the graph of {lean}`H` is definable
+over {lean}`M`, then the graph of {lean}`F` is definable over {lean}`M`: `w = F y` holds exactly
+when some approximation of {lean}`F` in {lean}`M` contains $`\langle y, w\rangle`. -/
 theorem IsTransitive.definable_eq_apply_of_recursion :
     (Set.univ : Set M).Definable Language.set
       {v : Fin 2 → M | (v 1 : ZFSet.{u}) = F (v 0)} := by

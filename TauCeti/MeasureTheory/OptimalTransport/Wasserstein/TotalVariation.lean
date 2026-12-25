@@ -9,33 +9,35 @@ public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import TauCeti.MeasureTheory.Measure.TotalVariation.Coupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Total variation and the `1`-Wasserstein distance on separated spaces
+# Total variation and the $`1`-Wasserstein distance on separated spaces
 
-On a space whose distinct points are at distance at least `r`, the ground distance is at least `r`
+On a space whose distinct points are at distance at least $`r`, the ground distance is at least $`r`
 wherever the two coordinates of a coupling differ. With the coupling inequality, which bounds the
 total variation distance by twice the probability that the coordinates differ, this bounds the
-total variation distance by the `1`-Wasserstein distance:
+total variation distance by the $`1`-Wasserstein distance:
 
-```text
-r * etvDist μ ν ≤ 2 * wassersteinEDist 1 μ ν.
-```
+$$`r \cdot \operatorname{etvDist}(\mu, \nu) \le 2 \cdot \operatorname{wassersteinEDist}(1, \mu, \nu).`
 
-The factor two comes from Mathlib's normalization of `MeasureTheory.etvDist`, under which the
-distance between probability measures lies in `[0, 2]`. The comparison turns contraction estimates
+The factor two comes from Mathlib's normalization of {name}`MeasureTheory.etvDist`, under which the
+distance between probability measures lies in $`[0, 2]`. The comparison turns contraction estimates
 for the Wasserstein distance, such as those given by path coupling for Markov chains, into total
 variation bounds.
 
 ## Main statements
 
-* `TauCeti.mul_etvDist_le_two_mul_wassersteinEDist_one`: on a space whose distinct points are at
-  extended distance at least `r`, `r * etvDist μ ν ≤ 2 * wassersteinEDist 1 μ ν` for every finite
-  measure `μ`.
+* {forward}`TauCeti.mul_etvDist_le_two_mul_wassersteinEDist_one`: on a space whose distinct points
+  are at extended distance at least $`r`,
+  $`r \cdot \operatorname{etvDist}(\mu, \nu) \le 2 \cdot \operatorname{wassersteinEDist}(1, \mu, \nu)`
+  for every finite measure $`\mu`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 14.1 and the proof of
   Corollary 14.8.
 -/
@@ -49,10 +51,11 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] [EDist X] {μ ν : Measure X} {r : ℝ≥0∞}
 
-/-- **Total variation is at most the `1`-Wasserstein distance on separated spaces.** If distinct
-points are at extended distance at least `r`, then `r * etvDist μ ν ≤ 2 * wassersteinEDist 1 μ ν`
-for every finite measure `μ`. No measurability of the ground distance is assumed: a coupling for
-which it is not almost everywhere strongly measurable has infinite objective. -/
+/-- *Total variation is at most the $`1`-Wasserstein distance on separated spaces.* If distinct
+points are at extended distance at least {lean}`r`, then
+{lean}`r * etvDist μ ν ≤ 2 * wassersteinEDist 1 μ ν` for every finite measure {lean}`μ`. No
+measurability of the ground distance is assumed: a coupling for which it is not almost everywhere
+strongly measurable has infinite objective. -/
 theorem mul_etvDist_le_two_mul_wassersteinEDist_one [IsFiniteMeasure μ]
     (hr : ∀ x y : X, x ≠ y → r ≤ edist x y) :
     r * etvDist μ ν ≤ 2 * wassersteinEDist 1 μ ν := by

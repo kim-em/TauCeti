@@ -9,56 +9,69 @@ public import TauCeti.ModelTheory.Infinitary.ConstantAbstraction
 public import TauCeti.ModelTheory.Infinitary.FirstOrderImage
 public import TauCeti.ModelTheory.Infinitary.Subst.Open
 public import TauCeti.ModelTheory.SequentCalculus.Instance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henkin sentences of first-order formulas
 
-The sequent calculus `LK` works with first-order formulas whose free variables are natural
-numbers, while a consistency property (`FirstOrder.Language.ConsistencyProperty`) is a family of
-sets of `L_{ω₁ω}` sentences of the Henkin expansion `L[[ℕ]]`. This file matches the two, for an
-arbitrary type `α` of variables. The *Henkin sentence* `φ.toHenkin` of a formula
-`φ : L.BoundedFormula α n` reads each free variable `c` as the constant `L.con c` of `L[[α]]` and
-embeds the result into `L_{ω₁ω}`, keeping the `n` bound positions; `t.toHenkin` does the same for
-a term `t : L.Term α`.
+The sequent calculus $`\mathrm{LK}` works with first-order formulas whose free variables are natural
+numbers, while a consistency property
+({name (scope := "TauCeti.ModelTheory.ModelExistence.ConsistencyProperty")}`FirstOrder.Language.ConsistencyProperty`)
+is a family of sets of $`L_{\omega_1\omega}` sentences of the Henkin expansion $`L[[\mathbb{N}]]`.
+This file matches the two, for an arbitrary type $`\alpha` of variables. The _Henkin sentence_
+`φ.toHenkin` of a formula $`\varphi` in {name}`FirstOrder.Language.BoundedFormula` over $`L`,
+$`\alpha` and $`n` reads each free variable $`c` as the constant `L.con c` of $`L[[\alpha]]` and
+embeds the result into $`L_{\omega_1\omega}`, keeping the $`n` bound positions;
+{forward}`FirstOrder.Language.Term.toHenkin` of $`t` does the same for a term $`t` in
+{name}`FirstOrder.Language.Term` over $`L` and $`\alpha`.
 
 The translation is injective, commutes with function symbols, falsum, implication and the universal
-quantifier,
-reaches every atomic formula and every closed term of `L[[α]]`, and preserves truth when the
-free variables are interpreted by the Henkin constants. It also carries the instances
-`φ.inst ts` of the quantifier rules of `LK` to the bound substitutions of the quantifier clauses
-of consistency properties (`BoundedFormula.toHenkin_inst`); this is what turns the rules of the
-calculus into the clauses of a consistency property. The finitary instance is defined by opening
-the bound positions with Mathlib's `BoundedFormula.toFormula`, so the comparison goes through
-`TauCeti.BoundedFormulaInf.subst_toFormula_eq_substBounds`.
+quantifier, reaches every atomic formula and every closed term of $`L[[\alpha]]`, and preserves
+truth when the free variables are interpreted by the Henkin constants. It also carries the instances
+$`\operatorname{inst}(\varphi, ts)` of the quantifier rules of $`\mathrm{LK}` to the bound
+substitutions of the quantifier clauses of consistency properties
+({forward (full := FirstOrder.Language.BoundedFormula.toHenkin_inst)}`BoundedFormula.toHenkin_inst`);
+this is what turns the rules of the calculus into the clauses of a consistency property. The
+finitary instance is defined by opening the bound positions with Mathlib's
+{name (full := FirstOrder.Language.BoundedFormula.toFormula)}`BoundedFormula.toFormula`, so the
+comparison goes through {name}`TauCeti.BoundedFormulaInf.subst_toFormula_eq_substBounds`.
 
 For formulas without bound positions, the Henkin sentence is the image under
-`BoundedFormula.toOmega` of Mathlib's `Formula.equivSentence`
-(`BoundedFormula.toHenkin_eq_toOmega_equivSentence`). The translation is defined for every number
-of bound positions because the quantifier clauses act on formulas with one bound position.
+{name (full := FirstOrder.Language.BoundedFormula.toOmega)}`BoundedFormula.toOmega` of Mathlib's
+{name (full := FirstOrder.Language.Formula.equivSentence)}`Formula.equivSentence`
+({forward (full := FirstOrder.Language.BoundedFormula.toHenkin_eq_toOmega_equivSentence)}`BoundedFormula.toHenkin_eq_toOmega_equivSentence`).
+The translation is defined for every number of bound positions because the quantifier clauses act on
+formulas with one bound position.
 
 ## Main definitions
 
-* `FirstOrder.Language.Term.toHenkin`: the closed term of `L[[α]]` read off a term over `α`.
-* `FirstOrder.Language.Term.toHenkinBounded`: the same reading for a term with bound positions.
-* `FirstOrder.Language.BoundedFormula.toHenkin`: the Henkin sentence of a formula over `α`.
+* {forward}`FirstOrder.Language.Term.toHenkin`: the closed term of $`L[[\alpha]]` read off a term
+  over $`\alpha`.
+* {forward}`FirstOrder.Language.Term.toHenkinBounded`: the same reading for a term with bound
+  positions.
+* {forward}`FirstOrder.Language.BoundedFormula.toHenkin`: the Henkin sentence of a formula over
+  $`\alpha`.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.toInf_inst`: embedding an instance into `L_{ω₁ω}` is bound
-  substitution.
-* `FirstOrder.Language.BoundedFormula.toHenkin_injective`: the translation is injective.
-* `FirstOrder.Language.BoundedFormula.toHenkin_inst` and
-  `FirstOrder.Language.BoundedFormula.toHenkin_inst₁`: the translation of an instance is the
-  instance of the translation.
-* `FirstOrder.Language.BoundedFormula.exists_of_toHenkin_eq_imp`,
-  `FirstOrder.Language.BoundedFormula.exists_of_toHenkin_eq_not` and
-  `FirstOrder.Language.BoundedFormula.exists_of_toHenkin_eq_all`: translations of implications,
-  negations and universal formulas come only from implications, negations and universal formulas.
-* `FirstOrder.Language.BoundedFormula.exists_toHenkin_eq_of_isAtomic` and
-  `FirstOrder.Language.Term.toHenkin_surjective`: every atomic sentence and every closed term of
-  `L[[α]]` is a translation.
-* `FirstOrder.Language.BoundedFormula.realize_toHenkin`: truth of the Henkin sentence is truth of
-  the formula under the interpretations of the Henkin constants.
+* {forward}`FirstOrder.Language.BoundedFormula.toInf_inst`: embedding an instance into
+  $`L_{\omega_1\omega}` is bound substitution.
+* {forward}`FirstOrder.Language.BoundedFormula.toHenkin_injective`: the translation is injective.
+* {forward}`FirstOrder.Language.BoundedFormula.toHenkin_inst` and
+  {forward}`FirstOrder.Language.BoundedFormula.toHenkin_inst₁`: the translation of an instance is
+  the instance of the translation.
+* {forward}`FirstOrder.Language.BoundedFormula.exists_of_toHenkin_eq_imp`,
+  {forward}`FirstOrder.Language.BoundedFormula.exists_of_toHenkin_eq_not` and
+  {forward}`FirstOrder.Language.BoundedFormula.exists_of_toHenkin_eq_all`: translations of
+  implications, negations and universal formulas come only from implications, negations and
+  universal formulas.
+* {forward}`FirstOrder.Language.BoundedFormula.exists_toHenkin_eq_of_isAtomic` and
+  {forward}`FirstOrder.Language.Term.toHenkin_surjective`: every atomic sentence and every closed
+  term of $`L[[\alpha]]` is a translation.
+* {forward}`FirstOrder.Language.BoundedFormula.realize_toHenkin`: truth of the Henkin sentence is
+  truth of the formula under the interpretations of the Henkin constants.
 -/
 
 public section
@@ -84,12 +97,12 @@ end BoundedFormula
 
 namespace Term
 
-/-- The closed term of the constant expansion `L[[α]]` obtained from a term with variables in `α`
-by reading each variable `c` as the Henkin constant `L.con c`. -/
+/-- The closed term of the constant expansion $`L[[\alpha]]` obtained from a term with variables in
+{lean}`α` by reading each variable $`c` as the Henkin constant `L.con c`. -/
 def toHenkin (t : L.Term α) : L[[α]].Term (Empty ⊕ Fin 0) :=
   constantsVarsEquivLeft.symm (t.relabel fun c => Sum.inl (Sum.inl c))
 
-/-- The Henkin reading of the variable `c` is the Henkin constant `L.con c`. -/
+/-- The Henkin reading of the variable {lean}`c` is the Henkin constant {lean}`L.con c`. -/
 @[simp]
 theorem toHenkin_var (c : α) : (var c : L.Term α).toHenkin = (L.con c).term := by
   simp only [toHenkin, constantsVarsEquivLeft_symm_apply, relabel, Equiv.sumAssoc_apply_inl_inl,
@@ -98,7 +111,7 @@ theorem toHenkin_var (c : α) : (var c : L.Term α).toHenkin = (L.con c).term :=
   rfl
 
 /-- The Henkin reading of a function application applies the function symbol, as a symbol of
-`L[[α]]`, to the Henkin readings of the arguments. -/
+$`L[[\alpha]]`, to the Henkin readings of the arguments. -/
 @[simp]
 theorem toHenkin_func {l : ℕ} (f : L.Functions l) (ts : Fin l → L.Term α) :
     (func f ts).toHenkin =
@@ -108,13 +121,14 @@ theorem toHenkin_func {l : ℕ} (f : L.Functions l) (ts : Fin l → L.Term α) :
   -- the left summand.
   rfl
 
-/-- The Henkin reading of a term with free variables in `α` and `n` bound positions: each free
-variable `c` is read as the Henkin constant `L.con c` of `L[[α]]`, and the bound positions are
-kept. For `n = 0` this is `Term.toHenkin` (`Term.toHenkinBounded_relabel_sumInl`). -/
+/-- The Henkin reading of a term with free variables in {lean}`α` and {lean}`n` bound positions:
+each free variable $`c` is read as the Henkin constant `L.con c` of $`L[[\alpha]]`, and the bound
+positions are kept. For $`n = 0` this is {name}`Term.toHenkin`
+({forward}`Term.toHenkinBounded_relabel_sumInl`). -/
 def toHenkinBounded {n : ℕ} (t : L.Term (α ⊕ Fin n)) : L[[α]].Term (Empty ⊕ Fin n) :=
   constantsVarsEquivLeft.symm (t.relabel (Sum.map Sum.inl id))
 
-/-- The Henkin reading of the free variable `c` is the Henkin constant `L.con c`. -/
+/-- The Henkin reading of the free variable {lean}`c` is the Henkin constant {lean}`L.con c`. -/
 @[simp]
 theorem toHenkinBounded_var_inl {n : ℕ} (c : α) :
     (var (Sum.inl c) : L.Term (α ⊕ Fin n)).toHenkinBounded = (L.con c).term := by
@@ -131,7 +145,7 @@ theorem toHenkinBounded_var_inr {n : ℕ} (i : Fin n) :
     Equiv.sumAssoc_apply_inr, varsToConstants, id_eq]
 
 /-- The Henkin reading of a function application applies the function symbol, as a symbol of
-`L[[α]]`, to the Henkin readings of the arguments. -/
+$`L[[\alpha]]`, to the Henkin readings of the arguments. -/
 @[simp]
 theorem toHenkinBounded_func {n l : ℕ} (f : L.Functions l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
     (func f ts).toHenkinBounded =
@@ -141,13 +155,14 @@ theorem toHenkinBounded_func {n l : ℕ} (f : L.Functions l) (ts : Fin l → L.T
   -- the left summand.
   rfl
 
-/-- On a term with no bound positions, the Henkin reading of bounded terms is `Term.toHenkin`. -/
+/-- On a term with no bound positions, the Henkin reading of bounded terms is {name}`Term.toHenkin`.
+-/
 @[simp]
 theorem toHenkinBounded_relabel_sumInl (t : L.Term α) :
     (t.relabel Sum.inl : L.Term (α ⊕ Fin 0)).toHenkinBounded = t.toHenkin := by
   simp only [toHenkinBounded, toHenkin, relabel_relabel, Function.comp_def, Sum.map_inl]
 
-/-- Reading the Henkin constants of a term of `L[[α]]` back as free variables gives a right
+/-- Reading the Henkin constants of a term of $`L[[\alpha]]` back as free variables gives a right
 inverse of the Henkin reading. -/
 theorem toHenkinBounded_relabel_constantsVarsEquivLeft {n : ℕ}
     (t : L[[α]].Term (Empty ⊕ Fin n)) :
@@ -165,7 +180,8 @@ theorem toHenkinBounded_relabel_constantsVarsEquivLeft {n : ℕ}
   · exact e.elim
   · rfl
 
-/-- Every closed term of `L[[α]]` is the Henkin reading of a term with variables in `α`. -/
+/-- Every closed term of $`L[[\alpha]]` is the Henkin reading of a term with variables in {lean}`α`.
+-/
 theorem toHenkin_surjective : Function.Surjective (toHenkin : L.Term α → _) := by
   intro t
   refine ⟨((constantsVarsEquivLeft t).relabel
@@ -184,10 +200,10 @@ end Term
 
 namespace BoundedFormula
 
-/-- The **Henkin sentence** of a first-order formula with free variables in `α`: each free
-variable `c` is read as the Henkin constant `L.con c` of `L[[α]]`, and the result is embedded into
-`L_{ω₁ω}`. Bound positions are kept, so for a formula with `n` bound positions the result has `n`
-bound positions. -/
+/-- The *Henkin sentence* of a first-order formula with free variables in {lean}`α`: each free
+variable $`c` is read as the Henkin constant `L.con c` of $`L[[\alpha]]`, and the result is embedded
+into $`L_{\omega_1\omega}`. Bound positions are kept, so for a formula with {lean}`n` bound
+positions the result has {lean}`n` bound positions. -/
 def toHenkin {n : ℕ} (φ : L.BoundedFormula α n) : L[[α]].BoundedFormulaω Empty n :=
   BoundedFormulaInf.constantsVarsEquiv.symm
     (TauCeti.BoundedFormulaInf.subst φ.toInf fun c => Term.var (Sum.inl c))
@@ -199,7 +215,7 @@ variable {n : ℕ}
 theorem toHenkin_falsum : (falsum : L.BoundedFormula α n).toHenkin = .falsum := by
   simp [toHenkin]
 
-/-- The Henkin sentence of `⊥` is `⊥`. -/
+/-- The Henkin sentence of $`\bot` is $`\bot`. -/
 @[simp]
 theorem toHenkin_bot : (⊥ : L.BoundedFormula α n).toHenkin = ⊥ :=
   toHenkin_falsum.trans BoundedFormulaInf.bot_def.symm
@@ -232,14 +248,14 @@ theorem toHenkin_equal (t₁ t₂ : L.Term (α ⊕ Fin n)) :
     Term.subst_sumElim_var_eq_relabel]
 
 /-- The Henkin sentence of an equation of terms with bound positions, written with
-`Term.bdEqual`, is the equation of their Henkin readings. -/
+{name}`Term.bdEqual`, is the equation of their Henkin readings. -/
 @[simp]
 theorem toHenkin_bdEqual (t₁ t₂ : L.Term (α ⊕ Fin n)) :
     (t₁.bdEqual t₂).toHenkin = .equal t₁.toHenkinBounded t₂.toHenkinBounded :=
   toHenkin_equal t₁ t₂
 
 /-- The Henkin sentence of a relation atom over terms with bound positions applies the relation
-symbol, as a symbol of `L[[α]]`, to the Henkin readings of the terms. -/
+symbol, as a symbol of $`L[[\alpha]]`, to the Henkin readings of the terms. -/
 @[simp]
 theorem toHenkin_rel {l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
     (rel R ts).toHenkin =
@@ -252,16 +268,16 @@ theorem toHenkin_rel {l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α �
   rfl
 
 /-- The Henkin sentence of a relation atom over terms with bound positions, written with
-`Relations.boundedFormula`, applies the relation symbol, as a symbol of `L[[α]]`, to the Henkin
-readings of the terms. -/
+{name}`Relations.boundedFormula`, applies the relation symbol, as a symbol of $`L[[\alpha]]`, to the
+Henkin readings of the terms. -/
 @[simp]
 theorem toHenkin_boundedFormula {l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
     (R.boundedFormula ts).toHenkin =
       .rel ((L.lhomWithConstants α).onRelation R) fun i => (ts i).toHenkinBounded :=
   toHenkin_rel R ts
 
-/-- The Henkin sentence of a relation atom applies the relation symbol, as a symbol of `L[[α]]`,
-to the Henkin readings of the terms. -/
+/-- The Henkin sentence of a relation atom applies the relation symbol, as a symbol of
+$`L[[\alpha]]`, to the Henkin readings of the terms. -/
 @[simp]
 theorem toHenkin_formula {l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term α) :
     (R.formula ts).toHenkin =
@@ -344,8 +360,8 @@ theorem exists_of_toHenkin_eq_not {φ : L.BoundedFormula α n}
   subst h₂
   exact ⟨χ, rfl, h₁⟩
 
-/-- Every atomic formula of `L[[α]]` with no free variables is the Henkin sentence of an atomic
-formula. -/
+/-- Every atomic formula of $`L[[\alpha]]` with no free variables is the Henkin sentence of an
+atomic formula. -/
 theorem exists_toHenkin_eq_of_isAtomic {φ : L[[α]].BoundedFormulaω Empty n}
     (h : φ.IsAtomic) : ∃ χ : L.BoundedFormula α n, χ.IsAtomic ∧ χ.toHenkin = φ := by
   cases h with
@@ -363,8 +379,9 @@ theorem exists_toHenkin_eq_of_isAtomic {φ : L[[α]].BoundedFormulaω Empty n}
     congr 1
     exact (Equiv.sumEmpty _ _).symm_apply_apply R
 
-/-- The Henkin sentence of `φ` holds in an expansion of an `L`-structure exactly when `φ` holds
-under the assignment of the interpretations of the Henkin constants to the free variables. -/
+/-- The Henkin sentence of {lean}`φ` holds in an expansion of an {lean}`L`-structure exactly when
+{lean}`φ` holds under the assignment of the interpretations of the Henkin constants to the free
+variables. -/
 @[simp]
 theorem realize_toHenkin {M : Type*} [L.Structure M] [L[[α]].Structure M]
     [(L.lhomWithConstants α).IsExpansionOn M] (φ : L.BoundedFormula α n) (v : Empty → M)
@@ -374,8 +391,8 @@ theorem realize_toHenkin {M : Type*} [L.Structure M] [L[[α]].Structure M]
   simp
 
 /-- For a formula without bound positions, the Henkin sentence is the image under
-`BoundedFormula.toOmega` of Mathlib's `Formula.equivSentence`, which reads free variables as
-constants. -/
+{name}`BoundedFormula.toOmega` of Mathlib's {name}`Formula.equivSentence`, which reads free
+variables as constants. -/
 theorem toHenkin_eq_toOmega_equivSentence (φ : L.Formula α) :
     φ.toHenkin = (Formula.equivSentence φ).toOmega := by
   -- Mathlib's relabelling along `α ≃ α ⊕ Empty` is the substitution of the corresponding variables.

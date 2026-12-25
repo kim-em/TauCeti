@@ -8,18 +8,21 @@ module
 public import TauCeti.ModelTheory.Infinitary.FiniteInstances
 public import TauCeti.ModelTheory.ModelExistence.Isolation
 public import TauCeti.ModelTheory.ModelExistence.ModelExistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Omitting types in countable fragments
 
-A satisfiable theory of sentences in a countable formation-closed fragment has a countable
-nonempty model omitting any countable family of partial types in the fragment, provided none
-is isolated over the theory in that fragment. The model may be constructed in any universe.
-Consequently a partial type realized in every countable nonempty model is isolated.
-Over a language with countably many symbols, applying the theorem to the first-order image
-fragment gives the first-order omitting types theorem, for a first-order theory satisfiable in the
-sense of Mathlib's `Theory.IsSatisfiable` and first-order partial types not isolated by a
-first-order formula modulo the theory.
+A satisfiable theory of sentences in a countable formation-closed fragment has a countable nonempty
+model omitting any countable family of partial types in the fragment, provided none is isolated over
+the theory in that fragment. The model may be constructed in any universe. Consequently a partial
+type realized in every countable nonempty model is isolated. Over a language with countably many
+symbols, applying the theorem to the first-order image fragment gives the first-order omitting types
+theorem, for a first-order theory satisfiable in the sense of Mathlib's
+{name (full := FirstOrder.Language.Theory.IsSatisfiable)}`Theory.IsSatisfiable` and first-order
+partial types not isolated by a first-order formula modulo the theory.
 
 The key refutation lemma applies to the consistency property of satisfiable finite instances.
 Projecting those instances onto a prescribed tuple of Henkin constants gives a consistent
@@ -30,17 +33,17 @@ requests supplies the final model.
 
 ## Main results
 
-* `FirstOrder.Language.Theoryω.exists_countable_model_omitting`: the omitting types theorem for a
-  countable formation-closed fragment.
-* `FirstOrder.Language.Theoryω.isolatesIn_of_realized_in_every_countable_model`: a partial type
-  realized in every countable nonempty model of the theory is isolated.
-* `FirstOrder.Language.Theory.exists_countable_model_omitting`: the first-order omitting types
-  theorem.
+* {forward}`FirstOrder.Language.Theoryω.exists_countable_model_omitting`: the omitting types theorem
+  for a countable formation-closed fragment.
+* {forward}`FirstOrder.Language.Theoryω.isolatesIn_of_realized_in_every_countable_model`: a partial
+  type realized in every countable nonempty model of the theory is isolated.
+* {forward}`FirstOrder.Language.Theory.exists_countable_model_omitting`: the first-order omitting
+  types theorem.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 4.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 4.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971.
 -/
 
 public section
@@ -102,7 +105,7 @@ theorem ConsistencyProperty.exists_insert_not_mem_ofSatisfiable
 
 namespace Theoryω
 
-/-- **The omitting types theorem for a countable formation-closed fragment.** A satisfiable theory
+/-- *The omitting types theorem for a countable formation-closed fragment.* A satisfiable theory
 of sentences of the fragment has a countable nonempty model, in any universe, omitting any
 countable family of partial types in the fragment, none isolated over the theory in the fragment.
 Countability of the language follows from countability and formation closure of the fragment. -/
@@ -157,10 +160,10 @@ end Theoryω
 
 namespace Theory
 
-/-- **The first-order omitting types theorem.** Over a language with countably many function and
-relation symbols, a satisfiable first-order theory `T` has a countable nonempty model, in any
+/-- *The first-order omitting types theorem.* Over a language with countably many function and
+relation symbols, a satisfiable first-order theory {lean}`T` has a countable nonempty model, in any
 universe, omitting any countable family of first-order partial types none of which is isolated
-modulo `T` by a first-order formula. -/
+modulo {lean}`T` by a first-order formula. -/
 theorem exists_countable_model_omitting [Countable (Σ l, L.Functions l)]
     [Countable (Σ l, L.Relations l)] {T : L.Theory} (hT : T.IsSatisfiable)
     {ι : Type*} [Countable ι] {n : ι → ℕ} (p : ∀ i, Set (L.BoundedFormula Empty (n i)))

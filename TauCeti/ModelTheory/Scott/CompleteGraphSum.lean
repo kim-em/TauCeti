@@ -9,9 +9,12 @@ public import TauCeti.ModelTheory.Scott.Rank
 public import TauCeti.ModelTheory.BackAndForth.Graph
 public import Mathlib.Combinatorics.SimpleGraph.Sum
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The internal Scott rank of `K₂ ⊔ K₃`
+# The internal Scott rank of $`K_2 \sqcup K_3`
 
 The disjoint union of a complete graph on two vertices and a complete graph on three vertices is
 a structure that is not homogeneous: two vertices agree at back-and-forth level one without lying
@@ -19,8 +22,8 @@ in one automorphism orbit. Its internal Scott rank is therefore larger than the 
 
 * At level one all vertices are back-and-forth equivalent: every vertex has a neighbour and a
   non-neighbour, so no single round separates them.
-* At level two a vertex of `K₂` is separated from a vertex of `K₃`: after a neighbour of the `K₃`
-  vertex is chosen, a common neighbour of both exists in `K₃` but not in `K₂`.
+* At level two a vertex of $`K_2` is separated from a vertex of $`K_3`: after a neighbour of the
+  $`K_3` vertex is chosen, a common neighbour of both exists in $`K_3` but not in $`K_2`.
 * At level two the back-and-forth class of every tuple is its automorphism orbit: equivalence at
   level two preserves the equality pattern and the component of every entry, and a permutation of
   each component realizes any such matching.
@@ -28,23 +31,27 @@ in one automorphism orbit. Its internal Scott rank is therefore larger than the 
 Hence every vertex has orbit rank two, every tuple has orbit rank at most two, and the internal
 Scott rank is three.
 
-The graph is `completeGraph (Fin 2) ⊕g completeGraph (Fin 3)`, a structure in the language of
-graphs through `SimpleGraph.structure`.
+The graph is
+$`\operatorname{completeGraph}(\operatorname{Fin}(2)) \oplus_g \operatorname{completeGraph}(\operatorname{Fin}(3))`,
+a structure in the language of graphs through {name}`SimpleGraph.structure`.
 
 ## Main results
 
-* `TauCeti.bfEquiv_two_iff_exists_equiv_completeGraph_two_sum_three`: tuples are equivalent at
-  level two exactly when an automorphism carries one to the other.
-* `TauCeti.orbitRank_completeGraph_two_sum_three`: every vertex has orbit rank two.
-* `TauCeti.internalScottRank_completeGraph_two_sum_three`: the internal Scott rank is three.
+* {forward}`TauCeti.bfEquiv_two_iff_exists_equiv_completeGraph_two_sum_three`: tuples are equivalent
+  at level two exactly when an automorphism carries one to the other.
+* {forward}`TauCeti.orbitRank_completeGraph_two_sum_three`: every vertex has orbit rank two.
+* {forward}`TauCeti.internalScottRank_completeGraph_two_sum_three`: the internal Scott rank is
+  three.
 
 ## References
 
-* Cameron Freer's `cameronfreer/infinitary-logic`, checkpoint
-  `9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, `scripts/check_orbit_rank_regressions.lean`
-  proves the lower bound for this graph, and `graph_internalScottRank` in
-  `scripts/check_rank_comparison_regressions.lean` computes an exact internal Scott rank for a
-  different graph. Here the upper bound comes from the automorphism description of level two.
+* Cameron Freer's [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+  checkpoint
+  [9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+  the source's orbit-rank regression script proves the lower bound for this graph, and the
+  source's internal Scott rank computation for graphs in its rank-comparison regression script
+  computes an exact internal Scott rank for a different graph. Here the upper bound comes from the
+  automorphism description of level two.
 -/
 
 public section
@@ -56,28 +63,28 @@ namespace TauCeti
 open FirstOrder FirstOrder.Language Fin
 open SimpleGraph (completeGraph)
 
-/-- The graph `K₂ ⊔ K₃` on `Fin 2 ⊕ Fin 3`, abbreviated within this file. -/
+/-- The graph $`K_2 \sqcup K_3` on {lean}`Fin 2 ⊕ Fin 3`, abbreviated within this file. -/
 private abbrev K : SimpleGraph (Fin 2 ⊕ Fin 3) := completeGraph (Fin 2) ⊕g completeGraph (Fin 3)
 
 private local instance : Language.graph.Structure (Fin 2 ⊕ Fin 3) := K.structure
 
-/-- Two vertices of `K₂ ⊔ K₃` are adjacent exactly when they are distinct and lie in the same
-component. -/
+/-- Two vertices of $`K_2 \sqcup K_3` are adjacent exactly when they are distinct and lie in the
+same component. -/
 private theorem adj_iff (x y : Fin 2 ⊕ Fin 3) : K.Adj x y ↔ x ≠ y ∧ x.isLeft = y.isLeft := by
   rcases x with x | x <;> rcases y with y | y <;> simp
 
 private local instance : DecidableRel K.Adj := fun x y => decidable_of_iff _ (adj_iff x y).symm
 
-/-- The finite combinatorics behind the level-two separation: from a vertex `p` of `K₂` move to
-its neighbour `p'`; whatever neighbour `y` of a vertex `q` of `K₃` answers, some common neighbour
-`z` of `q` and `y` has no matching common neighbour of `p` and `p'`. -/
+/-- The finite combinatorics behind the level-two separation: from a vertex {lean}`p` of $`K_2` move
+to its neighbour $`p'`; whatever neighbour $`y` of a vertex {lean}`q` of $`K_3` answers, some common
+neighbour $`z` of {lean}`q` and $`y` has no matching common neighbour of {lean}`p` and $`p'`. -/
 private theorem separation : ∀ p q : Fin 2 ⊕ Fin 3, p.isLeft → q.isLeft = false →
     ∃ p', K.Adj p p' ∧ ∀ y, K.Adj q y → ∃ z, ∀ x,
       (K.Adj p x ↔ K.Adj q z) → (K.Adj p' x ↔ K.Adj y z) → False := by
   decide
 
-/-- For any two vertices `v` and `w`, every vertex `x` has a counterpart `y` standing to `w` as
-`x` stands to `v`: equal, adjacent, or neither. -/
+/-- For any two vertices {lean}`v` and {lean}`w`, every vertex {lean}`x` has a counterpart $`y`
+standing to {lean}`w` as {lean}`x` stands to {lean}`v`: equal, adjacent, or neither. -/
 private theorem exists_response : ∀ v w x : Fin 2 ⊕ Fin 3, ∃ y,
     (v = x ↔ w = y) ∧ (K.Adj v x ↔ K.Adj w y) := by
   decide
@@ -93,7 +100,7 @@ private theorem bfEquiv_zero_snoc_iff (v w x y : Fin 2 ⊕ Fin 3) :
   revert v w x y
   decide
 
-/-- All vertices of `K₂ ⊔ K₃` are back-and-forth equivalent at level one. -/
+/-- All vertices of $`K_2 \sqcup K_3` are back-and-forth equivalent at level one. -/
 private theorem bfEquiv_one (v w : Fin 2 ⊕ Fin 3) :
     BFEquiv (L := Language.graph) (1 : Ordinal.{o}) 1 ![v] ![w] := by
   rw [← zero_add (1 : Ordinal.{o}), BFEquiv.add_one]
@@ -105,7 +112,7 @@ private theorem bfEquiv_one (v w : Fin 2 ⊕ Fin 3) :
   · obtain ⟨x, hx⟩ := exists_response w v y
     exact ⟨x, (bfEquiv_zero_snoc_iff v w x y).mpr ⟨hx.1.symm, hx.2.symm⟩⟩
 
-/-- Equivalence at level two keeps every entry of a tuple in the component `K₂`. -/
+/-- Equivalence at level two keeps every entry of a tuple in the component $`K_2`. -/
 private theorem isLeft_of_bfEquiv_two {n : ℕ} {a b : Fin n → Fin 2 ⊕ Fin 3}
     (h : BFEquiv (L := Language.graph) (2 : Ordinal.{o}) n a b) (i : Fin n)
     (ha : (a i).isLeft) : (b i).isLeft := by
@@ -133,7 +140,7 @@ private theorem isLeft_eq_of_bfEquiv_two {n : ℕ} {a b : Fin n → Fin 2 ⊕ Fi
     (a i).isLeft = (b i).isLeft :=
   Bool.eq_iff_iff.mpr ⟨isLeft_of_bfEquiv_two h i, isLeft_of_bfEquiv_two h.symm i⟩
 
-/-- Tuples of `K₂ ⊔ K₃` are back-and-forth equivalent at level two exactly when some
+/-- Tuples of $`K_2 \sqcup K_3` are back-and-forth equivalent at level two exactly when some
 automorphism carries one to the other. -/
 theorem bfEquiv_two_iff_exists_equiv_completeGraph_two_sum_three {n : ℕ}
     (a b : Fin n → Fin 2 ⊕ Fin 3) :
@@ -150,7 +157,7 @@ theorem bfEquiv_two_iff_exists_equiv_completeGraph_two_sum_three {n : ℕ}
         rw [adj_iff, adj_iff, σ.injective.ne_iff, hσc x, hσc y] }
   exact ⟨e.toLanguageEquiv, funext fun i => (e.toLanguageEquiv_apply (a i)).trans (hσ i)⟩
 
-/-- Every tuple of `K₂ ⊔ K₃` is orbit-stable at level two. -/
+/-- Every tuple of $`K_2 \sqcup K_3` is orbit-stable at level two. -/
 private theorem two_mem_orbitStable {n : ℕ} (a : Fin n → Fin 2 ⊕ Fin 3) :
     (2 : Ordinal) ∈ orbitStable (L := Language.graph) a := by
   rw [mem_orbitStable_iff]
@@ -158,7 +165,7 @@ private theorem two_mem_orbitStable {n : ℕ} (a : Fin n → Fin 2 ⊕ Fin 3) :
   obtain ⟨σ, rfl⟩ := (bfEquiv_two_iff_exists_equiv_completeGraph_two_sum_three a b).mp h
   exact σ.bfEquiv β a
 
-/-- Every vertex of `K₂ ⊔ K₃` has orbit rank two: all vertices agree at level one, while
+/-- Every vertex of $`K_2 \sqcup K_3` has orbit rank two: all vertices agree at level one, while
 level two separates the two components. -/
 theorem orbitRank_completeGraph_two_sum_three (v : Fin 2 ⊕ Fin 3) :
     letI := (completeGraph (Fin 2) ⊕g completeGraph (Fin 3)).structure
@@ -172,7 +179,7 @@ theorem orbitRank_completeGraph_two_sum_three (v : Fin 2 ⊕ Fin 3) :
     exacts [⟨.inr 0, by simp⟩, ⟨.inl 0, by simp⟩]
   exact hw (isLeft_eq_of_bfEquiv_two (h ![w] (bfEquiv_one v w) 2) 0)
 
-/-- The internal Scott rank of `K₂ ⊔ K₃` is three. -/
+/-- The internal Scott rank of $`K_2 \sqcup K_3` is three. -/
 theorem internalScottRank_completeGraph_two_sum_three :
     letI := (completeGraph (Fin 2) ⊕g completeGraph (Fin 3)).structure
     internalScottRank (L := Language.graph) (Fin 2 ⊕ Fin 3) = 3 := by

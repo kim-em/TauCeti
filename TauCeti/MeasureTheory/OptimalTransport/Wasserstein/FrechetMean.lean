@@ -8,28 +8,32 @@ module
 public import TauCeti.MeasureTheory.Measure.FrechetMean.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet barycenters of finitely supported laws on the Wasserstein space
 
-Let `μ j` be finitely many points of the Wasserstein space `P_p(X)` and `w j` nonnegative weights.
-The `p`-Fréchet power functional of the finitely supported law `∑ j, w j • δ_{μ j}` on `P_p(X)` is
-the weighted `p`-Wasserstein cost `z ↦ ∑ j, w j * W_p(z, μ j) ^ p`, which is finite on `P_p(X)`.
-So over a Polish space and for `1 ≤ p < ∞`, where `P_p(X)` is a Borel space, the Fréchet
-barycenters of `∑ j, w j • δ_{μ j}` are exactly the minimizers of that cost over `P_p(X)`.
+Let $`\mu j` be finitely many points of the Wasserstein space $`P_p(X)` and $`w(j)` nonnegative
+weights. The $`p`-Fréchet power functional of the finitely supported law
+$`\sum_j w(j) \bullet \delta_{\mu(j)}` on $`P_p(X)` is the weighted $`p`-Wasserstein cost
+$`z \mapsto \sum_j w(j) \, W_p(z, \mu(j))^p`, which is finite on $`P_p(X)`. So over a Polish space
+and for $`1 \le p < \infty`, where $`P_p(X)` is a Borel space, the Fréchet barycenters of
+$`\sum_j w(j) \bullet \delta_{\mu(j)}` are exactly the minimizers of that cost over $`P_p(X)`.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.isFrechetBarycenter_sum_smul_dirac_iff_isMinOn` — on a Polish space,
-  the Fréchet barycenters of `∑ j, w j • δ_{μ j}` on `P_p(X)` are the minimizers over `P_p(X)` of
-  the weighted `p`-Wasserstein cost.
-* `TauCeti.WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_of_isFrechetBarycenter` — on a
-  Polish space, a barycenter in `P_p(X)` of `∑ j, w j • δ_{μ j}` minimizes the weighted cost over
-  all laws;
-* `TauCeti.WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_univ_iff` and
-  `TauCeti.WassersteinSpace.existsUnique_isMinOn_sum_mul_wassersteinEDist_rpow_of_existsUnique` —
-  when at least one weight is nonzero, minimizers over `ProbabilityMeasure X` coincide with
-  `p`-Fréchet barycenters in `P_p(X)`.
+* {forward}`TauCeti.WassersteinSpace.isFrechetBarycenter_sum_smul_dirac_iff_isMinOn` — on a Polish
+  space, the Fréchet barycenters of $`\sum_j w(j) \bullet \delta_{\mu(j)}` on $`P_p(X)` are the
+  minimizers over $`P_p(X)` of the weighted $`p`-Wasserstein cost.
+* {forward}`TauCeti.WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_of_isFrechetBarycenter` —
+  on a Polish space, a barycenter in $`P_p(X)` of $`\sum_j w(j) \bullet \delta_{\mu(j)}` minimizes
+  the weighted cost over all laws;
+* {forward}`TauCeti.WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_univ_iff` and
+  {forward}`TauCeti.WassersteinSpace.existsUnique_isMinOn_sum_mul_wassersteinEDist_rpow_of_existsUnique`
+  — when at least one weight is nonzero, minimizers over {name}`MeasureTheory.ProbabilityMeasure` X
+  coincide with $`p`-Fréchet barycenters in $`P_p(X)`.
 -/
 
 public section
@@ -44,11 +48,12 @@ namespace TauCeti
 variable {J X : Type*} [Fintype J] [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [CompleteSpace X] {w : J → ℝ≥0} {p : ℝ≥0∞}
 
-/-- **Fréchet barycenters of a finitely supported law on `P_p(X)`.** On a Polish metric space and
-for `1 ≤ p < ∞`, a point `ν` of the Wasserstein space `P_p(X)` is a `p`-Fréchet barycenter of
-`∑ j, w j • δ_{μ j}` exactly when it minimizes the weighted `p`-Wasserstein cost
-`z ↦ ∑ j, w j * W_p(z, μ j) ^ p` over `P_p(X)`. That cost is finite on `P_p(X)`, so the finiteness
-condition in the definition of a barycenter holds automatically. -/
+/-- *Fréchet barycenters of a finitely supported law on $`P_p(X)`.* On a Polish metric space and for
+$`1 \le p < \infty`, a point {lean}`ν` of the Wasserstein space $`P_p(X)` is a {lean}`p`-Fréchet
+barycenter of $`\sum_j w(j) \bullet \delta_{\mu(j)}` exactly when it minimizes the weighted
+{lean}`p`-Wasserstein cost $`z \mapsto \sum_j w(j) \, W_p(z, \mu(j))^p` over $`P_p(X)`. That cost is
+finite on $`P_p(X)`, so the finiteness condition in the definition of a barycenter holds
+automatically. -/
 theorem WassersteinSpace.isFrechetBarycenter_sum_smul_dirac_iff_isMinOn [Fact (1 ≤ p)]
     (hp_top : p ≠ ∞) (μ : J → WassersteinSpace p X) (ν : WassersteinSpace p X) :
     IsFrechetBarycenter p (∑ j, w j • Measure.dirac (μ j)) ν ↔
@@ -74,10 +79,11 @@ theorem WassersteinSpace.isFrechetBarycenter_sum_smul_dirac_iff_isMinOn [Fact (1
     isMinOn_univ_iff]
   simp only [hF]
 
-/-- **A barycenter in `P_p(X)` minimizes over all probability laws.** On a Polish metric space and
-for `1 ≤ p < ∞`, a `p`-Fréchet barycenter `ν` in `P_p(X)` of the finitely supported law
-`∑ j, w j • δ_{μ j}` minimizes the weighted `p`-Wasserstein cost
-`ν' ↦ ∑ j, w j * W_p(ν', μ j) ^ p` over all probability laws `ν'` on `X`, not only over `P_p(X)`.
+/-- *A barycenter in $`P_p(X)` minimizes over all probability laws.* On a Polish metric space and
+for $`1 \le p < \infty`, a {lean}`p`-Fréchet barycenter {lean}`ν` in $`P_p(X)` of the finitely
+supported law $`\sum_j w(j) \bullet \delta_{\mu(j)}` minimizes the weighted {lean}`p`-Wasserstein
+cost $`\nu' \mapsto \sum_j w(j) \, W_p(\nu', \mu(j))^p` over all probability laws $`\nu'` on
+{lean}`X`, not only over $`P_p(X)`.
 -/
 theorem WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_of_isFrechetBarycenter
     [Fact (1 ≤ p)] (hp_top : p ≠ ∞) {μ : J → WassersteinSpace p X}
@@ -103,11 +109,12 @@ theorem WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_of_isFrechetBaryc
   have hz := isMinOn_iff.1 hmin (WassersteinSpace.mk ⟨ν', hν'⟩ hmom) (mem_univ _)
   rwa [hcoe] at hz
 
-/-- **Minimizers over `ProbabilityMeasure X` are Fréchet barycenters in `P_p(X)`.** On a Polish
-metric space and for `1 ≤ p < ∞`, when at least one weight `w j₀` is nonzero, a probability measure
-`ν : ProbabilityMeasure X` minimizes `ν' ↦ ∑ j, w j * W_p(ν', μ j) ^ p` over all of
-`ProbabilityMeasure X` if and only if `ν` arises from a `p`-Fréchet barycenter of
-`∑ j, w j • δ_{μ j}` in `P_p(X)`. -/
+/-- *Minimizers over {lean}`ProbabilityMeasure X` are Fréchet barycenters in $`P_p(X)`.* On a Polish
+metric space and for $`1 \le p < \infty`, when at least one weight {lean}`w j₀` is nonzero, a
+probability measure {lean}`ν : ProbabilityMeasure X` minimizes
+$`\nu' \mapsto \sum_j w(j) \, W_p(\nu', \mu(j))^p` over all of {lean}`ProbabilityMeasure X` if and
+only if {lean}`ν` arises from a {lean}`p`-Fréchet barycenter of
+$`\sum_j w(j) \bullet \delta_{\mu(j)}` in $`P_p(X)`. -/
 theorem WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_univ_iff [Fact (1 ≤ p)]
     (hp_top : p ≠ ∞) {μ : J → WassersteinSpace p X} {j₀ : J} (hj₀ : w j₀ ≠ 0)
     (ν : ProbabilityMeasure X) :
@@ -134,10 +141,11 @@ theorem WassersteinSpace.isMinOn_sum_mul_wassersteinEDist_rpow_univ_iff [Fact (1
       hp_top hbary
     exact isMinOn_iff.2 fun ν' _ ↦ isMinOn_iff.1 hmin (ν' : Measure X) ν'.prop
 
-/-- **Unique Fréchet barycenter in `P_p(X)` implies unique minimizer over `ProbabilityMeasure X`.**
-On a Polish metric space and for `1 ≤ p < ∞`, if at least one weight `w j₀` is nonzero and
-`∑ j, w j • δ_{μ j}` has a unique `p`-Fréchet barycenter in `P_p(X)`, then exactly one probability
-measure minimizes `ν' ↦ ∑ j, w j * W_p(ν', μ j) ^ p` over `ProbabilityMeasure X`. -/
+/-- *Unique Fréchet barycenter in $`P_p(X)` implies unique minimizer over
+{lean}`ProbabilityMeasure X`.* On a Polish metric space and for $`1 \le p < \infty`, if at least one
+weight {lean}`w j₀` is nonzero and $`\sum_j w(j) \bullet \delta_{\mu(j)}` has a unique
+{lean}`p`-Fréchet barycenter in $`P_p(X)`, then exactly one probability measure minimizes
+$`\nu' \mapsto \sum_j w(j) \, W_p(\nu', \mu(j))^p` over {lean}`ProbabilityMeasure X`. -/
 theorem WassersteinSpace.existsUnique_isMinOn_sum_mul_wassersteinEDist_rpow_of_existsUnique
     [Fact (1 ≤ p)] (hp_top : p ≠ ∞) {μ : J → WassersteinSpace p X} {j₀ : J} (hj₀ : w j₀ ≠ 0)
     (huniq : ∃! ν : WassersteinSpace p X,

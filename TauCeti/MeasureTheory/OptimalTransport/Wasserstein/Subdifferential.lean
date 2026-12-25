@@ -16,95 +16,109 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.InteractionEner
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein subdifferential
 
-Let `E` be a separable Hilbert space and `φ : P₂(E) → EReal` an energy on the quadratic
-Wasserstein space. A vector field `ξ ∈ L²(μ; E)` is a *(Fréchet) subgradient* of `φ` at a law `μ`
-of finite energy if, as `ν → μ` in `P₂(E)`,
+Let $`E` be a separable Hilbert space and $`\varphi : P_2(E) \to \operatorname{EReal}` an energy on
+the quadratic Wasserstein space. A vector field $`\xi \in L^2(\mu; E)` is a _(Fréchet) subgradient_
+of $`\varphi` at a law $`\mu` of finite energy if, as $`\nu \to \mu` in $`P_2(E)`,
 
-`φ ν ≥ φ μ + ∫ ⟪ξ x, y - x⟫ dγ(x, y) + o(W₂(μ, ν))`
+$`\varphi(\nu) \ge \varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma(x, y) + o(W_2(\mu, \nu))`
 
-for every optimal coupling `γ` of `μ` and `ν` for the quadratic cost. The set of subgradients is the
-*Wasserstein subdifferential* `∂φ(μ) ⊆ L²(μ; E)` (`TauCeti.wassersteinSubdifferential`). It is the
-object through which Ambrosio, Gigli and Savaré describe Wasserstein gradient flows: the velocity
-field of a gradient flow of `φ` lies in `-∂φ(μ_t)`, and the element of minimal norm of `∂φ(μ)` plays
-the role of the gradient. When `E` is finite-dimensional and `μ` is absolutely continuous with
-respect to Lebesgue measure, the optimal coupling is unique and induced by a transport map `t_μ^ν`
-(Brenier's theorem), and the pairing is `∫ ⟪ξ, t_μ^ν - id⟫ dμ`, as in the definition of
+for every optimal coupling $`\gamma` of $`\mu` and $`\nu` for the quadratic cost. The set of
+subgradients is the _Wasserstein subdifferential_ $`\partial\varphi(\mu) \subseteq L^2(\mu; E)`
+({forward}`TauCeti.wassersteinSubdifferential`). It is the object through which Ambrosio, Gigli and
+Savaré describe Wasserstein gradient flows: the velocity field of a gradient flow of $`\varphi` lies
+in $`-\partial\varphi(\mu_t)`, and the element of minimal norm of $`\partial\varphi(\mu)` plays the
+role of the gradient. When $`E` is finite-dimensional and $`\mu` is absolutely continuous with
+respect to Lebesgue measure, the optimal coupling is unique and induced by a transport map
+$`t_{\mu}^{\nu}` (Brenier's theorem), and the pairing is
+$`\int \langle \xi, t_{\mu}^{\nu} - \operatorname{id} \rangle \, d\mu`, as in the definition of
 Ambrosio–Gigli–Savaré for regular measures. Quantifying over every optimal coupling makes the
-definition meaningful for all laws of `P₂(E)`.
+definition meaningful for all laws of $`P_2(E)`.
 
-The little-o is written out: for every `ε > 0`, eventually as `ν → μ`, every optimal coupling `γ`
-satisfies `φ μ + ∫ ⟪ξ x, y - x⟫ dγ - ε W₂(μ, ν) ≤ φ ν`. The subdifferential is empty at laws of
-infinite energy.
+The little-o is written out: for every $`\varepsilon > 0`, eventually as $`\nu \to \mu`, every
+optimal coupling $`\gamma` satisfies
+$`\varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma - \varepsilon W_2(\mu, \nu) \le \varphi(\nu)`.
+The subdifferential is empty at laws of infinite energy.
 
-The pairing `∫ ⟪ξ x, y - x⟫ dγ` is the `L²(γ)` inner product of `ξ ∘ Prod.fst` with the
-displacement, whose `L²(γ)` norm is `W₂(μ, ν)` for an optimal `γ`. So it is linear in `ξ` and at
-most `‖ξ‖ W₂(μ, ν)` in absolute value. These two facts make `∂φ(μ)` a closed convex subset of the
-Hilbert space `L²(μ; E)`, so it has a unique element of minimal norm when it is nonempty, and they
-bound the descending slope: `|∂φ|(μ) ≤ ‖ξ‖` for every subgradient `ξ`.
+The pairing $`\int \langle \xi(x), y - x \rangle \, d\gamma` is the $`L^2(\gamma)` inner product of
+{forward_lean}`ξ ∘ Prod.fst` with the displacement, whose $`L^2(\gamma)` norm is $`W_2(\mu, \nu)`
+for an optimal $`\gamma`. So it is linear in $`\xi` and at most $`\|\xi\| W_2(\mu, \nu)` in absolute
+value. These two facts make $`\partial\varphi(\mu)` a closed convex subset of the Hilbert space
+$`L^2(\mu; E)`, so it has a unique element of minimal norm when it is nonempty, and they bound the
+descending slope: $`|\partial\varphi|(\mu) \le \|\xi\|` for every subgradient $`\xi`.
 
-For an energy that is `m`-convex along geodesics, the defining inequality improves from a local
-one with an error `o(W₂)` to a global one with the convexity term: at a law `μ` of finite energy,
-`ξ ∈ ∂φ(μ)` exactly when `φ ν ≥ φ μ + ∫ ⟪ξ x, y - x⟫ dγ + (m / 2) W₂(μ, ν)²` for every law `ν`
-and every optimal coupling `γ` of `μ` and `ν`. The proof applies the subgradient inequality at the
-laws `μ_t` along the interpolation of `γ`, joined to `μ` by the optimal couplings
-`(x, (1 - t) • x + t • y)₊ γ`, and lets `t → 0`. It uses convexity only along these
-interpolations, so the same characterization holds for an energy that is `m`-convex along every
-generalized geodesic based at `μ`, the convexity assumption of the theory of minimizing movements:
-the interpolation of `γ` is the generalized geodesic from `μ` to `ν` based at `μ` of the three-plan
-`(x, x, y)₊ γ`, whose endpoint coupling `γ` has quadratic cost `W₂(μ, ν)²`.
+For an energy that is $`m`-convex along geodesics, the defining inequality improves from a local one
+with an error $`o(W_2)` to a global one with the convexity term: at a law $`\mu` of finite energy,
+$`\xi \in \partial\varphi(\mu)` exactly when
+$`\varphi(\nu) \ge \varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma + (m / 2) W_2(\mu, \nu)^2`
+for every law $`\nu` and every optimal coupling $`\gamma` of $`\mu` and $`\nu`. The proof applies
+the subgradient inequality at the laws $`\mu_t` along the interpolation of $`\gamma`, joined to
+$`\mu` by the optimal couplings $`(x, (1 - t) \cdot x + t \cdot y)_+ \gamma`, and lets $`t \to 0`.
+It uses convexity only along these interpolations, so the same characterization holds for an energy
+that is $`m`-convex along every generalized geodesic based at $`\mu`, the convexity assumption of
+the theory of minimizing movements: the interpolation of $`\gamma` is the generalized geodesic from
+$`\mu` to $`\nu` based at $`\mu` of the three-plan $`(x, x, y)_+ \gamma`, whose endpoint coupling
+$`\gamma` has quadratic cost $`W_2(\mu, \nu)^2`.
 
-The basic example is the potential energy `ν ↦ ∫ V dν` of a differentiable `m`-strongly convex
-potential `V` whose gradient grows at most linearly: its gradient `∇V` is a subgradient at every
-law of `P₂(E)`, by the first-order condition `V y ≥ V x + ⟪∇V x, y - x⟫ + (m / 2) ‖y - x‖²`
-integrated against an optimal coupling (`StrongConvexOn.integral_add_add_le_of_isCoupling`
-integrates it against any coupling).
+The basic example is the potential energy $`\nu \mapsto \int V \, d\nu` of a differentiable
+$`m`-strongly convex potential $`V` whose gradient grows at most linearly: its gradient $`\nabla V`
+is a subgradient at every law of $`P_2(E)`, by the first-order condition
+$`V(y) \ge V(x) + \langle \nabla V(x), y - x \rangle + (m / 2) \|y - x\|^2` integrated against an
+optimal coupling ({forward}`StrongConvexOn.integral_add_add_le_of_isCoupling` integrates it against
+any coupling).
 
-The second example is the interaction energy `ν ↦ (1 / 2) ∫∫ w (x - y) dν(x) dν(y)` of a
-differentiable `m`-strongly convex `w`, for any real `m`, whose gradient grows at most linearly:
-its interaction gradient `x ↦ (1 / 2) ∫ (∇w (x - y) - ∇w (y - x)) dμ(y)` is a subgradient at every
-law `μ` of `P₂(E)`. The first-order inequality of the interaction energy along a coupling `γ`
-carries the remainder `(m / 4) ∫∫ ‖(x - y) - (x' - y')‖² dγ dγ`, whose double integral is twice the
-variance of the displacement `x - y` under `γ`, so at most `2 W₂(μ, ν)²` for an optimal `γ`. The
-remainder is therefore at least `(min m 0 / 2) W₂(μ, ν)²`, and the global subgradient inequality
-holds with the parameter `min m 0`.
+The second example is the interaction energy
+$`\nu \mapsto (1 / 2) \iint w(x - y) \, d\nu(x) \, d\nu(y)` of a differentiable $`m`-strongly convex
+$`w`, for any real $`m`, whose gradient grows at most linearly: its interaction gradient
+$`x \mapsto (1 / 2) \int (\nabla w(x - y) - \nabla w(y - x)) \, d\mu(y)` is a subgradient at every
+law $`\mu` of $`P_2(E)`. The first-order inequality of the interaction energy along a coupling
+$`\gamma` carries the remainder $`(m / 4) \iint \|(x - y) - (x' - y')\|^2 \, d\gamma \, d\gamma`,
+whose double integral is twice the variance of the displacement $`x - y` under $`\gamma`, so at most
+$`2 W_2(\mu, \nu)^2` for an optimal $`\gamma`. The remainder is therefore at least
+$`(\min m 0 / 2) W_2(\mu, \nu)^2`, and the global subgradient inequality holds with the parameter
+{forward_lean}`min m 0`.
 
 ## Main definitions
 
-* `TauCeti.wassersteinSubdifferential φ μ`: the set of subgradients of `φ` at `μ`, a subset of
-  `L²(μ; E)`.
+* {forward_lean}`TauCeti.wassersteinSubdifferential φ μ`: the set of subgradients of $`\varphi` at
+  $`\mu`, a subset of $`L^2(\mu; E)`.
 
 ## Main results
 
-* `TauCeti.convex_wassersteinSubdifferential` and `TauCeti.isClosed_wassersteinSubdifferential`:
-  the subdifferential is a closed convex subset of `L²(μ; E)`.
-* `TauCeti.existsUnique_mem_wassersteinSubdifferential_forall_norm_le`: a nonempty subdifferential
-  has a unique element of minimal norm.
-* `TauCeti.descendingSlope_le_of_mem_wassersteinSubdifferential`: the descending slope of `φ` at
-  `μ` is at most the norm of every subgradient.
-* `TauCeti.mem_wassersteinSubdifferential_of_forall_le`: a global subgradient inequality with a
-  quadratic error term gives a subgradient.
-* `TauCeti.add_le_of_mem_wassersteinSubdifferential`: a subgradient satisfies the global
-  subgradient inequality against every optimal coupling along whose interpolation `φ` is
-  `m`-convex.
-* `TauCeti.ConvexAlongGeodesics.mem_wassersteinSubdifferential_iff`: for an energy that is
-  `m`-convex along geodesics, at a law of finite energy, the subgradients are exactly the fields
-  satisfying the global subgradient inequality with the term `(m / 2) W₂(μ, ν)²`.
-* `TauCeti.ConvexAlongGeneralizedGeodesics.mem_wassersteinSubdifferential_iff`: the same
-  characterization for an energy that is `m`-convex along every generalized geodesic based at `μ`.
-* `TauCeti.IsCoupling.integral_inner_sub_congr_ae`: the pairing of a field with the displacement
-  of a coupling only depends on the field almost everywhere.
-* `StrongConvexOn.integral_add_add_le_of_isCoupling`: the first-order condition of an `m`-strongly
-  convex potential, integrated against a coupling.
-* `StrongConvexOn.mem_wassersteinSubdifferential_potentialEnergy` and
-  `StrongConvexOn.nonempty_wassersteinSubdifferential_potentialEnergy`: the gradient of an
-  `m`-strongly convex potential is a subgradient of its potential energy.
-* `StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy` and
-  `StrongConvexOn.nonempty_wassersteinSubdifferential_interactionEnergy`: the interaction gradient
-  of a semiconvex kernel is a subgradient of its interaction energy.
+* {forward}`TauCeti.convex_wassersteinSubdifferential` and
+  {forward}`TauCeti.isClosed_wassersteinSubdifferential`: the subdifferential is a closed convex
+  subset of $`L^2(\mu; E)`.
+* {forward}`TauCeti.existsUnique_mem_wassersteinSubdifferential_forall_norm_le`: a nonempty
+  subdifferential has a unique element of minimal norm.
+* {forward}`TauCeti.descendingSlope_le_of_mem_wassersteinSubdifferential`: the descending slope of
+  $`\varphi` at $`\mu` is at most the norm of every subgradient.
+* {forward}`TauCeti.mem_wassersteinSubdifferential_of_forall_le`: a global subgradient inequality
+  with a quadratic error term gives a subgradient.
+* {forward}`TauCeti.add_le_of_mem_wassersteinSubdifferential`: a subgradient satisfies the global
+  subgradient inequality against every optimal coupling along whose interpolation $`\varphi` is
+  $`m`-convex.
+* {forward}`TauCeti.ConvexAlongGeodesics.mem_wassersteinSubdifferential_iff`: for an energy that is
+  $`m`-convex along geodesics, at a law of finite energy, the subgradients are exactly the fields
+  satisfying the global subgradient inequality with the term $`(m / 2) W_2(\mu, \nu)^2`.
+* {forward}`TauCeti.ConvexAlongGeneralizedGeodesics.mem_wassersteinSubdifferential_iff`: the same
+  characterization for an energy that is $`m`-convex along every generalized geodesic based at
+  $`\mu`.
+* {forward}`TauCeti.IsCoupling.integral_inner_sub_congr_ae`: the pairing of a field with the
+  displacement of a coupling only depends on the field almost everywhere.
+* {forward}`StrongConvexOn.integral_add_add_le_of_isCoupling`: the first-order condition of an
+  $`m`-strongly convex potential, integrated against a coupling.
+* {forward}`StrongConvexOn.mem_wassersteinSubdifferential_potentialEnergy` and
+  {forward}`StrongConvexOn.nonempty_wassersteinSubdifferential_potentialEnergy`: the gradient of an
+  $`m`-strongly convex potential is a subgradient of its potential energy.
+* {forward}`StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy` and
+  {forward}`StrongConvexOn.nonempty_wassersteinSubdifferential_interactionEnergy`: the interaction
+  gradient of a semiconvex kernel is a subgradient of its interaction energy.
 
 ## References
 
@@ -128,11 +142,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
 variable {φ : WassersteinSpace 2 E → EReal} {μ : WassersteinSpace 2 E}
   {ξ : Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)}
 
-/-- The **Wasserstein subdifferential** `∂φ(μ)` of an energy `φ` on `P₂(E)` at a law `μ`: the set
-of fields `ξ ∈ L²(μ; E)` such that `φ μ` is finite and
-`φ ν ≥ φ μ + ∫ ⟪ξ x, y - x⟫ dγ(x, y) + o(W₂(μ, ν))` as `ν → μ`, for every optimal coupling `γ` of
-`μ` and `ν` for the quadratic cost. The little-o is written out: for every `ε > 0`, eventually as
-`ν → μ`, `φ μ + ∫ ⟪ξ x, y - x⟫ dγ - ε W₂(μ, ν) ≤ φ ν` for every such `γ`. -/
+/-- The *Wasserstein subdifferential* $`\partial\varphi(\mu)` of an energy {lean}`φ` on $`P_2(E)` at
+a law {lean}`μ`: the set of fields $`\xi \in L^2(\mu; E)` such that {lean}`φ μ` is finite and
+$`\varphi(\nu) \ge \varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma(x, y) + o(W_2(\mu, \nu))`
+as $`\nu \to \mu`, for every optimal coupling $`\gamma` of {lean}`μ` and $`\nu` for the quadratic
+cost. The little-o is written out: for every $`\varepsilon > 0`, eventually as $`\nu \to \mu`,
+$`\varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma - \varepsilon W_2(\mu, \nu) \le \varphi(\nu)`
+for every such $`\gamma`. -/
 def wassersteinSubdifferential (φ : WassersteinSpace 2 E → EReal) (μ : WassersteinSpace 2 E) :
     Set (Lp E 2 ((μ : ProbabilityMeasure E) : Measure E)) :=
   {ξ | φ μ ≠ ⊥ ∧ φ μ ≠ ⊤ ∧ ∀ ε > 0, ∀ᶠ ν : WassersteinSpace 2 E in 𝓝 μ, ∀ γ : Measure (E × E),
@@ -149,12 +165,12 @@ theorem mem_wassersteinSubdifferential_iff :
       φ μ + ((∫ z, ⟪ξ z.1, z.2 - z.1⟫ ∂γ - ε * dist μ ν : ℝ) : EReal) ≤ φ ν :=
   Iff.rfl
 
-/-- An energy with a subgradient at `μ` is not `⊥` there. -/
+/-- An energy with a subgradient at {lean}`μ` is not {lean}`(⊥ : EReal)` there. -/
 theorem ne_bot_of_mem_wassersteinSubdifferential (hξ : ξ ∈ wassersteinSubdifferential φ μ) :
     φ μ ≠ ⊥ :=
   hξ.1
 
-/-- An energy with a subgradient at `μ` is not `⊤` there. -/
+/-- An energy with a subgradient at {lean}`μ` is not {lean}`(⊤ : EReal)` there. -/
 theorem ne_top_of_mem_wassersteinSubdifferential (hξ : ξ ∈ wassersteinSubdifferential φ μ) :
     φ μ ≠ ⊤ :=
   hξ.2.1
@@ -181,7 +197,7 @@ theorem convex_wassersteinSubdifferential (φ : WassersteinSpace 2 E → EReal)
   · exact le_trans (add_le_add le_rfl (EReal.coe_le_coe_iff.2
       (by nlinarith [mul_le_mul_of_nonneg_left h hb]))) h₁
 
-/-- The Wasserstein subdifferential is closed in `L²(μ; E)`. -/
+/-- The Wasserstein subdifferential is closed in $`L^2(\mu; E)`. -/
 theorem isClosed_wassersteinSubdifferential (φ : WassersteinSpace 2 E → EReal)
     (μ : WassersteinSpace 2 E) : IsClosed (wassersteinSubdifferential φ μ) := by
   refine isClosed_of_closure_subset fun ξ hξ ↦ ?_
@@ -200,7 +216,7 @@ theorem isClosed_wassersteinSubdifferential (φ : WassersteinSpace 2 E → EReal
     exact hdist.le
   nlinarith [mul_le_mul_of_nonneg_right h₃ (dist_nonneg (x := μ) (y := ν))]
 
-/-- **Minimal selection.** A nonempty Wasserstein subdifferential has a unique element of minimal
+/-- *Minimal selection.* A nonempty Wasserstein subdifferential has a unique element of minimal
 norm. -/
 theorem existsUnique_mem_wassersteinSubdifferential_forall_norm_le
     (h : (wassersteinSubdifferential φ μ).Nonempty) :
@@ -224,8 +240,8 @@ theorem existsUnique_mem_wassersteinSubdifferential_forall_norm_le
   rw [← sub_eq_zero, ← norm_eq_zero]
   nlinarith [norm_nonneg (ξ' - ξ), norm_nonneg (ξ' + ξ), norm_nonneg ξ]
 
-/-- **The slope is at most the norm of a subgradient.** If `ξ ∈ ∂φ(μ)`, then the descending slope
-of `φ` at `μ` is at most `‖ξ‖`. -/
+/-- *The slope is at most the norm of a subgradient.* If $`\xi \in \partial\varphi(\mu)`, then the
+descending slope of {lean}`φ` at {lean}`μ` is at most $`\|\xi\|`. -/
 theorem descendingSlope_le_of_mem_wassersteinSubdifferential
     (hξ : ξ ∈ wassersteinSubdifferential φ μ) : descendingSlope φ μ ≤ ‖ξ‖ₑ := by
   refine ENNReal.le_of_forall_pos_le_add fun ε hε _ ↦ descendingSlope_le_of_eventually_le ?_
@@ -247,9 +263,11 @@ theorem descendingSlope_le_of_mem_wassersteinSubdifferential
   rw [EReal.real_coe_toENNReal, ENNReal.ofReal_mul (by positivity), edist_dist,
     ENNReal.ofReal_add (norm_nonneg _) ε.coe_nonneg, ofReal_norm, ENNReal.ofReal_coe_nnreal]
 
-/-- **A global subgradient inequality gives a subgradient.** If `φ μ` is finite and, for some
-`m : ℝ`, `φ ν ≥ φ μ + ∫ ⟪ξ x, y - x⟫ dγ + (m / 2) W₂(μ, ν)²` for every law `ν` and every optimal
-coupling `γ` of `μ` and `ν`, then `ξ ∈ ∂φ(μ)`. -/
+/-- *A global subgradient inequality gives a subgradient.* If {lean}`φ μ` is finite and, for some
+$`m : \mathbb{R}`,
+$`\varphi(\nu) \ge \varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma + (m / 2) W_2(\mu, \nu)^2`
+for every law $`\nu` and every optimal coupling $`\gamma` of {lean}`μ` and $`\nu`, then
+$`\xi \in \partial\varphi(\mu)`. -/
 theorem mem_wassersteinSubdifferential_of_forall_le {m : ℝ} (hbot : φ μ ≠ ⊥) (htop : φ μ ≠ ⊤)
     (h : ∀ (ν : WassersteinSpace 2 E) (γ : Measure (E × E)),
       IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) γ
@@ -266,9 +284,10 @@ theorem mem_wassersteinSubdifferential_of_forall_le {m : ℝ} (hbot : φ μ ≠ 
   have hm : |m| * dist μ ν ≤ 2 * ε := by nlinarith
   nlinarith [neg_abs_le m, mul_le_mul_of_nonneg_right hm hd]
 
-/-- The real inequality behind the subgradient inequality along geodesics: if for every `ε > 0`
-some `t ∈ (0, min 1 ε]` satisfies `r + t A - ε t d ≤ (1 - t) r + t s - (m / 2) t (1 - t) d²`, then
-`r + A + (m / 2) d² ≤ s`. -/
+/-- The real inequality behind the subgradient inequality along geodesics: if for every
+$`\varepsilon > 0` some $`t \in (0, \min 1 \varepsilon]` satisfies
+$`r + t A - \varepsilon t d \le (1 - t) r + t s - (m / 2) t (1 - t) d^2`, then
+$`r + A + (m / 2) d^2 \le s`. -/
 private theorem add_add_le_of_forall_exists_le {r s A d m : ℝ} (hd : 0 ≤ d)
     (h : ∀ ε > 0, ∃ t ∈ Ioc (0 : ℝ) 1, t ≤ ε ∧
       r + (t * A - ε * (t * d)) ≤ (1 - t) * r + t * s - m / 2 * t * (1 - t) * d ^ 2) :
@@ -289,9 +308,10 @@ private theorem add_add_le_of_forall_exists_le {r s A d m : ℝ} (hd : 0 ≤ d)
     nlinarith [abs_nonneg m]
   nlinarith [abs_nonneg m, sq_nonneg d]
 
-/-- Let `c` be the interpolation of an optimal coupling `γ` of `μ` and `ν`, joined to `μ` by the
-optimal couplings `(x, (1 - t) • x + t • y)₊ γ`. If `ξ ∈ ∂φ(μ)`, then for every `ε > 0` the
-subgradient inequality with error `ε W₂` holds at some `c t` with `0 < t ≤ min 1 ε`. -/
+/-- Let {lean}`c` be the interpolation of an optimal coupling {lean}`γ` of {lean}`μ` and {lean}`ν`,
+joined to {lean}`μ` by the optimal couplings $`(x, (1 - t) \cdot x + t \cdot y)_+ \gamma`. If
+$`\xi \in \partial\varphi(\mu)`, then for every $`\varepsilon > 0` the subgradient inequality with
+error $`\varepsilon W_2` holds at some $`c(t)` with $`0 < t \le \min 1 \varepsilon`. -/
 private theorem exists_le_apply_of_mem_wassersteinSubdifferential {ν : WassersteinSpace 2 E}
     {γ : Measure (E × E)} {c : ℝ → WassersteinSpace 2 E}
     (hξ : ξ ∈ wassersteinSubdifferential φ μ) (hc : IsGeodesicSegment c μ ν)
@@ -316,11 +336,13 @@ private theorem exists_le_apply_of_mem_wassersteinSubdifferential {ν : Wasserst
   have := hball (by rwa [dist_comm, hdist]) _ (hopt t ht)
   rwa [(hopt t ht).toIsCoupling.integral_inner_map_smul_add_smul, hdist] at this
 
-/-- **The subgradient inequality along a convex interpolation.** Let `ξ ∈ ∂φ(μ)` and let `γ` be
-an optimal coupling of `μ` and `ν` for the quadratic cost. Suppose that, when `φ ν ≠ ⊤`, `φ` is
-`m`-convex along every geodesic segment `c` from `μ` to `ν` whose laws `c t`, for `t ∈ [0, 1]`,
-are the laws of `(1 - t) • x + t • y` under `γ`. Then
-`φ ν ≥ φ μ + ∫ ⟪ξ x, y - x⟫ dγ + (m / 2) W₂(μ, ν)²`. -/
+/-- *The subgradient inequality along a convex interpolation.* Let $`\xi \in \partial\varphi(\mu)`
+and let {lean}`γ` be an optimal coupling of {lean}`μ` and {lean}`ν` for the quadratic cost. Suppose
+that, when {lean}`φ ν ≠ ⊤`, {lean}`φ` is {lean}`m`-convex along every geodesic segment $`c` from
+{lean}`μ` to {lean}`ν` whose laws $`c(t)`, for $`t \in [0, 1]`, are the laws of
+$`(1 - t) \cdot x + t \cdot y` under {lean}`γ`. Then
+$`\varphi(\nu) \ge \varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma + (m / 2) W_2(\mu, \nu)^2`.
+-/
 theorem add_le_of_mem_wassersteinSubdifferential {m : ℝ}
     (hξ : ξ ∈ wassersteinSubdifferential φ μ) {ν : WassersteinSpace 2 E} {γ : Measure (E × E)}
     (hγ : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) γ
@@ -358,10 +380,10 @@ theorem add_le_of_mem_wassersteinSubdifferential {m : ℝ}
   rw [hr, hs, ← EReal.coe_mul, ← EReal.coe_mul, ← EReal.coe_add, ← EReal.coe_sub] at hup
   exact ⟨t, ht, htε, EReal.coe_le_coe_iff.1 (hlow.trans hup)⟩
 
-/-- **Subgradients of energies convex along geodesics.** If `φ` is `m`-convex along geodesics of
-`P₂(E)` and `φ μ` is finite, then `ξ ∈ ∂φ(μ)` exactly when
-`φ ν ≥ φ μ + ∫ ⟪ξ x, y - x⟫ dγ + (m / 2) W₂(μ, ν)²` for every law `ν` and every optimal coupling
-`γ` of `μ` and `ν`. -/
+/-- *Subgradients of energies convex along geodesics.* If {lean}`φ` is {lean}`m`-convex along
+geodesics of $`P_2(E)` and {lean}`φ μ` is finite, then $`\xi \in \partial\varphi(\mu)` exactly when
+$`\varphi(\nu) \ge \varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma + (m / 2) W_2(\mu, \nu)^2`
+for every law $`\nu` and every optimal coupling $`\gamma` of {lean}`μ` and $`\nu`. -/
 theorem ConvexAlongGeodesics.mem_wassersteinSubdifferential_iff {m : ℝ}
     (hφ : ConvexAlongGeodesics m φ) (hbot : φ μ ≠ ⊥) (htop : φ μ ≠ ⊤) :
     ξ ∈ wassersteinSubdifferential φ μ ↔ ∀ (ν : WassersteinSpace 2 E) (γ : Measure (E × E)),
@@ -371,11 +393,13 @@ theorem ConvexAlongGeodesics.mem_wassersteinSubdifferential_iff {m : ℝ}
   exact ⟨fun hξ ν γ hγ ↦ add_le_of_mem_wassersteinSubdifferential hξ hγ fun hν c hc _ ↦
     convexAlongGeodesics_def.1 hφ htop hν hc, mem_wassersteinSubdifferential_of_forall_le hbot htop⟩
 
-/-- **Subgradients of energies convex along generalized geodesics.** If `φ` is `m`-convex along
-every generalized geodesic based at `μ` and `φ μ` is finite, then `ξ ∈ ∂φ(μ)` exactly when
-`φ ν ≥ φ μ + ∫ ⟪ξ x, y - x⟫ dγ + (m / 2) W₂(μ, ν)²` for every law `ν` and every optimal coupling
-`γ` of `μ` and `ν`. The interpolation of `γ` is the generalized geodesic from `μ` to `ν` based at
-`μ` of the three-plan `(x, x, y)₊ γ`, whose endpoint coupling is `γ` itself. -/
+/-- *Subgradients of energies convex along generalized geodesics.* If {lean}`φ` is {lean}`m`-convex
+along every generalized geodesic based at {lean}`μ` and {lean}`φ μ` is finite, then
+$`\xi \in \partial\varphi(\mu)` exactly when
+$`\varphi(\nu) \ge \varphi(\mu) + \int \langle \xi(x), y - x \rangle \, d\gamma + (m / 2) W_2(\mu, \nu)^2`
+for every law $`\nu` and every optimal coupling $`\gamma` of {lean}`μ` and $`\nu`. The interpolation
+of $`\gamma` is the generalized geodesic from {lean}`μ` to $`\nu` based at {lean}`μ` of the
+three-plan $`(x, x, y)_+ \gamma`, whose endpoint coupling is $`\gamma` itself. -/
 theorem ConvexAlongGeneralizedGeodesics.mem_wassersteinSubdifferential_iff {m : ℝ}
     (hφ : ConvexAlongGeneralizedGeodesics m φ μ) (hbot : φ μ ≠ ⊥) (htop : φ μ ≠ ⊤) :
     ξ ∈ wassersteinSubdifferential φ μ ↔ ∀ (ν : WassersteinSpace 2 E) (γ : Measure (E × E)),
@@ -396,8 +420,9 @@ theorem ConvexAlongGeneralizedGeodesics.mem_wassersteinSubdifferential_iff {m : 
   rwa [hsnd, ← WassersteinSpace.dist_sq_eq_integral hγ] at ht'
 
 omit [CompleteSpace E] [BorelSpace E] [SecondCountableTopology E] in
-/-- The pairing `∫ ⟪f x, y - x⟫ dγ(x, y)` against a coupling `γ` of `ρ` and `ρ'` depends only on
-the class of `f` modulo `ρ`-almost everywhere equality. -/
+/-- The pairing $`\int \langle f(x), y - x \rangle \, d\gamma(x, y)` against a coupling {lean}`γ` of
+{lean}`ρ` and {lean}`ρ'` depends only on the class of {lean}`f` modulo {lean}`ρ`-almost everywhere
+equality. -/
 theorem IsCoupling.integral_inner_sub_congr_ae {ρ ρ' : Measure E} {γ : Measure (E × E)}
     {f g : E → E} (hγ : IsCoupling γ ρ ρ') (hfg : f =ᵐ[ρ] g) :
     ∫ z, ⟪f z.1, z.2 - z.1⟫ ∂γ = ∫ z, ⟪g z.1, z.2 - z.1⟫ ∂γ := by
@@ -410,11 +435,12 @@ section PotentialEnergy
 
 variable {V : E → ℝ} {m C : ℝ}
 
-/-- **The first-order condition of a strongly convex potential along a coupling.** Let `V` be a
-differentiable `m`-strongly convex potential whose gradient grows at most linearly,
-`‖∇V x‖ ≤ C (1 + ‖x‖)`, and let `ξ ∈ L²(μ; E)` equal `∇V` almost everywhere. For every coupling `γ`
-of `μ` with a law `ν` of `P₂(E)`,
-`∫ V dν ≥ ∫ V dμ + ∫ ⟪ξ x, y - x⟫ dγ + (m / 2) ∫ ‖x - y‖² dγ`. -/
+/-- *The first-order condition of a strongly convex potential along a coupling.* Let {lean}`V` be a
+differentiable {lean}`m`-strongly convex potential whose gradient grows at most linearly,
+$`\|\nabla V x\| \le C (1 + \|x\|)`, and let $`\xi \in L^2(\mu; E)` equal $`\nabla V` almost
+everywhere. For every coupling {lean}`γ` of {lean}`μ` with a law {lean}`ν` of $`P_2(E)`,
+$`\int V \, d\nu \ge \int V \, d\mu + \int \langle \xi(x), y - x \rangle \, d\gamma + (m / 2) \int \|x - y\|^2 \, d\gamma`.
+-/
 theorem _root_.StrongConvexOn.integral_add_add_le_of_isCoupling
     (hV : StrongConvexOn univ m V) (hVd : Differentiable ℝ V)
     (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖))
@@ -457,10 +483,11 @@ theorem _root_.StrongConvexOn.integral_add_add_le_of_isCoupling
     norm_sub_rev] at this
   simpa only [Pi.add_apply, add_assoc] using this
 
-/-- **The gradient of a strongly convex potential is a subgradient of its potential energy.** Let
-`V` be a differentiable `m`-strongly convex potential whose gradient grows at most linearly,
-`‖∇V x‖ ≤ C (1 + ‖x‖)`. At every law `μ` of `P₂(E)`, every field `ξ ∈ L²(μ; E)` equal to `∇V`
-almost everywhere is a subgradient of the potential energy `ν ↦ ∫ V dν`. -/
+/-- *The gradient of a strongly convex potential is a subgradient of its potential energy.* Let
+{lean}`V` be a differentiable {lean}`m`-strongly convex potential whose gradient grows at most
+linearly, $`\|\nabla V x\| \le C (1 + \|x\|)`. At every law {lean}`μ` of $`P_2(E)`, every field
+$`\xi \in L^2(\mu; E)` equal to $`\nabla V` almost everywhere is a subgradient of the potential
+energy $`\nu \mapsto \int V \, d\nu`. -/
 theorem _root_.StrongConvexOn.mem_wassersteinSubdifferential_potentialEnergy
     (hV : StrongConvexOn univ m V) (hVd : Differentiable ℝ V)
     (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖))
@@ -476,9 +503,9 @@ theorem _root_.StrongConvexOn.mem_wassersteinSubdifferential_potentialEnergy
   rw [WassersteinSpace.dist_sq_eq_integral hγ]
   exact hV.integral_add_add_le_of_isCoupling hVd hV' hξ hγ.toIsCoupling
 
-/-- The potential energy of a differentiable `m`-strongly convex potential whose gradient grows at
-most linearly has a nonempty Wasserstein subdifferential at every law of `P₂(E)`: it contains the
-class of `∇V` in `L²(μ; E)`. -/
+/-- The potential energy of a differentiable {lean}`m`-strongly convex potential whose gradient
+grows at most linearly has a nonempty Wasserstein subdifferential at every law of $`P_2(E)`: it
+contains the class of $`\nabla V` in $`L^2(\mu; E)`. -/
 theorem _root_.StrongConvexOn.nonempty_wassersteinSubdifferential_potentialEnergy
     (hV : StrongConvexOn univ m V) (hVd : Differentiable ℝ V)
     (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖)) (μ : WassersteinSpace 2 E) :
@@ -497,11 +524,12 @@ section InteractionEnergy
 
 variable {w : E → ℝ} {m C : ℝ}
 
-/-- **The interaction gradient is a subgradient of the interaction energy.** Let `w` be a
-differentiable `m`-strongly convex function, for any real `m`, whose gradient grows at most
-linearly, `‖∇w z‖ ≤ C (1 + ‖z‖)`. At every law `μ` of `P₂(E)`, every field `ξ ∈ L²(μ; E)` equal
-almost everywhere to the interaction gradient `x ↦ (1 / 2) ∫ (∇w (x - y) - ∇w (y - x)) dμ(y)` is a
-subgradient of the interaction energy `ν ↦ (1 / 2) ∫∫ w (x - y) dν(x) dν(y)`. -/
+/-- *The interaction gradient is a subgradient of the interaction energy.* Let {lean}`w` be a
+differentiable {lean}`m`-strongly convex function, for any real {lean}`m`, whose gradient grows at
+most linearly, $`\|\nabla w z\| \le C (1 + \|z\|)`. At every law {lean}`μ` of $`P_2(E)`, every field
+$`\xi \in L^2(\mu; E)` equal almost everywhere to the interaction gradient
+$`x \mapsto (1 / 2) \int (\nabla w(x - y) - \nabla w(y - x)) \, d\mu(y)` is a subgradient of the
+interaction energy $`\nu \mapsto (1 / 2) \iint w(x - y) \, d\nu(x) \, d\nu(y)`. -/
 theorem _root_.StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy
     (hw : StrongConvexOn univ m w) (hwd : Differentiable ℝ w)
     (hw' : ∀ x, ‖gradient w x‖ ≤ C * (1 + ‖x‖))
@@ -542,9 +570,9 @@ theorem _root_.StrongConvexOn.mem_wassersteinSubdifferential_interactionEnergy
   · rw [min_eq_right hm]
     nlinarith
 
-/-- The interaction energy of a differentiable `m`-strongly convex kernel `w (x - y)`, for any real
-`m`, whose gradient grows at most linearly has a nonempty Wasserstein subdifferential at every law
-of `P₂(E)`: it contains the class of the interaction gradient in `L²(μ; E)`. -/
+/-- The interaction energy of a differentiable {lean}`m`-strongly convex kernel $`w(x - y)`, for any
+real {lean}`m`, whose gradient grows at most linearly has a nonempty Wasserstein subdifferential at
+every law of $`P_2(E)`: it contains the class of the interaction gradient in $`L^2(\mu; E)`. -/
 theorem _root_.StrongConvexOn.nonempty_wassersteinSubdifferential_interactionEnergy
     (hw : StrongConvexOn univ m w) (hwd : Differentiable ℝ w)
     (hw' : ∀ x, ‖gradient w x‖ ≤ C * (1 + ‖x‖)) (μ : WassersteinSpace 2 E) :

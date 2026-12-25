@@ -10,26 +10,31 @@ public import Mathlib.Data.Fin.Tuple.Basic
 public import TauCeti.Data.Fin.Tuple.Basic
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 
+set_option doc.verso true
+
 /-!
 # Ordinal back-and-forth equivalence
 
-`BFEquiv α n a b` compares finite tuples at ordinal depth `α`. At zero it is atomic-type
-agreement; a successor retains the previous level and requires matching one-element extensions
-in both directions; a limit requires every earlier level. Keeping the previous level prevents
-empty structures with different nullary relations from becoming equivalent at a successor.
+{forward_lean (ns := TauCeti)}`BFEquiv α n a b` compares finite tuples at ordinal depth $`\alpha`.
+At zero it is atomic-type agreement; a successor retains the previous level and requires matching
+one-element extensions in both directions; a limit requires every earlier level. Keeping the
+previous level prevents empty structures with different nullary relations from becoming
+equivalent at a successor.
 
-The equivalence laws and lowering of the ordinal are the basic tools for internal stabilization
-and for the characteristic formulas of tuples. No countability or nonemptiness is assumed.
-As with `SameAtomicType`, the language is required to be relational, so the initial level
-compares all atomic formulas.
+The equivalence laws and lowering of the ordinal are the basic tools for internal stabilization and
+for the characteristic formulas of tuples. No countability or nonemptiness is assumed. As with
+{name (full := TauCeti.SameAtomicType)}`SameAtomicType`, the language is required to be relational,
+so the initial level compares all atomic formulas.
 
-The recursion follows Cameron Freer's `cameronfreer/infinitary-logic`,
-`InfinitaryLogic/Scott/BackAndForth.lean`. Here the ordinal universe is independent of the
-universes of the structures.
+The recursion follows Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Scott/BackAndForth.lean](https://github.com/cameronfreer/infinitary-logic/blob/main/InfinitaryLogic/Scott/BackAndForth.lean).
+Here the ordinal universe is independent of the universes of the structures.
 
-For a family of structures `M i`, `i : ι`, `bfTupleSetoid L M α n` packages equivalence at depth
-`α` as an equivalence relation on the pointed tuples `⟨i, a⟩` with `a : Fin n → M i`, comparing
-tuples across all members of the family.
+For a family of structures $`M(i)`, $`i : \iota`, {forward}`TauCeti.bfTupleSetoid` packages
+equivalence at depth $`\alpha` as an equivalence relation on the pointed tuples
+$`\langle i, a\rangle` with $`a : \operatorname{Fin}(n) \to M(i)`, comparing tuples across all
+members of the family.
 -/
 
 public section
@@ -193,8 +198,9 @@ theorem comp {α : Ordinal.{o}} (h : BFEquiv (L := L) α n a b) {m : ℕ}
 theorem symm_iff (α : Ordinal.{o}) (a : Fin n → M) (b : Fin n → N) :
     BFEquiv (L := L) α n a b ↔ BFEquiv (L := L) α n b a := ⟨symm, symm⟩
 
-/-- Equivalence at depth `β + k` extends along any `k` further elements of the first structure to
-equivalence at depth `β`: `k` forth steps match them with elements of the second structure. -/
+/-- Equivalence at depth $`\beta + k` extends along any {lean}`k` further elements of the first
+structure to equivalence at depth {lean}`β`: {lean}`k` forth steps match them with elements of the
+second structure. -/
 theorem exists_bfEquiv_append {β : Ordinal.{o}} {m : ℕ} {a : Fin m → M} {b : Fin m → N}
     (k : ℕ) (h : BFEquiv (L := L) (β + k) m a b) (x : Fin k → M) :
     ∃ y : Fin k → N, BFEquiv (L := L) β (m + k) (append a x) (append b y) := by
@@ -254,17 +260,17 @@ section Family
 variable {ι : Type x} {M : ι → Type w} [∀ i, L.Structure (M i)]
 
 variable (L M) in
-/-- Back-and-forth equivalence at depth `α` of pointed `n`-tuples of the family `M`: the pointed
-tuples `⟨i, a⟩` and `⟨j, b⟩` are related when `a` in `M i` and `b` in `M j` are back-and-forth
-equivalent at depth `α`. -/
+/-- Back-and-forth equivalence at depth {lean}`α` of pointed {lean}`n`-tuples of the family
+{lean}`M`: the pointed tuples $`\langle i, a\rangle` and $`\langle j, b\rangle` are related when
+$`a` in $`M(i)` and $`b` in $`M(j)` are back-and-forth equivalent at depth {lean}`α`. -/
 def bfTupleSetoid (α : Ordinal.{o}) (n : ℕ) : Setoid (Σ i, Fin n → M i) where
   r x y := BFEquiv (L := L) α n x.2 y.2
   iseqv := ⟨fun x => BFEquiv.refl α x.2, BFEquiv.symm, BFEquiv.trans⟩
 
 variable {α : Ordinal.{o}} {n : ℕ}
 
-/-- Two pointed tuples are related at depth `α` exactly when their tuples are back-and-forth
-equivalent at depth `α`. -/
+/-- Two pointed tuples are related at depth {lean}`α` exactly when their tuples are back-and-forth
+equivalent at depth {lean}`α`. -/
 @[simp]
 theorem bfTupleSetoid_apply {x y : Σ i, Fin n → M i} :
     bfTupleSetoid L M α n x y ↔ BFEquiv (L := L) α n x.2 y.2 :=
@@ -274,7 +280,7 @@ theorem bfTupleSetoid_apply {x y : Σ i, Fin n → M i} :
 theorem bfTupleSetoid_anti (n : ℕ) : Antitone (bfTupleSetoid L M · n : Ordinal.{o} → _) :=
   fun _ _ hαβ _ _ h => BFEquiv.mono h hαβ
 
-/-- Lifting the ordinal depth across universes does not change `bfTupleSetoid`. -/
+/-- Lifting the ordinal depth across universes does not change {name}`bfTupleSetoid`. -/
 @[simp]
 theorem bfTupleSetoid_lift (α : Ordinal.{o}) (n : ℕ) :
     bfTupleSetoid L M (Ordinal.lift.{o'} α) n = bfTupleSetoid L M α n := by

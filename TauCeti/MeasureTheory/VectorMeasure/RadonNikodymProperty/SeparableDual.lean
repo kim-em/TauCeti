@@ -11,55 +11,60 @@ import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import TauCeti.Analysis.Normed.Module.Dual.Separable
 import TauCeti.MeasureTheory.Function.AEAdditiveFamily
 import TauCeti.MeasureTheory.MeasurableSpace.DualTests
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable dual spaces have the Radon–Nikodým property
 
-Let `X` be a real or complex normed space whose dual `X⋆` is separable. This file proves that
-`X⋆`, regarded as a real normed space, has the Radon–Nikodým property with respect to every
-σ-finite measure, and in particular has the intrinsic Radon–Nikodým property. Thus, for a
-separable dual such as `ℓ¹ = c₀⋆` and a σ-finite measure `μ`, every vector measure of finite
-variation whose variation is absolutely continuous with respect to `μ` has a Bochner density with
-respect to `μ`. In the duality theory of Bochner
-spaces this is the hypothesis on `X⋆` under which, for `1 ≤ p < ∞` and a σ-finite measure `μ`,
-functionals on `Lᵖ(μ; X)` are represented by `L^q(μ; X⋆)` densities, where `1/p + 1/q = 1`.
+Let $`X` be a real or complex normed space whose dual $`X^\star` is separable. This file proves that
+$`X^\star`, regarded as a real normed space, has the Radon–Nikodým property with respect to every
+σ-finite measure, and in particular has the intrinsic Radon–Nikodým property. Thus, for a separable
+dual such as $`\ell^1 = c_0^\star` and a σ-finite measure $`\mu`, every vector measure of finite
+variation whose variation is absolutely continuous with respect to $`\mu` has a Bochner density with
+respect to $`\mu`. In the duality theory of Bochner spaces this is the hypothesis on $`X^\star`
+under which, for $`1 \le p < \infty` and a σ-finite measure $`\mu`, functionals on $`L^p(\mu; X)`
+are represented by $`L^q(\mu; X^\star)` densities, where $`1/p + 1/q = 1`.
 
-The main step is a bounded version on a finite measure space, stated for the dual of a real
-normed space: a vector measure `m` with `‖m A‖ ≤ C ν(A)` has a strongly measurable density `φ`
-with `‖φ s‖ ≤ C` everywhere (`TauCeti.exists_density_strongDual_of_norm_le`).
+The main step is a bounded version on a finite measure space, stated for the dual of a real normed
+space: a vector measure $`m` with $`\|m A\| \le C \nu(A)` has a strongly measurable density
+$`\varphi` with $`\|\varphi s\| \le C` everywhere
+({forward}`TauCeti.exists_density_strongDual_of_norm_le`).
 
-For each `x` in the predual, the scalar measure `A ↦ m A x` has a Radon–Nikodým derivative
-`gₓ` with `|gₓ| ≤ C ‖x‖` almost everywhere, and `x ↦ gₓ` is additive up to null sets. The predual
-is separable (`TauCeti.separableSpace_of_separableSpace_strongDual`), so a countable dense additive
-subgroup gives a single null set off which `x ↦ gₓ s` is additive and bounded on that subgroup.
-There it extends to a functional `φ s` of norm at most `C`
-(`TauCeti.exists_strongDual_ae_eq_apply`). The evaluations of `φ` are measurable,
-and the dual is separable, so Pettis' measurability theorem makes `φ` strongly measurable; it is
-then a Bochner density of `m`.
+For each $`x` in the predual, the scalar measure $`A \mapsto m A x` has a Radon–Nikodým derivative
+$`g_x` with $`|g_x| \le C \|x\|` almost everywhere, and $`x \mapsto g_x` is additive up to null
+sets. The predual is separable ({name}`TauCeti.separableSpace_of_separableSpace_strongDual`), so a
+countable dense additive subgroup gives a single null set off which $`x \mapsto g_x s` is additive
+and bounded on that subgroup. There it extends to a functional $`\varphi s` of norm at most $`C`
+({name}`TauCeti.exists_strongDual_ae_eq_apply`). The evaluations of $`\varphi` are measurable, and
+the dual is separable, so Pettis' measurability theorem makes $`\varphi` strongly measurable; it is
+then a Bochner density of $`m`.
 
-A general vector measure `m` of finite variation is dominated by its variation `|m|`, so it has
-a bounded density with respect to `|m|`; if `|m| ≪ μ` for a σ-finite `μ`, multiplying by
-`d|m|/dμ` gives a density with respect to `μ`.
+A general vector measure $`m` of finite variation is dominated by its variation $`|m|`, so it has
+a bounded density with respect to $`|m|`; if $`|m| \ll \mu` for a σ-finite $`\mu`, multiplying by
+$`d|m|/d\mu` gives a density with respect to $`\mu`.
 
-For a complex space `X`, taking real parts is an isometric real-linear equivalence from the
-complex dual onto the dual of the underlying real space (`(StrongDual.extendRCLikeₗᵢ).symm`).
-Both duals are therefore separable together, and the Radon–Nikodým property, which only concerns
-the real structure, passes from one to the other (`ContinuousLinearEquiv.hasRNPWith_iff`).
+For a complex space $`X`, taking real parts is an isometric real-linear equivalence from the complex
+dual onto the dual of the underlying real space ({name}`LinearIsometryEquiv.symm` of
+{name}`StrongDual.extendRCLikeₗᵢ`). Both duals are therefore separable together, and the
+Radon–Nikodým property, which only concerns the real structure, passes from one to the other
+({name}`ContinuousLinearEquiv.hasRNPWith_iff`).
 
 ## Main declarations
 
-* `TauCeti.exists_density_strongDual_of_norm_le`: bounded densities for measures with values in
-  the dual of a real normed space, dominated by a finite measure.
-* `MeasureTheory.Measure.hasRNPWith_strongDual_of_separable`: a separable dual space has the
-  Radon–Nikodým property with respect to every σ-finite measure.
-* `TauCeti.hasRNP_strongDual_of_separable`: a separable dual space has the Radon–Nikodým
+* {forward}`TauCeti.exists_density_strongDual_of_norm_le`: bounded densities for measures with
+  values in the dual of a real normed space, dominated by a finite measure.
+* {forward}`MeasureTheory.Measure.hasRNPWith_strongDual_of_separable`: a separable dual space has
+  the Radon–Nikodým property with respect to every σ-finite measure.
+* {forward}`TauCeti.hasRNP_strongDual_of_separable`: a separable dual space has the Radon–Nikodým
   property.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American Mathematical
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American Mathematical
   Society, 1977, Chapter III, §3, Theorem 1 (the Dunford–Pettis theorem).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Theorem 1.3.21.
 -/
 
@@ -72,9 +77,10 @@ namespace TauCeti
 
 variable {S X : Type*} [MeasurableSpace S] [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The evaluations `A ↦ m A x` of a dual-valued measure dominated by `C` times a finite measure
-`ν` have Radon–Nikodým derivatives `g x` with respect to `ν`. They are additive in `x` and bounded
-by `C ‖x‖` up to null sets, the exceptional sets depending on `x`. -/
+/-- The evaluations $`A \mapsto m A x` of a dual-valued measure dominated by {lean}`C` times a
+finite measure {lean}`ν` have Radon–Nikodým derivatives $`g(x)` with respect to {lean}`ν`. They are
+additive in $`x` and bounded by $`C \|x\|` up to null sets, the exceptional sets depending on $`x`.
+-/
 private theorem exists_scalar_densities {ν : Measure S} [IsFiniteMeasure ν]
     {m : VectorMeasure S (StrongDual ℝ X)} {C : ℝ≥0}
     (hm : ∀ A, MeasurableSet A → ‖m A‖ ≤ C * ν.real A) :
@@ -117,10 +123,10 @@ private theorem exists_scalar_densities {ν : Measure S} [IsFiniteMeasure ν]
   rw [norm_neg] at h₂
   exact abs_le.2 ⟨by linarith, h₁⟩
 
-/-- **Bounded densities in a separable dual.** Let `X` be a real normed space with separable
-dual. A dual-valued vector measure dominated by `C` times a finite measure `ν`, in the sense that
-`‖m A‖ ≤ C ν(A)` for every measurable `A`, has a `ν`-integrable density bounded by `C`
-everywhere. -/
+/-- *Bounded densities in a separable dual.* Let {lean}`X` be a real normed space with separable
+dual. A dual-valued vector measure dominated by {lean}`C` times a finite measure {lean}`ν`, in the
+sense that $`\|m A\| \le C \nu(A)` for every measurable $`A`, has a {lean}`ν`-integrable density
+bounded by {lean}`C` everywhere. -/
 theorem exists_density_strongDual_of_norm_le [SeparableSpace (StrongDual ℝ X)] {ν : Measure S}
     [IsFiniteMeasure ν] {m : VectorMeasure S (StrongDual ℝ X)} {C : ℝ≥0}
     (hm : ∀ A, MeasurableSet A → ‖m A‖ ≤ C * ν.real A) :
@@ -151,7 +157,7 @@ open TauCeti
 
 variable {S 𝕜 X : Type*} [MeasurableSpace S] [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **Separable dual spaces have the Radon–Nikodým property** with respect to every σ-finite
+/-- *Separable dual spaces have the Radon–Nikodým property* with respect to every σ-finite
 measure. The dual may be taken over real or complex scalars; in either case it is regarded as a
 real normed space. -/
 theorem hasRNPWith_strongDual_of_separable [SeparableSpace (StrongDual 𝕜 X)] (μ : Measure S)
@@ -175,7 +181,7 @@ namespace TauCeti
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **Separable dual spaces have the Radon–Nikodým property.** The dual may be taken over real
+/-- *Separable dual spaces have the Radon–Nikodým property.* The dual may be taken over real
 or complex scalars; in either case it is regarded as a real normed space. -/
 theorem hasRNP_strongDual_of_separable [SeparableSpace (StrongDual 𝕜 X)] :
     HasRNP (StrongDual 𝕜 X) :=

@@ -6,54 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Counting.Scattered.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration at back-and-forth levels
 
-A set `C` of relational configurations on `ℕ` is *concentrated at back-and-forth levels* when, at
-every countable level `α`, some configuration `k` (the centre, possibly outside `C`, possibly
-depending on `α`) has all but countably many isomorphism classes of `C` inside its level-`α`
-class. The members of `C` off the centre's class meet only countably many isomorphism classes.
+A set $`C` of relational configurations on $`\mathbb{N}` is _concentrated at back-and-forth levels_
+when, at every countable level $`\alpha`, some configuration $`k` (the centre, possibly outside
+$`C`, possibly depending on $`\alpha`) has all but countably many isomorphism classes of $`C` inside
+its level-$`\alpha` class. The members of $`C` off the centre's class meet only countably many
+isomorphism classes.
 
 Concentration is the combinatorial shape of minimally uncountable classes of models, in which
 every sentence cut has a side meeting countably many isomorphism classes (Montalbán, Chapter XII).
 This file proves the facts about concentration that need no descriptive set theory.
 
-* A concentrated set is back-and-forth scattered: at level `α`, the members of `C` on the centre's
-  class give one level class, and the countably many isomorphism classes off it give countably
-  many more, since isomorphism refines every level.
+* A concentrated set is back-and-forth scattered: at level $`\alpha`, the members of $`C` on the
+  centre's class give one level class, and the countably many isomorphism classes off it give
+  countably many more, since isomorphism refines every level.
 * A set meeting countably many isomorphism classes is concentrated, with any centre.
-* **One side is small.** If `B ⊆ C` is saturated in `C` at a single countable level `α` (every
-  member of `C` that is `α`-equivalent to a member of `B` lies in `B`) and `C` is concentrated,
-  then `B` or `C \ B` meets only countably many isomorphism classes. If a member of `B` lies in
-  the centre's class at level `α`, then all of `C \ B` lies off it; otherwise all of `B` does.
+* *One side is small.* If $`B \subseteq C` is saturated in $`C` at a single countable level
+  $`\alpha` (every member of $`C` that is $`\alpha`-equivalent to a member of $`B` lies in $`B`) and
+  $`C` is concentrated, then $`B` or $`C \setminus B` meets only countably many isomorphism classes.
+  If a member of $`B` lies in the centre's class at level $`\alpha`, then all of $`C \setminus B`
+  lies off it; otherwise all of $`B` does.
 
-No definability or invariance of `C`, and no countability of the language, is assumed.
+No definability or invariance of $`C`, and no countability of the language, is assumed.
 
 ## Main definitions
 
-* `TauCeti.ConcentratedAtBFLevels C`: at every countable level, all but countably many isomorphism
-  classes of `C` lie in one level class.
+* {forward}`TauCeti.ConcentratedAtBFLevels` $`C`: at every countable level, all but countably many
+  isomorphism classes of $`C` lie in one level class.
 
 ## Main results
 
-* `TauCeti.ConcentratedAtBFLevels.mono`: subsets of concentrated sets are concentrated.
-* `TauCeti.ConcentratedAtBFLevels.of_countable_isoClasses`: countably many isomorphism classes
-  give a concentrated set.
-* `TauCeti.ConcentratedAtBFLevels.bfScattered`: a concentrated set is back-and-forth scattered.
-* `TauCeti.ConcentratedAtBFLevels.countable_isoClasses_or_of_saturated`: one side of a split
-  saturated at a countable level meets countably many isomorphism classes.
+* {forward}`TauCeti.ConcentratedAtBFLevels.mono`: subsets of concentrated sets are concentrated.
+* {forward}`TauCeti.ConcentratedAtBFLevels.of_countable_isoClasses`: countably many isomorphism
+  classes give a concentrated set.
+* {forward}`TauCeti.ConcentratedAtBFLevels.bfScattered`: a concentrated set is back-and-forth
+  scattered.
+* {forward}`TauCeti.ConcentratedAtBFLevels.countable_isoClasses_or_of_saturated`: one side of a
+  split saturated at a countable level meets countably many isomorphism classes.
 
 ## References
 
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2, Chapter XII
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Part 2, Chapter XII
   (minimally uncountable and minimally unbounded sentences).
-* Concentration, the passage to scatteredness and the one-side-small argument are also formalized
-  in Cameron Freer's `cameronfreer/infinitary-logic`,
-  `InfinitaryLogic/Descriptive/BFConcentration.lean` (checkpoint `518a366`, Apache-2.0), whose
-  definition and proof plan are followed here. Here the counting statements are phrased through
-  the restricted quotients used by `TauCeti.BFScattered`, and the saturation hypothesis of the
-  one-side-small argument is one-sided.
+* Concentration, the passage to scatteredness and the one-side-small argument are also formalized in
+  Cameron Freer's [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+  [InfinitaryLogic/Descriptive/BFConcentration.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/Descriptive/BFConcentration.lean)
+  (checkpoint [518a366](https://github.com/cameronfreer/infinitary-logic/commit/518a366),
+  Apache-2.0), whose definition and proof plan are followed here. Here the counting statements are
+  phrased through the restricted quotients used by {name}`TauCeti.BFScattered`, and the saturation
+  hypothesis of the one-side-small argument is one-sided.
 -/
 
 public section
@@ -68,15 +75,15 @@ open RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {B C K : Set (RelationalConfiguration L ℕ)}
 
-/-- A set `C` of configurations on `ℕ` is *concentrated at back-and-forth levels* when, at every
-countable level `α`, some configuration `k` has the property that the members of `C` not
-`α`-equivalent to `k` meet only countably many isomorphism classes. The centre `k` may lie outside
-`C` and may depend on `α`. -/
+/-- A set {lean}`C` of configurations on $`\mathbb{N}` is _concentrated at back-and-forth levels_
+when, at every countable level $`\alpha`, some configuration $`k` has the property that the members
+of {lean}`C` not $`\alpha`-equivalent to $`k` meet only countably many isomorphism classes. The
+centre $`k` may lie outside {lean}`C` and may depend on $`\alpha`. -/
 def ConcentratedAtBFLevels (C : Set (RelationalConfiguration L ℕ)) : Prop :=
   ∀ α : Ordinal.{0}, α < ω₁ → ∃ k : RelationalConfiguration L ℕ,
     (Quotient.mk (isoSetoid L ℕ) '' {c ∈ C | ¬ bfEquivSetoid L ℕ α c k}).Countable
 
-/-- Unfolding lemma for `TauCeti.ConcentratedAtBFLevels`. -/
+/-- Unfolding lemma for {name}`TauCeti.ConcentratedAtBFLevels`. -/
 theorem concentratedAtBFLevels_iff : ConcentratedAtBFLevels C ↔
     ∀ α : Ordinal.{0}, α < ω₁ → ∃ k : RelationalConfiguration L ℕ,
       (Quotient.mk (isoSetoid L ℕ) '' {c ∈ C | ¬ bfEquivSetoid L ℕ α c k}).Countable :=
@@ -99,9 +106,10 @@ theorem of_countable_isoClasses
   exact fun _ _ => ⟨RelationalConfiguration.mk fun _ => false,
     hC.mono (image_mono fun _ hc => hc.1)⟩
 
-/-- **A concentrated set is back-and-forth scattered.** At a countable level `α` with centre
-`k`, the members of `C` that are `α`-equivalent to `k` form one level class, and the remaining
-members meet countably many isomorphism classes, each contained in a single level class. -/
+/-- *A concentrated set is back-and-forth scattered.* At a countable level {lean}`α` with centre
+$`k`, the members of {lean}`C` that are {lean}`α`-equivalent to $`k` form one level class, and the
+remaining members meet countably many isomorphism classes, each contained in a single level class.
+-/
 theorem bfScattered (hC : ConcentratedAtBFLevels C) : BFScattered C := by
   refine bfScattered_iff_countable_image.2 fun α hα => ?_
   obtain ⟨k, hk⟩ := hC α hα
@@ -116,9 +124,10 @@ theorem bfScattered (hC : ConcentratedAtBFLevels C) : BFScattered C := by
   · exact Or.inl (Quotient.sound hck)
   · exact Or.inr ⟨c, ⟨hc, hck⟩, rfl⟩
 
-/-- **One side of a saturated split is small.** Let `C` be concentrated and `B ⊆ C` saturated in
-`C` at a countable level `α`: every member of `C` that is `α`-equivalent to a member of `B` lies
-in `B`. Then `B` or `C \ B` meets only countably many isomorphism classes. -/
+/-- *One side of a saturated split is small.* Let {lean}`C` be concentrated and $`B \subseteq C`
+saturated in {lean}`C` at a countable level {lean}`α`: every member of {lean}`C` that is
+{lean}`α`-equivalent to a member of {lean}`B` lies in {lean}`B`. Then {lean}`B` or {lean}`C \ B`
+meets only countably many isomorphism classes. -/
 theorem countable_isoClasses_or_of_saturated (hC : ConcentratedAtBFLevels C) (hBC : B ⊆ C)
     {α : Ordinal.{0}} (hα : α < ω₁)
     (hsat : ∀ b ∈ B, ∀ c ∈ C, bfEquivSetoid L ℕ α b c → c ∈ B) :

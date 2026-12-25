@@ -8,31 +8,36 @@ module
 public import TauCeti.GroupTheory.FreeGroup.EqIneqSystem.Basic
 public import TauCeti.GroupTheory.GroupAlgGeom.FormalSolution
 public import TauCeti.ModelTheory.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sentences true in a free group and formal solutions
 
-Let `G` be a nonabelian free group, for instance the free group `F(A)` on an alphabet with at
-least two letters, and let `σ` be a sentence of the group language with coefficients `A`,
-interpreted in `G` by a map `c : A → G`, that is equivalent in `G` to
-`∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1} (w = 1)` for a single word `w`. Every positive sentence has such
-a normal form when `c` takes two letters to non-commuting elements
-(`FirstOrder.Language.group.exists_word_realize_sentence_iff_forallExistsAlt`). Then `σ` is true
-in `G` exactly when the equation `w = 1` has a formal solution: words `q i` in
-`G[x₀, …, x_{k-1}]` that involve only the coefficients and `x₀, …, x_i`, with `w(x, q) = 1`.
-One direction is specialisation of the formal solution, the other is Merzljakov's theorem.
+Let $`G` be a nonabelian free group, for instance the free group $`F(A)` on an alphabet with at
+least two letters, and let $`\sigma` be a sentence of the group language with coefficients $`A`,
+interpreted in $`G` by a map $`c : A \to G`, that is equivalent in $`G` to
+$`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1}\, (w = 1)` for a single word
+$`w`. Every positive sentence has such a normal form when $`c` takes two letters to non-commuting
+elements
+({name (scope := "TauCeti.ModelTheory.Algebra.Group.Positive")}`FirstOrder.Language.group.exists_word_realize_sentence_iff_forallExistsAlt`).
+Then $`\sigma` is true in $`G` exactly when the equation $`w = 1` has a formal solution: words
+$`q_i` in $`G[x_0, \ldots, x_{k-1}]` that involve only the coefficients and $`x_0, \ldots, x_i`,
+with $`w(x, q) = 1`. One direction is specialisation of the formal solution, the other is
+Merzljakov's theorem.
 
 ## Main results
 
-* `FirstOrder.Language.group.realize_iff_exists_isFormalSolution`: a sentence with a normal form
-  `∀ x₀ ∃ y₀ … (w = 1)` in a nonabelian free group `G` is true in `G` exactly when `w = 1` has a
-  formal solution over `G`.
+* {forward}`FirstOrder.Language.group.realize_iff_exists_isFormalSolution`: a sentence with a normal
+  form $`\forall x_0\, \exists y_0 \ldots (w = 1)` in a nonabelian free group $`G` is true in $`G`
+  exactly when $`w = 1` has a formal solution over $`G`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.4, Merzljakov's theorem and Corollary 9.
-* G. S. Makanin, *Decidability of the universal and positive theories of a free group*,
+* G. S. Makanin, _Decidability of the universal and positive theories of a free group_,
   Math. USSR Izv. 25 (1985), §4, Lemma 5, and §5, Theorem 2.
 -/
 
@@ -46,15 +51,17 @@ variable {A : Type*}
 
 attribute [local instance] structureOfGroup
 
-/-- Let `G` be a nonabelian free group, `c : A → G` an interpretation of the coefficients, and
-`σ` a sentence of the group language with coefficients `A` that is equivalent in `G` to
-`∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1} (w = 1)` for a word `w` in the variables `x i`, `y i` and the
-letters of `A`. Then `σ` is true in `G` exactly when the equation `w = 1` over `G` has a formal
-solution in `G[x₀, …, x_{k-1}]`.
+/-- Let {lean}`G` be a nonabelian free group, $`c : A \to G` an interpretation of the coefficients,
+and {lean}`σ` a sentence of the group language with coefficients {lean}`A` that is equivalent in
+{lean}`G` to $`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1}\, (w = 1)` for a
+word {lean}`w` in the variables $`x_i`, $`y_i` and the letters of {lean}`A`. Then {lean}`σ` is true
+in {lean}`G` exactly when the equation $`w = 1` over {lean}`G` has a formal solution in
+$`G[x_0, \ldots, x_{k-1}]`.
 
-For a positive sentence `σ` and a map `c` sending two letters to non-commuting elements, a word `w`
-with the hypothesis `hw` is provided by `exists_word_realize_sentence_iff_forallExistsAlt` applied
-to `G`. -/
+For a positive sentence {lean}`σ` and a map {lean}`c` sending two letters to non-commuting elements,
+a word {lean}`w` with the hypothesis {lean}`hw` is provided by
+{name (scope := "TauCeti.ModelTheory.Algebra.Group.Positive")}`FirstOrder.Language.group.exists_word_realize_sentence_iff_forallExistsAlt`
+applied to {lean}`G`. -/
 theorem realize_iff_exists_isFormalSolution {G : Type*} [Group G] [IsFreeGroup G]
     (hG : ¬IsMulCommutative G) (c : A → G) {σ : Language.group[[A]].Sentence} {k : ℕ}
     {w : FreeGroup ((Fin k ⊕ Fin k) ⊕ A)} (hw : letI := Language.constantsOn.structure c; G ⊨ σ ↔

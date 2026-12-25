@@ -7,76 +7,91 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.ConstantInstances
 public import TauCeti.ModelTheory.Infinitary.Satisfiability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consistency properties
 
-A **consistency property** over a language `L` is a family of sets of `L_{ω₁ω}` sentences of the
-Henkin expansion `L[[ℕ]]` that contains no outright contradiction and is closed under the
-decomposition of every connective and quantifier: whenever a member contains a compound sentence,
-the family also contains the member enlarged by a suitable component of that sentence (one chosen
-component for a disjunctive sentence, every component for a conjunctive one). The quantifier
-clauses instantiate only the Henkin constants `L.con c`, and the equality clauses make every
-closed term equal to some Henkin constant, so that a model built from a member can be one in
-which every element is the interpretation of a Henkin constant.
+A *consistency property* over a language $`L` is a family of sets of $`L_{\omega_1\omega}` sentences
+of the Henkin expansion $`L[[\mathbb{N}]]` that contains no outright contradiction and is closed
+under the decomposition of every connective and quantifier: whenever a member contains a compound
+sentence, the family also contains the member enlarged by a suitable component of that sentence (one
+chosen component for a disjunctive sentence, every component for a conjunctive one). The quantifier
+clauses instantiate only the Henkin constants
+{name}`FirstOrder.Language.con` $`c`, and the equality clauses make every closed
+term equal to some Henkin constant, so that a model built from a member can be one in which every
+element is the interpretation of a Henkin constant.
 
-The syntax has only implication and falsum as propositional primitives, with `¬φ` the formula
-`φ.imp ⊥`. A negated compound sentence is therefore decomposed by its own clause, and double
-negation is the negated-implication clause at `ψ = ⊥` (`ConsistencyProperty.not_not`).
+The syntax has only implication and falsum as propositional primitives, with $`\neg\varphi` the
+formula {forward_lean (ns := FirstOrder.Language)}`(φ : L[[ℕ]].Sentenceω).imp ⊥`. A negated compound
+sentence is therefore decomposed by its own clause, and double negation is the negated-implication
+clause at $`\psi = \bot`
+({forward (full := FirstOrder.Language.ConsistencyProperty.not_not)}`ConsistencyProperty.not_not`).
 
-Two clauses common in finitary presentations are absent. Closure under unions of increasing
-chains is absent because `L_{ω₁ω}` is not compact, so the satisfiable sets of sentences are not
-closed under unions of chains. A decision clause, adding `φ` or `¬φ` to every member, is absent
-because model existence can be proved by a fair enumeration of decomposition requests that never
-needs it. Substitution of equals is required only into atomic formulas.
+Two clauses common in finitary presentations are absent. Closure under unions of increasing chains
+is absent because $`L_{\omega_1\omega}` is not compact, so the satisfiable sets of sentences are not
+closed under unions of chains. A decision clause, adding $`\varphi` or $`\neg\varphi` to every
+member, is absent because model existence can be proved by a fair enumeration of decomposition
+requests that never needs it. Substitution of equals is required only into atomic formulas.
 
-The basic example is semantic: in an `L[[ℕ]]`-structure in which every element is the
-interpretation of a Henkin constant, the sets of sentences true in the structure form a
-consistency property (`ConsistencyProperty.ofModel`). The model existence theorem is the
-converse: a countable member of a consistency property over a countable language has a countable
-model of exactly this kind.
+The basic example is semantic: in an $`L[[\mathbb{N}]]`-structure in which every element is the
+interpretation of a Henkin constant, the sets of sentences true in the structure form a consistency
+property
+({forward (full := FirstOrder.Language.ConsistencyProperty.ofModel)}`ConsistencyProperty.ofModel`).
+The model existence theorem is the converse: a countable member of a consistency property over a
+countable language has a countable model of exactly this kind.
 
 A second instance, the one behind the omitting types theorem, is built from satisfiability rather
-than from one model. For a formation-closed fragment `A` and a theory `T` of sentences of `A`, the
-satisfiable theories made of `T` and finitely many instances of members of `A` at tuples of Henkin
-constants form a consistency property (`ConsistencyProperty.ofSatisfiable`). Only finitely many
-Henkin constants occur in such a theory, so the witness clauses are met by reinterpreting a
-fresh constant in a model; formation closure supplies the negations and the atomic sentences that
-the clauses add.
+than from one model. For a formation-closed fragment $`A` and a theory $`T` of sentences of $`A`,
+the satisfiable theories made of $`T` and finitely many instances of members of $`A` at tuples of
+Henkin constants form a consistency property
+({forward (full := FirstOrder.Language.ConsistencyProperty.ofSatisfiable)}`ConsistencyProperty.ofSatisfiable`).
+Only finitely many Henkin constants occur in such a theory, so the witness clauses are met by
+reinterpreting a fresh constant in a model; formation closure supplies the negations and the atomic
+sentences that the clauses add.
 
 ## Main definitions
 
-* `FirstOrder.Language.ConsistencyProperty`: consistency properties over `L[[ℕ]]`.
-* `FirstOrder.Language.ConsistencyProperty.ofModel`: the sets of sentences true in a structure
-  whose elements are all named by Henkin constants.
-* `FirstOrder.Language.ConsistencyProperty.ofSatisfiable`: the satisfiable theories made of a
-  theory of sentences of a formation-closed fragment and finitely many instances of its members.
+* {forward}`FirstOrder.Language.ConsistencyProperty`: consistency properties over
+  $`L[[\mathbb{N}]]`.
+* {forward}`FirstOrder.Language.ConsistencyProperty.ofModel`: the sets of sentences true in a
+  structure whose elements are all named by Henkin constants.
+* {forward}`FirstOrder.Language.ConsistencyProperty.ofSatisfiable`: the satisfiable theories made of
+  a theory of sentences of a formation-closed fragment and finitely many instances of its members.
 
 ## Main results
 
-* `FirstOrder.Language.ConsistencyProperty.not_not`: double negation elimination.
-* `FirstOrder.Language.ConsistencyProperty.mem_ofModel_iff`: the members of `ofModel` are the
-  theories modelled by the structure.
-* `FirstOrder.Language.ConsistencyProperty.onTheoryω_mem_ofSatisfiable`: a satisfiable theory of
-  sentences of the fragment is a member of `ofSatisfiable`.
-* `FirstOrder.Language.ConsistencyProperty.ofSatisfiable_sets_nonempty_iff`: `ofSatisfiable` has
-  a member exactly when the theory is satisfiable.
-* `FirstOrder.Language.ConsistencyProperty.exists_model_of_mem_ofSatisfiable` and
-  `FirstOrder.Language.ConsistencyProperty.insert_mem_ofSatisfiable`: a member of `ofSatisfiable`
-  has a model expanding an `L`-structure by an interpretation of the Henkin constants, and adding
-  an instance keeps a satisfiable theory a member.
+* {forward}`FirstOrder.Language.ConsistencyProperty.not_not`: double negation elimination.
+* {forward}`FirstOrder.Language.ConsistencyProperty.mem_ofModel_iff`: the members of
+  {forward (full := FirstOrder.Language.ConsistencyProperty.ofModel)}`ofModel` are the theories
+  modelled by the structure.
+* {forward}`FirstOrder.Language.ConsistencyProperty.onTheoryω_mem_ofSatisfiable`: a satisfiable
+  theory of sentences of the fragment is a member of
+  {forward (full := FirstOrder.Language.ConsistencyProperty.ofSatisfiable)}`ofSatisfiable`.
+* {forward}`FirstOrder.Language.ConsistencyProperty.ofSatisfiable_sets_nonempty_iff`:
+  {forward (full := FirstOrder.Language.ConsistencyProperty.ofSatisfiable)}`ofSatisfiable` has a
+  member exactly when the theory is satisfiable.
+* {forward}`FirstOrder.Language.ConsistencyProperty.exists_model_of_mem_ofSatisfiable` and
+  {forward}`FirstOrder.Language.ConsistencyProperty.insert_mem_ofSatisfiable`: a member of
+  {forward (full := FirstOrder.Language.ConsistencyProperty.ofSatisfiable)}`ofSatisfiable` has a
+  model expanding an $`L`-structure by an interpretation of the Henkin constants, and adding an
+  instance keeps a satisfiable theory a member.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, §4.1.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971.
-* `cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  `InfinitaryLogic/Methods/Henkin/ConsistencyProperty.lean` and
-  `InfinitaryLogic/Methods/Henkin/SatisfiableConsistencyProperty.lean`, which formalize
-  consistency properties and the true-in-a-model instance. Divergences from that source: the
-  clauses are stated over the Henkin expansion `L[[ℕ]]`, with the quantifier clauses
-  instantiating Henkin constants through bound substitution and an explicit naming clause for
-  closed terms; the chain-closure and decision clauses are dropped; and the true-in-a-model
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, §4.1.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971.
+* [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  518a366cba97b1ae8c4dc64a297a396939bc3e0b,
+  [InfinitaryLogic/Methods/Henkin/ConsistencyProperty.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Henkin/ConsistencyProperty.lean)
+  and
+  [InfinitaryLogic/Methods/Henkin/SatisfiableConsistencyProperty.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Henkin/SatisfiableConsistencyProperty.lean),
+  which formalize consistency properties and the true-in-a-model instance. Divergences from that
+  source: the clauses are stated over the Henkin expansion $`L[[\mathbb{N}]]`, with the quantifier
+  clauses instantiating Henkin constants through bound substitution and an explicit naming clause
+  for closed terms; the chain-closure and decision clauses are dropped; and the true-in-a-model
   instance names elements by Henkin constants rather than by a naming function into closed terms.
 -/
 
@@ -90,15 +105,15 @@ namespace Language
 
 open BoundedFormulaInf
 
-/-- A **consistency property** over `L`: a family of sets of `L_{ω₁ω}` sentences of the Henkin
-expansion `L[[ℕ]]` containing neither `⊥` nor a sentence together with its negation, and closed
-under the decomposition of each connective and quantifier, with the Henkin constants as witnesses
-and as names for closed terms. -/
+/-- A *consistency property* over {lean}`L`: a family of sets of $`L_{\omega_1\omega}` sentences of
+the Henkin expansion $`L[[\mathbb{N}]]` containing neither {lean}`(⊥ : L[[ℕ]].Sentenceω)` nor a
+sentence together with its negation, and closed under the decomposition of each connective and
+quantifier, with the Henkin constants as witnesses and as names for closed terms. -/
 @[ext]
 structure ConsistencyProperty (L : Language.{u, v}) where
   /-- The family of consistent sets of sentences. -/
   sets : Set L[[ℕ]].Theoryω
-  /-- No consistent set contains `⊥`. -/
+  /-- No consistent set contains {lean}`(⊥ : L[[ℕ]].Sentenceω)`. -/
   no_falsum : ∀ s ∈ sets, (⊥ : L[[ℕ]].Sentenceω) ∉ s
   /-- No consistent set contains a sentence together with its negation. -/
   no_contradiction : ∀ s ∈ sets, ∀ φ : L[[ℕ]].Sentenceω, φ ∈ s → φ.not ∉ s
@@ -142,7 +157,7 @@ namespace ConsistencyProperty
 
 variable {L : Language.{u, v}}
 
-/-- **Double negation elimination**: a doubly negated sentence can be replaced by the sentence. -/
+/-- *Double negation elimination*: a doubly negated sentence can be replaced by the sentence. -/
 theorem not_not (C : ConsistencyProperty L) {s : L[[ℕ]].Theoryω} (hs : s ∈ C.sets)
     {φ : L[[ℕ]].Sentenceω} (h : φ.not.not ∈ s) : insert φ s ∈ C.sets :=
   -- `φ.not.not` is `(φ.imp ⊥).not` by the definitions of `not` and `⊥`.
@@ -152,10 +167,11 @@ section ofModel
 
 variable (M : Type w) [L[[ℕ]].Structure M]
 
-/-- The **satisfaction instance**: in an `L[[ℕ]]`-structure in which every element is the
-interpretation of a Henkin constant, the sets of sentences true in the structure form a
-consistency property. For an `L`-structure `M` and a surjection `e : ℕ → M`, the expansion
-`constantsOn.structure e` interpreting `L.con c` as `e c` is such a structure. -/
+/-- The *satisfaction instance*: in an $`L[[\mathbb{N}]]`-structure in which every element is the
+interpretation of a Henkin constant, the sets of sentences true in the structure form a consistency
+property. For an {lean}`L`-structure {lean}`M` and a surjection $`e : \mathbb{N} \to M`, the
+expansion {forward_lean}`constantsOn.structure e` interpreting
+{lean}`L.con` $`c` as $`e(c)` is such a structure. -/
 def ofModel (hM : Function.Surjective fun c : ℕ => (L.con c : M)) : ConsistencyProperty L where
   sets := {s | s.Model M}
   no_falsum _ hs := hs.bot_notMem
@@ -196,7 +212,7 @@ def ofModel (hM : Function.Surjective fun c : ℕ => (L.con c : M)) : Consistenc
 
 variable {M}
 
-/-- The members of `ofModel M hM` are the theories of which `M` is a model. -/
+/-- The members of {lean}`ofModel M hM` are the theories of which {lean}`M` is a model. -/
 @[simp]
 theorem mem_ofModel_iff {hM : Function.Surjective fun c : ℕ => (L.con c : M)}
     {s : L[[ℕ]].Theoryω} : s ∈ (ofModel M hM).sets ↔ s.Model M :=
@@ -210,8 +226,8 @@ open Fragment
 
 variable {A : Fragment L} {T : L.Theoryω}
 
-/-- The satisfiable theories made of the sentences of `T`, mapped to `L[[ℕ]]`, and finitely many
-instances of members of `A`: the members of `ofSatisfiable`. -/
+/-- The satisfiable theories made of the sentences of {lean}`T`, mapped to $`L[[\mathbb{N}]]`, and
+finitely many instances of members of {lean}`A`: the members of {forward}`ofSatisfiable`. -/
 private def satisfiableSets (T : L.Theoryω) (A : Fragment L) : Set L[[ℕ]].Theoryω :=
   {s | (∃ σ : L[[ℕ]].Theoryω, σ.Finite ∧ σ ⊆ A.instances ℕ ∧
     s = (L.lhomWithConstants ℕ).onTheoryω T ∪ σ) ∧ s.IsSatisfiable}
@@ -230,9 +246,9 @@ private theorem exists_finite_constants {σ : L[[ℕ]].Theoryω} (hσ : σ.Finit
     exact ⟨0, ψ, Fin.elim0, instConstants_zero ψ _, fun i => i.elim0⟩
   · exact ⟨n φ hφ, χ φ hφ, d φ hφ, hd φ hφ, fun i => Set.mem_iUnion₂.2 ⟨φ, hφ, i, rfl⟩⟩
 
-/-- A satisfiable theory made of the sentences of `T` and finitely many instances has a nonempty
-model that is the expansion of an `L`-structure by an interpretation `e` of the Henkin
-constants, and its sentences are instances at tuples of constants from a finite set. -/
+/-- A satisfiable theory made of the sentences of {lean}`T` and finitely many instances has a
+nonempty model that is the expansion of an {lean}`L`-structure by an interpretation $`e` of the
+Henkin constants, and its sentences are instances at tuples of constants from a finite set. -/
 private theorem exists_model_of_mem {s : L[[ℕ]].Theoryω} (hs : s ∈ satisfiableSets T A) :
     ∃ (M : Type (max u v)) (_ : L.Structure M) (_ : Nonempty M) (e : ℕ → M) (F : Set ℕ),
       F.Finite ∧ (∀ φ ∈ s, ∃ (n : ℕ) (χ : L.BoundedFormulaω Empty n) (d : Fin n → ℕ),
@@ -249,9 +265,9 @@ private theorem exists_model_of_mem {s : L[[ℕ]].Theoryω} (hs : s ∈ satisfia
   rw [SentenceInf.realize_def, realize_instConstants] at h
   exact ⟨n, χ, d, rfl, h⟩
 
-/-- **Reinterpreting a fresh constant**: in a model of a theory of instances at constants from
-`F`, a Henkin constant `c` outside a set `G ⊇ F` can be reinterpreted as any element `m`, keeping
-the interpretation on `G` and the model of the theory. -/
+/-- *Reinterpreting a fresh constant*: in a model of a theory of instances at constants from
+{lean}`F`, a Henkin constant {lean}`c` outside a set $`G \supseteq F` can be reinterpreted as any
+element {lean}`m`, keeping the interpretation on {lean}`G` and the model of the theory. -/
 private theorem exists_update_model {M : Type*} [L.Structure M] {e : ℕ → M} {F G : Set ℕ}
     {s : L[[ℕ]].Theoryω} (hF : ∀ φ ∈ s, ∃ (n : ℕ) (χ : L.BoundedFormulaω Empty n)
       (d : Fin n → ℕ), χ.instConstants d = φ ∧ ∀ i, d i ∈ F) (hFG : F ⊆ G)
@@ -261,7 +277,7 @@ private theorem exists_update_model {M : Type*} [L.Structure M] {e : ℕ → M} 
     (Function.update_of_ne (ne_of_mem_of_not_mem hk hc) _ _).symm
   exact ⟨_, Function.update_self .., he, hM.of_eqOn_constantsOn hF (he.mono hFG)⟩
 
-/-- Adding a satisfiable instance to a theory made of the sentences of `T` and finitely many
+/-- Adding a satisfiable instance to a theory made of the sentences of {lean}`T` and finitely many
 instances gives a theory of the same kind. -/
 private theorem insert_mem {s : L[[ℕ]].Theoryω} {X : L[[ℕ]].Sentenceω}
     (hs : s ∈ satisfiableSets T A) (hX : X ∈ A.instances ℕ) (hsat : (insert X s).IsSatisfiable) :
@@ -277,7 +293,7 @@ private theorem insert_mem_of_model {s : L[[ℕ]].Theoryω} {X : L[[ℕ]].Senten
     insert X s ∈ satisfiableSets T A :=
   insert_mem hs hX (Theoryω.model_insert_iff.2 ⟨hXM, hM⟩).isSatisfiable
 
-/-- The sentences of a theory of members of `A` together with finitely many instances are
+/-- The sentences of a theory of members of {lean}`A` together with finitely many instances are
 instances. -/
 private theorem subset_instances (hT : ∀ φ ∈ T, (⟨0, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A)
     {s : L[[ℕ]].Theoryω} (hs : s ∈ satisfiableSets T A) :
@@ -288,10 +304,10 @@ private theorem subset_instances (hT : ∀ φ ∈ T, (⟨0, φ⟩ : Σ n, L.Boun
     exact onBoundedFormulaInf_mem_instances (hT ψ hψ)
   · exact hσA hφ
 
-/-- **The consistency property of satisfiable instances.** For a formation-closed fragment `A`
-and a theory `T` of sentences of `A`, the satisfiable theories of `L[[ℕ]]` made of the image of `T`
-and a finite set of instances of members of `A` at tuples of Henkin constants form a consistency
-property. -/
+/-- *The consistency property of satisfiable instances.* For a formation-closed fragment {lean}`A`
+and a theory {lean}`T` of sentences of {lean}`A`, the satisfiable theories of $`L[[\mathbb{N}]]`
+made of the image of {lean}`T` and a finite set of instances of members of {lean}`A` at tuples of
+Henkin constants form a consistency property. -/
 def ofSatisfiable (T : L.Theoryω) (A : Fragment L) (hA : A.FormationClosed)
     (hT : ∀ φ ∈ T, (⟨0, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) : ConsistencyProperty L where
   sets := satisfiableSets T A
@@ -384,16 +400,17 @@ def ofSatisfiable (T : L.Theoryω) (A : Fragment L) (hA : A.FormationClosed)
     rw [SentenceInf.realize_def, FormulaInf.realize_def, realize_equal, Term.realize_constants,
       Term.realize_onTerm_subst_con, coe_con_constantsOn_structure, he'c, hed]
 
-/-- The members of `ofSatisfiable T A hA hT` are the satisfiable theories made of the sentences of
-`T`, mapped to `L[[ℕ]]`, and finitely many instances of members of `A`. -/
+/-- The members of {lean}`ofSatisfiable T A hA hT` are the satisfiable theories made of the
+sentences of {lean}`T`, mapped to $`L[[\mathbb{N}]]`, and finitely many instances of members of
+{lean}`A`. -/
 @[simp]
 theorem mem_ofSatisfiable_iff {hA : A.FormationClosed} {hT} {s : L[[ℕ]].Theoryω} :
     s ∈ (ofSatisfiable T A hA hT).sets ↔ (∃ σ : L[[ℕ]].Theoryω, σ.Finite ∧
       σ ⊆ A.instances ℕ ∧ s = (L.lhomWithConstants ℕ).onTheoryω T ∪ σ) ∧ s.IsSatisfiable :=
   Iff.rfl
 
-/-- A satisfiable theory of sentences of `A`, mapped to `L[[ℕ]]`, is a member of
-`ofSatisfiable`. -/
+/-- A satisfiable theory of sentences of {lean}`A`, mapped to $`L[[\mathbb{N}]]`, is a member of
+{name}`ofSatisfiable`. -/
 theorem onTheoryω_mem_ofSatisfiable {hA : A.FormationClosed} {hT} (h : T.IsSatisfiable) :
     (L.lhomWithConstants ℕ).onTheoryω T ∈ (ofSatisfiable T A hA hT).sets := by
   refine ⟨⟨∅, Set.finite_empty, Set.empty_subset _, (Set.union_empty _).symm⟩, ?_⟩
@@ -401,9 +418,9 @@ theorem onTheoryω_mem_ofSatisfiable {hA : A.FormationClosed} {hT} (h : T.IsSati
   let := constantsOn.structure fun _ : ℕ => Classical.arbitrary M
   exact ((LHom.onTheoryω_model _ T).2 hM).isSatisfiable
 
-/-- **Members of `ofSatisfiable` have expansion models**: a member has a nonempty model that is
-the expansion of an `L`-structure by an interpretation `e` of the Henkin constants, and its
-sentences are instances at tuples of constants from one finite set `F`. -/
+/-- *Members of {name}`ofSatisfiable` have expansion models*: a member has a nonempty model that is
+the expansion of an {lean}`L`-structure by an interpretation $`e` of the Henkin constants, and its
+sentences are instances at tuples of constants from one finite set $`F`. -/
 theorem exists_model_of_mem_ofSatisfiable {hA : A.FormationClosed} {hT} {s : L[[ℕ]].Theoryω}
     (hs : s ∈ (ofSatisfiable T A hA hT).sets) :
     ∃ (M : Type (max u v)) (_ : L.Structure M) (_ : Nonempty M) (e : ℕ → M) (F : Set ℕ),
@@ -412,9 +429,9 @@ theorem exists_model_of_mem_ofSatisfiable {hA : A.FormationClosed} {hT} {s : L[[
       (letI := constantsOn.structure e; s.Model M) :=
   exists_model_of_mem hs
 
-/-- `ofSatisfiable T A hA hT` has a member exactly when `T` is satisfiable: every member contains
-the image of `T`, and its model has an `L`-reduct modelling `T`. In particular the family is empty
-when `T` is unsatisfiable. -/
+/-- {lean}`ofSatisfiable T A hA hT` has a member exactly when {lean}`T` is satisfiable: every member
+contains the image of {lean}`T`, and its model has an {lean}`L`-reduct modelling {lean}`T`. In
+particular the family is empty when {lean}`T` is unsatisfiable. -/
 @[simp]
 theorem ofSatisfiable_sets_nonempty_iff {hA : A.FormationClosed} {hT} :
     (ofSatisfiable T A hA hT).sets.Nonempty ↔ T.IsSatisfiable := by
@@ -425,7 +442,7 @@ theorem ofSatisfiable_sets_nonempty_iff {hA : A.FormationClosed} {hT} :
   exact Theoryω.isSatisfiable_iff.2
     ⟨M, inferInstance, hne, (LHom.onTheoryω_model _ T).1 (hM.mono Set.subset_union_left)⟩
 
-/-- Adding an instance to a member of `ofSatisfiable` gives a member, provided the enlarged
+/-- Adding an instance to a member of {name}`ofSatisfiable` gives a member, provided the enlarged
 theory is satisfiable. -/
 theorem insert_mem_ofSatisfiable {hA : A.FormationClosed} {hT} {s : L[[ℕ]].Theoryω}
     {X : L[[ℕ]].Sentenceω} (hs : s ∈ (ofSatisfiable T A hA hT).sets) (hX : X ∈ A.instances ℕ)

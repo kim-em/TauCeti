@@ -7,6 +7,9 @@ module
 
 public import TauCeti.ModelTheory.ModelExistence.Morleyization
 public import TauCeti.ModelTheory.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order presentations of infinitary fragments
@@ -17,14 +20,16 @@ finitary constructors, and only one implication at infinitary conjunctions and d
 Omission supplies their missing implications. Thus the omitted types are essential: the
 first-order theory alone need not characterize the canonical expansion.
 
-`morleyTheory A` and `morleyTypes A` give this presentation for any component-closed fragment `A`.
-Both are countable when `A` is countable, even over an uncountable language. The characterization
-`model_morleyTheory_and_omitsFOType_iff_eq_morleyExpansion` allows arbitrary structure universes
-and empty carriers.
+{forward_lean (ns := FirstOrder.Language)}`morleyTheory A` and
+{forward_lean (ns := FirstOrder.Language)}`morleyTypes A` give this presentation for any
+component-closed fragment $`A`. Both are countable when $`A` is countable, even over an uncountable
+language. The characterization
+{forward (full := FirstOrder.Language.model_morleyTheory_and_omitsFOType_iff_eq_morleyExpansion)}`model_morleyTheory_and_omitsFOType_iff_eq_morleyExpansion`
+allows arbitrary structure universes and empty carriers.
 
-The construction follows D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University
+The construction follows D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University
 Press, 2016, Chapter 1. It uses the canonical expansion and its uniqueness theorem from
-`TauCeti.ModelTheory.ModelExistence.Morleyization`.
+{module}`TauCeti.ModelTheory.ModelExistence.Morleyization`.
 -/
 
 public section
@@ -35,7 +40,7 @@ namespace FirstOrder.Language
 
 variable {L : Language.{u, v}} (A : Fragment L)
 
-/-- The first-order atom `R_φ(x₀, …, xₙ₋₁)` naming a member of the fragment. -/
+/-- The first-order atom $`R_{\varphi}(x_0, \ldots, x_{n-1})` naming a member of the fragment. -/
 def morleyAtom {n : ℕ} (φ : L.BoundedFormulaω Empty n) (hφ : ⟨n, φ⟩ ∈ A) :
     (morleyize L A).BoundedFormula Empty n :=
   (morleyRel φ hφ).boundedFormula fun i => .var (Sum.inr i)
@@ -480,7 +485,7 @@ theorem realize_morleyAtom_of_model_morleyTheory_of_omitsFOType (hT : M ⊨ morl
     · intro ha
       exact hp fun k => (ih k (A.iInf_mem hφ k) a).2 (ha k)
 
-/-- **First-order presentation of a fragment.** Among expansions of an `L`-structure, the
+/-- *First-order presentation of a fragment.* Among expansions of an {lean}`L`-structure, the
 models of the Morley theory omitting all its obstruction types are exactly the canonical
 expansion. The theory and types are explicit; no countability assumption is needed for the
 characterization itself. -/

@@ -9,32 +9,35 @@ public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.WeakConvergence
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-Lipschitz transport and weak convergence
 
-Transport with cost `min (dist x y) (2 * R)`, for `R > 0`, detects weak convergence of
-probability measures without a moment assumption. On Polish spaces, bounded-Lipschitz
-Kantorovich--Rubinstein duality identifies this cost with the uniform integral discrepancy
-over all `1`-Lipschitz real functions bounded in absolute value by `R`.
+Transport with cost $`\min(\operatorname{dist}(x, y), 2 \cdot R)`, for $`R > 0`, detects weak
+convergence of probability measures without a moment assumption. On Polish spaces, bounded-Lipschitz
+Kantorovich--Rubinstein duality identifies this cost with the uniform integral discrepancy over all
+$`1`-Lipschitz real functions bounded in absolute value by $`R`.
 
-The comparison theorem bounds the Lévy--Prokhorov extended distance by `ε` whenever
-the truncated transport cost is below `ε²` and `ε` does not exceed the cap. Together with
-the convergence theorem for bounded costs vanishing near the diagonal, it proves that
-truncated transport, uniform bounded-Lipschitz testing, and Mathlib's weak topology give
-the same convergence. The cap must be positive: a zero cap discards all information.
+The comparison theorem bounds the Lévy--Prokhorov extended distance by $`\varepsilon` whenever the
+truncated transport cost is below $`\varepsilon^2` and $`\varepsilon` does not exceed the cap.
+Together with the convergence theorem for bounded costs vanishing near the diagonal, it proves that
+truncated transport, uniform bounded-Lipschitz testing, and Mathlib's weak topology give the same
+convergence. The cap must be positive: a zero cap discards all information.
 
 ## Main statements
 
-* `TauCeti.levyProkhorovEDist_le_of_transportCost_truncated_dist_lt_mul_self`
-* `TauCeti.tendsto_probabilityMeasure_iff_transportCost_truncated_dist`
-* `TauCeti.tendsto_probabilityMeasure_iff_iSup_abs_integral_sub_integral_boundedLipschitz`
+* {forward}`TauCeti.levyProkhorovEDist_le_of_transportCost_truncated_dist_lt_mul_self`
+* {forward}`TauCeti.tendsto_probabilityMeasure_iff_transportCost_truncated_dist`
+* {forward}`TauCeti.tendsto_probabilityMeasure_iff_iSup_abs_integral_sub_integral_boundedLipschitz`
 
 ## References
 
-* R. M. Dudley, *Real Analysis and Probability*, Cambridge University Press, 2002,
+* R. M. Dudley, _Real Analysis and Probability_, Cambridge University Press, 2002,
   Section 11.3 (bounded-Lipschitz metrics and weak convergence).
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Particular Case 5.16
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Particular Case 5.16
   (Kantorovich--Rubinstein duality for a truncated ground metric).
 -/
 
@@ -126,8 +129,8 @@ variable [PolishSpace X] [BorelSpace X]
   {R : ℝ}
 
 /-- On a Polish space, weak convergence is equivalent to uniform convergence of the
-integrals over all `1`-Lipschitz real test functions bounded in absolute value by a fixed
-positive `R`. The supremum is taken in `ℝ≥0∞`; no moments are assumed. -/
+integrals over all $`1`-Lipschitz real test functions bounded in absolute value by a fixed
+positive {lean}`R`. The supremum is taken in $`\mathbb{R}\ge0\infty`; no moments are assumed. -/
 theorem tendsto_probabilityMeasure_iff_iSup_abs_integral_sub_integral_boundedLipschitz
     (hR : 0 < R) :
     Tendsto μs l (𝓝 μ) ↔

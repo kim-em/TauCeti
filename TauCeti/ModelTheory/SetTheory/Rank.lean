@@ -7,68 +7,75 @@ module
 
 public import TauCeti.ModelTheory.SetTheory.Recursion
 public import TauCeti.SetTheory.ZFC.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranks and ordinals of a transitive model of ZF
 
-Let `M` be a transitive set satisfying ZF, with the inherited membership. The rank of a set,
-written as a von Neumann ordinal, is defined by the `∈`-recursion
-`(rank y).toZFSet = C ∪ ⋃₀ C`, where `C` is the set of the ranks of the elements of `y`
-(`ZFSet.toZFSet_rank_eq_union_sUnion`). The step `C ↦ C ∪ ⋃₀ C` of this recursion is definable
+Let $`M` be a transitive set satisfying ZF, with the inherited membership. The rank of a set,
+written as a von Neumann ordinal, is defined by the `∈`-recursion `(rank y).toZFSet = C ∪ ⋃₀ C`,
+where $`C` is the set of the ranks of the elements of $`y`
+({name}`ZFSet.toZFSet_rank_eq_union_sUnion`). The step `C ↦ C ∪ ⋃₀ C` of this recursion is definable
 over every transitive set, and a transitive model of ZF is closed under it, so by the internal
-recursion theorem `ZFSet.IsTransitive.apply_mem_of_recursion` the model contains the rank of each
-of its elements, and the graph of the rank is definable over `M`.
+recursion theorem {name}`ZFSet.IsTransitive.apply_mem_of_recursion` the model contains the rank of
+each of its elements, and the graph of the rank is definable over $`M`.
 
-This identifies the ordinals of `M`: they are exactly the ordinals smaller than the rank of `M`
-(`ZFSet.IsTransitive.toZFSet_mem_iff`), that is, the ordinals of `M` form the von Neumann ordinal
-`(rank M).toZFSet` (`ZFSet.IsTransitive.sep_isOrdinal_eq`). An ordinal of `M` is its own rank,
-which is smaller than the rank of `M`. Conversely an ordinal smaller than the rank of `M` is at
-most the rank of some element of `M`, so it is that rank or one of its elements, and belongs to `M`
-by transitivity. Ordinals are compared with a model through their ranks in this way, for instance
-to show that a generic extension, whose sets all have rank smaller than that of the ground, has the
-same ordinals as the ground. The same comparison shows that `M` contains `ω`
-(`ZFSet.IsTransitive.toZFSet_omega0_mem`): by Infinity, `M` contains a set containing `∅` and
-closed under `y ↦ y ∪ {y}`, which contains every natural number, so its rank, and hence the rank
-of `M`, is larger than every natural number.
+This identifies the ordinals of $`M`: they are exactly the ordinals smaller than the rank of $`M`
+({forward}`ZFSet.IsTransitive.toZFSet_mem_iff`), that is, the ordinals of $`M` form the von Neumann
+ordinal {forward_lean (ns := ZFSet.IsTransitive)}`(rank M).toZFSet`
+({forward}`ZFSet.IsTransitive.sep_isOrdinal_eq`). An ordinal of $`M` is its own rank, which is
+smaller than the rank of $`M`. Conversely an ordinal smaller than the rank of $`M` is at most the
+rank of some element of $`M`, so it is that rank or one of its elements, and belongs to $`M` by
+transitivity. Ordinals are compared with a model through their ranks in this way, for instance to
+show that a generic extension, whose sets all have rank smaller than that of the ground, has the
+same ordinals as the ground. The same comparison shows that $`M` contains $`\omega`
+({forward}`ZFSet.IsTransitive.toZFSet_omega0_mem`): by Infinity, $`M` contains a set containing `∅`
+and closed under `y ↦ y ∪ {y}`, which contains every natural number, so its rank, and hence the rank
+of $`M`, is larger than every natural number.
 
-The recursion theorem also gives the *rank slices* of `M`: the elements of `M` of rank smaller than
-that of an element `y` of `M` form the set `M ∩ V_(rank y)`, computed by the `∈`-recursion
-`M ∩ V_(rank y) = {x ∈ M | ∃ z ∈ y, x ⊆ M ∩ V_(rank z)}`, whose step is definable over `M` and,
-by Power Set, maps elements of `M` to elements of `M`
-(`ZFSet.IsTransitive.inter_vonNeumann_rank_eq_sep`,
-`ZFSet.IsTransitive.inter_vonNeumann_rank_mem`). These slices bound recursions that run on the
-ranks of several sets at once, such as the recursion defining forcing for pairs of names.
+The recursion theorem also gives the _rank slices_ of $`M`: the elements of $`M` of rank smaller
+than that of an element $`y` of $`M` form the set $`M \cap V_{\operatorname{rank} y}`, computed by
+the `∈`-recursion `M ∩ V_(rank y) = {x ∈ M | ∃ z ∈ y, x ⊆ M ∩ V_(rank z)}`, whose step is definable
+over $`M` and, by Power Set, maps elements of $`M` to elements of $`M`
+({name}`ZFSet.IsTransitive.inter_vonNeumann_rank_eq_sep`,
+{forward}`ZFSet.IsTransitive.inter_vonNeumann_rank_mem`). These slices bound recursions that run on
+the ranks of several sets at once, such as the recursion defining forcing for pairs of names.
 
 They also make predicates defined by recursion on rank definable
-(`ZFSet.IsTransitive.definable_of_rank_recursion`). Suppose that whether an element `x` of `M`
-satisfies `Φ` is decided, by a relation definable over `M`, from `x` and the set
-`(M ∩ V_(rank x)).sep Φ` of the elements of `M` of smaller rank satisfying `Φ`. Then the sets
-`(M ∩ V_(rank y)).sep Φ` are computed by an `∈`-recursion on `y` whose step is definable over `M`,
-and `x` satisfies `Φ` exactly when it belongs to the set computed at `⟨x, x⟩`, a set of larger rank
-than `x`. Being a name code for a forcing notion coded in `M` is such a predicate.
+({forward}`ZFSet.IsTransitive.definable_of_rank_recursion`). Suppose that whether an element $`x` of
+$`M` satisfies $`\Phi` is decided, by a relation definable over $`M`, from $`x` and the set
+`(M ∩ V_(rank x)).sep Φ` of the elements of $`M` of smaller rank satisfying $`\Phi`. Then the sets
+`(M ∩ V_(rank y)).sep Φ` are computed by an `∈`-recursion on $`y` whose step is definable over $`M`,
+and $`x` satisfies $`\Phi` exactly when it belongs to the set computed at $`\langle x, x\rangle`, a
+set of larger rank than $`x`. Being a name code for a forcing notion coded in $`M` is such a
+predicate.
 
 ## Main declarations
 
-* `ZFSet.IsTransitive.toZFSet_rank_mem`: a transitive model of ZF contains the rank of each of
-  its elements.
-* `ZFSet.IsTransitive.definable_eq_toZFSet_rank`: the graph of the rank is definable over it.
-* `ZFSet.IsTransitive.toZFSet_mem_iff`, `ZFSet.IsTransitive.mem_iff_mem_toZFSet_rank`,
-  `ZFSet.IsTransitive.sep_isOrdinal_eq`: its ordinals are exactly the ordinals smaller than its
-  rank.
-* `ZFSet.IsTransitive.toZFSet_omega0_mem`: it contains `ω`.
-* `ZFSet.IsTransitive.inter_vonNeumann_rank_mem`,
-  `ZFSet.IsTransitive.definable_eq_inter_vonNeumann_rank`,
-  `ZFSet.IsTransitive.inter_vonNeumann_mem`: its rank slices `M ∩ V_α` belong to it, with a
-  definable graph.
-* `ZFSet.IsTransitive.definable_of_rank_recursion`: predicates defined by recursion on rank, with a
-  definable recursion clause, are definable over it.
+* {forward}`ZFSet.IsTransitive.toZFSet_rank_mem`: a transitive model of ZF contains the rank of each
+  of its elements.
+* {forward}`ZFSet.IsTransitive.definable_eq_toZFSet_rank`: the graph of the rank is definable over
+  it.
+* {forward}`ZFSet.IsTransitive.toZFSet_mem_iff`,
+  {forward}`ZFSet.IsTransitive.mem_iff_mem_toZFSet_rank`,
+  {forward}`ZFSet.IsTransitive.sep_isOrdinal_eq`: its ordinals are exactly the ordinals smaller than
+  its rank.
+* {forward}`ZFSet.IsTransitive.toZFSet_omega0_mem`: it contains $`\omega`.
+* {forward}`ZFSet.IsTransitive.inter_vonNeumann_rank_mem`,
+  {forward}`ZFSet.IsTransitive.definable_eq_inter_vonNeumann_rank`,
+  {forward}`ZFSet.IsTransitive.inter_vonNeumann_mem`: its rank slices $`M \cap V_{\alpha}` belong to
+  it, with a definable graph.
+* {forward}`ZFSet.IsTransitive.definable_of_rank_recursion`: predicates defined by recursion on
+  rank, with a definable recursion clause, are definable over it.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 12 (absoluteness
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 12 (absoluteness
   of the rank function for transitive models, and the ordinals of a transitive model of ZF form
   an ordinal).
-* Kenneth Kunen, *Set Theory*, Studies in Logic 34, College Publications (2011), Chapter II.4
+* Kenneth Kunen, _Set Theory_, Studies in Logic 34, College Publications (2011), Chapter II.4
   (absoluteness of functions defined by recursion, such as the rank, for transitive models).
 -/
 
@@ -110,7 +117,7 @@ private theorem definable_eq_union_sUnion :
 
 variable [M ⊨ Theory.zf]
 
-/-- **Ranks in a transitive model of ZF.** A transitive model `M` of ZF contains the rank, as a
+/-- *Ranks in a transitive model of ZF.* A transitive model {lean}`M` of ZF contains the rank, as a
 von Neumann ordinal, of each of its elements. -/
 theorem IsTransitive.toZFSet_rank_mem {y : ZFSet.{u}} (hy : y ∈ M) : (rank y).toZFSet ∈ M :=
   hM.apply_mem_of_recursion toZFSet_rank_eq_union_sUnion (definable_eq_union_sUnion hM)
@@ -124,8 +131,8 @@ theorem IsTransitive.definable_eq_toZFSet_rank :
   hM.definable_eq_apply_of_recursion toZFSet_rank_eq_union_sUnion (definable_eq_union_sUnion hM)
     (fun _ _ _ hC ↦ hM.union_mem hC (hM.sUnion_mem hC))
 
-/-- **The ordinals of a transitive model of ZF.** An ordinal belongs to a transitive model `M` of
-ZF, as a von Neumann ordinal, exactly when it is smaller than the rank of `M`. -/
+/-- *The ordinals of a transitive model of ZF.* An ordinal belongs to a transitive model {lean}`M`
+of ZF, as a von Neumann ordinal, exactly when it is smaller than the rank of {lean}`M`. -/
 theorem IsTransitive.toZFSet_mem_iff (o : Ordinal.{u}) : o.toZFSet ∈ M ↔ o < rank M := by
   refine ⟨fun h ↦ Ordinal.rank_toZFSet o ▸ rank_lt_of_mem h, fun h ↦ ?_⟩
   -- The ordinal `o` is at most the rank of some `y ∈ M`, which `M` contains.
@@ -134,8 +141,8 @@ theorem IsTransitive.toZFSet_mem_iff (o : Ordinal.{u}) : o.toZFSet ∈ M ↔ o <
   · exact hM.toZFSet_rank_mem hy
   · exact hM.mem_trans (Ordinal.toZFSet_mem_toZFSet_iff.2 hoy) (hM.toZFSet_rank_mem hy)
 
-/-- **`ω` belongs to a transitive model of ZF.** The von Neumann ordinal `ω` is an element of
-every transitive model `M` of ZF. -/
+/-- *$`\omega` belongs to a transitive model of ZF.* The von Neumann ordinal $`\omega` is an element
+of every transitive model {lean}`M` of ZF. -/
 theorem IsTransitive.toZFSet_omega0_mem : (ω : Ordinal.{u}).toZFSet ∈ M := by
   -- The set `x` given by Infinity contains every natural number, so its rank, and hence the rank
   -- of `M`, is larger than every natural number.
@@ -160,15 +167,15 @@ theorem IsTransitive.toZFSet_omega0_mem : (ω : Ordinal.{u}).toZFSet ∈ M := by
     (rank_lt_of_mem x.prop))
   simpa only [Ordinal.rank_toZFSet] using (rank_lt_of_mem (hnat n)).le
 
-/-- **The ordinals of a transitive model of ZF.** A von Neumann ordinal `x` belongs to a
-transitive model `M` of ZF exactly when it belongs to the rank of `M`, as a von Neumann
+/-- *The ordinals of a transitive model of ZF.* A von Neumann ordinal {lean}`x` belongs to a
+transitive model {lean}`M` of ZF exactly when it belongs to the rank of {lean}`M`, as a von Neumann
 ordinal. -/
 theorem IsTransitive.mem_iff_mem_toZFSet_rank {x : ZFSet.{u}} (hx : x.IsOrdinal) :
     x ∈ M ↔ x ∈ (rank M).toZFSet := by
   rw [← hx.toZFSet_rank_eq, hM.toZFSet_mem_iff, Ordinal.toZFSet_mem_toZFSet_iff]
 
-/-- **The ordinals of a transitive model of ZF form an ordinal.** The von Neumann ordinals that
-belong to a transitive model `M` of ZF are exactly the elements of the rank of `M`, as a von
+/-- *The ordinals of a transitive model of ZF form an ordinal.* The von Neumann ordinals that belong
+to a transitive model {lean}`M` of ZF are exactly the elements of the rank of {lean}`M`, as a von
 Neumann ordinal. -/
 theorem IsTransitive.sep_isOrdinal_eq : M.sep IsOrdinal = (rank M).toZFSet := by
   ext x
@@ -177,16 +184,18 @@ theorem IsTransitive.sep_isOrdinal_eq : M.sep IsOrdinal = (rank M).toZFSet := by
   have hx' : x.IsOrdinal := (isOrdinal_toZFSet _).mem hx
   exact ⟨(hM.mem_iff_mem_toZFSet_rank hx').2 hx, hx'⟩
 
-/-- **Rank slices of a transitive model of ZF.** For each element `y` of a transitive model `M` of
-ZF, the elements of `M` of rank smaller than that of `y` form an element of `M`. -/
+/-- *Rank slices of a transitive model of ZF.* For each element {lean}`y` of a transitive model
+{lean}`M` of ZF, the elements of {lean}`M` of rank smaller than that of {lean}`y` form an element of
+{lean}`M`. -/
 theorem IsTransitive.inter_vonNeumann_rank_mem {y : ZFSet.{u}} (hy : y ∈ M) :
     M ∩ V_ (rank y) ∈ M :=
   hM.apply_mem_of_recursion (F := fun y ↦ M ∩ V_ (rank y)) hM.inter_vonNeumann_rank_eq_sep
     (by simpa using hM.definable_eq_sep_exists_subset.preimage_comp ![1, 2])
     (fun _ _ _ hC ↦ hM.sep_exists_subset_mem hC) hy
 
-/-- In a transitive model `M` of ZF, the graph of `y ↦ M ∩ V_ (rank y)`, which sends `y` to the
-elements of `M` of rank smaller than that of `y`, is definable over `M`. -/
+/-- In a transitive model {lean}`M` of ZF, the graph of
+$`y \mapsto M \cap V_{\operatorname{rank} y}`, which sends $`y` to the elements of {lean}`M` of rank
+smaller than that of $`y`, is definable over {lean}`M`. -/
 theorem IsTransitive.definable_eq_inter_vonNeumann_rank :
     (Set.univ : Set M).Definable Language.set
       {v : Fin 2 → M | (v 1 : ZFSet.{u}) = M ∩ V_ (rank (v 0 : ZFSet.{u}))} :=
@@ -195,9 +204,9 @@ theorem IsTransitive.definable_eq_inter_vonNeumann_rank :
     (by simpa using hM.definable_eq_sep_exists_subset.preimage_comp ![1, 2])
     (fun _ _ _ hC ↦ hM.sep_exists_subset_mem hC)
 
-/-- **The von Neumann hierarchy of a transitive model of ZF.** For an ordinal `o` smaller than
-the rank of a transitive model `M` of ZF, the elements of `M` of rank smaller than `o` form an
-element of `M`, the set `V_o` as computed in `M`. -/
+/-- *The von Neumann hierarchy of a transitive model of ZF.* For an ordinal {lean}`o` smaller than
+the rank of a transitive model {lean}`M` of ZF, the elements of {lean}`M` of rank smaller than
+{lean}`o` form an element of {lean}`M`, the set $`V_o` as computed in {lean}`M`. -/
 theorem IsTransitive.inter_vonNeumann_mem {o : Ordinal.{u}} (ho : o < rank M) : M ∩ V_ o ∈ M := by
   -- The ordinal `o` belongs to `M`, as a von Neumann ordinal, and is its own rank.
   have h := hM.inter_vonNeumann_rank_mem ((hM.toZFSet_mem_iff o).2 ho)
@@ -210,9 +219,9 @@ section RankRecursion
 variable {Φ : ZFSet.{u} → Prop} {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
 omit hM [M ⊨ Theory.zf] in
-/-- For `x` of rank smaller than that of `y`, the elements of `M` of rank smaller than that of `x`
-satisfying `Φ` are the members of rank smaller than that of `x` of the union of the corresponding
-sets for the elements of `y`. -/
+/-- For {lean}`x` of rank smaller than that of {lean}`y`, the elements of {lean}`M` of rank smaller
+than that of {lean}`x` satisfying {lean}`Φ` are the members of rank smaller than that of {lean}`x`
+of the union of the corresponding sets for the elements of {lean}`y`. -/
 private theorem sep_inter_vonNeumann_rank_eq {x y : ZFSet.{u}} (hxy : rank x < rank y) :
     (M ∩ V_ (rank x)).sep Φ =
       ⋃₀ (range fun z : y ↦ (M ∩ V_ (rank z.val)).sep Φ) ∩ (M ∩ V_ (rank x)) := by
@@ -228,15 +237,15 @@ private theorem sep_inter_vonNeumann_rank_eq {x y : ZFSet.{u}} (hxy : rank x < r
 
 omit hM [M ⊨ Theory.zf] in
 variable (M R) in
-/-- The step of the recursion computing the elements of `M` of rank smaller than that of `y`
-satisfying a predicate `Φ` with `Φ x ↔ R x ((M ∩ V_ (rank x)).sep Φ)`: the elements `x` of `M` of
-rank smaller than that of `y` satisfying `R x S`, where `S` consists of the members of `⋃₀ C` of
-rank smaller than that of `x`. -/
+/-- The step of the recursion computing the elements of {lean}`M` of rank smaller than that of
+{lean}`y` satisfying a predicate $`\Phi` with `Φ x ↔ R x ((M ∩ V_ (rank x)).sep Φ)`: the elements
+$`x` of {lean}`M` of rank smaller than that of {lean}`y` satisfying `R x S`, where $`S` consists of
+the members of {lean}`⋃₀ C` of rank smaller than that of $`x`. -/
 private noncomputable def rankSepStep (y C : ZFSet.{u}) : ZFSet.{u} :=
   (M ∩ V_ (rank y)).sep fun x ↦ R x (⋃₀ C ∩ (M ∩ V_ (rank x)))
 
 /-- In a transitive model of ZF, the relation `R x (⋃₀ C ∩ (M ∩ V_ (rank x)))` between entries
-`x` and `C` of a tuple is definable over `M` when `R` is. -/
+$`x` and $`C` of a tuple is definable over {lean}`M` when {lean}`R` is. -/
 private theorem definable_sUnion_inter_vonNeumann_rank
     (hR : (Set.univ : Set M).Definable Language.set {v : Fin 2 → M | R (v 0) (v 1)})
     {α : Type} (i l : α) :
@@ -279,7 +288,7 @@ private theorem definable_sUnion_inter_vonNeumann_rank
       simpa only [mem_inter (x := ⋃₀ _), mem_sUnion, Subtype.exists, exists_prop,
         hM.exists_mem_and_iff_exists_mem (v l).prop] using hS s]
 
-/-- In a transitive model of ZF, the graph of the step `rankSepStep` is definable. -/
+/-- In a transitive model of ZF, the graph of the step {name}`rankSepStep` is definable. -/
 private theorem definable_eq_rankSepStep
     (hR : (Set.univ : Set M).Definable Language.set {v : Fin 2 → M | R (v 0) (v 1)}) :
     (Set.univ : Set M).Definable Language.set
@@ -308,7 +317,7 @@ private theorem definable_eq_rankSepStep
   exact ⟨fun h ↦ ⟨⟨_, hM.inter_vonNeumann_rank_mem (v 0).prop⟩, rfl, h⟩,
     fun ⟨_, hW, h⟩ ↦ hW ▸ h⟩
 
-/-- A transitive model of ZF is closed under the step `rankSepStep`. -/
+/-- A transitive model of ZF is closed under the step {name}`rankSepStep`. -/
 private theorem rankSepStep_mem
     (hR : (Set.univ : Set M).Definable Language.set {v : Fin 2 → M | R (v 0) (v 1)})
     {y C : ZFSet.{u}} (hy : y ∈ M) (hC : C ∈ M) : rankSepStep M R y C ∈ M :=
@@ -319,11 +328,11 @@ private theorem rankSepStep_mem
     (definable_sUnion_inter_vonNeumann_rank hM hR _ _) (Set.mem_univ ⟨C, hC⟩))
     (hM.inter_vonNeumann_rank_mem hy)
 
-/-- **Predicates defined by recursion on rank are definable.** Let `M` be a transitive model of
-ZF and `Φ` a predicate on sets such that, for each element `x` of `M`, whether `Φ x` holds is
-determined by a relation `R` definable over `M` from `x` and the set `(M ∩ V_ (rank x)).sep Φ` of
-the elements of `M` of rank smaller than that of `x` satisfying `Φ`. Then `Φ` is definable over
-`M`. -/
+/-- *Predicates defined by recursion on rank are definable.* Let {lean}`M` be a transitive model of
+ZF and {lean}`Φ` a predicate on sets such that, for each element $`x` of {lean}`M`, whether
+$`\Phi x` holds is determined by a relation {lean}`R` definable over {lean}`M` from $`x` and the set
+{forward_lean}`(M ∩ V_ (rank x)).sep Φ` of the elements of {lean}`M` of rank smaller than that of
+$`x` satisfying {lean}`Φ`. Then {lean}`Φ` is definable over {lean}`M`. -/
 theorem IsTransitive.definable_of_rank_recursion
     (hΦ : ∀ x ∈ M, Φ x ↔ R x ((M ∩ V_ (rank x)).sep Φ))
     (hR : (Set.univ : Set M).Definable Language.set {v : Fin 2 → M | R (v 0) (v 1)}) :

@@ -10,87 +10,98 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.GeneralizedGeod
 import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Data.EReal.Operations
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity along generalized geodesics and the Jordan–Kinderlehrer–Otto step
 
-Let `E` be a separable Hilbert space and `φ` an energy on the quadratic Wasserstein space
-`P₂(E)`. One step of the *Jordan–Kinderlehrer–Otto scheme* (JKO scheme) for the Wasserstein
-gradient flow of `φ`, with time step `τ > 0`, started at a law `μ`, chooses a minimizer of
+Let $`E` be a separable Hilbert space and $`\varphi` an energy on the quadratic Wasserstein space
+$`P_2(E)`. One step of the _Jordan–Kinderlehrer–Otto scheme_ (JKO scheme) for the Wasserstein
+gradient flow of $`\varphi`, with time step $`\tau > 0`, started at a law $`\mu`, chooses a
+minimizer of
 
-`ν ↦ φ ν + W₂ (μ, ν) ^ 2 / (2τ)`,
+$`\nu \mapsto \varphi \nu + W_2 (\mu, \nu)^2 / (2\tau)`,
 
-that is, a point of the resolvent `TauCeti.moreauYosidaResolvent φ τ μ` of the metric theory of
-gradient flows, taken in `P₂(E)`. Ordinary displacement convexity of `φ` is not the hypothesis
-that makes this step unique, because `ν ↦ W₂ (μ, ν) ^ 2` is not convex along Wasserstein
-geodesics. It is, however, `2`-convex along the *generalized geodesics based at `μ`*, the
-interpolations `ν_t = ((1 - t) • y₀ + t • y₁)₊ γ` of a three-plan `γ` of `(x, y₀, y₁)` whose
-projections to `(x, y₀)` and `(x, y₁)` are optimal couplings out of `μ`
-(`TauCeti.IsGeneralizedGeodesicPlan.dist_sq_add_le`). This file introduces the matching convexity
-notion for energies and proves coercivity, existence, and uniqueness of the JKO step without
-compactness of sublevels.
+that is, a point of the resolvent {name}`TauCeti.moreauYosidaResolvent` of $`\varphi` with step
+$`\tau` at $`\mu` of the metric theory of gradient flows, taken in $`P_2(E)`. Ordinary
+displacement convexity of $`\varphi` is not the hypothesis that makes this step unique, because
+$`\nu \mapsto W_2 (\mu, \nu)^2` is not convex along Wasserstein geodesics. It is, however,
+$`2`-convex along the _generalized geodesics based at $`\mu`_, the interpolations
+$`\nu_t = ((1 - t) \cdot y_0 + t \cdot y_1)_+ \gamma` of a three-plan $`\gamma` of
+$`(x, y_0, y_1)` whose projections to $`(x, y_0)` and $`(x, y_1)` are optimal couplings out of
+$`\mu` ({forward}`TauCeti.IsGeneralizedGeodesicPlan.dist_sq_add_le`). This file introduces the
+matching convexity notion for energies and proves coercivity, existence, and uniqueness of the
+JKO step without compactness of sublevels.
 
-An energy `φ` is *`m`-convex along generalized geodesics based at `μ`*
-(`TauCeti.GeneralizedGeodesicallyConvex m φ μ`) if any two laws `ν₀` and `ν₁` of its effective
-domain are joined by the generalized geodesic of some such plan `γ` along which
+An energy $`\varphi` is _$`m`-convex along generalized geodesics based at $`\mu`_
+({forward}`TauCeti.GeneralizedGeodesicallyConvex` applied to m, φ and μ) if any two laws $`\nu_0`
+and $`\nu_1` of its effective domain are joined by the generalized geodesic of some such plan
+$`\gamma` along which
 
-`φ ν_t ≤ (1 - t) φ ν₀ + t φ ν₁ - (m / 2) t (1 - t) ∫ ‖y₀ - y₁‖² dγ`.
+$`\varphi(\nu_t) \le (1 - t) \varphi(\nu_0) + t \varphi(\nu_1) - \frac{m}{2} t (1 - t) \int \|y_0 - y_1\|^2 \, d\gamma`.
 
-The integral is the quadratic cost of the coupling of `ν₀` and `ν₁` carried by `γ`; it is at least
-`W₂ (ν₀, ν₁) ^ 2`. If `φ` has this property, then the penalized functional of the JKO step is
-`(m + 1 / τ)`-convex along the same curves
-(`TauCeti.GeneralizedGeodesicallyConvex.add_edist_sq_div`), which yields coercivity from a single
-point of finite energy where `φ` is lower semicontinuous
-(`TauCeti.GeneralizedGeodesicallyConvex.moreauYosida_ne_bot`), existence of the JKO step on the
-complete space `P₂(E)` without narrow compactness
-(`TauCeti.GeneralizedGeodesicallyConvex.moreauYosidaResolvent_nonempty`), and uniqueness as soon as
-`1 + m τ > 0` (`TauCeti.GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent`,
-`TauCeti.GeneralizedGeodesicallyConvex.existsUnique_mem_moreauYosidaResolvent`).
-Since `W₂ (ν₀, ν₁) ^ 2` is at most the plan cost, the same convexity holds with `W₂ (ν₀, ν₁) ^ 2`
-when `1 + m τ ≥ 0` (`TauCeti.GeneralizedGeodesicallyConvex.exists_convexAlong_add_dist_sq_div`).
-If `φ` is convex along generalized geodesics based at every law, it therefore satisfies the
-convexity hypothesis `TauCeti.PenalizedConvex` of the metric theory of gradient flows
-(`TauCeti.penalizedConvex_of_generalizedGeodesicallyConvex`), every initial law starts a JKO
-sequence when `φ` never takes `⊥` and `1 + m τ > 0`
-(`TauCeti.exists_forall_mem_moreauYosidaResolvent_of_generalizedGeodesicallyConvex`), and JKO steps
-satisfy the discrete variational inequality of `TauCeti.Analysis.GradientFlow.MoreauYosida.Convex`.
+The integral is the quadratic cost of the coupling of $`\nu_0` and $`\nu_1` carried by $`\gamma`; it
+is at least $`W_2 (\nu_0, \nu_1)^2`. If $`\varphi` has this property, then the penalized functional
+of the JKO step is $`(m + 1 / \tau)`-convex along the same curves
+({forward}`TauCeti.GeneralizedGeodesicallyConvex.add_edist_sq_div`), which yields coercivity from a
+single point of finite energy where $`\varphi` is lower semicontinuous
+({forward}`TauCeti.GeneralizedGeodesicallyConvex.moreauYosida_ne_bot`), existence of the JKO step on
+the complete space $`P_2(E)` without narrow compactness
+({forward}`TauCeti.GeneralizedGeodesicallyConvex.moreauYosidaResolvent_nonempty`), and uniqueness as
+soon as $`1 + m \tau > 0`
+({forward}`TauCeti.GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent`,
+{forward}`TauCeti.GeneralizedGeodesicallyConvex.existsUnique_mem_moreauYosidaResolvent`). Since
+$`W_2 (\nu_0, \nu_1)^2` is at most the plan cost, the same convexity holds with
+$`W_2 (\nu_0, \nu_1)^2` when $`1 + m \tau \ge 0`
+({forward}`TauCeti.GeneralizedGeodesicallyConvex.exists_convexAlong_add_dist_sq_div`). If $`\varphi`
+is convex along generalized geodesics based at every law, it therefore satisfies the convexity
+hypothesis {name}`TauCeti.PenalizedConvex` of the metric theory of gradient flows
+({forward}`TauCeti.penalizedConvex_of_generalizedGeodesicallyConvex`), every initial law starts a
+JKO sequence when $`\varphi` never takes {lean}`(⊥ : EReal)` and $`1 + m \tau > 0`
+({forward}`TauCeti.exists_forall_mem_moreauYosidaResolvent_of_generalizedGeodesicallyConvex`), and
+JKO steps satisfy the discrete variational inequality of
+{module}`TauCeti.Analysis.GradientFlow.MoreauYosida.Convex`.
 
 ## Main definitions
 
-* `TauCeti.ConvexAlongGeneralizedGeodesicPlan m φ ν₀ ν₁ γ`: the convexity inequality along
-  a fixed three-plan, with the quadratic cost of its endpoint coupling as the correction.
-* `TauCeti.GeneralizedGeodesicallyConvex m φ μ`: the energy `φ` on `P₂(E)` is `m`-convex along
-  generalized geodesics based at `μ`.
+* {forward}`TauCeti.ConvexAlongGeneralizedGeodesicPlan` applied to m, φ, ν₀, ν₁ and γ: the convexity
+  inequality along a fixed three-plan, with the quadratic cost of its endpoint coupling as the
+  correction.
+* {forward}`TauCeti.GeneralizedGeodesicallyConvex` applied to m, φ and μ: the energy $`\varphi` on
+  $`P_2(E)` is $`m`-convex along generalized geodesics based at $`\mu`.
 
 ## Main results
 
-* `TauCeti.IsGeneralizedGeodesicPlan.dist_sq_add_le`: the convexity of the squared Wasserstein
-  distance from the base point along a generalized geodesic, as an inequality of real numbers.
-* `TauCeti.GeneralizedGeodesicallyConvex.add_edist_sq_div` and
-  `TauCeti.GeneralizedGeodesicallyConvex.exists_convexAlong_add_dist_sq_div`:
-  `(m + 1 / τ)`-convexity of the JKO penalized functional along generalized geodesics.
-* `TauCeti.GeneralizedGeodesicallyConvex.eq_of_mem_moreauYosidaResolvent` and
-  `TauCeti.GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent`: uniqueness of the
-  JKO step when `1 + m τ > 0`.
-* `TauCeti.GeneralizedGeodesicallyConvex.moreauYosida_ne_bot`,
-  `TauCeti.GeneralizedGeodesicallyConvex.moreauYosida_ne_bot_of_forall_ne_bot`,
-  `TauCeti.GeneralizedGeodesicallyConvex.moreauYosidaResolvent_nonempty`,
-  `TauCeti.GeneralizedGeodesicallyConvex.existsUnique_mem_moreauYosidaResolvent`, and
-  `TauCeti.exists_forall_mem_moreauYosidaResolvent_of_generalizedGeodesicallyConvex`: coercivity,
-  single-step existence and uniqueness, and JKO sequence existence without compactness.
-* `TauCeti.penalizedConvex_of_generalizedGeodesicallyConvex`: convexity along generalized geodesics
-  based at every law implies `TauCeti.PenalizedConvex`.
+* {forward}`TauCeti.IsGeneralizedGeodesicPlan.dist_sq_add_le`: the convexity of the squared
+  Wasserstein distance from the base point along a generalized geodesic, as an inequality of real
+  numbers.
+* {forward}`TauCeti.GeneralizedGeodesicallyConvex.add_edist_sq_div` and
+  {forward}`TauCeti.GeneralizedGeodesicallyConvex.exists_convexAlong_add_dist_sq_div`:
+  $`(m + 1 / \tau)`-convexity of the JKO penalized functional along generalized geodesics.
+* {forward}`TauCeti.GeneralizedGeodesicallyConvex.eq_of_mem_moreauYosidaResolvent` and
+  {forward}`TauCeti.GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent`: uniqueness of
+  the JKO step when $`1 + m \tau > 0`.
+* {forward}`TauCeti.GeneralizedGeodesicallyConvex.moreauYosida_ne_bot`,
+  {forward}`TauCeti.GeneralizedGeodesicallyConvex.moreauYosida_ne_bot_of_forall_ne_bot`,
+  {forward}`TauCeti.GeneralizedGeodesicallyConvex.moreauYosidaResolvent_nonempty`,
+  {forward}`TauCeti.GeneralizedGeodesicallyConvex.existsUnique_mem_moreauYosidaResolvent`, and
+  {forward}`TauCeti.exists_forall_mem_moreauYosidaResolvent_of_generalizedGeodesicallyConvex`:
+  coercivity, single-step existence and uniqueness, and JKO sequence existence without compactness.
+* {forward}`TauCeti.penalizedConvex_of_generalizedGeodesicallyConvex`: convexity along generalized
+  geodesics based at every law implies {name}`TauCeti.PenalizedConvex`.
 
 ## Implementation notes
 
-The JKO step is not given a separate definition: on `P₂(E)` with its Wasserstein metric it is the
-resolvent `TauCeti.moreauYosidaResolvent φ τ μ`, whose penalty `edist μ ν ^ 2 / (2τ)` is
-`W₂ (μ, ν) ^ 2 / (2τ)`.
+The JKO step is not given a separate definition: on $`P_2(E)` with its Wasserstein metric it is the
+resolvent {name}`TauCeti.moreauYosidaResolvent` of $`\varphi` with step $`\tau` at $`\mu`, whose
+penalty $`\operatorname{edist}(\mu, \nu)^2 / (2\tau)` is $`W_2 (\mu, \nu)^2 / (2\tau)`.
 
 The convexity inequality is stated, as in Ambrosio–Gigli–Savaré, with the cost
-`∫ ‖y₀ - y₁‖² dγ` of the coupling carried by the plan rather than with the smaller
-`W₂ (ν₀, ν₁) ^ 2`. For `m ≤ 0` this is weaker than the same inequality with `W₂ (ν₀, ν₁) ^ 2`, for
-`m ≥ 0` it is stronger, and at `m = 0` the two agree.
+$`\int \|y_0 - y_1\|^2 \, d\gamma` of the coupling carried by the plan rather than with the smaller
+$`W_2 (\nu_0, \nu_1)^2`. For $`m \le 0` this is weaker than the same inequality with
+$`W_2 (\nu_0, \nu_1)^2`, for $`m \ge 0` it is stronger, and at $`m = 0` the two agree.
 
 ## References
 
@@ -115,9 +126,10 @@ section Convexity
 variable [NormedSpace ℝ E] {m m' : ℝ}
   {φ : WassersteinSpace 2 E → EReal} {μ : WassersteinSpace 2 E}
 
-/-- The energy `φ` satisfies the `m`-convexity inequality along the interpolation of the fixed
-three-plan `γ`, with endpoint laws `ν₀`, `ν₁`. The correction uses the quadratic cost of `γ.snd`.
-This predicate alone does not require that `γ` is a generalized-geodesic plan. -/
+/-- The energy {lean}`φ` satisfies the {lean}`m`-convexity inequality along the interpolation of the
+fixed three-plan {lean}`γ`, with endpoint laws {lean}`ν₀`, {lean}`ν₁`. The correction uses the
+quadratic cost of {lean}`γ.snd`. This predicate alone does not require that {lean}`γ` is a
+generalized-geodesic plan. -/
 def ConvexAlongGeneralizedGeodesicPlan (m : ℝ) (φ : WassersteinSpace 2 E → EReal)
     (ν₀ ν₁ : WassersteinSpace 2 E) (γ : Measure (E × E × E)) : Prop :=
   ∀ t ∈ Icc (0 : ℝ) 1, ∀ ν : WassersteinSpace 2 E,
@@ -146,13 +158,15 @@ theorem ConvexAlongGeneralizedGeodesicPlan.mono {ν₀ ν₁ : WassersteinSpace 
     mul_nonneg (mul_nonneg ht.1 (sub_nonneg.2 ht.2)) (integral_nonneg fun _ ↦ by positivity)
   nlinarith
 
-/-- The energy `φ` on `P₂(E)` is *`m`-convex along generalized geodesics based at `μ`*: any two
-laws `ν₀` and `ν₁` with `φ ν₀ ≠ ⊤` and `φ ν₁ ≠ ⊤` (energy `⊥` is allowed) carry a quadratic
-generalized-geodesic plan `γ` from `ν₀` to `ν₁` based at `μ` along whose generalized geodesic
-`ν_t`, for every `t ∈ [0, 1]`,
-`φ ν_t ≤ (1 - t) φ ν₀ + t φ ν₁ - (m / 2) t (1 - t) ∫ ‖y₀ - y₁‖² dγ`.
-The law `ν_t` lies in `P₂(E)` (`TauCeti.exists_coe_eq_generalizedGeodesic`); the integral is the
-quadratic cost of the coupling `γ.snd` of `ν₀` and `ν₁`. -/
+/-- The energy {lean}`φ` on $`P_2(E)` is _{lean}`m`-convex along generalized geodesics based at
+{lean}`μ`_: any two laws $`\nu_0` and $`\nu_1` with $`\varphi \nu_0 \ne \top` and
+$`\varphi \nu_1 \ne \top` (energy {lean}`(⊥ : EReal)` is allowed) carry a quadratic
+generalized-geodesic plan $`\gamma` from $`\nu_0` to $`\nu_1` based at {lean}`μ` along whose
+generalized geodesic $`\nu_t`, for every $`t \in [0, 1]`,
+$`\varphi(\nu_t) \le (1 - t) \varphi(\nu_0) + t \varphi(\nu_1) - \frac{m}{2} t (1 - t) \int \|y_0 - y_1\|^2 \, d\gamma`.
+The law $`\nu_t` lies in $`P_2(E)` ({name}`TauCeti.exists_coe_eq_generalizedGeodesic`); the integral
+is the quadratic cost of the coupling of $`\nu_0` and $`\nu_1` given by the marginal
+{name}`MeasureTheory.Measure.snd` of $`\gamma`. -/
 def GeneralizedGeodesicallyConvex (m : ℝ) (φ : WassersteinSpace 2 E → EReal)
     (μ : WassersteinSpace 2 E) : Prop :=
   ∀ ⦃ν₀ ν₁ : WassersteinSpace 2 E⦄, φ ν₀ ≠ ⊤ → φ ν₁ ≠ ⊤ → ∃ γ : Measure (E × E × E),
@@ -169,7 +183,7 @@ theorem generalizedGeodesicallyConvex_def :
         ConvexAlongGeneralizedGeodesicPlan m φ ν₀ ν₁ γ :=
   Iff.rfl
 
-/-- Convexity along generalized geodesics with a parameter `m` implies it for every smaller
+/-- Convexity along generalized geodesics with a parameter {lean}`m` implies it for every smaller
 parameter. -/
 theorem GeneralizedGeodesicallyConvex.mono (h : GeneralizedGeodesicallyConvex m φ μ)
     (hm : m' ≤ m) : GeneralizedGeodesicallyConvex m' φ μ := fun _ _ h₀ h₁ ↦
@@ -183,10 +197,11 @@ variable [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
 
 variable [InnerProductSpace ℝ E] {γ : Measure (E × E × E)} {t : ℝ}
 
-/-- **The squared distance is convex along generalized geodesics**, in `P₂(E)`. Along the
-generalized geodesic `ν_t` of a quadratic generalized-geodesic plan `γ` from `ν₀` to `ν₁` based at
-`μ`, and for `t ∈ [0, 1]`,
-`W₂ (μ, ν_t) ^ 2 + t (1 - t) ∫ ‖y₀ - y₁‖² dγ ≤ (1 - t) W₂ (μ, ν₀) ^ 2 + t W₂ (μ, ν₁) ^ 2`. -/
+/-- *The squared distance is convex along generalized geodesics*, in $`P_2(E)`. Along the
+generalized geodesic $`\nu_t` of a quadratic generalized-geodesic plan {lean}`γ` from {lean}`ν₀` to
+{lean}`ν₁` based at {lean}`μ`, and for $`t \in [0, 1]`,
+$`W_2(\mu, \nu_t)^2 + t (1 - t) \int \|y_0 - y_1\|^2 \, d\gamma \le (1 - t) W_2(\mu, \nu_0)^2 + t W_2(\mu, \nu_1)^2`.
+-/
 theorem IsGeneralizedGeodesicPlan.dist_sq_add_le {μ ν₀ ν₁ ν : WassersteinSpace 2 E}
     (hγ : IsGeneralizedGeodesicPlan 2 γ ((μ : ProbabilityMeasure E) : Measure E)
       ((ν₀ : ProbabilityMeasure E) : Measure E) ((ν₁ : ProbabilityMeasure E) : Measure E))
@@ -217,10 +232,11 @@ theorem IsGeneralizedGeodesicPlan.dist_sq_add_le {μ ν₀ ν₁ ν : Wasserstei
 
 variable {m : ℝ} {φ : WassersteinSpace 2 E → EReal} {μ : WassersteinSpace 2 E} {τ : ℝ≥0}
 
-/-- **The penalized functional of the JKO step is convex along generalized geodesics.** If `φ` is
-`m`-convex along generalized geodesics based at `μ`, then for a time step `τ > 0` the functional
-`ν ↦ φ ν + W₂ (μ, ν) ^ 2 / (2τ)` minimized by the JKO step from `μ` is `(m + 1 / τ)`-convex along
-generalized geodesics based at `μ`, along the same plans. -/
+/-- *The penalized functional of the JKO step is convex along generalized geodesics.* If {lean}`φ`
+is {lean}`m`-convex along generalized geodesics based at {lean}`μ`, then for a time step $`\tau > 0`
+the functional $`\nu \mapsto \varphi \nu + W_2 (\mu, \nu)^2 / (2\tau)` minimized by the JKO step
+from {lean}`μ` is $`(m + 1 / \tau)`-convex along generalized geodesics based at {lean}`μ`, along the
+same plans. -/
 theorem GeneralizedGeodesicallyConvex.add_edist_sq_div (h : GeneralizedGeodesicallyConvex m φ μ)
     (hτ : 0 < τ) :
     GeneralizedGeodesicallyConvex (m + (τ : ℝ)⁻¹)
@@ -265,9 +281,10 @@ theorem GeneralizedGeodesicallyConvex.add_edist_sq_div (h : GeneralizedGeodesica
           add_add_add_comm, ← EReal.coe_mul, ← EReal.coe_mul, ← EReal.coe_add, EReal.coe_sub,
           ← add_sub_assoc]
 
-/-- **Uniqueness of the JKO step.** Let `φ` be `m`-convex along generalized geodesics based at `μ`,
-and let `τ > 0` be a time step with `1 + m τ > 0`. Two minimizers `ν₀` and `ν₁` of
-`ν ↦ φ ν + W₂ (μ, ν) ^ 2 / (2τ)`, the first of finite energy, are equal. -/
+/-- *Uniqueness of the JKO step.* Let {lean}`φ` be {lean}`m`-convex along generalized geodesics
+based at {lean}`μ`, and let $`\tau > 0` be a time step with $`1 + m \tau > 0`. Two minimizers
+{lean}`ν₀` and {lean}`ν₁` of $`\nu \mapsto \varphi \nu + W_2 (\mu, \nu)^2 / (2\tau)`, the first of
+finite energy, are equal. -/
 theorem GeneralizedGeodesicallyConvex.eq_of_mem_moreauYosidaResolvent
     (h : GeneralizedGeodesicallyConvex m φ μ) (hτ : 0 < τ) (hmτ : 0 < 1 + m * τ)
     {ν₀ ν₁ : WassersteinSpace 2 E} (h₀ : ν₀ ∈ moreauYosidaResolvent φ τ μ)
@@ -295,10 +312,11 @@ theorem GeneralizedGeodesicallyConvex.eq_of_mem_moreauYosidaResolvent
   have hd := WassersteinSpace.dist_sq_le_integral hγ.isCoupling_snd
   exact dist_le_zero.1 (by nlinarith [dist_nonneg (x := ν₀) (y := ν₁)])
 
-/-- **Uniqueness of the JKO step.** Let `φ` be an energy on `P₂(E)` that never takes the value `⊥`
-and is finite somewhere, and that is `m`-convex along generalized geodesics based at `μ`. Then for
-every time step `τ > 0` with `1 + m τ > 0`, the JKO step from `μ`, that is, the set of minimizers of
-`ν ↦ φ ν + W₂ (μ, ν) ^ 2 / (2τ)`, has at most one element. -/
+/-- *Uniqueness of the JKO step.* Let {lean}`φ` be an energy on $`P_2(E)` that never takes the value
+{lean}`(⊥ : EReal)` and is finite somewhere, and that is {lean}`m`-convex along generalized
+geodesics based at {lean}`μ`. Then for every time step $`\tau > 0` with $`1 + m \tau > 0`, the JKO
+step from {lean}`μ`, that is, the set of minimizers of
+$`\nu \mapsto \varphi \nu + W_2 (\mu, \nu)^2 / (2\tau)`, has at most one element. -/
 theorem GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent
     (h : GeneralizedGeodesicallyConvex m φ μ) (hτ : 0 < τ) (hmτ : 0 < 1 + m * τ)
     (hbot : ∀ ν, φ ν ≠ ⊥) (hdom : ∃ ν, φ ν ≠ ⊤) : (moreauYosidaResolvent φ τ μ).Subsingleton := by
@@ -310,10 +328,12 @@ theorem GeneralizedGeodesicallyConvex.subsingleton_moreauYosidaResolvent
   rw [coe_edist_sq_div_eq_coe_dist_sq_div hτ]
   exact EReal.add_ne_top hν' (EReal.coe_ne_top _)
 
-/-- **Metric `(m + 1 / τ)`-convexity of the JKO penalized functional at a fixed base.** If `φ` is
-`m`-convex along generalized geodesics based at `μ` and `τ > 0` satisfies `1 + m τ ≥ 0`, then any
-two laws `ν₀` and `ν₁` with `φ ν₀ ≠ ⊤` and `φ ν₁ ≠ ⊤` are joined by a curve along which
-`ν ↦ φ ν + W₂ (μ, ν) ^ 2 / (2τ)` is `(m + 1 / τ)`-convex in the metric sense (`ConvexAlong`). -/
+/-- *Metric $`(m + 1 / \tau)`-convexity of the JKO penalized functional at a fixed base.* If
+{lean}`φ` is {lean}`m`-convex along generalized geodesics based at {lean}`μ` and $`\tau > 0`
+satisfies $`1 + m \tau \ge 0`, then any two laws {lean}`ν₀` and {lean}`ν₁` with {lean}`φ ν₀ ≠ ⊤` and
+{lean}`φ ν₁ ≠ ⊤` are joined by a curve along which
+$`\nu \mapsto \varphi \nu + W_2 (\mu, \nu)^2 / (2\tau)` is $`(m + 1 / \tau)`-convex in the metric
+sense ({name}`ConvexAlong`). -/
 theorem GeneralizedGeodesicallyConvex.exists_convexAlong_add_dist_sq_div
     (h : GeneralizedGeodesicallyConvex m φ μ) (hτ : 0 < τ) (hmτ : 0 ≤ 1 + m * τ)
     {ν₀ ν₁ : WassersteinSpace 2 E} (h₀ : φ ν₀ ≠ ⊤) (h₁ : φ ν₁ ≠ ⊤) :
@@ -344,12 +364,13 @@ theorem GeneralizedGeodesicallyConvex.exists_convexAlong_add_dist_sq_div
       zero_le_two) ht.1) (sub_nonneg.2 ht.2)
   exact mul_le_mul_of_nonneg_left (WassersteinSpace.dist_sq_le_integral hπ) hk
 
-/-- **Convexity along generalized geodesics gives penalized convexity.** If `φ` is `m`-convex along
-generalized geodesics based at every law of `P₂(E)`, then for every time step `τ > 0` with
-`1 + m τ ≥ 0` it is penalized convex with parameter `m`: the penalized functional
-`ν ↦ φ ν + W₂ (μ, ν) ^ 2 / (2τ)` is `(m + 1 / τ)`-convex along a generalized geodesic based at `μ`.
-So JKO steps satisfy the discrete variational inequality
-`TauCeti.PenalizedConvex.apply_add_le_of_mem_moreauYosidaResolvent` and the estimates for
+/-- *Convexity along generalized geodesics gives penalized convexity.* If {lean}`φ` is
+{lean}`m`-convex along generalized geodesics based at every law of $`P_2(E)`, then for every time
+step $`\tau > 0` with $`1 + m \tau \ge 0` it is penalized convex with parameter {lean}`m`: the
+penalized functional $`\nu \mapsto \varphi \nu + W_2 (\mu, \nu)^2 / (2\tau)` is
+$`(m + 1 / \tau)`-convex along a generalized geodesic based at $`\mu`. So JKO steps satisfy the
+discrete variational inequality
+{name}`TauCeti.PenalizedConvex.apply_add_le_of_mem_moreauYosidaResolvent` and the estimates for
 minimizing movements that follow from it. -/
 theorem penalizedConvex_of_generalizedGeodesicallyConvex
     (h : ∀ μ, GeneralizedGeodesicallyConvex m φ μ) (hτ : 0 < τ) (hmτ : 0 ≤ 1 + m * τ) :
@@ -357,10 +378,10 @@ theorem penalizedConvex_of_generalizedGeodesicallyConvex
   penalizedConvex_def.2 fun μ _ _ h₀ h₁ ↦
     (h μ).exists_convexAlong_add_dist_sq_div hτ hmτ h₀ h₁
 
-/-- **Coercivity of energies convex along generalized geodesics** (Ambrosio–Gigli–Savaré,
-Lemma 2.4.8 and §9.2). Let `φ` be `m`-convex along generalized geodesics based at `μ`, and lower
-semicontinuous and finite at some law `ν₀`. Then for every time step `τ ≥ 0` with `1 + m τ > 0` and
-every law `ν` in `P₂(E)`, `φ_τ(ν) ≠ ⊥`. -/
+/-- *Coercivity of energies convex along generalized geodesics* (Ambrosio–Gigli–Savaré, Lemma 2.4.8
+and §9.2). Let {lean}`φ` be {lean}`m`-convex along generalized geodesics based at {lean}`μ`, and
+lower semicontinuous and finite at some law {lean}`ν₀`. Then for every time step $`\tau \ge 0` with
+$`1 + m \tau > 0` and every law {lean}`ν` in $`P_2(E)`, $`\varphi_{\tau}(\nu) \ne \bot`. -/
 theorem GeneralizedGeodesicallyConvex.moreauYosida_ne_bot
     (h : GeneralizedGeodesicallyConvex m φ μ)
     {ν₀ : WassersteinSpace 2 E} (hν₀ : LowerSemicontinuousAt φ ν₀)
@@ -391,9 +412,11 @@ theorem GeneralizedGeodesicallyConvex.moreauYosida_ne_bot
         rwa [Real.sq_sqrt hI])
     ν
 
-/-- **Coercivity of energies convex along generalized geodesics that never take `⊥`.** If `φ` is
-lower semicontinuous on `P₂(E)`, never takes the value `⊥`, and is `m`-convex along generalized
-geodesics based at `μ`, then `φ_τ(ν) ≠ ⊥` for every `τ ≥ 0` with `1 + m τ > 0` and every law `ν`. -/
+/-- *Coercivity of energies convex along generalized geodesics that never take {lean}`(⊥ : EReal)`.*
+If {lean}`φ` is lower semicontinuous on $`P_2(E)`, never takes the value {lean}`(⊥ : EReal)`, and is
+{lean}`m`-convex along generalized geodesics based at {lean}`μ`, then
+$`\varphi_{\tau}(\nu) \ne \bot` for every $`\tau \ge 0` with $`1 + m \tau > 0` and every law
+{lean}`ν`. -/
 theorem GeneralizedGeodesicallyConvex.moreauYosida_ne_bot_of_forall_ne_bot
     (hφ : LowerSemicontinuous φ) (h : GeneralizedGeodesicallyConvex m φ μ)
     (hbot : ∀ ν, φ ν ≠ ⊥) (hmτ : 0 < 1 + m * τ) (ν : WassersteinSpace 2 E) :
@@ -404,9 +427,10 @@ theorem GeneralizedGeodesicallyConvex.moreauYosida_ne_bot_of_forall_ne_bot
   · rw [moreauYosida_eq_top_of_forall_eq_top fun z _ ↦ not_ne_iff.1 fun hz ↦ hdom ⟨z, hz⟩]
     exact top_ne_bot
 
-/-- **Existence of the JKO step without compactness.** Let `φ` be lower semicontinuous on `P₂(E)`,
-never equal to `⊥`, and `m`-convex along generalized geodesics based at `μ`. If `τ > 0` satisfies
-`1 + m τ > 0`, then the JKO resolvent `J_τ μ` is nonempty. -/
+/-- *Existence of the JKO step without compactness.* Let {lean}`φ` be lower semicontinuous on
+$`P_2(E)`, never equal to {lean}`(⊥ : EReal)`, and {lean}`m`-convex along generalized geodesics
+based at {lean}`μ`. If $`\tau > 0` satisfies $`1 + m \tau > 0`, then the JKO resolvent
+$`J_{\tau} \mu` is nonempty. -/
 theorem GeneralizedGeodesicallyConvex.moreauYosidaResolvent_nonempty
     (hφ : LowerSemicontinuous φ) (h : GeneralizedGeodesicallyConvex m φ μ)
     (hτ : 0 < τ) (hmτ : 0 < 1 + m * τ) (hbot : ∀ ν, φ ν ≠ ⊥) :
@@ -415,9 +439,10 @@ theorem GeneralizedGeodesicallyConvex.moreauYosidaResolvent_nonempty
     (fun {_ _} h₀ h₁ ↦ h.exists_convexAlong_add_dist_sq_div hτ hmτ.le h₀ h₁)
     (h.moreauYosida_ne_bot_of_forall_ne_bot hφ hbot hmτ μ)
 
-/-- **Existence and uniqueness of the JKO step.** Let `φ` be lower semicontinuous on `P₂(E)`,
-finite at some law `ν₀` (`φ ν₀ ≠ ⊤` and `φ ν₀ ≠ ⊥`), and `m`-convex along generalized geodesics
-based at `μ`. If `τ > 0` satisfies `1 + m τ > 0`, then `J_τ μ` contains a unique law. -/
+/-- *Existence and uniqueness of the JKO step.* Let {lean}`φ` be lower semicontinuous on $`P_2(E)`,
+finite at some law {lean}`ν₀` ({lean}`φ ν₀ ≠ ⊤` and {lean}`φ ν₀ ≠ ⊥`), and {lean}`m`-convex along
+generalized geodesics based at {lean}`μ`. If $`\tau > 0` satisfies $`1 + m \tau > 0`, then
+$`J_{\tau} \mu` contains a unique law. -/
 theorem GeneralizedGeodesicallyConvex.existsUnique_mem_moreauYosidaResolvent
     {ν₀ : WassersteinSpace 2 E} (hφ : LowerSemicontinuous φ)
     (h : GeneralizedGeodesicallyConvex m φ μ) (hτ : 0 < τ) (hmτ : 0 < 1 + m * τ)
@@ -430,10 +455,11 @@ theorem GeneralizedGeodesicallyConvex.existsUnique_mem_moreauYosidaResolvent
   exact ⟨ν, hν,
     fun ν' hν' ↦ h.subsingleton_moreauYosidaResolvent hτ hmτ hbot ⟨ν₀, hν₀top⟩ hν' hν⟩
 
-/-- **Existence of JKO sequences without compactness.** Let `φ` be lower semicontinuous on `P₂(E)`,
-never equal to `⊥`, and `m`-convex along generalized geodesics based at every law. Then for every
-time step `τ > 0` with `1 + m τ > 0` and every initial law `μ`, there is a JKO sequence `u` with
-`u 0 = μ` and `u (n + 1) ∈ J_τ (u n)` for all `n`. -/
+/-- *Existence of JKO sequences without compactness.* Let {lean}`φ` be lower semicontinuous on
+$`P_2(E)`, never equal to {lean}`(⊥ : EReal)`, and {lean}`m`-convex along generalized geodesics
+based at every law. Then for every time step $`\tau > 0` with $`1 + m \tau > 0` and every initial
+law {lean}`μ`, there is a JKO sequence $`u` with $`u 0 = \mu` and $`u(n + 1) \in J_{\tau}(u(n))` for
+all $`n`. -/
 theorem exists_forall_mem_moreauYosidaResolvent_of_generalizedGeodesicallyConvex
     (hφ : LowerSemicontinuous φ) (hconv : ∀ ν, GeneralizedGeodesicallyConvex m φ ν)
     (hτ : 0 < τ) (hmτ : 0 < 1 + m * τ) (hbot : ∀ ν, φ ν ≠ ⊥) (μ : WassersteinSpace 2 E) :

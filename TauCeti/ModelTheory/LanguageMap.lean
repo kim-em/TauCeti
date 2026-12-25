@@ -6,61 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.ModelTheory.LanguageMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansions along composite language maps, and language maps for adjoining constants
 
-Additions to Mathlib's `Mathlib.ModelTheory.LanguageMap`: expansions compose along composite
-language maps, and the reduct of an expansion along a composite `h.comp g` along the outer map `h`
-is an expansion along the inner map `g`. Together they say that an `L''`-structure expands an
-`L`-structure along `h.comp g` exactly when it expands, along `h`, some `L'`-structure that expands
-the `L`-structure along `g`; the `L'`-structure can be taken to be the reduct.
+Additions to Mathlib's {module}`Mathlib.ModelTheory.LanguageMap`: expansions compose along composite
+language maps, and the reduct of an expansion along a composite
+{name}`FirstOrder.Language.LHom.comp` of $`h` and $`g` along the outer map $`h` is an expansion
+along the inner map $`g`. Together they say that an $`L''`-structure expands an $`L`-structure along
+{name}`FirstOrder.Language.LHom.comp` of $`h` and $`g` exactly when it expands, along $`h`, some
+$`L'`-structure that expands the $`L`-structure along $`g`; the $`L'`-structure can be taken to be
+the reduct.
 
 ## Main results
 
-* `FirstOrder.Language.Equiv.liftWithConstants` lifts a structure equivalence to a language with
-  new constants whose interpretations are carried across by the equivalence.
+* {forward}`FirstOrder.Language.Equiv.liftWithConstants` lifts a structure equivalence to a language
+  with new constants whose interpretations are carried across by the equivalence.
 
-* `FirstOrder.Language.LHom.comp_isExpansionOn`: expansions along `g` and along `h` compose to an
-  expansion along `h.comp g`.
-* `FirstOrder.Language.LHom.isExpansionOn_reduct_of_comp`: the reduct along `h` of an expansion
-  along `h.comp g` is an expansion along `g`.
-* `FirstOrder.Language.LHom.reduct_eq_of_isExpansionOn` and
-  `FirstOrder.Language.LHom.id_isExpansionOn_reduct`: the reduct of an expansion along the map
-  it expands along equals the original structure.
-* `FirstOrder.Language.LHom.sumStructure_reduct_sumInr_eq`: an expansion along `sumInl` to a sum
-  language is the sum structure of the original structure and its reduct along `sumInr`.
-* `FirstOrder.Language.LHom.sumMap_isExpansionOn_of_reduct`: a structure on a sum language is
-  expanded along `ϕ.sumMap ψ` by a sum structure expanding its two parts along `ϕ` and `ψ`.
-* `FirstOrder.Language.LHom.mem_range_sumInl_onFunction_of_mem_range_sumMap` and
-  `FirstOrder.Language.LHom.mem_range_sumInl_onRelation_of_mem_range_sumMap`: the symbols of
-  `L.sum (L₁.sum L₂)` shared by the images of `L.sum L₁` and `L.sum L₂` come from `L`.
+* {forward}`FirstOrder.Language.LHom.comp_isExpansionOn`: expansions along $`g` and along $`h`
+  compose to an expansion along {name}`FirstOrder.Language.LHom.comp` of $`h` and $`g`.
+* {forward}`FirstOrder.Language.LHom.isExpansionOn_reduct_of_comp`: the reduct along $`h` of an
+  expansion along {name}`FirstOrder.Language.LHom.comp` of $`h` and $`g` is an expansion along $`g`.
+* {forward}`FirstOrder.Language.LHom.reduct_eq_of_isExpansionOn` and
+  {forward}`FirstOrder.Language.LHom.id_isExpansionOn_reduct`: the reduct of an expansion along the
+  map it expands along equals the original structure.
+* {forward}`FirstOrder.Language.LHom.sumStructure_reduct_sumInr_eq`: an expansion along
+  {name (full := FirstOrder.Language.LHom.sumInl)}`sumInl` to a sum language is the sum structure of
+  the original structure and its reduct along
+  {name (full := FirstOrder.Language.LHom.sumInr)}`sumInr`.
+* {forward}`FirstOrder.Language.LHom.sumMap_isExpansionOn_of_reduct`: a structure on a sum language
+  is expanded along the sum map ({name}`FirstOrder.Language.LHom.sumMap`) of $`\phi` and $`\psi` by
+  a sum structure expanding its two parts along $`\phi` and $`\psi`.
+* {forward}`FirstOrder.Language.LHom.mem_range_sumInl_onFunction_of_mem_range_sumMap` and
+  {forward}`FirstOrder.Language.LHom.mem_range_sumInl_onRelation_of_mem_range_sumMap`: the symbols
+  of the sum language $`L \oplus (L_1 \oplus L_2)` shared by the images of $`L \oplus L_1` and
+  $`L \oplus L_2` come from $`L`.
 
 Adjoining constants to an algebraic language gives an algebraic language
-(`FirstOrder.Language.isAlgebraic_withConstants`).
+({forward}`FirstOrder.Language.isAlgebraic_withConstants`).
 
-The relation map of `lhomWithConstants` inverts the elimination of the empty summand of
-`L[[γ]].Relations n` by `Equiv.sumEmpty`
-(`FirstOrder.Language.lhomWithConstants_onRelation_sumEmpty`); `Equiv.sumEmpty` absorbs
-`lhomWithConstantsMap` and commutes with `LHom.addConstants`
-(`FirstOrder.Language.sumEmpty_lhomWithConstantsMap_onRelation`,
-`FirstOrder.Language.LHom.sumEmpty_addConstants_onRelation`). Symbol sets of `L[[γ]]` avoiding the
-added constants lie in the range of `lhomWithConstants`
-(`FirstOrder.Language.subset_range_lhomWithConstants_onFunction`,
-`FirstOrder.Language.subset_range_lhomWithConstants_onRelation`), and every `L[[γ]]`-structure is
-the expansion of its `L`-reduct by the interpretations of the added constants
-(`FirstOrder.Language.withConstantsStructure_reduct_eq`).
+The relation map of {forward_lean (ns := FirstOrder.Language.LEquiv)}`lhomWithConstants` inverts the
+elimination of the empty summand of
+{forward_lean (ns := FirstOrder.Language)}`L[[γ]].Relations n` by {name}`Equiv.sumEmpty`
+({forward}`FirstOrder.Language.lhomWithConstants_onRelation_sumEmpty`); {name}`Equiv.sumEmpty`
+absorbs {forward_lean (ns := FirstOrder.Language.LEquiv)}`lhomWithConstantsMap` and commutes with
+{name (full := FirstOrder.Language.LHom.addConstants)}`LHom.addConstants`
+({forward}`FirstOrder.Language.sumEmpty_lhomWithConstantsMap_onRelation`,
+{forward}`FirstOrder.Language.LHom.sumEmpty_addConstants_onRelation`). Symbol sets of $`L[[\gamma]]`
+avoiding the added constants lie in the range of
+{forward_lean (ns := FirstOrder.Language.LEquiv)}`lhomWithConstants`
+({forward}`FirstOrder.Language.subset_range_lhomWithConstants_onFunction`,
+{forward}`FirstOrder.Language.subset_range_lhomWithConstants_onRelation`), and every
+$`L[[\gamma]]`-structure is the expansion of its $`L`-reduct by the interpretations of the added
+constants ({forward}`FirstOrder.Language.withConstantsStructure_reduct_eq`).
 
-A function symbol of `L[[γ]]` is a function symbol of `L` or one of the added constants
-(`FirstOrder.Language.sigmaFunctionsWithConstantsEquiv`).
+A function symbol of $`L[[\gamma]]` is a function symbol of $`L` or one of the added constants
+({forward}`FirstOrder.Language.sigmaFunctionsWithConstantsEquiv`).
 
-A language equivalence `e : L ≃ᴸ L'` induces equivalences on function and relation symbols of each
-arity (`FirstOrder.Language.LEquiv.onFunction`, `FirstOrder.Language.LEquiv.onRelation`), so both
-its forward and inverse language homomorphisms are injective
-(`FirstOrder.Language.LEquiv.toLHom_injective`, `FirstOrder.Language.LEquiv.invLHom_injective`).
-Every language `L : Language.{u, v}` lifts to `L.ulift.{u', v'} : Language.{max u u', max v v'}`
-along a language equivalence `L.uliftEquiv.{u', v'}`, preserving relationality, algebraicity and
-symbol countability; for `L₀ : Language.{0, 0}` this presents `L₀` in any target universes `u', v'`.
+A language equivalence $`e` from $`L` to $`L'` induces equivalences on function and relation symbols
+of each arity ({forward}`FirstOrder.Language.LEquiv.onFunction`,
+{forward}`FirstOrder.Language.LEquiv.onRelation`), so both its forward and inverse language
+homomorphisms are injective ({forward}`FirstOrder.Language.LEquiv.toLHom_injective`,
+{forward}`FirstOrder.Language.LEquiv.invLHom_injective`). Every language $`L` with symbols in
+universes $`u` and $`v` lifts to the language {forward}`FirstOrder.Language.ulift` of $`L` at
+universes $`u', v'`, with symbols in universes $`\max(u, u')` and $`\max(v, v')` along a language
+equivalence {forward}`FirstOrder.Language.uliftEquiv` of $`L` at universes $`u', v'`, preserving
+relationality, algebraicity and symbol countability; for a language $`L_0` with symbols in universes
+$`0, 0` this presents $`L_0` in any target universes $`u', v'`.
 -/
 
 public section
@@ -75,32 +90,34 @@ namespace LHom
 
 variable {L : Language.{u, v}} {L' : Language.{u', v'}} {L'' : Language.{u'', v''}}
 
-/-- Expansions compose: if the `L'`-structure on `M` expands its `L`-structure along `g`, and the
-`L''`-structure expands the `L'`-structure along `h`, then the `L''`-structure expands the
-`L`-structure along `h.comp g`. -/
+/-- Expansions compose: if the {lean}`L'`-structure on {lean}`M` expands its {lean}`L`-structure
+along {lean}`g`, and the {lean}`L''`-structure expands the {lean}`L'`-structure along {lean}`h`,
+then the {lean}`L''`-structure expands the {lean}`L`-structure along {lean}`h.comp g`. -/
 instance comp_isExpansionOn (h : L' →ᴸ L'') (g : L →ᴸ L') (M : Type w) [L.Structure M]
     [L'.Structure M] [L''.Structure M] [g.IsExpansionOn M] [h.IsExpansionOn M] :
     (h.comp g).IsExpansionOn M where
   map_onFunction f x := (h.map_onFunction (g.onFunction f) x).trans (g.map_onFunction f x)
   map_onRelation R x := (h.map_onRelation (g.onRelation R) x).trans (g.map_onRelation R x)
 
-/-- If the `L''`-structure on `M` expands its `L`-structure along `h.comp g`, then its reduct
-along `h` expands the `L`-structure along `g`. -/
+/-- If the {lean}`L''`-structure on {lean}`M` expands its {lean}`L`-structure along
+{lean}`h.comp g`, then its reduct along {lean}`h` expands the {lean}`L`-structure along {lean}`g`.
+-/
 theorem isExpansionOn_reduct_of_comp (h : L' →ᴸ L'') (g : L →ᴸ L') (M : Type w) [L.Structure M]
     [L''.Structure M] [(h.comp g).IsExpansionOn M] :
     @IsExpansionOn L L' g M _ (h.reduct M) :=
   @IsExpansionOn.mk L L' g M _ (h.reduct M) (fun f x => (h.comp g).map_onFunction f x)
     (fun R x => (h.comp g).map_onRelation R x)
 
-/-- If the `L'`-structure on `M` expands its `L`-structure along `g`, then its reduct along `g`
-equals the `L`-structure. -/
+/-- If the {lean}`L'`-structure on {lean}`M` expands its {lean}`L`-structure along {lean}`g`, then
+its reduct along {lean}`g` equals the {lean}`L`-structure. -/
 theorem reduct_eq_of_isExpansionOn (g : L →ᴸ L') (M : Type w) [S : L.Structure M]
     [L'.Structure M] [g.IsExpansionOn M] : g.reduct M = S :=
   Structure.ext (funext fun _ => funext fun f => funext fun x => g.map_onFunction f x)
     (funext fun _ => funext fun R => funext fun x => g.map_onRelation R x)
 
-/-- An `L.sum L'`-structure on `M` expanding its `L`-structure along `LHom.sumInl` is the sum of
-that `L`-structure and its `L'`-reduct along `LHom.sumInr`. -/
+/-- An {lean}`L.sum L'`-structure on {lean}`M` expanding its {lean}`L`-structure along
+{name}`LHom.sumInl` is the sum of that {lean}`L`-structure and its {lean}`L'`-reduct along
+{name}`LHom.sumInr`. -/
 theorem sumStructure_reduct_sumInr_eq (M : Type w) [L.Structure M] [S : (L.sum L').Structure M]
     [(LHom.sumInl : L →ᴸ L.sum L').IsExpansionOn M] :
     @sumStructure L L' M _ ((LHom.sumInr : L' →ᴸ L.sum L').reduct M) = S :=
@@ -112,16 +129,18 @@ theorem sumStructure_reduct_sumInr_eq (M : Type w) [L.Structure M] [S : (L.sum L
       | .inl R => funext fun x => (LHom.sumInl.map_onRelation R x).symm
       | .inr _ => rfl)
 
-/-- If the `L'`-structure on `M` expands its `L`-structure along `g`, then its reduct along `g` is
-the `L`-structure again, in the sense that the identity map expands the reduct to it. -/
+/-- If the {lean}`L'`-structure on {lean}`M` expands its {lean}`L`-structure along {lean}`g`, then
+its reduct along {lean}`g` is the {lean}`L`-structure again, in the sense that the identity map
+expands the reduct to it. -/
 theorem id_isExpansionOn_reduct (g : L →ᴸ L') (M : Type w) [L.Structure M] [L'.Structure M]
     [g.IsExpansionOn M] : @IsExpansionOn L L (LHom.id L) M (g.reduct M) _ :=
   @IsExpansionOn.mk L L (LHom.id L) M (g.reduct M) _ (fun f x => (g.map_onFunction f x).symm)
     (fun R x => (g.map_onRelation R x).symm)
 
-/-- A structure on `L.sum L₁` is expanded along `ϕ.sumMap ψ` by the sum of an `L₀`-structure and
-an `L₁'`-structure that expand, along `ϕ` and `ψ`, its parts on `L` and on `L₁`. Mathlib's
-`LHom.sumMap_isExpansionOn` is the case of a source that is itself a sum structure. -/
+/-- A structure on {lean}`L.sum L₁` is expanded along {lean}`ϕ.sumMap ψ` by the sum of an
+{lean}`L₀`-structure and an {lean}`L₁'`-structure that expand, along {lean}`ϕ` and {lean}`ψ`, its
+parts on {lean}`L` and on {lean}`L₁`. Mathlib's {name}`LHom.sumMap_isExpansionOn` is the case of a
+source that is itself a sum structure. -/
 theorem sumMap_isExpansionOn_of_reduct {L₀ : Language.{u', v'}} {L₁ : Language.{u'', v''}}
     {L₁' : Language} (ϕ : L →ᴸ L₀) (ψ : L₁ →ᴸ L₁') (M : Type w) [(L.sum L₁).Structure M]
     [L₀.Structure M] [L₁'.Structure M]
@@ -139,9 +158,10 @@ section SumMap
 
 variable {L₁ : Language.{u', v'}} {L₂ : Language.{u'', v''}}
 
-/-- A function symbol of `L.sum (L₁.sum L₂)` that is the image of a function symbol of `L.sum L₁`
-along `(LHom.id L).sumMap LHom.sumInl` and of a function symbol of `L.sum L₂` along
-`(LHom.id L).sumMap LHom.sumInr` is the image of a function symbol of `L` along `LHom.sumInl`. -/
+/-- A function symbol of {lean}`L.sum (L₁.sum L₂)` that is the image of a function symbol of
+{lean}`L.sum L₁` along {lean}`(LHom.id L).sumMap LHom.sumInl` and of a function symbol of
+{lean}`L.sum L₂` along {lean}`(LHom.id L).sumMap LHom.sumInr` is the image of a function symbol of
+{lean}`L` along {name}`LHom.sumInl`. -/
 theorem mem_range_sumInl_onFunction_of_mem_range_sumMap {s : Σ k, (L.sum (L₁.sum L₂)).Functions k}
     (h₁ : s ∈ Set.range fun t : Σ k, (L.sum L₁).Functions k =>
       (⟨t.1, ((LHom.id L).sumMap LHom.sumInl).onFunction t.2⟩ :
@@ -155,9 +175,10 @@ theorem mem_range_sumInl_onFunction_of_mem_range_sumMap {s : Σ k, (L.sum (L₁.
   · exact ⟨⟨k, f⟩, rfl⟩
   · obtain ⟨⟨k', f' | f'⟩, h⟩ := h₂ <;> obtain ⟨rfl, h⟩ := Sigma.mk.inj_iff.1 h <;> cases h
 
-/-- A relation symbol of `L.sum (L₁.sum L₂)` that is the image of a relation symbol of `L.sum L₁`
-along `(LHom.id L).sumMap LHom.sumInl` and of a relation symbol of `L.sum L₂` along
-`(LHom.id L).sumMap LHom.sumInr` is the image of a relation symbol of `L` along `LHom.sumInl`. -/
+/-- A relation symbol of {lean}`L.sum (L₁.sum L₂)` that is the image of a relation symbol of
+{lean}`L.sum L₁` along {lean}`(LHom.id L).sumMap LHom.sumInl` and of a relation symbol of
+{lean}`L.sum L₂` along {lean}`(LHom.id L).sumMap LHom.sumInr` is the image of a relation symbol of
+{lean}`L` along {name}`LHom.sumInl`. -/
 theorem mem_range_sumInl_onRelation_of_mem_range_sumMap {s : Σ k, (L.sum (L₁.sum L₂)).Relations k}
     (h₁ : s ∈ Set.range fun t : Σ k, (L.sum L₁).Relations k =>
       (⟨t.1, ((LHom.id L).sumMap LHom.sumInl).onRelation t.2⟩ :
@@ -194,8 +215,9 @@ theorem lhomWithConstants_onRelation_sumEmpty {l : ℕ} (R : L[[γ]].Relations l
   | inl R => rfl
   | inr R => exact R.elim
 
-/-- Any set of arity-tagged function symbols of `L[[γ]]` containing none of the added constants
-`L.con c` lies in the range of `(L.lhomWithConstants γ).onFunction`. -/
+/-- Any set of arity-tagged function symbols of $`L[[\gamma]]` containing none of the added
+constants {lean}`L.con` of each $`c` lies in the range of
+{lean}`(L.lhomWithConstants γ).onFunction`. -/
 theorem subset_range_lhomWithConstants_onFunction {X : Set (Σ k, L[[γ]].Functions k)}
     (hX : ∀ c, (⟨0, L.con c⟩ : Σ k, L[[γ]].Functions k) ∉ X) :
     X ⊆ Set.range fun s : Σ k, L.Functions k =>
@@ -206,8 +228,8 @@ theorem subset_range_lhomWithConstants_onFunction {X : Set (Σ k, L[[γ]].Functi
     | zero => exact (hX c hf).elim
     | succ k => exact c.elim
 
-/-- Every set of arity-tagged relation symbols of `L[[γ]]` lies in the range of
-`(L.lhomWithConstants γ).onRelation`. -/
+/-- Every set of arity-tagged relation symbols of $`L[[\gamma]]` lies in the range of
+{lean}`(L.lhomWithConstants γ).onRelation`. -/
 theorem subset_range_lhomWithConstants_onRelation (Y : Set (Σ k, L[[γ]].Relations k)) :
     Y ⊆ Set.range fun s : Σ k, L.Relations k =>
       (⟨s.1, (L.lhomWithConstants γ).onRelation s.2⟩ : Σ k, L[[γ]].Relations k) := by
@@ -215,8 +237,8 @@ theorem subset_range_lhomWithConstants_onRelation (Y : Set (Σ k, L[[γ]].Relati
   · exact ⟨⟨k, R⟩, rfl⟩
   · exact R.elim
 
-/-- Every `L[[γ]]`-structure on `M` is the expansion of its `L`-reduct interpreting each `c : γ`
-as `(L.con c : M)`. -/
+/-- Every $`L[[\gamma]]`-structure on {lean}`M` is the expansion of its {lean}`L`-reduct
+interpreting each $`c : \gamma` as the interpretation in {lean}`M` of {lean}`L.con` of $`c`. -/
 theorem withConstantsStructure_reduct_eq (M : Type*) [S : L[[γ]].Structure M] :
     @withConstantsStructure L M ((L.lhomWithConstants γ).reduct M) γ
       (constantsOn.structure fun c => (L.con c : M)) = S := by
@@ -230,7 +252,8 @@ section WithConstantsSymbols
 
 variable {L : Language.{u, v}} (A : Type w)
 
-/-- A function symbol of `L[[A]]` is a function symbol of `L` or a constant from `A`. -/
+/-- A function symbol of $`L[[A]]` is a function symbol of {lean}`L` or a constant from {lean}`A`.
+-/
 def sigmaFunctionsWithConstantsEquiv :
     (Σ n, L[[A]].Functions n) ≃ (Σ n, L.Functions n) ⊕ A where
   toFun
@@ -265,8 +288,8 @@ theorem sigmaFunctionsWithConstantsEquiv_symm_inr (a : A) :
     (sigmaFunctionsWithConstantsEquiv (L := L) A).symm (Sum.inr a) = ⟨0, L.con a⟩ :=
   (rfl)
 
-/-- The arity of a function symbol of `L[[A]]`, read off its description as a function symbol
-of `L` or a constant from `A`. -/
+/-- The arity of a function symbol of $`L[[A]]`, read off its description as a function symbol
+of {lean}`L` or a constant from {lean}`A`. -/
 theorem sumElim_fst_sigmaFunctionsWithConstantsEquiv (s : Σ n, L[[A]].Functions n) :
     Sum.elim Sigma.fst (fun _ => 0) (sigmaFunctionsWithConstantsEquiv A s) = s.1 := by
   rcases s with ⟨_ | _, f | f⟩ <;> first | rfl | exact isEmptyElim f
@@ -275,8 +298,8 @@ end WithConstantsSymbols
 
 section ConstantsVarsCommutation
 
-/-- Mapping constants along `f` leaves the projection of a relation symbol of `L[[γ]]` to `L`
-unchanged. -/
+/-- Mapping constants along {lean}`f` leaves the projection of a relation symbol of $`L[[\gamma]]`
+to {lean}`L` unchanged. -/
 @[simp]
 theorem sumEmpty_lhomWithConstantsMap_onRelation {L : Language.{u, v}} {γ : Type w} {δ : Type*}
     (f : γ → δ) {l : ℕ} (R : L[[γ]].Relations l) :
@@ -289,7 +312,7 @@ namespace LHom
 
 variable {L : Language.{u, v}} {L' : Language.{u', v'}}
 
-/-- Eliminating the empty constant-relation summand commutes with `LHom.addConstants`. -/
+/-- Eliminating the empty constant-relation summand commutes with {name}`LHom.addConstants`. -/
 @[simp]
 theorem sumEmpty_addConstants_onRelation (g : L →ᴸ L') {γ : Type w} {l : ℕ}
     (R : L[[γ]].Relations l) :
@@ -307,7 +330,7 @@ namespace LEquiv
 
 variable {L : Language.{u, v}} {L' : Language.{u', v'}} (e : L ≃ᴸ L')
 
-/-- The equivalence of arity-`n` function symbols induced by a language equivalence. -/
+/-- The equivalence of arity-{lean}`n` function symbols induced by a language equivalence. -/
 def onFunction (n : ℕ) : L.Functions n ≃ L'.Functions n where
   toFun f := e.toLHom.onFunction f
   invFun f := e.invLHom.onFunction f
@@ -318,19 +341,20 @@ def onFunction (n : ℕ) : L.Functions n ≃ L'.Functions n where
     simpa only [← LHom.comp_onFunction, LHom.id_onFunction, id_eq] using
       congrFun (congrFun (congrArg LHom.onFunction e.right_inv) n) f
 
-/-- `LEquiv.onFunction` applies the forward homomorphism on function symbols. -/
+/-- {name}`LEquiv.onFunction` applies the forward homomorphism on function symbols. -/
 @[simp]
 theorem onFunction_apply {n : ℕ} (f : L.Functions n) :
     e.onFunction n f = e.toLHom.onFunction f :=
   (rfl)
 
-/-- The inverse of `LEquiv.onFunction` applies the inverse homomorphism on function symbols. -/
+/-- The inverse of {name}`LEquiv.onFunction` applies the inverse homomorphism on function symbols.
+-/
 @[simp]
 theorem onFunction_symm_apply {n : ℕ} (f : L'.Functions n) :
     (e.onFunction n).symm f = e.invLHom.onFunction f :=
   (rfl)
 
-/-- The equivalence of arity-`n` relation symbols induced by a language equivalence. -/
+/-- The equivalence of arity-{lean}`n` relation symbols induced by a language equivalence. -/
 def onRelation (n : ℕ) : L.Relations n ≃ L'.Relations n where
   toFun R := e.toLHom.onRelation R
   invFun R := e.invLHom.onRelation R
@@ -341,13 +365,14 @@ def onRelation (n : ℕ) : L.Relations n ≃ L'.Relations n where
     simpa only [← LHom.comp_onRelation, LHom.id_onRelation, id_eq] using
       congrFun (congrFun (congrArg LHom.onRelation e.right_inv) n) R
 
-/-- `LEquiv.onRelation` applies the forward homomorphism on relation symbols. -/
+/-- {name}`LEquiv.onRelation` applies the forward homomorphism on relation symbols. -/
 @[simp]
 theorem onRelation_apply {n : ℕ} (R : L.Relations n) :
     e.onRelation n R = e.toLHom.onRelation R :=
   (rfl)
 
-/-- The inverse of `LEquiv.onRelation` applies the inverse homomorphism on relation symbols. -/
+/-- The inverse of {name}`LEquiv.onRelation` applies the inverse homomorphism on relation symbols.
+-/
 @[simp]
 theorem onRelation_symm_apply {n : ℕ} (R : L'.Relations n) :
     (e.onRelation n).symm R = e.invLHom.onRelation R :=
@@ -366,65 +391,71 @@ end LEquiv
 
 section ULift
 
-/-- The **universe-lifted presentation** of a language `L : Language.{u, v}`: the language in
-`Language.{max u u', max v v'}` whose function and relation symbols of each arity are `ULift`s of
-those of `L`. When `L : Language.{0, 0}`, `L.ulift.{u', v'}` has type `Language.{u', v'}`. -/
+/-- The *universe-lifted presentation* of a language {lean}`L : Language.{u, v}`: the language in
+{lean}`Language.{max u u', max v v'}` whose function and relation symbols of each arity are
+{name}`ULift`s of those of {lean}`L`. When {lean}`L : Language.{0, 0}`, {lean}`L.ulift.{u', v'}` has
+type {lean}`Language.{u', v'}`. -/
 @[expose] def ulift.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) :
     Language.{max u₂ u₁, max v₂ v₁} where
   Functions n := ULift.{u₁} (L.Functions n)
   Relations n := ULift.{v₁} (L.Relations n)
 
-/-- The function symbols of `L.ulift` of each arity are `ULift`s of those of `L`. -/
+/-- The function symbols of {lean}`L.ulift` of each arity are {name}`ULift`s of those of {lean}`L`.
+-/
 theorem ulift_functions.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) (n : ℕ) :
     L.ulift.{u₁, v₁}.Functions n = ULift.{u₁} (L.Functions n) :=
   (rfl)
 
-/-- The relation symbols of `L.ulift` of each arity are `ULift`s of those of `L`. -/
+/-- The relation symbols of {lean}`L.ulift` of each arity are {name}`ULift`s of those of {lean}`L`.
+-/
 theorem ulift_relations.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) (n : ℕ) :
     L.ulift.{u₁, v₁}.Relations n = ULift.{v₁} (L.Relations n) :=
   (rfl)
 
-/-- The canonical equivalence between `L` and its universe-lifted presentation `L.ulift`. -/
+/-- The canonical equivalence between {lean}`L` and its universe-lifted presentation
+{lean}`L.ulift`. -/
 def uliftEquiv.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) : L ≃ᴸ L.ulift.{u₁, v₁} where
   toLHom := ⟨fun {_} => ULift.up, fun {_} => ULift.up⟩
   invLHom := ⟨fun {_} => ULift.down, fun {_} => ULift.down⟩
   left_inv := LHom.funext (funext fun _ => rfl) (funext fun _ => rfl)
   right_inv := LHom.funext (funext fun _ => rfl) (funext fun _ => rfl)
 
-/-- The forward map of `uliftEquiv` lifts a function symbol with `ULift.up`. -/
+/-- The forward map of {name}`uliftEquiv` lifts a function symbol with {name}`ULift.up`. -/
 @[simp]
 theorem uliftEquiv_toLHom_onFunction.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) {n : ℕ}
     (f : L.Functions n) :
     L.uliftEquiv.{u₁, v₁}.toLHom.onFunction f = ULift.up f :=
   (rfl)
 
-/-- The forward map of `uliftEquiv` lifts a relation symbol with `ULift.up`. -/
+/-- The forward map of {name}`uliftEquiv` lifts a relation symbol with {name}`ULift.up`. -/
 @[simp]
 theorem uliftEquiv_toLHom_onRelation.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) {n : ℕ}
     (R : L.Relations n) :
     L.uliftEquiv.{u₁, v₁}.toLHom.onRelation R = ULift.up R :=
   (rfl)
 
-/-- The inverse map of `uliftEquiv` lowers a lifted function symbol with `ULift.down`. -/
+/-- The inverse map of {name}`uliftEquiv` lowers a lifted function symbol with {name}`ULift.down`.
+-/
 @[simp]
 theorem uliftEquiv_invLHom_onFunction.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) {n : ℕ}
     (f : L.ulift.{u₁, v₁}.Functions n) :
     L.uliftEquiv.{u₁, v₁}.invLHom.onFunction f = ULift.down f :=
   (rfl)
 
-/-- The inverse map of `uliftEquiv` lowers a lifted relation symbol with `ULift.down`. -/
+/-- The inverse map of {name}`uliftEquiv` lowers a lifted relation symbol with {name}`ULift.down`.
+-/
 @[simp]
 theorem uliftEquiv_invLHom_onRelation.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) {n : ℕ}
     (R : L.ulift.{u₁, v₁}.Relations n) :
     L.uliftEquiv.{u₁, v₁}.invLHom.onRelation R = ULift.down R :=
   (rfl)
 
-/-- Lifting the symbol universes of a relational language preserves `IsRelational`. -/
+/-- Lifting the symbol universes of a relational language preserves {name}`IsRelational`. -/
 instance isRelational_ulift.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) [L.IsRelational] :
     L.ulift.{u₁, v₁}.IsRelational :=
   fun _ => Equiv.ulift.isEmpty
 
-/-- Lifting the symbol universes of an algebraic language preserves `IsAlgebraic`. -/
+/-- Lifting the symbol universes of an algebraic language preserves {name}`IsAlgebraic`. -/
 instance isAlgebraic_ulift.{u₁, v₁, u₂, v₂} (L : Language.{u₂, v₂}) [L.IsAlgebraic] :
     L.ulift.{u₁, v₁}.IsAlgebraic :=
   fun _ => Equiv.ulift.isEmpty
@@ -443,9 +474,9 @@ instance countable_relations_ulift.{u₁, v₁, u₂, v₂} (L : Language.{u₂,
 
 end ULift
 
-/-- An `L`-equivalence lifts to the language with constants indexed by `ι` when the
+/-- An {lean}`L`-equivalence lifts to the language with constants indexed by {lean}`ι` when the
 target interprets each new constant as the image of its interpretation in the source.
-Adapted from Mathlib's `FirstOrder.Language.Embedding.liftWithConstants`,
+Adapted from Mathlib's {name}`FirstOrder.Language.Embedding.liftWithConstants`,
 for equivalences in place of embeddings. -/
 def Equiv.liftWithConstants {L : Language} {M N ι : Type*} [L.Structure M] [L.Structure N]
     (e : M ≃[L] N) (a : ι → M) :
@@ -465,7 +496,7 @@ def Equiv.liftWithConstants {L : Language} {M N ι : Type*} [L.Structure M] [L.S
       | .inl R => e.map_rel' R x
       | .inr R => isEmptyElim R }
 
-/-- Lifting `e` to a language with new constants does not change its underlying map. -/
+/-- Lifting {lean}`e` to a language with new constants does not change its underlying map. -/
 @[simp]
 theorem Equiv.liftWithConstants_apply {L : Language} {M N ι : Type*} [L.Structure M] [L.Structure N]
     (e : M ≃[L] N) (a : ι → M) (x : M) : e.liftWithConstants a x = e x := by rfl

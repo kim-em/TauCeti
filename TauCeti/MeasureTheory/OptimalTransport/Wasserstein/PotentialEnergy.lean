@@ -15,86 +15,96 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Data.EReal.Operations
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential energy and its displacement convexity
 
-The *potential energy* of a measure `μ` in a potential `V : X → ℝ` is `∫ V dμ`. It is one of the
-three basic energies on the Wasserstein space (with the interaction and internal energies), and the
-drift term of the Fokker–Planck equation as a Wasserstein gradient flow.
+The _potential energy_ of a measure $`\mu` in a potential $`V : X \to \mathbb{R}` is
+$`\int V \, d\mu`. It is one of the three basic energies on the Wasserstein space (with the
+interaction and internal energies), and the drift term of the Fokker–Planck equation as a
+Wasserstein gradient flow.
 
-Since `V` need not be integrable, the energy takes values in `EReal`, with the convention
-`TauCeti.potentialEnergy`: it is `⊤` when the positive part of `V` has infinite integral, and
-otherwise the integral of the positive part minus that of the negative part, which may be `⊥`. It
-agrees with the Bochner integral for integrable `V` (`TauCeti.potentialEnergy_of_integrable`), and
-a lower bound by an integrable function rules out the value `⊥`
-(`TauCeti.potentialEnergy_ne_bot_of_le`). For a lower semicontinuous potential bounded below, the
-potential energy is a lower semicontinuous function of a probability measure for narrow
-convergence (`TauCeti.lowerSemicontinuous_potentialEnergy`), the property consumed by the direct
-method for the Jordan–Kinderlehrer–Otto step.
+Since $`V` need not be integrable, the energy takes values in {name}`EReal`, with the convention
+{forward}`TauCeti.potentialEnergy`: it is $`\top` when the positive part of $`V` has infinite
+integral, and otherwise the integral of the positive part minus that of the negative part, which may
+be $`\bot`. It agrees with the Bochner integral for integrable $`V`
+({forward}`TauCeti.potentialEnergy_of_integrable`), and a lower bound by an integrable function
+rules out the value $`\bot` ({forward}`TauCeti.potentialEnergy_ne_bot_of_le`). For a lower
+semicontinuous potential bounded below, the potential energy is a lower semicontinuous function of a
+probability measure for narrow convergence ({forward}`TauCeti.lowerSemicontinuous_potentialEnergy`),
+the property consumed by the direct method for the Jordan–Kinderlehrer–Otto step.
 
-On a real normed space `E`, convexity of `V` passes to the potential energy along every
-interpolation of measures by a plan. If `V` is `m`-strongly convex in Mathlib's sense
-(`StrongConvexOn univ m V`, where `m` may be negative) and `π` is a measure on `E × E`, then for
-`t ∈ [0, 1]`, with `μ_t` the law of `(1 - t) • x + t • y` under `π`,
+On a real normed space $`E`, convexity of $`V` passes to the potential energy along every
+interpolation of measures by a plan. If $`V` is $`m`-strongly convex in Mathlib's sense
+({name}`StrongConvexOn` on {name}`Set.univ` with modulus $`m` for $`V`, where $`m` may be negative)
+and $`\pi` is a measure on $`E \times E`, then for $`t \in [0, 1]`, with $`\mu_t` the law of
+$`(1 - t) \cdot x + t \cdot y` under $`\pi`,
 
-`∫ V dμ_t ≤ (1 - t) ∫ V dπ.fst + t ∫ V dπ.snd - (m / 2) t (1 - t) ∫ ‖x - y‖² dπ`
+$`\int V \, d\mu_t \le (1 - t) \int V \, d(\operatorname{fst}_* \pi) + t \int V \, d(\operatorname{snd}_* \pi) - (m / 2) t (1 - t) \int \|x - y\|^2 \, d\pi`
 
-(`StrongConvexOn.potentialEnergy_map_le`). This is the pointwise convexity inequality integrated
-against `π`. For an optimal plan for the quadratic cost, the last integral is the squared
-`2`-Wasserstein distance of the two marginals and `μ_t` is a Wasserstein geodesic, so the potential
-energy is `m`-geodesically convex on the space `P₂(E)` of laws with finite second moment, as soon as
-`V` grows at most quadratically from below (`StrongConvexOn.geodesicallyConvex_potentialEnergy`).
-The geodesic used is the interpolation of an optimal plan
-(`TauCeti.WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul`), so this is the weak form of
-displacement convexity: two laws are joined by some geodesic along which the inequality holds. The
-plan-level inequality does not need the plan to be optimal, so it also applies to interpolations
-along non-optimal plans: applied to generalized geodesics, it makes the potential energy `m`-convex
-along every generalized-geodesic plan based at every law of `P₂(E)`
-(`StrongConvexOn.convexAlongGeneralizedGeodesics_potentialEnergy`). Thus it can be added to an
-energy convex along some generalized-geodesic plan while retaining the convexity under which the
+({forward}`StrongConvexOn.potentialEnergy_map_le`). This is the pointwise convexity inequality
+integrated against $`\pi`. For an optimal plan for the quadratic cost, the last integral is the
+squared $`2`-Wasserstein distance of the two marginals and $`\mu_t` is a Wasserstein geodesic, so
+the potential energy is $`m`-geodesically convex on the space $`P_2(E)` of laws with finite second
+moment, as soon as $`V` grows at most quadratically from below
+({forward}`StrongConvexOn.geodesicallyConvex_potentialEnergy`). The geodesic used is the
+interpolation of an optimal plan
+({name}`TauCeti.WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul`), so this is the weak
+form of displacement convexity: two laws are joined by some geodesic along which the inequality
+holds. The plan-level inequality does not need the plan to be optimal, so it also applies to
+interpolations along non-optimal plans: applied to generalized geodesics, it makes the potential
+energy $`m`-convex along every generalized-geodesic plan based at every law of $`P_2(E)`
+({forward}`StrongConvexOn.convexAlongGeneralizedGeodesics_potentialEnergy`). Thus it can be added to
+an energy convex along some generalized-geodesic plan while retaining the convexity under which the
 Jordan–Kinderlehrer–Otto step is unique.
 
 ## Main definitions
 
-* `TauCeti.potentialEnergy V μ`: the potential energy `∫ V dμ`, as an extended real.
+* {forward_lean}`TauCeti.potentialEnergy V μ`: the potential energy $`\int V \, d\mu`, as an
+  extended real.
 
 ## Main results
 
-* `TauCeti.potentialEnergy_of_integrable`: for integrable `V`, the potential energy is the Bochner
-  integral of `V`.
-* `TauCeti.integrable_iff_potentialEnergy_ne_top_and_ne_bot`: an almost everywhere strongly
+* {forward}`TauCeti.potentialEnergy_of_integrable`: for integrable $`V`, the potential energy is the
+  Bochner integral of $`V`.
+* {forward}`TauCeti.integrable_iff_potentialEnergy_ne_top_and_ne_bot`: an almost everywhere strongly
   measurable potential is integrable exactly when its potential energy is finite.
-* `TauCeti.potentialEnergy_mono`: the potential energy is monotone in the potential.
-* `TauCeti.potentialEnergy_add_of_integrable`: adding an integrable function adds its integral.
-* `TauCeti.potentialEnergy_le_mul_add_mul`: a potential bounded by a convex combination of two
-  potentials has at most the same convex combination of their potential energies.
-* `TauCeti.potentialEnergy_dirac`: the potential energy of a Dirac mass at `x` is `V x`.
-* `TauCeti.potentialEnergy_ne_bot_of_hasFiniteMoment`: a potential with at most quadratic negative
-  part has potential energy `≠ ⊥` against every finite measure with finite second moment.
-* `TauCeti.integrable_comp_of_norm_gradient_le`: a differentiable potential whose gradient grows at
-  most linearly is integrable against the law of every square-integrable random vector.
-* `TauCeti.hasDerivAt_integral_comp_add_smul`: the first variation `∫ ⟪∇V, ξ⟫ dρ` of the potential
-  energy of such a potential along the perturbation `x ↦ x + h • ξ x` of a law of finite second
+* {forward}`TauCeti.potentialEnergy_mono`: the potential energy is monotone in the potential.
+* {forward}`TauCeti.potentialEnergy_add_of_integrable`: adding an integrable function adds its
+  integral.
+* {forward}`TauCeti.potentialEnergy_le_mul_add_mul`: a potential bounded by a convex combination of
+  two potentials has at most the same convex combination of their potential energies.
+* {forward}`TauCeti.potentialEnergy_dirac`: the potential energy of a Dirac mass at $`x` is $`V(x)`.
+* {forward}`TauCeti.potentialEnergy_ne_bot_of_hasFiniteMoment`: a potential with at most quadratic
+  negative part has potential energy $`\ne \bot` against every finite measure with finite second
   moment.
-* `TauCeti.potentialEnergy_eq_lintegral_add_sub`: for an almost everywhere measurable potential
-  almost everywhere bounded below by `-c`, the potential energy of a probability measure is
-  `∫⁻ (V + c) - c`.
-* `TauCeti.lowerSemicontinuous_potentialEnergy`: the potential energy of a lower semicontinuous
-  potential bounded below is narrowly lower semicontinuous on probability measures.
-* `StrongConvexOn.potentialEnergy_map_le`: the convexity inequality of the potential energy of an
-  `m`-strongly convex potential along the interpolation of a plan.
-* `StrongConvexOn.geodesicallyConvex_potentialEnergy`: the potential energy of an `m`-strongly
-  convex potential with at most quadratic negative part is `m`-geodesically convex on the
-  `2`-Wasserstein space of a separable Banach space.
-* `StrongConvexOn.convexAlongGeneralizedGeodesics_potentialEnergy`: the same potential energy is
-  `m`-convex along every generalized-geodesic plan based at every law of finite second moment.
+* {forward}`TauCeti.integrable_comp_of_norm_gradient_le`: a differentiable potential whose gradient
+  grows at most linearly is integrable against the law of every square-integrable random vector.
+* {forward}`TauCeti.hasDerivAt_integral_comp_add_smul`: the first variation
+  $`\int \langle \nabla V, \xi \rangle \, d\rho` of the potential energy of such a potential along
+  the perturbation $`x \mapsto x + h \cdot \xi x` of a law of finite second moment.
+* {forward}`TauCeti.potentialEnergy_eq_lintegral_add_sub`: for an almost everywhere measurable
+  potential almost everywhere bounded below by $`-c`, the potential energy of a probability measure
+  is $`\int^{-} (V + c) - c`.
+* {forward}`TauCeti.lowerSemicontinuous_potentialEnergy`: the potential energy of a lower
+  semicontinuous potential bounded below is narrowly lower semicontinuous on probability measures.
+* {forward}`StrongConvexOn.potentialEnergy_map_le`: the convexity inequality of the potential energy
+  of an $`m`-strongly convex potential along the interpolation of a plan.
+* {forward}`StrongConvexOn.geodesicallyConvex_potentialEnergy`: the potential energy of an
+  $`m`-strongly convex potential with at most quadratic negative part is $`m`-geodesically convex on
+  the $`2`-Wasserstein space of a separable Banach space.
+* {forward}`StrongConvexOn.convexAlongGeneralizedGeodesics_potentialEnergy`: the same potential
+  energy is $`m`-convex along every generalized-geodesic plan based at every law of finite second
+  moment.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §9.3, Proposition 9.3.2.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §7.3.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §7.3.
 -/
 
 public section
@@ -110,10 +120,10 @@ section Definition
 
 variable {X : Type*} [MeasurableSpace X] {V W : X → ℝ} {μ : Measure X}
 
-/-- The *potential energy* `∫ V dμ` of a measure `μ` in a potential `V : X → ℝ`, as an extended
-real. It is `⊤` when the positive part of `V` has infinite integral against `μ`; otherwise it is the
-integral of the positive part minus the integral of the negative part, which is `⊥` when only the
-latter is infinite. -/
+/-- The _potential energy_ $`\int V \, d\mu` of a measure {lean}`μ` in a potential
+$`V : X \to \mathbb{R}`, as an extended real. It is $`\top` when the positive part of {lean}`V` has
+infinite integral against {lean}`μ`; otherwise it is the integral of the positive part minus the
+integral of the negative part, which is $`\bot` when only the latter is infinite. -/
 def potentialEnergy (V : X → ℝ) (μ : Measure X) : EReal :=
   if ∫⁻ x, ENNReal.ofReal (V x) ∂μ = ∞ then ⊤
   else (∫⁻ x, ENNReal.ofReal (V x) ∂μ : EReal) - (∫⁻ x, ENNReal.ofReal (-V x) ∂μ : EReal)
@@ -125,7 +135,7 @@ theorem potentialEnergy_of_lintegral_ne_top (h : ∫⁻ x, ENNReal.ofReal (V x) 
       (∫⁻ x, ENNReal.ofReal (V x) ∂μ : EReal) - (∫⁻ x, ENNReal.ofReal (-V x) ∂μ : EReal) := by
   simp only [potentialEnergy, h, ite_false]
 
-/-- The potential energy is `⊤` exactly when the positive part of the potential has infinite
+/-- The potential energy is $`\top` exactly when the positive part of the potential has infinite
 integral. -/
 theorem potentialEnergy_eq_top_iff :
     potentialEnergy V μ = ⊤ ↔ ∫⁻ x, ENNReal.ofReal (V x) ∂μ = ∞ := by
@@ -135,7 +145,7 @@ theorem potentialEnergy_eq_top_iff :
   exact (EReal.sub_le_of_le_add (le_add_of_nonneg_right (EReal.coe_ennreal_nonneg _))).not_gt
     (h ▸ EReal.coe_lt_top _)
 
-/-- The potential energy is `⊥` exactly when the positive part of the potential has finite
+/-- The potential energy is $`\bot` exactly when the positive part of the potential has finite
 integral and its negative part has infinite integral. -/
 theorem potentialEnergy_eq_bot_iff :
     potentialEnergy V μ = ⊥ ↔
@@ -197,11 +207,12 @@ theorem potentialEnergy_mono (h : V ≤ᵐ[μ] W) : potentialEnergy V μ ≤ pot
     (EReal.coe_ennreal_le_coe_ennreal_iff.2
       (lintegral_mono_ae (h.mono fun x hx ↦ ENNReal.ofReal_le_ofReal (neg_le_neg hx))))
 
-/-- The potential energy depends on the potential only up to `μ`-almost everywhere equality. -/
+/-- The potential energy depends on the potential only up to {lean}`μ`-almost everywhere equality.
+-/
 theorem potentialEnergy_congr_ae (h : V =ᵐ[μ] W) : potentialEnergy V μ = potentialEnergy W μ :=
   le_antisymm (potentialEnergy_mono h.le) (potentialEnergy_mono h.symm.le)
 
-/-- A potential bounded below by an integrable function has potential energy `≠ ⊥`. -/
+/-- A potential bounded below by an integrable function has potential energy $`\ne \bot`. -/
 theorem potentialEnergy_ne_bot_of_le (hW : Integrable W μ) (h : W ≤ᵐ[μ] V) :
     potentialEnergy V μ ≠ ⊥ := fun hV ↦ by
   have := potentialEnergy_mono h
@@ -209,8 +220,8 @@ theorem potentialEnergy_ne_bot_of_le (hW : Integrable W μ) (h : W ≤ᵐ[μ] V)
   exact EReal.coe_ne_bot _ this
 
 /-- Adding an integrable function to a potential adds its integral to the potential energy. The
-potential itself need not be integrable: if its energy is `⊤` or `⊥`, then so is the energy of the
-sum. -/
+potential itself need not be integrable: if its energy is $`\top` or $`\bot`, then so is the energy
+of the sum. -/
 theorem potentialEnergy_add_of_integrable (hV : AEStronglyMeasurable V μ) (hW : Integrable W μ) :
     potentialEnergy (fun x ↦ V x + W x) μ = potentialEnergy V μ + ((∫ x, W x ∂μ : ℝ) : EReal) := by
   by_cases hVi : Integrable V μ
@@ -251,9 +262,10 @@ theorem potentialEnergy_eq_of_lintegral_eq
   · rw [potentialEnergy_of_lintegral_ne_top h, potentialEnergy_of_lintegral_ne_top (hpos ▸ h),
       hpos, hneg]
 
-/-- **The potential energy of a pointwise convex combination.** If `V ≤ (1 - t) V₀ + t V₁` almost
-everywhere for some `t ∈ [0, 1]`, then the potential energy of `V` is at most the same convex
-combination of the potential energies of `V₀` and `V₁`, provided neither of them is `⊥`. -/
+/-- *The potential energy of a pointwise convex combination.* If $`V \le (1 - t) V_0 + t V_1` almost
+everywhere for some $`t \in [0, 1]`, then the potential energy of {lean}`V` is at most the same
+convex combination of the potential energies of {lean}`V₀` and {lean}`V₁`, provided neither of them
+is $`\bot`. -/
 theorem potentialEnergy_le_mul_add_mul {V₀ V₁ : X → ℝ} (hV₀ : AEStronglyMeasurable V₀ μ)
     (hV₁ : AEStronglyMeasurable V₁ μ) (h₀ : potentialEnergy V₀ μ ≠ ⊥)
     (h₁ : potentialEnergy V₁ μ ≠ ⊥) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
@@ -279,12 +291,12 @@ theorem potentialEnergy_le_mul_add_mul {V₀ V₁ : X → ℝ} (hV₀ : AEStrong
     (by simpa only [not_and_or, not_not] using hfin)]
   exact le_top
 
-/-- The potential energy of the zero measure is `0`. -/
+/-- The potential energy of the zero measure is $`0`. -/
 @[simp]
 theorem potentialEnergy_zero_measure (V : X → ℝ) : potentialEnergy V 0 = 0 := by
   simp [potentialEnergy]
 
-/-- The potential energy of a Dirac mass at `x` is `V x`. -/
+/-- The potential energy of a Dirac mass at {lean}`x` is {lean}`V x`. -/
 @[simp]
 theorem potentialEnergy_dirac [MeasurableSingletonClass X] (V : X → ℝ) (x : X) :
     potentialEnergy V (Measure.dirac x) = V x := by
@@ -306,7 +318,7 @@ section Growth
 
 variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
 
-/-- A potential whose negative part grows at most quadratically has potential energy `≠ ⊥`
+/-- A potential whose negative part grows at most quadratically has potential energy $`\ne \bot`
 against every finite measure with finite second moment. -/
 theorem potentialEnergy_ne_bot_of_hasFiniteMoment {V : E → ℝ} {μ : Measure E} [IsFiniteMeasure μ]
     (hμ : HasFiniteMoment 2 μ) {A B : ℝ} (hVAB : ∀ x, -(A + B * ‖x‖ ^ 2) ≤ V x) :
@@ -337,9 +349,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
   [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ξ : E → E} {V : E → ℝ} {C : ℝ}
 
 omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
-/-- A differentiable potential whose gradient grows at most linearly, `‖∇V x‖ ≤ C (1 + ‖x‖)`, is
-integrable against the law of every square-integrable random vector: for a finite measure `ρ` and
-`T ∈ L²(ρ; E)`, the function `V ∘ T` is integrable. -/
+/-- A differentiable potential whose gradient grows at most linearly,
+$`\|\nabla V x\| \le C (1 + \|x\|)`, is integrable against the law of every square-integrable random
+vector: for a finite measure {lean}`ρ` and $`T \in L^2(\rho; E)`, the function $`V \circ T` is
+integrable.
+-/
 theorem integrable_comp_of_norm_gradient_le {α : Type*} [MeasurableSpace α] {ρ : Measure α}
     [IsFiniteMeasure ρ] {T : α → E} (hV : Differentiable ℝ V)
     (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖)) (hT : MemLp T 2 ρ) :
@@ -367,18 +381,18 @@ theorem integrable_comp_of_norm_gradient_le {α : Type*} [MeasurableSpace α] {�
 
 omit [BorelSpace E] [SecondCountableTopology E] in
 /-- The potential energy of a differentiable potential whose gradient grows at most linearly,
-`‖∇V x‖ ≤ C (1 + ‖x‖)`, is the Bochner integral `∫ V dρ` at every finite measure `ρ` with finite
-second moment. -/
+$`\|\nabla V x\| \le C (1 + \|x\|)`, is the Bochner integral $`\int V \, d\rho` at every finite
+measure {lean}`ρ` with finite second moment. -/
 theorem potentialEnergy_eq_integral_of_norm_gradient_le {ρ : Measure E} [IsFiniteMeasure ρ]
     (hV : Differentiable ℝ V) (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖)) (hρ : MemLp id 2 ρ) :
     potentialEnergy V ρ = ((∫ x, V x ∂ρ : ℝ) : EReal) :=
   potentialEnergy_of_integrable (integrable_comp_of_norm_gradient_le hV hV' hρ)
 
-/-- **The first variation of the potential energy.** Let `V` be a differentiable potential whose
-gradient grows at most linearly, `‖∇V x‖ ≤ C (1 + ‖x‖)`, and let `ρ` be a finite measure with
-finite second moment. For every vector field `ξ ∈ L²(ρ; E)`, the potential energy
-`h ↦ ∫ V (x + h • ξ x) dρ` of the perturbation of `ρ` along `ξ` has derivative
-`∫ ⟪∇V x, ξ x⟫ dρ` at `h = 0`. -/
+/-- *The first variation of the potential energy.* Let {lean}`V` be a differentiable potential whose
+gradient grows at most linearly, $`\|\nabla V x\| \le C (1 + \|x\|)`, and let {lean}`ρ` be a finite
+measure with finite second moment. For every vector field $`\xi \in L^2(\rho; E)`, the potential
+energy $`h \mapsto \int V(x + h \cdot \xi(x)) \, d\rho` of the perturbation of {lean}`ρ` along
+{lean}`ξ` has derivative $`\int \langle \nabla V(x), \xi(x) \rangle \, d\rho` at $`h = 0`. -/
 theorem hasDerivAt_integral_comp_add_smul {ρ : Measure E} [IsFiniteMeasure ρ]
     (hV : Differentiable ℝ V) (hV' : ∀ x, ‖gradient V x‖ ≤ C * (1 + ‖x‖)) (hρ : MemLp id 2 ρ)
     (hξ : MemLp ξ 2 ρ) :
@@ -432,9 +446,9 @@ section LowerSemicontinuous
 
 variable {X : Type*} [MeasurableSpace X] {V : X → ℝ}
 
-/-- For a potential almost everywhere measurable and bounded below by `-c`, the potential energy
-of a probability measure is the integral of the almost everywhere nonnegative potential `V + c`,
-minus `c`. -/
+/-- For a potential almost everywhere measurable and bounded below by $`-c`, the potential energy
+of a probability measure is the integral of the almost everywhere nonnegative potential $`V + c`,
+minus {lean}`c`. -/
 theorem potentialEnergy_eq_lintegral_add_sub {μ : Measure X} [IsProbabilityMeasure μ]
     (hV : AEMeasurable V μ) {c : ℝ} (hc : ∀ᵐ x ∂μ, -c ≤ V x) :
     potentialEnergy V μ = (∫⁻ x, ENNReal.ofReal (V x + c) ∂μ : EReal) - c := by
@@ -462,9 +476,9 @@ theorem potentialEnergy_eq_lintegral_add_sub {μ : Measure X} [IsProbabilityMeas
     max_eq_left (integral_nonneg_of_ae h0), integral_add hVint (integrable_const c), integral_const,
     probReal_univ, one_smul, ← EReal.coe_sub, add_sub_cancel_right]
 
-/-- **The potential energy is narrowly lower semicontinuous.** For a lower semicontinuous
-potential `V` bounded below on a pseudometric space, `μ ↦ ∫ V dμ` is lower semicontinuous on
-probability measures for the topology of narrow convergence. -/
+/-- *The potential energy is narrowly lower semicontinuous.* For a lower semicontinuous potential
+{lean}`V` bounded below on a pseudometric space, $`\mu \mapsto \int V \, d\mu` is lower
+semicontinuous on probability measures for the topology of narrow convergence. -/
 theorem lowerSemicontinuous_potentialEnergy [PseudoMetricSpace X] [OpensMeasurableSpace X]
     (hV : LowerSemicontinuous V) (hb : BddBelow (range V)) :
     LowerSemicontinuous fun μ : ProbabilityMeasure X ↦ potentialEnergy V μ := by
@@ -491,11 +505,13 @@ section Convexity
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E] {V : E → ℝ} {m : ℝ}
 
-/-- **Convexity of the potential energy along a plan.** If `V` is `m`-strongly convex, then along
-the interpolation `t ↦ μ_t`, with `μ_t` the law of `(1 - t) • x + t • y` under a measure `π` on
-`E × E`, the potential energy satisfies, for `t ∈ [0, 1]`,
-`∫ V dμ_t ≤ (1 - t) ∫ V dπ.fst + t ∫ V dπ.snd - (m / 2) t (1 - t) ∫ ‖x - y‖² dπ`.
-The potential energies of the two marginals must not be `⊥`, and `‖x - y‖²` must be integrable. -/
+/-- *Convexity of the potential energy along a plan.* If {lean}`V` is {lean}`m`-strongly convex,
+then along the interpolation $`t \mapsto \mu_t`, with $`\mu_t` the law of
+$`(1 - t) \cdot x + t \cdot y` under a measure {lean}`π` on $`E \times E`, the potential energy
+satisfies, for $`t \in [0, 1]`,
+$`\int V \, d\mu_t \le (1 - t) \int V \, d(\operatorname{fst}_* \pi) + t \int V \, d(\operatorname{snd}_* \pi) - (m / 2) t (1 - t) \int \|x - y\|^2 \, d\pi`.
+The potential energies of the two marginals must not be $`\bot`, and $`\|x - y\|^2` must be
+integrable. -/
 theorem _root_.StrongConvexOn.potentialEnergy_map_le (hV : StrongConvexOn univ m V)
     (hVm : Measurable V) {π : Measure (E × E)} (h₀ : potentialEnergy V π.fst ≠ ⊥)
     (h₁ : potentialEnergy V π.snd ≠ ⊥) (hπ : Integrable (fun z : E × E ↦ ‖z.1 - z.2‖ ^ 2) π)
@@ -546,11 +562,13 @@ theorem _root_.StrongConvexOn.potentialEnergy_map_le (hV : StrongConvexOn univ m
 
 variable [CompleteSpace E]
 
-/-- **Displacement convexity of the potential energy.** On a separable Banach space `E`, the
-potential energy of an `m`-strongly convex measurable potential `V` whose negative part grows at
-most quadratically is `m`-geodesically convex on the `2`-Wasserstein space `P₂(E)`: two laws of
-finite potential energy are joined by a Wasserstein geodesic, the interpolation of an optimal plan,
-along which `∫ V dμ_t ≤ (1 - t) ∫ V dμ₀ + t ∫ V dμ₁ - (m / 2) t (1 - t) W₂(μ₀, μ₁)²`. -/
+/-- *Displacement convexity of the potential energy.* On a separable Banach space {lean}`E`, the
+potential energy of an {lean}`m`-strongly convex measurable potential {lean}`V` whose negative part
+grows at most quadratically is {lean}`m`-geodesically convex on the $`2`-Wasserstein space
+$`P_2(E)`: two laws of finite potential energy are joined by a Wasserstein geodesic, the
+interpolation of an optimal plan, along which
+$`\int V \, d\mu_t \le (1 - t) \int V \, d\mu_0 + t \int V \, d\mu_1 - (m / 2) t (1 - t) W_2(\mu_0, \mu_1)^2`.
+-/
 theorem _root_.StrongConvexOn.geodesicallyConvex_potentialEnergy (hV : StrongConvexOn univ m V)
     (hVm : Measurable V) {A B : ℝ} (hVAB : ∀ x, -(A + B * ‖x‖ ^ 2) ≤ V x) :
     GeodesicallyConvex m fun μ : WassersteinSpace 2 E ↦
@@ -570,11 +588,12 @@ theorem _root_.StrongConvexOn.geodesicallyConvex_potentialEnergy (hV : StrongCon
     ((memLp_two_iff_integrable_sq_norm (by fun_prop)).1 hmem) ht
 
 omit [CompleteSpace E] in
-/-- **Convexity of the potential energy along every generalized-geodesic plan.** On a separable
-normed space `E`, the potential energy of an `m`-strongly convex measurable potential `V` whose
-negative part grows at most quadratically is `m`-convex along every quadratic
-generalized-geodesic plan based at every `μ ∈ P₂(E)`. For its interpolation `ν_t`,
-`∫ V dν_t ≤ (1 - t) ∫ V dν₀ + t ∫ V dν₁ - (m / 2) t (1 - t) ∫ ‖y₀ - y₁‖² dγ`. -/
+/-- *Convexity of the potential energy along every generalized-geodesic plan.* On a separable normed
+space {lean}`E`, the potential energy of an {lean}`m`-strongly convex measurable potential {lean}`V`
+whose negative part grows at most quadratically is {lean}`m`-convex along every quadratic
+generalized-geodesic plan based at every $`\mu \in P_2(E)`. For its interpolation $`\nu_t`,
+$`\int V \, d\nu_t \le (1 - t) \int V \, d\nu_0 + t \int V \, d\nu_1 - (m / 2) t (1 - t) \int \|y_0 - y_1\|^2 \, d\gamma`.
+-/
 theorem _root_.StrongConvexOn.convexAlongGeneralizedGeodesics_potentialEnergy
     (hV : StrongConvexOn univ m V) (hVm : Measurable V) {A B : ℝ}
     (hVAB : ∀ x, -(A + B * ‖x‖ ^ 2) ≤ V x) (μ : WassersteinSpace 2 E) :

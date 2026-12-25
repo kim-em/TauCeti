@@ -12,17 +12,19 @@ public import TauCeti.Topology.Order.ProjIcc
 public import TauCeti.Topology.EMetricSpace.BoundedVariation
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Order
 
+set_option doc.verso true
+
 /-!
 # Finite-horizon Stieltjes vector measures
 
 A bounded-variation path on a closed interval in a densely ordered space with compact intervals
 is extended constantly at both ends before forming its native derivative vector measure and
-restricting it to `(a,b]`.
+restricting it to $`(a,b]`.
 This gives a finite-horizon Stieltjes measure without making assumptions on the path outside the
-interval. The initial time never carries an atom because of the restriction to `(a,b]`, while a
+interval. The initial time never carries an atom because of the restriction to $`(a,b]`, while a
 jump at the terminal time is retained. Right continuity within the horizon yields the usual
-increment formulas, and identifies the variation measure on a subinterval `(c,d]` with the
-variation of the path on `[c,d]`. For a path right-continuous at the initial time the restriction
+increment formulas, and identifies the variation measure on a subinterval $`(c,d]` with the
+variation of the path on $`[c,d]`. For a path right-continuous at the initial time the restriction
 loses no mass, so the measure is then the whole-line Stieltjes measure of the constant extension.
 These are the endpoint conventions for pathwise finite-variation integration.
 
@@ -31,11 +33,11 @@ parts' restricted Stieltjes measures, even if the parts have infinite mass on th
 For BV paths in a complete normed group with strongly measurable evaluations within the
 horizon, evaluation of the finite-horizon vector measure on any fixed set is strongly measurable.
 
-The construction uses Mathlib's `BoundedVariationOn.vectorMeasure` and `Set.IccExtend`.
+The construction uses Mathlib's {name}`BoundedVariationOn.vectorMeasure` and {name}`Set.IccExtend`.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition,
   Springer, 2005, Chapter I, finite-variation processes.
 -/
 
@@ -49,7 +51,7 @@ open scoped Topology
 variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
   [SecondCountableTopology α] [MeasurableSpace α] [BorelSpace α]
 
-/-- Two vector measures carried by `(a,b]` agree if their cumulative increments agree. -/
+/-- Two vector measures carried by $`(a,b]` agree if their cumulative increments agree. -/
 theorem MeasureTheory.VectorMeasure.ext_of_restrict_Ioc
     {E : Type*} [AddCommGroup E] [TopologicalSpace E] [T2Space E]
     {μ ν : VectorMeasure α E} {a b : α}
@@ -82,7 +84,7 @@ variable [DenselyOrdered α] [CompactIccSpace α]
   {f g : α → E} {a b c d x : α}
 
 /-- The finite-horizon Stieltjes measure of a BV path: the derivative of its constant
-extension restricted to `(a,b]`. Right continuity within the horizon is needed for its
+extension restricted to $`(a,b]`. Right continuity within the horizon is needed for its
 increment formulas, not its definition. -/
 def vectorMeasureIcc (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤ b) :
     VectorMeasure α E :=
@@ -116,8 +118,8 @@ instance isFiniteMeasure_variation_vectorMeasureIcc
   rw [vectorMeasureIcc_def]
   infer_instance
 
-/-- At a time in `(a,b]` where the path is right-continuous within the horizon, the atom is
-its jump from the left. This continuity is automatic at `b`. The unrestricted left limit is
+/-- At a time in $`(a,b]` where the path is right-continuous within the horizon, the atom is
+its jump from the left. This continuity is automatic at {lean}`b`. The unrestricted left limit is
 legitimate because a left neighborhood of this time lies inside the horizon. -/
 @[simp]
 theorem vectorMeasureIcc_singleton (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤ b)
@@ -164,8 +166,8 @@ theorem vectorMeasureIcc_univ (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤
   rw [← h, hf.vectorMeasureIcc_Ioc hab hfr (by simp) (left_mem_Icc.mpr hab)
     (right_mem_Icc.mpr hab) hab]
 
-/-- For a path right-continuous within the horizon at the initial time and at `x`, the
-cumulative mass up to `x` is the change since the initial time. -/
+/-- For a path right-continuous within the horizon at the initial time and at {lean}`x`, the
+cumulative mass up to {lean}`x` is the change since the initial time. -/
 @[simp]
 theorem vectorMeasureIcc_Iic (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤ b)
     (hfa : ContinuousWithinAt f (Icc a b) a) (hfx : ContinuousWithinAt f (Icc x b) x)
@@ -178,7 +180,7 @@ theorem vectorMeasureIcc_Iic (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤ 
   rw [← h, hf.vectorMeasureIcc_Ioc hab hfa hfx (left_mem_Icc.mpr hab) hx hx.1]
 
 /-- For a path right-continuous within the horizon, its finite-horizon Stieltjes measure is
-characterized by its carrier and cumulative increments. No behavior of the path outside `[a,b]`
+characterized by its carrier and cumulative increments. No behavior of the path outside $`[a,b]`
 enters this criterion. -/
 theorem eq_vectorMeasureIcc_iff (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤ b)
     (hfr : ∀ x ∈ Icc a b, ContinuousWithinAt f (Icc x b) x) (ν : VectorMeasure α E) :
@@ -214,10 +216,10 @@ theorem vectorMeasureIcc_restrict_Ioc (hf : BoundedVariationOn f (Icc a b)) (hab
       (hfr x ⟨hc.1.trans hx.1, hx.2.trans hd.2⟩) hc
       ⟨hc.1.trans hx.1, hx.2.trans hd.2⟩ hx.1
 
-/-- On a subinterval `(c,d]` of the horizon, the variation measure of the finite-horizon
-Stieltjes measure is the variation of the path on `[c,d]`, provided the path is right-continuous
-within the horizon at every point of `[c,d]`. This is the finite-horizon form of
-`BoundedVariationOn.variation_vectorMeasure_Ioc`. -/
+/-- On a subinterval $`(c,d]` of the horizon, the variation measure of the finite-horizon
+Stieltjes measure is the variation of the path on $`[c,d]`, provided the path is right-continuous
+within the horizon at every point of $`[c,d]`. This is the finite-horizon form of
+{name}`BoundedVariationOn.variation_vectorMeasure_Ioc`. -/
 theorem variation_vectorMeasureIcc_Ioc (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤ b)
     (hfr : ∀ x ∈ Icc c d, ContinuousWithinAt f (Icc x b) x) (hac : a ≤ c) (hdb : d ≤ b) :
     (hf.vectorMeasureIcc hab).variation (Ioc c d) = eVariationOn f (Icc c d) := by
@@ -237,7 +239,7 @@ theorem variation_vectorMeasureIcc_Ioc (hf : BoundedVariationOn f (Icc a b)) (ha
     eVariationOn.eVariationOn_Ioc_eq_Icc_of_continuousWithinAt (hcont c (left_mem_Icc.mpr hcd.le)),
     eVariationOn.eq_of_eqOn heq]
 
-/-- For a path right-continuous within the horizon at the initial time, restricting to `(a,b]`
+/-- For a path right-continuous within the horizon at the initial time, restricting to $`(a,b]`
 loses no mass: the finite-horizon measure is the whole-line Stieltjes measure of the constant
 extension of the path. -/
 theorem vectorMeasureIcc_eq_vectorMeasure_IccExtend (hf : BoundedVariationOn f (Icc a b))
@@ -295,7 +297,7 @@ theorem vectorMeasureIcc_congr (hf : BoundedVariationOn f (Icc a b))
 
 /-- A decomposition of the path's increments into two increasing right-continuous parts
 identifies its finite-horizon signed measure with the difference of their Stieltjes measures
-restricted to `(a, b]`. Neither increasing part needs finite mass outside the horizon. -/
+restricted to $`(a, b]`. Neither increasing part needs finite mass outside the horizon. -/
 theorem vectorMeasureIcc_eq_toSignedMeasure_sub
     {f : α → ℝ} (hf : BoundedVariationOn f (Icc a b)) (hab : a ≤ b)
     (p q : StieltjesFunction α)

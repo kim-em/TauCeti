@@ -7,29 +7,35 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.LopezEscobar
 public import TauCeti.MeasureTheory.MeasurableSpace.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant σ-algebra of the coding space
 
-The **invariant σ-algebra** on `RelationalConfiguration L V` is
-`⨅ σ : Equiv.Perm V, MeasurableSpace.invariants (σ • ·)`, the sets measurable for the product
-σ-algebra and fixed by the logic action. This file identifies its measurable sets, on a countable
-carrier in a relational language, with the model classes of `L_{ω₁ω}` sentences: this is
-López–Escobar's theorem (`exists_modelsOf_eq_iff`) in its action form.
+The *invariant σ-algebra* on
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`RelationalConfiguration L V` is
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`⨅ σ : Equiv.Perm V, MeasurableSpace.invariants (fun c : TauCeti.RelationalConfiguration L V => σ • c)`,
+the sets measurable for the product σ-algebra and fixed by the logic action. This file identifies
+its measurable sets, on a countable carrier in a relational language, with the model classes of
+$`L_{\omega_1\omega}` sentences: this is López–Escobar's theorem
+({name (full := TauCeti.RelationalConfiguration.exists_modelsOf_eq_iff)}`exists_modelsOf_eq_iff`) in
+its action form.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.measurableSet_iInf_invariants_iff_exists_modelsOf`: on a
+* {forward}`TauCeti.RelationalConfiguration.measurableSet_iInf_invariants_iff_exists_modelsOf`: on a
   countable carrier, the invariant σ-algebra consists of the model classes. It combines the general
   description of the invariant σ-algebra of a group action
-  (`TauCeti.measurableSet_iInf_invariants_iff`) with the action form of López–Escobar's theorem
-  (`TauCeti.RelationalConfiguration.lopezEscobar_action_iff`).
+  ({name}`TauCeti.measurableSet_iInf_invariants_iff`) with the action form of López–Escobar's
+  theorem ({name}`TauCeti.RelationalConfiguration.lopezEscobar_action_iff`).
 
 ## References
 
-* R. L. Vaught, *Invariant sets in topology and logic*, Fundamenta Mathematicae **82** (1974),
+* R. L. Vaught, _Invariant sets in topology and logic_, Fundamenta Mathematicae *82* (1974),
   269–294, Corollary 3.3.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, Theorem 4.2.7.
 -/
 
@@ -44,9 +50,10 @@ namespace TauCeti.RelationalConfiguration
 
 variable {L : Language.{u, v}} {V : Type w} {B : Set (RelationalConfiguration L V)}
 
-/-- **The invariant σ-algebra is the definable one.** On a countable carrier, in a relational
-language of arbitrary cardinality, the measurable sets of the invariant σ-algebra
-`⨅ σ, MeasurableSpace.invariants (σ • ·)` are exactly the model classes of `L_{ω₁ω}` sentences. -/
+/-- *The invariant σ-algebra is the definable one.* On a countable carrier, in a relational language
+of arbitrary cardinality, the measurable sets of the invariant σ-algebra
+{lean}`⨅ σ : Equiv.Perm V, MeasurableSpace.invariants (fun c : RelationalConfiguration L V => σ • c)`
+are exactly the model classes of $`L_{\omega_1\omega}` sentences. -/
 theorem measurableSet_iInf_invariants_iff_exists_modelsOf [L.IsRelational] [Countable V] :
     MeasurableSet[⨅ σ : Equiv.Perm V,
         MeasurableSpace.invariants (fun c : RelationalConfiguration L V => σ • c)] B ↔

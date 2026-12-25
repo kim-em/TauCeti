@@ -8,6 +8,9 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Equivalence
 public import Mathlib.SetTheory.Cardinal.Regular
 import Mathlib.SetTheory.Cardinal.EventuallyConst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal stabilization of back-and-forth equivalence
@@ -15,9 +18,10 @@ import Mathlib.SetTheory.Cardinal.EventuallyConst
 For a fixed structure, simultaneous one-step stabilization at every tuple length implies
 stabilization at every later ordinal. The propagation argument is stated for tuples of two
 structures, so that it also serves stabilization against other structures. Every structure
-stabilizes, and a countable structure stabilizes below the first uncountable ordinal. The least
-such level is `selfStabilizationOrdinal`. This supplies an internal level at which
-characteristic formulas can be used to construct a Scott sentence.
+stabilizes, and a countable structure stabilizes below the first uncountable ordinal. The least such
+level is {forward (full := TauCeti.selfStabilizationOrdinal)}`selfStabilizationOrdinal`. This
+supplies an internal level at which characteristic formulas can be used to construct a Scott
+sentence.
 
 Apart from that propagation lemma and the upgrade at limit levels of equivalence with a tuple of
 another structure, both tuples belong to the same structure. No countability of the language is
@@ -26,27 +30,36 @@ rather than formulas. The stabilization ordinal lives in the universe of the str
 
 ## Main results
 
-* `bfEquiv_of_le_of_forall_add_one`: between two structures, one-step stabilization at every tuple
-  length propagates to all later levels.
-* `SelfStabilizesCompletely.bfEquiv_of_bfEquiv`: one-step stabilization makes equivalence at the
-  stabilizing level hold at every level.
-* `SelfStabilizesCompletely.bfEquiv_add_one_of_isSuccLimit`: internal stabilization at `α`
-  upgrades equivalence with a tuple of any structure at every limit `β > α` to `β + 1`.
-* `exists_selfStabilizesCompletely`: every structure has a stabilizing level.
-* `exists_complete_self_stabilization`: a countable structure has one below `ω₁`.
-* `selfStabilizationOrdinal_lt_omega_one`: the least stabilizing level is below `ω₁`.
-* `FirstOrder.Language.Equiv.selfStabilizesCompletely_iff` and
-  `FirstOrder.Language.Equiv.selfStabilizationOrdinal_eq`: internal stabilization and the least
-  stabilizing level are isomorphism invariants.
+* {forward (full := TauCeti.bfEquiv_of_le_of_forall_add_one)}`bfEquiv_of_le_of_forall_add_one`:
+  between two structures, one-step stabilization at every tuple length propagates to all later
+  levels.
+* {forward (full := TauCeti.SelfStabilizesCompletely.bfEquiv_of_bfEquiv)}`SelfStabilizesCompletely.bfEquiv_of_bfEquiv`:
+  one-step stabilization makes equivalence at the stabilizing level hold at every level.
+* {forward (full := TauCeti.SelfStabilizesCompletely.bfEquiv_add_one_of_isSuccLimit)}`SelfStabilizesCompletely.bfEquiv_add_one_of_isSuccLimit`:
+  internal stabilization at $`\alpha` upgrades equivalence with a tuple of any structure at every
+  limit $`\beta > \alpha` to $`\beta + 1`.
+* {forward (full := TauCeti.exists_selfStabilizesCompletely)}`exists_selfStabilizesCompletely`:
+  every structure has a stabilizing level.
+* {forward (full := TauCeti.exists_complete_self_stabilization)}`exists_complete_self_stabilization`:
+  a countable structure has one below $`\omega_1`.
+* {forward (full := TauCeti.selfStabilizationOrdinal_lt_omega_one)}`selfStabilizationOrdinal_lt_omega_one`:
+  the least stabilizing level is below $`\omega_1`.
+* {forward}`FirstOrder.Language.Equiv.selfStabilizesCompletely_iff` and
+  {forward}`FirstOrder.Language.Equiv.selfStabilizationOrdinal_eq`: internal stabilization and the
+  least stabilizing level are isomorphism invariants.
 
 ## References
 
 * Dana Scott, Logic with denumerably long formulas and finite strings of quantifiers, 1965.
-* Cameron Freer's `cameronfreer/infinitary-logic`, checkpoint
-  `9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, `InfinitaryLogic/Scott/Sentence.lean` and
-  `InfinitaryLogic/Scott/OrbitRankStabilization.lean`, develops these internal stabilization
-  statements. Here the unrestricted existence proof uses Mathlib's eventual constancy of
-  ordinal-indexed antitone maps; the countable bound takes a supremum of failure witnesses.
+* Cameron Freer's [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+  checkpoint
+  [9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+  [InfinitaryLogic/Scott/Sentence.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Scott/Sentence.lean)
+  and
+  [InfinitaryLogic/Scott/OrbitRankStabilization.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Scott/OrbitRankStabilization.lean),
+  develops these internal stabilization statements. Here the unrestricted existence proof uses
+  Mathlib's eventual constancy of ordinal-indexed antitone maps; the countable bound takes a
+  supremum of failure witnesses.
 -/
 
 public section
@@ -61,8 +74,8 @@ open scoped Ordinal
 variable {L : Language.{u, v}} [L.IsRelational]
 variable (M : Type w) [L.Structure M]
 
-/-- A structure stabilizes internally at `α` if, simultaneously at every tuple length,
-back-and-forth equivalence at `α` is equivalent to equivalence at `α + 1`. -/
+/-- A structure stabilizes internally at {lean}`α` if, simultaneously at every tuple length,
+back-and-forth equivalence at {lean}`α` is equivalent to equivalence at $`\alpha + 1`. -/
 def SelfStabilizesCompletely (α : Ordinal.{o}) : Prop :=
   ∀ (n : ℕ) (a b : Fin n → M), BFEquiv (L := L) α n a b ↔ BFEquiv (L := L) (α + 1) n a b
 
@@ -76,8 +89,9 @@ section Propagation
 
 variable {M} {N : Type w'} [L.Structure N]
 
-/-- If, between two fixed structures, back-and-forth equivalence at `α` upgrades to `α + 1` for
-tuples of every length, then equivalence at `α` persists at every later level. -/
+/-- If, between two fixed structures, back-and-forth equivalence at {lean}`α` upgrades to
+$`\alpha + 1` for tuples of every length, then equivalence at {lean}`α` persists at every later
+level. -/
 theorem bfEquiv_of_le_of_forall_add_one {α β : Ordinal.{o}}
     (h : ∀ (n : ℕ) (a : Fin n → M) (b : Fin n → N),
       BFEquiv (L := L) α n a b → BFEquiv (L := L) (α + 1) n a b)
@@ -134,8 +148,9 @@ section Partner
 
 variable {N : Type w'} [L.Structure N] {α : Ordinal.{o}}
 
-/-- In a structure stabilizing internally at `α`, a tuple `α`-equivalent to an outside tuple `v`
-is equivalent to `v` at every level `δ` at which some tuple of the structure is. -/
+/-- In a structure stabilizing internally at {lean}`α`, a tuple {lean}`α`-equivalent to an outside
+tuple {lean}`v` is equivalent to {lean}`v` at every level {lean}`δ` at which some tuple of the
+structure is. -/
 theorem bfEquiv_of_bfEquiv_of_bfEquiv (h : SelfStabilizesCompletely (L := L) M α) {n : ℕ}
     {u w : Fin n → M} {v : Fin n → N} {δ : Ordinal.{o}}
     (huv : BFEquiv (L := L) α n u v) (hwv : BFEquiv (L := L) δ n w v) :
@@ -144,9 +159,10 @@ theorem bfEquiv_of_bfEquiv_of_bfEquiv (h : SelfStabilizesCompletely (L := L) M �
   · exact (h.bfEquiv_of_bfEquiv (huv.trans (hwv.mono hαδ).symm)).trans hwv
   · exact huv.mono (le_of_not_ge hαδ)
 
-/-- **Internal stabilization gives external stabilization at limits.** If `M` stabilizes
-internally at `α`, then at every limit level `β > α`, back-and-forth equivalence at `β` between
-a tuple of `M` and a tuple of any structure `N` upgrades to `β + 1`. -/
+/-- *Internal stabilization gives external stabilization at limits.* If {lean}`M` stabilizes
+internally at {lean}`α`, then at every limit level $`\beta > \alpha`, back-and-forth equivalence at
+{lean}`β` between a tuple of {lean}`M` and a tuple of any structure {lean}`N` upgrades to
+$`\beta + 1`. -/
 theorem bfEquiv_add_one_of_isSuccLimit (h : SelfStabilizesCompletely (L := L) M α)
     {β : Ordinal.{o}} (hβ : Order.IsSuccLimit β) (hαβ : α < β) {n : ℕ} {a : Fin n → M}
     {b : Fin n → N} (hab : BFEquiv (L := L) β n a b) : BFEquiv (L := L) (β + 1) n a b := by
@@ -184,7 +200,7 @@ theorem exists_selfStabilizesCompletely :
   refine ⟨α, fun n a b => ?_⟩
   exact (Set.ext_iff.mp (hα (α + 1) le_self_add) ⟨n, a, b⟩).symm
 
-/-- A countable structure stabilizes below `ω₁`. Only its tuples are counted; the language
+/-- A countable structure stabilizes below $`\omega_1`. Only its tuples are counted; the language
 may be uncountable. -/
 theorem exists_complete_self_stabilization [Countable M] :
     ∃ α : Ordinal.{w}, α < ω₁ ∧ SelfStabilizesCompletely (L := L) M α := by

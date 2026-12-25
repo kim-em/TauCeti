@@ -10,74 +10,89 @@ public import TauCeti.ModelTheory.Infinitary.Subst.Bounds
 public import TauCeti.ModelTheory.Infinitary.Substitution
 public import TauCeti.ModelTheory.Infinitary.ConstantAbstraction
 public import TauCeti.ModelTheory.Infinitary.Theory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Signed relation occurrences and polarity monotonicity in `L_{∞ω}`
+# Signed relation occurrences and polarity monotonicity in $`L_{\infty\omega}`
 
-`BoundedFormulaInf.relationsInSigned s φ` records the arity-tagged relation symbols that occur in an
-infinitary formula `φ` with syntactic polarity `s : Bool` (`true` for positive occurrences, `false`
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`BoundedFormulaInf.relationsInSigned s φ`
+records the arity-tagged relation symbols that occur in an infinitary formula $`\varphi` with
+syntactic polarity $`s` of type {name}`Bool` ({name}`true` for positive occurrences, {name}`false`
 for negative occurrences). Logical equality is treated as a logical symbol and contributes to
-neither polarity. An implication `φ.imp ψ` flips the polarity of its antecedent `φ` and keeps that
-of its consequent `ψ`; universal quantification and infinitary disjunctions and conjunctions keep
-the polarity of their subformulas. Together the positive and negative occurrences partition — with
-possible overlap when a symbol appears in both positions — the unsigned occurrence set
-`BoundedFormulaInf.relationsIn`.
+neither polarity. An implication $`\operatorname{imp}(\varphi, \psi)` flips the polarity of its
+antecedent $`\varphi` and keeps that of its consequent $`\psi`; universal quantification and
+infinitary disjunctions and conjunctions keep the polarity of their subformulas. Together the
+positive and negative occurrences partition — with possible overlap when a symbol appears in both
+positions — the unsigned occurrence set
+{name (full := FirstOrder.Language.BoundedFormulaInf.relationsIn)}`BoundedFormulaInf.relationsIn`.
 
 Syntactic polarity governs semantic monotonicity
-(`BoundedFormulaInf.realize_mono_of_agreeOn_functionsIn` and, for relational languages,
-`BoundedFormulaInf.realize_mono_of_signed`): on a common carrier, if two structures interpret every
-occurring function symbol of `φ` in the same way, every positively occurring relation symbol of `φ`
-is only enlarged from `S` to `S'`, and every negatively occurring relation symbol of `φ` is only
-shrunk from `S` to `S'`, then realization of `φ` transfers from `S` to `S'`.
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_mono_of_agreeOn_functionsIn)}`BoundedFormulaInf.realize_mono_of_agreeOn_functionsIn`
+and, for relational languages,
+{forward (full := FirstOrder.Language.BoundedFormulaInf.realize_mono_of_signed)}`BoundedFormulaInf.realize_mono_of_signed`):
+on a common carrier, if two structures interpret every occurring function symbol of $`\varphi` in
+the same way, every positively occurring relation symbol of $`\varphi` is only enlarged from $`S` to
+$`S'`, and every negatively occurring relation symbol of $`\varphi` is only shrunk from $`S` to
+$`S'`, then realization of $`\varphi` transfers from $`S` to $`S'`.
 
 Language homomorphisms carry signed occurrence sets to their exact images. Conversely, a formula
 whose occurring function symbols, positive relation symbols, and negative relation symbols lie in
-the images of three sets `F`, `P`, and `N` under an arbitrary language homomorphism `g : L →ᴸ L'`
-pulls back along `g` to a formula respecting `F`, `P`, and `N` separately
-(`LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset`), even when `g` identifies
-distinct relation symbols of opposite polarity.
+the images of three sets $`F`, $`P`, and $`N` under an arbitrary language homomorphism $`g` from
+$`L` to $`L'` pulls back along $`g` to a formula respecting $`F`, $`P`, and $`N` separately
+({forward (full := FirstOrder.Language.LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset)}`LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset`),
+even when $`g` identifies distinct relation symbols of opposite polarity.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.relationsInSigned`: arity-tagged relation symbols occurring
-  in a formula with a given syntactic polarity.
-* `FirstOrder.Language.BoundedFormulaInf.positiveRelationsIn` and
-  `FirstOrder.Language.BoundedFormulaInf.negativeRelationsIn`: abbreviations for positive (`true`)
-  and negative (`false`) occurrences.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationsInSigned`: arity-tagged relation symbols
+  occurring in a formula with a given syntactic polarity.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.positiveRelationsIn` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.negativeRelationsIn`: abbreviations for positive
+  ({name}`true`) and negative ({name}`false`) occurrences.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.relationsInSigned_union_not`: occurrences at opposite
-  polarities together recover `BoundedFormulaInf.relationsIn`.
-* `FirstOrder.Language.BoundedFormulaInf.relationsIn_subset_inter_of_relationsInSigned_subset`:
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationsInSigned_union_not`: occurrences at
+  opposite polarities together recover
+  {name (full := FirstOrder.Language.BoundedFormulaInf.relationsIn)}`BoundedFormulaInf.relationsIn`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationsIn_subset_inter_of_relationsInSigned_subset`:
   signed occurrence bounds at both polarities give the unsigned occurrence bound, which is how
   Craig's relation bound follows from Lyndon's.
-* `FirstOrder.Language.BoundedFormulaInf.relationsInSigned_countable`: at a countable branching
-  carrier, each signed occurrence set is countable.
-* `FirstOrder.Language.BoundedFormulaInf.realize_mono_of_agreeOn_functionsIn` and
-  `FirstOrder.Language.BoundedFormulaInf.realize_mono_of_signed` (with sentence forms
-  `FirstOrder.Language.SentenceInf.realize_mono_of_agreeOn_functionsIn` and
-  `FirstOrder.Language.SentenceInf.realize_mono_of_signed`): realization is monotone in positively
-  occurring relations and antitone in negatively occurring relations.
-* `FirstOrder.Language.LHom.relationsInSigned_onBoundedFormulaInf` and
-  `FirstOrder.Language.LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset`: image law
-  and polarity-preserving pullback along an arbitrary language homomorphism.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationsInSigned_countable`: at a countable
+  branching carrier, each signed occurrence set is countable.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_mono_of_agreeOn_functionsIn` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.realize_mono_of_signed` (with sentence forms
+  {forward}`FirstOrder.Language.SentenceInf.realize_mono_of_agreeOn_functionsIn` and
+  {forward}`FirstOrder.Language.SentenceInf.realize_mono_of_signed`): realization is monotone in
+  positively occurring relations and antitone in negatively occurring relations.
+* {forward}`FirstOrder.Language.LHom.relationsInSigned_onBoundedFormulaInf` and
+  {forward}`FirstOrder.Language.LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset`:
+  image law and polarity-preserving pullback along an arbitrary language homomorphism.
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*, Fundamenta
-  Mathematicae **57** (1965), 253–272.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_, Fundamenta
+  Mathematicae *57* (1965), 253–272.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, Chapter 4.
-* Adapted from `InfinitaryLogic/Lomega1omega/Polarity.lean` and
-  `InfinitaryLogic/Lomega1omega/PolaritySemantics.lean` in `cameronfreer/infinitary-logic` at
-  commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`.
-  Divergences from that source: signed occurrences and monotonicity are developed at an arbitrary
-  branching carrier `ι` and in arbitrary universes; `positiveRelationsIn` and `negativeRelationsIn`
-  are reducible specializations of `relationsInSigned` so one simp family serves both polarities;
-  monotonicity is proved first under agreement on `φ.functionsIn` before specializing to
-  `[L.IsRelational]`; and polarity-preserving pullback along non-injective language homomorphisms
-  is included.
+* Adapted from
+  [InfinitaryLogic/Lomega1omega/Polarity.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Lomega1omega/Polarity.lean)
+  and
+  [InfinitaryLogic/Lomega1omega/PolaritySemantics.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Lomega1omega/PolaritySemantics.lean)
+  in [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  518a366cba97b1ae8c4dc64a297a396939bc3e0b. Divergences from that source: signed occurrences and
+  monotonicity are developed at an arbitrary branching carrier $`\iota` and in arbitrary universes;
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.positiveRelationsIn)}`positiveRelationsIn`
+  and
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.negativeRelationsIn)}`negativeRelationsIn`
+  are reducible specializations of
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.relationsInSigned)}`relationsInSigned` so
+  one simp family serves both polarities; monotonicity is proved first under agreement on the
+  formula's {name (full := FirstOrder.Language.BoundedFormulaInf.functionsIn)}`functionsIn` before
+  specializing to {name}`FirstOrder.Language.IsRelational` languages $`L`;
+  and polarity-preserving pullback along non-injective language homomorphisms is included.
 -/
 
 public section
@@ -90,8 +105,8 @@ namespace BoundedFormulaInf
 
 variable {L : Language.{u, v}} {ι : Type uι} {α : Type uα} {n : ℕ}
 
-/-- The relation symbols occurring in an infinitary formula with syntactic polarity `s` (`true` for
-positive, `false` for negative), tagged by arity.
+/-- The relation symbols occurring in an infinitary formula with syntactic polarity $`s`
+({name}`true` for positive, {name}`false` for negative), tagged by arity.
 
 Logical equality contributes to neither polarity. An implication flips the polarity of its
 antecedent and keeps that of its consequent; universal quantification and infinitary disjunctions
@@ -197,7 +212,8 @@ theorem relationsInSigned_exsLast (s : Bool) {k : ℕ} (φ : L.BoundedFormulaInf
   | zero => rw [exsLast_zero]
   | succ k ih => rw [exsLast_succ, ih, relationsInSigned_ex]
 
-/-- Coded conjunction adds no signed relation occurrences through its `⊤`-padding. -/
+/-- Coded conjunction adds no signed relation occurrences through its
+{lean}`(⊤ : L.BoundedFormulaInf κ α n)`-padding. -/
 @[simp]
 theorem relationsInSigned_iInfAlong (s : Bool) {κ : Type uκ} (c : TauCeti.IndexCoding ι κ)
     (φs : ι → L.BoundedFormulaInf κ α n) :
@@ -205,7 +221,8 @@ theorem relationsInSigned_iInfAlong (s : Bool) {κ : Type uκ} (c : TauCeti.Inde
   rw [iInfAlong_def, relationsInSigned_iInf,
     c.iUnion_pad_of_eq_empty (relationsInSigned_top s)]
 
-/-- Coded disjunction adds no signed relation occurrences through its `⊥`-padding. -/
+/-- Coded disjunction adds no signed relation occurrences through its
+{lean}`(⊥ : L.BoundedFormulaInf κ α n)`-padding. -/
 @[simp]
 theorem relationsInSigned_iSupAlong (s : Bool) {κ : Type uκ} (c : TauCeti.IndexCoding ι κ)
     (φs : ι → L.BoundedFormulaInf κ α n) :
@@ -234,7 +251,7 @@ theorem relationsInSigned_subset_relationsIn (s : Bool) (φ : L.BoundedFormulaIn
     simp only [relationsInSigned_iInf, relationsIn_iInf]
     exact Set.iUnion_mono fun i => ih i s
 
-/-- Joining the occurrences of `φ` at opposite polarities recovers all occurring relation
+/-- Joining the occurrences of {lean}`φ` at opposite polarities recovers all occurring relation
 symbols. -/
 @[simp]
 theorem relationsInSigned_union_not (s : Bool) (φ : L.BoundedFormulaInf ι α n) :
@@ -260,10 +277,11 @@ theorem relationsInSigned_union_not (s : Bool) (φ : L.BoundedFormulaInf ι α n
   | iInf φs ih =>
     simp only [relationsInSigned_iInf, relationsIn_iInf, ← Set.iUnion_union_distrib, ih]
 
-/-- If every positive occurrence in `θ` is a positive occurrence in both `φ` and `ψ`, and every
-negative occurrence in `θ` is a negative occurrence in both, then every relation symbol occurring in
-`θ` occurs in both `φ` and `ψ`. This recovers the unsigned relation bound of Craig interpolation
-from the two signed bounds of Lyndon interpolation. -/
+/-- If every positive occurrence in {lean}`θ` is a positive occurrence in both {lean}`φ` and
+{lean}`ψ`, and every negative occurrence in {lean}`θ` is a negative occurrence in both, then every
+relation symbol occurring in {lean}`θ` occurs in both {lean}`φ` and {lean}`ψ`. This recovers the
+unsigned relation bound of Craig interpolation from the two signed bounds of Lyndon interpolation.
+-/
 theorem relationsIn_subset_inter_of_relationsInSigned_subset {θ φ ψ : L.BoundedFormulaInf ι α n}
     (hpos : θ.relationsInSigned true ⊆ φ.relationsInSigned true ∩ ψ.relationsInSigned true)
     (hneg : θ.relationsInSigned false ⊆ φ.relationsInSigned false ∩ ψ.relationsInSigned false) :
@@ -380,7 +398,8 @@ theorem relationsInSigned_relabel {β : Type uβ} {m : ℕ} (s : Bool) (g : α �
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- Restoring constants in `L[[γ]]` maps signed relation occurrences along `lhomWithConstants`. -/
+/-- Restoring constants in $`L[[\gamma]]` maps signed relation occurrences along
+{name}`lhomWithConstants`. -/
 @[simp]
 theorem relationsInSigned_constantsVarsEquiv_symm {γ : Type uγ} (s : Bool)
     (φ : L.BoundedFormulaInf ι (γ ⊕ α) n) :
@@ -398,8 +417,8 @@ theorem relationsInSigned_constantsVarsEquiv_symm {γ : Type uγ} (s : Bool)
   | iSup φs ih => simp [ih, Set.image_iUnion]
   | iInf φs ih => simp [ih, Set.image_iUnion]
 
-/-- Abstracting constants from `L[[γ]]` pulls signed relation occurrences back along
-`lhomWithConstants`. -/
+/-- Abstracting constants from $`L[[\gamma]]` pulls signed relation occurrences back along
+{name}`lhomWithConstants`. -/
 @[simp]
 theorem relationsInSigned_constantsVarsEquiv {γ : Type uγ} (s : Bool)
     (φ : L[[γ]].BoundedFormulaInf ι α n) :
@@ -422,10 +441,13 @@ theorem relationsInSigned_abstractConst {γ : Type uγ} [DecidableEq γ] (s : Bo
 
 /-! ### Polarity monotonicity of realization -/
 
-/-- **Polarity monotonicity of realization.** On a single carrier `M`, if two `L`-structures `S`
-and `S'` agree on every function symbol occurring in `φ`, every relation symbol occurring positively
-in `φ` has `S.RelMap R ⊆ S'.RelMap R`, and every relation symbol occurring negatively in `φ` has
-`S'.RelMap R ⊆ S.RelMap R`, then realization of `φ` transfers from `S` to `S'`. -/
+/-- *Polarity monotonicity of realization.* On a single carrier {lean}`M`, if two
+{lean}`L`-structures {lean}`S` and {lean}`S'` agree on every function symbol occurring in {lean}`φ`,
+every relation symbol occurring positively in {lean}`φ` has
+$`\operatorname{RelMap}_{S}(R) \subseteq \operatorname{RelMap}_{S'}(R)`, and every relation symbol
+occurring negatively in {lean}`φ` has
+$`\operatorname{RelMap}_{S'}(R) \subseteq \operatorname{RelMap}_{S}(R)`, then realization of
+{lean}`φ` transfers from {lean}`S` to {lean}`S'`. -/
 theorem realize_mono_of_agreeOn_functionsIn {M : Type w} (φ : L.BoundedFormulaInf ι α n)
     (S S' : L.Structure M)
     (hF : ∀ {k} (f : L.Functions k), ⟨k, f⟩ ∈ φ.functionsIn →
@@ -484,8 +506,8 @@ theorem realize_mono_of_agreeOn_functionsIn {M : Type w} (φ : L.BoundedFormulaI
       (fun R hR => hpos R (Set.mem_iUnion.mpr ⟨i, hR⟩))
       (fun R hR => hneg R (Set.mem_iUnion.mpr ⟨i, hR⟩)) xs (h i)
 
-/-- **Polarity monotonicity for relational languages.** When `L` has no function symbols, enlarging
-positively occurring relations and shrinking negatively occurring relations preserves
+/-- *Polarity monotonicity for relational languages.* When {lean}`L` has no function symbols,
+enlarging positively occurring relations and shrinking negatively occurring relations preserves
 realization. -/
 theorem realize_mono_of_signed [L.IsRelational] {M : Type w} (φ : L.BoundedFormulaInf ι α n)
     (S S' : L.Structure M)
@@ -575,10 +597,11 @@ theorem preimage_relationsInSigned_onBoundedFormulaInf {n : ℕ} (g : L →ᴸ L
   rw [relationsInSigned_onBoundedFormulaInf]
   exact (Function.injective_id.sigma_map hg).preimage_image _
 
-/-- The family step of signed pullback: if each member of a family of formulas of `L'` whose
-symbols lie in the images of `F`, `P`, and `N` under `g` is the image of a formula of `L` with
-symbols in `F`, `P`, and `N`, then the family is the image of a family of formulas of `L` whose
-combined symbols lie in `F`, `P`, and `N`. -/
+/-- The family step of signed pullback: if each member of a family of formulas of {lean}`L'` whose
+symbols lie in the images of {lean}`F`, {lean}`P`, and {lean}`N` under {lean}`g` is the image of a
+formula of {lean}`L` with symbols in {lean}`F`, {lean}`P`, and {lean}`N`, then the family is the
+image of a family of formulas of {lean}`L` whose combined symbols lie in {lean}`F`, {lean}`P`, and
+{lean}`N`. -/
 private theorem exists_family_eq_onBoundedFormulaInf {n : ℕ} (g : L →ᴸ L')
     {F : Set (Σ k, L.Functions k)} {P N : Set (Σ k, L.Relations k)}
     (φs : ι → L'.BoundedFormulaInf ι α n)
@@ -606,14 +629,14 @@ private theorem exists_family_eq_onBoundedFormulaInf {n : ℕ} (g : L →ᴸ L')
   choose ψs hψs hψsF hψsP hψsN using hbranch
   exact ⟨ψs, hψs, Set.iUnion_subset hψsF, Set.iUnion_subset hψsP, Set.iUnion_subset hψsN⟩
 
-/-- **Signed pullback along a language homomorphism.** An infinitary formula `φ` of `L'` whose
-occurring function symbols, positive relation symbols, and negative relation symbols lie in the
-images under `g : L →ᴸ L'` of `F`, `P`, and `N` is the image under `g` of a formula `ψ` of `L`
+/-- *Signed pullback along a language homomorphism.* An infinitary formula {lean}`φ` of {lean}`L'`
 whose occurring function symbols, positive relation symbols, and negative relation symbols lie in
-`F`, `P`, and `N` respectively.
+the images under {lean}`g : L →ᴸ L'` of {lean}`F`, {lean}`P`, and {lean}`N` is the image under
+{lean}`g` of a formula $`\psi` of {lean}`L` whose occurring function symbols, positive relation
+symbols, and negative relation symbols lie in {lean}`F`, {lean}`P`, and {lean}`N` respectively.
 
-No injectivity of `g` is assumed: distinct relation symbols in `P` and `N` mapping to the same
-symbol of `L'` are chosen separately at positive and negative occurrences. -/
+No injectivity of {lean}`g` is assumed: distinct relation symbols in {lean}`P` and {lean}`N` mapping
+to the same symbol of {lean}`L'` are chosen separately at positive and negative occurrences. -/
 theorem exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset {n : ℕ} (g : L →ᴸ L')
     {F : Set (Σ k, L.Functions k)} {P N : Set (Σ k, L.Relations k)}
     (φ : L'.BoundedFormulaInf ι α n)

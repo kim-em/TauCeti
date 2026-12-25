@@ -9,41 +9,53 @@ public import TauCeti.ModelTheory.RelationalConfiguration.BackAndForth
 public import TauCeti.ModelTheory.RelationalConfiguration.ModelsOf
 import TauCeti.ModelTheory.BackAndForth.Karp
 import TauCeti.ModelTheory.RelationalConfiguration.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic back-and-forth saturation of model classes
 
-Every infinitary sentence `θ` with countable branching is asymptotically saturated by
-back-and-forth equivalence: there is a countable threshold `α < ω₁` such that for all `β ≥ α`,
-`bfEquivSetoid L V β`-equivalent configurations agree on `modelsOf θ`
-(`exists_bfLevel_saturated_modelsOf`). The threshold is the quantifier rank of `θ`, so no
-countability of the carrier or of the vocabulary is needed. On a countable carrier in a vocabulary
-with countably many relation symbols of each arity, uniform back-and-forth separation also gives
-the relative form on any analytic set `C` of configurations
-(`exists_bfLevel_mem_modelsOf_iff_of_analyticSet`).
+Every infinitary sentence $`\theta` with countable branching is asymptotically saturated by
+back-and-forth equivalence: there is a countable threshold $`\alpha < \omega_1` such that for all
+$`\beta \ge \alpha`, $`\operatorname{bfEquivSetoid}(L, V, \beta)`-equivalent configurations agree on
+$`\operatorname{modelsOf}(\theta)`
+({forward (full := TauCeti.RelationalConfiguration.exists_bfLevel_saturated_modelsOf)}`exists_bfLevel_saturated_modelsOf`).
+The threshold is the quantifier rank of $`\theta`, so no countability of the carrier or of the
+vocabulary is needed. On a countable carrier in a vocabulary with countably many relation symbols of
+each arity, uniform back-and-forth separation also gives the relative form on any analytic set $`C`
+of configurations
+({forward (full := TauCeti.RelationalConfiguration.exists_bfLevel_mem_modelsOf_iff_of_analyticSet)}`exists_bfLevel_mem_modelsOf_iff_of_analyticSet`).
 
 Asymptotic sentence saturation lets counting and splitting-tree arguments refine sentence cuts of a
-configuration class into unions of back-and-forth classes at a common countable level below `ω₁`.
+configuration class into unions of back-and-forth classes at a common countable level below
+$`\omega_1`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.exists_bfLevel_mem_modelsOf_iff_of_analyticSet`: relative
-  asymptotic back-and-forth saturation of `modelsOf θ` on an analytic set of configurations.
-* `TauCeti.RelationalConfiguration.exists_bfLevel_saturated_modelsOf`: global asymptotic
-  back-and-forth saturation of `modelsOf θ`, from the quantifier rank of `θ` on.
+* {forward}`TauCeti.RelationalConfiguration.exists_bfLevel_mem_modelsOf_iff_of_analyticSet`:
+  relative asymptotic back-and-forth saturation of $`\operatorname{modelsOf}(\theta)` on an analytic
+  set of configurations.
+* {forward}`TauCeti.RelationalConfiguration.exists_bfLevel_saturated_modelsOf`: global asymptotic
+  back-and-forth saturation of $`\operatorname{modelsOf}(\theta)`, from the quantifier rank of
+  $`\theta` on.
 
 ## References
 
-* Victor Harnik and Michael Makkai, *A tree argument in infinitary model theory*, Proceedings of
+* Victor Harnik and Michael Makkai, _A tree argument in infinitary model theory_, Proceedings of
   the American Mathematical Society 67 (1977), 309–314.
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Cambridge University
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Cambridge University
   Press, 2021, Part 2, Chapter XII, §XII.2.
-* Specializing uniform back-and-forth separation to `modelsOf θ` adapts the sentence-saturation
-  lemmas in `InfinitaryLogic/Descriptive/BFConcentration.lean` and
-  `InfinitaryLogic/Descriptive/MinimallyUncountable.lean` of Cameron Freer's
-  `cameronfreer/infinitary-logic` (checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  Apache-2.0), generalized here to arbitrary `SentenceInf ι` with countable branching, arbitrary
-  countable carriers, and arbitrary ordinal universes.
+* Specializing uniform back-and-forth separation to $`\operatorname{modelsOf}(\theta)` adapts the
+  sentence-saturation lemmas in
+  [InfinitaryLogic/Descriptive/BFConcentration.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/BFConcentration.lean)
+  and
+  [InfinitaryLogic/Descriptive/MinimallyUncountable.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/MinimallyUncountable.lean)
+  of Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  Apache-2.0), generalized here to arbitrary $`\operatorname{SentenceInf}(\iota)` with countable
+  branching, arbitrary countable carriers, and arbitrary ordinal universes.
 -/
 
 public section
@@ -56,11 +68,11 @@ namespace TauCeti.RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w} {ι : Type uι}
 
-/-- **Relative back-and-forth saturation of a model class.** On a countable carrier in a
-relational language with countably many relation symbols of each arity, for any analytic set `C` of
-configurations and any infinitary sentence `θ` with countable branching, there is a countable
-ordinal `α < ω₁` such that from level `α` onward, `bfEquivSetoid L V β`-equivalent members of `C`
-agree on `θ`. -/
+/-- *Relative back-and-forth saturation of a model class.* On a countable carrier in a relational
+language with countably many relation symbols of each arity, for any analytic set {lean}`C` of
+configurations and any infinitary sentence {lean}`θ` with countable branching, there is a countable
+ordinal $`\alpha < \omega_1` such that from level $`\alpha` onward,
+$`\operatorname{bfEquivSetoid}(L, V, \beta)`-equivalent members of {lean}`C` agree on {lean}`θ`. -/
 theorem exists_bfLevel_mem_modelsOf_iff_of_analyticSet [Countable V]
     [∀ n, Countable (L.Relations n)] [Countable ι]
     {C : Set (RelationalConfiguration L V)} (hC : AnalyticSet C) (θ : L.SentenceInf ι) :
@@ -69,10 +81,11 @@ theorem exists_bfLevel_mem_modelsOf_iff_of_analyticSet [Countable V]
   exists_bfLevel_mem_iff_of_measurableSet hC (measurableSet_modelsOf θ) fun _ _ _ _ hcd =>
     ((isomorphismInvariant_modelsOf θ).mem_iff hcd).mp
 
-/-- **Asymptotic back-and-forth saturation of model classes.** For every infinitary sentence `θ`
-with countable branching there is a countable ordinal `α < ω₁` such that from level `α` onward,
-back-and-forth equivalent configurations agree on `θ`. The level is the quantifier rank of `θ`,
-which is countable; no countability of the carrier or of the vocabulary is needed. -/
+/-- *Asymptotic back-and-forth saturation of model classes.* For every infinitary sentence {lean}`θ`
+with countable branching there is a countable ordinal $`\alpha < \omega_1` such that from level
+$`\alpha` onward, back-and-forth equivalent configurations agree on {lean}`θ`. The level is the
+quantifier rank of {lean}`θ`, which is countable; no countability of the carrier or of the
+vocabulary is needed. -/
 theorem exists_bfLevel_saturated_modelsOf [Countable ι] (θ : L.SentenceInf ι) :
     ∃ α : Ordinal.{o}, α < ω₁ ∧
       ∀ β ≥ α, ∀ c d : RelationalConfiguration L V,

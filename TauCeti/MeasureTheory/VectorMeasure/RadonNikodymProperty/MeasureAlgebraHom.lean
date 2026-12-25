@@ -8,51 +8,57 @@ module
 public import TauCeti.MeasureTheory.Function.L1Space.MeasureAlgebraHom
 public import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.L1Operator
 import TauCeti.MeasureTheory.Function.Lp.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representable operators and the Radon–Nikodým property along measure algebra isomorphisms
 
-Let `θ` represent a measure-preserving homomorphism of measure algebras from `μ` on `S` to `ν`
-on `T` (`TauCeti.IsMeasureAlgebraHom θ μ ν`), and let `Θ : L¹(μ) → L¹(ν)` be the induced linear
-isometry of scalar `L¹` spaces (`TauCeti.IsMeasureAlgebraHom.transportL1`), sending `𝟙_s` to
-`𝟙_{θ s}`. This file carries representing densities of operators on `L¹` across `Θ`, and deduces
-that the Radon–Nikodým property only depends on the measure algebra.
+Let $`\theta` represent a measure-preserving homomorphism of measure algebras from $`\mu` on $`S` to
+$`\nu` on $`T` ({name}`TauCeti.IsMeasureAlgebraHom`), and let $`\Theta : L^1(\mu) \to L^1(\nu)` be
+the induced linear isometry of scalar $`L^1` spaces
+({name}`TauCeti.IsMeasureAlgebraHom.transportL1`), sending $`𝟙_s` to $`𝟙_{\theta s}`. This file
+carries representing densities of operators on $`L^1` across $`\Theta`, and deduces that the
+Radon–Nikodým property only depends on the measure algebra.
 
-For densities `g ∈ L∞(μ; X)` and `g' ∈ L∞(ν; X)`, the operator `T_{g'} ∘ Θ` is the operator `T_g`
-exactly when `∫_{θ s} g' = ∫_s g` for every measurable set `s` of finite measure
-(`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_comp_transportL1_eq_iff`): both sides are
-continuous linear maps on `L¹(μ)`, and on the indicator `𝟙_s` they take the two set integrals as
-values. For a finite measure `μ`, the transport of `g` to `L∞(ν; X)`
-(`TauCeti.IsMeasureAlgebraHom.transportLinfty`) preserves set integrals in this way, so it
-represents `T_g ∘ Θ⁻¹` when `Θ` is onto
-(`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_transportLinfty_transportL1`).
+For densities $`g \in L^\infty(\mu; X)` and $`g' \in L^\infty(\nu; X)`, the operator
+$`T_{g'} \circ \Theta` is the operator $`T_g` exactly when $`\int_{\theta s} g' = \int_s g` for
+every measurable set $`s` of finite measure
+({forward}`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_comp_transportL1_eq_iff`): both
+sides are continuous linear maps on $`L^1(\mu)`, and on the indicator $`𝟙_s` they take the two set
+integrals as values. For a finite measure $`\mu`, the transport of $`g` to $`L^\infty(\nu; X)`
+({name}`TauCeti.IsMeasureAlgebraHom.transportLinfty`) preserves set integrals in this way, so it
+represents $`T_g \circ \Theta^{-1}` when $`\Theta` is onto
+({forward}`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_transportLinfty_transportL1`).
 
-Consequently, if `μ` is finite and `θ` is onto up to null sets, every bounded operator on `L¹(ν)`
-is representable as soon as every bounded operator on `L¹(μ)` is: an operator `A` on `L¹(ν)` is
-represented by the transport of a density representing `A ∘ Θ`
-(`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_surjective`). Through the operator criterion
-for σ-finite measures (`TauCeti.representableOperatorMap_surjective_iff`), a Banach space then has
-the Radon–Nikodým property with respect to `μ` if and only if it has it with respect to `ν`
-(`TauCeti.IsMeasureAlgebraHom.hasRNPWith_iff`). An isomorphism of measure algebras need not come
-from a map of points; for instance a separable atomless probability measure algebra is isomorphic
-to that of Lebesgue measure on the unit interval.
+Consequently, if $`\mu` is finite and $`\theta` is onto up to null sets, every bounded operator on
+$`L^1(\nu)` is representable as soon as every bounded operator on $`L^1(\mu)` is: an operator $`A`
+on $`L^1(\nu)` is represented by the transport of a density representing $`A \circ \Theta`
+({forward}`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_surjective`). Through the operator
+criterion for σ-finite measures ({name}`TauCeti.representableOperatorMap_surjective_iff`), a Banach
+space then has the Radon–Nikodým property with respect to $`\mu` if and only if it has it with
+respect to $`\nu` ({forward}`TauCeti.IsMeasureAlgebraHom.hasRNPWith_iff`). An isomorphism of measure
+algebras need not come from a map of points; for instance a separable atomless probability measure
+algebra is isomorphic to that of Lebesgue measure on the unit interval.
 
 ## Main results
 
-* `TauCeti.IsMeasureAlgebraHom.representableOperatorMap_comp_transportL1_eq_iff`: the
-  set-integral criterion for `T_{g'} ∘ Θ = T_g`.
-* `TauCeti.IsMeasureAlgebraHom.representableOperatorMap_transportLinfty_transportL1`:
-  `T_{θ g} (Θ φ) = T_g φ` for the transported density `θ g` on a finite measure space.
-* `TauCeti.IsMeasureAlgebraHom.representableOperatorMap_surjective`: representability of all
-  bounded operators on `L¹` passes along an isomorphism of measure algebras.
-* `TauCeti.IsMeasureAlgebraHom.hasRNPWith_iff`: the Radon–Nikodým property with respect to
+* {forward}`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_comp_transportL1_eq_iff`: the
+  set-integral criterion for $`T_{g'} \circ \Theta = T_g`.
+* {forward}`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_transportLinfty_transportL1`:
+  $`T_{\theta g} (\Theta \varphi) = T_g \varphi` for the transported density $`\theta g` on a finite
+  measure space.
+* {forward}`TauCeti.IsMeasureAlgebraHom.representableOperatorMap_surjective`: representability of
+  all bounded operators on $`L^1` passes along an isomorphism of measure algebras.
+* {forward}`TauCeti.IsMeasureAlgebraHom.hasRNPWith_iff`: the Radon–Nikodým property with respect to
   measures with isomorphic measure algebras.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Definition 1.3.15, Theorem 1.3.16 and the proof of Theorem 1.3.26.
-* D. H. Fremlin, *Measure Theory*, Volume 3, Torres Fremlin, 2002, §365 (`L¹` of a measure
+* D. H. Fremlin, _Measure Theory_, Volume 3, Torres Fremlin, 2002, §365 ($`L^1` of a measure
   algebra).
 -/
 
@@ -74,10 +80,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜] [C
   [NormedSpace 𝕜 X] [SMulCommClass ℝ 𝕜 X] [CompleteSpace X] (hθ : IsMeasureAlgebraHom θ μ ν)
 include hθ
 
-/-- **Representing densities across a homomorphism of measure algebras.** For `g ∈ L∞(μ; X)` and
-`g' ∈ L∞(ν; X)`, the operator represented by `g'`, composed with the transport `L¹(μ) → L¹(ν)`, is
-the operator represented by `g` if and only if `∫_{θ s} g' = ∫_s g` for every measurable set `s`
-of finite measure. -/
+/-- *Representing densities across a homomorphism of measure algebras.* For
+$`g \in L^\infty(\mu; X)` and $`g' \in L^\infty(\nu; X)`, the operator represented by {lean}`g'`,
+composed with the transport $`L^1(\mu) \to L^1(\nu)`, is the operator represented by {lean}`g` if
+and only if $`\int_{\theta s} g' = \int_s g` for every measurable set $`s` of finite measure. -/
 theorem representableOperatorMap_comp_transportL1_eq_iff {g : Lp X ∞ μ} {g' : Lp X ∞ ν} :
     (representableOperatorMap 𝕜 g').comp
         (hθ.transportL1 𝕜 : Lp 𝕜 1 μ →ₗᵢ[𝕜] Lp 𝕜 1 ν).toContinuousLinearMap =
@@ -88,9 +94,9 @@ theorem representableOperatorMap_comp_transportL1_eq_iff {g : Lp X ∞ μ} {g' :
   · simpa using congr($h (indicatorConstLp 1 hs hμs (1 : 𝕜)))
   · simp [h s hs hμs]
 
-/-- On a finite measure space, the transport `θ g ∈ L∞(ν; X)` of a density `g ∈ L∞(μ; X)`
-represents the operator represented by `g`, read through the transport of `L¹`:
-`T_{θ g} (Θ φ) = T_g φ`. -/
+/-- On a finite measure space, the transport $`\theta g \in L^\infty(\nu; X)` of a density
+$`g \in L^\infty(\mu; X)` represents the operator represented by {lean}`g`, read through the
+transport of $`L^1`: $`T_{\theta g} (\Theta \varphi) = T_g \varphi`. -/
 @[simp]
 theorem representableOperatorMap_transportLinfty_transportL1 [IsFiniteMeasure μ] (g : Lp X ∞ μ)
     (φ : Lp 𝕜 1 μ) :
@@ -99,10 +105,11 @@ theorem representableOperatorMap_transportLinfty_transportL1 [IsFiniteMeasure μ
   DFunLike.congr_fun (hθ.representableOperatorMap_comp_transportL1_eq_iff.2
     fun _ hs hμs ↦ hθ.setIntegral_transportLinfty hs hμs g) φ
 
-/-- **Representable operators along an isomorphism of measure algebras.** Let `μ` be finite, and
-let every measurable set of finite `ν`-measure agree up to a null set with an image `θ s`. If every
-bounded operator on scalar `L¹(μ)` is represented by a density in `L∞(μ; X)`, then every bounded
-operator on scalar `L¹(ν)` is represented by a density in `L∞(ν; X)`. -/
+/-- *Representable operators along an isomorphism of measure algebras.* Let {lean}`μ` be finite, and
+let every measurable set of finite {lean}`ν`-measure agree up to a null set with an image
+$`\theta s`. If every bounded operator on scalar $`L^1(\mu)` is represented by a density in
+$`L^\infty(\mu; X)`, then every bounded operator on scalar $`L^1(\nu)` is represented by a density
+in $`L^\infty(\nu; X)`. -/
 theorem representableOperatorMap_surjective [IsFiniteMeasure μ]
     (hsurj : ∀ t, MeasurableSet t → ν t ≠ ∞ → ∃ s, MeasurableSet s ∧ μ s ≠ ∞ ∧ θ s =ᵐ[ν] t)
     (h : Function.Surjective (representableOperatorMap 𝕜 (X := X) (μ := μ))) :
@@ -119,10 +126,10 @@ end RepresentableOperator
 variable (hθ : IsMeasureAlgebraHom θ μ ν)
 include hθ
 
-/-- **The Radon–Nikodým property along an isomorphism of measure algebras.** Let `μ` be finite and
-`ν` σ-finite, and let every measurable set of finite `ν`-measure agree up to a null set with an
-image `θ s`. Then `X` has the Radon–Nikodým property with respect to `μ` if and only if it has it
-with respect to `ν`. -/
+/-- *The Radon–Nikodým property along an isomorphism of measure algebras.* Let {lean}`μ` be finite
+and {lean}`ν` σ-finite, and let every measurable set of finite {lean}`ν`-measure agree up to a null
+set with an image $`\theta s`. Then {lean}`X` has the Radon–Nikodým property with respect to
+{lean}`μ` if and only if it has it with respect to {lean}`ν`. -/
 theorem hasRNPWith_iff [IsFiniteMeasure μ] [SigmaFinite ν]
     (hsurj : ∀ t, MeasurableSet t → ν t ≠ ∞ → ∃ s, MeasurableSet s ∧ μ s ≠ ∞ ∧ θ s =ᵐ[ν] t) :
     HasRNPWith X μ ↔ HasRNPWith X ν := by

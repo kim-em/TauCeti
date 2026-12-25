@@ -8,34 +8,41 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Presentation
 public import TauCeti.ModelTheory.Scott.Rank
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite structures have finite Scott rank
 
-In a relational language, a finite structure `M` is determined by finitely many rounds of the
-back-and-forth game. If a tuple `a` of `M` is back-and-forth equivalent to a tuple `b` of some
-structure `N` at a natural level `k` with `Nat.card M ≤ k + (Set.range a).ncard`, then the forth
-moves can enumerate the remaining elements of `M` one at a time. The final tuples have the same
-atomic type and the first one is onto `M`, so it induces an embedding `M ↪[L] N` carrying `a`
-to `b`.
+In a relational language, a finite structure $`M` is determined by finitely many rounds of the
+back-and-forth game. If a tuple $`a` of $`M` is back-and-forth equivalent to a tuple $`b` of some
+structure $`N` at a natural level $`k` with {forward_lean}`Nat.card M ≤ k + (Set.range a).ncard`,
+then the forth moves can enumerate the remaining elements of $`M` one at a time. The final tuples
+have the same atomic type and the first one is onto $`M`, so it induces an embedding
+$`M \hookrightarrow[L] N` carrying $`a` to $`b`.
 
-When `N = M`, such an embedding is an automorphism. Back-and-forth equivalence at level
-`Nat.card M` therefore already pins down automorphism orbits of tuples. Consequently a finite
-structure stabilizes internally at `Nat.card M`, and its internal Scott rank is at most
-`Nat.card M + 1`, in particular below `ω`. No countability of the language is needed.
+When $`N = M`, such an embedding is an automorphism. Back-and-forth equivalence at level
+{forward_lean}`Nat.card M` therefore already pins down automorphism orbits of tuples. Consequently a
+finite structure stabilizes internally at {forward_lean}`Nat.card M`, and its internal Scott rank is
+at most {forward_lean}`Nat.card M + 1`, in particular below $`\omega`. No countability of the
+language is needed.
 
 ## Main results
 
-* `BFEquiv.exists_embedding_comp_eq`: enough rounds of the back-and-forth game from a tuple of a
-  finite structure give an embedding of the whole structure.
-* `bfEquiv_iff_exists_equiv_comp_eq`: in a finite structure, back-and-forth equivalence at such
-  a level is equivalent to lying in one automorphism orbit.
-* `internalScottRank_le_natCard_add_one`, `internalScottRank_lt_omega0`: the internal Scott rank
-  of a finite structure is finite.
+* {forward (full := TauCeti.BFEquiv.exists_embedding_comp_eq)}`BFEquiv.exists_embedding_comp_eq`:
+  enough rounds of the back-and-forth game from a tuple of a finite structure give an embedding of
+  the whole structure.
+* {forward (full := TauCeti.bfEquiv_iff_exists_equiv_comp_eq)}`bfEquiv_iff_exists_equiv_comp_eq`: in
+  a finite structure, back-and-forth equivalence at such a level is equivalent to lying in one
+  automorphism orbit.
+* {forward (full := TauCeti.internalScottRank_le_natCard_add_one)}`internalScottRank_le_natCard_add_one`,
+  {forward (full := TauCeti.internalScottRank_lt_omega0)}`internalScottRank_lt_omega0`: the internal
+  Scott rank of a finite structure is finite.
 
 ## References
 
-* David Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, for
+* David Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, for
   back-and-forth equivalence and Scott rank.
 -/
 
@@ -51,9 +58,10 @@ open scoped Ordinal
 variable {L : Language.{u, v}} [L.IsRelational]
 variable {M : Type w} {N : Type w'} [L.Structure M] [L.Structure N] {n : ℕ}
 
-/-- Back-and-forth equivalence of a tuple `a` of a finite structure `M` with a tuple `b`, at a
-natural level `k` large enough to enumerate the elements of `M` outside the range of `a`, gives
-an embedding of `M` into `N` carrying `a` to `b`. -/
+/-- Back-and-forth equivalence of a tuple {lean}`a` of a finite structure {lean}`M` with a tuple
+{lean}`b`, at a natural level {lean}`k` large enough to enumerate the elements of {lean}`M` outside
+the range of {lean}`a`, gives an embedding of {lean}`M` into {lean}`N` carrying {lean}`a` to
+{lean}`b`. -/
 theorem BFEquiv.exists_embedding_comp_eq [Finite M] {k : ℕ} {a : Fin n → M} {b : Fin n → N}
     (hk : Nat.card M ≤ k + (Set.range a).ncard) (h : BFEquiv (L := L) (k : Ordinal.{o}) n a b) :
     ∃ f : M ↪[L] N, f ∘ a = b := by
@@ -74,8 +82,8 @@ theorem BFEquiv.exists_embedding_comp_eq [Finite M] {k : ℕ} {a : Fin n → M} 
     refine ⟨f, funext fun i => ?_⟩
     simpa using congrFun hf (castSucc i)
 
-/-- In a finite structure, back-and-forth equivalence at a natural level `k` large enough to
-enumerate the elements outside the range of `a` means lying in one automorphism orbit. -/
+/-- In a finite structure, back-and-forth equivalence at a natural level {lean}`k` large enough to
+enumerate the elements outside the range of {lean}`a` means lying in one automorphism orbit. -/
 theorem bfEquiv_iff_exists_equiv_comp_eq [Finite M] {k : ℕ} {a b : Fin n → M}
     (hk : Nat.card M ≤ k + (Set.range a).ncard) :
     BFEquiv (L := L) (k : Ordinal.{o}) n a b ↔ ∃ σ : M ≃[L] M, σ ∘ a = b := by

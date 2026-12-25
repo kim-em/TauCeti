@@ -9,16 +9,19 @@ public import TauCeti.MeasureTheory.VectorMeasure.ScalarIntegral
 public import Mathlib.Analysis.RCLike.Lemmas
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 
+set_option doc.verso true
+
 /-!
 # Scalar measures as functionals on bounded continuous functions
 
 Integration against a finite scalar measure is a bounded linear functional on bounded
 continuous functions, with norm at most its total variation. Restricting this functional to
 continuous functions on a compact space or to functions vanishing at infinity gives the
-integration functionals used in scalar Riesz representation and weak-* measure limits.
+integration functionals used in scalar Riesz representation and weak-\* measure limits.
 
-This construction generalizes `MeasureTheory.VectorMeasure.integralContinuousMap` from
-compact spaces to arbitrary spaces with measurable open sets.
+This construction generalizes
+{name (scope := "TauCeti.MeasureTheory.VectorMeasure.RegularSubmodule")}`MeasureTheory.VectorMeasure.integralContinuousMap`
+from compact spaces to arbitrary spaces with measurable open sets.
 -/
 
 public noncomputable section

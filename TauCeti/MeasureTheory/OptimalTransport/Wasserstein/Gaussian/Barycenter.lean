@@ -12,20 +12,22 @@ public import TauCeti.MeasureTheory.OptimalTransport.Cost.Quadratic
 public import TauCeti.MeasureTheory.Measure.FrechetMean.TwoPoint
 public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
+set_option doc.verso true
+
 /-!
 # Interpolation and barycenters of two Gaussian laws
 
 The optimal affine map between a nondegenerate Gaussian law and a Gaussian law transports along
-straight lines. At time `t`, the resulting law is Gaussian with interpolated mean and covariance
-`B S₁ Bᵀ`, where `B = (1-t)I + t A` and `A` is the positive transport matrix. For `t ∈ [0,1]`,
-these laws form a quadratic Wasserstein geodesic, so the law at time `t` is a Fréchet barycenter
-of the two input laws with weights `1-t` and `t`.
+straight lines. At time $`t`, the resulting law is Gaussian with interpolated mean and covariance
+$`B S_1 B^T`, where $`B = (1-t)I + t A` and $`A` is the positive transport matrix. For
+$`t \in [0,1]`, these laws form a quadratic Wasserstein geodesic, so the law at time $`t` is a
+Fréchet barycenter of the two input laws with weights $`1-t` and $`t`.
 
 The source covariance is assumed positive definite; the target covariance may be singular.
 
 ## References
 
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43
   (2011), 904–924, for displacement interpolation and Gaussian barycenters.
 -/
 
@@ -112,7 +114,7 @@ theorem toEuclideanLin_gaussianInterpolationMatrix_apply (S₁ S₂ : Matrix ι 
 
 /-- Affine interpolation from a Gaussian with positive-semidefinite covariance remains Gaussian.
 Its mean is linearly interpolated, and its covariance is the congruence by the interpolating
-matrix. The formula holds for every real `t`, including extrapolation beyond the endpoints. -/
+matrix. The formula holds for every real {lean}`t`, including extrapolation beyond the endpoints. -/
 theorem Probability.map_interpolation_multivariateGaussian (m₁ m₂ : EuclideanSpace ℝ ι)
     {S₁ S₂ : Matrix ι ι ℝ} (hS₁ : S₁.PosSemidef) (t : ℝ) :
     (multivariateGaussian m₁ S₁).map
@@ -138,9 +140,9 @@ theorem Probability.map_interpolation_multivariateGaussian (m₁ m₂ : Euclidea
     simp only [smul_sub]
     abel
 
-/-- **The Gaussian displacement geodesic.** If the first covariance is positive definite and
+/-- *The Gaussian displacement geodesic.* If the first covariance is positive definite and
 the second is positive semidefinite, interpolation along the optimal affine map gives a
-quadratic Wasserstein geodesic. Its time-`t` law has the displayed Gaussian mean and covariance.
+quadratic Wasserstein geodesic. Its time-$`t` law has the displayed Gaussian mean and covariance.
 The second covariance may be singular. -/
 theorem Probability.exists_isGeodesicSegment_multivariateGaussian (m₁ m₂ : EuclideanSpace ℝ ι)
     {S₁ S₂ : Matrix ι ι ℝ} (hS₁ : S₁.PosDef) (hS₂ : S₂.PosSemidef) :
@@ -187,9 +189,9 @@ theorem Probability.exists_isGeodesicSegment_multivariateGaussian (m₁ m₂ : E
   · fun_prop
   · exact measurable_id.prodMk (measurable_affineGeometricMean S₁ S₂ m₁ m₂)
 
-/-- **The barycenter of two Gaussian laws.** At quadratic weights `1-t,t`, the Gaussian
-displacement interpolant is a finite Fréchet barycenter in `P₂`. Its covariance is the
-congruence of the source covariance by `(1-t)I+tA`; the target covariance can be singular. -/
+/-- *The barycenter of two Gaussian laws.* At quadratic weights $`1-t,t`, the Gaussian
+displacement interpolant is a finite Fréchet barycenter in $`P_2`. Its covariance is the
+congruence of the source covariance by $`(1-t)I+tA`; the target covariance can be singular. -/
 theorem Probability.isFrechetBarycenter_two_multivariateGaussian (m₁ m₂ : EuclideanSpace ℝ ι)
     {S₁ S₂ : Matrix ι ι ℝ} (hS₁ : S₁.PosDef) (hS₂ : S₂.PosSemidef)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :

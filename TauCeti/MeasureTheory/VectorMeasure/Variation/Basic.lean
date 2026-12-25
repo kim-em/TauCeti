@@ -9,42 +9,49 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 public import TauCeti.MeasureTheory.VectorMeasure.Operations
 import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variation of vector measures: null sets and continuous linear maps
 
-The variation `|μ|` of a vector measure `μ` controls where `μ` lives. A vector measure is
-absolutely continuous with respect to a positive measure `ν` exactly when its variation is, and
-removing a set of zero variation does not change the values of `μ`.
+The variation $`|\mu|` of a vector measure $`\mu` controls where $`\mu` lives. A vector measure is
+absolutely continuous with respect to a positive measure $`\nu` exactly when its variation is, and
+removing a set of zero variation does not change the values of $`\mu`.
 
-Applying a continuous linear map `φ` to the values of a vector measure multiplies its variation
-by at most `‖φ‖₊`. In particular the image has finite variation when `μ` has, and its variation is
-absolutely continuous with respect to `|μ|`.
+Applying a continuous linear map $`\varphi` to the values of a vector measure multiplies its
+variation by at most $`\|\varphi\|_+`. In particular the image has finite variation when $`\mu` has,
+and its variation is absolutely continuous with respect to $`|\mu|`.
 
 ## Main declarations
 
-* `MeasureTheory.VectorMeasure.variation_absolutelyContinuous_iff`: `|μ| ≪ ν ↔ μ ≪ᵥ ν`.
-* `MeasureTheory.VectorMeasure.variation_absolutelyContinuous_iff_forall_exists_eNorm_lt`: for
-  finite variation, `|μ| ≪ ν` exactly when `‖μ s‖ₑ` is small whenever `ν s` is small.
-* `MeasureTheory.VectorMeasure.tendsto_eNorm_apply_of_variation_absolutelyContinuous` and
-  `MeasureTheory.VectorMeasure.tendsto_apply_of_variation_absolutelyContinuous`: for finite
-  variation with `|μ| ≪ ν`, `‖μ (s i)‖ₑ → 0`, and for normed targets `μ (s i) → 0`, whenever
-  `ν (s i) → 0`.
-* `MeasureTheory.VectorMeasure.apply_sdiff_of_variation_eq_zero`: `μ (s \ t) = μ s` when
-  `|μ| t = 0`.
-* `MeasureTheory.VectorMeasure.apply_eq_of_ae_eq`: `μ s = μ t` when `s` and `t` agree
-  `|μ|`-almost everywhere.
-* `MeasureTheory.VectorMeasure.variation_compl_singleton_eq_zero_iff`: `|μ|` vanishes off a
-  point `x` exactly when `μ` is the Dirac measure at `x` with mass `μ {x}`.
-* `MeasureTheory.VectorMeasure.variation_codRestrict`: regarding a vector measure as a measure in
-  a submodule containing its values does not change its variation.
-* `MeasureTheory.VectorMeasure.variation_mapRangeL_le`: `|φ ∘ μ| ≤ ‖φ‖₊ • |μ|`.
-* `MeasureTheory.VectorMeasure.variation_mapRangeL_absolutelyContinuous`: `|φ ∘ μ| ≪ |μ|`.
+* {forward}`MeasureTheory.VectorMeasure.variation_absolutelyContinuous_iff`:
+  $`|\mu| \ll \nu \iff \mu \ll_v \nu`.
+* {forward}`MeasureTheory.VectorMeasure.variation_absolutelyContinuous_iff_forall_exists_eNorm_lt`:
+  for finite variation, $`|\mu| \ll \nu` exactly when $`\|\mu(s)\|_e` is small whenever $`\nu s` is
+  small.
+* {forward}`MeasureTheory.VectorMeasure.tendsto_eNorm_apply_of_variation_absolutelyContinuous` and
+  {forward}`MeasureTheory.VectorMeasure.tendsto_apply_of_variation_absolutelyContinuous`: for finite
+  variation with $`|\mu| \ll \nu`, $`\|\mu(s_i)\|_e \to 0`, and for normed targets
+  $`\mu(s_i) \to 0`, whenever $`\nu(s_i) \to 0`.
+* {forward}`MeasureTheory.VectorMeasure.apply_sdiff_of_variation_eq_zero`:
+  $`\mu(s \setminus t) = \mu(s)` when $`|\mu| t = 0`.
+* {forward}`MeasureTheory.VectorMeasure.apply_eq_of_ae_eq`: $`\mu s = \mu t` when $`s` and $`t`
+  agree $`|\mu|`-almost everywhere.
+* {forward}`MeasureTheory.VectorMeasure.variation_compl_singleton_eq_zero_iff`: $`|\mu|` vanishes
+  off a point $`x` exactly when $`\mu` is the Dirac measure at $`x` with mass $`\mu(\{x\})`.
+* {forward}`MeasureTheory.VectorMeasure.variation_codRestrict`: regarding a vector measure as a
+  measure in a submodule containing its values does not change its variation.
+* {forward}`MeasureTheory.VectorMeasure.variation_mapRangeL_le`:
+  $`|\varphi \circ \mu| \le \|\varphi\|_+ \cdot |\mu|`.
+* {forward}`MeasureTheory.VectorMeasure.variation_mapRangeL_absolutelyContinuous`:
+  $`|\varphi \circ \mu| \ll |\mu|`.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Chapter I, §1, and Chapter I, §2, Theorem 1
-  (Pettis): the `ε`–`δ` form of absolute continuity of a vector measure.
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Chapter I, §1, and Chapter I, §2, Theorem 1
+  (Pettis): the $`\varepsilon`–$`\delta` form of absolute continuity of a vector measure.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Springer, 2016, Section 1.3: absolute continuity
   of vector measures of bounded variation.
@@ -62,7 +69,7 @@ variable {X V : Type*} [MeasurableSpace X] [TopologicalSpace V] [ENormedAddCommM
   [T2Space V] {μ : VectorMeasure X V}
 
 /-- The variation of a vector measure is absolutely continuous with respect to a positive measure
-`ν` exactly when the vector measure itself vanishes on the `ν`-null sets. -/
+{lean}`ν` exactly when the vector measure itself vanishes on the {lean}`ν`-null sets. -/
 theorem variation_absolutelyContinuous_iff {ν : Measure X} :
     μ.variation ≪ ν ↔ μ ≪ᵥ ν.toENNRealVectorMeasure := by
   refine ⟨fun h => AbsolutelyContinuous.mk fun s hs hνs => ?_, fun h s hνs => ?_⟩
@@ -96,8 +103,8 @@ theorem apply_eq_of_ae_eq {s t : Set X} (hs : MeasurableSet s) (ht : MeasurableS
     (variation_apply_eq_zero (ht.diff hs)).1 hts' _ subset_rfl (ht.diff hs)
   rw [← of_sdiff_of_sdiff_eq_zero hs ht hts0, hst0, zero_add]
 
-/-- A vector measure has zero variation off a point `x` exactly when it is the Dirac measure at
-`x` with mass `μ {x}`. -/
+/-- A vector measure has zero variation off a point {lean}`x` exactly when it is the Dirac measure
+at {lean}`x` with mass {lean}`μ {x}`. -/
 theorem variation_compl_singleton_eq_zero_iff [MeasurableSingletonClass X] {x : X} :
     μ.variation {x}ᶜ = 0 ↔ μ = dirac x (μ {x}) := by
   refine ⟨fun h => ext fun s hs => ?_, fun h => ?_⟩
@@ -109,11 +116,11 @@ theorem variation_compl_singleton_eq_zero_iff [MeasurableSingletonClass X] {x : 
   · rw [h, variation_dirac]
     simp
 
-/-- **`ε`–`δ` absolute continuity of a vector measure.** A vector measure of finite variation has
-variation absolutely continuous with respect to a positive measure `ν` exactly when `‖μ s‖ₑ` is
-uniformly small on the sets `s` of small `ν`-measure. The measure `ν` is arbitrary. This is the
-finite-variation case of Pettis' theorem (Diestel–Uhl, Chapter I, §2, Theorem 1), obtained here by
-applying the scalar criterion to `|μ|`. -/
+/-- *$`\varepsilon`–$`\delta` absolute continuity of a vector measure.* A vector measure of finite
+variation has variation absolutely continuous with respect to a positive measure {lean}`ν` exactly
+when $`\|\mu(s)\|_e` is uniformly small on the sets $`s` of small {lean}`ν`-measure. The measure
+{lean}`ν` is arbitrary. This is the finite-variation case of Pettis' theorem (Diestel–Uhl, Chapter
+I, §2, Theorem 1), obtained here by applying the scalar criterion to $`|\mu|`. -/
 theorem variation_absolutelyContinuous_iff_forall_exists_eNorm_lt [IsFiniteMeasure μ.variation]
     {ν : Measure X} :
     μ.variation ≪ ν ↔ ∀ ε ≠ 0, ∃ δ > 0, ∀ s, ν s < δ → ‖μ s‖ₑ < ε := by
@@ -127,8 +134,8 @@ theorem variation_absolutelyContinuous_iff_forall_exists_eNorm_lt [IsFiniteMeasu
     exact (hsmall s (hνs ▸ hδ)).false
 
 /-- If a vector measure of finite variation has variation absolutely continuous with respect to
-`ν`, the extended norms of its values on a family of sets whose `ν`-measures tend to zero tend to
-zero. The sets need not be measurable, and the index filter is arbitrary. -/
+{lean}`ν`, the extended norms of its values on a family of sets whose {lean}`ν`-measures tend to
+zero tend to zero. The sets need not be measurable, and the index filter is arbitrary. -/
 theorem tendsto_eNorm_apply_of_variation_absolutelyContinuous [IsFiniteMeasure μ.variation]
     {ν : Measure X} (h : μ.variation ≪ ν) {ι : Type*} {l : Filter ι} {s : ι → Set X}
     (hs : Filter.Tendsto (fun i => ν (s i)) l (nhds 0)) :
@@ -143,8 +150,8 @@ section Normed
 variable {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F]
 
 /-- If a vector measure of finite variation has variation absolutely continuous with respect to
-`ν`, its values on a family of sets whose `ν`-measures tend to zero tend to zero. The sets need not
-be measurable, and the index filter is arbitrary. -/
+{lean}`ν`, its values on a family of sets whose {lean}`ν`-measures tend to zero tend to zero. The
+sets need not be measurable, and the index filter is arbitrary. -/
 theorem tendsto_apply_of_variation_absolutelyContinuous {μ : VectorMeasure X F}
     [IsFiniteMeasure μ.variation] {ν : Measure X} (h : μ.variation ≪ ν) {ι : Type*}
     {l : Filter ι} {s : ι → Set X} (hs : Filter.Tendsto (fun i => ν (s i)) l (nhds 0)) :

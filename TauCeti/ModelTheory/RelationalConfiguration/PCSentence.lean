@@ -9,62 +9,99 @@ public import TauCeti.ModelTheory.Infinitary.CodedConnectives
 public import TauCeti.ModelTheory.Interpolation.PCClass
 public import TauCeti.ModelTheory.RelationalConfiguration.QueryCode
 public import TauCeti.ModelTheory.RelationalConfiguration.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PC sentence of a tree
 
-Let `T` be a tree on `Bool × ℕ`. Through the query code, `T` describes the set of configurations
-`c` on `ℕ` for which some `g : ℕ → ℕ` makes `n ↦ (queryCode c n, g n)` a branch of `T`; every
-analytic set of configurations has this form (`exists_tree_of_analyticSet`). This file writes down
-an `L_{ω₁ω}` sentence `pcSentence T` in the language `L.sum pcWitnessLanguage` such that in each
-model the interpretations of `zero` and `succ` enumerate the domain by `ℕ`, and the interpretation
-of `branch` is the graph of a function `g` whose pairing with the query code of the `L`-reduct,
-read along that enumeration, lies in `body T`.
+Let $`T` be a tree on {lean}`Bool × ℕ`. Through the query code, $`T` describes the set of
+configurations $`c` on $`\mathbb{N}` for which some $`g : \mathbb{N} \to \mathbb{N}` makes
+$`n \mapsto (\operatorname{queryCode}(c, n), g(n))` a branch of $`T`; every analytic set of
+configurations has this form
+({name (full := TauCeti.RelationalConfiguration.exists_tree_of_analyticSet)}`exists_tree_of_analyticSet`).
+This file writes down an $`L_{\omega_1\omega}` sentence $`\operatorname{pcSentence}(T)` in the
+language
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`(L : FirstOrder.Language).sum pcWitnessLanguage`
+such that in each model the interpretations of
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` and
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` enumerate the domain by
+$`\mathbb{N}`, and the interpretation of
+{forward (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` is the graph of a
+function $`g` whose pairing with the query code of the $`L`-reduct, read along that enumeration,
+lies in $`\operatorname{body}(T)`.
 
-The witness language `pcWitnessLanguage` is relational, with a unary symbol `zero` and binary
-symbols `succ` and `branch`. Writing `νₖ(x)` for the first-order numeral formula
-(`ν₀(x) := zero(x)`, `νₖ₊₁(x) := ∃ y, νₖ(y) ∧ succ(y, x)`) and `χᵢ` for the sentence saying that
-the `i`-th atom (decoded as by `queryCode`) holds at the numerals, `pcSentence T` is the
-conjunction of:
+The witness language
+{forward (full := TauCeti.RelationalConfiguration.pcWitnessLanguage)}`pcWitnessLanguage` is
+relational, with a unary symbol
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` and binary symbols
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` and
+{forward (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch`. Writing $`\nu_k(x)`
+for the first-order numeral formula ($`\nu_0(x) := \operatorname{zero}(x)`,
+$`\nu_{k+1}(x) := \exists y,\ \nu_k(y) \land \operatorname{succ}(y, x)`) and $`\chi_i` for the
+sentence saying that the $`i`-th atom (decoded as by
+{name (full := TauCeti.RelationalConfiguration.queryCode)}`queryCode`) holds at the numerals,
+$`\operatorname{pcSentence}(T)` is the conjunction of:
 
-1. `zero` has exactly one element, `succ` is the graph of an injective total function whose range
-   misses `zero`, and every element satisfies some `νₖ`;
-2. `branch` is the graph of a total function;
-3. for every `n`, some node `s` of `T` of length `n` has, for every `i < n`, `χᵢ` true exactly
-   when `(s i).1` is, and `branch` sending the `i`-th numeral to the `(s i).2`-th one.
+1. {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` has exactly one
+   element, {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` is the graph
+   of an injective total function whose range misses
+   {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero`, and every element
+   satisfies some $`\nu_k`;
+2. {forward (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` is the graph of a
+   total function;
+3. for every $`n`, some node $`s` of $`T` of length $`n` has, for every $`i < n`, $`\chi_i` true
+   exactly when the first component of $`s(i)` is, and
+   {forward (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` sending the
+   $`i`-th numeral to the $`s(i)_2`-th one.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.pcWitnessLanguage`: the relational witness vocabulary.
-* `TauCeti.RelationalConfiguration.standardWitness`: the witness structure on `ℕ` of a branch
-  `g`: zero `{0}`, successor `n ↦ n + 1`, branch `g`.
-* `TauCeti.RelationalConfiguration.pcSentence`: the PC sentence of a tree.
+* {forward}`TauCeti.RelationalConfiguration.pcWitnessLanguage`: the relational witness vocabulary.
+* {forward}`TauCeti.RelationalConfiguration.standardWitness`: the witness structure on $`\mathbb{N}`
+  of a branch $`g`: zero $`\{0\}`, successor $`n \mapsto n + 1`, branch $`g`.
+* {forward}`TauCeti.RelationalConfiguration.pcSentence`: the PC sentence of a tree.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.realize_pcSentence_iff`: a structure is a model of
-  `pcSentence T` exactly when there are a bijection `e : M ≃ ℕ` sending `zero` to `0` and `succ`
-  to the successor, and a `g : ℕ → ℕ` whose graph is `branch` read through `e`, such that
-  `n ↦ (queryCode e.encodeVia n, g n)` is a branch of `T`.
-* `TauCeti.RelationalConfiguration.pcMem_pcSentence_iff`: an `L`-structure lies in the projective
-  class of `pcSentence T` along `LHom.sumInl` exactly when some enumeration `e : M ≃ ℕ` and some
-  `g : ℕ → ℕ` make `n ↦ (queryCode e.encodeVia n, g n)` a branch of `T`.
-* `TauCeti.RelationalConfiguration.realize_pcSentence_standardWitness` (**completeness**): if
-  `n ↦ (queryCode c n, g n)` is a branch of `T`, then `ℕ` with `c.toStructure` and
-  `standardWitness g` is a model of `pcSentence T`.
-* `TauCeti.RelationalConfiguration.exists_mem_body_of_realize_pcSentence` (**soundness**): every
-  model `M`, of any cardinality and in any universe, has a bijection `e : M ≃ ℕ` sending `zero`
-  to `0` and `succ` to the successor, and some `g : ℕ → ℕ` whose graph is `branch` read through
-  `e`, making `n ↦ (queryCode e.encodeVia n, g n)` a branch of `T`.
+* {forward}`TauCeti.RelationalConfiguration.realize_pcSentence_iff`: a structure is a model of
+  $`\operatorname{pcSentence}(T)` exactly when there are a bijection $`e : M \simeq \mathbb{N}`
+  sending {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` to $`0` and
+  {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` to the successor, and a
+  $`g : \mathbb{N} \to \mathbb{N}` whose graph is
+  {forward (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` read through $`e`,
+  such that $`n \mapsto (\operatorname{queryCode}(\operatorname{encodeVia}(e), n), g(n))` is a
+  branch of $`T`.
+* {forward}`TauCeti.RelationalConfiguration.pcMem_pcSentence_iff`: an $`L`-structure lies in the
+  projective class of $`\operatorname{pcSentence}(T)` along
+  {name (full := FirstOrder.Language.LHom.sumInl)}`LHom.sumInl` exactly when some enumeration
+  $`e : M \simeq \mathbb{N}` and some $`g : \mathbb{N} \to \mathbb{N}` make
+  $`n \mapsto (\operatorname{queryCode}(\operatorname{encodeVia}(e), n), g(n))` a branch of $`T`.
+* {forward}`TauCeti.RelationalConfiguration.realize_pcSentence_standardWitness` (*completeness*): if
+  $`n \mapsto (\operatorname{queryCode}(c, n), g(n))` is a branch of $`T`, then $`\mathbb{N}` with
+  {name (full := TauCeti.RelationalConfiguration.toStructure)}`toStructure` of $`c` and
+  {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`standardWitness g` is a model
+  of $`\operatorname{pcSentence}(T)`.
+* {forward}`TauCeti.RelationalConfiguration.exists_mem_body_of_realize_pcSentence` (*soundness*):
+  every model $`M`, of any cardinality and in any universe, has a bijection
+  $`e : M \simeq \mathbb{N}` sending
+  {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` to $`0` and
+  {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` to the successor, and
+  some $`g : \mathbb{N} \to \mathbb{N}` whose graph is
+  {forward (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` read through $`e`,
+  making $`n \mapsto (\operatorname{queryCode}(\operatorname{encodeVia}(e), n), g(n))` a branch of
+  $`T`.
 
 ## Implementation notes
 
-The sentence `χᵢ` reads the atom `p` decoded from `i` through its components `p.2.1` and `p.2.2`,
-matched with the atom API by `Atom.eta`.
+The sentence $`\chi_i` reads the atom $`p` decoded from $`i` through its components the first
+component of the second component of $`p` and the second component of the second component of $`p`,
+matched with the atom API by {name (full := TauCeti.RelationalConfiguration.Atom.eta)}`Atom.eta`.
 
 ## References
 
-* D. Marker, *Infinitary Logic*, lecture notes for Math 512, University of Illinois at Chicago,
+* D. Marker, _Infinitary Logic_, lecture notes for Math 512, University of Illinois at Chicago,
   Fall 2013, Lemma 4.24, pp. 50–51. There the successor and the branch are function symbols and
   zero is a constant; here they are relational graphs, and the numeral axiom makes every model
   countable.
@@ -78,7 +115,7 @@ open FirstOrder FirstOrder.Language FirstOrder.Language.Structure Descriptive De
 
 namespace TauCeti.RelationalConfiguration
 
-/-! ### The witness language -/
+/-! # The witness language -/
 
 /-- The relation symbols of the witness vocabulary: a unary zero, the binary graph of a successor
 and the binary graph of a branch. -/
@@ -106,44 +143,51 @@ instance instCountableRelationsPcWitnessLanguage (n : ℕ) :
   intro R R' h
   cases R <;> cases R' <;> first | rfl | exact absurd h (by decide)
 
-/-- The relations of the standard witness structure on `ℕ` for a branch `g`: zero is `{0}`, the
-successor graph is `n ↦ n + 1`, the branch graph is `n ↦ g n`. -/
+/-- The relations of the standard witness structure on $`\mathbb{N}` for a branch {lean}`g`: zero is
+$`\{0\}`, the successor graph is $`n \mapsto n + 1`, the branch graph is $`n \mapsto g n`. -/
 def standardWitnessRel (g : ℕ → ℕ) : {n : ℕ} → PCWitnessRel n → (Fin n → ℕ) → Prop
   | _, .zero, v => v 0 = 0
   | _, .succ, v => v 1 = v 0 + 1
   | _, .branch, v => v 1 = g (v 0)
 
-/-- The standard witness structure on `ℕ` for a branch `g`. -/
+/-- The standard witness structure on $`\mathbb{N}` for a branch {lean}`g`. -/
 @[instance_reducible]
 def standardWitness (g : ℕ → ℕ) : pcWitnessLanguage.Structure ℕ where
   funMap f := isEmptyElim f
   RelMap := standardWitnessRel g
 
-/-- In the standard witness structure, `zero` holds exactly at `0`. -/
+/-- In the standard witness structure,
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` holds exactly at $`0`. -/
 @[simp]
 theorem standardWitness_relMap_zero (g : ℕ → ℕ) (v : Fin 1 → ℕ) :
     (standardWitness g).RelMap PCWitnessRel.zero v ↔ v 0 = 0 :=
   (Iff.rfl)
 
-/-- In the standard witness structure, `succ` is the graph of `n ↦ n + 1`. -/
+/-- In the standard witness structure,
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` is the graph of
+$`n \mapsto n + 1`. -/
 @[simp]
 theorem standardWitness_relMap_succ (g : ℕ → ℕ) (v : Fin 2 → ℕ) :
     (standardWitness g).RelMap PCWitnessRel.succ v ↔ v 1 = v 0 + 1 :=
   (Iff.rfl)
 
-/-- In the standard witness structure, `branch` is the graph of `g`. -/
+/-- In the standard witness structure,
+{name (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` is the graph of
+{lean}`g`. -/
 @[simp]
 theorem standardWitness_relMap_branch (g : ℕ → ℕ) (v : Fin 2 → ℕ) :
     (standardWitness g).RelMap PCWitnessRel.branch v ↔ v 1 = g (v 0) :=
   (Iff.rfl)
 
-/-! ### Numerals -/
+/-! # Numerals -/
 
 section Numerals
 
 variable {M : Type w} [pcWitnessLanguage.Structure M]
 
-/-- `IsNumeral k x`: `x` is reached from an element of `zero` by `k` steps along `succ`. -/
+/-- $`\operatorname{IsNumeral}(k, x)`: $`x` is reached from an element of
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` by $`k` steps along
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ`. -/
 private inductive IsNumeral : ℕ → M → Prop
   | zero {x : M} : RelMap (L := pcWitnessLanguage) PCWitnessRel.zero ![x] → IsNumeral 0 x
   | succ {k : ℕ} {x y : M} : IsNumeral k y →
@@ -158,7 +202,9 @@ private theorem isNumeral_succ_iff {k : ℕ} {x : M} :
       ∃ y, IsNumeral k y ∧ RelMap (L := pcWitnessLanguage) PCWitnessRel.succ ![y, x] :=
   ⟨fun h => by cases h with | succ hy hs => exact ⟨_, hy, hs⟩, fun ⟨_, hy, hs⟩ => .succ hy hs⟩
 
-/-- Under the axioms on `zero` and `succ`, each `k` has at most one numeral. -/
+/-- Under the axioms on {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero`
+and {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ`, each {lean}`k` has at
+most one numeral. -/
 private theorem IsNumeral.unique
     (hzero : ∀ x y : M, RelMap (L := pcWitnessLanguage) PCWitnessRel.zero ![x] →
       RelMap (L := pcWitnessLanguage) PCWitnessRel.zero ![y] → x = y)
@@ -173,7 +219,9 @@ private theorem IsNumeral.unique
     obtain rfl := ih hx' hy'
     exact hsucc x' x y hx hy
 
-/-- Under the axioms on `zero` and `succ`, an element is the numeral of at most one `k`. -/
+/-- Under the axioms on {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero`
+and {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ`, an element is the
+numeral of at most one {lean}`k`. -/
 private theorem IsNumeral.inj
     (hinj : ∀ x y z : M, RelMap (L := pcWitnessLanguage) PCWitnessRel.succ ![x, z] →
       RelMap (L := pcWitnessLanguage) PCWitnessRel.succ ![y, z] → x = y)
@@ -196,7 +244,9 @@ private theorem IsNumeral.inj
       obtain rfl := hinj y y' x hyx hyx'
       rw [ih hy hy']
 
-/-- Under the axioms on `zero` and `succ`, every `k` has a numeral. -/
+/-- Under the axioms on {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero`
+and {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ`, every {lean}`k` has a
+numeral. -/
 private theorem exists_isNumeral
     (hzero : ∃ x : M, RelMap (L := pcWitnessLanguage) PCWitnessRel.zero ![x])
     (hsucc : ∀ x : M, ∃ y : M, RelMap (L := pcWitnessLanguage) PCWitnessRel.succ ![x, y]) :
@@ -207,7 +257,7 @@ private theorem exists_isNumeral
 
 end Numerals
 
-/-! ### The formulas -/
+/-! # The formulas -/
 
 section Formulas
 
@@ -224,14 +274,14 @@ private def wRel {n l : ℕ} (R : PCWitnessRel l) (is : Fin l → Fin n) :
 private def eqv {n : ℕ} (i j : Fin n) : (LW).BoundedFormulaω Empty n :=
   .equal (Term.var (Sum.inr i)) (Term.var (Sum.inr j))
 
-/-- The numeral formula `νₖ` applied to a bound variable. -/
+/-- The numeral formula $`\nu_k` applied to a bound variable. -/
 private def numeral : ℕ → {n : ℕ} → Fin n → (LW).BoundedFormulaω Empty n
   | 0, _, i => wRel L PCWitnessRel.zero ![i]
   | k + 1, n, i =>
     (numeral k (Fin.last n) ⊓ wRel L PCWitnessRel.succ ![Fin.last n, i.castSucc]).ex
 
-/-- `R` is the graph of a total function: `∀ x, ∃ y, R(x, y)` and `∀ x y z, R(x, y) → R(x, z) →
-y = z`. -/
+/-- {lean}`R` is the graph of a total function: $`\forall x, \exists y, R(x, y)` and
+$`\forall x\, y\, z,\ R(x, y) \to R(x, z) \to y = z`. -/
 private def graphSentence (R : PCWitnessRel 2) : (LW).Sentenceω :=
   (wRel (n := 2) L R ![0, 1]).ex.alls ⊓
     ((wRel (n := 3) L R ![0, 1] ⊓ wRel L R ![0, 2]).imp (eqv L 1 2)).alls
@@ -249,7 +299,7 @@ private def numeralSentence : (LW).Sentenceω :=
 
 variable {L}
 
-/-- The sentence saying that `R` holds at the numerals of the entries of `a`. -/
+/-- The sentence saying that {lean}`R` holds at the numerals of the entries of {lean}`a`. -/
 private def relFormula {l : ℕ} (R : L.Relations l) (a : Fin l → ℕ) : (LW).Sentenceω :=
   (BoundedFormulaInf.iInfAlong (IndexCoding.ofEncodable (Fin l)) (fun j => numeral L (a j) j) ⊓
     .rel ((LHom.sumInl : L →ᴸ LW).onRelation R) fun j => Term.var (Sum.inr j)).exs
@@ -261,33 +311,34 @@ private def atomFormula (p : Atom L ℕ) : (LW).Sentenceω :=
 variable [∀ n, Countable (L.Relations n)]
 
 variable (L) in
-/-- The sentence `χᵢ`: the atom decoded from `i`, as by `queryCode`, holds at the numerals, and
-`⊥` where decoding fails. -/
+/-- The sentence $`\chi_i`: the atom decoded from {lean}`i`, as by {name}`queryCode`, holds at the
+numerals, and {lean}`(⊥ : (L.sum pcWitnessLanguage).Sentenceω)` where decoding fails. -/
 private noncomputable def atomSentence (i : ℕ) : (LW).Sentenceω :=
   ((@Encodable.decode (Atom L ℕ) (Encodable.ofCountable _) i).map atomFormula).getD ⊥
 
 variable (L) in
-/-- `branch` sends the `i`-th numeral to the `j`-th one. -/
+/-- {name (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` sends the
+{lean}`i`-th numeral to the {lean}`j`-th one. -/
 private def branchSentence (i j : ℕ) : (LW).Sentenceω :=
   (numeral L i (0 : Fin 2) ⊓ numeral L j 1 ⊓ wRel L PCWitnessRel.branch ![0, 1]).exs
 
 variable (L) in
-/-- The sentence saying that a node `s` describes the first `s.length` values of the query code and
-the branch. -/
+/-- The sentence saying that a node {lean}`s` describes the first {lean}`s.length` values of the
+query code and the branch. -/
 private noncomputable def nodeSentence (s : List (Bool × ℕ)) : (LW).Sentenceω :=
   BoundedFormulaInf.iInfAlong (IndexCoding.ofEncodable (Fin s.length)) fun i =>
     (if s[i].1 then atomSentence L i else (atomSentence L i).not) ⊓ branchSentence L i s[i].2
 
 end Formulas
 
-/-! ### Realization of the formulas -/
+/-! # Realization of the formulas -/
 
 section Realize
 
 variable {L : Language.{u, v}} {M : Type w} [L.Structure M] [pcWitnessLanguage.Structure M]
 
 /-- A witness relation applied to bound variables holds when the relation holds at their values:
-`wRel` is an atomic formula of the `pcWitnessLanguage` summand, realized through the sum
+{name}`wRel` is an atomic formula of the {name}`pcWitnessLanguage` summand, realized through the sum
 structure. -/
 private theorem realize_wRel {n l : ℕ} (R : PCWitnessRel l) (is : Fin l → Fin n) (v : Empty → M)
     (xs : Fin n → M) :
@@ -396,9 +447,12 @@ end Realize
 
 variable {L : Language.{u, v}} [∀ n, Countable (L.Relations n)]
 
-/-- **The PC sentence of a tree** `T` on `Bool × ℕ`: in a model, the numerals of `zero` and
-`succ` enumerate the universe without repetition, `branch` is the graph of a total function `g`,
-and the code read along the numerals, together with `g`, is a branch of `T`. -/
+/-- *The PC sentence of a tree* {lean}`T` on {lean}`Bool × ℕ`: in a model, the numerals of
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` and
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` enumerate the universe
+without repetition, {name (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` is
+the graph of a total function $`g`, and the code read along the numerals, together with $`g`, is a
+branch of {lean}`T`. -/
 noncomputable def pcSentence (T : tree (Bool × ℕ)) : (L.sum pcWitnessLanguage).Sentenceω :=
   numeralSentence L ⊓ graphSentence L PCWitnessRel.branch ⊓
     .iInf fun n : ℕ => BoundedFormulaInf.iSupAlong
@@ -406,7 +460,7 @@ noncomputable def pcSentence (T : tree (Bool × ℕ)) : (L.sum pcWitnessLanguage
         s ∈ T ∧ s.length = n}))
       fun s => nodeSentence L s.val
 
-/-! ### Completeness and soundness -/
+/-! # Completeness and soundness -/
 
 section Realize
 
@@ -424,7 +478,8 @@ private theorem realize_pcSentence_iff_clauses {T : tree (Bool × ℕ)} :
     BoundedFormulaInf.realize_iSupAlong, and_assoc, Subtype.exists, exists_prop]
 
 omit [∀ n, Countable (L.Relations n)] in
-/-- Under the axioms of clause 1, the numerals enumerate `M` by a bijection with `ℕ`. -/
+/-- Under the axioms of clause 1, the numerals enumerate {lean}`M` by a bijection with
+$`\mathbb{N}`. -/
 private theorem exists_equiv_isNumeral
     (h : BoundedFormulaInf.Realize (numeralSentence L) (Empty.elim : Empty → M) default) :
     ∃ e : M ≃ ℕ, ∀ k (x : M), IsNumeral k x ↔ e x = k := by
@@ -435,10 +490,16 @@ private theorem exists_equiv_isNumeral
       fun k => (exists_isNumeral hz hsucc k).imp fun x hx => (hf x).inj hinj hmiss hx⟩
   exact ⟨.ofBijective f hbij, fun k x => ⟨fun hx => (hf x).inj hinj hmiss hx, fun h => h ▸ hf x⟩⟩
 
-/-- **Soundness of the PC sentence.** Every model `M` of `pcSentence T`, of any cardinality and in
-any universe, is countably infinite: there are a bijection `e : M ≃ ℕ` sending the `zero` of `M`
-to `0` and its `succ` to the successor, and a function `g : ℕ → ℕ` whose graph is the `branch` of
-`M` read through `e`, such that `n ↦ (queryCode e.encodeVia n, g n)` is a branch of `T`. -/
+/-- *Soundness of the PC sentence.* Every model {lean}`M` of {lean}`pcSentence (L := L) T`, of any
+cardinality and in any universe, is countably infinite: there are a bijection
+$`e : M \simeq \mathbb{N}` sending the
+{forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` of {lean}`M` to $`0` and
+its {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` to the successor, and
+a function $`g : \mathbb{N} \to \mathbb{N}` whose graph is the
+{name (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` of {lean}`M` read
+through $`e`, such that
+$`n \mapsto (\operatorname{queryCode}(\operatorname{encodeVia}(e), n), g(n))` is a branch of
+{lean}`T`. -/
 theorem exists_mem_body_of_realize_pcSentence {T : tree (Bool × ℕ)}
     (h : SentenceInf.Realize (pcSentence (L := L) T) M) :
     ∃ e : M ≃ ℕ, ∃ g : ℕ → ℕ,
@@ -470,10 +531,15 @@ theorem exists_mem_body_of_realize_pcSentence {T : tree (Bool × ℕ)}
   refine Prod.ext hq ?_
   simp only [← (hfx _ _).1 hb, Equiv.apply_symm_apply]
 
-/-- **The models of the PC sentence.** A structure `M` is a model of `pcSentence T` exactly when
-there are a bijection `e : M ≃ ℕ` sending the `zero` of `M` to `0` and its `succ` to the successor,
-and a function `g : ℕ → ℕ` whose graph is the `branch` of `M` read through `e`, such that
-`n ↦ (queryCode e.encodeVia n, g n)` is a branch of `T`. -/
+/-- *The models of the PC sentence.* A structure {lean}`M` is a model of
+{lean}`pcSentence (L := L) T` exactly when there are a bijection $`e : M \simeq \mathbb{N}` sending
+the {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`zero` of {lean}`M` to $`0`
+and its {forward_lean (ns := TauCeti.RelationalConfiguration.PCWitnessRel)}`succ` to the successor,
+and a function $`g : \mathbb{N} \to \mathbb{N}` whose graph is the
+{name (full := TauCeti.RelationalConfiguration.PCWitnessRel.branch)}`branch` of {lean}`M` read
+through $`e`, such that
+$`n \mapsto (\operatorname{queryCode}(\operatorname{encodeVia}(e), n), g(n))` is a branch of
+{lean}`T`. -/
 theorem realize_pcSentence_iff {T : tree (Bool × ℕ)} :
     SentenceInf.Realize (pcSentence (L := L) T) M ↔
       ∃ e : M ≃ ℕ, ∃ g : ℕ → ℕ,
@@ -508,9 +574,9 @@ theorem realize_pcSentence_iff {T : tree (Bool × ℕ)} :
   simp only [initialSegment_def, List.getElem_ofFn]
   exact ⟨trivial, (hb _ _).2 (by simp only [Equiv.apply_symm_apply])⟩
 
-/-- **Completeness of the PC sentence.** If `n ↦ (queryCode c n, g n)` is a branch of `T`, then
-`ℕ`, with the structure decoded from `c` and the standard witness structure of `g`, is a model of
-`pcSentence T`. -/
+/-- *Completeness of the PC sentence.* If $`n \mapsto (\operatorname{queryCode}(c, n), g(n))` is a
+branch of {lean}`T`, then $`\mathbb{N}`, with the structure decoded from {lean}`c` and the standard
+witness structure of {lean}`g`, is a model of {lean}`pcSentence (L := L) T`. -/
 theorem realize_pcSentence_standardWitness [L.IsRelational] {T : tree (Bool × ℕ)}
     {c : RelationalConfiguration L ℕ} {g : ℕ → ℕ}
     (hcg : (fun n => (queryCode c n, g n)) ∈ body T) :
@@ -529,9 +595,11 @@ theorem realize_pcSentence_standardWitness [L.IsRelational] {T : tree (Bool × �
   · rwa [hc]
 
 omit [pcWitnessLanguage.Structure M] in
-/-- **The projective class of the PC sentence.** An `L`-structure `M` lies in the projective class
-of `pcSentence T` along `LHom.sumInl` exactly when some bijection `e : M ≃ ℕ` and some
-`g : ℕ → ℕ` make `n ↦ (queryCode e.encodeVia n, g n)` a branch of `T`. -/
+/-- *The projective class of the PC sentence.* An {lean}`L`-structure {lean}`M` lies in the
+projective class of {lean}`pcSentence (L := L) T` along {name}`LHom.sumInl` exactly when some
+bijection $`e : M \simeq \mathbb{N}` and some $`g : \mathbb{N} \to \mathbb{N}` make
+$`n \mapsto (\operatorname{queryCode}(\operatorname{encodeVia}(e), n), g(n))` a branch of {lean}`T`.
+-/
 theorem pcMem_pcSentence_iff {T : tree (Bool × ℕ)} :
     (LHom.sumInl : L →ᴸ L.sum pcWitnessLanguage).PCMem (pcSentence T) M ↔
       ∃ e : M ≃ ℕ, ∃ g : ℕ → ℕ, (fun n => (queryCode (e.encodeVia (L := L)) n, g n)) ∈ body T := by

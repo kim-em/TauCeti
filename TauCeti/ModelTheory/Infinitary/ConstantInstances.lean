@@ -10,22 +10,27 @@ public import TauCeti.ModelTheory.Infinitary.Subst.Bounds
 public import TauCeti.ModelTheory.Infinitary.Theory
 public import TauCeti.ModelTheory.Term.Constants
 import Mathlib.Data.Set.Finite.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Instances of infinitary formulas at constants
 
-For an infinitary formula `φ` of `L` with `n` bound positions and a tuple `c : Fin n → γ`, the
-**instance** `φ.instConstants c` is the formula of the constant expansion `L[[γ]]` obtained by
-substituting the constant `L.con (c i)` for the bound position `i`. In an expansion of an
-`L`-structure it holds exactly when `φ` holds at the values of the constants
-(`BoundedFormulaInf.realize_instConstants`).
+For an infinitary formula $`\varphi` of $`L` with $`n` bound positions and a tuple
+$`c : \operatorname{Fin}(n) \to \gamma`, the *instance*
+{forward}`FirstOrder.Language.BoundedFormulaInf.instConstants` applied to φ and c is the formula of
+the constant expansion $`L[[\gamma]]` obtained by substituting the constant
+$`\operatorname{con}_L(c(i))` for the bound position $`i`. In an expansion of an $`L`-structure it
+holds exactly when $`\varphi` holds at the values of the constants
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_instConstants)}`BoundedFormulaInf.realize_instConstants`).
 
-The instances of the members of a fragment `A` at tuples of constants form the set of sentences
-`A.instances γ`. Every component of an instance is again an instance: the components of an
-implication, of a countable conjunction or disjunction, and the instantiation of a universal
-sentence at a constant. When `A` is formation-closed, the negation of an instance is an
-instance, and every atomic sentence of `L[[γ]]` is an instance, since the finitely many constants
-of an atomic sentence can be abstracted into bound positions.
+The instances of the members of a fragment $`A` at tuples of constants form the set of sentences
+$`\operatorname{instances}_A(\gamma)`. Every component of an instance is again an instance: the
+components of an implication, of a countable conjunction or disjunction, and the instantiation of a
+universal sentence at a constant. When $`A` is formation-closed, the negation of an instance is an
+instance, and every atomic sentence of $`L[[\gamma]]` is an instance, since the finitely many
+constants of an atomic sentence can be abstracted into bound positions.
 
 These are the sentences a consistency property built from satisfiable sets of sentences works
 with: a sentence is true at a tuple of constants exactly when the formula it instantiates holds at
@@ -34,30 +39,30 @@ truth value.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.instConstants`: the instance of a formula at a tuple of
-  constants.
-* `FirstOrder.Language.Fragment.instances`: the instances of the members of a fragment.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.instConstants`: the instance of a formula at a
+  tuple of constants.
+* {forward}`FirstOrder.Language.Fragment.instances`: the instances of the members of a fragment.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.realize_instConstants`: an instance holds exactly when
-  the formula holds at the values of the constants.
-* `FirstOrder.Language.BoundedFormulaInf.realize_instConstants_constantsOn` and
-  `FirstOrder.Language.BoundedFormulaInf.realize_instConstants_congr`: in the expansion
-  interpreting each constant `c` as `e c`, an instance at `d` holds exactly when the formula holds
-  at `e ∘ d`, so it does not depend on the interpretation of the other constants.
-* `FirstOrder.Language.Theoryω.Model.of_eqOn_constantsOn`: a model of a theory of instances at
-  constants from a set `F` stays a model when the constants outside `F` are reinterpreted.
-* `FirstOrder.Language.BoundedFormulaInf.instConstants_eq_imp_iff` and its companions: the
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_instConstants`: an instance holds exactly
+  when the formula holds at the values of the constants.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_instConstants_constantsOn` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.realize_instConstants_congr`: in the expansion
+  interpreting each constant $`c` as $`e(c)`, an instance at $`d` holds exactly when the formula
+  holds at $`e \circ d`, so it does not depend on the interpretation of the other constants.
+* {forward}`FirstOrder.Language.Theoryω.Model.of_eqOn_constantsOn`: a model of a theory of instances
+  at constants from a set $`F` stays a model when the constants outside $`F` are reinterpreted.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.instConstants_eq_imp_iff` and its companions: the
   instances of the components of a formula are the components of its instance.
-* `FirstOrder.Language.BoundedFormulaInf.IsAtomic.exists_instConstants_eq`: every atomic formula
-  of `L[[γ]]` without bound positions is the instance of an atomic formula of `L`.
-* `FirstOrder.Language.Fragment.FormationClosed.mem_instances_of_isAtomic`: every atomic sentence
-  of `L[[γ]]` is an instance of a member of a formation-closed fragment.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.IsAtomic.exists_instConstants_eq`: every atomic
+  formula of $`L[[\gamma]]` without bound positions is the instance of an atomic formula of $`L`.
+* {forward}`FirstOrder.Language.Fragment.FormationClosed.mem_instances_of_isAtomic`: every atomic
+  sentence of $`L[[\gamma]]` is an instance of a member of a formation-closed fragment.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, §4.1.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, §4.1.
 -/
 
 public section
@@ -74,13 +79,14 @@ variable {L : Language.{u, v}} {ι : Type uι} {α : Type uα} {γ : Type w}
 
 open Term
 
-/-- The **instance** of `φ` at the tuple `c` of constants: the formula of `L[[γ]]` obtained by
-substituting the constant `L.con (c i)` for the bound position `i` of `φ`. -/
+/-- The *instance* of {lean}`φ` at the tuple {lean}`c` of constants: the formula of $`L[[\gamma]]`
+obtained by substituting the constant $`\operatorname{con}_L(c(i))` for the bound position $`i` of
+{lean}`φ`. -/
 def instConstants {n : ℕ} (φ : L.BoundedFormulaInf ι α n) (c : Fin n → γ) :
     L[[γ]].FormulaInf ι α :=
   substBounds (fun i => (L.con (c i)).term) ((L.lhomWithConstants γ).onBoundedFormulaInf φ)
 
-/-- Unfolding lemma for `BoundedFormulaInf.instConstants`. -/
+/-- Unfolding lemma for {name}`BoundedFormulaInf.instConstants`. -/
 theorem instConstants_def {n : ℕ} (φ : L.BoundedFormulaInf ι α n) (c : Fin n → γ) :
     φ.instConstants c =
       substBounds (fun i => (L.con (c i)).term) ((L.lhomWithConstants γ).onBoundedFormulaInf φ) :=
@@ -90,12 +96,14 @@ section ConstructorEqs
 
 variable {n : ℕ} (c : Fin n → γ)
 
-/-- The instance of `⊥` is `⊥`. -/
+/-- The instance of {lean}`(⊥ : L.BoundedFormulaInf ι α n)` is
+{lean}`(⊥ : L.BoundedFormulaInf ι α n)`. -/
 @[simp]
 theorem instConstants_falsum : (falsum : L.BoundedFormulaInf ι α n).instConstants c = falsum := by
   simp [instConstants_def]
 
-/-- The instance of `⊥` is `⊥`. -/
+/-- The instance of {lean}`(⊥ : L.BoundedFormulaInf ι α n)` is
+{lean}`(⊥ : L.BoundedFormulaInf ι α n)`. -/
 @[simp]
 theorem instConstants_bot : (⊥ : L.BoundedFormulaInf ι α n).instConstants c = ⊥ := by
   simp [instConstants_def]
@@ -163,7 +171,8 @@ theorem instConstants_ex (φ : L.BoundedFormulaInf ι α (n + 1)) :
       ((L.lhomWithConstants γ).onBoundedFormulaInf φ)).ex := by
   rw [instConstants_def, LHom.onBoundedFormulaInf_ex, substBounds_ex]
 
-/-- The instance of `⊤` is `⊤`. -/
+/-- The instance of {lean}`(⊤ : L.BoundedFormulaInf ι α n)` is
+{lean}`(⊤ : L.BoundedFormulaInf ι α n)`. -/
 @[simp]
 theorem instConstants_top : (⊤ : L.BoundedFormulaInf ι α n).instConstants c = ⊤ := by
   simp [instConstants_def]
@@ -188,7 +197,7 @@ theorem instConstants_iff (φ ψ : L.BoundedFormulaInf ι α n) :
 
 end ConstructorEqs
 
-/-- An instance at the empty tuple is the image of the formula in `L[[γ]]`. -/
+/-- An instance at the empty tuple is the image of the formula in $`L[[\gamma]]`. -/
 @[simp]
 theorem instConstants_zero (φ : L.BoundedFormulaInf ι α 0) (c : Fin 0 → γ) :
     φ.instConstants c = (L.lhomWithConstants γ).onBoundedFormulaInf φ := by
@@ -197,9 +206,9 @@ theorem instConstants_zero (φ : L.BoundedFormulaInf ι α 0) (c : Fin 0 → γ)
     funext fun i => i.elim0
   rw [instConstants_def, hc, substBounds_var]
 
-/-- **An instance holds at the values of its constants**: in an expansion of an `L`-structure to
-`L[[γ]]`, the instance of `φ` at `c` is realized exactly when `φ` is realized at the values of the
-constants `L.con (c i)`. -/
+/-- *An instance holds at the values of its constants*: in an expansion of an {lean}`L`-structure to
+$`L[[\gamma]]`, the instance of {lean}`φ` at {lean}`c` is realized exactly when {lean}`φ` is
+realized at the values of the constants $`\operatorname{con}_L(c(i))`. -/
 @[simp]
 theorem realize_instConstants {M : Type*} [L.Structure M] [L[[γ]].Structure M]
     [(L.lhomWithConstants γ).IsExpansionOn M] {n : ℕ} (φ : L.BoundedFormulaInf ι α n)
@@ -208,8 +217,9 @@ theorem realize_instConstants {M : Type*} [L.Structure M] [L[[γ]].Structure M]
   simp only [instConstants_def, FormulaInf.realize_def, realize_substBounds, Term.realize_constants,
     LHom.realize_onBoundedFormulaInf]
 
-/-- In the expansion of an `L`-structure interpreting each constant `c` as `e c`, the instance of
-`φ` at `d` is realized exactly when `φ` is realized at `e ∘ d`. -/
+/-- In the expansion of an {lean}`L`-structure interpreting each constant $`c` as $`e(c)`, the
+instance of {lean}`φ` at {lean}`d` is realized exactly when {lean}`φ` is realized at $`e \circ d`.
+-/
 theorem realize_instConstants_constantsOn {M : Type*} [L.Structure M] (e : γ → M) {n : ℕ}
     (φ : L.BoundedFormulaInf ι α n) (d : Fin n → γ) (v : α → M) :
     letI := constantsOn.structure e
@@ -218,8 +228,8 @@ theorem realize_instConstants_constantsOn {M : Type*} [L.Structure M] (e : γ �
   rw [realize_instConstants]
   simp only [coe_con_constantsOn_structure, Function.comp_def]
 
-/-- **An instance depends only on its constants**: reinterpreting the constants outside the tuple
-`d` does not change whether the instance at `d` is realized. -/
+/-- *An instance depends only on its constants*: reinterpreting the constants outside the tuple
+{lean}`d` does not change whether the instance at {lean}`d` is realized. -/
 theorem realize_instConstants_congr {M : Type*} [L.Structure M] {e e' : γ → M} {n : ℕ}
     (φ : L.BoundedFormulaInf ι α n) {d : Fin n → γ} (h : Set.EqOn e e' (Set.range d))
     (v : α → M) :
@@ -234,7 +244,7 @@ section Inversion
 
 variable {n : ℕ} {φ : L.BoundedFormulaInf ι α n} {c : Fin n → γ}
 
-/-- An instance is `⊥` exactly when the formula is. -/
+/-- An instance is {lean}`(⊥ : L.BoundedFormulaInf ι α n)` exactly when the formula is. -/
 @[simp]
 theorem instConstants_eq_falsum_iff : φ.instConstants c = falsum ↔ φ = falsum := by
   refine ⟨fun h => ?_, by rintro rfl; simp⟩
@@ -275,8 +285,10 @@ theorem instConstants_eq_iInf_iff {ψs : ι → L[[γ]].FormulaInf ι α} :
     exact ⟨φs, rfl, fun i => congrFun h i⟩
   | _ => simp at h
 
-/-- An instance is a universal formula `∀ ψ` exactly when the formula is a universal formula
-`∀ φ'` and `ψ` is the body `φ'` with the constants substituted for the outer bound positions. -/
+/-- An instance is a universal formula $`\forall \psi` exactly when the formula is a universal
+formula $`\forall \varphi'` and {lean}`ψ` is the body $`\varphi'` with the constants substituted for
+the outer bound positions.
+-/
 theorem instConstants_eq_all_iff {ψ : L[[γ]].BoundedFormulaInf ι α 1} :
     φ.instConstants c = ψ.all ↔ ∃ φ' : L.BoundedFormulaInf ι α (n + 1), φ = φ'.all ∧
       substBounds (liftSubst fun i => (L.con (c i)).term)
@@ -288,8 +300,10 @@ theorem instConstants_eq_all_iff {ψ : L[[γ]].BoundedFormulaInf ι α 1} :
     exact ⟨φ', rfl, h⟩
   | _ => simp at h
 
-/-- If an instance is a universal formula `∀ ψ`, the formula is a universal formula `∀ φ'`, and
-instantiating `ψ` at a constant `d` gives the instance of `φ'` at the extended tuple. -/
+/-- If an instance is a universal formula $`\forall \psi`, the formula is a universal formula
+$`\forall \varphi'`, and instantiating {lean}`ψ` at a constant $`d` gives the instance of
+$`\varphi'` at the extended tuple.
+-/
 theorem exists_eq_all_of_instConstants_eq_all {ψ : L[[γ]].BoundedFormulaInf ι α 1}
     (h : φ.instConstants c = ψ.all) :
     ∃ φ' : L.BoundedFormulaInf ι α (n + 1), φ = φ'.all ∧
@@ -307,8 +321,8 @@ end Inversion
 
 /-! ### Atomic formulas over the constant expansion -/
 
-/-- **Atomic formulas abstract their constants**: an atomic formula of `L[[γ]]` without bound
-positions is the instance of an atomic formula of `L` at a tuple of constants. -/
+/-- *Atomic formulas abstract their constants*: an atomic formula of $`L[[\gamma]]` without bound
+positions is the instance of an atomic formula of {lean}`L` at a tuple of constants. -/
 theorem IsAtomic.exists_instConstants_eq {φ : L[[γ]].FormulaInf ι α} (h : φ.IsAtomic) :
     ∃ (n : ℕ) (ψ : L.BoundedFormulaInf ι α n) (c : Fin n → γ),
       ψ.IsAtomic ∧ ψ.instConstants c = φ := by
@@ -337,8 +351,8 @@ open BoundedFormulaInf
 
 variable {L : Language.{u, v}} {γ : Type w} {M : Type*} [L.Structure M] {s : L[[γ]].Theoryω}
 
-/-- The expansion of an `L`-structure interpreting each constant `c` as `e c` models a theory
-whose sentences are instances of formulas holding at the values of their constants. -/
+/-- The expansion of an {lean}`L`-structure interpreting each constant $`c` as $`e(c)` models a
+theory whose sentences are instances of formulas holding at the values of their constants. -/
 theorem model_of_forall_realize_instConstants (e : γ → M)
     (h : ∀ φ ∈ s, ∃ (n : ℕ) (χ : L.BoundedFormulaω Empty n) (d : Fin n → γ),
       χ.instConstants d = φ ∧ χ.Realize Empty.elim (e ∘ d)) :
@@ -349,8 +363,8 @@ theorem model_of_forall_realize_instConstants (e : γ → M)
   rw [SentenceInf.realize_def, realize_instConstants_constantsOn]
   exact h
 
-/-- In a model of `s` that is the expansion of an `L`-structure interpreting each constant `c` as
-`e c`, an instance in `s` holds at the values of its constants. -/
+/-- In a model of {lean}`s` that is the expansion of an {lean}`L`-structure interpreting each
+constant $`c` as $`e(c)`, an instance in {lean}`s` holds at the values of its constants. -/
 theorem Model.realize_of_instConstants_mem {e : γ → M}
     (hM : letI := constantsOn.structure e; s.Model M) {n : ℕ}
     {χ : L.BoundedFormulaω Empty n} {d : Fin n → γ} (h : χ.instConstants d ∈ s) :
@@ -359,8 +373,8 @@ theorem Model.realize_of_instConstants_mem {e : γ → M}
   have hr := hM.realize_of_mem h
   rwa [SentenceInf.realize_def, realize_instConstants_constantsOn] at hr
 
-/-- Reinterpreting the constants outside a set `F` preserves a model of a theory whose sentences
-are instances at tuples of constants from `F`. -/
+/-- Reinterpreting the constants outside a set {lean}`F` preserves a model of a theory whose
+sentences are instances at tuples of constants from {lean}`F`. -/
 theorem Model.of_eqOn_constantsOn {e e' : γ → M} {F : Set γ}
     (hF : ∀ φ ∈ s, ∃ (n : ℕ) (χ : L.BoundedFormulaω Empty n) (d : Fin n → γ),
       χ.instConstants d = φ ∧ ∀ i, d i ∈ F)
@@ -379,8 +393,8 @@ open BoundedFormulaInf
 
 variable {L : Language.{u, v}} (A : Fragment L) (γ : Type w)
 
-/-- The **instances** of a fragment `A` at constants indexed by `γ`: the sentences of `L[[γ]]`
-that are the instance of a member of `A` at a tuple of constants. -/
+/-- The *instances* of a fragment {lean}`A` at constants indexed by {lean}`γ`: the sentences of
+$`L[[\gamma]]` that are the instance of a member of {lean}`A` at a tuple of constants. -/
 def instances : Set L[[γ]].Sentenceω :=
   {φ | ∃ (n : ℕ) (ψ : L.BoundedFormulaω Empty n) (c : Fin n → γ),
     (⟨n, ψ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A ∧ ψ.instConstants c = φ}
@@ -399,7 +413,7 @@ theorem instConstants_mem_instances {n : ℕ} {ψ : L.BoundedFormulaω Empty n}
     ψ.instConstants c ∈ A.instances γ :=
   ⟨n, ψ, c, h, rfl⟩
 
-/-- The image in `L[[γ]]` of a member sentence is an instance. -/
+/-- The image in $`L[[\gamma]]` of a member sentence is an instance. -/
 theorem onBoundedFormulaInf_mem_instances {φ : L.Sentenceω}
     (h : (⟨0, φ⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A) :
     (L.lhomWithConstants γ).onBoundedFormulaInf φ ∈ A.instances γ :=
@@ -453,8 +467,8 @@ theorem not_mem_instances_iff {φ : L[[γ]].Sentenceω} :
   refine ⟨imp_left_mem_instances, fun ⟨n, χ, c, hχ, hc⟩ => ?_⟩
   exact hc ▸ instConstants_not c χ ▸ instConstants_mem_instances (hA.not_mem_iff.2 hχ) c
 
-/-- **Atomic sentences are instances**: over a formation-closed fragment, every atomic sentence of
-`L[[γ]]` is an instance. -/
+/-- *Atomic sentences are instances*: over a formation-closed fragment, every atomic sentence of
+$`L[[\gamma]]` is an instance. -/
 theorem mem_instances_of_isAtomic {φ : L[[γ]].Sentenceω} (h : φ.IsAtomic) :
     φ ∈ A.instances γ := by
   obtain ⟨n, ψ, c, hψ, rfl⟩ := h.exists_instConstants_eq

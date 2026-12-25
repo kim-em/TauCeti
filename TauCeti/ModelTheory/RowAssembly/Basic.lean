@@ -7,51 +7,64 @@ module
 
 public import Mathlib.ModelTheory.Basic
 import Mathlib.Basic.Countable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row assemblies of labelled fibers
 
-Given a fiber label type `ι` and a component language `Lc`, a **row assembly** builds a relational
-structure `Carrier R C` over a type `R` of rows and a family `C r τ` of component `Lc`-structures
-indexed by rows `r : R` and labels `τ : ι`.
+Given a fiber label type $`\iota` and a component language $`\mathit{Lc}`, a *row assembly* builds a
+relational structure {forward_lean (ns := TauCeti.RowAssembly.Sym)}`Carrier R C` over a type $`R` of
+rows and a family $`C r \tau` of component $`\mathit{Lc}`-structures indexed by rows $`r : R` and
+labels $`\tau : \iota`.
 
-The assembled relational language `lang ι Lc` carries:
-* a unary predicate `Sym.row` picking out the rows;
-* a binary predicate `Sym.own` relating each fiber point `Carrier.pt r τ x` to its owner row
-  `Carrier.row r`;
-* a unary predicate `Sym.lab τ` picking out the points of label `τ`;
-* for each `(l + 1)`-ary relation symbol `rel` of `Lc`, a lifted `(l + 1)`-ary symbol
-  `Sym.lift rel` holding on tuples of fiber points that share one row and one label and satisfy
-  `rel` in that fiber;
-* for each nullary relation symbol `rel` of `Lc` and label `τ`, a unary symbol `Sym.lift0 rel τ`
-  read at `Carrier.row r` as the truth of `rel` in `C r τ`.
+The assembled relational language $`\operatorname{lang}(\iota, \mathit{Lc})` carries:
+* a unary predicate {forward (full := TauCeti.RowAssembly.Sym.row)}`Sym.row` picking out the rows;
+* a binary predicate {forward (full := TauCeti.RowAssembly.Sym.own)}`Sym.own` relating each fiber
+  point {forward_lean (ns := TauCeti.RowAssembly.Sym)}`Carrier.pt r τ x` to its owner row
+  {forward_lean (ns := TauCeti.RowAssembly.Sym)}`Carrier.row r`;
+* a unary predicate {forward_lean (ns := TauCeti.RowAssembly.Sym)}`Sym.lab τ` picking out the points
+  of label $`\tau`;
+* for each $`(l + 1)`-ary relation symbol {tactic}`rel` of $`\mathit{Lc}`, a lifted $`(l + 1)`-ary
+  symbol {forward (full := TauCeti.RowAssembly.Sym.lift)}`Sym.lift` $`\mathit{rel}` holding on
+  tuples of fiber points that share one row and one label and satisfy {tactic}`rel` in that fiber;
+* for each nullary relation symbol {tactic}`rel` of $`\mathit{Lc}` and label $`\tau`, a unary symbol
+  {forward (full := TauCeti.RowAssembly.Sym.lift0)}`Sym.lift0` $`\mathit{rel}\ \tau` read at
+  {forward_lean (ns := TauCeti.RowAssembly.Sym)}`Carrier.row r` as the truth of {tactic}`rel` in
+  $`C r \tau`.
 
-Because rows, ownership, and labels are explicit in the signature, every isomorphism between two
-row assemblies restricts to a bijection of rows (`FirstOrder.Language.Equiv.rowEquiv`) together with
-fiberwise bijections (`FirstOrder.Language.Equiv.fiberToEquiv`), which upgrade to `Lc`-isomorphisms
-(`FirstOrder.Language.Equiv.fiberEquiv`) when `Lc` is relational; conversely, any row bijection and
-family of fiber `Lc`-isomorphisms assemble into an isomorphism of row assemblies (`equivOfFibers`).
+Because rows, ownership, and labels are explicit in the signature, every isomorphism between two row
+assemblies restricts to a bijection of rows ({forward}`FirstOrder.Language.Equiv.rowEquiv`) together
+with fiberwise bijections ({forward}`FirstOrder.Language.Equiv.fiberToEquiv`), which upgrade to
+$`\mathit{Lc}`-isomorphisms ({forward}`FirstOrder.Language.Equiv.fiberEquiv`) when $`\mathit{Lc}` is
+relational; conversely, any row bijection and family of fiber $`\mathit{Lc}`-isomorphisms assemble
+into an isomorphism of row assemblies
+({forward (full := TauCeti.RowAssembly.equivOfFibers)}`equivOfFibers`).
 
 ## Main definitions
 
-* `TauCeti.RowAssembly.Sym ι Lc` and `TauCeti.RowAssembly.lang ι Lc`: the relation symbols and
-  relational language of row assemblies.
-* `TauCeti.RowAssembly.Label U`: the nonempty finite words over `U`, the label type of assemblies
-  whose fibers are indexed by finite paths through `U`.
-* `TauCeti.RowAssembly.Carrier R C`: the disjoint union of rows `r : R` and fiber points
-  `x : C r τ`, equipped with its `(lang ι Lc)`-structure.
-* `TauCeti.RowAssembly.equivOfFibers`: assemble an isomorphism from a row bijection and fiber
-  isomorphisms.
-* `FirstOrder.Language.Equiv.rowEquiv`, `FirstOrder.Language.Equiv.fiberToEquiv`, and
-  `FirstOrder.Language.Equiv.fiberEquiv`: restrict an isomorphism of row assemblies to its induced
-  row bijection and fiber bijections / `Lc`-isomorphisms.
+* $`\operatorname{Sym}(\iota, \mathit{Lc})` and $`\operatorname{lang}(\iota, \mathit{Lc})`: the
+  relation symbols and relational language of row assemblies.
+* {forward_lean}`TauCeti.RowAssembly.Label U`: the nonempty finite words over $`U`, the label type
+  of assemblies whose fibers are indexed by finite paths through $`U`.
+* {forward_lean}`TauCeti.RowAssembly.Carrier R C`: the disjoint union of rows $`r : R` and fiber
+  points $`x : C r \tau`, equipped with its $`(\operatorname{lang}(\iota, \mathit{Lc}))`-structure.
+* {forward}`TauCeti.RowAssembly.equivOfFibers`: assemble an isomorphism from a row bijection and
+  fiber isomorphisms.
+* {forward}`FirstOrder.Language.Equiv.rowEquiv`, {forward}`FirstOrder.Language.Equiv.fiberToEquiv`,
+  and {forward}`FirstOrder.Language.Equiv.fiberEquiv`: restrict an isomorphism of row assemblies to
+  its induced row bijection and fiber bijections / $`\mathit{Lc}`-isomorphisms.
 
 ## References
 
 * The row-assembly signature, carrier, and isomorphism assembly/restriction are adapted from
-  `InfinitaryLogic/ModelTheory/FiberAssembly.lean` and
-  `InfinitaryLogic/ModelTheory/FiberIsoAssembly.lean` in Cameron Freer's
-  `cameronfreer/infinitary-logic` (checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
+  [InfinitaryLogic/ModelTheory/FiberAssembly.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberAssembly.lean)
+  and
+  [InfinitaryLogic/ModelTheory/FiberIsoAssembly.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/ModelTheory/FiberIsoAssembly.lean)
+  in Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
   Apache-2.0), generalized here to an arbitrary universe-polymorphic fiber label type, component
   language, row type, and fiber carriers.
 -/
@@ -66,24 +79,27 @@ open FirstOrder FirstOrder.Language
 
 /-! ### The assembled relational language -/
 
-/-- The relation symbols of the assembled language over fiber label type `ι` and component language
-`Lc`: rows, ownership, fiber labels, lifted positive-arity component relations, and lifted nullary
-component relations read at the owner row. -/
+/-- The relation symbols of the assembled language over fiber label type {lean}`ι` and component
+language {lean}`Lc`: rows, ownership, fiber labels, lifted positive-arity component relations, and
+lifted nullary component relations read at the owner row. -/
 inductive Sym (ι : Type u) (Lc : Language.{u₁, v₁}) : ℕ → Type (max u v₁)
-  /-- Unary predicate holding of the row elements `Carrier.row r`. -/
+  /-- Unary predicate holding of the row elements {forward_lean}`Carrier.row r`. -/
   | row : Sym ι Lc 1
-  /-- Binary ownership relation holding of `(Carrier.pt r τ x, Carrier.row r)`. -/
+  /-- Binary ownership relation holding of {forward_lean}`(Carrier.pt r τ x, Carrier.row r)`. -/
   | own : Sym ι Lc 2
-  /-- Unary predicate holding of the fiber elements `Carrier.pt r τ x` with label `τ`. -/
+  /-- Unary predicate holding of the fiber elements {forward_lean}`Carrier.pt r τ x` with label
+  {lean}`τ`. -/
   | lab (τ : ι) : Sym ι Lc 1
-  /-- Positive-arity relation symbol of `Lc`, holding on tuples within a single fiber `(r, τ)`. -/
+  /-- Positive-arity relation symbol of {lean}`Lc`, holding on tuples within a single fiber
+  $`(r, \tau)`. -/
   | lift {l : ℕ} (rel : Lc.Relations (l + 1)) : Sym ι Lc (l + 1)
-  /-- Nullary relation symbol of `Lc` at label `τ`, holding at `Carrier.row r` when `rel` holds in
-  `C r τ`. -/
+  /-- Nullary relation symbol of {lean}`Lc` at label {lean}`τ`, holding at
+  {forward_lean}`Carrier.row r` when {lean}`rel` holds in $`C r \tau`. -/
   | lift0 (rel : Lc.Relations 0) (τ : ι) : Sym ι Lc 1
 
-/-- The relational language of row assemblies over fiber label type `ι` and component language `Lc`.
-The definition is reducible so that relation symbols of `lang ι Lc` are directly `Sym ι Lc`. -/
+/-- The relational language of row assemblies over fiber label type {lean}`ι` and component language
+{lean}`Lc`. The definition is reducible so that relation symbols of {lean}`lang ι Lc` are directly
+{lean}`Sym ι Lc`. -/
 abbrev lang (ι : Type u) (Lc : Language.{u₁, v₁}) : Language.{0, max u v₁} where
   Functions _ := PEmpty
   Relations := Sym ι Lc
@@ -91,12 +107,15 @@ abbrev lang (ι : Type u) (Lc : Language.{u₁, v₁}) : Language.{0, max u v₁
 instance isRelational_lang (ι : Type u) (Lc : Language.{u₁, v₁}) : (lang ι Lc).IsRelational :=
   fun _ => inferInstanceAs (IsEmpty PEmpty)
 
-/-- The nonempty finite words over a type `U` of row letters. With `ι = Label U`, the fibers of a
-row assembly over `lang (Label U) Lc` are labelled by the nonempty finite paths through `U`. -/
+/-- The nonempty finite words over a type {lean}`U` of row letters. With
+{forward_lean}`ι = Label U`, the fibers of a row assembly over
+$`\operatorname{lang}(\operatorname{Label}(U), \mathit{Lc})` are labelled by the nonempty finite
+paths through {lean}`U`. -/
 abbrev Label (U : Type u) : Type u := {τ : List U // τ ≠ []}
 
-/-- When the label type `ι` and the relation symbols of `Lc` at arities `0` and `n` are countable,
-arity `n` of `lang ι Lc` has countably many relation symbols. -/
+/-- When the label type {lean}`ι` and the relation symbols of {lean}`Lc` at arities $`0` and
+{lean}`n` are countable, arity {lean}`n` of {lean}`lang ι Lc` has countably many relation symbols.
+-/
 instance countable_relations_lang (ι : Type u) (Lc : Language.{u₁, v₁}) (n : ℕ) [Countable ι]
     [Countable (Lc.Relations 0)] [Countable (Lc.Relations n)] :
     Countable ((lang ι Lc).Relations n) := by
@@ -125,25 +144,26 @@ instance countable_relations_lang (ι : Type u) (Lc : Language.{u₁, v₁}) (n 
 
 /-! ### The assembled carrier and its projections -/
 
-/-- The carrier of a row assembly: one element `row r` for each `r : R`, and one element
-`pt r τ x` for each point `x` of the fiber `C r τ`. -/
+/-- The carrier of a row assembly: one element
+{forward_lean (ns := TauCeti.RowAssembly.Carrier)}`row r` for each $`r : R`, and one element
+$`pt r \tau x` for each point $`x` of the fiber $`C r \tau`. -/
 inductive Carrier {ι : Type u} (R : Type w₁) (C : R → ι → Type w₂) : Type (max u w₁ w₂)
   /-- A row element. -/
   | row (r : R)
-  /-- A point of the fiber over row `r` with label `τ`. -/
+  /-- A point of the fiber over row {lean}`r` with label {lean}`τ`. -/
   | pt (r : R) (τ : ι) (x : C r τ)
 
 namespace Carrier
 
 variable {ι : Type u} {R : Type w₁} {C : R → ι → Type w₂}
 
-/-- Injectivity of `pt` in the fiber point when row and label are fixed. -/
+/-- Injectivity of {name}`pt` in the fiber point when row and label are fixed. -/
 theorem pt_injective (r : R) (τ : ι) : Function.Injective (pt r τ : C r τ → Carrier R C) := by
   intro _ _ h
   cases h
   rfl
 
-/-- The owner row of an element: `r` on both `row r` and `pt r τ x`. -/
+/-- The owner row of an element: $`r` on both {forward_lean}`row r` and $`pt r \tau x`. -/
 def ownerRow : Carrier R C → R
   | row r => r
   | pt r _ _ => r
@@ -154,7 +174,8 @@ theorem ownerRow_row (r : R) : ownerRow (row r : Carrier R C) = r := (rfl)
 @[simp]
 theorem ownerRow_pt (r : R) (τ : ι) (x : C r τ) : ownerRow (pt r τ x) = r := (rfl)
 
-/-- The optional fiber label of an element: `none` on rows and `some τ` on points of fiber `τ`. -/
+/-- The optional fiber label of an element: {name}`none` on rows and {forward_lean}`some τ` on
+points of fiber $`\tau`. -/
 def label? : Carrier R C → Option ι
   | row _ => none
   | pt _ τ _ => some τ
@@ -165,11 +186,12 @@ theorem label?_row (r : R) : label? (row r : Carrier R C) = none := (rfl)
 @[simp]
 theorem label?_pt (r : R) (τ : ι) (x : C r τ) : label? (pt r τ x) = some τ := (rfl)
 
-/-- An element has `label? u = none` precisely when it is the row of its `ownerRow`. -/
+/-- An element has {lean}`label? u = none` precisely when it is the row of its {name}`ownerRow`. -/
 theorem label?_eq_none_iff {u : Carrier R C} : label? u = none ↔ u = row (ownerRow u) := by
   cases u <;> simp
 
-/-- An element has `ownerRow u = r` and `label? u = some τ` precisely when it lies in `C r τ`. -/
+/-- An element has {lean}`ownerRow u = r` and {lean}`label? u = some τ` precisely when it lies in
+{lean}`C r τ`. -/
 theorem ownerRow_eq_and_label?_eq_some_iff {u : Carrier R C} {r : R} {τ : ι} :
     ownerRow u = r ∧ label? u = some τ ↔ ∃ x : C r τ, u = pt r τ x := by
   cases u with
@@ -182,8 +204,8 @@ theorem ownerRow_eq_and_label?_eq_some_iff {u : Carrier R C} {r : R} {τ : ι} :
     · rintro ⟨x', h⟩
       exact ⟨by simpa using congrArg ownerRow h, by simpa using congrArg label? h⟩
 
-/-- Equivalence identifying `Carrier R C` with the disjoint union of `R` and the sigma of all
-fibers. -/
+/-- Equivalence identifying {lean}`Carrier R C` with the disjoint union of {lean}`R` and the sigma
+of all fibers. -/
 def equivSum : Carrier R C ≃ R ⊕ Σ r : R, Σ τ : ι, C r τ where
   toFun
     | row r => .inl r
@@ -218,15 +240,15 @@ instance infinite [Infinite R] : Infinite (Carrier R C) :=
 
 end Carrier
 
-/-! ### The `(lang ι Lc)`-structure on `Carrier R C` -/
+/-! ### The $`(\operatorname{lang}(\iota, \mathit{Lc}))`-structure on {forward_lean}`Carrier R C` -/
 
 section Structure
 
 variable {ι : Type u} {Lc : Language.{u₁, v₁}}
 variable {R : Type w₁} {C : R → ι → Type w₂} [∀ r τ, Lc.Structure (C r τ)]
 
-/-- The canonical `(lang ι Lc)`-structure on `Carrier R C` induced by component `Lc`-structures on
-each fiber `C r τ`. -/
+/-- The canonical {lean}`(lang ι Lc)`-structure on {lean}`Carrier R C` induced by component
+{lean}`Lc`-structures on each fiber $`C r \tau`. -/
 instance instStructureCarrier : (lang ι Lc).Structure (Carrier R C) where
   funMap fn := isEmptyElim fn
   RelMap
@@ -262,8 +284,8 @@ theorem relMap_lift0_iff (rel : Lc.Relations 0) (τ : ι) (v : Fin 1 → Carrier
     Structure.RelMap (L := lang ι Lc) (Sym.lift0 rel τ) v ↔
       ∃ r : R, v 0 = Carrier.row r ∧ @Structure.RelMap Lc (C r τ) _ 0 rel Fin.elim0 := (Iff.rfl)
 
-/-- Positive-arity lifted relations on a tuple of points in a single fiber `(r, τ)` reduce to the
-component relation in `C r τ`. -/
+/-- Positive-arity lifted relations on a tuple of points in a single fiber $`(r, \tau)` reduce to
+the component relation in {lean}`C r τ`. -/
 theorem relMap_lift_pt_iff {l : ℕ} (rel : Lc.Relations (l + 1)) (r : R) (τ : ι)
     (xs : Fin (l + 1) → C r τ) :
     Structure.RelMap (L := lang ι Lc) (Sym.lift rel) (fun i => Carrier.pt r τ (xs i)) ↔
@@ -279,8 +301,8 @@ theorem relMap_lift_pt_iff {l : ℕ} (rel : Lc.Relations (l + 1)) (r : R) (τ : 
   · intro hR
     exact ⟨r, τ, xs, fun _ => rfl, hR⟩
 
-/-- Nullary lifted relations at label `τ` read on `Carrier.row r` reduce to the nullary relation in
-`C r τ`. -/
+/-- Nullary lifted relations at label {lean}`τ` read on {lean}`Carrier.row r` reduce to the nullary
+relation in {lean}`C r τ`. -/
 theorem relMap_lift0_row_iff (rel : Lc.Relations 0) (τ : ι) (r : R) :
     Structure.RelMap (L := lang ι Lc) (Sym.lift0 rel τ)
       (fun _ => Carrier.row r : Fin 1 → Carrier R C) ↔
@@ -381,7 +403,7 @@ private theorem map_rel_equivCarrierOfFibers (σ : R₁ ≃ R₂)
       rwa [Subsingleton.elim (f r τ ∘ Fin.elim0) Fin.elim0] at hR'
 
 /-- Assemble an isomorphism of row assemblies from a bijection of rows and a family of component
-`Lc`-isomorphisms on all fibers. -/
+{lean}`Lc`-isomorphisms on all fibers. -/
 def equivOfFibers (σ : R₁ ≃ R₂) (f : ∀ r τ, C₁ r τ ≃[Lc] C₂ (σ r) τ) :
     Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂ where
   toEquiv := equivCarrierOfFibers σ fun r τ => (f r τ).toEquiv
@@ -424,8 +446,8 @@ variable {ι : Type u} {Lc : Language.{u₁, v₁}}
 variable {R₁ : Type w₁} {C₁ : R₁ → ι → Type w₂} [∀ r τ, Lc.Structure (C₁ r τ)]
 variable {R₂ : Type w₁'} {C₂ : R₂ → ι → Type w₂'} [∀ r τ, Lc.Structure (C₂ r τ)]
 
-/-- Every `(lang ι Lc)`-isomorphism preserves optional fiber labels (`none` on rows and `some τ`
-on points of label `τ`). -/
+/-- Every {lean}`(lang ι Lc)`-isomorphism preserves optional fiber labels ({name}`none` on rows and
+{forward_lean}`some τ` on points of label $`\tau`). -/
 @[simp]
 theorem label?_apply (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) (u : Carrier R₁ C₁) :
     (e u).label? = u.label? := by
@@ -458,9 +480,10 @@ def rowEquiv (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) : R₁ �
     rw [apply_row_eq e.symm r', apply_row_eq e (rowMap e.symm r')] at h
     exact h
 
-/-- Action of a `(lang ι Lc)`-isomorphism on a row element via `rowEquiv`. The `simp` priority is
-`low` so specialized evaluation lemmas such as `equivOfFibers_row`, `equivOfFibers_symm_row`, and
-`FirstOrder.Language.Equiv.refl_apply` (as well as local hypotheses) fire first. -/
+/-- Action of a {lean}`(lang ι Lc)`-isomorphism on a row element via {name}`rowEquiv`. The
+{tactic}`simp` priority is {kw (of := prioLow)}`low` so specialized evaluation lemmas such as
+{name}`equivOfFibers_row`, {name}`equivOfFibers_symm_row`, and
+{name}`FirstOrder.Language.Equiv.refl_apply` (as well as local hypotheses) fire first. -/
 @[simp low]
 theorem apply_row (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) (r : R₁) :
     e (.row r) = .row (e.rowEquiv r) :=
@@ -470,7 +493,8 @@ theorem apply_row (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) (r :
 theorem rowEquiv_symm (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) :
     e.symm.rowEquiv = e.rowEquiv.symm := (rfl)
 
-/-- Every `(lang ι Lc)`-isomorphism commutes with `ownerRow` via `rowEquiv`. -/
+/-- Every {lean}`(lang ι Lc)`-isomorphism commutes with
+{name (full := TauCeti.RowAssembly.Carrier.ownerRow)}`ownerRow` via {name}`rowEquiv`. -/
 @[simp]
 theorem ownerRow_apply (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) (u : Carrier R₁ C₁) :
     (e u).ownerRow = e.rowEquiv u.ownerRow := by
@@ -513,16 +537,17 @@ private theorem bijective_fiberMap (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrie
     rw [← apply_pt_eq, ← hx]
     exact e.apply_symm_apply _
 
-/-- The bijection on a single fiber `(r, τ)` induced by an isomorphism of row assemblies. The
-component language `Lc` need not be relational for the bare bijection. -/
+/-- The bijection on a single fiber $`(r, \tau)` induced by an isomorphism of row assemblies. The
+component language {lean}`Lc` need not be relational for the bare bijection. -/
 noncomputable def fiberToEquiv (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) (r : R₁) (τ : ι) :
     C₁ r τ ≃ C₂ (e.rowEquiv r) τ :=
   Equiv.ofBijective (fiberMap e r τ) (bijective_fiberMap e r τ)
 
-/-- Action of a `(lang ι Lc)`-isomorphism on a fiber point via `rowEquiv` and `fiberToEquiv`.
-Intentionally not `@[simp]`: because `Carrier.pt` depends on the row index, eager rewriting of
-`e (.pt r τ x)` breaks bottom-up `simp` on `FirstOrder.Language.Equiv.symm_apply_apply`,
-`apply_symm_apply`, and `EmbeddingLike.apply_eq_iff_eq`, leaving stuck `HEq` goals. -/
+/-- Action of a {lean}`(lang ι Lc)`-isomorphism on a fiber point via {name}`rowEquiv` and
+{name}`fiberToEquiv`. Intentionally not {attr}`@[simp]`: because {name}`Carrier.pt` depends on the
+row index, eager rewriting of {lean}`e (.pt r τ x)` breaks bottom-up {tactic}`simp` on
+{name}`FirstOrder.Language.Equiv.symm_apply_apply`, {name}`apply_symm_apply`, and
+{name}`EmbeddingLike.apply_eq_iff_eq`, leaving stuck {name}`HEq` goals. -/
 theorem apply_pt_eq_pt_fiberToEquiv (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) (r : R₁)
     (τ : ι) (x : C₁ r τ) :
     e (.pt r τ x) = .pt (e.rowEquiv r) τ (e.fiberToEquiv r τ x) :=
@@ -544,8 +569,8 @@ private theorem map_rel_fiberToEquiv (e : Carrier R₁ C₁ ≃[lang ι Lc] Carr
       funext fun i => e.apply_pt_eq_pt_fiberToEquiv r τ (xs i)
     rwa [hv, relMap_lift_pt_iff, relMap_lift_pt_iff] at h
 
-/-- When the component language `Lc` is relational, the fiber bijection induced by an isomorphism
-of row assemblies is an `Lc`-isomorphism on every fiber. -/
+/-- When the component language {lean}`Lc` is relational, the fiber bijection induced by an
+isomorphism of row assemblies is an {lean}`Lc`-isomorphism on every fiber. -/
 noncomputable def fiberEquiv [Lc.IsRelational] (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂)
     (r : R₁) (τ : ι) : C₁ r τ ≃[Lc] C₂ (e.rowEquiv r) τ where
   toEquiv := e.fiberToEquiv r τ
@@ -561,7 +586,8 @@ theorem coe_fiberEquiv [Lc.IsRelational] (e : Carrier R₁ C₁ ≃[lang ι Lc] 
     (r : R₁) (τ : ι) :
     ⇑(e.fiberEquiv r τ) = e.fiberToEquiv r τ := (rfl)
 
-/-- Action of a `(lang ι Lc)`-isomorphism on a fiber point via `rowEquiv` and `fiberEquiv`. -/
+/-- Action of a {lean}`(lang ι Lc)`-isomorphism on a fiber point via {name}`rowEquiv` and
+{name}`fiberEquiv`. -/
 theorem apply_pt [Lc.IsRelational] (e : Carrier R₁ C₁ ≃[lang ι Lc] Carrier R₂ C₂) (r : R₁)
     (τ : ι) (x : C₁ r τ) :
     e (.pt r τ x) = .pt (e.rowEquiv r) τ (e.fiberEquiv r τ x) :=

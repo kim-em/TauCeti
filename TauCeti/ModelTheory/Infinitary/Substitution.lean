@@ -8,31 +8,40 @@ module
 public import TauCeti.ModelTheory.Infinitary.Semantics
 public import TauCeti.ModelTheory.Term.Substitution
 import TauCeti.ModelTheory.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution and free-variable relabelling of infinitary formulas
 
-`BoundedFormulaInf.subst` substitutes terms for free variables, leaving bound slots unchanged.
-`BoundedFormulaInf.relabel` can instead send free variables to free variables or to newly
-introduced bound slots. These operations preserve the branching carrier and work without
-countability assumptions. Their realization laws describe the resulting valuations, including
-under quantifiers and infinitary connectives. Two substitutions compose to one
-(`TauCeti.BoundedFormulaInf.subst_subst`), substituting each variable by itself is the identity
-(`TauCeti.BoundedFormulaInf.subst_var`), and substitution commutes with relabelling when the two
-agree on each variable (`TauCeti.BoundedFormulaInf.relabel_subst_eq_subst_relabel`), as for
-finitary formulas.
+{forward (full := TauCeti.BoundedFormulaInf.subst)}`BoundedFormulaInf.subst` substitutes terms for
+free variables, leaving bound slots unchanged.
+{forward (full := TauCeti.BoundedFormulaInf.relabel)}`BoundedFormulaInf.relabel` can instead send
+free variables to free variables or to newly introduced bound slots. These operations preserve the
+branching carrier and work without countability assumptions. Their realization laws describe the
+resulting valuations, including under quantifiers and infinitary connectives. Two substitutions
+compose to one ({forward}`TauCeti.BoundedFormulaInf.subst_subst`), substituting each variable by
+itself is the identity ({forward}`TauCeti.BoundedFormulaInf.subst_var`), and substitution commutes
+with relabelling when the two agree on each variable
+({forward}`TauCeti.BoundedFormulaInf.relabel_subst_eq_subst_relabel`), as for finitary formulas.
 
-Relabelling follows Mathlib's `FirstOrder.Language.BoundedFormula.relabel`: the new slots come
-before the old slots. In particular, a map `α → β ⊕ Fin m` sends a formula with `n` slots to one
-with `m + n` slots. We reuse Mathlib's `BoundedFormula.relabelAux` and its valuation law rather
-than implementing the finite-index arithmetic again. Substitution similarly follows
-`BoundedFormula.subst` and reuses `Term.subst`.
+Relabelling follows Mathlib's {name}`FirstOrder.Language.BoundedFormula.relabel`: the new slots come
+before the old slots. In particular, a map {forward_lean}`α → β ⊕ Fin m` sends a formula with $`n`
+slots to one with $`m + n` slots. We reuse Mathlib's
+{name (full := FirstOrder.Language.BoundedFormula.relabelAux)}`BoundedFormula.relabelAux` and its
+valuation law rather than implementing the finite-index arithmetic again. Substitution similarly
+follows {name (full := FirstOrder.Language.BoundedFormula.subst)}`BoundedFormula.subst` and reuses
+{name (full := FirstOrder.Language.Term.subst)}`Term.subst`.
 
-The corresponding operations in Cameron Freer's `cameronfreer/infinitary-logic`,
-`InfinitaryLogic/Lomega1omega/Operations.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, are specialized to the carrier `ℕ`. Here both
-operations and their realization laws are carrier-generic, and relabelling allows an arbitrary
-map into free variables and bound slots, not just a free-variable map.
+The corresponding operations in Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Lomega1omega/Operations.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Lomega1omega/Operations.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+are specialized to the carrier $`\mathbb{N}`. Here both operations and their realization laws are
+carrier-generic, and relabelling allows an arbitrary map into free variables and bound slots, not
+just a free-variable map.
 -/
 
 public section
@@ -145,8 +154,8 @@ theorem realize_subst {M : Type w} [L.Structure M] (φ : L.BoundedFormulaInf ι 
   | iSup φs ih => simp only [subst_iSup, Language.BoundedFormulaInf.realize_iSup, ih]
   | iInf φs ih => simp only [subst_iInf, Language.BoundedFormulaInf.realize_iInf, ih]
 
-/-- Relabel free variables by free variables or new bound slots. The `m` new slots are placed
-before the original `n` slots, and quantifiers continue to bind the last slot. -/
+/-- Relabel free variables by free variables or new bound slots. The {lean}`m` new slots are placed
+before the original {lean}`n` slots, and quantifiers continue to bind the last slot. -/
 def relabel (g : α → β ⊕ Fin m) :
     ∀ {n}, L.BoundedFormulaInf ι α n → L.BoundedFormulaInf ι β (m + n)
   | _, .falsum => .falsum
@@ -225,8 +234,9 @@ theorem relabel_iff (g : α → β ⊕ Fin m) (φ ψ : L.BoundedFormulaInf ι α
     relabel g (φ.iff ψ) = (relabel g φ).iff (relabel g ψ) := by
   simp [Language.BoundedFormulaInf.iff_def]
 
-/-- Relabelling evaluates each original free variable at its image under `g`. The first `m`
-slots evaluate newly bound variables and the remaining `n` slots evaluate the original slots. -/
+/-- Relabelling evaluates each original free variable at its image under {lean}`g`. The first
+{lean}`m` slots evaluate newly bound variables and the remaining {lean}`n` slots evaluate the
+original slots. -/
 @[simp]
 theorem realize_relabel {M : Type w} [L.Structure M] (g : α → β ⊕ Fin m)
     (φ : L.BoundedFormulaInf ι α n) (v : β → M) (xs : Fin (m + n) → M) :
@@ -282,10 +292,10 @@ theorem subst_var : ∀ {n} (φ : L.BoundedFormulaInf ι α n), subst φ Term.va
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- Substitution commutes with relabelling: substituting `F` and then relabelling along `g` is
-relabelling along `g'` and then substituting `F'`, provided the two agree on each variable. A
-variable that `g'` sends to a new bound position `j` must be sent by `F` to a term that `g`
-relabels to that bound position. -/
+/-- Substitution commutes with relabelling: substituting {lean}`F` and then relabelling along
+{lean}`g` is relabelling along {lean}`g'` and then substituting {lean}`F'`, provided the two agree
+on each variable. A variable that {lean}`g'` sends to a new bound position $`j` must be sent by
+{lean}`F` to a term that {lean}`g` relabels to that bound position. -/
 theorem relabel_subst_eq_subst_relabel {γ δ ε γ' : Type*} {m : ℕ} (F : γ → L.Term δ)
     (g : δ → ε ⊕ Fin m) (g' : γ → γ' ⊕ Fin m) (F' : γ' → L.Term ε)
     (h : ∀ c, (F c).relabel g =

@@ -7,39 +7,46 @@ module
 
 public import Mathlib.ModelTheory.ElementaryMaps
 public import TauCeti.ModelTheory.QuantifierElimination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Models of a theory with quantifier elimination
 
-Over a theory `T` with quantifier elimination, the truth of a formula at a tuple depends only on
+Over a theory $`T` with quantifier elimination, the truth of a formula at a tuple depends only on
 the substructure the tuple generates, since quantifier-free formulas are preserved by embeddings
-(Mathlib's `FirstOrder.Language.BoundedFormula.IsQF.realize_embedding`). This file draws the
+(Mathlib's {name}`FirstOrder.Language.BoundedFormula.IsQF.realize_embedding`). This file draws the
 standard consequences.
 
-* Two models of `T` into which one structure embeds agree on every formula at tuples from that
-  structure (`FirstOrder.Language.Theory.HasQuantifierElimination.realize_comp_iff_realize_comp`),
-  as they do on any single formula equivalent over `T` to a quantifier-free one
-  (`FirstOrder.Language.Theory.IsQFEquivalent.realize_comp_iff_realize_comp`).
-  In particular every embedding between models of `T` is elementary
-  (`FirstOrder.Language.Theory.HasQuantifierElimination.realize_embedding`), and models of `T`
-  with a common substructure are elementarily equivalent.
-* Completeness test (Tent–Ziegler, *A Course in Model Theory*, Lemma 3.2.2): a satisfiable theory
+* Two models of $`T` into which one structure embeds agree on every formula at tuples from that
+  structure
+  ({forward}`FirstOrder.Language.Theory.HasQuantifierElimination.realize_comp_iff_realize_comp`), as
+  they do on any single formula equivalent over $`T` to a quantifier-free one
+  ({forward}`FirstOrder.Language.Theory.IsQFEquivalent.realize_comp_iff_realize_comp`). In
+  particular every embedding between models of $`T` is elementary
+  ({forward}`FirstOrder.Language.Theory.HasQuantifierElimination.realize_embedding`), and models of
+  $`T` with a common substructure are elementarily equivalent.
+* Completeness test (Tent–Ziegler, _A Course in Model Theory_, Lemma 3.2.2): a satisfiable theory
   with quantifier elimination is complete as soon as any two of its models contain isomorphic
   substructures, for instance when one structure embeds into every model
-  (`FirstOrder.Language.Theory.HasQuantifierElimination.isComplete`,
-  `FirstOrder.Language.Theory.HasQuantifierElimination.isComplete_of_embedding`).
+  ({forward}`FirstOrder.Language.Theory.HasQuantifierElimination.isComplete`,
+  {forward}`FirstOrder.Language.Theory.HasQuantifierElimination.isComplete_of_embedding`).
 * Parameters: since quantifier elimination persists after naming constants
-  (`FirstOrder.Language.Theory.HasQuantifierElimination.onTheory_lhomWithConstants`, in the base
-  file), in a model of `T` every formula with parameters is equivalent to a quantifier-free formula
-  with the same parameters
-  (`FirstOrder.Language.Theory.HasQuantifierElimination.exists_isQF_realize_iff`).
-  Parameters from a set `A ⊆ M` are the case of the constants `L[[A]]` naming themselves.
+  ({name}`FirstOrder.Language.Theory.HasQuantifierElimination.onTheory_lhomWithConstants`, in the
+  base file), in a model of $`T` every formula with parameters is equivalent to a quantifier-free
+  formula with the same parameters
+  ({forward}`FirstOrder.Language.Theory.HasQuantifierElimination.exists_isQF_realize_iff`).
+  Parameters from a set $`A \subseteq M` are the case of the constants $`L[[A]]` naming themselves.
 
 That embeddings between models are elementary is the statement that a theory with quantifier
-elimination is model complete (Marker, *Model Theory: An Introduction*, Proposition 3.1.14),
-proved as `FirstOrder.Language.Theory.HasQuantifierElimination.isModelComplete` in
-`TauCeti.ModelTheory.ModelCompleteness`. The embedding is bundled as an elementary embedding by
-`FirstOrder.Language.Theory.IsModelComplete.toElementaryEmbedding` applied to that proof.
+elimination is model complete (Marker, _Model Theory: An Introduction_, Proposition 3.1.14), proved
+as
+{name (scope := "TauCeti.ModelTheory.ModelCompleteness")}`FirstOrder.Language.Theory.HasQuantifierElimination.isModelComplete`
+in {module -checked}`TauCeti.ModelTheory.ModelCompleteness`. The embedding is bundled as an
+elementary embedding by
+{name (scope := "TauCeti.ModelTheory.ModelCompleteness")}`FirstOrder.Language.Theory.IsModelComplete.toElementaryEmbedding`
+applied to that proof.
 -/
 
 public section
@@ -53,8 +60,9 @@ open Structure
 variable {L : Language.{u, v}} {T : L.Theory}
 variable {M N A : Type*} [L.Structure M] [L.Structure N] [L.Structure A]
 
-/-- A formula that is equivalent over `T` to a quantifier-free formula takes the same truth value
-at a tuple from a structure `A` in any two models of `T` into which `A` embeds. -/
+/-- A formula that is equivalent over {lean}`T` to a quantifier-free formula takes the same truth
+value at a tuple from a structure {lean}`A` in any two models of {lean}`T` into which {lean}`A`
+embeds. -/
 theorem IsQFEquivalent.realize_comp_iff_realize_comp [M ⊨ T] [N ⊨ T] [Nonempty M] [Nonempty N]
     {α : Type*} {φ : L.Formula α} (h : T.IsQFEquivalent φ) (f : A ↪[L] M) (g : A ↪[L] N)
     (v : α → A) : φ.Realize (f ∘ v) ↔ φ.Realize (g ∘ v) := by
@@ -70,8 +78,8 @@ section Embedding
 
 variable [M ⊨ T] [N ⊨ T] [Nonempty M] [Nonempty N]
 
-/-- Over a theory with quantifier elimination, two models into which a structure `A` embeds
-satisfy the same formulas at every tuple from `A`. -/
+/-- Over a theory with quantifier elimination, two models into which a structure {lean}`A` embeds
+satisfy the same formulas at every tuple from {lean}`A`. -/
 theorem realize_comp_iff_realize_comp (h : HasQuantifierElimination.{w} T) (f : A ↪[L] M)
     (g : A ↪[L] N) {α : Type*} (φ : L.Formula α) (v : α → A) :
     φ.Realize (f ∘ v) ↔ φ.Realize (g ∘ v) :=
@@ -84,7 +92,7 @@ theorem realize_embedding (h : HasQuantifierElimination.{w} T) (f : M ↪[L] N) 
   (h.realize_comp_iff_realize_comp (Embedding.refl L M) f φ v).symm
 
 /-- Models of a theory with quantifier elimination that contain a common substructure, given as
-a structure `A` embedding into both, are elementarily equivalent. -/
+a structure {lean}`A` embedding into both, are elementarily equivalent. -/
 theorem elementarilyEquivalent (h : HasQuantifierElimination.{w} T) (f : A ↪[L] M)
     (g : A ↪[L] N) : M ≅[L] N := by
   refine elementarilyEquivalent_iff.2 fun φ => ?_
@@ -93,9 +101,9 @@ theorem elementarilyEquivalent (h : HasQuantifierElimination.{w} T) (f : A ↪[L
 
 end Embedding
 
-/-- **Completeness from quantifier elimination** (Tent–Ziegler, Lemma 3.2.2). A satisfiable theory
+/-- *Completeness from quantifier elimination* (Tent–Ziegler, Lemma 3.2.2). A satisfiable theory
 with quantifier elimination is complete if any two of its models contain isomorphic substructures,
-given as a structure `A` embedding into both. -/
+given as a structure $`A` embedding into both. -/
 theorem isComplete (h : HasQuantifierElimination.{w} T) (hsat : T.IsSatisfiable)
     (hcommon : ∀ (M N : Type (max u v)) [L.Structure M] [L.Structure N] [M ⊨ T] [N ⊨ T]
       [Nonempty M] [Nonempty N],
@@ -115,7 +123,7 @@ theorem isComplete_of_embedding (h : HasQuantifierElimination.{w} T) (hsat : T.I
   h.isComplete hsat fun M N _ _ _ _ _ _ => ⟨A, inferInstance, hA M, hA N⟩
 
 /-- In a model of a theory with quantifier elimination, every formula with parameters, named by
-the constants of `L[[γ]]`, is equivalent to a quantifier-free formula with the same
+the constants of $`L[[\gamma]]`, is equivalent to a quantifier-free formula with the same
 parameters. -/
 theorem exists_isQF_realize_iff (h : HasQuantifierElimination.{w} T) [M ⊨ T] [Nonempty M]
     {γ : Type*} [L[[γ]].Structure M] [(L.lhomWithConstants γ).IsExpansionOn M] {α : Type*}

@@ -12,26 +12,30 @@ import Mathlib.MeasureTheory.Measure.WithDensityFinite
 import TauCeti.MeasureTheory.MeasurableSpace.CountablyGenerated
 import TauCeti.MeasureTheory.Measure.Atom
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Radon–Nikodým property for atomless measures
 
-The Radon–Nikodým property `TauCeti.HasRNP X` is defined using Lebesgue measure on the unit
-interval `[0, 1]`. This file shows that it gives the Radon–Nikodým property with respect to every
-σ-finite measure without atoms on a countably generated measurable space
-(`TauCeti.HasRNP.hasRNPWith_of_noAtoms`). Standard Borel spaces are countably generated, and a
-σ-finite measure with null singletons on such a space has no atoms.
+The Radon–Nikodým property {name}`TauCeti.HasRNP` of $`X` is defined using Lebesgue measure on the
+unit interval $`[0, 1]`. This file shows that it gives the Radon–Nikodým property with respect to
+every σ-finite measure without atoms on a countably generated measurable space
+({forward}`TauCeti.HasRNP.hasRNPWith_of_noAtoms`). Standard Borel spaces are countably generated,
+and a σ-finite measure with null singletons on such a space has no atoms.
 
-A σ-finite measure is equivalent to a finite one, `MeasureTheory.Measure.toFinite`, and equivalent
-σ-finite measures have the same Radon–Nikodým property. For a finite measure, every measurable set
-agrees up to a null set with the preimage of a Borel set under a measure-preserving map into the
-unit interval with a multiple of Lebesgue measure, so the property is transported along that map
-with `TauCeti.HasRNPWith.of_measurePreserving_of_ae_eq_preimage`. A countably generated measurable
-space is pulled back from the Cantor space `ℕ → Bool` along a single measurable map, and the image
-of a measure without atoms has no atoms there (`MeasureTheory.Measure.noAtoms_map_of_comap_eq`),
-so in particular its singletons are null. On the Cantor space, which is standard Borel, a
-probability measure with null singletons is isomorphic modulo null sets to the unit interval
-(`MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`).
+A σ-finite measure is equivalent to a finite one, {name}`MeasureTheory.Measure.toFinite`, and
+equivalent σ-finite measures have the same Radon–Nikodým property. For a finite measure, every
+measurable set agrees up to a null set with the preimage of a Borel set under a measure-preserving
+map into the unit interval with a multiple of Lebesgue measure, so the property is transported along
+that map with {name}`TauCeti.HasRNPWith.of_measurePreserving_of_ae_eq_preimage`. A countably
+generated measurable space is pulled back from the Cantor space {lean}`ℕ → Bool` along a single
+measurable map, and the image of a measure without atoms has no atoms there
+({name}`MeasureTheory.Measure.noAtoms_map_of_comap_eq`), so in particular its singletons are null.
+On the Cantor space, which is standard Borel, a probability measure with null singletons is
+isomorphic modulo null sets to the unit interval
+({name}`MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`).
 
 This is the main step in comparing the intrinsic Radon–Nikodým property with the Radon–Nikodým
 property with respect to arbitrary finite measures: a finite measure on a countably generated space
@@ -39,14 +43,14 @@ splits into countably many atoms of finite mass and a remainder without atoms.
 
 ## Main results
 
-* `TauCeti.HasRNP.hasRNPWith_of_noAtoms`: the Radon–Nikodým property with respect to a σ-finite
-  measure without atoms on a countably generated measurable space.
+* {forward}`TauCeti.HasRNP.hasRNPWith_of_noAtoms`: the Radon–Nikodým property with respect to a
+  σ-finite measure without atoms on a countably generated measurable space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Theorem 1.3.26 and its proof.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter III.
 -/
 
@@ -76,7 +80,7 @@ private theorem HasRNP.hasRNPWith_of_nullSingletonClass {T : Type*} [MeasurableS
   exact (hasRNPWith_congr_ac (Measure.absolutelyContinuous_smul hc₀)
     Measure.smul_absolutelyContinuous).2 h₁
 
-/-- **The Radon–Nikodým property for atomless measures.** A real normed space with the
+/-- *The Radon–Nikodým property for atomless measures.* A real normed space with the
 Radon–Nikodým property has the Radon–Nikodým property with respect to every σ-finite measure
 without atoms on a countably generated measurable space. -/
 theorem HasRNP.hasRNPWith_of_noAtoms {S : Type*} [MeasurableSpace S]

@@ -7,53 +7,58 @@ module
 
 public import Mathlib.ModelTheory.ElementaryMaps
 public import TauCeti.ModelTheory.PartialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth families
 
-A back-and-forth family between `L`-structures `M` and `N` is a nonempty set `F` of partial
-isomorphisms `M ≃ₚ[L] N` in which every member extends, inside `F`, to a member whose domain
-contains any prescribed element of `M` (forth) and to one whose codomain contains any prescribed
-element of `N` (back). No condition is put on the size of the domains, and the language is
-arbitrary: function and constant symbols are allowed.
+A back-and-forth family between $`L`-structures $`M` and $`N` is a nonempty set $`F` of partial
+isomorphisms $`M \simeq_{p}^{L} N` in which every member extends, inside $`F`, to a member whose
+domain contains any prescribed element of $`M` (forth) and to one whose codomain contains any
+prescribed element of $`N` (back). No condition is put on the size of the domains, and the language
+is arbitrary: function and constant symbols are allowed.
 
 Every member of a back-and-forth family preserves all first-order formulas with parameters in its
-domain. Consequently `M` and `N` are elementarily equivalent, a member defined on all of `M` is an
-elementary embedding, and a member that sends the interpretations of a family of new constants in
-`M` to their interpretations in `N` makes `M` and `N` elementarily equivalent in the expanded
+domain. Consequently $`M` and $`N` are elementarily equivalent, a member defined on all of $`M` is
+an elementary embedding, and a member that sends the interpretations of a family of new constants in
+$`M` to their interpretations in $`N` makes $`M` and $`N` elementarily equivalent in the expanded
 language. This is the form in which back-and-forth arguments prove elementary equivalence from
 saturation: one builds a family of partial isomorphisms between small substructures of saturated
 models and checks its extension property.
 
-Unlike `TauCeti.PotentialIso`, whose members have finitely generated domains and which is tied to
-relational languages through Karp's theorem, the families here may contain partial isomorphisms
-between arbitrary substructures, and preservation of first-order formulas is proved directly for
-every language.
+Unlike {name (scope := "TauCeti.ModelTheory.BackAndForth.PotentialIso")}`TauCeti.PotentialIso`,
+whose members have finitely generated domains and which is tied to relational languages through
+Karp's theorem, the families here may contain partial isomorphisms between arbitrary substructures,
+and preservation of first-order formulas is proved directly for every language.
 
 ## Main definitions
 
-* `TauCeti.IsBackAndForth`: a nonempty set of partial isomorphisms with the back and forth
+* {forward}`TauCeti.IsBackAndForth`: a nonempty set of partial isomorphisms with the back and forth
   extension properties.
-* `TauCeti.IsBackAndForth.toElementaryEmbedding`: a member of a back-and-forth family defined on
-  all of `M`, as an elementary embedding.
+* {forward}`TauCeti.IsBackAndForth.toElementaryEmbedding`: a member of a back-and-forth family
+  defined on all of $`M`, as an elementary embedding.
 
 ## Main results
 
-* `TauCeti.IsBackAndForth.realize_boundedFormula`, `TauCeti.IsBackAndForth.realize_iff`:
-  every member of a back-and-forth family preserves all formulas with parameters in its domain.
-* `TauCeti.IsBackAndForth.elementarilyEquivalent`: structures linked by a back-and-forth family
-  are elementarily equivalent.
-* `TauCeti.IsBackAndForth.elementarilyEquivalent_withConstants`: the relative form, for the
-  language `L[[α]]` with constants interpreted compatibly with a member of the family.
-* `TauCeti.isBackAndForth_setOf_fg`: if `(M, N)` and `(N, M)` are extension pairs, the finitely
-  generated partial isomorphisms form a back-and-forth family. The case of dense linear orders
-  without endpoints is `TauCeti.isBackAndForth_setOf_fg_of_dlo` in
-  `TauCeti.ModelTheory.BackAndForth.LinearOrder`.
+* {forward}`TauCeti.IsBackAndForth.realize_boundedFormula`,
+  {forward}`TauCeti.IsBackAndForth.realize_iff`: every member of a back-and-forth family preserves
+  all formulas with parameters in its domain.
+* {forward}`TauCeti.IsBackAndForth.elementarilyEquivalent`: structures linked by a back-and-forth
+  family are elementarily equivalent.
+* {forward}`TauCeti.IsBackAndForth.elementarilyEquivalent_withConstants`: the relative form, for the
+  language $`L[[\alpha]]` with constants interpreted compatibly with a member of the family.
+* {forward}`TauCeti.isBackAndForth_setOf_fg`: if $`(M, N)` and $`(N, M)` are extension pairs, the
+  finitely generated partial isomorphisms form a back-and-forth family. The case of dense linear
+  orders without endpoints is
+  {name (scope := "TauCeti.ModelTheory.BackAndForth.LinearOrder")}`TauCeti.isBackAndForth_setOf_fg_of_dlo`
+  in {module -checked}`TauCeti.ModelTheory.BackAndForth.LinearOrder`.
 
 ## References
 
-* D. Marker, *Model Theory: An Introduction*, GTM 217, Springer, 2002, §2.4 and Lemma 4.3.17.
-* K. Tent and M. Ziegler, *A Course in Model Theory*, Lecture Notes in Logic 40, Cambridge, 2012,
+* D. Marker, _Model Theory: An Introduction_, GTM 217, Springer, 2002, §2.4 and Lemma 4.3.17.
+* K. Tent and M. Ziegler, _A Course in Model Theory_, Lecture Notes in Logic 40, Cambridge, 2012,
   §1.3 (partial isomorphisms and the back-and-forth method).
 -/
 
@@ -67,15 +72,16 @@ open FirstOrder FirstOrder.Language
 
 variable {L : Language.{u, v}} {M : Type w} {N : Type w'} [L.Structure M] [L.Structure N]
 
-/-- A back-and-forth family between `M` and `N`: a nonempty set of partial isomorphisms in which
-every member extends, inside the family, to a member whose domain contains any given element of
-`M` (forth) and to one whose codomain contains any given element of `N` (back). -/
+/-- A back-and-forth family between {lean}`M` and {lean}`N`: a nonempty set of partial isomorphisms
+in which every member extends, inside the family, to a member whose domain contains any given
+element of {lean}`M` (forth) and to one whose codomain contains any given element of {lean}`N`
+(back). -/
 structure IsBackAndForth (F : Set (M ≃ₚ[L] N)) : Prop where
   /-- A back-and-forth family has a member. -/
   nonempty : F.Nonempty
-  /-- Every member extends inside the family to cover any element of `M`. -/
+  /-- Every member extends inside the family to cover any element of {lean}`M`. -/
   forth : ∀ f ∈ F, ∀ m : M, ∃ g ∈ F, f ≤ g ∧ m ∈ g.dom
-  /-- Every member extends inside the family to reach any element of `N`. -/
+  /-- Every member extends inside the family to reach any element of {lean}`N`. -/
   back : ∀ f ∈ F, ∀ n : N, ∃ g ∈ F, f ≤ g ∧ n ∈ g.cod
 
 namespace IsBackAndForth
@@ -100,9 +106,9 @@ theorem symm_iff : IsBackAndForth (PartialEquiv.symm ⁻¹' F) ↔ IsBackAndFort
   refine ⟨fun h => ?_, symm⟩
   simpa [Set.preimage_preimage] using h.symm
 
-/-- **Preservation of formulas.** Every member `f` of a back-and-forth family preserves every
-bounded formula: for parameters and bound values taken in the domain of `f`, the formula holds in
-`M` exactly when it holds in `N` at their images under `f`. -/
+/-- *Preservation of formulas.* Every member {lean}`f` of a back-and-forth family preserves every
+bounded formula: for parameters and bound values taken in the domain of {lean}`f`, the formula holds
+in {lean}`M` exactly when it holds in {lean}`N` at their images under {lean}`f`. -/
 theorem realize_boundedFormula (hF : IsBackAndForth F) {f : M ≃ₚ[L] N} (hf : f ∈ F) {α : Type*}
     {n : ℕ} (φ : L.BoundedFormula α n) (v : α → f.dom) (xs : Fin n → f.dom) :
     φ.Realize (Subtype.val ∘ v) (Subtype.val ∘ xs) ↔
@@ -141,9 +147,9 @@ theorem realize_boundedFormula (hF : IsBackAndForth F) {f : M ≃ₚ[L] N} (hf :
       obtain ⟨g, hg, hfg, hm⟩ := hF.forth f hf m
       exact (key g hg hfg ⟨m, hm⟩).2 (h _)
 
-/-- **Preservation of formulas.** Every member `f` of a back-and-forth family is partial
-elementary: a formula with parameters in the domain of `f` holds in `M` exactly when it holds in
-`N` at their images. -/
+/-- *Preservation of formulas.* Every member {lean}`f` of a back-and-forth family is partial
+elementary: a formula with parameters in the domain of {lean}`f` holds in {lean}`M` exactly when it
+holds in {lean}`N` at their images. -/
 theorem realize_iff (hF : IsBackAndForth F) {f : M ≃ₚ[L] N} (hf : f ∈ F) {α : Type*}
     (φ : L.Formula α) (v : α → f.dom) :
     φ.Realize (fun i => (v i : M)) ↔ φ.Realize (fun i => (f.toEquiv (v i) : N)) := by
@@ -157,11 +163,12 @@ theorem elementarilyEquivalent (hF : IsBackAndForth F) : M ≅[L] N := by
   simpa only [Sentence.Realize, Unique.eq_default] using
     hF.realize_iff hf φ (default : Empty → f.dom)
 
-/-- **The relative form.** Let `M` and `N` interpret constants indexed by `α`. If a member of a
-back-and-forth family sends the interpretation of each constant in `M` to its interpretation in
-`N`, then `M` and `N` are elementarily equivalent in the language `L[[α]]`. With `α` a common
-substructure `A` of `M` and `N`, each constant naming itself, this says that `M` and `N` satisfy
-the same sentences with parameters from `A`. -/
+/-- *The relative form.* Let {lean}`M` and {lean}`N` interpret constants indexed by {lean}`α`. If a
+member of a back-and-forth family sends the interpretation of each constant in {lean}`M` to its
+interpretation in {lean}`N`, then {lean}`M` and {lean}`N` are elementarily equivalent in the
+language $`L[[\alpha]]`. With {lean}`α` a common substructure $`A` of {lean}`M` and {lean}`N`, each
+constant naming itself, this says that {lean}`M` and {lean}`N` satisfy the same sentences with
+parameters from $`A`. -/
 theorem elementarilyEquivalent_withConstants (hF : IsBackAndForth F) {f : M ≃ₚ[L] N} (hf : f ∈ F)
     {α : Type*} [L[[α]].Structure M] [L[[α]].Structure N]
     [(L.lhomWithConstants α).IsExpansionOn M] [(L.lhomWithConstants α).IsExpansionOn N]
@@ -172,21 +179,22 @@ theorem elementarilyEquivalent_withConstants (hF : IsBackAndForth F) {f : M ≃�
   rw [← Formula.realize_equivSentence_symm_con M φ, ← Formula.realize_equivSentence_symm_con N φ]
   simpa only [hval] using hF.realize_iff hf (Formula.equivSentence.symm φ) fun a => ⟨_, hmem a⟩
 
-/-- A member of a back-and-forth family that is defined on all of `M` preserves every formula. -/
+/-- A member of a back-and-forth family that is defined on all of {lean}`M` preserves every formula.
+-/
 theorem realize_toEmbeddingOfEqTop (hF : IsBackAndForth F) {f : M ≃ₚ[L] N} (hf : f ∈ F)
     (h : f.dom = ⊤) {α : Type*} (φ : L.Formula α) (v : α → M) :
     φ.Realize (PartialEquiv.toEmbeddingOfEqTop h ∘ v) ↔ φ.Realize v := by
   have := hF.realize_iff hf φ fun a => ⟨v a, h.symm ▸ Substructure.mem_top (v a)⟩
   simpa only [Function.comp_def, PartialEquiv.toEmbeddingOfEqTop_apply] using this.symm
 
-/-- A member of a back-and-forth family that is defined on all of `M`, as an elementary
+/-- A member of a back-and-forth family that is defined on all of {lean}`M`, as an elementary
 embedding. -/
 def toElementaryEmbedding (hF : IsBackAndForth F) {f : M ≃ₚ[L] N} (hf : f ∈ F) (h : f.dom = ⊤) :
     M ↪ₑ[L] N where
   toFun := PartialEquiv.toEmbeddingOfEqTop h
   map_formula' _ φ x := hF.realize_toEmbeddingOfEqTop hf h φ x
 
-/-- The elementary embedding given by a member defined on all of `M` is that member, as an
+/-- The elementary embedding given by a member defined on all of {lean}`M` is that member, as an
 embedding. -/
 @[simp]
 theorem coe_toElementaryEmbedding (hF : IsBackAndForth F) {f : M ≃ₚ[L] N} (hf : f ∈ F)
@@ -208,10 +216,10 @@ theorem _root_.FirstOrder.Language.Equiv.isBackAndForth_singleton (e : M ≃[L] 
       Hom.range_eq_top.mpr e.surjective]
     exact Substructure.mem_top n⟩
 
-/-- If some finitely generated partial isomorphism from `M` to `N` exists, and every finitely
-generated partial isomorphism from `M` to `N`, and every one from `N` to `M`, extends to cover any
-further element of its source, then the finitely generated partial isomorphisms from `M` to `N`
-form a back-and-forth family. -/
+/-- If some finitely generated partial isomorphism from {lean}`M` to {lean}`N` exists, and every
+finitely generated partial isomorphism from {lean}`M` to {lean}`N`, and every one from {lean}`N` to
+{lean}`M`, extends to cover any further element of its source, then the finitely generated partial
+isomorphisms from {lean}`M` to {lean}`N` form a back-and-forth family. -/
 theorem isBackAndForth_setOf_fg [Nonempty (L.FGEquiv M N)] (hMN : L.IsExtensionPair M N)
     (hNM : L.IsExtensionPair N M) : IsBackAndForth {f : M ≃ₚ[L] N | f.dom.FG} where
   nonempty := let f : L.FGEquiv M N := Classical.arbitrary _; ⟨f.val, f.property⟩

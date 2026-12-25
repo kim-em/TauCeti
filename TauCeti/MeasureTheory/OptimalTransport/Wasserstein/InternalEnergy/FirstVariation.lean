@@ -16,68 +16,81 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Perturbation
 import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.CurvatureDimension.Basic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.BoltzmannEntropy
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of the Boltzmann entropy
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `volume`,
-such as Lebesgue measure on `ℝⁿ`, let `μ` be a measure on `E` finite on compact sets, for
-instance a probability measure, and let `ξ : E → E` be a compactly supported `C¹` vector field.
-For a small real `h`, the map `T_h x = x + h ξ(x)` is a differentiable bijection of `E` with
-Jacobian `1 + h Dξ`, which is invertible, and the change of variables formula for the entropy
-gives, with `Ent = Ent_{volume}` the Boltzmann entropy,
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, such as Lebesgue measure on
+$`\mathbb{R}^n`, let $`\mu` be a measure on $`E` finite on compact sets, for instance a probability
+measure, and let $`\xi : E \to E` be a compactly supported $`C^1` vector field. For a small real
+$`h`, the map $`T_h x = x + h \xi(x)` is a differentiable bijection of $`E` with Jacobian
+$`1 + h D\xi`, which is invertible, and the change of variables formula for the entropy gives, with
+$`\operatorname{Ent} = \operatorname{Ent}_{\operatorname{volume}}` the Boltzmann entropy,
 
-`Ent (T_h₊ μ) = Ent μ - ∫ log |det (1 + h Dξ(x))| dμ(x)`
+$`\operatorname{Ent}({T_h}_{+} \mu) = \operatorname{Ent}(\mu) - \int \log |\det(1 + h D\xi(x))| \, d\mu(x)`
 
-(`TauCeti.boltzmannEntropy_map_add_smul`). Since `log det (1 + h A) = h tr A + O(h²)`, the
-entropy along the perturbation has derivative
+({forward}`TauCeti.boltzmannEntropy_map_add_smul`). Since
+$`\log \det(1 + h A) = h \operatorname{tr} A + O(h^2)`, the entropy along the perturbation has
+derivative
 
-`d/dh Ent (T_h₊ μ) |_{h = 0} = -∫ tr Dξ dμ`
+$`\frac{d}{dh} \operatorname{Ent}({T_h}_{+} \mu) \big|_{h = 0} = -\int \operatorname{tr} D\xi \, d\mu`
 
-whenever `Ent μ` is finite (`TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul`). This is
-the first variation of the entropy in the direction `ξ`: the Wasserstein gradient of the entropy
-at a smooth positive density `ρ` is `∇ log ρ`, and `∫ ⟪∇ log ρ, ξ⟫ ρ dx = -∫ div ξ ρ dx` after an
-integration by parts. The formula needs no regularity of `μ` at all. When `E` is an inner product
-space and `ξ = ∇ψ` is the gradient field of a compactly supported `C²` function, `tr D∇ψ = Δψ`
-and the derivative is `-∫ Δψ dμ`
-(`TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul_gradient`).
+whenever $`\operatorname{Ent}(\mu)` is finite
+({forward}`TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul`). This is the first variation of
+the entropy in the direction $`\xi`: the Wasserstein gradient of the entropy at a smooth positive
+density $`\rho` is $`\nabla \log \rho`, and
+$`\int \langle \nabla \log \rho, \xi \rangle \rho \, dx = -\int \operatorname{div} \xi \, \rho \, dx`
+after an integration by parts. The formula needs no regularity of $`\mu` at all. When $`E` is an
+inner product space and $`\xi = \nabla\psi` is the gradient field of a compactly supported $`C^2`
+function, $`\operatorname{tr} D\nabla\psi = \Delta\psi` and the derivative is
+$`-\int \Delta\psi \, d\mu`
+({forward}`TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul_gradient`).
 
 Fed into the Euler–Lagrange equation of a step of the Jordan–Kinderlehrer–Otto scheme
-(`TauCeti.integral_inner_eq_neg_mul_of_mem_moreauYosidaResolvent`), it yields the discrete heat
-equation satisfied by a JKO step `ν` of time step `τ` from `μ` for the entropy, with `γ` an optimal
-coupling of `ν` and `μ`:
+({name}`TauCeti.integral_inner_eq_neg_mul_of_mem_moreauYosidaResolvent`), it yields the discrete
+heat equation satisfied by a JKO step $`\nu` of time step $`\tau` from $`\mu` for the entropy, with
+$`\gamma` an optimal coupling of $`\nu` and $`\mu`:
 
-`∫ ⟪x - y, ξ x⟫ dγ(x, y) = τ ∫ tr Dξ dν`
+$`\int \langle x - y, \xi(x) \rangle \, d\gamma(x, y) = \tau \int \operatorname{tr} D\xi \, d\nu`
 
-(`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent`), which for
-`ξ = ∇ψ` reads `∫ ⟪x - y, ∇ψ x⟫ dγ(x, y) = τ ∫ Δψ dν`
-(`TauCeti.integral_inner_eq_mul_integral_laplacian_of_mem_moreauYosidaResolvent`). Since
-`∫ ψ dν - ∫ ψ dμ = ∫ (ψ x - ψ y) dγ` agrees with the left side up to `O(‖x - y‖²)`, this is the
-weak form of `(ν - μ)/τ = Δν` up to the squared transport cost, the identity from which Jordan,
-Kinderlehrer and Otto pass to the limit `τ → 0`. Adding a potential energy `∫ V dν` whose
-gradient grows at most linearly adds `-τ ∫ ⟪∇V, ξ⟫ dν` to the right side, the discrete form of the
-Fokker–Planck equation `∂ₜρ = Δρ + div (ρ ∇V)`
-(`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent` and
-`TauCeti.integral_inner_eq_mul_integral_laplacian_sub_of_mem_moreauYosidaResolvent`).
+({forward}`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent`), which
+for $`\xi = \nabla\psi` reads
+$`\int \langle x - y, \nabla\psi(x) \rangle \, d\gamma(x, y) = \tau \int \Delta\psi \, d\nu`
+({forward}`TauCeti.integral_inner_eq_mul_integral_laplacian_of_mem_moreauYosidaResolvent`). Since
+$`\int \psi \, d\nu - \int \psi \, d\mu = \int (\psi(x) - \psi(y)) \, d\gamma` agrees with the left
+side up to $`O(\|x - y\|^2)`, this is the weak form of $`(\nu - \mu)/\tau = \Delta\nu` up to the
+squared transport cost, the identity from which Jordan, Kinderlehrer and Otto pass to the limit
+$`\tau \to 0`. Adding a potential energy $`\int V \, d\nu` whose gradient grows at most linearly
+adds $`-\tau \int \langle \nabla V, \xi \rangle \, d\nu` to the right side, the discrete form of the
+Fokker–Planck equation $`\partial_t \rho = \Delta\rho + \operatorname{div}(\rho \nabla V)`
+({forward}`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent` and
+{forward}`TauCeti.integral_inner_eq_mul_integral_laplacian_sub_of_mem_moreauYosidaResolvent`).
 
-The expansion of the Jacobian term is `TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul`: for a
-bounded family `A x` of endomorphisms and a finite measure, `h ↦ ∫ log |det (1 + h A x)| dμ` has
-derivative `∫ tr (A x) dμ` at `0`.
+The expansion of the Jacobian term is {name}`TauCeti.hasDerivAt_integral_log_abs_det_one_add_smul`:
+for a bounded family $`A(x)` of endomorphisms and a finite measure,
+$`h \mapsto \int \log |\det(1 + h A(x))| \, d\mu` has derivative
+$`\int \operatorname{tr}(A(x)) \, d\mu` at $`0`.
 
 ## Main results
 
-* `TauCeti.boltzmannEntropy_map_add_smul`: the entropy of the perturbed measure, for small `h`.
-* `TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul`: its derivative at `0` is
-  `-∫ tr Dξ dμ`; `TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul_gradient`: for
-  `ξ = ∇ψ` it is `-∫ Δψ dμ`.
-* `TauCeti.boltzmannEntropy_ne_top_of_mem_moreauYosidaResolvent`: a JKO step for the
+* {forward}`TauCeti.boltzmannEntropy_map_add_smul`: the entropy of the perturbed measure, for small
+  $`h`.
+* {forward}`TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul`: its derivative at $`0` is
+  $`-\int \operatorname{tr} D\xi \, d\mu`;
+  {forward}`TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul_gradient`: for
+  $`\xi = \nabla\psi` it is $`-\int \Delta\psi \, d\mu`.
+* {forward}`TauCeti.boltzmannEntropy_ne_top_of_mem_moreauYosidaResolvent`: a JKO step for the
   Fokker–Planck energy has finite entropy.
-* `TauCeti.integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent` and
-  `TauCeti.integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent`: the
-  Euler–Lagrange equations of the JKO step for the Fokker–Planck energy and for the entropy,
-  tested against a compactly supported `C¹` vector field; their gradient forms
-  `TauCeti.integral_inner_eq_mul_integral_laplacian_sub_of_mem_moreauYosidaResolvent` and
-  `TauCeti.integral_inner_eq_mul_integral_laplacian_of_mem_moreauYosidaResolvent`.
+* {forward}`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent`
+  and {forward}`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent`:
+  the Euler–Lagrange equations of the JKO step for the Fokker–Planck energy and for the entropy,
+  tested against a compactly supported $`C^1` vector field; their gradient forms
+  {forward}`TauCeti.integral_inner_eq_mul_integral_laplacian_sub_of_mem_moreauYosidaResolvent` and
+  {forward}`TauCeti.integral_inner_eq_mul_integral_laplacian_of_mem_moreauYosidaResolvent`.
 
 ## References
 
@@ -87,7 +100,7 @@ derivative `∫ tr (A x) dμ` at `0`.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Section 10.4, for the first variation of
   internal energies along perturbations of the identity.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, Section 8.3.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, Section 8.3.
 -/
 
 public section
@@ -106,10 +119,11 @@ variable [MeasureSpace E] [BorelSpace E]
 
 variable [(volume : Measure E).IsAddHaarMeasure]
 
-/-- **The entropy along a perturbation of the identity.** For a measure `μ` finite on compact sets
-and a compactly supported `C¹` vector field `ξ`, for every `h` close to `0` the image of `μ` under
-`x ↦ x + h ξ(x)` has Boltzmann entropy relative to `volume`
-`Ent μ - ∫ log |det (1 + h Dξ(x))| dμ(x)`, including the infinite values. -/
+/-- *The entropy along a perturbation of the identity.* For a measure {lean}`μ` finite on compact
+sets and a compactly supported $`C^1` vector field {lean}`ξ`, for every $`h` close to $`0` the image
+of {lean}`μ` under $`x \mapsto x + h \xi(x)` has Boltzmann entropy relative to {name}`volume`
+$`\operatorname{Ent}(\mu) - \int \log |\det(1 + h D\xi(x))| \, d\mu(x)`, including the infinite
+values. -/
 theorem boltzmannEntropy_map_add_smul (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ)
     (μ : Measure E) [IsFiniteMeasureOnCompacts μ] :
     ∀ᶠ h in 𝓝 (0 : ℝ), boltzmannEntropy volume (μ.map fun x ↦ x + h • ξ x) =
@@ -161,11 +175,11 @@ theorem boltzmannEntropy_map_add_smul (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompa
   rw [← neg_neg (boltzmannEntropy volume _), key,
     EReal.neg_add (.inr (EReal.coe_ne_top _)) (.inr (EReal.coe_ne_bot _)), neg_neg]
 
-/-- **The first variation of the Boltzmann entropy.** For a measure `μ`, finite on compact sets and
-of finite entropy relative to `volume`, and a compactly supported `C¹` vector field `ξ`, the
-entropy of the image of `μ` under `x ↦ x + h ξ(x)` has derivative `-∫ tr Dξ dμ` at `h = 0`. The
-entropy is finite for `h` close to `0` by `TauCeti.boltzmannEntropy_map_add_smul`, so nothing is
-lost in passing to the real part. -/
+/-- *The first variation of the Boltzmann entropy.* For a measure {lean}`μ`, finite on compact sets
+and of finite entropy relative to {name}`volume`, and a compactly supported $`C^1` vector field
+{lean}`ξ`, the entropy of the image of {lean}`μ` under $`x \mapsto x + h \xi(x)` has derivative
+$`-\int \operatorname{tr} D\xi \, d\mu` at $`h = 0`. The entropy is finite for $`h` close to $`0` by
+{name}`TauCeti.boltzmannEntropy_map_add_smul`, so nothing is lost in passing to the real part. -/
 theorem hasDerivAt_toReal_boltzmannEntropy_map_add_smul (hξ : ContDiff ℝ 1 ξ)
     (hξc : HasCompactSupport ξ) (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
     (hent : boltzmannEntropy volume μ ≠ ⊤) (hent' : boltzmannEntropy volume μ ≠ ⊥) :
@@ -189,11 +203,12 @@ theorem hasDerivAt_toReal_boltzmannEntropy_map_add_smul (hξ : ContDiff ℝ 1 ξ
   rw [hh, hr, ← EReal.coe_sub, EReal.toReal_coe, setIntegral_eq_integral_of_forall_compl_eq_zero
     fun x hx ↦ by simp [hK x hx, ContinuousLinearMap.one_def, ContinuousLinearMap.det_id]]
 
-/-- **A JKO step has finite entropy.** Let `V` be a potential that is integrable against every law
-of finite second moment. Every step `ν` of time step `τ > 0` of the Jordan–Kinderlehrer–Otto scheme
-for the energy `ρ ↦ Ent ρ + ∫ V dρ`, with the Boltzmann entropy relative to `volume`, has
-`Ent ν ≠ ⊤`: the normalised restriction of `volume` to a ball has finite energy, so the penalized
-energy of the step is finite. -/
+/-- *A JKO step has finite entropy.* Let {lean}`V` be a potential that is integrable against every
+law of finite second moment. Every step {lean}`ν` of time step $`\tau > 0` of the
+Jordan–Kinderlehrer–Otto scheme for the energy
+$`\rho \mapsto \operatorname{Ent}(\rho) + \int V \, d\rho`, with the Boltzmann entropy relative to
+{name}`volume`, has $`\operatorname{Ent}(\nu) \ne \top`: the normalised restriction of
+{name}`volume` to a ball has finite energy, so the penalized energy of the step is finite. -/
 theorem boltzmannEntropy_ne_top_of_mem_moreauYosidaResolvent {V : E → ℝ}
     (hV : ∀ ρ : WassersteinSpace 2 E, Integrable V ((ρ : ProbabilityMeasure E) : Measure E))
     {τ : ℝ≥0} (hτ : 0 < τ) {μ ν : WassersteinSpace 2 E}
@@ -230,11 +245,12 @@ variable [MeasureSpace E] [BorelSpace E]
 
 variable [(volume : Measure E).IsAddHaarMeasure]
 
-/-- **The first variation of the Boltzmann entropy along a gradient field.** For a measure `μ`,
-finite on compact sets and of finite entropy relative to `volume`, and a compactly supported `C²`
-function `ψ`, the entropy of the image of `μ` under `x ↦ x + h ∇ψ(x)` has derivative `-∫ Δψ dμ` at
-`h = 0`: the case `ξ = ∇ψ` of `TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul`, since the
-trace of the Hessian endomorphism `D∇ψ` is the Laplacian. -/
+/-- *The first variation of the Boltzmann entropy along a gradient field.* For a measure {lean}`μ`,
+finite on compact sets and of finite entropy relative to {name}`volume`, and a compactly supported
+$`C^2` function {lean}`ψ`, the entropy of the image of {lean}`μ` under
+$`x \mapsto x + h \nabla\psi(x)` has derivative $`-\int \Delta\psi \, d\mu` at $`h = 0`: the case
+$`\xi = \nabla\psi` of {name}`TauCeti.hasDerivAt_toReal_boltzmannEntropy_map_add_smul`, since the
+trace of the Hessian endomorphism $`D\nabla\psi` is the Laplacian. -/
 theorem hasDerivAt_toReal_boltzmannEntropy_map_add_smul_gradient (hψ : ContDiff ℝ 2 ψ)
     (hψc : HasCompactSupport ψ) (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
     (hent : boltzmannEntropy volume μ ≠ ⊤) (hent' : boltzmannEntropy volume μ ≠ ⊥) :
@@ -244,16 +260,18 @@ theorem hasDerivAt_toReal_boltzmannEntropy_map_add_smul_gradient (hψ : ContDiff
     hasDerivAt_toReal_boltzmannEntropy_map_add_smul
       (hψ.gradient_right (m := 1) (by norm_num)) hψc.gradient μ hent hent'
 
-/-- **The Euler–Lagrange equation of the JKO step for the Fokker–Planck energy.** Let `V` be a
-differentiable potential whose gradient grows at most linearly, `‖∇V x‖ ≤ C (1 + ‖x‖)`. Let `ν` be
-a step of time step `τ > 0` from `μ` of the Jordan–Kinderlehrer–Otto scheme for the energy
-`ρ ↦ Ent ρ + ∫ V dρ`, with the Boltzmann entropy relative to `volume`, and let `γ` be an optimal
-coupling of `ν` and `μ`. Then for every compactly supported `C¹` vector field `ξ`,
+/-- *The Euler–Lagrange equation of the JKO step for the Fokker–Planck energy.* Let {lean}`V` be a
+differentiable potential whose gradient grows at most linearly, $`\|\nabla V x\| \le C (1 + \|x\|)`.
+Let {lean}`ν` be a step of time step $`\tau > 0` from {lean}`μ` of the Jordan–Kinderlehrer–Otto
+scheme for the energy $`\rho \mapsto \operatorname{Ent}(\rho) + \int V \, d\rho`, with the Boltzmann
+entropy relative to {name}`volume`, and let {lean}`γ` be an optimal coupling of {lean}`ν` and
+{lean}`μ`. Then for every compactly supported $`C^1` vector field {lean}`ξ`,
 
-`∫ ⟪x - y, ξ x⟫ dγ(x, y) = τ (∫ tr Dξ dν - ∫ ⟪∇V, ξ⟫ dν)`,
+$`\int \langle x - y, \xi(x) \rangle \, d\gamma(x, y) = \tau \left(\int \operatorname{tr} D\xi \, d\nu - \int \langle \nabla V, \xi \rangle \, d\nu\right)`,
 
-a weak form of the implicit Euler step `(ν - μ) / τ = Δν + div (ν ∇V)` of the Fokker–Planck
-equation. -/
+a weak form of the implicit Euler step
+$`(\nu - \mu) / \tau = \Delta\nu + \operatorname{div}(\nu \nabla V)` of the Fokker–Planck equation.
+-/
 theorem integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent
     (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ) {V : E → ℝ} {C : ℝ}
     (hV : Differentiable ℝ V) (hV' : ∀ x, ‖∇ V x‖ ≤ C * (1 + ‖x‖)) {τ : ℝ≥0} (hτ : 0 < τ)
@@ -296,12 +314,13 @@ theorem integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResol
       (hasDerivAt_integral_comp_add_smul hV hV' hρ hξ2))]
   ring
 
-/-- **The Euler–Lagrange equation of the JKO step for the Fokker–Planck energy, gradient form.**
-With `V`, `ν`, `μ` and `γ` as in
-`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent`, for every
-compactly supported `C²` function `ψ`,
+/-- *The Euler–Lagrange equation of the JKO step for the Fokker–Planck energy, gradient form.* With
+{lean}`V`, {lean}`ν`, {lean}`μ` and {lean}`γ` as in
+{name}`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent`, for
+every compactly supported $`C^2` function {lean}`ψ`,
 
-`∫ ⟪x - y, ∇ψ x⟫ dγ(x, y) = τ (∫ Δψ dν - ∫ ⟪∇V, ∇ψ⟫ dν)`. -/
+$`\int \langle x - y, \nabla\psi(x) \rangle \, d\gamma(x, y) = \tau \left(\int \Delta\psi \, d\nu - \int \langle \nabla V, \nabla\psi \rangle \, d\nu\right)`.
+-/
 theorem integral_inner_eq_mul_integral_laplacian_sub_of_mem_moreauYosidaResolvent
     (hψ : ContDiff ℝ 2 ψ) (hψc : HasCompactSupport ψ) {V : E → ℝ} {C : ℝ}
     (hV : Differentiable ℝ V) (hV' : ∀ x, ‖∇ V x‖ ≤ C * (1 + ‖x‖)) {τ : ℝ≥0} (hτ : 0 < τ)
@@ -318,11 +337,12 @@ theorem integral_inner_eq_mul_integral_laplacian_sub_of_mem_moreauYosidaResolven
     integral_inner_eq_mul_integral_trace_fderiv_sub_of_mem_moreauYosidaResolvent
       (hψ.gradient_right (m := 1) (by norm_num)) hψc.gradient hV hV' hτ hν hγ
 
-/-- **The Euler–Lagrange equation of the JKO step for the entropy.** Let `ν` be a step of time step
-`τ > 0` from `μ` of the Jordan–Kinderlehrer–Otto scheme for the Boltzmann entropy relative to
-`volume`, and `γ` an optimal coupling of `ν` and `μ`. Then for every compactly supported `C¹`
-vector field `ξ`, `∫ ⟪x - y, ξ x⟫ dγ(x, y) = τ ∫ tr Dξ dν`: a weak form of the implicit Euler step
-`(ν - μ) / τ = Δν` of the heat equation. -/
+/-- *The Euler–Lagrange equation of the JKO step for the entropy.* Let {lean}`ν` be a step of time
+step $`\tau > 0` from {lean}`μ` of the Jordan–Kinderlehrer–Otto scheme for the Boltzmann entropy
+relative to {name}`volume`, and {lean}`γ` an optimal coupling of {lean}`ν` and {lean}`μ`. Then for
+every compactly supported $`C^1` vector field {lean}`ξ`,
+$`\int \langle x - y, \xi(x) \rangle \, d\gamma(x, y) = \tau \int \operatorname{tr} D\xi \, d\nu`: a
+weak form of the implicit Euler step $`(\nu - \mu) / \tau = \Delta\nu` of the heat equation. -/
 theorem integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent
     (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ) {τ : ℝ≥0} (hτ : 0 < τ)
     {μ ν : WassersteinSpace 2 E} {γ : Measure (E × E)}
@@ -346,9 +366,11 @@ theorem integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent
     (V := fun _ ↦ 0) (C := 0) (differentiable_const 0) (fun x ↦ by simp) hτ (hφ ▸ hν) hγ
   simpa using h
 
-/-- **The Euler–Lagrange equation of the JKO step for the entropy, gradient form.** With `ν`, `μ`
-and `γ` as in `TauCeti.integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent`,
-for every compactly supported `C²` function `ψ`, `∫ ⟪x - y, ∇ψ x⟫ dγ(x, y) = τ ∫ Δψ dν`. -/
+/-- *The Euler–Lagrange equation of the JKO step for the entropy, gradient form.* With {lean}`ν`,
+{lean}`μ` and {lean}`γ` as in
+{name}`TauCeti.integral_inner_eq_mul_integral_trace_fderiv_of_mem_moreauYosidaResolvent`, for every
+compactly supported $`C^2` function {lean}`ψ`,
+$`\int \langle x - y, \nabla\psi(x) \rangle \, d\gamma(x, y) = \tau \int \Delta\psi \, d\nu`. -/
 theorem integral_inner_eq_mul_integral_laplacian_of_mem_moreauYosidaResolvent
     (hψ : ContDiff ℝ 2 ψ) (hψc : HasCompactSupport ψ) {τ : ℝ≥0} (hτ : 0 < τ)
     {μ ν : WassersteinSpace 2 E} {γ : Measure (E × E)}

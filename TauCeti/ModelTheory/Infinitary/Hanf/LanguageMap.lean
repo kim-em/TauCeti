@@ -7,29 +7,35 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.Hanf.Defs
 public import TauCeti.ModelTheory.Infinitary.LanguageMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hanf numbers along injective language maps
 
-Along an injective language map `g : L →ᴸ L'`, a sentence `φ` and its image
-`g.onBoundedFormulaInf φ` have nonempty models of the same sizes. A nonempty model of `φ` expands
-to a model of the image on the same carrier (`LHom.defaultExpansion`), interpreting the symbols
-outside the range of `g` arbitrarily, and a model of the image restricts to a model of `φ` on the
-same carrier (`LHom.reduct`). So `φ` and its image have the same Hanf bounds and Hanf number, by
-`hanfNumber_congr_of_spectrum`.
+Along an injective language map {forward_lean}`(g : L →ᴸ L')`, a sentence $`\varphi` and its image
+{name (full := FirstOrder.Language.LHom.onBoundedFormulaInf)}`LHom.onBoundedFormulaInf` of g applied
+to φ have nonempty models of the same sizes. A nonempty model of $`\varphi` expands to a model of
+the image on the same carrier
+({name (full := FirstOrder.Language.LHom.defaultExpansion)}`LHom.defaultExpansion`), interpreting
+the symbols outside the range of $`g` arbitrarily, and a model of the image restricts to a model of
+$`\varphi` on the same carrier ({name (full := FirstOrder.Language.LHom.reduct)}`LHom.reduct`). So
+$`\varphi` and its image have the same Hanf bounds and Hanf number, by
+{name (full := FirstOrder.Language.hanfNumber_congr_of_spectrum)}`hanfNumber_congr_of_spectrum`.
 
-Injectivity is needed for the expansion. A map identifying two constants `c` and `d` sends the
-sentence "`c ≠ d` and there are exactly two elements", of Hanf number `3`, to a sentence with no
-model, of Hanf number `0`.
+Injectivity is needed for the expansion. A map identifying two constants $`c` and $`d` sends the
+sentence "$`c \ne d` and there are exactly two elements", of Hanf number $`3`, to a sentence with no
+model, of Hanf number $`0`.
 
 ## Main results
 
-* `FirstOrder.Language.LHom.spectrum_iff_onBoundedFormulaInf`: along an injective language map, a
-  sentence and its image have nonempty models of the same sizes.
-* `FirstOrder.Language.LHom.hasArbLargeModels_onBoundedFormulaInf`,
-  `FirstOrder.Language.LHom.isHanfBound_onBoundedFormulaInf` and
-  `FirstOrder.Language.LHom.hanfNumber_onBoundedFormulaInf`: the image of a sentence along an
-  injective language map has the same Hanf notions.
+* {forward}`FirstOrder.Language.LHom.spectrum_iff_onBoundedFormulaInf`: along an injective language
+  map, a sentence and its image have nonempty models of the same sizes.
+* {forward}`FirstOrder.Language.LHom.hasArbLargeModels_onBoundedFormulaInf`,
+  {forward}`FirstOrder.Language.LHom.isHanfBound_onBoundedFormulaInf` and
+  {forward}`FirstOrder.Language.LHom.hanfNumber_onBoundedFormulaInf`: the image of a sentence along
+  an injective language map has the same Hanf notions.
 -/
 
 public section

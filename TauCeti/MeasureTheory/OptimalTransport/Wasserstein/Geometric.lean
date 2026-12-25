@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Clipping
 public import TauCeti.Probability.Distributions.Geometric.Basic
 
+set_option doc.verso true
+
 /-!
 # Wasserstein approximation of a geometric law by clipping
 
@@ -23,7 +25,7 @@ open scoped ENNReal Topology
 
 namespace TauCeti
 
-/-- The exact W₁ error when the geometric count is clipped at `N` is the geometric tail
+/-- The exact W₁ error when the geometric count is clipped at {lean}`N` is the geometric tail
 factor times the mean count. The formula includes both degenerate parameter values. -/
 theorem wassersteinEDist_one_geometricMeasure_map_min (p : unitInterval) (N : ℕ) :
     wassersteinEDist 1 ((geometricMeasure p).map (Nat.cast : ℕ → ℝ))

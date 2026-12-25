@@ -7,25 +7,29 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.GraphClass
 public import TauCeti.ModelTheory.RelationalConfiguration.NotBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Friedman–Stanley obstruction to Borel completeness
 
-Let `K` be a set of codes of countable structures in a countable relational language, not assumed
-Borel or isomorphism invariant, and let `ρ` assign an ordinal to every code. Write
-`K_α = K ∩ {c | ρ c ≤ α}`. If isomorphism on each `K_α` with `α < ω₁` is Borel (for the product
-of the subtype σ-algebras), and `ρ` is bounded below `ω₁` on every analytic subset of `K`, then
-`K` is not Borel complete (`TauCeti.RelationalConfiguration.not_borelComplete_of_rank_bounded`).
+Let $`K` be a set of codes of countable structures in a countable relational language, not assumed
+Borel or isomorphism invariant, and let $`\rho` assign an ordinal to every code. Write
+$`K_{\alpha} = K \cap \{c \mid \rho(c) \le \alpha\}`. If isomorphism on each $`K_{\alpha}` with
+$`\alpha < \omega_1` is Borel (for the product of the subtype σ-algebras), and $`\rho` is bounded
+below $`\omega_1` on every analytic subset of $`K`, then $`K` is not Borel complete
+({forward}`TauCeti.RelationalConfiguration.not_borelComplete_of_rank_bounded`).
 
 The proof follows Friedman and Stanley: a Borel reduction of isomorphism of countable graphs to
-isomorphism on `K` has analytic image, contained in some `K_α`, so it reduces isomorphism of
-countable graphs to isomorphism on `K_α`, which would make the former Borel
-(`TauCeti.RelationalConfiguration.not_measurableSet_classIso_of_borelComplete` for
-`TauCeti.RelationalConfiguration.graphClass`).
+isomorphism on $`K` has analytic image, contained in some $`K_{\alpha}`, so it reduces isomorphism
+of countable graphs to isomorphism on $`K_{\alpha}`, which would make the former Borel
+({name}`TauCeti.RelationalConfiguration.not_measurableSet_classIso_of_borelComplete` for
+{name}`TauCeti.RelationalConfiguration.graphClass`).
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.not_borelComplete_of_rank_bounded`: a class with a rank
+* {forward}`TauCeti.RelationalConfiguration.not_borelComplete_of_rank_bounded`: a class with a rank
   bounded on analytic subsets and Borel isomorphism on each level is not Borel complete.
 
 ## References
@@ -44,11 +48,12 @@ namespace TauCeti.RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] [∀ n, Countable (L.Relations n)]
 
-/-- **The Friedman–Stanley obstruction.** Let `K` be any set of codes and `ρ` any ordinal-valued
-function on codes, and write `K_α = K ∩ {c | ρ c ≤ α}`. If (a) for every `α < ω₁` the set of
-pairs of `K_α × K_α` with isomorphic entries is measurable for the product of the subtype
-σ-algebras, and (b) `ρ` is bounded by some `α < ω₁` on every analytic subset of `K`, then `K` is
-not Borel complete. -/
+/-- *The Friedman–Stanley obstruction.* Let {lean}`K` be any set of codes and {lean}`ρ` any
+ordinal-valued function on codes, and write $`K_{\alpha} = K \cap \{c \mid \rho(c) \le \alpha\}`. If
+(a) for every $`\alpha < \omega_1` the set of pairs of $`K_{\alpha} \times K_{\alpha}` with
+isomorphic entries is measurable for the product of the subtype σ-algebras, and (b) {lean}`ρ` is
+bounded by some $`\alpha < \omega_1` on every analytic subset of {lean}`K`, then {lean}`K` is not
+Borel complete. -/
 theorem not_borelComplete_of_rank_bounded {K : Set (RelationalConfiguration L ℕ)}
     (ρ : RelationalConfiguration L ℕ → Ordinal.{0})
     (ha : ∀ α < ω₁, MeasurableSet {p : ↥(K ∩ {c | ρ c ≤ α}) × ↥(K ∩ {c | ρ c ≤ α}) |

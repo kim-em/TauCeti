@@ -6,65 +6,84 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.SequentCalculus.Instance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivations of the sequent calculus `LK` with equality
+# Derivations of the sequent calculus $`\mathrm{LK}` with equality
 
-A sequent `Γ ⇒ Δ` of first-order formulas is a pair of finite sets of formulas whose free variables
-are natural numbers, read as "the conjunction of `Γ` implies the disjunction of `Δ`". This file
-defines the derivations of Gentzen's sequent calculus `LK` for classical first-order logic with
-equality, over Mathlib's first-order formulas with `⊥`, implication and the universal quantifier
-as primitives, together with the three measures of a derivation that cut elimination works with:
-its height, its cut rank and the set of formulas occurring in it.
+A sequent $`\Gamma \Rightarrow \Delta` of first-order formulas is a pair of finite sets of formulas
+whose free variables are natural numbers, read as "the conjunction of $`\Gamma` implies the
+disjunction of $`\Delta`". This file defines the derivations of Gentzen's sequent calculus
+$`\mathrm{LK}` for classical first-order logic with equality, over Mathlib's first-order formulas
+with $`\bot`, implication and the universal quantifier as primitives, together with the three
+measures of a derivation that cut elimination works with: its height, its cut rank and the set of
+formulas occurring in it.
 
-The rules are these, writing `Γ, φ` for `insert φ Γ`.
+The rules are these, writing $`\Gamma, \varphi` for $`\operatorname{insert}(\varphi, \Gamma)`.
 
-* Initial sequents: `Γ ⇒ Δ` when an atomic formula lies in both `Γ` and `Δ` (`ax`), and when
-  `⊥ ∈ Γ` (`botL`).
-* Implication: if `φ → ψ ∈ Γ`, from `Γ ⇒ Δ, φ` and `Γ, ψ ⇒ Δ` infer `Γ ⇒ Δ` (`impL`); if
-  `φ → ψ ∈ Δ`, from `Γ, φ ⇒ Δ, ψ` infer `Γ ⇒ Δ` (`impR`).
-* Universal quantifier: if `∀'φ ∈ Γ`, from `Γ, φ[t] ⇒ Δ` infer `Γ ⇒ Δ`, for any term `t`
-  (`allL`); if `∀'φ ∈ Δ` and the variable `y` occurs free in no formula of `Γ ∪ Δ`, from
-  `Γ ⇒ Δ, φ[y]` infer `Γ ⇒ Δ` (`allR`).
-* Equality: from `Γ, t = t ⇒ Δ` infer `Γ ⇒ Δ` (`ref`); if `s = t ∈ Γ` and `φ` is atomic with one
-  bound position and `φ[s] ∈ Γ`, from `Γ, φ[t] ⇒ Δ` infer `Γ ⇒ Δ` (`repl`).
-* Cut: from `Γ ⇒ Δ, φ` and `Γ, φ ⇒ Δ` infer `Γ ⇒ Δ` (`cut`).
+* Initial sequents: $`\Gamma \Rightarrow \Delta` when an atomic formula lies in both $`\Gamma` and
+  $`\Delta` ({forward (full := TauCeti.SequentCalculus.LKDerivation.ax)}`ax`), and when
+  $`\bot \in \Gamma` ({forward (full := TauCeti.SequentCalculus.LKDerivation.botL)}`botL`).
+* Implication: if $`\varphi \to \psi \in \Gamma`, from $`\Gamma \Rightarrow \Delta, \varphi` and
+  $`\Gamma, \psi \Rightarrow \Delta` infer $`\Gamma \Rightarrow \Delta`
+  ({forward (full := TauCeti.SequentCalculus.LKDerivation.impL)}`impL`); if
+  $`\varphi \to \psi \in \Delta`, from $`\Gamma, \varphi \Rightarrow \Delta, \psi` infer
+  $`\Gamma \Rightarrow \Delta`
+  ({forward (full := TauCeti.SequentCalculus.LKDerivation.impR)}`impR`).
+* Universal quantifier: if $`\forall' \varphi \in \Gamma`, from
+  $`\Gamma, \varphi[t] \Rightarrow \Delta` infer $`\Gamma \Rightarrow \Delta`, for any term $`t`
+  ({forward (full := TauCeti.SequentCalculus.LKDerivation.allL)}`allL`); if
+  $`\forall' \varphi \in \Delta` and the variable $`y` occurs free in no formula of
+  $`\Gamma \cup \Delta`, from $`\Gamma \Rightarrow \Delta, \varphi[y]` infer
+  $`\Gamma \Rightarrow \Delta`
+  ({forward (full := TauCeti.SequentCalculus.LKDerivation.allR)}`allR`).
+* Equality: from $`\Gamma, t = t \Rightarrow \Delta` infer $`\Gamma \Rightarrow \Delta`
+  ({forward (full := TauCeti.SequentCalculus.LKDerivation.ref)}`ref`); if $`s = t \in \Gamma` and
+  $`\varphi` is atomic with one bound position and $`\varphi[s] \in \Gamma`, from
+  $`\Gamma, \varphi[t] \Rightarrow \Delta` infer $`\Gamma \Rightarrow \Delta`
+  ({forward (full := TauCeti.SequentCalculus.LKDerivation.repl)}`repl`).
+* Cut: from $`\Gamma \Rightarrow \Delta, \varphi` and $`\Gamma, \varphi \Rightarrow \Delta` infer
+  $`\Gamma \Rightarrow \Delta` ({forward (full := TauCeti.SequentCalculus.LKDerivation.cut)}`cut`).
 
-Here `φ[t]` is the instance `φ.inst ![t]` of a formula `φ` with one bound position.
+Here $`\varphi[t]` is the instance $`\operatorname{inst}(\varphi, [t])` of a formula $`\varphi` with
+one bound position.
 
 Since sequents are sets, exchange and contraction are built in, and the principal formula of every
 logical rule stays available in the premises; weakening is then admissible rather than a rule.
-Initial sequents share an *atomic* formula, not an arbitrary one, so that the logical rules can be
+Initial sequents share an _atomic_ formula, not an arbitrary one, so that the logical rules can be
 inverted. The sets are finite, so that a fresh eigenvariable for the right universal rule always
 exists. Insertion of a formula uses classical decidable equality.
 
-The *height* of a derivation counts rules along its longest branch, initial sequents having height
-`0`. Its *cut rank* is the largest value of `depth φ + 1` over its cut formulas `φ`, and `0` when
-it has no cut, so a derivation is cut-free exactly when its cut rank is `0`. Its *formulas* are the
-formulas of all the sequents occurring in it.
+The _height_ of a derivation counts rules along its longest branch, initial sequents having height
+$`0`. Its _cut rank_ is the largest value of $`\operatorname{depth}(\varphi) + 1` over its cut
+formulas $`\varphi`, and $`0` when it has no cut, so a derivation is cut-free exactly when its cut
+rank is $`0`. Its _formulas_ are the formulas of all the sequents occurring in it.
 
 ## Main definitions
 
-* `TauCeti.SequentCalculus.LKDerivation`: the derivations of a sequent `Γ ⇒ Δ`.
-* `TauCeti.SequentCalculus.LKDerivation.height`: the height of a derivation.
-* `TauCeti.SequentCalculus.LKDerivation.cutRank`: the cut rank of a derivation.
-* `TauCeti.SequentCalculus.LKDerivation.formulas`: the formulas occurring in a derivation.
+* {forward}`TauCeti.SequentCalculus.LKDerivation`: the derivations of a sequent
+  $`\Gamma \Rightarrow \Delta`.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.height`: the height of a derivation.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.cutRank`: the cut rank of a derivation.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.formulas`: the formulas occurring in a derivation.
 
 ## Main results
 
-* `TauCeti.SequentCalculus.LKDerivation.subformula_property`: in a cut-free derivation, every
-  formula is atomic or a subformula instance of an end-sequent formula, as defined by
-  `TauCeti.SequentCalculus.IsSubformulaInstance`.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.subformula_property`: in a cut-free derivation,
+  every formula is atomic or a subformula instance of an end-sequent formula, as defined by
+  {name}`TauCeti.SequentCalculus.IsSubformulaInstance`.
 
 ## References
 
-* Samuel R. Buss, *An introduction to proof theory*, in *Handbook of Proof Theory*, Elsevier,
-  1998, §1.2 (the propositional rules) and Definition 2.3.2 (the quantifier rules of `LK`).
-* Jean H. Gallier, *Logic for Computer Science: Foundations of Automatic Theorem Proving*, second
-  edition, Dover, 2015, Definition 6.4.2 (the calculus `G1nnf` on sets of formulas, whose
+* Samuel R. Buss, _An introduction to proof theory_, in _Handbook of Proof Theory_, Elsevier, 1998,
+  §1.2 (the propositional rules) and Definition 2.3.2 (the quantifier rules of $`\mathrm{LK}`).
+* Jean H. Gallier, _Logic for Computer Science: Foundations of Automatic Theorem Proving_, second
+  edition, Dover, 2015, Definition 6.4.2 (the calculus $`\mathrm{G1nnf}` on sets of formulas, whose
   principal formulas may stay in the premises) and Definitions 6.4.3 and 6.4.4 (degree and cut
   rank).
-* S. Negri and J. von Plato, *Cut elimination in the presence of axioms*, Bulletin of Symbolic
+* S. Negri and J. von Plato, _Cut elimination in the presence of axioms_, Bulletin of Symbolic
   Logic 4 (1998): the reflexivity and replacement rules for equality.
 -/
 
@@ -79,41 +98,50 @@ namespace TauCeti.SequentCalculus
 variable {L : Language.{u, v}}
 
 open Classical in
-/-- The derivations of a sequent `Γ ⇒ Δ` in Gentzen's sequent calculus `LK` with equality, where
-`Γ` and `Δ` are finite sets of first-order formulas with free variables in `ℕ`. There is one
-constructor per rule; the principal formula of a logical rule stays in the premises, initial
-sequents share an atomic formula or have `⊥` in the antecedent, the eigenvariable `y` of the right
-universal rule occurs free in no formula of the conclusion, and the equality rules are reflexivity
-and replacement in atomic formulas, both acting on the antecedent. -/
+/-- The derivations of a sequent $`\Gamma \Rightarrow \Delta` in Gentzen's sequent calculus
+$`\mathrm{LK}` with equality, where $`\Gamma` and $`\Delta` are finite sets of first-order formulas
+with free variables in $`\mathbb{N}`. There is one constructor per rule; the principal formula of a
+logical rule stays in the premises, initial sequents share an atomic formula or have $`\bot` in the
+antecedent, the eigenvariable $`y` of the right universal rule occurs free in no formula of the
+conclusion, and the equality rules are reflexivity and replacement in atomic formulas, both acting
+on the antecedent. -/
 inductive LKDerivation : Finset (L.Formula ℕ) → Finset (L.Formula ℕ) → Type (max u v)
   /-- An initial sequent: an atomic formula lies in the antecedent and in the succedent. -/
   | ax {Γ Δ : Finset (L.Formula ℕ)} (φ : L.Formula ℕ) (hφ : φ.IsAtomic) (hΓ : φ ∈ Γ)
       (hΔ : φ ∈ Δ) : LKDerivation Γ Δ
-  /-- An initial sequent: `⊥` lies in the antecedent. -/
+  /-- An initial sequent: $`\bot` lies in the antecedent. -/
   | botL {Γ Δ : Finset (L.Formula ℕ)} (h : (⊥ : L.Formula ℕ) ∈ Γ) : LKDerivation Γ Δ
-  /-- Left implication: if `φ → ψ ∈ Γ`, from `Γ ⇒ Δ, φ` and `Γ, ψ ⇒ Δ` infer `Γ ⇒ Δ`. -/
+  /-- Left implication: if $`\varphi \to \psi \in \Gamma`, from
+  $`\Gamma \Rightarrow \Delta, \varphi` and $`\Gamma, \psi \Rightarrow \Delta` infer
+  $`\Gamma \Rightarrow \Delta`. -/
   | impL {Γ Δ : Finset (L.Formula ℕ)} (φ ψ : L.Formula ℕ) (h : φ.imp ψ ∈ Γ)
       (d₁ : LKDerivation Γ (insert φ Δ)) (d₂ : LKDerivation (insert ψ Γ) Δ) : LKDerivation Γ Δ
-  /-- Right implication: if `φ → ψ ∈ Δ`, from `Γ, φ ⇒ Δ, ψ` infer `Γ ⇒ Δ`. -/
+  /-- Right implication: if $`\varphi \to \psi \in \Delta`, from
+  $`\Gamma, \varphi \Rightarrow \Delta, \psi` infer $`\Gamma \Rightarrow \Delta`. -/
   | impR {Γ Δ : Finset (L.Formula ℕ)} (φ ψ : L.Formula ℕ) (h : φ.imp ψ ∈ Δ)
       (d : LKDerivation (insert φ Γ) (insert ψ Δ)) : LKDerivation Γ Δ
-  /-- Left universal quantifier: if `∀'φ ∈ Γ`, from `Γ, φ[t] ⇒ Δ` infer `Γ ⇒ Δ`. -/
+  /-- Left universal quantifier: if {lean}`∀'φ ∈ Γ`, from $`\Gamma, \varphi[t] \Rightarrow \Delta`
+  infer $`\Gamma \Rightarrow \Delta`. -/
   | allL {Γ Δ : Finset (L.Formula ℕ)} (φ : L.BoundedFormula ℕ 1) (t : L.Term ℕ) (h : φ.all ∈ Γ)
       (d : LKDerivation (insert (φ.inst ![t]) Γ) Δ) : LKDerivation Γ Δ
-  /-- Right universal quantifier: if `∀'φ ∈ Δ` and the eigenvariable `y` occurs free in no
-  formula of `Γ ∪ Δ`, from `Γ ⇒ Δ, φ[y]` infer `Γ ⇒ Δ`. -/
+  /-- Right universal quantifier: if {lean}`∀'φ ∈ Δ` and the eigenvariable {lean}`y` occurs free in
+  no formula of $`\Gamma \cup \Delta`, from $`\Gamma \Rightarrow \Delta, \varphi[y]` infer
+  $`\Gamma \Rightarrow \Delta`. -/
   | allR {Γ Δ : Finset (L.Formula ℕ)} (φ : L.BoundedFormula ℕ 1) (y : ℕ) (h : φ.all ∈ Δ)
       (hy : ∀ ψ ∈ Γ ∪ Δ, y ∉ ψ.freeVarFinset)
       (d : LKDerivation Γ (insert (φ.inst ![Term.var y]) Δ)) : LKDerivation Γ Δ
-  /-- Reflexivity of equality: from `Γ, t = t ⇒ Δ` infer `Γ ⇒ Δ`. -/
+  /-- Reflexivity of equality: from $`\Gamma, t = t \Rightarrow \Delta` infer
+  $`\Gamma \Rightarrow \Delta`. -/
   | ref {Γ Δ : Finset (L.Formula ℕ)} (t : L.Term ℕ) (d : LKDerivation (insert (t.equal t) Γ) Δ) :
       LKDerivation Γ Δ
-  /-- Replacement of equals in atomic formulas: if `s = t ∈ Γ` and `φ[s] ∈ Γ` for an atomic `φ`
-  with one bound position, from `Γ, φ[t] ⇒ Δ` infer `Γ ⇒ Δ`. -/
+  /-- Replacement of equals in atomic formulas: if $`s = t \in \Gamma` and $`\varphi[s] \in \Gamma`
+  for an atomic {lean}`φ` with one bound position, from $`\Gamma, \varphi[t] \Rightarrow \Delta`
+  infer $`\Gamma \Rightarrow \Delta`. -/
   | repl {Γ Δ : Finset (L.Formula ℕ)} (φ : L.BoundedFormula ℕ 1) (hφ : φ.IsAtomic)
       (s t : L.Term ℕ) (h₁ : s.equal t ∈ Γ) (h₂ : φ.inst ![s] ∈ Γ)
       (d : LKDerivation (insert (φ.inst ![t]) Γ) Δ) : LKDerivation Γ Δ
-  /-- Cut: from `Γ ⇒ Δ, φ` and `Γ, φ ⇒ Δ` infer `Γ ⇒ Δ`. -/
+  /-- Cut: from $`\Gamma \Rightarrow \Delta, \varphi` and $`\Gamma, \varphi \Rightarrow \Delta`
+  infer $`\Gamma \Rightarrow \Delta`. -/
   | cut {Γ Δ : Finset (L.Formula ℕ)} (φ : L.Formula ℕ) (d₁ : LKDerivation Γ (insert φ Δ))
       (d₂ : LKDerivation (insert φ Γ) Δ) : LKDerivation Γ Δ
 
@@ -123,7 +151,7 @@ variable {Γ Δ : Finset (L.Formula ℕ)}
 
 /-! ### Height -/
 
-/-- The height of a derivation: `0` for an initial sequent, and one more than the largest height of
+/-- The height of a derivation: $`0` for an initial sequent, and one more than the largest height of
 the premises for every other rule. -/
 noncomputable def height : {Γ Δ : Finset (L.Formula ℕ)} → LKDerivation Γ Δ → ℕ
   | _, _, ax .. => 0
@@ -192,8 +220,8 @@ theorem height_cut (φ : L.Formula ℕ) (d₁ : LKDerivation Γ (insert φ Δ))
     (cut φ d₁ d₂).height = max d₁.height d₂.height + 1 :=
   (rfl)
 
-/-- A derivation of height `0` is an initial sequent: its antecedent and succedent share an
-atomic formula, or its antecedent contains `⊥`. -/
+/-- A derivation of height $`0` is an initial sequent: its antecedent and succedent share an
+atomic formula, or its antecedent contains $`\bot`. -/
 theorem exists_isAtomic_or_bot_mem_of_height_eq_zero (d : LKDerivation Γ Δ) (hd : d.height = 0) :
     (∃ φ, φ.IsAtomic ∧ φ ∈ Γ ∧ φ ∈ Δ) ∨ (⊥ : L.Formula ℕ) ∈ Γ := by
   cases d with
@@ -203,8 +231,8 @@ theorem exists_isAtomic_or_bot_mem_of_height_eq_zero (d : LKDerivation Γ Δ) (h
 
 /-! ### Cut rank -/
 
-/-- The cut rank of a derivation: the largest value of `depth φ + 1` over the cut formulas `φ` of
-its cuts, and `0` when it has no cut. -/
+/-- The cut rank of a derivation: the largest value of {forward_lean}`depth φ + 1` over the cut
+formulas $`\varphi` of its cuts, and $`0` when it has no cut. -/
 noncomputable def cutRank : {Γ Δ : Finset (L.Formula ℕ)} → LKDerivation Γ Δ → ℕ
   | _, _, ax .. => 0
   | _, _, botL _ => 0
@@ -361,7 +389,7 @@ theorem coe_subset_formulas_left (d : LKDerivation Γ Δ) : ↑Γ ⊆ d.formulas
 theorem coe_subset_formulas_right (d : LKDerivation Γ Δ) : ↑Δ ⊆ d.formulas :=
   Set.subset_union_right.trans d.union_subset_formulas
 
-/-- In a derivation `d` of cut rank zero, every formula is atomic or a subformula instance
+/-- In a derivation {lean}`d` of cut rank zero, every formula is atomic or a subformula instance
 of a formula in the end sequent. Compare Buss, Proposition 1.2.4 (the propositional case),
 and Gallier, §5.6 (equality can introduce new atomic formulas). -/
 theorem subformula_property {Γ Δ : Finset (L.Formula ℕ)} (d : LKDerivation Γ Δ)

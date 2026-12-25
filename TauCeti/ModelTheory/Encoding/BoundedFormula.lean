@@ -8,62 +8,78 @@ module
 public import Mathlib.Computability.Primrec.List
 public import Mathlib.ModelTheory.Encoding
 public import TauCeti.Logic.Equiv.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural-number codes of bounded formulas
 
-The code `φ.code` of a bounded formula `φ` with `n` bound variables is the natural-number code
-of the pair `(n, φ.listEncode)`, where `φ.listEncode` is Mathlib's encoding of `φ` as a list of
-letters (`FirstOrder.Language.BoundedFormula.listEncode`), and pairs, lists, sums, dependent
-pairs and terms carry Mathlib's `Encodable` instances. No other encoding of formulas is
-introduced, and formulas get no `Encodable` instance. The number of bound variables is explicit
-in the code (`unpair_code_fst`), so formulas with different numbers of bound variables have
-different codes (`code_sigma_injective`); sentences are the formulas coded with `n = 0` over the
-empty variable type.
+The code $`\operatorname{code}(\varphi)` of a bounded formula $`\varphi` with $`n` bound variables
+is the natural-number code of the pair $`(n, \operatorname{listEncode}(\varphi))`, where
+$`\operatorname{listEncode}(\varphi)` is Mathlib's encoding of $`\varphi` as a list of letters
+({name}`FirstOrder.Language.BoundedFormula.listEncode`), and pairs, lists, sums, dependent pairs and
+terms carry Mathlib's {name}`Encodable` instances. No other encoding of formulas is introduced, and
+formulas get no {name}`Encodable` instance. The number of bound variables is explicit in the code
+({forward (full := FirstOrder.Language.BoundedFormula.unpair_code_fst)}`unpair_code_fst`), so
+formulas with different numbers of bound variables have different codes
+({forward (full := FirstOrder.Language.BoundedFormula.code_sigma_injective)}`code_sigma_injective`);
+sentences are the formulas coded with $`n = 0` over the empty variable type.
 
-The letters of the list encoding are terms, relation symbols and natural numbers. Mathlib's
-encoding of sums tags them: a term letter has an even code, a relation letter a code congruent to
-`1` modulo `4`, and the number `k` the code `4 * k + 3`. The letters `0` and `1` mark implication
-and universal quantification, and `n + 2` is falsum with `n` bound variables, so these have the
-letter codes `3`, `7` and `4 * n + 11`. Since the code of a list depends only on the codes of its
+The letters of the list encoding are terms, relation symbols and natural numbers. Mathlib's encoding
+of sums tags them: a term letter has an even code, a relation letter a code congruent to $`1` modulo
+$`4`, and the number $`k` the code $`4 \cdot k + 3`. The letters $`0` and $`1` mark implication and
+universal quantification, and $`n + 2` is falsum with $`n` bound variables, so these have the letter
+codes $`3`, $`7` and $`4 \cdot n + 11`. Since the code of a list depends only on the codes of its
 letters, falsum, implication and universal quantification act on codes by explicit operations on
-natural numbers, `TauCeti.FormulaCode.bot`, `TauCeti.FormulaCode.imp` and
-`TauCeti.FormulaCode.all`, which do not depend on the language or on the variables and are
-primitive recursive. The derived connectives `¬`, `⊤`, `⊓`, `⊔`, `↔` and `∃` are compositions of
-these, following Mathlib's definitions.
+natural numbers, {forward}`TauCeti.FormulaCode.bot`, {forward}`TauCeti.FormulaCode.imp` and
+{forward}`TauCeti.FormulaCode.all`, which do not depend on the language or on the variables and are
+primitive recursive. The derived connectives $`\neg`, $`\top`, $`\sqcap`, $`\sqcup`,
+$`\leftrightarrow` and $`\exists` are compositions of these, following Mathlib's definitions.
 
 ## Main definitions and results
 
-* `FirstOrder.Language.BoundedFormula.code`: the code of a bounded formula.
-* `FirstOrder.Language.BoundedFormula.code_sigma_injective`: the code is injective on bounded
-  formulas with any number of bound variables.
-* `TauCeti.FormulaCode.bot`, `imp`, `all`, `not`, `top`, `inf`, `sup`, `iff`, `ex`: the
-  connectives and quantifiers on codes, with `TauCeti.FormulaCode.primrec_bot`,
-  `primrec₂_imp`, `primrec_all`, … stating that they are primitive recursive.
-* `FirstOrder.Language.BoundedFormula.code_bot`, `code_imp`, `code_all`, …: the code of a
+* {forward}`FirstOrder.Language.BoundedFormula.code`: the code of a bounded formula.
+* {forward}`FirstOrder.Language.BoundedFormula.code_sigma_injective`: the code is injective on
+  bounded formulas with any number of bound variables.
+* {forward}`TauCeti.FormulaCode.bot`, {forward (full := TauCeti.FormulaCode.imp)}`imp`,
+  {forward (full := TauCeti.FormulaCode.all)}`all`, {name}`not`,
+  {forward (full := TauCeti.FormulaCode.top)}`top`,
+  {forward (full := TauCeti.FormulaCode.inf)}`inf`,
+  {forward (full := TauCeti.FormulaCode.sup)}`sup`,
+  {forward (full := TauCeti.FormulaCode.iff)}`iff`, {forward (full := TauCeti.FormulaCode.ex)}`ex`:
+  the connectives and quantifiers on codes, with {forward}`TauCeti.FormulaCode.primrec_bot`,
+  {forward (full := TauCeti.FormulaCode.primrec₂_imp)}`primrec₂_imp`,
+  {forward (full := TauCeti.FormulaCode.primrec_all)}`primrec_all`, … stating that they are
+  primitive recursive.
+* {forward}`FirstOrder.Language.BoundedFormula.code_bot`,
+  {forward (full := FirstOrder.Language.BoundedFormula.code_imp)}`code_imp`,
+  {forward (full := FirstOrder.Language.BoundedFormula.code_all)}`code_all`, …: the code of a
   compound formula is the corresponding operation applied to the codes of its parts.
-* `FirstOrder.Language.BoundedFormula.listEncode_ne_nil`,
-  `FirstOrder.Language.BoundedFormula.listEncode_castLE_of_eq`: the list encoding of a formula is
-  not empty, and is unchanged by casting the number of bound variables along an equality.
+* {forward}`FirstOrder.Language.BoundedFormula.listEncode_ne_nil`,
+  {forward}`FirstOrder.Language.BoundedFormula.listEncode_castLE_of_eq`: the list encoding of a
+  formula is not empty, and is unchanged by casting the number of bound variables along an equality.
 
 The operations on codes are only meaningful on codes of formulas with matching numbers of bound
 variables; elsewhere they take junk values.
 
 ## Implementation notes
 
-The statements assume only `Encodable` structures on the variables and on the function and
-relation symbols; the term letters then carry Mathlib's `Encodable` instances for terms and for
-dependent pairs. The connectives are given as functions on codes, rather than by existence
+The statements assume only {name}`Encodable` structures on the variables and on the function and
+relation symbols; the term letters then carry Mathlib's {name}`Encodable` instances for terms and
+for dependent pairs. The connectives are given as functions on codes, rather than by existence
 statements, so that later constructions can compose them.
 
-The lemmas `code_bot`, `code_imp`, … are not simp lemmas: `code_inj` is, and rewriting the two
+The lemmas {forward (full := FirstOrder.Language.BoundedFormula.code_bot)}`code_bot`,
+{forward (full := FirstOrder.Language.BoundedFormula.code_imp)}`code_imp`, … are not simp lemmas:
+{forward (full := FirstOrder.Language.BoundedFormula.code_inj)}`code_inj` is, and rewriting the two
 sides of an equation of codes into operations on codes would hide the formulas it compares.
 
 ## References
 
-The list encoding of formulas is that of `Mathlib.ModelTheory.Encoding`. The language of groups
-with coefficients, whose formulas these codes are meant for, is that of Kharlampovich and
-Myasnikov, *Implicit function theorem over free groups*, §2.3.
+The list encoding of formulas is that of {module}`Mathlib.ModelTheory.Encoding`. The language of
+groups with coefficients, whose formulas these codes are meant for, is that of Kharlampovich and
+Myasnikov, _Implicit function theorem over free groups_, §2.3.
 -/
 
 public section
@@ -72,17 +88,17 @@ open Encodable Denumerable
 
 namespace TauCeti.FormulaCode
 
-/-- The code of falsum with `n` bound variables. -/
+/-- The code of falsum with {lean}`n` bound variables. -/
 protected def bot (n : ℕ) : ℕ :=
   Nat.pair n (encode [4 * n + 11])
 
-/-- Implication on codes of formulas: from the codes of `φ` and `ψ`, which have the same number
-of bound variables, the code of `φ.imp ψ`. -/
+/-- Implication on codes of formulas: from the codes of $`\varphi` and $`\psi`, which have the same
+number of bound variables, the code of $`\operatorname{imp}(\varphi, \psi)`. -/
 protected def imp (c d : ℕ) : ℕ :=
   Nat.pair c.unpair.1 (encode (3 :: (ofNat (List ℕ) c.unpair.2 ++ ofNat (List ℕ) d.unpair.2)))
 
-/-- Universal quantification on codes of formulas: from the code of `φ`, which has `n + 1` bound
-variables, the code of `φ.all`. -/
+/-- Universal quantification on codes of formulas: from the code of $`\varphi`, which has $`n + 1`
+bound variables, the code of $`\operatorname{all}(\varphi)`. -/
 protected def all (c : ℕ) : ℕ :=
   Nat.pair (c.unpair.1 - 1) (encode (7 :: ofNat (List ℕ) c.unpair.2))
 
@@ -90,7 +106,7 @@ protected def all (c : ℕ) : ℕ :=
 protected def not (c : ℕ) : ℕ :=
   FormulaCode.imp c (FormulaCode.bot c.unpair.1)
 
-/-- The code of verum with `n` bound variables. -/
+/-- The code of verum with {lean}`n` bound variables. -/
 protected def top (n : ℕ) : ℕ :=
   FormulaCode.not (FormulaCode.bot n)
 
@@ -106,8 +122,8 @@ protected def sup (c d : ℕ) : ℕ :=
 protected def iff (c d : ℕ) : ℕ :=
   FormulaCode.inf (FormulaCode.imp c d) (FormulaCode.imp d c)
 
-/-- Existential quantification on codes of formulas: from the code of `φ`, which has `n + 1`
-bound variables, the code of `φ.ex`. -/
+/-- Existential quantification on codes of formulas: from the code of $`\varphi`, which has $`n + 1`
+bound variables, the code of $`\operatorname{ex}(\varphi)`. -/
 protected def ex (c : ℕ) : ℕ :=
   FormulaCode.not (FormulaCode.all (FormulaCode.not c))
 
@@ -251,8 +267,8 @@ universe u v w
 variable {L : Language.{u, v}} {α : Type w} {n : ℕ}
 variable [Encodable α] [Encodable (Σ i, L.Functions i)] [Encodable (Σ i, L.Relations i)]
 
-/-- The code of a bounded formula with `n` bound variables: the natural-number code of the pair
-of `n` and Mathlib's list encoding of the formula. -/
+/-- The code of a bounded formula with {lean}`n` bound variables: the natural-number code of the
+pair of {lean}`n` and Mathlib's list encoding of the formula. -/
 def code (φ : L.BoundedFormula α n) : ℕ :=
   encode (n, φ.listEncode)
 
@@ -274,7 +290,7 @@ theorem code_sigma_injective :
     Function.Injective fun φ : Σ n, L.BoundedFormula α n => φ.2.code :=
   fun _ _ h => listEncode_sigma_injective (congrArg Prod.snd (encode_injective h))
 
-/-- Bounded formulas with `n` bound variables are determined by their codes. -/
+/-- Bounded formulas with {lean}`n` bound variables are determined by their codes. -/
 theorem code_injective : Function.Injective (code : L.BoundedFormula α n → ℕ) :=
   fun φ ψ h => by simpa using code_sigma_injective (a₁ := ⟨n, φ⟩) (a₂ := ⟨n, ψ⟩) h
 

@@ -8,22 +8,26 @@ module
 public import TauCeti.ModelTheory.BackAndForth.AtomicType
 public import Mathlib.ModelTheory.Graph
 public import Mathlib.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple graphs as relational structures
 
-A simple graph `G` is a structure in the language of graphs through Mathlib's `G.structure`; the
-language has a single relation symbol (`FirstOrder.Language.finite_sigma_relations_graph`).
-A graph isomorphism is then an isomorphism of these structures, two graphs are isomorphic exactly
-when their structures are (`SimpleGraph.nonempty_languageEquiv_iff`), and two tuples of vertices
-have the same atomic type exactly when they have the same pattern of equalities and the same pattern
-of adjacencies. These facts reduce back-and-forth computations on concrete graphs to
-statements about vertices and edges.
+A simple graph $`G` is a structure in the language of graphs through Mathlib's
+{name}`SimpleGraph.structure` of $`G`; the language has a single relation symbol
+({forward}`FirstOrder.Language.finite_sigma_relations_graph`). A graph isomorphism is then an
+isomorphism of these structures, two graphs are isomorphic exactly when their structures are
+({forward}`SimpleGraph.nonempty_languageEquiv_iff`), and two tuples of vertices have the same atomic
+type exactly when they have the same pattern of equalities and the same pattern of adjacencies.
+These facts reduce back-and-forth computations on concrete graphs to statements about vertices and
+edges.
 
-An equivalence relation `r` is presented as the graph `SimpleGraph.fromRel r`, and
-`Setoid.sameAtomicType_fromRel_iff` describes atomic types there by equalities and
-`r`-relations. Two such graphs are isomorphic structures exactly when the equivalence relations
-are isomorphic (`Setoid.nonempty_equiv_fromRel_iff`).
+An equivalence relation $`r` is presented as the graph {forward_lean}`SimpleGraph.fromRel r`, and
+{forward}`Setoid.sameAtomicType_fromRel_iff` describes atomic types there by equalities and
+$`r`-relations. Two such graphs are isomorphic structures exactly when the equivalence relations
+are isomorphic ({forward}`Setoid.nonempty_equiv_fromRel_iff`).
 -/
 
 public section
@@ -56,8 +60,8 @@ def Iso.toLanguageEquiv (e : G ≃g H) :
     map_rel' := fun
       | .adj, _ => e.map_rel_iff }
 
-/-- In the structure of a simple graph, the adjacency symbol holds of a pair `xs` exactly when its
-entries `xs 0` and `xs 1` are adjacent. -/
+/-- In the structure of a simple graph, the adjacency symbol holds of a pair {lean}`xs` exactly when
+its entries {lean}`xs 0` and {lean}`xs 1` are adjacent. -/
 @[simp]
 theorem relMap_adj (G : SimpleGraph V) (xs : Fin 2 → V) :
     letI := G.structure

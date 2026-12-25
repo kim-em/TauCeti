@@ -8,20 +8,22 @@ module
 public import TauCeti.ModelTheory.Algebra.Group.Basic
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 
+set_option doc.verso true
+
 /-!
 # Group terms and free-group words
 
-Terms in the group language with named coefficients denote words in the variables and
-coefficient names. A reduced word has a canonical left-associated term representative, and
-translating that term back to a word recovers the original group element. The correspondence is
-a bijection only up to the group axioms: the distinct terms `t * t⁻¹` and `1` denote the same
-word, so the word of a term does not determine the term. In every group,
-evaluation of a term agrees with evaluation of its word. This translates atomic equalities into
-word equations. Words in the variables alone likewise have canonical terms in the group language
-without coefficients, evaluating to the same group elements.
+Terms in the group language with named coefficients denote words in the variables and coefficient
+names. A reduced word has a canonical left-associated term representative, and translating that term
+back to a word recovers the original group element. The correspondence is a bijection only up to the
+group axioms: the distinct terms $`t \cdot t^{-1}` and $`1` denote the same word, so the word of a
+term does not determine the term. In every group, evaluation of a term agrees with evaluation of its
+word. This translates atomic equalities into word equations. Words in the variables alone likewise
+have canonical terms in the group language without coefficients, evaluating to the same group
+elements.
 
 The term–word interpretation follows Kharlampovich and Myasnikov, *Implicit function theorem
-over free groups*, §2.3. Mathlib's `FreeGroup.lift` supplies the universal evaluation map.
+over free groups*, §2.3. Mathlib's {name}`FreeGroup.lift` supplies the universal evaluation map.
 -/
 
 public section
@@ -113,8 +115,8 @@ private theorem toWord_foldl (l : List ((X ⊕ A) × Bool))
 example (t : Language.group[[A]].Term X) : Term.toWord (t * t⁻¹) = 1 := by
   simp
 
-/-- The canonical term of the word of `t * t⁻¹` is the identity term, which is a different term:
-translating a term to a word and back does not recover the term. -/
+/-- The canonical term of the word of $`t \cdot t^{-1}` is the identity term, which is a different
+term: translating a term to a word and back does not recover the term. -/
 theorem Term.ofWord_toWord_ne (t : Language.group[[A]].Term X) :
     Term.ofWord (Term.toWord (t * t⁻¹)) ≠ t * t⁻¹ := by
   simp only [Term.toWord_mul, Term.toWord_inv, mul_inv_cancel, Term.ofWord_one]
@@ -229,11 +231,11 @@ example (a : A) (x : X) :
   simp only [Term.toWord_mul, Term.toWord_inv, Term.toWord_coeff, Term.toWord_var]
   rfl
 
-/-! ### Words without coefficients -/
+/-! ## Words without coefficients -/
 
 /-- A canonical term of the group language without coefficients spelling the reduced word of a
-free-group element: the canonical term `Term.ofWord` with no coefficient names, read in the group
-language through Mathlib's `LEquiv.addEmptyConstants`. -/
+free-group element: the canonical term {name}`Term.ofWord` with no coefficient names, read in the
+group language through Mathlib's {name}`LEquiv.addEmptyConstants`. -/
 noncomputable def wordTerm (w : FreeGroup X) : Language.group.Term X :=
   (LEquiv.addEmptyConstants Language.group Empty).invLHom.onTerm
     (Term.ofWord (A := Empty) (FreeGroup.map Sum.inl w))

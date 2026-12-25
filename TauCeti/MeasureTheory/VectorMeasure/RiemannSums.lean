@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Order.SuccPred.IntervalSucc
 
+set_option doc.verso true
+
 /-!
 # Tagged sums for vector measures
 
@@ -27,7 +29,7 @@ change-of-variables formulas.
 
 ## References
 
-* Philip Protter, *Stochastic Integration and Differential Equations*, second edition,
+* Philip Protter, _Stochastic Integration and Differential Equations_, second edition,
   Chapter I, finite-variation integration.
 -/
 
@@ -97,9 +99,9 @@ theorem norm_sum_min_sub_setIntegral_Ioc_le {n : ℕ} {τ ξ : ℕ → ℝ}
   exact herr.trans (mul_le_mul_of_nonneg_left
     (measureReal_mono (Ioc_subset_Ioc_right ht.2)) (mul_nonneg hε (norm_nonneg B)))
 
-/-- Tagged vector-measure sums clipped at `t` converge uniformly for all `t` in the
+/-- Tagged vector-measure sums clipped at $`t` converge uniformly for all $`t` in the
 horizon. Original tags may be either endpoint or any point of their original cell,
-even if the tag lies after `t` in the last partial cell. -/
+even if the tag lies after $`t` in the last partial cell. -/
 theorem tendstoUniformlyOn_sum_tagged_min_Ioc {ι : Type*} {l : Filter ι} {a b : ℝ}
     (hf : ContinuousOn f (Icc a b)) {n : ι → ℕ} {τ ξ : ι → ℕ → ℝ}
     (hτ : ∀ k, Monotone (τ k)) (h₀ : ∀ k, τ k 0 = a) (hn : ∀ k, τ k (n k) = b)

@@ -8,13 +8,15 @@ module
 public import TauCeti.ModelTheory.BackAndForth.Presentation
 public import TauCeti.ModelTheory.Scott.Sentence
 
+set_option doc.verso true
+
 /-!
 # Models of Scott sentences are potentially isomorphic
 
 The tuple system supplied by a Scott sentence yields a back-and-forth system of finitely
 generated partial equivalences. This conclusion applies to models of arbitrary cardinality,
 not just countable models. It is the potential-isomorphism step in Dana Scott's
-*Logic with denumerably long formulas and finite strings of quantifiers* (1965).
+_Logic with denumerably long formulas and finite strings of quantifiers_ (1965).
 -/
 
 public section

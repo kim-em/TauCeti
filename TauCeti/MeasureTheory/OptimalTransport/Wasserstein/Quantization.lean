@@ -9,50 +9,54 @@ public import TauCeti.MeasureTheory.MeasurableSpace.Metric
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.FiniteSupport
 public import TauCeti.Topology.Compactification.OnePoint.Nhds
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Best `N`-point quantizers
+# Best $`N`-point quantizers
 
-The `N`-point quantization error `TauCeti.wassersteinQuantizationError p N μ` is the infimum of
-the Wasserstein distances from `μ` to the probability measures carried by at most `N` points. This
-file reduces it to a problem about finite sets, and shows that on a proper space the infimum is
-attained.
+The $`N`-point quantization error $`\operatorname{wassersteinQuantizationError}(p, N, \mu)` is the
+infimum of the Wasserstein distances from $`\mu` to the probability measures carried by at most $`N`
+points. This file reduces it to a problem about finite sets, and shows that on a proper space the
+infimum is attained.
 
-For a law `ν` carried by a set `s`, every coupling of `μ` and `ν` moves each point `x` at least as
-far as `s`, so `W_p (μ, ν)` is at least the `L^p (μ)` seminorm of the distance function
-`x ↦ infEDist x s`. When `s` is finite this bound is attained, by pushing `μ` forward along a
-measurable nearest-point projection onto `s` (a Voronoi quantizer). Hence the quantization error is
-the infimum, over nonempty sets `s` of at most `N` points, of `‖infEDist · s‖_{L^p (μ)}`.
+For a law $`\nu` carried by a set $`s`, every coupling of $`\mu` and $`\nu` moves each point $`x` at
+least as far as $`s`, so $`W_p (\mu, \nu)` is at least the $`L^p (\mu)` seminorm of the distance
+function $`x \mapsto \operatorname{infEDist}(x, s)`. When $`s` is finite this bound is attained, by
+pushing $`\mu` forward along a measurable nearest-point projection onto $`s` (a Voronoi quantizer).
+Hence the quantization error is the infimum, over nonempty sets $`s` of at most $`N` points, of
+$`\|\operatorname{infEDist}(\cdot, s)\|_{L^p (\mu)}`.
 
 On a proper pseudometric space, and for a finite exponent, this infimum over finite sets is a
-minimum, for an arbitrary measure `μ`. The argument runs on the compact space of `N`-tuples of
+minimum, for an arbitrary measure $`\mu`. The argument runs on the compact space of $`N`-tuples of
 points of the one-point compactification, where a coordinate at infinity contributes nothing to
-the distance function. The `p`-th power of the objective is lower semicontinuous there, by Fatou's
+the distance function. The $`p`-th power of the objective is lower semicontinuous there, by Fatou's
 lemma along neighbourhood filters, which are countably generated because the one-point
 compactification of a proper space is first countable. A minimising tuple then gives a best set,
 namely its finite coordinates. No rate of decay of the error is claimed, and the exponent
-`p = ∞` is not treated.
+$`p = \infty` is not treated.
 
 ## Main statements
 
-* `TauCeti.eLpNorm_infEDist_le_wassersteinEDist` — the Wasserstein distance from `μ` to a law
-  carried by `s` is at least the `L^p (μ)` seminorm of the distance to `s`;
-* `TauCeti.exists_map_wassersteinEDist_eq_eLpNorm_infEDist` — for a nonempty finite set `s`, a
-  measurable nearest-point projection onto `s` attains this bound;
-* `TauCeti.wassersteinQuantizationError_eq_iInf_eLpNorm_infEDist` — the quantization error as an
-  infimum over sets of at most `N` points;
-* `TauCeti.exists_forall_eLpNorm_infEDist_le` — on a proper space and for a finite exponent, a
-  best set of at most `N` points exists;
-* `TauCeti.exists_map_wassersteinEDist_eq_wassersteinQuantizationError` and
-  `TauCeti.exists_wassersteinEDist_eq_wassersteinQuantizationError` — the existence of a best
-  `N`-point quantizer, as a Voronoi map and as a law carried by at most `N` points.
+* {forward}`TauCeti.eLpNorm_infEDist_le_wassersteinEDist` — the Wasserstein distance from $`\mu` to
+  a law carried by $`s` is at least the $`L^p (\mu)` seminorm of the distance to $`s`;
+* {forward}`TauCeti.exists_map_wassersteinEDist_eq_eLpNorm_infEDist` — for a nonempty finite set
+  $`s`, a measurable nearest-point projection onto $`s` attains this bound;
+* {forward}`TauCeti.wassersteinQuantizationError_eq_iInf_eLpNorm_infEDist` — the quantization error
+  as an infimum over sets of at most $`N` points;
+* {forward}`TauCeti.exists_forall_eLpNorm_infEDist_le` — on a proper space and for a finite
+  exponent, a best set of at most $`N` points exists;
+* {forward}`TauCeti.exists_map_wassersteinEDist_eq_wassersteinQuantizationError` and
+  {forward}`TauCeti.exists_wassersteinEDist_eq_wassersteinQuantizationError` — the existence of a
+  best $`N`-point quantizer, as a Voronoi map and as a law carried by at most $`N` points.
 
 ## References
 
-* S. Graf and H. Luschgy, *Foundations of Quantization for Probability Distributions*, Lecture
+* S. Graf and H. Luschgy, _Foundations of Quantization for Probability Distributions_, Lecture
   Notes in Mathematics 1730, Springer 2000, Chapter I, Lemma 3.4 for the reduction to finite
   sets and Theorem 4.12 for the existence of optimal quantizers.
-* G. Pagès, *Introduction to vector quantization and its applications for numerics*,
+* G. Pagès, _Introduction to vector quantization and its applications for numerics_,
   ESAIM Proc. Surveys 48 (2015), 29--79, §2.
 -/
 
@@ -73,10 +77,11 @@ section Voronoi
 
 variable [MeasurableSpace X] [PseudoEMetricSpace X] [OpensMeasurableSpace X] {μ ν : Measure X}
 
-/-- **The distance to the carrier bounds the Wasserstein distance from below.** If `ν` is carried
-by `s`, then under every coupling of `μ` and `ν` each point `x` is transported into `s`, so at
-least the distance `infEDist x s`. Hence `W_p (μ, ν)` is at least the `L^p (μ)` seminorm of
-`x ↦ infEDist x s`. -/
+/-- *The distance to the carrier bounds the Wasserstein distance from below.* If {lean}`ν` is
+carried by {lean}`s`, then under every coupling of {lean}`μ` and {lean}`ν` each point $`x` is
+transported into {lean}`s`, so at least the distance $`\operatorname{infEDist}(x, s)`. Hence
+$`W_p (\mu, \nu)` is at least the $`L^p (\mu)` seminorm of
+$`x \mapsto \operatorname{infEDist}(x, s)`. -/
 theorem eLpNorm_infEDist_le_wassersteinEDist {s : Set X} (hν : ∀ᵐ y ∂ν, y ∈ s) (p : ℝ≥0∞) :
     eLpNorm (fun x ↦ infEDist x s) p μ ≤ wassersteinEDist p μ ν := by
   refine le_wassersteinEDist fun π hπ ↦ ?_
@@ -100,10 +105,11 @@ theorem wassersteinEDist_map_eq_eLpNorm_infEDist
 
 variable [MeasurableSingletonClass X]
 
-/-- **The Voronoi quantizer.** For a nonempty finite set `s`, pushing `μ` forward along a
-measurable nearest-point projection `T` onto `s` gives the law carried by `s` closest to `μ`: its
-Wasserstein distance to `μ` is exactly the `L^p (μ)` seminorm of the distance to `s`, the lower
-bound `TauCeti.eLpNorm_infEDist_le_wassersteinEDist` for every law carried by `s`. -/
+/-- *The Voronoi quantizer.* For a nonempty finite set {lean}`s`, pushing {lean}`μ` forward along a
+measurable nearest-point projection $`T` onto {lean}`s` gives the law carried by {lean}`s` closest
+to {lean}`μ`: its Wasserstein distance to {lean}`μ` is exactly the $`L^p (\mu)` seminorm of the
+distance to {lean}`s`, the lower bound {name}`TauCeti.eLpNorm_infEDist_le_wassersteinEDist` for
+every law carried by {lean}`s`. -/
 theorem exists_map_wassersteinEDist_eq_eLpNorm_infEDist
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) {s : Finset X} (hs : s.Nonempty)
     (μ : Measure X) (p : ℝ≥0∞) :
@@ -113,9 +119,9 @@ theorem exists_map_wassersteinEDist_eq_eLpNorm_infEDist
   exact ⟨T, hT, hTs, wassersteinEDist_map_eq_eLpNorm_infEDist hd hT.aemeasurable
     s.measurableSet hTs hTd p⟩
 
-/-- **The quantization error as a problem on finite sets.** For a probability measure `μ`, the
-`N`-point quantization error is the infimum, over the nonempty sets `s` of at most `N` points, of
-the `L^p (μ)` seminorm of the distance to `s`. -/
+/-- *The quantization error as a problem on finite sets.* For a probability measure {lean}`μ`, the
+{lean}`N`-point quantization error is the infimum, over the nonempty sets $`s` of at most {lean}`N`
+points, of the $`L^p (\mu)` seminorm of the distance to $`s`. -/
 theorem wassersteinQuantizationError_eq_iInf_eLpNorm_infEDist
     (hd : Measurable fun z : X × X ↦ edist z.1 z.2) [IsProbabilityMeasure μ] (p : ℝ≥0∞)
     (N : ℕ) :
@@ -141,14 +147,14 @@ section Existence
 
 /-! ### Existence on a proper space
 
-A tuple `b : Fin N → OnePoint X` stands for the finite set of its coordinates that lie in `X`;
-coordinates at infinity are discarded. The distance from `x` to that set is the minimum over `i`
-of the extended distance from `x` to `b i`, with value `⊤` at infinity, and on a proper space this
-extended distance is continuous on the one-point compactification. -/
+A tuple $`b` : {lean}`Fin N → OnePoint X` stands for the finite set of its coordinates that lie in
+$`X`; coordinates at infinity are discarded. The distance from $`x` to that set is the minimum over
+$`i` of the extended distance from $`x` to $`b(i)`, with value {lean}`(⊤ : ℝ≥0∞)` at infinity, and
+on a proper space this extended distance is continuous on the one-point compactification. -/
 
 open scoped Classical in
 /-- The finite set of the coordinates of a tuple of points of the one-point compactification that
-lie in `X`. -/
+lie in {lean}`X`. -/
 private def finitePart (b : Fin N → OnePoint X) : Finset X :=
   (Finset.univ.image b).preimage (↑) OnePoint.coe_injective.injOn
 
@@ -164,8 +170,8 @@ private theorem card_finitePart_le (b : Fin N → OnePoint X) : (finitePart b).c
           simp [← hi]) OnePoint.coe_injective.injOn
     _ ≤ N := Finset.card_image_le.trans (by simp)
 
-/-- Every set of at most `N` points is the finite part of some tuple: list its points and fill the
-remaining coordinates with the point at infinity. -/
+/-- Every set of at most {lean}`N` points is the finite part of some tuple: list its points and fill
+the remaining coordinates with the point at infinity. -/
 private theorem exists_finitePart_eq {s : Finset X} (hs : s.card ≤ N) :
     ∃ b : Fin N → OnePoint X, finitePart b = s := by
   refine ⟨fun i ↦
@@ -210,10 +216,11 @@ private theorem lowerSemicontinuous_lintegral_infEDist_finitePart (μ : Measure 
     _ ≤ _ := lintegral_liminf_le fun b' ↦
         (ENNReal.continuous_rpow_const.comp continuous_infEDist).measurable
 
-/-- **Existence of a best set of at most `N` points.** On a proper pseudometric space, for a finite
-exponent `p`, every measure `μ` and `N ≠ 0`, some nonempty set `s` of at most `N` points
-minimises the `L^p (μ)` seminorm of the distance to `s` among all such sets. The measure need not
-be finite, nor have a finite moment: if every set gives the value `⊤`, every set is a minimiser. -/
+/-- *Existence of a best set of at most {lean}`N` points.* On a proper pseudometric space, for a
+finite exponent {lean}`p`, every measure {lean}`μ` and $`N \ne 0`, some nonempty set $`s` of at most
+{lean}`N` points minimises the $`L^p (\mu)` seminorm of the distance to $`s` among all such sets.
+The measure need not be finite, nor have a finite moment: if every set gives the value
+{lean}`(⊤ : ℝ≥0∞)`, every set is a minimiser. -/
 theorem exists_forall_eLpNorm_infEDist_le [Nonempty X] (hp_top : p ≠ ∞) (hN : N ≠ 0)
     (μ : Measure X) :
     ∃ s : Finset X, s.Nonempty ∧ s.card ≤ N ∧ ∀ t : Finset X, t.Nonempty → t.card ≤ N →
@@ -250,10 +257,11 @@ theorem exists_forall_eLpNorm_infEDist_le [Nonempty X] (hp_top : p ≠ ∞) (hN 
 
 variable [MeasurableSingletonClass X]
 
-/-- **Existence of a best `N`-point quantizer.** On a proper pseudometric space with measurable
-singletons, for a finite exponent `p`, a probability measure `μ` and `N ≠ 0`, the `N`-point
-quantization error is attained by the pushforward of `μ` along a measurable map with values in
-a set of at most `N` points, namely a nearest-point projection onto a best such set. -/
+/-- *Existence of a best {lean}`N`-point quantizer.* On a proper pseudometric space with measurable
+singletons, for a finite exponent {lean}`p`, a probability measure {lean}`μ` and $`N \ne 0`, the
+{lean}`N`-point quantization error is attained by the pushforward of {lean}`μ` along a measurable
+map with values in a set of at most {lean}`N` points, namely a nearest-point projection onto a best
+such set. -/
 theorem exists_map_wassersteinEDist_eq_wassersteinQuantizationError (hp_top : p ≠ ∞)
     (hN : N ≠ 0) (μ : Measure X) [IsProbabilityMeasure μ] :
     ∃ (s : Finset X) (T : X → X), s.card ≤ N ∧ Measurable T ∧ (∀ x, T x ∈ s) ∧
@@ -267,10 +275,10 @@ theorem exists_map_wassersteinEDist_eq_wassersteinQuantizationError (hp_top : p 
   exact le_antisymm (le_iInf₂ fun t ht ↦ le_iInf fun htN ↦ hmin t ht htN)
     (iInf₂_le_of_le s hs (iInf_le _ hsN))
 
-/-- **The quantization error is attained.** On a proper pseudometric space with measurable
-singletons, for a finite exponent `p`, a probability measure `μ` and `N ≠ 0`, some probability
-measure carried by at most `N` points is at Wasserstein distance from `μ` exactly the `N`-point
-quantization error. -/
+/-- *The quantization error is attained.* On a proper pseudometric space with measurable singletons,
+for a finite exponent {lean}`p`, a probability measure {lean}`μ` and $`N \ne 0`, some probability
+measure carried by at most {lean}`N` points is at Wasserstein distance from {lean}`μ` exactly the
+{lean}`N`-point quantization error. -/
 theorem exists_wassersteinEDist_eq_wassersteinQuantizationError (hp_top : p ≠ ∞)
     (hN : N ≠ 0) (μ : Measure X) [IsProbabilityMeasure μ] :
     ∃ ν : Measure X, IsProbabilityMeasure ν ∧

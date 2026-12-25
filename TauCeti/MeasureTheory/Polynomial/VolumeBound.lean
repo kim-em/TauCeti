@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Height.RationalSubspace.PolynomialPath
 public import TauCeti.MeasureTheory.Polynomial.Norm
 import TauCeti.NumberTheory.Height.RationalSubspace.Marked
 
+set_option doc.verso true
+
 /-!
 # Short integer vectors along polynomial paths
 
@@ -19,7 +21,7 @@ except on a prescribed small fraction of the interval.
 The assertion also applies to paths through the identity, where the
 integer minors give the required lower bound in every dimension.
 
-The threshold `α` is existential. The explicit power law remains open here.
+The threshold $`\alpha` is existential. The explicit power law remains open here.
 The argument follows Kleinbock and Margulis, *Flows on homogeneous spaces and Diophantine
 approximation on manifolds* (1998), Theorems 4.1 and 5.2.
 -/
@@ -33,11 +35,11 @@ namespace TauCeti.Polynomial
 
 variable {ε ρ : ℝ}
 
-/-- For fixed dimension, degree bound `d`, `ε > 0` and `ρ > 0`, there is a threshold `α > 0`.
-Suppose each nonzero rational subspace reaches height at least `ρ` along the polynomial
-path `Q` at some time in `[a, b]`. This time can depend on the subspace. The times in
-`[a, b]` when some nonzero integer vector `x` satisfies `‖Q t x‖ < α` have measure at
-most `ε * (b - a)` on each nonempty interval. -/
+/-- For fixed dimension, degree bound {lean}`d`, $`\varepsilon > 0` and $`\rho > 0`, there is a
+threshold $`\alpha > 0`. Suppose each nonzero rational subspace reaches height at least {lean}`ρ`
+along the polynomial path $`Q` at some time in $`[a, b]`. This time can depend on the subspace. The
+times in $`[a, b]` when some nonzero integer vector $`x` satisfies $`\|Q t x\| < \alpha` have
+measure at most $`\varepsilon \cdot (b - a)` on each nonempty interval. -/
 theorem exists_volume_norm_lt_le_of_rationalSubspaceHeight (ι : Type*) [Fintype ι] [LinearOrder ι]
     (d : ℕ)
     (hε : 0 < ε) (hρ : 0 < ρ) :
@@ -68,9 +70,10 @@ theorem exists_volume_norm_lt_le_of_rationalSubspaceHeight (ι : Type*) [Fintype
   rw [Real.volume_Icc, ENNReal.ofReal_of_nonpos (sub_nonpos.mpr (le_of_not_gt hab))]
   exact bot_le
 
-/-- For every `ε > 0` there is an `α > 0` for all polynomial paths `Q` of degree at most `d`
-that pass through the identity in `[a, b]`. The times in this interval when some nonzero
-integer vector `x` satisfies `‖Q t x‖ < α` have measure at most `ε * (b - a)`. -/
+/-- For every $`\varepsilon > 0` there is an $`\alpha > 0` for all polynomial paths $`Q` of degree
+at most {lean}`d` that pass through the identity in $`[a, b]`. The times in this interval when some
+nonzero integer vector $`x` satisfies $`\|Q t x\| < \alpha` have measure at most
+$`\varepsilon \cdot (b - a)`. -/
 theorem exists_volume_norm_lt_le_of_eq_id (ι : Type*) [Fintype ι] (d : ℕ) (hε : 0 < ε) :
     ∃ α : ℝ, 0 < α ∧ ∀ (Q : ℝ → (ι → ℝ) →ₗ[ℝ] (ι → ℝ)),
       (∀ x, IsPolynomialPath d (fun t ↦ Q t x)) → ∀ {a b : ℝ},

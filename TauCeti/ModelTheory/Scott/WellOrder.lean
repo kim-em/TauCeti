@@ -8,42 +8,46 @@ module
 public import Mathlib.SetTheory.Cardinal.Aleph
 public import TauCeti.ModelTheory.Order
 public import TauCeti.ModelTheory.Scott.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Well-orders of a fixed order type are `Lω₁ω`-definable but not first-order axiomatizable
+# Well-orders of a fixed order type are $`L_{\omega_1\omega}`-definable but not first-order
+axiomatizable
 
-By Scott's isomorphism theorem every countable order `M` has an `Lω₁ω` sentence, in the language
-of orders, whose countable models are exactly the orders isomorphic to `M`. When `M` is a
-well-order, for example `o.ToType` for a countable ordinal `o`, these are exactly the countable
-well-orders of the order type of `M`.
+By Scott's isomorphism theorem every countable order $`M` has an $`L_{\omega_1\omega}` sentence, in
+the language of orders, whose countable models are exactly the orders isomorphic to $`M`. When $`M`
+is a well-order, for example {name}`Ordinal.ToType` of $`o` for a countable ordinal $`o`, these are
+exactly the countable well-orders of the order type of $`M`.
 
 For an infinite well-order this cannot be done in first-order logic, even by a theory with
 infinitely many sentences: by
-`FirstOrder.Language.exists_countable_elementarilyEquivalent_not_wellFoundedLT`, every infinite
-linear order is elementarily equivalent to a countable linear order that is not well-ordered.
-Hence, by `TauCeti.not_exists_theory_model_iff_nonempty_orderIso`, for an infinite countable
-well-order `M` no first-order theory has, among countable linear orders, exactly the copies of `M`
-as its models.
+{name}`FirstOrder.Language.exists_countable_elementarilyEquivalent_not_wellFoundedLT`, every
+infinite linear order is elementarily equivalent to a countable linear order that is not
+well-ordered. Hence, by {name}`TauCeti.not_exists_theory_model_iff_nonempty_orderIso`, for an
+infinite countable well-order $`M` no first-order theory has, among countable linear orders, exactly
+the copies of $`M` as its models.
 
 ## Main definitions
 
-* `Ordinal.ordinalScottSentence`: the canonical Scott sentence of a countable ordinal in the
-  language of orders.
+* {forward}`Ordinal.ordinalScottSentence`: the canonical Scott sentence of a countable ordinal in
+  the language of orders.
 
 ## Main results
 
-* `TauCeti.realize_ordinalScottSentence_iff`: the countable models of the Scott sentence of a
-  countable ordinal are exactly the orders isomorphic to that ordinal.
+* {forward}`TauCeti.realize_ordinalScottSentence_iff`: the countable models of the Scott sentence of
+  a countable ordinal are exactly the orders isomorphic to that ordinal.
 
-* `TauCeti.exists_sentenceω_realize_iff_nonempty_orderIso`: every countable order has an `Lω₁ω`
-  sentence true in exactly the countable orders isomorphic to it.
+* {forward}`TauCeti.exists_sentenceω_realize_iff_nonempty_orderIso`: every countable order has an
+  $`L_{\omega_1\omega}` sentence true in exactly the countable orders isomorphic to it.
 
 ## References
 
-* Dana Scott, *Logic with denumerably long formulas and finite strings of quantifiers*, in
-  *The Theory of Models*, 1965.
-* H. Jerome Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971.
-* David Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016.
+* Dana Scott, _Logic with denumerably long formulas and finite strings of quantifiers_, in
+  _The Theory of Models_, 1965.
+* H. Jerome Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971.
+* David Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016.
 -/
 
 public section
@@ -56,7 +60,8 @@ namespace Ordinal
 
 open TauCeti
 
-/-- The Scott sentence of a countable ordinal `β`, as a well-order in the language of orders. -/
+/-- The Scott sentence of a countable ordinal {lean}`β`, as a well-order in the language of orders.
+-/
 noncomputable def ordinalScottSentence (β : Ordinal.{w}) (hβ : β < ω₁) :
     Language.order.Sentenceω :=
   letI := orderStructure β.ToType
@@ -85,8 +90,8 @@ theorem realize_ordinalScottSentence_self {β : Ordinal.{w}} (hβ : β < ω₁) 
   rw [ordinalScottSentence_def]
   exact realize_scottSentence_self _
 
-/-- The Scott sentence of a countable ordinal `β` holds in a countable ordered structure, in any
-universe, exactly when that structure is order-isomorphic to `β`. -/
+/-- The Scott sentence of a countable ordinal {lean}`β` holds in a countable ordered structure, in
+any universe, exactly when that structure is order-isomorphic to {lean}`β`. -/
 @[simp]
 theorem realize_ordinalScottSentence_iff {β : Ordinal.{w}} (hβ : β < ω₁) (N : Type w')
     [Language.order.Structure N] [LE N] [Language.order.OrderedStructure N] [Countable N] :
@@ -98,10 +103,11 @@ theorem realize_ordinalScottSentence_iff {β : Ordinal.{w}} (hβ : β < ω₁) (
   let := StrongHomClass.toOrderIsoClass Language.order β.ToType N (β.ToType ≃[Language.order] N)
   exact ⟨OrderIso.ofClass e⟩
 
-/-- Every countable order `M` has an `Lω₁ω` sentence in the language of orders that holds in a
-countable order, in any universe, exactly when that order is isomorphic to `M`. For a countable
-well-order `M`, such as `o.ToType` for an ordinal `o < ω₁`, its countable models are exactly the
-well-orders of the order type of `M`. -/
+/-- Every countable order {lean}`M` has an $`L_{\omega_1\omega}` sentence in the language of orders
+that holds in a countable order, in any universe, exactly when that order is isomorphic to
+{lean}`M`. For a countable well-order {lean}`M`, such as {name}`Ordinal.ToType` of $`o` for an
+ordinal $`o < \omega_1`, its countable models are exactly the well-orders of the order type of
+{lean}`M`. -/
 theorem exists_sentenceω_realize_iff_nonempty_orderIso (M : Type w) [LE M] [Countable M] :
     ∃ σ : Language.order.Sentenceω, ∀ (N : Type w') [Language.order.Structure N] [LE N]
       [Language.order.OrderedStructure N] [Countable N],

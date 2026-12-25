@@ -8,17 +8,21 @@ module
 public import TauCeti.ModelTheory.BackAndForth.ExtensionPair
 public import TauCeti.ModelTheory.Scott.Rank
 
+set_option doc.verso true
+
 /-!
 # Internal Scott rank of structures with the self-extension property
 
-If every finitely generated partial automorphism of a relational structure `M` extends to any
-given element, that is `Language.IsExtensionPair M M`, then two tuples of `M` with the same atomic
-type are back-and-forth equivalent at every level. Hence `M` stabilizes internally at zero, every
-tuple has orbit rank zero, and the internal Scott rank of `M` is one, the least possible value.
+If every finitely generated partial automorphism of a relational structure $`M` extends to any given
+element, that is {name (full := FirstOrder.Language.IsExtensionPair)}`Language.IsExtensionPair` for
+$`M` and $`M`, then two tuples of $`M` with the same atomic type are back-and-forth equivalent at
+every level. Hence $`M` stabilizes internally at zero, every tuple has orbit rank zero, and the
+internal Scott rank of $`M` is one, the least possible value.
 
 For countably generated structures the hypothesis is ultrahomogeneity (Mathlib's
-`isUltrahomogeneous_iff_IsExtensionPair`); it also holds for dense linear orders without endpoints
-of every cardinality. No countability is assumed.
+{name (scope := "Mathlib.ModelTheory.Fraisse")}`FirstOrder.Language.isUltrahomogeneous_iff_IsExtensionPair`);
+it also holds for dense linear orders without endpoints of every cardinality. No countability is
+assumed.
 -/
 
 public section

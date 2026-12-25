@@ -7,22 +7,30 @@ module
 
 public import TauCeti.ModelTheory.Complexity
 public import TauCeti.ModelTheory.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Instances and depth of first-order formulas
 
-In Mathlib's first-order syntax, a formula `φ : L.BoundedFormula α k` has free variables in `α`
-and `k` bound positions, the quantifier `∀'` binding the last one. The *instance* `φ.inst ts` of
-`φ` at a tuple `ts : Fin k → L.Term α` replaces the bound positions by the terms and keeps the free
-variables. Since bound variables are positions rather than names, no variable of the terms can be
-captured, and no renaming is needed. Instances are the formulas that the quantifier rules of a
-sequent calculus put into their premises: from `∀'φ` the left rule passes to `φ.inst ![t]`.
+In Mathlib's first-order syntax, a formula $`\varphi` of type
+{name}`FirstOrder.Language.BoundedFormula` over $`L`, $`\alpha` and $`k` has free variables in
+$`\alpha` and $`k` bound positions, the quantifier {name}`FirstOrder.Language.BoundedFormula.all`
+binding the last one. The _instance_ $`\operatorname{inst}(\varphi, ts)` of $`\varphi` at a tuple
+$`ts`, a function from $`\operatorname{Fin}(k)` to the terms {name}`FirstOrder.Language.Term` over
+$`L` and $`\alpha` replaces the bound positions by the terms and keeps the free variables. Since
+bound variables are positions rather than names, no variable of the terms can be captured, and no
+renaming is needed. Instances are the formulas that the quantifier rules of a sequent calculus put
+into their premises: from $`\forall' \varphi` the left rule passes to
+$`\operatorname{inst}(\varphi, [t])`.
 
-The *depth* of a formula counts nested implications and universal quantifiers, atomic formulas
-and `⊥` having depth `0`. Since Mathlib defines negation, disjunction, conjunction and the
-existential quantifier through implication, `⊥` and `∀'`, these connectives cost depth. Depth is
-the measure on cut formulas that drives syntactic cut elimination; it is Gallier's degree of a
-formula, adapted to these primitives.
+The _depth_ of a formula counts nested implications and universal quantifiers, atomic formulas and
+$`\bot` having depth $`0`. Since Mathlib defines negation, disjunction, conjunction and the
+existential quantifier through implication, $`\bot` and
+{name}`FirstOrder.Language.BoundedFormula.all`, these connectives cost depth. Depth is the measure
+on cut formulas that drives syntactic cut elimination; it is Gallier's degree of a formula, adapted
+to these primitives.
 
 This file computes the meaning, the free variables, the depth and the complexity class of an
 instance, and shows that instances commute with substitution of terms for free variables. It also
@@ -31,43 +39,48 @@ to state the subformula property of cut-free LK derivations.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormula.inst`: the instance of a formula at a tuple of terms.
-* `FirstOrder.Language.BoundedFormula.depth`: the depth of a formula.
-* `TauCeti.SequentCalculus.IsSubformulaInstance`: closure under implication sides and universal
-  instantiation using `FirstOrder.Language.BoundedFormula.inst`.
+* {forward}`FirstOrder.Language.BoundedFormula.inst`: the instance of a formula at a tuple of terms.
+* {forward}`FirstOrder.Language.BoundedFormula.depth`: the depth of a formula.
+* {forward}`TauCeti.SequentCalculus.IsSubformulaInstance`: closure under implication sides and
+  universal instantiation using {forward}`FirstOrder.Language.BoundedFormula.inst`.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.realize_inst`: an instance holds under an assignment exactly
-  when the formula holds with the values of the terms at the bound positions.
-* `FirstOrder.Language.BoundedFormula.realize_inst₁`: the same for an instance at a single term.
-* `FirstOrder.Language.BoundedFormula.subst_inst`: substituting terms for the free variables of
-  an instance gives the instance of the substituted formula at the substituted terms.
-* `FirstOrder.Language.BoundedFormula.subst_inst₁`: the same for an instance at a single term.
-* `FirstOrder.Language.BoundedFormula.subst_update_inst_var`: substituting in the instance of a
-  formula at a variable that is not free in it, along a substitution updated at that variable.
-* `FirstOrder.Language.BoundedFormula.mem_freeVarFinset_inst`: the free variables of an instance
-  are those of the formula together with those of the terms at the bound positions that occur in
-  the formula.
-* `FirstOrder.Language.BoundedFormula.depth_inst`: an instance has the depth of the formula.
-* `FirstOrder.Language.BoundedFormula.IsAtomic.inst`,
-  `FirstOrder.Language.BoundedFormula.IsQF.inst`,
-  `FirstOrder.Language.BoundedFormula.IsEqualityFree.inst`: instances of atomic, quantifier-free
-  and equality-free formulas are atomic, quantifier-free and equality-free.
-* `FirstOrder.Language.LHom.onFormula_inst`, `FirstOrder.Language.LHom.onFormula_inst_single`,
-  `FirstOrder.Language.LHom.depth_onBoundedFormula` and `FirstOrder.Language.LHom.depth_onFormula`:
-  a language map commutes with instances and keeps the depth.
+* {forward}`FirstOrder.Language.BoundedFormula.realize_inst`: an instance holds under an assignment
+  exactly when the formula holds with the values of the terms at the bound positions.
+* {forward}`FirstOrder.Language.BoundedFormula.realize_inst₁`: the same for an instance at a single
+  term.
+* {forward}`FirstOrder.Language.BoundedFormula.subst_inst`: substituting terms for the free
+  variables of an instance gives the instance of the substituted formula at the substituted terms.
+* {forward}`FirstOrder.Language.BoundedFormula.subst_inst₁`: the same for an instance at a single
+  term.
+* {forward}`FirstOrder.Language.BoundedFormula.subst_update_inst_var`: substituting in the instance
+  of a formula at a variable that is not free in it, along a substitution updated at that variable.
+* {forward}`FirstOrder.Language.BoundedFormula.mem_freeVarFinset_inst`: the free variables of an
+  instance are those of the formula together with those of the terms at the bound positions that
+  occur in the formula.
+* {forward}`FirstOrder.Language.BoundedFormula.depth_inst`: an instance has the depth of the
+  formula.
+* {forward}`FirstOrder.Language.BoundedFormula.IsAtomic.inst`,
+  {forward}`FirstOrder.Language.BoundedFormula.IsQF.inst`,
+  {forward}`FirstOrder.Language.BoundedFormula.IsEqualityFree.inst`: instances of atomic,
+  quantifier-free and equality-free formulas are atomic, quantifier-free and equality-free.
+* {forward}`FirstOrder.Language.LHom.onFormula_inst`,
+  {forward}`FirstOrder.Language.LHom.onFormula_inst_single`,
+  {forward}`FirstOrder.Language.LHom.depth_onBoundedFormula` and
+  {forward}`FirstOrder.Language.LHom.depth_onFormula`: a language map commutes with instances and
+  keeps the depth.
 
-* `TauCeti.SequentCalculus.IsSubformulaInstance.least`: the closure is contained in every
+* {forward}`TauCeti.SequentCalculus.IsSubformulaInstance.least`: the closure is contained in every
   predicate containing the seeds and closed under both operations.
-* `TauCeti.SequentCalculus.IsSubformulaInstance.trans` and
-  `TauCeti.SequentCalculus.IsSubformulaInstance.mono`: transport between seed sets.
-* `IsSubformulaInstance.isSubformulaInstance_setOf_isSubformulaInstance_iff`:
+* {forward}`TauCeti.SequentCalculus.IsSubformulaInstance.trans` and
+  {forward}`TauCeti.SequentCalculus.IsSubformulaInstance.mono`: transport between seed sets.
+* {forward (full := TauCeti.SequentCalculus.IsSubformulaInstance.isSubformulaInstance_setOf_isSubformulaInstance_iff)}`IsSubformulaInstance.isSubformulaInstance_setOf_isSubformulaInstance_iff`:
   taking subformula instances of the closure adds no formulas.
 
 ## References
 
-* Jean H. Gallier, *Logic for Computer Science: Foundations of Automatic Theorem Proving*, second
+* Jean H. Gallier, _Logic for Computer Science: Foundations of Automatic Theorem Proving_, second
   edition, Dover, 2015, Definition 6.4.3 (the degree of a formula).
 -/
 
@@ -79,9 +92,10 @@ variable {L : Language} {α β : Type*} {n k : ℕ}
 
 /-! ### Instances -/
 
-/-- The instance of a formula `φ` with `k` bound positions at a tuple `ts` of `k` terms: each bound
-position `i` is replaced by the term `ts i`, and the free variables are kept. For one bound
-position this is the formula usually written `φ[t]`. -/
+/-- The instance of a formula {lean}`φ` with {lean}`k` bound positions at a tuple {lean}`ts` of
+{lean}`k` terms: each bound position $`i` is replaced by the term $`\operatorname{ts}(i)`, and the
+free variables are kept. For one bound position this is the formula usually written $`\varphi[t]`.
+-/
 def inst (φ : L.BoundedFormula α k) (ts : Fin k → L.Term α) : L.Formula α :=
   φ.toFormula.subst (Sum.elim Term.var ts)
 
@@ -187,8 +201,9 @@ theorem subst_inst₁ (φ : L.BoundedFormula α 1) (t : L.Term α) (f : α → L
   rw [Subsingleton.elim i 0]
   simp
 
-/-- Substituting along a substitution updated at a variable `a` that is not free in `φ` sends the
-instance of `φ` at `a` to the instance of the substituted formula at the new value of `a`. -/
+/-- Substituting along a substitution updated at a variable {lean}`a` that is not free in {lean}`φ`
+sends the instance of {lean}`φ` at {lean}`a` to the instance of the substituted formula at the new
+value of {lean}`a`. -/
 theorem subst_update_inst_var [DecidableEq α] {φ : L.BoundedFormula α 1} {f : α → L.Term β}
     {a : α} (t : L.Term β) (h : a ∉ φ.freeVarFinset) :
     (φ.inst ![Term.var a]).subst (Function.update f a t) = (φ.subst f).inst ![t] := by
@@ -208,8 +223,8 @@ theorem mem_freeVarFinset_inst [DecidableEq α] (φ : L.BoundedFormula α k)
 
 /-! ### Depth -/
 
-/-- The depth of a formula: `0` for `⊥` and atomic formulas, one more than the larger depth of the
-two sides for an implication, and one more than the depth of the body for a universal
+/-- The depth of a formula: $`0` for $`\bot` and atomic formulas, one more than the larger depth of
+the two sides for an implication, and one more than the depth of the body for a universal
 quantifier. -/
 def depth : ∀ {n}, L.BoundedFormula α n → ℕ
   | _, falsum => 0
@@ -252,7 +267,7 @@ theorem depth_all (φ : L.BoundedFormula α (n + 1)) : φ.all.depth = φ.depth +
 theorem depth_bot : (⊥ : L.BoundedFormula α n).depth = 0 :=
   (rfl)
 
-/-- Negation `¬φ`, which is `φ → ⊥`, adds one to the depth. -/
+/-- Negation $`\neg\varphi`, which is $`\varphi \to \bot`, adds one to the depth. -/
 @[simp]
 theorem depth_not (φ : L.BoundedFormula α n) : φ.not.depth = φ.depth + 1 := by
   simp [BoundedFormula.not]
@@ -261,24 +276,25 @@ theorem depth_not (φ : L.BoundedFormula α n) : φ.not.depth = φ.depth + 1 := 
 theorem depth_top : (⊤ : L.BoundedFormula α n).depth = 1 := by
   simp [top_def]
 
-/-- Disjunction `φ ⊔ ψ`, which is `¬φ → ψ`. -/
+/-- Disjunction $`\varphi \sqcup \psi`, which is $`\neg\varphi \to \psi`. -/
 @[simp]
 theorem depth_sup (φ ψ : L.BoundedFormula α n) :
     (φ ⊔ ψ).depth = max (φ.depth + 1) ψ.depth + 1 := by
   simp [sup_def]
 
-/-- Conjunction `φ ⊓ ψ`, which is `¬(φ → ¬ψ)`. -/
+/-- Conjunction $`\varphi \sqcap \psi`, which is $`\neg(\varphi \to \neg\psi)`. -/
 @[simp]
 theorem depth_inf (φ ψ : L.BoundedFormula α n) :
     (φ ⊓ ψ).depth = max φ.depth (ψ.depth + 1) + 2 := by
   simp [inf_def]
 
-/-- The existential quantifier `∃'φ`, which is `¬∀'¬φ`, adds three to the depth. -/
+/-- The existential quantifier {lean}`∃'φ`, which is {lean}`φ.not.all.not`, adds three to the depth.
+-/
 @[simp]
 theorem depth_ex (φ : L.BoundedFormula α (n + 1)) : φ.ex.depth = φ.depth + 3 := by
   simp [BoundedFormula.ex]
 
-/-- Atomic formulas have depth `0`. -/
+/-- Atomic formulas have depth $`0`. -/
 theorem IsAtomic.depth_eq_zero {φ : L.BoundedFormula α n} (h : φ.IsAtomic) : φ.depth = 0 := by
   cases h <;> simp
 
@@ -367,7 +383,7 @@ theorem onFormula_inst (φ : L.BoundedFormula α k) (ts : Fin k → L.Term α) :
   cases x <;> rfl
 
 /-- A language map sends the instance of a formula at a single term to the instance of the
-mapped formula at the mapped term. Not a simp lemma: `onFormula_inst` already rewrites its
+mapped formula at the mapped term. Not a simp lemma: {name}`onFormula_inst` already rewrites its
 left-hand side. -/
 theorem onFormula_inst_single (φ : L.BoundedFormula α 1) (t : L.Term α) :
     g.onFormula (φ.inst ![t]) = (g.onBoundedFormula φ).inst ![g.onTerm t] := by
@@ -397,21 +413,21 @@ open FirstOrder Language BoundedFormula
 
 variable {L : Language}
 
-/-- `IsSubformulaInstance S` is the least predicate containing `S` closed under taking either
-side of an implication and instantiating the body of a universal formula at any term. -/
+/-- {lean}`IsSubformulaInstance S` is the least predicate containing {lean}`S` closed under taking
+either side of an implication and instantiating the body of a universal formula at any term. -/
 inductive IsSubformulaInstance {α : Type*} (S : Set (L.Formula α)) : L.Formula α → Prop
-  /-- Each formula of `S` is a subformula instance of `S`. -/
+  /-- Each formula of {lean}`S` is a subformula instance of {lean}`S`. -/
   | mem {φ} : φ ∈ S → IsSubformulaInstance S φ
-  /-- Take the antecedent of a subformula instance `φ → ψ`. -/
+  /-- Take the antecedent of a subformula instance $`\varphi \to \psi`. -/
   | imp_left {φ ψ : L.Formula α} : IsSubformulaInstance S (φ.imp ψ) → IsSubformulaInstance S φ
-  /-- Take the consequent of a subformula instance `φ → ψ`. -/
+  /-- Take the consequent of a subformula instance $`\varphi \to \psi`. -/
   | imp_right {φ ψ : L.Formula α} : IsSubformulaInstance S (φ.imp ψ) → IsSubformulaInstance S ψ
-  /-- Instantiate the body of a subformula instance `∀′φ` at a term `t`. -/
+  /-- Instantiate the body of a subformula instance {lean}`φ.all` at a term {lean}`t`. -/
   | all_inst {φ : L.BoundedFormula α 1} (t : L.Term α) :
       IsSubformulaInstance S φ.all → IsSubformulaInstance S (φ.inst ![t])
 
-/-- A predicate containing `S` and closed under implication projections and universal
-instantiation contains every subformula instance of `S`. -/
+/-- A predicate containing {lean}`S` and closed under implication projections and universal
+instantiation contains every subformula instance of {lean}`S`. -/
 theorem IsSubformulaInstance.least {α : Type*} {S : Set (L.Formula α)}
     {P : L.Formula α → Prop} (hS : ∀ ⦃φ⦄, φ ∈ S → P φ)
     (hImpLeft : ∀ ⦃φ ψ : L.Formula α⦄, P (φ.imp ψ) → P φ)
@@ -428,8 +444,8 @@ namespace IsSubformulaInstance
 
 variable {α : Type*} {S T : Set (L.Formula α)} {φ : L.Formula α}
 
-/-- If each seed in `S` is a subformula instance of `T`, then so is every subformula instance
-of `S`. -/
+/-- If each seed in {lean}`S` is a subformula instance of {lean}`T`, then so is every subformula
+instance of {lean}`S`. -/
 theorem trans (hφ : IsSubformulaInstance S φ) (hST : S ⊆ {ψ | IsSubformulaInstance T ψ}) :
     IsSubformulaInstance T φ :=
   least (P := IsSubformulaInstance T) (fun _ h => hST h)

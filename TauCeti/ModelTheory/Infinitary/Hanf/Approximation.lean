@@ -9,72 +9,81 @@ public import TauCeti.ModelTheory.Infinitary.EM.Template
 public import TauCeti.SetTheory.Cardinal.Partition.ErdosRado
 
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of truth assignments by homogeneous sets
 
-Morley's proof that `ℶ_ω₁` bounds the Hanf number of `L_{ω₁ω}` builds an Ehrenfeucht–Mostowski
-template one formula at a time. A *condition* is a pair `(pos, neg)` of sets of formulas in bound
-positions, those to be declared true and those to be declared false of increasing tuples. The
-template is not read off from an indiscernible sequence in a single model, which need not exist;
-instead the construction keeps every condition *cofinally approximated*: for every `α < ω₁`, some
-model of the ambient sentence `σ`, with an extra linear order on its carrier, contains a set of
-cardinality at least `ℶ_ α` on whose increasing tuples every member of `pos` is true and every
-member of `neg` is false.
+Morley's proof that $`\beth_{\omega_1}` bounds the Hanf number of $`L_{\omega_1\omega}` builds an
+Ehrenfeucht–Mostowski template one formula at a time. A _condition_ is a pair
+$`(\mathit{pos}, \mathit{neg})` of sets of formulas in bound positions, those to be declared true
+and those to be declared false of increasing tuples. The template is not read off from an
+indiscernible sequence in a single model, which need not exist; instead the construction keeps every
+condition _cofinally approximated_: for every $`\alpha < \omega_1`, some model of the ambient
+sentence $`\sigma`, with an extra linear order on its carrier, contains a set of cardinality at
+least $`\beth_{\alpha}` on whose increasing tuples every member of $`\mathit{pos}` is true and every
+member of $`\mathit{neg}` is false.
 
-The Erdős–Rado theorem keeps conditions cofinally approximated as formulas are decided. To decide
-a formula of arity `n` at level `α`, approximate at `ℶ_ (α + n)`, colour the increasing `n`-tuples
-of the approximating set, and pass to a homogeneous subset of cardinality `ℶ_ α`
-(`Cardinal.partitionRel_beth_add`). The colour obtained depends on `α`, but there are only
-countably many colours, so by the `ω₁`-pigeonhole principle
-(`TauCeti.exists_isCofinal_fiber_Iio_omega_one`) one colour occurs at unboundedly many levels, and
-approximation passes down to smaller levels.
+The Erdős–Rado theorem keeps conditions cofinally approximated as formulas are decided. To decide a
+formula of arity $`n` at level $`\alpha`, approximate at $`\beth_{\alpha + n}`, colour the
+increasing $`n`-tuples of the approximating set, and pass to a homogeneous subset of cardinality
+$`\beth_{\alpha}` ({name}`Cardinal.partitionRel_beth_add`). The colour obtained depends on
+$`\alpha`, but there are only countably many colours, so by the $`\omega_1`-pigeonhole principle
+({name}`TauCeti.exists_isCofinal_fiber_Iio_omega_one`) one colour occurs at unboundedly many levels,
+and approximation passes down to smaller levels.
 
 Deciding the members of a countable set of formulas one at a time along an enumeration, and
 choosing a witness for each disjunction declared true and each conjunction declared false at its own
-stage, yields a total, `ω`-complete truth assignment on that set every finite part of which is
+stage, yields a total, $`\omega`-complete truth assignment on that set every finite part of which is
 cofinally approximated. The Ehrenfeucht–Mostowski template of the Morley–Hanf theorem is read off
 from this assignment.
 
 ## Main definitions
 
-* `FirstOrder.Language.IsApproximatedOn pos neg H`: the members of `pos` hold and those of `neg`
-  fail on the increasing tuples of a set `H` in a linearly ordered structure.
-* `FirstOrder.Language.IsApproximatedAt σ pos neg κ`: some model of `σ`, linearly ordered, has a
-  set of cardinality at least `κ` on whose increasing tuples the members of `pos` hold and those of
-  `neg` fail.
-* `FirstOrder.Language.IsCofinallyApproximated σ pos neg`: approximation at `ℶ_ α` for every
-  `α < ω₁`.
+* {forward}`FirstOrder.Language.IsApproximatedOn` $`\mathit{pos}`, $`\mathit{neg}`, $`H`: the
+  members of $`\mathit{pos}` hold and those of $`\mathit{neg}` fail on the increasing tuples of a
+  set $`H` in a linearly ordered structure.
+* {forward}`FirstOrder.Language.IsApproximatedAt` $`\sigma`, $`\mathit{pos}`, $`\mathit{neg}`,
+  $`\kappa`: some model of $`\sigma`, linearly ordered, has a set of cardinality at least
+  $`\kappa` on whose increasing tuples the members of $`\mathit{pos}` hold and those of
+  $`\mathit{neg}` fail.
+* {forward}`FirstOrder.Language.IsCofinallyApproximated` $`\sigma`, $`\mathit{pos}`,
+  $`\mathit{neg}`: approximation at $`\beth_{\alpha}` for every $`\alpha < \omega_1`.
 
 ## Main results
 
-* `FirstOrder.Language.isCofinallyApproximated_iff_forall_exists_le`: cofinal approximation is
-  approximation at unboundedly many levels below `ω₁`.
-* `FirstOrder.Language.isCofinallyApproximated_start`: if `σ ∧ ψ` has models of cardinality at
-  least `ℶ_ α` for every `α < ω₁`, then the Morley seed of `ψ` (the sentence `ψ` and the formula
-  `x₀ ≠ x₁`) is cofinally approximated in models of `σ`.
-* `FirstOrder.Language.IsCofinallyApproximated.decide`: for every formula, adding it to `pos` or
-  adding it to `neg` (at least one of the two) keeps a cofinally approximated condition cofinally
-  approximated.
-* `FirstOrder.Language.IsCofinallyApproximated.exists_iSup_witness`: if a countable disjunction is
-  in `pos`, one of its disjuncts can be added to `pos`.
-* `FirstOrder.Language.IsCofinallyApproximated.exists_iInf_witness`: if a countable conjunction is
-  in `neg`, one of its conjuncts can be added to `neg`.
-* `FirstOrder.Language.IsCofinallyApproximated.disjoint`: a cofinally approximated condition
-  declares no formula both true and false.
-* `FirstOrder.Language.IsCofinallyApproximated.exists_total`: a cofinally approximated condition
-  extends to a total, `ω`-complete truth assignment on a countable set of formulas, all of whose
-  finite parts are cofinally approximated.
+* {forward}`FirstOrder.Language.isCofinallyApproximated_iff_forall_exists_le`: cofinal approximation
+  is approximation at unboundedly many levels below $`\omega_1`.
+* {forward}`FirstOrder.Language.isCofinallyApproximated_start`: if $`\sigma \land \psi` has models
+  of cardinality at least $`\beth_{\alpha}` for every $`\alpha < \omega_1`, then the Morley seed of
+  $`\psi` (the sentence $`\psi` and the formula $`x_0 \ne x_1`) is cofinally approximated in models
+  of $`\sigma`.
+* {forward}`FirstOrder.Language.IsCofinallyApproximated.decide`: for every formula, adding it to
+  $`\mathit{pos}` or adding it to $`\mathit{neg}` (at least one of the two) keeps a cofinally
+  approximated condition cofinally approximated.
+* {forward}`FirstOrder.Language.IsCofinallyApproximated.exists_iSup_witness`: if a countable
+  disjunction is in $`\mathit{pos}`, one of its disjuncts can be added to $`\mathit{pos}`.
+* {forward}`FirstOrder.Language.IsCofinallyApproximated.exists_iInf_witness`: if a countable
+  conjunction is in $`\mathit{neg}`, one of its conjuncts can be added to $`\mathit{neg}`.
+* {forward}`FirstOrder.Language.IsCofinallyApproximated.disjoint`: a cofinally approximated
+  condition declares no formula both true and false.
+* {forward}`FirstOrder.Language.IsCofinallyApproximated.exists_total`: a cofinally approximated
+  condition extends to a total, $`\omega`-complete truth assignment on a countable set of formulas,
+  all of whose finite parts are cofinally approximated.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46 (2016), proof of
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46 (2016), proof of
   Theorem 5.2: the two claims on deciding formulas and choosing witnesses, there stated for a
   consistency property of finite sets of sentences with new constants for the indiscernibles, and
   the chain of conditions built from them.
-* C. Freer, `cameronfreer/infinitary-logic` (Apache-2.0) at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`: `InfinitaryLogic/Methods/MarkerStage.lean` treats the
-  same step of the proof, with the Erdős–Rado re-homogenization and the `ω₁`-pigeonhole.
+* C. Freer, [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic)
+  (Apache-2.0) at commit 518a366cba97b1ae8c4dc64a297a396939bc3e0b:
+  [InfinitaryLogic/Methods/MarkerStage.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/MarkerStage.lean)
+  treats the same step of the proof, with the Erdős–Rado re-homogenization and the
+  $`\omega_1`-pigeonhole.
 -/
 
 public section
@@ -94,8 +103,9 @@ section IsApproximatedOn
 
 variable {N : Type*} [L.Structure N] [LinearOrder N] {H H' : Set N}
 
-/-- A set `H` in a linearly ordered `L`-structure *approximates* the condition `(pos, neg)` when
-every member of `pos` holds, and every member of `neg` fails, at every increasing tuple from `H`. -/
+/-- A set {lean}`H` in a linearly ordered {lean}`L`-structure _approximates_ the condition
+{lean}`(pos, neg)` when every member of {lean}`pos` holds, and every member of {lean}`neg` fails, at
+every increasing tuple from {lean}`H`. -/
 def IsApproximatedOn (pos neg : Set (Σ n, L.BoundedFormulaω Empty n)) (H : Set N) : Prop :=
   ∀ (q : Σ n, L.BoundedFormulaω Empty n) (t : Fin q.1 ↪o N), (∀ i, t i ∈ H) →
     (q ∈ pos → q.2.Realize (Empty.elim : Empty → N) t) ∧
@@ -113,7 +123,8 @@ theorem IsApproximatedOn.mono (h : IsApproximatedOn pos neg H) (hpos : pos' ⊆ 
     (hneg : neg' ⊆ neg) (hH : H' ⊆ H) : IsApproximatedOn pos' neg' H' := fun q t ht ↦
   ⟨fun hq ↦ (h q t fun i ↦ hH (ht i)).1 (hpos hq), fun hq ↦ (h q t fun i ↦ hH (ht i)).2 (hneg hq)⟩
 
-/-- A formula that holds at every increasing tuple from `H` can be added to the true formulas. -/
+/-- A formula that holds at every increasing tuple from {lean}`H` can be added to the true formulas.
+-/
 theorem IsApproximatedOn.insert_pos (h : IsApproximatedOn pos neg H) {n : ℕ}
     {ψ : L.BoundedFormulaω Empty n}
     (hψ : ∀ t : Fin n ↪o N, (∀ i, t i ∈ H) → ψ.Realize (Empty.elim : Empty → N) t) :
@@ -123,7 +134,8 @@ theorem IsApproximatedOn.insert_pos (h : IsApproximatedOn pos neg H) {n : ℕ}
   · exact hψ t ht
   · exact (h q t ht).1 hq
 
-/-- A formula that fails at every increasing tuple from `H` can be added to the false formulas. -/
+/-- A formula that fails at every increasing tuple from {lean}`H` can be added to the false
+formulas. -/
 theorem IsApproximatedOn.insert_neg (h : IsApproximatedOn pos neg H) {n : ℕ}
     {ψ : L.BoundedFormulaω Empty n}
     (hψ : ∀ t : Fin n ↪o N, (∀ i, t i ∈ H) → ¬ψ.Realize (Empty.elim : Empty → N) t) :
@@ -144,10 +156,10 @@ theorem IsApproximatedOn.disjoint (h : IsApproximatedOn pos neg H) (hH : H.Infin
 
 end IsApproximatedOn
 
-/-- A condition `(pos, neg)` is *approximated at `κ`* in models of `σ` when some model `N` of `σ`,
-with a linear order on its carrier, has a set `H` of cardinality at least `κ` such that every
-member of `pos` holds, and every member of `neg` fails, at every increasing tuple from `H`. The
-linear order is extra data, not a symbol of `L`. -/
+/-- A condition {lean}`(pos, neg)` is _approximated at {lean}`κ`_ in models of {lean}`σ` when some
+model $`N` of {lean}`σ`, with a linear order on its carrier, has a set $`H` of cardinality at least
+{lean}`κ` such that every member of {lean}`pos` holds, and every member of {lean}`neg` fails, at
+every increasing tuple from $`H`. The linear order is extra data, not a symbol of {lean}`L`. -/
 def IsApproximatedAt (σ : L.Sentenceω) (pos neg : Set (Σ n, L.BoundedFormulaω Empty n))
     (κ : Cardinal.{w}) : Prop :=
   ∃ (N : Type w) (_ : L.Structure N) (_ : LinearOrder N) (H : Set N),
@@ -165,8 +177,8 @@ theorem IsApproximatedAt.mono (h : IsApproximatedAt σ pos neg κ) (hpos : pos' 
   obtain ⟨N, _, _, H, hσ, hH, hpn⟩ := h
   exact ⟨N, _, _, H, hσ, hκ.trans hH, hpn.mono hpos hneg subset_rfl⟩
 
-/-- The empty condition is approximated at `κ` exactly when `σ` has a model of cardinality at
-least `κ`. -/
+/-- The empty condition is approximated at {lean}`κ` exactly when {lean}`σ` has a model of
+cardinality at least {lean}`κ`. -/
 theorem isApproximatedAt_empty_empty_iff :
     IsApproximatedAt σ ∅ ∅ κ ↔ ∃ (N : Type w) (_ : L.Structure N),
       SentenceInf.Realize σ N ∧ κ ≤ #N := by
@@ -176,8 +188,8 @@ theorem isApproximatedAt_empty_empty_iff :
   exact ⟨N, _, inferInstance, Set.univ, hσ, by rwa [mk_univ], fun _ _ _ ↦ ⟨False.elim, False.elim⟩⟩
 
 variable (σ pos neg) in
-/-- A condition `(pos, neg)` is *cofinally approximated* in models of `σ` when it is approximated
-at `ℶ_ α` for every countable ordinal `α`. -/
+/-- A condition {lean}`(pos, neg)` is _cofinally approximated_ in models of {lean}`σ` when it is
+approximated at {forward_lean}`ℶ_ α` for every countable ordinal $`\alpha`. -/
 def IsCofinallyApproximated : Prop :=
   ∀ α : Ordinal.{w}, α < ω₁ → IsApproximatedAt σ pos neg (ℶ_ α)
 
@@ -191,9 +203,10 @@ theorem IsCofinallyApproximated.mono (h : IsCofinallyApproximated.{u, v, w} σ p
     (hpos : pos' ⊆ pos) (hneg : neg' ⊆ neg) : IsCofinallyApproximated.{u, v, w} σ pos' neg' :=
   fun α hα ↦ (h α hα).mono hpos hneg le_rfl
 
-/-- **Cofinal approximation is approximation at unboundedly many levels.** Approximation at
-`ℶ_ α` implies approximation at `ℶ_ β` for `β ≤ α`, so a condition approximated at `ℶ_ α` for
-unboundedly many `α < ω₁` is approximated at all of them. -/
+/-- *Cofinal approximation is approximation at unboundedly many levels.* Approximation at
+{forward_lean}`ℶ_ α` implies approximation at {forward_lean}`ℶ_ β` for $`\beta \le \alpha`, so a
+condition approximated at {forward_lean}`ℶ_ α` for unboundedly many $`\alpha < \omega_1` is
+approximated at all of them. -/
 theorem isCofinallyApproximated_iff_forall_exists_le :
     IsCofinallyApproximated.{u, v, w} σ pos neg ↔
       ∀ β : Ordinal.{w}, β < ω₁ → ∃ α, β ≤ α ∧ α < ω₁ ∧ IsApproximatedAt σ pos neg (ℶ_ α) := by
@@ -201,10 +214,10 @@ theorem isCofinallyApproximated_iff_forall_exists_le :
   obtain ⟨α, hβα, -, hα⟩ := h β hβ
   exact hα.mono subset_rfl subset_rfl (beth_le_beth.2 hβα)
 
-/-- **The start condition.** If, for every `α < ω₁`, some model of `σ` that also satisfies `ψ` has
-cardinality at least `ℶ_ α`, then the Morley seed of `ψ`, made of the sentence `ψ` and the formula
-`x₀ ≠ x₁`, is cofinally approximated in models of `σ`: take the whole model, with any linear
-order. -/
+/-- *The start condition.* If, for every $`\alpha < \omega_1`, some model of {lean}`σ` that also
+satisfies {lean}`ψ` has cardinality at least {lean}`ℶ_ α`, then the Morley seed of {lean}`ψ`, made
+of the sentence {lean}`ψ` and the formula $`x_0 \ne x_1`, is cofinally approximated in models of
+{lean}`σ`: take the whole model, with any linear order. -/
 theorem isCofinallyApproximated_start {ψ : L.Sentenceω}
     (h : ∀ α : Ordinal.{w}, α < ω₁ → ∃ (N : Type w) (_ : L.Structure N),
       SentenceInf.Realize σ N ∧ SentenceInf.Realize ψ N ∧ ℶ_ α ≤ #N) :
@@ -219,10 +232,10 @@ theorem isCofinallyApproximated_start {ψ : L.Sentenceω}
     simpa [SentenceInf.realize_def, FormulaInf.realize_def] using hψ
   · simp [t.injective.ne (by decide : (0 : Fin 2) ≠ 1)]
 
-/-- **Re-homogenization along `ω₁`.** Let `c` colour the `n`-tuples of every structure by a
-countable type. A cofinally approximated condition has a colour `d` such that, at every level
-`ℶ_ β` with `β < ω₁`, it is approximated by a set on whose increasing `n`-tuples `c` is constantly
-`d`. -/
+/-- *Re-homogenization along $`\omega_1`.* Let {lean}`c` colour the {lean}`n`-tuples of every
+structure by a countable type. A cofinally approximated condition has a colour $`d` such that, at
+every level {forward_lean}`ℶ_ β` with $`\beta < \omega_1`, it is approximated by a set on whose
+increasing {lean}`n`-tuples {lean}`c` is constantly $`d`. -/
 private theorem IsCofinallyApproximated.exists_colour
     (h : IsCofinallyApproximated.{u, v, w} σ pos neg) {n : ℕ} {D : Type*} [Countable D]
     [Nonempty D] (c : ∀ (N : Type w) [L.Structure N], (Fin n → N) → D) :
@@ -255,9 +268,9 @@ private theorem IsCofinallyApproximated.exists_colour
   obtain ⟨N, _, _, H, hσ, hH, hpn, hc⟩ := hf α
   exact ⟨N, _, _, H, hσ, (beth_le_beth.2 hβα).trans hH, hpn, fun t ht ↦ (hc t ht).trans hα⟩
 
-/-- **Deciding a formula.** If a condition is cofinally approximated, then for every formula `ψ`
-in bound positions, at least one of the two (adding `ψ` to the true formulas, or adding it to the
-false formulas) keeps the condition cofinally approximated; which one is not determined. -/
+/-- *Deciding a formula.* If a condition is cofinally approximated, then for every formula {lean}`ψ`
+in bound positions, at least one of the two (adding {lean}`ψ` to the true formulas, or adding it to
+the false formulas) keeps the condition cofinally approximated; which one is not determined. -/
 theorem IsCofinallyApproximated.decide (h : IsCofinallyApproximated.{u, v, w} σ pos neg)
     (ψ : Σ n, L.BoundedFormulaω Empty n) :
     IsCofinallyApproximated.{u, v, w} σ (insert ψ pos) neg ∨
@@ -276,9 +289,9 @@ theorem IsCofinallyApproximated.decide (h : IsCofinallyApproximated.{u, v, w} σ
     obtain ⟨N, _, _, H, hσ, hH, hpn, hc⟩ := hd β hβ
     exact ⟨N, _, _, H, hσ, hH, hpn.insert_pos fun t ht ↦ by simpa using hc t ht⟩
 
-/-- **Witnesses for disjunctions.** If a cofinally approximated condition declares a countable
-disjunction `iSup ψs` true, then adding one of its disjuncts `ψs i` to the true formulas keeps the
-condition cofinally approximated. -/
+/-- *Witnesses for disjunctions.* If a cofinally approximated condition declares a countable
+disjunction {lean}`BoundedFormulaInf.iSup ψs` true, then adding one of its disjuncts {lean}`ψs` $`i`
+to the true formulas keeps the condition cofinally approximated. -/
 theorem IsCofinallyApproximated.exists_iSup_witness
     (h : IsCofinallyApproximated.{u, v, w} σ pos neg) {n : ℕ} {ψs : ℕ → L.BoundedFormulaω Empty n}
     (hψ : ⟨n, BoundedFormulaInf.iSup ψs⟩ ∈ pos) :
@@ -294,9 +307,9 @@ theorem IsCofinallyApproximated.exists_iSup_witness
     simpa using (hpn ⟨n, .iSup ψs⟩ t ht).1 hψ
   exact hc t ht ▸ Classical.epsilon_spec hx
 
-/-- **Witnesses for conjunctions.** If a cofinally approximated condition declares a countable
-conjunction `iInf ψs` false, then adding one of its conjuncts `ψs i` to the false formulas keeps the
-condition cofinally approximated. -/
+/-- *Witnesses for conjunctions.* If a cofinally approximated condition declares a countable
+conjunction {lean}`BoundedFormulaInf.iInf ψs` false, then adding one of its conjuncts {lean}`ψs`
+$`i` to the false formulas keeps the condition cofinally approximated. -/
 theorem IsCofinallyApproximated.exists_iInf_witness
     (h : IsCofinallyApproximated.{u, v, w} σ pos neg) {n : ℕ} {ψs : ℕ → L.BoundedFormulaω Empty n}
     (hψ : ⟨n, BoundedFormulaInf.iInf ψs⟩ ∈ neg) :
@@ -321,8 +334,8 @@ theorem IsCofinallyApproximated.disjoint (h : IsCofinallyApproximated.{u, v, w} 
   exact hpn.disjoint (infinite_coe_iff.1 (infinite_iff.2 (by simpa using hH)))
 
 /-- One witness step: a cofinally approximated condition extends to one in which a disjunction
-`ψ` declared true has a disjunct declared true, and a conjunction `ψ` declared false has a conjunct
-declared false. -/
+{lean}`ψ` declared true has a disjunct declared true, and a conjunction {lean}`ψ` declared false has
+a conjunct declared false. -/
 private theorem IsCofinallyApproximated.exists_witness
     (h : IsCofinallyApproximated.{u, v, w} σ pos neg) (ψ : Σ n, L.BoundedFormulaω Empty n) :
     ∃ pos' neg', pos ⊆ pos' ∧ neg ⊆ neg' ∧ IsCofinallyApproximated.{u, v, w} σ pos' neg' ∧
@@ -348,8 +361,8 @@ private theorem IsCofinallyApproximated.exists_witness
   all_goals exact ⟨pos, neg, subset_rfl, subset_rfl, h, by rintro _ _ ⟨⟩, by rintro _ _ ⟨⟩⟩
 
 /-- One stage of the construction: a cofinally approximated condition extends to one that decides
-`ψ` and, if `ψ` is a disjunction declared true or a conjunction declared false, supplies a
-witness for it. -/
+{lean}`ψ` and, if {lean}`ψ` is a disjunction declared true or a conjunction declared false, supplies
+a witness for it. -/
 private theorem IsCofinallyApproximated.exists_stage
     (h : IsCofinallyApproximated.{u, v, w} σ pos neg) (ψ : Σ n, L.BoundedFormulaω Empty n) :
     ∃ pos' neg', pos ⊆ pos' ∧ neg ⊆ neg' ∧ IsCofinallyApproximated.{u, v, w} σ pos' neg' ∧
@@ -371,17 +384,18 @@ private theorem IsCofinallyApproximated.exists_stage
   · exact hψ₁.resolve_right fun h' ↦ hd hψ₂ (hneg₂ h')
   · exact hψ₁.resolve_left fun h' ↦ hd (hpos₂ h') hψ₂
 
-/-- **Total `ω`-complete truth assignment.** A cofinally approximated condition `(pos, neg)`
-extends, for any countable set `Γ` of formulas, to a condition `(pos', neg')` that is a total
-truth assignment on `Γ` (every member of `Γ` is declared true or false, and none both), is
-`ω`-complete on `Γ` (a disjunction in `Γ` declared true has a disjunct declared true, and a
-conjunction in `Γ` declared false has a conjunct declared false), and all of whose finite parts,
-added to `(pos, neg)`, are cofinally approximated.
+/-- *Total $`\omega`-complete truth assignment.* A cofinally approximated condition
+{lean}`(pos, neg)` extends, for any countable set {lean}`Γ` of formulas, to a condition
+$`(\mathit{pos}', \mathit{neg}')` that is a total truth assignment on {lean}`Γ` (every member of
+{lean}`Γ` is declared true or false, and none both), is $`\omega`-complete on {lean}`Γ` (a
+disjunction in {lean}`Γ` declared true has a disjunct declared true, and a conjunction in {lean}`Γ`
+declared false has a conjunct declared false), and all of whose finite parts, added to
+{lean}`(pos, neg)`, are cofinally approximated.
 
-The `ω`-completeness conjuncts are part of the statement because witnesses cannot be recovered
-from a finished total assignment. Starting from the Morley seed (`isCofinallyApproximated_start`),
-this gives the truth assignment from which the Ehrenfeucht–Mostowski template of the
-Morley–Hanf theorem is later read. -/
+The $`\omega`-completeness conjuncts are part of the statement because witnesses cannot be recovered
+from a finished total assignment. Starting from the Morley seed
+({name}`isCofinallyApproximated_start`), this gives the truth assignment from which the
+Ehrenfeucht–Mostowski template of the Morley–Hanf theorem is later read. -/
 theorem IsCofinallyApproximated.exists_total (h : IsCofinallyApproximated.{u, v, w} σ pos neg)
     {Γ : Set (Σ n, L.BoundedFormulaω Empty n)} (hΓ : Γ.Countable) :
     ∃ pos' neg', pos ⊆ pos' ∧ neg ⊆ neg' ∧ (∀ ψ ∈ Γ, ψ ∈ pos' ∨ ψ ∈ neg') ∧

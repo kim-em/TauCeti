@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.VectorMeasure.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations on vector measures
 
-The evaluation lemma for `MeasureTheory.VectorMeasure.mapRangeL`, the vector measure obtained by
-applying a continuous linear map to the values of a vector measure, together with same-set
-idempotence of `MeasureTheory.VectorMeasure.restrict` and the fact that a restriction to a
-measurable set is pushed forward from the subtype. A vector measure all of whose values lie in
-a submodule is also a vector measure with values in that submodule
-(`MeasureTheory.VectorMeasure.codRestrict`); this is how a vector measure with separable range is
-regarded as a measure in a separable space.
+The evaluation lemma for {name}`MeasureTheory.VectorMeasure.mapRangeL`, the vector measure obtained
+by applying a continuous linear map to the values of a vector measure, together with same-set
+idempotence of {name}`MeasureTheory.VectorMeasure.restrict` and the fact that a restriction to a
+measurable set is pushed forward from the subtype. A vector measure all of whose values lie in a
+submodule is also a vector measure with values in that submodule
+({forward}`MeasureTheory.VectorMeasure.codRestrict`); this is how a vector measure with separable
+range is regarded as a measure in a separable space.
 
 ## Main declarations
 
-* `MeasureTheory.VectorMeasure.mapRangeL_apply`: `mapRangeL f v s = f (v s)`.
-* `MeasureTheory.VectorMeasure.restrict_idem`: `(v.restrict s).restrict s = v.restrict s`.
-* `MeasureTheory.VectorMeasure.exists_map_subtypeVal_eq_restrict`: for measurable `s`, the
-  restriction `v.restrict s` is the push-forward of a vector measure on the subtype `s`.
-* `MeasureTheory.VectorMeasure.codRestrict`: a vector measure with values in a submodule `p`,
-  regarded as a `p`-valued vector measure, with the elimination lemma
-  `MeasureTheory.VectorMeasure.mapRange_codRestrict` and
-  `MeasureTheory.VectorMeasure.codRestrict_eq_zero_iff`.
+* {forward}`MeasureTheory.VectorMeasure.mapRangeL_apply`:
+  $`\operatorname{mapRangeL}(f, v, s) = f(v(s))`.
+* {forward}`MeasureTheory.VectorMeasure.restrict_idem`:
+  $`\operatorname{restrict}(\operatorname{restrict}(v, s), s) = \operatorname{restrict}(v, s)`.
+* {forward}`MeasureTheory.VectorMeasure.exists_map_subtypeVal_eq_restrict`: for measurable $`s`, the
+  restriction {name}`MeasureTheory.VectorMeasure.restrict` of $`v` to $`s` is the push-forward of a
+  vector measure on the subtype $`s`.
+* {forward}`MeasureTheory.VectorMeasure.codRestrict`: a vector measure with values in a submodule
+  $`p`, regarded as a $`p`-valued vector measure, with the elimination lemma
+  {forward}`MeasureTheory.VectorMeasure.mapRange_codRestrict` and
+  {forward}`MeasureTheory.VectorMeasure.codRestrict_eq_zero_iff`.
 -/
 
 public section
@@ -46,8 +52,8 @@ theorem restrict_idem (v : VectorMeasure α M) (s : Set α) :
   · rw [restrict_restrict v hs hs, Set.inter_self]
   · simp [restrict_not_measurable, hs]
 
-/-- The restriction of a vector measure to a measurable set `s` is the push-forward along the
-inclusion of `s` of a vector measure on the subtype `s`. -/
+/-- The restriction of a vector measure to a measurable set {lean}`s` is the push-forward along the
+inclusion of {lean}`s` of a vector measure on the subtype {lean}`s`. -/
 theorem exists_map_subtypeVal_eq_restrict (v : VectorMeasure α M) {s : Set α}
     (hs : MeasurableSet s) : ∃ ν : VectorMeasure s M, ν.map ((↑) : s → α) = v.restrict s := by
   rcases isEmpty_or_nonempty s with hempty | ⟨⟨x₀⟩⟩
@@ -87,8 +93,8 @@ section CodRestrict
 variable {α M R : Type*} [MeasurableSpace α] [Semiring R] [TopologicalSpace M] [AddCommMonoid M]
   [Module R M]
 
-/-- A vector measure all of whose values lie in the submodule `p`, regarded as a vector measure
-with values in `p`. -/
+/-- A vector measure all of whose values lie in the submodule {lean}`p`, regarded as a vector
+measure with values in {lean}`p`. -/
 def codRestrict (v : VectorMeasure α M) (p : Submodule R M) (h : ∀ s, v s ∈ p) :
     VectorMeasure α p where
   measureOf' s := ⟨v s, h s⟩
@@ -102,7 +108,8 @@ theorem coe_codRestrict_apply (v : VectorMeasure α M) (p : Submodule R M) (h : 
     (s : Set α) : (v.codRestrict p h s : M) = v s :=
   (rfl)
 
-/-- Composing `codRestrict` with the inclusion of `p` recovers the original vector measure. -/
+/-- Composing {name}`codRestrict` with the inclusion of {lean}`p` recovers the original vector
+measure. -/
 @[simp]
 theorem mapRange_codRestrict (v : VectorMeasure α M) (p : Submodule R M) (h : ∀ s, v s ∈ p) :
     (v.codRestrict p h).mapRange p.subtype.toAddMonoidHom

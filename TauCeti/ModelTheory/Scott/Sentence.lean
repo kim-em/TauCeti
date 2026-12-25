@@ -9,27 +9,35 @@ public import TauCeti.ModelTheory.Scott.Formula
 public import TauCeti.ModelTheory.Scott.Stabilization
 public import TauCeti.ModelTheory.BackAndForth.TupleSystem
 public import TauCeti.ModelTheory.Infinitary.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scott sentences at stabilizing levels
 
-`scottSentenceAt M α` conjoins the Scott approximation of the empty tuple with the universal
-closures of all tuple-upgrade implications from level `α` to level `α + 1`. At a countable
-internally stabilizing level, the original structure satisfies this sentence. In every model,
-the pairs related at level `α` form a tuple back-and-forth system, and therefore agree at all
-ordinal levels. The realizing structure need not be countable.
+{forward}`TauCeti.scottSentenceAt` applied to $`M` and $`\alpha` conjoins the Scott approximation
+of the empty tuple with the universal closures of all tuple-upgrade implications from level
+$`\alpha` to level $`\alpha + 1`. At a
+countable internally stabilizing level, the original structure satisfies this sentence. In every
+model, the pairs related at level $`\alpha` form a tuple back-and-forth system, and therefore agree
+at all ordinal levels. The realizing structure need not be countable.
 
-`scottSentence M` uses the least internal stabilization ordinal. Its construction and the
-back-and-forth conclusion are independent of the subsequent passage from a system to an
-isomorphism between countable structures.
+{forward}`TauCeti.scottSentence` applied to $`M` uses the least internal stabilization ordinal. Its
+construction and the back-and-forth conclusion are independent of the subsequent passage from a
+system to an isomorphism between countable structures.
 
 Isomorphic copies satisfy these sentences by invariance of infinitary satisfaction. This
 supplies the isomorphism-to-satisfaction direction of their characterization.
 
-The construction is due to Dana Scott, *Logic with denumerably long formulas and finite strings
-of quantifiers* (1965). Unlike the empty-tuple approximation called `scottSentenceAt` in Cameron
-Freer's `cameronfreer/infinitary-logic`, `InfinitaryLogic/Scott/Formula.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, this sentence includes the tuple-upgrade clauses.
+The construction is due to Dana Scott, *Logic with denumerably long formulas and finite strings of
+quantifiers* (1965). Unlike the empty-tuple approximation called
+{forward (full := TauCeti.scottSentenceAt)}`scottSentenceAt` in Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Scott/Formula.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Scott/Formula.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+this sentence includes the tuple-upgrade clauses.
 -/
 
 public section
@@ -60,8 +68,8 @@ theorem scottSentenceAt_def (α : Ordinal.{o}) :
 
 variable [L.IsRelational] {N : Type w'} [L.Structure N]
 
-/-- Satisfaction says that the empty tuples agree at `α` and that every matching tuple
-can be upgraded to `α + 1`. This characterization holds for models of any cardinality. -/
+/-- Satisfaction says that the empty tuples agree at {lean}`α` and that every matching tuple
+can be upgraded to $`\alpha + 1`. This characterization holds for models of any cardinality. -/
 @[simp]
 theorem realize_scottSentenceAt {α : Ordinal.{o}} (hα : α < ω₁) :
     SentenceInf.Realize (scottSentenceAt (L := L) M α) N ↔

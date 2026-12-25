@@ -8,37 +8,42 @@ module
 public import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Atomless
 import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
 import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Atom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Radon–Nikodým property for measures on countably generated spaces
 
-The Radon–Nikodým property `TauCeti.HasRNP X` is defined using Lebesgue measure on the unit
-interval `[0, 1]`. This file shows that it gives the Radon–Nikodým property with respect to every
-σ-finite measure on a countably generated measurable space
-(`TauCeti.HasRNP.hasRNPWith_of_countablyGenerated`). Together with the passage from countably
-generated sub-σ-algebras, `TauCeti.hasRNPWith_of_forall_countablyGenerated_trim`, this gives the
-property with respect to every σ-finite measure (`TauCeti.HasRNP.hasRNPWith`).
+The Radon–Nikodým property {name}`TauCeti.HasRNP` of $`X` is defined using Lebesgue measure on the
+unit interval $`[0, 1]`. This file shows that it gives the Radon–Nikodým property with respect to
+every σ-finite measure on a countably generated measurable space
+({forward}`TauCeti.HasRNP.hasRNPWith_of_countablyGenerated`). Together with the passage from
+countably generated sub-σ-algebras,
+{name (scope := "TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.SubSigmaAlgebra")}`TauCeti.hasRNPWith_of_forall_countablyGenerated_trim`,
+this gives the property with respect to every σ-finite measure
+({name (scope := "TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Universal")}`TauCeti.HasRNP.hasRNPWith`).
 
 A σ-finite measure splits into countably many atoms, each of finite mass, and a remainder without
-atoms (`MeasureTheory.Measure.exists_countable_isAtom_noAtoms_restrict_compl`). Every Banach space
-has the Radon–Nikodým property on the atoms, so they may be removed
-(`TauCeti.hasRNPWith_iff_restrict_compl_sUnion_of_isAtom`), and the atomless remainder is handled by
-`TauCeti.HasRNP.hasRNPWith_of_noAtoms`.
+atoms ({name}`MeasureTheory.Measure.exists_countable_isAtom_noAtoms_restrict_compl`). Every Banach
+space has the Radon–Nikodým property on the atoms, so they may be removed
+({name}`TauCeti.hasRNPWith_iff_restrict_compl_sUnion_of_isAtom`), and the atomless remainder is
+handled by {name}`TauCeti.HasRNP.hasRNPWith_of_noAtoms`.
 
 On the atoms the densities are constant functions whose Bochner integrals must recover the vector
-measure, which needs completeness of `X`; the Radon–Nikodým property itself forces completeness
-(`TauCeti.HasRNP.completeSpace`).
+measure, which needs completeness of $`X`; the Radon–Nikodým property itself forces completeness
+({name}`TauCeti.HasRNP.completeSpace`).
 
 ## Main results
 
-* `TauCeti.HasRNP.hasRNPWith_of_countablyGenerated`: the Radon–Nikodým property with respect to a
-  σ-finite measure on a countably generated measurable space.
+* {forward}`TauCeti.HasRNP.hasRNPWith_of_countablyGenerated`: the Radon–Nikodým property with
+  respect to a σ-finite measure on a countably generated measurable space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Theorem 1.3.26 and its proof.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter III.
 -/
 
@@ -50,7 +55,7 @@ namespace TauCeti
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- **The Radon–Nikodým property for measures on countably generated spaces.** A real normed
+/-- *The Radon–Nikodým property for measures on countably generated spaces.* A real normed
 space with the Radon–Nikodým property has the Radon–Nikodým property with respect to every
 σ-finite measure on a countably generated measurable space. -/
 theorem HasRNP.hasRNPWith_of_countablyGenerated {S : Type*} [MeasurableSpace S]

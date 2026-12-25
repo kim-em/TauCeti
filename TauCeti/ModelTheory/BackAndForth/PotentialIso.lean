@@ -6,29 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.BackAndForth.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential isomorphisms
 
-Two structures are potentially isomorphic when some nonempty family of equivalences between
-finitely generated substructures has the back-and-forth extension property. Crucially, extensions
-must remain inside the chosen family. Mathlib's `Language.IsExtensionPair` instead requires every
-finitely generated partial equivalence to extend; holding in both directions, together with an
+Two structures are potentially isomorphic when some nonempty family of equivalences between finitely
+generated substructures has the back-and-forth extension property. Crucially, extensions must remain
+inside the chosen family. Mathlib's
+{name (full := FirstOrder.Language.IsExtensionPair)}`Language.IsExtensionPair` instead requires
+every finitely generated partial equivalence to extend; holding in both directions, together with an
 initial finitely generated partial equivalence, it implies potential isomorphism
-(`FirstOrder.Language.IsExtensionPair.potentialIso`).
+({forward}`FirstOrder.Language.IsExtensionPair.potentialIso`).
 
-In any first-order language, `TauCeti.IsBackAndForth.potentialIso` gives a potential
+In any first-order language, {forward}`TauCeti.IsBackAndForth.potentialIso` gives a potential
 isomorphism from a back-and-forth family of partial equivalences.
 
 In any language, potential isomorphism is reflexive, since an isomorphism gives one
-(`FirstOrder.Language.Equiv.potentialIso`), symmetric (`TauCeti.PotentialIso.symm`), and
-transitive (`TauCeti.PotentialIso.trans`), by composing members of the two families.
+({forward}`FirstOrder.Language.Equiv.potentialIso`), symmetric
+({forward}`TauCeti.PotentialIso.symm`), and transitive ({forward}`TauCeti.PotentialIso.trans`), by
+composing members of the two families.
 
 The definition is the finitely-generated-partial-equivalence presentation of the back-and-forth
-systems used by Carol Karp, *Finite-quantifier equivalence* (1965). Cameron Freer's
-`cameronfreer/infinitary-logic`, `InfinitaryLogic/Karp/PotentialIso.lean` at checkpoint
-`9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, instead uses finite tuples; the two presentations
-agree for relational languages.
+systems used by Carol Karp, _Finite-quantifier equivalence_ (1965). Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Karp/PotentialIso.lean](https://github.com/cameronfreer/infinitary-logic/blob/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4/InfinitaryLogic/Karp/PotentialIso.lean)
+at checkpoint
+[9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4](https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4),
+instead uses finite tuples; the two presentations agree for relational languages.
 -/
 
 public section

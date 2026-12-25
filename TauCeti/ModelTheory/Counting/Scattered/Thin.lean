@@ -7,41 +7,51 @@ module
 
 public import TauCeti.ModelTheory.Counting.Morley
 public import TauCeti.ModelTheory.RelationalConfiguration.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thinness of back-and-forth scattered sets
 
-A back-and-forth scattered set `K` of relational configurations on `ℕ` meets only countably many
-classes at every countable level `α < ω₁` (`TauCeti.BFScattered`). By uniform back-and-forth
-separation (`TauCeti.RelationalConfiguration.exists_uniform_bfSeparation`), `K` carries no Cantor
-antichain for isomorphism (`TauCeti.BFScattered.not_hasCantorAntichainOn`): the off-diagonal of a
-putative Cantor copy is analytic and disjoint from isomorphism, so some countable level separates
-the copy and would embed Cantor space into a countable level quotient. No definability or
-invariance of `K`, and no countability hypothesis on the relational language `L`, is needed.
+A back-and-forth scattered set $`K` of relational configurations on $`\mathbb{N}` meets only
+countably many classes at every countable level $`\alpha < \omega_1` ({name}`TauCeti.BFScattered`).
+By uniform back-and-forth separation
+({name}`TauCeti.RelationalConfiguration.exists_uniform_bfSeparation`), $`K` carries no Cantor
+antichain for isomorphism ({forward}`TauCeti.BFScattered.not_hasCantorAntichainOn`): the
+off-diagonal of a putative Cantor copy is analytic and disjoint from isomorphism, so some countable
+level separates the copy and would embed Cantor space into a countable level quotient. No
+definability or invariance of $`K`, and no countability hypothesis on the relational language $`L`,
+is needed.
 
-When `L` has countably many relation symbols of each arity, `RelationalConfiguration L ℕ` is Polish,
-so perfect antichains and Cantor antichains exist together and every back-and-forth scattered set is
-thin (`TauCeti.BFScattered.isThinOn`).
+When $`L` has countably many relation symbols of each arity,
+{forward_lean (ns := TauCeti.BFScattered)}`RelationalConfiguration L ℕ` is Polish, so perfect
+antichains and Cantor antichains exist together and every back-and-forth scattered set is thin
+({forward}`TauCeti.BFScattered.isThinOn`).
 
 ## Main results
 
-* `TauCeti.BFScattered.not_hasCantorAntichainOn`: a scattered set on `ℕ` carries no Cantor antichain
-  for isomorphism, unconditionally on the language and the set.
-* `TauCeti.BFScattered.isThinOn`: in a countable relational vocabulary, every scattered set on `ℕ`
-  is thin for isomorphism.
-* `TauCeti.bfScattered_modelsOf_iff_isThinOnNatModels`: a sentence with countable branching is
-  thin on `ℕ` exactly when its model class on `ℕ` is back-and-forth scattered.
+* {forward}`TauCeti.BFScattered.not_hasCantorAntichainOn`: a scattered set on $`\mathbb{N}` carries
+  no Cantor antichain for isomorphism, unconditionally on the language and the set.
+* {forward}`TauCeti.BFScattered.isThinOn`: in a countable relational vocabulary, every scattered set
+  on $`\mathbb{N}` is thin for isomorphism.
+* {forward}`TauCeti.bfScattered_modelsOf_iff_isThinOnNatModels`: a sentence with countable branching
+  is thin on $`\mathbb{N}` exactly when its model class on $`\mathbb{N}` is back-and-forth
+  scattered.
 
 ## References
 
-* David Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, the
+* David Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, the
   chapter on Vaught counterexamples (scattered sentences).
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Part 2, Chapter XII,
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Part 2, Chapter XII,
   §XII.1 (scattered sentences and perfect sets).
-* Adapted from `InfinitaryLogic/Descriptive/BFScattered.lean` in Cameron Freer's
-  `cameronfreer/infinitary-logic` (checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
+* Adapted from
+  [InfinitaryLogic/Descriptive/BFScattered.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/BFScattered.lean)
+  in Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
   Apache-2.0), generalized here to arbitrary relational languages without countability hypotheses in
-  `BFScattered.not_hasCantorAntichainOn`.
+  {forward (full := TauCeti.BFScattered.not_hasCantorAntichainOn)}`BFScattered.not_hasCantorAntichainOn`.
 -/
 
 public section
@@ -56,23 +66,23 @@ open RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {K : Set (RelationalConfiguration L ℕ)}
 
-/-- **Scattered sets carry no Cantor antichains.** If `K` is back-and-forth scattered, then `K`
-admits no Cantor antichain for isomorphism. No definability or invariance of `K`, and no
-countability hypothesis on `L`, is assumed. -/
+/-- *Scattered sets carry no Cantor antichains.* If {lean}`K` is back-and-forth scattered, then
+{lean}`K` admits no Cantor antichain for isomorphism. No definability or invariance of {lean}`K`,
+and no countability hypothesis on {lean}`L`, is assumed. -/
 theorem BFScattered.not_hasCantorAntichainOn (hK : BFScattered K) :
     ¬ (isoSetoid L ℕ).HasCantorAntichainOn K :=
   not_hasCantorAntichainOn_of_countable_bfEquivSetoid (bfScattered_iff.mp hK)
 
-/-- **Scattered sets are thin** in a countable relational vocabulary, with no definability or
-invariance hypothesis on `K`. -/
+/-- *Scattered sets are thin* in a countable relational vocabulary, with no definability or
+invariance hypothesis on {lean}`K`. -/
 theorem BFScattered.isThinOn [∀ n, Countable (L.Relations n)] (hK : BFScattered K) :
     (isoSetoid L ℕ).IsThinOn K :=
   isThinOn_of_countable_bfEquivSetoid (bfScattered_iff.mp hK)
 
-/-- **Thin sentences are exactly the scattered ones.** For an infinitary sentence with countable
-branching in a countable relational vocabulary, absence of a perfect set of pairwise
-non-isomorphic models on `ℕ` is equivalent to countability of every countable back-and-forth
-level quotient on its models on `ℕ`. -/
+/-- *Thin sentences are exactly the scattered ones.* For an infinitary sentence with countable
+branching in a countable relational vocabulary, absence of a perfect set of pairwise non-isomorphic
+models on $`\mathbb{N}` is equivalent to countability of every countable back-and-forth level
+quotient on its models on $`\mathbb{N}`. -/
 theorem bfScattered_modelsOf_iff_isThinOnNatModels {ι : Type*} [Countable ι]
     [∀ n, Countable (L.Relations n)] {φ : L.SentenceInf ι} :
     BFScattered (modelsOf (V := ℕ) φ) ↔ IsThinOnNatModels φ :=

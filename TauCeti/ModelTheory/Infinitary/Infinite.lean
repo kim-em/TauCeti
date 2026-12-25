@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Infinitary.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An infinitary sentence for infinite structures
 
-The sentence `FirstOrder.Language.infiniteSentence` is the countable conjunction of Mathlib's
-`FirstOrder.Language.Sentence.cardGe` sentences. It holds exactly in infinite structures, so
-conjoining it with a sentence restricts that sentence to its infinite models, without changing
-its models on an infinite carrier.
+The sentence {forward}`FirstOrder.Language.infiniteSentence` is the countable conjunction of
+Mathlib's {name}`FirstOrder.Language.Sentence.cardGe` sentences. It holds exactly in infinite
+structures, so conjoining it with a sentence restricts that sentence to its infinite models, without
+changing its models on an infinite carrier.
 
-The cardinality assertions reuse Mathlib's `FirstOrder.Language.Sentence.cardGe` and
-`FirstOrder.Language.Sentence.realize_cardGe`; their characterization of infinite structures
-uses `Cardinal.aleph0_le` and `Cardinal.infinite_iff`.
+The cardinality assertions reuse Mathlib's {name}`FirstOrder.Language.Sentence.cardGe` and
+{name}`FirstOrder.Language.Sentence.realize_cardGe`; their characterization of infinite structures
+uses {name}`Cardinal.aleph0_le` and {name}`Cardinal.infinite_iff`.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace FirstOrder.Language
 
 variable (L : Language.{u, v})
 
-/-- The countable conjunction asserting that the structure has at least `n` elements for every
-natural number `n`. -/
+/-- The countable conjunction asserting that the structure has at least $`n` elements for every
+natural number $`n`. -/
 def infiniteSentence : L.Sentenceω :=
   .iInf fun n => (Sentence.cardGe L n).toInf
 

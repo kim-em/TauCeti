@@ -7,32 +7,35 @@ module
 
 public import TauCeti.ModelTheory.Basic
 public import TauCeti.ModelTheory.Counting.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting one-element models
 
-The sentence `TauCeti.oneElementSentence L` says that there is exactly one element. All its
-countable models sit on the finite tier `Fin 1`, where a configuration is one truth value for each
-relation symbol and isomorphism is equality, since the only permutation of a one-element carrier
-is the identity. So in a relational language `L` the sentence has `2 ^ #(Σ n, L.Relations n)`
-countable models up to isomorphism, and perfectly many exactly when `L` has infinitely many
-relation symbols.
+The sentence {forward_lean}`TauCeti.oneElementSentence L` says that there is exactly one element.
+All its countable models sit on the finite tier {lean}`Fin 1`, where a configuration is one truth
+value for each relation symbol and isomorphism is equality, since the only permutation of a
+one-element carrier is the identity. So in a relational language $`L` the sentence has
+$`2^{\#(\Sigma n,\ \operatorname{Relations}(L, n))}` countable models up to isomorphism, and
+perfectly many exactly when $`L` has infinitely many relation symbols.
 
-This is the basic example of a sentence whose countable models are invisible on the tier `ℕ`:
-counting only models on `ℕ` finds none, while the one-element models alone can form a perfect set.
-It also shows what the countability of the language buys in the counting theorems. With countably
-infinitely many relation symbols the sentence has `𝔠` countable models, the bound of
-`TauCeti.countableModelCount_le_continuum`. With at least `𝔠` many, for instance unary
-predicates indexed by the reals, it has more than `𝔠`.
+This is the basic example of a sentence whose countable models are invisible on the tier
+$`\mathbb{N}`: counting only models on $`\mathbb{N}` finds none, while the one-element models alone
+can form a perfect set. It also shows what the countability of the language buys in the counting
+theorems. With countably infinitely many relation symbols the sentence has $`\mathfrak{c}` countable
+models, the bound of {name}`TauCeti.countableModelCount_le_continuum`. With at least $`\mathfrak{c}`
+many, for instance unary predicates indexed by the reals, it has more than $`\mathfrak{c}`.
 
 ## Main results
 
-* `TauCeti.realize_oneElementSentence_iff`: the sentence holds exactly on carriers of cardinality
-  one.
-* `TauCeti.countableModelCount_oneElementSentence`: it has `2 ^ #(Σ n, L.Relations n)` countable
-  models.
-* `TauCeti.hasPerfectlyManyCountableModels_oneElementSentence_iff`: it has perfectly many
-  countable models exactly when `L` has infinitely many relation symbols.
+* {forward}`TauCeti.realize_oneElementSentence_iff`: the sentence holds exactly on carriers of
+  cardinality one.
+* {forward}`TauCeti.countableModelCount_oneElementSentence`: it has
+  $`2^{\#(\Sigma n,\ \operatorname{Relations}(L, n))}` countable models.
+* {forward}`TauCeti.hasPerfectlyManyCountableModels_oneElementSentence_iff`: it has perfectly many
+  countable models exactly when $`L` has infinitely many relation symbols.
 -/
 
 public section
@@ -71,23 +74,23 @@ theorem modelsOf_oneElementSentence_fin_one :
   ext c
   simp
 
-/-- The one-element sentence has no models on the countably infinite carrier `ℕ`. -/
+/-- The one-element sentence has no models on the countably infinite carrier $`\mathbb{N}`. -/
 @[simp]
 theorem modelsOf_oneElementSentence_nat : modelsOf (V := ℕ) (oneElementSentence L) = ∅ := by
   ext c
   simp [one_lt_aleph0.ne']
 
-/-- No finite carrier other than `Fin 1` carries a model of the one-element sentence, including
-the empty carrier. -/
+/-- No finite carrier other than {lean}`Fin 1` carries a model of the one-element sentence,
+including the empty carrier. -/
 @[simp]
 theorem modelsOf_oneElementSentence_fin {n : ℕ} (hn : n ≠ 1) :
     modelsOf (V := Fin n) (oneElementSentence L) = ∅ := by
   ext c
   simp [hn]
 
-/-- On `Fin 1` the one-element sentence has `2 ^ #(Σ n, L.Relations n)` models up to isomorphism:
-every configuration, one truth value for each relation symbol, is a model, and no two are
-isomorphic. -/
+/-- On {lean}`Fin 1` the one-element sentence has
+$`2^{\#(\Sigma n,\ \operatorname{Relations}(L, n))}` models up to isomorphism: every configuration,
+one truth value for each relation symbol, is a model, and no two are isomorphic. -/
 theorem mk_quotient_isoSetoidOn_fin_one_oneElementSentence :
     #(Quotient (isoSetoidOn (Fin 1) (oneElementSentence L))) = 2 ^ #(Σ n, L.Relations n) := by
   -- A one-element carrier admits exactly one tuple of each arity.
@@ -101,8 +104,8 @@ theorem mk_quotient_isoSetoidOn_fin_one_oneElementSentence :
     ⟨c, by simp⟩) fun c d h => ?_
   exact isoSetoid_iff_eq_of_subsingleton.1 (classIso_apply.1 (Quotient.exact h))
 
-/-- The one-element sentence has `2 ^ #(Σ n, L.Relations n)` countable models up to
-isomorphism, all on the tier `Fin 1`. -/
+/-- The one-element sentence has $`2^{\#(\Sigma n,\ \operatorname{Relations}(L, n))}` countable
+models up to isomorphism, all on the tier {lean}`Fin 1`. -/
 theorem countableModelCount_oneElementSentence :
     countableModelCount (oneElementSentence L) = 2 ^ #(Σ n, L.Relations n) := by
   have hnat : IsEmpty (Quotient (isoSetoidOn ℕ (oneElementSentence L))) :=
@@ -136,8 +139,8 @@ theorem hasCantorAntichainOn_oneElementSentence_fin_one [Infinite (Σ n, L.Relat
     have h := congr_arg (eval · (atom R default)) (isoSetoid_iff_eq_of_subsingleton.1 h)
     simpa only [eval_mk, Atom.symbol_atom] using h
 
-/-- The one-element sentence has perfectly many countable models exactly when `L` has infinitely
-many relation symbols. The perfect set then lies on the tier `Fin 1`. -/
+/-- The one-element sentence has perfectly many countable models exactly when {lean}`L` has
+infinitely many relation symbols. The perfect set then lies on the tier {lean}`Fin 1`. -/
 theorem hasPerfectlyManyCountableModels_oneElementSentence_iff :
     HasPerfectlyManyCountableModels (oneElementSentence L) ↔ Infinite (Σ n, L.Relations n) := by
   refine ⟨fun h => ?_, fun _ => HasPerfectlyManyCountableModels.of_fin

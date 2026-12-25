@@ -8,47 +8,64 @@ module
 public import TauCeti.ModelTheory.RelationalConfiguration.Sentence.Basic
 import TauCeti.ModelTheory.RelationalConfiguration.LopezEscobar
 import TauCeti.Topology.MetricSpace.Polish.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel observables on relational configurations
 
-Along a measurable family `f : X → RelationalConfiguration L V` parametrized by a standard Borel
-space `X` on a countable carrier `V` in a countable relational vocabulary `L`, every
-isomorphism-invariant measurable map `g : X → ι → Bool` is realized as `sentenceTheory θ ∘ f` for
-a family of `L_{ω₁ω}` sentences `θ : ι → L.Sentenceω` (`exists_sentenceTheory_comp_eq`), without
-assuming countability of the index type `ι`.
+Along a measurable family
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`f : X → RelationalConfiguration L V`
+parametrized by a standard Borel space $`X` on a countable carrier $`V` in a countable relational
+vocabulary $`L`, every isomorphism-invariant measurable map
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`g : X → ι → Bool` is realized as
+$`\operatorname{sentenceTheory}(\theta) \circ f` for a family of $`L_{\omega_1\omega}` sentences
+$`\theta : \iota \to L_{\omega_1\omega}\text{-sentences}`
+({forward (full := TauCeti.RelationalConfiguration.exists_sentenceTheory_comp_eq)}`exists_sentenceTheory_comp_eq`),
+without assuming countability of the index type $`\iota`.
 
-More generally, every isomorphism-invariant Borel observable `g : X → Z` into a countably separated
-measurable space `Z` factors through a measurable injection `e : Z → ℕ → Bool` as
-`e ∘ g = sentenceTheory θ ∘ f` (`exists_measurable_injective_comp_eq_sentenceTheory`), and hence
-has the same fibres as `sentenceTheory θ ∘ f` for some countable sequence `θ : ℕ → L.Sentenceω`
-(`exists_sentenceTheory_eq_iff_of_countablySeparated`). Specializing to a measurable map
-`f : (ι → Bool) → RelationalConfiguration L V` on a countable index type `ι` whose values on
-distinct sequences are non-isomorphic recovers every coordinate via `sentenceTheory θ (f x) = x`
-(`exists_sentenceTheory_apply_eq`, `exists_forall_mem_modelsOf_iff`); for a continuous map `f`, the
-same Cantor recovery holds without any vocabulary countability assumption
-(`exists_sentenceTheory_apply_eq_of_continuous`).
+More generally, every isomorphism-invariant Borel observable $`g : X \to Z` into a countably
+separated measurable space $`Z` factors through a measurable injection
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`e : Z → ℕ → Bool` as
+$`e \circ g = \operatorname{sentenceTheory}(\theta) \circ f`
+({forward (full := TauCeti.RelationalConfiguration.exists_measurable_injective_comp_eq_sentenceTheory)}`exists_measurable_injective_comp_eq_sentenceTheory`),
+and hence has the same fibres as $`\operatorname{sentenceTheory}(\theta) \circ f` for some countable
+sequence $`\theta : \mathbb{N} \to L_{\omega_1\omega}\text{-sentences}`
+({forward (full := TauCeti.RelationalConfiguration.exists_sentenceTheory_eq_iff_of_countablySeparated)}`exists_sentenceTheory_eq_iff_of_countablySeparated`).
+Specializing to a measurable map
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`f : (ι → Bool) → RelationalConfiguration L V`
+on a countable index type $`\iota` whose values on distinct sequences are non-isomorphic recovers
+every coordinate via $`\operatorname{sentenceTheory}(\theta, f(x)) = x`
+({forward (full := TauCeti.RelationalConfiguration.exists_sentenceTheory_apply_eq)}`exists_sentenceTheory_apply_eq`,
+{forward (full := TauCeti.RelationalConfiguration.exists_forall_mem_modelsOf_iff)}`exists_forall_mem_modelsOf_iff`);
+for a continuous map $`f`, the same Cantor recovery holds without any vocabulary countability
+assumption
+({forward (full := TauCeti.RelationalConfiguration.exists_sentenceTheory_apply_eq_of_continuous)}`exists_sentenceTheory_apply_eq_of_continuous`).
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.exists_sentenceTheory_comp_eq`: every isomorphism-invariant
-  Borel map into `ι → Bool` along a standard Borel family is realized by `sentenceTheory θ ∘ f`.
-* `TauCeti.RelationalConfiguration.exists_measurable_injective_comp_eq_sentenceTheory` and
-  `TauCeti.RelationalConfiguration.exists_sentenceTheory_eq_iff_of_countablySeparated`: every
-  isomorphism-invariant Borel observable into a countably separated measurable space has the same
-  fibres as `sentenceTheory θ ∘ f` for a countable `L_{ω₁ω}` sentence list `θ`.
-* `TauCeti.RelationalConfiguration.exists_sentenceTheory_apply_eq`,
-  `TauCeti.RelationalConfiguration.exists_sentenceTheory_apply_eq_of_continuous`, and
-  `TauCeti.RelationalConfiguration.exists_forall_mem_modelsOf_iff`: Cantor recovery along
-  measurable or continuous families from `ι → Bool` with pairwise non-isomorphic values.
+* {forward}`TauCeti.RelationalConfiguration.exists_sentenceTheory_comp_eq`: every
+  isomorphism-invariant Borel map into {forward_lean}`ι → Bool` along a standard Borel family is
+  realized by $`\operatorname{sentenceTheory}(\theta) \circ f`.
+* {forward}`TauCeti.RelationalConfiguration.exists_measurable_injective_comp_eq_sentenceTheory` and
+  {forward}`TauCeti.RelationalConfiguration.exists_sentenceTheory_eq_iff_of_countablySeparated`:
+  every isomorphism-invariant Borel observable into a countably separated measurable space has the
+  same fibres as $`\operatorname{sentenceTheory}(\theta) \circ f` for a countable
+  $`L_{\omega_1\omega}` sentence list $`\theta`.
+* {forward}`TauCeti.RelationalConfiguration.exists_sentenceTheory_apply_eq`,
+  {forward}`TauCeti.RelationalConfiguration.exists_sentenceTheory_apply_eq_of_continuous`, and
+  {forward}`TauCeti.RelationalConfiguration.exists_forall_mem_modelsOf_iff`: Cantor recovery along
+  measurable or continuous families from {forward_lean}`ι → Bool` with pairwise non-isomorphic
+  values.
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*, Fundamenta
-  Mathematicae **57** (1965), 253–272.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_, Fundamenta
+  Mathematicae *57* (1965), 253–272.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, Chapter 4.
-* S. Gao, *Invariant Descriptive Set Theory*, Chapman & Hall/CRC, 2009, Chapter 11.
+* S. Gao, _Invariant Descriptive Set Theory_, Chapman & Hall/CRC, 2009, Chapter 11.
 -/
 
 public section
@@ -64,10 +81,12 @@ section CountableVocab
 variable {L : Language.{u, v}} [L.IsRelational] [∀ n, Countable (L.Relations n)]
 variable {V : Type w} [Countable V] {ι : Type uι}
 
-/-- **Borel observables into Boolean products.** Along a measurable family `f : X →
-RelationalConfiguration L V` from a standard Borel space `X`, every isomorphism-invariant
-measurable map `g : X → ι → Bool` is realized as `sentenceTheory θ ∘ f` for a family
-`θ : ι → L.Sentenceω`. The index type `ι` need not be countable. -/
+/-- *Borel observables into Boolean products.* Along a measurable family
+{lean}`f : X → RelationalConfiguration L V` from a standard Borel space {lean}`X`, every
+isomorphism-invariant measurable map {lean}`g : X → ι → Bool` is realized as
+$`\operatorname{sentenceTheory}(\theta) \circ f` for a family
+$`\theta : \iota \to L_{\omega_1\omega}\text{-sentences}`. The index type {lean}`ι` need not be
+countable. -/
 theorem exists_sentenceTheory_comp_eq {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     {f : X → RelationalConfiguration L V} (hf : Measurable f)
     {g : X → ι → Bool} (hg : Measurable g)
@@ -82,10 +101,12 @@ theorem exists_sentenceTheory_comp_eq {X : Type*} [MeasurableSpace X] [StandardB
   refine ⟨θ, fun x => funext fun i => Bool.eq_iff_iff.2 ?_⟩
   simpa only [sentenceTheory_eq_true_iff] using hθ i x
 
-/-- **Borel observables into countably separated spaces.** If `Z` is a countably separated
-measurable space and `g : X → Z` is an isomorphism-invariant measurable map along a standard Borel
-family `f : X → RelationalConfiguration L V`, there are a measurable injection `e : Z → ℕ → Bool`
-and sentences `θ : ℕ → L.Sentenceω` such that `e (g x) = sentenceTheory θ (f x)` for all `x`. -/
+/-- *Borel observables into countably separated spaces.* If {lean}`Z` is a countably separated
+measurable space and $`g : X \to Z` is an isomorphism-invariant measurable map along a standard
+Borel family {lean}`f : X → RelationalConfiguration L V`, there are a measurable injection
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`e : Z → ℕ → Bool` and sentences
+$`\theta : \mathbb{N} \to L_{\omega_1\omega}\text{-sentences}` such that
+$`e(g(x)) = \operatorname{sentenceTheory}(\theta, f(x))` for all $`x`. -/
 theorem exists_measurable_injective_comp_eq_sentenceTheory
     {X Z : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     [MeasurableSpace Z] [MeasurableSpace.CountablySeparated Z]
@@ -100,9 +121,10 @@ theorem exists_measurable_injective_comp_eq_sentenceTheory
     fun x y hxy => congrArg e (hinv x y hxy)
   exact ⟨e, θ, he_meas, he_inj, fun x => (hθ x).symm⟩
 
-/-- **Fibrewise representation of Borel observables.** Any isomorphism-invariant measurable map
-`g : X → Z` from a standard Borel family into a countably separated measurable space `Z` has the
-same fibres as `sentenceTheory θ ∘ f` for some countable sequence `θ : ℕ → L.Sentenceω`. -/
+/-- *Fibrewise representation of Borel observables.* Any isomorphism-invariant measurable map
+$`g : X \to Z` from a standard Borel family into a countably separated measurable space {lean}`Z`
+has the same fibres as $`\operatorname{sentenceTheory}(\theta) \circ f` for some countable sequence
+$`\theta : \mathbb{N} \to L_{\omega_1\omega}\text{-sentences}`. -/
 theorem exists_sentenceTheory_eq_iff_of_countablySeparated
     {X Z : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     [MeasurableSpace Z] [MeasurableSpace.CountablySeparated Z]
@@ -115,9 +137,10 @@ theorem exists_sentenceTheory_eq_iff_of_countablySeparated
   exact ⟨θ, fun x y => ⟨fun h => by rw [← heq x, ← heq y, h],
     fun h => he_inj (by rw [heq x, heq y, h])⟩⟩
 
-/-- **Cantor recovery.** For a countable index type `ι` (in particular `ι = ℕ`) and a measurable
-map `f : (ι → Bool) → RelationalConfiguration L V` sending distinct points to non-isomorphic
-configurations, some `θ : ι → L.Sentenceω` satisfies `sentenceTheory θ (f x) = x` for every `x`. -/
+/-- *Cantor recovery.* For a countable index type {lean}`ι` (in particular $`\iota = \mathbb{N}`)
+and a measurable map {lean}`f : (ι → Bool) → RelationalConfiguration L V` sending distinct points to
+non-isomorphic configurations, some $`\theta : \iota \to L_{\omega_1\omega}\text{-sentences}`
+satisfies $`\operatorname{sentenceTheory}(\theta, f(x)) = x` for every $`x`. -/
 theorem exists_sentenceTheory_apply_eq [Countable ι]
     {f : (ι → Bool) → RelationalConfiguration L V} (hf : Measurable f)
     (hne : ∀ x y, x ≠ y → ¬ isoSetoid L V (f x) (f y)) :
@@ -125,8 +148,10 @@ theorem exists_sentenceTheory_apply_eq [Countable ι]
   exists_sentenceTheory_comp_eq hf measurable_id fun x y hxy =>
     by_contra fun h => hne x y h hxy
 
-/-- Coordinatewise form of Cantor recovery: some `θ : ι → L.Sentenceω` satisfies
-`f x ∈ modelsOf (θ i) ↔ x i = true` for every `x : ι → Bool` and `i : ι`. -/
+/-- Coordinatewise form of Cantor recovery: some
+$`\theta : \iota \to L_{\omega_1\omega}\text{-sentences}` satisfies
+$`f(x) \in \operatorname{modelsOf}(\theta(i)) \iff x(i) = \mathrm{true}` for every
+{forward_lean (ns := TauCeti.RelationalConfiguration)}`x : ι → Bool` and $`i : \iota`. -/
 theorem exists_forall_mem_modelsOf_iff [Countable ι]
     {f : (ι → Bool) → RelationalConfiguration L V} (hf : Measurable f)
     (hne : ∀ x y, x ≠ y → ¬ isoSetoid L V (f x) (f y)) :
@@ -138,10 +163,12 @@ theorem exists_forall_mem_modelsOf_iff [Countable ι]
 
 end CountableVocab
 
-/-- **Continuous Cantor recovery.** For a countable index type `ι` (in particular `ι = ℕ`) and a
-continuous map `f : (ι → Bool) → RelationalConfiguration L V` sending distinct points to
-non-isomorphic configurations, some `θ : ι → L.Sentenceω` satisfies `sentenceTheory θ (f x) = x` for
-every `x`. Unlike `exists_sentenceTheory_apply_eq`, this holds for relational languages of arbitrary
+/-- *Continuous Cantor recovery.* For a countable index type {lean}`ι` (in particular
+$`\iota = \mathbb{N}`) and a continuous map {lean}`f : (ι → Bool) → RelationalConfiguration L V`
+sending distinct points to non-isomorphic configurations, some
+$`\theta : \iota \to L_{\omega_1\omega}\text{-sentences}` satisfies
+$`\operatorname{sentenceTheory}(\theta, f(x)) = x` for every $`x`. Unlike
+{name}`exists_sentenceTheory_apply_eq`, this holds for relational languages of arbitrary
 cardinality. -/
 theorem exists_sentenceTheory_apply_eq_of_continuous
     {L : Language.{u, v}} [L.IsRelational] {V : Type w} [Countable V] {ι : Type uι} [Countable ι]

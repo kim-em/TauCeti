@@ -8,61 +8,88 @@ module
 public import TauCeti.ModelTheory.Infinitary.Polarity
 public import TauCeti.ModelTheory.Infinitary.GraphTranslation.BackTranslate
 public import TauCeti.ModelTheory.Infinitary.GraphTranslation.Reconstruct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed relation occurrences across the graph translation
 
-This file tracks syntactic relation polarity (`BoundedFormulaInf.relationsInSigned`) across the
-graph translation (`BoundedFormulaInf.relationalize`), the back-translation
-(`BoundedFormulaInf.backTranslate`), and the graph axioms (`graphAxioms`).
+This file tracks syntactic relation polarity
+({name (full := FirstOrder.Language.BoundedFormulaInf.relationsInSigned)}`BoundedFormulaInf.relationsInSigned`)
+across the graph translation
+({name (full := FirstOrder.Language.BoundedFormulaInf.relationalize)}`BoundedFormulaInf.relationalize`),
+the back-translation
+({name (full := FirstOrder.Language.BoundedFormulaInf.backTranslate)}`BoundedFormulaInf.backTranslate`),
+and the graph axioms ({forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`graphAxioms`).
 
-A term graph `t.graphFormula ρ y` uses only equality, positive graph-relation atoms `G_f`, finite
-conjunctions, and existential quantifiers, so its positive occurrences are the graph relations of
-`t.functionsIn` and it has no negative occurrences. Consequently, `φ.relationalize` preserves base
-relation occurrences with their exact polarity
-(`BoundedFormulaInf.preimage_baseRelSym_relationsInSigned_relationalize`) and introduces only graph
-relations of `φ.functionsIn` (`BoundedFormulaInf.relationsInSigned_relationalize_subset`). In the
-reverse direction, `BoundedFormulaInf.backTranslate` turns graph-relation atoms into equations, so
-its signed relation occurrences are the base preimage of those of its input
-(`BoundedFormulaInf.relationsInSigned_backTranslate`).
+A term graph $`\operatorname{graphFormula}(t, \rho, y)` uses only equality, positive graph-relation
+atoms $`G_f`, finite conjunctions, and existential quantifiers, so its positive occurrences are the
+graph relations of $`\operatorname{functionsIn}(t)` and it has no negative occurrences.
+Consequently, $`\operatorname{relationalize}(\varphi)` preserves base relation occurrences with
+their exact polarity
+({forward (full := FirstOrder.Language.BoundedFormulaInf.preimage_baseRelSym_relationsInSigned_relationalize)}`BoundedFormulaInf.preimage_baseRelSym_relationsInSigned_relationalize`)
+and introduces only graph relations of $`\operatorname{functionsIn}(\varphi)`
+({forward (full := FirstOrder.Language.BoundedFormulaInf.relationsInSigned_relationalize_subset)}`BoundedFormulaInf.relationsInSigned_relationalize_subset`).
+In the reverse direction,
+{name (full := FirstOrder.Language.BoundedFormulaInf.backTranslate)}`BoundedFormulaInf.backTranslate`
+turns graph-relation atoms into equations, so its signed relation occurrences are the base preimage
+of those of its input
+({forward (full := FirstOrder.Language.BoundedFormulaInf.relationsInSigned_backTranslate)}`BoundedFormulaInf.relationsInSigned_backTranslate`).
 
-In the graph axioms of a function symbol `f`, totality `∀ xs, ∃ y, G_f(xs, y)` contributes `G_f`
-positively and functionality `∀ xs y z, G_f(xs, y) → G_f(xs, z) → y = z` contributes `G_f`
-negatively. Hence `graphAxioms F` and its countable conjunction `(graphAxioms F).conjunction hF`
-have signed relation occurrences equal to `relSym F ∅` at *both* polarities. Adjoining
-`(graphAxioms F).conjunction hF` to `φ.relationalize`, either conjunctively (as in the premise of a
-translated entailment) or implicatively (as in the conclusion), therefore yields the exact signed
-occurrence identity `relSym F (φ.relationsInSigned s)` whenever `φ.functionsIn ⊆ F`. Combined with
-`relSym_inter` and `BoundedFormulaInf.relationsInSigned_backTranslate`, this reduces Lyndon
-interpolation for arbitrary languages to Lyndon interpolation for relational languages.
+In the graph axioms of a function symbol $`f`, totality
+$`\forall \mathit{xs},\ \exists y,\ G_f(\mathit{xs}, y)` contributes $`G_f` positively and
+functionality $`\forall \mathit{xs}\ y\ z,\ G_f(\mathit{xs}, y) \to G_f(\mathit{xs}, z) \to y = z`
+contributes $`G_f` negatively. Hence
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`graphAxioms F` and its countable
+conjunction
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`fun hF => (graphAxioms F).conjunction hF`
+have signed relation occurrences equal to
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`relSym F ∅` at _both_ polarities.
+Adjoining
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`fun hF => (graphAxioms F).conjunction hF`
+to $`\operatorname{relationalize}(\varphi)`, either conjunctively (as in the premise of a translated
+entailment) or implicatively (as in the conclusion), therefore yields the exact signed occurrence
+identity $`\operatorname{relSym}(F, \operatorname{relationsInSigned}(\varphi, s))` whenever
+$`\operatorname{functionsIn}(\varphi) \subseteq F`. Combined with
+{name (full := FirstOrder.Language.relSym_inter)}`relSym_inter` and
+{forward (full := FirstOrder.Language.BoundedFormulaInf.relationsInSigned_backTranslate)}`BoundedFormulaInf.relationsInSigned_backTranslate`,
+this reduces Lyndon interpolation for arbitrary languages to Lyndon interpolation for relational
+languages.
 
 ## Main results
 
-* `FirstOrder.Language.Term.relationsInSigned_graphFormula`: signed relation occurrences of a term
-  graph.
-* `FirstOrder.Language.BoundedFormulaInf.preimage_baseRelSym_relationsInSigned_relationalize` and
-  `FirstOrder.Language.BoundedFormulaInf.relationsInSigned_relationalize_subset`: exact base-symbol
-  polarity preservation and upper bound for `relationalize`.
-* `FirstOrder.Language.BoundedFormulaInf.relationsInSigned_backTranslate`: exact signed occurrence
-  calculus of `backTranslate`.
-* `FirstOrder.Language.relationsInSigned_graphAxioms`,
-  `FirstOrder.Language.relationsInSigned_conjunction_graphAxioms`,
-  `FirstOrder.Language.relationsInSigned_conjunction_graphAxioms_inf_relationalize`, and
-  `FirstOrder.Language.relationsInSigned_conjunction_graphAxioms_imp_relationalize`: signed
+* {forward}`FirstOrder.Language.Term.relationsInSigned_graphFormula`: signed relation occurrences of
+  a term graph.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.preimage_baseRelSym_relationsInSigned_relationalize`
+  and {forward}`FirstOrder.Language.BoundedFormulaInf.relationsInSigned_relationalize_subset`: exact
+  base-symbol polarity preservation and upper bound for
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`relationalize`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationsInSigned_backTranslate`: exact signed
+  occurrence calculus of
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`backTranslate`.
+* {forward}`FirstOrder.Language.relationsInSigned_graphAxioms`,
+  {forward}`FirstOrder.Language.relationsInSigned_conjunction_graphAxioms`,
+  {forward}`FirstOrder.Language.relationsInSigned_conjunction_graphAxioms_inf_relationalize`, and
+  {forward}`FirstOrder.Language.relationsInSigned_conjunction_graphAxioms_imp_relationalize`: signed
   occurrences of the graph axioms and of graph-translated premises and conclusions.
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*, Fundamenta
-  Mathematicae **57** (1965), 253–272.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_, Fundamenta
+  Mathematicae *57* (1965), 253–272.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, Chapter 4.
-* Adapted from `InfinitaryLogic/Methods/Interpolation/LyndonRelationalize.lean` in
-  `cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`.
-  Divergences from that source: languages and variables live in arbitrary universes,
-  `relationsInSigned_backTranslate` holds at every branching carrier `ι`, and the exact signed
-  occurrence equalities for `(graphAxioms F).conjunction hF` paired with `φ.relationalize` are
-  isolated as standalone lemmas.
+* Adapted from
+  [InfinitaryLogic/Methods/Interpolation/LyndonRelationalize.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/LyndonRelationalize.lean)
+  in [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b).
+  Divergences from that source: languages and variables
+  live in arbitrary universes,
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.relationsInSigned_backTranslate)}`relationsInSigned_backTranslate`
+  holds at every branching carrier $`\iota`, and the exact signed occurrence equalities for
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`fun hF => (graphAxioms F).conjunction hF`
+  paired with $`\operatorname{relationalize}(\varphi)` are isolated as standalone lemmas.
 -/
 
 public section
@@ -101,9 +128,9 @@ namespace BoundedFormulaInf
 
 variable {n : ℕ}
 
-/-- **Exact base-symbol polarity preservation**: a base relation symbol occurs with polarity `s` in
-`φ.relationalize` if and only if the underlying relation symbol of `L` occurs with polarity `s` in
-`φ`. -/
+/-- *Exact base-symbol polarity preservation*: a base relation symbol occurs with polarity {lean}`s`
+in {lean}`φ.relationalize` if and only if the underlying relation symbol of {lean}`L` occurs with
+polarity {lean}`s` in {lean}`φ`. -/
 @[simp]
 theorem preimage_baseRelSym_relationsInSigned_relationalize (s : Bool)
     (φ : L.BoundedFormulaω α n) :
@@ -138,14 +165,14 @@ theorem preimage_baseRelSym_relationsInSigned_relationalize (s : Bool)
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- Membership form of `preimage_baseRelSym_relationsInSigned_relationalize`. -/
+/-- Membership form of {name}`preimage_baseRelSym_relationsInSigned_relationalize`. -/
 @[simp]
 theorem baseRelSym_mem_relationsInSigned_relationalize {s : Bool} {φ : L.BoundedFormulaω α n}
     {r : Σ k, L.Relations k} :
     baseRelSym r ∈ φ.relationalize.relationsInSigned s ↔ r ∈ φ.relationsInSigned s := by
   rw [← Set.mem_preimage, preimage_baseRelSym_relationsInSigned_relationalize]
 
-/-- Raw-pair simp form of `baseRelSym_mem_relationsInSigned_relationalize`. -/
+/-- Raw-pair simp form of {name}`baseRelSym_mem_relationsInSigned_relationalize`. -/
 @[simp]
 theorem mk_base_mem_relationsInSigned_relationalize {s : Bool} {φ : L.BoundedFormulaω α n}
     {k : ℕ} {R : L.Relations k} :
@@ -155,17 +182,17 @@ theorem mk_base_mem_relationsInSigned_relationalize {s : Bool} {φ : L.BoundedFo
   simpa only [baseRelSym_mk] using
     baseRelSym_mem_relationsInSigned_relationalize (s := s) (φ := φ) (r := ⟨k, R⟩)
 
-/-- Every signed occurrence of a relation symbol of `L` in `φ` appears with the same polarity as a
-base relation symbol in `φ.relationalize`. -/
+/-- Every signed occurrence of a relation symbol of {lean}`L` in {lean}`φ` appears with the same
+polarity as a base relation symbol in {lean}`φ.relationalize`. -/
 theorem image_baseRelSym_relationsInSigned_subset_relationalize (s : Bool)
     (φ : L.BoundedFormulaω α n) :
     baseRelSym '' (φ.relationsInSigned s) ⊆ φ.relationalize.relationsInSigned s := by
   rw [Set.image_subset_iff, preimage_baseRelSym_relationsInSigned_relationalize]
 
-/-- Every relation symbol occurring with polarity `s` in `φ.relationalize` is either the base
-symbol of a relation occurring with polarity `s` in `φ` or the graph symbol of a function symbol
-occurring in `φ`. The inclusion can be strict before adjoining `graphAxioms`, since negating an
-equation flips the polarity of its graph-relation atoms. -/
+/-- Every relation symbol occurring with polarity {lean}`s` in {lean}`φ.relationalize` is either the
+base symbol of a relation occurring with polarity {lean}`s` in {lean}`φ` or the graph symbol of a
+function symbol occurring in {lean}`φ`. The inclusion can be strict before adjoining
+{name}`graphAxioms`, since negating an equation flips the polarity of its graph-relation atoms. -/
 theorem relationsInSigned_relationalize_subset (s : Bool) (φ : L.BoundedFormulaω α n) :
     φ.relationalize.relationsInSigned s ⊆ relSym φ.functionsIn (φ.relationsInSigned s) := by
   induction φ generalizing s with
@@ -189,9 +216,10 @@ theorem relationsInSigned_relationalize_subset (s : Bool) (φ : L.BoundedFormula
     simp only [relationalize_iInf, relationsInSigned_iInf, functionsIn_iInf, relSym_iUnion]
     exact Set.iUnion_mono fun i => ih i s
 
-/-- **Signed occurrence calculus of back-translation**: the relation symbols occurring with polarity
-`s` in `φ.backTranslate` are the relation symbols of `L` whose base symbol occurs with polarity `s`
-in `φ`. Graph-relation atoms become equations and contribute to neither polarity. -/
+/-- *Signed occurrence calculus of back-translation*: the relation symbols occurring with polarity
+{lean}`s` in {lean}`φ.backTranslate` are the relation symbols of {lean}`L` whose base symbol occurs
+with polarity {lean}`s` in {lean}`φ`. Graph-relation atoms become equations and contribute to
+neither polarity. -/
 @[simp]
 theorem relationsInSigned_backTranslate {ι : Type uι} (s : Bool)
     (φ : L.graphLanguage.BoundedFormulaInf ι α n) :
@@ -220,14 +248,16 @@ namespace Functions
 
 variable {k : ℕ} (f : L.Functions k)
 
-/-- Totality `∀ xs, ∃ y, G_f(xs, y)` mentions `G_f` positively and nothing negatively. -/
+/-- Totality $`\forall \mathit{xs},\ \exists y,\ G_f(\mathit{xs}, y)` mentions $`G_f` positively and
+nothing negatively. -/
 @[simp]
 theorem relationsInSigned_graphTotality (s : Bool) :
     f.graphTotality.relationsInSigned s = if s then {graphRelSym ⟨k, f⟩} else ∅ := by
   simp [graphTotality_def]
 
-/-- Functionality `∀ xs y z, G_f(xs, y) → G_f(xs, z) → y = z` mentions `G_f` negatively and
-nothing positively. -/
+/-- Functionality
+$`\forall \mathit{xs}\ y\ z,\ G_f(\mathit{xs}, y) \to G_f(\mathit{xs}, z) \to y = z` mentions $`G_f`
+negatively and nothing positively. -/
 @[simp]
 theorem relationsInSigned_graphFunctionality (s : Bool) :
     f.graphFunctionality.relationsInSigned s = if s then ∅ else {graphRelSym ⟨k, f⟩} := by
@@ -239,8 +269,8 @@ section GraphAxioms
 
 variable {F : Set (Σ k, L.Functions k)}
 
-/-- Because totality supplies `G_f` positively and functionality supplies `G_f` negatively, the
-graph axioms of `F` mention exactly `relSym F ∅` at *both* polarities. -/
+/-- Because totality supplies $`G_f` positively and functionality supplies $`G_f` negatively, the
+graph axioms of {lean}`F` mention exactly {lean}`relSym F ∅` at _both_ polarities. -/
 theorem relationsInSigned_graphAxioms (s : Bool) :
     ⋃ φ ∈ graphAxioms F, φ.relationsInSigned s = relSym F ∅ := by
   ext S
@@ -259,14 +289,15 @@ theorem relationsInSigned_graphAxioms (s : Bool) :
     | false => exact ⟨f.graphFunctionality, ⟨⟨k, f⟩, hf, Or.inr rfl⟩, by simp⟩
     | true => exact ⟨f.graphTotality, ⟨⟨k, f⟩, hf, Or.inl rfl⟩, by simp⟩
 
-/-- The countable conjunction of the graph axioms of `F` has signed relation occurrences equal to
-`relSym F ∅` at both polarities. -/
+/-- The countable conjunction of the graph axioms of {lean}`F` has signed relation occurrences equal
+to {lean}`relSym F ∅` at both polarities. -/
 theorem relationsInSigned_conjunction_graphAxioms (s : Bool) (hF : (graphAxioms F).Countable) :
     ((graphAxioms F).conjunction hF).relationsInSigned s = relSym F ∅ := by
   rw [Theoryω.relationsInSigned_conjunction, relationsInSigned_graphAxioms]
 
-/-- Adjoining `(graphAxioms F).conjunction hF` conjunctively to `φ.relationalize` gives the exact
-signed occurrence set `relSym F (φ.relationsInSigned s)` whenever `φ.functionsIn ⊆ F`. -/
+/-- Adjoining {lean}`(graphAxioms F).conjunction hF` conjunctively to {lean}`φ.relationalize` gives
+the exact signed occurrence set {lean}`relSym F (φ.relationsInSigned s)` whenever
+{lean}`φ.functionsIn ⊆ F`. -/
 theorem relationsInSigned_conjunction_graphAxioms_inf_relationalize (s : Bool)
     (hF : (graphAxioms F).Countable) (φ : L.Sentenceω) (hφ : φ.functionsIn ⊆ F) :
     ((graphAxioms F).conjunction hF ⊓ φ.relationalize).relationsInSigned s =
@@ -282,10 +313,10 @@ theorem relationsInSigned_conjunction_graphAxioms_inf_relationalize (s : Bool)
       ((φ.image_baseRelSym_relationsInSigned_subset_relationalize s).trans Set.subset_union_right)
       (by simp [relSym_def])
 
-/-- Adjoining `(graphAxioms F).conjunction hF` as an antecedent before `φ.relationalize` likewise
-gives the exact signed occurrence set `relSym F (φ.relationsInSigned s)` whenever
-`φ.functionsIn ⊆ F`, because `(graphAxioms F).conjunction hF` carries `relSym F ∅` at the flipped
-polarity `!s` as well. -/
+/-- Adjoining {lean}`(graphAxioms F).conjunction hF` as an antecedent before {lean}`φ.relationalize`
+likewise gives the exact signed occurrence set {lean}`relSym F (φ.relationsInSigned s)` whenever
+{lean}`φ.functionsIn ⊆ F`, because {lean}`(graphAxioms F).conjunction hF` carries {lean}`relSym F ∅`
+at the flipped polarity {lean}`!s` as well. -/
 theorem relationsInSigned_conjunction_graphAxioms_imp_relationalize (s : Bool)
     (hF : (graphAxioms F).Countable) (φ : L.Sentenceω) (hφ : φ.functionsIn ⊆ F) :
     (((graphAxioms F).conjunction hF).imp φ.relationalize).relationsInSigned s =

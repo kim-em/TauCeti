@@ -8,82 +8,92 @@ module
 public import TauCeti.ModelTheory.RelationalConfiguration.ModelsOf
 public import TauCeti.SetTheory.Descriptive.Antichain
 import TauCeti.SetTheory.Descriptive.Silver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes of countable models
 
-Let `L` be a relational language and `φ` an infinitary sentence. A countable structure is
-isomorphic to one on `ℕ` or on some `Fin n`, so the isomorphism classes of the countable models of
-`φ` are the classes of its model classes on these carriers, under the restricted isomorphism
-setoid `TauCeti.RelationalConfiguration.isoSetoidOn V φ` (defined in
-`TauCeti.ModelTheory.RelationalConfiguration.ModelsOf`):
+Let $`L` be a relational language and $`\varphi` an infinitary sentence. A countable structure is
+isomorphic to one on $`\mathbb{N}` or on some {forward_lean}`Fin n`, so the isomorphism classes of
+the countable models of $`\varphi` are the classes of its model classes on these carriers, under the
+restricted isomorphism setoid
+{forward_lean}`TauCeti.RelationalConfiguration.isoSetoidOn V φ` (defined in
+{module}`TauCeti.ModelTheory.RelationalConfiguration.ModelsOf`):
 
-* `TauCeti.CountableModelClasses φ`: the disjoint union of the quotient on `ℕ` (the countably
-  infinite models) and the quotients on each `Fin n` (the models with `n` elements);
-* `TauCeti.countableModelCount φ`: its cardinality, the number of countable models of `φ` up to
-  isomorphism.
+* {forward_lean}`TauCeti.CountableModelClasses φ`: the disjoint union of the quotient on
+  $`\mathbb{N}` (the countably infinite models) and the quotients on each {forward_lean}`Fin n`
+  (the models with $`n` elements);
+* {forward_lean}`TauCeti.countableModelCount φ`: its cardinality, the number of countable models
+  of $`\varphi` up to isomorphism.
 
 Countable here means at most countable: the finite models, including the empty structure, are
 counted. Leaving them out would be wrong, not just incomplete: with countably many unary
-predicates, the sentence saying that there is exactly one element has no model on `ℕ` and
-continuum many pairwise non-isomorphic models on `Fin 1`.
+predicates, the sentence saying that there is exactly one element has no model on $`\mathbb{N}` and
+continuum many pairwise non-isomorphic models on {lean}`Fin 1`.
 
-Models in arbitrary universes enter through `TauCeti.classOf`, which sends a countable model to
-the class of its transport to `Fin n` if it has `n` elements and to `ℕ` otherwise. Two countable
-models, in any two universes, have the same class exactly when they are isomorphic
-(`TauCeti.classOf_eq_classOf_iff`), and every class is the class of a countable model in every
-universe (`TauCeti.classOf_surjective`). So `CountableModelClasses φ` is the set of isomorphism
-classes of countable models of `φ`, presented as a type in the universe of the relation symbols,
-and no statement has to count a proper class of structures.
+Models in arbitrary universes enter through {forward}`TauCeti.classOf`, which sends a countable
+model to the class of its transport to {forward_lean}`Fin n` if it has $`n` elements and to
+$`\mathbb{N}` otherwise. Two countable models, in any two universes, have the same class exactly
+when they are isomorphic ({forward}`TauCeti.classOf_eq_classOf_iff`), and every class is the class
+of a countable model in every universe ({forward}`TauCeti.classOf_surjective`). So
+{forward_lean (ns := TauCeti)}`CountableModelClasses φ` is the set of isomorphism classes of
+countable models of $`\varphi`, presented as a type in the universe of the relation symbols, and no
+statement has to count a proper class of structures.
 
 In a language with countably many relation symbols of each arity there are at most continuum many
-countable models. A perfect set of pairwise non-isomorphic models, at the tier `ℕ` or at some
-finite tier, gives exactly continuum many
-(`TauCeti.HasPerfectlyManyCountableModels.countableModelCount_eq`). On a finite carrier no
+countable models. A perfect set of pairwise non-isomorphic models, at the tier $`\mathbb{N}` or at
+some finite tier, gives exactly continuum many
+({forward}`TauCeti.HasPerfectlyManyCountableModels.countableModelCount_eq`). On a finite carrier no
 back-and-forth stratification is needed: isomorphism already has closed, hence Borel, graph, so
-Silver's theorem relative to the Borel model class gives countably many models up to isomorphism
-or a perfect set of pairwise non-isomorphic ones.
+Silver's theorem relative to the Borel model class gives countably many models up to isomorphism or
+a perfect set of pairwise non-isomorphic ones.
 
 ## Main results
 
-* `TauCeti.countableModelCount_eq_add_sum`: the count is the count on `ℕ` plus the sum of the
-  counts on the finite carriers.
-* `TauCeti.countableModelCount_le_add_aleph0_mul` and `TauCeti.countableModelCount_le_aleph0_iff`:
-  bounds tier by tier; there are countably many countable models exactly when every tier has
-  countably many classes.
-* `TauCeti.countableModelCount_le_of_subset`: a sentence whose countable models are models of
-  another has at most as many countable models.
-* `TauCeti.classOf_eq_classOf_iff` and `TauCeti.classOf_surjective`: `classOf` is a bijection
-  between isomorphism classes of countable models, in any universe, and `CountableModelClasses φ`.
-* `TauCeti.exists_classOf_eq_inl_iff` and `TauCeti.exists_classOf_eq_inr_iff`: the infinite
-  models land on the tier `ℕ`, the models with `n` elements on the tier `Fin n`.
-* `TauCeti.countableModelCount_le_continuum`: at most continuum many countable models.
-* `TauCeti.HasPerfectlyManyCountableModels.countableModelCount_eq`: a perfect set of pairwise
-  non-isomorphic models gives continuum many.
-* `TauCeti.RelationalConfiguration.countable_quotient_isoSetoidOn_or_hasPerfectAntichainOn` and
-  `TauCeti.RelationalConfiguration.mk_quotient_isoSetoidOn_le_aleph0_or_eq_continuum`: on a finite
-  carrier, the models of `φ` are countably many up to isomorphism or contain a nonempty perfect
-  set of pairwise non-isomorphic ones (hence `≤ ℵ₀` or `= 𝔠`).
-* `TauCeti.forall_countable_quotient_isoSetoidOn_fin_or_exists_hasPerfectAntichainOn`,
-  `TauCeti.sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_exists_hasPerfectAntichainOn`,
-  `TauCeti.sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_hasPerfectlyManyCountableModels`, and
-  `TauCeti.sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_eq_continuum`: the dichotomy summed across
-  all finite tiers `Fin n`.
+* {forward}`TauCeti.countableModelCount_eq_add_sum`: the count is the count on $`\mathbb{N}` plus
+  the sum of the counts on the finite carriers.
+* {forward}`TauCeti.countableModelCount_le_add_aleph0_mul` and
+  {forward}`TauCeti.countableModelCount_le_aleph0_iff`: bounds tier by tier; there are countably
+  many countable models exactly when every tier has countably many classes.
+* {forward}`TauCeti.countableModelCount_le_of_subset`: a sentence whose countable models are models
+  of another has at most as many countable models.
+* {forward}`TauCeti.classOf_eq_classOf_iff` and {forward}`TauCeti.classOf_surjective`:
+  {forward (full := TauCeti.classOf)}`classOf` is a bijection between isomorphism classes of
+  countable models, in any universe, and
+  {forward_lean (ns := TauCeti)}`CountableModelClasses φ`.
+* {forward}`TauCeti.exists_classOf_eq_inl_iff` and {forward}`TauCeti.exists_classOf_eq_inr_iff`: the
+  infinite models land on the tier $`\mathbb{N}`, the models with $`n` elements on the tier
+  {forward_lean}`Fin n`.
+* {forward}`TauCeti.countableModelCount_le_continuum`: at most continuum many countable models.
+* {forward}`TauCeti.HasPerfectlyManyCountableModels.countableModelCount_eq`: a perfect set of
+  pairwise non-isomorphic models gives continuum many.
+* {forward}`TauCeti.RelationalConfiguration.countable_quotient_isoSetoidOn_or_hasPerfectAntichainOn`
+  and {forward}`TauCeti.RelationalConfiguration.mk_quotient_isoSetoidOn_le_aleph0_or_eq_continuum`:
+  on a finite carrier, the models of $`\varphi` are countably many up to isomorphism or contain a
+  nonempty perfect set of pairwise non-isomorphic ones (hence $`\le \aleph_0` or $`= \mathfrak{c}`).
+* {forward}`TauCeti.forall_countable_quotient_isoSetoidOn_fin_or_exists_hasPerfectAntichainOn`,
+  {forward}`TauCeti.sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_exists_hasPerfectAntichainOn`,
+  {forward}`TauCeti.sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_hasPerfectlyManyCountableModels`,
+  and {forward}`TauCeti.sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_eq_continuum`: the dichotomy
+  summed across all finite tiers {forward_lean}`Fin n`.
 
 ## References
 
-* M. Morley, *The number of countable models*, J. Symbolic Logic 35 (1970), 14–18.
+* M. Morley, _The number of countable models_, J. Symbolic Logic 35 (1970), 14–18.
 * J. H. Silver, *Counting the number of equivalence classes of Borel and coanalytic equivalence
   relations*, Annals of Mathematical Logic 18 (1980), 1–28.
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, the chapter
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, the chapter
   on the space of countable models.
 
-The tiered presentation of the classes and the finite-carrier dichotomy follow `AllCodedIsoClasses`,
-`isoSetoidOn`, and `counting_fin_models_dichotomy` in Cameron Freer's
-`cameronfreer/infinitary-logic` (`InfinitaryLogic/Descriptive/FiniteCarrier.lean`, checkpoint
-`518a366`, Apache-2.0); there the bridges are for models in `Type` and the finite-carrier dichotomy
-is cardinal-only, whereas here the bridges work in every universe and both witnessed and cardinal
-forms are proved.
+The tiered presentation of the classes and the finite-carrier dichotomy follow the source's
+AllCodedIsoClasses, its isoSetoidOn, and its counting dichotomy for finite models in Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic)
+([InfinitaryLogic/Descriptive/FiniteCarrier.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/Descriptive/FiniteCarrier.lean),
+checkpoint [518a366](https://github.com/cameronfreer/infinitary-logic/commit/518a366), Apache-2.0);
+there the bridges are for models in {lean}`Type` and the finite-carrier dichotomy is cardinal-only,
+whereas here the bridges work in every universe and both witnessed and cardinal forms are proved.
 -/
 
 public section
@@ -98,8 +108,9 @@ namespace RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {ι : Type uι}
 
-/-- If every model of `φ` on `V` is a model of `ψ`, the models of `φ` on `V` have at most as many
-isomorphism classes as those of `ψ`: the inclusion of model classes is injective on classes. -/
+/-- If every model of {lean}`φ` on {lean}`V` is a model of {lean}`ψ`, the models of {lean}`φ` on
+{lean}`V` have at most as many isomorphism classes as those of {lean}`ψ`: the inclusion of model
+classes is injective on classes. -/
 theorem mk_quotient_isoSetoidOn_le_of_subset {ι' : Type uι'} {V : Type w} {φ : L.SentenceInf ι}
     {ψ : L.SentenceInf ι'} (h : modelsOf (V := V) φ ⊆ modelsOf ψ) :
     #(Quotient (isoSetoidOn V φ)) ≤ #(Quotient (isoSetoidOn V ψ)) := by
@@ -116,20 +127,20 @@ theorem mk_quotient_isoSetoidOn_le_continuum [∀ n, Countable (L.Relations n)] 
     [Countable V] (φ : L.SentenceInf ι) : #(Quotient (isoSetoidOn V φ)) ≤ 𝔠 :=
   mk_quotient_le.trans (mk_subtype_le _ |>.trans (mk_le_continuum L V))
 
-/-- On a finite carrier, restricted isomorphism on the model class of `φ` has closed graph in the
-square of the model class. -/
+/-- On a finite carrier, restricted isomorphism on the model class of {lean}`φ` has closed graph in
+the square of the model class. -/
 theorem isClosed_setOf_isoSetoidOn {V : Type w} [Finite V] (φ : L.SentenceInf ι) :
     IsClosed {p : modelsOf (V := V) φ × modelsOf (V := V) φ | isoSetoidOn V φ p.1 p.2} :=
   isClosed_setOf_isoSetoid.preimage (continuous_subtypeVal.prodMap continuous_subtypeVal)
 
 /-- On a finite carrier, in a language with countably many relation symbols of each arity,
-restricted isomorphism on the model class of `φ` has Borel graph. -/
+restricted isomorphism on the model class of {lean}`φ` has Borel graph. -/
 theorem measurableSet_setOf_isoSetoidOn [∀ n, Countable (L.Relations n)] {V : Type w} [Finite V]
     (φ : L.SentenceInf ι) :
     MeasurableSet {p : modelsOf (V := V) φ × modelsOf (V := V) φ | isoSetoidOn V φ p.1 p.2} :=
   measurableSet_setOf_isoSetoid.preimage (measurable_subtypeVal.prodMap measurable_subtypeVal)
 
-/-- **Finite-carrier dichotomy (Cantor form).** On a finite carrier, in a language with countably
+/-- *Finite-carrier dichotomy (Cantor form).* On a finite carrier, in a language with countably
 many relation symbols of each arity, the models of an infinitary sentence with countable branching
 have countably many isomorphism classes or carry a Cantor antichain of pairwise non-isomorphic
 models. -/
@@ -140,7 +151,7 @@ theorem countable_quotient_isoSetoidOn_or_hasCantorAntichainOn [∀ n, Countable
   Setoid.countable_or_hasCantorAntichainOn_of_measurableSet (measurableSet_modelsOf φ)
     (isoSetoid L V) (isoSetoidOn V φ) (fun _ _ h => h) (measurableSet_setOf_isoSetoidOn φ)
 
-/-- **Finite-carrier dichotomy (perfect-set form).** On a finite carrier, in a language with
+/-- *Finite-carrier dichotomy (perfect-set form).* On a finite carrier, in a language with
 countably many relation symbols of each arity, the models of an infinitary sentence with countable
 branching have countably many isomorphism classes or contain a nonempty perfect set of pairwise
 non-isomorphic models. -/
@@ -151,9 +162,9 @@ theorem countable_quotient_isoSetoidOn_or_hasPerfectAntichainOn [∀ n, Countabl
   (countable_quotient_isoSetoidOn_or_hasCantorAntichainOn V φ).imp_right
     Setoid.HasCantorAntichainOn.hasPerfectAntichainOn
 
-/-- **Finite-carrier dichotomy (cardinal form).** On a finite carrier, in a language with countably
+/-- *Finite-carrier dichotomy (cardinal form).* On a finite carrier, in a language with countably
 many relation symbols of each arity, the models of an infinitary sentence with countable branching
-have either at most `ℵ₀` or exactly `𝔠` isomorphism classes. -/
+have either at most {lean}`ℵ₀` or exactly $`\mathfrak{c}` isomorphism classes. -/
 theorem mk_quotient_isoSetoidOn_le_aleph0_or_eq_continuum [∀ n, Countable (L.Relations n)]
     [Countable ι] (V : Type w) [Finite V] (φ : L.SentenceInf ι) :
     #(Quotient (isoSetoidOn V φ)) ≤ ℵ₀ ∨ #(Quotient (isoSetoidOn V φ)) = 𝔠 :=
@@ -166,41 +177,41 @@ open RelationalConfiguration
 
 variable {L : Language.{u, v}} [L.IsRelational] {ι : Type uι} {ι' : Type uι'}
 
-/-- The isomorphism classes of the countable models of `φ`, tier by tier: the classes of the
-models with carrier `ℕ`, and, for each `n`, the classes of the models with carrier `Fin n`. Every
-countable model of `φ`, in any universe, has exactly one class here (`classOf_eq_classOf_iff`,
-`classOf_surjective`). -/
+/-- The isomorphism classes of the countable models of {lean}`φ`, tier by tier: the classes of the
+models with carrier $`\mathbb{N}`, and, for each $`n`, the classes of the models with carrier
+{forward_lean}`Fin n`. Every countable model of {lean}`φ`, in any universe, has exactly one class
+here ({forward}`classOf_eq_classOf_iff`, {forward}`classOf_surjective`). -/
 abbrev CountableModelClasses (φ : L.SentenceInf ι) : Type v :=
   Quotient (isoSetoidOn ℕ φ) ⊕ Σ n : ℕ, Quotient (isoSetoidOn (Fin n) φ)
 
-/-- The number of countable models of `φ` up to isomorphism, finite models included. -/
+/-- The number of countable models of {lean}`φ` up to isomorphism, finite models included. -/
 noncomputable def countableModelCount (φ : L.SentenceInf ι) : Cardinal.{v} :=
   #(CountableModelClasses φ)
 
-/-- The number of countable models is the cardinality of `CountableModelClasses φ`. -/
+/-- The number of countable models is the cardinality of {lean}`CountableModelClasses φ`. -/
 theorem countableModelCount_def (φ : L.SentenceInf ι) :
     countableModelCount φ = #(CountableModelClasses φ) :=
   (rfl)
 
-/-- The number of countable models is the number of models on `ℕ` up to isomorphism plus, summed
-over `n`, the number of models on `Fin n` up to isomorphism. -/
+/-- The number of countable models is the number of models on $`\mathbb{N}` up to isomorphism plus,
+summed over $`n`, the number of models on {forward_lean}`Fin n` up to isomorphism. -/
 theorem countableModelCount_eq_add_sum (φ : L.SentenceInf ι) :
     countableModelCount φ =
       #(Quotient (isoSetoidOn ℕ φ)) + sum fun n => #(Quotient (isoSetoidOn (Fin n) φ)) := by
   simp [countableModelCount, CountableModelClasses, mk_sigma]
 
-/-- The models on `ℕ` contribute at most the number of countable models. -/
+/-- The models on $`\mathbb{N}` contribute at most the number of countable models. -/
 theorem mk_quotient_isoSetoidOn_nat_le_countableModelCount (φ : L.SentenceInf ι) :
     #(Quotient (isoSetoidOn ℕ φ)) ≤ countableModelCount φ :=
   mk_le_of_injective Sum.inl_injective
 
-/-- The models on `Fin n` contribute at most the number of countable models. -/
+/-- The models on {lean}`Fin n` contribute at most the number of countable models. -/
 theorem mk_quotient_isoSetoidOn_fin_le_countableModelCount (φ : L.SentenceInf ι) (n : ℕ) :
     #(Quotient (isoSetoidOn (Fin n) φ)) ≤ countableModelCount φ :=
   mk_le_of_injective (f := fun q => .inr ⟨n, q⟩) (Sum.inr_injective.comp sigma_mk_injective)
 
-/-- If the models on `ℕ` have at most `a` isomorphism classes and those on each `Fin n` at most
-`b`, there are at most `a + ℵ₀ * b` countable models. -/
+/-- If the models on $`\mathbb{N}` have at most {lean}`a` isomorphism classes and those on each
+{forward_lean}`Fin n` at most {lean}`b`, there are at most {lean}`a + ℵ₀ * b` countable models. -/
 theorem countableModelCount_le_add_aleph0_mul {φ : L.SentenceInf ι} {a b : Cardinal.{v}}
     (ha : #(Quotient (isoSetoidOn ℕ φ)) ≤ a) (hb : ∀ n, #(Quotient (isoSetoidOn (Fin n) φ)) ≤ b) :
     countableModelCount φ ≤ a + ℵ₀ * b := by
@@ -208,8 +219,8 @@ theorem countableModelCount_le_add_aleph0_mul {φ : L.SentenceInf ι} {a b : Car
   refine add_le_add ha ((sum_le_sum _ _ hb).trans_eq ?_)
   simp
 
-/-- There are countably many countable models of `φ` exactly when the models on `ℕ`, and those on
-each `Fin n`, have countably many isomorphism classes. -/
+/-- There are countably many countable models of {lean}`φ` exactly when the models on $`\mathbb{N}`,
+and those on each {forward_lean}`Fin n`, have countably many isomorphism classes. -/
 theorem countableModelCount_le_aleph0_iff {φ : L.SentenceInf ι} :
     countableModelCount φ ≤ ℵ₀ ↔
       Countable (Quotient (isoSetoidOn ℕ φ)) ∧
@@ -220,8 +231,8 @@ theorem countableModelCount_le_aleph0_iff {φ : L.SentenceInf ι} :
     fun ⟨hℕ, hfin⟩ => ?_⟩
   exact (countableModelCount_le_add_aleph0_mul hℕ hfin).trans_eq (by simp)
 
-/-- If every countable model of `φ`, on `ℕ` and on each `Fin n`, is a model of `ψ`, then `φ` has at
-most as many countable models as `ψ`. -/
+/-- If every countable model of {lean}`φ`, on $`\mathbb{N}` and on each {forward_lean}`Fin n`, is a
+model of {lean}`ψ`, then {lean}`φ` has at most as many countable models as {lean}`ψ`. -/
 theorem countableModelCount_le_of_subset {φ : L.SentenceInf ι} {ψ : L.SentenceInf ι'}
     (hℕ : modelsOf (V := ℕ) φ ⊆ modelsOf ψ) (hfin : ∀ n, modelsOf (V := Fin n) φ ⊆ modelsOf ψ) :
     countableModelCount φ ≤ countableModelCount ψ := by
@@ -244,9 +255,9 @@ section ClassOf
 variable {φ : L.SentenceInf ι} {M : Type w} {N : Type w'} [L.Structure M] [L.Structure N]
 
 variable (φ) in
-/-- The class of a countable model of `φ`, in any universe: the class of its transport to `Fin n`
-along a bijection if it has `n` elements, and to `ℕ` otherwise. It does not depend on the
-bijection (`classOf_eq_inl`, `classOf_eq_inr`). -/
+/-- The class of a countable model of {lean}`φ`, in any universe: the class of its transport to
+{forward_lean}`Fin n` along a bijection if it has $`n` elements, and to $`\mathbb{N}` otherwise. It
+does not depend on the bijection ({forward}`classOf_eq_inl`, {forward}`classOf_eq_inr`). -/
 noncomputable def classOf [Countable M] (hM : φ.Realize M) : CountableModelClasses φ := by
   classical
   exact if h : Finite M then
@@ -258,7 +269,7 @@ noncomputable def classOf [Countable M] (hM : φ.Realize M) : CountableModelClas
     .inl ⟦⟨(nonempty_equiv_of_countable.some : M ≃ ℕ).encodeVia,
       mem_modelsOf.2 <| (Equiv.realize_encodeVia _ φ).2 hM⟩⟧
 
-/-- The class of an infinite countable model is that of its transport to `ℕ` along any
+/-- The class of an infinite countable model is that of its transport to $`\mathbb{N}` along any
 bijection. -/
 theorem classOf_eq_inl [Countable M] (hM : φ.Realize M) (e : M ≃ ℕ) :
     classOf φ hM = .inl ⟦⟨e.encodeVia, mem_modelsOf.2 <| (e.realize_encodeVia φ).2 hM⟩⟧ := by
@@ -269,7 +280,7 @@ theorem classOf_eq_inl [Countable M] (hM : φ.Realize M) (e : M ≃ ℕ) :
   exact congrArg Sum.inl <| Quotient.sound <|
     (Equiv.isoSetoid_encodeVia_iff _ e).2 ⟨Language.Equiv.refl L M⟩
 
-/-- The class of a model with `n` elements is that of its transport to `Fin n` along any
+/-- The class of a model with {lean}`n` elements is that of its transport to {lean}`Fin n` along any
 bijection. -/
 theorem classOf_eq_inr [Countable M] {n : ℕ} (hM : φ.Realize M) (e : M ≃ Fin n) :
     classOf φ hM = .inr ⟨n, ⟦⟨e.encodeVia, mem_modelsOf.2 <| (e.realize_encodeVia φ).2 hM⟩⟧⟩ := by
@@ -280,7 +291,8 @@ theorem classOf_eq_inr [Countable M] {n : ℕ} (hM : φ.Realize M) (e : M ≃ Fi
   exact congrArg Sum.inr <| congrArg (Sigma.mk _) <| Quotient.sound <|
     (Equiv.isoSetoid_encodeVia_iff _ e).2 ⟨Language.Equiv.refl L M⟩
 
-/-- The class of the structure decoded from a model of `φ` on `ℕ` is the class of that model. -/
+/-- The class of the structure decoded from a model of {lean}`φ` on $`\mathbb{N}` is the class of
+that model. -/
 @[simp]
 theorem classOf_toStructure_nat (c : modelsOf (V := ℕ) φ) :
     letI := c.val.toStructure
@@ -290,8 +302,8 @@ theorem classOf_toStructure_nat (c : modelsOf (V := ℕ) φ) :
   congr
   simp
 
-/-- The class of the structure decoded from a model of `φ` on `Fin n` is the class of that
-model. -/
+/-- The class of the structure decoded from a model of {lean}`φ` on {lean}`Fin n` is the class of
+that model. -/
 @[simp]
 theorem classOf_toStructure_fin {n : ℕ} (c : modelsOf (V := Fin n) φ) :
     letI := c.val.toStructure
@@ -314,15 +326,16 @@ theorem classOf_congr [Countable M] [Countable N] (g : M ≃[L] N) (hM : φ.Real
     rw [classOf_eq_inl hM e, classOf_eq_inl hN (g.symm.toEquiv.trans e)]
     exact congrArg Sum.inl <| Quotient.sound <| (Equiv.isoSetoid_encodeVia_iff _ _).2 ⟨g⟩
 
-/-- The class of a countable model lies on the tier `ℕ` exactly when the model is infinite. -/
+/-- The class of a countable model lies on the tier $`\mathbb{N}` exactly when the model is
+infinite. -/
 theorem exists_classOf_eq_inl_iff [Countable M] (hM : φ.Realize M) :
     (∃ q, classOf φ hM = .inl q) ↔ Infinite M := by
   rcases finite_or_infinite M with h | h
   · simp [classOf_eq_inr hM (Finite.equivFin M), not_infinite_iff_finite.2 h]
   · simp [classOf_eq_inl hM nonempty_equiv_of_countable.some, h]
 
-/-- The class of a countable model lies on the tier `Fin n` exactly when the model has `n`
-elements. -/
+/-- The class of a countable model lies on the tier {lean}`Fin n` exactly when the model has
+{lean}`n` elements. -/
 theorem exists_classOf_eq_inr_iff [Countable M] (hM : φ.Realize M) (n : ℕ) :
     (∃ q, classOf φ hM = .inr ⟨n, q⟩) ↔ Nonempty (M ≃ Fin n) := by
   refine ⟨fun ⟨q, hq⟩ => ?_, fun ⟨e⟩ => ⟨_, classOf_eq_inr hM e⟩⟩
@@ -332,8 +345,8 @@ theorem exists_classOf_eq_inr_iff [Countable M] (hM : φ.Realize M) (n : ℕ) :
   · rw [classOf_eq_inl hM nonempty_equiv_of_countable.some] at hq
     exact absurd hq Sum.inl_ne_inr
 
-/-- Two countable models of `φ`, in any two universes, have the same class exactly when they are
-isomorphic. -/
+/-- Two countable models of {lean}`φ`, in any two universes, have the same class exactly when they
+are isomorphic. -/
 theorem classOf_eq_classOf_iff [Countable M] [Countable N] (hM : φ.Realize M) (hN : φ.Realize N) :
     classOf φ hM = classOf φ hN ↔ Nonempty (M ≃[L] N) := by
   refine ⟨fun h => ?_, fun ⟨g⟩ => classOf_congr g hM hN⟩
@@ -350,7 +363,8 @@ theorem classOf_eq_classOf_iff [Countable M] [Countable N] (hM : φ.Realize M) (
     rw [classOf_eq_inl hM e, classOf_eq_inl hN f, Sum.inl.injEq] at h
     exact (Equiv.isoSetoid_encodeVia_iff e f).1 (Quotient.exact (s := isoSetoidOn ℕ φ) h)
 
-/-- Every class of countable models of `φ` is the class of a countable model in every universe. -/
+/-- Every class of countable models of {lean}`φ` is the class of a countable model in every
+universe. -/
 theorem classOf_surjective (q : CountableModelClasses φ) :
     ∃ (M : Type w) (_ : L.Structure M) (_ : Countable M) (hM : φ.Realize M), classOf φ hM = q := by
   -- Transport the decoded structure `V` of a representative to `ULift V`, in universe `w`.
@@ -378,30 +392,32 @@ end ClassOf
 
 /-! ### Perfect sets of non-isomorphic models -/
 
-/-- `φ` has *perfectly many* countable models: on `ℕ` or on some `Fin n`, its model class contains
-a nonempty perfect set of configurations whose decoded structures are pairwise non-isomorphic.
-The finite tiers are needed: with countably many unary predicates, the sentence saying that there
-is exactly one element has such a set on `Fin 1` and no model on `ℕ`. -/
+/-- {lean}`φ` has _perfectly many_ countable models: on $`\mathbb{N}` or on some
+{forward_lean}`Fin n`, its model class contains a nonempty perfect set of configurations whose
+decoded structures are pairwise non-isomorphic. The finite tiers are needed: with countably many
+unary predicates, the sentence saying that there is exactly one element has such a set on
+{lean}`Fin 1` and no model on $`\mathbb{N}`. -/
 def HasPerfectlyManyCountableModels (φ : L.SentenceInf ι) : Prop :=
   (isoSetoid L ℕ).HasPerfectAntichainOn (modelsOf φ) ∨
     ∃ n, (isoSetoid L (Fin n)).HasPerfectAntichainOn (modelsOf φ)
 
-/-- `φ` has perfectly many countable models exactly when its model class on `ℕ`, or on some
-`Fin n`, contains a nonempty perfect set of pairwise non-isomorphic configurations. -/
+/-- {lean}`φ` has perfectly many countable models exactly when its model class on $`\mathbb{N}`, or
+on some {forward_lean}`Fin n`, contains a nonempty perfect set of pairwise non-isomorphic
+configurations. -/
 theorem hasPerfectlyManyCountableModels_iff {φ : L.SentenceInf ι} :
     HasPerfectlyManyCountableModels φ ↔
       (isoSetoid L ℕ).HasPerfectAntichainOn (modelsOf φ) ∨
         ∃ n, (isoSetoid L (Fin n)).HasPerfectAntichainOn (modelsOf φ) :=
   Iff.rfl
 
-/-- A perfect set of pairwise non-isomorphic models on `ℕ` gives perfectly many countable
+/-- A perfect set of pairwise non-isomorphic models on $`\mathbb{N}` gives perfectly many countable
 models. -/
 theorem HasPerfectlyManyCountableModels.of_nat {φ : L.SentenceInf ι}
     (h : (isoSetoid L ℕ).HasPerfectAntichainOn (modelsOf φ)) : HasPerfectlyManyCountableModels φ :=
   hasPerfectlyManyCountableModels_iff.2 (.inl h)
 
-/-- A perfect set of pairwise non-isomorphic models on some `Fin n` gives perfectly many countable
-models. -/
+/-- A perfect set of pairwise non-isomorphic models on some {lean}`Fin n` gives perfectly many
+countable models. -/
 theorem HasPerfectlyManyCountableModels.of_fin {φ : L.SentenceInf ι} {n : ℕ}
     (h : (isoSetoid L (Fin n)).HasPerfectAntichainOn (modelsOf φ)) :
     HasPerfectlyManyCountableModels φ :=
@@ -425,9 +441,9 @@ theorem HasPerfectlyManyCountableModels.countableModelCount_eq [∀ n, Countable
 
 /-! ### The finite-tier dichotomy -/
 
-/-- Across all finite carriers `Fin n`, either every finite tier has countably many models up to
-isomorphism, or some finite tier contains a nonempty perfect set of pairwise non-isomorphic
-models. -/
+/-- Across all finite carriers {forward_lean}`Fin n`, either every finite tier has countably many
+models up to isomorphism, or some finite tier contains a nonempty perfect set of pairwise
+non-isomorphic models. -/
 theorem forall_countable_quotient_isoSetoidOn_fin_or_exists_hasPerfectAntichainOn
     [∀ k, Countable (L.Relations k)] [Countable ι] (φ : L.SentenceInf ι) :
     (∀ n, Countable (Quotient (isoSetoidOn (Fin n) φ))) ∨
@@ -439,7 +455,7 @@ theorem forall_countable_quotient_isoSetoidOn_fin_or_exists_hasPerfectAntichainO
       hn⟩
 
 /-- A sentence without perfectly many countable models has countably many models up to isomorphism
-on every finite carrier `Fin n`. -/
+on every finite carrier {lean}`Fin n`. -/
 theorem countable_quotient_isoSetoidOn_fin_of_not_hasPerfectlyManyCountableModels
     [∀ k, Countable (L.Relations k)] [Countable ι] {φ : L.SentenceInf ι}
     (h : ¬ HasPerfectlyManyCountableModels φ) (n : ℕ) :
@@ -447,9 +463,9 @@ theorem countable_quotient_isoSetoidOn_fin_of_not_hasPerfectlyManyCountableModel
   (countable_quotient_isoSetoidOn_or_hasPerfectAntichainOn (Fin n) φ).resolve_right fun hfin =>
     h (.of_fin hfin)
 
-/-- Across all finite carriers `Fin n`, the finite tiers together contribute at most countably many
-isomorphism classes of models, or some finite tier contains a nonempty perfect set of pairwise
-non-isomorphic models. -/
+/-- Across all finite carriers {forward_lean}`Fin n`, the finite tiers together contribute at most
+countably many isomorphism classes of models, or some finite tier contains a nonempty perfect set of
+pairwise non-isomorphic models. -/
 theorem sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_exists_hasPerfectAntichainOn
     [∀ k, Countable (L.Relations k)] [Countable ι] (φ : L.SentenceInf ι) :
     (sum fun n => #(Quotient (isoSetoidOn (Fin n) φ))) ≤ ℵ₀ ∨
@@ -459,7 +475,7 @@ theorem sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_exists_hasPerfectAntichainO
   exact (sum_le_sum _ (fun _ => ℵ₀) fun n => mk_le_aleph0_iff.2 (h n)).trans_eq (by simp)
 
 /-- The finite tiers together contribute at most countably many isomorphism classes of models, or
-`φ` has perfectly many countable models. -/
+{lean}`φ` has perfectly many countable models. -/
 theorem sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_hasPerfectlyManyCountableModels
     [∀ k, Countable (L.Relations k)] [Countable ι] (φ : L.SentenceInf ι) :
     (sum fun n => #(Quotient (isoSetoidOn (Fin n) φ))) ≤ ℵ₀ ∨
@@ -467,9 +483,10 @@ theorem sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_hasPerfectlyManyCountableMo
   (sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_exists_hasPerfectAntichainOn φ).imp_right
     fun ⟨_, hn⟩ => .of_fin hn
 
-/-- If each finite carrier `Fin n` has either at most `ℵ₀` or `𝔠` models of `φ` up to isomorphism,
-then the finite tiers together contribute either at most `ℵ₀` or `𝔠` isomorphism classes of models.
-No countability assumption on the language or on the branching index `ι` is required. -/
+/-- If each finite carrier {forward_lean}`Fin n` has either at most {lean}`ℵ₀` or $`\mathfrak{c}`
+models of {lean}`φ` up to isomorphism, then the finite tiers together contribute either at most
+{lean}`ℵ₀` or $`\mathfrak{c}` isomorphism classes of models. No countability assumption on the
+language or on the branching index {lean}`ι` is required. -/
 theorem sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_eq_continuum_of_dichotomy
     {φ : L.SentenceInf ι}
     (hfin : ∀ n, #(Quotient (isoSetoidOn (Fin n) φ)) ≤ ℵ₀ ∨
@@ -485,9 +502,9 @@ theorem sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_eq_continuum_of_dichotomy
     · simp [aleph0_mul_continuum]
     · exact hnc.symm.trans_le (le_sum (fun k => #(Quotient (isoSetoidOn (Fin k) φ))) n)
 
-/-- Across all finite carriers `Fin n`, in a language with countably many relation symbols of each
-arity, an infinitary sentence with countable branching has either at most `ℵ₀` or `𝔠` finite models
-up to isomorphism. -/
+/-- Across all finite carriers {forward_lean}`Fin n`, in a language with countably many relation
+symbols of each arity, an infinitary sentence with countable branching has either at most {lean}`ℵ₀`
+or $`\mathfrak{c}` finite models up to isomorphism. -/
 theorem sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_eq_continuum
     [∀ k, Countable (L.Relations k)] [Countable ι] (φ : L.SentenceInf ι) :
     (sum fun n => #(Quotient (isoSetoidOn (Fin n) φ))) ≤ ℵ₀ ∨

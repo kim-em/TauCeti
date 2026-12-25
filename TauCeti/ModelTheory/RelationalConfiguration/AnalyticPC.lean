@@ -11,49 +11,55 @@ public import TauCeti.ModelTheory.RelationalConfiguration.LanguageMap
 public import TauCeti.ModelTheory.RelationalConfiguration.PCSentence
 public import TauCeti.ModelTheory.RelationalConfiguration.Topology
 public import TauCeti.ModelTheory.Infinitary.Symbols
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective classes of codes are analytic
 
-Let `g : L →ᴸ L'` be a map of relational languages and `Θ` an `L_{ω₁ω}` sentence of `L'`. The
-codes `c` on a carrier `V` whose decoded `L`-structure lies in the projective class of `Θ` along
-`g` (`LHom.PCMem`) are exactly the reducts along `g` of the codes satisfying `Θ`
-(`FirstOrder.Language.LHom.setOf_pcMem_eq_image_modelsOf`). When `L'` has countably many relation
-symbols of each arity and `V` is countable, the model class of `Θ` is a Borel subset of a Polish
-space and the reduct map is continuous, so this class of codes is analytic
-(`FirstOrder.Language.LHom.analyticSet_setOf_pcMem`). This is the converse direction of the
-characterization of invariant analytic classes as projective classes. No countability is needed
-for `L` itself.
+Let $`g` (a {name}`FirstOrder.Language.LHom` from $`L` to $`L'`) be a map of relational languages
+and $`\Theta` an $`L_{\omega_1\omega}` sentence of $`L'`. The codes $`c` on a carrier $`V` whose
+decoded $`L`-structure lies in the projective class of $`\Theta` along $`g`
+({name (full := FirstOrder.Language.LHom.PCMem)}`LHom.PCMem`) are exactly the reducts along $`g` of
+the codes satisfying $`\Theta` ({forward}`FirstOrder.Language.LHom.setOf_pcMem_eq_image_modelsOf`).
+When $`L'` has countably many relation symbols of each arity and $`V` is countable, the model class
+of $`\Theta` is a Borel subset of a Polish space and the reduct map is continuous, so this class of
+codes is analytic ({forward}`FirstOrder.Language.LHom.analyticSet_setOf_pcMem`). This is the
+converse direction of the characterization of invariant analytic classes as projective classes. No
+countability is needed for $`L` itself.
 
-The forward direction (an invariant analytic class is a projective class) holds when `L` has
-countably many relation symbols of each arity: an analytic class of codes on `ℕ` is the projection
-of the body of a tree `T` read through the query code, and invariance lets the enumeration of a
-model of `pcSentence T` be absorbed (`TauCeti.RelationalConfiguration.analyticSet_iff_exists_pc`).
-The countability of `L` cannot be dropped. A single sentence mentions only countably many relation
-symbols, so if `L` has uncountably many relation symbols then on a nonempty carrier no
-projective class along an injective `g` is a single code
-(`FirstOrder.Language.LHom.setOf_pcMem_ne_singleton`): reversing the value of a relation symbol in
-the image of `g` that the sentence does not mention gives a second member. Singletons are analytic,
-and the singleton of a code fixed by every permutation of the carrier is isomorphism invariant.
+The forward direction (an invariant analytic class is a projective class) holds when $`L` has
+countably many relation symbols of each arity: an analytic class of codes on $`\mathbb{N}` is the
+projection of the body of a tree $`T` read through the query code, and invariance lets the
+enumeration of a model of $`\operatorname{pcSentence}(T)` be absorbed
+({forward}`TauCeti.RelationalConfiguration.analyticSet_iff_exists_pc`). The countability of $`L`
+cannot be dropped. A single sentence mentions only countably many relation symbols, so if $`L` has
+uncountably many relation symbols then on a nonempty carrier no projective class along an injective
+$`g` is a single code ({forward}`FirstOrder.Language.LHom.setOf_pcMem_ne_singleton`): reversing the
+value of a relation symbol in the image of $`g` that the sentence does not mention gives a second
+member. Singletons are analytic, and the singleton of a code fixed by every permutation of the
+carrier is isomorphism invariant.
 
 ## Main results
 
-* `FirstOrder.Language.LHom.setOf_pcMem_eq_image_modelsOf`: projective classes of codes are the
-  images of model classes under the reduct map.
-* `FirstOrder.Language.LHom.analyticSet_setOf_pcMem`: they are analytic.
-* `TauCeti.RelationalConfiguration.analyticSet_iff_exists_pc`: an isomorphism-invariant class of
-  codes on `ℕ` is analytic exactly when it is a projective class along `LHom.sumInl`.
-* `FirstOrder.Language.LHom.setOf_pcMem_ne_singleton`: with uncountably many relation symbols, no
-  projective class along an injective language map is a singleton.
-* `TauCeti.RelationalConfiguration.modelsOf_ne_singleton`: in particular, with uncountably many
-  relation symbols no model class of a sentence on a nonempty carrier is a singleton.
+* {forward}`FirstOrder.Language.LHom.setOf_pcMem_eq_image_modelsOf`: projective classes of codes are
+  the images of model classes under the reduct map.
+* {forward}`FirstOrder.Language.LHom.analyticSet_setOf_pcMem`: they are analytic.
+* {forward}`TauCeti.RelationalConfiguration.analyticSet_iff_exists_pc`: an isomorphism-invariant
+  class of codes on $`\mathbb{N}` is analytic exactly when it is a projective class along
+  {name (full := FirstOrder.Language.LHom.sumInl)}`LHom.sumInl`.
+* {forward}`FirstOrder.Language.LHom.setOf_pcMem_ne_singleton`: with uncountably many relation
+  symbols, no projective class along an injective language map is a singleton.
+* {forward}`TauCeti.RelationalConfiguration.modelsOf_ne_singleton`: in particular, with uncountably
+  many relation symbols no model class of a sentence on a nonempty carrier is a singleton.
 
 ## References
 
-* D. Marker, *Infinitary Logic*, lecture notes for Math 512, University of Illinois at Chicago,
-  Fall 2013, Lemma 4.24, pp. 50–51: every invariant analytic set is the set of countable models of
-  a PC class. The forward direction of `TauCeti.RelationalConfiguration.analyticSet_iff_exists_pc`
-  follows this proof.
+* D. Marker, _Infinitary Logic_, lecture notes for Math 512, University of Illinois at Chicago, Fall
+  2013, Lemma 4.24, pp. 50–51: every invariant analytic set is the set of countable models of a PC
+  class. The forward direction of
+  {forward}`TauCeti.RelationalConfiguration.analyticSet_iff_exists_pc` follows this proof.
 -/
 
 public section
@@ -67,9 +73,9 @@ namespace FirstOrder.Language.LHom
 variable {L : Language.{u, v}} {L' : Language.{u', v'}} [L.IsRelational] [L'.IsRelational]
   {V : Type w}
 
-/-- **Projective classes of codes are images of model classes.** A code on `V` lies in the
-projective class of `Θ` along `g` exactly when it is the reduct along `g` of a code satisfying
-`Θ`. -/
+/-- *Projective classes of codes are images of model classes.* A code on {lean}`V` lies in the
+projective class of {lean}`Θ` along {lean}`g` exactly when it is the reduct along {lean}`g` of a
+code satisfying {lean}`Θ`. -/
 theorem setOf_pcMem_eq_image_modelsOf (g : L →ᴸ L') (Θ : L'.Sentenceω) :
     {c : RelationalConfiguration L V | @PCMem L L' g Θ V c.toStructure} =
       g.reductConfiguration '' modelsOf Θ := by
@@ -88,10 +94,11 @@ theorem setOf_pcMem_eq_image_modelsOf (g : L →ᴸ L') (Θ : L'.Sentenceω) :
     have := @isExpansionOn_reduct L L' g V d.toStructure
     rwa [← toStructure_reductConfiguration g d] at this
 
-/-- **Projective classes of codes are analytic.** For a map `g : L →ᴸ L'` of relational languages,
-`L'` with countably many relation symbols of each arity, and a countable carrier `V`, the codes on
-`V` whose decoded structures lie in the projective class of an `L_{ω₁ω}` sentence `Θ` along `g`
-form an analytic set: the image of the Borel set `modelsOf Θ` under the continuous reduct map. -/
+/-- *Projective classes of codes are analytic.* For a map {lean}`g : L →ᴸ L'` of relational
+languages, {lean}`L'` with countably many relation symbols of each arity, and a countable carrier
+{lean}`V`, the codes on {lean}`V` whose decoded structures lie in the projective class of an
+$`L_{\omega_1\omega}` sentence {lean}`Θ` along {lean}`g` form an analytic set: the image of the
+Borel set {lean}`modelsOf Θ` under the continuous reduct map. -/
 theorem analyticSet_setOf_pcMem [∀ n, Countable (L'.Relations n)] [Countable V] (g : L →ᴸ L')
     (Θ : L'.Sentenceω) :
     AnalyticSet {c : RelationalConfiguration L V | @PCMem L L' g Θ V c.toStructure} := by
@@ -99,8 +106,8 @@ theorem analyticSet_setOf_pcMem [∀ n, Countable (L'.Relations n)] [Countable V
   exact (measurableSet_modelsOf Θ).analyticSet.image_of_continuous
     g.continuous_reductConfiguration
 
-/-- The structure `S` with the relation symbol `R₀` reversed: `R₀(x)` holds exactly when it fails
-in `S`, and every other symbol is read as in `S`. -/
+/-- The structure {lean}`S` with the relation symbol {lean}`R₀` reversed: $`R_0(x)` holds exactly
+when it fails in {lean}`S`, and every other symbol is read as in {lean}`S`. -/
 @[instance_reducible]
 private noncomputable def reverseRelation {M : Type w} (S : L.Structure M) {k : ℕ}
     (R₀ : L.Relations k) : L.Structure M where
@@ -110,7 +117,7 @@ private noncomputable def reverseRelation {M : Type w} (S : L.Structure M) {k : 
     else @Structure.RelMap L M S n Q xs
 
 omit [L'.IsRelational] in
-/-- Reversing `R₀` does not change the other relation symbols. -/
+/-- Reversing {lean}`R₀` does not change the other relation symbols. -/
 private theorem relMap_reverseRelation_of_ne {M : Type w} (S : L.Structure M) {k n : ℕ}
     {R₀ : L.Relations k} {Q : L.Relations n} (h : (⟨n, Q⟩ : Σ n, L.Relations n) ≠ ⟨k, R₀⟩)
     (xs : Fin n → M) :
@@ -118,17 +125,18 @@ private theorem relMap_reverseRelation_of_ne {M : Type w} (S : L.Structure M) {k
   Iff.of_eq (ite_eq_right_of_eq_false _ _ (eq_false h))
 
 omit [L'.IsRelational] in
-/-- Reversing `R₀` negates it. -/
+/-- Reversing {lean}`R₀` negates it. -/
 private theorem relMap_reverseRelation_self {M : Type w} (S : L.Structure M) {k : ℕ}
     (R₀ : L.Relations k) (xs : Fin k → M) :
     @Structure.RelMap L M (reverseRelation S R₀) k R₀ xs ↔ ¬ @Structure.RelMap L M S k R₀ xs :=
   Iff.of_eq (ite_eq_left_of_eq_true _ _ (eq_true rfl))
 
-/-- **No projective class is a single code when there are uncountably many symbols.** If the
-relational language `L` has uncountably many relation symbols and `g : L →ᴸ L'` is injective, then
-on a nonempty carrier the projective class of a sentence `ψ` along `g` is never a single code:
-`ψ` mentions only countably many relation symbols, and reversing the value of an unmentioned
-symbol in the image of `g` in an expansion satisfying `ψ` gives a second member. -/
+/-- *No projective class is a single code when there are uncountably many symbols.* If the
+relational language {lean}`L` has uncountably many relation symbols and {lean}`g : L →ᴸ L'` is
+injective, then on a nonempty carrier the projective class of a sentence {lean}`ψ` along {lean}`g`
+is never a single code: {lean}`ψ` mentions only countably many relation symbols, and reversing the
+value of an unmentioned symbol in the image of {lean}`g` in an expansion satisfying {lean}`ψ` gives
+a second member. -/
 theorem setOf_pcMem_ne_singleton [Nonempty V] (g : L →ᴸ L') (hg : g.Injective)
     (hL : ¬ Countable (Σ n, L.Relations n)) (ψ : L'.Sentenceω) (c : RelationalConfiguration L V) :
     {d : RelationalConfiguration L V | @PCMem L L' g ψ V d.toStructure} ≠ {c} := by
@@ -166,11 +174,12 @@ namespace TauCeti.RelationalConfiguration
 
 open FirstOrder FirstOrder.Language
 
-/-- **No model class is a single code when there are uncountably many symbols.** If the relational
-language `L` has uncountably many relation symbols, then on a nonempty carrier the model class of
-an `L_{ω₁ω}` sentence `φ` is never a single code: `φ` mentions only countably many relation
-symbols, and reversing the value of an unmentioned symbol in a model gives a second model. This is
-the case of the identity language map in `FirstOrder.Language.LHom.setOf_pcMem_ne_singleton`. -/
+/-- *No model class is a single code when there are uncountably many symbols.* If the relational
+language {lean}`L` has uncountably many relation symbols, then on a nonempty carrier the model class
+of an $`L_{\omega_1\omega}` sentence {lean}`φ` is never a single code: {lean}`φ` mentions only
+countably many relation symbols, and reversing the value of an unmentioned symbol in a model gives a
+second model. This is the case of the identity language map in
+{name}`FirstOrder.Language.LHom.setOf_pcMem_ne_singleton`. -/
 theorem modelsOf_ne_singleton {L : FirstOrder.Language.{u, v}} [L.IsRelational] {V : Type w}
     [Nonempty V] (hL : ¬ Countable (Σ n, L.Relations n)) (φ : L.Sentenceω)
     (c : RelationalConfiguration L V) : modelsOf φ ≠ {c} := by
@@ -180,9 +189,9 @@ theorem modelsOf_ne_singleton {L : FirstOrder.Language.{u, v}} [L.IsRelational] 
 
 variable {L : FirstOrder.Language.{u, v}} [L.IsRelational] [∀ n, Countable (L.Relations n)]
 
-/-- **The projective class of the PC sentence of an analytic class.** If `B` is the projection of
-the body of `T` read through the query code and `B` is isomorphism invariant, then `B` is the
-projective class of `pcSentence T` along `LHom.sumInl`. -/
+/-- *The projective class of the PC sentence of an analytic class.* If {lean}`B` is the projection
+of the body of {lean}`T` read through the query code and {lean}`B` is isomorphism invariant, then
+{lean}`B` is the projective class of $`\operatorname{pcSentence}(T)` along {name}`LHom.sumInl`. -/
 theorem eq_setOf_pcMem_pcSentence {B : Set (RelationalConfiguration L ℕ)}
     (hB : IsomorphismInvariant B) {T : Descriptive.tree (Bool × ℕ)}
     (hT : B = {c | ∃ g : ℕ → ℕ, (fun n => (queryCode c n, g n)) ∈ Descriptive.Tree.body T}) :
@@ -201,12 +210,13 @@ theorem eq_setOf_pcMem_pcSentence {B : Set (RelationalConfiguration L ℕ)}
     rw [hT]
     exact ⟨g, hg⟩
 
-/-- **Invariant analytic classes are projective classes.** For a relational language `L` with
-countably many relation symbols of each arity, an isomorphism-invariant set `B` of codes on `ℕ` is
-analytic exactly when it is the class of codes whose decoded structures lie in the projective
-class of a single `L_{ω₁ω}` sentence `ψ` of `L.sum pcWitnessLanguage` along `LHom.sumInl`. The
-forward direction takes `ψ = pcSentence T` for a tree `T` representing `B`; the converse is
-`FirstOrder.Language.LHom.analyticSet_setOf_pcMem`. -/
+/-- *Invariant analytic classes are projective classes.* For a relational language {lean}`L` with
+countably many relation symbols of each arity, an isomorphism-invariant set {lean}`B` of codes on
+$`\mathbb{N}` is analytic exactly when it is the class of codes whose decoded structures lie in the
+projective class of a single $`L_{\omega_1\omega}` sentence $`\psi` of
+{lean}`L.sum pcWitnessLanguage` along {name}`LHom.sumInl`. The forward direction takes
+$`\psi = \operatorname{pcSentence}(T)` for a tree $`T` representing {lean}`B`; the converse is
+{name}`FirstOrder.Language.LHom.analyticSet_setOf_pcMem`. -/
 theorem analyticSet_iff_exists_pc {B : Set (RelationalConfiguration L ℕ)}
     (hB : IsomorphismInvariant B) :
     AnalyticSet B ↔ ∃ ψ : (L.sum pcWitnessLanguage).Sentenceω,

@@ -8,6 +8,8 @@ module
 public import TauCeti.ModelTheory.Infinitary.ConstantInstances
 import TauCeti.Data.Set.Finite
 
+set_option doc.verso true
+
 /-!
 # Projecting finite sets of instances
 
@@ -19,7 +21,7 @@ elimination used to refute non-isolated types in the omitting types theorem.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 4.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 4.
 -/
 
 public section
@@ -33,8 +35,8 @@ open BoundedFormulaInf
 variable {L : FirstOrder.Language.{u, v}} {A : Fragment L} {γ : Type wγ}
 
 /-- A finite set of instances can be projected onto any tuple of constants by a formula in the
-fragment. In every nonempty structure, this formula holds at `a` exactly when the constants can
-be interpreted so that the prescribed tuple has value `a` and all the instances hold. Repeated
+fragment. In every nonempty structure, this formula holds at $`a` exactly when the constants can
+be interpreted so that the prescribed tuple has value $`a` and all the instances hold. Repeated
 constants in the prescribed tuple are allowed. -/
 theorem exists_formula_iff_exists_constants (hA : A.FormationClosed)
     {σ : L[[γ]].Theoryω} (hσ : σ.Finite) (hσA : σ ⊆ A.instances γ)

@@ -6,55 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Infinitary.GraphTranslation.Relationalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating formulas of the graph language back into the original language
 
-`BoundedFormulaInf.backTranslate` sends an infinitary formula of the graph language
-`L.graphLanguage` to a formula of `L`: an atom `G_f(x₀, …, x_{k-1}, y)` of the graph relation of
-a function symbol `f` becomes the equation `f(x₀, …, x_{k-1}) = y`, a base atom `R(xs)` becomes
-`R(xs)`, and connectives and quantifiers are translated structurally. The graph language has no
+{forward (full := FirstOrder.Language.BoundedFormulaInf.backTranslate)}`BoundedFormulaInf.backTranslate`
+sends an infinitary formula of the graph language {name}`FirstOrder.Language.graphLanguage` of $`L`
+to a formula of $`L`: an atom $`G_f(x_0, \ldots, x_{k-1}, y)` of the graph relation of a function
+symbol $`f` becomes the equation $`f(x_0, \ldots, x_{k-1}) = y`, a base atom $`R(xs)` becomes
+$`R(xs)`, and connectives and quantifiers are translated structurally. The graph language has no
 function symbols, so its terms are variables and are sent to the same variables
-(`Term.backTranslate`). The translation works over any branching carrier.
+({forward (full := FirstOrder.Language.Term.backTranslate)}`Term.backTranslate`). The translation
+works over any branching carrier.
 
-Over the graph expansion of an `L`-structure, the back-translation of a formula is realized
-exactly when the formula is (`BoundedFormulaInf.realize_backTranslate`). The function symbols of
-the back-translation are the `f` whose graph relation occurs in the formula, and its relation
-symbols are the base symbols occurring in it (`BoundedFormulaInf.functionsIn_backTranslate`,
-`BoundedFormulaInf.relationsIn_backTranslate`). So a formula of the graph language all of whose
-relation symbols lie in `relSym F R` back-translates to a formula of `L` whose function symbols
-lie in `F` and whose relation symbols lie in `R`.
+Over the graph expansion of an $`L`-structure, the back-translation of a formula is realized exactly
+when the formula is
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_backTranslate)}`BoundedFormulaInf.realize_backTranslate`).
+The function symbols of the back-translation are the $`f` whose graph relation occurs in the
+formula, and its relation symbols are the base symbols occurring in it
+({forward (full := FirstOrder.Language.BoundedFormulaInf.functionsIn_backTranslate)}`BoundedFormulaInf.functionsIn_backTranslate`,
+{forward (full := FirstOrder.Language.BoundedFormulaInf.relationsIn_backTranslate)}`BoundedFormulaInf.relationsIn_backTranslate`).
+So a formula of the graph language all of whose relation symbols lie in
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`relSym F R` back-translates to a
+formula of $`L` whose function symbols lie in $`F` and whose relation symbols lie in $`R`.
 
-This is how a formula found in the graph language, for example an interpolant produced by a
-theorem about relational languages, returns to `L` with control of its symbols. Composed with the
-translation `BoundedFormulaInf.relationalize`, it gives back a formula with the same realization
-as the original in every `L`-structure (`BoundedFormulaInf.realize_backTranslate_relationalize`)
-and, by the occurrence calculus with `relationsIn_relationalize`, the same symbols; the two
-formulas are not claimed to be syntactically equal.
+This is how a formula found in the graph language, for example an interpolant produced by a theorem
+about relational languages, returns to $`L` with control of its symbols. Composed with the
+translation
+{name (full := FirstOrder.Language.BoundedFormulaInf.relationalize)}`BoundedFormulaInf.relationalize`,
+it gives back a formula with the same realization as the original in every $`L`-structure
+({forward (full := FirstOrder.Language.BoundedFormulaInf.realize_backTranslate_relationalize)}`BoundedFormulaInf.realize_backTranslate_relationalize`)
+and, by the occurrence calculus with
+{name (full := FirstOrder.Language.BoundedFormulaInf.relationsIn_relationalize)}`relationsIn_relationalize`,
+the same symbols; the two formulas are not claimed to be syntactically equal.
 
 ## Main definitions
 
-* `FirstOrder.Language.Term.backTranslate`: a term of the graph language as a term of `L`.
-* `FirstOrder.Language.BoundedFormulaInf.backTranslate`: the back-translation of formulas.
+* {forward}`FirstOrder.Language.Term.backTranslate`: a term of the graph language as a term of $`L`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.backTranslate`: the back-translation of formulas.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.realize_backTranslate`: over the graph expansion, the
-  back-translation of a formula is realized exactly when the formula is.
-* `FirstOrder.Language.BoundedFormulaInf.functionsIn_backTranslate` and
-  `FirstOrder.Language.BoundedFormulaInf.relationsIn_backTranslate`: the occurrence calculus of
-  the back-translation.
-* `FirstOrder.Language.BoundedFormulaInf.realize_backTranslate_relationalize`: translating into
-  the graph language and back preserves realization in every `L`-structure.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_backTranslate`: over the graph expansion,
+  the back-translation of a formula is realized exactly when the formula is.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.functionsIn_backTranslate` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.relationsIn_backTranslate`: the occurrence
+  calculus of the back-translation.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_backTranslate_relationalize`: translating
+  into the graph language and back preserves realization in every $`L`-structure.
 
 ## References
 
-* The back-translation corresponds to `InfinitaryLogic/Methods/Interpolation/BackTranslate.lean`
-  of `cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, the
+* The back-translation corresponds to
+  [InfinitaryLogic/Methods/Interpolation/BackTranslate.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/BackTranslate.lean)
+  of [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b), the
   companion of the graph language and translation ported in
-  `TauCeti.ModelTheory.Infinitary.GraphTranslation.Language` and `Relationalize`.
-  Divergences: the back-translation is defined over an arbitrary branching carrier, with
-  languages, variables and structures in arbitrary universes.
+  {module}`TauCeti.ModelTheory.Infinitary.GraphTranslation.Language` and
+  {module}`TauCeti.ModelTheory.Infinitary.GraphTranslation.Relationalize`. Divergences: the
+  back-translation is defined over an arbitrary branching carrier, with languages, variables and
+  structures in arbitrary universes.
 -/
 
 public section
@@ -71,8 +85,8 @@ namespace Term
 
 variable {β : Type uβ}
 
-/-- A term of the graph language as a term of `L`. The graph language has no function symbols, so
-every one of its terms is a variable, and it is sent to the same variable. -/
+/-- A term of the graph language as a term of {lean}`L`. The graph language has no function symbols,
+so every one of its terms is a variable, and it is sent to the same variable. -/
 def backTranslate : L.graphLanguage.Term β → L.Term β
   | var b => var b
   | func f _ => PEmpty.elim f
@@ -107,10 +121,10 @@ namespace BoundedFormulaInf
 
 variable {ι : Type uι} {α : Type u'} {n : ℕ}
 
-/-- The **back-translation** of an infinitary formula of the graph language of `L` into `L`. The
-graph relation `G_f` of a `k`-ary function symbol `f`, applied to `x₀, …, x_{k-1}, y`, becomes the
-equation `f(x₀, …, x_{k-1}) = y`; base atoms and equations keep their symbols, and connectives
-and quantifiers are translated structurally. -/
+/-- The *back-translation* of an infinitary formula of the graph language of {lean}`L` into
+{lean}`L`. The graph relation $`G_f` of a $`k`-ary function symbol $`f`, applied to
+$`x_0, \ldots, x_{k-1}, y`, becomes the equation $`f(x_0, \ldots, x_{k-1}) = y`; base atoms and
+equations keep their symbols, and connectives and quantifiers are translated structurally. -/
 def backTranslate : ∀ {n : ℕ}, L.graphLanguage.BoundedFormulaInf ι α n → L.BoundedFormulaInf ι α n
   | _, falsum => falsum
   | _, equal t₁ t₂ => equal t₁.backTranslate t₂.backTranslate
@@ -132,15 +146,15 @@ theorem backTranslate_equal (t₁ t₂ : L.graphLanguage.Term (α ⊕ Fin n)) :
     (equal t₁ t₂ : L.graphLanguage.BoundedFormulaInf ι α n).backTranslate =
       equal t₁.backTranslate t₂.backTranslate := (rfl)
 
-/-- A base atom `R(ts)` back-translates to the atom `R(ts)` of `L`. -/
+/-- A base atom $`R(ts)` back-translates to the atom $`R(ts)` of {lean}`L`. -/
 @[simp]
 theorem backTranslate_rel_base {l : ℕ} (R : L.Relations l)
     (ts : Fin l → L.graphLanguage.Term (α ⊕ Fin n)) :
     (rel (GraphRelation.base R) ts : L.graphLanguage.BoundedFormulaInf ι α n).backTranslate =
       rel R fun i => (ts i).backTranslate := (rfl)
 
-/-- A graph atom `G_f(t₀, …, t_{k-1}, t_k)` back-translates to the equation
-`f(t₀, …, t_{k-1}) = t_k`. -/
+/-- A graph atom $`G_f(t_0, \ldots, t_{k-1}, t_k)` back-translates to the equation
+$`f(t_0, \ldots, t_{k-1}) = t_k`. -/
 @[simp]
 theorem backTranslate_rel_graph {k : ℕ} (f : L.Functions k)
     (ts : Fin (k + 1) → L.graphLanguage.Term (α ⊕ Fin n)) :
@@ -199,7 +213,7 @@ section Realize
 
 variable {M : Type w} [L.Structure M]
 
-/-- **The back-translation preserves truth**: over the graph expansion of an `L`-structure, the
+/-- *The back-translation preserves truth*: over the graph expansion of an {lean}`L`-structure, the
 back-translation of a formula of the graph language is realized exactly when the formula is. -/
 @[simp]
 theorem realize_backTranslate (φ : L.graphLanguage.BoundedFormulaInf ι α n) (v : α → M)
@@ -219,8 +233,8 @@ theorem realize_backTranslate (φ : L.graphLanguage.BoundedFormulaInf ι α n) (
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- Translating a formula of `L` into the graph language and back preserves its realization in
-every `L`-structure. -/
+/-- Translating a formula of {lean}`L` into the graph language and back preserves its realization in
+every {lean}`L`-structure. -/
 theorem realize_backTranslate_relationalize (φ : L.BoundedFormulaω α n) (v : α → M)
     (xs : Fin n → M) : φ.relationalize.backTranslate.Realize v xs ↔ φ.Realize v xs := by
   rw [realize_backTranslate, realize_relationalize]
@@ -265,9 +279,9 @@ theorem relationsIn_backTranslate (φ : L.graphLanguage.BoundedFormulaInf ι α 
 
 end BoundedFormulaInf
 
-/-- **The back-translation preserves truth of sentences**: over the graph expansion of an
-`L`-structure, the back-translation of a sentence of the graph language is realized exactly when
-the sentence is. -/
+/-- *The back-translation preserves truth of sentences*: over the graph expansion of an
+{lean}`L`-structure, the back-translation of a sentence of the graph language is realized exactly
+when the sentence is. -/
 @[simp]
 theorem SentenceInf.realize_backTranslate {ι : Type uι} {M : Type w} [L.Structure M]
     (θ : L.graphLanguage.SentenceInf ι) :

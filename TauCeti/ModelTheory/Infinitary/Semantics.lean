@@ -7,57 +7,85 @@ module
 
 public import Mathlib.ModelTheory.Semantics
 public import TauCeti.ModelTheory.Infinitary.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semantics of infinitary first-order formulas
 
-This file defines realization of `L_{∞ω}` formulas in a structure, with a simp lemma for every
-constructor and derived connective. The branching carrier is a type parameter, so each
+This file defines realization of $`L_{\infty\omega}` formulas in a structure, with a simp lemma for
+every constructor and derived connective. The branching carrier is a type parameter, so each
 realization lemma is a single statement generic in the carrier and its universe: there is no
-separate `L_{ω₁ω}` semantics.
+separate $`L_{\omega_1\omega}` semantics.
 
-Quantification extends the bound-variable valuation at the last slot, with `Fin.snoc`, as for
+Quantification extends the bound-variable valuation at the last slot, with {name}`Fin.snoc`, as for
 finitary formulas.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.Realize`: realization with free-variable and
+* {forward}`FirstOrder.Language.BoundedFormulaInf.Realize`: realization with free-variable and
   bound-variable valuations.
-* `FirstOrder.Language.FormulaInf.Realize` and `FirstOrder.Language.SentenceInf.Realize`, with
-  the low-priority simp lemmas `FormulaInf.realize_def` and `SentenceInf.realize_def` reducing
+* {forward}`FirstOrder.Language.FormulaInf.Realize` and
+  {forward}`FirstOrder.Language.SentenceInf.Realize`, with the low-priority simp lemmas
+  {forward (full := FirstOrder.Language.FormulaInf.realize_def)}`FormulaInf.realize_def` and
+  {forward (full := FirstOrder.Language.SentenceInf.realize_def)}`SentenceInf.realize_def` reducing
   them to bounded-formula realization once no formula- or sentence-level lemma applies.
 
 ## Main results
 
 * One simp lemma per constructor and derived connective, each generic in the carrier and its
-  universe: `realize_iSup`, `realize_iInf`, `realize_inf`, `realize_iff`, `realize_alls`, ….
-* `FirstOrder.Language.BoundedFormula.realize_toInf`: the finitary embedding preserves
+  universe: {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_iSup)}`realize_iSup`,
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_iInf)}`realize_iInf`,
+  {forward_lean (ns := FirstOrder.Language.Sentence)}`realize_inf`,
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_iff)}`realize_iff`,
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_alls)}`realize_alls`, ….
+* {forward}`FirstOrder.Language.BoundedFormula.realize_toInf`: the finitary embedding preserves
   realization, at every carrier.
-* `FirstOrder.Language.Sentence.realize_toInf`: the sentence-level finitary embedding preserves
-  satisfaction.
+* {forward}`FirstOrder.Language.Sentence.realize_toInf`: the sentence-level finitary embedding
+  preserves satisfaction.
 
 ## References
 
-* The finite conjunction lemma `BoundedFormulaInf.realize_foldr_inf` follows Mathlib's
-  `BoundedFormula.realize_foldr_inf` in `Mathlib/ModelTheory/Semantics.lean` (Aaron Anderson).
-* Ported from `cameronfreer/infinitary-logic` at commit
-  `9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4`, whose infinitary semantics is
-  `Mathlib/ModelTheory/Infinitary/Semantics.lean` in `leanprover-community/mathlib4#42758`
-  (Apache 2.0) at commit `2264c2c872bb642ab519aa2288d53110f07af37d`.
+* The finite conjunction lemma
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_foldr_inf)}`BoundedFormulaInf.realize_foldr_inf`
+  follows Mathlib's
+  {name (full := FirstOrder.Language.BoundedFormula.realize_foldr_inf)}`BoundedFormula.realize_foldr_inf`
+  in {module}`Mathlib.ModelTheory.Semantics` (Aaron Anderson).
+* Ported from [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  commit [9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4][infinitarylogic-9f82bd5], whose infinitary
+  semantics is
+  [Mathlib/ModelTheory/Infinitary/Semantics.lean](https://github.com/leanprover-community/mathlib4/blob/2264c2c872bb642ab519aa2288d53110f07af37d/Mathlib/ModelTheory/Infinitary/Semantics.lean)
+  in
+  [leanprover-community/mathlib4#42758](https://github.com/leanprover-community/mathlib4/pull/42758)
+  (Apache 2.0) at commit [2264c2c872bb642ab519aa2288d53110f07af37d][mathlib4-2264c2c].
 * Divergences from these sources: realization laws for the added binary connectives
-  (`realize_inf`, `realize_sup`, `realize_iff`); `FormulaInf.Realize` and
-  `SentenceInf.Realize` are not exposed, with the simp bridges `FormulaInf.realize_def` and
-  `SentenceInf.realize_def` (at priority `low`, so default-priority facts stated at the formula or
-  sentence level are tried first) in their place; `realize_alls` and `realize_exs` are stated for
+  ({forward_lean (ns := FirstOrder.Language.Sentence)}`realize_inf`,
+  {forward_lean (ns := FirstOrder.Language.Sentence)}`realize_sup`,
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_iff)}`realize_iff`);
+  {forward (full := FirstOrder.Language.FormulaInf.Realize)}`FormulaInf.Realize` and
+  {forward (full := FirstOrder.Language.SentenceInf.Realize)}`SentenceInf.Realize` are not exposed,
+  with the simp bridges
+  {forward (full := FirstOrder.Language.FormulaInf.realize_def)}`FormulaInf.realize_def` and
+  {forward (full := FirstOrder.Language.SentenceInf.realize_def)}`SentenceInf.realize_def` (at
+  priority low, so default-priority facts stated at the formula or sentence level are tried first)
+  in their place;
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_alls)}`realize_alls` and
+  {forward (full := FirstOrder.Language.BoundedFormulaInf.realize_exs)}`realize_exs` are stated for
   bounded realization at the empty valuation of the bound-variable slots, their simp-normal form.
 
 ## Implementation notes
 
-`BoundedFormulaInf.Realize` is exposed, as in the sources. Its pattern-matching definition
-compiles through an auxiliary matcher, which is named `BoundedFormulaInf.Realize.match_1` only
-when the body is exposed (otherwise the matcher gets a private, module-specific name). Exposing
-it keeps that name stable, so that a downstream restatement of the same definition can be
-compared with this one constant by constant.
+{forward (full := FirstOrder.Language.BoundedFormulaInf.Realize)}`BoundedFormulaInf.Realize` is
+exposed, as in the sources. Its pattern-matching definition compiles through an auxiliary matcher,
+which is named
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf)}`BoundedFormulaInf.Realize.match_1` only
+when the body is exposed (otherwise the matcher gets a private, module-specific name). Exposing it
+keeps that name stable, so that a downstream restatement of the same definition can be compared with
+this one constant by constant.
+
+[infinitarylogic-9f82bd5]: https://github.com/cameronfreer/infinitary-logic/commit/9f82bd572af2d79a043c6bc3f1b745f14e0bcaa4
+[mathlib4-2264c2c]: https://github.com/leanprover-community/mathlib4/commit/2264c2c872bb642ab519aa2288d53110f07af37d
 -/
 
 public section
@@ -194,14 +222,14 @@ theorem realize_toInf {M : Type w} [L.Structure M] :
 
 end BoundedFormula
 
-/-- Realization of an `L_{∞ω}` formula, which has no bound-variable slots. -/
+/-- Realization of an $`L_{\infty\omega}` formula, which has no bound-variable slots. -/
 def FormulaInf.Realize {M : Type w} [L.Structure M] (φ : L.FormulaInf ι α) (v : α → M) : Prop :=
   BoundedFormulaInf.Realize φ v default
 
 /-- A formula is realized when it is realized as a bounded formula with no bound variables, so the
-realization lemmas for bounded formulas apply to formulas. The priority is `low` so that `simp`
-tries default-priority facts stated at the formula level (hypotheses passed to `simp`, downstream
-simp lemmas) before descending to bounded realization. -/
+realization lemmas for bounded formulas apply to formulas. The priority is low so that
+{tactic}`simp` tries default-priority facts stated at the formula level (hypotheses passed to
+{tactic}`simp`, downstream simp lemmas) before descending to bounded realization. -/
 @[simp low]
 theorem FormulaInf.realize_def {M : Type w} [L.Structure M] (φ : L.FormulaInf ι α) (v : α → M) :
     φ.Realize v ↔ BoundedFormulaInf.Realize φ v default :=
@@ -236,8 +264,8 @@ theorem BoundedFormulaInf.realize_exs {φ : L.BoundedFormulaInf ι α n} {v : α
     · rintro ⟨xs, h⟩
       exact ⟨Fin.init xs, xs (Fin.last n), by rwa [Fin.snoc_init_self]⟩
 
-/-- Quantifying the last `k` slots existentially realizes as existential quantification over the
-valuations `ys` of those slots, appended to the valuation of the remaining slots. -/
+/-- Quantifying the last {lean}`k` slots existentially realizes as existential quantification over
+the valuations $`ys` of those slots, appended to the valuation of the remaining slots. -/
 @[simp]
 theorem BoundedFormulaInf.realize_exsLast {k : ℕ} {φ : L.BoundedFormulaInf ι α (n + k)}
     {v : α → M} {xs : Fin n → M} :
@@ -254,13 +282,13 @@ theorem BoundedFormulaInf.realize_exsLast {k : ℕ} {φ : L.BoundedFormulaInf ι
 
 end AllsExs
 
-/-- Realization of an `L_{∞ω}` sentence in a structure. -/
+/-- Realization of an $`L_{\infty\omega}` sentence in a structure. -/
 def SentenceInf.Realize (φ : L.SentenceInf ι) (M : Type w) [L.Structure M] : Prop :=
   FormulaInf.Realize (M := M) φ Empty.elim
 
 /-- A sentence is realized in a structure when it is realized as a formula under the empty
-valuation of its free variables. The priority is `low` for the same reason as
-`FormulaInf.realize_def`. -/
+valuation of its free variables. The priority is low for the same reason as
+{name}`FormulaInf.realize_def`. -/
 @[simp low]
 theorem SentenceInf.realize_def (φ : L.SentenceInf ι) (M : Type w) [L.Structure M] :
     φ.Realize M ↔ FormulaInf.Realize (M := M) φ Empty.elim :=

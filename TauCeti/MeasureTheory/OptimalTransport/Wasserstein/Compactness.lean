@@ -12,66 +12,73 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Measure.TightNormed
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.LowerSemicontinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively compact sets of the Wasserstein space
 
-For a finite exponent `1 ≤ p < ∞` and a complete separable metric ground space `X`, a set `S` of
-laws with finite `p`-moment is relatively compact in the Wasserstein space
-`TauCeti.WassersteinSpace p X` exactly when
+For a finite exponent $`1 \le p < \infty` and a complete separable metric ground space $`X`, a set
+$`S` of laws with finite $`p`-moment is relatively compact in the Wasserstein space
+{forward}`TauCeti.WassersteinSpace` of $`p` and $`X` exactly when
 
 * it is tight, and
-* its `p`-moments about a basepoint `x` have uniformly small tails: for every `ε > 0` there is a
-  radius `R` with `∫⁻ y in {y | R ≤ dist x y}, dist x y ^ p ∂μ ≤ ε` for every `μ ∈ S`.
+* its $`p`-moments about a basepoint $`x` have uniformly small tails: for every $`\varepsilon > 0`
+  there is a radius $`R` with
+  $`\int^{-}_{y \in \{y \mid R \le \operatorname{dist}(x, y)\}} \operatorname{dist}(x, y)^p \, d\mu \le \varepsilon`
+  for every $`\mu \in S`.
 
-It is compact exactly when it is moreover closed. This is the compactness half of the description
-of the `W_p` topology as weak convergence together with uniform integrability of `p`-moments, whose
+It is compact exactly when it is moreover closed. This is the compactness half of the description of
+the $`W_p` topology as weak convergence together with uniform integrability of $`p`-moments, whose
 convergence half is
-`TauCeti.WassersteinSpace.tendsto_iff_tendsto_toProbabilityMeasure_and_lintegral`. The criterion
-does not depend on the basepoint, since the equivalence holds for each one.
+{name}`TauCeti.WassersteinSpace.tendsto_iff_tendsto_toProbabilityMeasure_and_lintegral`. The
+criterion does not depend on the basepoint, since the equivalence holds for each one.
 
 The corresponding weak compactness criterion is Mathlib's Prokhorov theorem, stated in
-`MeasureTheory.isTightMeasureSet_of_isCompact_closure` and
-`MeasureTheory.isCompact_closure_of_isTightMeasureSet`.
+{name}`MeasureTheory.isTightMeasureSet_of_isCompact_closure` and
+{name (scope := "Mathlib.MeasureTheory.Measure.Prokhorov")}`MeasureTheory.isCompact_closure_of_isTightMeasureSet`.
 
-Bounded sets of `P_p (X)` need not be relatively compact, even when `X = ℝ`, but they keep a
-narrow form of compactness. By Markov's inequality, bounded sets are tight on a proper space. By
-Prokhorov's theorem, a bounded tight sequence has a narrowly convergent subsequence, whose narrow
-limit still has finite `p`-moment by narrow lower semicontinuity of the Wasserstein distance. This
+Bounded sets of $`P_p (X)` need not be relatively compact, even when $`X = \mathbb{R}`, but they
+keep a narrow form of compactness. By Markov's inequality, bounded sets are tight on a proper space.
+By Prokhorov's theorem, a bounded tight sequence has a narrowly convergent subsequence, whose narrow
+limit still has finite $`p`-moment by narrow lower semicontinuity of the Wasserstein distance. This
 is the compactness used by the direct method in the Wasserstein space.
 
 ## Main statements
 
-All the following declarations are in the `TauCeti` namespace.
+All the following declarations are in the TauCeti namespace.
 
-* `WassersteinSpace.isCompact_closure_of_isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le`
-  — a tight set with uniformly small `p`-moment tails is relatively compact, on a separable metric
+* {forward (full := TauCeti.WassersteinSpace.isCompact_closure_of_isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le)}`WassersteinSpace.isCompact_closure_of_isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le`
+  — a tight set with uniformly small $`p`-moment tails is relatively compact, on a separable metric
   space;
-* `WassersteinSpace.isTightMeasureSet_of_isCompact_closure` — a relatively compact set is
-  tight, on a complete separable pseudometric space;
-* `WassersteinSpace.exists_setLIntegral_edist_rpow_le_of_isCompact_closure` — a relatively
-  compact set has uniformly small `p`-moment tails about every basepoint;
-* `WassersteinSpace.isCompact_closure_iff_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le`,
-  `WassersteinSpace.isCompact_iff_isClosed_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le`
+* {forward (full := TauCeti.WassersteinSpace.isTightMeasureSet_of_isCompact_closure)}`WassersteinSpace.isTightMeasureSet_of_isCompact_closure`
+  — a relatively compact set is tight, on a complete separable pseudometric space;
+* {forward (full := TauCeti.WassersteinSpace.exists_setLIntegral_edist_rpow_le_of_isCompact_closure)}`WassersteinSpace.exists_setLIntegral_edist_rpow_le_of_isCompact_closure`
+  — a relatively compact set has uniformly small $`p`-moment tails about every basepoint;
+* {forward (full := TauCeti.WassersteinSpace.isCompact_closure_iff_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le)}`WassersteinSpace.isCompact_closure_iff_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le`,
+  {forward (full := TauCeti.WassersteinSpace.isCompact_iff_isClosed_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le)}`WassersteinSpace.isCompact_iff_isClosed_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le`
   — the resulting characterizations of relatively compact and of compact sets;
-* `ofReal_mul_measure_compl_closedBall_le_wassersteinEDist` — Markov's inequality for the
-  Wasserstein distance from a Dirac law;
-* `WassersteinSpace.isTightMeasureSet_of_isBounded` — on a proper space, bounded sets of `P_p (X)`
-  are tight;
-* `WassersteinSpace.isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le` and
-  `WassersteinSpace.isCompact_closure_iff_exists_setLIntegral_edist_rpow_le` — on a proper space,
-  uniformly small `p`-moment tails imply tightness, so they alone characterize relatively compact
-  sets of `P_p (X)`;
-* `WassersteinSpace.hasFiniteMoment_of_isBounded_of_tendsto` — a narrow limit of a bounded family
-  of `P_p (X)` has finite `p`-moment;
-* `WassersteinSpace.exists_strictMono_tendsto_of_isBounded_of_isTightMeasureSet` — a bounded tight
-  sequence of `P_p (X)` has a subsequence converging narrowly to a law of `P_p (X)`.
+* {forward (full := TauCeti.ofReal_mul_measure_compl_closedBall_le_wassersteinEDist)}`ofReal_mul_measure_compl_closedBall_le_wassersteinEDist`
+  — Markov's inequality for the Wasserstein distance from a Dirac law;
+* {forward (full := TauCeti.WassersteinSpace.isTightMeasureSet_of_isBounded)}`WassersteinSpace.isTightMeasureSet_of_isBounded`
+  — on a proper space, bounded sets of $`P_p (X)` are tight;
+* {forward (full := TauCeti.WassersteinSpace.isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le)}`WassersteinSpace.isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le`
+  and
+  {forward (full := TauCeti.WassersteinSpace.isCompact_closure_iff_exists_setLIntegral_edist_rpow_le)}`WassersteinSpace.isCompact_closure_iff_exists_setLIntegral_edist_rpow_le`
+  — on a proper space, uniformly small $`p`-moment tails imply tightness, so they alone characterize
+  relatively compact sets of $`P_p (X)`;
+* {forward (full := TauCeti.WassersteinSpace.hasFiniteMoment_of_isBounded_of_tendsto)}`WassersteinSpace.hasFiniteMoment_of_isBounded_of_tendsto`
+  — a narrow limit of a bounded family of $`P_p (X)` has finite $`p`-moment;
+* {forward (full := TauCeti.WassersteinSpace.exists_strictMono_tendsto_of_isBounded_of_isTightMeasureSet)}`WassersteinSpace.exists_strictMono_tendsto_of_isBounded_of_isTightMeasureSet`
+  — a bounded tight sequence of $`P_p (X)` has a subsequence converging narrowly to a law of
+  $`P_p (X)`.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd edition, Birkhäuser 2008, §7.1.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6.
 -/
 
 public section
@@ -86,9 +93,10 @@ section Tail
 variable {X : Type*} {p : ℝ≥0∞} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [Fact (1 ≤ p)]
 
-/-- **Markov's inequality for the Wasserstein distance from a Dirac law.** For a probability
-measure `μ` and a radius `r`, the mass of `μ` outside the closed ball of radius `r` about `x`,
-multiplied by `r`, is at most `W_p (δ_x, μ)`, for every exponent `1 ≤ p`. -/
+/-- *Markov's inequality for the Wasserstein distance from a Dirac law.* For a probability measure
+{lean}`μ` and a radius {lean}`r`, the mass of {lean}`μ` outside the closed ball of radius {lean}`r`
+about {lean}`x`, multiplied by {lean}`r`, is at most $`W_p (\delta_x, \mu)`, for every exponent
+$`1 \le p`. -/
 theorem ofReal_mul_measure_compl_closedBall_le_wassersteinEDist (x : X) (μ : ProbabilityMeasure X)
     (r : ℝ) :
     ENNReal.ofReal r * (μ : Measure X) (Metric.closedBall x r)ᶜ ≤
@@ -127,8 +135,8 @@ section Necessity
 variable {X : Type*} {p : ℝ≥0∞} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [StandardBorelSpace X] [Fact (1 ≤ p)]
 
-/-- **A relatively compact set of the Wasserstein space is tight.** On a complete separable
-pseudometric space, the laws of a relatively compact set of `P_p (X)` form a tight family. -/
+/-- *A relatively compact set of the Wasserstein space is tight.* On a complete separable
+pseudometric space, the laws of a relatively compact set of $`P_p (X)` form a tight family. -/
 theorem isTightMeasureSet_of_isCompact_closure [CompleteSpace X] {S : Set (WassersteinSpace p X)}
     (hS : IsCompact (closure S)) :
     IsTightMeasureSet {((μ : ProbabilityMeasure X) : Measure X) | μ ∈ S} := by
@@ -137,12 +145,12 @@ theorem isTightMeasureSet_of_isCompact_closure [CompleteSpace X] {S : Set (Wasse
   rw [coe_measure_set_eq]
   exact MeasureTheory.isTightMeasureSet_of_isCompact_closure hS'
 
-/-- **A relatively compact set of the Wasserstein space has uniformly integrable moments.** For
-`1 ≤ p`, the `p`-moments about any basepoint of the laws of a relatively compact set of `P_p (X)`
-have uniformly small tails: for every `ε > 0` there is a radius `R` such that, for every law of the
-set, the part of its `p`-moment coming from distance at least `R` is at most `ε`. For `p = ∞` the
-integrand is `1`, and the conclusion bounds the mass outside the ball of radius `R` rather than an
-infinite moment. -/
+/-- *A relatively compact set of the Wasserstein space has uniformly integrable moments.* For
+$`1 \le p`, the {lean}`p`-moments about any basepoint of the laws of a relatively compact set of
+$`P_p (X)` have uniformly small tails: for every $`\varepsilon > 0` there is a radius $`R` such
+that, for every law of the set, the part of its {lean}`p`-moment coming from distance at least $`R`
+is at most {lean}`ε`. For $`p = \infty` the integrand is $`1`, and the conclusion bounds the mass
+outside the ball of radius $`R` rather than an infinite moment. -/
 theorem exists_setLIntegral_edist_rpow_le_of_isCompact_closure
     {S : Set (WassersteinSpace p X)} (hS : IsCompact (closure S)) (x : X) {ε : ℝ≥0∞}
     (hε : 0 < ε) :
@@ -165,11 +173,12 @@ section Sufficiency
 variable {X : Type*} {p : ℝ≥0∞} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [StandardBorelSpace X] [Fact (1 ≤ p)]
 
-/-- **Tightness and uniformly integrable moments give relative compactness.** On a separable
-metric space and for a finite exponent `1 ≤ p < ∞`, a set of laws of finite `p`-moment is
-relatively compact in `P_p (X)` as soon as it is tight and its `p`-moments about a basepoint `x`
-have uniformly small tails: for every `ε > 0` there is a radius `R` such that, for every law of the
-set, the part of its `p`-moment coming from distance at least `R` is at most `ε`. -/
+/-- *Tightness and uniformly integrable moments give relative compactness.* On a separable metric
+space and for a finite exponent $`1 \le p < \infty`, a set of laws of finite {lean}`p`-moment is
+relatively compact in $`P_p (X)` as soon as it is tight and its {lean}`p`-moments about a basepoint
+{lean}`x` have uniformly small tails: for every $`\varepsilon > 0` there is a radius $`R` such that,
+for every law of the set, the part of its {lean}`p`-moment coming from distance at least $`R` is at
+most $`\varepsilon`. -/
 theorem isCompact_closure_of_isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le
     (hp : p ≠ ∞) (x : X)
     {S : Set (WassersteinSpace p X)}
@@ -225,10 +234,10 @@ section Characterization
 variable {X : Type*} {p : ℝ≥0∞} [MetricSpace X] [CompleteSpace X] [MeasurableSpace X]
   [BorelSpace X] [SecondCountableTopology X] [Fact (1 ≤ p)]
 
-/-- **Relatively compact sets of the Wasserstein space.** On a complete separable metric space and
-for a finite exponent `1 ≤ p < ∞`, a set of laws of finite `p`-moment is relatively compact in
-`P_p (X)` exactly when it is tight and its `p`-moments about a basepoint `x` have uniformly small
-tails. -/
+/-- *Relatively compact sets of the Wasserstein space.* On a complete separable metric space and for
+a finite exponent $`1 \le p < \infty`, a set of laws of finite {lean}`p`-moment is relatively
+compact in $`P_p (X)` exactly when it is tight and its {lean}`p`-moments about a basepoint {lean}`x`
+have uniformly small tails. -/
 theorem isCompact_closure_iff_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le
     (hp : p ≠ ∞) (x : X)
     {S : Set (WassersteinSpace p X)} :
@@ -241,9 +250,10 @@ theorem isCompact_closure_iff_isTightMeasureSet_and_exists_setLIntegral_edist_rp
     fun h ↦ isCompact_closure_of_isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le hp x h.1
       h.2⟩
 
-/-- **Compact sets of the Wasserstein space.** On a complete separable metric space and for a
-finite exponent `1 ≤ p < ∞`, a set of laws of finite `p`-moment is compact in `P_p (X)` exactly
-when it is closed, tight, and its `p`-moments about a basepoint `x` have uniformly small tails. -/
+/-- *Compact sets of the Wasserstein space.* On a complete separable metric space and for a finite
+exponent $`1 \le p < \infty`, a set of laws of finite {lean}`p`-moment is compact in $`P_p (X)`
+exactly when it is closed, tight, and its {lean}`p`-moments about a basepoint {lean}`x` have
+uniformly small tails. -/
 theorem isCompact_iff_isClosed_isTightMeasureSet_and_exists_setLIntegral_edist_rpow_le
     (hp : p ≠ ∞) (x : X)
     {S : Set (WassersteinSpace p X)} :
@@ -262,11 +272,11 @@ section Tight
 variable {X : Type*} {p : ℝ≥0∞} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [Fact (1 ≤ p)]
 
-/-- **Bounded sets of the Wasserstein space are tight on a proper space.** On a proper
-pseudometric space, the laws of a bounded set of `P_p (X)` form a tight family: by Markov's
-inequality, the mass of a law `μ` outside the closed ball of radius `r > 0` about `x` is at most
-`W_p (δ_x, μ) / r`. Bounded sets of `P_p (X)` need not be relatively compact in `P_p (X)`, whose
-compact sets also have uniformly integrable `p`-moments. -/
+/-- *Bounded sets of the Wasserstein space are tight on a proper space.* On a proper pseudometric
+space, the laws of a bounded set of $`P_p (X)` form a tight family: by Markov's inequality, the mass
+of a law $`\mu` outside the closed ball of radius $`r > 0` about $`x` is at most
+$`W_p (\delta_x, \mu) / r`. Bounded sets of $`P_p (X)` need not be relatively compact in $`P_p (X)`,
+whose compact sets also have uniformly integrable {lean}`p`-moments. -/
 theorem isTightMeasureSet_of_isBounded [StandardBorelSpace X] [ProperSpace X]
     {S : Set (WassersteinSpace p X)} (hS : Bornology.IsBounded S) :
     IsTightMeasureSet {((μ : ProbabilityMeasure X) : Measure X) | μ ∈ S} := by
@@ -296,10 +306,10 @@ theorem isTightMeasureSet_of_isBounded [StandardBorelSpace X] [ProperSpace X]
   exact (ofReal_mul_measure_compl_closedBall_le_wassersteinEDist x _ r).trans (hbound μ hμ)
 
 omit [SecondCountableTopology X] [Fact (1 ≤ p)] in
-/-- **Uniformly small moment tails give tightness on a proper space.** On a proper pseudometric
-space, if the `p`-moments about `x` of a set of laws of `P_p (X)` have uniformly small tails, then
-the laws form a tight family: outside the closed ball of radius `r ≥ 1` about `x`, the mass of a
-law is at most the part of its `p`-moment coming from distance at least `r`. -/
+/-- *Uniformly small moment tails give tightness on a proper space.* On a proper pseudometric space,
+if the {lean}`p`-moments about {lean}`x` of a set of laws of $`P_p (X)` have uniformly small tails,
+then the laws form a tight family: outside the closed ball of radius $`r \ge 1` about {lean}`x`, the
+mass of a law is at most the part of its {lean}`p`-moment coming from distance at least $`r`. -/
 theorem isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le [ProperSpace X] (x : X)
     {S : Set (WassersteinSpace p X)}
     (hU : ∀ ε : ℝ≥0∞, 0 < ε → ∃ R : ℝ≥0, ∀ μ ∈ S, ∫⁻ y in {y | R ≤ nnDist x y},
@@ -334,10 +344,10 @@ section Proper
 variable {X : Type*} {p : ℝ≥0∞} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [ProperSpace X] [Fact (1 ≤ p)]
 
-/-- **Relatively compact sets of the Wasserstein space of a proper space.** On a proper metric
-space and for a finite exponent `1 ≤ p < ∞`, a set of laws of finite `p`-moment is relatively
-compact in `P_p (X)` exactly when its `p`-moments about a basepoint `x` have uniformly small tails;
-tightness is then automatic. -/
+/-- *Relatively compact sets of the Wasserstein space of a proper space.* On a proper metric space
+and for a finite exponent $`1 \le p < \infty`, a set of laws of finite {lean}`p`-moment is
+relatively compact in $`P_p (X)` exactly when its {lean}`p`-moments about a basepoint {lean}`x` have
+uniformly small tails; tightness is then automatic. -/
 theorem isCompact_closure_iff_exists_setLIntegral_edist_rpow_le (hp : p ≠ ∞) (x : X)
     {S : Set (WassersteinSpace p X)} :
     IsCompact (closure S) ↔
@@ -354,10 +364,10 @@ section Narrow
 variable {X : Type*} {p : ℝ≥0∞} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [CompleteSpace X] [Fact (1 ≤ p)]
 
-/-- **Narrow limits of bounded families have finite moment.** On a complete separable metric
-space, if a bounded family of laws of `P_p (X)` converges narrowly to a probability measure `ν`,
-then `ν` has finite `p`-moment: its Wasserstein distance from any law of the family is at most the
-diameter of the family, by narrow lower semicontinuity of the Wasserstein distance. -/
+/-- *Narrow limits of bounded families have finite moment.* On a complete separable metric space, if
+a bounded family of laws of $`P_p (X)` converges narrowly to a probability measure {lean}`ν`, then
+{lean}`ν` has finite {lean}`p`-moment: its Wasserstein distance from any law of the family is at
+most the diameter of the family, by narrow lower semicontinuity of the Wasserstein distance. -/
 theorem hasFiniteMoment_of_isBounded_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {v : ι → WassersteinSpace p X} (hv : Bornology.IsBounded (range v)) {ν : ProbabilityMeasure X}
     (h : Tendsto (fun i ↦ (v i : ProbabilityMeasure X)) l (𝓝 ν)) :
@@ -372,11 +382,11 @@ theorem hasFiniteMoment_of_isBounded_of_tendsto {ι : Type*} {l : Filter ι} [l.
   exact (edist_def (v i₀) (v i)).symm.trans_le
     ((edist_le_ofReal (dist_nonneg.trans hdist)).2 hdist)
 
-/-- **Narrow compactness of bounded tight sequences.** On a complete separable metric space, a
-bounded sequence of `P_p (X)` whose laws form a tight family has a subsequence that converges
-narrowly to a law of `P_p (X)`. Prokhorov's theorem gives the narrow limit and
-`TauCeti.WassersteinSpace.hasFiniteMoment_of_isBounded_of_tendsto` its finite moment. The
-subsequence need not converge in `P_p (X)`. -/
+/-- *Narrow compactness of bounded tight sequences.* On a complete separable metric space, a
+bounded sequence of $`P_p (X)` whose laws form a tight family has a subsequence that converges
+narrowly to a law of $`P_p (X)`. Prokhorov's theorem gives the narrow limit and
+{name}`TauCeti.WassersteinSpace.hasFiniteMoment_of_isBounded_of_tendsto` its finite moment. The
+subsequence need not converge in $`P_p (X)`. -/
 theorem exists_strictMono_tendsto_of_isBounded_of_isTightMeasureSet {v : ℕ → WassersteinSpace p X}
     (hv : Bornology.IsBounded (range v))
     (htight : IsTightMeasureSet {((μ : ProbabilityMeasure X) : Measure X) | μ ∈ range v}) :

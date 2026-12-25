@@ -9,37 +9,42 @@ public import TauCeti.ModelTheory.BackAndForth.Finite
 public import TauCeti.ModelTheory.Scott.AtomicDiagram
 public import TauCeti.ModelTheory.Scott.PotentialIso
 public import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scott sentences of finite structures
 
-The canonical Scott sentence of a finite structure `M` in a countable relational language holds
-in a structure of any cardinality exactly when that structure is isomorphic to `M`, since
+The canonical Scott sentence of a finite structure $`M` in a countable relational language holds
+in a structure of any cardinality exactly when that structure is isomorphic to $`M`, since
 potential isomorphism with a finite structure is isomorphism.
 
 When the language is also finite, the same class of structures is cut out by a first-order
-sentence, the characteristic sentence of `M`: there are elements with the atomic type of an
-enumeration of `M`, and every element is one of them. The Scott sentence of a finite structure in
+sentence, the characteristic sentence of $`M`: there are elements with the atomic type of an
+enumeration of $`M`, and every element is one of them. The Scott sentence of a finite structure in
 a finite relational language is therefore equivalent to a first-order sentence.
 
-Finiteness of the language cannot be dropped from this: `TauCeti.ModelTheory.Scott.NatPredicate`
-shows that in the language of countably many unary predicates, no one-point structure has a
-first-order sentence characterizing it up to isomorphism.
+Finiteness of the language cannot be dropped from this:
+{module -checked}`TauCeti.ModelTheory.Scott.NatPredicate` shows that in the language of countably
+many unary predicates, no one-point structure has a first-order sentence characterizing it up to
+isomorphism.
 
 ## Main results
 
-* `TauCeti.realize_scottSentence_iff_of_finite`: the Scott sentence of a finite structure holds
-  exactly in its isomorphic copies, of any cardinality.
-* `TauCeti.characteristicSentence` and `TauCeti.realize_characteristicSentence_iff`: the
-  first-order characteristic sentence of a finite structure in a finite relational language.
-* `TauCeti.realize_scottSentence_iff_realize_characteristicSentence`: in a finite relational
-  language, the Scott sentence of a finite structure is equivalent to its characteristic
+* {forward}`TauCeti.realize_scottSentence_iff_of_finite`: the Scott sentence of a finite structure
+  holds exactly in its isomorphic copies, of any cardinality.
+* {forward}`TauCeti.characteristicSentence` and
+  {forward}`TauCeti.realize_characteristicSentence_iff`: the first-order characteristic sentence of
+  a finite structure in a finite relational language.
+* {forward}`TauCeti.realize_scottSentence_iff_realize_characteristicSentence`: in a finite
+  relational language, the Scott sentence of a finite structure is equivalent to its characteristic
   sentence.
 
 ## References
 
-* Dana Scott, *Logic with denumerably long formulas and finite strings of quantifiers*, 1965.
-* Heinz-Dieter Ebbinghaus and Jörg Flum, *Finite Model Theory*, Springer, 1995, for
+* Dana Scott, _Logic with denumerably long formulas and finite strings of quantifiers_, 1965.
+* Heinz-Dieter Ebbinghaus and Jörg Flum, _Finite Model Theory_, Springer, 1995, for
   characteristic sentences of finite structures.
 -/
 
@@ -70,16 +75,16 @@ section Characteristic
 variable {L : Language.{u, v}} [Finite (Σ k, L.Relations k)]
 variable (M : Type w) [L.Structure M] [Finite M] {N : Type w'} [L.Structure N]
 
-/-- The characteristic sentence of a finite structure `M` in a finite relation language: there
-are elements `x₀, …, xₘ₋₁`, where `m = Nat.card M`, with the atomic type of an enumeration
-of `M`, such that every element is one of them. -/
+/-- The characteristic sentence of a finite structure {lean}`M` in a finite relation language: there
+are elements $`x_0, \ldots, x_{m-1}`, where {forward_lean}`m = Nat.card M`, with the atomic type of
+an enumeration of {lean}`M`, such that every element is one of them. -/
 noncomputable def characteristicSentence : L.Sentence :=
   (firstOrderAtomicDiagram (L := L) (Finite.equivFin M).symm ⊓
     (BoundedFormula.iSup fun i : Fin (Nat.card M) =>
       (&(Fin.last (Nat.card M))).bdEqual &i.castSucc).all).exs
 
 /-- The characteristic sentence existentially quantifies the atomic diagram of an enumeration
-of `M`, together with the statement that every element is one of the enumerated ones. -/
+of {lean}`M`, together with the statement that every element is one of the enumerated ones. -/
 theorem characteristicSentence_def :
     characteristicSentence (L := L) M =
       (firstOrderAtomicDiagram (L := L) (Finite.equivFin M).symm ⊓

@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.VectorMeasure.BoundedVariation
 public import TauCeti.MeasureTheory.VectorMeasure.IntervalIntegral
 import Mathlib.MeasureTheory.VectorMeasure.IntegrationByParts
 
+set_option doc.verso true
+
 /-!
 # Derivative vector measures of Stieltjes functions
 
@@ -64,10 +66,10 @@ theorem nullSingletonClass_variation_vectorMeasure (hg : BoundedVariationOn g un
     (hcont : Continuous g) : NullSingletonClass hg.vectorMeasure.variation :=
   ⟨fun _ ↦ hg.variation_vectorMeasure_singleton_eq_zero_of_continuousAt hcont.continuousAt⟩
 
-/-- An L¹ Stieltjes integrand against a BV path continuous at every point of `(a,b]` has a
-continuous accumulated integral on the whole closed horizon. Jumps at `a` or outside the horizon
-are allowed. The integrand need only be integrable on `(a,b]`, and need not be continuous or
-bounded. The pairing can in particular be real scalar multiplication. -/
+/-- An L¹ Stieltjes integrand against a BV path continuous at every point of $`(a,b]` has a
+continuous accumulated integral on the whole closed horizon. Jumps at {lean}`a` or outside the
+horizon are allowed. The integrand need only be integrable on $`(a,b]`, and need not be continuous
+or bounded. The pairing can in particular be real scalar multiplication. -/
 theorem continuousOn_Icc_primitive_Ioc_vectorMeasure [NormedSpace ℝ F]
     {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup G] [NormedSpace ℝ G]

@@ -8,21 +8,26 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 public import TauCeti.Probability.Distributions.Rademacher.Basic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W₁`-distance from the Rademacher law to a symmetric law
+# The $`W_1`-distance from the Rademacher law to a symmetric law
 
-Let `μ` be a negation-invariant probability law on `ℝ` with a finite first moment. Its
-`1`-Wasserstein distance to the Rademacher law, with masses `1/2` at `±1`, is `E | |X| - 1 |` for
-`X ∼ μ`. For a `1`-Lipschitz test function `f`, negation invariance replaces `E f(X)` by
-`E (f(|X|) + f(-|X|)) / 2`, and each of `f(1) - f(|X|)` and `f(-1) - f(-|X|)` is at most
-`| |X| - 1 |`; so Kantorovich–Rubinstein duality bounds the distance by `E | |X| - 1 |`. The
-`1`-Lipschitz function `x ↦ | |x| - 1 |`, which vanishes at both atoms, attains this bound.
+Let $`\mu` be a negation-invariant probability law on $`\mathbb{R}` with a finite first moment. Its
+$`1`-Wasserstein distance to the Rademacher law, with masses $`1/2` at $`\pm1`, is
+$`\mathbb{E}\,\bigl| |X| - 1 \bigr|` for $`X \sim \mu`. For a $`1`-Lipschitz test function $`f`,
+negation invariance replaces $`\mathbb{E}\, f(X)` by $`\mathbb{E}\,(f(|X|) + f(-|X|)) / 2`, and each
+of $`f(1) - f(|X|)` and $`f(-1) - f(-|X|)` is at most $`\bigl| |X| - 1 \bigr|`; so
+Kantorovich–Rubinstein duality bounds the distance by $`\mathbb{E}\,\bigl| |X| - 1 \bigr|`. The
+$`1`-Lipschitz function $`x \mapsto | |x| - 1 |`, which vanishes at both atoms, attains this bound.
 
 ## Main results
 
-* `TauCeti.wassersteinEDist_rademacherMeasure_of_isNegInvariant`: the `W₁`-distance from the
-  Rademacher law to a negation-invariant law with a finite first moment is `E | |X| - 1 |`.
+* {forward}`TauCeti.wassersteinEDist_rademacherMeasure_of_isNegInvariant`: the $`W_1`-distance from
+  the Rademacher law to a negation-invariant law with a finite first moment is
+  $`\mathbb{E}\,\bigl| |X| - 1 \bigr|`.
 -/
 
 public section
@@ -32,9 +37,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The Rademacher law, with masses `1/2` at `±1`, is at `1`-Wasserstein distance
-`E | |X| - 1 |` from a negation-invariant probability law `X ∼ μ` on `ℝ` with a finite first
-moment. -/
+/-- The Rademacher law, with masses $`1/2` at $`\pm1`, is at $`1`-Wasserstein distance
+$`\mathbb{E}\,\bigl| |X| - 1 \bigr|` from a negation-invariant probability law $`X \sim \mu` on
+$`\mathbb{R}` with a finite first moment. -/
 theorem wassersteinEDist_rademacherMeasure_of_isNegInvariant {μ : Measure ℝ}
     [IsProbabilityMeasure μ] [μ.IsNegInvariant] (hμ : HasFiniteMoment 1 μ) :
     wassersteinEDist 1 Probability.rademacherMeasure μ = ENNReal.ofReal (∫ x, |(|x| - 1)| ∂μ) := by

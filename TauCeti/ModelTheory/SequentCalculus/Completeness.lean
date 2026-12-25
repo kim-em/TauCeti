@@ -10,53 +10,59 @@ public import TauCeti.ModelTheory.SequentCalculus.ConsistencyProperty
 public import TauCeti.ModelTheory.SequentCalculus.LanguageMap
 public import TauCeti.ModelTheory.SequentCalculus.Soundness
 public import TauCeti.ModelTheory.Sublanguage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the cut-free sequent calculus
 
-This file proves that the sequent calculus `LK` with equality is complete without cuts: every
-valid sequent `Γ ⇒ Δ` of first-order formulas, over an arbitrary language, has a derivation of cut
-rank `0` (`TauCeti.SequentCalculus.exists_cutRank_eq_zero_of_valid`). Together with soundness
-(`TauCeti.SequentCalculus.LKDerivation.valid`), a sequent has a derivation exactly when it is
-valid, and then it has a cut-free one: cut is admissible, which is proved here semantically and
-in `TauCeti.ModelTheory.SequentCalculus.CutElimination` syntactically, with a bound on the height.
-For a first-order theory `T` and a sentence `φ`, Mathlib's semantic consequence `T ⊨ᵇ φ` holds
-exactly when `φ` has a cut-free derivation from finitely many axioms of `T`
-(`TauCeti.SequentCalculus.models_iff_exists_cutRank_eq_zero`); this is Gödel's completeness
-theorem for the calculus, combined with the compactness theorem of Mathlib.
+This file proves that the sequent calculus $`\mathrm{LK}` with equality is complete without cuts:
+every valid sequent $`\Gamma \Rightarrow \Delta` of first-order formulas, over an arbitrary
+language, has a derivation of cut rank $`0`
+({forward}`TauCeti.SequentCalculus.exists_cutRank_eq_zero_of_valid`). Together with soundness
+({name}`TauCeti.SequentCalculus.LKDerivation.valid`), a sequent has a derivation exactly when it is
+valid, and then it has a cut-free one: cut is admissible, which is proved here semantically and in
+{module -checked}`TauCeti.ModelTheory.SequentCalculus.CutElimination` syntactically, with a bound on
+the height. For a first-order theory $`T` and a sentence $`\varphi`, Mathlib's semantic consequence
+{forward_lean}`T ⊨ᵇ φ` holds exactly when $`\varphi` has a cut-free derivation from finitely many
+axioms of $`T` ({forward}`TauCeti.SequentCalculus.models_iff_exists_cutRank_eq_zero`); this is
+Gödel's completeness theorem for the calculus, combined with the compactness theorem of Mathlib.
 
 The proof is semantic. For a language with countably many function and relation symbols, suppose
-that `Γ ⇒ Δ` has no cut-free derivation. Moving the formulas of `Δ` to the antecedent as negations
-(`TauCeti.SequentCalculus.LKDerivation.exists_image_not_inversion`), neither has `Γ, ¬Δ ⇒ ∅`, so
-the Henkin sentences of `Γ, ¬Δ` form a member of the consistency property of unrefutable sets
-(`TauCeti.SequentCalculus.unrefutableConsistencyProperty`). The model existence theorem gives a
-nonempty structure in which they hold, and reading each free variable `c` as the interpretation
-of the Henkin constant `c` gives an assignment that makes every formula of `Γ` true and every
-formula of `Δ` false; so `Γ ⇒ Δ` is not valid.
+that $`\Gamma \Rightarrow \Delta` has no cut-free derivation. Moving the formulas of $`\Delta` to
+the antecedent as negations
+({name}`TauCeti.SequentCalculus.LKDerivation.exists_image_not_inversion`), neither has
+$`\Gamma, \neg\Delta \Rightarrow \emptyset`, so the Henkin sentences of $`\Gamma, \neg\Delta` form a
+member of the consistency property of unrefutable sets
+({name}`TauCeti.SequentCalculus.unrefutableConsistencyProperty`). The model existence theorem gives
+a nonempty structure in which they hold, and reading each free variable $`c` as the interpretation
+of the Henkin constant $`c` gives an assignment that makes every formula of $`\Gamma` true and every
+formula of $`\Delta` false; so $`\Gamma \Rightarrow \Delta` is not valid.
 
 A sequent mentions finitely many symbols. Over an arbitrary language it is the image of a sequent
 of the countable symbol sublanguage of those symbols, which is valid because every nonempty
 structure of the sublanguage expands to the whole language; the cut-free derivation of the
 sublanguage sequent is then mapped along the inclusion
-(`TauCeti.SequentCalculus.LKDerivation.exists_map`).
+({name}`TauCeti.SequentCalculus.LKDerivation.exists_map`).
 
 ## Main results
 
-* `TauCeti.SequentCalculus.exists_cutRank_eq_zero_of_valid`: every valid sequent has a derivation
-  without cuts.
-* `TauCeti.SequentCalculus.nonempty_lkDerivation_iff_valid`: a sequent has a derivation exactly
-  when it is valid.
-* `TauCeti.SequentCalculus.models_iff_exists_cutRank_eq_zero`: a theory entails a sentence
+* {forward}`TauCeti.SequentCalculus.exists_cutRank_eq_zero_of_valid`: every valid sequent has a
+  derivation without cuts.
+* {forward}`TauCeti.SequentCalculus.nonempty_lkDerivation_iff_valid`: a sequent has a derivation
+  exactly when it is valid.
+* {forward}`TauCeti.SequentCalculus.models_iff_exists_cutRank_eq_zero`: a theory entails a sentence
   exactly when finitely many of its axioms derive it without cuts.
 
 ## References
 
-* Samuel R. Buss, *An introduction to proof theory*, in *Handbook of Proof Theory*, Elsevier,
+* Samuel R. Buss, _An introduction to proof theory_, in _Handbook of Proof Theory_, Elsevier,
   1998, Theorem 2.3.7 (completeness of the cut-free calculus, for sequents and for theories,
   for languages without equality).
-* Jean H. Gallier, *Logic for Computer Science: Foundations of Automatic Theorem Proving*, second
+* Jean H. Gallier, _Logic for Computer Science: Foundations of Automatic Theorem Proving_, second
   edition, Dover, 2015, Theorem 5.6.1 (completeness of the calculus with equality).
-* R. M. Smullyan, *First-Order Logic*, Springer, 1968, Chapter VI: completeness of a cut-free
+* R. M. Smullyan, _First-Order Logic_, Springer, 1968, Chapter VI: completeness of a cut-free
   analytic calculus from the model existence theorem for analytic consistency properties.
 -/
 
@@ -108,8 +114,9 @@ private theorem valid_of_valid_image_symbSublangIncl {F : Set (Σ n, L.Functions
   exact ⟨χ, hχ, (LHom.realize_onFormula _ χ).1 hψv⟩
 
 open Classical in
-/-- **Completeness of the cut-free sequent calculus.** Every valid sequent `Γ ⇒ Δ` of first-order
-formulas, over an arbitrary language, has a derivation without cuts in `LK`. -/
+/-- *Completeness of the cut-free sequent calculus.* Every valid sequent
+$`\Gamma \Rightarrow \Delta` of first-order formulas, over an arbitrary language, has a derivation
+without cuts in $`\mathrm{LK}`. -/
 theorem exists_cutRank_eq_zero_of_valid (h : Valid Γ Δ) :
     ∃ d : LKDerivation Γ Δ, d.cutRank = 0 := by
   -- Restrict to the countable sublanguage of the symbols of `Γ ∪ Δ`.
@@ -134,15 +141,16 @@ theorem exists_cutRank_eq_zero_of_valid (h : Valid Γ Δ) :
   obtain ⟨d, -, hd⟩ := d₀.exists_map (symbSublangIncl F R)
   exact ⟨d, hd.trans hd₀⟩
 
-/-- **Soundness and completeness of `LK`.** A sequent has a derivation exactly when it is
+/-- *Soundness and completeness of $`\mathrm{LK}`.* A sequent has a derivation exactly when it is
 valid. -/
 theorem nonempty_lkDerivation_iff_valid : Nonempty (LKDerivation Γ Δ) ↔ Valid Γ Δ :=
   ⟨fun ⟨d⟩ => d.valid, fun h => ⟨(exists_cutRank_eq_zero_of_valid h).choose⟩⟩
 
 open Classical in
-/-- **Completeness for theories.** A theory `T` entails a sentence `φ` exactly when some finite
-`T₀ ⊆ T` derives `φ` without cuts, that is, the sequent `T₀ ⇒ φ`, with sentences read as formulas
-without free variables, has a derivation of cut rank `0`. -/
+/-- *Completeness for theories.* A theory {lean}`T` entails a sentence {lean}`φ` exactly when some
+finite $`T_0 \subseteq T` derives {lean}`φ` without cuts, that is, the sequent
+$`T_0 \Rightarrow \varphi`, with sentences read as formulas without free variables, has a derivation
+of cut rank $`0`. -/
 theorem models_iff_exists_cutRank_eq_zero {T : L.Theory} {φ : L.Sentence} :
     T ⊨ᵇ φ ↔ ∃ T₀ : Finset L.Sentence, (T₀ : L.Theory) ⊆ T ∧
       ∃ d : LKDerivation (T₀.image (Formula.relabel Empty.elim)) {φ.relabel Empty.elim},

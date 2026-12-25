@@ -7,47 +7,51 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.FiniteSupport
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of the finite-moment Wasserstein space
 
-For a finite exponent `1 ≤ p < ∞` the Wasserstein space `TauCeti.WassersteinSpace p X` of laws of
-finite `p`-moment is separable when the ground space is second countable and its measurable
-structure is standard Borel and induced by the metric topology. The countable dense family is the
-expected one: the laws carried by finitely many terms of a dense sequence of `X`, each term
-receiving a rational share of the total mass. Concretely it is the range of a map defined on
-`Finset (ℕ × ℕ)`, a pair `(i, k)` contributing the multiplicity `k` to the `i`-th term of the
-sequence and the resulting weights being normalised to total mass `1`.
+For a finite exponent $`1 \le p < \infty` the Wasserstein space {name}`TauCeti.WassersteinSpace`
+$`p` $`X` of laws of finite $`p`-moment is separable when the ground space is second countable and
+its measurable structure is standard Borel and induced by the metric topology. The countable dense
+family is the expected one: the laws carried by finitely many terms of a dense sequence of $`X`,
+each term receiving a rational share of the total mass. Concretely it is the range of a map defined
+on {lean}`Finset (ℕ × ℕ)`, a pair $`(i, k)` contributing the multiplicity $`k` to the $`i`-th term
+of the sequence and the resulting weights being normalised to total mass $`1`.
 
-Three approximations take an arbitrary law to a member of that family, each costing a quarter of
-the prescribed accuracy, and all three are supplied by the imported finite-support module: the
-finite-support approximation `TauCeti.exists_ae_mem_finset_wassersteinEDist_le`, then
-`TauCeti.exists_map_range_wassersteinEDist_le`, which pushes the resulting finitely supported law
-onto terms of the dense sequence, and finally the rational-weight approximation
-`TauCeti.exists_nat_weights_wassersteinEDist_le`.
+Three approximations take an arbitrary law to a member of that family, each costing a quarter of the
+prescribed accuracy, and all three are supplied by the imported finite-support module: the
+finite-support approximation {name}`TauCeti.exists_ae_mem_finset_wassersteinEDist_le`, then
+{name}`TauCeti.exists_map_range_wassersteinEDist_le`, which pushes the resulting finitely supported
+law onto terms of the dense sequence, and finally the rational-weight approximation
+{name}`TauCeti.exists_nat_weights_wassersteinEDist_le`.
 
-The exponent must be finite. Finitely supported laws are not `W_∞`-dense on a general separable
-metric space, and indeed `P_∞ (X)` need not be separable.
+The exponent must be finite. Finitely supported laws are not $`W_{\infty}`-dense on a general
+separable metric space, and indeed $`P_{\infty} (X)` need not be separable.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.separableSpace` — separability of `P_p (X)` for `1 ≤ p < ∞`, with
-  `TauCeti.WassersteinSpace.instSeparableSpace` its instance form.
-* `TauCeti.WassersteinComponent.separableSpace_of_hasFiniteMoment` — separability of the component
-  anchored at a law with finite `p`-moment.
+* {forward}`TauCeti.WassersteinSpace.separableSpace` — separability of $`P_p (X)` for
+  $`1 \le p < \infty`, with {forward}`TauCeti.WassersteinSpace.instSeparableSpace` its instance
+  form.
+* {forward}`TauCeti.WassersteinComponent.separableSpace_of_hasFiniteMoment` — separability of the
+  component anchored at a law with finite $`p`-moment.
 
 ## Implementation notes
 
-The imported approximation estimates take the measurability of the ground distance explicitly,
-and the separability theorem reads it off the Borel structure. Finiteness of the exponent cannot
-be an instance argument, so `TauCeti.WassersteinSpace.separableSpace` takes it explicitly and the
-instance reads it off a `Fact`, exactly as the metric structure of `TauCeti.WassersteinSpace`
-reads `1 ≤ p` off `Fact (1 ≤ p)`.
+The imported approximation estimates take the measurability of the ground distance explicitly, and
+the separability theorem reads it off the Borel structure. Finiteness of the exponent cannot be an
+instance argument, so {forward}`TauCeti.WassersteinSpace.separableSpace` takes it explicitly and the
+instance reads it off a {name}`Fact`, exactly as the metric structure of
+{name}`TauCeti.WassersteinSpace` reads $`1 \le p` off {forward_lean}`Fact (1 ≤ p)`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 6.18.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §5.1.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 6.18.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §5.1.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd edition, Birkhäuser 2008, §7.1.
 -/
@@ -72,9 +76,9 @@ section Separable
 variable [PseudoMetricSpace X] [StandardBorelSpace X] [BorelSpace X]
   [SecondCountableTopology X] [Fact (1 ≤ p)]
 
-/-- **`P_p (X)` is separable.** For a finite exponent `1 ≤ p < ∞`, the finite-moment Wasserstein
-space over a second-countable ground space whose measurable structure is standard Borel and
-induced by the metric topology is separable: the laws carried by finitely many terms of a dense
+/-- *$`P_p (X)` is separable.* For a finite exponent $`1 \le p < \infty`, the finite-moment
+Wasserstein space over a second-countable ground space whose measurable structure is standard Borel
+and induced by the metric topology is separable: the laws carried by finitely many terms of a dense
 sequence and giving each of them a rational share of the mass form a countable dense set. -/
 theorem separableSpace (hp_top : p ≠ ∞) :
     TopologicalSpace.SeparableSpace (WassersteinSpace p X) := by
@@ -116,8 +120,8 @@ theorem separableSpace (hp_top : p ≠ ∞) :
   · rw [Set.mem_preimage, hcoe]
     exact hrange
 
-/-- The separability of `P_p (X)` as an instance, reading the finiteness of the exponent off a
-`Fact`, as the metric structure reads off `Fact (1 ≤ p)`. -/
+/-- The separability of $`P_p (X)` as an instance, reading the finiteness of the exponent off a
+{name}`Fact`, as the metric structure reads off {lean}`Fact (1 ≤ p)`. -/
 instance instSeparableSpace [Fact (p ≠ ∞)] :
     TopologicalSpace.SeparableSpace (WassersteinSpace p X) :=
   separableSpace Fact.out
@@ -131,8 +135,8 @@ namespace WassersteinComponent
 variable [PseudoMetricSpace X] [StandardBorelSpace X] [BorelSpace X]
   [SecondCountableTopology X] [Fact (1 ≤ p)] {μ₀ : ProbabilityMeasure X}
 
-/-- For a finite exponent `1 ≤ p < ∞`, the finite-distance component of an anchor law of finite
-`p`-moment is separable, being isometric to the separable space `P_p (X)`. -/
+/-- For a finite exponent $`1 \le p < \infty`, the finite-distance component of an anchor law of
+finite {lean}`p`-moment is separable, being isometric to the separable space $`P_p (X)`. -/
 theorem separableSpace_of_hasFiniteMoment (hp : p ≠ ∞) (hμ₀ : HasFiniteMoment p (μ₀ : Measure X)) :
     TopologicalSpace.SeparableSpace (WassersteinComponent p μ₀) :=
   have := WassersteinSpace.separableSpace (X := X) hp

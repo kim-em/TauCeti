@@ -9,60 +9,74 @@ public import TauCeti.ModelTheory.Basic
 public import TauCeti.ModelTheory.Interpolation.Craig
 public import TauCeti.ModelTheory.RelationalConfiguration.LanguageMap
 import Mathlib.Topology.MetricSpace.PiNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The López–Escobar theorem and sentence separation
 
-On a countable carrier `V`, the model class `modelsOf φ` of any `L_{ω₁ω}` sentence is Borel and
-invariant under isomorphism (`measurableSet_modelsOf`, `isomorphismInvariant_modelsOf`). The
-**López–Escobar theorem** establishes the converse, together with its analytic separation form: if
-`A` and `B` are analytic sets of relational configurations on `V` containing no isomorphic pair
-(for instance when `B` is isomorphism invariant and disjoint from `A`), some `L_{ω₁ω}` sentence `θ`
-satisfies `A ⊆ modelsOf θ` and `Disjoint B (modelsOf θ)` (`exists_sentence_separating`). Taking
-`B = Aᶜ` for an isomorphism-invariant Borel set recovers `modelsOf θ = A`
-(`exists_modelsOf_eq_iff`).
+On a countable carrier $`V`, the model class $`\operatorname{modelsOf}(\varphi)` of any
+$`L_{\omega_1\omega}` sentence is Borel and invariant under isomorphism
+({name (full := TauCeti.RelationalConfiguration.measurableSet_modelsOf)}`measurableSet_modelsOf`,
+{name (full := TauCeti.RelationalConfiguration.isomorphismInvariant_modelsOf)}`isomorphismInvariant_modelsOf`).
+The *López–Escobar theorem* establishes the converse, together with its analytic separation form: if
+$`A` and $`B` are analytic sets of relational configurations on $`V` containing no isomorphic pair
+(for instance when $`B` is isomorphism invariant and disjoint from $`A`), some $`L_{\omega_1\omega}`
+sentence $`\theta` satisfies $`A \subseteq \operatorname{modelsOf}(\theta)` and
+$`\operatorname{Disjoint}(B, \operatorname{modelsOf}(\theta))`
+({forward (full := TauCeti.RelationalConfiguration.exists_sentence_separating)}`exists_sentence_separating`).
+Taking $`B = A^c` for an isomorphism-invariant Borel set recovers
+$`\operatorname{modelsOf}(\theta) = A`
+({forward (full := TauCeti.RelationalConfiguration.exists_modelsOf_eq_iff)}`exists_modelsOf_eq_iff`).
 
-Both the separation theorem (`exists_sentence_separating_of_forall_not_isoSetoid`,
-`exists_sentence_separating`) and the Borel-definability equivalence (`exists_modelsOf_eq_iff`)
-hold on any countable carrier `V` — finite, empty, or countably infinite — and for relational
-languages `L` of arbitrary cardinality, without requiring countably many relation symbols.
+Both the separation theorem
+({forward (full := TauCeti.RelationalConfiguration.exists_sentence_separating_of_forall_not_isoSetoid)}`exists_sentence_separating_of_forall_not_isoSetoid`,
+{forward (full := TauCeti.RelationalConfiguration.exists_sentence_separating)}`exists_sentence_separating`)
+and the Borel-definability equivalence
+({forward (full := TauCeti.RelationalConfiguration.exists_modelsOf_eq_iff)}`exists_modelsOf_eq_iff`)
+hold on any countable carrier $`V` — finite, empty, or countably infinite — and for relational
+languages $`L` of arbitrary cardinality, without requiring countably many relation symbols.
 
-Pulling back along a measurable family `f : X → RelationalConfiguration L V` parametrized by a
-standard Borel space `X` yields **relative López–Escobar** (`exists_sentence_mem_modelsOf_iff`): in
-a countable relational vocabulary, any measurable subset `U ⊆ X` saturated under isomorphism of `f`
-is cut out by a single `L_{ω₁ω}` sentence `θ` via `f x ∈ modelsOf θ ↔ x ∈ U`. Here countability of
-the vocabulary is essential: in an uncountable relational vocabulary, a measurable subset saturated
-under isomorphism of `f` need not be cut out by a sentence.
+Pulling back along a measurable family $`f : X \to \operatorname{RelationalConfiguration}(L, V)`
+parametrized by a standard Borel space $`X` yields *relative López–Escobar*
+({forward (full := TauCeti.RelationalConfiguration.exists_sentence_mem_modelsOf_iff)}`exists_sentence_mem_modelsOf_iff`):
+in a countable relational vocabulary, any measurable subset $`U \subseteq X` saturated under
+isomorphism of $`f` is cut out by a single $`L_{\omega_1\omega}` sentence $`\theta` via
+$`f(x) \in \operatorname{modelsOf}(\theta) \leftrightarrow x \in U`. Here countability of the
+vocabulary is essential: in an uncountable relational vocabulary, a measurable subset saturated
+under isomorphism of $`f` need not be cut out by a sentence.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.exists_sentence_separating_of_forall_not_isoSetoid` and
-  `TauCeti.RelationalConfiguration.exists_sentence_separating`: **López–Escobar separation**,
+* {forward}`TauCeti.RelationalConfiguration.exists_sentence_separating_of_forall_not_isoSetoid` and
+  {forward}`TauCeti.RelationalConfiguration.exists_sentence_separating`: *López–Escobar separation*,
   separating analytic sets with no isomorphic pair (or disjoint analytic sets with one side
-  isomorphism invariant) by an `L_{ω₁ω}` sentence, for relational languages of arbitrary
+  isomorphism invariant) by an $`L_{\omega_1\omega}` sentence, for relational languages of arbitrary
   cardinality.
-* `TauCeti.RelationalConfiguration.exists_modelsOf_eq_of_analyticSet_compl`:
-  **Suslin–López–Escobar**, showing that every isomorphism-invariant bi-analytic set of
-  configurations is the model class of an `L_{ω₁ω}` sentence.
-* `TauCeti.RelationalConfiguration.exists_modelsOf_eq_iff`: **López–Escobar's theorem**,
-  characterizing model classes of `L_{ω₁ω}` sentences on a countable carrier as the
+* {forward}`TauCeti.RelationalConfiguration.exists_modelsOf_eq_of_analyticSet_compl`:
+  *Suslin–López–Escobar*, showing that every isomorphism-invariant bi-analytic set of
+  configurations is the model class of an $`L_{\omega_1\omega}` sentence.
+* {forward}`TauCeti.RelationalConfiguration.exists_modelsOf_eq_iff`: *López–Escobar's theorem*,
+  characterizing model classes of $`L_{\omega_1\omega}` sentences on a countable carrier as the
   isomorphism-invariant measurable sets, for relational languages of arbitrary cardinality.
-* `TauCeti.RelationalConfiguration.exists_sentence_separating_preimage` and
-  `TauCeti.RelationalConfiguration.exists_sentence_mem_modelsOf_iff`: **relative separation**
-  and **relative López–Escobar** along a measurable family parametrized by a standard Borel space,
+* {forward}`TauCeti.RelationalConfiguration.exists_sentence_separating_preimage` and
+  {forward}`TauCeti.RelationalConfiguration.exists_sentence_mem_modelsOf_iff`: *relative separation*
+  and *relative López–Escobar* along a measurable family parametrized by a standard Borel space,
   in a countable relational vocabulary.
-* `TauCeti.RelationalConfiguration.lopezEscobar_action_iff`: López–Escobar's theorem in action form:
-  on a countable carrier the measurable fixed blocks of the logic action are exactly the model
-  classes `modelsOf φ`.
+* {forward}`TauCeti.RelationalConfiguration.lopezEscobar_action_iff`: López–Escobar's theorem in
+  action form: on a countable carrier the measurable fixed blocks of the logic action are exactly
+  the model classes $`\operatorname{modelsOf}(\varphi)`.
 
 ## References
 
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*, Fundamenta
-  Mathematicae **57** (1965), 253–272.
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
-  Press, 2016, Theorem 4.2.7 (`PC_{ω₁ω}` proof of López–Escobar's theorem) and §2.4.
-* S. Gao, *Invariant Descriptive Set Theory*, Chapman & Hall/CRC, 2009, Theorem 11.3.6.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_, Fundamenta
+  Mathematicae *57* (1965), 253–272.
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
+  Press, 2016, Theorem 4.2.7 ($`\mathrm{PC}_{\omega_1\omega}` proof of López–Escobar's theorem) and
+  §2.4.
+* S. Gao, _Invariant Descriptive Set Theory_, Chapman & Hall/CRC, 2009, Theorem 11.3.6.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorem 16.8.
 -/
 
@@ -81,8 +95,8 @@ section EmptyCarrier
 
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
-/-- On an empty carrier, every measurable set of configurations is the model class of an `L_{ω₁ω}`
-sentence. -/
+/-- On an empty carrier, every measurable set of configurations is the model class of an
+$`L_{\omega_1\omega}` sentence. -/
 private theorem exists_modelsOf_eq_of_isEmpty [IsEmpty V]
     {D : Set (RelationalConfiguration L V)} (hD : MeasurableSet D) :
     ∃ θ : L.Sentenceω, modelsOf (V := V) θ = D := by
@@ -127,12 +141,13 @@ private theorem exists_modelsOf_eq_of_isEmpty [IsEmpty V]
 
 end EmptyCarrier
 
-/-! ### `PC_{ω₁ω}` representation of continuous Baire images -/
+/-! ### $`\mathrm{PC}_{\omega_1\omega}` representation of continuous Baire images -/
 
 section BairePC
 
-/-- Auxiliary witness language naming each vertex of `V` by a constant symbol and each coordinate
-value `(i, j) : ℕ × ℕ` of a Baire-space point by a nullary relation symbol. -/
+/-- Auxiliary witness language naming each vertex of {lean}`V` by a constant symbol and each
+coordinate value $`(i, j) : \mathbb{N} \times \mathbb{N}` of a Baire-space point by a nullary
+relation symbol. -/
 private abbrev baireWitnessLang (V : Type w) : Language.{w, 0} where
   Functions
     | 0 => V
@@ -141,7 +156,7 @@ private abbrev baireWitnessLang (V : Type w) : Language.{w, 0} where
     | 0 => ℕ × ℕ
     | _ + 1 => PEmpty
 
-/-- Constant term in `L.sum (baireWitnessLang V)` naming `v : V`. -/
+/-- Constant term in {lean}`L.sum (baireWitnessLang V)` naming $`v : V`. -/
 private def constTerm (L : Language.{u, v}) {V : Type w} {α : Type*} (v : V) :
     (L.sum (baireWitnessLang V)).Term α :=
   .func ((LHom.sumInr : baireWitnessLang V →ᴸ L.sum (baireWitnessLang V)).onFunction
@@ -155,7 +170,8 @@ private theorem realize_constTerm {L : Language.{u, v}} {V : Type w} {α : Type*
   rw [constTerm, Term.realize_func, LHom.sumInr_onFunction]
   exact congrArg _ (Subsingleton.elim _ _)
 
-/-- Nullary sentence asserting that the `i`-th coordinate of the witnessed Baire point is `j`. -/
+/-- Nullary sentence asserting that the {lean}`i`-th coordinate of the witnessed Baire point is
+{lean}`j`. -/
 private def bitSentence (L : Language.{u, v}) (V : Type w) (i j : ℕ) :
     (L.sum (baireWitnessLang V)).Sentenceω :=
   .rel ((LHom.sumInr : baireWitnessLang V →ᴸ L.sum (baireWitnessLang V)).onRelation
@@ -170,8 +186,8 @@ private theorem realize_bitSentence {L : Language.{u, v}} {V : Type w}
     LHom.sumInr_onRelation]
   exact iff_of_eq (congrArg _ (Subsingleton.elim _ _))
 
-/-- Sentence asserting that for each `i : ℕ` there is a unique `j : ℕ` at which `bitSentence`
-holds, encoding a point of Baire space `ℕ → ℕ`. -/
+/-- Sentence asserting that for each $`i : \mathbb{N}` there is a unique $`j : \mathbb{N}` at which
+{name}`bitSentence` holds, encoding a point of Baire space $`\mathbb{N} \to \mathbb{N}`. -/
 private def bairePointSentence (L : Language.{u, v}) (V : Type w) :
     (L.sum (baireWitnessLang V)).Sentenceω :=
   .iInf fun i : ℕ =>
@@ -201,7 +217,7 @@ private theorem realize_bairePointSentence {L : Language.{u, v}} {V : Type w}
       rintro ⟨h₁, h₂⟩
       exact h ((huniq j₁ h₁).trans (huniq j₂ h₂).symm)
 
-/-- Finite conjunction asserting that the witnessed Baire point begins with `w : List ℕ`. -/
+/-- Finite conjunction asserting that the witnessed Baire point begins with {lean}`w : List ℕ`. -/
 private def wordSentence (L : Language.{u, v}) (V : Type w) (w : List ℕ) :
     (L.sum (baireWitnessLang V)).Sentenceω :=
   (List.ofFn fun i : Fin w.length => bitSentence L V i w[i]).foldr (· ⊓ ·) ⊤
@@ -221,8 +237,8 @@ private theorem realize_wordSentence {L : Language.{u, v}} {V : Type w}
     simpa only [← FormulaInf.realize_def, ← SentenceInf.realize_def, realize_bitSentence, hx]
       using h i
 
-/-- Countable disjunction over prefix cylinders contained in `U`, expressing `x ∈ U` for an open
-subset `U ⊆ ℕ → ℕ`. -/
+/-- Countable disjunction over prefix cylinders contained in {lean}`U`, expressing $`x \in U` for an
+open subset $`U \subseteq \mathbb{N} \to \mathbb{N}`. -/
 private noncomputable def openBaireSentence (L : Language.{u, v}) (V : Type w)
     (U : Set (ℕ → ℕ)) : (L.sum (baireWitnessLang V)).Sentenceω := by
   classical
@@ -256,7 +272,8 @@ private theorem realize_openBaireSentence {L : Language.{u, v}} {V : Type w}
       exact mem_ofPred.1 (hcyl.symm ▸ hx_mem)
     · exact False.elim (hsub' (hcyl.trans_subset hsub))
 
-/-- Sentence asserting that the witness constants `constTerm L v` are pairwise distinct. -/
+/-- Sentence asserting that the witness constants {name}`constTerm` {lean}`L` $`v` are pairwise
+distinct. -/
 private noncomputable def carrierInjectiveSentence (L : Language.{u, v}) (V : Type w)
     [Countable V] : (L.sum (baireWitnessLang V)).Sentenceω := by
   classical
@@ -285,7 +302,7 @@ private theorem realize_carrierInjectiveSentence {L : Language.{u, v}} {V : Type
       exact fun heq => h (hinj heq)
 
 /-- Sentence asserting that every element of the carrier is named by some constant
-`constTerm L v`. -/
+{name}`constTerm` {lean}`L` $`v`. -/
 private noncomputable def carrierSurjectiveSentence (L : Language.{u, v}) (V : Type w)
     [Countable V] : (L.sum (baireWitnessLang V)).Sentenceω :=
   let cV : IndexCoding V ℕ := IndexCoding.ofEncodableWith (Encodable.ofCountable V)
@@ -302,7 +319,8 @@ private theorem realize_carrierSurjectiveSentence {L : Language.{u, v}} {V : Typ
     BoundedFormulaInf.realize_equal, Term.realize_var, Sum.elim_inr, realize_constTerm]
   exact forall_congr' fun _ => exists_congr fun _ => eq_comm
 
-/-- Sentence asserting that every atom of `L` over the witness constants agrees with `f x`. -/
+/-- Sentence asserting that every atom of {lean}`L` over the witness constants agrees with $`f(x)`.
+-/
 private noncomputable def diagramSentence {L : Language.{u, v}} {V : Type w}
     [∀ n, Countable (L.Relations n)] [Countable V]
     (f : (ℕ → ℕ) → RelationalConfiguration L V) : (L.sum (baireWitnessLang V)).Sentenceω :=
@@ -329,8 +347,9 @@ private theorem realize_diagramSentence {L : Language.{u, v}} {V : Type w}
     BoundedFormulaInf.realize_iff, BoundedFormulaInf.realize_rel, realize_constTerm]
   rfl
 
-/-- Complete `L.sum (baireWitnessLang V)`-sentence cutting out the `PC_{ω₁ω}` class of structures
-isomorphic to decoded configurations in `Set.range f`. -/
+/-- Complete {lean}`L.sum (baireWitnessLang V)`-sentence cutting out the
+$`\mathrm{PC}_{\omega_1\omega}` class of structures isomorphic to decoded configurations in
+{lean}`Set.range f`. -/
 private noncomputable def baireImageSentence {L : Language.{u, v}} {V : Type w}
     [∀ n, Countable (L.Relations n)] [Countable V]
     (f : (ℕ → ℕ) → RelationalConfiguration L V) : (L.sum (baireWitnessLang V)).Sentenceω :=
@@ -416,8 +435,9 @@ private theorem pcMem_baireImageSentence_of_equiv {L : Language.{u, v}} [L.IsRel
     (isClopen_setOf_eval (atom R t) true).isOpen.preimage hf
   exact (toStructure_relMap (f x) R t).trans (realize_openBaireSentence hx hopen).symm
 
-/-- A structure `M` lies in the projective class of `baireImageSentence f` exactly when `M` is
-isomorphic to `(f x).toStructure` for some `x : ℕ → ℕ`. -/
+/-- A structure {lean}`M` lies in the projective class of {lean}`baireImageSentence f` exactly when
+{lean}`M` is isomorphic to {name (full := TauCeti.RelationalConfiguration.toStructure)}`toStructure`
+of $`f(x)` for some $`x : \mathbb{N} \to \mathbb{N}`. -/
 private theorem pcMem_baireImageSentence_iff {L : Language.{u, v}} [L.IsRelational] {V : Type w}
     [∀ n, Countable (L.Relations n)] [Countable V]
     {f : (ℕ → ℕ) → RelationalConfiguration L V} (hf : Continuous f)
@@ -428,8 +448,8 @@ private theorem pcMem_baireImageSentence_iff {L : Language.{u, v}} [L.IsRelation
     fun ⟨x, ⟨iso⟩⟩ => pcMem_baireImageSentence_of_equiv hf x iso⟩
 
 /-- Countable-vocabulary case of López–Escobar separation: on a countable carrier in a countable
-relational language, two analytic sets with no isomorphic pair are separated by an `L_{ω₁ω}`
-sentence. -/
+relational language, two analytic sets with no isomorphic pair are separated by an
+$`L_{\omega_1\omega}` sentence. -/
 private theorem exists_sentence_separating_of_countable {L : Language.{u, v}} [L.IsRelational]
     [∀ n, Countable (L.Relations n)] {V : Type w} [Countable V]
     {A B : Set (RelationalConfiguration L V)} (hA : AnalyticSet A) (hB : AnalyticSet B)
@@ -486,11 +506,12 @@ section Main
 
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
-/-- **López–Escobar separation for disjoint-up-to-isomorphism analytic sets.** On a countable
-carrier, in a relational language of arbitrary cardinality, if `A` and `B` are analytic sets of
-configurations such that no member of `A` is isomorphic to a member of `B`, there is an `L_{ω₁ω}`
-sentence `θ` with `A ⊆ modelsOf θ` and `Disjoint B (modelsOf θ)`. Neither `A` nor `B` need be
-isomorphism invariant, and `L` need not have countably many relation symbols. -/
+/-- *López–Escobar separation for disjoint-up-to-isomorphism analytic sets.* On a countable carrier,
+in a relational language of arbitrary cardinality, if {lean}`A` and {lean}`B` are analytic sets of
+configurations such that no member of {lean}`A` is isomorphic to a member of {lean}`B`, there is an
+$`L_{\omega_1\omega}` sentence $`\theta` with $`A \subseteq \operatorname{modelsOf}(\theta)` and
+$`\operatorname{Disjoint}(B, \operatorname{modelsOf}(\theta))`. Neither {lean}`A` nor {lean}`B` need
+be isomorphism invariant, and {lean}`L` need not have countably many relation symbols. -/
 theorem exists_sentence_separating_of_forall_not_isoSetoid [Countable V]
     {A B : Set (RelationalConfiguration L V)} (hA : AnalyticSet A) (hB : AnalyticSet B)
     (hAB : ∀ a ∈ A, ∀ b ∈ B, ¬ isoSetoid L V a b) :
@@ -509,10 +530,11 @@ theorem exists_sentence_separating_of_forall_not_isoSetoid [Countable V]
   rw [ι₀.modelsOf_onBoundedFormulaInf]
   exact ⟨image_subset_iff.1 hθ₀_sub, disjoint_image_left.1 hθ₀_disj⟩
 
-/-- **López–Escobar separation.** On a countable carrier, in a relational language of arbitrary
-cardinality, if `A` and `B` are disjoint analytic sets of configurations and `B` is isomorphism
-invariant, there is an `L_{ω₁ω}` sentence `θ` with `A ⊆ modelsOf θ` and
-`Disjoint B (modelsOf θ)`. -/
+/-- *López–Escobar separation.* On a countable carrier, in a relational language of arbitrary
+cardinality, if {lean}`A` and {lean}`B` are disjoint analytic sets of configurations and {lean}`B`
+is isomorphism invariant, there is an $`L_{\omega_1\omega}` sentence $`\theta` with
+$`A \subseteq \operatorname{modelsOf}(\theta)` and
+$`\operatorname{Disjoint}(B, \operatorname{modelsOf}(\theta))`. -/
 theorem exists_sentence_separating [Countable V]
     {A B : Set (RelationalConfiguration L V)} (hA : AnalyticSet A) (hB : AnalyticSet B)
     (hB_inv : IsomorphismInvariant B) (hAB : Disjoint A B) :
@@ -520,9 +542,9 @@ theorem exists_sentence_separating [Countable V]
   exists_sentence_separating_of_forall_not_isoSetoid hA hB fun _ ha _ hb hab =>
     disjoint_left.1 hAB ha ((hB_inv.mem_iff hab).2 hb)
 
-/-- **Suslin–López–Escobar theorem.** On a countable carrier, in a relational language of arbitrary
+/-- *Suslin–López–Escobar theorem.* On a countable carrier, in a relational language of arbitrary
 cardinality, an isomorphism-invariant bi-analytic set of configurations is the model class of a
-single `L_{ω₁ω}` sentence. -/
+single $`L_{\omega_1\omega}` sentence. -/
 theorem exists_modelsOf_eq_of_analyticSet_compl [Countable V]
     {A : Set (RelationalConfiguration L V)} (hA : AnalyticSet A) (hAc : AnalyticSet Aᶜ)
     (hinv : IsomorphismInvariant A) :
@@ -530,9 +552,10 @@ theorem exists_modelsOf_eq_of_analyticSet_compl [Countable V]
   obtain ⟨θ, hsub, hdisj⟩ := exists_sentence_separating hA hAc hinv.compl disjoint_compl_right
   exact ⟨θ, (disjoint_compl_left_iff_subset.1 hdisj).antisymm hsub⟩
 
-/-- **López–Escobar's theorem.** On a countable carrier, in a relational language of arbitrary
-cardinality, the subsets of `RelationalConfiguration L V` of the form `modelsOf θ` for an `L_{ω₁ω}`
-sentence `θ` are precisely the isomorphism-invariant measurable sets. -/
+/-- *López–Escobar's theorem.* On a countable carrier, in a relational language of arbitrary
+cardinality, the subsets of {lean}`RelationalConfiguration L V` of the form
+$`\operatorname{modelsOf}(\theta)` for an $`L_{\omega_1\omega}` sentence $`\theta` are precisely the
+isomorphism-invariant measurable sets. -/
 theorem exists_modelsOf_eq_iff [Countable V] {B : Set (RelationalConfiguration L V)} :
     (∃ θ : L.Sentenceω, modelsOf (V := V) θ = B) ↔ MeasurableSet B ∧ IsomorphismInvariant B := by
   refine ⟨fun ⟨θ, hθ⟩ => hθ ▸ ⟨measurableSet_modelsOf θ, isomorphismInvariant_modelsOf θ⟩,
@@ -554,11 +577,12 @@ theorem exists_modelsOf_eq_iff [Countable V] {B : Set (RelationalConfiguration L
   refine ⟨ι₀.onBoundedFormulaInf θ₀, ?_⟩
   rw [ι₀.modelsOf_onBoundedFormulaInf, hθ₀]
 
-/-- **Relative sentence separation along a Borel map.** Let `X` be a standard Borel space and
-`f : X → RelationalConfiguration L V` a measurable map into configurations on a countable carrier
-in a countable relational vocabulary. If `U` and `W` are measurable subsets of `X` whose `f`-images
-contain no isomorphic pair, then some `L_{ω₁ω}` sentence `θ` satisfies `U ⊆ f ⁻¹' modelsOf θ` and
-`Disjoint W (f ⁻¹' modelsOf θ)`. -/
+/-- *Relative sentence separation along a Borel map.* Let {lean}`X` be a standard Borel space and
+{lean}`f : X → RelationalConfiguration L V` a measurable map into configurations on a countable
+carrier in a countable relational vocabulary. If {lean}`U` and {lean}`W` are measurable subsets of
+{lean}`X` whose {lean}`f`-images contain no isomorphic pair, then some $`L_{\omega_1\omega}`
+sentence $`\theta` satisfies $`U \subseteq f^{-1}(\operatorname{modelsOf}(\theta))` and
+$`\operatorname{Disjoint}(W, f^{-1}(\operatorname{modelsOf}(\theta)))`. -/
 theorem exists_sentence_separating_preimage {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     [∀ n, Countable (L.Relations n)] [Countable V]
     {f : X → RelationalConfiguration L V} (hf : Measurable f) {U W : Set X}
@@ -570,10 +594,11 @@ theorem exists_sentence_separating_preimage {X : Type*} [MeasurableSpace X] [Sta
     (by simpa only [Set.forall_mem_image] using hUW)
   exact ⟨θ, image_subset_iff.1 hsub, disjoint_image_left.1 hdisj⟩
 
-/-- **Relative López–Escobar.** Let `X` be a standard Borel space and
-`f : X → RelationalConfiguration L V` a measurable family of configurations on a countable carrier
-in a countable relational vocabulary. For any measurable set `U ⊆ X` saturated under isomorphism of
-`f`, there is an `L_{ω₁ω}` sentence `θ` such that `f x ∈ modelsOf θ ↔ x ∈ U` for every `x : X`. -/
+/-- *Relative López–Escobar.* Let {lean}`X` be a standard Borel space and
+{lean}`f : X → RelationalConfiguration L V` a measurable family of configurations on a countable
+carrier in a countable relational vocabulary. For any measurable set $`U \subseteq X` saturated
+under isomorphism of {lean}`f`, there is an $`L_{\omega_1\omega}` sentence $`\theta` such that
+$`f(x) \in \operatorname{modelsOf}(\theta) \leftrightarrow x \in U` for every $`x : X`. -/
 theorem exists_sentence_mem_modelsOf_iff {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     [∀ n, Countable (L.Relations n)] [Countable V]
     {f : X → RelationalConfiguration L V} (hf : Measurable f) {U : Set X} (hU : MeasurableSet U)
@@ -589,9 +614,9 @@ section Action
 
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
-/-- **López–Escobar's theorem, action form.** On a countable carrier, in a relational language of
+/-- *López–Escobar's theorem, action form.* On a countable carrier, in a relational language of
 arbitrary cardinality, the sets of configurations that are measurable for the product σ-algebra
-and fixed by the logic action are exactly the model classes of `L_{ω₁ω}` sentences. -/
+and fixed by the logic action are exactly the model classes of $`L_{\omega_1\omega}` sentences. -/
 theorem lopezEscobar_action_iff [Countable V] {B : Set (RelationalConfiguration L V)} :
     MeasurableSet B ∧ MulAction.IsFixedBlock (Equiv.Perm V) B ↔
       ∃ φ : L.Sentenceω, B = modelsOf φ := by

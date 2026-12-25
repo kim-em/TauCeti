@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.SequentCalculus.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivations of `LK` along language maps
+# Derivations of $`\mathrm{LK}` along language maps
 
-A language map `g : L →ᴸ L'` acts on first-order formulas (`FirstOrder.Language.LHom.onFormula`),
-and it commutes with the syntactic operations that the rules of the sequent calculus `LK` use:
-implication, the universal quantifier, equations, instances of formulas at terms, atomicity and
-free variables. Applying `g` to every formula of a derivation of `Γ ⇒ Δ` in `L` therefore gives a
-derivation of the image sequent in `L'`, of the same height and cut rank; in particular it sends
-cut-free derivations to cut-free derivations. No injectivity of `g` is needed.
+A language map $`g` (a {name}`FirstOrder.Language.LHom` from $`L` to $`L'`) acts on first-order
+formulas ({name}`FirstOrder.Language.LHom.onFormula`), and it commutes with the syntactic operations
+that the rules of the sequent calculus $`\mathrm{LK}` use: implication, the universal quantifier,
+equations, instances of formulas at terms, atomicity and free variables. Applying $`g` to every
+formula of a derivation of $`\Gamma \Rightarrow \Delta` in $`L` therefore gives a derivation of the
+image sequent in $`L'`, of the same height and cut rank; in particular it sends cut-free derivations
+to cut-free derivations. No injectivity of $`g` is needed.
 
 This transports derivations from a sublanguage to the whole language: a sequent that mentions
 finitely many symbols can be derived in the countable sublanguage of those symbols, where the
@@ -23,8 +27,9 @@ model existence theorem applies, and the derivation is then mapped along the inc
 
 ## Main results
 
-* `TauCeti.SequentCalculus.LKDerivation.exists_map`: a derivation of `Γ ⇒ Δ` in `L` gives one of
-  the image sequent in `L'`, of the same height and cut rank.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.exists_map`: a derivation of
+  $`\Gamma \Rightarrow \Delta` in $`L` gives one of the image sequent in $`L'`, of the same height
+  and cut rank.
 -/
 
 public section
@@ -38,8 +43,8 @@ namespace LKDerivation
 variable {L L' : Language} {Γ Δ : Finset (L.Formula ℕ)}
 
 open Classical in
-/-- `exists_map` with the image sequent given by equations, so that the induction can rewrite the
-images of the premises into the premises of the image rule. -/
+/-- {forward}`exists_map` with the image sequent given by equations, so that the induction can
+rewrite the images of the premises into the premises of the image rule. -/
 private theorem exists_map_aux (g : L →ᴸ L') (d : LKDerivation Γ Δ)
     {Γ' Δ' : Finset (L'.Formula ℕ)} (hΓ : Γ.image g.onFormula = Γ')
     (hΔ : Δ.image g.onFormula = Δ') :
@@ -108,8 +113,8 @@ private theorem exists_map_aux (g : L →ᴸ L') (d : LKDerivation Γ Δ)
       rw [cutRank_cut, cutRank_cut, h₁', h₂', LHom.depth_onFormula]⟩
 
 open Classical in
-/-- Mapping every formula of a derivation of `Γ ⇒ Δ` along a language map `g` gives a derivation of
-the image sequent, of the same height and cut rank. -/
+/-- Mapping every formula of a derivation of $`\Gamma \Rightarrow \Delta` along a language map
+{lean}`g` gives a derivation of the image sequent, of the same height and cut rank. -/
 theorem exists_map (g : L →ᴸ L') (d : LKDerivation Γ Δ) :
     ∃ d' : LKDerivation (Γ.image g.onFormula) (Δ.image g.onFormula),
       d'.height = d.height ∧ d'.cutRank = d.cutRank :=

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.Semantics
 
+set_option doc.verso true
+
 /-!
 # Isomorphism invariance of infinitary satisfaction
 
@@ -18,10 +20,13 @@ the two structure universes are independent, and neither structure needs to be n
 These results allow characteristic sentences of structures to be transported to their
 isomorphic copies. They apply to languages with functions as well as relational languages.
 
-The API and the atomic cases follow Mathlib's `StrongHomClass.realize_boundedFormula`,
-`realize_formula`, and `realize_sentence` in `Mathlib/ModelTheory/Semantics.lean`
-(Aaron Anderson, Jesse Michael Han, Floris van Doorn). Infinitary conjunctions and disjunctions
-additionally require preservation of realization at every branch.
+The API and the atomic cases follow Mathlib's
+{name (full := FirstOrder.Language.StrongHomClass.realize_boundedFormula)}`StrongHomClass.realize_boundedFormula`,
+{name (full := FirstOrder.Language.StrongHomClass.realize_formula)}`realize_formula`, and
+{name (full := FirstOrder.Language.StrongHomClass.realize_sentence)}`realize_sentence` in
+{module}`Mathlib.ModelTheory.Semantics` (Aaron Anderson, Jesse Michael Han, Floris van Doorn).
+Infinitary conjunctions and disjunctions additionally require preservation of realization at every
+branch.
 -/
 
 public section

@@ -8,14 +8,18 @@ module
 public import TauCeti.ModelTheory.Semantics
 public import TauCeti.ModelTheory.SequentCalculus.Derivation
 public import TauCeti.ModelTheory.SequentCalculus.Valid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Soundness of the sequent calculus `LK`
+# Soundness of the sequent calculus $`\mathrm{LK}`
 
-Every rule of the sequent calculus `LK` with equality preserves truth: if a sequent `Γ ⇒ Δ` has a
-derivation, then in every structure, on a carrier in any universe, every assignment of the free
-variables that makes all of `Γ` true makes some formula of `Δ` true. In particular a derivable
-sequent is valid, and a sequent that is not valid has no derivation.
+Every rule of the sequent calculus $`\mathrm{LK}` with equality preserves truth: if a sequent
+$`\Gamma \Rightarrow \Delta` has a derivation, then in every structure, on a carrier in any
+universe, every assignment of the free variables that makes all of $`\Gamma` true makes some formula
+of $`\Delta` true. In particular a derivable sequent is valid, and a sequent that is not valid has
+no derivation.
 
 The proof is by induction on the derivation. For the right universal rule, the eigenvariable does
 not occur free in the conclusion, so the premise may be applied to the assignment updated at the
@@ -23,16 +27,17 @@ eigenvariable; for the replacement rule, an equation is interpreted as equality.
 
 ## Main results
 
-* `TauCeti.SequentCalculus.LKDerivation.sound`: soundness, in every structure in any universe.
-* `TauCeti.SequentCalculus.LKDerivation.valid`: a derivable sequent is valid.
-* `TauCeti.SequentCalculus.isEmpty_lkDerivation_of_not_valid`: a sequent that is not valid has no
-  derivation.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.sound`: soundness, in every structure in any
+  universe.
+* {forward}`TauCeti.SequentCalculus.LKDerivation.valid`: a derivable sequent is valid.
+* {forward}`TauCeti.SequentCalculus.isEmpty_lkDerivation_of_not_valid`: a sequent that is not valid
+  has no derivation.
 
 ## References
 
-* Samuel R. Buss, *An introduction to proof theory*, in *Handbook of Proof Theory*, Elsevier,
+* Samuel R. Buss, _An introduction to proof theory_, in _Handbook of Proof Theory_, Elsevier,
   1998, Theorem 2.3.6 (1).
-* Jean H. Gallier, *Logic for Computer Science: Foundations of Automatic Theorem Proving*, second
+* Jean H. Gallier, _Logic for Computer Science: Foundations of Automatic Theorem Proving_, second
   edition, Dover, 2015, Lemma 5.6.3 (soundness of the calculus with equality).
 -/
 
@@ -46,9 +51,9 @@ namespace TauCeti.SequentCalculus
 
 variable {L : Language.{u, v}} {Γ Δ : Finset (L.Formula ℕ)}
 
-/-- Soundness of `LK`: if `Γ ⇒ Δ` has a derivation, then in every structure, on a carrier in any
-universe, every assignment of the free variables that makes every formula of `Γ` true makes some
-formula of `Δ` true. -/
+/-- Soundness of $`\mathrm{LK}`: if $`\Gamma \Rightarrow \Delta` has a derivation, then in every
+structure, on a carrier in any universe, every assignment of the free variables that makes every
+formula of {lean}`Γ` true makes some formula of {lean}`Δ` true. -/
 theorem LKDerivation.sound (d : LKDerivation Γ Δ) {M : Type w} [L.Structure M] (v : ℕ → M)
     (hΓ : ∀ φ ∈ Γ, φ.Realize v) : ∃ ψ ∈ Δ, ψ.Realize v := by
   classical

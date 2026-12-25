@@ -8,16 +8,20 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 
+set_option doc.verso true
+
 /-!
 # Weak density of finite-moment laws
 
-The inclusion of `P_p(X)` into probability measures has weakly dense range, including at
-`p = ∞`. Mathlib's `StronglyMeasurable.approx` approximates the identity by simple functions;
-`tendstoInDistribution_of_ae_tendsto` then gives finite-range pushforwards converging weakly
-to any probability law. This does not assert density for the Wasserstein
-topology: finite-range laws need not be dense for `W_∞`.
+The inclusion of $`P_p(X)` into probability measures has weakly dense range, including at
+$`p = \infty`. Mathlib's
+{name (full := MeasureTheory.StronglyMeasurable.approx)}`StronglyMeasurable.approx` approximates the
+identity by simple functions;
+{name (full := MeasureTheory.tendstoInDistribution_of_ae_tendsto)}`tendstoInDistribution_of_ae_tendsto`
+then gives finite-range pushforwards converging weakly to any probability law. This does not assert
+density for the Wasserstein topology: finite-range laws need not be dense for $`W_{\infty}`.
 
-Together with separability of `P_1(X)`, this gives separability of the weak probability-measure
+Together with separability of $`P_1(X)`, this gives separability of the weak probability-measure
 space without imposing any moment condition on its laws.
 -/
 

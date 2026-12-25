@@ -7,66 +7,76 @@ module
 
 public import Mathlib.ModelTheory.Quotients
 public import TauCeti.ModelTheory.ModelExistence.ConsistencyProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henkin-complete sets and their term models
 
-A set `S` of `L_{ω₁ω}` sentences of the Henkin expansion `L[[ℕ]]` is **Henkin complete** when it
-contains the target of every clause of a consistency property: an implication in `S` brings the
-negation of its hypothesis or its conclusion into `S`, a universal sentence in `S` brings all of
-its instances at Henkin constants, a negated universal sentence brings a counterexample at some
-Henkin constant, equality is reflexive and substitutive into atomic formulas, every closed term is
-equal to some Henkin constant, and so on. The model existence theorem produces such a set as the
-union of a fair enumeration of members of a consistency property.
+A set $`S` of $`L_{\omega_1\omega}` sentences of the Henkin expansion $`L[[\mathbb{N}]]` is *Henkin
+complete* when it contains the target of every clause of a consistency property: an implication in
+$`S` brings the negation of its hypothesis or its conclusion into $`S`, a universal sentence in $`S`
+brings all of its instances at Henkin constants, a negated universal sentence brings a
+counterexample at some Henkin constant, equality is reflexive and substitutive into atomic formulas,
+every closed term is equal to some Henkin constant, and so on. The model existence theorem produces
+such a set as the union of a fair enumeration of members of a consistency property.
 
-A Henkin-complete set has a **term model**: the Henkin constants modulo the equalities asserted in
-`S`. A function symbol applied to classes is the class of a constant that `S` asserts to be equal
-to the corresponding closed term, and a relation holds of classes when `S` contains the
+A Henkin-complete set has a *term model*: the Henkin constants modulo the equalities asserted in
+$`S`. A function symbol applied to classes is the class of a constant that $`S` asserts to be equal
+to the corresponding closed term, and a relation holds of classes when $`S` contains the
 corresponding relational sentence. Every element of the term model is the interpretation of a
 Henkin constant, and the term model is countable.
 
-Suppose in addition that `S` contains neither `⊥` nor a sentence together with its negation.
-The **truth lemma** then consists of two forward implications, for every formula `φ` with `n`
-bound positions and every tuple `c` of `n` Henkin constants: if `S` contains the instance `φ[c]`
-then `φ` holds of the constants `c` in the term model, and if `S` contains `¬φ[c]` then it does
-not. No maximality of `S` and no decision between `φ` and `¬φ` is needed. Under the same
-hypotheses the term model is a model of `S` (`ConsistencyProperty.HenkinComplete.model`).
+Suppose in addition that $`S` contains neither $`\bot` nor a sentence together with its negation.
+The *truth lemma* then consists of two forward implications, for every formula $`\varphi` with $`n`
+bound positions and every tuple $`c` of $`n` Henkin constants: if $`S` contains the instance
+$`\varphi[c]` then $`\varphi` holds of the constants $`c` in the term model, and if $`S` contains
+$`\neg\varphi[c]` then it does not. No maximality of $`S` and no decision between $`\varphi` and
+$`\neg\varphi` is needed. Under the same hypotheses the term model is a model of $`S`
+({forward (full := FirstOrder.Language.ConsistencyProperty.HenkinComplete.model)}`ConsistencyProperty.HenkinComplete.model`).
 
 ## Main definitions
 
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete`: sets of `L[[ℕ]]` sentences that
-  contain the target of every clause of a consistency property.
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete.TermModel`: the Henkin constants modulo
-  the equalities asserted in a Henkin-complete set, with its `L[[ℕ]]`-structure.
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete`: sets of $`L[[\mathbb{N}]]`
+  sentences that contain the target of every clause of a consistency property.
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.TermModel`: the Henkin constants
+  modulo the equalities asserted in a Henkin-complete set, with its $`L[[\mathbb{N}]]`-structure.
 
 ## Main results
 
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete.eq_congr`: substitution of equals into
-  atomic formulas at any number of bound positions, with `eq_symm` and `eq_trans`.
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete.con_surjective`: every element of the
-  term model is named by a Henkin constant.
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete.realize_eq_con_of_mem`: a closed term
-  denotes the class of any Henkin constant that `S` asserts to be equal to it.
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete.realize_iff_mem_of_isAtomic`: an atomic
-  sentence holds in the term model exactly when it belongs to `S`.
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete.truth_pos` and
-  `FirstOrder.Language.ConsistencyProperty.HenkinComplete.truth_neg`: the truth lemma.
-* `FirstOrder.Language.ConsistencyProperty.HenkinComplete.model`: the term model of a
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.eq_congr`: substitution of equals
+  into atomic formulas at any number of bound positions, with
+  {forward (full := FirstOrder.Language.ConsistencyProperty.HenkinComplete.eq_symm)}`eq_symm` and
+  {forward (full := FirstOrder.Language.ConsistencyProperty.HenkinComplete.eq_trans)}`eq_trans`.
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.con_surjective`: every element of
+  the term model is named by a Henkin constant.
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.realize_eq_con_of_mem`: a closed
+  term denotes the class of any Henkin constant that $`S` asserts to be equal to it.
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.realize_iff_mem_of_isAtomic`: an
+  atomic sentence holds in the term model exactly when it belongs to $`S`.
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.truth_pos` and
+  {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.truth_neg`: the truth lemma.
+* {forward}`FirstOrder.Language.ConsistencyProperty.HenkinComplete.model`: the term model of a
   Henkin-complete set containing no contradiction is a model of it.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, §4.1.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971.
-* `cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  `InfinitaryLogic/Methods/Henkin/CountableCompletion/ConsistencyPropertyEqOn.lean`,
-  `QuotientTermModel.lean` and `QuotientTruthLemma.lean`, which formalize a Henkin-completeness
-  predicate, a quotient term model and the two-polarity forward truth lemma. Divergences from
-  that source: the clauses are those of `FirstOrder.Language.ConsistencyProperty`, with function
-  symbols, substitution of equals into all atomic formulas and a naming clause for closed terms;
-  the absence of `⊥` and of contradictions is kept out of the predicate; the term model is a
-  quotient of the Henkin constants rather than of the closed terms; and the truth lemma is a
-  structural induction over formulas with bound positions instantiated by tuples of constants.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, §4.1.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971.
+* [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  518a366cba97b1ae8c4dc64a297a396939bc3e0b,
+  [InfinitaryLogic/Methods/Henkin/CountableCompletion/ConsistencyPropertyEqOn.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Henkin/CountableCompletion/ConsistencyPropertyEqOn.lean),
+  [QuotientTermModel.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Henkin/CountableCompletion/QuotientTermModel.lean)
+  and
+  [QuotientTruthLemma.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Henkin/CountableCompletion/QuotientTruthLemma.lean),
+  which formalize a Henkin-completeness predicate, a quotient term model and the two-polarity
+  forward truth lemma. Divergences from that source: the clauses are those of
+  {name}`FirstOrder.Language.ConsistencyProperty`, with function symbols, substitution of equals
+  into all atomic formulas and a naming clause for closed terms; the absence of $`\bot` and of
+  contradictions is kept out of the predicate; the term model is a quotient of the Henkin constants
+  rather than of the closed terms; and the truth lemma is a structural induction over formulas with
+  bound positions instantiated by tuples of constants.
 -/
 
 public section
@@ -83,12 +93,12 @@ namespace ConsistencyProperty
 
 variable {L : Language.{u, v}}
 
-/-- A set `S` of `L[[ℕ]]` sentences is **Henkin complete** when it contains the target of every
-clause of a consistency property: one chosen component of each disjunctive sentence in `S`, every
-component of each conjunctive one, every instance at a Henkin constant of each universal sentence,
-a counterexample at some Henkin constant to each negated universal sentence, every reflexive
-equation of closed terms, the result of substituting equals into each atomic sentence, and an
-equation naming each closed term by a Henkin constant. -/
+/-- A set {lean}`S` of $`L[[\mathbb{N}]]` sentences is *Henkin complete* when it contains the target
+of every clause of a consistency property: one chosen component of each disjunctive sentence in
+{lean}`S`, every component of each conjunctive one, every instance at a Henkin constant of each
+universal sentence, a counterexample at some Henkin constant to each negated universal sentence,
+every reflexive equation of closed terms, the result of substituting equals into each atomic
+sentence, and an equation naming each closed term by a Henkin constant. -/
 structure HenkinComplete (S : L[[ℕ]].Theoryω) : Prop where
   /-- An implication brings the negation of its hypothesis or its conclusion. -/
   imp : ∀ φ ψ : L[[ℕ]].Sentenceω, φ.imp ψ ∈ S → φ.not ∈ S ∨ ψ ∈ S
@@ -152,9 +162,9 @@ private theorem substBounds_update_mem {n : ℕ} {φ : L[[ℕ]].BoundedFormulaω
   rw [← hψ]
   exact hS.eq_subst _ _ _ (hφ.substBounds _) ht (by rwa [hψ, Function.update_eq_self])
 
-/-- **Substitution of equals** into an atomic formula at any number of bound positions: if `S`
-contains `sᵢ = tᵢ` for every bound position `i` of the atomic formula `φ`, then `S` contains
-`φ[t]` as soon as it contains `φ[s]`. -/
+/-- *Substitution of equals* into an atomic formula at any number of bound positions: if $`S`
+contains $`s_i = t_i` for every bound position $`i` of the atomic formula $`\varphi`, then $`S`
+contains $`\varphi[t]` as soon as it contains $`\varphi[s]`. -/
 theorem eq_congr {n : ℕ} {φ : L[[ℕ]].BoundedFormulaω Empty n} (hφ : φ.IsAtomic)
     {s t : Fin n → L[[ℕ]].Term (Empty ⊕ Fin 0)}
     (hst : ∀ i, (equal (s i) (t i) : L[[ℕ]].Sentenceω) ∈ S) (hs : substBounds s φ ∈ S) :
@@ -217,14 +227,14 @@ private theorem rel_mem_of_eq {l : ℕ} {R : L[[ℕ]].Relations l}
 
 /-! ### The term model -/
 
-/-- Henkin constants are equivalent modulo `S` when `S` asserts that they are equal. -/
+/-- Henkin constants are equivalent modulo $`S` when $`S` asserts that they are equal. -/
 private def setoid : Setoid ℕ where
   r c d := (equal (L.con c).term (L.con d).term : L[[ℕ]].Sentenceω) ∈ S
   iseqv := ⟨fun _ => hS.eq_refl _, hS.eq_symm, hS.eq_trans⟩
 
-/-- The **term model** of a Henkin-complete set `S`: the Henkin constants modulo the equalities
-asserted in `S`. A function symbol applied to classes is the class of a constant that `S` asserts
-to be equal to the corresponding closed term, and a relation holds of classes when `S` contains
+/-- The *term model* of a Henkin-complete set $`S`: the Henkin constants modulo the equalities
+asserted in $`S`. A function symbol applied to classes is the class of a constant that $`S` asserts
+to be equal to the corresponding closed term, and a relation holds of classes when $`S` contains
 the corresponding relational sentence. -/
 def TermModel : Type :=
   Quotient hS.setoid
@@ -233,7 +243,7 @@ def TermModel : Type :=
 private def cls (c : ℕ) : hS.TermModel :=
   Quotient.mk hS.setoid c
 
-/-- The constant naming a closed term in `S`. -/
+/-- The constant naming a closed term in $`S`. -/
 private noncomputable def name (t : L[[ℕ]].Term (Empty ⊕ Fin 0)) : ℕ :=
   (hS.eq_name t).choose
 
@@ -241,10 +251,10 @@ private theorem name_mem (t : L[[ℕ]].Term (Empty ⊕ Fin 0)) :
     (equal (L.con (hS.name t)).term t : L[[ℕ]].Sentenceω) ∈ S :=
   (hS.eq_name t).choose_spec
 
-/-- The `L[[ℕ]]`-structure on Henkin constants underlying the term model: a function symbol applied
-to constants is the constant naming the corresponding closed term, and a relation holds of
-constants when `S` contains the corresponding relational sentence. Both respect the equalities
-asserted in `S`. -/
+/-- The $`L[[\mathbb{N}]]`-structure on Henkin constants underlying the term model: a function
+symbol applied to constants is the constant naming the corresponding closed term, and a relation
+holds of constants when $`S` contains the corresponding relational sentence. Both respect the
+equalities asserted in $`S`. -/
 @[instance_reducible]
 private noncomputable def prestructure : L[[ℕ]].Prestructure hS.setoid where
   toStructure :=
@@ -255,9 +265,9 @@ private noncomputable def prestructure : L[[ℕ]].Prestructure hS.setoid where
   rel_equiv _ _ h :=
     propext ⟨hS.rel_mem_of_eq h, hS.rel_mem_of_eq fun i => hS.eq_symm (h i)⟩
 
-/-- The `L[[ℕ]]`-structure of the term model: a function symbol applied to classes of constants is
-the class of the constant naming the corresponding closed term, and a relation holds of classes of
-constants when `S` contains the corresponding relational sentence. -/
+/-- The $`L[[\mathbb{N}]]`-structure of the term model: a function symbol applied to classes of
+constants is the class of the constant naming the corresponding closed term, and a relation holds of
+classes of constants when $`S` contains the corresponding relational sentence. -/
 @[instance_reducible]
 noncomputable def termModelStructure : L[[ℕ]].Structure hS.TermModel :=
   quotientStructure (ps := hS.prestructure)
@@ -304,7 +314,7 @@ private theorem con_eq_cls (c : ℕ) : (L.con c : hS.TermModel) = hS.cls c :=
   (realize_constants (v := fun _ : Empty ⊕ Fin 0 => hS.cls 0)).symm.trans
     (hS.realize_eq_cls_of_mem (hS.eq_refl _) _)
 
-/-- **Every element of the term model is named by a Henkin constant.** -/
+/-- *Every element of the term model is named by a Henkin constant.* -/
 theorem con_surjective : Function.Surjective fun c : ℕ => (L.con c : hS.TermModel) := by
   simpa only [con_eq_cls] using hS.cls_surjective
 
@@ -314,23 +324,23 @@ instance : Countable hS.TermModel :=
 instance : Nonempty hS.TermModel :=
   ⟨L.con 0⟩
 
-/-- Two Henkin constants denote the same element of the term model exactly when `S` asserts that
+/-- Two Henkin constants denote the same element of the term model exactly when $`S` asserts that
 they are equal. -/
 theorem con_eq_con_iff {c d : ℕ} :
     (L.con c : hS.TermModel) = L.con d ↔
       (equal (L.con c).term (L.con d).term : L[[ℕ]].Sentenceω) ∈ S := by
   rw [con_eq_cls, con_eq_cls, cls_eq_cls_iff]
 
-/-- **Evaluation in the term model**: a closed term denotes the interpretation of any Henkin
-constant that `S` asserts to be equal to it. -/
+/-- *Evaluation in the term model*: a closed term denotes the interpretation of any Henkin
+constant that $`S` asserts to be equal to it. -/
 theorem realize_eq_con_of_mem {t : L[[ℕ]].Term (Empty ⊕ Fin 0)} {c : ℕ}
     (h : (equal (L.con c).term t : L[[ℕ]].Sentenceω) ∈ S)
     (v : Empty ⊕ Fin 0 → hS.TermModel) : t.realize v = L.con c := by
   rw [con_eq_cls]
   exact hS.realize_eq_cls_of_mem h v
 
-/-- **Atomic semantics of the term model**: an atomic sentence holds in the term model exactly
-when it belongs to `S`. -/
+/-- *Atomic semantics of the term model*: an atomic sentence holds in the term model exactly
+when it belongs to $`S`. -/
 theorem realize_iff_mem_of_isAtomic {φ : L[[ℕ]].Sentenceω} (hφ : φ.IsAtomic) :
     SentenceInf.Realize φ hS.TermModel ↔ φ ∈ S := by
   cases hφ with
@@ -413,25 +423,25 @@ private theorem truth (hbot : (⊥ : L[[ℕ]].Sentenceω) ∉ S)
     obtain ⟨k, hk⟩ := hS.not_iInf _ h
     exact (ih k c).2 hk (hall k)
 
-/-- **Truth lemma, positive half**: if a Henkin-complete set `S` containing neither `⊥` nor a
-sentence together with its negation contains the instance of `φ` at the Henkin constants `c`,
-then `φ` holds of the interpretations of `c` in the term model. -/
+/-- *Truth lemma, positive half*: if a Henkin-complete set $`S` containing neither $`\bot` nor a
+sentence together with its negation contains the instance of $`\varphi` at the Henkin constants
+$`c`, then $`\varphi` holds of the interpretations of $`c` in the term model. -/
 theorem truth_pos (hbot : (⊥ : L[[ℕ]].Sentenceω) ∉ S) (hcon : ∀ φ ∈ S, φ.not ∉ S) {n : ℕ}
     {φ : L[[ℕ]].BoundedFormulaω Empty n} {c : Fin n → ℕ}
     (h : substBounds (fun i => (L.con (c i)).term) φ ∈ S) :
     φ.Realize Empty.elim fun i => (L.con (c i) : hS.TermModel) :=
   (hS.truth hbot hcon φ c).1 h
 
-/-- **Truth lemma, negative half**: if a Henkin-complete set `S` containing neither `⊥` nor a
-sentence together with its negation contains the negated instance of `φ` at the Henkin constants
-`c`, then `φ` fails of the interpretations of `c` in the term model. -/
+/-- *Truth lemma, negative half*: if a Henkin-complete set $`S` containing neither $`\bot` nor a
+sentence together with its negation contains the negated instance of $`\varphi` at the Henkin
+constants $`c`, then $`\varphi` fails of the interpretations of $`c` in the term model. -/
 theorem truth_neg (hbot : (⊥ : L[[ℕ]].Sentenceω) ∉ S) (hcon : ∀ φ ∈ S, φ.not ∉ S) {n : ℕ}
     {φ : L[[ℕ]].BoundedFormulaω Empty n} {c : Fin n → ℕ}
     (h : (substBounds (fun i => (L.con (c i)).term) φ).not ∈ S) :
     ¬φ.Realize Empty.elim fun i => (L.con (c i) : hS.TermModel) :=
   (hS.truth hbot hcon φ c).2 h
 
-/-- **The term model is a model**: a Henkin-complete set containing neither `⊥` nor a sentence
+/-- *The term model is a model*: a Henkin-complete set containing neither $`\bot` nor a sentence
 together with its negation is satisfied by its term model. -/
 theorem model (hbot : (⊥ : L[[ℕ]].Sentenceω) ∉ S) (hcon : ∀ φ ∈ S, φ.not ∉ S) :
     S.Model hS.TermModel := by

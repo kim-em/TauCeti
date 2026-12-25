@@ -7,6 +7,8 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.PotentialIso
 
+set_option doc.verso true
+
 /-!
 # Potential isomorphism of countably generated structures
 
@@ -15,13 +17,13 @@ indeed every member of the system extends to one. The countable case therefore i
 potential isomorphism with isomorphism. No relational-language or countability-of-symbols
 hypothesis is needed.
 
-The proof adapts `FirstOrder.Language.equiv_between_cg` in
-`Mathlib/ModelTheory/PartialEquiv.lean`, by Aaron Anderson, Gabin Kolly, and David Wärn.
-Instead of requiring all finitely generated partial equivalences to extend, we apply
-`Order.sequenceOfCofinals` to the subtype of a single back-and-forth system. Mathlib's
-`DirectLimit.partialEquivLimit` then assembles the resulting increasing chain.
-This is the countable back-and-forth argument underlying Carol Karp,
-*Finite-quantifier equivalence* (1965).
+The proof adapts {name}`FirstOrder.Language.equiv_between_cg` in
+{module}`Mathlib.ModelTheory.PartialEquiv`, by Aaron Anderson, Gabin Kolly, and David Wärn. Instead
+of requiring all finitely generated partial equivalences to extend, we apply
+{name}`Order.sequenceOfCofinals` to the subtype of a single back-and-forth system. Mathlib's
+{name (full := FirstOrder.Language.DirectLimit.partialEquivLimit)}`DirectLimit.partialEquivLimit`
+then assembles the resulting increasing chain. This is the countable back-and-forth argument
+underlying Carol Karp, _Finite-quantifier equivalence_ (1965).
 -/
 
 public section

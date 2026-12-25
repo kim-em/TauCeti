@@ -8,35 +8,40 @@ module
 public import TauCeti.ModelTheory.Algebra.Group.TermWord
 public import TauCeti.GroupTheory.FreeGroup.EqIneqSystem.Basic
 public import TauCeti.ModelTheory.Complexity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group formulas as finite families of word systems
 
-Every quantifier-free formula in the group language with named coefficients is equivalent,
-in every group and for every interpretation of the coefficients, to a finite disjunction of
-systems of word equations and inequations. The same finite family describes an existential
-formula `∃ y₁ … ∃ y_k, φ`, once the witnesses `y₁, …, y_k` become variables of the systems.
+Every quantifier-free formula in the group language with named coefficients is equivalent, in every
+group and for every interpretation of the coefficients, to a finite disjunction of systems of word
+equations and inequations. The same finite family describes an existential formula
+$`\exists y_1 \ldots \exists y_k,\ \varphi`, once the witnesses $`y_1, \ldots, y_k` become variables
+of the systems.
 
-The family is computed by `FirstOrder.Language.BoundedFormula.eqIneqSystems`, a disjunctive
-normal form defined by structural recursion on the formula: an atomic equality `t = s` gives the
-equation `toWord t * (toWord s)⁻¹ = 1`, its negation gives the corresponding inequation, and the
-connectives are distributed over the resulting lists. The variables of the systems are the free
-variables of the formula and the natural numbers, the bound variable with index `i` (Mathlib's
-`&i`) becoming the variable `i`; a universal quantifier over the variable `n` keeps the systems of
-the negated body, in which `n` is a free variable. So the systems of `∃ y, φ` are those of `φ`,
-the witness `y` being one more variable, and the systems of `¬∀ y, φ` are those of `¬φ`. The
-family depends only on the formula, not on the group or on the interpretation of the
-coefficients.
+The family is computed by {forward}`FirstOrder.Language.BoundedFormula.eqIneqSystems`, a disjunctive
+normal form defined by structural recursion on the formula: an atomic equality $`t = s` gives the
+equation $`\operatorname{toWord}(t) \cdot \operatorname{toWord}(s)^{-1} = 1`, its negation gives the
+corresponding inequation, and the connectives are distributed over the resulting lists. The
+variables of the systems are the free variables of the formula and the natural numbers, the bound
+variable with index $`i` (Mathlib's $`\&i`) becoming the variable $`i`; a universal quantifier over
+the variable $`n` keeps the systems of the negated body, in which $`n` is a free variable. So the
+systems of {forward_lean}`∃ y, φ` are those of $`\varphi`, the witness $`y` being one more variable,
+and the systems of {forward_lean}`¬∀ y, φ` are those of $`\neg\varphi`. The family depends only on
+the formula, not on the group or on the interpretation of the coefficients.
 
 ## Main declarations
 
-* `FirstOrder.Language.BoundedFormula.eqIneqSystems`: the finite list of equation–inequation
-  systems of a group formula; the systems of `¬φ` are `φ.not.eqIneqSystems`.
-* `FirstOrder.Language.group.quantifierFree_iff_systems`: a quantifier-free formula holds exactly
-  when one of its systems is solved.
+* {forward}`FirstOrder.Language.BoundedFormula.eqIneqSystems`: the finite list of
+  equation–inequation systems of a group formula; the systems of $`\neg\varphi` are
+  {forward_lean (ns := FirstOrder.Language.BoundedFormula)}`(φ : FirstOrder.Language.group[[A]].BoundedFormula X n).not.eqIneqSystems`.
+* {forward}`FirstOrder.Language.group.quantifierFree_iff_systems`: a quantifier-free formula holds
+  exactly when one of its systems is solved.
 
 The equations-and-inequations normal form follows Kharlampovich and Myasnikov,
-*Implicit function theorem over free groups*, §2.3.
+_Implicit function theorem over free groups_, §2.3.
 -/
 
 public section
@@ -47,15 +52,15 @@ open FirstOrder TauCeti
 
 variable {X A : Type*} {n : ℕ}
 
-/-- The word `toWord t * (toWord s)⁻¹` of an atomic equality `t = s`, with the bound variable `i`
-read as the variable `i : ℕ`. -/
+/-- The word {lean}`group.Term.toWord t * (group.Term.toWord s)⁻¹` of an atomic equality $`t = s`,
+with the bound variable $`i` read as the variable $`i : \mathbb{N}`. -/
 private def atomWord (t s : Language.group[[A]].Term (X ⊕ Fin n)) : FreeGroup ((X ⊕ ℕ) ⊕ A) :=
   FreeGroup.map (Sum.map (Sum.map id Fin.val) id)
     (group.Term.toWord t * (group.Term.toWord s)⁻¹)
 
-/-- Disjunctive normal forms of a group formula and of its negation, computed together by
-structural recursion. A universal quantification `∀ y, φ` keeps the systems of `¬φ`, the bound
-variable `y` becoming a free variable of the systems, and has no systems of its own. -/
+/-- Disjunctive normal forms of a group formula and of its negation, computed together by structural
+recursion. A universal quantification {forward_lean}`∀ y, φ` keeps the systems of $`\neg\varphi`,
+the bound variable $`y` becoming a free variable of the systems, and has no systems of its own. -/
 private def eqIneqSystemsPair : ∀ {n : ℕ}, Language.group[[A]].BoundedFormula X n →
     List (EqIneqSystem (X ⊕ ℕ) A) × List (EqIneqSystem (X ⊕ ℕ) A)
   | _, falsum => ([], [EqIneqSystem.empty _ _])
@@ -67,21 +72,23 @@ private def eqIneqSystemsPair : ∀ {n : ℕ}, Language.group[[A]].BoundedFormul
       EqIneqSystem.disjunctionProduct (eqIneqSystemsPair φ).1 (eqIneqSystemsPair ψ).2)
   | _, all φ => ([], (eqIneqSystemsPair φ).2)
 
-/-- The equation–inequation systems of a group formula with named coefficients `A`: a finite
+/-- The equation–inequation systems of a group formula with named coefficients {lean}`A`: a finite
 disjunctive normal form whose variables are the free variables of the formula and the natural
-numbers, the bound variable `&i` being the variable `i`. An atomic equality `t = s` gives the
-single equation `toWord t * (toWord s)⁻¹ = 1`; the systems of `¬φ` are `φ.not.eqIneqSystems`.
-A quantifier-free or existential formula holds exactly when one of its systems is solved
-(`FirstOrder.Language.group.quantifierFree_iff_systems`,
-`FirstOrder.Language.group.existential_iff_systems`), and a universal formula exactly when none of
-the systems of its negation is solved (`FirstOrder.Language.group.universal_iff_systems`). For
-other formulas the list need not describe the formula: in `(∃ x, x = a) ∧ (∃ y, y = b)` both
-witnesses are the variable `0`, so the single system `x = a, x = b` is unsolvable in `F(a, b)`
-although the formula holds there. -/
+numbers, the bound variable {forward_lean}`&i` being the variable $`i`. An atomic equality $`t = s`
+gives the single equation $`\operatorname{toWord}(t) \cdot \operatorname{toWord}(s)^{-1} = 1`; the
+systems of $`\neg\varphi` are {lean}`φ.not.eqIneqSystems`. A quantifier-free or existential formula
+holds exactly when one of its systems is solved
+({forward}`FirstOrder.Language.group.quantifierFree_iff_systems`,
+{name (scope := "TauCeti.ModelTheory.Algebra.Group.ExistentialUniversal")}`FirstOrder.Language.group.existential_iff_systems`),
+and a universal formula exactly when none of the systems of its negation is solved
+({name (scope := "TauCeti.ModelTheory.Algebra.Group.ExistentialUniversal")}`FirstOrder.Language.group.universal_iff_systems`).
+For other formulas the list need not describe the formula: in
+{forward_lean}`(∃ x, x = a) ∧ (∃ y, y = b)` both witnesses are the variable $`0`, so the single
+system $`x = a, x = b` is unsolvable in $`F(a, b)` although the formula holds there. -/
 def eqIneqSystems (φ : Language.group[[A]].BoundedFormula X n) :
     List (EqIneqSystem (X ⊕ ℕ) A) := (eqIneqSystemsPair φ).1
 
-/-- The constructor `falsum` for the false formula has no systems. -/
+/-- The constructor {name}`falsum` for the false formula has no systems. -/
 @[simp] theorem eqIneqSystems_falsum :
     (falsum : Language.group[[A]].BoundedFormula X n).eqIneqSystems = [] := by rfl
 
@@ -89,7 +96,7 @@ def eqIneqSystems (φ : Language.group[[A]].BoundedFormula X n) :
 @[simp] theorem eqIneqSystems_bot :
     (⊥ : Language.group[[A]].BoundedFormula X n).eqIneqSystems = [] := by rfl
 
-/-- The negation of `falsum` has a single system, the empty one. -/
+/-- The negation of {name}`falsum` has a single system, the empty one. -/
 @[simp] theorem eqIneqSystems_not_falsum :
     (falsum : Language.group[[A]].BoundedFormula X n).not.eqIneqSystems =
       [EqIneqSystem.empty _ _] := by
@@ -100,27 +107,30 @@ def eqIneqSystems (φ : Language.group[[A]].BoundedFormula X n) :
     (⊤ : Language.group[[A]].BoundedFormula X n).eqIneqSystems = [EqIneqSystem.empty _ _] := by
   simp [eqIneqSystems, eqIneqSystemsPair]
 
-/-- An atomic equality `t = s` has the single equation `toWord t * (toWord s)⁻¹ = 1`, the bound
-variable `&i` read as the variable `i`. -/
+/-- An atomic equality $`t = s` has the single equation
+$`\operatorname{toWord}(t) \cdot \operatorname{toWord}(s)^{-1} = 1`, the bound variable
+{forward_lean}`&i` read as the variable $`i`. -/
 @[simp] theorem eqIneqSystems_bdEqual (t s : Language.group[[A]].Term (X ⊕ Fin n)) :
     (t.bdEqual s).eqIneqSystems = [⟨[FreeGroup.map (Sum.map (Sum.map id Fin.val) id)
       (group.Term.toWord t * (group.Term.toWord s)⁻¹)], []⟩] := by
   rfl
 
-/-- A negated atomic equality `t ≠ s` has the single inequation
-`toWord t * (toWord s)⁻¹ ≠ 1`, the bound variable `&i` read as the variable `i`. -/
+/-- A negated atomic equality $`t \ne s` has the single inequation
+{lean}`group.Term.toWord t * (group.Term.toWord s)⁻¹ ≠ 1`, the bound variable {forward_lean}`&i`
+read as the variable $`i`. -/
 @[simp] theorem eqIneqSystems_not_bdEqual (t s : Language.group[[A]].Term (X ⊕ Fin n)) :
     (t.bdEqual s).not.eqIneqSystems = [⟨[], [FreeGroup.map (Sum.map (Sum.map id Fin.val) id)
       (group.Term.toWord t * (group.Term.toWord s)⁻¹)]⟩] := by
   simp [eqIneqSystems, eqIneqSystemsPair, Term.bdEqual, atomWord]
 
-/-- The systems of an implication `φ → ψ` are those of `¬φ` followed by those of `ψ`. -/
+/-- The systems of an implication $`\varphi \to \psi` are those of $`\neg\varphi` followed by those
+of {lean}`ψ`. -/
 @[simp] theorem eqIneqSystems_imp (φ ψ : Language.group[[A]].BoundedFormula X n) :
     (φ.imp ψ).eqIneqSystems = φ.not.eqIneqSystems ++ ψ.eqIneqSystems := by
   simp [eqIneqSystems, eqIneqSystemsPair]
 
-/-- The systems of a negated implication `¬(φ → ψ)` append a system of `φ` to a system of
-`¬ψ` in every possible way. -/
+/-- The systems of a negated implication $`\neg(\varphi \to \psi)` append a system of {lean}`φ` to a
+system of $`\neg\psi` in every possible way. -/
 @[simp] theorem eqIneqSystems_not_imp (φ ψ : Language.group[[A]].BoundedFormula X n) :
     (φ.imp ψ).not.eqIneqSystems =
       EqIneqSystem.disjunctionProduct φ.eqIneqSystems ψ.not.eqIneqSystems := by
@@ -141,19 +151,19 @@ variable `&i` read as the variable `i`. -/
     (φ ⊓ ψ).eqIneqSystems = EqIneqSystem.disjunctionProduct φ.eqIneqSystems ψ.eqIneqSystems := by
   simp [Min.min]
 
-/-- A universal quantification `∀ y, φ` has no systems: a universal formula is described through
-the systems of its negation, `eqIneqSystems_not_all`. -/
+/-- A universal quantification {forward_lean}`∀ y, φ` has no systems: a universal formula is
+described through the systems of its negation, {forward}`eqIneqSystems_not_all`. -/
 @[simp] theorem eqIneqSystems_all (φ : Language.group[[A]].BoundedFormula X (n + 1)) :
     φ.all.eqIneqSystems = [] := by rfl
 
-/-- The systems of a negated universal quantification `¬∀ y, φ` are those of `¬φ`, the bound
-variable `y` being a free variable of the systems. -/
+/-- The systems of a negated universal quantification {forward_lean}`¬∀ y, φ` are those of
+$`\neg\varphi`, the bound variable $`y` being a free variable of the systems. -/
 @[simp] theorem eqIneqSystems_not_all (φ : Language.group[[A]].BoundedFormula X (n + 1)) :
     φ.all.not.eqIneqSystems = φ.not.eqIneqSystems := by
   simp [eqIneqSystems, eqIneqSystemsPair]
 
-/-- The systems of an existential quantification `∃ y, φ` are those of `φ`, the bound variable `y`
-being a free variable of the systems. -/
+/-- The systems of an existential quantification {forward_lean}`∃ y, φ` are those of {lean}`φ`, the
+bound variable $`y` being a free variable of the systems. -/
 @[simp] theorem eqIneqSystems_ex (φ : Language.group[[A]].BoundedFormula X (n + 1)) :
     φ.ex.eqIneqSystems = φ.eqIneqSystems := by
   simp [eqIneqSystems, eqIneqSystemsPair]
@@ -199,11 +209,11 @@ private theorem realize_iff_and_not_realize_iff {φ : Language.group[[A]].Bounde
     · rw [BoundedFormula.realize_imp, BoundedFormula.eqIneqSystems_not_imp,
         EqIneqSystem.exists_isSolution_disjunctionProduct, ← ih₁.1, ← ih₂.2, not_imp]
 
-/-- A quantifier-free group formula holds, at the values `v` of its free variables and
-`w 0, …, w (n - 1)` of its bound variables, exactly when the assignment `Sum.elim v w` solves one
-of its finitely many equation–inequation systems `φ.eqIneqSystems`. The systems depend only on
-the formula, so the equivalence holds uniformly in every group and every interpretation `c` of the
-coefficient names. -/
+/-- A quantifier-free group formula holds, at the values {lean}`v` of its free variables and
+$`w 0, \ldots, w (n - 1)` of its bound variables, exactly when the assignment {lean}`Sum.elim v w`
+solves one of its finitely many equation–inequation systems {lean}`φ.eqIneqSystems`. The systems
+depend only on the formula, so the equivalence holds uniformly in every group and every
+interpretation {lean}`c` of the coefficient names. -/
 theorem quantifierFree_iff_systems {φ : Language.group[[A]].BoundedFormula X n} (hφ : φ.IsQF)
     {G : Type*} [Group G] (v : X → G) (c : A → G) (w : ℕ → G) :
     letI : Language.group.Structure G := TauCeti.Group.structureOfGroup G

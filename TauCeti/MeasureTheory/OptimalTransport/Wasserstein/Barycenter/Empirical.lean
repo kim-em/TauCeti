@@ -9,16 +9,19 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Empirical
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.PopulationBarycenter
 import TauCeti.MeasureTheory.Measure.FrechetMean.Stability
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong consistency of empirical Wasserstein barycenters
 
-Let `Y 0, Y 1, …` be independent random laws in the Wasserstein space `P_p(X)`, all with
-population law `Q`. Almost surely their empirical laws converge to `Q` in `W_p(P_p(X))`. When
-`X` is proper, barycenters of finitely supported laws converging to `Q` form a relatively compact
-family even though `P_p(X)` itself need not be proper. Combining these two facts gives strong
+Let $`Y 0, Y 1, \ldots` be independent random laws in the Wasserstein space $`P_p(X)`, all with
+population law $`Q`. Almost surely their empirical laws converge to $`Q` in $`W_p(P_p(X))`. When
+$`X` is proper, barycenters of finitely supported laws converging to $`Q` form a relatively compact
+family even though $`P_p(X)` itself need not be proper. Combining these two facts gives strong
 consistency of empirical Wasserstein barycenters without imposing a false properness hypothesis
-on `P_p(X)`.
+on $`P_p(X)`.
 
 The conclusions are choice-free: on one event of full probability they hold for every sequence
 selecting a barycenter of each empirical law. Every such sequence has compact closure, and every
@@ -27,21 +30,23 @@ subsequence, and it converges outright when the population barycenter is unique.
 of the selected barycenters is assumed or needed.
 
 The cluster-point characterization needs no properness at all: it is the general
-`TauCeti.isFrechetBarycenter_of_mapClusterPt_empiricalMeasure_ae`, applied verbatim to the separable
-carrier `WassersteinSpace p X`, so it is not restated here.
+{name (scope := "TauCeti.MeasureTheory.Measure.FrechetMean.Empirical")}`TauCeti.isFrechetBarycenter_of_mapClusterPt_empiricalMeasure_ae`,
+applied verbatim to the separable carrier {name}`TauCeti.WassersteinSpace` of order $`p` over $`X`,
+so it is not restated here.
 
 ## Main statements
 
-* `TauCeti.WassersteinSpace.isCompact_closure_range_of_isFrechetBarycenter_empiricalMeasure_ae`:
+* {forward}`TauCeti.WassersteinSpace.isCompact_closure_range_of_isFrechetBarycenter_empiricalMeasure_ae`:
   almost surely, every sequence of empirical Wasserstein barycenters has compact closure.
-* `TauCeti.WassersteinSpace.exists_isFrechetBarycenter_tendsto_comp_empiricalMeasure_ae`: almost
-  surely, every such sequence has a subsequence converging to a population barycenter.
-* `TauCeti.WassersteinSpace.tendsto_of_isFrechetBarycenter_empiricalMeasure_ae`: uniqueness of the
-  population barycenter upgrades this to convergence of every sequence of empirical barycenters.
+* {forward}`TauCeti.WassersteinSpace.exists_isFrechetBarycenter_tendsto_comp_empiricalMeasure_ae`:
+  almost surely, every such sequence has a subsequence converging to a population barycenter.
+* {forward}`TauCeti.WassersteinSpace.tendsto_of_isFrechetBarycenter_empiricalMeasure_ae`: uniqueness
+  of the population barycenter upgrades this to convergence of every sequence of empirical
+  barycenters.
 
 ## References
 
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Relat. Fields 168 (2017), 901--917.
 -/
 
@@ -64,10 +69,10 @@ variable {Omega X : Type*} [MeasurableSpace Omega] [MetricSpace X] [MeasurableSp
   {Y : ℕ → Omega → WassersteinSpace p X}
   {Q : ProbabilityMeasure (WassersteinSpace p X)}
 
-/-- **Relative compactness of empirical Wasserstein barycenters.** Let `Y i` be i.i.d. random
-laws in `P_p(X)` with population law `Q`, where `X` is proper and `1 ≤ p < ∞`. Almost surely,
-every sequence choosing a `p`-Wasserstein barycenter of each empirical law has compact closure in
-`P_p(X)`.
+/-- *Relative compactness of empirical Wasserstein barycenters.* Let $`Y(i)` be i.i.d. random laws
+in $`P_p(X)` with population law {lean}`Q`, where {lean}`X` is proper and $`1 \le p < \infty`.
+Almost surely, every sequence choosing a {lean}`p`-Wasserstein barycenter of each empirical law has
+compact closure in $`P_p(X)`.
 
 The exceptional null set is independent of the choice of barycenters, which need not be a
 measurable function of the sample. -/
@@ -84,10 +89,10 @@ theorem isCompact_closure_range_of_isFrechetBarycenter_empiricalMeasure_ae
   exact isCompact_closure_range_of_isFrechetBarycenter hp_top
     (fun n ↦ exists_finset_ae_mem_empiricalMeasure (fun i ↦ Y i omega) n) homega hb
 
-/-- **Strong subsequential consistency of empirical Wasserstein barycenters.** Let `Y i` be i.i.d.
-random laws in `P_p(X)` with population law `Q`, where `X` is proper and `1 ≤ p < ∞`. Almost
-surely, every sequence choosing one barycenter of each empirical law has a subsequence converging
-to a population Wasserstein barycenter. -/
+/-- *Strong subsequential consistency of empirical Wasserstein barycenters.* Let $`Y(i)` be i.i.d.
+random laws in $`P_p(X)` with population law {lean}`Q`, where {lean}`X` is proper and
+$`1 \le p < \infty`. Almost surely, every sequence choosing one barycenter of each empirical law has
+a subsequence converging to a population Wasserstein barycenter. -/
 theorem exists_isFrechetBarycenter_tendsto_comp_empiricalMeasure_ae
     (hp_top : p ≠ ∞) (hQ : HasFiniteMoment p (Q : Measure (WassersteinSpace p X)))
     (hindep : iIndepFun Y P) (hY : ∀ i, HasLaw (Y i) (Q : Measure (WassersteinSpace p X)) P) :
@@ -102,9 +107,9 @@ theorem exists_isFrechetBarycenter_tendsto_comp_empiricalMeasure_ae
   exact exists_isFrechetBarycenter_tendsto_comp hp_top
     (fun n ↦ exists_finset_ae_mem_empiricalMeasure (fun i ↦ Y i omega) n) homega hb
 
-/-- **Strong consistency under uniqueness.** If `Q` has a unique `p`-Wasserstein barycenter `c`,
-then almost surely every sequence choosing a barycenter of each empirical law converges to `c`.
-The selected sequence need not be measurable. -/
+/-- *Strong consistency under uniqueness.* If {lean}`Q` has a unique {lean}`p`-Wasserstein
+barycenter {lean}`c`, then almost surely every sequence choosing a barycenter of each empirical law
+converges to {lean}`c`. The selected sequence need not be measurable. -/
 theorem tendsto_of_isFrechetBarycenter_empiricalMeasure_ae
     (hp_top : p ≠ ∞) (hQ : HasFiniteMoment p (Q : Measure (WassersteinSpace p X)))
     (hindep : iIndepFun Y P) (hY : ∀ i, HasLaw (Y i) (Q : Measure (WassersteinSpace p X)) P)

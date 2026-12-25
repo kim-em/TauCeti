@@ -10,27 +10,32 @@ import TauCeti.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
 
+set_option doc.verso true
+
 /-!
 # Radon–Nikodym densities and polar decomposition of scalar measures
 
-For a scalar measure `μ` over an `RCLike` field and a sigma-finite positive measure `ν`,
-absolute continuity of `μ.variation` with respect to `ν` gives an integrable density
-`scalarRNDeriv μ ν`. It is assembled from the native signed Radon–Nikodym derivatives of
-the real and imaginary parts and agrees with the native derivatives over `ℝ` and `ℂ`.
+For a scalar measure $`\mu` over an {name}`RCLike` field and a sigma-finite positive measure $`\nu`,
+absolute continuity of $`\operatorname{variation}(\mu)` with respect to $`\nu` gives an integrable
+density $`\operatorname{scalarRNDeriv}(\mu, \nu)`. It is assembled from the native signed
+Radon–Nikodym derivatives of the real and imaginary parts and agrees with the native derivatives
+over $`\mathbb{R}` and $`\mathbb{C}`.
 
-The variation has density `‖scalarRNDeriv μ ν‖ₑ`. In particular, relative to its own
-variation every scalar measure has a density of norm one almost everywhere. This polar
+The variation has density $`\|\operatorname{scalarRNDeriv}(\mu, \nu)\|_e`. In particular, relative
+to its own variation every scalar measure has a density of norm one almost everywhere. This polar
 decomposition supplies the phase used to recover total variation from integration pairings.
 Integration through a continuous bilinear pairing reduces to Bochner integration against this
 density. No topology or regularity assumption on the underlying measurable space is needed.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Chapter 6, Radon–Nikodym theorem
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Chapter 6, Radon–Nikodym theorem
   and polar decomposition of a complex measure.
 
-The construction uses Mathlib's `SignedMeasure.rnDeriv`,
-`SignedMeasure.withDensityᵥ_rnDeriv_eq`, and `Measure.variation_withDensityᵥ`.
+The construction uses Mathlib's
+{name (full := MeasureTheory.SignedMeasure.rnDeriv)}`SignedMeasure.rnDeriv`,
+{name (full := MeasureTheory.SignedMeasure.withDensityᵥ_rnDeriv_eq)}`SignedMeasure.withDensityᵥ_rnDeriv_eq`,
+and {name (full := MeasureTheory.Measure.variation_withDensityᵥ)}`Measure.variation_withDensityᵥ`.
 -/
 
 public section
@@ -102,7 +107,7 @@ theorem scalarRNDeriv_complex (μ : ComplexMeasure X) (ν : Measure X) :
   simp [scalarRNDeriv_def, scalarMeasureRealPart_eq_re, scalarMeasureImagPart_eq_im,
     ComplexMeasure.rnDeriv, Complex.ext_iff]
 
-/-- **Scalar Radon–Nikodym theorem.** If the variation of a scalar measure is absolutely
+/-- *Scalar Radon–Nikodym theorem.* If the variation of a scalar measure is absolutely
 continuous with respect to a sigma-finite measure, its scalar density reconstructs it. -/
 theorem withDensityᵥ_scalarRNDeriv (μ : VectorMeasure X 𝕜) (ν : Measure X) [SigmaFinite ν]
     (hμν : μ.variation ≪ ν) : ν.withDensityᵥ (scalarRNDeriv μ ν) = μ := by

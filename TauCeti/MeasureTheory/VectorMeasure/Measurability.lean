@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.BoundedVariation
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
+set_option doc.verso true
+
 /-!
 # Measurability of vector-measure evaluations
 

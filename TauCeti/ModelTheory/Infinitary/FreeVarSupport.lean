@@ -8,48 +8,55 @@ module
 public import TauCeti.ModelTheory.Infinitary.LanguageMap
 public import TauCeti.ModelTheory.Semantics
 public import TauCeti.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free-variable support of an infinitary formula
 
-The free-variable support `φ.freeVarSupport` of an infinitary formula `φ` is the set of free
-variables occurring in one of its atoms. It is a set rather than a `Finset`: an infinitary
-conjunction or disjunction may mention infinitely many free variables, one in each branch.
-For a finitary formula it is the coercion of Mathlib's `BoundedFormula.freeVarFinset`, and over a
-countable carrier, in particular in `L_{ω₁ω}`, it is countable.
+The free-variable support $`\operatorname{freeVarSupport}(\varphi)` of an infinitary formula
+$`\varphi` is the set of free variables occurring in one of its atoms. It is a set rather than a
+{name}`Finset`: an infinitary conjunction or disjunction may mention infinitely many free variables,
+one in each branch. For a finitary formula it is the coercion of Mathlib's
+{name (full := FirstOrder.Language.BoundedFormula.freeVarFinset)}`BoundedFormula.freeVarFinset`, and
+over a countable carrier, in particular in $`L_{\omega_1\omega}`, it is countable.
 
-The main result `realize_congr_freeVarSupport` says that the realization of a formula depends
-only on the values of the free-variable valuation on the support. This is the infinitary
-analogue of the finitary fact that a formula only sees the variables it mentions.
+The main result
+{forward (full := FirstOrder.Language.BoundedFormulaInf.realize_congr_freeVarSupport)}`realize_congr_freeVarSupport`
+says that the realization of a formula depends only on the values of the free-variable valuation on
+the support. This is the infinitary analogue of the finitary fact that a formula only sees the
+variables it mentions.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.freeVarSupport`: the set of free variables of an
+* {forward}`FirstOrder.Language.BoundedFormulaInf.freeVarSupport`: the set of free variables of an
   infinitary formula.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.realize_congr_freeVarSupport`: valuations of the free
-  variables that agree on the support give the same realization.
-* `FirstOrder.Language.BoundedFormula.freeVarSupport_toInf`: on finitary formulas the support is
-  `BoundedFormula.freeVarFinset`.
-* `FirstOrder.Language.BoundedFormulaInf.countable_freeVarSupport`: over a countable carrier the
-  support is countable.
-* `FirstOrder.Language.BoundedFormulaInf.freeVarSupport_mapBound`,
-  `FirstOrder.Language.BoundedFormulaInf.freeVarSupport_castLE`,
-  `FirstOrder.Language.BoundedFormulaInf.freeVarSupport_reindex` and
-  `FirstOrder.Language.LHom.freeVarSupport_onBoundedFormulaInf`: relabelling bound slots,
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_congr_freeVarSupport`: valuations of the
+  free variables that agree on the support give the same realization.
+* {forward}`FirstOrder.Language.BoundedFormula.freeVarSupport_toInf`: on finitary formulas the
+  support is
+  {name (full := FirstOrder.Language.BoundedFormula.freeVarFinset)}`BoundedFormula.freeVarFinset`.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.countable_freeVarSupport`: over a countable
+  carrier the support is countable.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.freeVarSupport_mapBound`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.freeVarSupport_castLE`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.freeVarSupport_reindex` and
+  {forward}`FirstOrder.Language.LHom.freeVarSupport_onBoundedFormulaInf`: relabelling bound slots,
   weakening, carrier transport and language maps keep the support.
-* `TauCeti.BoundedFormulaInf.freeVarSupport_subst` and
-  `TauCeti.BoundedFormulaInf.freeVarSupport_relabel`: the support after substitution and
+* {forward}`TauCeti.BoundedFormulaInf.freeVarSupport_subst` and
+  {forward}`TauCeti.BoundedFormulaInf.freeVarSupport_relabel`: the support after substitution and
   free-variable relabelling.
 
 ## References
 
 * The definition and the congruence law follow Mathlib's finitary
-  `FirstOrder.Language.BoundedFormula.freeVarFinset` and its realization lemma
-  `BoundedFormula.realize_restrictFreeVar` in `Mathlib/ModelTheory/Syntax.lean` and
-  `Mathlib/ModelTheory/Semantics.lean`.
+  {name}`FirstOrder.Language.BoundedFormula.freeVarFinset` and its realization lemma
+  {name (full := FirstOrder.Language.BoundedFormula.realize_restrictFreeVar)}`BoundedFormula.realize_restrictFreeVar`
+  in {module}`Mathlib.ModelTheory.Syntax` and {module}`Mathlib.ModelTheory.Semantics`.
 -/
 
 public section
@@ -67,7 +74,7 @@ namespace BoundedFormulaInf
 variable {ι : Type uι} {n : ℕ}
 
 open scoped Classical in
-/-- The **free-variable support** of an infinitary formula: the set of free variables that occur
+/-- The *free-variable support* of an infinitary formula: the set of free variables that occur
 in one of its atoms. Infinitary connectives take the union over all their branches, so the support
 may be infinite. -/
 noncomputable def freeVarSupport : ∀ {n}, L.BoundedFormulaInf ι α n → Set α
@@ -134,29 +141,29 @@ theorem freeVarSupport_not (φ : L.BoundedFormulaInf ι α n) :
     φ.not.freeVarSupport = φ.freeVarSupport := by
   simp [BoundedFormulaInf.not]
 
-/-- `⊥` has no free variables. -/
+/-- {lean}`(⊥ : L.BoundedFormulaInf ι α n)` has no free variables. -/
 @[simp]
 theorem freeVarSupport_bot : (⊥ : L.BoundedFormulaInf ι α n).freeVarSupport = ∅ := by
   rw [bot_def, freeVarSupport_falsum]
 
-/-- `⊤` has no free variables. -/
+/-- {lean}`(⊤ : L.BoundedFormulaInf ι α n)` has no free variables. -/
 @[simp]
 theorem freeVarSupport_top : (⊤ : L.BoundedFormulaInf ι α n).freeVarSupport = ∅ := by
   rw [top_def, freeVarSupport_not, freeVarSupport_falsum]
 
-/-- The free variables of `φ ⊓ ψ` are those of `φ` or `ψ`. -/
+/-- The free variables of $`\varphi \sqcap \psi` are those of {lean}`φ` or {lean}`ψ`. -/
 @[simp]
 theorem freeVarSupport_inf (φ ψ : L.BoundedFormulaInf ι α n) :
     (φ ⊓ ψ).freeVarSupport = φ.freeVarSupport ∪ ψ.freeVarSupport := by
   rw [inf_def, freeVarSupport_not, freeVarSupport_imp, freeVarSupport_not]
 
-/-- The free variables of `φ ⊔ ψ` are those of `φ` or `ψ`. -/
+/-- The free variables of $`\varphi \sqcup \psi` are those of {lean}`φ` or {lean}`ψ`. -/
 @[simp]
 theorem freeVarSupport_sup (φ ψ : L.BoundedFormulaInf ι α n) :
     (φ ⊔ ψ).freeVarSupport = φ.freeVarSupport ∪ ψ.freeVarSupport := by
   rw [sup_def, freeVarSupport_imp, freeVarSupport_not]
 
-/-- The free variables of `φ.iff ψ` are those of `φ` or `ψ`. -/
+/-- The free variables of {lean}`φ.iff ψ` are those of {lean}`φ` or {lean}`ψ`. -/
 @[simp]
 theorem freeVarSupport_iff (φ ψ : L.BoundedFormulaInf ι α n) :
     (φ.iff ψ).freeVarSupport = φ.freeVarSupport ∪ ψ.freeVarSupport := by
@@ -219,7 +226,7 @@ section Coded
 variable {κ : Type uκ}
 
 /-- The support of a coded conjunction is the union of the supports of its conjuncts: the
-padding `⊤` has no free variables. -/
+padding {lean}`(⊤ : L.BoundedFormulaInf ι α n)` has no free variables. -/
 @[simp]
 theorem freeVarSupport_iInfAlong (c : TauCeti.IndexCoding ι κ)
     (φs : ι → L.BoundedFormulaInf κ α n) :
@@ -234,7 +241,7 @@ theorem freeVarSupport_iInfAlong (c : TauCeti.IndexCoding ι κ)
   · rw [c.pad_encode]
 
 /-- The support of a coded disjunction is the union of the supports of its disjuncts: the
-padding `⊥` has no free variables. -/
+padding {lean}`(⊥ : L.BoundedFormulaInf ι α n)` has no free variables. -/
 @[simp]
 theorem freeVarSupport_iSupAlong (c : TauCeti.IndexCoding ι κ)
     (φs : ι → L.BoundedFormulaInf κ α n) :
@@ -265,8 +272,8 @@ end Coded
 
 /-! ### Countability -/
 
-/-- Over a countable carrier, in particular in `L_{ω₁ω}`, an infinitary formula has countably many
-free variables. -/
+/-- Over a countable carrier, in particular in $`L_{\omega_1\omega}`, an infinitary formula has
+countably many free variables. -/
 theorem countable_freeVarSupport [Countable ι] (φ : L.BoundedFormulaInf ι α n) :
     φ.freeVarSupport.Countable := by
   classical
@@ -281,8 +288,8 @@ theorem countable_freeVarSupport [Countable ι] (φ : L.BoundedFormulaInf ι α 
 
 /-! ### Realization depends only on the support -/
 
-/-- **Realization depends only on the free-variable support**: two valuations of the free
-variables that agree on `φ.freeVarSupport` realize `φ` at the same bound-variable valuations. -/
+/-- *Realization depends only on the free-variable support*: two valuations of the free variables
+that agree on {lean}`φ.freeVarSupport` realize {lean}`φ` at the same bound-variable valuations. -/
 theorem realize_congr_freeVarSupport {M : Type w} [L.Structure M]
     {φ : L.BoundedFormulaInf ι α n} {v v' : α → M} (h : Set.EqOn v v' φ.freeVarSupport)
     (xs : Fin n → M) : φ.Realize v xs ↔ φ.Realize v' xs := by
@@ -320,7 +327,7 @@ end BoundedFormulaInf
 namespace BoundedFormula
 
 /-- On a finitary formula, embedded at any carrier, the free-variable support is the coercion of
-Mathlib's `BoundedFormula.freeVarFinset`. In particular it is finite. -/
+Mathlib's {name}`BoundedFormula.freeVarFinset`. In particular it is finite. -/
 @[simp]
 theorem freeVarSupport_toInf [DecidableEq α] {ι : Type uι} {n : ℕ} (φ : L.BoundedFormula α n) :
     (φ.toInf : L.BoundedFormulaInf ι α n).freeVarSupport = ↑φ.freeVarFinset := by
@@ -403,8 +410,9 @@ theorem freeVarSupport_subst [DecidableEq β] (φ : L.BoundedFormulaInf ι α n)
   | iInf φs ih =>
     simp only [subst_iInf, Language.BoundedFormulaInf.freeVarSupport_iInf, ih, Set.biUnion_iUnion]
 
-/-- The support after relabelling consists of the free variables `b` such that `g` sends a
-variable of the original support to `Sum.inl b`. Variables sent to new bound slots drop out. -/
+/-- The support after relabelling consists of the free variables $`b` such that {lean}`g` sends a
+variable of the original support to {forward_lean}`Sum.inl b`. Variables sent to new bound slots
+drop out. -/
 @[simp]
 theorem freeVarSupport_relabel {m : ℕ} (g : α → β ⊕ Fin m) (φ : L.BoundedFormulaInf ι α n) :
     (relabel g φ).freeVarSupport = Sum.inl ⁻¹' (g '' φ.freeVarSupport) := by

@@ -10,68 +10,81 @@ public import TauCeti.Computability.Partrec.List
 public import TauCeti.Logic.Equiv.List
 public import TauCeti.ModelTheory.Encoding.Symbols
 public import TauCeti.ModelTheory.Term.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mathlib's encoding of first-order terms is primitive recursive
 
 Mathlib spells a term as its list of variables and function symbols in Polish notation
-(`FirstOrder.Language.Term.listEncode`), reads lists back with
-`FirstOrder.Language.Term.listDecode`, and encodes terms by the codes of their spellings. This
+({name}`FirstOrder.Language.Term.listEncode`), reads lists back with
+{name}`FirstOrder.Language.Term.listDecode`, and encodes terms by the codes of their spellings. This
 file shows that this encoding is primitive recursive when the variables and the function symbols
 are primitively encoded and the arity of a function symbol is primitive recursive
-(`FirstOrder.Language.PrimrecFunctionArity`).
+({name}`FirstOrder.Language.PrimrecFunctionArity`).
 
 ## Main results
 
-* `FirstOrder.Language.Term.instPrimcodable`: the `Primcodable` structure on `L.Term α`. Its
-  encoding and decoding functions are those of Mathlib's `Encodable (L.Term α)` instance; only
-  the proof that they are primitive recursive is new.
-* `FirstOrder.Language.Term.primrec_listEncode`, `FirstOrder.Language.Term.primrec_listDecode`:
-  spelling a term, and reading a list of symbols as a list of terms with `listDecode`, are
+* {forward}`FirstOrder.Language.Term.instPrimcodable`: the {name}`Primcodable` structure on
+  {name}`FirstOrder.Language.Term` $`L` α. Its encoding and decoding functions are those of
+  Mathlib's instance {name}`FirstOrder.Language.Term.instEncodableOfSigmaNatFunctions` of
+  {name}`Encodable`; only the proof that they are primitive recursive is new.
+* {forward}`FirstOrder.Language.Term.primrec_listEncode`,
+  {forward}`FirstOrder.Language.Term.primrec_listDecode`: spelling a term, and reading a list of
+  symbols as a list of terms with {forward_lean (ns := FirstOrder.Language.Term)}`listDecode`, are
   primitive recursive.
-* `FirstOrder.Language.Term.primrec_listEncode_iff`,
-  `FirstOrder.Language.Term.computable_listEncode_iff`: a function into terms is primitive
+* {forward}`FirstOrder.Language.Term.primrec_listEncode_iff`,
+  {forward}`FirstOrder.Language.Term.computable_listEncode_iff`: a function into terms is primitive
   recursive, respectively computable, exactly when its spelling is.
-* `FirstOrder.Language.Term.primrec_var`, `FirstOrder.Language.Term.primrec_func`: forming a
-  variable term and applying a function symbol to a tuple of terms are primitive recursive.
-* `FirstOrder.Language.Term.primrecPred_exists_listEncode_eq`: the lists that spell a term form
-  a primitive recursive set. The decoder of terms (`Encodable.decode`) returns the first term
-  that `listDecode` reads off the coded list, so it also accepts lists that spell no term, such
-  as the spelling of a term followed by further symbols. A list spells a term exactly when
-  `listDecode` reads it as a single term whose spelling is the list,
-  `FirstOrder.Language.Term.exists_listEncode_eq_iff`. For natural-number codes, the set of
-  codes of terms is primitive recursive by Mathlib's `Primcodable.mem_range_encode`.
-* `FirstOrder.Language.Term.listDecode_map_sumMap`, `FirstOrder.Language.Term.encode_relabel`:
-  reading a list commutes with renaming its variable letters, and relabelling along a map that
-  preserves the codes of variables preserves the codes of terms.
+* {forward}`FirstOrder.Language.Term.primrec_var`, {forward}`FirstOrder.Language.Term.primrec_func`:
+  forming a variable term and applying a function symbol to a tuple of terms are primitive
+  recursive.
+* {forward}`FirstOrder.Language.Term.primrecPred_exists_listEncode_eq`: the lists that spell a term
+  form a primitive recursive set. The decoder of terms ({name}`Encodable.decode`) returns the first
+  term that {forward_lean (ns := FirstOrder.Language.Term)}`listDecode` reads off the coded list, so
+  it also accepts lists that spell no term, such as the spelling of a term followed by further
+  symbols. A list spells a term exactly when
+  {forward_lean (ns := FirstOrder.Language.Term)}`listDecode` reads it as a single term whose
+  spelling is the list, {forward}`FirstOrder.Language.Term.exists_listEncode_eq_iff`. For
+  natural-number codes, the set of codes of terms is primitive recursive by Mathlib's
+  {name}`Primcodable.mem_range_encode`.
+* {forward}`FirstOrder.Language.Term.listDecode_map_sumMap`,
+  {forward}`FirstOrder.Language.Term.encode_relabel`: reading a list commutes with renaming its
+  variable letters, and relabelling along a map that preserves the codes of variables preserves the
+  codes of terms.
 
-On spellings, relabelling the variables of a term along `g` replaces each variable letter `a` by
-`g a` (`FirstOrder.Language.Term.listEncode_relabel`), and substituting terms for the variables
-replaces each variable letter by the spelling of the substituted term
-(`FirstOrder.Language.Term.listEncode_subst`). Consequently, as relabelling is the substitution of
-variables (`FirstOrder.Language.Term.relabel_eq_subst`):
+On spellings, relabelling the variables of a term along $`g` replaces each variable letter $`a` by
+$`g(a)` ({forward}`FirstOrder.Language.Term.listEncode_relabel`), and substituting terms for the
+variables replaces each variable letter by the spelling of the substituted term
+({forward}`FirstOrder.Language.Term.listEncode_subst`). Consequently, as relabelling is the
+substitution of variables ({name}`FirstOrder.Language.Term.relabel_eq_subst`):
 
-* `FirstOrder.Language.Term.primrec₂_subst`, `FirstOrder.Language.Term.primrec_subst`,
-  `FirstOrder.Language.Term.computable₂_subst`, `FirstOrder.Language.Term.computable_subst`:
-  substituting primitive recursively, respectively computably, given terms for the variables is
-  primitive recursive, respectively computable, also uniformly in a parameter;
-* `FirstOrder.Language.Term.primrec₂_subst_fin`: substitution of a finite table of terms for the
-  variables `Fin n` is primitive recursive, jointly in the term and the table;
-* `FirstOrder.Language.Term.primrec₂_relabel`, `FirstOrder.Language.Term.primrec_relabel`,
-  `FirstOrder.Language.Term.computable₂_relabel`, `FirstOrder.Language.Term.computable_relabel`:
-  relabelling along a primitive recursive, respectively computable, map is primitive recursive,
-  respectively computable.
+* {forward}`FirstOrder.Language.Term.primrec₂_subst`,
+  {forward}`FirstOrder.Language.Term.primrec_subst`,
+  {forward}`FirstOrder.Language.Term.computable₂_subst`,
+  {forward}`FirstOrder.Language.Term.computable_subst`: substituting primitive recursively,
+  respectively computably, given terms for the variables is primitive recursive, respectively
+  computable, also uniformly in a parameter;
+* {forward}`FirstOrder.Language.Term.primrec₂_subst_fin`: substitution of a finite table of terms
+  for the variables {forward_lean}`Fin n` is primitive recursive, jointly in the term and the table;
+* {forward}`FirstOrder.Language.Term.primrec₂_relabel`,
+  {forward}`FirstOrder.Language.Term.primrec_relabel`,
+  {forward}`FirstOrder.Language.Term.computable₂_relabel`,
+  {forward}`FirstOrder.Language.Term.computable_relabel`: relabelling along a primitive recursive,
+  respectively computable, map is primitive recursive, respectively computable.
 
 Functions on terms defined by structural recursion are primitive recursive when the data of the
-recursion are (`FirstOrder.Language.Term.primrec_of_rec`, and uniformly in a parameter
-`FirstOrder.Language.Term.primrec₂_of_rec`): the value on a variable is given by a primitive
-recursive function, and the value on `func F ts` by a primitive recursive step applied to the
-function symbol and the list of the values on the arguments, in order.
+recursion are ({forward}`FirstOrder.Language.Term.primrec_of_rec`, and uniformly in a parameter
+{forward}`FirstOrder.Language.Term.primrec₂_of_rec`): the value on a variable is given by a
+primitive recursive function, and the value on {name (full := FirstOrder.Language.Term.func)}`func`
+$`F` $`ts` by a primitive recursive step applied to the function symbol and the list of the values
+on the arguments, in order.
 
 ## Implementation notes
 
 The decoder is shown primitive recursive by running it on spellings: a variable pushes its
-one-letter spelling on a stack, and a function symbol of arity `n` replaces the top `n` spellings
+one-letter spelling on a stack, and a function symbol of arity $`n` replaces the top $`n` spellings
 by the symbol followed by their concatenation. The recursion principle runs a recursion on
 spellings in the same way, with a stack of values in place of spellings.
 -/
@@ -96,7 +109,7 @@ theorem listEncode_ne_nil (t : L.Term α) : t.listEncode ≠ [] := by
 theorem listDecode_listEncode (t : L.Term α) : listDecode t.listEncode = [t] := by
   simpa using listDecode_encode_list [t]
 
-/-- A list spells a term exactly when `listDecode` reads it as a single term whose spelling is
+/-- A list spells a term exactly when {name}`listDecode` reads it as a single term whose spelling is
 the list. -/
 theorem exists_listEncode_eq_iff {l : List (α ⊕ Σ i, L.Functions i)} :
     (∃ t : L.Term α, t.listEncode = l) ↔ (listDecode l).map listEncode = [l] := by
@@ -131,7 +144,7 @@ theorem listEncode_ne_singleton_inr_add_one {n : ℕ} (f : L.Functions (n + 1)) 
     t.listEncode ≠ [Sum.inr ⟨n + 1, f⟩] := fun h => by
   simpa [h] using listDecode_listEncode t
 
-/-- Spelling the terms `l[0], …, l[n - 1]` of a list one after the other. -/
+/-- Spelling the terms $`l[0], \ldots, l[n - 1]` of a list one after the other. -/
 private theorem flatMap_finRange_listEncode_getElem (l : List (L.Term α)) {n : ℕ}
     (h : n ≤ l.length) :
     ((List.finRange n).flatMap fun i => (l[i.val]'(i.isLt.trans_le h)).listEncode) =
@@ -142,14 +155,14 @@ private theorem flatMap_finRange_listEncode_getElem (l : List (L.Term α)) {n : 
   rfl
 
 /-- One step of decoding on spellings: a variable pushes its spelling, and a function symbol of
-arity `n` replaces the first `n` spellings by the spelling of its application to them. The whole
-stack is discarded when there are fewer than `n` spellings. -/
+arity $`n` replaces the first $`n` spellings by the spelling of its application to them. The whole
+stack is discarded when there are fewer than $`n` spellings. -/
 private def decodeStep (x : α ⊕ Σ i, L.Functions i)
     (st : List (List (α ⊕ Σ i, L.Functions i))) : List (List (α ⊕ Σ i, L.Functions i)) :=
   x.elim (fun a => [Sum.inl a] :: st) fun F =>
     if F.1 ≤ st.length then (Sum.inr F :: (st.take F.1).flatten) :: st.drop F.1 else []
 
-/-- The spellings of the terms decoded from a list are computed by `decodeStep`. -/
+/-- The spellings of the terms decoded from a list are computed by {name}`decodeStep`. -/
 private theorem map_listEncode_listDecode (l : List (α ⊕ Σ i, L.Functions i)) :
     (listDecode l).map listEncode = l.foldr decodeStep [] := by
   induction l with
@@ -175,13 +188,14 @@ theorem listEncode_subst (t : L.Term α) (tf : α → L.Term β) :
   induction t <;> simp_all [listEncode, List.flatMap_assoc]
 
 /-- One step of a recursion on terms run on spellings from right to left: a variable pushes its
-value on the stack, and a function symbol of arity `n` replaces the top `n` values by the value of
-the step `h`. -/
+value on the stack, and a function symbol of arity $`n` replaces the top $`n` values by the value of
+the step {lean}`h`. -/
 private def recStep {σ : Type*} (g : α → σ) (h : (Σ i, L.Functions i) × List σ → σ)
     (x : α ⊕ Σ i, L.Functions i) (st : List σ) : List σ :=
   x.elim (fun a => g a :: st) fun F => h (F, st.take F.1) :: st.drop F.1
 
-/-- Running `recStep` over the spelling of a term pushes the value of the term on the stack. -/
+/-- Running {name}`recStep` over the spelling of a term pushes the value of the term on the stack.
+-/
 private theorem foldr_recStep {σ : Type*} {f : L.Term α → σ} {g : α → σ}
     {h : (Σ i, L.Functions i) × List σ → σ} (hvar : ∀ a, f (var a) = g a)
     (hfunc : ∀ {l} (F : L.Functions l) (ts : Fin l → L.Term α),
@@ -293,7 +307,7 @@ private theorem primrec_encode_decode :
 
 /-- Mathlib's encoding of terms is primitive recursive: for primitively encoded variables and
 function symbols with primitive recursive arity, the encoding and decoding functions of Mathlib's
-`Encodable (L.Term α)` instance form a `Primcodable` structure. -/
+{lean}`Encodable (L.Term α)` instance form a {name}`Primcodable` structure. -/
 instance instPrimcodable : Primcodable (L.Term α) :=
   { (inferInstance : Encodable (L.Term α)) with
     prim := by exact Primrec.nat_iff.1 primrec_encode_decode }
@@ -449,8 +463,8 @@ theorem computable_relabel {g : α → β} (hg : Computable g) :
     Computable (relabel g : L.Term α → L.Term β) :=
   (computable₂_relabel (hg.comp .snd).to₂).comp (.const ()) .id
 
-/-- Substituting a finite table of terms for the variables `Fin n` is primitive recursive, jointly
-in the term and the table. -/
+/-- Substituting a finite table of terms for the variables {lean}`Fin n` is primitive recursive,
+jointly in the term and the table. -/
 theorem primrec₂_subst_fin {n : ℕ} :
     Primrec₂ (subst : L.Term (Fin n) → (Fin n → L.Term β) → L.Term β) :=
   (primrec₂_subst (tf := fun tf : Fin n → L.Term β => tf) Primrec.fin_app).swap

@@ -8,60 +8,74 @@ module
 public import TauCeti.ModelTheory.Infinitary.Symbols
 public import TauCeti.ModelTheory.Term.Substitution
 import TauCeti.ModelTheory.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution for bound positions of infinitary formulas
 
-`BoundedFormulaInf.substBounds σ φ` replaces the bound position `i` of an infinitary formula
-`φ` with `m` bound positions by the term `σ i`, whose variables are the free variables `α` and
-`k` bound positions. Free variables are left in place. Past a quantifier the substitution is
-lifted by `Term.liftSubst`: the old positions of the substituted terms shift by
-`Fin.castSucc`, and the newly quantified position goes to the new last position, so no
-substituted term is captured by a binder.
+{forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`BoundedFormulaInf.substBounds σ φ`
+replaces the bound position $`i` of an infinitary formula $`\varphi` with $`m` bound positions by
+the term $`\sigma i`, whose variables are the free variables $`\alpha` and $`k` bound positions.
+Free variables are left in place. Past a quantifier the substitution is lifted by
+{name (full := FirstOrder.Language.Term.liftSubst)}`Term.liftSubst`: the old positions of the
+substituted terms shift by {name}`Fin.castSucc`, and the newly quantified position goes to the new
+last position, so no substituted term is captured by a binder.
 
-Bound substitution generalizes the relabelling `BoundedFormulaInf.mapBound`, which substitutes
-bound positions for bound positions. It instantiates a formula with a bound position at a closed
-term (`BoundedFormulaInf.inst`), as the quantifier clauses of a consistency property require,
-and more generally instantiates the `n` bound positions of a formula at a tuple of terms.
+Bound substitution generalizes the relabelling
+{name (full := FirstOrder.Language.BoundedFormulaInf.mapBound)}`BoundedFormulaInf.mapBound`, which
+substitutes bound positions for bound positions. It instantiates a formula with a bound position at
+a closed term
+({forward (full := FirstOrder.Language.BoundedFormulaInf.inst)}`BoundedFormulaInf.inst`), as the
+quantifier clauses of a consistency property require, and more generally instantiates the $`n` bound
+positions of a formula at a tuple of terms.
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormulaInf.substBounds`: substitution of terms for bound positions.
-* `FirstOrder.Language.BoundedFormulaInf.inst`: instantiation of the single bound position of a
-  formula at a term.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.substBounds`: substitution of terms for bound
+  positions.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.inst`: instantiation of the single bound position
+  of a formula at a term.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.realize_substBounds`: the substituted formula is
-  realized at `xs` exactly when the original is realized at the values of the substituted terms.
-* `FirstOrder.Language.BoundedFormulaInf.substBounds_var` and
-  `FirstOrder.Language.BoundedFormulaInf.substBounds_substBounds`: identity and composition.
-* `TauCeti.BoundedFormulaInf.subst_substBounds`: substitution for free variables commutes with
-  bound substitution.
-* `FirstOrder.Language.BoundedFormulaInf.mapBound_eq_substBounds`: relabelling is substitution of
-  bound positions for bound positions.
-* `FirstOrder.Language.BoundedFormulaInf.mapBound_substBounds`: relabelling the bound positions of
-  a substituted formula relabels the substituted terms.
-* `FirstOrder.Language.BoundedFormulaInf.inst_substBounds_liftSubst`: instantiating the body of a
-  quantified formula after substituting closed terms extends the tuple of substituted terms.
-* `FirstOrder.Language.BoundedFormulaInf.IsAtomic.substBounds`: bound substitution keeps atomic
-  formulas atomic.
-* `FirstOrder.Language.SentenceInf.realize_inst_of_realize_all` and
-  `FirstOrder.Language.SentenceInf.realize_inst_of_realize_equal`: a universal sentence implies its
-  instances, and equal closed terms can be exchanged in an instance.
-* `FirstOrder.Language.LHom.onBoundedFormulaInf_substBounds` and
-  `FirstOrder.Language.LHom.onBoundedFormulaInf_inst`: language maps commute with bound
+* {forward}`FirstOrder.Language.BoundedFormulaInf.realize_substBounds`: the substituted formula is
+  realized at $`xs` exactly when the original is realized at the values of the substituted terms.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.substBounds_var` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.substBounds_substBounds`: identity and
+  composition.
+* {forward}`TauCeti.BoundedFormulaInf.subst_substBounds`: substitution for free variables commutes
+  with bound substitution.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.mapBound_eq_substBounds`: relabelling is
+  substitution of bound positions for bound positions.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.mapBound_substBounds`: relabelling the bound
+  positions of a substituted formula relabels the substituted terms.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.inst_substBounds_liftSubst`: instantiating the
+  body of a quantified formula after substituting closed terms extends the tuple of substituted
+  terms.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.IsAtomic.substBounds`: bound substitution keeps
+  atomic formulas atomic.
+* {forward}`FirstOrder.Language.SentenceInf.realize_inst_of_realize_all` and
+  {forward}`FirstOrder.Language.SentenceInf.realize_inst_of_realize_equal`: a universal sentence
+  implies its instances, and equal closed terms can be exchanged in an instance.
+* {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_substBounds` and
+  {forward}`FirstOrder.Language.LHom.onBoundedFormulaInf_inst`: language maps commute with bound
   substitution and single-slot instantiation.
-* `FirstOrder.Language.BoundedFormulaInf.relationsIn_substBounds`,
-  `FirstOrder.Language.BoundedFormulaInf.functionsIn_subset_functionsIn_substBounds` and
-  `FirstOrder.Language.BoundedFormulaInf.functionsIn_substBounds_subset`: bound substitution keeps
-  the relation symbols, keeps the function symbols, and adds at most the function symbols of the
-  substituted terms.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.relationsIn_substBounds`,
+  {forward}`FirstOrder.Language.BoundedFormulaInf.functionsIn_subset_functionsIn_substBounds` and
+  {forward}`FirstOrder.Language.BoundedFormulaInf.functionsIn_substBounds_subset`: bound
+  substitution keeps the relation symbols, keeps the function symbols, and adds at most the function
+  symbols of the substituted terms.
 
 ## References
 
-* The construction follows Mathlib's finitary `BoundedFormula.subst`, which substitutes terms for
-  free variables through `Term.subst`, with binders handled as in `BoundedFormulaInf.mapBound`.
+* The construction follows Mathlib's finitary
+  {name (full := FirstOrder.Language.BoundedFormula.subst)}`BoundedFormula.subst`, which substitutes
+  terms for free variables through
+  {forward_lean (ns := FirstOrder.Language.BoundedFormulaInf.IsAtomic)}`Term.subst`, with binders
+  handled as in
+  {name (full := FirstOrder.Language.BoundedFormulaInf.mapBound)}`BoundedFormulaInf.mapBound`.
 -/
 
 public section
@@ -76,9 +90,9 @@ variable {L : Language.{u, v}} {ι : Type uι} {α : Type uα}
 
 open Term
 
-/-- **Substitute terms for the bound positions** of an infinitary formula: bound position `i` is
-replaced by `σ i`, and free variables are kept. Past a quantifier, `σ` is lifted by
-`Term.liftSubst`, so the substituted terms are not captured. -/
+/-- *Substitute terms for the bound positions* of an infinitary formula: bound position $`i` is
+replaced by $`\sigma i`, and free variables are kept. Past a quantifier, $`\sigma` is lifted by
+{name}`Term.liftSubst`, so the substituted terms are not captured. -/
 def substBounds : ∀ {m k : ℕ}, (Fin m → L.Term (α ⊕ Fin k)) → L.BoundedFormulaInf ι α m →
     L.BoundedFormulaInf ι α k
   | _, _, _, .falsum => .falsum
@@ -158,8 +172,9 @@ theorem substBounds_iff (φ ψ : L.BoundedFormulaInf ι α m) :
 
 end SubstBoundsEqs
 
-/-- **Bound substitution is realization at the substituted values**: the substituted formula is
-realized at `xs` exactly when the original is realized at the values of the substituted terms. -/
+/-- *Bound substitution is realization at the substituted values*: the substituted formula is
+realized at {lean}`xs` exactly when the original is realized at the values of the substituted terms.
+-/
 @[simp]
 theorem realize_substBounds {M : Type w} [L.Structure M] :
     ∀ {m k : ℕ} (σ : Fin m → L.Term (α ⊕ Fin k)) (φ : L.BoundedFormulaInf ι α m) (v : α → M)
@@ -197,7 +212,8 @@ theorem substBounds_var : ∀ {m : ℕ} (φ : L.BoundedFormulaInf ι α m),
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- Two successive bound substitutions are one: substitute `σ`, then `τ` into the terms of `σ`. -/
+/-- Two successive bound substitutions are one: substitute {lean}`σ`, then {lean}`τ` into the terms
+of {lean}`σ`. -/
 @[simp]
 theorem substBounds_substBounds : ∀ {m k l : ℕ} (σ : Fin m → L.Term (α ⊕ Fin k))
     (τ : Fin k → L.Term (α ⊕ Fin l)) (φ : L.BoundedFormulaInf ι α m),
@@ -227,8 +243,9 @@ theorem substBounds_substBounds : ∀ {m k l : ℕ} (σ : Fin m → L.Term (α �
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- Free substitution commutes with bound substitution: substituting `f` for the free variables
-after substituting `σ` for the bound positions substitutes `f` inside the terms of `σ`. -/
+/-- Free substitution commutes with bound substitution: substituting {lean}`f` for the free
+variables after substituting {lean}`σ` for the bound positions substitutes {lean}`f` inside the
+terms of {lean}`σ`. -/
 theorem _root_.TauCeti.BoundedFormulaInf.subst_substBounds {β : Type*} :
     ∀ {m k : ℕ} (σ : Fin m → L.Term (α ⊕ Fin k)) (φ : L.BoundedFormulaInf ι α m)
       (f : α → L.Term β),
@@ -270,7 +287,7 @@ theorem _root_.TauCeti.BoundedFormulaInf.subst_substBounds {β : Type*} :
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- **Relabelling is bound substitution** of bound positions for bound positions. -/
+/-- *Relabelling is bound substitution* of bound positions for bound positions. -/
 theorem mapBound_eq_substBounds : ∀ {m n : ℕ} (f : Fin m → Fin n) (φ : L.BoundedFormulaInf ι α m),
     mapBound f φ = substBounds (fun i => var (Sum.inr (f i))) φ := by
   have hvar {m n : ℕ} (f : Fin m → Fin n) :
@@ -296,8 +313,8 @@ theorem mapBound_eq_substBounds : ∀ {m n : ℕ} (f : Fin m → Fin n) (φ : L.
   | iSup φs ih => simp [ih]
   | iInf φs ih => simp [ih]
 
-/-- Relabelling the bound positions of a substituted formula along `f` relabels the bound positions
-of the substituted terms along `f`. -/
+/-- Relabelling the bound positions of a substituted formula along {lean}`f` relabels the bound
+positions of the substituted terms along {lean}`f`. -/
 theorem mapBound_substBounds {m k n : ℕ} (f : Fin k → Fin n) (σ : Fin m → L.Term (α ⊕ Fin k))
     (φ : L.BoundedFormulaInf ι α m) :
     mapBound f (substBounds σ φ) = substBounds (fun i => (σ i).relabel (Sum.map id f)) φ := by
@@ -311,23 +328,25 @@ theorem mapBound_substBounds {m k n : ℕ} (f : Fin k → Fin n) (σ : Fin m →
 
 /-! ### Instantiation -/
 
-/-- **Instantiate** the single bound position of `φ` at the term `t`. For a sentence-level
-`φ : L.BoundedFormulaInf ι Empty 1` and a closed term `t`, this is the sentence `φ[t]`. -/
+/-- *Instantiate* the single bound position of {lean}`φ` at the term {lean}`t`. For a sentence-level
+{lean}`φ : L.BoundedFormulaInf ι Empty 1` and a closed term {lean}`t`, this is the sentence
+$`\varphi[t]`. -/
 def inst (φ : L.BoundedFormulaInf ι α 1) (t : L.Term (α ⊕ Fin 0)) : L.FormulaInf ι α :=
   substBounds (fun _ => t) φ
 
 theorem inst_def (φ : L.BoundedFormulaInf ι α 1) (t : L.Term (α ⊕ Fin 0)) :
     φ.inst t = substBounds (fun _ => t) φ := (rfl)
 
-/-- An instance `φ[t]` holds exactly when `φ` holds at the value of `t`. -/
+/-- An instance $`\varphi[t]` holds exactly when {lean}`φ` holds at the value of {lean}`t`. -/
 @[simp]
 theorem realize_inst {M : Type w} [L.Structure M] (φ : L.BoundedFormulaInf ι α 1)
     (t : L.Term (α ⊕ Fin 0)) (v : α → M) :
     (φ.inst t).Realize v ↔ φ.Realize v fun _ => t.realize (Sum.elim v default) :=
   (FormulaInf.realize_def _ v).trans (realize_substBounds _ φ v default)
 
-/-- Instantiating at `t` the body of a quantified formula whose outer bound positions were
-substituted by the closed terms `σ` substitutes the extended tuple `Fin.snoc σ t`. -/
+/-- Instantiating at {lean}`t` the body of a quantified formula whose outer bound positions were
+substituted by the closed terms {lean}`σ` substitutes the extended tuple
+{forward_lean}`Fin.snoc σ t`. -/
 theorem inst_substBounds_liftSubst {n : ℕ} (σ : Fin n → L.Term (α ⊕ Fin 0))
     (φ : L.BoundedFormulaInf ι α (n + 1)) (t : L.Term (α ⊕ Fin 0)) :
     (substBounds (liftSubst σ) φ).inst t = substBounds (Fin.snoc σ t) φ := by
@@ -457,8 +476,8 @@ theorem realize_inst_of_realize_all {φ : L.BoundedFormulaInf ι Empty 1}
   simp only [SentenceInf.realize_def, realize_inst]
   simpa only [Fin.snoc_zero] using h _
 
-/-- **Substitution of equals**: if the closed terms `t` and `t'` are equal in `M`, the instance
-of `φ` at `t'` holds whenever the instance at `t` does. -/
+/-- *Substitution of equals*: if the closed terms {lean}`t` and {lean}`t'` are equal in {lean}`M`,
+the instance of {lean}`φ` at {lean}`t'` holds whenever the instance at {lean}`t` does. -/
 theorem realize_inst_of_realize_equal {t t' : L.Term (Empty ⊕ Fin 0)}
     {φ : L.BoundedFormulaInf ι Empty 1} (ht : SentenceInf.Realize (equal t t' : L.SentenceInf ι) M)
     (hφ : SentenceInf.Realize (φ.inst t) M) : SentenceInf.Realize (φ.inst t') M := by
@@ -474,7 +493,7 @@ variable {L : Language.{u, v}} {L' : Language.{u', v'}} {ι : Type uι} {α : Ty
 
 open Term BoundedFormulaInf
 
-/-- **Language maps commute with bound substitution**, acting on the substituted terms. -/
+/-- *Language maps commute with bound substitution*, acting on the substituted terms. -/
 @[simp]
 theorem onBoundedFormulaInf_substBounds (g : L →ᴸ L') : ∀ {m k : ℕ}
     (σ : Fin m → L.Term (α ⊕ Fin k)) (φ : L.BoundedFormulaInf ι α m),

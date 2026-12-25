@@ -8,18 +8,21 @@ module
 public import TauCeti.ModelTheory.Infinitary.Syntax
 public import Mathlib.ModelTheory.Encoding
 import TauCeti.ModelTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countability of infinitary syntax
 
 With countably many variables and countably many function and relation symbols, the atomic
 infinitary formulas form a countable type, as for Mathlib's finitary terms in
-`Mathlib.ModelTheory.Encoding`.
+{module}`Mathlib.ModelTheory.Encoding`.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormulaInf.countable_subtype_isAtomic`: there are countably many
-  atomic formulas.
+* {forward}`FirstOrder.Language.BoundedFormulaInf.countable_subtype_isAtomic`: there are countably
+  many atomic formulas.
 -/
 
 public section

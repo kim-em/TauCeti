@@ -9,58 +9,68 @@ public import TauCeti.ModelTheory.Infinitary.QuantifierClass
 public import TauCeti.ModelTheory.Interpolation.ConstantElimination
 public import TauCeti.ModelTheory.ModelExistence.CountableModel
 public import TauCeti.ModelTheory.ModelExistence.ModelExistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Malitz interpolation for `L_{ω₁ω}`
+# Malitz interpolation for $`L_{\omega_1\omega}`
 
 Malitz's interpolation theorem refines Craig interpolation by quantifier class: over a relational
-language, if an `L_{ω₁ω}` sentence `φ` entails a universal sentence `ψ`, then some universal
-sentence `θ` in the shared relation symbols of `φ` and `ψ` satisfies `φ ⊨ θ` and `θ ⊨ ψ`. Here
-universal is the `∀₁` class `BoundedFormulaInf.IsUniversal`, closed under countable conjunctions
-and disjunctions; equality is logical, so `θ` may use it freely. The language may have any
-cardinality.
+language, if an $`L_{\omega_1\omega}` sentence $`\varphi` entails a universal sentence $`\psi`, then
+some universal sentence $`\theta` in the shared relation symbols of $`\varphi` and $`\psi` satisfies
+$`\varphi \models \theta` and $`\theta \models \psi`. Here universal is the $`\forall_1` class
+{name (full := FirstOrder.Language.BoundedFormulaInf.IsUniversal)}`BoundedFormulaInf.IsUniversal`,
+closed under countable conjunctions and disjunctions; equality is logical, so $`\theta` may use it
+freely. The language may have any cardinality.
 
-The proof is by model existence. Over the Henkin expansion `L[[ℕ]]`, a member of the consistency
-property is a union `Γ ∪ Δ` of two finite sets of sentences whose constant supports are finite,
-whose relation symbols lie in two budgets `R₁` and `R₂`, and with every sentence of `Δ`
-existential, such that no **universal** sentence in the shared relation symbols `R₁ ∩ R₂`, with
-constants among those of `Δ`, is entailed by `Γ` and refuted on `Δ`. Two features of this
-property differ from the paired-inseparability property behind Lyndon and Craig interpolation:
+The proof is by model existence. Over the Henkin expansion $`L[[\mathbb{N}]]`, a member of the
+consistency property is a union $`\Gamma \cup \Delta` of two finite sets of sentences whose constant
+supports are finite, whose relation symbols lie in two budgets $`R_1` and $`R_2`, and with every
+sentence of $`\Delta` existential, such that no *universal* sentence in the shared relation symbols
+$`R_1 \cap R_2`, with constants among those of $`\Delta`, is entailed by $`\Gamma` and refuted on
+$`\Delta`. Two features of this property differ from the paired-inseparability property behind
+Lyndon and Craig interpolation:
 
-* **Only the constants of `Δ` may occur in a separator.** A witness constant introduced on the
+* *Only the constants of $`\Delta` may occur in a separator.* A witness constant introduced on the
   left therefore never occurs in a separator, and existential instantiation
-  (`Theoryω.Entails.of_insert_inst`) discharges it without introducing an existential quantifier.
-  A witness introduced on the right is abstracted by a universal quantifier
-  (`Theoryω.entails_all_abstractConst_separator`).
-* **The right side is existential.** It never contains a universal quantifier to instantiate, so
-  the left-side constants never enter `Δ` through instantiation. They can enter only through the
-  mixed case of equality substitution, an equation `t = t'` on the left and an atom `φ t` on the
-  right. Then either the atom does not depend on its argument, or `t` is a constant of `Δ`; a
-  separator `θ` of the extension then gives `t = t' ⊓ θ` when the constant `d` of `t'` occurs in
-  `Δ`, and otherwise `θ` with `t` substituted for `d` (`realize_inst_abstractConst`). This is the
-  only use of relationality: closed terms of `L[[ℕ]]` are constants.
+  ({name (full := FirstOrder.Language.Theoryω.Entails.of_insert_inst)}`Theoryω.Entails.of_insert_inst`)
+  discharges it without introducing an existential quantifier. A witness introduced on the right is
+  abstracted by a universal quantifier
+  ({name (full := FirstOrder.Language.Theoryω.entails_all_abstractConst_separator)}`Theoryω.entails_all_abstractConst_separator`).
+* *The right side is existential.* It never contains a universal quantifier to instantiate, so the
+  left-side constants never enter $`\Delta` through instantiation. They can enter only through the
+  mixed case of equality substitution, an equation $`t = t'` on the left and an atom $`\varphi t` on
+  the right. Then either the atom does not depend on its argument, or $`t` is a constant of
+  $`\Delta`; a separator $`\theta` of the extension then gives $`t = t' \sqcap \theta` when the
+  constant $`d` of $`t'` occurs in $`\Delta`, and otherwise $`\theta` with $`t` substituted for $`d`
+  ({name (full := FirstOrder.Language.BoundedFormulaInf.realize_inst_abstractConst)}`realize_inst_abstractConst`).
+  This is the only use of relationality: closed terms of $`L[[\mathbb{N}]]` are constants.
 
-At the root `({φ'}, {¬ψ'})`, the right side is existential exactly because `ψ` is universal, and
-a separator has no constants, so it descends to a universal interpolant in `L`. Passing to the
-countable symbol sublanguage of `φ` and `ψ` removes the countability assumption on `L`.
+At the root $`(\{\varphi'\}, \{\neg\psi'\})`, the right side is existential exactly because $`\psi`
+is universal, and a separator has no constants, so it descends to a universal interpolant in $`L`.
+Passing to the countable symbol sublanguage of $`\varphi` and $`\psi` removes the countability
+assumption on $`L`.
 
 ## Main results
 
-* `FirstOrder.Language.malitz_interpolation`: Malitz interpolation for `L_{ω₁ω}` sentences over a
-  relational language of arbitrary cardinality.
+* {forward}`FirstOrder.Language.malitz_interpolation`: Malitz interpolation for
+  $`L_{\omega_1\omega}` sentences over a relational language of arbitrary cardinality.
 
 ## References
 
-* J. Malitz, *Universal classes in infinitary languages*, Duke Mathematical Journal **36** (1969),
+* J. Malitz, _Universal classes in infinitary languages_, Duke Mathematical Journal *36* (1969),
   621–630.
 * M. Harrison-Trainor and M. Kretschmer, *Infinitary logic has no expressive efficiency over
-  finitary logic*, Journal of Symbolic Logic **89** (2024), Theorem 4.5.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971, §4.
+  finitary logic*, Journal of Symbolic Logic *89* (2024), Theorem 4.5.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971, §4.
 * The consistency-property framework and the shape of the separator argument follow the
-  paired-inseparability consistency property of `TauCeti.ModelTheory.Interpolation.Lyndon` and the
-  interpolation construction of `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`. The universal separator class, the right-hand
-  constant budget and the existential right side are specific to this file.
+  paired-inseparability consistency property of
+  {module -checked}`TauCeti.ModelTheory.Interpolation.Lyndon` and the interpolation construction of
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  [commit 518a366c](https://github.com/cameronfreer/infinitary-logic/tree/518a366cba97b1ae8c4dc64a297a396939bc3e0b).
+  The universal separator class, the right-hand constant budget and the existential right side are
+  specific to this file.
 -/
 
 public section
@@ -75,7 +85,7 @@ section Engine
 
 variable {L : Language.{u, v}}
 
-/-- The constants occurring in some sentence of a theory over `L[[ℕ]]`. -/
+/-- The constants occurring in some sentence of a theory over $`L[[\mathbb{N}]]`. -/
 private def theorySupport (T : L[[ℕ]].Theoryω) : Set ℕ :=
   ⋃ χ ∈ T, χ.constantSupport
 
@@ -91,16 +101,17 @@ private theorem notMem_of_notMem_theorySupport {T : L[[ℕ]].Theoryω} {c : ℕ}
     (hc : c ∉ theorySupport T) : ∀ χ ∈ T, c ∉ χ.constantSupport :=
   fun _ hχ h => hc (subset_theorySupport hχ h)
 
-/-- A universal separator of `(Γ, Δ)`: a universal sentence with relation symbols in `R` and
-constants in `K`, entailed by `Γ` and refuted on `Δ`. -/
+/-- A universal separator of $`(\Gamma, \Delta)`: a universal sentence with relation symbols in
+{lean}`R` and constants in {lean}`K`, entailed by {lean}`Γ` and refuted on {lean}`Δ`. -/
 private def HasUSep (R : Set (Σ n, L[[ℕ]].Relations n)) (K : Set ℕ)
     (Γ Δ : L[[ℕ]].Theoryω) : Prop :=
   ∃ θ : L[[ℕ]].Sentenceω, θ.IsUniversal ∧ θ.relationsIn ⊆ R ∧ θ.constantSupport ⊆ K ∧
     Γ.Entails θ ∧ Δ.Entails θ.not
 
-/-- A member of the Malitz consistency property, presented as a pair `(Γ, Δ)`: finite sets with
-finite constant supports and relation symbols in `R₁` and `R₂`, with `Δ` existential, admitting
-no universal separator in the shared symbols with constants among those of `Δ`. -/
+/-- A member of the Malitz consistency property, presented as a pair $`(\Gamma, \Delta)`: finite
+sets with finite constant supports and relation symbols in {lean}`R₁` and {lean}`R₂`, with {lean}`Δ`
+existential, admitting no universal separator in the shared symbols with constants among those of
+{lean}`Δ`. -/
 private structure MalitzPair (R₁ R₂ : Set (Σ n, L[[ℕ]].Relations n))
     (Γ Δ : L[[ℕ]].Theoryω) : Prop where
   finite_left : Γ.Finite
@@ -145,13 +156,13 @@ private theorem insert_right (h : MalitzPair R₁ R₂ Γ Δ) {χ : L[[ℕ]].Sen
     fun _ hψ => hψ.elim (fun e => e ▸ hfin) (h.supp_right _),
     fun _ hψ => hψ.elim (fun e => e ▸ hex) (h.existential_right _), hinsep⟩
 
-/-- Adding a consequence of `Γ` on the left preserves the pair. -/
+/-- Adding a consequence of {lean}`Γ` on the left preserves the pair. -/
 private theorem insert_left_of_entails (h : MalitzPair R₁ R₂ Γ Δ) {χ : L[[ℕ]].Sentenceω}
     (hrel : χ.relationsIn ⊆ R₁) (hfin : χ.constantSupport.Finite) (hent : Γ.Entails χ) :
     MalitzPair R₁ R₂ (insert χ Γ) Δ :=
   h.insert_left hrel hfin fun ⟨θ, hu, hr, hs, hΓ, hΔ⟩ => h.insep ⟨θ, hu, hr, hs, hent.cut hΓ, hΔ⟩
 
-/-- Adding an existential consequence of `Δ` with no new constants on the right preserves the
+/-- Adding an existential consequence of {lean}`Δ` with no new constants on the right preserves the
 pair. -/
 private theorem insert_right_of_entails (h : MalitzPair R₁ R₂ Γ Δ) {χ : L[[ℕ]].Sentenceω}
     (hrel : χ.relationsIn ⊆ R₂) (hsupp : χ.constantSupport ⊆ theorySupport Δ)
@@ -175,7 +186,7 @@ private theorem hasUSep_of_not_insert_right (h : MalitzPair R₁ R₂ Γ Δ) {χ
   refine hnot (h.insert_right hrel (h.finite_theorySupport_right.subset hsupp) hex ?_)
   rwa [theorySupport_insert, Set.union_eq_self_of_subset_left hsupp]
 
-/-- A countable disjunction entailed by `Γ` has a disjunct that can be added on the left: the
+/-- A countable disjunction entailed by {lean}`Γ` has a disjunct that can be added on the left: the
 disjunction of separators of all extensions would separate the pair. -/
 private theorem exists_insert_left (h : MalitzPair R₁ R₂ Γ Δ) (ψs : ℕ → L[[ℕ]].Sentenceω)
     (hrel : ∀ k, (ψs k).relationsIn ⊆ R₁) (hfin : ∀ k, (ψs k).constantSupport.Finite)
@@ -194,7 +205,7 @@ private theorem exists_insert_left (h : MalitzPair R₁ R₂ Γ Δ) (ψs : ℕ �
   · rw [SentenceInf.realize_not, SentenceInf.realize_iSup]
     exact fun ⟨k, hk⟩ => SentenceInf.realize_not.1 (Theoryω.entails_iff.1 (hΔ k) M hM) hk
 
-/-- A countable disjunction entailed by `Δ` has a disjunct that can be added on the right: the
+/-- A countable disjunction entailed by {lean}`Δ` has a disjunct that can be added on the right: the
 conjunction of separators of all extensions would separate the pair. -/
 private theorem exists_insert_right (h : MalitzPair R₁ R₂ Γ Δ) (ψs : ℕ → L[[ℕ]].Sentenceω)
     (hrel : ∀ k, (ψs k).relationsIn ⊆ R₂) (hsupp : ∀ k, (ψs k).constantSupport ⊆ theorySupport Δ)
@@ -214,12 +225,12 @@ private theorem exists_insert_right (h : MalitzPair R₁ R₂ Γ Δ) (ψs : ℕ 
   exact fun hall => SentenceInf.realize_not.1
     (Theoryω.entails_iff.1 (hΔ k) M (Theoryω.model_insert_iff.2 ⟨hk, hM⟩)) (hall k)
 
-/-- `Γ` is satisfiable: otherwise `⊥` would separate the pair. -/
+/-- {lean}`Γ` is satisfiable: otherwise {lean}`(⊥ : L[[ℕ]].Sentenceω)` would separate the pair. -/
 private theorem not_entails_bot_left (h : MalitzPair R₁ R₂ Γ Δ) (hΓ : Γ.Entails ⊥) : False :=
   h.insep ⟨⊥, universalSigned_bot _, by simp, by simp, hΓ,
     Theoryω.entails_iff.2 fun _ _ _ _ => by simp [SentenceInf.realize_not]⟩
 
-/-- `Δ` is satisfiable: otherwise `⊤` would separate the pair. -/
+/-- {lean}`Δ` is satisfiable: otherwise {lean}`(⊤ : L[[ℕ]].Sentenceω)` would separate the pair. -/
 private theorem not_entails_bot_right (h : MalitzPair R₁ R₂ Γ Δ) (hΔ : Δ.Entails ⊥) : False :=
   h.insep ⟨⊤, universalSigned_top _, by simp, by simp,
     Theoryω.entails_iff.2 fun _ _ _ _ => by simp [SentenceInf.realize_def],
@@ -401,7 +412,7 @@ private theorem not_iSup_right (h : MalitzPair R₁ R₂ Γ Δ) {φs : ℕ → L
     (by simpa using (by simpa using h.existential_right _ hm : ∀ i, (φs i).IsUniversal) k)
     (Theoryω.entails_iff.2 fun _ _ _ hM => hM.realize_of_not_iSup_mem hm k)
 
-/-- Universal instantiation on the left: the instance is a consequence of `Γ`. -/
+/-- Universal instantiation on the left: the instance is a consequence of {lean}`Γ`. -/
 private theorem all_left (h : MalitzPair R₁ R₂ Γ Δ) {φ : L[[ℕ]].BoundedFormulaω Empty 1}
     (hall : φ.all ∈ Γ) (c : ℕ) : MalitzPair R₁ R₂ (insert (φ.inst (L.con c).term) Γ) Δ :=
   h.insert_left_of_entails (by simpa [inst_def] using h.rel_left _ hall)
@@ -483,8 +494,8 @@ private theorem eq_subst_right (h : MalitzPair R₁ R₂ Γ Δ)
     (Theoryω.entails_iff.2 fun _ _ _ hM => SentenceInf.realize_inst_of_realize_equal
       (hM.realize_of_mem heq) (hM.realize_of_mem hinst))
 
-/-- Equality substitution from the right into the left: a separator `θ` of the extension gives the
-separator `t = t' → θ`. -/
+/-- Equality substitution from the right into the left: a separator $`\theta` of the extension gives
+the separator $`t = t' \to \theta`. -/
 private theorem eq_subst_right_left (h : MalitzPair R₁ R₂ Γ Δ)
     {t t' : L[[ℕ]].Term (Empty ⊕ Fin 0)} {φ : L[[ℕ]].BoundedFormulaω Empty 1}
     (heq : equal t t' ∈ Δ) (hinst : φ.inst t ∈ Γ) :
@@ -504,9 +515,9 @@ private theorem eq_subst_right_left (h : MalitzPair R₁ R₂ Γ Δ)
           (SentenceInf.realize_imp.1 himp (hM.realize_of_mem heq))⟩
 
 /-- Equality substitution from the left into the right. Either the atom ignores its argument, or
-`t` is a constant of `Δ`. In the second case a separator `θ` of the extension gives the separator
-`t = t' ⊓ θ` when the constant `d` of `t'` occurs in `Δ`, and otherwise the instance of `θ` at `t`
-in place of `d`. -/
+{lean}`t` is a constant of {lean}`Δ`. In the second case a separator $`\theta` of the extension
+gives the separator $`t = t' \sqcap \theta` when the constant $`d` of {lean}`t'` occurs in
+{lean}`Δ`, and otherwise the instance of $`\theta` at {lean}`t` in place of $`d`. -/
 private theorem eq_subst_left_right [L.IsRelational] (h : MalitzPair R₁ R₂ Γ Δ)
     {t t' : L[[ℕ]].Term (Empty ⊕ Fin 0)} {φ : L[[ℕ]].BoundedFormulaω Empty 1} (hφ : φ.IsAtomic)
     (heq : equal t t' ∈ Γ) (hinst : φ.inst t ∈ Δ) :
@@ -554,8 +565,8 @@ private theorem eq_name_left [L.IsRelational] (h : MalitzPair R₁ R₂ Γ Δ)
 
 end MalitzPair
 
-/-- **The Malitz consistency property** over `L[[ℕ]]` for a relational language `L`, with
-relation budgets `R₁` and `R₂`. -/
+/-- *The Malitz consistency property* over $`L[[\mathbb{N}]]` for a relational language {lean}`L`,
+with relation budgets {lean}`R₁` and {lean}`R₂`. -/
 private def malitzConsistencyProperty [L.IsRelational] (R₁ R₂ : Set (Σ n, L[[ℕ]].Relations n)) :
     ConsistencyProperty L where
   sets := {s | ∃ Γ Δ, s = Γ ∪ Δ ∧ MalitzPair R₁ R₂ Γ Δ}
@@ -628,9 +639,10 @@ section Malitz
 
 variable {L : Language.{u, v}}
 
-/-- The root pair `({φ'}, {¬ψ'})` of the images of `φ` and `ψ` in `L[[ℕ]]` is a member of the
-Malitz consistency property unless `φ` and `ψ` have a universal interpolant: a separator of the
-root pair has no constants, so it is the image of such an interpolant. -/
+/-- The root pair $`(\{\varphi'\}, \{\neg\psi'\})` of the images of {lean}`φ` and {lean}`ψ` in
+$`L[[\mathbb{N}]]` is a member of the Malitz consistency property unless {lean}`φ` and {lean}`ψ`
+have a universal interpolant: a separator of the root pair has no constants, so it is the image of
+such an interpolant. -/
 private theorem malitzPair_root (φ ψ : L.Sentenceω) (hψ : ψ.IsUniversal)
     (hno : ¬ ∃ θ : L.Sentenceω, θ.IsUniversal ∧ θ.relationsIn ⊆ φ.relationsIn ∩ ψ.relationsIn ∧
       φ.Entails θ ∧ θ.Entails ψ) :
@@ -666,7 +678,7 @@ private theorem malitzPair_root (φ ψ : L.Sentenceω) (hψ : ψ.IsUniversal)
       exact SentenceInf.realize_not.1 (hnot.realize M (SentenceInf.realize_not.2 hψM)) hθM
 
 /-- Countable core: over a relational language with countably many relation symbols, a valid
-entailment `φ ⊨ ψ` with `ψ` universal has a universal Craig interpolant. -/
+entailment {lean}`φ.Entails ψ` with {lean}`ψ` universal has a universal Craig interpolant. -/
 private theorem malitz_interpolation_of_countable [L.IsRelational]
     [Countable (Σ n, L.Relations n)] (φ ψ : L.Sentenceω) (hψ : ψ.IsUniversal)
     (h : φ.Entails ψ) :
@@ -686,11 +698,12 @@ private theorem malitz_interpolation_of_countable [L.IsRelational]
   exact SentenceInf.realize_not.1 (hM.realize_of_mem (.inr (Set.mem_singleton _)))
     ((LHom.realize_sentenceInf_onBoundedFormulaInf g ψ).2 (h.realize M hφM))
 
-/-- **Malitz interpolation for `L_{ω₁ω}`.** Over a relational language `L` of any cardinality,
-if an `L_{ω₁ω}` sentence `φ` entails a universal sentence `ψ`, there is a universal sentence `θ`
-whose relation symbols occur in both `φ` and `ψ`, with `φ ⊨ θ` and `θ ⊨ ψ`. Universal sentences
-are those of the `∀₁` class `BoundedFormulaInf.IsUniversal`, closed under countable conjunctions
-and disjunctions; equality is logical, so `θ` may use it freely. -/
+/-- *Malitz interpolation for $`L_{\omega_1\omega}`.* Over a relational language {lean}`L` of any
+cardinality, if an $`L_{\omega_1\omega}` sentence {lean}`φ` entails a universal sentence {lean}`ψ`,
+there is a universal sentence $`\theta` whose relation symbols occur in both {lean}`φ` and
+{lean}`ψ`, with $`\varphi \models \theta` and $`\theta \models \psi`. Universal sentences are those
+of the $`\forall_1` class {name}`BoundedFormulaInf.IsUniversal`, closed under countable conjunctions
+and disjunctions; equality is logical, so $`\theta` may use it freely. -/
 theorem malitz_interpolation [L.IsRelational] (φ ψ : L.Sentenceω) (hψ : ψ.IsUniversal)
     (h : φ.Entails ψ) :
     ∃ θ : L.Sentenceω, θ.IsUniversal ∧ θ.relationsIn ⊆ φ.relationsIn ∩ ψ.relationsIn ∧

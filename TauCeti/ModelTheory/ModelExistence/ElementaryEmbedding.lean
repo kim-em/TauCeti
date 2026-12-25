@@ -8,34 +8,40 @@ module
 public import TauCeti.ModelTheory.ModelExistence.AElementary
 public import TauCeti.ModelTheory.Infinitary.FirstOrderImage
 public import Mathlib.ModelTheory.ElementaryMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary embeddings and the first-order image fragment
 
 Fragment elementarity specializes to Mathlib's elementarity on the first-order image
-`Fragment.firstOrder L`, the fragment of images of finitary formulas: an embedding is
-`Fragment.firstOrder L`-elementary exactly when it preserves and reflects every first-order
-formula, which is the condition bundled by Mathlib's `ElementaryEmbedding`. So every elementary
-embedding is `A`-elementary for the first-order image, and every embedding that is `A`-elementary
-for a fragment `A` containing the first-order image, such as any formation-closed fragment,
-bundles as an elementary embedding.
+{forward_lean (ns := FirstOrder.Language.ElementaryEmbedding)}`Fragment.firstOrder L`, the fragment
+of images of finitary formulas: an embedding is
+{forward_lean (ns := FirstOrder.Language.ElementaryEmbedding)}`Fragment.firstOrder L`-elementary
+exactly when it preserves and reflects every first-order formula, which is the condition bundled by
+Mathlib's {forward_lean (ns := FirstOrder.Language.ElementaryEmbedding)}`ElementaryEmbedding`. So
+every elementary embedding is $`A`-elementary for the first-order image, and every embedding that is
+$`A`-elementary for a fragment $`A` containing the first-order image, such as any formation-closed
+fragment, bundles as an elementary embedding.
 
-This is how results about `A`-elementary embeddings, such as downward Löwenheim–Skolem for
+This is how results about $`A`-elementary embeddings, such as downward Löwenheim–Skolem for
 fragments and the elementarity of directed unions, restrict to first-order logic, and how
 Mathlib's elementary embeddings enter arguments phrased with fragments.
 
 ## Main results
 
-* `FirstOrder.Language.ElementaryEmbedding.aElementary_firstOrder`: an elementary embedding is
-  `A`-elementary for the first-order image.
-* `FirstOrder.Language.AElementary.toElementaryEmbedding`: an embedding that is `A`-elementary for
-  a fragment containing the first-order image, bundled as an elementary embedding.
-* `FirstOrder.Language.aElementary_firstOrder_iff`: an embedding is `A`-elementary for the
+* {forward}`FirstOrder.Language.ElementaryEmbedding.aElementary_firstOrder`: an elementary embedding
+  is $`A`-elementary for the first-order image.
+* {forward}`FirstOrder.Language.AElementary.toElementaryEmbedding`: an embedding that is
+  $`A`-elementary for a fragment containing the first-order image, bundled as an elementary
+  embedding.
+* {forward}`FirstOrder.Language.aElementary_firstOrder_iff`: an embedding is $`A`-elementary for the
   first-order image exactly when it preserves and reflects every first-order formula.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, Chapter 1.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, Chapter 1.
 -/
 
 public section
@@ -50,7 +56,7 @@ open BoundedFormula
 
 variable {L : Language.{u, v}} {M : Type w} {N : Type w'} [L.Structure M] [L.Structure N]
 
-/-- An elementary embedding is `A`-elementary for the first-order image fragment. -/
+/-- An elementary embedding is $`A`-elementary for the first-order image fragment. -/
 theorem ElementaryEmbedding.aElementary_firstOrder (f : N ↪ₑ[L] M) :
     AElementary (Fragment.firstOrder L) f.toEmbedding := by
   rw [aElementary_iff]
@@ -65,9 +71,9 @@ namespace AElementary
 
 variable {A : Fragment L} {f : N ↪[L] M}
 
-/-- An embedding that is `A`-elementary for a fragment `A` containing the first-order image,
-bundled as an elementary embedding. Every formation-closed fragment contains the first-order
-image, by `Fragment.FormationClosed.firstOrder_le`. -/
+/-- An embedding that is {lean}`A`-elementary for a fragment {lean}`A` containing the first-order
+image, bundled as an elementary embedding. Every formation-closed fragment contains the first-order
+image, by {name}`Fragment.FormationClosed.firstOrder_le`. -/
 def toElementaryEmbedding (h : AElementary A f) (hA : Fragment.firstOrder L ≤ A) :
     N ↪ₑ[L] M where
   toFun := f
@@ -89,7 +95,7 @@ theorem toElementaryEmbedding_toEmbedding (h : AElementary A f)
 
 end AElementary
 
-/-- An embedding is `A`-elementary for the first-order image fragment exactly when it preserves
+/-- An embedding is $`A`-elementary for the first-order image fragment exactly when it preserves
 and reflects every first-order formula, the condition defining Mathlib's elementary embeddings. -/
 theorem aElementary_firstOrder_iff {f : N ↪[L] M} :
     AElementary (Fragment.firstOrder L) f ↔

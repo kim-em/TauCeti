@@ -11,19 +11,25 @@ public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.Basic.Finite.Sum
 import TauCeti.ModelTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic types of finite tuples
 
-`AtomicIdx L n` indexes equalities of positions and relation symbols applied to positions in
-an `n`-tuple. Nullary relations are included, even for the empty tuple. `SameAtomicType`
-expresses agreement on these tests, the initial level of back-and-forth equivalence.
+{forward_lean (ns := TauCeti.SameAtomicType)}`AtomicIdx L n` indexes equalities of positions and
+relation symbols applied to positions in an $`n`-tuple. Nullary relations are included, even for the
+empty tuple. {forward (full := TauCeti.SameAtomicType)}`SameAtomicType` expresses agreement on these
+tests, the initial level of back-and-forth equivalence.
 
-For a relational language these are all atomic formulas. `SameAtomicType` requires a relational
-language so that agreement on these tests is agreement on the full atomic type.
+For a relational language these are all atomic formulas.
+{forward (full := TauCeti.SameAtomicType)}`SameAtomicType` requires a relational language so that
+agreement on these tests is agreement on the full atomic type.
 
 The construction follows the atomic tests in Cameron Freer's
-`cameronfreer/infinitary-logic`, `InfinitaryLogic/Scott/BackAndForth.lean`.
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+[InfinitaryLogic/Scott/BackAndForth.lean](https://github.com/cameronfreer/infinitary-logic/blob/HEAD/InfinitaryLogic/Scott/BackAndForth.lean).
 -/
 
 public section

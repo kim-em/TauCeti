@@ -7,6 +7,9 @@ module
 
 public import TauCeti.ModelTheory.ModelExistence.Enumeration
 public import TauCeti.ModelTheory.ModelExistence.TermModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Model existence for consistency properties
@@ -20,37 +23,39 @@ preserves both satisfaction and the surjectivity of the interpretations of the c
 The limit need not itself belong to the consistency property. No decision clause or closure
 under unions of increasing chains is used.
 
-The model can moreover be made to omit countably many countable partial types `p i`
-(`ConsistencyProperty.model_existence_omitting`), provided the consistency property lets each of
-them be refuted at every tuple of Henkin constants: for every member `t` and every tuple `c`,
-some `ψ ∈ p i` has `t + ¬ψ[c]` in the property.
+The model can moreover be made to omit countably many countable partial types $`p(i)`
+({forward (full := FirstOrder.Language.ConsistencyProperty.model_existence_omitting)}`ConsistencyProperty.model_existence_omitting`),
+provided the consistency property lets each of them be refuted at every tuple of Henkin constants:
+for every member $`t` and every tuple $`c`, some $`\psi \in p i` has $`t + \neg\psi[c]` in the
+property.
 
 ## Main results
 
-* `FirstOrder.Language.ConsistencyProperty.henkinComplete_limit`: the limit of a surjective
+* {forward}`FirstOrder.Language.ConsistencyProperty.henkinComplete_limit`: the limit of a surjective
   request schedule, starting from an enumerated member, is Henkin complete.
-* `FirstOrder.Language.ConsistencyProperty.model_existence`: a countable member has a countable
-  nonempty model, in any universe, whose elements are all named by Henkin constants.
-* `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`: the model can also be made
-  to omit countably many countable partial types that the consistency property refutes at every
+* {forward}`FirstOrder.Language.ConsistencyProperty.model_existence`: a countable member has a
+  countable nonempty model, in any universe, whose elements are all named by Henkin constants.
+* {forward}`FirstOrder.Language.ConsistencyProperty.model_existence_omitting`: the model can also be
+  made to omit countably many countable partial types that the consistency property refutes at every
   tuple.
 
 ## Implementation notes
 
-Omission is obtained without changing the enumeration: every member of `C`, and in particular
-`s`, is enlarged by the countable disjunctions `⋁_{ψ ∈ p i} ¬ψ[c]`. The enlarged sets again form a
-consistency property, since every member can decide each adjoined disjunction by the hypothesis,
-and none contains the negation of one: adding the chosen refutation `¬ψ[c]` and then the negated
-disjunct `¬¬ψ[c]` would produce a contradiction. A model of the enlarged starting set in which
-every element is named refutes some member of `p i` at every tuple.
+Omission is obtained without changing the enumeration: every member of $`C`, and in particular $`s`,
+is enlarged by the countable disjunctions $`\bigvee_{\psi \in p(i)} \neg\psi[c]`. The enlarged sets
+again form a consistency property, since every member can decide each adjoined disjunction by the
+hypothesis, and none contains the negation of one: adding the chosen refutation $`\neg\psi[c]` and
+then the negated disjunct $`\neg\neg\psi[c]` would produce a contradiction. A model of the enlarged
+starting set in which every element is named refutes some member of $`p(i)` at every tuple.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, §4.1.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, §4.1.
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971.
 
-This assembles the fair enumeration and quotient truth lemma of the imported modules; their
-module docstrings record the relationship to Cameron Freer's `cameronfreer/infinitary-logic`.
+This assembles the fair enumeration and quotient truth lemma of the imported modules; their module
+docstrings record the relationship to Cameron Freer's
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic).
 -/
 
 public section
@@ -78,7 +83,7 @@ theorem henkinComplete_limit (C : ConsistencyProperty L) {s : L[[ℕ]].Theoryω}
   eq_subst _ _ _ := C.limit_eq_subst hs he hq
   eq_name := C.limit_eq_name hs hq
 
-/-- **Model existence.** Every countable member of a consistency property over a language with
+/-- *Model existence.* Every countable member of a consistency property over a language with
 countably many function and relation symbols has a countable nonempty model in any universe.
 Every element of the model is the interpretation of a Henkin constant. -/
 theorem model_existence [Countable (Σ n, L.Functions n)] [Countable (Σ n, L.Relations n)]
@@ -111,8 +116,8 @@ section adjoin
 
 variable {D : L[[ℕ]].Theoryω}
 
-/-- A sentence that is not a countable disjunction lies in `t ∪ D` only if it lies in `t`, when
-`D` consists of countable disjunctions. -/
+/-- A sentence that is not a countable disjunction lies in $`t \cup D` only if it lies in {lean}`t`,
+when {lean}`D` consists of countable disjunctions. -/
 private theorem mem_of_mem_union {P : (ℕ → L[[ℕ]].Sentenceω) → Prop}
     (hD : ∀ φ ∈ D, ∃ φs : ℕ → L[[ℕ]].Sentenceω, φ = BoundedFormulaInf.iSup φs ∧ P φs)
     {t : L[[ℕ]].Theoryω} {φ : L[[ℕ]].Sentenceω} (h : φ ∈ t ∪ D)
@@ -120,8 +125,9 @@ private theorem mem_of_mem_union {P : (ℕ → L[[ℕ]].Sentenceω) → Prop}
     φ ∈ t :=
   h.resolve_right fun h => (hD φ h).elim fun φs h' => hφ φs h'.1
 
-/-- The consistency property obtained by adjoining to every member of `C` a set `D` of countable
-disjunctions, each of which every member of `C` can extend by one of its disjuncts. -/
+/-- The consistency property obtained by adjoining to every member of {lean}`C` a set {lean}`D` of
+countable disjunctions, each of which every member of {lean}`C` can extend by one of its disjuncts.
+-/
 private def adjoin (C : ConsistencyProperty L) (D : L[[ℕ]].Theoryω)
     (hD : ∀ φ ∈ D, ∃ φs : ℕ → L[[ℕ]].Sentenceω, φ = BoundedFormulaInf.iSup φs ∧
       ∀ t ∈ C.sets, ∃ k, insert (φs k) t ∈ C.sets) : ConsistencyProperty L where
@@ -188,12 +194,12 @@ private def adjoin (C : ConsistencyProperty L) (D : L[[ℕ]].Theoryω)
 
 end adjoin
 
-/-- **The model existence theorem with omitted types.** Over a language with countably many
-function and relation symbols, let `p i` be countably many countable partial types such that
-every member `t` of the consistency property `C` and every tuple `c` of Henkin constants admit
-some `ψ ∈ p i` for which `t` together with the refutation `¬ψ[c]` is again a member. Then every
-countable member `s` of `C` has a countable nonempty model, in any universe `w`, in which every
-element is the interpretation of a Henkin constant and which omits every `p i`. -/
+/-- *The model existence theorem with omitted types.* Over a language with countably many function
+and relation symbols, let $`p(i)` be countably many countable partial types such that every member
+$`t` of the consistency property {lean}`C` and every tuple $`c` of Henkin constants admit some
+$`\psi \in p i` for which $`t` together with the refutation $`\neg\psi[c]` is again a member. Then
+every countable member {lean}`s` of {lean}`C` has a countable nonempty model, in any universe $`w`,
+in which every element is the interpretation of a Henkin constant and which omits every $`p(i)`. -/
 theorem model_existence_omitting [Countable (Σ n, L.Functions n)]
     [Countable (Σ n, L.Relations n)] (C : ConsistencyProperty L) {ι : Type*} [Countable ι]
     {n : ι → ℕ}

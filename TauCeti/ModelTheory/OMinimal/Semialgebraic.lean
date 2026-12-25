@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 public import TauCeti.ModelTheory.OMinimal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semialgebraic sets in o-minimal structures
 
-Let `R` be a commutative ring carrying a linear order, which need not be compatible with the ring
-operations, and let `S` be an o-minimal structure on `R` in which the graphs
-`{x ∈ R³ | x 2 = x 0 + x 1}` and `{x ∈ R³ | x 2 = x 0 * x 1}` of addition and multiplication are
-definable. Then every semialgebraic subset of `Rⁿ` is definable in `S`. Since the semialgebraic
-subsets of `ℝⁿ` are themselves the definable sets of an o-minimal structure
-(`TauCeti.exists_oMinimalStructure_isSemialgebraic`), they form the smallest o-minimal expansion of
-the real field.
+Let $`R` be a commutative ring carrying a linear order, which need not be compatible with the ring
+operations, and let $`S` be an o-minimal structure on $`R` in which the graphs
+$`\{x \in R^3 \mid x(2) = x(0) + x(1)\}` and $`\{x \in R^3 \mid x(2) = x(0) \cdot x(1)\}` of
+addition and multiplication are definable. Then every semialgebraic subset of $`R^n` is definable in
+$`S`. Since the semialgebraic subsets of $`\mathbb{R}^n` are themselves the definable sets of an
+o-minimal structure
+({name (scope := "TauCeti.Geometry.RealAlgebraic.Semialgebraic.OMinimal")}`TauCeti.exists_oMinimalStructure_isSemialgebraic`),
+they form the smallest o-minimal expansion of the real field.
 
 Definable functions are closed under addition and multiplication
-(`TauCeti.OMinimalStructure.DefinableFunOn.add`, `TauCeti.OMinimalStructure.DefinableFunOn.mul`),
-so the evaluation `x ↦ p(x)` of a polynomial is definable, by induction on `p`. The zero set
-`{p = 0}` and the positivity set `{0 < p}` are the preimages under this function of the definable
-sets `{0}` and `(0, ∞)` of `R`, and the semialgebraic sets form the algebra of sets they generate.
-No step uses compatibility of the order with the ring operations.
+({name}`TauCeti.OMinimalStructure.DefinableFunOn.add`,
+{name}`TauCeti.OMinimalStructure.DefinableFunOn.mul`), so the evaluation $`x \mapsto p(x)` of a
+polynomial is definable, by induction on $`p`. The zero set $`\{p = 0\}` and the positivity set
+$`\{0 < p\}` are the preimages under this function of the definable sets $`\{0\}` and $`(0, \infty)`
+of $`R`, and the semialgebraic sets form the algebra of sets they generate. No step uses
+compatibility of the order with the ring operations.
 
 ## Main results
 
-* `TauCeti.OMinimalStructure.definableFunOn_eval`: polynomial functions are definable.
-* `TauCeti.OMinimalStructure.definable_of_isSemialgebraic`: semialgebraic sets are definable.
+* {forward}`TauCeti.OMinimalStructure.definableFunOn_eval`: polynomial functions are definable.
+* {forward}`TauCeti.OMinimalStructure.definable_of_isSemialgebraic`: semialgebraic sets are
+  definable.
 
 ## References
 
-L. van den Dries, *Tame Topology and o-minimal Structures*, London Mathematical Society Lecture
+L. van den Dries, _Tame Topology and o-minimal Structures_, London Mathematical Society Lecture
 Note Series 248, Cambridge University Press, 1998, Chapter 1, §2 and Chapter 2.
 -/
 
@@ -52,7 +58,7 @@ variable [CommSemiring R] (hadd : S.Definable 3 {x | x 2 = x 0 + x 1})
 include hadd hmul
 
 /-- If the graphs of addition and multiplication are definable, then every polynomial function
-`x ↦ p(x)` on `Rᵐ` is definable. -/
+$`x \mapsto p(x)` on $`R^m` is definable. -/
 theorem definableFunOn_eval (p : MvPolynomial (Fin m) R) :
     S.DefinableFunOn (fun x => eval x p) univ := by
   induction p using MvPolynomial.induction_on with
@@ -77,8 +83,8 @@ theorem definable_setOf_eval_pos (p : MvPolynomial (Fin m) R) :
 
 end CommSemiring
 
-/-- **Semialgebraic sets are definable in every o-minimal structure with definable ring
-operations.** Over a commutative ring carrying a linear order, which need not be compatible with
+/-- *Semialgebraic sets are definable in every o-minimal structure with definable ring
+operations.* Over a commutative ring carrying a linear order, which need not be compatible with
 the ring operations, an o-minimal structure in which the graphs of addition and multiplication are
 definable contains every semialgebraic set. -/
 theorem definable_of_isSemialgebraic [CommRing R] (S : OMinimalStructure R)

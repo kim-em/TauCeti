@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.ModelTheory.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-point structures with countably many unary predicates
 
 In a finite relational language, the Scott sentence of a finite structure is equivalent to a
-first-order sentence (`TauCeti.realize_scottSentence_iff_realize_characteristicSentence`).
-Finiteness of the language cannot be dropped. In the language with a unary predicate `P i` for
-every natural number `i`, no first-order sentence characterizes a one-point structure up to
-isomorphism, even among finite structures: a first-order sentence mentions only finitely
-many predicates, and changing the interpretation of an unmentioned predicate gives a
-non-isomorphic model. The Scott sentence of such a structure, an infinitary sentence, still
-characterizes it.
+first-order sentence
+({name (scope := "TauCeti.ModelTheory.Scott.CharacteristicSentence")}`TauCeti.realize_scottSentence_iff_realize_characteristicSentence`).
+Finiteness of the language cannot be dropped. In the language with a unary predicate $`P(i)` for
+every natural number $`i`, no first-order sentence characterizes a one-point structure up to
+isomorphism, even among finite structures: a first-order sentence mentions only finitely many
+predicates, and changing the interpretation of an unmentioned predicate gives a non-isomorphic
+model. The Scott sentence of such a structure, an infinitary sentence, still characterizes it.
 
 ## Main results
 
-* `TauCeti.natPredicateLanguage`: the relational language of countably many unary predicates.
-* `TauCeti.natPredicateStructure S`: the one-point structure in which `P i` holds exactly when
-  `i ∈ S`.
-* `TauCeti.not_exists_sentence_iff_nonempty_equiv_natPredicateStructure`: no one-point structure
-  in this language has a first-order Scott sentence.
+* {forward}`TauCeti.natPredicateLanguage`: the relational language of countably many unary
+  predicates.
+* {forward_lean}`TauCeti.natPredicateStructure S`: the one-point structure in which $`P(i)` holds
+  exactly when $`i \in S`.
+* {forward}`TauCeti.not_exists_sentence_iff_nonempty_equiv_natPredicateStructure`: no one-point
+  structure in this language has a first-order Scott sentence.
 -/
 
 public section
@@ -35,7 +39,7 @@ namespace TauCeti
 open FirstOrder FirstOrder.Language
 
 /-- The relation symbols of the language of countably many unary predicates: a unary symbol
-`pred i` for each natural number `i`. -/
+{forward_lean (ns := TauCeti.NatPredicateRel)}`pred i` for each natural number $`i`. -/
 inductive NatPredicateRel : ℕ → Type
   | pred (i : ℕ) : NatPredicateRel 1
 
@@ -57,12 +61,13 @@ instance : Infinite (Σ k, natPredicateLanguage.Relations k) :=
     rfl
 
 /-- The one-point structure in the language of countably many unary predicates in which the
-predicate `pred i` holds exactly when `i ∈ S`. -/
+predicate {forward_lean (ns := TauCeti.NatPredicateRel)}`pred i` holds exactly when $`i \in S`. -/
 @[instance_reducible]
 def natPredicateStructure (S : Set ℕ) : natPredicateLanguage.Structure Unit where
   RelMap | .pred i => fun _ => i ∈ S
 
-/-- In `natPredicateStructure S`, the predicate `pred i` holds exactly when `i ∈ S`. -/
+/-- In {lean}`natPredicateStructure S`, the predicate
+{forward_lean (ns := TauCeti.NatPredicateRel)}`pred i` holds exactly when $`i \in S`. -/
 @[simp]
 theorem relMap_natPredicateStructure (S : Set ℕ) (i : ℕ) (x : Fin 1 → Unit) :
     @Structure.RelMap natPredicateLanguage Unit (natPredicateStructure S) 1
@@ -102,7 +107,8 @@ private theorem exists_forall_realize_iff {α : Type*} {n : ℕ}
 /-- In the language of countably many unary predicates, no first-order sentence characterizes a
 one-point structure up to isomorphism, even among finite structures. Its Scott sentence, an
 infinitary sentence, does characterize it among structures of every cardinality
-(`realize_scottSentence_iff_of_finite`). -/
+({name (scope := "TauCeti.ModelTheory.Scott.CharacteristicSentence")}`TauCeti.realize_scottSentence_iff_of_finite`).
+-/
 theorem not_exists_sentence_iff_nonempty_equiv_natPredicateStructure (S : Set ℕ) :
     letI := natPredicateStructure S
     ¬ ∃ φ : natPredicateLanguage.Sentence, ∀ (N : Type) [natPredicateLanguage.Structure N]

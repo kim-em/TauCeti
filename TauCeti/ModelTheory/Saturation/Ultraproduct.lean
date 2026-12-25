@@ -14,35 +14,39 @@ import Mathlib.ModelTheory.Satisfiability
 import TauCeti.Data.Set.Lattice
 import TauCeti.ModelTheory.Ultraproduct
 import TauCeti.Order.Filter.Ultrafilter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturation of ultraproducts
 
 Keisler's theorem: over a countable language, an ultraproduct along an ultrafilter that is not
-countably complete is `ℵ₁`-saturated.
+countably complete is {forward_lean}`ℵ₁`-saturated.
 
-The work is done by `FirstOrder.Language.Ultraproduct.exists_realize_of_countable`, which needs
-no hypothesis on the language: along such an ultrafilter, a countable set of formulas with
-parameters from the ultraproduct that is finitely satisfiable in the ultraproduct is realized
-there. The proof writes the formulas as `φ₀, φ₁, …`, takes a decreasing sequence `Jₙ` of sets
-of the ultrafilter with empty intersection, and at each index `i` realizes `φ₀, …, φₙ` in the
-factor `M i` for the largest `n` it can (`TauCeti.exists_forall_of_antitone`). Łoś's theorem
-(`FirstOrder.Language.Ultraproduct.realize_formula_cast`, read at chosen representatives by
-`FirstOrder.Language.Ultraproduct.realize_sum_elim_iff`) then shows that the resulting element
-realizes every `φₖ`.
+The work is done by {forward}`FirstOrder.Language.Ultraproduct.exists_realize_of_countable`, which
+needs no hypothesis on the language: along such an ultrafilter, a countable set of formulas with
+parameters from the ultraproduct that is finitely satisfiable in the ultraproduct is realized there.
+The proof writes the formulas as $`\varphi_0, \varphi_1, \ldots`, takes a decreasing sequence $`J_n`
+of sets of the ultrafilter with empty intersection, and at each index $`i` realizes
+$`\varphi_0, \ldots, \varphi_n` in the factor $`M(i)` for the largest $`n` it can
+({name}`TauCeti.exists_forall_of_antitone`). Łoś's theorem
+({name}`FirstOrder.Language.Ultraproduct.realize_formula_cast`, read at chosen representatives by
+{name}`FirstOrder.Language.Ultraproduct.realize_sum_elim_iff`) then shows that the resulting element
+realizes every $`\varphi_k`.
 
 ## Main statements
 
-* `FirstOrder.Language.Ultraproduct.exists_realize_of_countable`: countable saturation of
+* {forward}`FirstOrder.Language.Ultraproduct.exists_realize_of_countable`: countable saturation of
   ultraproducts, for formulas with parameters.
-* `FirstOrder.Language.Ultraproduct.isSaturated_aleph_one_product`: Keisler's theorem.
-* `FirstOrder.Language.Ultraproduct.isSaturated_aleph_one_product_of_le_cofinite`: the case of a
-  nonprincipal ultrafilter on a countable type.
+* {forward}`FirstOrder.Language.Ultraproduct.isSaturated_aleph_one_product`: Keisler's theorem.
+* {forward}`FirstOrder.Language.Ultraproduct.isSaturated_aleph_one_product_of_le_cofinite`: the case
+  of a nonprincipal ultrafilter on a countable type.
 
 ## References
 
-* C. C. Chang and H. J. Keisler, *Model Theory*, §6.1.
-* D. Marker, *Model Theory: An Introduction*, Exercise 4.5.37.
+* C. C. Chang and H. J. Keisler, _Model Theory_, §6.1.
+* D. Marker, _Model Theory: An Introduction_, Exercise 4.5.37.
 -/
 
 public section
@@ -56,8 +60,8 @@ universe w w'
 variable {L : Language} {ι : Type*} {M : ι → Type*} [∀ i, L.Structure (M i)]
   {U : Ultrafilter ι}
 
-/-- **Countable saturation of ultraproducts.** Along an ultrafilter that is not countably
-complete, a countable set of formulas with parameters `a` from the ultraproduct, finitely
+/-- *Countable saturation of ultraproducts.* Along an ultrafilter that is not countably
+complete, a countable set of formulas with parameters {lean}`a` from the ultraproduct, finitely
 satisfiable in the ultraproduct, is realized in the ultraproduct. -/
 theorem exists_realize_of_countable (hU : ¬CountableInterFilter (U : Filter ι)) {α β : Type*}
     (a : α → (U : Filter ι).Product M) (Φ : Set (L.Formula (α ⊕ β))) (hΦ : Φ.Countable)
@@ -98,8 +102,8 @@ theorem exists_realize_of_countable (hU : ¬CountableInterFilter (U : Filter ι)
   exact (realize_sum_elim_iff a (φ k) fun b i => y i b).2 <|
     ((hD k).and (Filter.eventually_mem_set.2 (hJU k))).mono fun i hi => hy k i hi.2 hi.1
 
-/-- **Keisler's theorem.** Over a countable language, an ultraproduct along an ultrafilter that
-is not countably complete is `ℵ₁`-saturated. -/
+/-- *Keisler's theorem.* Over a countable language, an ultraproduct along an ultrafilter that
+is not countably complete is {lean}`ℵ₁`-saturated. -/
 theorem isSaturated_aleph_one_product [Countable L.Symbols] {ι : Type w'} (U : Ultrafilter ι)
     (hU : ¬CountableInterFilter (U : Filter ι)) (M : ι → Type w) [∀ i, L.Structure (M i)] :
     L.IsSaturated (aleph.{max w' w} 1) ((U : Filter ι).Product M) := by
@@ -140,7 +144,7 @@ theorem isSaturated_aleph_one_product [Countable L.Symbols] {ι : Type w'} (U : 
       exact (hf σ x).2 (hx σ hσ)
   exact ⟨x, (Theory.CompleteType.eq_of_subset fun σ h => (hf σ x).1 (hx _ ⟨σ, h, rfl⟩)).symm⟩
 
-/-- A nonprincipal ultrafilter on a countable type gives an `ℵ₁`-saturated ultraproduct over a
+/-- A nonprincipal ultrafilter on a countable type gives an {lean}`ℵ₁`-saturated ultraproduct over a
 countable language. -/
 theorem isSaturated_aleph_one_product_of_le_cofinite [Countable L.Symbols] {ι : Type w'}
     [Countable ι] (U : Ultrafilter ι) (hU : (U : Filter ι) ≤ cofinite) (M : ι → Type w)

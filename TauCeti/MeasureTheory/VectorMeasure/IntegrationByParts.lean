@@ -8,17 +8,21 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.Prod
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+
 /-!
 # Distributional differentiation of cumulative vector measures
 
-The cumulative function `x ↦ ν (Iic x)` of a vector measure of finite variation has
-measure-valued distributional derivative `ν`. We express this through integration by parts
-against compactly supported continuously differentiable scalar functions. Atoms are included:
-no continuity of the cumulative function or absolute continuity of `ν` is required.
+The cumulative function {forward_lean}`fun (x : ℝ) ↦ (ν : Set ℝ → ℝ) (Set.Iic x)` of a vector
+measure of finite variation has measure-valued distributional derivative $`\nu`. We express this
+through integration by parts against compactly supported continuously differentiable scalar
+functions. Atoms are included: no continuity of the cumulative function or absolute continuity of
+$`\nu` is required.
 
-The proof combines Mathlib's `VectorMeasure.integral_integral_smul_swap` with its
-`HasCompactSupport.integral_Ioi_deriv_eq` fundamental theorem of calculus on a half-line.
-This is the bridge between cumulative measures and weak derivatives for one-dimensional
+The proof combines Mathlib's
+{name (full := MeasureTheory.VectorMeasure.integral_integral_smul_swap)}`VectorMeasure.integral_integral_smul_swap`
+with its {name}`HasCompactSupport.integral_Ioi_deriv_eq` fundamental theorem of calculus on a
+half-line. This is the bridge between cumulative measures and weak derivatives for one-dimensional
 functions of bounded variation.
 
 ## References

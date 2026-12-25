@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.BackAndForth.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Back-and-forth equivalence from extension pairs
 
-Mathlib's `Language.IsExtensionPair M N` says that every finitely generated partial equivalence
-from `M` to `N` extends to any given element of `M`. In a relational language a pair of tuples with
-the same atomic type is the same thing as a finite partial equivalence, so when `M`, `N` form an
-extension pair in both directions, the pairs of tuples with the same atomic type form a tuple
-back-and-forth system. Consequently atomic-type agreement already gives back-and-forth
-equivalence at every ordinal level: the back-and-forth hierarchy between such structures
-collapses at level zero.
+Mathlib's {name (full := FirstOrder.Language.IsExtensionPair)}`Language.IsExtensionPair` $`M` $`N`
+says that every finitely generated partial equivalence from $`M` to $`N` extends to any given
+element of $`M`. In a relational language a pair of tuples with the same atomic type is the same
+thing as a finite partial equivalence, so when $`M`, $`N` form an extension pair in both directions,
+the pairs of tuples with the same atomic type form a tuple back-and-forth system. Consequently
+atomic-type agreement already gives back-and-forth equivalence at every ordinal level: the
+back-and-forth hierarchy between such structures collapses at level zero.
 
-This applies to dense linear orders without endpoints (Mathlib's `dlo_isExtensionPair`), and to
+This applies to dense linear orders without endpoints (Mathlib's
+{name (scope := "Mathlib.ModelTheory.Order")}`FirstOrder.Language.dlo_isExtensionPair`), and to
 countably generated ultrahomogeneous structures (Mathlib's
-`isUltrahomogeneous_iff_IsExtensionPair`).
-No countability or nonemptiness is assumed; the agreement on nullary relations needed by the
-empty tuples is carried by the given pair of tuples.
+{name (scope := "Mathlib.ModelTheory.Fraisse")}`FirstOrder.Language.isUltrahomogeneous_iff_IsExtensionPair`).
+No countability or nonemptiness is assumed; the agreement on nullary relations needed by the empty
+tuples is carried by the given pair of tuples.
 
 ## Main results
 
-* `TauCeti.SameAtomicType.exists_snoc_of_isExtensionPair`: matching one-point extensions.
-* `TauCeti.isExtensionPair_iff_forall_exists_snoc`: conversely, matching one-point extensions of
-  tuples give an extension pair.
-* `TauCeti.isTupleBFSystem_sameAtomicType`: the atomic-type pairs form a tuple back-and-forth
-  system.
-* `TauCeti.SameAtomicType.bfEquiv_of_isExtensionPair`: atomic-type agreement implies
+* {forward}`TauCeti.SameAtomicType.exists_snoc_of_isExtensionPair`: matching one-point extensions.
+* {forward}`TauCeti.isExtensionPair_iff_forall_exists_snoc`: conversely, matching one-point
+  extensions of tuples give an extension pair.
+* {forward}`TauCeti.isTupleBFSystem_sameAtomicType`: the atomic-type pairs form a tuple
+  back-and-forth system.
+* {forward}`TauCeti.SameAtomicType.bfEquiv_of_isExtensionPair`: atomic-type agreement implies
   back-and-forth equivalence at every level.
 -/
 
@@ -50,8 +54,9 @@ namespace SameAtomicType
 
 variable {n : ℕ} {a : Fin n → M} {b : Fin n → N}
 
-/-- If every finitely generated partial equivalence from `M` to `N` extends to each element of
-`M`, then tuples with the same atomic type have matching one-point extensions on the `M` side. -/
+/-- If every finitely generated partial equivalence from {lean}`M` to {lean}`N` extends to each
+element of {lean}`M`, then tuples with the same atomic type have matching one-point extensions on
+the {lean}`M` side. -/
 theorem exists_snoc_of_isExtensionPair (h : SameAtomicType (L := L) a b)
     (hMN : L.IsExtensionPair M N) (x : M) :
     ∃ y : N, SameAtomicType (L := L) (snoc a x) (snoc b y) := by
@@ -71,9 +76,9 @@ theorem exists_snoc_of_isExtensionPair (h : SameAtomicType (L := L) a b)
 
 end SameAtomicType
 
-/-- In a relational language, `M`, `N` form an extension pair exactly when tuples with the same
-atomic type always have matching one-point extensions on the `M` side. This is how the extension
-property is checked for concrete structures, one new element at a time. -/
+/-- In a relational language, {lean}`M`, {lean}`N` form an extension pair exactly when tuples with
+the same atomic type always have matching one-point extensions on the {lean}`M` side. This is how
+the extension property is checked for concrete structures, one new element at a time. -/
 theorem isExtensionPair_iff_forall_exists_snoc :
     L.IsExtensionPair M N ↔ ∀ {n : ℕ} {a : Fin n → M} {b : Fin n → N},
       SameAtomicType (L := L) a b → ∀ x : M, ∃ y : N,
@@ -91,9 +96,9 @@ theorem isExtensionPair_iff_forall_exists_snoc :
     (fun i => c i.castSucc) (fun i => by simpa only [snoc_castSucc] using hc i.castSucc)
     (fun i => by simpa only [snoc_castSucc, Function.comp_apply] using he i.castSucc)
 
-/-- When `M` and `N` form an extension pair in both directions and their empty tuples agree (that
-is, on the nullary relations), the pairs of tuples with the same atomic type form a tuple
-back-and-forth system. -/
+/-- When {lean}`M` and {lean}`N` form an extension pair in both directions and their empty tuples
+agree (that is, on the nullary relations), the pairs of tuples with the same atomic type form a
+tuple back-and-forth system. -/
 theorem isTupleBFSystem_sameAtomicType (hMN : L.IsExtensionPair M N)
     (hNM : L.IsExtensionPair N M)
     (h₀ : SameAtomicType (L := L) (Fin.elim0 : Fin 0 → M) (Fin.elim0 : Fin 0 → N)) :
@@ -106,8 +111,8 @@ theorem isTupleBFSystem_sameAtomicType (hMN : L.IsExtensionPair M N)
     obtain ⟨x, hx⟩ := h.symm.exists_snoc_of_isExtensionPair hNM y
     exact ⟨x, hx.symm⟩
 
-/-- When `M` and `N` form an extension pair in both directions, atomic-type agreement implies
-back-and-forth equivalence at every ordinal level. -/
+/-- When {lean}`M` and {lean}`N` form an extension pair in both directions, atomic-type agreement
+implies back-and-forth equivalence at every ordinal level. -/
 theorem SameAtomicType.bfEquiv_of_isExtensionPair {n : ℕ} {a : Fin n → M} {b : Fin n → N}
     (h : SameAtomicType (L := L) a b)
     (hMN : L.IsExtensionPair M N) (hNM : L.IsExtensionPair N M) (α : Ordinal.{o}) :

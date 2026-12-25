@@ -7,20 +7,27 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of finite infima and suprema, and of a maximizing index
 
-Mathlib's `Mathlib.MeasureTheory.Order.Lattice` proves `Finset.measurable_sup'` for a nonempty
-finite supremum in the function lattice `δ → α`, but omits the dual nonempty finite infimum lemma
-`Finset.measurable_inf'` and the general pointwise forms `fun x ↦ s.inf' hs fun i ↦ f i x` and
-`fun x ↦ s.sup' hs fun i ↦ f i x`. This file supplies those `fun_prop` lemmas under the minimal
-semilattice measurability classes `MeasurableInf₂` and `MeasurableSup₂`.
+Mathlib's {module}`Mathlib.MeasureTheory.Order.Lattice` proves {name}`Finset.measurable_sup'` for a
+nonempty finite supremum in the function lattice $`\delta \to \alpha`, but omits the dual nonempty
+finite infimum lemma {forward}`Finset.measurable_inf'` and the general pointwise forms
+{lean}`fun {ι δ α : Type} [SemilatticeInf α] (s : Finset ι) (hs : s.Nonempty) (f : ι → δ → α) (x : δ) ↦ s.inf' hs fun i ↦ f i x`
+and
+{lean}`fun {ι δ α : Type} [SemilatticeSup α] (s : Finset ι) (hs : s.Nonempty) (f : ι → δ → α) (x : δ) ↦ s.sup' hs fun i ↦ f i x`.
+This file supplies those {tactic}`fun_prop` lemmas under the minimal semilattice measurability
+classes {name}`MeasurableInf₂` and {name}`MeasurableSup₂`.
 
-With a bottom element, the pointwise supremum `x ↦ s.sup (f · x)` of a possibly empty finite
-family is measurable (`Finset.measurable_sup_apply`). For a linear order and `0 < N`, an index
-`m < N` attaining `max_{m < N} fₘ(x)` can be chosen measurably in `x`
-(`TauCeti.exists_measurable_finsetSup_eq`).
+With a bottom element, the pointwise supremum
+{lean}`fun {ι δ α : Type} [SemilatticeSup α] [OrderBot α] (s : Finset ι) (f : ι → δ → α) (x : δ) ↦ s.sup (f · x)`
+of a possibly empty finite family is measurable ({forward}`Finset.measurable_sup_apply`). For a
+linear order and $`0 < N`, an index $`m < N` attaining $`\max_{m < N} f_m(x)` can be chosen
+measurably in $`x` ({forward}`TauCeti.exists_measurable_finsetSup_eq`).
 -/
 
 public section
@@ -65,8 +72,10 @@ theorem measurable_sup'' {ι : Type*} {s : Finset ι} (hs : s.Nonempty) {f : ι 
   ext x
   simp
 
-/-- The pointwise supremum `x ↦ s.sup (f · x)` of finitely many measurable functions is
-measurable. Unlike `Finset.measurable_sup''`, the index set may be empty. -/
+/-- The pointwise supremum
+{lean}`fun {ι δ α : Type} [SemilatticeSup α] [OrderBot α] (s : Finset ι) (f : ι → δ → α) (x : δ) ↦ s.sup (f · x)`
+of finitely many measurable functions is measurable. Unlike {name}`Finset.measurable_sup''`, the
+index set may be empty. -/
 theorem measurable_sup_apply [OrderBot α] {ι : Type*} (s : Finset ι) {f : ι → δ → α}
     (hf : ∀ i ∈ s, Measurable (f i)) : Measurable fun x ↦ s.sup (f · x) := by
   convert Finset.sup_induction (p := Measurable) (s := s) (f := f) measurable_const
@@ -74,8 +83,9 @@ theorem measurable_sup_apply [OrderBot α] {ι : Type*} (s : Finset ι) {f : ι 
   ext x
   simp
 
-/-- The pointwise supremum `x ↦ s.sup (f · x)` of finitely many a.e.-measurable functions is
-a.e.-measurable. The index set may be empty. -/
+/-- The pointwise supremum
+{lean}`fun {ι δ α : Type} [SemilatticeSup α] [OrderBot α] (s : Finset ι) (f : ι → δ → α) (x : δ) ↦ s.sup (f · x)`
+of finitely many a.e.-measurable functions is a.e.-measurable. The index set may be empty. -/
 theorem aemeasurable_sup_apply [OrderBot α] {ι : Type*} {μ : Measure δ} (s : Finset ι)
     {f : ι → δ → α} (hf : ∀ i ∈ s, AEMeasurable (f i) μ) :
     AEMeasurable (fun x ↦ s.sup (f · x)) μ := by
@@ -92,9 +102,10 @@ namespace TauCeti
 
 variable {δ α : Type*} [MeasurableSpace δ] [MeasurableSpace α]
 
-/-- **A measurable maximizing index.** For `0 < N` and measurable `fₘ : δ → α`, `m < N`, with
-values in a linear order, an index `m < N` attaining the maximum `max_{m < N} fₘ(x)` can be chosen
-measurably in `x`. It is the last such index, chosen by `Nat.findGreatest`. -/
+/-- *A measurable maximizing index.* For $`0 < N` and measurable $`f_m : \delta \to \alpha`,
+$`m < N`, with values in a linear order, an index $`m < N` attaining the maximum
+$`\max_{m < N} f_m(x)` can be chosen measurably in $`x`. It is the last such index, chosen by
+{name}`Nat.findGreatest`. -/
 theorem exists_measurable_finsetSup_eq [LinearOrder α] [OrderBot α] [MeasurableSup₂ α]
     [MeasurableEq α] {N : ℕ} (hN : 0 < N) {f : ℕ → δ → α} (hf : ∀ m < N, Measurable (f m)) :
     ∃ ψ : δ → Fin N, Measurable ψ ∧ ∀ x, f (ψ x) x = (Finset.range N).sup (f · x) := by

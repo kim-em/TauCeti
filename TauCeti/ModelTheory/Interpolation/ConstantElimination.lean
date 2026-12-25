@@ -8,6 +8,8 @@ module
 public import TauCeti.ModelTheory.Infinitary.Polarity
 public import TauCeti.ModelTheory.Infinitary.Satisfiability
 
+set_option doc.verso true
+
 /-!
 # Polarity-preserving elimination of constants from separators
 
@@ -26,15 +28,17 @@ finite, countable, satisfiable, or relational.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, §4.2.
-* E. G. K. López-Escobar, *An interpolation theorem for denumerably long formulas*,
-  Fundamenta Mathematicae **57** (1965), 253–272.
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, §4.2.
+* E. G. K. López-Escobar, _An interpolation theorem for denumerably long formulas_,
+  Fundamenta Mathematicae *57* (1965), 253–272.
 * The finite elimination argument follows the constant-abstraction method of
-  `cameronfreer/infinitary-logic`, checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  `InfinitaryLogic/Methods/Interpolation/ConstantElimination.lean`, supplying the witness- and
-  constant-elimination steps for `TauCeti.ModelTheory.Interpolation.Lyndon` and
-  `TauCeti.ModelTheory.Interpolation.Malitz`. Here both signed occurrence sets are preserved
-  exactly, constants may have any index type, and universes are arbitrary.
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic), checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  [InfinitaryLogic/Methods/Interpolation/ConstantElimination.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/Interpolation/ConstantElimination.lean),
+  supplying the witness- and constant-elimination steps for
+  {module -checked}`TauCeti.ModelTheory.Interpolation.Lyndon` and
+  {module -checked}`TauCeti.ModelTheory.Interpolation.Malitz`. Here both signed occurrence sets are
+  preserved exactly, constants may have any index type, and universes are arbitrary.
 -/
 
 public section
@@ -117,9 +121,9 @@ theorem entails_ex_abstractConst_separator {Γ Δ : L[[γ]].Theoryω}
   exact hr
 
 omit [DecidableEq γ] in
-/-- **Existential instantiation.** If `Γ` entails `∃ x, φ x`, then a consequence of `Γ` together
-with the instance `φ c` at a constant `c` occurring neither in `Γ`, nor in `φ`, nor in the
-consequence, already follows from `Γ`. -/
+/-- *Existential instantiation.* If {lean}`Γ` entails $`\exists x, \varphi(x)`, then a consequence
+of {lean}`Γ` together with the instance $`\varphi c` at a constant {lean}`c` occurring neither in
+{lean}`Γ`, nor in {lean}`φ`, nor in the consequence, already follows from {lean}`Γ`. -/
 theorem Entails.of_insert_inst {Γ : L[[γ]].Theoryω} {φ : L[[γ]].BoundedFormulaω Empty 1}
     {θ : L[[γ]].Sentenceω} {c : γ} (hcΓ : ∀ ψ ∈ Γ, c ∉ ψ.constantSupport)
     (hcφ : c ∉ φ.constantSupport) (hcθ : c ∉ θ.constantSupport) (hex : Γ.Entails φ.ex)
@@ -153,8 +157,8 @@ theorem Entails.of_insert_inst {Γ : L[[γ]].Theoryω} {φ : L[[γ]].BoundedForm
   exact (θ.realize_congr_of_eqOn_constantSupport
     (fun d hd => Function.update_of_ne (by rintro rfl; exact hcθ hd) m e) _ _).1 hθ
 
-/-- **Substitution of an equal term.** If `Γ` entails `t = c` and `θ`, it entails the instance of
-`θ` at `t` in place of the constant `c`. -/
+/-- *Substitution of an equal term.* If {lean}`Γ` entails $`t = c` and {lean}`θ`, it entails the
+instance of {lean}`θ` at {lean}`t` in place of the constant {lean}`c`. -/
 theorem Entails.inst_abstractConst {Γ : L[[γ]].Theoryω} {θ : L[[γ]].Sentenceω}
     {t : L[[γ]].Term (Empty ⊕ Fin 0)} {c : γ} (ht : Γ.Entails (equal t (L.con c).term))
     (h : Γ.Entails θ) : Γ.Entails ((abstractConst c θ).inst t) := by
@@ -172,9 +176,10 @@ theorem Entails.inst_abstractConst {Γ : L[[γ]].Theoryω} {θ : L[[γ]].Sentenc
   rw [hS] at hθ ⊢
   rwa [realize_inst_abstractConst, htc, Function.update_eq_self]
 
-/-- **Substitution for a fresh constant.** If a constant `c` occurs neither in `Δ` nor in `φ`, and
-`Δ` entails `φ t`, then a consequence `θ` of `Δ` together with `φ c` gives the consequence of `Δ`
-obtained by substituting `t` for `c` in `θ`. -/
+/-- *Substitution for a fresh constant.* If a constant {lean}`c` occurs neither in {lean}`Δ` nor in
+{lean}`φ`, and {lean}`Δ` entails $`\varphi t`, then a consequence {lean}`θ` of {lean}`Δ` together
+with $`\varphi c` gives the consequence of {lean}`Δ` obtained by substituting {lean}`t` for
+{lean}`c` in {lean}`θ`. -/
 theorem Entails.inst_abstractConst_of_insert_inst {Δ : L[[γ]].Theoryω}
     {φ : L[[γ]].BoundedFormulaω Empty 1} {θ : L[[γ]].Sentenceω} {t : L[[γ]].Term (Empty ⊕ Fin 0)}
     {c : γ} (hcΔ : ∀ ψ ∈ Δ, c ∉ ψ.constantSupport) (hcφ : c ∉ φ.constantSupport)

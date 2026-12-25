@@ -9,20 +9,23 @@ public import TauCeti.ModelTheory.RelationalConfiguration.Relabel
 public import TauCeti.MeasureTheory.Constructions.Polish.Analytic
 public import Mathlib.GroupTheory.GroupAction.Blocks
 import TauCeti.GroupTheory.GroupAction.Orbit.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism of relational configurations
 
-For a relational language `L`, two configurations on a carrier `V` are isomorphic when the
+For a relational language $`L`, two configurations on a carrier $`V` are isomorphic when the
 structures they decode to are isomorphic. This is the equivalence relation whose classes are
 counted when one counts the models of a sentence on a fixed carrier.
 
-Relabelling a configuration by a permutation of `V` transports its decoded structure along that
+Relabelling a configuration by a permutation of $`V` transports its decoded structure along that
 permutation, and every isomorphism of decoded structures is such a relabelling. So isomorphism is
-the orbit relation of the action of `Equiv.Perm V`, the *logic action*, on every carrier, finite
-or infinite. Structures on different carriers, transported to `V` with `Equiv.encodeVia`, are
-isomorphic exactly when their encodings are, and relabelling along a bijection of carriers
-preserves and reflects isomorphism.
+the orbit relation of the action of {forward_lean}`Equiv.Perm V`, the _logic action_, on every
+carrier, finite or infinite. Structures on different carriers, transported to $`V` with
+{name}`Equiv.encodeVia`, are isomorphic exactly when their encodings are, and relabelling along a
+bijection of carriers preserves and reflects isomorphism.
 
 On a finite carrier the permutation group is finite and acts continuously, so the graph of
 isomorphism is a finite union of graphs of continuous maps. It is therefore closed, and Borel in
@@ -32,63 +35,63 @@ every language, and with countably many relation symbols the orbit relation, hen
 isomorphism, is analytic. The stabilizer of a configuration is the automorphism group of its
 decoded structure.
 
-A set of configurations is *isomorphism invariant* when it contains every configuration
-isomorphic to one of its members. Equivalently, every permutation of the carrier maps it into
-itself (Mathlib's `MulAction.IsInvariantBlock` for the logic action), or it equals its saturation
-`Quotient.mk _ ⁻¹' (Quotient.mk _ '' A)` under isomorphism. The range of every map into
-configurations that is equivariant for the logic action is isomorphism invariant.
+A set of configurations is _isomorphism invariant_ when it contains every configuration isomorphic
+to one of its members. Equivalently, every permutation of the carrier maps it into itself (Mathlib's
+{name}`MulAction.IsInvariantBlock` for the logic action), or it equals its saturation
+{forward_lean}`Quotient.mk _ ⁻¹' (Quotient.mk _ '' A)` under isomorphism. The range of every map
+into configurations that is equivariant for the logic action is isomorphism invariant.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.isoSetoid L V` — isomorphism of decoded structures, as a setoid
-  on the configurations on `V`.
-* `TauCeti.RelationalConfiguration.classIso K` — isomorphism restricted to a class `K` of
-  configurations.
-* `TauCeti.RelationalConfiguration.IsomorphismInvariant` — a set of configurations closed under
-  isomorphism.
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid` applied to $`L` and $`V` — isomorphism of
+  decoded structures, as a setoid on the configurations on $`V`.
+* {forward}`TauCeti.RelationalConfiguration.classIso` applied to $`K` — isomorphism restricted to a
+  class $`K` of configurations.
+* {forward}`TauCeti.RelationalConfiguration.IsomorphismInvariant` — a set of configurations closed
+  under isomorphism.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.isoSetoid_iff_exists_perm_smul_eq` and
-  `TauCeti.RelationalConfiguration.isoSetoid_eq_orbitRel` — isomorphism is the orbit relation of
-  the relabelling action of `Equiv.Perm V`;
-* `TauCeti.RelationalConfiguration.orbit_eq_setOf_isoSetoid` — the orbit of a configuration is its
-  isomorphism class;
-* `TauCeti.RelationalConfiguration.isoSetoid_iff_eq_of_subsingleton` — on a carrier with at most
-  one element, isomorphism is equality;
-* `TauCeti.RelationalConfiguration.classIso_apply`,
-  `TauCeti.RelationalConfiguration.classIso_iff_exists_perm_smul_eq`, and
-  `TauCeti.RelationalConfiguration.comap_inclusion_classIso` — basic API for isomorphism restricted
-  to a class;
-* `Equiv.isoSetoid_encodeVia_iff` — encodings of two structures on a common carrier are
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_iff_exists_perm_smul_eq` and
+  {forward}`TauCeti.RelationalConfiguration.isoSetoid_eq_orbitRel` — isomorphism is the orbit
+  relation of the relabelling action of {forward_lean}`Equiv.Perm V`;
+* {forward}`TauCeti.RelationalConfiguration.orbit_eq_setOf_isoSetoid` — the orbit of a configuration
+  is its isomorphism class;
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_iff_eq_of_subsingleton` — on a carrier with at
+  most one element, isomorphism is equality;
+* {forward}`TauCeti.RelationalConfiguration.classIso_apply`,
+  {forward}`TauCeti.RelationalConfiguration.classIso_iff_exists_perm_smul_eq`, and
+  {forward}`TauCeti.RelationalConfiguration.comap_inclusion_classIso` — basic API for isomorphism
+  restricted to a class;
+* {forward}`Equiv.isoSetoid_encodeVia_iff` — encodings of two structures on a common carrier are
   isomorphic exactly when the structures are;
-* `TauCeti.RelationalConfiguration.isoSetoid_relabel_iff` — relabelling along a bijection of
-  carriers preserves and reflects isomorphism;
-* `TauCeti.RelationalConfiguration.isClosed_setOf_isoSetoid` and
-  `TauCeti.RelationalConfiguration.measurableSet_setOf_isoSetoid` — on a finite carrier the graph
-  of isomorphism is closed and Borel;
-* `TauCeti.RelationalConfiguration.analyticSet_setOf_orbitRel` and
-  `TauCeti.RelationalConfiguration.analyticSet_setOf_isoSetoid` — on a countable carrier, with
-  countably many relation symbols, the orbit relation of the logic action is analytic for every
+* {forward}`TauCeti.RelationalConfiguration.isoSetoid_relabel_iff` — relabelling along a bijection
+  of carriers preserves and reflects isomorphism;
+* {forward}`TauCeti.RelationalConfiguration.isClosed_setOf_isoSetoid` and
+  {forward}`TauCeti.RelationalConfiguration.measurableSet_setOf_isoSetoid` — on a finite carrier the
+  graph of isomorphism is closed and Borel;
+* {forward}`TauCeti.RelationalConfiguration.analyticSet_setOf_orbitRel` and
+  {forward}`TauCeti.RelationalConfiguration.analyticSet_setOf_isoSetoid` — on a countable carrier,
+  with countably many relation symbols, the orbit relation of the logic action is analytic for every
   language, and so is the graph of isomorphism;
-* `TauCeti.RelationalConfiguration.isomorphismInvariant_iff_isInvariantBlock` and
-  `TauCeti.RelationalConfiguration.isomorphismInvariant_iff_preimage_image_quotientMk` —
+* {forward}`TauCeti.RelationalConfiguration.isomorphismInvariant_iff_isInvariantBlock` and
+  {forward}`TauCeti.RelationalConfiguration.isomorphismInvariant_iff_preimage_image_quotientMk` —
   isomorphism invariance is invariance under the logic action, and is equality with the
   saturation;
-* `TauCeti.RelationalConfiguration.IsomorphismInvariant.isFixedBlock` — every
+* {forward}`TauCeti.RelationalConfiguration.IsomorphismInvariant.isFixedBlock` — every
   isomorphism-invariant set is a fixed block of the logic action;
-* `TauCeti.RelationalConfiguration.IsomorphismInvariant.image` — a bijection of coding spaces
-  that preserves and reflects isomorphism carries invariant sets to invariant sets;
-* `TauCeti.RelationalConfiguration.analyticSet_iUnion_smul` — on a countable carrier the
+* {forward}`TauCeti.RelationalConfiguration.IsomorphismInvariant.image` — a bijection of coding
+  spaces that preserves and reflects isomorphism carries invariant sets to invariant sets;
+* {forward}`TauCeti.RelationalConfiguration.analyticSet_iUnion_smul` — on a countable carrier the
   saturation of an analytic set under the logic action is analytic, for every language;
-* `TauCeti.RelationalConfiguration.mem_stabilizer_iff` — the stabilizer of a configuration is the
-  automorphism group of its decoded structure.
+* {forward}`TauCeti.RelationalConfiguration.mem_stabilizer_iff` — the stabilizer of a configuration
+  is the automorphism group of its decoded structure.
 
 ## References
 
-* Su Gao, *Invariant Descriptive Set Theory*, the logic action of the permutation group on the
+* Su Gao, _Invariant Descriptive Set Theory_, the logic action of the permutation group on the
   space of countable structures.
-* Alexander S. Kechris, *Classical Descriptive Set Theory*.
+* Alexander S. Kechris, _Classical Descriptive Set Theory_.
 -/
 
 public section
@@ -104,7 +107,7 @@ namespace TauCeti.RelationalConfiguration
 variable {L : Language.{u, v}} [L.IsRelational] {V : Type w}
 
 variable (L V) in
-/-- Isomorphism of decoded structures, as a setoid on the configurations on `V`: two
+/-- Isomorphism of decoded structures, as a setoid on the configurations on {lean}`V`: two
 configurations are related when the structures they decode to are isomorphic. -/
 def isoSetoid : Setoid (RelationalConfiguration L V) where
   r c d := Nonempty (@Language.Equiv L V V c.toStructure d.toStructure)
@@ -119,12 +122,12 @@ theorem isoSetoid_apply {c d : RelationalConfiguration L V} :
     isoSetoid L V c d ↔ Nonempty (@Language.Equiv L V V c.toStructure d.toStructure) :=
   Iff.rfl
 
-/-- Relabelling by `σ` encodes the decoded structure transported along `σ`. -/
+/-- Relabelling by {lean}`σ` encodes the decoded structure transported along {lean}`σ`. -/
 theorem perm_smul_eq_encodeVia (σ : Equiv.Perm V) (c : RelationalConfiguration L V) :
     σ • c = @Equiv.encodeVia L V V c.toStructure σ := by
   rw [← relabel_perm, relabel_eq_encodeVia]
 
-/-- Relabelling by `σ` decodes to the structure transported along `σ`. -/
+/-- Relabelling by {lean}`σ` decodes to the structure transported along {lean}`σ`. -/
 @[simp]
 theorem toStructure_perm_smul (σ : Equiv.Perm V) (c : RelationalConfiguration L V) :
     (σ • c).toStructure = @Equiv.inducedStructure L V V c.toStructure σ := by
@@ -163,7 +166,7 @@ theorem isoSetoid_iff_eq_of_subsingleton [Subsingleton V] {c d : RelationalConfi
   refine ⟨fun ⟨σ, hσ⟩ => ?_, fun h => ⟨1, by rw [one_smul, h]⟩⟩
   rwa [Subsingleton.elim σ 1, one_smul] at hσ
 
-/-- **The logic action.** Isomorphism of configurations is the orbit relation of the relabelling
+/-- *The logic action.* Isomorphism of configurations is the orbit relation of the relabelling
 action of the permutations of the carrier. -/
 theorem isoSetoid_eq_orbitRel :
     isoSetoid L V = MulAction.orbitRel (Equiv.Perm V) (RelationalConfiguration L V) := by
@@ -181,10 +184,10 @@ section ClassIso
 
 variable {α : Type w} {K A : Set (RelationalConfiguration L α)}
 
-/-- **Isomorphism restricted to a class.** For a set `K` of configurations on `α`, two members of
-`K` are related when their decoded structures are isomorphic: the pullback of `isoSetoid L α`
-along the inclusion of `K`. It is an abbreviation, so results stated for that pullback apply to
-it. -/
+/-- *Isomorphism restricted to a class.* For a set {lean}`K` of configurations on {lean}`α`, two
+members of {lean}`K` are related when their decoded structures are isomorphic: the pullback of
+{lean}`isoSetoid L α` along the inclusion of {lean}`K`. It is an abbreviation, so results stated for
+that pullback apply to it. -/
 abbrev classIso (K : Set (RelationalConfiguration L α)) : Setoid K :=
   (isoSetoid L α).comap Subtype.val
 
@@ -264,7 +267,7 @@ omit [L.IsRelational] in
 /-- On a countable carrier, in a vocabulary with countably many relation symbols, the orbit
 relation of the logic action is analytic, for every language: the permutation group of the
 discrete carrier is Polish and acts continuously on the Polish coding space
-(`MeasureTheory.analyticSet_setOf_orbitRel`). -/
+({name}`MeasureTheory.analyticSet_setOf_orbitRel`). -/
 theorem analyticSet_setOf_orbitRel [∀ n, Countable (L.Relations n)] [Countable V] :
     AnalyticSet {p : RelationalConfiguration L V × RelationalConfiguration L V |
       MulAction.orbitRel (Equiv.Perm V) _ p.1 p.2} := by
@@ -282,14 +285,14 @@ theorem analyticSet_setOf_isoSetoid [∀ n, Countable (L.Relations n)] [Countabl
 
 /-! ### Isomorphism-invariant sets -/
 
-/-- A set of configurations is **isomorphism invariant** when it contains every configuration
+/-- A set of configurations is *isomorphism invariant* when it contains every configuration
 isomorphic to one of its members. -/
 def IsomorphismInvariant (A : Set (RelationalConfiguration L V)) : Prop :=
   ∀ ⦃c d⦄, isoSetoid L V c d → c ∈ A → d ∈ A
 
 variable {A B : Set (RelationalConfiguration L V)}
 
-/-- Unfolding lemma for `IsomorphismInvariant`. -/
+/-- Unfolding lemma for {name}`IsomorphismInvariant`. -/
 theorem isomorphismInvariant_iff :
     IsomorphismInvariant A ↔ ∀ ⦃c d⦄, isoSetoid L V c d → c ∈ A → d ∈ A :=
   Iff.rfl
@@ -299,7 +302,7 @@ theorem IsomorphismInvariant.mem_iff (hA : IsomorphismInvariant A)
     {c d : RelationalConfiguration L V} (h : isoSetoid L V c d) : c ∈ A ↔ d ∈ A :=
   ⟨hA h, hA ((isoSetoid L V).symm h)⟩
 
-/-- **Isomorphism invariance is invariance under the logic action**: a set of configurations is
+/-- *Isomorphism invariance is invariance under the logic action*: a set of configurations is
 isomorphism invariant exactly when every permutation of the carrier maps it into itself. -/
 theorem isomorphismInvariant_iff_isInvariantBlock :
     IsomorphismInvariant A ↔ MulAction.IsInvariantBlock (Equiv.Perm V) A := by
@@ -410,7 +413,7 @@ theorem IsomorphismInvariant.image_relabel {W : Type w'} (hA : IsomorphismInvari
 omit [L.IsRelational] in
 /-- On a countable carrier the saturation of an analytic set of configurations under the logic
 action is analytic, for every language: the permutation group of the discrete carrier is Polish
-and acts continuously (`MeasureTheory.AnalyticSet.iUnion_smul`). -/
+and acts continuously ({name}`MeasureTheory.AnalyticSet.iUnion_smul`). -/
 theorem analyticSet_iUnion_smul [Countable V] (hA : AnalyticSet A) :
     AnalyticSet (⋃ σ : Equiv.Perm V, σ • A) := by
   let _ : TopologicalSpace V := ⊥
@@ -419,7 +422,7 @@ theorem analyticSet_iUnion_smul [Countable V] (hA : AnalyticSet A) :
 
 /-! ### Stabilizers -/
 
-/-- **Stabilizers are automorphism groups**: a permutation fixes a configuration under the logic
+/-- *Stabilizers are automorphism groups*: a permutation fixes a configuration under the logic
 action exactly when it is an automorphism of the decoded structure. -/
 theorem mem_stabilizer_iff (c : RelationalConfiguration L V) (σ : Equiv.Perm V) :
     σ ∈ MulAction.stabilizer (Equiv.Perm V) c ↔

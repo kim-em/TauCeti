@@ -7,22 +7,25 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.Countable
 public import TauCeti.ModelTheory.BackAndForth.Karp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential isomorphism of finite structures
 
-In a relational language, a structure potentially isomorphic to a finite structure `M` is
-itself finite: potentially isomorphic structures are elementarily equivalent, and elementary
-equivalence preserves finiteness (`FirstOrder.Language.ElementarilyEquivalent.infinite_iff`).
-Since finite structures are countable, potential isomorphism with a finite structure is
-therefore isomorphism, with no cardinality assumption on the other structure. For infinite
-structures this fails: `ℚ` and `ℝ` are potentially isomorphic dense linear orders but are not
+In a relational language, a structure potentially isomorphic to a finite structure $`M` is itself
+finite: potentially isomorphic structures are elementarily equivalent, and elementary equivalence
+preserves finiteness ({name}`FirstOrder.Language.ElementarilyEquivalent.infinite_iff`). Since finite
+structures are countable, potential isomorphism with a finite structure is therefore isomorphism,
+with no cardinality assumption on the other structure. For infinite structures this fails:
+$`\mathbb{Q}` and $`\mathbb{R}` are potentially isomorphic dense linear orders but are not
 isomorphic.
 
 ## Main results
 
-* `TauCeti.PotentialIso.finite`: potential isomorphism transfers finiteness.
-* `TauCeti.finite_potentialIso_iff_iso`: a structure is potentially isomorphic to a finite
+* {forward}`TauCeti.PotentialIso.finite`: potential isomorphism transfers finiteness.
+* {forward}`TauCeti.finite_potentialIso_iff_iso`: a structure is potentially isomorphic to a finite
   structure exactly when it is isomorphic to it.
 -/
 
@@ -45,7 +48,7 @@ theorem PotentialIso.finite [Finite M] (h : PotentialIso (L := L) M N) : Finite 
       ((h.infEquivAt ℕ).elementarilyEquivalent.infinite_iff.mpr hN)
 
 /-- In a relational language, a structure is potentially isomorphic to a finite structure
-exactly when it is isomorphic to it. No cardinality assumption is made on `N`. -/
+exactly when it is isomorphic to it. No cardinality assumption is made on {lean}`N`. -/
 theorem finite_potentialIso_iff_iso [Finite M] :
     PotentialIso (L := L) M N ↔ Nonempty (M ≃[L] N) := by
   refine ⟨fun h => ?_, fun ⟨e⟩ => e.potentialIso⟩

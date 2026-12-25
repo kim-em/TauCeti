@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.ModelTheory.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence of first-order formulas
 
-Facts about equivalence of bounded formulas modulo a theory (`FirstOrder.Language.Theory.Iff`)
+Facts about equivalence of bounded formulas modulo a theory ({name}`FirstOrder.Language.Theory.Iff`)
 beyond those in Mathlib.
 
 * Equivalence is a congruence for conjunction and disjunction:
-  `FirstOrder.Language.Theory.Iff.inf` and `FirstOrder.Language.Theory.Iff.sup` complement
-  Mathlib's `Theory.Iff.not`, `Theory.Iff.imp`, `Theory.Iff.all` and `Theory.Iff.ex`.
-* Equivalence passes to larger theories (`FirstOrder.Language.Theory.Iff.mono`).
+  {forward}`FirstOrder.Language.Theory.Iff.inf` and {forward}`FirstOrder.Language.Theory.Iff.sup`
+  complement Mathlib's {name (full := FirstOrder.Language.Theory.Iff.not)}`Theory.Iff.not`,
+  {name (full := FirstOrder.Language.Theory.Iff.imp)}`Theory.Iff.imp`,
+  {name (full := FirstOrder.Language.Theory.Iff.all)}`Theory.Iff.all` and
+  {name (full := FirstOrder.Language.Theory.Iff.ex)}`Theory.Iff.ex`.
+* Equivalence passes to larger theories ({forward}`FirstOrder.Language.Theory.Iff.mono`).
 * A formula whose negation is equivalent to one in existential normal form is itself equivalent
   to one in universal normal form
-  (`FirstOrder.Language.Theory.iff_iAlls_not_of_not_iff_iExs`).
+  ({forward}`FirstOrder.Language.Theory.iff_iAlls_not_of_not_iff_iExs`).
 * The prenex rules: a quantifier in one conjunct or disjunct can be moved in front of the
   conjunction or disjunction, once the bound variables of the other side are shifted past the new
-  one (`FirstOrder.Language.BoundedFormula.all_inf_iff_all_inf_liftAt` and its seven variants
-  for `∃`, `⊔` and the right-hand side). These are the steps that bring a formula built from `⊓`,
-  `⊔`, `∀` and `∃` into prenex form.
+  one ({forward}`FirstOrder.Language.BoundedFormula.all_inf_iff_all_inf_liftAt` and its seven
+  variants for $`\exists`, $`\sqcup` and the right-hand side). These are the steps that bring a
+  formula built from $`\sqcap`, $`\sqcup`, $`\forall` and $`\exists` into prenex form.
 * A fictitious existential quantifier, binding a variable that does not occur, can be added in
-  front of a formula (`FirstOrder.Language.BoundedFormula.iff_ex_liftAt`), as Mathlib's
-  `FirstOrder.Language.BoundedFormula.iff_all_liftAt` does for the universal quantifier.
+  front of a formula ({forward}`FirstOrder.Language.BoundedFormula.iff_ex_liftAt`), as Mathlib's
+  {name}`FirstOrder.Language.BoundedFormula.iff_all_liftAt` does for the universal quantifier.
 -/
 
 public section
@@ -59,8 +65,9 @@ end Theory.Iff
 
 namespace Theory
 
-/-- If the negation of `φ` is equivalent over `T` to a formula in existential normal form
-`θ.iExs γ`, then `φ` is equivalent over `T` to the universal normal form `θ.not.iAlls γ`. -/
+/-- If the negation of {lean}`φ` is equivalent over {lean}`T` to a formula in existential normal
+form {lean}`θ.iExs γ`, then {lean}`φ` is equivalent over {lean}`T` to the universal normal form
+{lean}`θ.not.iAlls γ`. -/
 theorem iff_iAlls_not_of_not_iff_iExs {γ : Type*} [Finite γ] {φ : L.Formula α}
     {θ : L.Formula (α ⊕ γ)} (h : φ.not ⇔[T] θ.iExs γ) : φ ⇔[T] θ.not.iAlls γ :=
   models_formula_iff.2 fun N y => Formula.realize_iff.2 <| by

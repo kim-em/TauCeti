@@ -6,42 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.SequentCalculus.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subformula instances of sets of formulas in the sequent calculus `LK`
+# Subformula instances of sets of formulas in the sequent calculus $`\mathrm{LK}`
 
-The *subformula instances* of a set `S` of first-order formulas are the least set of formulas
-containing `S`, both sides of each of its implications, and every instance `φ[t]` of each of its
-universal formulas `∀'φ`, at an arbitrary term `t`. Since the left and right universal rules put
-instances at new terms into their premises, it is subformula instances rather than literal
-subformulas that a derivation without cuts is confined to.
+The _subformula instances_ of a set $`S` of first-order formulas are the least set of formulas
+containing $`S`, both sides of each of its implications, and every instance $`\varphi[t]` of each of
+its universal formulas $`\forall' \varphi`, at an arbitrary term $`t`. Since the left and right
+universal rules put instances at new terms into their premises, it is subformula instances rather
+than literal subformulas that a derivation without cuts is confined to.
 
-The subformula instances, `TauCeti.SequentCalculus.IsSubformulaInstance`, and the *subformula
-property* `TauCeti.SequentCalculus.LKDerivation.subformula_property` (every formula occurring in a
-derivation of `Γ ⇒ Δ` without cuts is atomic or a subformula instance of a formula of `Γ ∪ Δ`)
-are in `TauCeti.ModelTheory.SequentCalculus.Instance` and
-`TauCeti.ModelTheory.SequentCalculus.Derivation`. This file describes the subformula instances of
-unions, insertions, implications, universal formulas, atomic formulas and `⊥`, so that simp fully
-reduces the subformula instances of a concrete sequent.
+The subformula instances, {name}`TauCeti.SequentCalculus.IsSubformulaInstance`, and the *subformula
+property* {name}`TauCeti.SequentCalculus.LKDerivation.subformula_property` (every formula occurring
+in a derivation of $`\Gamma \Rightarrow \Delta` without cuts is atomic or a subformula instance of a
+formula of $`\Gamma \cup \Delta`) are in {module}`TauCeti.ModelTheory.SequentCalculus.Instance` and
+{module}`TauCeti.ModelTheory.SequentCalculus.Derivation`. This file describes the subformula
+instances of unions, insertions, implications, universal formulas, atomic formulas and $`\bot`, so
+that simp fully reduces the subformula instances of a concrete sequent.
 
 ## Main results
 
-* `TauCeti.SequentCalculus.IsSubformulaInstance.isAtomic_or`: a subformula instance of `T` is
-  atomic or a subformula instance of `S` when every member of `T` is.
-* `TauCeti.SequentCalculus.isSubformulaInstance_union_iff`,
-  `TauCeti.SequentCalculus.isSubformulaInstance_insert_iff`,
-  `TauCeti.SequentCalculus.isSubformulaInstance_singleton_imp_iff`,
-  `TauCeti.SequentCalculus.isSubformulaInstance_singleton_all_iff`,
-  `TauCeti.SequentCalculus.isSubformulaInstance_singleton_iff_of_isAtomic` and
-  `TauCeti.SequentCalculus.isSubformulaInstance_singleton_bot_iff`: the subformula instances
-  of a union, of an insertion, of an implication, of a universal formula, of an atomic formula and
-  of `⊥`.
+* {forward}`TauCeti.SequentCalculus.IsSubformulaInstance.isAtomic_or`: a subformula instance of $`T`
+  is atomic or a subformula instance of $`S` when every member of $`T` is.
+* {forward}`TauCeti.SequentCalculus.isSubformulaInstance_union_iff`,
+  {forward}`TauCeti.SequentCalculus.isSubformulaInstance_insert_iff`,
+  {forward}`TauCeti.SequentCalculus.isSubformulaInstance_singleton_imp_iff`,
+  {forward}`TauCeti.SequentCalculus.isSubformulaInstance_singleton_all_iff`,
+  {forward}`TauCeti.SequentCalculus.isSubformulaInstance_singleton_iff_of_isAtomic` and
+  {forward}`TauCeti.SequentCalculus.isSubformulaInstance_singleton_bot_iff`: the subformula
+  instances of a union, of an insertion, of an implication, of a universal formula, of an atomic
+  formula and of $`\bot`.
 
 ## References
 
-* Samuel R. Buss, *An introduction to proof theory*, in *Handbook of Proof Theory*, Elsevier,
+* Samuel R. Buss, _An introduction to proof theory_, in _Handbook of Proof Theory_, Elsevier,
   1998, Proposition 1.2.4 (the subformula property of cut-free propositional proofs).
-* Jean H. Gallier, *Logic for Computer Science: Foundations of Automatic Theorem Proving*, second
+* Jean H. Gallier, _Logic for Computer Science: Foundations of Automatic Theorem Proving_, second
   edition, Dover, 2015, §5.6 (why the equality rules allow new atomic formulas).
 -/
 
@@ -59,9 +62,9 @@ namespace IsSubformulaInstance
 
 variable {S T : Set (L.Formula α)} {φ : L.Formula α}
 
-/-- A formula that is a subformula instance of `T` is atomic or a subformula instance of `S` when
-every member of `T` is: an atomic formula is neither an implication nor a universal formula, so
-it has no subformula instances besides itself. -/
+/-- A formula that is a subformula instance of {lean}`T` is atomic or a subformula instance of
+{lean}`S` when every member of {lean}`T` is: an atomic formula is neither an implication nor a
+universal formula, so it has no subformula instances besides itself. -/
 theorem isAtomic_or (h : IsSubformulaInstance T φ)
     (hT : ∀ ψ ∈ T, ψ.IsAtomic ∨ IsSubformulaInstance S ψ) :
     φ.IsAtomic ∨ IsSubformulaInstance S φ := by
@@ -89,8 +92,8 @@ theorem isSubformulaInstance_singleton_iff_of_isAtomic {p φ : L.Formula α} (hp
     IsSubformulaInstance {p} φ ↔ φ = p :=
   ⟨fun h => h.mem_of_forall_isAtomic fun _ hψ => hψ ▸ hp, fun h => .mem h⟩
 
-/-- The only subformula instance of `⊥` is `⊥` itself: like an atomic formula, `⊥` is neither an
-implication nor a universal formula. -/
+/-- The only subformula instance of $`\bot` is $`\bot` itself: like an atomic formula, $`\bot` is
+neither an implication nor a universal formula. -/
 @[simp]
 theorem isSubformulaInstance_singleton_bot_iff {φ : L.Formula α} :
     IsSubformulaInstance {(⊥ : L.Formula α)} φ ↔ φ = ⊥ := by
@@ -120,15 +123,15 @@ theorem isSubformulaInstance_union_iff {S T : Set (L.Formula α)} {φ : L.Formul
   | imp_right _ ih => exact ih.imp .imp_right .imp_right
   | all_inst t _ ih => exact ih.imp (.all_inst t) (.all_inst t)
 
-/-- The subformula instances of `insert φ S` are those of `φ` and those of `S`. -/
+/-- The subformula instances of {lean}`insert φ S` are those of {lean}`φ` and those of {lean}`S`. -/
 @[simp]
 theorem isSubformulaInstance_insert_iff {φ χ : L.Formula α} {S : Set (L.Formula α)} :
     IsSubformulaInstance (insert φ S) χ ↔
       IsSubformulaInstance {φ} χ ∨ IsSubformulaInstance S χ := by
   rw [Set.insert_eq, isSubformulaInstance_union_iff]
 
-/-- The subformula instances of an implication `φ → ψ` are the implication itself and the
-subformula instances of `φ` and of `ψ`. -/
+/-- The subformula instances of an implication $`\varphi \to \psi` are the implication itself and
+the subformula instances of {lean}`φ` and of {lean}`ψ`. -/
 @[simp]
 theorem isSubformulaInstance_singleton_imp_iff {φ ψ χ : L.Formula α} :
     IsSubformulaInstance {φ.imp ψ} χ ↔
@@ -147,8 +150,8 @@ theorem isSubformulaInstance_singleton_imp_iff {φ ψ χ : L.Formula α} :
     · exact h.trans (by rintro _ rfl; exact (IsSubformulaInstance.mem rfl).imp_left)
     · exact h.trans (by rintro _ rfl; exact (IsSubformulaInstance.mem rfl).imp_right)
 
-/-- The subformula instances of a universal formula `∀'φ` are the formula itself and the
-subformula instances of its instances `φ[t]`. -/
+/-- The subformula instances of a universal formula {lean}`∀'φ` are the formula itself and the
+subformula instances of its instances $`\varphi[t]`. -/
 @[simp]
 theorem isSubformulaInstance_singleton_all_iff {φ : L.BoundedFormula α 1} {χ : L.Formula α} :
     IsSubformulaInstance {φ.all} χ ↔ χ = φ.all ∨ ∃ t, IsSubformulaInstance {φ.inst ![t]} χ := by

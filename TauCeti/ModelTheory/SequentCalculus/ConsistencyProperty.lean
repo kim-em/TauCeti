@@ -8,56 +8,74 @@ module
 public import TauCeti.ModelTheory.ModelExistence.ConsistencyProperty
 public import TauCeti.ModelTheory.SequentCalculus.Henkin
 public import TauCeti.ModelTheory.SequentCalculus.Structural
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The consistency property of unrefutable sets
 
-A finite set `Γ` of first-order formulas with free variables in `ℕ` is *refutable* when the
-sequent `Γ ⇒ ∅` has a derivation without cuts in the sequent calculus `LK`. This file proves that
-the sets of Henkin sentences of unrefutable finite sets form a consistency property over `L`
-(`TauCeti.SequentCalculus.unrefutableConsistencyProperty`). A member is a set
-`toHenkin '' Γ` of sentences of `L[[ℕ]]`, in which each free variable `c` of `Γ` is read as the
-Henkin constant `L.con c`, such that `Γ ⇒ ∅` has no cut-free derivation. When `L` has countably
-many function and relation symbols, the model existence theorem for consistency properties gives
-every member a model; this is the route to the completeness of the cut-free calculus.
+A finite set $`\Gamma` of first-order formulas with free variables in $`\mathbb{N}` is _refutable_
+when the sequent $`\Gamma \Rightarrow \emptyset` has a derivation without cuts in the sequent
+calculus $`\mathrm{LK}`. This file proves that the sets of Henkin sentences of unrefutable finite
+sets form a consistency property over $`L`
+({forward}`TauCeti.SequentCalculus.unrefutableConsistencyProperty`). A member is a set
+$`\operatorname{toHenkin}(\Gamma)` of sentences of $`L[[\mathbb{N}]]`, in which each free variable
+$`c` of $`\Gamma` is read as the Henkin constant $`\operatorname{con}(c)`, such that
+$`\Gamma \Rightarrow \emptyset` has no cut-free derivation. When $`L` has countably many function
+and relation symbols, the model existence theorem for consistency properties gives every member a
+model; this is the route to the completeness of the cut-free calculus.
 
-Each clause of a consistency property is the contrapositive of a rule of `LK` or of an inversion
-lemma, applied to a cut-free derivation of the enlarged sequent:
+Each clause of a consistency property is the contrapositive of a rule of $`\mathrm{LK}` or of an
+inversion lemma, applied to a cut-free derivation of the enlarged sequent:
 
-* `no_falsum` is the initial sequent with `⊥` in the antecedent, and `no_contradiction` is the
-  identity lemma followed by left implication on `¬φ = φ → ⊥`;
-* `imp` combines inversion of left implication, which turns `Γ, ¬φ ⇒ ∅` into `Γ ⇒ φ`, with left
-  implication, and `not_imp` combines weakening and inversion with right and left implication;
-* `all` is left universal instantiation at the variable `c`, and `not_all` is right universal
-  generalization at a variable `c` free in no formula of `Γ`, which exists because `Γ` is finite;
-* `eq_refl` is reflexivity, `eq_subst` is replacement in atomic formulas, and `eq_name` substitutes
-  a term `t` for a fresh variable `c` in a refutation of `Γ, c = t ⇒ ∅` and closes it by
-  reflexivity;
+* {name (full := FirstOrder.Language.ConsistencyProperty.no_falsum)}`no_falsum` is the initial
+  sequent with $`\bot` in the antecedent, and
+  {name (full := FirstOrder.Language.ConsistencyProperty.no_contradiction)}`no_contradiction` is the
+  identity lemma followed by left implication on $`\neg\varphi = \varphi \to \bot`;
+* {name (full := FirstOrder.Language.ConsistencyProperty.imp)}`imp` combines inversion of left
+  implication, which turns $`\Gamma, \neg\varphi \Rightarrow \emptyset` into
+  $`\Gamma \Rightarrow \varphi`, with left implication, and {name}`not_imp` combines weakening and
+  inversion with right and left implication;
+* {name (full := FirstOrder.Language.ConsistencyProperty.all)}`all` is left universal instantiation
+  at the variable $`c`, and
+  {name (full := FirstOrder.Language.ConsistencyProperty.not_all)}`not_all` is right universal
+  generalization at a variable $`c` free in no formula of $`\Gamma`, which exists because $`\Gamma`
+  is finite;
+* {name (full := FirstOrder.Language.ConsistencyProperty.eq_refl)}`eq_refl` is reflexivity,
+  {name (full := FirstOrder.Language.ConsistencyProperty.eq_subst)}`eq_subst` is replacement in
+  atomic formulas, and {name (full := FirstOrder.Language.ConsistencyProperty.eq_name)}`eq_name`
+  substitutes a term $`t` for a fresh variable $`c` in a refutation of
+  $`\Gamma, c = t \Rightarrow \emptyset` and closes it by reflexivity;
 * the clauses for countable conjunctions and disjunctions hold vacuously, since no Henkin sentence
   is a countable conjunction or disjunction.
 
-The Henkin constant `c` that a quantifier or naming clause introduces is matched with the free
-variable `c` by `BoundedFormula.toHenkin`, which carries the instances of `LK` to the instances of
-consistency properties (`BoundedFormula.toHenkin_inst₁`).
+The Henkin constant $`c` that a quantifier or naming clause introduces is matched with the free
+variable $`c` by
+{name (full := FirstOrder.Language.BoundedFormula.toHenkin)}`BoundedFormula.toHenkin`, which carries
+the instances of $`\mathrm{LK}` to the instances of consistency properties
+({name (full := FirstOrder.Language.BoundedFormula.toHenkin_inst₁)}`BoundedFormula.toHenkin_inst₁`).
 
 ## Main definitions
 
-* `TauCeti.SequentCalculus.unrefutableConsistencyProperty`: the consistency property of the sets
-  of Henkin sentences of finite sets `Γ` for which `Γ ⇒ ∅` has no cut-free derivation.
+* {forward}`TauCeti.SequentCalculus.unrefutableConsistencyProperty`: the consistency property of the
+  sets of Henkin sentences of finite sets $`\Gamma` for which $`\Gamma \Rightarrow \emptyset` has no
+  cut-free derivation.
 
 ## Main results
 
-* `TauCeti.SequentCalculus.mem_unrefutableConsistencyProperty_iff`: the members.
-* `TauCeti.SequentCalculus.image_toHenkin_mem_unrefutableConsistencyProperty_iff`: the set of
-  Henkin sentences of `Γ` is a member exactly when `Γ ⇒ ∅` has no cut-free derivation.
+* {forward}`TauCeti.SequentCalculus.mem_unrefutableConsistencyProperty_iff`: the members.
+* {forward}`TauCeti.SequentCalculus.image_toHenkin_mem_unrefutableConsistencyProperty_iff`: the set
+  of Henkin sentences of $`\Gamma` is a member exactly when $`\Gamma \Rightarrow \emptyset` has no
+  cut-free derivation.
 
 ## References
 
-* R. M. Smullyan, *First-Order Logic*, Springer, 1968, Chapter VI: the unifying principle, under
+* R. M. Smullyan, _First-Order Logic_, Springer, 1968, Chapter VI: the unifying principle, under
   which the sets not refuted by a cut-free analytic calculus form an analytic consistency
   property.
-* H. J. Keisler, *Model Theory for Infinitary Logic*, North-Holland, 1971, and D. Marker,
-  *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, §4.1: consistency
+* H. J. Keisler, _Model Theory for Infinitary Logic_, North-Holland, 1971, and D. Marker,
+  _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, §4.1: consistency
   properties and model existence.
 -/
 
@@ -71,27 +89,27 @@ namespace TauCeti.SequentCalculus
 
 variable {L : Language.{u, v}}
 
-/-- The sets of Henkin sentences of finite sets `Γ` for which `Γ ⇒ ∅` has no cut-free
-derivation. -/
+/-- The sets of Henkin sentences of finite sets $`\Gamma` for which $`\Gamma \Rightarrow \emptyset`
+has no cut-free derivation. -/
 private def unrefutableSets (L : Language.{u, v}) : Set L[[ℕ]].Theoryω :=
   {s | ∃ Γ : Finset (L.Formula ℕ),
     s = toHenkin '' (Γ : Set (L.Formula ℕ)) ∧ ¬∃ d : LKDerivation Γ ∅, d.cutRank = 0}
 
-/-- A formula whose Henkin sentence lies in the Henkin sentences of `Γ` lies in `Γ`. -/
+/-- A formula whose Henkin sentence lies in the Henkin sentences of {lean}`Γ` lies in {lean}`Γ`. -/
 private theorem mem_of_toHenkin_mem {Γ : Finset (L.Formula ℕ)} {χ : L.Formula ℕ}
     (h : χ.toHenkin ∈ toHenkin '' (Γ : Set (L.Formula ℕ))) : χ ∈ Γ :=
   Finset.mem_coe.1 (toHenkin_injective.mem_set_image.1 h)
 
 open Classical in
-/-- Adding the Henkin sentence of `χ` to the Henkin sentences of `Γ` gives a member when
-`Γ, χ ⇒ ∅` has no cut-free derivation. -/
+/-- Adding the Henkin sentence of {lean}`χ` to the Henkin sentences of {lean}`Γ` gives a member when
+$`\Gamma, \chi \Rightarrow \emptyset` has no cut-free derivation. -/
 private theorem insert_mem {Γ : Finset (L.Formula ℕ)} {χ : L.Formula ℕ}
     (h : ¬∃ d : LKDerivation (insert χ Γ) ∅, d.cutRank = 0) :
     insert χ.toHenkin (toHenkin '' (Γ : Set (L.Formula ℕ))) ∈ unrefutableSets L :=
   ⟨insert χ Γ, by rw [Finset.coe_insert, Set.image_insert_eq], h⟩
 
 open Classical in
-/-- Left implication applied to derivations of cut rank `0` has cut rank `0`. -/
+/-- Left implication applied to derivations of cut rank $`0` has cut rank $`0`. -/
 private theorem cutRank_impL_eq_zero {Γ Δ : Finset (L.Formula ℕ)} {φ ψ : L.Formula ℕ}
     {h : φ.imp ψ ∈ Γ} {d₁ : LKDerivation Γ (insert φ Δ)} {d₂ : LKDerivation (insert ψ Γ) Δ}
     (h₁ : d₁.cutRank ≤ 0) (h₂ : d₂.cutRank ≤ 0) : (LKDerivation.impL φ ψ h d₁ d₂).cutRank = 0 := by
@@ -99,7 +117,7 @@ private theorem cutRank_impL_eq_zero {Γ Δ : Finset (L.Formula ℕ)} {φ ψ : L
   omega
 
 open Classical in
-/-- No member of `unrefutableSets L` contains `⊥`. -/
+/-- No member of {lean}`unrefutableSets L` contains $`\bot`. -/
 private theorem no_falsum_mem :
     ∀ s ∈ unrefutableSets L, (⊥ : L[[ℕ]].Sentenceω) ∉ s := by
   -- `Γ ⇒ ∅` is an initial sequent when `⊥ ∈ Γ`.
@@ -108,7 +126,7 @@ private theorem no_falsum_mem :
   exact hΓ ⟨.botL (mem_of_toHenkin_mem h), by simp⟩
 
 open Classical in
-/-- No member of `unrefutableSets L` contains a sentence together with its negation. -/
+/-- No member of {lean}`unrefutableSets L` contains a sentence together with its negation. -/
 private theorem no_contradiction_mem :
     ∀ s ∈ unrefutableSets L, ∀ φ : L[[ℕ]].Sentenceω, φ ∈ s → φ.not ∉ s := by
   -- The identity lemma and left implication refute `Γ` when it contains `χ` and `¬χ`.
@@ -120,7 +138,7 @@ private theorem no_contradiction_mem :
     cutRank_impL_eq_zero hd₁.le (by simp)⟩
 
 open Classical in
-/-- The members of `unrefutableSets L` satisfy the implication clause. -/
+/-- The members of {lean}`unrefutableSets L` satisfy the implication clause. -/
 private theorem imp_mem :
     ∀ s ∈ unrefutableSets L, ∀ φ ψ : L[[ℕ]].Sentenceω, φ.imp ψ ∈ s →
     insert φ.not s ∈ unrefutableSets L ∨ insert ψ s ∈ unrefutableSets L := by
@@ -137,7 +155,7 @@ private theorem imp_mem :
   exact hΓ ⟨.impL χ₁ χ₂ hχ d₁ d₂, cutRank_impL_eq_zero (hd₁'.trans hd₁.le) hd₂.le⟩
 
 open Classical in
-/-- The members of `unrefutableSets L` satisfy the negated implication clause. -/
+/-- The members of {lean}`unrefutableSets L` satisfy the negated implication clause. -/
 private theorem not_imp_mem :
     ∀ s ∈ unrefutableSets L, ∀ φ ψ : L[[ℕ]].Sentenceω, (φ.imp ψ).not ∈ s →
     insert φ s ∈ unrefutableSets L ∧ insert ψ.not s ∈ unrefutableSets L := by
@@ -163,7 +181,7 @@ private theorem not_imp_mem :
       (by rw [LKDerivation.cutRank_impR]; exact hd''.trans_le (hd'.trans hd.le))
 
 open Classical in
-/-- The members of `unrefutableSets L` satisfy the universal clause. -/
+/-- The members of {lean}`unrefutableSets L` satisfy the universal clause. -/
 private theorem all_mem :
     ∀ s ∈ unrefutableSets L, ∀ φ : L[[ℕ]].BoundedFormulaω Empty 1, φ.all ∈ s →
     ∀ c : ℕ, insert (φ.inst (L.con c).term) s ∈ unrefutableSets L := by
@@ -173,7 +191,7 @@ private theorem all_mem :
   exact insert_mem fun ⟨d, hd⟩ => hΓ ⟨.allL χ (Term.var c) hχ d, by simp [hd]⟩
 
 open Classical in
-/-- The members of `unrefutableSets L` satisfy the negated universal clause. -/
+/-- The members of {lean}`unrefutableSets L` satisfy the negated universal clause. -/
 private theorem not_all_mem :
     ∀ s ∈ unrefutableSets L, ∀ φ : L[[ℕ]].BoundedFormulaω Empty 1, φ.all.not ∈ s →
     ∃ c : ℕ, insert (φ.inst (L.con c).term).not s ∈ unrefutableSets L := by
@@ -202,7 +220,7 @@ private theorem not_all_mem :
       (by rw [LKDerivation.cutRank_allR]; exact hd''.trans_le (hd'.trans hd.le)) (by simp)⟩
 
 open Classical in
-/-- The members of `unrefutableSets L` satisfy the reflexivity clause. -/
+/-- The members of {lean}`unrefutableSets L` satisfy the reflexivity clause. -/
 private theorem eq_refl_mem :
     ∀ s ∈ unrefutableSets L, ∀ t : L[[ℕ]].Term (Empty ⊕ Fin 0),
     insert (BoundedFormulaInf.equal t t : L[[ℕ]].Sentenceω) s ∈ unrefutableSets L := by
@@ -212,7 +230,7 @@ private theorem eq_refl_mem :
   exact insert_mem fun ⟨d, hd⟩ => hΓ ⟨.ref s d, by simp [hd]⟩
 
 open Classical in
-/-- The members of `unrefutableSets L` satisfy the clause of substitution of equals. -/
+/-- The members of {lean}`unrefutableSets L` satisfy the clause of substitution of equals. -/
 private theorem eq_subst_mem :
     ∀ s ∈ unrefutableSets L, ∀ (t t' : L[[ℕ]].Term (Empty ⊕ Fin 0))
       (φ : L[[ℕ]].BoundedFormulaω Empty 1),
@@ -228,7 +246,7 @@ private theorem eq_subst_mem :
     (mem_of_toHenkin_mem hφt) d, by simp [hd]⟩
 
 open Classical in
-/-- The members of `unrefutableSets L` satisfy the naming clause. -/
+/-- The members of {lean}`unrefutableSets L` satisfy the naming clause. -/
 private theorem eq_name_mem :
     ∀ s ∈ unrefutableSets L, ∀ t : L[[ℕ]].Term (Empty ⊕ Fin 0),
     ∃ c : ℕ, insert (BoundedFormulaInf.equal (L.con c).term t : L[[ℕ]].Sentenceω) s ∈
@@ -256,9 +274,10 @@ private theorem eq_name_mem :
 
 open Classical in
 variable (L) in
-/-- The **consistency property of unrefutable sets**: its members are the sets `toHenkin '' Γ` of
-Henkin sentences of finite sets `Γ` of formulas with free variables in `ℕ` such that the sequent
-`Γ ⇒ ∅` has no derivation without cuts. -/
+/-- The *consistency property of unrefutable sets*: its members are the sets
+{forward_lean}`toHenkin '' Γ` of Henkin sentences of finite sets $`\Gamma` of formulas with free
+variables in $`\mathbb{N}` such that the sequent $`\Gamma \Rightarrow \emptyset` has no derivation
+without cuts. -/
 def unrefutableConsistencyProperty : ConsistencyProperty L where
   sets := unrefutableSets L
   no_falsum := no_falsum_mem
@@ -285,15 +304,15 @@ def unrefutableConsistencyProperty : ConsistencyProperty L where
   eq_subst := eq_subst_mem
   eq_name := eq_name_mem
 
-/-- The members of the consistency property of unrefutable sets are the sets of Henkin sentences
-of the finite sets `Γ` for which `Γ ⇒ ∅` has no cut-free derivation. -/
+/-- The members of the consistency property of unrefutable sets are the sets of Henkin sentences of
+the finite sets $`\Gamma` for which $`\Gamma \Rightarrow \emptyset` has no cut-free derivation. -/
 theorem mem_unrefutableConsistencyProperty_iff {s : L[[ℕ]].Theoryω} :
     s ∈ (unrefutableConsistencyProperty L).sets ↔ ∃ Γ : Finset (L.Formula ℕ),
       s = toHenkin '' (Γ : Set (L.Formula ℕ)) ∧ ¬∃ d : LKDerivation Γ ∅, d.cutRank = 0 :=
   Iff.rfl
 
-/-- The set of Henkin sentences of a finite set `Γ` is a member of the consistency property of
-unrefutable sets exactly when `Γ ⇒ ∅` has no cut-free derivation. -/
+/-- The set of Henkin sentences of a finite set {lean}`Γ` is a member of the consistency property of
+unrefutable sets exactly when $`\Gamma \Rightarrow \emptyset` has no cut-free derivation. -/
 theorem image_toHenkin_mem_unrefutableConsistencyProperty_iff {Γ : Finset (L.Formula ℕ)} :
     toHenkin '' (Γ : Set (L.Formula ℕ)) ∈ (unrefutableConsistencyProperty L).sets ↔
       ¬∃ d : LKDerivation Γ ∅, d.cutRank = 0 := by
