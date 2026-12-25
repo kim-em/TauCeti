@@ -19,59 +19,69 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Local
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.LogDeriv
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.RiemannZeta
 import TauCeti.NumberTheory.LSeries.Quadratic.LandauSiegel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical zero-free region without an exceptional zero
 
-Let `χ` be a nonprincipal Dirichlet character modulo `q`, primitive or not, and write
-`ℒ(s) = log (q (|Im s| + 3))`. The classical zero-free region
-(`TauCeti.LFunctions.exists_norm_logDeriv_entireLFunction_le`) excludes every zero of `L(s, χ)`
-from the region `Re s ≥ 1 - c₀ / ℒ(s)` except possibly one, a simple real zero of a real
-character. The uniform exclusion of Landau–Siegel zeros
-(`TauCeti.exists_pos_le_one_sub_mul_log_of_LFunction_eq_zero`) puts every real zero `β` of a real
-nonprincipal character at distance at least `c / log q` from `1`, so this exception does not occur
-once the width is shrunk: there is one absolute constant `c > 0` such that every zero `ρ` of every
-`L(s, χ)` satisfies `Re ρ ≤ 1 - c / ℒ(ρ)`
-(`TauCeti.LFunctions.exists_pos_re_le_one_sub_div_log_of_LFunction_eq_zero`).
+Let $`\chi` be a nonprincipal Dirichlet character modulo $`q`, primitive or not, and write
+$`\mathcal{L}(s) = \log (q (|\operatorname{Im} s| + 3))`. The classical zero-free region
+({name}`TauCeti.LFunctions.exists_norm_logDeriv_entireLFunction_le`) excludes every zero of
+$`L(s, \chi)` from the region $`\operatorname{Re} s \ge 1 - c_0 / \mathcal{L}(s)` except possibly
+one, a simple real zero of a real character. The uniform exclusion of Landau–Siegel zeros
+({name}`TauCeti.exists_pos_le_one_sub_mul_log_of_LFunction_eq_zero`) puts every real zero $`\beta`
+of a real nonprincipal character at distance at least $`c / \log q` from $`1`, so this exception
+does not occur once the width is shrunk: there is one absolute constant $`c > 0` such that every
+zero $`\rho` of every $`L(s, \chi)` satisfies
+$`\operatorname{Re} \rho \le 1 - c / \mathcal{L}(\rho)`
+({forward}`TauCeti.LFunctions.exists_pos_re_le_one_sub_div_log_of_LFunction_eq_zero`).
 
 At bounded height this is the Landau–Page theorem with no exceptional zero: there is an absolute
-`c > 0` such that for every `T ≥ 2`, no primitive Dirichlet character of modulus `q ≤ T` has a
-zero `ρ` with `|Im ρ| ≤ T` and `Re ρ > 1 - c / log T`
-(`TauCeti.LFunctions.landau_page_bounded_height`). The principal character modulo `1` is the one
-primitive principal character, and its `L`-function is `ζ`, which has the classical zero-free
-region. The classical statement allows one exceptional zero, a simple real zero of a real
+$`c > 0` such that for every $`T \ge 2`, no primitive Dirichlet character of modulus $`q \le T` has
+a zero $`\rho` with $`|\operatorname{Im} \rho| \le T` and $`\operatorname{Re} \rho > 1 - c / \log T`
+({forward}`TauCeti.LFunctions.landau_page_bounded_height`). The principal character modulo $`1` is
+the one primitive principal character, and its $`L`-function is $`\zeta`, which has the classical
+zero-free region. The classical statement allows one exceptional zero, a simple real zero of a real
 character; here there is none.
 
 The uniform exclusion also empties the exceptional-zero predicate: at every small enough width,
-`DirichletCharacter.IsExceptionalPair` holds for no character and no zero
-(`TauCeti.LFunctions.exists_pos_forall_not_isExceptionalPair`), so a hypothesis or an alternative
-that refers to an exceptional pair can be discharged at that width. At height `0` the region keeps
-every real zero `β` at distance `≫ 1 / log q` from `1`, and since `ε log q ≤ q ^ ε` this gives the
-gap `1 - β ≥ c ε q ^ (-ε)` for every `ε > 0`, with one absolute `c` for all `ε`
-(`TauCeti.LFunctions.exists_pos_mul_mul_rpow_neg_le_one_sub_of_LFunction_eq_zero`).
+{name}`DirichletCharacter.IsExceptionalPair` holds for no character and no zero
+({forward}`TauCeti.LFunctions.exists_pos_forall_not_isExceptionalPair`), so a hypothesis or an
+alternative that refers to an exceptional pair can be discharged at that width. At height $`0` the
+region keeps every real zero $`\beta` at distance $`\gg 1 / \log q` from $`1`, and since
+$`\varepsilon \log q \le q^{\varepsilon}` this gives the gap
+$`1 - \beta \ge c \varepsilon q^{-\varepsilon}` for every $`\varepsilon > 0`, with one absolute $`c`
+for all $`\varepsilon`
+({forward}`TauCeti.LFunctions.exists_pos_mul_mul_rpow_neg_le_one_sub_of_LFunction_eq_zero`).
 
-On the real segment `1 ≤ σ ≤ 1 + 1 / log q` this keeps every zero `ρ` of bounded height at
-distance `≫ 1 / log q` to the left of `σ`, and so bounds the logarithmic derivative from above,
-`Re L′/L(σ, χ) ≤ B log q` with an absolute `B`
-(`TauCeti.LFunctions.exists_re_logDeriv_LFunction_le_mul_log`). Together with the lower bound
-`-Re L′/L(s, χ) ≪ log q` on `Re s ≥ 1` (`TauCeti.exists_neg_re_logDeriv_LFunction_le`) this gives
-`|Re L′/L(σ, χ)| ≪ log q` on the segment.
+On the real segment $`1 \le \sigma \le 1 + 1 / \log q` this keeps every zero $`\rho` of bounded
+height at distance $`\gg 1 / \log q` to the left of $`\sigma`, and so bounds the logarithmic
+derivative from above, $`\operatorname{Re} L'/L(\sigma, \chi) \le B \log q` with an absolute $`B`
+({forward}`TauCeti.LFunctions.exists_re_logDeriv_LFunction_le_mul_log`). Together with the lower
+bound $`-\operatorname{Re} L'/L(s, \chi) \ll \log q` on $`\operatorname{Re} s \ge 1`
+({name (scope := "TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Bounds")}`TauCeti.exists_neg_re_logDeriv_LFunction_le`)
+this gives $`|\operatorname{Re} L'/L(\sigma, \chi)| \ll \log q` on the segment.
 
 ## Implementation notes
 
 The upper bound compares the level-uniform local expansions
-`L′/L(s, χ) = Σ_ρ m(ρ) / (s - ρ) + O(log q)`, over the zeros `ρ` with `‖ρ - 2‖ ≤ 3 / 2`
-(`TauCeti.entireLFunction_local_logDeriv`), at `σ` and at `σ' = 1 + 1 / log q`. Each zero
-satisfies `σ - Re ρ ≫ 1 / log q ≥ σ' - σ`, so `Re (σ - ρ)⁻¹ ≤ k ^ 2 Re (σ' - ρ)⁻¹` for an absolute
-`k`, and every term is nonnegative. The zero sum at `σ'` is at most `Re L′/L(σ', χ) + O(log q)`,
-and `‖L′/L(σ', χ)‖ ≤ -ζ′/ζ(σ') = log q + O(1)`.
+$`L'/L(s, \chi) = \Sigma_{\rho} m(\rho) / (s - \rho) + O(\log q)`, over the zeros $`\rho` with
+$`\|\rho - 2\| \le 3 / 2` ({name}`TauCeti.entireLFunction_local_logDeriv`), at $`\sigma` and at
+$`\sigma' = 1 + 1 / \log q`. Each zero satisfies
+$`\sigma - \operatorname{Re} \rho \gg 1 / \log q \ge \sigma' - \sigma`, so
+$`\operatorname{Re} (\sigma - \rho)^{-1} \le k^2 \operatorname{Re} (\sigma' - \rho)^{-1}` for an
+absolute $`k`, and every term is nonnegative. The zero sum at $`\sigma'` is at most
+$`\operatorname{Re} L'/L(\sigma', \chi) + O(\log q)`, and
+$`\|L'/L(\sigma', \chi)\| \le -\zeta'/\zeta(\sigma') = \log q + O(1)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 14 and 16.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Theorem 5.26 (the Landau–Page theorem,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 14 and 16.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Theorem 5.26 (the Landau–Page theorem,
   with its possible exceptional zero).
-* OpenAI, *Uniform exclusion of Landau–Siegel zeros*, OpenAI mathematics release of
+* OpenAI, _Uniform exclusion of Landau–Siegel zeros_, OpenAI mathematics release of
   1 October 2026, Theorem 1 and §1.
 -/
 
@@ -81,9 +91,10 @@ open Complex Metric DirichletCharacter
 
 namespace TauCeti.LFunctions
 
-/-- **The classical zero-free region without an exceptional zero.** There is an absolute constant
-`c > 0` such that every zero `ρ` of `L(s, χ)`, for every nonprincipal Dirichlet character `χ` of
-every level `q`, primitive or not, satisfies `Re ρ ≤ 1 - c / log (q (|Im ρ| + 3))`. -/
+/-- *The classical zero-free region without an exceptional zero.* There is an absolute constant
+$`c > 0` such that every zero $`\rho` of $`L(s, \chi)`, for every nonprincipal Dirichlet character
+$`\chi` of every level $`q`, primitive or not, satisfies
+$`\operatorname{Re} \rho \le 1 - c / \log (q (|\operatorname{Im} \rho| + 3))`. -/
 theorem exists_pos_re_le_one_sub_div_log_of_LFunction_eq_zero :
     ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ ρ : ℂ, χ.LFunction ρ = 0 → ρ.re ≤ 1 - c / Real.log (q * (|ρ.im| + 3)) := by
@@ -111,8 +122,8 @@ theorem exists_pos_re_le_one_sub_div_log_of_LFunction_eq_zero :
   have h3 : min c₀ c / ℒ ≤ c / ℒ := div_le_div_of_nonneg_right (min_le_right _ _) (by linarith)
   linarith
 
-/-- A zero `ρ` of height at most `3 / 2` in the exception-free region of width `c`, for a level
-`q ≥ 3`, lies at distance at least `c / (3 log q)` to the left of `1`. -/
+/-- A zero {lean}`ρ` of height at most $`3 / 2` in the exception-free region of width {lean}`c`, for
+a level $`q \ge 3`, lies at distance at least {lean}`c / (3 * Real.log q)` to the left of $`1`. -/
 private lemma div_three_mul_log_le_one_sub {c : ℝ} (hc : 0 < c) {q : ℕ} (hq : (3 : ℝ) ≤ q)
     {ρ : ℂ} (him : |ρ.im| ≤ 3 / 2) (hρ : ρ.re ≤ 1 - c / Real.log (q * (|ρ.im| + 3))) :
     c / (3 * Real.log q) ≤ 1 - ρ.re := by
@@ -125,9 +136,10 @@ private lemma div_three_mul_log_le_one_sub {c : ℝ} (hc : 0 < c) {q : ℕ} (hq 
   have hlog₀ : 0 < Real.log (q * (|ρ.im| + 3)) := Real.log_pos (by nlinarith [abs_nonneg ρ.im])
   linarith [div_le_div_of_nonneg_left hc.le hlog₀ hlog]
 
-/-- The level-uniform local expansion of `L′/L` about `2`, on the real segment `[1, 2]`: up to
-`A log q`, the real part of `L′/L(t, χ)` is the sum of `m(ρ) Re (t - ρ)⁻¹` over the zeros `ρ` with
-`‖ρ - 2‖ ≤ 3 / 2`, counted with multiplicity. -/
+/-- The level-uniform local expansion of $`L'/L` about $`2`, on the real segment $`[1, 2]`: up to
+$`A \log q`, the real part of $`L'/L(t, \chi)` is the sum of
+$`m(\rho) \operatorname{Re} (t - \rho)^{-1}` over the zeros $`\rho` with $`\|\rho - 2\| \le 3 / 2`,
+counted with multiplicity. -/
 private lemma exists_abs_re_logDeriv_LFunction_sub_finsum_le :
     ∃ A : ℝ, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 → ∀ t : ℝ, 1 ≤ t → t ≤ 2 →
       |(logDeriv χ.LFunction t).re - ∑ᶠ ρ, (MeromorphicOn.divisor χ.LFunction
@@ -164,9 +176,10 @@ private lemma exists_abs_re_logDeriv_LFunction_sub_finsum_le :
   have hlog₀ : 0 ≤ Real.log q + Real.log 2 := by positivity
   nlinarith [le_abs_self C, abs_nonneg C]
 
-/-- **The logarithmic derivative near `1` without an exceptional zero.** There is an absolute
-constant `B` such that `Re L′/L(σ, χ) ≤ B log q` for every nonprincipal Dirichlet character `χ`
-of every level `q`, primitive or not, and every real `σ` with `1 ≤ σ ≤ 1 + 1 / log q`. -/
+/-- *The logarithmic derivative near $`1` without an exceptional zero.* There is an absolute
+constant $`B` such that $`\operatorname{Re} L'/L(\sigma, \chi) \le B \log q` for every nonprincipal
+Dirichlet character $`\chi` of every level $`q`, primitive or not, and every real $`\sigma` with
+$`1 \le \sigma \le 1 + 1 / \log q`. -/
 theorem exists_re_logDeriv_LFunction_le_mul_log :
     ∃ B : ℝ, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ σ : ℝ, 1 ≤ σ → σ ≤ 1 + (Real.log q)⁻¹ →
@@ -221,10 +234,11 @@ theorem exists_re_logDeriv_LFunction_le_mul_log :
     linarith [mul_le_mul_of_nonneg_left hL.le hCζ]
   linarith
 
-/-- **The bounded-height Landau–Page theorem, without an exceptional zero.** There is an absolute
-constant `c > 0` such that, for every `T ≥ 2`, every zero `ρ` of `L(s, χ)` with `|Im ρ| ≤ T`, for
-every primitive Dirichlet character `χ` of modulus `q ≤ T`, satisfies `Re ρ ≤ 1 - c / log T`. The
-principal character modulo `1`, whose `L`-function is `ζ`, is included. -/
+/-- *The bounded-height Landau–Page theorem, without an exceptional zero.* There is an absolute
+constant $`c > 0` such that, for every $`T \ge 2`, every zero $`\rho` of $`L(s, \chi)` with
+$`|\operatorname{Im} \rho| \le T`, for every primitive Dirichlet character $`\chi` of modulus
+$`q \le T`, satisfies $`\operatorname{Re} \rho \le 1 - c / \log T`. The principal character modulo
+$`1`, whose $`L`-function is $`\zeta`, is included. -/
 theorem landau_page_bounded_height :
     ∃ c : ℝ, 0 < c ∧ ∀ T : ℝ, 2 ≤ T → ∀ (q : ℕ) [NeZero q], (q : ℝ) ≤ T →
       ∀ χ : DirichletCharacter ℂ q, χ.IsPrimitive →
@@ -266,10 +280,10 @@ theorem landau_page_bounded_height :
     exact div_le_div_of_nonneg_left (by positivity) hℒ hlog
   linarith
 
-/-- **There is no exceptional zero.** There is an absolute constant `c > 0` such that, at every
-width `c' ≤ c`, no nonprincipal quadratic Dirichlet character `χ` of any nonzero level `q`,
-primitive or not, has a real zero `β` with `1 - c' / log q < β`: the exceptional-zero predicate
-`DirichletCharacter.IsExceptionalPair` holds for no `χ`, `q` and `β`. -/
+/-- *There is no exceptional zero.* There is an absolute constant $`c > 0` such that, at every width
+$`c' \le c`, no nonprincipal quadratic Dirichlet character $`\chi` of any nonzero level $`q`,
+primitive or not, has a real zero $`\beta` with $`1 - c' / \log q < \beta`: the exceptional-zero
+predicate {name}`DirichletCharacter.IsExceptionalPair` holds for no $`\chi`, $`q` and $`\beta`. -/
 theorem exists_pos_forall_not_isExceptionalPair :
     ∃ c : ℝ, 0 < c ∧ ∀ c' ≤ c, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (β : ℝ),
       ¬ χ.IsExceptionalPair c' β := by
@@ -282,11 +296,13 @@ theorem exists_pos_forall_not_isExceptionalPair :
   rw [sub_lt_comm, lt_div_iff₀ (zero_lt_one.trans (one_lt_log_level_of_ne_one hβ.ne_one))] at hcut
   linarith
 
-/-- **The uniform real-zero gap in power form.** There is an absolute constant `c > 0` such that
-`c ε N ^ (-ε) ≤ 1 - β` for every real `ε`, every real zero `β` of `L(s, χ)` and every
-nonprincipal Dirichlet character `χ` of nonzero level `N`, primitive or not. For `ε > 0` this is
-the gap `1 - β ≥ c(ε) N ^ (-ε)`, where `c(ε) = c ε` depends on `ε` only through the factor `ε`;
-for `ε ≤ 0` the left side is not positive. -/
+/-- *The uniform real-zero gap in power form.* There is an absolute constant $`c > 0` such that
+$`c \varepsilon N^{-\varepsilon} \le 1 - \beta` for every real $`\varepsilon`, every real zero
+$`\beta` of $`L(s, \chi)` and every nonprincipal Dirichlet character $`\chi` of nonzero level $`N`,
+primitive or not. For $`\varepsilon > 0` this is the gap
+$`1 - \beta \ge c(\varepsilon) N^{-\varepsilon}`, where $`c(\varepsilon) = c \varepsilon` depends on
+$`\varepsilon` only through the factor $`\varepsilon`; for $`\varepsilon \le 0` the left side is not
+positive. -/
 theorem exists_pos_mul_mul_rpow_neg_le_one_sub_of_LFunction_eq_zero :
     ∃ c : ℝ, 0 < c ∧ ∀ (ε : ℝ) (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
       ∀ β : ℝ, χ.LFunction β = 0 → c * ε * (N : ℝ) ^ (-ε) ≤ 1 - β := by

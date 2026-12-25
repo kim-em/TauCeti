@@ -15,6 +15,8 @@ import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Conductor
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 
+set_option doc.verso true
+
 /-!
 # The signed prime remainder at modulus one
 
@@ -24,9 +26,10 @@ The constant involves Euler's constant from the pole-removed zeta function and t
 derivative of the quadratic L-function at one. The comparison allows estimates and integral
 transforms for the individual Riesz remainders to be applied to the signed prime sum.
 
-The constant normalization follows `New.re_logDerivMean_one` in
-`grh/src/New/Reduction/Zeros/PrimeError.lean` of lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+The constant normalization follows the source's lemma for the real part of the mean logarithmic
+derivative at one in
+[grh/src/New/Reduction/Zeros/PrimeError.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean)
+of lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -43,8 +46,9 @@ private theorem quadraticTwist_modOne :
   rw [quadraticTwist_def, changeLevel_one, jacobiChar_eq_ringHomComp_quadraticChar]
   exact one_mul _
 
-/-- In the progression of modulus one, the logarithmic derivative mean at `1` is
-`L′(1, χ_d)/L(1, χ_d) - γ - 1`, where `χ_d` is the Legendre character of the odd prime `d`. -/
+/-- In the progression of modulus one, the logarithmic derivative mean at $`1` is
+$`L'(1, \chi_d)/L(1, \chi_d) - \gamma - 1`, where $`\chi_d` is the Legendre character of the odd
+prime {lean}`d`. -/
 theorem logDerivMean_modOne_at_one (hd : d ≠ 2) :
     logDerivMean d 1 1 = logDeriv (jacobiChar ℂ d).LFunction 1 -
       (Real.eulerMascheroniConstant : ℂ) - 1 := by
@@ -85,8 +89,8 @@ private theorem of_jacobiChar_eq (hd : d ≠ 2) :
   intro _ _ ψ
   exact PrimitiveDirichletCharacter.of_character ψ
 
-/-- The signed remainder at modulus `1`, multiplied by the cutoff, is the untwisted first
-Riesz remainder minus that of the Legendre character. This includes the endpoint `y = 1`. -/
+/-- The signed remainder at modulus $`1`, multiplied by the cutoff, is the untwisted first
+Riesz remainder minus that of the Legendre character. This includes the endpoint $`y = 1`. -/
 theorem mul_primeRemainder_one_eq_rieszRemainder_sub (hd : d ≠ 2) (y : ℝ) :
     ((y * primeRemainder d 1 y : ℝ) : ℂ) =
       (1 : PrimitiveDirichletCharacter).rieszRemainder y -
@@ -127,7 +131,7 @@ theorem mul_primeRemainder_one_eq_rieszRemainder_sub (hd : d ≠ 2) (y : ℝ) :
   ring
 
 /-- In logarithmic coordinates, the modulus-one prime remainder times its cutoff has the
-difference of the untwisted and quadratic Riesz transforms on `Re s > 1`. -/
+difference of the untwisted and quadratic Riesz transforms on $`\operatorname{Re} s > 1`. -/
 theorem hasLaplace_exp_mul_primeRemainder_one (hd : d ≠ 2) {s : ℂ} (hs : 1 < s.re) :
     HasLaplace (fun u ↦ ((Real.exp u * primeRemainder d 1 (Real.exp u) : ℝ) : ℂ)) s
       (rieszRemainderMellin riemannZeta s -

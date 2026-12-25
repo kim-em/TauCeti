@@ -11,24 +11,33 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.OfInt
 import TauCeti.NumberTheory.Cyclotomic.Aut
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Host.Different
 import TauCeti.NumberTheory.NumberField.Cyclotomic.RamifiedFrobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramified Frobenius partner of a cyclotomic place
 
-At the prime `d` of the quadratic base `ℚ(√−d)`, the `d ^ n`-th power of the value of `x` at the
-cyclotomic place labeled `u` is within `‖√−d‖` of the conjugate of its value at the place labeled
-`[−d ^ n] · u`, at every embedding of `ℂ` into an ultrametric normed field in which `‖d‖ < 1`
-(`norm_hostEmbedding_pow_sub_conj_ramified_partner_le`). Here `x` may have a denominator prime to
-`d`, so the bound applies to the linear forms in products of CM theta functions. The congruence
-modulo `√−d` in the ring of integers of the host is an internal step, through the general
-`NumberField.norm_pow_sub_complexConj_apply_le_of_mem_ramifiedPrimes`.
+At the prime $`d` of the quadratic base $`\mathbb{Q}(\sqrt{-}d)`, the $`d^n`-th power of the value
+of $`x` at the cyclotomic place labeled $`u` is within $`\|\sqrt{-}d\|` of the conjugate of its
+value at the place labeled $`[-d^n] \cdot u`, at every embedding of $`\mathbb{C}` into an
+ultrametric normed field in which $`\|d\| < 1`
+({forward (full := TauCeti.OneSidedBound.Parameters.norm_hostEmbedding_pow_sub_conj_ramified_partner_le)}`norm_hostEmbedding_pow_sub_conj_ramified_partner_le`).
+Here $`x` may have a denominator prime to $`d`, so the bound applies to the linear forms in products
+of CM theta functions. The congruence modulo $`\sqrt{-}d` in the ring of integers of the host is an
+internal step, through the general
+{name}`NumberField.norm_pow_sub_complexConj_apply_le_of_mem_ramifiedPrimes`.
 
-The signed partner convention is that of `New.Parameters.norm_pow_sub_conj_partner_le` in
-[`New/Derivatives/FormalGroup/ThetaProducts.lean` of lsernau/grh-lean][short-proof], and the
-denominator clearing that of `New.Parameters.norm_conj_pow_sub_partner_le` there.
+The signed partner convention is that of
+[`New.Parameters.norm_pow_sub_conj_partner_le`][ThetaProducts-138] in
+[New/Derivatives/FormalGroup/ThetaProducts.lean of lsernau/grh-lean][short-proof], and the
+denominator clearing that of [`New.Parameters.norm_conj_pow_sub_partner_le`][ThetaProducts-182]
+there.
 Adapted from Tau Ceti PR #49405 by sqrt-of-2.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean
+[ThetaProducts-138]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L138
+[ThetaProducts-182]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L182
 -/
 
 public section
@@ -38,11 +47,11 @@ open scoped ComplexConjugate
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- **The ramified partner bound.** For every ring hom `ι` from `ℂ` to an ultrametric normed
-field in which `‖d‖ < 1`, and every `x` with `c * x` integral for a natural number `c` prime to
-`d`, the `d ^ n`-th power of `ι` of the value of `x` at the place labeled `u` differs from `ι` of
-the conjugate of its value at the place labeled `[−d ^ n] · u` by at most `‖ι √−d‖`. The case
-`n = 0` is included. -/
+/-- *The ramified partner bound.* For every ring hom {lean}`ι` from $`\mathbb{C}` to an ultrametric
+normed field in which $`\|d\| < 1`, and every {lean}`x` with $`c \cdot x` integral for a natural
+number {lean}`c` prime to {name}`d`, the $`d^n`-th power of {lean}`ι` of the value of {lean}`x` at
+the place labeled {lean}`u` differs from {lean}`ι` of the conjugate of its value at the place
+labeled $`[-d^n] \cdot u` by at most $`\|\iota \sqrt{-}d\|`. The case $`n = 0` is included. -/
 theorem norm_hostEmbedding_pow_sub_conj_ramified_partner_le (P : Parameters) (s n : ℕ)
     {F : Type*} [NormedField F] [IsUltrametricDist F] (ι : ℂ →+* F) (hd : ‖(P.d : F)‖ < 1)
     (u : (ZMod (P.q₁ s))ˣ) {x : P.hostField s} {c : ℕ} (hc : P.d.Coprime c)

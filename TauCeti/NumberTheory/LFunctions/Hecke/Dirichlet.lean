@@ -17,7 +17,8 @@ set_option doc.verso true
 
 Over $`\mathbb{Q}`, attaching
 $`\operatorname{toDirichletCharacter}(\eta) : \operatorname{DirichletCharacter}(\mathbb{C}, N)`
-(`N = Ideal.absNorm 𝔪.finitePart`) to a ray class character
+({forward_lean (ns := TauCeti.LFunctions)}`N = Ideal.absNorm (𝔪 : GlobalNumberFields.Modulus ℚ).finitePart`)
+to a ray class character
 $`\eta : \operatorname{RayClassCharacter}(\mathfrak{m})` identifies their continued $`L`-functions
 and meromorphic orders:
 
@@ -29,7 +30,11 @@ and meromorphic orders:
   the pole $`s = 1`, {forward}`TauCeti.LFunctions.heckeLFunctionC` takes its normal-form value $`0`
   whereas {name (full := DirichletCharacter.LFunction)}`LFunction` is an unnormalized Hurwitz
   combination). Punctured-germ agreement transports {name}`meromorphicOrderAt` everywhere without
-  excluding $`1` (and transports divisors and zero counts via the general `*_congr_nhdsNE` lemmas).
+  excluding $`1` (and transports divisors and zero counts via the general lemmas
+  {name (scope := "TauCeti.Analysis.Meromorphic.Divisor")}`MeromorphicOn.divisor_congr_nhdsNE`,
+  {name (scope := "TauCeti.Analysis.Meromorphic.Counting.Basic")}`TauCeti.divisorCount_congr_nhdsNE`
+  and
+  {name (scope := "TauCeti.Analysis.Meromorphic.Counting.Basic")}`TauCeti.zeroCount_congr_nhdsNE`).
 * At $`(N)\cdot\infty`, the {attr}`@[simp]` rewrite
   {forward (full := TauCeti.LFunctions.LFunction_toDirichletCharacter_ratDirichletEquiv_symm)}`LFunction_toDirichletCharacter_ratDirichletEquiv_symm`
   identifies

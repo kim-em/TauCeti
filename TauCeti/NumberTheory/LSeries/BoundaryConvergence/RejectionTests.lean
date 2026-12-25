@@ -9,20 +9,22 @@ public import Mathlib.NumberTheory.LSeries.HurwitzZeta
 import Mathlib.NumberTheory.LSeries.Linearity
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.Endpoint
 
+set_option doc.verso true
+
 /-!
 # Ordered convergence is not unconditional convergence
 
-The alternating coefficients, zero at `0` and `(-1) ^ (n - 1)` at positive `n`, satisfy the
-bounded Dirichlet endpoint theorem with an entire continuation. Their ordered harmonic sums
-converge to `-HurwitzZeta.expZeta (1 / 2) 1`, but their boundary Dirichlet series is not
-unconditionally summable. In particular no `LSeriesHasSum` at `1` can replace the ordered limit.
+The alternating coefficients, zero at $`0` and $`(-1)^{n - 1}` at positive $`n`, satisfy the bounded
+Dirichlet endpoint theorem with an entire continuation. Their ordered harmonic sums converge to
+$`-\operatorname{expZeta}(1/2, 1)`, but their boundary Dirichlet series is not unconditionally
+summable. In particular no {name}`LSeriesHasSum` at $`1` can replace the ordered limit.
 
-In contrast, the constant coefficients `1` admit no holomorphic continuation on an open
-neighbourhood of the closed half-plane `1 ≤ re s`. Otherwise the endpoint theorem would
+In contrast, the constant coefficients $`1` admit no holomorphic continuation on an open
+neighbourhood of the closed half-plane $`1 \le re s`. Otherwise the endpoint theorem would
 force the divergent harmonic partial sums to converge.
 
 The continuation for alternating coefficients uses Mathlib's exponential zeta function,
-whose defining coefficients at parameter `1 / 2` are `exp (π i n) = (-1) ^ n`.
+whose defining coefficients at parameter $`1 / 2` are $`\exp (\pi i n) = (-1)^n`.
 -/
 
 public section
@@ -32,15 +34,15 @@ open scoped Topology
 
 namespace TauCeti.LSeries
 
-/-- The alternating coefficients `1, -1, 1, -1, …` at positive indices, with value `0` at `0`.
-Their Dirichlet series is the Dirichlet eta series. -/
+/-- The alternating coefficients $`1, -1, 1, -1, \ldots` at positive indices, with value $`0` at
+$`0`. Their Dirichlet series is the Dirichlet eta series. -/
 def alternatingCoeff (n : ℕ) : ℂ :=
   if n = 0 then 0 else (-1) ^ (n - 1)
 
 @[simp] theorem alternatingCoeff_zero : alternatingCoeff 0 = 0 := by
   simp [alternatingCoeff]
 
-/-- At positive indices the alternating coefficients are `(-1) ^ (n - 1)`. -/
+/-- At positive indices the alternating coefficients are $`(-1)^{n - 1}`. -/
 @[simp] theorem alternatingCoeff_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     alternatingCoeff n = (-1 : ℂ) ^ (n - 1) := by
   simp [alternatingCoeff, hn]
@@ -59,7 +61,7 @@ private theorem alternatingCoeff_eq_neg_exp {n : ℕ} (hn : n ≠ 0) :
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   simp [alternatingCoeff, pow_succ]
 
-/-- The native exponential zeta function at parameter `1 / 2`, with its sign reversed,
+/-- The native exponential zeta function at parameter $`1 / 2`, with its sign reversed,
 continues the alternating Dirichlet series from the half-plane of absolute convergence. -/
 theorem LSeriesHasSum_alternatingCoeff {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum alternatingCoeff s (-HurwitzZeta.expZeta (1 / 2 : ℝ) s) := by
@@ -85,7 +87,7 @@ theorem tendsto_sum_Icc_alternatingCoeff_div :
     (fun _ hs ↦ LSeriesHasSum_alternatingCoeff hs)
 
 /-- The alternating boundary terms have exactly the norms of the harmonic series,
-including the totalized term at index `0`. -/
+including the totalized term at index $`0`. -/
 theorem norm_alternatingCoeff_div (n : ℕ) :
     ‖alternatingCoeff n / (n : ℂ)‖ = 1 / (n : ℝ) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -93,7 +95,7 @@ theorem norm_alternatingCoeff_div (n : ℕ) :
   · simp [norm_alternatingCoeff hn]
 
 /-- Although its ordered harmonic sums converge, the alternating Dirichlet series is not
-absolutely (equivalently, unconditionally over `ℂ`) summable at `s = 1`. -/
+absolutely (equivalently, unconditionally over $`\mathbb{C}`) summable at $`s = 1`. -/
 theorem not_LSeriesSummable_alternatingCoeff_one :
     ¬ LSeriesSummable alternatingCoeff 1 := by
   intro h

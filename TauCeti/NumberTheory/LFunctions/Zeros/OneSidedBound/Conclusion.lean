@@ -10,17 +10,19 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroFree
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.FromMainInequality
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Nonvanishing
 
+set_option doc.verso true
+
 /-!
 # Dirichlet nonvanishing from the aggregate prime-sum inequality
 
 The aggregate inequality at large cutoffs gives a one-sided estimate for the signed
-prime remainder. The latter excludes Dirichlet zeros to the right of `1/2` at the
+prime remainder. The latter excludes Dirichlet zeros to the right of $`1/2` at the
 parameter modulus, and adding Euler factors does not change this zero-freeness. Thus
 one only needs the aggregate inequality at a single suitable multiple of the level. For
 Dirichlet GRH at all levels it suffices to supply one suitably scaled witness at each
 large cutoff for each parameter pair and small exponent loss.
 
-This is the passage from `New.star_inequality` to `New.grh` in
+This is the passage from the source's star inequality lemma to the source's final GRH theorem in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction).
 -/
 
@@ -32,10 +34,10 @@ open scoped NNReal
 namespace TauCeti.OneSidedBound
 
 /-- Suppose the aggregate prime-sum inequality holds for all admissible data at sufficiently
-large cutoffs for each parameter pair of modulus `q`, a positive multiple of `1680`. Then
-Dirichlet L-functions at every divisor level of `q` are zero-free right of `1/2`. The vacuum
+large cutoffs for each parameter pair of modulus {lean}`q`, a positive multiple of $`1680`. Then
+Dirichlet L-functions at every divisor level of {lean}`q` are zero-free right of $`1/2`. The vacuum
 bound and starting cutoff can depend on the parameter pair. In particular, to treat all
-characters of level `N` it suffices to take `q = 1680 * N`. -/
+characters of level {lean}`N` it suffices to take $`q = 1680 \cdot N`. -/
 theorem forall_zeroFreeRightOf_LFunction_of_mainInequality {q : ℕ} [NeZero q]
     (hq : 1680 ∣ q)
     (hmain : ∀ (P : Parameters), P.q₀ = q → ∃ vacuumBound : ℝ≥0,

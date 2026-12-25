@@ -10,11 +10,13 @@ public import TauCeti.NumberTheory.LFunctions.Hecke.FamilyRieszRemainder
 import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz.ExplicitFormula
 import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz.RayClass
 
+set_option doc.verso true
+
 /-!
 # Bounds for rational ray class Riesz remainders
 
 The zeta and nonprincipal Dirichlet explicit formulas bound the individual first Riesz
-remainders in terms of a zero-free half-plane. Over `ℚ`, the rational character dictionary
+remainders in terms of a zero-free half-plane. Over $`\mathbb{Q}`, the rational character dictionary
 therefore gives the corresponding bound for an arbitrary finitely supported weighted family
 of primitive ray class characters. The bound extends to signed real weights.
 -/
@@ -23,8 +25,8 @@ public section
 
 namespace TauCeti.LFunctions
 
-/-- A primitive ray class character of `ℚ` that is zero-free right of `σ` has first Riesz
-remainder bounded by `C * y ^ max σ (1 / 2)` for every `y ≥ 1`. -/
+/-- A primitive ray class character of $`\mathbb{Q}` that is zero-free right of {lean}`σ` has first
+Riesz remainder bounded by {lean}`fun (C y : ℝ) => C * y ^ max σ (1 / 2)` for every $`y \ge 1`. -/
 theorem PrimitiveRayClassCharacter.exists_norm_rieszRemainder_le_of_zeroFreeRightOf_rat
     (η : PrimitiveRayClassCharacter ℚ) {σ : ℝ}
     (hη : ZeroFreeRightOf σ (heckeLFunctionC η.character)) :
@@ -34,8 +36,8 @@ theorem PrimitiveRayClassCharacter.exists_norm_rieszRemainder_le_of_zeroFreeRigh
   simp only [PrimitiveDirichletCharacter.rieszRemainder_toPrimitiveRayClassCharacter]
   exact ψ.exists_norm_rieszRemainder_le_rpow_of_zeroFreeRightOf hψ
 
-/-- If each member of a weighted rational ray class family is zero-free right of `σ`, its
-real first Riesz remainder has a power bound with exponent `max σ (1 / 2)`. No sign condition
+/-- If each member of a weighted rational ray class family is zero-free right of {lean}`σ`, its
+real first Riesz remainder has a power bound with exponent {lean}`max σ (1 / 2)`. No sign condition
 on the weights is needed. -/
 theorem exists_abs_familyRieszRemainder_le_of_zeroFreeRightOf_rat
     (w : PrimitiveRayClassCharacter ℚ →₀ ℝ) {σ : ℝ}

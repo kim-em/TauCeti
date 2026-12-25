@@ -12,20 +12,28 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cardinality
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cutoff
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ShortSourceBudget
 
+set_option doc.verso true
+
 /-!
 # The weight and size budget of the theta-lift source
 
-The source weight has one row of length `xb` at each class-one infinite place and no
+The source weight has one row of length $`xb` at each class-one infinite place and no
 boxes at the other places. The number of boxes in columns shorter than the source rank
-is therefore the length `xb` times the size of the identity fibre. This count controls
+is therefore the length $`xb` times the size of the identity fibre. This count controls
 the exponent in the short-basis estimate, leaving a factor of four per infinite place
 for taking translation differences.
 
-The weight and its use in the shortness estimate are from `New.Data.weightX_eq` and
-`New.Data.sum_height_mul_columnCount_le` in [lsernau/grh-lean][short-proof] at `72fead1`
-(`New/UpperBound/Objects/Weights.lean` and `New/UpperBound/Size/ShortColumns.lean`).
+The weight and its use in the shortness estimate are from the source's weight lemma
+New.Data.weightX\_eq and the source's short-column bound New.Data.sum\_height\_mul\_columnCount\_le
+in [lsernau/grh-lean][short-proof] at [72fead1][grhlean-72fead1]
+([New/UpperBound/Objects/Weights.lean][Weights] and
+[New/UpperBound/Size/ShortColumns.lean][ShortColumns]).
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Weights]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
 
 public section
@@ -38,7 +46,7 @@ variable {P : Parameters} {vacuumBound : NNReal} {x : ℕ} (D : AdmissibleData P
 
 /-- The highest weight at an infinite place of the definite source is given by the row lengths
 of this diagram, padded with zeros to the source rank. Only places reducing to the identity
-modulo `q₀` contribute a nonempty diagram. -/
+modulo $`q_0` contribute a nonempty diagram. -/
 noncomputable def sourceWeightDiagram (v : InfinitePlace (P.hostField (22 * D.e))) : YoungDiagram :=
   YoungDiagram.rect 1 (if ZMod.unitsMap (P.q₀_dvd_q₁ (22 * D.e))
     (P.hostPlaceEquiv (22 * D.e) v) = 1 then x * D.b else 0)
@@ -49,7 +57,7 @@ theorem sourceWeightDiagram_def (v : InfinitePlace (P.hostField (22 * D.e))) :
       (P.hostPlaceEquiv (22 * D.e) v) = 1 then x * D.b else 0) := (rfl)
 
 /-- A box belongs to the source diagram precisely when it is in the first row, within
-width `xb`, at a place reducing to the identity modulo `q₀`. -/
+width $`xb`, at a place reducing to the identity modulo $`q_0`. -/
 @[simp] theorem mem_sourceWeightDiagram_iff {v : InfinitePlace (P.hostField (22 * D.e))}
     {c : ℕ × ℕ} : c ∈ D.sourceWeightDiagram v ↔
       c.1 = 0 ∧ c.2 < x * D.b ∧
@@ -72,8 +80,8 @@ theorem one_lt_sourceRank : 1 < (3 : ℕ) ^ D.e' + 1 - 2 ^ D.e := by
   have hm := (D.chainLength_le_cutoff.trans_lt hx).trans_le D.rank_mem.1
   omega
 
-/-- The number of source boxes in columns shorter than the source rank is exactly `xb`
-times the number of labels over the identity modulo `q₀`. -/
+/-- The number of source boxes in columns shorter than the source rank is exactly $`xb`
+times the number of labels over the identity modulo $`q_0`. -/
 theorem sum_card_sourceWeightDiagram_shortColumns :
     (∑ v, ((D.sourceWeightDiagram v).cells.filter fun c ↦
       (D.sourceWeightDiagram v).colLen c.2 < (3 : ℕ) ^ D.e' + 1 - 2 ^ D.e).card) =

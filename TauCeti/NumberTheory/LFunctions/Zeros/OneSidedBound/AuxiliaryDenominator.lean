@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.Height.RatioProducts
 
+set_option doc.verso true
+
 /-!
 # The denominator budget for auxiliary theta-lift forms
 
@@ -16,17 +18,20 @@ The Gram pairing uses the square of this modulus. The inverse square costs twice
 of the inverse product, with no contribution from the twist modulus at a prime coprime to it.
 The separation of the two large cutoffs absorbs this cost once per added basis vector.
 
-The turn-ratio budget is the one in `New.Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio`
-and the auxiliary scalar is from `New.Data.exists_span_isAuxiliaryForm_eq_top`, both in
-`grh/src/New/Determinant/Twist/LongForms.lean` of lsernau/grh-lean at `72fead1`.
+The turn-ratio budget is the one in the source's turn-ratio height bound lemma (on small-ratio data)
+and the auxiliary scalar is from the source's existence lemma for an auxiliary form with full span,
+both in
+[grh/src/New/Determinant/Twist/LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Determinant/Twist/LongForms.lean)
+of lsernau/grh-lean at [commit 72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound
 
-/-- At chain length `m` and row step `5 * r`, the cost `2 * m² * (5 * r) * x₁` of the
-inverse squared auxiliary modulus is absorbed by `b`. -/
+/-- At chain length {lean}`m` and row step $`5 \cdot r`, the cost
+$`2 \cdot m^2 \cdot (5 \cdot r) \cdot x_1` of the inverse squared auxiliary modulus is absorbed by
+{lean}`b`. -/
 theorem auxiliaryDenominatorCost_le {x x₁ b m r : ℕ} (hx₁ : 2 ≤ x₁) (hxx₁ : x ≤ x₁)
     (hb : x₁ ^ 14 ≤ b) (hm : m ^ 2 ≤ 4 * x) (hr : r ≤ 3 * x ^ 5) :
     2 * m ^ 2 * (5 * r) * x₁ ≤ b := by
@@ -43,10 +48,10 @@ theorem auxiliaryDenominatorCost_le {x x₁ b m r : ℕ} (hx₁ : 2 ≤ x₁) (h
 
 open PrimePadicIso
 
-/-- Bound the height of the inverse squared modulus of the scalar used to clear denominators
-of auxiliary theta-lift forms. There are at most `m²` ratio products (for example, on a subset
-of an `m × m` transfer grid), with at most `5 * r` factors per product. The twist-modulus factor
-incurs no height cost at embeddings whose prime is coprime to the modulus. -/
+/-- Bound the height of the inverse squared modulus of the scalar used to clear denominators of
+auxiliary theta-lift forms. There are at most $`m^2` ratio products (for example, on a subset of an
+$`m \times m` transfer grid), with at most $`5 \cdot r` factors per product. The twist-modulus
+factor incurs no height cost at embeddings whose prime is coprime to the modulus. -/
 theorem heightLe_auxiliary_inv_norm_sq {α κ : Type*} {x x₁ b m r : ℕ}
     {N : PrimePadicIso → ℕ} {γ : PrimePadicIso → ℂ} (e : ℚ)
     {A : Finset α} (B : α → Finset κ) (F : α → κ → PrimePadicIso → ℝ)

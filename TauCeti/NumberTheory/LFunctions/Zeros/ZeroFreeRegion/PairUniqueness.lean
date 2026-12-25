@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Modulus.Refin
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.ExceptionalSplit
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.LandauPage
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of exceptional Dirichlet pairs
 
@@ -18,9 +20,10 @@ uniqueness for an individual character. Under refinement, a descending fine pair
 the coarse pair, while a non-descending fine pair forces the coarse zero at or
 below the fine cutoff.
 
-For the role of the exceptional term, see Gallagher, *A large sieve density estimate near
-σ = 1*, Invent. Math. 11 (1970), 329–339. The refinement comparison is used in the quadratic
-prime twist argument of [Levent Alpöge's formalization](https://github.com/leanprover-community/riemann-hypothesis).
+For the role of the exceptional term, see Gallagher, *A large sieve density estimate near σ = 1*,
+Invent. Math. 11 (1970), 329–339. The refinement comparison is used in the quadratic prime twist
+argument of [Levent Alpöge's
+formalization](https://github.com/leanprover-community/riemann-hypothesis).
 -/
 
 public section

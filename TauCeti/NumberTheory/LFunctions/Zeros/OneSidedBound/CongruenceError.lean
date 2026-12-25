@@ -12,6 +12,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 
+set_option doc.verso true
+
 /-!
 # Congruence errors for theta-lift jets
 
@@ -19,12 +21,14 @@ The valuation bound for a jet loses a logarithmic term in the number of boxes of
 lift diagram. The rank and the diagram size enter this term, but the two separated
 cutoffs allow it to be paid from the reciprocal-prime budget of one lift. For the
 one-lift divisibility bound, count the boxes in columns of height below the next rank
-**before** erasing any marked columns. The inequality also holds for smaller box counts
+*before* erasing any marked columns. The inequality also holds for smaller box counts
 satisfying the same cap, including zero.
 
-This is the logarithmic error in `New.Data.le_divisibilityBound`, in
-`grh/src/New/UpperBound/Divisibility/JetExponent.lean` of
+This is the logarithmic error in the source's divisibility-bound lemma, in
+[grh/src/New/UpperBound/Divisibility/JetExponent.lean][JetExponent] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1).
+
+[JetExponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/JetExponent.lean
 -/
 
 public section
@@ -34,11 +38,11 @@ open scoped NNReal
 
 namespace TauCeti.OneSidedBound.AdmissibleData
 
-/-- The term `f n³ (1 + log_p (max B 1))` costs at most half the one-lift loss budget.
-Here `n` is bounded by the last rank, and the box cap allows at most `n` rows of length
-`2xb` at each of the `f` places. For the one-lift divisibility bound at step `j`, take
-`n = n_{j+1}` and let `B` count boxes in columns of height below `n` before erasure.
-The estimate is uniform over real bases `2 ≤ p ≤ x₁`, in particular over all small primes. -/
+/-- The term $`f n^3 (1 + \log_p(\max(B, 1)))` costs at most half the one-lift loss budget.
+Here {lean}`n` is bounded by the last rank, and the box cap allows at most {lean}`n` rows of length
+$`2xb` at each of the $`f` places. For the one-lift divisibility bound at step $`j`, take
+$`n = n_{j+1}` and let {lean}`B` count boxes in columns of height below {lean}`n` before erasure.
+The estimate is uniform over real bases $`2 \le p \le x_1`, in particular over all small primes. -/
 theorem jetCongruenceError_le {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) {n B : ℕ} {p : ℝ}
     (hp : 2 ≤ p) (hpx : p ≤ D.x₁)

@@ -12,36 +12,42 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.ContinuousAngle
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Backlund's bound `S(T) = O(log T)`
+# Backlund's bound $`S(T) = O(\log T)`
 
-Titchmarsh's `S(T)` (`TauCeti.LFunctions.riemannZetaS`) is the error term of the Riemann–von
-Mangoldt formula. At every height `T ≥ 2` at which `ζ` has no zero `σ + iT` with `1/2 ≤ σ < 1`,
-`|S(T)| ≤ 2 + log (12 T + 60) / log (7 / 6)`, and so `S(T) = O(log T)`.
+Titchmarsh's $`S(T)` ({name}`TauCeti.LFunctions.riemannZetaS`) is the error term of the Riemann–von
+Mangoldt formula. At every height $`T \ge 2` at which $`\zeta` has no zero $`\sigma + iT` with
+$`1/2 \le \sigma < 1`, $`|S(T)| \le 2 + \log (12 T + 60) / \log (7 / 6)`, and so
+$`S(T) = O(\log T)`.
 
-`S(T)` is `π⁻¹` times the variation of a continuous argument of `ζ` along the path
-`2 → 2 + iT → 1/2 + iT`. On the vertical segment `Re ζ ≥ 2 - π² / 6 > 0`, so the argument varies
-by at most `π`. On the horizontal segment Backlund's bound
-`TauCeti.abs_sub_continuousArgument_le_backlund` controls the variation by the number of zeros of
-`Re ζ(σ + iT)`, which Jensen's formula bounds on the disc of radius `7/4` about `2 + iT`. That disc
-avoids the pole of `ζ`, and `‖ζ‖ ≤ 4 T + 20` on its boundary circle, by the explicit bound
-`TauCeti.norm_riemannZeta_le_of_re_pos`.
+$`S(T)` is $`\pi^{-1}` times the variation of a continuous argument of $`\zeta` along the path
+$`2 \to 2 + iT \to 1/2 + iT`. On the vertical segment
+$`\operatorname{Re} \zeta \ge 2 - \pi^2 / 6 > 0`, so the argument varies by at most $`\pi`. On the
+horizontal segment Backlund's bound {name}`TauCeti.abs_sub_continuousArgument_le_backlund` controls
+the variation by the number of zeros of $`\operatorname{Re} \zeta(\sigma + iT)`, which Jensen's
+formula bounds on the disc of radius $`7/4` about $`2 + iT`. That disc avoids the pole of $`\zeta`,
+and $`\|\zeta\| \le 4 T + 20` on its boundary circle, by the explicit bound
+{name}`TauCeti.norm_riemannZeta_le_of_re_pos`.
 
 ## Main results
 
-* `TauCeti.LFunctions.abs_riemannZetaS_le`: `|S(T)| ≤ 2 + log (12 T + 60) / log (7 / 6)` for
-  `T ≥ 2` such that `ζ(σ + iT) ≠ 0` for `1/2 ≤ σ < 1`.
-* `TauCeti.LFunctions.exists_abs_riemannZetaS_le_mul_log`: `|S(T)| ≤ C log T` for `T ≥ 2` such
-  that `ζ(σ + iT) ≠ 0` for `1/2 ≤ σ < 1`.
+* {forward}`TauCeti.LFunctions.abs_riemannZetaS_le`:
+  $`|S(T)| \le 2 + \log (12 T + 60) / \log (7 / 6)` for $`T \ge 2` such that
+  $`\zeta(\sigma + iT) \ne 0` for $`1/2 \le \sigma < 1`.
+* {forward}`TauCeti.LFunctions.exists_abs_riemannZetaS_le_mul_log`: $`|S(T)| \le C \log T` for
+  $`T \ge 2` such that $`\zeta(\sigma + iT) \ne 0` for $`1/2 \le \sigma < 1`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §9.4, Theorem 9.4.
-* R. J. Backlund, *Über die Nullstellen der Riemannschen Zetafunktion*, Acta Math. 41 (1918).
-* Axiom Math, `ZetaZerosV2`,
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §9.4, Theorem 9.4.
+* R. J. Backlund, _Über die Nullstellen der Riemannschen Zetafunktion_, Acta Math. 41 (1918).
+* Axiom Math, ZetaZerosV2,
   [`Backlund.lean`](https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/ZeroCount/Backlund.lean#L168-L304)
-  (prior formalization of Backlund's argument for `ζ`).
+  (prior formalization of Backlund's argument for $`\zeta`).
 -/
 
 public section
@@ -51,8 +57,8 @@ open scoped Real
 
 namespace TauCeti.LFunctions
 
-/-- On the circle of radius `7/4` about `2 + iT`, `T ≥ 2`, the Riemann zeta function is bounded by
-`4 T + 20`. -/
+/-- On the circle of radius $`7/4` about $`2 + iT`, $`T \ge 2`, the Riemann zeta function is bounded
+by {lean}`4 * T + 20`. -/
 private theorem norm_riemannZeta_le_of_mem_sphere {T : ℝ} (hT : 2 ≤ T) {z : ℂ}
     (hz : z ∈ sphere ((2 : ℂ) + T * I) (7 / 4)) : ‖riemannZeta z‖ ≤ 4 * T + 20 := by
   rw [mem_sphere_iff_norm] at hz
@@ -77,8 +83,8 @@ private theorem norm_riemannZeta_le_of_mem_sphere {T : ℝ} (hT : 2 ≤ T) {z : 
     nlinarith [norm_nonneg z]
   linarith [norm_riemannZeta_le_of_re_pos (by linarith : 0 < z.re)]
 
-/-- On the vertical segment from `2` to `2 + iT`, `Re ζ > 0`, so a continuous argument of `ζ`
-along the path varies by at most `π` there. -/
+/-- On the vertical segment from $`2` to $`2 + iT`, $`\operatorname{Re} \zeta > 0`, so a continuous
+argument of $`\zeta` along the path varies by at most $`\pi` there. -/
 private theorem abs_sub_le_pi_of_riemannZetaSPath {T : ℝ} {θ : ℝ → ℝ}
     (hθ : ContinuousOn θ (Icc 0 2))
     (hlift : ∀ t ∈ Icc (0 : ℝ) 2,
@@ -94,8 +100,8 @@ private theorem abs_sub_le_pi_of_riemannZetaSPath {T : ℝ} {θ : ℝ → ℝ}
     (hθ.mono (Icc_subset_Icc le_rfl one_le_two)) (hempty ▸ finite_empty)
   rwa [hempty, ncard_empty, Nat.cast_zero, zero_add, one_mul] at h
 
-/-- **Backlund's bound for `S(T)`.** At every height `T ≥ 2` at which `ζ` has no zero with
-`1/2 ≤ Re s < 1`, `|S(T)| ≤ 2 + log (12 T + 60) / log (7 / 6)`. -/
+/-- *Backlund's bound for $`S(T)`.* At every height $`T \ge 2` at which $`\zeta` has no zero with
+$`1/2 \le \operatorname{Re} s < 1`, $`|S(T)| \le 2 + \log (12 T + 60) / \log (7 / 6)`. -/
 theorem abs_riemannZetaS_le {T : ℝ} (hT : 2 ≤ T)
     (havoid : ∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T * I) ≠ 0) :
     |riemannZetaS T| ≤ 2 + Real.log (12 * T + 60) / Real.log (7 / 6) := by
@@ -145,8 +151,8 @@ theorem abs_riemannZetaS_le {T : ℝ} (hT : 2 ≤ T)
     _ ≤ π + (1 + Real.log (12 * T + 60) / Real.log (7 / 6)) * π := add_le_add hvert hhor
     _ = (2 + Real.log (12 * T + 60) / Real.log (7 / 6)) * π := by ring
 
-/-- **`S(T) = O(log T)`.** There is a constant `C` such that `|S(T)| ≤ C log T` at every height
-`T ≥ 2` at which `ζ` has no zero with `1/2 ≤ Re s < 1`. -/
+/-- *$`S(T) = O(\log T)`.* There is a constant $`C` such that $`|S(T)| \le C \log T` at every height
+$`T \ge 2` at which $`\zeta` has no zero with $`1/2 \le \operatorname{Re} s < 1`. -/
 theorem exists_abs_riemannZetaS_le_mul_log :
     ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → (∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T * I) ≠ 0) →
       |riemannZetaS T| ≤ C * Real.log T := by

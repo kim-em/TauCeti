@@ -12,17 +12,21 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Filling.Degree
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Bounds
 
+set_option doc.verso true
+
 /-!
 # Weyl degree bound at the admissible cutoffs
 
 The product of the Weyl degrees of the target rows enters the comparison of the two
 Poincaré second moments. The separated cutoffs ensure that even the smaller weight absorbs
-the logarithmic error from the shifts; this allows the degree bound with correction `1/x`
+the logarithmic error from the shifts; this allows the degree bound with correction $`1/x`
 to be applied uniformly over all cyclotomic place labels.
 
-The estimate follows `New.Data.log_filling_besselDegree_mem_Icc` in
-`New/Spanning/Unfolding/FillingAdmissible.lean` of
+The estimate follows the source's auxiliary lemma in
+[New/Spanning/Unfolding/FillingAdmissible.lean][FillingAdmissible] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src).
+
+[FillingAdmissible]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean
 -/
 
 public section
@@ -32,8 +36,8 @@ open Finset Real Set
 namespace TauCeti.OneSidedBound.AdmissibleData
 
 /-- The sum of the logarithmic target Weyl degrees, corrected by the factorials of the tail
-positions, is bounded in terms of the two base weights of the admissible data. Here `m` is the
-chain length, `r` the target rank, and `r - m` the stem length. -/
+positions, is bounded in terms of the two base weights of the admissible data. Here $`m` is the
+chain length, $`r` the target rank, and $`r - m` the stem length. -/
 theorem log_prod_weylDimension_targetWeight_mem_Icc {P : Parameters} {vacuumBound : NNReal} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) :
     let m : ℕ := 2 ^ D.e

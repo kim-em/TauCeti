@@ -8,38 +8,43 @@ module
 public import TauCeti.NumberTheory.LSeries.BoundaryConvergence.HigherPrimePowers
 public import TauCeti.NumberTheory.LSeries.BoundaryConvergence.OrderedEulerProduct
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered prime sums at the boundary
 
-Let `c : ℕ → ℂ` satisfy `‖c p‖ ≤ 1` at every prime `p`, and let `a : ℕ → ℂ` be the coefficients
-of the formal logarithm of the Euler product `∏ p, (1 - c p * p ^ (-s))⁻¹`: `a` vanishes off the
-prime powers and `a (p ^ k) = c p ^ k / k` for `k ≥ 1`. At `s = 1` the partial sum
-`∑ n ∈ Icc 1 N, a n / n` splits into the first powers `∑ p ≤ N, c p / p` and the higher prime
-powers. The higher powers form an absolutely summable family, with sum
-`T = ∑' (p, k), c p ^ (k + 2) / ((k + 2) * p ^ (k + 2))`
-(`TauCeti.LSeries.summable_norm_higher_prime_powers`). Removing them shows that the ordered
-partial sums of `∑ a n / n` converge to `L` exactly when the ordered prime sums
-`∑ p ≤ N, c p / p` converge to `L - T`.
+Let $`c : \mathbb{N} \to \mathbb{C}` satisfy $`\|c p\| \le 1` at every prime $`p`, and let
+$`a : \mathbb{N} \to \mathbb{C}` be the coefficients of the formal logarithm of the Euler product
+$`\prod_p (1 - c(p) \cdot p^{-s})^{-1}`: $`a` vanishes off the prime powers and
+$`a (p^k) = c p^k / k` for $`k \ge 1`. At $`s = 1` the partial sum
+$`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` splits into the first powers
+$`\sum_{p \le N} c(p) / p` and the higher prime powers. The higher powers form an absolutely
+summable family, with sum $`T = \sum_{(p, k)} c(p)^{k + 2} / ((k + 2) \cdot p^{k + 2})`
+({name}`TauCeti.LSeries.summable_norm_higher_prime_powers`). Removing them shows that the ordered
+partial sums of $`\sum a(n) / n` converge to $`L` exactly when the ordered prime sums
+$`\sum_{p \le N} c(p) / p` converge to $`L - T`.
 
-The comparison is made through the local logarithms: `log (1 - c p / p)⁻¹ - c p / p` is the sum
-over `k ≥ 2` of the Taylor terms of the local factor
-(`TauCeti.LSeries.hasSum_neg_log_one_sub_sub_div`), so its ordered sums over the primes tend to
-`T`, while `TauCeti.LSeries.tendsto_sum_log_one_sub_inv_sub_sum_div` compares the sums of local
-logarithms with the partial sums of `∑ a n / n`.
+The comparison is made through the local logarithms: $`\log (1 - c p / p)^{-1} - c p / p` is the sum
+over $`k \ge 2` of the Taylor terms of the local factor
+({name}`TauCeti.LSeries.hasSum_neg_log_one_sub_sub_div`), so its ordered sums over the primes tend
+to $`T`, while {name}`TauCeti.LSeries.tendsto_sum_log_one_sub_inv_sub_sum_div` compares the sums of
+local logarithms with the partial sums of $`\sum a(n) / n`.
 
-Only the higher-power tail is summed unconditionally: the prime sums are limits of ordered
-cutoffs, and no unconditional `HasSum` over the primes is asserted. The specialization to a
-nontrivial Dirichlet character is `DirichletCharacter.exists_tendsto_sum_primesLE_div`.
+Only the higher-power tail is summed unconditionally: the prime sums are limits of ordered cutoffs,
+and no unconditional {name}`HasSum` over the primes is asserted. The specialization to a nontrivial
+Dirichlet character is
+{name (scope := "TauCeti.NumberTheory.LSeries.BoundaryConvergence.DirichletEulerProduct")}`DirichletCharacter.exists_tendsto_sum_primesLE_div`.
 
 ## Main results
 
-* `TauCeti.LSeries.tendsto_sum_Icc_div_iff_tendsto_sum_primesLE_div`: the ordered partial sums of
-  `∑ a n / n` converge to `L` if and only if the ordered prime sums `∑ p ≤ N, c p / p` converge
-  to `L - T`.
-* `TauCeti.LSeries.tendsto_prod_primesLE_inv_of_tendsto_sum_primesLE_div`: along any cutoffs
-  tending to infinity, convergence of the prime sums `∑ p ≤ B, c p / p` to `L` makes the Euler
-  products `∏ p ≤ B, (1 - c p / p)⁻¹` converge to `exp (L + T)`.
+* {forward}`TauCeti.LSeries.tendsto_sum_Icc_div_iff_tendsto_sum_primesLE_div`: the ordered partial
+  sums of $`\sum a(n) / n` converge to $`L` if and only if the ordered prime sums
+  $`\sum_{p \le N} c(p) / p` converge to $`L - T`.
+* {forward}`TauCeti.LSeries.tendsto_prod_primesLE_inv_of_tendsto_sum_primesLE_div`: along any
+  cutoffs tending to infinity, convergence of the prime sums $`\sum_{p \le B} c(p) / p` to $`L`
+  makes the Euler products $`\prod_{p \le B} (1 - c(p) / p)^{-1}` converge to $`\exp (L + T)`.
 -/
 
 public section
@@ -51,11 +56,12 @@ namespace TauCeti.LSeries
 
 variable {a c : ℕ → ℂ}
 
-/-- **Ordered Euler products from ordered prime sums along any cutoffs.** Let `‖c p‖ ≤ 1` at every
-prime `p` and let the cutoffs `B i` tend to infinity along a filter `l`. If the prime sums
-`∑ p ≤ B i, c p / p` converge to `L` along `l`, then the Euler products
-`∏ p ≤ B i, (1 - c p / p)⁻¹` converge to `exp (L + T)` along `l`, where `T` is the absolutely
-convergent sum of the higher-prime-power terms `c p ^ (k + 2) / ((k + 2) * p ^ (k + 2))`. -/
+/-- *Ordered Euler products from ordered prime sums along any cutoffs.* Let $`\|c p\| \le 1` at
+every prime $`p` and let the cutoffs $`B(i)` tend to infinity along a filter {lean}`l`. If the prime
+sums $`\sum_{p \le B(i)} c(p) / p` converge to {lean}`L` along {lean}`l`, then the Euler products
+$`\prod_{p \le B(i)} (1 - c(p) / p)^{-1}` converge to $`\exp (L + T)` along {lean}`l`, where $`T` is
+the absolutely convergent sum of the higher-prime-power terms
+$`c(p)^{k + 2} / ((k + 2) \cdot p^{k + 2})`. -/
 theorem tendsto_prod_primesLE_inv_of_tendsto_sum_primesLE_div {ι : Type*} {l : Filter ι}
     {B : ι → ℕ} (hc : ∀ p, p.Prime → ‖c p‖ ≤ 1) (hB : Tendsto B l atTop) {L : ℂ}
     (hL : Tendsto (fun i ↦ ∑ p ∈ Nat.primesLE (B i), c p / p) l (𝓝 L)) :
@@ -74,11 +80,12 @@ variable (hc : ∀ p, p.Prime → ‖c p‖ ≤ 1) (ha : ∀ n, ¬IsPrimePow n �
   (ha_pow : ∀ p k : ℕ, p.Prime → k ≠ 0 → a (p ^ k) = c p ^ k / k)
 include hc ha ha_pow
 
-/-- **Removing the higher prime powers from an ordered Euler logarithm.** Let `a` be the
-coefficients of the logarithm of the Euler product with local coefficients `c` of modulus at most
-one. Then the ordered partial sums `∑ n ∈ Icc 1 N, a n / n` converge to `L` if and only if the
-ordered prime sums `∑ p ≤ N, c p / p` converge to `L - T`, where `T` is the absolutely convergent
-sum of the higher-prime-power terms `c p ^ (k + 2) / ((k + 2) * p ^ (k + 2))`. -/
+/-- *Removing the higher prime powers from an ordered Euler logarithm.* Let {lean}`a` be the
+coefficients of the logarithm of the Euler product with local coefficients {lean}`c` of modulus at
+most one. Then the ordered partial sums $`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` converge
+to {lean}`L` if and only if the ordered prime sums $`\sum_{p \le N} c(p) / p` converge to $`L - T`,
+where $`T` is the absolutely convergent sum of the higher-prime-power terms
+$`c(p)^{k + 2} / ((k + 2) \cdot p^{k + 2})`. -/
 theorem tendsto_sum_Icc_div_iff_tendsto_sum_primesLE_div {L : ℂ} :
     Tendsto (fun N : ℕ ↦ ∑ n ∈ Icc 1 N, a n / n) atTop (𝓝 L) ↔
       Tendsto (fun N : ℕ ↦ ∑ p ∈ Nat.primesLE N, c p / p) atTop

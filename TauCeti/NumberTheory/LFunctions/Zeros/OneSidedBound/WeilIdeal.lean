@@ -10,19 +10,24 @@ public import Mathlib.RingTheory.DedekindDomain.Different
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import TauCeti.RingTheory.Ideal.ConjugateFactor
 
+set_option doc.verso true
+
 /-!
 # The fractional ideal of the Weil lattice
 
 A relative different supported at the cyclotomic level splits into conjugate factors. The
-inverse of the factor supported at the primes containing the trace-one integer `β` is the
+inverse of the factor supported at the primes containing the trace-one integer $`\beta` is the
 fractional ideal used for the Weil lattice. It lies between the integer ring and its dilation
 by the inverse level; the product with its conjugate, scaled by the inverse base different
 generator, is the inverse absolute different.
 
-The choice of support and normalization follow `New.Parameters.α` and
-`New.Parameters.v_weilData_j_mul_alpha_mul_star` in `grh/src/New/Derivatives/Field/WeilData.lean`
-of lsernau/grh-lean at `72fead102f663d5c7a407964a13dc0cf9d977207`. Here the construction uses
-ideals and comaximality rather than ideles and valuations.
+The choice of support and normalization follow the source's parameter $`\alpha` (in the namespace
+New.Parameters) and the source's lemma computing the Weil data at $`j \cdot \alpha \cdot \alpha^*`
+in
+[grh/src/New/Derivatives/Field/WeilData.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/WeilData.lean)
+of lsernau/grh-lean at
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207).
+Here the construction uses ideals and comaximality rather than ideles and valuations.
 -/
 
 public section
@@ -32,12 +37,13 @@ open scoped nonZeroDivisors
 
 namespace TauCeti.OneSidedBound
 
-/-- Split a conjugation-invariant ideal containing the cyclotomic level by a `β` with
-`β · conj(β) = (d+1)/4`, coprime to its conjugate (in particular, the trace-one integer of
-`ℚ(√−d)`). The factor `I` has precisely the primes of `J` containing `β`, and its product with
-its conjugate is `J`. The fractional ideal `I⁻¹` contains the integers, and multiplication by the
-level makes it integral. If the absolute different is `(δ)J`, the product of `I⁻¹` and its
-conjugate, scaled once by `δ⁻¹`, is the inverse of the absolute different. -/
+/-- Split a conjugation-invariant ideal containing the cyclotomic level by a {lean}`β` with
+$`\beta \cdot \operatorname{conj}(\beta) = (d+1)/4`, coprime to its conjugate (in particular, the
+trace-one integer of $`\mathbb{Q}(\sqrt{-}d)`). The factor $`I` has precisely the primes of
+{lean}`J` containing {lean}`β`, and its product with its conjugate is {lean}`J`. The fractional
+ideal $`I^{-1}` contains the integers, and multiplication by the level makes it integral. If the
+absolute different is $`(\delta)J`, the product of $`I^{-1}` and its conjugate, scaled once by
+$`\delta^{-1}`, is the inverse of the absolute different. -/
 theorem Parameters.exists_weilIdeal (P : Parameters) (s : ℕ) {E : Type*}
     [Field E] [NumberField E] [IsCMField E] (J : Ideal (𝓞 E)) {β δ : 𝓞 E}
     (hJ : J.map (ringOfIntegersComplexConj E).toRingHom = J) (hq : (P.q₁ s : 𝓞 E) ∈ J)

@@ -10,38 +10,45 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Basic
 
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire completions of primitive Dirichlet records
 
-For a nonprincipal primitive character, the analytic record has no poles, so its
-entire completion equals its canonical completion at every point, and the conductor
-factor changes no zero multiplicities relative to `χ.completedLFunction`.
-On the positive half-plane `0 < Re s`, the entire completion and the ordinary
-continued L-function `χ.LFunction` have the same zeros and the same analytic
-orders for every primitive character `χ` (for `χ ≠ 1`, because the archimedean
-factor is analytic and nonzero there; for `χ = 1` at `N = 1`, by reducing to
-`zetaEntireCompletion` and `riemannZeta`, where at the pole `s = 1` both
-analytic orders vanish and neither function vanishes).
+For a nonprincipal primitive character, the analytic record has no poles, so its entire completion
+equals its canonical completion at every point, and the conductor factor changes no zero
+multiplicities relative to {name}`DirichletCharacter.completedLFunction` of $`\chi`. On the
+positive half-plane $`0 < \operatorname{Re} s`, the entire completion and the ordinary continued
+L-function {name}`DirichletCharacter.LFunction` of $`\chi` have the same zeros and the same
+analytic orders for every primitive character $`\chi` (for $`\chi \ne 1`, because the archimedean
+factor is analytic and nonzero there; for $`\chi = 1` at $`N = 1`, by
+reducing to {forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion` and
+{name}`riemannZeta`, where at the pole $`s = 1` both analytic orders vanish and neither function
+vanishes).
 
-At conductor `N = 1`, `dirichletData χ hχ` recovers `riemannZetaData`, whose
-entire completion is `zetaEntireCompletion`. Every primitive Dirichlet entire
-completion therefore is nonzero at the origin, has finite analytic orders
-everywhere, and satisfies the functional equation
-`Λ₀(χ)(1 - s) = ε(χ) Λ₀(χ⁻¹)(s)`, the reflection `Λ₀(χ⁻¹)(s) = conj (Λ₀(χ)(conj s))`,
-and their composite `Λ₀(χ)(1 - s) = ε(χ) conj (Λ₀(χ)(conj s))`.
+At conductor $`N = 1`, the record
+{name (full := TauCeti.LFunctions.dirichletData)}`dirichletData` of $`\chi` recovers
+{forward_lean (ns := TauCeti.LFunctions)}`riemannZetaData`, whose entire completion is
+{forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion`. Every primitive Dirichlet entire
+completion therefore is nonzero at the origin, has finite analytic orders everywhere, and satisfies
+the functional equation $`\Lambda_0(\chi)(1 - s) = \varepsilon(\chi) \Lambda_0(\chi^{-1})(s)`, the
+reflection
+$`\Lambda_0(\chi^{-1})(s) = \operatorname{conj}(\Lambda_0(\chi)(\operatorname{conj}(s)))`, and their
+composite
+$`\Lambda_0(\chi)(1 - s) = \varepsilon(\chi) \operatorname{conj}(\Lambda_0(\chi)(\operatorname{conj}(s)))`.
 A real character has the same analytic record as its inverse.
 
-All functions are the native continued Dirichlet functions. In particular these
-comparisons do not evaluate a Dirichlet series outside its convergence domain.
-The nonprincipality hypothesis on the direct `completedLFunction` comparisons
-excludes the pole-clearing factor at `χ = 1`, and the positive half-plane
-hypothesis on the `LFunction` comparisons excludes the trivial-zero corrections
-from the archimedean factor.
+All functions are the native continued Dirichlet functions. In particular these comparisons do not
+evaluate a Dirichlet series outside its convergence domain. The nonprincipality hypothesis on the
+direct {name}`DirichletCharacter.completedLFunction` comparisons excludes the pole-clearing factor
+at $`\chi = 1`, and the positive half-plane hypothesis on the {name}`DirichletCharacter.LFunction`
+comparisons excludes the trivial-zero corrections from the archimedean factor.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I* (2006), §10.2.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_ (2006), §10.2.
 -/
 
 public section
@@ -66,8 +73,8 @@ theorem dirichletData_entireCompletion_of_ne_one (hne : χ ≠ 1) :
     (by simp only [dirichletData_polarOrder_eq_zero χ hχ hne, zero_apply]),
     dirichletData_polarPolynomial_of_ne_one χ hχ hne, Polynomial.eval_one, one_mul]
 
-/-- For the principal primitive character (necessarily of conductor `1`), the entire completion
-equals `zetaEntireCompletion`. -/
+/-- For the principal primitive character (necessarily of conductor $`1`), the entire completion
+equals {name}`zetaEntireCompletion`. -/
 theorem dirichletData_entireCompletion_eq_zetaEntireCompletion_of_eq_one (h1 : χ = 1) :
     (dirichletData χ hχ).entireCompletion = zetaEntireCompletion := by
   subst h1
@@ -106,7 +113,7 @@ theorem dirichletData_entireCompletion_one_sub_eq_rootNumber_mul_conj_conj (s : 
   rw [dirichletData_entireCompletion_one_sub χ hχ, dirichletData_entireCompletion_inv_conj χ hχ]
 
 /-- For a real character, the inverse character has the same analytic record. Mathlib's
-`MulChar.IsQuadratic.inv` supplies the hypothesis for quadratic characters. -/
+{name}`MulChar.IsQuadratic.inv` supplies the hypothesis for quadratic characters. -/
 theorem dirichletData_inv_of_inv_eq (hreal : χ⁻¹ = χ) :
     dirichletData χ⁻¹ hχ.inv = dirichletData χ hχ := by
   -- `hχ.inv` mentions `χ⁻¹`, so generalize it before rewriting `χ⁻¹` to `χ`.
@@ -132,8 +139,9 @@ theorem analyticOrderAt_dirichletData_entireCompletion (hne : χ ≠ 1) (s : ℂ
     hc.analyticOrderAt_eq_zero.mpr hc0, zero_add]
 
 /-- The entire completion and ordinary L-function have equal analytic orders on the positive
-half-plane, including at conductor `1` (where at the pole `s = 1`, `zetaEntireCompletion 1 ≠ 0`
-and `riemannZeta` is not analytic, so both analytic orders vanish). -/
+half-plane, including at conductor $`1` (where at the pole $`s = 1`,
+{lean}`zetaEntireCompletion 1 ≠ 0` and {name}`riemannZeta` is not analytic, so both analytic orders
+vanish). -/
 theorem analyticOrderAt_dirichletData_entireCompletion_eq_LFunction
     {s : ℂ} (hs : 0 < s.re) :
     analyticOrderAt (dirichletData χ hχ).entireCompletion s = analyticOrderAt χ.LFunction s := by
@@ -152,7 +160,7 @@ theorem analyticOrderNatAt_dirichletData_entireCompletion (hne : χ ≠ 1) (s : 
   congrArg ENat.toNat (analyticOrderAt_dirichletData_entireCompletion χ hχ hne s)
 
 /-- The entire completion and ordinary L-function have equal natural zero multiplicities on the
-positive half-plane, including at conductor `1`. -/
+positive half-plane, including at conductor $`1`. -/
 theorem analyticOrderNatAt_dirichletData_entireCompletion_eq_LFunction
     {s : ℂ} (hs : 0 < s.re) :
     analyticOrderNatAt (dirichletData χ hχ).entireCompletion s =

@@ -9,18 +9,20 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Counting.Weighted
 import TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.PerronHeight
 
+set_option doc.verso true
+
 /-!
 # Relative bounds for the high-real-part zero contribution in Linnik's range
 
-At the Perron height `q² exp (√(log x))`, a log-free density estimate and the two zero-free
+At the Perron height $`q^2 \exp (\sqrt{\log x})`, a log-free density estimate and the two zero-free
 bounds give an upper bound for a nonnegative weighted sum over retained zeros: a decaying factor
 times the exceptional-zero-corrected Chebyshev main term. This relative upper bound persists even
-when the exceptional term nearly cancels `x`. The sum is taken before dividing by the totient of
+when the exceptional term nearly cancels $`x`. The sum is taken before dividing by the totient of
 the modulus. To bound the magnitude of a signed or complex zero contribution, take each weight
 to be the absolute value or norm of its term and check the kernel estimate for it.
 
-See Iwaniec–Kowalski, *Analytic Number Theory*, Chapter 18, for the use of zero density and
-repulsion in Linnik's argument, and Gallagher, *A large sieve density estimate near σ = 1*,
+See Iwaniec–Kowalski, _Analytic Number Theory_, Chapter 18, for the use of zero density and
+repulsion in Linnik's argument, and Gallagher, _A large sieve density estimate near σ = 1_,
 Invent. Math. 11 (1970), 329–339, after (29), for the exceptional-zero saving.
 -/
 
@@ -30,17 +32,17 @@ open _root_.Real
 
 namespace TauCeti
 
-/-- In Linnik's power range there is a cutoff exponent `L` above which the weighted sum over
-the retained zeros with real part at least `1/2` has a relative upper bound: a decaying factor
-times the corrected Chebyshev main term. The index set can include zeros from several
-characters; `m` counts multiplicities, and each weight `w i` is at most
-`4 * x ^ (Re (ρ i))`. For a signed or complex kernel contribution, take `w i` to be its
-absolute value or norm; the theorem then bounds the magnitude of the contribution.
-An exceptional zero `β` is omitted from the list and enters the main term with coefficient
-`a ≤ 1`; use `none` if there is no exceptional zero, and then `a` is irrelevant. The input
-density and gap estimates refer to the *remaining* zeros only. The cutoff exponent depends only
-on the density exponent `A` and the repulsion constant `κ`: it is uniform in the density
-prefactor `C`, the zero-free constant `c`, the modulus, the cutoff, and the zero data. -/
+/-- In Linnik's power range there is a cutoff exponent $`L` above which the weighted sum over the
+retained zeros with real part at least $`1/2` has a relative upper bound: a decaying factor times
+the corrected Chebyshev main term. The index set can include zeros from several characters; $`m`
+counts multiplicities, and each weight $`w(i)` is at most $`4 \cdot x^{\operatorname{Re}(\rho(i))}`.
+For a signed or complex kernel contribution, take $`w(i)` to be its absolute value or norm; the
+theorem then bounds the magnitude of the contribution. An exceptional zero $`\beta` is omitted from
+the list and enters the main term with coefficient $`a \le 1`; use {name}`none` if there is no
+exceptional zero, and then $`a` is irrelevant. The input density and gap estimates refer to the
+_remaining_ zeros only. The cutoff exponent depends only on the density exponent {lean}`A` and the
+repulsion constant {lean}`κ`: it is uniform in the density prefactor $`C`, the zero-free constant
+$`c`, the modulus, the cutoff, and the zero data. -/
 theorem exists_pos_sum_mul_le_linnik_relative_of_cumulative_le {A κ : ℝ} (hκ : 0 < κ) :
     ∃ L > (0 : ℝ), ∀ {C c q x : ℝ}, 0 ≤ c → 2 ≤ q → q ^ L ≤ x →
       ∀ {ι : Type*} {s : Finset ι} (ρ : ι → ℂ) (m : ι → ℕ) (w : ι → ℝ)

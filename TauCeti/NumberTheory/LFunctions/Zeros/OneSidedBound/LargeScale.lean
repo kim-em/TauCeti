@@ -10,6 +10,9 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Sparsity
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.DigitBox.Asymptotic
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Ranks
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Scales
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous choice of ranks and cutoffs
@@ -21,14 +24,17 @@ can be used in the rounding theorem without changing the rank. The digit box for
 sparse places must fit in that tower, with a cardinality budget paid by the same rounded
 cutoff.
 
-`Parameters.eventually_exists_admissible_sparse_labels` supplies the marked labels at
-these cutoffs and ranks using `Parameters.exists_large_sparse_place_labels`.
+{forward (full := TauCeti.OneSidedBound.Parameters.eventually_exists_admissible_sparse_labels)}`Parameters.eventually_exists_admissible_sparse_labels`
+supplies the marked labels at these cutoffs and ranks using
+{name (full := TauCeti.OneSidedBound.Parameters.exists_large_sparse_place_labels)}`Parameters.exists_large_sparse_place_labels`.
 
-The choices are those of `New.eventually_exists_data_of_isAdmissibleData` in
-`grh/src/New/Reduction/Data/Existence.lean` in [lsernau/grh-lean][short-proof]
+The choices are those of the source's data-existence lemma for admissible data in
+[grh/src/New/Reduction/Data/Existence.lean][Existence] in [lsernau/grh-lean][short-proof]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/Existence.lean
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
 -/
 
 public section
@@ -37,13 +43,14 @@ open Filter Real
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- For `0 < ε < 1 / 100` and every sufficiently large integer `x`, the least dyadic chain
-length and least ternary target rank admit the prescribed separated cutoffs. In particular
-`b` is rounded to a multiple of `q₁ * x₁` for the tower determined by that chain length.
-The same tower satisfies the sparsity threshold and the search-modulus bound for the level primes.
-A fixed digit dimension `n` works at all sufficiently large cutoffs; at each cutoff the
-dyadic side length `H` fits modulo `2 ^ s` and its sphere-count lower bound, multiplied by `log b`,
-covers the tower degree. The real parameter `C` is the required lower bound for `log (log b)`. -/
+/-- For $`0 < \varepsilon < 1 / 100` and every sufficiently large integer $`x`, the least dyadic
+chain length and least ternary target rank admit the prescribed separated cutoffs. In particular
+$`b` is rounded to a multiple of $`q_1 \cdot x_1` for the tower determined by that chain length. The
+same tower satisfies the sparsity threshold and the search-modulus bound for the level primes. A
+fixed digit dimension $`n` works at all sufficiently large cutoffs; at each cutoff the dyadic side
+length $`H` fits modulo $`2^s` and its sphere-count lower bound, multiplied by $`\log b`, covers the
+tower degree. The real parameter {lean}`C` is the required lower bound for
+{forward_lean}`log (log b)`. -/
 theorem eventually_exists_admissible_ranks_and_scales (P : Parameters) (C : ℝ) {ε : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 100) :
     ∃ n : ℕ, 0 < n ∧ ∀ᶠ x : ℕ in atTop, ∃ e e' x₁ b H : ℕ,
@@ -110,14 +117,17 @@ theorem eventually_exists_admissible_ranks_and_scales (P : Parameters) (C : ℝ)
     hx₁, hx₁pos, hbpos, hleast, hlogx₁, hlogb, hlogb', hC, hb, hxx₁, hx₁b, hlogs, hH, hfit, hcard,
     hdyadic⟩
 
-/-- For `0 < ε < 1 / 100`, at each sufficiently large integer `x` the least dyadic and
-ternary ranks and the rounded cutoffs admit a family of units modulo `P.q₁ (22 * e)` whose
-reductions modulo `P.q₀` are `-1`. The family has size at least `towerDeg (22 * e) / log b`
-and is sparse up to the product of the source rank and row step.
-The search modulus and the cutoffs use the same tower exponent `22 * e`.
-The large cutoff also satisfies `C ≤ log (log b)`.
-See `New.Parameters.exists_isSparse_of_ranks` in [lsernau/grh-lean][short-proof]
-(Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+/-- For $`0 < \varepsilon < 1 / 100`, at each sufficiently large integer $`x` the least dyadic and
+ternary ranks and the rounded cutoffs admit a family of units modulo
+{name (full := TauCeti.OneSidedBound.Parameters.q₁)}`q₁` of $`P` at $`22 \cdot e` whose reductions
+modulo {lean}`P.q₀` are $`-1`. The family has size at least
+{forward_lean}`towerDeg (22 * e) / log b` and is sparse up to the product of the source rank and row
+step. The search modulus and the cutoffs use the same tower exponent $`22 \cdot e`. The large cutoff
+also satisfies {forward_lean}`C ≤ log (log b)`. See the source's sparse-family lemma for the ranks
+in [lsernau/grh-lean][short-proof] (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/Existence.lean
+-/
 theorem eventually_exists_admissible_sparse_labels (P : Parameters) (C : ℝ) {ε : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 100) :
     ∀ᶠ x : ℕ in atTop, ∃ (e e' x₁ b : ℕ) (S : Finset (ZMod (P.q₁ (22 * e)))ˣ),

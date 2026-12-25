@@ -17,43 +17,56 @@ import TauCeti.Analysis.MellinTransform
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic polynomials, Hecke's Fourier lemma, and weighted gamma integrals
 
-A continuous infinity type `t` on a number field `K` determines an archimedean harmonic polynomial
-`t.harmonicFactor` on `mixedSpace K`: `x_w ^ (t.realParity w).val` at each real place `w`, and the
-signed monomial `conj(z_w) ^ k_w` (`k_w ≥ 0`) or `z_w ^ (-k_w)` (`k_w < 0`) of degree
-`|k_w| = |t.complexAngularFrequency w|` at each complex place `w`. Because these depend only on
-`realParity` and `complexAngularFrequency`, they apply uniformly to algebraic Hecke characters,
-ray class characters, and general continuous infinity types.
+A continuous infinity type $`t` on a number field $`K` determines an archimedean harmonic polynomial
+{forward}`TauCeti.GlobalNumberFields.ContinuousInfinityType.harmonicFactor` of $`t` on
+$`\operatorname{mixedSpace}(K)`: $`x_w^{\operatorname{realParity}(t, w)}` at each real place $`w`,
+and the signed monomial $`\overline{z_w}^{k_w}` ($`k_w \ge 0`) or $`z_w^{-k_w}` ($`k_w < 0`) of
+degree $`|k_w| = |\operatorname{complexAngularFrequency}(t, w)|` at each complex place $`w`. Because
+these depend only on {forward}`TauCeti.GlobalNumberFields.ContinuousInfinityType.realParity` and
+{forward}`TauCeti.GlobalNumberFields.ContinuousInfinityType.complexAngularFrequency`, they apply
+uniformly to algebraic Hecke characters, ray class characters, and general continuous infinity
+types.
 
-For positive parameters `y`, `t.harmonicFactor * archGaussian y` lies in Schwartz space and
-transforms under `mixedFourier K` into itself at `y⁻¹` with scalar
-`(-i) ^ t.harmonicDegree * N(y) ^ (-1/2) * ∏_w y_w ^ (-P_w)`. Poisson summation on any full lattice
-`L` transforms shifted harmonic-theta sums over `L` into dual sums over `mixedDual K L`, and
-integrating against `t.archWeight y * N(y)^(s/2)` over `archHaar K` produces the shifted gamma
-product `∏_w Γ_ℝ(mult w * s + P_w)` on `∀ w, 0 < mult w * Re s + P_w`.
+For positive parameters $`y`,
+$`\operatorname{harmonicFactor}(t) \cdot \operatorname{archGaussian}(y)` lies in Schwartz space and
+transforms under $`\operatorname{mixedFourier}(K)` into itself at $`y^{-1}` with scalar
+$`(-i)^{\operatorname{harmonicDegree}(t)} \cdot N(y)^{-1/2} \cdot \prod_w y_w^{-P_w}`. Poisson
+summation on any full lattice $`L` transforms shifted harmonic-theta sums over $`L` into dual sums
+over $`\operatorname{mixedDual}(K, L)`, and integrating against
+$`\operatorname{archWeight}(t, y) \cdot N(y)^{s/2}` over $`\operatorname{archHaar}(K)` produces the
+shifted gamma product $`\prod_w \Gamma_{\mathbb{R}}(\operatorname{mult}(w) \cdot s + P_w)` on
+$`\forall w,\ 0 < \operatorname{mult}(w) \cdot \operatorname{Re}(s) + P_w`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.ContinuousInfinityType.harmonicExponent`, `harmonicDegree`,
-  `harmonicFactor`, `archWeight`: local/total harmonic degrees, harmonic polynomial, and weight.
-* `TauCeti.LFunctions.harmonicArchGaussianSchwartz`: `t.harmonicFactor * archGaussian y` in Schwartz
-  space.
+* {forward}`TauCeti.GlobalNumberFields.ContinuousInfinityType.harmonicExponent`,
+  {forward (full := TauCeti.GlobalNumberFields.ContinuousInfinityType.harmonicDegree)}`harmonicDegree`,
+  {forward (full := TauCeti.GlobalNumberFields.ContinuousInfinityType.harmonicFactor)}`harmonicFactor`,
+  {forward (full := TauCeti.GlobalNumberFields.ContinuousInfinityType.archWeight)}`archWeight`:
+  local/total harmonic degrees, harmonic polynomial, and weight.
+* {forward}`TauCeti.LFunctions.harmonicArchGaussianSchwartz`:
+  $`\operatorname{harmonicFactor}(t) \cdot \operatorname{archGaussian}(y)` in Schwartz space.
 
 ## Main results
 
-* `TauCeti.LFunctions.mixedFourier_harmonicFactor_mul_archGaussian`: Hecke's Fourier eigenfunction
-  lemma on `mixedSpace K`.
-* `TauCeti.LFunctions.tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual` and
-  `TauCeti.LFunctions.tsum_harmonicFactor_mul_archGaussian_eq_mixedDual`: twisted Poisson summation.
-* `TauCeti.LFunctions.integral_archGaussian_mul_archWeight_mul_archNorm_cpow`: the weighted
+* {forward}`TauCeti.LFunctions.mixedFourier_harmonicFactor_mul_archGaussian`: Hecke's Fourier
+  eigenfunction lemma on $`\operatorname{mixedSpace}(K)`.
+* {forward}`TauCeti.LFunctions.tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual` and
+  {forward}`TauCeti.LFunctions.tsum_harmonicFactor_mul_archGaussian_eq_mixedDual`: twisted Poisson
+  summation.
+* {forward}`TauCeti.LFunctions.integral_archGaussian_mul_archWeight_mul_archNorm_cpow`: the weighted
   archimedean gamma integral.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§3, 7–8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§3, 7–8.
 -/
 
 public noncomputable section
@@ -69,15 +82,15 @@ section Field
 variable {K : Type*} [Field K]
 
 open scoped Classical in
-/-- The local harmonic degree `P_w` of a continuous infinity type `t` at an infinite place `w`:
-`(t.realParity w).val ∈ {0, 1}` at a real place and `|t.complexAngularFrequency w|` at a complex
-place. -/
+/-- The local harmonic degree $`P_w` of a continuous infinity type {lean}`t` at an infinite place
+{lean}`w`: $`\operatorname{realParity}(t, w) \in \{0, 1\}` at a real place and
+$`|\operatorname{complexAngularFrequency}(t, w)|` at a complex place. -/
 def harmonicExponent (t : ContinuousInfinityType K) (w : InfinitePlace K) : ℕ :=
   if h : w.IsReal then (t.realParity ⟨w, h⟩).val
   else (t.complexAngularFrequency ⟨w, not_isReal_iff_isComplex.mp h⟩).natAbs
 
 open scoped Classical in
-/-- The defining formula of `harmonicExponent`. -/
+/-- The defining formula of {name}`harmonicExponent`. -/
 theorem harmonicExponent_def (t : ContinuousInfinityType K) (w : InfinitePlace K) :
     t.harmonicExponent w =
       if h : w.IsReal then (t.realParity ⟨w, h⟩).val
@@ -94,7 +107,7 @@ theorem harmonicExponent_of_isComplex (t : ContinuousInfinityType K) {w : Infini
     t.harmonicExponent w = (t.complexAngularFrequency ⟨w, hw⟩).natAbs := by
   simp [harmonicExponent_def, not_isReal_iff_isComplex.mpr hw]
 
-/-- At a real place, the harmonic exponent is at most `1`. -/
+/-- At a real place, the harmonic exponent is at most $`1`. -/
 theorem harmonicExponent_le_one_of_isReal (t : ContinuousInfinityType K) {w : InfinitePlace K}
     (hw : w.IsReal) : t.harmonicExponent w ≤ 1 := by
   rw [harmonicExponent_of_isReal t hw]
@@ -113,15 +126,16 @@ theorem neg_harmonicExponent (t : ContinuousInfinityType K) (w : InfinitePlace K
     generalize t.realParity ⟨w, hw⟩ = ε; revert ε; decide
   · simp [hw]
 
-/-- At a complex place, `harmonicExponent` depends only on the restriction to the identity
+/-- At a complex place, {name}`harmonicExponent` depends only on the restriction to the identity
 component. -/
 theorem harmonicExponent_eq_of_agreesOnIdentityComponent {t u : ContinuousInfinityType K}
     (h : t.AgreesOnIdentityComponent u) {w : InfinitePlace K} (hw : w.IsComplex) :
     t.harmonicExponent w = u.harmonicExponent w := by
   simp [hw, ((t.agreesOnIdentityComponent_iff u).mp h).2.2]
 
-/-- At a complex place `w`, the harmonic exponent of `AlgebraicInfinityType.toContinuous n` is
-`|n w.embedding - n (conj w.embedding)|`. -/
+/-- At a complex place {lean}`w`, the harmonic exponent of
+{lean}`AlgebraicInfinityType.toContinuous n` is
+$`|n(\operatorname{embedding}(w)) - n(\overline{\operatorname{embedding}(w)})|`. -/
 theorem toContinuous_harmonicExponent_of_isComplex (n : AlgebraicInfinityType K)
     {w : InfinitePlace K} (hw : w.IsComplex) :
     (AlgebraicInfinityType.toContinuous n).harmonicExponent w =
@@ -134,17 +148,18 @@ section NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The total degree `Tr(p) = ∑_w P_w` of the harmonic polynomial of `t`. -/
+/-- The total degree $`\operatorname{Tr}(p) = \sum_w P_w` of the harmonic polynomial of {lean}`t`.
+-/
 def harmonicDegree (t : ContinuousInfinityType K) : ℕ :=
   ∑ w : InfinitePlace K, t.harmonicExponent w
 
-/-- The defining equation of `harmonicDegree`. -/
+/-- The defining equation of {name}`harmonicDegree`. -/
 theorem harmonicDegree_def (t : ContinuousInfinityType K) :
     t.harmonicDegree = ∑ w : InfinitePlace K, t.harmonicExponent w := (rfl)
 
 open scoped Classical in
-/-- `harmonicDegree` splits into the sum of real parities plus the sum of absolute complex angular
-frequencies. -/
+/-- {name}`harmonicDegree` splits into the sum of real parities plus the sum of absolute complex
+angular frequencies. -/
 theorem harmonicDegree_eq_sum_add_sum (t : ContinuousInfinityType K) :
     t.harmonicDegree =
       (∑ w : {w : InfinitePlace K // w.IsReal}, (t.realParity w).val) +
@@ -174,16 +189,17 @@ theorem harmonicDegree_eq_zero_iff (t : ContinuousInfinityType K) :
       fun hw ↦ by simp [hw, hc ⟨w, hw⟩]
 
 open scoped Classical in
-/-- **The archimedean harmonic polynomial** attached to a continuous infinity type `t` on
-`mixedSpace K`: `x_w ^ (t.realParity w).val` at each real place and
-`TauCeti.complexHarmonicMonomial (t.complexAngularFrequency w) (x.2 w)` at each complex place. -/
+/-- *The archimedean harmonic polynomial* attached to a continuous infinity type {lean}`t` on
+{lean}`mixedSpace K`: $`x_w^{\operatorname{realParity}(t, w)}` at each real place and
+$`\operatorname{complexHarmonicMonomial}(\operatorname{complexAngularFrequency}(t, w), x_2(w))` at
+each complex place. -/
 def harmonicFactor (t : ContinuousInfinityType K) (x : mixedSpace K) : ℂ :=
   (∏ w : {w : InfinitePlace K // w.IsReal}, ((x.1 w : ℝ) : ℂ) ^ (t.realParity w).val) *
     ∏ w : {w : InfinitePlace K // w.IsComplex},
       TauCeti.complexHarmonicMonomial (t.complexAngularFrequency w) (x.2 w)
 
 open scoped Classical in
-/-- The defining formula of `harmonicFactor`. -/
+/-- The defining formula of {name}`harmonicFactor`. -/
 theorem harmonicFactor_def (t : ContinuousInfinityType K) (x : mixedSpace K) :
     t.harmonicFactor x =
       (∏ w : {w : InfinitePlace K // w.IsReal}, ((x.1 w : ℝ) : ℂ) ^ (t.realParity w).val) *
@@ -198,14 +214,15 @@ theorem zero_harmonicFactor (x : mixedSpace K) :
 theorem harmonicFactor_one (t : ContinuousInfinityType K) : t.harmonicFactor 1 = 1 := by
   classical simp [harmonicFactor_def]
 
-/-- When the total harmonic degree vanishes, the harmonic polynomial is the constant `1`. -/
+/-- When the total harmonic degree vanishes, the harmonic polynomial is the constant $`1`. -/
 theorem harmonicFactor_eq_one_of_harmonicDegree_eq_zero (t : ContinuousInfinityType K)
     (h : t.harmonicDegree = 0) (x : mixedSpace K) : t.harmonicFactor x = 1 := by
   classical
   obtain ⟨hr, hc⟩ := t.harmonicDegree_eq_zero_iff.mp h
   simp [harmonicFactor_def, hr, hc, TauCeti.complexHarmonicMonomial_zero]
 
-/-- `harmonicFactor` is completely multiplicative on the commutative ring `mixedSpace K`. -/
+/-- {name}`harmonicFactor` is completely multiplicative on the commutative ring
+{lean}`mixedSpace K`. -/
 theorem harmonicFactor_mul (t : ContinuousInfinityType K) (x z : mixedSpace K) :
     t.harmonicFactor (x * z) = t.harmonicFactor x * t.harmonicFactor z := by
   classical
@@ -213,7 +230,8 @@ theorem harmonicFactor_mul (t : ContinuousInfinityType K) (x z : mixedSpace K) :
     TauCeti.complexHarmonicMonomial_mul, Finset.prod_mul_distrib]
   ring
 
-/-- Negating the infinity type conjugates `harmonicFactor` at every point of `mixedSpace K`. -/
+/-- Negating the infinity type conjugates {name}`harmonicFactor` at every point of
+{lean}`mixedSpace K`. -/
 theorem neg_harmonicFactor (t : ContinuousInfinityType K) (x : mixedSpace K) :
     (-t).harmonicFactor x = conj (t.harmonicFactor x) := by
   classical
@@ -225,7 +243,8 @@ theorem neg_harmonicFactor (t : ContinuousInfinityType K) (x : mixedSpace K) :
     generalize t.realParity w = ε; revert ε; decide
   rw [hval, map_pow, conj_ofReal]
 
-/-- At `0`, `harmonicFactor` takes the value `1` if `t.harmonicDegree = 0` and `0` otherwise. -/
+/-- At $`0`, {name}`harmonicFactor` takes the value $`1` if {lean}`t.harmonicDegree = 0` and $`0`
+otherwise. -/
 theorem harmonicFactor_zero_right (t : ContinuousInfinityType K) :
     t.harmonicFactor 0 = if t.harmonicDegree = 0 then 1 else 0 := by
   classical
@@ -243,7 +262,8 @@ theorem harmonicFactor_zero_right (t : ContinuousInfinityType K) :
       exact mul_eq_zero_of_right _ (Finset.prod_eq_zero (Finset.mem_univ ⟨w, hwc⟩)
         (by simp [TauCeti.complexHarmonicMonomial_zero_right, hw]))
 
-/-- The norm of `t.harmonicFactor x` is `∏_w normAtPlace w x ^ t.harmonicExponent w`. -/
+/-- The norm of {lean}`t.harmonicFactor x` is
+$`\prod_w \operatorname{normAtPlace}(w, x)^{\operatorname{harmonicExponent}(t, w)}`. -/
 theorem norm_harmonicFactor (t : ContinuousInfinityType K) (x : mixedSpace K) :
     ‖t.harmonicFactor x‖ = ∏ w : InfinitePlace K, normAtPlace w x ^ t.harmonicExponent w := by
   classical
@@ -254,7 +274,7 @@ theorem norm_harmonicFactor (t : ContinuousInfinityType K) (x : mixedSpace K) :
   · rw [TauCeti.norm_complexHarmonicMonomial, ← normAtPlace_apply_of_isComplex w.property,
       t.harmonicExponent_of_isComplex w.property]
 
-/-- On `mixedSpaceOfRealSpace r`, `harmonicFactor` evaluates to `∏_w r_w ^ P_w`. -/
+/-- On {lean}`mixedSpaceOfRealSpace r`, {name}`harmonicFactor` evaluates to $`\prod_w r_w^{P_w}`. -/
 theorem harmonicFactor_mixedSpaceOfRealSpace (t : ContinuousInfinityType K) (r : realSpace K) :
     t.harmonicFactor (mixedSpaceOfRealSpace r) =
       ((∏ w : InfinitePlace K, r w ^ t.harmonicExponent w : ℝ) : ℂ) := by
@@ -264,15 +284,17 @@ theorem harmonicFactor_mixedSpaceOfRealSpace (t : ContinuousInfinityType K) (r :
   · simp [mixedSpaceOfRealSpace_apply, t.harmonicExponent_of_isReal w.property]
   · simp [mixedSpaceOfRealSpace_apply, t.harmonicExponent_of_isComplex w.property]
 
-/-- Scaling by `mixedSpaceOfRealSpace r` multiplies `harmonicFactor` by `∏_w r_w ^ P_w`. -/
+/-- Scaling by {lean}`mixedSpaceOfRealSpace r` multiplies {name}`harmonicFactor` by
+$`\prod_w r_w^{P_w}`.
+-/
 theorem harmonicFactor_mixedSpaceOfRealSpace_mul (t : ContinuousInfinityType K)
     (r : realSpace K) (x : mixedSpace K) :
     t.harmonicFactor (mixedSpaceOfRealSpace r * x) =
       ((∏ w : InfinitePlace K, r w ^ t.harmonicExponent w : ℝ) : ℂ) * t.harmonicFactor x := by
   rw [harmonicFactor_mul, harmonicFactor_mixedSpaceOfRealSpace]
 
-/-- The action of a unit `u` on `mixedSpace K` multiplies `harmonicFactor` by its value at
-`mixedEmbedding K u`. -/
+/-- The action of a unit {lean}`u` on {lean}`mixedSpace K` multiplies {name}`harmonicFactor` by its
+value at {lean}`mixedEmbedding K u`. -/
 theorem harmonicFactor_unit_smul (t : ContinuousInfinityType K) (u : (𝓞 K)ˣ)
     (x : mixedSpace K) :
     t.harmonicFactor (u • x) = t.harmonicFactor (mixedEmbedding K u) * t.harmonicFactor x := by
@@ -315,11 +337,11 @@ theorem continuous_harmonicFactor (t : ContinuousInfinityType K) :
 
 /-! ### The archimedean parameter weight -/
 
-/-- The archimedean parameter weight `∏_w y_w ^ (P_w / 2)` of Neukirch VII (8.2)–(8.3). -/
+/-- The archimedean parameter weight $`\prod_w y_w^{P_w / 2}` of Neukirch VII (8.2)–(8.3). -/
 def archWeight (t : ContinuousInfinityType K) (y : realSpace K) : ℝ :=
   ∏ w : InfinitePlace K, y w ^ ((t.harmonicExponent w : ℝ) / 2)
 
-/-- The defining equation of `archWeight`. -/
+/-- The defining equation of {name}`archWeight`. -/
 theorem archWeight_def (t : ContinuousInfinityType K) (y : realSpace K) :
     t.archWeight y = ∏ w : InfinitePlace K, y w ^ ((t.harmonicExponent w : ℝ) / 2) := (rfl)
 
@@ -335,17 +357,17 @@ theorem neg_archWeight (t : ContinuousInfinityType K) (y : realSpace K) :
 theorem archWeight_one (t : ContinuousInfinityType K) : t.archWeight 1 = 1 := by
   simp [archWeight_def]
 
-/-- For nonnegative parameters, `archWeight` is nonnegative. -/
+/-- For nonnegative parameters, {name}`archWeight` is nonnegative. -/
 theorem archWeight_nonneg (t : ContinuousInfinityType K) {y : realSpace K}
     (hy : ∀ w, 0 ≤ y w) : 0 ≤ t.archWeight y :=
   Finset.prod_nonneg fun w _ ↦ Real.rpow_nonneg (hy w) _
 
-/-- For positive parameters, `archWeight` is strictly positive. -/
+/-- For positive parameters, {name}`archWeight` is strictly positive. -/
 theorem archWeight_pos (t : ContinuousInfinityType K) {y : realSpace K}
     (hy : ∀ w, 0 < y w) : 0 < t.archWeight y :=
   Finset.prod_pos fun w _ ↦ Real.rpow_pos_of_pos (hy w) _
 
-/-- `archWeight` distributes over a product whose first factor is nonnegative, with no sign
+/-- {name}`archWeight` distributes over a product whose first factor is nonnegative, with no sign
 condition on the second factor. -/
 theorem archWeight_mul (t : ContinuousInfinityType K) {y : realSpace K}
     (hy : ∀ w, 0 ≤ y w) (z : realSpace K) :
@@ -353,7 +375,7 @@ theorem archWeight_mul (t : ContinuousInfinityType K) {y : realSpace K}
   simp only [archWeight_def, Pi.mul_apply, ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun w _ ↦ Real.mul_rpow_of_nonneg_left (hy w) (z w) _
 
-/-- `archWeight` commutes with coordinatewise parameter inversion. -/
+/-- {name}`archWeight` commutes with coordinatewise parameter inversion. -/
 theorem archWeight_inv (t : ContinuousInfinityType K) (y : realSpace K) :
     t.archWeight y⁻¹ = (t.archWeight y)⁻¹ := by
   simp only [archWeight_def, Pi.inv_apply, ← Finset.prod_inv_distrib]
@@ -366,7 +388,7 @@ theorem archWeight_inv (t : ContinuousInfinityType K) (y : realSpace K) :
         Real.cos_eq_zero_iff.mpr ⟨k, by rw [hk]; push_cast; ring⟩
       simp [Real.rpow_def_of_neg (inv_lt_zero.mpr hx), Real.rpow_def_of_neg hx, hcos]
 
-/-- For nonnegative parameters, squaring `archWeight y` gives `∏_w y_w ^ P_w`. -/
+/-- For nonnegative parameters, squaring {lean}`t.archWeight y` gives $`\prod_w y_w^{P_w}`. -/
 theorem archWeight_sq (t : ContinuousInfinityType K) {y : realSpace K} (hy : ∀ w, 0 ≤ y w) :
     t.archWeight y ^ 2 = ∏ w : InfinitePlace K, y w ^ t.harmonicExponent w := by
   rw [sq, ← t.archWeight_mul hy y, archWeight_def]
@@ -383,8 +405,8 @@ theorem archWeight_mul_sq_normAtPlace (t : ContinuousInfinityType K) (a : mixedS
   rw [Real.mul_rpow_of_nonneg_left (sq_nonneg _),
     Real.sq_rpow_div_two (normAtPlace_nonneg w a), Real.rpow_natCast]
 
-/-- Under `TauCeti.LFunctions.unitScale u`, `archWeight` multiplies by
-`∏_w normAtPlace w (mixedEmbedding K u) ^ P_w`. -/
+/-- Under {lean}`TauCeti.LFunctions.unitScale u`, {name}`archWeight` multiplies by
+$`\prod_w \operatorname{normAtPlace}(w, \operatorname{mixedEmbedding}(K, u))^{P_w}`. -/
 theorem archWeight_unitScale (t : ContinuousInfinityType K) (u : (𝓞 K)ˣ) (y : realSpace K) :
     t.archWeight (TauCeti.LFunctions.unitScale u y) =
       (∏ w : InfinitePlace K, normAtPlace w (mixedEmbedding K u) ^ t.harmonicExponent w) *
@@ -408,14 +430,14 @@ variable {K : Type*} [Field K] [NumberField K]
 /-! ### Schwartz packaging and lattice summability -/
 
 open scoped Classical in
-/-- The harmonic-weighted archimedean Gaussian `x ↦ t.harmonicFactor x * archGaussian y x` as a
-Schwartz function on `mixedSpace K`, for positive parameters `y`. -/
+/-- The harmonic-weighted archimedean Gaussian {lean}`fun x ↦ t.harmonicFactor x * archGaussian y x`
+as a Schwartz function on {lean}`mixedSpace K`, for positive parameters {lean}`y`. -/
 def harmonicArchGaussianSchwartz (t : ContinuousInfinityType K) (y : realSpace K)
     (hy : ∀ w, 0 < y w) : 𝓢(mixedSpace K, ℂ) :=
   SchwartzMap.smulLeftCLM ℂ t.harmonicFactor (archGaussianSchwartz y hy)
 
 open scoped Classical in
-/-- The defining equation of `harmonicArchGaussianSchwartz`. -/
+/-- The defining equation of {name}`harmonicArchGaussianSchwartz`. -/
 theorem harmonicArchGaussianSchwartz_def (t : ContinuousInfinityType K) (y : realSpace K)
     (hy : ∀ w, 0 < y w) :
     harmonicArchGaussianSchwartz t y hy =
@@ -435,23 +457,23 @@ open scoped Classical in
 theorem harmonicArchGaussianSchwartz_zero (y : realSpace K) (hy : ∀ w, 0 < y w) :
     harmonicArchGaussianSchwartz 0 y hy = archGaussianSchwartz y hy := by ext x; simp
 
-/-- For positive parameters `y`, a shifted harmonic-weighted archimedean Gaussian is summable over
-any discrete `ℤ`-submodule of `mixedSpace K`. -/
+/-- For positive parameters {lean}`y`, a shifted harmonic-weighted archimedean Gaussian is summable
+over any discrete $`\mathbb{Z}`-submodule of {lean}`mixedSpace K`. -/
 theorem summable_harmonicFactor_mul_archGaussian_add (t : ContinuousInfinityType K)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] (y : realSpace K) (hy : ∀ w, 0 < y w)
     (v : mixedSpace K) :
     Summable fun x : L ↦ t.harmonicFactor (v + x) * archGaussian y (v + x) := by
   classical simpa using ZLattice.summable_poisson_left L (harmonicArchGaussianSchwartz t y hy) v
 
-/-- For positive parameters `y`, `t.harmonicFactor x * archGaussian y x` is summable over any
-discrete `ℤ`-submodule of `mixedSpace K`. -/
+/-- For positive parameters {lean}`y`, {lean}`fun x ↦ t.harmonicFactor x * archGaussian y x` is
+summable over any discrete $`\mathbb{Z}`-submodule of {lean}`mixedSpace K`. -/
 theorem summable_harmonicFactor_mul_archGaussian (t : ContinuousInfinityType K)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] (y : realSpace K) (hy : ∀ w, 0 < y w) :
     Summable fun x : L ↦ t.harmonicFactor x * archGaussian y x := by
   simpa using summable_harmonicFactor_mul_archGaussian_add t L y hy 0
 
-/-- For positive parameters `y`, `‖t.harmonicFactor x * archGaussian y x‖` is summable over any
-discrete `ℤ`-submodule of `mixedSpace K`. -/
+/-- For positive parameters {lean}`y`, {lean}`fun x ↦ ‖t.harmonicFactor x * archGaussian y x‖` is
+summable over any discrete $`\mathbb{Z}`-submodule of {lean}`mixedSpace K`. -/
 theorem summable_norm_harmonicFactor_mul_archGaussian (t : ContinuousInfinityType K)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] (y : realSpace K) (hy : ∀ w, 0 < y w) :
     Summable fun x : L ↦ ‖t.harmonicFactor x * archGaussian y x‖ :=
@@ -460,8 +482,8 @@ theorem summable_norm_harmonicFactor_mul_archGaussian (t : ContinuousInfinityTyp
 /-! ### Hecke's Fourier eigenfunction lemma -/
 
 open scoped Classical in
-/-- At `y = 1`, `archGaussian 1 x` factors into one standard Gaussian `exp (-π ‖x_w‖²)` per real
-and complex place. -/
+/-- At $`y = 1`, {lean}`archGaussian 1 x` factors into one standard Gaussian $`\exp(-\pi \|x_w\|^2)`
+per real and complex place. -/
 private theorem archGaussian_one_eq_prod_mul_prod (x : mixedSpace K) :
     archGaussian 1 x =
       (∏ w : {w : InfinitePlace K // w.IsReal}, cexp (-π * ‖x.1 w‖ ^ 2)) *
@@ -474,8 +496,8 @@ private theorem archGaussian_one_eq_prod_mul_prod (x : mixedSpace K) :
   · rw [normAtPlace_apply_of_isComplex w.property]; push_cast; ring_nf
 
 open scoped Classical in
-/-- At `y = 1`, the Fourier integrand on `mixedSpace K` splits into the product of its real-place
-and complex-place Fourier integrands. -/
+/-- At $`y = 1`, the Fourier integrand on {lean}`mixedSpace K` splits into the product of its
+real-place and complex-place Fourier integrands. -/
 private theorem mixedFourier_integrand_one_eq_prod_mul_prod (t : ContinuousInfinityType K)
     (x ξ : mixedSpace K) :
     𝐞 (-mixedInner K x ξ) • (t.harmonicFactor x * archGaussian 1 x) =
@@ -502,9 +524,9 @@ private theorem mixedFourier_integrand_one_eq_prod_mul_prod (t : ContinuousInfin
     Finset.prod_mul_distrib]
   ring
 
-/-- **Hecke's Fourier eigenfunction lemma at parameter `1`**: on `mixedSpace K`, the harmonic
-polynomial `t.harmonicFactor` times `archGaussian 1` transforms under `mixedFourier K` into
-`(-i) ^ t.harmonicDegree` times itself. -/
+/-- *Hecke's Fourier eigenfunction lemma at parameter $`1`*: on {lean}`mixedSpace K`, the harmonic
+polynomial {lean}`t.harmonicFactor` times $`\operatorname{archGaussian}(1)` transforms under
+{lean}`mixedFourier K` into $`(-i)^{\operatorname{harmonicDegree}(t)}` times itself. -/
 theorem mixedFourier_harmonicFactor_mul_archGaussian_one (t : ContinuousInfinityType K)
     (ξ : mixedSpace K) :
     mixedFourier K (fun x ↦ t.harmonicFactor x * archGaussian 1 x) ξ =
@@ -552,11 +574,11 @@ theorem mixedFourier_harmonicFactor_mul_archGaussian_one (t : ContinuousInfinity
     archGaussian_one_eq_prod_mul_prod]
   ring
 
-/-- **Hecke's Fourier eigenfunction lemma** (Neukirch VII (3.5)–(3.6) on the imaginary axis): for
-every continuous infinity type `t` and positive parameter vector `y`,
-`t.harmonicFactor * archGaussian y` transforms under `mixedFourier K` into
-`t.harmonicFactor * archGaussian y⁻¹` multiplied by
-`(-i) ^ t.harmonicDegree * N(y)^(-1/2) * ∏_w y_w^(-P_w)`. -/
+/-- *Hecke's Fourier eigenfunction lemma* (Neukirch VII (3.5)–(3.6) on the imaginary axis): for
+every continuous infinity type {lean}`t` and positive parameter vector {lean}`y`,
+{lean}`t.harmonicFactor * archGaussian y` transforms under {lean}`mixedFourier K` into
+{lean}`t.harmonicFactor * archGaussian y⁻¹` multiplied by
+$`(-i)^{\operatorname{harmonicDegree}(t)} \cdot N(y)^{-1/2} \cdot \prod_w y_w^{-P_w}`. -/
 theorem mixedFourier_harmonicFactor_mul_archGaussian (t : ContinuousInfinityType K)
     (y : realSpace K) (hy : ∀ w, 0 < y w) (ξ : mixedSpace K) :
     mixedFourier K (fun x ↦ t.harmonicFactor x * archGaussian y x) ξ =
@@ -673,8 +695,8 @@ private theorem not_summable_norm_harmonicFactor_mul_archGaussian_add
   exact (not_le_of_gt hn) (hlow n)
 
 open scoped Classical in
-/-- Over a full lattice `L` of `mixedSpace K`, the shifted harmonic-weighted archimedean Gaussian is
-summable if and only if every parameter coordinate `y w` is positive. -/
+/-- Over a full lattice {lean}`L` of {lean}`mixedSpace K`, the shifted harmonic-weighted archimedean
+Gaussian is summable if and only if every parameter coordinate $`y(w)` is positive. -/
 theorem summable_harmonicFactor_mul_archGaussian_add_iff (t : ContinuousInfinityType K)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L]
     (y : realSpace K) (v : mixedSpace K) :
@@ -684,17 +706,19 @@ theorem summable_harmonicFactor_mul_archGaussian_add_iff (t : ContinuousInfinity
     fun hy ↦ summable_harmonicFactor_mul_archGaussian_add t L y hy v⟩
 
 open scoped Classical in
-/-- Over a full lattice `L` of `mixedSpace K`, `t.harmonicFactor x * archGaussian y x` is summable
-if and only if every parameter coordinate `y w` is positive. -/
+/-- Over a full lattice {lean}`L` of {lean}`mixedSpace K`,
+{lean}`fun x ↦ t.harmonicFactor x * archGaussian y x` is summable if and only if every parameter
+coordinate $`y(w)` is positive. -/
 theorem summable_harmonicFactor_mul_archGaussian_iff (t : ContinuousInfinityType K)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L] (y : realSpace K) :
     (Summable fun x : L ↦ t.harmonicFactor x * archGaussian y x) ↔ ∀ w, 0 < y w := by
   simpa using summable_harmonicFactor_mul_archGaussian_add_iff t L y 0
 
 open scoped Classical in
-/-- **Shifted Poisson summation for a harmonic-weighted archimedean Gaussian** over a full lattice
-`L` of `mixedSpace K`: transforms the shifted sum over `v + L` into a dual sum over
-`mixedDual K L` (when any coordinate `y w ≤ 0`, both series fail to converge absolutely and vanish).
+/-- *Shifted Poisson summation for a harmonic-weighted archimedean Gaussian* over a full lattice
+{lean}`L` of {lean}`mixedSpace K`: transforms the shifted sum over $`v + L` into a dual sum over
+{lean}`mixedDual K L` (when any coordinate $`y w \le 0`, both series fail to converge absolutely and
+vanish).
 -/
 theorem tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual (t : ContinuousInfinityType K)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L]
@@ -734,8 +758,8 @@ theorem tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual (t : ContinuousInf
     rw [tsum_eq_zero_of_not_summable hlhs, tsum_eq_zero_of_not_summable hrhs, mul_zero]
 
 open scoped Classical in
-/-- **Poisson summation for a harmonic-weighted archimedean Gaussian** over a full lattice `L` of
-`mixedSpace K` at shift `0`. -/
+/-- *Poisson summation for a harmonic-weighted archimedean Gaussian* over a full lattice {lean}`L`
+of {lean}`mixedSpace K` at shift $`0`. -/
 theorem tsum_harmonicFactor_mul_archGaussian_eq_mixedDual (t : ContinuousInfinityType K)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L]
     (y : realSpace K) :
@@ -748,8 +772,8 @@ theorem tsum_harmonicFactor_mul_archGaussian_eq_mixedDual (t : ContinuousInfinit
 
 /-! ### The weighted archimedean gamma integral -/
 
-/-- On the positive orthant, `archGaussian y x * t.archWeight y * archNorm y ^ (s / 2)` splits into
-one factor per infinite place. -/
+/-- On the positive orthant, {lean}`archGaussian y x * t.archWeight y * archNorm y ^ (s / 2)` splits
+into one factor per infinite place. -/
 private theorem archGaussian_mul_archWeight_mul_archNorm_cpow_eq_prod
     (t : ContinuousInfinityType K) {y : realSpace K} (hy : ∀ w, 0 < y w) (x : mixedSpace K)
     (s : ℂ) :
@@ -768,9 +792,10 @@ private theorem archGaussian_mul_archWeight_mul_archNorm_cpow_eq_prod
   refine Finset.prod_congr rfl fun w _ ↦ ?_
   rw [add_div, cpow_add _ _ (ofReal_ne_zero.mpr (hy w).ne')]; ring_nf
 
-/-- For `x` of nonzero norm and `s` in the local convergence half-plane
-`∀ w, 0 < mult w * Re s + P_w`, the weighted archimedean Gaussian
-`archGaussian y x * t.archWeight y * N(y)^(s / 2)` is integrable over `archHaar K`. -/
+/-- For {lean}`x` of nonzero norm and {lean}`s` in the local convergence half-plane
+$`\forall w,\ 0 < \operatorname{mult}(w) \cdot \operatorname{Re}(s) + P_w`, the weighted archimedean
+Gaussian $`\operatorname{archGaussian}(y, x) \cdot \operatorname{archWeight}(t, y) \cdot N(y)^{s/2}`
+is integrable over {lean}`archHaar K`. -/
 theorem integrable_archGaussian_mul_archWeight_mul_archNorm_cpow (t : ContinuousInfinityType K)
     {x : mixedSpace K} (hx : mixedEmbedding.norm x ≠ 0) {s : ℂ}
     (hs : ∀ w : InfinitePlace K, 0 < (mult w : ℝ) * s.re + t.harmonicExponent w) :
@@ -820,10 +845,12 @@ private theorem integral_archGaussian_mul_archWeight_mul_archNorm_cpow_of_ne_zer
         rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, ofReal_prod, Finset.prod_inv_distrib,
           hnorm, mul_assoc]
 
-/-- **The weighted archimedean gamma integral**: on the half-plane `∀ w, 0 < mult w * Re s + P_w`,
-integrating `archGaussian y x * t.archWeight y * N(y)^(s / 2)` over `archHaar K` yields
-`(∏_w Γ_ℝ(mult w * s + P_w)) * (∏_w |x_w|^P_w)⁻¹ * |N(x)|^(-s)` (when `mixedEmbedding.norm x = 0`,
-both sides vanish). -/
+/-- *The weighted archimedean gamma integral*: on the half-plane
+$`\forall w,\ 0 < \operatorname{mult}(w) \cdot \operatorname{Re}(s) + P_w`, integrating
+$`\operatorname{archGaussian}(y, x) \cdot \operatorname{archWeight}(t, y) \cdot N(y)^{s/2}` over
+{lean}`archHaar K` yields
+$`\left(\prod_w \Gamma_{\mathbb{R}}(\operatorname{mult}(w) \cdot s + P_w)\right) \cdot \left(\prod_w |x_w|^{P_w}\right)^{-1} \cdot |N(x)|^{-s}`
+(when {lean}`mixedEmbedding.norm x = 0`, both sides vanish). -/
 theorem integral_archGaussian_mul_archWeight_mul_archNorm_cpow (t : ContinuousInfinityType K)
     (x : mixedSpace K) {s : ℂ}
     (hs : ∀ w : InfinitePlace K, 0 < (mult w : ℝ) * s.re + t.harmonicExponent w) :

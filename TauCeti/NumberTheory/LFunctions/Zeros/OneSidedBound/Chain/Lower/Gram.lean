@@ -8,21 +8,27 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Determinant
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 
+set_option doc.verso true
+
 /-!
 # Gram matrices of the lower theta chain
 
 Before the terminal stage, the lower space is the orthogonal sum of a definite block of rank
-`n_j` and a string of length `m - 1 - j`. In the string, reversed pairs are hyperbolic, and
-an unpaired middle vector has norm `-N`, with `N` the level prime. The terminal space is
+$`n_j` and a string of length $`m - 1 - j`. In the string, reversed pairs are hyperbolic, and
+an unpaired middle vector has norm $`-N`, with $`N` the level prime. The terminal space is
 standard definite. The matrices have integer entries; the determinant test describes
 where the displayed integral basis is already unimodular and where its middle line needs
 to be treated separately in the construction of the adelic lattice.
 
-The lower-space Gram convention is that of `New.Data.spaceY_gram_eq` and
-`New.Data.isStd_spaceY_of_le` in `New/UpperBound/Objects/Rows.lean` of
+The lower-space Gram convention is that of [New.Data.spaceY_gram_eq][Rows-254] and the source's
+lemma that spaceY is standard under an inequality in [New/UpperBound/Objects/Rows.lean][Rows] of
 [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean
+
+[Rows]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean
+
+[Rows-254]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean#L254
 -/
 
 public section
@@ -53,7 +59,7 @@ theorem lowerChainDefiniteRank_of_le {j : ℕ} (hj : m ≤ j) :
     D.lowerChainDefiniteRank j = r + j * t := by
   simp [lowerChainDefiniteRank, not_lt.mpr hj]
 
-/-- The length of the string in the lower space at stage `j`. Natural subtraction makes
+/-- The length of the string in the lower space at stage {lean}`j`. Natural subtraction makes
 the string empty from the penultimate stage onward. -/
 def lowerChainStringLength (j : ℕ) : ℕ := m - 1 - j
 
@@ -91,7 +97,7 @@ theorem card_lowerChainGram_index (j : ℕ) :
   · rw [D.lowerChainDefiniteRank_of_le (Nat.le_of_not_gt hj),
       D.lowerChainStringLength_eq_zero_iff.mpr (by omega), add_zero]
 
-/-- The lower chain uses the graded Gram matrix with middle parameter `N`. -/
+/-- The lower chain uses the graded Gram matrix with middle parameter {name}`N`. -/
 theorem lowerChainGram_def (R : Type*) [AddGroupWithOne R] (j : ℕ) :
     D.lowerChainGram R j = gradedGram (Fin (D.lowerChainDefiniteRank j))
       (D.lowerChainStringLength j) (D.N : R) := (rfl)

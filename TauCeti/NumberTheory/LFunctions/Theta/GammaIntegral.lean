@@ -11,38 +11,47 @@ public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Haar
 import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.Analysis.MellinTransform
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gamma integral of the archimedean Gaussian
 
-For a point `x` of the mixed space of a number field `K` with nonzero norm, the archimedean
-Gaussian `y ↦ exp (-π ∑_w y_w |x_w|²)`, integrated against `N(y)^(s/2)` and the multiplicative
-Haar measure `dy / y` of the positive parameters, is a product of one gamma integral per
-infinite place:
+For a point $`x` of the mixed space of a number field $`K` with nonzero norm, the archimedean
+Gaussian $`y \mapsto \exp(-\pi \sum_w y_w |x_w|^2)`, integrated against $`N(y)^{s/2}` and the
+multiplicative Haar measure $`dy / y` of the positive parameters, is a product of one gamma integral
+per infinite place:
 
-`∫ exp (-π ∑_w y_w |x_w|²) N(y)^(s/2) dy / y = Γ_ℝ(s)^r₁ Γ_ℝ(2s)^r₂ |N(x)|^(-s)`
+$`\int \exp(-\pi \sum_w y_w |x_w|^2) N(y)^{s/2} dy / y = \Gamma_{\mathbb{R}}(s)^{r_1} \Gamma_{\mathbb{R}}(2s)^{r_2} |N(x)|^{-s}`
 
-for `0 < Re s` (`TauCeti.LFunctions.integral_archGaussian_mul_archNorm_cpow`), with
-`N(y) = ∏_w y_w^(mult w)` and `|N(x)| = ∏_w |x_w|^(mult w)` (Mathlib's `mixedEmbedding.norm`).
-At a real place the factor is `∫_0^∞ e^(-π t x²) t^(s/2) dt / t = Γ_ℝ(s) |x|^(-s)`; at a complex
-place it is `∫_0^∞ e^(-π t |z|²) t^s dt / t = π^(-s) Γ(s) |z|^(-2s) = Γ_ℝ(2s) |z|^(-2s)`. In
-terms of Deligne's `Γ_ℂ(s) = 2 (2π)^(-s) Γ(s)` the complex factor is `2^(s-1) Γ_ℂ(s)`: a complex
-coordinate counts once in the Gaussian, in accordance with the Euclidean pairing `mixedInner`, and
-`dy / y` is the product over places, so the complex places contribute `2^(r₂(s-1))` against the
-gamma factor `Γ_ℝ(s)^r₁ Γ_ℂ(s)^r₂` of the completed Dedekind zeta function.
+for $`0 < \operatorname{Re} s`
+({forward}`TauCeti.LFunctions.integral_archGaussian_mul_archNorm_cpow`), with
+$`N(y) = \prod_w y_w^{\operatorname{mult}(w)}` and
+$`|N(x)| = \prod_w |x_w|^{\operatorname{mult}(w)}` (Mathlib's
+{name (full := NumberField.mixedEmbedding.norm)}`mixedEmbedding.norm`). At a real place the factor
+is $`\int_0^{\infty} e^{-\pi t x^2} t^{s/2} dt / t = \Gamma_{\mathbb{R}}(s) |x|^{-s}`; at a complex
+place it is
+$`\int_0^{\infty} e^{-\pi t |z|^2} t^s dt / t = \pi^{-s} \Gamma(s) |z|^{-2s} = \Gamma_{\mathbb{R}}(2s) |z|^{-2s}`.
+In terms of Deligne's $`\Gamma_{\mathbb{C}}(s) = 2 (2\pi)^{-s} \Gamma(s)` the complex factor is
+$`2^{s-1} \Gamma_{\mathbb{C}}(s)`: a complex coordinate counts once in the Gaussian, in accordance
+with the Euclidean pairing {name}`TauCeti.NumberField.mixedEmbedding.mixedInner`, and $`dy / y` is
+the product over places, so the complex places contribute $`2^{r_2(s-1)}` against the gamma factor
+$`\Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2` of the completed Dedekind zeta function.
 
-This is the gamma integral contributed by one unit orbit of lattice points when the theta series
-of an ideal lattice is integrated over the cone above a fundamental domain for the units (Hecke's
+This is the gamma integral contributed by one unit orbit of lattice points when the theta series of
+an ideal lattice is integrated over the cone above a fundamental domain for the units (Hecke's
 integral representation of a partial zeta function). The integrand is integrable
-(`TauCeti.LFunctions.integrable_archGaussian_mul_archNorm_cpow`), as the interchange of the
-lattice sum with the integral requires. At positive parameters its norm is its value at `Re s`
-(`TauCeti.LFunctions.ofReal_norm_archGaussian_mul_archNorm_cpow`), so its integral over any set
-of parameters is the real part of the integral at `Re s`
-(`TauCeti.LFunctions.setIntegral_norm_archGaussian_mul_archNorm_cpow`).
+({forward}`TauCeti.LFunctions.integrable_archGaussian_mul_archNorm_cpow`), as the interchange of the
+lattice sum with the integral requires. At positive parameters its norm is its value at
+$`\operatorname{Re} s` ({forward}`TauCeti.LFunctions.ofReal_norm_archGaussian_mul_archNorm_cpow`),
+so its integral over any set of parameters is the real part of the integral at
+$`\operatorname{Re} s`
+({forward}`TauCeti.LFunctions.setIntegral_norm_archGaussian_mul_archNorm_cpow`).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§4–5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§4–5.
 -/
 
 public section
@@ -64,12 +73,15 @@ private theorem normAtPlace_pos_of_norm_ne_zero {x : mixedSpace K}
   (normAtPlace_nonneg w x).lt_of_ne' (mixedEmbedding.norm_ne_zero_iff.mp hx w)
 
 omit [NumberField K] in
-/-- The exponent `mult w * s` at a place of multiplicity `mult w` has positive real part. -/
+/-- The exponent {lean}`mult w * s` at a place of multiplicity {lean}`mult w` has positive real
+part. -/
 private theorem re_mult_mul_pos (w : InfinitePlace K) {s : ℂ} (hs : 0 < s.re) :
     0 < ((mult w : ℂ) * s).re := by
   simpa using mul_pos (Nat.cast_pos.mpr (Nat.pos_of_ne_zero (mult_ne_zero (w := w)))) hs
 
-/-- A principal power of `∏_w b_w ^ mult w`, for nonnegative `b`, is `∏_w b_w ^ (mult w · z)`. -/
+/-- A principal power of $`\prod_w b_w^{\operatorname{mult}(w)}`, for nonnegative {lean}`b`, is
+$`\prod_w b_w^{\operatorname{mult}(w) \cdot z}`.
+-/
 private theorem ofReal_prod_pow_mult_cpow {b : InfinitePlace K → ℝ} (hb : ∀ w, 0 ≤ b w)
     (z : ℂ) : ((∏ w, b w ^ mult w : ℝ) : ℂ) ^ z = ∏ w, (b w : ℂ) ^ (mult w * z) := by
   rw [ofReal_prod_cpow _ fun w _ ↦ pow_nonneg (hb w) _]
@@ -89,7 +101,8 @@ private theorem archGaussian_mul_archNorm_cpow_eq_prod {y : realSpace K} (hy : �
   refine Finset.prod_congr rfl fun w _ ↦ ?_
   ring_nf
 
-/-- The product over the places of `Γ_ℝ(mult w · s)` is `Γ_ℝ(s)^r₁ Γ_ℝ(2s)^r₂`. -/
+/-- The product over the places of $`\Gamma_{\mathbb{R}}(\operatorname{mult}(w) \cdot s)` is
+$`\Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{R}}(2s)^r_2`. -/
 private theorem prod_Gammaℝ_mult_mul (s : ℂ) :
     ∏ w : InfinitePlace K, Gammaℝ (mult w * s) =
       Gammaℝ s ^ nrRealPlaces K * Gammaℝ (2 * s) ^ nrComplexPlaces K := by
@@ -101,8 +114,8 @@ private theorem prod_Gammaℝ_mult_mul (s : ℂ) :
 
 variable {x : mixedSpace K} {s : ℂ}
 
-/-- For `x` of nonzero norm and `0 < Re s`, the archimedean Gaussian against `N(y)^(s/2)` is
-integrable for the multiplicative Haar measure `dy / y` of the parameters. -/
+/-- For {lean}`x` of nonzero norm and $`0 < \operatorname{Re} s`, the archimedean Gaussian against
+$`N(y)^{s/2}` is integrable for the multiplicative Haar measure $`dy / y` of the parameters. -/
 theorem integrable_archGaussian_mul_archNorm_cpow (hx : mixedEmbedding.norm x ≠ 0)
     (hs : 0 < s.re) :
     Integrable (fun y ↦ archGaussian y x * (archNorm y : ℂ) ^ (s / 2)) (archHaar K) := by
@@ -115,9 +128,11 @@ theorem integrable_archGaussian_mul_archNorm_cpow (hx : mixedEmbedding.norm x �
   filter_upwards [ae_archHaar_pos] with y hy
   exact (archGaussian_mul_archNorm_cpow_eq_prod hy x s).symm
 
-/-- **The gamma integral of the archimedean Gaussian.** For `x` of nonzero norm and `0 < Re s`,
-`∫ exp (-π ∑_w y_w |x_w|²) N(y)^(s/2) dy / y = Γ_ℝ(s)^r₁ Γ_ℝ(2s)^r₂ |N(x)|^(-s)`. The factor
-`Γ_ℝ(2s) = π^(-s) Γ(s)` of a complex place is `2^(s-1) Γ_ℂ(s)`. -/
+/-- *The gamma integral of the archimedean Gaussian.* For {lean}`x` of nonzero norm and
+$`0 < \operatorname{Re} s`,
+$`\int \exp(-\pi \sum_w y_w |x_w|^2) N(y)^{s/2} dy / y = \Gamma_{\mathbb{R}}(s)^{r_1} \Gamma_{\mathbb{R}}(2s)^{r_2} |N(x)|^{-s}`.
+The factor $`\Gamma_{\mathbb{R}}(2s) = \pi^{-s} \Gamma(s)` of a complex place is
+$`2^{s-1} \Gamma_{\mathbb{C}}(s)`. -/
 theorem integral_archGaussian_mul_archNorm_cpow (hx : mixedEmbedding.norm x ≠ 0)
     (hs : 0 < s.re) :
     ∫ y, archGaussian y x * (archNorm y : ℂ) ^ (s / 2) ∂archHaar K =
@@ -143,8 +158,9 @@ theorem integral_archGaussian_mul_archNorm_cpow (hx : mixedEmbedding.norm x ≠ 
         rw [Finset.prod_mul_distrib, prod_Gammaℝ_mult_mul, mixedEmbedding.norm_apply,
           ofReal_prod_pow_mult_cpow fun w ↦ (ha w).le]
 
-/-- At a positive parameter `y`, the norm of the Gaussian against `N(y)^(s/2)` is its value at
-`Re s`; this dominates the integrand at `s` by the one at `Re s`. -/
+/-- At a positive parameter {lean}`y`, the norm of the Gaussian against $`N(y)^{s/2}` is its value
+at $`\operatorname{Re} s`; this dominates the integrand at {lean}`s` by the one at
+$`\operatorname{Re} s`. -/
 theorem ofReal_norm_archGaussian_mul_archNorm_cpow {y : realSpace K} (hy : ∀ w, 0 < y w) :
     (‖archGaussian y x * (archNorm y : ℂ) ^ (s / 2)‖ : ℂ) =
       archGaussian y x * (archNorm y : ℂ) ^ ((s.re : ℂ) / 2) := by
@@ -153,9 +169,9 @@ theorem ofReal_norm_archGaussian_mul_archNorm_cpow {y : realSpace K} (hy : ∀ w
   rw [norm_mul, norm_cpow_eq_rpow_re_of_pos hN, hσ, ← ofReal_cpow hN.le, archGaussian_apply,
     ← ofReal_mul, norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, div_ofNat_re]
 
-/-- The integral of the norm of the Gaussian against `N(y)^(s/2)` over a set `S` of parameters is
-the real part of the integral over `S` at `Re s`, since `dy / y` is concentrated on the positive
-orthant. -/
+/-- The integral of the norm of the Gaussian against $`N(y)^{s/2}` over a set {lean}`S` of
+parameters is the real part of the integral over {lean}`S` at $`\operatorname{Re} s`, since
+$`dy / y` is concentrated on the positive orthant. -/
 theorem setIntegral_norm_archGaussian_mul_archNorm_cpow (S : Set (realSpace K)) :
     ∫ y in S, ‖archGaussian y x * (archNorm y : ℂ) ^ (s / 2)‖ ∂archHaar K =
       (∫ y in S, archGaussian y x * (archNorm y : ℂ) ^ ((s.re : ℂ) / 2) ∂archHaar K).re := by

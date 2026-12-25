@@ -13,28 +13,33 @@ import TauCeti.Analysis.Contour.Argument.Lift
 import TauCeti.Analysis.Contour.Argument.Variation
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The argument of the Riemann zeta function on the critical line: `S(T)`
+# The argument of the Riemann zeta function on the critical line: $`S(T)`
 
-For a real `T ≠ 0` that is not the ordinate of a zero of `ζ`, Titchmarsh's `S(T)` is `π⁻¹` times
-the change of a continuous argument of `ζ` along the path `2 → 2 + iT → 1/2 + iT`, made of a
-vertical and a horizontal segment. It is the error term in the Riemann–von Mangoldt formula
-`N(T) = θ(T)/π + 1 + S(T)`, where it carries the irregular part of the zero count.
+For a real $`T \ne 0` that is not the ordinate of a zero of $`\zeta`, Titchmarsh's $`S(T)` is
+$`\pi^{-1}` times the change of a continuous argument of $`\zeta` along the path
+$`2 \to 2 + iT \to 1/2 + iT`, made of a vertical and a horizontal segment. It is the error term in
+the Riemann–von Mangoldt formula $`N(T) = \theta(T)/\pi + 1 + S(T)`, where it carries the irregular
+part of the zero count.
 
-The path is `TauCeti.LFunctions.riemannZetaSPath T` on `[0, 2]`. The quantity
-`TauCeti.LFunctions.riemannZetaS T` is defined as `π⁻¹` times the imaginary part of the integral
-of `ζ'/ζ` along it, which needs no choice of argument. For admissible `T` it is `π⁻¹ (θ 2 - θ 0)`
-for every continuous argument `θ` of `ζ` along the path
-(`TauCeti.LFunctions.riemannZetaS_eq_sub_div_pi`), and such an argument may be chosen to start
-from the argument `0` of the positive real number `ζ(2)`, so that `S(T) = θ 2 / π`
-(`TauCeti.LFunctions.exists_riemannZetaS_eq_div_pi`). Only zeros in `1/2 ≤ Re s < 1` need to be
-excluded at height `T`: `ζ` has no zeros on `Re s ≥ 1`.
+The path is {forward_lean}`TauCeti.LFunctions.riemannZetaSPath T` on $`[0, 2]`. The quantity
+{forward_lean}`TauCeti.LFunctions.riemannZetaS T` is defined as $`\pi^{-1}` times the imaginary part
+of the integral of $`\zeta'/\zeta` along it, which needs no choice of argument. For admissible $`T`
+it is $`\pi^{-1} (\theta 2 - \theta 0)` for every continuous argument $`\theta` of $`\zeta` along
+the path ({forward}`TauCeti.LFunctions.riemannZetaS_eq_sub_div_pi`), and such an argument may be
+chosen to start from the argument $`0` of the positive real number $`\zeta(2)`, so that
+$`S(T) = \theta 2 / \pi` ({forward}`TauCeti.LFunctions.exists_riemannZetaS_eq_div_pi`). Only zeros
+in $`1/2 \le \operatorname{Re} s < 1` need to be excluded at height $`T`: $`\zeta` has no zeros on
+$`\operatorname{Re} s \ge 1`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §9.3.
-* H. Davenport, *Multiplicative Number Theory*, Chapter 15.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §9.3.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 15.
 -/
 
 public section
@@ -44,45 +49,45 @@ open scoped Interval Real
 
 namespace TauCeti.LFunctions
 
-/-- The path from `2` up to `2 + iT` on `[0, 1]`, then left to `1/2 + iT` on `[1, 2]`, along which
-the argument of `ζ` defines `S(T)`. -/
+/-- The path from $`2` up to $`2 + iT` on $`[0, 1]`, then left to $`1/2 + iT` on $`[1, 2]`, along
+which the argument of $`\zeta` defines $`S(T)`. -/
 noncomputable def riemannZetaSPath (T t : ℝ) : ℂ :=
   if t ≤ 1 then 2 + t * T * I else 2 - 3 / 2 * (t - 1) + T * I
 
 variable {T t : ℝ}
 
-/-- The path is `2 + tTi` up to time `1` and `2 - 3(t - 1)/2 + Ti` after it. -/
+/-- The path is $`2 + tTi` up to time $`1` and $`2 - 3(t - 1)/2 + Ti` after it. -/
 theorem riemannZetaSPath_def (T t : ℝ) :
     riemannZetaSPath T t = if t ≤ 1 then 2 + t * T * I else 2 - 3 / 2 * (t - 1) + T * I := (rfl)
 
-/-- On `[0, 1]` the path runs up the vertical segment from `2` to `2 + iT`. -/
+/-- On $`[0, 1]` the path runs up the vertical segment from $`2` to $`2 + iT`. -/
 theorem riemannZetaSPath_of_le_one (ht : t ≤ 1) : riemannZetaSPath T t = 2 + t * T * I := by
   simp [riemannZetaSPath, ht]
 
-/-- From time `1` the path runs left along the horizontal segment from `2 + iT` to `1/2 + iT`. -/
+/-- From time $`1` the path runs left along the horizontal segment from $`2 + iT` to $`1/2 + iT`. -/
 theorem riemannZetaSPath_of_one_le (ht : 1 ≤ t) :
     riemannZetaSPath T t = 2 - 3 / 2 * (t - 1) + T * I := by
   rcases ht.eq_or_lt with rfl | ht
   · simp [riemannZetaSPath]
   · simp [riemannZetaSPath, not_le.mpr ht]
 
-/-- The path starts at `2`. -/
+/-- The path starts at $`2`. -/
 @[simp]
 theorem riemannZetaSPath_zero : riemannZetaSPath T 0 = 2 := by
   simp [riemannZetaSPath_of_le_one zero_le_one]
 
-/-- At time `1` the path is at the corner `2 + iT`. -/
+/-- At time $`1` the path is at the corner $`2 + iT`. -/
 @[simp]
 theorem riemannZetaSPath_one : riemannZetaSPath T 1 = 2 + T * I := by
   simp [riemannZetaSPath_of_le_one le_rfl]
 
-/-- The path ends at `1/2 + iT`. -/
+/-- The path ends at $`1/2 + iT`. -/
 @[simp]
 theorem riemannZetaSPath_two : riemannZetaSPath T 2 = 1 / 2 + T * I := by
   rw [riemannZetaSPath_of_one_le one_le_two]
   norm_num
 
-/-- The path is piecewise `C¹` on `[0, 2]`. -/
+/-- The path is piecewise $`C^1` on $`[0, 2]`. -/
 theorem isPiecewiseC1On_riemannZetaSPath (T : ℝ) : IsPiecewiseC1On (riemannZetaSPath T) 0 2 := by
   have hof : ContDiff ℝ 1 ((↑) : ℝ → ℂ) := ofRealCLM.contDiff
   have h₁ : IsPiecewiseC1On (fun t : ℝ ↦ 2 + t * T * I) 0 1 :=
@@ -91,7 +96,7 @@ theorem isPiecewiseC1On_riemannZetaSPath (T : ℝ) : IsPiecewiseC1On (riemannZet
     .of_contDiffOn (by fun_prop)
   exact h₁.if_le h₂ zero_le_one one_le_two (by push_cast; ring)
 
-/-- Before time `1` the path moves up the vertical segment with velocity `iT`. -/
+/-- Before time $`1` the path moves up the vertical segment with velocity $`iT`. -/
 theorem deriv_riemannZetaSPath_of_lt_one (ht : t < 1) : deriv (riemannZetaSPath T) t = T * I := by
   have h : HasDerivAt (fun s : ℝ ↦ 2 + (s : ℂ) * (T * I)) (T * I) t := by
     simpa using (hasDerivAt_id t).ofReal_comp.mul_const (T * I : ℂ) |>.const_add 2
@@ -99,7 +104,7 @@ theorem deriv_riemannZetaSPath_of_lt_one (ht : t < 1) : deriv (riemannZetaSPath 
   filter_upwards [eventually_le_nhds ht] with s hs
   rw [riemannZetaSPath_of_le_one hs, mul_assoc]
 
-/-- After time `1` the path moves left along the horizontal segment with velocity `-3/2`. -/
+/-- After time $`1` the path moves left along the horizontal segment with velocity $`-3/2`. -/
 theorem deriv_riemannZetaSPath_of_one_lt (ht : 1 < t) : deriv (riemannZetaSPath T) t = -3 / 2 := by
   have h : HasDerivAt (fun s : ℝ ↦ 2 - 3 / 2 * ((s : ℂ) - 1) + T * I) (-3 / 2) t := by
     simpa [neg_div] using
@@ -146,7 +151,7 @@ private theorem integral_zetaSPath_second_edge (T : ℝ) (f : ℂ → ℂ) :
   convert intervalIntegral.integral_symm (f := fun x : ℝ ↦ f (x + T * I)) (1 / 2) 2 using 1
   norm_num
 
-/-- The integral along the path defining `S(T)` splits into its coordinate integrals. -/
+/-- The integral along the path defining $`S(T)` splits into its coordinate integrals. -/
 theorem integral_riemannZetaSPath_eq_vertical_sub_horizontal {f : ℂ → ℂ} {T : ℝ}
     (hf : IntervalIntegrable (fun t ↦ deriv (riemannZetaSPath T) t •
       f (riemannZetaSPath T t)) volume 0 2) :
@@ -158,7 +163,7 @@ theorem integral_riemannZetaSPath_eq_vertical_sub_horizontal {f : ℂ → ℂ} {
   rw [← intervalIntegral.integral_add_adjacent_intervals hfirst hsecond,
     integral_zetaSPath_first_edge, integral_zetaSPath_second_edge, sub_eq_add_neg]
 
-/-- Away from height `0` the path avoids the pole of `ζ` at `1`. -/
+/-- Away from height $`0` the path avoids the pole of $`\zeta` at $`1`. -/
 theorem riemannZetaSPath_ne_one (hT : T ≠ 0) (t : ℝ) : riemannZetaSPath T t ≠ 1 := by
   intro h
   rcases le_total t 1 with h1 | h1
@@ -169,7 +174,8 @@ theorem riemannZetaSPath_ne_one (hT : T ≠ 0) (t : ℝ) : riemannZetaSPath T t 
     have := congrArg im h
     simp [hT] at this
 
-/-- If `ζ` has no zero on `[1/2, 1) + iT`, it has no zero along the path at parameters `t ≤ 2`. -/
+/-- If $`\zeta` has no zero on $`[1/2, 1) + iT`, it has no zero along the path at parameters
+$`t \le 2`. -/
 theorem riemannZeta_riemannZetaSPath_ne_zero
     (hT : ∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T * I) ≠ 0) (ht : t ≤ 2) :
     riemannZeta (riemannZetaSPath T t) ≠ 0 := by
@@ -183,8 +189,8 @@ theorem riemannZeta_riemannZetaSPath_ne_zero
       push_cast at h
       exact h
 
-/-- At height `0` the path runs along the real axis through the pole of `ζ` at `1`, across which
-`ζ` changes sign, so `ζ` has no continuous argument along it. -/
+/-- At height $`0` the path runs along the real axis through the pole of $`\zeta` at $`1`, across
+which $`\zeta` changes sign, so $`\zeta` has no continuous argument along it. -/
 private theorem not_exists_continuousOn_arg_riemannZetaSPath_zero :
     ¬ ∃ θ : ℝ → ℝ, ContinuousOn θ (Icc 0 2) ∧ ∀ t ∈ Icc (0 : ℝ) 2,
       riemannZeta (riemannZetaSPath 0 t) =
@@ -235,24 +241,27 @@ private theorem not_exists_continuousOn_arg_riemannZetaSPath_zero :
     (left_mem_Icc.mpr (by norm_num))
   linarith
 
-/-- **Titchmarsh's `S(T)`**: `π⁻¹` times the imaginary part of the integral of `ζ'/ζ` along the
-path `2 → 2 + iT → 1/2 + iT`. When `T ≠ 0` and `ζ` has no zero at height `T` with
-`1/2 ≤ Re s < 1`, a continuous argument of `ζ` along the path exists, and this is `π⁻¹` times its
-change (`TauCeti.LFunctions.riemannZetaS_eq_sub_div_pi`,
-`TauCeti.LFunctions.exists_riemannZetaS_eq_div_pi`). At other heights the value carries no
+/-- *Titchmarsh's $`S(T)`*: $`\pi^{-1}` times the imaginary part of the integral of $`\zeta'/\zeta`
+along the path $`2 \to 2 + iT \to 1/2 + iT`. When $`T \ne 0` and $`\zeta` has no zero at height
+{lean}`T` with $`1/2 \le \operatorname{Re} s < 1`, a continuous argument of $`\zeta` along the path
+exists, and this is $`\pi^{-1}` times its change
+({forward}`TauCeti.LFunctions.riemannZetaS_eq_sub_div_pi`,
+{forward}`TauCeti.LFunctions.exists_riemannZetaS_eq_div_pi`). At other heights the value carries no
 meaning. -/
 noncomputable def riemannZetaS (T : ℝ) : ℝ :=
   π⁻¹ * (∫ t in (0 : ℝ)..2,
     deriv (riemannZetaSPath T) t • logDeriv riemannZeta (riemannZetaSPath T t)).im
 
-/-- `S(T)` is `π⁻¹` times the imaginary part of the integral of `ζ'/ζ` along the path. -/
+/-- $`S(T)` is $`\pi^{-1}` times the imaginary part of the integral of $`\zeta'/\zeta` along the
+path. -/
 theorem riemannZetaS_def (T : ℝ) : riemannZetaS T = π⁻¹ * (∫ t in (0 : ℝ)..2,
     deriv (riemannZetaSPath T) t • logDeriv riemannZeta (riemannZetaSPath T t)).im := (rfl)
 
-/-- **`S(T)` is the variation of a continuous argument of `ζ`.** If `ζ` has no zero at height `T`
-with `1/2 ≤ Re s < 1`, then for every continuous argument `θ` of `ζ` along the path
-`2 → 2 + iT → 1/2 + iT` on `[0, 2]`, `S(T) = (θ 2 - θ 0) / π`. At height `0` there is no such
-argument, since the path crosses the pole of `ζ` at `1`. -/
+/-- *$`S(T)` is the variation of a continuous argument of $`\zeta`.* If $`\zeta` has no zero at
+height {lean}`T` with $`1/2 \le \operatorname{Re} s < 1`, then for every continuous argument
+{lean}`θ` of $`\zeta` along the path $`2 \to 2 + iT \to 1/2 + iT` on $`[0, 2]`,
+$`S(T) = (\theta 2 - \theta 0) / \pi`. At height $`0` there is no such argument, since the path
+crosses the pole of $`\zeta` at $`1`. -/
 theorem riemannZetaS_eq_sub_div_pi
     (hT : ∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T * I) ≠ 0) {θ : ℝ → ℝ}
     (hθ : ContinuousOn θ (Icc 0 2))
@@ -269,10 +278,10 @@ theorem riemannZetaS_eq_sub_div_pi
     (fun t ht ↦ riemannZeta_riemannZetaSPath_ne_zero hT (hu ▸ ht).2) (hu ▸ hθ) (hu ▸ hlift)]
   simp [div_eq_inv_mul]
 
-/-- **`S(T)` from the argument of `ζ` started at `ζ(2)`.** If `T ≠ 0` and `ζ` has no zero at height
-`T` with `1/2 ≤ Re s < 1`, there is a continuous argument `θ` of `ζ` along the path
-`2 → 2 + iT → 1/2 + iT` on `[0, 2]` with `θ 0 = 0`, the argument of the positive real number
-`ζ(2)`, and then `S(T) = θ 2 / π`. -/
+/-- *$`S(T)` from the argument of $`\zeta` started at $`\zeta(2)`.* If $`T \ne 0` and $`\zeta` has
+no zero at height {lean}`T` with $`1/2 \le \operatorname{Re} s < 1`, there is a continuous argument
+$`\theta` of $`\zeta` along the path $`2 \to 2 + iT \to 1/2 + iT` on $`[0, 2]` with $`\theta 0 = 0`,
+the argument of the positive real number $`\zeta(2)`, and then $`S(T) = \theta 2 / \pi`. -/
 theorem exists_riemannZetaS_eq_div_pi (hT0 : T ≠ 0)
     (hT : ∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T * I) ≠ 0) :
     ∃ θ : ℝ → ℝ, ContinuousOn θ (Icc 0 2) ∧ (∀ t ∈ Icc (0 : ℝ) 2,

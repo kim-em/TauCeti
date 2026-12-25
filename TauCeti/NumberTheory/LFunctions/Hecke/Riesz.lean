@@ -14,13 +14,15 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Von
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.NormCoeff
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Boundary
 
+set_option doc.verso true
+
 /-!
 # First Riesz sums of nontrivial ray class characters
 
-When the continued L-function of a nontrivial ray class character `χ` is nonzero at `1`,
-the first Riesz sum `R(x)` of its twisted ideal von Mangoldt coefficients satisfies
-`R(x) / x → −L′(1, χ) / L(1, χ)` as `x → ∞`. For any complex coefficient `c`, there is
-a constant `C` such that `‖R(x) + c x‖ ≤ C x` for all `x ≥ 1`.
+When the continued L-function of a nontrivial ray class character $`\chi` is nonzero at $`1`, the
+first Riesz sum $`R(x)` of its twisted ideal von Mangoldt coefficients satisfies
+$`R(x) / x \to -L'(1, \chi) / L(1, \chi)` as $`x \to \infty`. For any complex coefficient $`c`,
+there is a constant $`C` such that $`\|R(x) + c x\| \le C x` for all $`x \ge 1`.
 -/
 
 public section
@@ -33,8 +35,8 @@ namespace TauCeti.GlobalNumberFields.RayClassCharacter
 variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
 /-- The normalized first Riesz sum for a nontrivial ray class character converges to
-`−L′(1, χ)/L(1, χ)` when its continued L-function does not vanish at `1`. Nonvanishing at
-the other points of `Re s = 1` follows from the boundary nonvanishing theorem. -/
+$`-L'(1, \chi)/L(1, \chi)` when its continued L-function does not vanish at $`1`. Nonvanishing at
+the other points of $`\operatorname{Re} s = 1` follows from the boundary nonvanishing theorem. -/
 theorem tendsto_rieszSum_vonMangoldtTransform_div {χ : RayClassCharacter 𝔪} (hχ : χ ≠ 1)
     (h₁ : continuedLFunctionOfWeight χ.toUnitaryIdealWeight 1 ≠ 0) :
     Tendsto (fun x : ℝ ↦ rieszSum
@@ -74,8 +76,8 @@ theorem tendsto_rieszSum_vonMangoldtTransform_div {χ : RayClassCharacter 𝔪} 
     rw [(logDeriv_congr_nhds heq).eq_of_nhds, hlog, neg_neg]
     simpa using (LSeriesSummable_normCoeff K hsum).LSeriesHasSum
 
-/-- For a nontrivial ray class character whose L-function is nonzero at `1`, the twisted
-first Riesz sum remains bounded by `C x` on `[1, ∞)` after any linear correction `c x`. -/
+/-- For a nontrivial ray class character whose L-function is nonzero at $`1`, the twisted
+first Riesz sum remains bounded by $`C x` on $`[1, \infty)` after any linear correction $`c x`. -/
 theorem exists_norm_rieszSum_vonMangoldtTransform_add_mul_le {χ : RayClassCharacter 𝔪}
     (hχ : χ ≠ 1) (h₁ : continuedLFunctionOfWeight χ.toUnitaryIdealWeight 1 ≠ 0) (c : ℂ) :
     ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x → ‖rieszSum

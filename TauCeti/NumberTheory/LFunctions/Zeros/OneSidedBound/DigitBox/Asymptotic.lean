@@ -10,18 +10,27 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.DigitBox.Basic
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SparsePlaceScales
 
+set_option doc.verso true
+
 /-!
 # Digit boxes at large cyclotomic towers
 
-For sufficiently large `x`, towers in the range `x ^ 11 ≤ 2 ^ s ≤ x ^ 12` admit digit
-boxes of fixed dimension when `x ^ ε ≤ log b` for a fixed positive `ε`. The dyadic side length
-from `exists_sparse_place_digit_bound` may vary with the tower. Its sphere-count bound pays
-for the required number of sparse places with a loss of at most `log b`.
+For sufficiently large $`x`, towers in the range $`x^{11} \le 2^s \le x^{12}` admit digit boxes of
+fixed dimension when $`x^{\varepsilon} \le \log b` for a fixed positive $`\varepsilon`. The dyadic
+side length from
+{name (full := TauCeti.OneSidedBound.exists_sparse_place_digit_bound)}`exists_sparse_place_digit_bound`
+may vary with the tower. Its sphere-count bound pays for the required number of sparse places with a
+loss of at most $`\log b`.
 
-The scale selection follows `New.Parameters.exists_isSparse_of_ranks` in
-`grh/src/New/Reduction/Data/Existence.lean` of lsernau/grh-lean
+The scale selection follows
+[New.Parameters.exists\_isSparse\_of\_ranks][Existence-488] in
+[grh/src/New/Reduction/Data/Existence.lean][Existence] of lsernau/grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at
-`72fead1`.
+[72fead1][grhlean-72fead1].
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
+[Existence-488]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L488
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -30,9 +39,10 @@ open Filter Real
 
 namespace TauCeti.OneSidedBound
 
-/-- For `ε > 0`, a single dimension works for all sufficiently large `x` whenever
-`x ^ 11 ≤ 2 ^ s ≤ x ^ 12` and `x ^ ε ≤ log b`: a Behrend digit box of positive dyadic side
-length fits, and its sphere-count bound multiplied by `log b` covers the tower degree. -/
+/-- For $`\varepsilon > 0`, a single dimension works for all sufficiently large $`x` whenever
+$`x^{11} \le 2^s \le x^{12}` and $`x^{\varepsilon} \le \log b`: a Behrend digit box of positive
+dyadic side length fits, and its sphere-count bound multiplied by $`\log b` covers the tower degree.
+-/
 theorem eventually_exists_sparse_place_digit_bound {ε : ℝ} (hε : 0 < ε) :
     ∃ n : ℕ, 0 < n ∧ ∀ᶠ x : ℝ in atTop, ∀ (s : ℕ) (b : ℝ),
       x ^ (11 : ℕ) ≤ (2 : ℝ) ^ s → (2 : ℝ) ^ s ≤ x ^ (12 : ℕ) →

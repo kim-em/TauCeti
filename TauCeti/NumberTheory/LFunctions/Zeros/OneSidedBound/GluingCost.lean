@@ -10,6 +10,9 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Host
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The archimedean cost of residue choices and of restriction in a theta-lift chain
@@ -19,19 +22,24 @@ Their multiplicity grows exponentially in the middle ranks, but its logarithm is
 polynomial in the short cutoff. This controls the contribution from the residue choices
 to the coefficient budget; the original translation coefficients must also be bounded.
 
-Restricting the chain to the final lower-rank space gives each cyclotomic place label `τ` the
-branching exponent `n_τ = a · [τ ∈ A] - m · g` on the last diagonal coordinate, where `a` is the
-weight of the long rows, `A` is the set of labels carrying it, `m = 2 ^ e` is the chain length
-and `g = (3 ^ e') ^ 8` is the half-gap. For the theta-lift chain, `a = x * b` and `A` is
-`D.aPlaces`, the labels of class one modulo `q₀`. The normalising factor `N ^ (-Σ_τ n_τ)` at
-the level prime `N` thus keeps the saving `N ^ (-#A · a)`, up to `exp (x ^ 56)`
-(`levelPrime_zpow_neg_sum_branchExponent_le`).
+Restricting the chain to the final lower-rank space gives each cyclotomic place label $`\tau` the
+branching exponent $`n_{\tau} = a \cdot [\tau \in A] - m \cdot g` on the last diagonal coordinate,
+where $`a` is the weight of the long rows, $`A` is the set of labels carrying it, $`m = 2^e` is the
+chain length and {forward_lean}`g = (3 ^ e') ^ 8` is the half-gap. For the theta-lift chain,
+$`a = x \cdot b` and $`A` is
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cutoff")}`TauCeti.OneSidedBound.AdmissibleData.aPlaces`
+of $`D` (written D.aPlaces), the labels of class one modulo $`q_0`. The normalising factor
+$`N^{-\Sigma_{\tau} n_{\tau}}` at the level prime $`N` thus keeps the saving $`N^{-\#A \cdot a}`, up
+to $`\exp (x^{56})`
+({forward (full := TauCeti.OneSidedBound.AdmissibleData.levelPrime_zpow_neg_sum_branchExponent_le)}`levelPrime_zpow_neg_sum_branchExponent_le`).
 
-The multiplicity cap is from `New.Data.card_gluingClasses_le`, the branching exponent from
-`New.Data.branchExponent_eq`, and their role in the coefficient budget is from
-`New.Data.weylNormSq_restrictedChain_le` in [`New/UpperBound`][short-proof] of lsernau/grh-lean.
+The multiplicity cap is from [New.Data.card_gluingClasses_le][ChainDatumExpansion-198], the
+branching exponent from the source's formula for the branching exponent, and their role in the
+coefficient budget is from the source's bound on the Weyl norm of the restricted chain in
+[the New/UpperBound directory][short-proof] of lsernau/grh-lean.
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New/UpperBound
+[ChainDatumExpansion-198]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainDatumExpansion.lean#L198
 -/
 
 public section
@@ -44,7 +52,7 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 variable {P : Parameters} {C : ℝ≥0} {x : ℕ} (D : AdmissibleData P C x)
 
 /-- The logarithm of the residue-vector multiplicity cap for gluing the double lifts, using
-one vector of the final definite rank per place and per double lift, is at most `x²³`.
+one vector of the final definite rank per place and per double lift, is at most $`x^{23}`.
 Using the final rank gives an upper bound for the count with the individual middle ranks. -/
 theorem log_gluingMultiplicityCap_le :
     let m := (2 : ℕ) ^ D.e
@@ -72,8 +80,8 @@ theorem log_gluingMultiplicityCap_le :
     _ ≤ (x : ℝ) ^ 12 * x * (x : ℝ) ^ 7 * (x : ℝ) ^ 3 := by gcongr
     _ = (x : ℝ) ^ 23 := by ring
 
-/-- The shift `f · m · g · log N` from the half-gap in the branching exponents is at most
-`x ^ 56`, where `f` is the number of cyclotomic place labels. -/
+/-- The shift $`f \cdot m \cdot g \cdot \log N` from the half-gap in the branching exponents is at
+most $`x^{56}`, where $`f` is the number of cyclotomic place labels. -/
 private theorem card_units_mul_chainLength_mul_halfGap_mul_log_levelPrime_le :
     (Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ : ℝ) * (2 : ℝ) ^ D.e * ((3 : ℝ) ^ D.e') ^ 8 *
       log (D.N : ℝ) ≤ (x : ℝ) ^ 56 := by
@@ -98,10 +106,12 @@ private theorem card_units_mul_chainLength_mul_halfGap_mul_log_levelPrime_le :
     _ ≤ x * (x : ℝ) ^ 55 := by gcongr; linarith
     _ = (x : ℝ) ^ 56 := by ring
 
-/-- For any weight `a` of the long rows and any set `A` of cyclotomic place labels carrying it,
-the normalising factor `N ^ (-Σ_τ n_τ)` of the branching exponents `n_τ = a · [τ ∈ A] - m · g`
-keeps the saving `N ^ (-#A · a)`, up to the factor `exp (x ^ 56)`. For the theta-lift chain,
-`a = x * D.b` and `A = D.aPlaces`. -/
+/-- For any weight {lean}`a` of the long rows and any set {lean}`A` of cyclotomic place labels
+carrying it, the normalising factor $`N^{-\Sigma_{\tau} n_{\tau}}` of the branching exponents
+$`n_{\tau} = a \cdot [\tau \in A] - m \cdot g` keeps the saving $`N^{-\#A \cdot a}`, up to the
+factor {lean}`exp (x ^ 56)`. For the theta-lift chain, {lean}`a = x * D.b` and {lean}`A` equal to
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cutoff")}`TauCeti.OneSidedBound.AdmissibleData.aPlaces`
+of {lean}`D` (written D.aPlaces). -/
 theorem levelPrime_zpow_neg_sum_branchExponent_le (a : ℤ)
     (A : Finset (ZMod (P.q₁ (22 * D.e)))ˣ) :
     (D.N : ℝ) ^ (-∑ τ, ((if τ ∈ A then a else 0) - (2 : ℤ) ^ D.e * ((3 : ℤ) ^ D.e') ^ 8)) ≤

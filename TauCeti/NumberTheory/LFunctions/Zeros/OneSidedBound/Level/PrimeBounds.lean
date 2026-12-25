@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Chebyshev
 
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 
+set_option doc.verso true
+
 /-!
 # Level bounds for the normalised Poincaré map
 
@@ -16,10 +18,12 @@ A level chosen in a logarithmic window lies above the auxiliary primes. Its loga
 together with the log-prime mass up to the second cutoff, fits within the error budget
 for rounding the local exponents in the rational normalizing factor.
 
-The window and budget are those of `New.Data.log_N_mem_Icc`, `New.Data.levelPrime_mem_Ioo`
-and `New.Data.sum_log_smallNonsplitPrimes_union_le` in lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`. We use Chebyshev's bound for the small primes,
-so the budget applies even before restricting to nonsplit primes.
+The window and budget are those of the source's lemma placing $`\log N` in its window, the source's
+lemma placing the level prime in an open interval and the source's bound on the sum of $`\log p`
+over the small nonsplit primes in lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207).
+We use Chebyshev's bound for the small primes, so the
+budget applies even before restricting to nonsplit primes.
 -/
 
 public section
@@ -28,8 +32,8 @@ open Real Set
 
 namespace TauCeti.OneSidedBound
 
-/-- A logarithmic window of width `√L` above a point in `[mL, 24mL]` lies in `[mL, 25mL]`
-when `m ≥ 1` and `L ≥ 1`. -/
+/-- A logarithmic window of width $`\sqrt{L}` above a point in $`[mL, 24mL]` lies in $`[mL, 25mL]`
+when $`m \ge 1` and $`L \ge 1`. -/
 theorem log_mem_Icc_mul_of_mem_Icc_add_sqrt {m : ℕ} {L A N : ℝ} (hm : 0 < m) (hL : 1 ≤ L)
     (hA : A ∈ Icc (m * L) (24 * m * L)) (hN : log N ∈ Icc A (A + √L)) :
     log N ∈ Icc (m * L) (25 * m * L) := by
@@ -38,9 +42,9 @@ theorem log_mem_Icc_mul_of_mem_Icc_add_sqrt {m : ℕ} {L A N : ℝ} (hm : 0 < m)
   have hmul : L ≤ m * L := le_mul_of_one_le_left (by positivity) hm'
   exact ⟨hA.1.trans hN.1, by linarith [hN.2, hA.2]⟩
 
-/-- A natural number in `[b^10, b^11]` is above `b²` and below any level with
-`11 * log b < log N`. In particular, a chain of length `m > 11` supplies this gap when
-`m * log b ≤ log N`. -/
+/-- A natural number in $`[b^{10}, b^{11}]` is above $`b^2` and below any level with
+{lean}`11 * log b < log N`. In particular, a chain of length $`m > 11` supplies this gap when
+$`m \cdot \log b \le \log N`. -/
 theorem mem_Ioo_sq_of_mem_Icc_pow_of_log_lt {b p N : ℕ} (hb : 1 < b)
     (hp : p ∈ Icc (b ^ 10) (b ^ 11)) (hN : 11 * log b < log N) : p ∈ Ioo (b ^ 2) N := by
   have hb' : (1 : ℝ) < b := by exact_mod_cast hb
@@ -53,7 +57,7 @@ theorem mem_Ioo_sq_of_mem_Icc_pow_of_log_lt {b p N : ℕ} (hb : 1 < b)
   exact Icc_subset_Ioo (pow_lt_pow_right₀ hb (by decide : 2 < 10)) hpow hp
 
 /-- At the separated cutoffs, the log-prime mass of the small primes plus the logarithm
-of the level fits in the rounding budget `b`. Here `X` is the second cutoff. -/
+of the level fits in the rounding budget {lean}`b`. Here {lean}`X` is the second cutoff. -/
 theorem theta_add_log_le_of_pow_le {X b N : ℝ} {m : ℕ} (hX : 2 ≤ X)
     (hb : X ^ 18 ≤ b) (hm : (m : ℝ) ^ 2 ≤ 4 * X)
     (hN : log N ≤ 30 * m * log b) : Chebyshev.theta X + log N ≤ b := by

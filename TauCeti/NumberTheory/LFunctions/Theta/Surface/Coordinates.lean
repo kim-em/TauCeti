@@ -7,25 +7,33 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Theta.UnitFundamentalDomain
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-one and radial coordinates for archimedean parameters
 
-A positive archimedean parameter `y` decomposes uniquely as `x t^(1/n)`, where
-`n = [K : ℚ]`, `archNorm x = 1` and `t = archNorm y > 0`. The exponent uses the
-number-field degree, not the number of infinite places: complex places have multiplicity two.
+A positive archimedean parameter $`y` decomposes uniquely as $`x t^{1/n}`, where
+$`n = [K : \mathbb{Q}]`, $`\operatorname{archNorm}(x) = 1` and
+$`t = \operatorname{archNorm}(y) > 0`. The exponent uses the number-field degree, not the number of
+infinite places: complex places have multiplicity two.
 
-`surfaceScale` and `surfacePart` give these coordinates on Mathlib's `realSpace K`.
-`archParamHomeomorphSurfaceProd` identifies the positive orthant with the product of the
-norm-one hypersurface and `(0, ∞)`. The coordinates commute with the unit action, which
-acts only on the norm-one factor. Coordinatewise inversion and multiplication by a norm-one
-parameter commute with normalization (`surfacePart_inv` and `surfacePart_mul`).
-These are the changes of variables for integrating a theta series over a unit fundamental
-domain and then taking its radial Mellin transform.
+{forward (full := TauCeti.LFunctions.surfaceScale)}`surfaceScale` and
+{forward (full := TauCeti.LFunctions.surfacePart)}`surfacePart` give these coordinates on Mathlib's
+$`\operatorname{realSpace}(K)`.
+{forward (full := TauCeti.LFunctions.archParamHomeomorphSurfaceProd)}`archParamHomeomorphSurfaceProd`
+identifies the positive orthant with the product of the norm-one hypersurface and $`(0, \infty)`.
+The coordinates commute with the unit action, which acts only on the norm-one factor. Coordinatewise
+inversion and multiplication by a norm-one parameter commute with normalization
+({forward (full := TauCeti.LFunctions.surfacePart_inv)}`surfacePart_inv` and
+{forward (full := TauCeti.LFunctions.surfacePart_mul)}`surfacePart_mul`). These are the changes of
+variables for integrating a theta series over a unit fundamental domain and then taking its radial
+Mellin transform.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 -/
 
 public section
@@ -37,8 +45,8 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Scale an archimedean parameter by `t^(1/[K : ℚ])`. On the norm-one surface its
-norm is `t`, so this is the radial coordinate measured by the field norm. -/
+/-- Scale an archimedean parameter by $`t^{1/[K : \mathbb{Q}]}`. On the norm-one surface its
+norm is {lean}`t`, so this is the radial coordinate measured by the field norm. -/
 noncomputable def surfaceScale (x : realSpace K) (t : ℝ) : realSpace K :=
   fun w ↦ x w * t ^ (1 / (Module.finrank ℚ K : ℝ))
 
@@ -61,7 +69,7 @@ theorem surfaceScale_pos {x : realSpace K} (hx : ∀ w, 0 < x w) {t : ℝ} (ht :
     (w : InfinitePlace K) : 0 < surfaceScale x t w :=
   mul_pos (hx w) (Real.rpow_pos_of_pos ht _)
 
-/-- Radial scaling multiplies the archimedean norm by exactly `t`. -/
+/-- Radial scaling multiplies the archimedean norm by exactly {lean}`t`. -/
 theorem archNorm_surfaceScale (x : realSpace K) {t : ℝ} (ht : 0 ≤ t) :
     archNorm (surfaceScale x t) = archNorm x * t := by
   classical
@@ -71,8 +79,8 @@ theorem archNorm_surfaceScale (x : realSpace K) {t : ℝ} (ht : 0 ≤ t) :
     Finset.prod_pow_eq_pow_sum, sum_mult_eq]
   rw [← Real.rpow_natCast, ← Real.rpow_mul ht, one_div_mul_cancel hn, Real.rpow_one]
 
-/-- Remove the norm coordinate of a parameter. For positive `y`, this is
-`y / archNorm(y)^(1/[K : ℚ])` and belongs to the norm-one hypersurface. -/
+/-- Remove the norm coordinate of a parameter. For positive {lean}`y`, this is
+$`y / \operatorname{archNorm}(y)^{1/[K : \mathbb{Q}]}` and belongs to the norm-one hypersurface. -/
 noncomputable def surfacePart (y : realSpace K) : realSpace K :=
   surfaceScale y (archNorm y)⁻¹
 
@@ -150,12 +158,12 @@ theorem continuousOn_surfacePart :
     ((continuous_archNorm.continuousAt.inv₀ hN).rpow_const
       (Or.inl (inv_ne_zero hN)))).continuousWithinAt
 
-/-- Normalization is measurable on all of `realSpace K`, including where the norm vanishes. -/
+/-- Normalization is measurable on all of {lean}`realSpace K`, including where the norm vanishes. -/
 theorem measurable_surfacePart : Measurable (surfacePart : realSpace K → realSpace K) :=
   Measurable.of_eval fun w ↦ (measurable_pi_apply w).mul
     ((continuous_archNorm.measurable.inv).pow_const _)
 
-/-- Scaling a parameter by `c > 0` does not change its surface part. -/
+/-- Scaling a parameter by $`c > 0` does not change its surface part. -/
 theorem surfacePart_smul {c : ℝ} (hc : 0 < c) (y : realSpace K) :
     surfacePart (c • y) = surfacePart y := by
   have hcn : 0 < c ^ Module.finrank ℚ K := pow_pos hc _
@@ -169,7 +177,7 @@ theorem surfacePart_smul {c : ℝ} (hc : 0 < c) (y : realSpace K) :
 
 variable (K) in
 /-- Positive archimedean parameters are the product of the norm-one hypersurface and the
-positive radial coordinate, with inverse `(x,t) ↦ x t^(1/[K : ℚ])`. -/
+positive radial coordinate, with inverse $`(x,t) \mapsto x t^{1/[K : \mathbb{Q}]}`. -/
 noncomputable def archParamHomeomorphSurfaceProd :
     {y : realSpace K // ∀ w, 0 < y w} ≃ₜ normOneSurface K × Set.Ioi (0 : ℝ) where
   toFun y := (⟨surfacePart y.val, surfacePart_mem_normOneSurface y.property⟩,

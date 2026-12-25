@@ -6,30 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SparsePlaces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Near pairs of sparse cyclotomic places
 
 At a nonsplit prime, a near pair is a short signed prime-power step between large-weight places,
-with odd exponent required at inert primes. For each fixed prime in the sparsity range, the
-matching results in `SparsePlaces` apply via `IsNearPair.val_partner`. Near-pair endpoints
-with equal base class cannot occur at the ramified prime.
+with odd exponent required at inert primes. For each fixed prime in the sparsity range, the matching
+results in the sparse-places file apply via
+{forward (full := TauCeti.OneSidedBound.Parameters.IsNearPair.val_partner)}`IsNearPair.val_partner`.
+Near-pair endpoints with equal base class cannot occur at the ramified prime.
 
-The conventions and classification adapt `New.Data.IsNearPair` and
-`New.Data.IsNearPair.inert_and_odd` in `New/Derivatives/Sharpness/NearPairs.lean` of
-[lsernau/grh-lean][short-proof].
+The conventions and classification adapt the source's near-pair definition and
+[New.Data.IsNearPair.inert_and_odd][NearPairs-132] in
+[New/Derivatives/Sharpness/NearPairs.lean][NearPairs] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
+
+[NearPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/NearPairs.lean
+
+[NearPairs-132]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/NearPairs.lean#L132
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- For a prime `p`, a near pair is a step of positive length `e` with `2 * e < l₀ s` from
-`v` to its partner `[-p^e] * v`, with both ends in `S`. Subject to the length cutoff,
-there is no parity restriction at the ramified prime, only odd exponents at inert primes,
-and no exponents at split primes. -/
+/-- For a prime {lean}`p`, a near pair is a step of positive length {lean}`e` with
+{lean}`2 * e < l₀ s` from {lean}`v` to its partner $`[-p^e] \cdot v`, with both ends in {lean}`S`.
+Subject to the length cutoff, there is no parity restriction at the ramified prime, only odd
+exponents at inert primes, and no exponents at split primes. -/
 def IsNearPair (P : Parameters) (s : ℕ) (S : Set (ZMod (P.q₁ s))ˣ) (p : ℕ)
     (v : (ZMod (P.q₁ s))ˣ) (e : ℕ) : Prop :=
   (p = P.d ∨ legendreSym P.d p = -1 ∧ Odd e) ∧ 0 < e ∧ 2 * e < l₀ s ∧
@@ -67,7 +75,7 @@ theorem mk (hχ : p = P.d ∨ legendreSym P.d p = -1 ∧ Odd e) (he : 0 < e)
 @[grind →] theorem partner_mem (h : P.IsNearPair s S p v e) :
     P.placeOfInt s (-(p : ℤ) ^ e) * v ∈ S := (isNearPair_iff.mp h).2.2.2.2
 
-/-- The prime argument of a near pair has Legendre symbol different from `1`. -/
+/-- The prime argument of a near pair has Legendre symbol different from $`1`. -/
 theorem legendreSym_ne_one (h : P.IsNearPair s S p v e) : legendreSym P.d p ≠ 1 := by
   rcases (isNearPair_iff.mp h).1 with rfl | ⟨hχ, _⟩
   · have hz := (legendreSym.eq_zero_iff P.d (P.d : ℤ)).mpr (by simp)
@@ -84,8 +92,8 @@ theorem val_partner (h : P.IsNearPair s S p v e) (hp : p.Prime) :
     Int.cast_natCast] using hu.neg)]
   simp only [Int.cast_neg, Int.cast_pow, Int.cast_natCast, neg_mul]
 
-/-- A near pair with equal base classes has Legendre symbol `-1` and odd exponent
-(in particular, if `p` is prime it is inert). -/
+/-- A near pair with equal base classes has Legendre symbol $`-1` and odd exponent
+(in particular, if {lean}`p` is prime it is inert). -/
 theorem legendreSym_eq_neg_one_and_odd (h : P.IsNearPair s S p v e)
     (hclass : ZMod.unitsMap (P.q₀_dvd_q₁ s) (P.placeOfInt s (-(p : ℤ) ^ e) * v) =
       ZMod.unitsMap (P.q₀_dvd_q₁ s) v) : legendreSym P.d p = -1 ∧ Odd e := by

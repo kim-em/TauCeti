@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Chain.PrimeGain
 import TauCeti.NumberTheory.LegendreSymbol.NegOne
 
+set_option doc.verso true
+
 /-!
 # Positive-exponent gain in theta-lift diagrams
 
@@ -17,12 +19,15 @@ charge leaves a surplus. A retained long row can lose its whole gain only if its
 also has a retained long row, apart from the ordinary column and box errors. These
 errors are charged separately at each prime power below the second cutoff.
 
-The comparison is the positive-exponent step of `New.Data.le_divisibilityBound`, via
-`New.Data.localPrimeSum_add_le_mul_tsum_partnerTerm_add` in
-`New/UpperBound/Divisibility/JetExponent.lean` of
+The comparison is the positive-exponent step of the source's divisibility-bound lemma, via the
+source's auxiliary lemma bounding the local prime sum by a multiple of the partner-term series in
+[New/UpperBound/Divisibility/JetExponent.lean][JetExponent] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
-`72fead102f663d5c7a407964a13dc0cf9d977207`. The Tau Ceti statement and proof are by
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The Tau Ceti statement and proof are by
 sqrt-of-2.
+
+[JetExponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/JetExponent.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,10 +37,10 @@ open TauCeti.ComplexMultiplication
 
 namespace TauCeti.OneSidedBound
 
-/-- At one power `q`, a long row at `τ` costs at most its reciprocal contribution `a / q`,
-even after reserving the surplus `s` for a marked row (`τ ∈ A ∩ S`). A collision is charged
-only when the rows at `τ` and at its partner `σ` are both retained (in `A \ S`). The
-ordinary column and box errors are each bounded by `δ`. -/
+/-- At one power {lean}`q`, a long row at {lean}`τ` costs at most its reciprocal contribution
+$`a / q`, even after reserving the surplus {lean}`s` for a marked row ($`\tau \in A \cap S`). A
+collision is charged only when the rows at {lean}`τ` and at its partner {lean}`σ` are both retained
+(in {lean}`A \ S`). The ordinary column and box errors are each bounded by {lean}`δ`. -/
 private theorem positiveJetTerm_gain_le {ι : Type*} [DecidableEq ι] (A S : Finset ι)
     (τ σ : ι) {a q κ κ' C B B' δ s : ℝ} {k : ℕ}
     (hq : 0 ≤ q) (hs₀ : 0 ≤ s) (hst : s ≤ a / q) (hsκ : s ≤ κ') (hδ : 0 ≤ δ)
@@ -60,8 +65,8 @@ private theorem positiveJetTerm_gain_le {ι : Type*} [DecidableEq ι] (A S : Fin
       not_false_eq_true, ite_true, ite_false, zero_div, zero_sub, sub_zero, add_zero] <;>
     linarith [h₀ (a / q - a - C), h₀ (-a - C), h₀ (-C), h₀ (a / q - C)]
 
-/-- A local prime sum whose summands vanish at the powers `p ^ e ≥ X` is bounded by the
-finite sum over the exponents `0 < e < clog p X` of `I_p`; the original cutoff `N` is
+/-- A local prime sum whose summands vanish at the powers $`p^e \ge X` is bounded by the finite sum
+over the exponents $`0 < e < \operatorname{clog}(p, X)` of $`I_p`; the original cutoff {lean}`N` is
 dropped. -/
 private theorem placeLocalPrimeSum_le_sum_Ioo {ι : Type*} (d : ℕ) [Fact d.Prime]
     {p X N : ℕ} (hX : 0 < X) (y : ℝ) (κ : ι → ℝ) (next : ℕ → ι → ι) (τ : ι)
@@ -95,10 +100,10 @@ private theorem placeLocalPrimeSum_le_sum_Ioo {ι : Type*} (d : ℕ) [Fact d.Pri
     simp only [max_eq_right (sub_nonpos.mpr hle), ite_self]
 
 /-- At a small nonsplit prime, the per-place positive-exponent jet count pays the local
-long-row and direction gains. Here `A` is the set of long-row places and `S` the set of
-marks; `C` and `B` count ordinary columns and their boxes. The bound keeps the surplus
-`v(π_p)·a/X` for a marked long row, charges collisions only between retained long rows, and
-charges at most `2δ` for each positive exponent below the second cutoff `X`. The
+long-row and direction gains. Here {lean}`A` is the set of long-row places and {lean}`S` the set of
+marks; {lean}`C` and {lean}`B` count ordinary columns and their boxes. The bound keeps the surplus
+$`v(\pi_p)\cdot a/X` for a marked long row, charges collisions only between retained long rows, and
+charges at most $`2\delta` for each positive exponent below the second cutoff {lean}`X`. The
 reciprocal charge for the erased row is shown separately. -/
 theorem placeLocalPrimeSum_gain_le {ι : Type*} [DecidableEq ι]
     (d : ℕ) [Fact d.Prime] {p X : ℕ} (hpX : p < X)

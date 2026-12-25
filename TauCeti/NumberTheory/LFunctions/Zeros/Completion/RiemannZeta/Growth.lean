@@ -9,20 +9,27 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.FiniteOrder
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Basic
 
 import TauCeti.NumberTheory.LSeries.HurwitzZeta.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth order of the entire completion of the Riemann zeta function
 
-Because `zetaEntireCompletion s = s * (s - 1) * completedRiemannZeta₀ s + 1`, combining the
-split-Mellin bound `orderLE_completedRiemannZeta₀` for `completedRiemannZeta₀` with polynomial
-growth of `s * (s - 1)` shows that `zetaEntireCompletion` has growth order at most `1`
-(`orderLE_zetaEntireCompletion`), and hence `riemannZetaData` has finite order
-(`riemannZetaData_isFiniteOrder`).
+Because
+{forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion s = s * (s - 1) * completedRiemannZeta₀ s + 1`,
+combining the split-Mellin bound
+{name (full := TauCeti.orderLE_completedRiemannZeta₀)}`orderLE_completedRiemannZeta₀` for
+{name}`completedRiemannZeta₀` with polynomial growth of $`s \cdot (s - 1)` shows that
+{forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion` has growth order at most $`1`
+({forward (full := TauCeti.LFunctions.orderLE_zetaEntireCompletion)}`orderLE_zetaEntireCompletion`),
+and hence {forward_lean (ns := TauCeti.LFunctions)}`riemannZetaData` has finite order
+({forward (full := TauCeti.LFunctions.riemannZetaData_isFiniteOrder)}`riemannZetaData_isFiniteOrder`).
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §12.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 5.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §12.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 5.
 -/
 
 public section
@@ -31,8 +38,8 @@ open Polynomial
 
 namespace TauCeti.LFunctions
 
-/-- **Order at most one.** Twice Riemann's ξ-function `zetaEntireCompletion` has growth order at
-most `1`. -/
+/-- *Order at most one.* Twice Riemann's ξ-function {name}`zetaEntireCompletion` has growth order at
+most $`1`. -/
 theorem orderLE_zetaEntireCompletion : OrderLE zetaEntireCompletion 1 := by
   rw [funext zetaEntireCompletion_def]
   have hpoly : OrderLE (fun s : ℂ ↦ s * (s - 1)) 1 := by

@@ -13,46 +13,54 @@ import TauCeti.Analysis.MellinInversion
 import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.MellinTransform.Decay
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual Mellin cutoff kernel of an approximate functional equation
 
 A smoothed approximate functional equation weights the terms of a Dirichlet series with the Mellin
-cutoff kernel `F₁(φ, x) = ∫_{(x,∞)} φ(y) dy/y` (`TauCeti.mellinCutoffKernel`) of a cutoff
-`φ : ℝ → ℂ`, and the terms of its dual series with the *dual Mellin cutoff kernel*
-`F₂(φ, G, β, x) = (2π)⁻¹ ∫_ℝ x^{-s} mellin φ (-s) G(β - s) / s dt` along the line `s = 2 + it`,
-for a function `G` (in applications a ratio of gamma factors) and a parameter `β`. For `G = 1`
-the dual kernel is the cutoff kernel of the reflected cutoff `y ↦ φ (1 / y)`, by
-`mellin_comp_inv`.
+cutoff kernel $`F_1(\varphi, x) = \int_{(x,\infty)} \varphi(y) dy/y`
+({name}`TauCeti.mellinCutoffKernel`) of a cutoff $`\varphi : \mathbb{R} \to \mathbb{C}`, and the
+terms of its dual series with the _dual Mellin cutoff kernel_
+$`F_2(\varphi, G, \beta, x) = (2\pi)^{-1} \int_{\mathbb{R}} x^{-s} \operatorname{mellin}(\varphi, -s) G(\beta - s) / s \, dt`
+along the line $`s = 2 + it`, for a function $`G` (in applications a ratio of gamma factors) and a
+parameter $`\beta`. For $`G = 1` the dual kernel is the cutoff kernel of the reflected cutoff
+$`y \mapsto \varphi (1 / y)`, by {name}`mellin_comp_inv`.
 
-When `φ` is smooth on `(0, ∞)` with compact positive closed support and `G` is holomorphic on a
-half-plane `Re w < κ` with vertical-strip growth (`TauCeti.HasVerticalStripGrowth`), the integrand
-is holomorphic on `Re s > Re β - κ` except for a simple pole at `s = 0` with residue
-`mellin φ 0 * G β`, and it decays like `|Im s|⁻²` on vertical strips there. Moving the line of
-integration to `Re s = c` then bounds the kernel: to the right of `0` by `C x^{-c}`, which gives
-decay of every order as `x → ∞`, and to the left of `0` by `C (1 + x^{-c})`, which controls the
-kernel as `x → 0`.
+When $`\varphi` is smooth on $`(0, \infty)` with compact positive closed support and $`G` is
+holomorphic on a half-plane $`\operatorname{Re} w < \kappa` with vertical-strip growth
+({name}`TauCeti.HasVerticalStripGrowth`), the integrand is holomorphic on
+$`\operatorname{Re} s > \operatorname{Re} \beta - \kappa` except for a simple pole at $`s = 0` with
+residue $`\operatorname{mellin}(\varphi, 0) \cdot G(\beta)`, and it decays like
+$`|\operatorname{Im} s|^{-2}` on vertical strips there. Moving the line of integration to
+$`\operatorname{Re} s = c` then bounds the kernel: to the right of $`0` by $`C x^{-c}`, which gives
+decay of every order as $`x \to \infty`, and to the left of $`0` by $`C (1 + x^{-c})`, which
+controls the kernel as $`x \to 0`.
 
 ## Main definitions
 
-* `TauCeti.dualMellinCutoffKernel φ G β x`: the kernel `F₂(φ, G, β, x)`.
+* {forward_lean}`TauCeti.dualMellinCutoffKernel φ G β x`: the kernel $`F_2(\varphi, G, \beta, x)`.
 
 ## Main results
 
-* `TauCeti.dualMellinCutoffKernel_zero_right`, `TauCeti.dualMellinCutoffKernel_zero_left`: the
-  dual kernel vanishes for `G = 0` and for `φ = 0`.
-* `MellinConvergent.dualMellinCutoffKernel_one_right`,
-  `ContDiffOn.dualMellinCutoffKernel_one_right`: for `G = 1` the dual kernel is the cutoff kernel
-  of `y ↦ φ (1 / y)`.
-* `TauCeti.dualMellinCutoffKernel_eq_mellinInv_add`: the dual kernel as an inverse Mellin integral
-  on any admissible line `Re s = c ≠ 0`, plus the residue at `s = 0` when `c < 0`.
-* `TauCeti.exists_norm_dualMellinCutoffKernel_le_rpow`,
-  `TauCeti.exists_norm_dualMellinCutoffKernel_le_one_add_rpow`: the bounds `C x^{-c}` for every
-  admissible `c ≥ 0` and `C (1 + x^{-c})` for every admissible `c`.
+* {forward}`TauCeti.dualMellinCutoffKernel_zero_right`,
+  {forward}`TauCeti.dualMellinCutoffKernel_zero_left`: the dual kernel vanishes for $`G = 0` and for
+  $`\varphi = 0`.
+* {forward}`MellinConvergent.dualMellinCutoffKernel_one_right`,
+  {forward}`ContDiffOn.dualMellinCutoffKernel_one_right`: for $`G = 1` the dual kernel is the cutoff
+  kernel of $`y \mapsto \varphi (1 / y)`.
+* {forward}`TauCeti.dualMellinCutoffKernel_eq_mellinInv_add`: the dual kernel as an inverse Mellin
+  integral on any admissible line $`\operatorname{Re} s = c \ne 0`, plus the residue at $`s = 0`
+  when $`c < 0`.
+* {forward}`TauCeti.exists_norm_dualMellinCutoffKernel_le_rpow`,
+  {forward}`TauCeti.exists_norm_dualMellinCutoffKernel_le_one_add_rpow`: the bounds $`C x^{-c}` for
+  every admissible $`c \ge 0` and $`C (1 + x^{-c})` for every admissible $`c`.
 
 ## References
 
-* W. Luo, Z. Rudnick and P. Sarnak, *On Selberg's eigenvalue conjecture*, Geom. Funct. Anal. 5
+* W. Luo, Z. Rudnick and P. Sarnak, _On Selberg's eigenvalue conjecture_, Geom. Funct. Anal. 5
   (1995), 387–401, equation (3.7) and Lemma 3.1 with its contour-shift proof.
 -/
 
@@ -64,10 +72,11 @@ namespace TauCeti
 
 variable {φ : ℝ → ℂ} {x : ℝ}
 
-/-- The *dual Mellin cutoff kernel*
-`F₂(φ, G, β, x) = (2π)⁻¹ ∫_ℝ x^{-s} mellin φ (-s) G(β - s) / s dt`, `s = 2 + it`, of a cutoff
-`φ`, a function `G` and a parameter `β`. No growth condition on `G` is imposed: when the integrand
-is not integrable the Bochner integral is `0`. -/
+/-- The _dual Mellin cutoff kernel_
+$`F_2(\varphi, G, \beta, x) = (2\pi)^{-1} \int_{\mathbb{R}} x^{-s} \operatorname{mellin}(\varphi, -s) G(\beta - s) / s \, dt`,
+$`s = 2 + it`, of a cutoff {lean}`φ`, a function {lean}`G` and a parameter {lean}`β`. No growth
+condition on {lean}`G` is imposed: when the integrand is not integrable the Bochner integral is
+$`0`. -/
 noncomputable def dualMellinCutoffKernel (φ : ℝ → ℂ) (G : ℂ → ℂ) (β : ℂ) (x : ℝ) : ℂ :=
   mellinInv 2 (fun s ↦ mellin φ (-s) * G (β - s) / s) x
 
@@ -75,21 +84,23 @@ theorem dualMellinCutoffKernel_def (φ : ℝ → ℂ) (G : ℂ → ℂ) (β : �
     dualMellinCutoffKernel φ G β x = mellinInv 2 (fun s ↦ mellin φ (-s) * G (β - s) / s) x :=
   (rfl)
 
-/-- The dual kernel of the zero function `G = 0` vanishes. -/
+/-- The dual kernel of the zero function $`G = 0` vanishes. -/
 @[simp]
 theorem dualMellinCutoffKernel_zero_right (φ : ℝ → ℂ) (β : ℂ) (x : ℝ) :
     dualMellinCutoffKernel φ 0 β x = 0 := by
   simp [dualMellinCutoffKernel_def, mellinInv]
 
-/-- The dual kernel of the zero cutoff `φ = 0` vanishes. -/
+/-- The dual kernel of the zero cutoff $`\varphi = 0` vanishes. -/
 @[simp]
 theorem dualMellinCutoffKernel_zero_left (G : ℂ → ℂ) (β : ℂ) (x : ℝ) :
     dualMellinCutoffKernel 0 G β x = 0 := by
   simp [dualMellinCutoffKernel_def, mellinInv, mellin]
 
-/-- For `G = 1` the dual kernel is the cutoff kernel of the reflected cutoff `y ↦ φ (1 / y)`:
-`F₂(φ, 1, β, x) = F₁(φ ∘ inv, x)` for `x > 0`, if `φ` is Mellin convergent at `-2` and
-`s ↦ mellin φ (-s) / s` is integrable on the line `Re s = 2`. -/
+/-- For $`G = 1` the dual kernel is the cutoff kernel of the reflected cutoff
+$`y \mapsto \varphi (1 / y)`:
+$`F_2(\varphi, 1, \beta, x) = F_1(\varphi \circ \operatorname{inv}, x)` for $`x > 0`, if {lean}`φ`
+is Mellin convergent at $`-2` and {lean}`fun s ↦ mellin φ (-s) / s` is integrable on the line
+$`\operatorname{Re} s = 2`. -/
 theorem _root_.MellinConvergent.dualMellinCutoffKernel_one_right (hφ : MellinConvergent φ (-2))
     (hV : VerticalIntegrable (fun s ↦ mellin φ (-s) / s) 2) (β : ℂ) (hx : 0 < x) :
     dualMellinCutoffKernel φ 1 β x = mellinCutoffKernel (fun y ↦ φ y⁻¹) x := by
@@ -100,9 +111,10 @@ theorem _root_.MellinConvergent.dualMellinCutoffKernel_one_right (hφ : MellinCo
   rw [hφ'.mellinCutoffKernel_eq_mellinInv hV' two_pos hx, dualMellinCutoffKernel_def]
   simp only [Pi.one_apply, mul_one, mellin_comp_inv]
 
-/-- For `G = 1` the dual kernel is the cutoff kernel of the reflected cutoff `y ↦ φ (1 / y)`:
-`F₂(φ, 1, β, x) = F₁(φ ∘ inv, x)` for `φ` of class `C¹` on `(0, ∞)` with compact positive
-closed support and `x > 0`. -/
+/-- For $`G = 1` the dual kernel is the cutoff kernel of the reflected cutoff
+$`y \mapsto \varphi (1 / y)`:
+$`F_2(\varphi, 1, \beta, x) = F_1(\varphi \circ \operatorname{inv}, x)` for {lean}`φ` of class
+$`C^1` on $`(0, \infty)` with compact positive closed support and $`x > 0`. -/
 theorem _root_.ContDiffOn.dualMellinCutoffKernel_one_right (hφ : ContDiffOn ℝ 1 φ (Ioi 0))
     (hc : IsCompact (tsupport φ ∩ Ioi 0)) (β : ℂ) (hx : 0 < x) :
     dualMellinCutoffKernel φ 1 β x = mellinCutoffKernel (fun y ↦ φ y⁻¹) x := by
@@ -116,12 +128,14 @@ theorem _root_.ContDiffOn.dualMellinCutoffKernel_one_right (hφ : ContDiffOn ℝ
 
 /-! ### Contour shifts and bounds
 
-Throughout, `φ` is smooth on `(0, ∞)` with compact positive closed support, and `G` is holomorphic
-on a half-plane `Re w < κ` and has vertical-strip growth (`TauCeti.HasVerticalStripGrowth`), so it
-grows at most polynomially on each closed vertical strip inside that half-plane.
-Then `s ↦ mellin φ (-s) * G (β - s) / s` is holomorphic on `Re s > Re β - κ` except for a simple
-pole at `s = 0` with residue `mellin φ 0 * G β`, and decays like `|Im s|⁻²` on vertical strips
-there. -/
+Throughout, $`\varphi` is smooth on $`(0, \infty)` with compact positive closed support, and $`G` is
+holomorphic on a half-plane $`\operatorname{Re} w < \kappa` and has vertical-strip growth
+({name}`TauCeti.HasVerticalStripGrowth`), so it grows at most polynomially on each closed vertical
+strip inside that half-plane. Then
+$`s \mapsto \operatorname{mellin}(\varphi, -s) \cdot G(\beta - s) / s` is holomorphic on
+$`\operatorname{Re} s > \operatorname{Re} \beta - \kappa` except for a simple pole at $`s = 0` with
+residue $`\operatorname{mellin}(\varphi, 0) \cdot G(\beta)`, and decays like
+$`|\operatorname{Im} s|^{-2}` on vertical strips there. -/
 
 section Bounds
 
@@ -130,8 +144,10 @@ open scoped ContDiff Topology Real
 
 variable {G : ℂ → ℂ} {β : ℂ} {κ : ℝ}
 
-/-- On a closed strip `a ≤ Re s ≤ b` with `Re β - κ < a`, the numerator
-`mellin φ (-s) * G (β - s)` of the dual kernel decays like `(1 + |Im s|)⁻²`. -/
+/-- On a closed strip $`a \le \operatorname{Re} s \le b` with
+$`\operatorname{Re} \beta - \kappa < a`, the numerator
+$`\operatorname{mellin}(\varphi, -s) \cdot G(\beta - s)` of the dual kernel decays like
+$`(1 + |\operatorname{Im} s|)^{-2}`. -/
 private theorem exists_norm_mellin_neg_mul_le (hφ : ContDiffOn ℝ ∞ φ (Ioi 0))
     (hφc : IsCompact (tsupport φ ∩ Ioi 0)) (hGd : DifferentiableOn ℂ G {w | w.re < κ})
     (hG : HasVerticalStripGrowth G) {a b : ℝ} (ha : β.re - κ < a) :
@@ -168,7 +184,8 @@ private theorem exists_norm_mellin_neg_mul_le (hφ : ContDiffOn ℝ ∞ φ (Ioi 
     _ = ((1 + |s.im|) ^ (M + 2) * ‖mellin φ (-s)‖) * (C * (1 + |β.im|) ^ M) := by ring
     _ ≤ D * (C * (1 + |β.im|) ^ M) := by gcongr
 
-/-- The numerator `mellin φ (-s) * G (β - s)` is analytic on `Re s > Re β - κ`. -/
+/-- The numerator {lean}`mellin φ (-s) * G (β - s)` is analytic on
+$`\operatorname{Re} s > \operatorname{Re} \beta - \kappa`. -/
 private theorem analyticAt_mellin_neg_mul (hφc : IsCompact (tsupport φ ∩ Ioi 0))
     (hGd : DifferentiableOn ℂ G {w | w.re < κ}) {s : ℂ} (hs : β.re - κ < s.re) :
     AnalyticAt ℂ (fun s ↦ mellin φ (-s) * G (β - s)) s := by
@@ -178,23 +195,24 @@ private theorem analyticAt_mellin_neg_mul (hφc : IsCompact (tsupport φ ∩ Ioi
   exact ((hφc.differentiable_mellin_of_tsupport_inter_Ioi.analyticAt (-s)).comp
     analyticAt_id.neg).mul (hG.comp (analyticAt_const.sub analyticAt_id))
 
-/-- The integrand `mellin φ (-s) * G (β - s) / s` of the dual kernel is analytic on
-`Re s > Re β - κ` away from `s = 0`. -/
+/-- The integrand {lean}`mellin φ (-s) * G (β - s) / s` of the dual kernel is analytic on
+$`\operatorname{Re} s > \operatorname{Re} \beta - \kappa` away from $`s = 0`. -/
 private theorem analyticAt_mellin_neg_mul_div (hφc : IsCompact (tsupport φ ∩ Ioi 0))
     (hGd : DifferentiableOn ℂ G {w | w.re < κ}) {s : ℂ} (hs : β.re - κ < s.re) (hs0 : s ≠ 0) :
     AnalyticAt ℂ (fun s ↦ mellin φ (-s) * G (β - s) / s) s :=
   (analyticAt_mellin_neg_mul hφc hGd hs).div analyticAt_id hs0
 
-/-- Off `s = 0`, a bound `‖N s‖ (1 + |Im s|)² ≤ K` for the numerator gives
-`‖N s / s‖ ‖s‖ (1 + |Im s|)² ≤ K`. -/
+/-- Off $`s = 0`, a bound $`\|N s\| (1 + |\operatorname{Im} s|)^2 \le K` for the numerator gives
+$`\|N s / s\| \|s\| (1 + |\operatorname{Im} s|)^2 \le K`. -/
 private theorem norm_div_mul_norm_mul_le {N : ℂ → ℂ} {K : ℝ} {s : ℂ}
     (hK : ‖N s‖ * (1 + |s.im|) ^ 2 ≤ K) : ‖N s / s‖ * ‖s‖ * (1 + |s.im|) ^ 2 ≤ K := by
   rcases eq_or_ne s 0 with rfl | hs
   · simpa using (by positivity : 0 ≤ ‖N 0‖ * (1 + |(0 : ℂ).im|) ^ 2).trans hK
   · rwa [norm_div, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hs)]
 
-/-- At height `|Im s| = T ≥ 1`, a bound `‖N s‖ (1 + |Im s|)² ≤ K` for the numerator gives
-`‖N s / s‖ ≤ K / (1 + T)²`. -/
+/-- At height $`|\operatorname{Im} s| = T \ge 1`, a bound
+$`\|N s\| (1 + |\operatorname{Im} s|)^2 \le K` for the numerator gives
+$`\|N s / s\| \le K / (1 + T)^2`. -/
 private theorem norm_div_le_div_one_add_sq {N : ℂ → ℂ} {K T : ℝ} {s : ℂ}
     (hK : ‖N s‖ * (1 + |s.im|) ^ 2 ≤ K) (hT : 1 ≤ T) (him : |s.im| = T) :
     ‖N s / s‖ ≤ K / (1 + T) ^ 2 := by
@@ -206,8 +224,8 @@ private theorem norm_div_le_div_one_add_sq {N : ℂ → ℂ} {K T : ℝ} {s : �
         exact le_mul_of_one_le_right (norm_nonneg _) (hT.trans (him ▸ abs_im_le_norm s))
     _ ≤ K := hb
 
-/-- The residue of `x^{-s} mellin φ (-s) G(β - s) / s` at its simple pole `s = 0` is
-`mellin φ 0 * G β`. -/
+/-- The residue of $`x^{-s} \operatorname{mellin}(\varphi, -s) G(\beta - s) / s` at its simple pole
+$`s = 0` is {lean}`mellin φ 0 * G β`. -/
 private theorem residue_cpow_neg_mul_mellin_neg_mul_div (hφc : IsCompact (tsupport φ ∩ Ioi 0))
     (hGd : DifferentiableOn ℂ G {w | w.re < κ}) (hβ : β.re - κ < 0) (hx : 0 < x) :
     Contour.residue (fun z ↦ (x : ℂ) ^ (-z) * (mellin φ (-z) * G (β - z) / z)) 0 =
@@ -220,8 +238,8 @@ private theorem residue_cpow_neg_mul_mellin_neg_mul_div (hφc : IsCompact (tsupp
     (Eventually.of_forall fun z ↦ by rw [sub_zero]; ring)]
   simp
 
-/-- The integrand of the dual kernel is integrable on every line `Re s = c ≠ 0` with
-`Re β - κ < c`. -/
+/-- The integrand of the dual kernel is integrable on every line $`\operatorname{Re} s = c \ne 0`
+with $`\operatorname{Re} \beta - \kappa < c`. -/
 private theorem verticalIntegrable_dualMellinCutoffKernel (hφ : ContDiffOn ℝ ∞ φ (Ioi 0))
     (hφc : IsCompact (tsupport φ ∩ Ioi 0)) (hGd : DifferentiableOn ℂ G {w | w.re < κ})
     (hG : HasVerticalStripGrowth G) {c : ℝ} (hc₀ : β.re - κ < c) (hc0 : c ≠ 0) :
@@ -244,9 +262,10 @@ private theorem verticalIntegrable_dualMellinCutoffKernel (hφ : ContDiffOn ℝ 
     _ ≤ K / (|c| * (1 + s.im ^ 2)) := by gcongr
     _ = K / |c| * (1 + s.im ^ 2)⁻¹ := by rw [div_mul_eq_div_div, div_eq_mul_inv]
 
-/-- **Moving the line of the dual kernel between two lines.** For `Re β - κ < σ₀ ≤ σ₁` with
-`σ₀ ≠ 0 < σ₁`, the inverse Mellin integrals on the two lines differ by the residue
-`mellin φ 0 * G β` at `s = 0` when that pole lies between them, that is when `σ₀ < 0`. -/
+/-- *Moving the line of the dual kernel between two lines.* For
+$`\operatorname{Re} \beta - \kappa < \sigma_0 \le \sigma_1` with $`\sigma_0 \ne 0 < \sigma_1`, the
+inverse Mellin integrals on the two lines differ by the residue {lean}`mellin φ 0 * G β` at $`s = 0`
+when that pole lies between them, that is when $`\sigma_0 < 0`. -/
 private theorem mellinInv_dualMellinCutoffKernel_eq (hφ : ContDiffOn ℝ ∞ φ (Ioi 0))
     (hφc : IsCompact (tsupport φ ∩ Ioi 0)) (hGd : DifferentiableOn ℂ G {w | w.re < κ})
     (hG : HasVerticalStripGrowth G) {σ₀ σ₁ : ℝ} (h₀ : β.re - κ < σ₀) (h₀₁ : σ₀ ≤ σ₁)
@@ -286,12 +305,13 @@ private theorem mellinInv_dualMellinCutoffKernel_eq (hφ : ContDiffOn ℝ ∞ φ
         (hK s (by rwa [hre])) hT him
     exact ⟨h _ (by simp) (by simp [hT0]), h _ (by simp) (by simp [hT0])⟩
 
-/-- **Moving the line of the dual kernel.** Let `φ` be smooth on `(0, ∞)` with compact positive
-closed support, and let `G` be holomorphic on `Re w < κ` with polynomial growth at large height on
-closed vertical strips (`TauCeti.HasVerticalStripGrowth`). If `Re β - κ < 2`, then for every
-`c ≠ 0` with `Re β - κ < c` and every `x > 0`,
-`F₂(φ, G, β, x) = (2π)⁻¹ ∫_ℝ x^{-s} mellin φ (-s) G(β - s) / s dt` along `s = c + it`, plus the
-residue `mellin φ 0 * G β` at `s = 0` when `c < 0`. -/
+/-- *Moving the line of the dual kernel.* Let {lean}`φ` be smooth on $`(0, \infty)` with compact
+positive closed support, and let {lean}`G` be holomorphic on $`\operatorname{Re} w < \kappa` with
+polynomial growth at large height on closed vertical strips
+({name}`TauCeti.HasVerticalStripGrowth`). If $`\operatorname{Re} \beta - \kappa < 2`, then for every
+$`c \ne 0` with $`\operatorname{Re} \beta - \kappa < c` and every $`x > 0`,
+$`F_2(\varphi, G, \beta, x) = (2\pi)^{-1} \int_{\mathbb{R}} x^{-s} \operatorname{mellin}(\varphi, -s) G(\beta - s) / s \, dt`
+along $`s = c + it`, plus the residue {lean}`mellin φ 0 * G β` at $`s = 0` when $`c < 0`. -/
 theorem dualMellinCutoffKernel_eq_mellinInv_add (hφ : ContDiffOn ℝ ∞ φ (Ioi 0))
     (hφc : IsCompact (tsupport φ ∩ Ioi 0)) (hGd : DifferentiableOn ℂ G {w | w.re < κ})
     (hG : HasVerticalStripGrowth G) (hβ : β.re - κ < 2) {c : ℝ} (hc₀ : β.re - κ < c) (hc0 : c ≠ 0)
@@ -305,15 +325,16 @@ theorem dualMellinCutoffKernel_eq_mellinInv_add (hφ : ContDiffOn ℝ ∞ φ (Io
   · rw [mellinInv_dualMellinCutoffKernel_eq hφ hφc hGd hG hβ h.le two_ne_zero (by linarith) hx]
     simp [show ¬c < 0 by linarith]
 
-/-- The inverse Mellin integral on a line `Re s = c` is at most `C x^{-c}` for all `x > 0`, with a
-nonnegative constant `C`: the `L¹` norm of the integrand on that line over `2π`. -/
+/-- The inverse Mellin integral on a line $`\operatorname{Re} s = c` is at most $`C x^{-c}` for all
+$`x > 0`, with a nonnegative constant $`C`: the $`L^1` norm of the integrand on that line over
+$`2\pi`. -/
 private theorem exists_norm_mellinInv_le_rpow (c : ℝ) (F : ℂ → ℂ) :
     ∃ C, 0 ≤ C ∧ ∀ x, 0 < x → ‖mellinInv c F x‖ ≤ C * x ^ (-c) :=
   ⟨(2 * π)⁻¹ * ∫ t : ℝ, ‖F (c + t * I)‖, by positivity,
     fun x hx ↦ (norm_mellinInv_le c F hx.le).trans_eq (by ring)⟩
 
-/-- The decay `‖F₂(φ, G, β, x)‖ ≤ C x^{-c}` on a line `Re s = c > 0`, read off from the inverse
-Mellin integral on that line. -/
+/-- The decay $`\|F_2(\varphi, G, \beta, x)\| \le C x^{-c}` on a line
+$`\operatorname{Re} s = c > 0`, read off from the inverse Mellin integral on that line. -/
 private theorem exists_norm_dualMellinCutoffKernel_le_rpow_of_pos
     (hφ : ContDiffOn ℝ ∞ φ (Ioi 0))
     (hφc : IsCompact (tsupport φ ∩ Ioi 0)) (hGd : DifferentiableOn ℂ G {w | w.re < κ})
@@ -325,10 +346,11 @@ private theorem exists_norm_dualMellinCutoffKernel_le_rpow_of_pos
   simp only [hc0.not_gt, ↓reduceIte, add_zero]
   exact hC x hx
 
-/-- **Size of the dual kernel near `0`.** Under the hypotheses of
-`TauCeti.dualMellinCutoffKernel_eq_mellinInv_add`, for every `c` with `Re β - κ < c`,
-`‖F₂(φ, G, β, x)‖ ≤ C (1 + x^{-c})` for all `x > 0`. The constant term accounts for the residue at
-`s = 0` once the line passes to the left of `0`. -/
+/-- *Size of the dual kernel near $`0`.* Under the hypotheses of
+{name}`TauCeti.dualMellinCutoffKernel_eq_mellinInv_add`, for every {lean}`c` with
+$`\operatorname{Re} \beta - \kappa < c`, $`\|F_2(\varphi, G, \beta, x)\| \le C (1 + x^{-c})` for all
+$`x > 0`. The constant term accounts for the residue at $`s = 0` once the line passes to the left of
+$`0`. -/
 theorem exists_norm_dualMellinCutoffKernel_le_one_add_rpow (hφ : ContDiffOn ℝ ∞ φ (Ioi 0))
     (hφc : IsCompact (tsupport φ ∩ Ioi 0)) (hGd : DifferentiableOn ℂ G {w | w.re < κ})
     (hG : HasVerticalStripGrowth G) (hβ : β.re - κ < 2) {c : ℝ} (hc₀ : β.re - κ < c) :
@@ -373,9 +395,10 @@ theorem exists_norm_dualMellinCutoffKernel_le_one_add_rpow (hφ : ContDiffOn ℝ
         exact (le_add_of_nonneg_left (by positivity)).trans
           (le_mul_of_one_le_right (by positivity) hone)
 
-/-- **Decay of the dual kernel.** Under the hypotheses of
-`TauCeti.dualMellinCutoffKernel_eq_mellinInv_add`, for every `c ≥ 0` with `Re β - κ < c`,
-`‖F₂(φ, G, β, x)‖ ≤ C x^{-c}` for all `x > 0`. -/
+/-- *Decay of the dual kernel.* Under the hypotheses of
+{name}`TauCeti.dualMellinCutoffKernel_eq_mellinInv_add`, for every $`c \ge 0` with
+$`\operatorname{Re} \beta - \kappa < c`, $`\|F_2(\varphi, G, \beta, x)\| \le C x^{-c}` for all
+$`x > 0`. -/
 theorem exists_norm_dualMellinCutoffKernel_le_rpow (hφ : ContDiffOn ℝ ∞ φ (Ioi 0))
     (hφc : IsCompact (tsupport φ ∩ Ioi 0)) (hGd : DifferentiableOn ℂ G {w | w.re < κ})
     (hG : HasVerticalStripGrowth G) (hβ : β.re - κ < 2) {c : ℝ} (hc₀ : β.re - κ < c) (hc0 : 0 ≤ c) :

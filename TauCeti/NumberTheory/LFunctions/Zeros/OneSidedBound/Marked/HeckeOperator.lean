@@ -7,44 +7,62 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Marked.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scaled Hecke operators of a marked set
 
-Let `D` be admissible data, `p` a prime, `ι` a `p`-adic embedding of `ℂ` and `Λ` a marked set of
-primes of the host `E` (`TauCeti.OneSidedBound.AdmissibleData.IsMarked`). Every `𝔩 ∈ Λ` is split,
-since `Λ` contains no conjugate of its members. Let `ρ` be a representation of the finite adelic
-unitary group `G_f` of rank `n` over `E`, and `K` a level that contains the subgroup
-`K_𝔩 = ι_𝔩(GL_n(𝒪_𝔩))` and is integral at `𝔩` and `conj 𝔩` for every `𝔩 ∈ Λ`. Then the vectors of
-level `K` are spherical at every `𝔩 ∈ Λ`, and the split Hecke operator `T_{𝔩,𝔯(p)}`
-(`Representation.splitHeckeOperator`, with `𝔯(p) = D.ceilLogLifts p`) preserves them.
+Let $`D` be admissible data, $`p` a prime, $`\iota` a $`p`-adic embedding of $`\mathbb{C}` and
+$`\Lambda` a marked set of primes of the host $`E`
+({name}`TauCeti.OneSidedBound.AdmissibleData.IsMarked`). Every $`\mathfrak{l} \in \Lambda` is split,
+since $`\Lambda` contains no conjugate of its members. Let $`\rho` be a representation of the finite
+adelic unitary group $`G_f` of rank $`n` over $`E`, and $`K` a level that contains the subgroup
+$`K_{\mathfrak{l}} = \iota_{\mathfrak{l}}(\operatorname{GL}_n(\mathcal{O}_{\mathfrak{l}}))` and is
+integral at $`\mathfrak{l}` and $`\operatorname{conj}(\mathfrak{l})` for every
+$`\mathfrak{l} \in \Lambda`. Then the vectors of level $`K` are spherical at every
+$`\mathfrak{l} \in \Lambda`, and the split Hecke operator $`T_{\mathfrak{l},\mathfrak{r}(p)}`
+({name}`Representation.splitHeckeOperator`, with $`\mathfrak{r}(p)` given by
+{name}`TauCeti.OneSidedBound.AdmissibleData.ceilLogLifts` of $`D` at $`p`) preserves them.
 
-Given exponents `A_𝔩`, the *scaled Hecke operator* is `Y_𝔩 = p ^ A_𝔩 • T_{𝔩,𝔯(p)}` on the vectors of
-level `K`. The operators `Y_𝔩` commute with each other, so their product `Y_Λ = ∏_{𝔩 ∈ Λ} Y_𝔩` is
-well defined; it agrees with the product of the list of the `Y_𝔩` in any order. In the
-application, `A_𝔩 = a · #{τ ∈ Φ_a : w_τ = 𝔩}` and `K` is the level of the source forms.
+Given exponents $`A_{\mathfrak{l}}`, the _scaled Hecke operator_ is
+$`Y_{\mathfrak{l}} = p^A_{\mathfrak{l}} \cdot T_{\mathfrak{l},\mathfrak{r}(p)}` on the vectors of
+level $`K`. The operators $`Y_{\mathfrak{l}}` commute with each other, so their product
+$`Y_{\Lambda} = \prod_{\mathfrak{l} \in \Lambda} Y_{\mathfrak{l}}` is well defined; it agrees with
+the product of the list of the $`Y_{\mathfrak{l}}` in any order. In the application,
+$`A_{\mathfrak{l}} = a \cdot \#\{\tau \in \Phi_a : w_\tau = \mathfrak{l}\}` and $`K` is the level of
+the source forms.
 
 ## Main definitions
 
-* `TauCeti.OneSidedBound.AdmissibleData.IsMarked.heckeOperator`: `T_{𝔩,𝔯(p)}` on vectors of
-  level `K`.
-* `TauCeti.OneSidedBound.AdmissibleData.IsMarked.scaledHeckeOperator`: `Y_𝔩 = p ^ A_𝔩 • T_{𝔩,𝔯(p)}`.
-* `TauCeti.OneSidedBound.AdmissibleData.IsMarked.scaledHeckeProduct`: `Y_Λ = ∏_{𝔩 ∈ Λ} Y_𝔩`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsMarked.heckeOperator`:
+  $`T_{\mathfrak{l},\mathfrak{r}(p)}` on vectors of level $`K`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsMarked.scaledHeckeOperator`:
+  $`Y_{\mathfrak{l}} = p^A_{\mathfrak{l}} \cdot T_{\mathfrak{l},\mathfrak{r}(p)}`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsMarked.scaledHeckeProduct`:
+  $`Y_{\Lambda} = \prod_{\mathfrak{l} \in \Lambda} Y_{\mathfrak{l}}`.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.AdmissibleData.IsMarked.commute_scaledHeckeOperator`: the `Y_𝔩` commute.
-* `TauCeti.OneSidedBound.AdmissibleData.IsMarked.scaledHeckeProduct_eq_list_prod`: `Y_Λ` is the
-  product of the list of the `Y_𝔩` along any enumeration of `Λ`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsMarked.commute_scaledHeckeOperator`: the
+  $`Y_{\mathfrak{l}}` commute.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsMarked.scaledHeckeProduct_eq_list_prod`:
+  $`Y_{\Lambda}` is the product of the list of the $`Y_{\mathfrak{l}}` along any enumeration of
+  $`\Lambda`.
 
 ## References
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean`, declarations `New.Data.IsMarked.isSplit`
-and `New.Data.IsMarked.scaledHeckeOperator`. There the operator acts on the source forms and the
-product is the list product along `Λ.attach.toList`; here the level `K` is a hypothesis and the
-product is an unordered `Finset.noncommProd`.
+[grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes], declarations
+New.Data.IsMarked.isSplit and New.Data.IsMarked.scaledHeckeOperator (here
+{forward}`TauCeti.OneSidedBound.AdmissibleData.IsMarked.scaledHeckeOperator`). There the operator
+acts on the source forms and the product is the list product along the list of the elements of
+$`\Lambda` obtained with {name}`Finset.attach` and {name}`Finset.toList`; here the level $`K` is a
+hypothesis and the product is an unordered {name}`Finset.noncommProd`.
+
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
 -/
 
 public noncomputable section
@@ -65,16 +83,17 @@ variable {n : ℕ} {R W : Type*} [CommSemiring R] [AddCommMonoid W] [Module R W]
 
 variable (ρ)
 
-/-- The Hecke operator `T_{l,𝔯(p)}` at a member `l` of a marked set, on the vectors of a level
-`K` that contains `K_l` and is integral at `l` and `conj l` for every `l ∈ Λ`. -/
+/-- The Hecke operator $`T_{l,\mathfrak{r}(p)}` at a member {lean}`l` of a marked set, on the
+vectors of a level {lean}`K` that contains $`K_l` and is integral at {lean}`l` and
+$`\operatorname{conj}(l)` for every $`l \in \Lambda`. -/
 def IsMarked.heckeOperator (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
     (hK' : ∀ l ∈ Λ, K ≤ integralOn _ (Fin n) {l, l.conjPlace}) (l : Λ) :
     Module.End R (weightSpace (ρ.comp K.subtype) 1) :=
   ρ.splitHeckeOperatorRestrict _ (hK l l.property) (hK' l l.property) (D.ceilLogLifts p)
 
-/-- The scaled Hecke operator `Y_l = p ^ A_l • T_{l,𝔯(p)}` at a member `l` of a marked set, on
-the vectors of level `K`. -/
+/-- The scaled Hecke operator $`Y_l = p^A_l \cdot T_{l,\mathfrak{r}(p)}` at a member {lean}`l` of a
+marked set, on the vectors of level {lean}`K`. -/
 def IsMarked.scaledHeckeOperator (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
     (hK' : ∀ l ∈ Λ, K ≤ integralOn _ (Fin n) {l, l.conjPlace})
@@ -84,7 +103,7 @@ def IsMarked.scaledHeckeOperator (h : D.IsMarked p ι Λ)
 
 variable {ρ}
 
-/-- `Y_l` is `p ^ A_l` times `T_{l,𝔯(p)}` on the vectors of level `K`. -/
+/-- $`Y_l` is $`p^A_l` times $`T_{l,\mathfrak{r}(p)}` on the vectors of level {lean}`K`. -/
 theorem IsMarked.scaledHeckeOperator_eq (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
     (hK' : ∀ l ∈ Λ, K ≤ integralOn _ (Fin n) {l, l.conjPlace})
@@ -92,8 +111,8 @@ theorem IsMarked.scaledHeckeOperator_eq (h : D.IsMarked p ι Λ)
     h.scaledHeckeOperator ρ hK hK' A l = (p : R) ^ A l • h.heckeOperator ρ hK hK' l :=
   (rfl)
 
-/-- `T_{l,𝔯(p)}` on a vector of level `K` is the split Hecke operator
-`Representation.splitHeckeOperator`. -/
+/-- $`T_{l,\mathfrak{r}(p)}` on a vector of level {lean}`K` is the split Hecke operator
+{name}`Representation.splitHeckeOperator`. -/
 @[simp]
 theorem IsMarked.coe_heckeOperator_apply (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
@@ -103,8 +122,8 @@ theorem IsMarked.coe_heckeOperator_apply (h : D.IsMarked p ι Λ)
       ρ.splitHeckeOperator l.val (h.conjPlace_ne l.property) (D.ceilLogLifts p) v :=
   coe_splitHeckeOperatorRestrict_apply _ _ _ _ v
 
-/-- `Y_l` on a vector of level `K` is `p ^ A_l` times the split Hecke operator
-`Representation.splitHeckeOperator`. -/
+/-- $`Y_l` on a vector of level {lean}`K` is $`p^A_l` times the split Hecke operator
+{name}`Representation.splitHeckeOperator`. -/
 @[simp]
 theorem IsMarked.coe_scaledHeckeOperator_apply (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
@@ -116,7 +135,7 @@ theorem IsMarked.coe_scaledHeckeOperator_apply (h : D.IsMarked p ι Λ)
         ρ.splitHeckeOperator l.val (h.conjPlace_ne l.property) (D.ceilLogLifts p) v := by
   simp [scaledHeckeOperator_eq]
 
-/-- The Hecke operators at the members of a marked set commute on the vectors of level `K`. -/
+/-- The Hecke operators at the members of a marked set commute on the vectors of level {lean}`K`. -/
 theorem IsMarked.commute_heckeOperator (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
     (hK' : ∀ l ∈ Λ, K ≤ integralOn _ (Fin n) {l, l.conjPlace}) (l u : Λ) :
@@ -132,9 +151,10 @@ theorem IsMarked.commute_scaledHeckeOperator (h : D.IsMarked p ι Λ)
   ((h.commute_heckeOperator hK hK' l u).smul_left _).smul_right _
 
 variable (ρ) in
-/-- The product `Y_Λ = ∏_{l ∈ Λ} p ^ A_l • T_{l,𝔯(p)}` of the scaled Hecke operators of a marked
-set, on the vectors of level `K`. The factors commute (`IsMarked.commute_scaledHeckeOperator`), so
-the product does not depend on an order of `Λ`. -/
+/-- The product $`Y_{\Lambda} = \prod_{l \in \Lambda} p^A_l \cdot T_{l,\mathfrak{r}(p)}` of the
+scaled Hecke operators of a marked set, on the vectors of level {lean}`K`. The factors commute
+({name}`IsMarked.commute_scaledHeckeOperator`), so the product does not depend on an order of
+{lean}`Λ`. -/
 def IsMarked.scaledHeckeProduct (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
     (hK' : ∀ l ∈ Λ, K ≤ integralOn _ (Fin n) {l, l.conjPlace})
@@ -143,8 +163,8 @@ def IsMarked.scaledHeckeProduct (h : D.IsMarked p ι Λ)
   Λ.attach.noncommProd (h.scaledHeckeOperator ρ hK hK' A)
     fun l _ u _ _ ↦ h.commute_scaledHeckeOperator hK hK' A l u
 
-/-- `Y_Λ` is the product of the list of the scaled Hecke operators along any enumeration `L` of
-`Λ` without repetitions. -/
+/-- $`Y_{\Lambda}` is the product of the list of the scaled Hecke operators along any enumeration
+{lean}`L` of {lean}`Λ` without repetitions. -/
 theorem IsMarked.scaledHeckeProduct_eq_list_prod (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
     (hK' : ∀ l ∈ Λ, K ≤ integralOn _ (Fin n) {l, l.conjPlace})
@@ -156,7 +176,7 @@ theorem IsMarked.scaledHeckeProduct_eq_list_prod (h : D.IsMarked p ι Λ)
   exact (Finset.noncommProd_congr hLΛ.symm (fun _ _ ↦ rfl) _).trans
     (Finset.noncommProd_toFinset _ _ _ hL)
 
-/-- The scaled Hecke operator at each member of a marked set commutes with `Y_Λ`. -/
+/-- The scaled Hecke operator at each member of a marked set commutes with $`Y_{\Lambda}`. -/
 theorem IsMarked.commute_scaledHeckeProduct (h : D.IsMarked p ι Λ)
     (hK : ∀ l (hl : l ∈ Λ), sphericalSubgroup _ (Fin n) l (h.conjPlace_ne hl) ≤ K)
     (hK' : ∀ l ∈ Λ, K ≤ integralOn _ (Fin n) {l, l.conjPlace})

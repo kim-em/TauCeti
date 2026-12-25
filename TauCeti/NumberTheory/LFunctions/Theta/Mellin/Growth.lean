@@ -7,33 +7,44 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Theta.Mellin.Pair
 public import TauCeti.NumberTheory.LSeries.MellinGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order-one and vertical-strip growth of lattice Mellin completions
 
-For a number field `K`, a unit fundamental domain `D` of the norm-one archimedean hypersurface,
-and a full `ℤ`-lattice `L` (including any ideal lattice `idealLattice K I`), both
-`mellinKernel D L` and its Euclidean dual `mellinKernel D⁻¹ (mixedDual K L)` satisfy
-stretched-exponential bounds around `mellinConstant K`
-(`exists_norm_mellinKernel_sub_mellinConstant_le_on_Ici`). Feeding these tails into the
-split-Mellin adapter of `TauCeti.NumberTheory.LSeries.MellinGrowth` supplies the finite-order and
-vertical-strip growth inputs needed for Phragmén-Lindelöf convexity and Hadamard factorization of
-completed partial zeta, Dedekind zeta, and Hecke L-functions built from lattice Mellin completions:
-* for `(mellinKernelFEPair hD L).toWeakFEPair.Λ₀`: global `exp (C (1 + ‖s‖) log (2 + ‖s‖))`
-  bounds and order at most one (`OrderLE _ 1`);
-* for `(mellinKernelFEPair hD L).entireΛ`: global logarithmic-exponential bounds,
-  `OrderLE _ 1` and `IsFiniteOrder`;
-* for the critical-strip `s / 2`-normalized pole-cleared completion
-  `mellinKernelEntireCompletion`: global logarithmic-exponential bounds, `OrderLE _ 1`,
-  `IsFiniteOrder`, and `HasVerticalStripGrowth`.
+For a number field $`K`, a unit fundamental domain $`D` of the norm-one archimedean hypersurface,
+and a full $`\mathbb{Z}`-lattice $`L` (including any ideal lattice
+$`\operatorname{idealLattice}(K, I)`), both $`\operatorname{mellinKernel}(D, L)` and its Euclidean
+dual $`\operatorname{mellinKernel}(D^{-1}, \operatorname{mixedDual}(K, L))` satisfy
+stretched-exponential bounds around $`\operatorname{mellinConstant}(K)`
+({name (full := TauCeti.LFunctions.exists_norm_mellinKernel_sub_mellinConstant_le_on_Ici)}`exists_norm_mellinKernel_sub_mellinConstant_le_on_Ici`).
+Feeding these tails into the split-Mellin adapter of
+{module}`TauCeti.NumberTheory.LSeries.MellinGrowth` supplies the finite-order and vertical-strip
+growth inputs needed for Phragmén-Lindelöf convexity and Hadamard factorization of completed partial
+zeta, Dedekind zeta, and Hecke L-functions built from lattice Mellin completions:
+* for {name}`WeakFEPair.Λ₀` of {forward}`TauCeti.LFunctions.mellinKernelFEPair` with $`hD` and
+  $`L`: global $`\exp (C (1 + \|s\|) \log (2 + \|s\|))` bounds and
+  order at most one ({forward_lean (ns := TauCeti.LFunctions)}`OrderLE _ 1`);
+* for {name}`WeakFEPair.entireΛ` of {forward}`TauCeti.LFunctions.mellinKernelFEPair` with $`hD` and
+  $`L`: global logarithmic-exponential bounds,
+  {forward_lean (ns := TauCeti.LFunctions)}`OrderLE _ 1` and
+  {forward_lean (ns := TauCeti.LFunctions)}`IsFiniteOrder`;
+* for the critical-strip $`s / 2`-normalized pole-cleared completion
+  {forward}`TauCeti.LFunctions.mellinKernelEntireCompletion`: global logarithmic-exponential bounds,
+  {forward_lean (ns := TauCeti.LFunctions)}`OrderLE _ 1`,
+  {forward_lean (ns := TauCeti.LFunctions)}`IsFiniteOrder`, and
+  {forward_lean (ns := TauCeti.LFunctions)}`HasVerticalStripGrowth`.
 
-Vertical-strip bounds for `Λ₀` and `entireΛ` hold for every weak pair and need no decay
-(`WeakFEPair.exists_norm_Λ₀_le_of_re_mem_Icc`, `WeakFEPair.hasVerticalStripGrowth_entireΛ`).
+Vertical-strip bounds for $`\Lambda_0` and {name}`WeakFEPair.entireΛ` hold for every weak pair and
+need no decay ({name}`WeakFEPair.exists_norm_Λ₀_le_of_re_mem_Icc`,
+{name}`WeakFEPair.hasVerticalStripGrowth_entireΛ`).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 5.
 -/
 
 public section
@@ -48,7 +59,7 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-! ### Split-Mellin growth of `mellinKernelFEPair` -/
+/-! ### Split-Mellin growth of {name}`mellinKernelFEPair` -/
 
 open scoped Classical in
 private theorem exists_isBigO_mellinKernelFEPair_f_sub {D : Set (realSpace K)}
@@ -67,7 +78,7 @@ private theorem exists_isBigO_mellinKernelFEPair_f_sub {D : Set (realSpace K)}
     abs_of_pos (exp_pos _)] using hf u hu
 
 open scoped Classical in
-/-- The entire part `Λ₀` of Hecke's lattice Mellin pair satisfies a global
+/-- The entire part $`\Lambda_0` of Hecke's lattice Mellin pair satisfies a global
 logarithmic-exponential norm bound. -/
 theorem exists_norm_mellinKernelFEPair_Λ₀_le_exp_mul_log {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
@@ -81,7 +92,7 @@ theorem exists_norm_mellinKernelFEPair_Λ₀_le_exp_mul_log {D : Set (realSpace 
     hc₁ hα₁ hc₂ hα₂ hf hg
 
 open scoped Classical in
-/-- The entire part `Λ₀` of Hecke's lattice Mellin pair has order at most one. -/
+/-- The entire part $`\Lambda_0` of Hecke's lattice Mellin pair has order at most one. -/
 theorem orderLE_mellinKernelFEPair_Λ₀ {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
@@ -90,8 +101,8 @@ theorem orderLE_mellinKernelFEPair_Λ₀ {D : Set (realSpace K)}
   exact orderLE_one_of_norm_le_exp_mul_log hC
 
 open scoped Classical in
-/-- The pole-cleared entire completion `(mellinKernelFEPair hD L).entireΛ` satisfies a global
-`exp (C (1 + ‖s‖) log (2 + ‖s‖))` norm bound. -/
+/-- The pole-cleared entire completion {lean}`(mellinKernelFEPair hD L).entireΛ` satisfies a global
+$`\exp (C (1 + \|s\|) \log (2 + \|s\|))` norm bound. -/
 theorem exists_norm_mellinKernelFEPair_entireΛ_le_exp_mul_log {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
@@ -102,7 +113,8 @@ theorem exists_norm_mellinKernelFEPair_entireΛ_le_exp_mul_log {D : Set (realSpa
     (exists_norm_mellinKernelFEPair_Λ₀_le_exp_mul_log hD L)
 
 open scoped Classical in
-/-- The pole-cleared entire completion `(mellinKernelFEPair hD L).entireΛ` has order at most one. -/
+/-- The pole-cleared entire completion {lean}`(mellinKernelFEPair hD L).entireΛ` has order at most
+one. -/
 theorem orderLE_mellinKernelFEPair_entireΛ {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
@@ -111,18 +123,19 @@ theorem orderLE_mellinKernelFEPair_entireΛ {D : Set (realSpace K)}
   exact orderLE_one_of_norm_le_exp_mul_log hC
 
 open scoped Classical in
-/-- The pole-cleared entire completion `(mellinKernelFEPair hD L).entireΛ` has finite order. -/
+/-- The pole-cleared entire completion {lean}`(mellinKernelFEPair hD L).entireΛ` has finite order.
+-/
 theorem isFiniteOrder_mellinKernelFEPair_entireΛ {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
     IsFiniteOrder (mellinKernelFEPair hD L).entireΛ :=
   (orderLE_mellinKernelFEPair_entireΛ hD L).isFiniteOrder
 
-/-! ### Growth of the critical-strip `s / 2` pole-cleared lattice completion -/
+/-! ### Growth of the critical-strip $`s / 2` pole-cleared lattice completion -/
 
 open scoped Classical in
-/-- `mellinKernelEntireCompletion` satisfies a global `exp (C (1 + ‖s‖) log (2 + ‖s‖))` norm
-bound. -/
+/-- {name}`mellinKernelEntireCompletion` satisfies a global $`\exp (C (1 + \|s\|) \log (2 + \|s\|))`
+norm bound. -/
 theorem exists_norm_mellinKernelEntireCompletion_le_exp_mul_log {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
@@ -139,7 +152,7 @@ theorem exists_norm_mellinKernelEntireCompletion_le_exp_mul_log {D : Set (realSp
     (Real.mul_exp_mul_one_add_mul_log_two_add_le (by positivity) (norm_nonneg s))
 
 open scoped Classical in
-/-- `mellinKernelEntireCompletion` has order at most one. -/
+/-- {name}`mellinKernelEntireCompletion` has order at most one. -/
 theorem orderLE_mellinKernelEntireCompletion {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
@@ -148,7 +161,7 @@ theorem orderLE_mellinKernelEntireCompletion {D : Set (realSpace K)}
   exact orderLE_one_of_norm_le_exp_mul_log hC
 
 open scoped Classical in
-/-- `mellinKernelEntireCompletion` has finite order. -/
+/-- {name}`mellinKernelEntireCompletion` has finite order. -/
 theorem isFiniteOrder_mellinKernelEntireCompletion {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
@@ -156,8 +169,8 @@ theorem isFiniteOrder_mellinKernelEntireCompletion {D : Set (realSpace K)}
   (orderLE_mellinKernelEntireCompletion hD L).isFiniteOrder
 
 open scoped Classical in
-/-- `mellinKernelEntireCompletion` has polynomial vertical-strip growth on every closed vertical
-strip. -/
+/-- {name}`mellinKernelEntireCompletion` has polynomial vertical-strip growth on every closed
+vertical strip. -/
 theorem hasVerticalStripGrowth_mellinKernelEntireCompletion {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :

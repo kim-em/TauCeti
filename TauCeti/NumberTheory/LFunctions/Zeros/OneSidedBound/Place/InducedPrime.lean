@@ -14,17 +14,25 @@ import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.NumberField.Cyclotomic.InertCongruence
 import TauCeti.RingTheory.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Induced primes of cyclotomic place labels
 
-A `p`-adic embedding of `ℂ` gives a prime of the host at each cyclotomic place label.
-At an inert prime, multiplication of a label by the class of `−p^j`, for odd `j`,
+A $`p`-adic embedding of $`\mathbb{C}` gives a prime of the host at each cyclotomic place label.
+At an inert prime, multiplication of a label by the class of $`-p^j`, for odd $`j`,
 gives the complex conjugate of its induced prime (which may coincide with the original).
 This relation is an input to the full-mark argument for separating collisions.
 
-The induced prime and the signed partner relation are those of `New.Data.inducedPlace`,
-`New.Data.inducedPlace_neg_pow_mul_of_odd` and `New.Data.IsExceptional.hasExceptionalOrbits` in
-`New/UpperBound/Divisibility/MarkedPrimes.lean` of lsernau/grh-lean at `72fead1`.
+The induced prime and the signed partner relation are those of
+[New.Data.inducedPlace][MarkedPrimes-53],
+[New.Data.inducedPlace\_neg\_pow\_mul\_of\_odd][MarkedPrimes-219] and the source's lemma that
+exceptional data has exceptional orbits in
+[New/UpperBound/Divisibility/MarkedPrimes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/UpperBound/Divisibility/MarkedPrimes.lean)
+of lsernau/grh-lean at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
+
+[MarkedPrimes-53]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean#L53
+[MarkedPrimes-219]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean#L219
 -/
 
 public noncomputable section
@@ -36,7 +44,8 @@ namespace TauCeti.OneSidedBound.Parameters
 
 variable {F : Type*} [NormedDivisionRing F] {p : ℕ} [Fact p.Prime] [NormedAlgebra ℚ_[p] F]
 
-/-- The prime above `p` obtained by composing the host embedding of `u` with `ι`. -/
+/-- The prime above {lean}`p` obtained by composing the host embedding of {lean}`u` with {lean}`ι`.
+-/
 def hostPadicPrime (P : Parameters) (s p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] F]
     (ι : ℂ →+* F) (u : (ZMod (P.q₁ s))ˣ) :
     IsDedekindDomain.HeightOneSpectrum (𝓞 (P.hostField s)) :=
@@ -55,9 +64,9 @@ theorem mem_hostPadicPrime_iff (P : Parameters) (s : ℕ) (ι : ℂ →+* F)
   simp only [hostPadicPrime_def, RingHom.mem_padicPrime_iff, RingHom.comp_apply,
     AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
 
-/-- At a prime inert in the base, signed multiplication of the label by `−p^j`, with `j` odd,
-induces the complex conjugate prime. Inertness is expressed by the Legendre symbol `−1`;
-it also forces `p` to be prime to the cyclotomic level. -/
+/-- At a prime inert in the base, signed multiplication of the label by $`-p^j`, with {lean}`j` odd,
+induces the complex conjugate prime. Inertness is expressed by the Legendre symbol $`-1`;
+it also forces {lean}`p` to be prime to the cyclotomic level. -/
 theorem hostPadicPrime_mul_placeOfInt_neg_pow_of_odd (P : Parameters) (s : ℕ) (ι : ℂ →+* F)
     (u : (ZMod (P.q₁ s))ˣ) (hp : legendreSym P.d p = -1) {j : ℕ} (hj : Odd j) :
     P.hostPadicPrime s p ι (u * P.placeOfInt s (-((p ^ j : ℕ) : ℤ))) =

@@ -11,18 +11,25 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.PlaceAverage
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Laplace
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.TwoCutoffs
 
+set_option doc.verso true
+
 /-!
 # The signed prime remainder from two cutoffs
 
-Sum the capped prime weights over the cyclotomic places of base class `1`. The cutoff is
-`x₁` unless a prime-power translate lands in the exceptional set of base class `-1`, where
-it is `x`. Subtracting the logarithmic main term leaves the signed prime remainder at `x₁`
-and a difference of signed remainders in the progression `1 mod q₀`. This converts a bound
-on the aggregate from the covolume comparison into a bound at the short cutoff `x`.
+Sum the capped prime weights over the cyclotomic places of base class $`1`. The cutoff is
+$`x_1` unless a prime-power translate lands in the exceptional set of base class $`-1`, where
+it is $`x`. Subtracting the logarithmic main term leaves the signed prime remainder at $`x_1`
+and a difference of signed remainders in the progression $`1 \bmod q_0`. This converts a bound
+on the aggregate from the covolume comparison into a bound at the short cutoff $`x`.
 
-The normalizations are those of `New.Data.totalRemainder_eq` and `New.Data.primeRemainder_le`
-in `grh/src/New/Reduction/PrimeSums.lean` and `grh/src/New/Reduction/OneSidedBound.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`, respectively.
+The normalizations are those of the source's lemma on the total remainder and the source's bound on
+the prime remainder in [grh/src/New/Reduction/PrimeSums.lean][PrimeSums] and
+[grh/src/New/Reduction/OneSidedBound.lean][OneSidedBound] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1], respectively.
+
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[OneSidedBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,8 +40,8 @@ open Real (log)
 namespace TauCeti.OneSidedBound.Parameters
 
 /-- The excess of the capped prime sums over their logarithmic main term, summed over
-cyclotomic labels of base class `1`. The weight is `a / x` on `B` and `a / x₁` elsewhere;
-the sum uses indices up to `N` and order `a`. -/
+cyclotomic labels of base class $`1`. The weight is $`a / x` on {lean}`B` and $`a / x_1` elsewhere;
+the sum uses indices up to {lean}`N` and order {lean}`a`. -/
 noncomputable def totalRemainder (P : Parameters) (s : ℕ) (B : Finset (ZMod (P.q₁ s))ˣ)
     (N : ℕ) (a x x₁ : ℝ) : ℝ :=
   let π := ZMod.unitsMap (P.q₀_dvd_q₁ s)
@@ -54,7 +61,7 @@ theorem totalRemainder_def (P : Parameters) (s : ℕ) (B : Finset (ZMod (P.q₁ 
         a * (log a - (∑ σ, log (κ σ)) / Fintype.card (ZMod (P.q₁ s))ˣ +
           (logDerivMean P.d 1 1).re)) := (rfl)
 
-/-- The aggregate is a sum of the modulus-one remainder at `x₁` and the difference of
+/-- The aggregate is a sum of the modulus-one remainder at {lean}`x₁` and the difference of
 base-progression remainders at the two cutoffs, with multiplicities determined by the
 identity fiber and the exceptional set. -/
 theorem totalRemainder_eq_primeRemainder (P : Parameters) {s N : ℕ}

@@ -8,11 +8,13 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetScale.Host
 
+set_option doc.verso true
+
 /-!
 # The logarithmic jet coefficient on admissible data
 
 The two auxiliary prime windows bound their product. The host scale estimate then gives
-bounds on the coefficient `log(M/Ω)` of the derivative order in the jet size.
+bounds on the coefficient $`\log(M/\Omega)` of the derivative order in the jet size.
 -/
 
 public section
@@ -33,8 +35,8 @@ theorem auxiliaryLevel_mem_Icc :
   · rw [show (22 : ℕ) = 11 + 11 by decide, pow_add]
     exact_mod_cast Nat.mul_le_mul D.p₀_mem.2 D.p₁_mem.2
 
-/-- On admissible data the logarithmic jet coefficient `log(M/Ω)` lies between `20 log b` and
-`23 log b`, where `M` is the product of the two auxiliary primes. -/
+/-- On admissible data the logarithmic jet coefficient $`\log(M/\Omega)` lies between $`20 \log b`
+and $`23 \log b`, where $`M` is the product of the two auxiliary primes. -/
 theorem log_auxiliaryLevel_div_jetScale_mem_Icc :
     log ((D.p₀ : ℝ) * D.p₁ / P.jetScale (P.hostField (22 * D.e))) ∈
       Set.Icc (20 * log (D.b : ℝ)) (23 * log (D.b : ℝ)) := by

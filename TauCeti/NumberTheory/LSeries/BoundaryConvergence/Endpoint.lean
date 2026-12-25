@@ -13,43 +13,51 @@ import TauCeti.Analysis.Complex.ClosedHalfPlane
 import TauCeti.Analysis.LaplaceTransform.ExponentialStep
 import TauCeti.Analysis.SpecialFunctions.Log.NatCastAdd
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.LaplaceBridge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ordered boundary convergence of bounded Dirichlet series at `s = 1`
+# Ordered boundary convergence of bounded Dirichlet series at $`s = 1`
 
-Let `a : ℕ → ℂ` be bounded by `M` from `n = 1` on, and let `F` be holomorphic on an open set
-containing the closed half-plane `1 ≤ re s`, with `LSeriesHasSum a s (F s)` for `1 < re s`.
-Then the ordered partial sums `∑ n ∈ Finset.Icc 1 N, a n / n` converge to `F 1`
-(`boundedDirichlet_tendsto_ordered_at_one`).
+Let $`a : \mathbb{N} \to \mathbb{C}` be bounded by $`M` from $`n = 1` on, and let $`F` be
+holomorphic on an open set containing the closed half-plane $`1 \le re s`, with
+$`\operatorname{LSeriesHasSum}(a, s, F(s))` for $`1 < re s`. Then the ordered partial sums
+$`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` converge to $`F(1)`
+({forward (full := TauCeti.LSeries.boundedDirichlet_tendsto_ordered_at_one)}`boundedDirichlet_tendsto_ordered_at_one`).
 
-The conclusion is a limit of *ordered* finite cutoffs: the Dirichlet series need not converge
-absolutely at `s = 1` (for example for `a n = (-1) ^ (n - 1)`), so it is neither an unconditional
-`HasSum` nor a statement about the value of `LSeries a 1`.
+The conclusion is a limit of _ordered_ finite cutoffs: the Dirichlet series need not converge
+absolutely at $`s = 1` (for example for $`a n = (-1)^{n - 1}`), so it is neither an unconditional
+{name}`HasSum` nor a statement about the value of {forward_lean}`LSeries a 1`.
 
-The proof applies Newman's Tauberian theorem `newmanLaplace_tendsto_integral` to the step
-function `t ↦ a ⌊exp t⌋₊`, using the bridge identities from
-`TauCeti.NumberTheory.LSeries.BoundaryConvergence.LaplaceBridge`:
+The proof applies Newman's Tauberian theorem
+{name (full := TauCeti.LSeries.newmanLaplace_tendsto_integral)}`newmanLaplace_tendsto_integral` to
+the step function $`t \mapsto a \lfloor\exp t\rfloor_+`, using the bridge identities from
+{module}`TauCeti.NumberTheory.LSeries.BoundaryConvergence.LaplaceBridge`:
 
-* its truncated Laplace transform at `log (N + 1)` is the partial sum of the Dirichlet series of
-  `a` at `z + 1` plus the partial sum of the step correction
-  (`intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ`);
-* on `0 < re z`, its Laplace transform is `LSeries a (z + 1) + stepCorrection a z`
-  (`integral_floor_exp_mul_cexp_neg_mul`), which `F (z + 1) + stepCorrection a z` continues to a
-  neighbourhood of `0 ≤ re z`, since the step correction is holomorphic on `-1 < re z`.
+* its truncated Laplace transform at $`\log (N + 1)` is the partial sum of the Dirichlet series of
+  $`a` at $`z + 1` plus the partial sum of the step correction
+  ({name (full := TauCeti.LSeries.intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ)}`intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ`);
+* on $`0 < re z`, its Laplace transform is
+  {forward_lean (ns := TauCeti.LSeries)}`LSeries a (z + 1) + stepCorrection a z`
+  ({name (full := TauCeti.LSeries.integral_floor_exp_mul_cexp_neg_mul)}`integral_floor_exp_mul_cexp_neg_mul`),
+  which $`F(z + 1) + \operatorname{stepCorrection}(a, z)` continues to a neighbourhood of
+  $`0 \le re z`, since the step correction is holomorphic on $`-1 < re z`.
 
-At `z = 0` the truncated transform at `log (N + 1)` is
-`∑ n ≤ N, (a n / n + stepCorrectionTerm a n 0)`; subtracting the absolutely convergent step
-correction gives the theorem.
+At $`z = 0` the truncated transform at $`\log (N + 1)` is
+{forward_lean (ns := TauCeti.LSeries)}`∑ n ≤ N, (a n / n + stepCorrectionTerm a n 0)`; subtracting
+the absolutely convergent step correction gives the theorem.
 
 Where the Dirichlet series converges absolutely it is holomorphic, so the continuation hypothesis
-only concerns the boundary line: `boundedDirichlet_tendsto_ordered_at_one_of_analyticAt` asks
-instead that `F` be analytic at each point of `re s = 1`.
+only concerns the boundary line:
+{forward (full := TauCeti.LSeries.boundedDirichlet_tendsto_ordered_at_one_of_analyticAt)}`boundedDirichlet_tendsto_ordered_at_one_of_analyticAt`
+asks instead that $`F` be analytic at each point of $`re s = 1`.
 
 ## References
 
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
-* D. Zagier, *Newman's short proof of the prime number theorem*, Amer. Math. Monthly 104
+* D. Zagier, _Newman's short proof of the prime number theorem_, Amer. Math. Monthly 104
   (1997), 705–708.
 -/
 
@@ -62,13 +70,14 @@ namespace TauCeti.LSeries
 
 variable {a : ℕ → ℂ} {M : ℝ} {z : ℂ}
 
-/-- **Bounded Dirichlet series converge in order at `s = 1`.** Let `a : ℕ → ℂ` be bounded from
-`n = 1` on, and let `F` be holomorphic on an open set `Ω` containing the closed half-plane
-`1 ≤ re s`, with `LSeriesHasSum a s (F s)` for `1 < re s`. Then the ordered partial sums
-`∑ n ∈ Finset.Icc 1 N, a n / n` converge to `F 1`.
+/-- *Bounded Dirichlet series converge in order at $`s = 1`.* Let $`a : \mathbb{N} \to \mathbb{C}`
+be bounded from $`n = 1` on, and let {lean}`F` be holomorphic on an open set {lean}`Ω` containing
+the closed half-plane $`1 \le re s`, with $`\operatorname{LSeriesHasSum}(a, s, F(s))` for
+$`1 < re s`. Then the ordered partial sums $`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n`
+converge to {lean}`F 1`.
 
-This is a limit of ordered cutoffs, not an unconditional sum: the Dirichlet series of `a` need not
-converge absolutely at `s = 1`. -/
+This is a limit of ordered cutoffs, not an unconditional sum: the Dirichlet series of {lean}`a` need
+not converge absolutely at $`s = 1`. -/
 theorem boundedDirichlet_tendsto_ordered_at_one (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M) {Ω : Set ℂ}
     (hΩ : IsOpen Ω) (hcover : {s : ℂ | 1 ≤ s.re} ⊆ Ω) {F : ℂ → ℂ} (hF : DifferentiableOn ℂ F Ω)
     (hseries : ∀ s : ℂ, 1 < s.re → LSeriesHasSum a s (F s)) :
@@ -98,14 +107,15 @@ theorem boundedDirichlet_tendsto_ordered_at_one (hbound : ∀ n, 1 ≤ n → ‖
   refine h.congr fun N ↦ ?_
   simp only [Function.comp_apply, intervalIntegral_floor_exp_log_succ, add_sub_cancel_right]
 
-/-- **Bounded Dirichlet series converge in order at `s = 1`, with a pointwise continuation
-hypothesis.** Let `a : ℕ → ℂ` be bounded from `n = 1` on, and let `F` satisfy
-`LSeriesHasSum a s (F s)` for `1 < re s` and be analytic at every point of the line `re s = 1`.
-Then the ordered partial sums `∑ n ∈ Finset.Icc 1 N, a n / n` converge to `F 1`.
+/-- *Bounded Dirichlet series converge in order at $`s = 1`, with a pointwise continuation
+hypothesis.* Let $`a : \mathbb{N} \to \mathbb{C}` be bounded from $`n = 1` on, and let {lean}`F`
+satisfy $`\operatorname{LSeriesHasSum}(a, s, F(s))` for $`1 < re s` and be analytic at every point
+of the line $`re s = 1`. Then the ordered partial sums
+$`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` converge to {lean}`F 1`.
 
-Since `F` is holomorphic on `1 < re s`, where it is the sum of the Dirichlet series, this hypothesis
-on `F` is equivalent to holomorphy on an open set containing the closed half-plane `1 ≤ re s`, as
-in `boundedDirichlet_tendsto_ordered_at_one`. -/
+Since {lean}`F` is holomorphic on $`1 < re s`, where it is the sum of the Dirichlet series, this
+hypothesis on {lean}`F` is equivalent to holomorphy on an open set containing the closed half-plane
+$`1 \le re s`, as in {name}`boundedDirichlet_tendsto_ordered_at_one`. -/
 theorem boundedDirichlet_tendsto_ordered_at_one_of_analyticAt (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M)
     {F : ℂ → ℂ} (hF : ∀ s : ℂ, s.re = 1 → AnalyticAt ℂ F s)
     (hseries : ∀ s : ℂ, 1 < s.re → LSeriesHasSum a s (F s)) :

@@ -14,18 +14,20 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Repulsion
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Principal
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Dirichlet
 
+set_option doc.verso true
+
 /-!
 # Deuring–Heilbronn repulsion for Dirichlet L-functions
 
-A real zero close to `1` pushes the other zeros of the Dirichlet L-functions at the same
-modulus away from the line `Re s = 1`. The width is uniform at every height and retains its
-logarithmic dependence on the distance of the real zero from `1`. This is the repulsion input
-in Linnik's proof of a relative prime-counting estimate.
+A real zero close to $`1` pushes the other zeros of the Dirichlet L-functions at the same modulus
+away from the line $`\operatorname{Re} s = 1`. The width is uniform at every height and retains its
+logarithmic dependence on the distance of the real zero from $`1`. This is the repulsion input in
+Linnik's proof of a relative prime-counting estimate.
 
 The single-modulus repulsion is due to Knapowski (*On Linnik's theorem concerning exceptional
 L-zeros*, 1962). The proof uses the four-character Taylor and power-sum argument of Levent
 Alpöge's [formalization of Dirichlet GRH][alpoege], via
-`DirichletCharacter.one_sub_re_ge_of_exceptional_zero_of_taylor_bounds`.
+{name}`DirichletCharacter.one_sub_re_ge_of_exceptional_zero_of_taylor_bounds`.
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
@@ -125,12 +127,13 @@ private theorem mul_log_div_le_of_le_inv {K L c δ x : ℝ} (hK : 0 < K) (hL : 0
     _ = x * (c * (K * L)) := by ring
     _ ≤ x * L := mul_le_mul_of_nonneg_left hcKL hx
 
-/-- **Deuring–Heilbronn repulsion.** There is an absolute `c > 0` such that a real zero `β`
-of `L(·, ψ)` repels every zero `ρ` of `L(·, χ)` with `1 / 2 ≤ ρ.re`, for characters at the same
-level `q`. At any scale `L ≥ log(q (|ρ.im| + 2))` the repulsion bound is
-`c * log(c / ((1 - β) * L)) / L ≤ 1 - ρ.re`. The real zero itself may be tested only if it is
-multiple. Poles do not count as zeros. If the bound is positive, the classical zero-free
-region already forces `ψ` to be quadratic. -/
+/-- *Deuring–Heilbronn repulsion.* There is an absolute $`c > 0` such that a real zero $`\beta` of
+$`L(\cdot, \psi)` repels every zero $`\rho` of $`L(\cdot, \chi)` with
+$`1 / 2 \le \operatorname{Re}(\rho)`, for characters at the same level $`q`. At any scale
+$`L \ge \log(q (|\operatorname{Im}(\rho)| + 2))` the repulsion bound is
+$`c \log(c / ((1 - \beta) L)) / L \le 1 - \operatorname{Re}(\rho)`. The real zero itself may be
+tested only if it is multiple. Poles do not count as zeros. If the bound is positive, the classical
+zero-free region already forces $`\psi` to be quadratic. -/
 theorem deuring_heilbronn_repulsion :
     ∃ c : ℝ, 0 < c ∧ ∀ {q : ℕ} [NeZero q] (χ ψ : DirichletCharacter ℂ q) {β : ℝ} {ρ : ℂ},
       0 < meromorphicOrderAt ψ.LFunction (β : ℂ) → 0 < meromorphicOrderAt χ.LFunction ρ →

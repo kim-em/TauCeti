@@ -13,78 +13,91 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.PolynomialRoots
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial L-functions of pure Frobenius-polynomial data
 
-Let `F` be a number field, `S` a set of finite places of `F`, and `Q_v ∈ ℂ[X]` a monic polynomial
-of degree `n` for every finite place `v ∉ S`. For a compatible system `ℛ` of `n`-dimensional
-`λ`-adic representations of the absolute Galois group of `F`, with coefficients in a number field
-`M` and an embedding `ι : M → ℂ`, these are the images under `ι` of the characteristic polynomials
-of Frobenius at the places `v ∉ S` of good reduction. Following Barnet-Lamb, Gee, Geraghty and
-Taylor, the **partial L-function** is the Euler product
+Let $`F` be a number field, $`S` a set of finite places of $`F`, and $`Q_v \in \mathbb{C}[X]` a
+monic polynomial of degree $`n` for every finite place $`v \notin S`. For a compatible system
+$`\mathcal{R}` of $`n`-dimensional $`\lambda`-adic representations of the absolute Galois group of
+$`F`, with coefficients in a number field $`M` and an embedding $`\iota : M \to \mathbb{C}`, these
+are the images under $`\iota` of the characteristic polynomials of Frobenius at the places
+$`v \notin S` of good reduction. Following Barnet-Lamb, Gee, Geraghty and Taylor, the *partial
+L-function* is the Euler product
 
-`L^S(s) = ∏_{v ∉ S} q_v ^ (n s) / Q_v(q_v ^ s)`, `q_v = N(v)`
+$`L^S(s) = \prod_{v \notin S} q_v^{n s} / Q_v(q_v^s)`, $`q_v = N(v)`
 
-(`TauCeti.LFunctions.partialLFunction`). If `Q_v = ∏_i (X - α_{v,i})`, the factor at `v` is
-`∏_i (1 - α_{v,i} q_v ^ (-s))⁻¹`; for `n = 1` this is the Euler factor of
-`TauCeti.primeEulerProduct` (`TauCeti.LFunctions.partialLFunction_one_X_sub_C`).
+({forward}`TauCeti.LFunctions.partialLFunction`). If $`Q_v = \prod_i (X - \alpha_{v,i})`, the factor
+at $`v` is $`\prod_i (1 - \alpha_{v,i} q_v^{-s})^{-1}`; for $`n = 1` this is the Euler factor of
+{name}`TauCeti.primeEulerProduct` ({forward}`TauCeti.LFunctions.partialLFunction_one_X_sub_C`).
 
-The system is *pure of weight `w`* when every root of every `Q_v` has absolute value `q_v ^ (w/2)`.
-Only the upper bound `|α_{v,i}| ≤ q_v ^ (w/2)` is used here. Under it, for `Re s > 1 + w/2` each
-ratio `α_{v,i} q_v ^ (-s)` has modulus at most `q_v ^ (-(Re s - w/2)) ≤ 1/2`, and these moduli are
-summable over `v` because `∑_v q_v ^ (-σ)` converges for `σ > 1`. Consequently on the half-plane
-`Re s > 1 + w/2`:
+The system is _pure of weight $`w`_ when every root of every $`Q_v` has absolute value $`q_v^{w/2}`.
+Only the upper bound $`|\alpha_{v,i}| \le q_v^{w/2}` is used here. Under it, for
+$`\operatorname{Re} s > 1 + w/2` each ratio $`\alpha_{v,i} q_v^{-s}` has modulus at most
+$`q_v^{-(\operatorname{Re} s - w/2)} \le 1/2`, and these moduli are summable over $`v` because
+$`\sum_v q_v^{-\sigma}` converges for $`\sigma > 1`. Consequently on the half-plane
+$`\operatorname{Re} s > 1 + w/2`:
 
-* the Euler product converges unconditionally (`TauCeti.LFunctions.hasProd_partialLFunction`), to
-  the exponential of the convergent sum `∑_v ∑_i -log (1 - α_{v,i} q_v ^ (-s))` of principal
-  logarithms (`TauCeti.LFunctions.partialLFunction_eq_exp`);
-* in particular it does not vanish (`TauCeti.LFunctions.partialLFunction_ne_zero`);
-* it is holomorphic (`TauCeti.LFunctions.differentiableOn_partialLFunction`), hence analytic
-  (`TauCeti.LFunctions.analyticOnNhd_partialLFunction`), since the sum of the logarithms
-  converges uniformly on every smaller half-plane `Re s > σ` with `σ > 1 + w/2`.
+* the Euler product converges unconditionally
+  ({forward}`TauCeti.LFunctions.hasProd_partialLFunction`), to the exponential of the convergent sum
+  $`\sum_v \sum_i -\log (1 - \alpha_{v,i} q_v^{-s})` of principal logarithms
+  ({forward}`TauCeti.LFunctions.partialLFunction_eq_exp`);
+* in particular it does not vanish ({forward}`TauCeti.LFunctions.partialLFunction_ne_zero`);
+* it is holomorphic ({forward}`TauCeti.LFunctions.differentiableOn_partialLFunction`), hence
+  analytic ({forward}`TauCeti.LFunctions.analyticOnNhd_partialLFunction`), since the sum of the
+  logarithms converges uniformly on every smaller half-plane $`\operatorname{Re} s > \sigma` with
+  $`\sigma > 1 + w/2`.
 
-The weight `w` is any real number; pure data of integral weight are the case of interest. The
-bound `1 + w/2` cannot be lowered in general: for `F = ℚ`, `n = 1`, `S = ∅` and `Q_p = X - 1`,
-which is pure of weight `0`, the partial L-function is the Riemann zeta function, whose Euler
-product diverges at `s = 1`.
+The weight $`w` is any real number; pure data of integral weight are the case of interest. The bound
+$`1 + w/2` cannot be lowered in general: for $`F = \mathbb{Q}`, $`n = 1`, $`S = \emptyset` and
+$`Q_p = X - 1`, which is pure of weight $`0`, the partial L-function is the Riemann zeta function,
+whose Euler product diverges at $`s = 1`.
 
 The definition takes the polynomials as a family of complex polynomials indexed by all finite
-places; only their values off `S` enter (`TauCeti.LFunctions.partialLFunction_congr`). A compatible
-system supplies this family after applying `ι` to its Frobenius polynomials.
+places; only their values off $`S` enter ({forward}`TauCeti.LFunctions.partialLFunction_congr`). A
+compatible system supplies this family after applying $`\iota` to its Frobenius polynomials.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.partialLFunction n Q S s`: the Euler product `∏_{v ∉ S} q_v^{ns}/Q_v(q_v^s)`.
+* {forward}`TauCeti.LFunctions.partialLFunction` applied to $`n`, $`Q`, $`S` and $`s`: the Euler
+  product $`\prod_{v \notin S} q_v^{ns}/Q_v(q_v^s)`.
 
 ## Main results
 
-* `TauCeti.LFunctions.hasProd_partialLFunction`: unconditional convergence on `Re s > 1 + w/2`.
-* `TauCeti.LFunctions.partialLFunction_eq_exp`: the product is the exponential of the sum of the
-  logarithms of its factors.
-* `TauCeti.LFunctions.partialLFunction_ne_zero`: nonvanishing on `Re s > 1 + w/2`.
-* `TauCeti.LFunctions.differentiableOn_partialLFunction` and
-  `TauCeti.LFunctions.analyticOnNhd_partialLFunction`: holomorphy on `Re s > 1 + w/2`.
-* `TauCeti.LFunctions.partialLFunction_congr`: the partial L-function depends only on the
-  polynomials `Q_v` with `v ∉ S`.
-* `TauCeti.LFunctions.partialLFunction_C_mul_comp_C_mul_X`: dividing the roots of every `Q_v`
-  by `q_v ^ k` shifts the partial L-function by `k`.
-* `TauCeti.LFunctions.partialLFunction_one_X_sub_C`: in rank one, `Q_v = X - a_v` gives
-  `TauCeti.primeEulerProduct` of the coefficients `a_v`, set to zero on `S`; for a completely
-  multiplicative `χ` with `|χ| ≤ 1` and `a_v = χ(v)`, `S = ∅`, this is the Dirichlet series
-  `∑_I χ(I) N(I) ^ (-s)` (`TauCeti.LFunctions.hasSum_partialLFunction_one_X_sub_C`).
+* {forward}`TauCeti.LFunctions.hasProd_partialLFunction`: unconditional convergence on
+  $`\operatorname{Re} s > 1 + w/2`.
+* {forward}`TauCeti.LFunctions.partialLFunction_eq_exp`: the product is the exponential of the sum
+  of the logarithms of its factors.
+* {forward}`TauCeti.LFunctions.partialLFunction_ne_zero`: nonvanishing on
+  $`\operatorname{Re} s > 1 + w/2`.
+* {forward}`TauCeti.LFunctions.differentiableOn_partialLFunction` and
+  {forward}`TauCeti.LFunctions.analyticOnNhd_partialLFunction`: holomorphy on
+  $`\operatorname{Re} s > 1 + w/2`.
+* {forward}`TauCeti.LFunctions.partialLFunction_congr`: the partial L-function depends only on the
+  polynomials $`Q_v` with $`v \notin S`.
+* {forward}`TauCeti.LFunctions.partialLFunction_C_mul_comp_C_mul_X`: dividing the roots of every
+  $`Q_v` by $`q_v^k` shifts the partial L-function by $`k`.
+* {forward}`TauCeti.LFunctions.partialLFunction_one_X_sub_C`: in rank one, $`Q_v = X - a_v` gives
+  {name}`TauCeti.primeEulerProduct` of the coefficients $`a_v`, set to zero on $`S`; for a
+  completely multiplicative $`\chi` with $`|\chi| \le 1` and $`a_v = \chi(v)`, $`S = \emptyset`,
+  this is the Dirichlet series $`\sum_I \chi(I) N(I)^{-s}`
+  ({forward}`TauCeti.LFunctions.hasSum_partialLFunction_one_X_sub_C`).
 
 ## Provenance
 
 The convergence argument (the bounds for the local factors, the exponential form and the
-nonvanishing) is adapted from the rank-one case `TauCeti.primeEulerProduct` in
-`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.BoundedCoefficients`, which is itself
-adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), file `src/Lib/ClassField/HeckeL/EulerProduct.lean`.
+nonvanishing) is adapted from the rank-one case {name}`TauCeti.primeEulerProduct` in
+{module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.BoundedCoefficients`, which is
+itself adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic PBC), file
+[src/Lib/ClassField/HeckeL/EulerProduct.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/ClassField/HeckeL/EulerProduct.lean).
 
 ## References
 
-* T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, *Potential automorphy and change of weight*,
+* T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, _Potential automorphy and change of weight_,
   Ann. of Math. 179 (2014), §5.1 (arXiv:1010.2561v4, pp. 63–64).
 -/
 
@@ -97,27 +110,28 @@ namespace TauCeti.LFunctions
 
 variable {F : Type*} [Field F] [NumberField F]
 
-/-- The **partial L-function** `L^S(s) = ∏_{v ∉ S} q_v ^ (n s) / Q_v(q_v ^ s)` of a family `Q` of
-complex polynomials indexed by the finite places of a number field, with `q_v = N(v)` the absolute
-norm of `v`. The factor at `v` is written `(q_v ^ s) ^ n / Q_v(q_v ^ s)`.
+/-- The *partial L-function* $`L^S(s) = \prod_{v \notin S} q_v^{n s} / Q_v(q_v^s)` of a family
+{lean}`Q` of complex polynomials indexed by the finite places of a number field, with $`q_v = N(v)`
+the absolute norm of $`v`. The factor at $`v` is written $`(q_v^s)^n / Q_v(q_v^s)`.
 
-For monic `Q_v` of degree `n` whose roots have absolute value at most `q_v ^ (w/2)`, the product
-converges on `Re s > 1 + w/2` (`TauCeti.LFunctions.hasProd_partialLFunction`); elsewhere `tprod`
-may take its junk value `1`. -/
+For monic $`Q_v` of degree {lean}`n` whose roots have absolute value at most $`q_v^{w/2}`, the
+product converges on $`\operatorname{Re} s > 1 + w/2`
+({forward}`TauCeti.LFunctions.hasProd_partialLFunction`); elsewhere {name}`tprod` may take its junk
+value $`1`. -/
 noncomputable def partialLFunction (n : ℕ) (Q : HeightOneSpectrum (𝓞 F) → ℂ[X])
     (S : Set (HeightOneSpectrum (𝓞 F))) (s : ℂ) : ℂ :=
   ∏' v : ↥Sᶜ, ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s) ^ n /
     (Q v).eval ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s)
 
-/-- The defining formula of `TauCeti.LFunctions.partialLFunction`. -/
+/-- The defining formula of {name}`TauCeti.LFunctions.partialLFunction`. -/
 theorem partialLFunction_def (n : ℕ) (Q : HeightOneSpectrum (𝓞 F) → ℂ[X])
     (S : Set (HeightOneSpectrum (𝓞 F))) (s : ℂ) :
     partialLFunction n Q S s = ∏' v : ↥Sᶜ, ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s) ^ n /
       (Q v).eval ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s) := by
   rw [partialLFunction]
 
-/-- **Only the polynomials off `S` matter**: two families that agree at every `v ∉ S` have the same
-partial L-function. -/
+/-- *Only the polynomials off {lean}`S` matter*: two families that agree at every $`v \notin S` have
+the same partial L-function. -/
 theorem partialLFunction_congr (n : ℕ) {Q Q' : HeightOneSpectrum (𝓞 F) → ℂ[X]}
     {S : Set (HeightOneSpectrum (𝓞 F))} (h : ∀ v ∉ S, Q v = Q' v) :
     partialLFunction n Q S = partialLFunction n Q' S := by
@@ -127,11 +141,11 @@ theorem partialLFunction_congr (n : ℕ) {Q Q' : HeightOneSpectrum (𝓞 F) → 
 
 /-! ### Twisting by powers of the norm -/
 
-/-- **Shifting the variable.** Dividing every root of `Q_v` by `q_v ^ k`, that is replacing `Q_v`
-by `q_v ^ (-n k) Q_v(q_v ^ k X)`, shifts the partial L-function by `k`:
-`L^S(Q', s) = L^S(Q, s + k)`. This holds for every `s`, with no convergence hypothesis. For
-`Q_v = X - 1` and `k = 1` it gives `Q'_v = X - q_v⁻¹`, the polynomial of the cyclotomic character
-in the geometric normalization, whose partial L-function is `ζ^S(s + 1)`. -/
+/-- *Shifting the variable.* Dividing every root of $`Q_v` by $`q_v^k`, that is replacing $`Q_v` by
+$`q_v^{-n k} Q_v(q_v^k X)`, shifts the partial L-function by {lean}`k`:
+$`L^S(Q', s) = L^S(Q, s + k)`. This holds for every {lean}`s`, with no convergence hypothesis. For
+$`Q_v = X - 1` and $`k = 1` it gives $`Q'_v = X - q_v^{-1}`, the polynomial of the cyclotomic
+character in the geometric normalization, whose partial L-function is $`\zeta^S(s + 1)`. -/
 theorem partialLFunction_C_mul_comp_C_mul_X (n : ℕ) (Q : HeightOneSpectrum (𝓞 F) → ℂ[X])
     (S : Set (HeightOneSpectrum (𝓞 F))) (k s : ℂ) :
     partialLFunction n (fun v ↦ C (((Ideal.absNorm v.asIdeal : ℂ) ^ k) ^ n)⁻¹ *
@@ -145,10 +159,10 @@ theorem partialLFunction_C_mul_comp_C_mul_X (n : ℕ) (Q : HeightOneSpectrum (�
 
 /-! ### Rank one -/
 
-/-- **Rank one.** For the linear polynomials `Q_v = X - a_v`, the partial L-function is the Euler
-product `TauCeti.primeEulerProduct` of the coefficients `a_v`, set to zero at the places of `S`:
-both are `∏_{v ∉ S} (1 - a_v q_v ^ (-s))⁻¹`. This holds for every `s`, with no convergence
-hypothesis. -/
+/-- *Rank one.* For the linear polynomials $`Q_v = X - a_v`, the partial L-function is the Euler
+product {name}`TauCeti.primeEulerProduct` of the coefficients $`a_v`, set to zero at the places of
+{lean}`S`: both are $`\prod_{v \notin S} (1 - a_v q_v^{-s})^{-1}`. This holds for every {lean}`s`,
+with no convergence hypothesis. -/
 theorem partialLFunction_one_X_sub_C (a : HeightOneSpectrum (𝓞 F) → ℂ)
     (S : Set (HeightOneSpectrum (𝓞 F))) (s : ℂ) :
     partialLFunction 1 (fun v ↦ X - C (a v)) S s = primeEulerProduct (Sᶜ.indicator a) s := by
@@ -160,10 +174,11 @@ theorem partialLFunction_one_X_sub_C (a : HeightOneSpectrum (𝓞 F) → ℂ)
       one_sub_div (v.natCast_absNorm_cpow_ne_zero s), inv_div]
   · rw [Set.mulIndicator_of_notMem hv, Set.indicator_of_notMem hv, zero_div, sub_zero, inv_one]
 
-/-- **Rank one, as a Dirichlet series.** For a completely multiplicative `χ` on the ideals of
-`𝓞 F` with `|χ| ≤ 1`, the linear polynomials `Q_v = X - χ(v)` have partial L-function, with `S`
-empty, equal to `∑_I χ(I) N(I) ^ (-s)` over the nonzero ideals `I`, for `Re s > 1`. For `χ = 1`
-on the nonzero ideals this is the Dedekind zeta function of `F`. -/
+/-- *Rank one, as a Dirichlet series.* For a completely multiplicative {lean}`χ` on the ideals of
+{lean}`𝓞 F` with $`|\chi| \le 1`, the linear polynomials $`Q_v = X - \chi(v)` have partial
+L-function, with $`S` empty, equal to $`\sum_I \chi(I) N(I)^{-s}` over the nonzero ideals {name}`I`,
+for $`\operatorname{Re} s > 1`. For $`\chi = 1` on the nonzero ideals this is the Dedekind zeta
+function of {lean}`F`. -/
 theorem hasSum_partialLFunction_one_X_sub_C (χ : Ideal (𝓞 F) →*₀ ℂ) (hχ : ∀ I, ‖χ I‖ ≤ 1)
     {s : ℂ} (hs : 1 < s.re) :
     HasSum (fun I : (Ideal (𝓞 F))⁰ ↦ χ I / (Ideal.absNorm (I : Ideal (𝓞 F)) : ℂ) ^ s)
@@ -178,8 +193,9 @@ section Convergence
 variable {n : ℕ} {Q : HeightOneSpectrum (𝓞 F) → ℂ[X]} {S : Set (HeightOneSpectrum (𝓞 F))}
   {w σ : ℝ} {s : ℂ}
 
-/-- The logarithm of the factor at `v ∉ S`, a sum over the `n` roots of `Q_v`, has modulus at most
-`n · 3/2 q_v ^ (-(σ - w/2))` for `1 + w/2 ≤ σ ≤ Re s`. -/
+/-- The logarithm of the factor at $`v \notin S`, a sum over the {lean}`n` roots of $`Q_v`, has
+modulus at most $`n \cdot 3/2 q_v^{-(\sigma - w/2)}` for
+$`1 + w/2 \le \sigma \le \operatorname{Re} s`. -/
 private theorem norm_sum_neg_log_le (hn : ∀ v ∉ S, (Q v).natDegree = n)
     (hroots : ∀ v ∉ S, ∀ α ∈ (Q v).roots, ‖α‖ ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (w / 2))
     (hwσ : 1 + w / 2 ≤ σ) (hσ : σ ≤ s.re) (v : ↥Sᶜ) :
@@ -194,14 +210,16 @@ private theorem norm_sum_neg_log_le (hn : ∀ v ∉ S, (Q v).natDegree = n)
       (by linarith)
   · rw [Multiset.card_map, IsAlgClosed.card_roots_eq_natDegree, hn v v.property, nsmul_eq_mul]
 
-/-- The bounds `n · 3/2 q_v ^ (-(σ - w/2))` are summable over `v ∉ S` for `σ > 1 + w/2`. -/
+/-- The bounds $`n \cdot 3/2 q_v^{-(\sigma - w/2)}` are summable over $`v \notin S` for
+$`\sigma > 1 + w/2`. -/
 private theorem summable_bound (n : ℕ) (S : Set (HeightOneSpectrum (𝓞 F)))
     (hσ : 1 + w / 2 < σ) :
     Summable fun v : ↥Sᶜ ↦ n * (3 / 2 * (Ideal.absNorm v.val.asIdeal : ℝ) ^ (-(σ - w / 2))) :=
   (((summable_absNorm_rpow_primes_of_one_lt (K := F) (s := σ - w / 2) (by linarith)).subtype
     (· ∈ Sᶜ)).mul_left (3 / 2)).mul_left (n : ℝ)
 
-/-- On `Re s > σ ≥ 1 + w/2` the logarithm of the factor at `v ∉ S` is holomorphic in `s`. -/
+/-- On $`\operatorname{Re} s > \sigma \ge 1 + w/2` the logarithm of the factor at $`v \notin S` is
+holomorphic in $`s`. -/
 private theorem differentiableOn_sum_neg_log
     (hroots : ∀ v ∉ S, ∀ α ∈ (Q v).roots, ‖α‖ ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (w / 2))
     (hwσ : 1 + w / 2 ≤ σ) (v : ↥Sᶜ) :
@@ -227,11 +245,11 @@ variable (hQ : ∀ v ∉ S, (Q v).Monic) (hn : ∀ v ∉ S, (Q v).natDegree = n)
   (hroots : ∀ v ∉ S, ∀ α ∈ (Q v).roots, ‖α‖ ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (w / 2))
 include hQ hn hroots
 
-/-- **Convergence in exponential form.** Let `Q_v` be monic of degree `n` with roots of absolute
-value at most `q_v ^ (w/2)` for every `v ∉ S`. For `Re s > 1 + w/2` the Euler product
-`∏_{v ∉ S} q_v ^ (n s) / Q_v(q_v ^ s)` converges unconditionally to the exponential of the
-convergent sum `∑_{v ∉ S} ∑_α -log (1 - α q_v ^ (-s))`, the inner sum running over the roots of
-`Q_v` with multiplicity. -/
+/-- *Convergence in exponential form.* Let $`Q_v` be monic of degree {lean}`n` with roots of
+absolute value at most $`q_v^{w/2}` for every $`v \notin S`. For $`\operatorname{Re} s > 1 + w/2`
+the Euler product $`\prod_{v \notin S} q_v^{n s} / Q_v(q_v^s)` converges unconditionally to the
+exponential of the convergent sum $`\sum_{v \notin S} \sum_{\alpha} -\log (1 - \alpha q_v^{-s})`,
+the inner sum running over the roots of $`Q_v` with multiplicity. -/
 theorem hasProd_exp_tsum_sum_neg_log (hs : 1 + w / 2 < s.re) :
     HasProd (fun v : ↥Sᶜ ↦ ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s) ^ n /
         (Q v).eval ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s))
@@ -246,9 +264,10 @@ theorem hasProd_exp_tsum_sum_neg_log (hs : 1 + w / 2 < s.re) :
     fun α hα ↦ slitPlane_ne_zero
       (one_sub_div_absNorm_cpow_mem_slitPlane (hroots v v.property α hα) hs.le)
 
-/-- **The partial L-function converges** on `Re s > 1 + w/2`, when every `Q_v` with `v ∉ S` is
-monic of degree `n` with roots of absolute value at most `q_v ^ (w/2)`: the Euler product
-`∏_{v ∉ S} q_v ^ (n s) / Q_v(q_v ^ s)` converges unconditionally to `L^S(s)`. -/
+/-- *The partial L-function converges* on $`\operatorname{Re} s > 1 + w/2`, when every $`Q_v` with
+$`v \notin S` is monic of degree {lean}`n` with roots of absolute value at most $`q_v^{w/2}`: the
+Euler product $`\prod_{v \notin S} q_v^{n s} / Q_v(q_v^s)` converges unconditionally to $`L^S(s)`.
+-/
 theorem hasProd_partialLFunction (hs : 1 + w / 2 < s.re) :
     HasProd (fun v : ↥Sᶜ ↦ ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s) ^ n /
         (Q v).eval ((Ideal.absNorm v.val.asIdeal : ℂ) ^ s))
@@ -256,23 +275,24 @@ theorem hasProd_partialLFunction (hs : 1 + w / 2 < s.re) :
   have h := hasProd_exp_tsum_sum_neg_log hQ hn hroots hs
   rwa [partialLFunction_def, h.tprod_eq]
 
-/-- **The partial L-function as an exponential.** On `Re s > 1 + w/2`, under the hypotheses of
-`TauCeti.LFunctions.hasProd_partialLFunction`,
-`L^S(s) = exp (∑_{v ∉ S} ∑_α -log (1 - α q_v ^ (-s)))`, the inner sum running over the roots `α`
-of `Q_v` with multiplicity. -/
+/-- *The partial L-function as an exponential.* On $`\operatorname{Re} s > 1 + w/2`, under the
+hypotheses of {name}`TauCeti.LFunctions.hasProd_partialLFunction`,
+$`L^S(s) = \exp (\sum_{v \notin S} \sum_{\alpha} -\log (1 - \alpha q_v^{-s}))`, the inner sum
+running over the roots $`\alpha` of $`Q_v` with multiplicity. -/
 theorem partialLFunction_eq_exp (hs : 1 + w / 2 < s.re) :
     partialLFunction n Q S s = exp (∑' v : ↥Sᶜ,
       ((Q v).roots.map fun α ↦ -log (1 - α / (Ideal.absNorm v.val.asIdeal : ℂ) ^ s)).sum) :=
   (hasProd_exp_tsum_sum_neg_log hQ hn hroots hs).tprod_eq
 
-/-- **The partial L-function does not vanish** on `Re s > 1 + w/2`, under the hypotheses of
-`TauCeti.LFunctions.hasProd_partialLFunction`. -/
+/-- *The partial L-function does not vanish* on $`\operatorname{Re} s > 1 + w/2`, under the
+hypotheses of {name}`TauCeti.LFunctions.hasProd_partialLFunction`. -/
 theorem partialLFunction_ne_zero (hs : 1 + w / 2 < s.re) : partialLFunction n Q S s ≠ 0 := by
   rw [partialLFunction_eq_exp hQ hn hroots hs]
   exact exp_ne_zero _
 
-/-- **The partial L-function is holomorphic** on the half-plane `Re s > 1 + w/2`, when every
-`Q_v` with `v ∉ S` is monic of degree `n` with roots of absolute value at most `q_v ^ (w/2)`. -/
+/-- *The partial L-function is holomorphic* on the half-plane $`\operatorname{Re} s > 1 + w/2`, when
+every $`Q_v` with $`v \notin S` is monic of degree {lean}`n` with roots of absolute value at most
+$`q_v^{w/2}`. -/
 theorem differentiableOn_partialLFunction :
     DifferentiableOn ℂ (partialLFunction n Q S) {s | 1 + w / 2 < s.re} := by
   intro s₀ hs₀
@@ -287,8 +307,8 @@ theorem differentiableOn_partialLFunction :
   exact Filter.eventually_of_mem (hV.mem_nhds hσs₀) fun s hs ↦
     partialLFunction_eq_exp hQ hn hroots (hσ.trans hs)
 
-/-- **The partial L-function is analytic** on the half-plane `Re s > 1 + w/2`, under the
-hypotheses of `TauCeti.LFunctions.differentiableOn_partialLFunction`. -/
+/-- *The partial L-function is analytic* on the half-plane $`\operatorname{Re} s > 1 + w/2`, under
+the hypotheses of {name}`TauCeti.LFunctions.differentiableOn_partialLFunction`. -/
 theorem analyticOnNhd_partialLFunction :
     AnalyticOnNhd ℂ (partialLFunction n Q S) {s | 1 + w / 2 < s.re} :=
   (differentiableOn_partialLFunction hQ hn hroots).analyticOnNhd

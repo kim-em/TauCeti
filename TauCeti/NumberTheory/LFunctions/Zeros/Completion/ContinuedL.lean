@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LFunctions.Continued.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparing the entire completion with the continued L-function
 

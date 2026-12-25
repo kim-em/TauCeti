@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.FreeLeve
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.ResidueLevel
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Auxiliary.ReductionOrder
 
+set_option doc.verso true
+
 /-!
 # Dimensions of definite principal-level forms at the auxiliary places
 
@@ -19,10 +21,11 @@ index of the residue subgroup, the mass at integral level, and the dimension of 
 archimedean coefficient space. At principal level the index is the order of the finite
 reduction group.
 
-The arithmetic application is the calculation of `New.Data.finrank_principalForms_spaceW`
-in [lsernau/grh-lean][short-proof].
+The arithmetic application is the calculation of
+[New.Data.finrank_principalForms_spaceW][SpanningTheorem-69] in [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean
+[SpanningTheorem-69]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L69
 -/
 
 public section

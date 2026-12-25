@@ -12,6 +12,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Spanning.CyclicNormKernels
 import TauCeti.RepresentationTheory.LevelForms.Dimension
 
+set_option doc.verso true
+
 /-!
 # Spanning by translates of ramified level forms
 
@@ -20,9 +22,12 @@ forms. At each place the dimension loss is controlled by the index of the level 
 the corresponding translation. The number of these places and the size of the level prime
 on admissible data absorb the total loss in the selection of translates.
 
-The selection and its constants are those of `New.Data.enough_forms` in
-`New/Reduction/ShortAndEnough.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead1`.
+The selection and its constants are those of the source's lemma on enough forms in
+[New/Reduction/ShortAndEnough.lean][ShortAndEnough] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,15 +37,17 @@ open scoped NNReal
 
 namespace TauCeti.OneSidedBound.AdmissibleData
 
-/-- Select translates of the common cyclic norm kernel `U` on weighted level forms of positive
-rank. The maps `B` must spread with error `3 / (16 * b²)`. Each translation has least positive
-period `N - 1` modulo `J'`, and each level obtained by adjoining just that translation to `J'`
-has trivial arithmetic stabilizers.
+/-- Select translates of the common cyclic norm kernel $`U` on weighted level forms of positive
+rank. The maps {lean}`B` must spread with error $`3 / (16 \cdot b^2)`. Each translation has least
+positive period $`N - 1` modulo {lean}`J'`, and each level obtained by adjoining just that
+translation to {lean}`J'` has trivial arithmetic stabilizers.
 
-The selected set `t` satisfies `#t · finrank K U ≤ 5 log(1 + 2b²) · finrank K W`. The span of
-its images of `U` has `Module.finrank` at least `(1 - 4/b²) · finrank K W`: for finite-dimensional
-`W` this is a fraction of the target dimension, while for infinite-dimensional `W` the lower
-bound is zero. -/
+The selected set $`t` satisfies
+$`\#t \cdot \operatorname{finrank}(K, U) \le 5 \log(1 + 2b^2) \cdot \operatorname{finrank}(K, W)`.
+The span of its images of $`U` has {name}`Module.finrank` at least
+$`(1 - 4/b^2) \cdot \operatorname{finrank}(K, W)`: for finite-dimensional {lean}`W` this is a
+fraction of the target dimension, while for infinite-dimensional {lean}`W` the lower bound is zero.
+-/
 theorem exists_card_mul_finrank_le_and_le_finrank_biSup_map_levelForms
     {P : Parameters} {C : ℝ≥0} {x : ℕ} (D : AdmissibleData P C x)
     {G K M W Θ : Type*} [Group G] [Field K] [AddCommGroup M] [Module K M]

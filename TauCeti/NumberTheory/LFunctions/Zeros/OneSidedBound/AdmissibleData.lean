@@ -23,6 +23,9 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.TowerDegreeBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RootDiscriminant
 import TauCeti.NumberTheory.NumberField.CMField.QuadraticNorm
 import TauCeti.NumberTheory.NumberField.Cyclotomic.DifferentSize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible data for the signed prime sum
@@ -32,23 +35,47 @@ auxiliary primes and the level prime. The level window uses the weights of the v
 sparse set and the product of the chosen auxiliary primes. Its integral norm witness lives
 in that tower's CM field, while the auxiliary norm witness lives in the quadratic base.
 
-`AdmissibleData.four_mul_log_x₁_le_log_b` compares the logarithmic cutoff scales, and
-`AdmissibleData.constantBound_le_log_b` bounds the parameter constant by `log b`.
-`AdmissibleData.pow_eleven_le_towerDeg` and `AdmissibleData.q₁_le_pow_twelve` bound the tower
-degree below by `x ^ 11` and the cyclotomic level above by `x ^ 12`, and
-`AdmissibleData.q₂_le` bounds the progression modulus by `x ^ (33 q₀ d)`.
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.four_mul_log_x₁_le_log_b)}`AdmissibleData.four_mul_log_x₁_le_log_b`
+compares the logarithmic cutoff scales, and
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.constantBound_le_log_b)}`AdmissibleData.constantBound_le_log_b`
+bounds the parameter constant by $`\log b`.
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.pow_eleven_le_towerDeg)}`AdmissibleData.pow_eleven_le_towerDeg`
+and
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.q₁_le_pow_twelve)}`AdmissibleData.q₁_le_pow_twelve`
+bound the tower degree below by $`x^{11}` and the cyclotomic level above by $`x^{12}`, and
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.q₂_le)}`AdmissibleData.q₂_le` bounds the
+progression modulus by $`x^{33 q_0 d}`.
 
-The data and the choice by logarithmic prime windows follow `New.Data` and
-`New.eventually_exists_data` in `grh/src/New/Reduction/Data/{AdmissibleData,Existence}.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1)
-(Apache 2.0, Copyright 2026 Anthropic, PBC). The placewise size of the different,
-`AdmissibleData.apply_different_generator_mem_Icc`, follows `New.Data.hasLogBound_deltaE` in
-`grh/src/New/Derivatives/Field/ChosenPlaces.lean` of the same formalization, as in work of
-sqrt-of-2; it feeds the root-discriminant bound `x^10 ≤ rd_E ≤ x^12`.
-`AdmissibleData.q₁_le_pow_twelve` and `AdmissibleData.q₂_le` follow `New.Data.q₁_le` and
-`New.Data.q₂_le` in [`grh/src/New/Reduction/Data/Sizes.lean`][sizes] of the same formalization.
+The data and the choice by logarithmic prime windows follow the grh-lean structure New.Data and its
+lemma [`New.eventually_exists_data`][Existence-898] in
+[grh/src/New/Reduction/Data/AdmissibleData.lean][AdmissibleDataFile] and
+[grh/src/New/Reduction/Data/Existence.lean][ExistenceFile] of
+[grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1) (Apache 2.0, Copyright 2026 Anthropic,
+PBC). The placewise size of the different,
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.apply_different_generator_mem_Icc)}`AdmissibleData.apply_different_generator_mem_Icc`,
+follows the grh-lean lemma [`New.Data.hasLogBound_deltaE`][ChosenPlaces-421] in
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean][ChosenPlaces] of the same formalization, as in
+work of sqrt-of-2; it feeds the root-discriminant bound $`x^{10} \le rd_E \le x^{12}`.
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.q₁_le_pow_twelve)}`AdmissibleData.q₁_le_pow_twelve`
+and {forward (full := TauCeti.OneSidedBound.AdmissibleData.q₂_le)}`AdmissibleData.q₂_le` follow the
+grh-lean lemmas [`New.Data.q₁_le`][Sizes-141] and [`New.Data.q₂_le`][Sizes-146] in
+[grh/src/New/Reduction/Data/Sizes.lean][sizes] of the same formalization.
 
 [sizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean
+
+[Sizes-141]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L141
+
+[Sizes-146]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L146
+
+[ChosenPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean
+
+[ChosenPlaces-421]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean#L421
+
+[AdmissibleDataFile]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean
+
+[ExistenceFile]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
+
+[Existence-898]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L898
 -/
 
 public noncomputable section
@@ -59,8 +86,8 @@ open scoped BigOperators NNReal NumberField
 namespace TauCeti.OneSidedBound
 
 /-- The ranks, separated cutoffs, sparse cyclotomic place labels and primes for a theta-lift
-chain at `x`. The tower exponent is `22 * e`, where the chain has length `2 ^ e`; the
-parameter `vacuumBound` enters the lower bound on the size of the cutoffs. -/
+chain at {lean}`x`. The tower exponent is $`22 \cdot e`, where the chain has length $`2^e`; the
+parameter {lean}`vacuumBound` enters the lower bound on the size of the cutoffs. -/
 @[ext]
 structure AdmissibleData (P : Parameters) (vacuumBound : ℝ≥0) (x : ℕ) where
   /-- The second prime-sum cutoff. -/
@@ -71,7 +98,8 @@ structure AdmissibleData (P : Parameters) (vacuumBound : ℝ≥0) (x : ℕ) wher
   e : ℕ
   /-- The exponent of the ternary target rank. -/
   e' : ℕ
-  /-- The sparse set of labels where the weight is `b`. -/
+  /-- The sparse set of labels where the weight is
+  {name (full := TauCeti.OneSidedBound.AdmissibleData.b)}`b`. -/
   bPlaces : Finset (ZMod (P.q₁ (22 * e)))ˣ
   /-- The first auxiliary prime. -/
   p₀ : ℕ
@@ -79,9 +107,10 @@ structure AdmissibleData (P : Parameters) (vacuumBound : ℝ≥0) (x : ℕ) wher
   p₁ : ℕ
   /-- The level prime. -/
   N : ℕ
-  /-- The element of the quadratic base of norm `p₀ * p₁`. -/
+  /-- The element of the quadratic base of norm $`p_0 \cdot p_1`. -/
   πM : 𝓞 P.baseField
-  /-- The element of the host whose product with its conjugate is `N`. -/
+  /-- The element of the host whose product with its conjugate is
+  {name (full := TauCeti.OneSidedBound.AdmissibleData.N)}`N`. -/
   πN : 𝓞 (P.hostField (22 * e))
   /-- The initial cutoff is positive. -/
   x_pos : 0 < x
@@ -91,7 +120,7 @@ structure AdmissibleData (P : Parameters) (vacuumBound : ℝ≥0) (x : ℕ) wher
   b_pos : 0 < b
   /-- The lower scale bound coming from the fixed arithmetic constants. -/
   constant_le : 10 ^ 12 * P.constantBound vacuumBound ≤ log (log b)
-  /-- The logarithm of the large cutoff is small on the scale of `x`. -/
+  /-- The logarithm of the large cutoff is small on the scale of {lean}`x`. -/
   log_b_pow_le : log (b : ℝ) ^ (100 : ℕ) ≤ x
   /-- The second cutoff is separated from the initial cutoff. -/
   pow_x_le_x₁ : x ^ (10 ^ 6) ≤ x₁
@@ -103,9 +132,9 @@ structure AdmissibleData (P : Parameters) (vacuumBound : ℝ≥0) (x : ℕ) wher
   e_pos : 0 < e
   /-- The target rank is a nontrivial power of three. -/
   e'_pos : 0 < e'
-  /-- The dyadic chain length lies between `√x` and `2√x`. -/
+  /-- The dyadic chain length lies between $`\sqrt{x}` and $`2\sqrt{x}`. -/
   length_mem : (2 : ℝ) ^ e ∈ Icc (√(x : ℝ)) (2 * √(x : ℝ))
-  /-- The ternary target rank lies between `x⁵` and `3x⁵`. -/
+  /-- The ternary target rank lies between $`x^5` and $`3x^5`. -/
   rank_mem : (3 : ℕ) ^ e' ∈ Icc (x ^ 5) (3 * x ^ 5)
   /-- The tower exponent is bounded logarithmically in the initial cutoff. -/
   exponent_le : ((22 * e : ℕ) : ℝ) ≤ 32 * log x
@@ -113,7 +142,7 @@ structure AdmissibleData (P : Parameters) (vacuumBound : ℝ≥0) (x : ℕ) wher
   order_mul_dvd_b : P.q₁ (22 * e) * x₁ ∣ b
   /-- The places satisfy sparsity up to the product of the source rank and the row step. -/
   isSparse : P.IsSparse (22 * e) ((3 ^ e' + 1 - 2 ^ e) * (5 * 3 ^ e')) bPlaces
-  /-- All the sparse places have class `-1` modulo the base modulus. -/
+  /-- All the sparse places have class $`-1` modulo the base modulus. -/
   bPlaces_class : ∀ v ∈ bPlaces, ZMod.unitsMap (P.q₀_dvd_q₁ (22 * e)) v = -1
   /-- The sparse set is large enough to control the ratio of place counts. -/
   towerDeg_le : (towerDeg (22 * e) : ℝ) ≤ bPlaces.card * log b
@@ -206,7 +235,8 @@ theorem pow_x₁_le_b_of_le {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) {n : ℕ} (hn : n ≤ 10 ^ 6) : D.x₁ ^ n ≤ D.b :=
   (pow_le_pow_right₀ D.x₁_pos hn).trans D.pow_x₁_le_b
 
-/-- The separation of the two larger cutoffs gives `4 * Real.log x₁ ≤ Real.log b`. -/
+/-- The separation of the two larger cutoffs gives
+{forward_lean (ns := TauCeti.OneSidedBound.Parameters)}`4 * Real.log x₁ ≤ Real.log b`. -/
 theorem four_mul_log_x₁_le_log_b {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) : 4 * Real.log D.x₁ ≤ Real.log D.b := by
   have hx₁ : (0 : ℝ) < D.x₁ := Nat.cast_pos.mpr D.x₁_pos
@@ -231,12 +261,12 @@ theorem constantBound_le_log_b (D : AdmissibleData P vacuumBound x) :
     P.constantBound vacuumBound ≤ log (D.b : ℝ) :=
   P.constantBound_le_log vacuumBound D.constant_le
 
-/-- The logarithm of the large cutoff dominates `64` and both arithmetic parameters. -/
+/-- The logarithm of the large cutoff dominates $`64` and both arithmetic parameters. -/
 theorem max_le_log_b (D : AdmissibleData P vacuumBound x) :
     max 64 (max (P.d : ℝ) (P.q₀ : ℝ)) ≤ log (D.b : ℝ) :=
   (P.max_le_constantBound vacuumBound).trans D.constantBound_le_log_b
 
-/-- The large cutoff of admissible data has logarithm at least `64`. -/
+/-- The large cutoff of admissible data has logarithm at least $`64`. -/
 theorem sixty_four_le_log_b (D : AdmissibleData P vacuumBound x) : 64 ≤ log (D.b : ℝ) :=
   (le_max_left _ _).trans D.max_le_log_b
 
@@ -244,10 +274,13 @@ theorem sixty_four_le_log_b (D : AdmissibleData P vacuumBound x) : 64 ≤ log (D
 theorem log_b_le_cutoff (D : AdmissibleData P vacuumBound x) : log (D.b : ℝ) ≤ x :=
   (le_self_pow₀ (by linarith [D.sixty_four_le_log_b]) (by decide : 100 ≠ 0)).trans D.log_b_pow_le
 
-/-- The upper end of the level window gives `log N ≤ 30 * m * log b`, where `m` is the
-length of the chain; see `New.Data.log_N_mem_Icc` in [grh-lean][level-window].
+/-- The upper end of the level window gives $`\log N \le 30 \cdot m \cdot \log b`, where $`m` is the
+length of the chain; see the lemma [`New.Data.log_N_mem_Icc`][LevelAndTwists-234] in
+[grh-lean][level-window].
 
 [level-window]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean
+
+[LevelAndTwists-234]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L234
 -/
 theorem log_N_le (D : AdmissibleData P vacuumBound x) :
     log (D.N : ℝ) ≤ 30 * (2 : ℝ) ^ D.e * log (D.b : ℝ) := by
@@ -272,7 +305,7 @@ theorem log_N_le (D : AdmissibleData P vacuumBound x) :
   push_cast at h
   exact h.trans (by gcongr; norm_num)
 
-/-- The two auxiliary primes together cost at most `22 * log b` on the logarithmic scale. -/
+/-- The two auxiliary primes together cost at most $`22 \cdot \log b` on the logarithmic scale. -/
 theorem log_auxiliaryModulus_le (D : AdmissibleData P vacuumBound x) :
     log ((D.p₀ * D.p₁ : ℕ) : ℝ) ≤ 22 * log (D.b : ℝ) := by
   rw [Nat.cast_mul]
@@ -284,13 +317,13 @@ theorem log_auxiliaryModulus_le (D : AdmissibleData P vacuumBound x) :
         (mul_le_mul h₀ h₁ (by positivity) (by positivity))
     _ = 22 * log (D.b : ℝ) := by rw [← pow_add, log_pow]; norm_num
 
-/-- The admissibility bounds make the initial cutoff at least `(10^12)^4`. -/
+/-- The admissibility bounds make the initial cutoff at least $`(10^{12})^4`. -/
 theorem ten_pow_twelve_pow_four_le_cutoff (D : AdmissibleData P vacuumBound x) :
     (10 ^ 12 : ℝ) ^ 4 ≤ x :=
   (pow_le_pow_left₀ (by positivity) (le_max_left _ _) 4).trans
     (P.max_pow_four_le_of_cutoffs D.constant_le D.log_b_pow_le)
 
-/-- At admissible scales the short cutoff is at least `3 ^ 8`. -/
+/-- At admissible scales the short cutoff is at least $`3^8`. -/
 theorem three_pow_eight_le_cutoff (D : AdmissibleData P vacuumBound x) : 3 ^ 8 ≤ x := by
   have hL := D.sixty_four_le_log_b
   have h : (3 : ℝ) ^ 8 ≤ x := calc
@@ -326,35 +359,35 @@ theorem chainLength_le_cutoff (D : AdmissibleData P vacuumBound x) : (2 : ℕ) ^
 theorem chainLength_le_rank (D : AdmissibleData P vacuumBound x) : (2 : ℕ) ^ D.e ≤ 3 ^ D.e' :=
   D.chainLength_le_cutoff.trans ((Nat.le_self_pow (by decide) x).trans D.rank_mem.1)
 
-/-- The order `d * q₁` of the containing rational cyclotomic field is at most `x ^ 12`. -/
+/-- The order $`d \cdot q_1` of the containing rational cyclotomic field is at most $`x^{12}`. -/
 theorem d_mul_q₁_le_pow_twelve (D : AdmissibleData P vacuumBound x) :
     (P.d : ℝ) * P.q₁ (22 * D.e) ≤ (x : ℝ) ^ 12 := by
   apply P.d_mul_q₁_le_pow_twelve (P.max_pow_four_le_of_cutoffs D.constant_le D.log_b_pow_le)
   exact_mod_cast (dyadicTower_bounds D.length_mem.1 D.length_mem.2).2
 
-/-- The progression modulus is at most `x ^ (33 * (q₀ * d))`. -/
+/-- The progression modulus is at most $`x^{33 \cdot (q_0 \cdot d)}`. -/
 theorem q₂_le (D : AdmissibleData P vacuumBound x) :
     P.q₂ (22 * D.e) ≤ x ^ (33 * (P.q₀ * P.d)) :=
   P.q₂_le (by have := D.three_pow_eight_le_cutoff; omega) D.exponent_le
 
-/-- The cyclotomic level `q₁` is at most `x ^ 12`. -/
+/-- The cyclotomic level $`q_1` is at most $`x^{12}`. -/
 theorem q₁_le_pow_twelve (D : AdmissibleData P vacuumBound x) : P.q₁ (22 * D.e) ≤ x ^ 12 := by
   have h : (P.q₁ (22 * D.e) : ℝ) ≤ (P.d : ℝ) * P.q₁ (22 * D.e) :=
     le_mul_of_one_le_left (Nat.cast_nonneg _) (by exact_mod_cast P.prime_d.one_lt.le)
   exact_mod_cast h.trans D.d_mul_q₁_le_pow_twelve
 
-/-- The cyclotomic host has at most `x ^ 12` infinite places. -/
+/-- The cyclotomic host has at most $`x^{12}` infinite places. -/
 theorem host_place_count_le (D : AdmissibleData P vacuumBound x) :
     (Fintype.card (InfinitePlace (P.hostField (22 * D.e))) : ℝ) ≤ (x : ℝ) ^ 12 := by
   rw [Fintype.card_congr (P.hostPlaceEquiv (22 * D.e)), ZMod.card_units_eq_totient]
   exact_mod_cast (Nat.totient_le _).trans D.q₁_le_pow_twelve
 
-/-- The tower degree of admissible data is at least `x ^ 11`. -/
+/-- The tower degree of admissible data is at least $`x^{11}`. -/
 theorem pow_eleven_le_towerDeg (D : AdmissibleData P vacuumBound x) :
     x ^ 11 ≤ towerDeg (22 * D.e) :=
   (dyadicTower_bounds D.length_mem.1 D.length_mem.2).1.trans (two_pow_le_towerDeg _)
 
-/-- The tower degree of admissible data is at most `x ^ 11 * (log b) ^ (1 / 5)`. -/
+/-- The tower degree of admissible data is at most $`x^{11} \cdot (\log b)^{1 / 5}`. -/
 theorem towerDeg_le_pow_mul_log_rpow (D : AdmissibleData P vacuumBound x) :
     (towerDeg (22 * D.e) : ℝ) ≤ (x : ℝ) ^ 11 * log (D.b : ℝ) ^ (1 / 5 : ℝ) := by
   have hC : 64 ≤ P.constantBound vacuumBound :=
@@ -368,9 +401,10 @@ theorem towerDeg_le_pow_mul_log_rpow (D : AdmissibleData P vacuumBound x) :
       (Nat.cast_le.mpr D.x_le_x₁_and_x₁_le_b.1)) 6).trans D.log_x₁_pow_le
   exact OneSidedBound.towerDeg_le_pow_mul_log_rpow hhi hscale hlog
 
-/-- At every infinite place `v` of the host, the cyclotomic different expression
-`u * Φ'_{q₁}(ζ) * √(-d)` has size between `x ^ 10` and `x ^ 12`, for every root of unity `u`.
-The bound holds for all admissible data, with no further largeness assumption on `x`. -/
+/-- At every infinite place {lean}`v` of the host, the cyclotomic different expression
+$`u \cdot \Phi'_{q_1}(\zeta) \cdot \sqrt{-d}` has size between $`x^{10}` and $`x^{12}`, for every
+root of unity {lean}`u`. The bound holds for all admissible data, with no further largeness
+assumption on {lean}`x`. -/
 theorem apply_different_generator_mem_Icc (D : AdmissibleData P vacuumBound x)
     (v : InfinitePlace (P.hostField (22 * D.e))) {u : P.hostField (22 * D.e)}
     (hu : IsOfFinOrder u) :
@@ -408,16 +442,17 @@ theorem N_modEq_one_q₂ (D : AdmissibleData P vacuumBound x) :
     D.N ≡ 1 [MOD P.q₂ (22 * D.e)] :=
   D.N_modEq.of_dvd (dvd_pow_self _ two_ne_zero)
 
-/-- The first scale separation in logarithmic form: `100 * log (log b) ≤ log x`,
-from the power-form field `log b ^ 100 ≤ x`. -/
+/-- The first scale separation in logarithmic form:
+{forward_lean (ns := TauCeti.OneSidedBound.Parameters)}`100 * log (log b) ≤ log x`, from the
+power-form field $`\log b^{100} \le x`. -/
 theorem hundred_mul_log_log_b_le_log (D : AdmissibleData P vacuumBound x) :
     100 * log (log (D.b : ℝ)) ≤ log (x : ℝ) := by
   have hb : (0 : ℝ) < log (D.b : ℝ) := by linarith [D.sixty_four_le_log_b]
   have h := Real.le_log_of_pow_le hb D.log_b_pow_le
   simpa only [Nat.cast_ofNat] using h
 
-/-- The second scale separation in logarithmic form: `10 ^ 6 * log x ≤ log x₁`,
-from the power-form field `x ^ (10 ^ 6) ≤ x₁`. -/
+/-- The second scale separation in logarithmic form: $`10^6 \cdot \log x \le \log x_1`,
+from the power-form field $`x^{10^6} \le x_1`. -/
 theorem million_mul_log_le_log_x₁ (D : AdmissibleData P vacuumBound x) :
     (10 ^ 6 : ℝ) * log (x : ℝ) ≤ log (D.x₁ : ℝ) := by
   have hx : (0 : ℝ) < (x : ℝ) := Nat.cast_pos.mpr D.x_pos
@@ -425,8 +460,8 @@ theorem million_mul_log_le_log_x₁ (D : AdmissibleData P vacuumBound x) :
   have h := Real.le_log_of_pow_le hx hpow
   simpa only [Nat.cast_pow, Nat.cast_ofNat] using h
 
-/-- The third scale separation in logarithmic form: `10 ^ 6 * log x₁ ≤ log b`,
-from the power-form field `x₁ ^ (10 ^ 6) ≤ b`. -/
+/-- The third scale separation in logarithmic form: $`10^6 \cdot \log x_1 \le \log b`,
+from the power-form field $`x_1^{10^6} \le b`. -/
 theorem million_mul_log_x₁_le_log_b (D : AdmissibleData P vacuumBound x) :
     (10 ^ 6 : ℝ) * log (D.x₁ : ℝ) ≤ log (D.b : ℝ) := by
   have hx₁ : (0 : ℝ) < (D.x₁ : ℝ) := Nat.cast_pos.mpr D.x₁_pos
@@ -434,8 +469,9 @@ theorem million_mul_log_x₁_le_log_b (D : AdmissibleData P vacuumBound x) :
   have h := Real.le_log_of_pow_le hx₁ hpow
   simpa only [Nat.cast_pow, Nat.cast_ofNat] using h
 
-/-- The fourth scale separation in logarithmic form: `6 * log (log x₁) ≤ log (log b)`,
-from the power-form field `(log x₁) ^ 6 ≤ log b`. -/
+/-- The fourth scale separation in logarithmic form:
+{forward_lean (ns := TauCeti.OneSidedBound.Parameters)}`6 * log (log x₁) ≤ log (log b)`, from the
+power-form field $`(\log x_1)^6 \le \log b`. -/
 theorem six_mul_log_log_x₁_le_log_log_b (D : AdmissibleData P vacuumBound x) :
     6 * log (log (D.x₁ : ℝ)) ≤ log (log (D.b : ℝ)) := by
   have hx : 2 ≤ x := le_trans (by decide) D.three_pow_eight_le_cutoff
@@ -446,20 +482,20 @@ theorem six_mul_log_log_x₁_le_log_log_b (D : AdmissibleData P vacuumBound x) :
   have h := Real.le_log_of_pow_le hlog D.log_x₁_pow_le
   simpa only [Nat.cast_ofNat] using h
 
-/-- The two auxiliary primes as a `Fin 2`-family: index `0` is the first auxiliary
-prime and index `1` is the second. -/
+/-- The two auxiliary primes as a {lean}`Fin 2`-family: index $`0` is the first auxiliary
+prime and index $`1` is the second. -/
 def auxiliaryPrime (D : AdmissibleData P vacuumBound x) : Fin 2 → ℕ := ![D.p₀, D.p₁]
 
 /-- The auxiliary prime family is the two-entry vector of the auxiliary primes. -/
 theorem auxiliaryPrime_def (D : AdmissibleData P vacuumBound x) :
     D.auxiliaryPrime = ![D.p₀, D.p₁] := (rfl)
 
-/-- The auxiliary prime at index `0` is the first auxiliary prime. -/
+/-- The auxiliary prime at index $`0` is the first auxiliary prime. -/
 @[simp] theorem auxiliaryPrime_zero (D : AdmissibleData P vacuumBound x) :
     D.auxiliaryPrime 0 = D.p₀ := by
   simp [auxiliaryPrime]
 
-/-- The auxiliary prime at index `1` is the second auxiliary prime. -/
+/-- The auxiliary prime at index $`1` is the second auxiliary prime. -/
 @[simp] theorem auxiliaryPrime_one (D : AdmissibleData P vacuumBound x) :
     D.auxiliaryPrime 1 = D.p₁ := by
   simp [auxiliaryPrime]
@@ -476,14 +512,14 @@ theorem auxiliaryPrime_prime (D : AdmissibleData P vacuumBound x) (i : Fin 2) :
   · simpa using D.prime_p₀
   · simpa using D.prime_p₁
 
-/-- Every auxiliary prime is congruent to `1` modulo the squared progression modulus. -/
+/-- Every auxiliary prime is congruent to $`1` modulo the squared progression modulus. -/
 theorem auxiliaryPrime_modEq (D : AdmissibleData P vacuumBound x) (i : Fin 2) :
     D.auxiliaryPrime i ≡ 1 [MOD P.q₂ (22 * D.e) ^ 2] := by
   fin_cases i
   · simpa using D.p₀_modEq
   · simpa using D.p₁_modEq
 
-/-- Every auxiliary prime lies in the size interval `[b ^ 10, b ^ 11]`. -/
+/-- Every auxiliary prime lies in the size interval $`[b^{10}, b^{11}]`. -/
 theorem auxiliaryPrime_mem (D : AdmissibleData P vacuumBound x) (i : Fin 2) :
     D.auxiliaryPrime i ∈ Set.Icc (D.b ^ 10) (D.b ^ 11) := by
   fin_cases i

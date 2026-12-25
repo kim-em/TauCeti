@@ -13,6 +13,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GainFactor
 import TauCeti.NumberTheory.Height.ColengthIndex
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.PrimeAdicGain
 
+set_option doc.verso true
+
 /-!
 # Index of prime-gain normalized images
 
@@ -22,11 +24,15 @@ The rational inverse gain factor carries this submodule into the integral vector
 whole twisted lattice. The logarithmic cost is then charged once per translate, not once
 per vector or per twist.
 
-The local integrality test adapts `New.Data.normalizedPoincare_mem_integralVectors`, and the
-index estimate corresponds to `New.Data.indexLe_of_mem_image_normalizedPoincare` in
-[lsernau/grh-lean, `New/Reduction/ShortAndEnough.lean`][short-proof].
+The local integrality test adapts
+[`New.Data.normalizedPoincare_mem_integralVectors`][ShortAndEnough-304], and the
+index estimate corresponds to
+[`New.Data.indexLe_of_mem_image_normalizedPoincare`][ShortAndEnough-342] in
+[lsernau/grh-lean, New/Reduction/ShortAndEnough.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[ShortAndEnough-304]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L304
+[ShortAndEnough-342]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L342
 -/
 
 public section
@@ -42,8 +48,8 @@ variable {T C U V κ I : Type*} [One T] [Fintype C] [Fintype I] [DecidableEq I]
   {J : T → Type*}
 
 /-- A vector becomes integral at every allowed twist after scaling by the inverse gain factor
-if its coordinates satisfy the net gain bound at a prime in `P`, or already have local norm at
-most one at a prime outside `P`. The coordinate test need only suffice for integrality. -/
+if its coordinates satisfy the net gain bound at a prime in {lean}`P`, or already have local norm at
+most one at a prime outside {lean}`P`. The coordinate test need only suffice for integrality. -/
 theorem inverseGainFactor_smul_mem_integralVectors (L : TwistedLattice S C V) (ι : PrimePadicIso)
     (coord : ∀ t, S t →ₗ[ℂ] (J t → ℂ))
     (hint : ∀ t (ht : L.allowed t ι.primeIndex) (z : S t),
@@ -101,10 +107,10 @@ theorem indexLe_of_mem_image_inverseGainFactor (L : TwistedLattice S C V)
   exact L.inverseGainFactor_smul_mem_integralVectors ι coord (fun t ↦ hint t ι) P gain loss
     (htest x hx)
 
-/-- With the allowed losses of a theta-lift chain, the index of a family of normalized images
-is at most the number of translates times `R · F · (xb) · (log b)³`. Here `F` counts places,
-and `R` is the rank factor in the local colength estimate. For a ramified source of at least
-half the full source dimension, one can use twice the ramified dimension for `R`. -/
+/-- With the allowed losses of a theta-lift chain, the index of a family of normalized images is at
+most the number of translates times $`R \cdot F \cdot (xb) \cdot (\log b)^3`. Here {lean}`F` counts
+places, and {lean}`R` is the rank factor in the local colength estimate. For a ramified source of at
+least half the full source dimension, one can use twice the ramified dimension for {lean}`R`. -/
 theorem indexLe_of_mem_image_inverseGainFactor_of_le_allowedLoss (L : TwistedLattice S C V)
     (coord : ∀ t, S t →ₗ[ℂ] (J t → ℂ))
     (hint : ∀ t (ι : PrimePadicIso) (ht : L.allowed t ι.primeIndex) (z : S t),

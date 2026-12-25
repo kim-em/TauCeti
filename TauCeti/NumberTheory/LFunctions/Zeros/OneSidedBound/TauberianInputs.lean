@@ -10,19 +10,25 @@ import TauCeti.Analysis.Calculus.LogDeriv
 import TauCeti.Analysis.Convex.Lipschitz
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ZeroFreeRegion
 
+set_option doc.verso true
+
 /-!
 # Tauberian estimates for the signed prime remainder
 
-The signed prime remainder `R_q` is Lipschitz in the logarithmic variable, and the
-pole-subtracted factor `s ↦ G_q(s) / s` of its Laplace transform is holomorphic in a common
+The signed prime remainder $`R_q` is Lipschitz in the logarithmic variable, and the
+pole-subtracted factor $`s \mapsto G_q(s) / s` of its Laplace transform is holomorphic in a common
 zero-free region for the two families of Dirichlet characters, with a bound polynomial in the
-logarithmic scale. These two estimates are used to obtain rapid decay in `log y`.
+logarithmic scale. These two estimates are used to obtain rapid decay in $`\log y`.
 
 ## References
 
-* The estimates serve the Tauberian application `New.eventually_abs_primeRemainder_le` in
-  `grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean` of the shorter GRH formalization
-  (<https://github.com/lsernau/grh-lean>, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
+* The estimates serve the Tauberian application (the source's eventual bound on the absolute prime
+  remainder) in [grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean][PrimeNumberTheorem] of the
+  shorter GRH formalization ({url}`https://github.com/lsernau/grh-lean`, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[PrimeNumberTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,7 +39,7 @@ namespace TauCeti.OneSidedBound
 
 variable (d q : ℕ) [Fact d.Prime] [NeZero q]
 
-/-- The signed remainder `u ↦ R_q(exp u)` is `26`-Lipschitz on the whole real line. -/
+/-- The signed remainder $`u \mapsto R_q(\exp u)` is $`26`-Lipschitz on the whole real line. -/
 theorem lipschitzWith_primeRemainder_exp :
     LipschitzWith 26 (fun u : ℝ ↦ primeRemainder d q (Real.exp u)) := by
   have hOrdered (x y : ℝ) (hxy : x ≤ y) (hclose : y - x ≤ 1) :
@@ -79,9 +85,10 @@ private theorem norm_logDerivMean_le [NeZero (q * d)] {s : ℂ} {B : ℝ}
     _ ≤ (q.totient : ℝ) * (2 * B) + 1 := add_le_add_left hsum 1
     _ ≤ (2 * B + 1) * (q.totient : ℝ) := by linarith
 
-/-- On `Re s ≥ 1 - l⁻²⁶`, `‖s‖ ≤ exp l` for all sufficiently large `l`, the factor `G_q(s) / s`
-is analytic and has norm at most `l²⁶`. The threshold may depend on the fixed levels `q` and
-`qd`. No coprimality or parity assumption on the twisting prime is needed for this estimate. -/
+/-- On $`\operatorname{Re} s \ge 1 - l^{-26}`, $`\|s\| \le \exp l` for all sufficiently large $`l`,
+the factor $`G_q(s) / s` is analytic and has norm at most $`l^{26}`. The threshold may depend on the
+fixed levels {lean}`q` and $`qd`. No coprimality or parity assumption on the twisting prime is
+needed for this estimate. -/
 theorem eventually_analyticAt_and_norm_logDerivMean_div_le :
     ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ 26 ≤ s.re → ‖s‖ ≤ Real.exp l →
       AnalyticAt ℂ (fun z ↦ logDerivMean d q z / z) s ∧ ‖logDerivMean d q s / s‖ ≤ l ^ 26 := by

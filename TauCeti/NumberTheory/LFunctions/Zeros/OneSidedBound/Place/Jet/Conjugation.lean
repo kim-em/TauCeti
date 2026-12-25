@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.ThetaProducts
 public import TauCeti.RingTheory.MvPolynomial.JetPairing.Rename
 
+set_option doc.verso true
+
 /-!
 # Conjugation of jets of cyclotomic Taylor products
 
@@ -16,8 +18,8 @@ univariate factors, the induced relabeling of places is transferred to the diffe
 operator in the opposite direction. The result is a scalar jet identity, so it can be used
 before taking absolute values at a conjugate embedding.
 
-This is the formal transport in `New.Parameters.map_jet_eq_integral` of [grh-lean][short-proof],
-applied to the Taylor products along the cyclotomic frame.
+This is the formal transport in the source's lemma on mapping the jet to an integral of
+[grh-lean][short-proof], applied to the Taylor products along the cyclotomic frame.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean
 -/

@@ -8,41 +8,45 @@ module
 public import TauCeti.NumberTheory.LSeries.BoundaryConvergence.PrimeSum
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.NumberTheory.Mertens.CofinalCutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered Euler products along squaring cutoffs
 
-Along monotone cutoffs `B k → ∞` with `log B (k + 1) / log B k → 1`, an ordered Euler product
-`∏ p ≤ n, (1 - c p / p)⁻¹` with `‖c p‖ ≤ 1` converges exactly when its subsequence along the
-cutoffs `B k` does (`TauCeti.LSeries.tendsto_prod_primesLE_inv_comp_iff_of_tendsto_log_div`).
-This file shows that the growth condition cannot be dropped, even for cutoffs whose logarithms
-grow geometrically: the cutoffs `B m = 2 ^ 4 ^ m`, with `log B (m + 1) / log B m = 4`, do not
-suffice.
+Along monotone cutoffs $`B k \to \infty` with $`\log B (k + 1) / \log B k \to 1`, an ordered Euler
+product $`\prod_{p \le n} (1 - c(p) / p)^{-1}` with $`\|c p\| \le 1` converges exactly when its
+subsequence along the cutoffs $`B k` does
+({name}`TauCeti.LSeries.tendsto_prod_primesLE_inv_comp_iff_of_tendsto_log_div`). This file shows
+that the growth condition cannot be dropped, even for cutoffs whose logarithms grow geometrically:
+the cutoffs $`B m = 2^{4^m}`, with $`\log(B, m + 1) / \log(B, m) = 4`, do not suffice.
 
-Split the primes into the squaring blocks `2 ^ 2 ^ k < p ≤ 2 ^ 2 ^ (k + 1)` and give the primes
-of the `k`-th block the sign `(-1) ^ k` (`TauCeti.LSeries.squaringBlockSign`). By Mertens'
-interval estimate the reciprocal prime sum over the `k`-th block is `log 2 + O(2 ^ (-k))`
-(`TauCeti.exists_abs_sum_sdiff_primesLE_sq_inv_sub_log_two_le`). Over two consecutive blocks the
-main terms `log 2` cancel and the errors are summable, so the signed prime sums
-`∑ p ≤ n, squaringBlockSign p / p` converge along `n = 2 ^ 4 ^ m`, while along
-`n = (2 ^ 4 ^ m) ^ 2` they converge to a limit larger by `log 2`. The Euler products follow the
-prime sums (`TauCeti.LSeries.tendsto_prod_primesLE_inv_of_tendsto_sum_primesLE_div`): along the
+Split the primes into the squaring blocks $`2^{2^k} < p \le 2^{2^{k + 1}}` and give the primes of
+the $`k`-th block the sign $`(-1)^k` ({forward}`TauCeti.LSeries.squaringBlockSign`). By Mertens'
+interval estimate the reciprocal prime sum over the $`k`-th block is $`\log 2 + O(2^{-k})`
+({name}`TauCeti.exists_abs_sum_sdiff_primesLE_sq_inv_sub_log_two_le`). Over two consecutive blocks
+the main terms $`\log 2` cancel and the errors are summable, so the signed prime sums
+$`\sum_{p \le n} \operatorname{squaringBlockSign}(p) / p` converge along $`n = 2^{4^m}`, while along
+$`n = (2^{4^m})^2` they converge to a limit larger by $`\log 2`. The Euler products follow the prime
+sums ({name}`TauCeti.LSeries.tendsto_prod_primesLE_inv_of_tendsto_sum_primesLE_div`): along the
 second sequence their limit is twice the nonzero limit along the first, so the ordered Euler
 products have no limit.
 
 ## Main results
 
-* `TauCeti.LSeries.exists_tendsto_sum_primesLE_squaringBlockSign_div`,
-  `TauCeti.LSeries.not_tendsto_sum_primesLE_squaringBlockSign_div`: the signed prime sums
-  converge along `2 ^ 4 ^ m` and along `(2 ^ 4 ^ m) ^ 2`, with limits differing by `log 2`, and
+* {forward}`TauCeti.LSeries.exists_tendsto_sum_primesLE_squaringBlockSign_div`,
+  {forward}`TauCeti.LSeries.not_tendsto_sum_primesLE_squaringBlockSign_div`: the signed prime sums
+  converge along $`2^{4^m}` and along $`(2^{4^m})^2`, with limits differing by $`\log 2`, and
   have no ordered limit.
-* `TauCeti.LSeries.exists_tendsto_prod_primesLE_squaringBlockSign_inv`,
-  `TauCeti.LSeries.not_tendsto_prod_primesLE_squaringBlockSign_inv`: the same for the Euler
-  products `∏ p ≤ n, (1 - squaringBlockSign p / p)⁻¹`, whose limits differ by a factor `2`.
+* {forward}`TauCeti.LSeries.exists_tendsto_prod_primesLE_squaringBlockSign_inv`,
+  {forward}`TauCeti.LSeries.not_tendsto_prod_primesLE_squaringBlockSign_inv`: the same for the Euler
+  products $`\prod_{p \le n} (1 - \operatorname{squaringBlockSign}(p) / p)^{-1}`, whose limits
+  differ by a factor $`2`.
 
 ## References
 
-* F. Mertens, *Ein Beitrag zur analytischen Zahlentheorie*, J. Reine Angew. Math. 78 (1874),
+* F. Mertens, _Ein Beitrag zur analytischen Zahlentheorie_, J. Reine Angew. Math. 78 (1874),
   46–62.
 -/
 
@@ -53,17 +57,18 @@ open scoped Topology
 
 namespace TauCeti.LSeries
 
-/-- The sign of the squaring block containing `n`: `squaringBlockSign n = (-1) ^ k` when
-`2 ^ 2 ^ k < n ≤ 2 ^ 2 ^ (k + 1)` (`TauCeti.LSeries.squaringBlockSign_eq`). For `n ≤ 2` it is `1`;
-these values play no role. -/
+/-- The sign of the squaring block containing {lean}`n`:
+{forward_lean}`squaringBlockSign n = (-1) ^ k` when $`2^{2^k} < n \le 2^{2^{k + 1}}`
+({forward}`TauCeti.LSeries.squaringBlockSign_eq`). For $`n \le 2` it is $`1`; these values play no
+role. -/
 def squaringBlockSign (n : ℕ) : ℂ :=
   (-1) ^ Nat.log 2 (Nat.log 2 (n - 1))
 
-/-- The squaring block signs have norm `1`. -/
+/-- The squaring block signs have norm $`1`. -/
 @[simp] theorem norm_squaringBlockSign (n : ℕ) : ‖squaringBlockSign n‖ = 1 := by
   simp [squaringBlockSign, norm_pow]
 
-/-- On the squaring block `2 ^ 2 ^ k < n ≤ 2 ^ 2 ^ (k + 1)` the sign is `(-1) ^ k`. -/
+/-- On the squaring block $`2^{2^k} < n \le 2^{2^{k + 1}}` the sign is $`(-1)^k`. -/
 theorem squaringBlockSign_eq {k n : ℕ} (h₁ : 2 ^ 2 ^ k < n) (h₂ : n ≤ 2 ^ 2 ^ (k + 1)) :
     squaringBlockSign n = (-1) ^ k := by
   have h1 : 1 < 2 ^ 2 ^ k := Nat.one_lt_two_pow (pow_ne_zero k two_ne_zero)
@@ -79,7 +84,8 @@ local notation "𝒮" n:max => ∑ p ∈ Nat.primesLE n, squaringBlockSign p / (
 local notation "𝔰" k:max =>
   ∑ p ∈ Nat.primesLE (2 ^ 2 ^ (k + 1)) \ Nat.primesLE (2 ^ 2 ^ k), (p : ℝ)⁻¹
 
-/-- Passing the `k`-th squaring block adds its reciprocal prime sum with the sign `(-1) ^ k`. -/
+/-- Passing the {lean}`k`-th squaring block adds its reciprocal prime sum with the sign $`(-1)^k`.
+-/
 private theorem sum_primesLE_squaringBlockSign_succ (k : ℕ) :
     𝒮 (2 ^ 2 ^ (k + 1)) = 𝒮 (2 ^ 2 ^ k) + (-1) ^ k * ((𝔰 k : ℝ) : ℂ) := by
   have hblock : ∑ p ∈ Nat.primesLE (2 ^ 2 ^ (k + 1)) \ Nat.primesLE (2 ^ 2 ^ k),
@@ -95,7 +101,7 @@ private theorem sum_primesLE_squaringBlockSign_succ (k : ℕ) :
   rw [← sum_sdiff (Nat.primesLE_mono (Nat.pow_le_pow_right two_pos
     (Nat.pow_le_pow_right two_pos k.le_succ))), hblock, add_comm]
 
-/-- The reciprocal prime sum over the `k`-th squaring block is `log 2 + O(2 ^ (-k))`: the errors
+/-- The reciprocal prime sum over the $`k`-th squaring block is $`\log 2 + O(2^{-k})`: the errors
 form a summable sequence. -/
 private theorem summable_sum_sdiff_primesLE_inv_sub_log_two :
     Summable fun k : ℕ ↦ 𝔰 k - Real.log 2 := by
@@ -120,7 +126,7 @@ private theorem two_pow_four_pow_sq (m : ℕ) : ((2 : ℕ) ^ 4 ^ m) ^ 2 = 2 ^ 2 
 private theorem neg_one_pow_two_mul (m : ℕ) : (-1 : ℂ) ^ (2 * m) = 1 :=
   Even.neg_one_pow ⟨m, by ring⟩
 
-/-- After an even number of squaring blocks, the signed prime sum differs from its value at `2` by
+/-- After an even number of squaring blocks, the signed prime sum differs from its value at $`2` by
 the partial sum of the paired block errors. -/
 private theorem sum_primesLE_squaringBlockSign_two_mul (m : ℕ) :
     𝒮 (2 ^ 2 ^ (2 * m)) = 𝒮 (2 ^ 2 ^ 0) +
@@ -134,9 +140,9 @@ private theorem sum_primesLE_squaringBlockSign_two_mul (m : ℕ) :
     push_cast
     ring
 
-/-- **Signed prime sums along squaring cutoffs.** The signed prime sums
-`∑ p ≤ n, squaringBlockSign p / p` converge to some `L` along the cutoffs `n = 2 ^ 4 ^ m`, and to
-`L + log 2` along the squared cutoffs `n = (2 ^ 4 ^ m) ^ 2`. -/
+/-- *Signed prime sums along squaring cutoffs.* The signed prime sums
+{forward_lean}`∑ p ≤ n, squaringBlockSign p / p` converge to some $`L` along the cutoffs
+$`n = 2^{4^m}`, and to $`L + \log 2` along the squared cutoffs $`n = (2^{4^m})^2`. -/
 theorem exists_tendsto_sum_primesLE_squaringBlockSign_div :
     ∃ L : ℂ,
       Tendsto (fun m : ℕ ↦ ∑ p ∈ Nat.primesLE (2 ^ 4 ^ m), squaringBlockSign p / (p : ℂ)) atTop
@@ -174,8 +180,8 @@ private theorem tendsto_two_pow_four_pow_sq :
     Tendsto (fun m : ℕ ↦ (2 ^ 4 ^ m) ^ 2) atTop atTop :=
   tendsto_atTop_mono (fun _ ↦ Nat.le_self_pow two_ne_zero _) tendsto_two_pow_four_pow
 
-/-- **The signed prime sums have no ordered limit.** Although they converge along the cutoffs
-`2 ^ 4 ^ m`, the ordered sums `∑ p ≤ n, squaringBlockSign p / p` do not converge. -/
+/-- *The signed prime sums have no ordered limit.* Although they converge along the cutoffs
+$`2^{4^m}`, the ordered sums {forward_lean}`∑ p ≤ n, squaringBlockSign p / p` do not converge. -/
 theorem not_tendsto_sum_primesLE_squaringBlockSign_div (L : ℂ) :
     ¬Tendsto (fun n : ℕ ↦ ∑ p ∈ Nat.primesLE n, squaringBlockSign p / (p : ℂ)) atTop (𝓝 L) := by
   intro h
@@ -186,9 +192,9 @@ theorem not_tendsto_sum_primesLE_squaringBlockSign_div (L : ℂ) :
     Complex.ofReal_ne_zero.mpr (Real.log_pos one_lt_two).ne'
   exact hlog2 (by linear_combination h₁ - h₂)
 
-/-- **Euler products along squaring cutoffs.** The Euler products
-`∏ p ≤ n, (1 - squaringBlockSign p / p)⁻¹` converge to some nonzero `L` along the cutoffs
-`n = 2 ^ 4 ^ m`, and to `2 * L` along the squared cutoffs `n = (2 ^ 4 ^ m) ^ 2`. -/
+/-- *Euler products along squaring cutoffs.* The Euler products
+{forward_lean}`∏ p ≤ n, (1 - squaringBlockSign p / p)⁻¹` converge to some nonzero $`L` along the
+cutoffs $`n = 2^{4^m}`, and to $`2 \cdot L` along the squared cutoffs $`n = (2^{4^m})^2`. -/
 theorem exists_tendsto_prod_primesLE_squaringBlockSign_inv :
     ∃ L : ℂ, L ≠ 0 ∧
       Tendsto (fun m : ℕ ↦ ∏ p ∈ Nat.primesLE (2 ^ 4 ^ m), (1 - squaringBlockSign p / p)⁻¹)
@@ -205,10 +211,10 @@ theorem exists_tendsto_prod_primesLE_squaringBlockSign_inv :
     rw [← Complex.ofReal_exp, Real.exp_log two_pos, Complex.ofReal_ofNat]
   rw [add_right_comm, Complex.exp_add _ (Real.log 2 : ℂ), h2, mul_comm]
 
-/-- **The Euler products have no ordered limit.** Although they converge along the cutoffs
-`2 ^ 4 ^ m`, the ordered Euler products `∏ p ≤ n, (1 - squaringBlockSign p / p)⁻¹` do not
-converge. So the growth condition `log B (k + 1) / log B k → 1` in
-`TauCeti.LSeries.tendsto_prod_primesLE_inv_comp_iff_of_tendsto_log_div` cannot be dropped. -/
+/-- *The Euler products have no ordered limit.* Although they converge along the cutoffs $`2^{4^m}`,
+the ordered Euler products {forward_lean}`∏ p ≤ n, (1 - squaringBlockSign p / p)⁻¹` do not converge.
+So the growth condition $`\log B (k + 1) / \log B k \to 1` in
+{name}`TauCeti.LSeries.tendsto_prod_primesLE_inv_comp_iff_of_tendsto_log_div` cannot be dropped. -/
 theorem not_tendsto_prod_primesLE_squaringBlockSign_inv (L : ℂ) :
     ¬Tendsto (fun n : ℕ ↦ ∏ p ∈ Nat.primesLE n, (1 - squaringBlockSign p / p)⁻¹) atTop
       (𝓝 L) := by

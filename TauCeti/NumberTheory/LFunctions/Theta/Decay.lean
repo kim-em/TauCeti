@@ -9,14 +9,17 @@ public import TauCeti.NumberTheory.LFunctions.Theta.Gaussian
 public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Coordinates
 public import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
 
+set_option doc.verso true
+
 /-!
 # Uniform decay of archimedean theta kernels
 
 The theta kernel minus its constant term decays exponentially as all archimedean parameters
-increase. The estimate is uniform when the surface parameter ranges over a bounded subset of
-the norm-one surface. In the radial variable `u` used for the Mellin transform, the decay is
-`O(exp (-c u^(1/[K:ℚ])))`, hence faster than every power. This is the decay estimate needed to
-integrate the kernel over a bounded unit fundamental domain and apply the Mellin principle.
+increase. The estimate is uniform when the surface parameter ranges over a bounded subset of the
+norm-one surface. In the radial variable $`u` used for the Mellin transform, the decay is
+$`O(\exp (-c u^{1/[K:\mathbb{Q}]}))`, hence faster than every power. This is the decay estimate
+needed to integrate the kernel over a bounded unit fundamental domain and apply the Mellin
+principle.
 
 Only discreteness of the lattice is needed, not full rank or stability under units. The
 positive lower bound for the Euclidean length of a nonzero lattice vector lets us split off
@@ -24,7 +27,7 @@ an exponentially decaying factor; the remaining Gaussian is summable.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5, especially (5.8).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5, especially (5.8).
 -/
 
 public section
@@ -39,8 +42,9 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A Gaussian at parameters at least `t`, `t ≥ 1`, is bounded by a fixed summable Gaussian
-times an exponentially decreasing factor, provided the vector has squared length at least `δ`. -/
+/-- A Gaussian at parameters at least {lean}`t`, $`t \ge 1`, is bounded by a fixed summable Gaussian
+times an exponentially decreasing factor, provided the vector has squared length at least {lean}`δ`.
+-/
 private theorem norm_archGaussian_le_exp_mul {x : mixedSpace K} {δ t : ℝ}
     (hδ : δ ≤ mixedInner K x x) (ht : 1 ≤ t) {y : realSpace K} (hy : ∀ w, t ≤ y w) :
     ‖archGaussian y x‖ ≤ Real.exp (-(Real.pi * δ / 2) * t) *
@@ -59,9 +63,9 @@ private theorem norm_archGaussian_le_exp_mul {x : mixedSpace K} {δ t : ℝ}
   rw [← Finset.mul_sum, ← mixedInner_self_eq_sum]
   nlinarith [Real.pi_pos]
 
-/-- The theta kernel minus its constant term `1` is bounded by `C * exp (-c * t)` whenever
-every archimedean parameter is at least `t ≥ 1`. The constants depend only on the discrete
-lattice. -/
+/-- The theta kernel minus its constant term $`1` is bounded by $`C \cdot \exp (-c \cdot t)`
+whenever every archimedean parameter is at least $`t \ge 1`. The constants depend only on the
+discrete lattice. -/
 theorem exists_norm_latticeTheta_sub_one_le (L : Submodule ℤ (mixedSpace K))
     [DiscreteTopology L] :
     ∃ c > 0, ∃ C ≥ 0, ∀ t : ℝ, 1 ≤ t → ∀ y : realSpace K, (∀ w, t ≤ y w) →
@@ -84,7 +88,7 @@ theorem exists_norm_latticeTheta_sub_one_le (L : Submodule ℤ (mixedSpace K))
     _ = (∑' x, a x) * Real.exp (-(Real.pi * δ / 2) * t) := by
       rw [tsum_mul_left, mul_comm]
 
-/-- Uniform stretched-exponential decay of the theta kernel minus its constant term `1` along
+/-- Uniform stretched-exponential decay of the theta kernel minus its constant term $`1` along
 the radial decomposition of any bounded subset of the norm-one surface. No fundamental-domain
 or unit-invariance hypothesis is needed. -/
 theorem exists_norm_latticeTheta_surfaceScale_sub_one_le
@@ -108,9 +112,10 @@ theorem exists_norm_latticeTheta_surfaceScale_sub_one_le
         (Real.rpow_nonneg hu0 (Module.finrank ℚ K : ℝ)⁻¹)
   simpa only [neg_mul, mul_assoc] using h
 
-/-- If `x u` eventually lies in a fixed bounded subset of the norm-one surface, then
-`latticeTheta L (surfaceScale (x u) u) - 1` is `O(u^r)` for every real `r` as `u → ∞`.
-This supplies rapid decay for the weak Mellin functional equation. -/
+/-- If $`x(u)` eventually lies in a fixed bounded subset of the norm-one surface, then
+$`\operatorname{latticeTheta}(L, \operatorname{surfaceScale}(x(u), u)) - 1` is $`O(u^r)` for every
+real {lean}`r` as $`u \to \infty`. This supplies rapid decay for the weak Mellin functional
+equation. -/
 theorem isBigO_latticeTheta_surfaceScale_sub_one_rpow
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] {D : Set (realSpace K)}
     (hD : Bornology.IsBounded D) (hS : D ⊆ normOneSurface K)

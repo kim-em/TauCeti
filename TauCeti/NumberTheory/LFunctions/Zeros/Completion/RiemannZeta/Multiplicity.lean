@@ -11,74 +11,86 @@ import TauCeti.Analysis.Complex.GrowthOrder.Zero.Summability
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
 import TauCeti.NumberTheory.LFunctions.Zeros.Divisor
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero multiset of the completed Riemann zeta function
 
-`TauCeti.LFunctions.zetaZeroMult ρ` is the multiplicity of `ρ` as a zero of Mathlib's completed
-Riemann zeta function `Λ(s) = π^(-s/2) Γ(s/2) ζ(s)`: the positive part of the divisor of `Λ` on
-`ℂ`. It is the weight with which a nontrivial zero of `ζ` enters a sum over the zeros.
+{forward_lean}`TauCeti.LFunctions.zetaZeroMult ρ` is the multiplicity of $`\rho` as a zero of
+Mathlib's completed Riemann zeta function $`\Lambda(s) = \pi^{-s/2} \Gamma(s/2) \zeta(s)`: the
+positive part of the divisor of $`\Lambda` on $`\mathbb{C}`. It is the weight with which a
+nontrivial zero of $`\zeta` enters a sum over the zeros.
 
-Taking the positive part discards the two poles of `Λ` at `0` and `1`, where the divisor is `-1`.
-At the trivial zeros `-2(n + 1)` of `riemannZeta` the function `Λ` is regular and nonzero, so
-they carry multiplicity `0` as well. Thus `zetaZeroMult ρ ≠ 0` exactly at the zeros of `ζ` that
-`RiemannHypothesis` constrains, and every such `ρ` lies in the open critical strip.
+Taking the positive part discards the two poles of $`\Lambda` at $`0` and $`1`, where the divisor is
+$`-1`. At the trivial zeros $`-2(n + 1)` of {name}`riemannZeta` the function $`\Lambda` is regular
+and nonzero, so they carry multiplicity $`0` as well. Thus
+{forward_lean (ns := TauCeti.LFunctions)}`zetaZeroMult ρ ≠ 0` exactly at the zeros of $`\zeta` that
+{name}`RiemannHypothesis` constrains, and every such $`\rho` lies in the open critical strip.
 
-The multiplicity is also the order of vanishing of the entire function `zetaEntireCompletion`
-(twice Riemann's ξ-function), which is how its symmetries and the summability of the zeros are
-read off: the zero multiset is invariant under `ρ ↦ 1 - ρ` (the functional equation) and under
-`ρ ↦ conj ρ` (`Λ` is real on the real axis), hence under the reflection `ρ ↦ 1 - conj ρ` in the
-critical line; it is finite on bounded sets; and since `zetaEntireCompletion` has order at most
-`1`, the families `zetaZeroMult ρ / (1 + ‖ρ‖)²` and `zetaZeroMult ρ (1 + |Re ρ|) / (1 + ‖ρ‖)²`
-are summable over `ℂ`.
+The multiplicity is also the order of vanishing of the entire function
+{forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion` (twice Riemann's ξ-function), which
+is how its symmetries and the summability of the zeros are read off: the zero multiset is invariant
+under $`\rho \mapsto 1 - \rho` (the functional equation) and under
+$`\rho \mapsto \operatorname{conj}(\rho)` ($`\Lambda` is real on the real axis), hence under the
+reflection $`\rho \mapsto 1 - \operatorname{conj}(\rho)` in the critical line; it is finite on
+bounded sets; and since {forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion` has order at
+most $`1`, the families $`\operatorname{zetaZeroMult}(\rho) / (1 + \|\rho\|)^2` and
+$`\operatorname{zetaZeroMult}(\rho) (1 + |\operatorname{Re} \rho|) / (1 + \|\rho\|)^2` are summable
+over $`\mathbb{C}`.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.zetaZeroMult`: the zero multiplicity of `completedRiemannZeta`.
+* {forward}`TauCeti.LFunctions.zetaZeroMult`: the zero multiplicity of {name}`completedRiemannZeta`.
 
 ## Main results
 
-* `TauCeti.LFunctions.zetaZeroMult_eq_analyticOrderNatAt`: it is the order of vanishing of
-  `zetaEntireCompletion`.
-* `TauCeti.LFunctions.meromorphicOrderAt_completedRiemannZeta_eq_zetaZeroMult`: it is the
-  meromorphic order of `completedRiemannZeta` away from the two poles.
-* `TauCeti.LFunctions.zetaZeroMult_ne_zero_iff_riemannZeta_eq_zero`: the points of positive
-  multiplicity are the zeros of `riemannZeta` other than the trivial zeros and the pole `1`.
-* `TauCeti.LFunctions.zetaZeroMult_one_sub`, `TauCeti.LFunctions.zetaZeroMult_conj`,
-  `TauCeti.LFunctions.zetaZeroMult_one_sub_conj`: the symmetries of the zero multiset.
-* `TauCeti.LFunctions.summable_zetaZeroMult_smul_one_sub_conj_iff`,
-  `TauCeti.LFunctions.tsum_zetaZeroMult_smul_one_sub_conj`: reindexing a sum over the zeros by
-  the reflection `ρ ↦ 1 - conj ρ`.
-* `TauCeti.LFunctions.re_mem_Ioo_of_zetaZeroMult_ne_zero`: the zeros lie in `0 < Re ρ < 1`.
-* `Bornology.IsBounded.finite_inter_support_zetaZeroMult`: finitely many zeros in a bounded set.
-* `TauCeti.LFunctions.zetaZerosWithinHeight`: the distinct zeros in a closed ordinate window.
-* `TauCeti.LFunctions.sum_zetaZerosWithinHeight_eq_finsum`: the multiplicity-weighted sum over
-  those zeros is the finite-support sum over the corresponding rectangle.
-* `TauCeti.LFunctions.summable_zetaZeroMult_div_one_add_norm_sq`,
-  `TauCeti.LFunctions.summable_zetaZeroMult_mul_one_add_abs_re_div_one_add_norm_sq`: summability
-  of the zeros.
-* `TauCeti.LFunctions.summable_zetaZeroMult_mul_norm_inv_rpow`: the weights `‖ρ‖⁻ᵖ`, `p > 1`, are
-  summable over the zeros, counted with multiplicity.
-* `TauCeti.LFunctions.summable_zetaZeroMult_smul_of_isBigO_rpow`,
-  `TauCeti.LFunctions.summable_zetaZeroMult_smul_of_isBigO`: a family that is `O(‖ρ‖⁻ᵖ)` for some
-  `p > 1`, for instance `O(‖ρ‖⁻²)`, at infinity is summable over the zeros, counted with
-  multiplicity.
-* `TauCeti.LFunctions.conj_finsum_mem_zetaZeroMult_mul`: a multiplicity-weighted sum over a set
-  stable under conjugation, of a function commuting with conjugation, is real.
-* `TauCeti.LFunctions.tendsto_finsum_norm_le_of_hasSum`,
-  `TauCeti.LFunctions.tendsto_finsum_norm_le_zetaZeroMult_mul`: sums over the zeros in the discs
-  `‖ρ‖ ≤ T` tend, as `T → ∞`, to the sum over all zeros; for a function commuting with
-  conjugation, the weighted sums tend to the sum of the weighted real parts.
-* `TauCeti.LFunctions.riemannZeta_zeros_summable_ordinate`: the weights
-  `1 / (1 + (Im ρ) ^ 2)` are summable over the zeros of `completedRiemannZeta`, counted with
-  multiplicity.
-* `TauCeti.LFunctions.riemannHypothesis_iff_forall_re_eq_of_zetaZeroMult_ne_zero`: the Riemann
-  hypothesis in terms of the zero multiset.
+* {forward}`TauCeti.LFunctions.zetaZeroMult_eq_analyticOrderNatAt`: it is the order of vanishing of
+  {forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion`.
+* {forward}`TauCeti.LFunctions.meromorphicOrderAt_completedRiemannZeta_eq_zetaZeroMult`: it is the
+  meromorphic order of {name}`completedRiemannZeta` away from the two poles.
+* {forward}`TauCeti.LFunctions.zetaZeroMult_ne_zero_iff_riemannZeta_eq_zero`: the points of positive
+  multiplicity are the zeros of {name}`riemannZeta` other than the trivial zeros and the pole $`1`.
+* {forward}`TauCeti.LFunctions.zetaZeroMult_one_sub`,
+  {forward}`TauCeti.LFunctions.zetaZeroMult_conj`,
+  {forward}`TauCeti.LFunctions.zetaZeroMult_one_sub_conj`: the symmetries of the zero multiset.
+* {forward}`TauCeti.LFunctions.summable_zetaZeroMult_smul_one_sub_conj_iff`,
+  {forward}`TauCeti.LFunctions.tsum_zetaZeroMult_smul_one_sub_conj`: reindexing a sum over the zeros
+  by the reflection $`\rho \mapsto 1 - \operatorname{conj}(\rho)`.
+* {forward}`TauCeti.LFunctions.re_mem_Ioo_of_zetaZeroMult_ne_zero`: the zeros lie in
+  $`0 < \operatorname{Re} \rho < 1`.
+* {forward}`Bornology.IsBounded.finite_inter_support_zetaZeroMult`: finitely many zeros in a bounded
+  set.
+* {forward}`TauCeti.LFunctions.zetaZerosWithinHeight`: the distinct zeros in a closed ordinate
+  window.
+* {forward}`TauCeti.LFunctions.sum_zetaZerosWithinHeight_eq_finsum`: the multiplicity-weighted sum
+  over those zeros is the finite-support sum over the corresponding rectangle.
+* {forward}`TauCeti.LFunctions.summable_zetaZeroMult_div_one_add_norm_sq`,
+  {forward}`TauCeti.LFunctions.summable_zetaZeroMult_mul_one_add_abs_re_div_one_add_norm_sq`:
+  summability of the zeros.
+* {forward}`TauCeti.LFunctions.summable_zetaZeroMult_mul_norm_inv_rpow`: the weights
+  $`\|\rho\|^{-p}`, $`p > 1`, are summable over the zeros, counted with multiplicity.
+* {forward}`TauCeti.LFunctions.summable_zetaZeroMult_smul_of_isBigO_rpow`,
+  {forward}`TauCeti.LFunctions.summable_zetaZeroMult_smul_of_isBigO`: a family that is
+  $`O(\|\rho\|^{-p})` for some $`p > 1`, for instance $`O(\|\rho\|^{-2})`, at infinity is summable
+  over the zeros, counted with multiplicity.
+* {forward}`TauCeti.LFunctions.conj_finsum_mem_zetaZeroMult_mul`: a multiplicity-weighted sum over a
+  set stable under conjugation, of a function commuting with conjugation, is real.
+* {forward}`TauCeti.LFunctions.tendsto_finsum_norm_le_of_hasSum`,
+  {forward}`TauCeti.LFunctions.tendsto_finsum_norm_le_zetaZeroMult_mul`: sums over the zeros in the
+  discs $`\|\rho\| \le T` tend, as $`T \to \infty`, to the sum over all zeros; for a function
+  commuting with conjugation, the weighted sums tend to the sum of the weighted real parts.
+* {forward}`TauCeti.LFunctions.riemannZeta_zeros_summable_ordinate`: the weights
+  $`1 / (1 + (\operatorname{Im} \rho)^2)` are summable over the zeros of
+  {name}`completedRiemannZeta`, counted with multiplicity.
+* {forward}`TauCeti.LFunctions.riemannHypothesis_iff_forall_re_eq_of_zetaZeroMult_ne_zero`: the
+  Riemann hypothesis in terms of the zero multiset.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §11 and §12.
-* E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §11 and §12.
+* E. Bombieri and J. C. Lagarias, _Complements to Li's criterion for the Riemann hypothesis_,
   J. Number Theory 77 (1999), for sums over the zeros weighted by these multiplicities.
 -/
 
@@ -88,17 +100,17 @@ open Complex ComplexConjugate Set
 
 namespace TauCeti.LFunctions
 
-/-- The multiplicity of `ρ` as a zero of the completed Riemann zeta function: the positive part of
-the divisor of `completedRiemannZeta` on `ℂ`. It vanishes at the poles `0` and `1` and at the
-trivial zeros of `riemannZeta`. -/
+/-- The multiplicity of {lean}`ρ` as a zero of the completed Riemann zeta function: the positive
+part of the divisor of {name}`completedRiemannZeta` on $`\mathbb{C}`. It vanishes at the poles $`0`
+and $`1` and at the trivial zeros of {name}`riemannZeta`. -/
 noncomputable def zetaZeroMult (ρ : ℂ) : ℕ :=
   (MeromorphicOn.divisor completedRiemannZeta univ ρ).toNat
 
 theorem zetaZeroMult_def (ρ : ℂ) :
     zetaZeroMult ρ = (MeromorphicOn.divisor completedRiemannZeta univ ρ).toNat := (rfl)
 
-/-- Clearing the poles of `completedRiemannZeta` does not change any zero multiplicity: the zero
-multiplicity is read equally from the divisor of `zetaEntireCompletion`. -/
+/-- Clearing the poles of {name}`completedRiemannZeta` does not change any zero multiplicity: the
+zero multiplicity is read equally from the divisor of {name}`zetaEntireCompletion`. -/
 theorem zetaZeroMult_eq_toNat_divisor_zetaEntireCompletion (ρ : ℂ) :
     zetaZeroMult ρ = (MeromorphicOn.divisor zetaEntireCompletion univ ρ).toNat := by
   rw [zetaZeroMult_def]
@@ -106,7 +118,7 @@ theorem zetaZeroMult_eq_toNat_divisor_zetaEntireCompletion (ρ : ℂ) :
     (riemannZetaData_hasMeromorphicContinuation.toNat_divisor_entireCompletion ρ).symm
 
 /-- The zero multiplicity is the order of vanishing of the entire function
-`zetaEntireCompletion`. -/
+{name}`zetaEntireCompletion`. -/
 theorem zetaZeroMult_eq_analyticOrderNatAt (ρ : ℂ) :
     zetaZeroMult ρ = analyticOrderNatAt zetaEntireCompletion ρ := by
   rw [zetaZeroMult_def]
@@ -114,7 +126,7 @@ theorem zetaZeroMult_eq_analyticOrderNatAt (ρ : ℂ) :
     (riemannZetaData_hasMeromorphicContinuation
       |>.analyticOrderNatAt_entireCompletion_eq_toNat_divisor_completed ρ).symm
 
-/-- Away from the poles at `0` and `1`, the meromorphic order of the completed zeta function
+/-- Away from the poles at $`0` and $`1`, the meromorphic order of the completed zeta function
 is its zero multiplicity. -/
 theorem meromorphicOrderAt_completedRiemannZeta_eq_zetaZeroMult {s : ℂ} (h₀ : s ≠ 0) (h₁ : s ≠ 1) :
     meromorphicOrderAt completedRiemannZeta s = ((zetaZeroMult s : ℤ) : WithTop ℤ) := by
@@ -123,13 +135,13 @@ theorem meromorphicOrderAt_completedRiemannZeta_eq_zetaZeroMult {s : ℂ} (h₀ 
     Int.toNat_of_nonneg (WithTop.untop₀_nonneg.mpr hnonneg)]
   exact (WithTop.coe_untop₀_of_ne_top (meromorphicOrderAt_completedRiemannZeta_ne_top s)).symm
 
-/-- A point has positive zero multiplicity exactly where the divisor of `completedRiemannZeta` is
-positive. -/
+/-- A point has positive zero multiplicity exactly where the divisor of {name}`completedRiemannZeta`
+is positive. -/
 theorem zetaZeroMult_ne_zero_iff {ρ : ℂ} :
     zetaZeroMult ρ ≠ 0 ↔ 0 < MeromorphicOn.divisor completedRiemannZeta univ ρ := by
   rw [zetaZeroMult_def, ne_eq, Int.toNat_eq_zero, not_le]
 
-/-- A point has positive zero multiplicity exactly where `zetaEntireCompletion` vanishes. -/
+/-- A point has positive zero multiplicity exactly where {name}`zetaEntireCompletion` vanishes. -/
 theorem zetaZeroMult_ne_zero_iff_zetaEntireCompletion_eq_zero {ρ : ℂ} :
     zetaZeroMult ρ ≠ 0 ↔ zetaEntireCompletion ρ = 0 := by
   have hf : AnalyticOnNhd ℂ zetaEntireCompletion univ :=
@@ -145,32 +157,34 @@ theorem zetaZeroMult_ne_zero_iff_zetaEntireCompletion_eq_zero {ρ : ℂ} :
   · by_contra hle
     exact h0.1 (by omega) hz
 
-/-- A point has positive zero multiplicity exactly at the zeros of `riemannZeta` that are neither
-trivial zeros `-2(n + 1)` nor the pole `1`, the zeros constrained by `RiemannHypothesis`. -/
+/-- A point has positive zero multiplicity exactly at the zeros of {name}`riemannZeta` that are
+neither trivial zeros $`-2(n + 1)` nor the pole $`1`, the zeros constrained by
+{name}`RiemannHypothesis`. -/
 theorem zetaZeroMult_ne_zero_iff_riemannZeta_eq_zero {ρ : ℂ} :
     zetaZeroMult ρ ≠ 0 ↔ riemannZeta ρ = 0 ∧ (¬∃ n : ℕ, ρ = -2 * (n + 1)) ∧ ρ ≠ 1 := by
   rw [zetaZeroMult_ne_zero_iff, zero_lt_divisor_completedRiemannZeta_iff]
 
-/-- The pole of `completedRiemannZeta` at `0` carries zero multiplicity `0`. -/
+/-- The pole of {name}`completedRiemannZeta` at $`0` carries zero multiplicity $`0`. -/
 @[simp]
 theorem zetaZeroMult_zero : zetaZeroMult 0 = 0 := by
   simp [zetaZeroMult_def, divisor_completedRiemannZeta_zero]
 
-/-- The pole of `completedRiemannZeta` at `1` carries zero multiplicity `0`, although the divisor
-there is `-1`. -/
+/-- The pole of {name}`completedRiemannZeta` at $`1` carries zero multiplicity $`0`, although the
+divisor there is $`-1`. -/
 @[simp]
 theorem zetaZeroMult_one : zetaZeroMult 1 = 0 := by
   simp [zetaZeroMult_def, divisor_completedRiemannZeta_one]
 
-/-- The trivial zeros `-2(n + 1)` of `riemannZeta` carry zero multiplicity `0`. -/
+/-- The trivial zeros $`-2(n + 1)` of {name}`riemannZeta` carry zero multiplicity $`0`. -/
 theorem zetaZeroMult_neg_two_mul_nat_add_one (n : ℕ) : zetaZeroMult (-2 * (n + 1)) = 0 := by
   by_contra h
   exact (zetaZeroMult_ne_zero_iff_riemannZeta_eq_zero.1 h).2.1 ⟨n, rfl⟩
 
 open Filter in
 open scoped Topology in
-/-- Off the poles of the real gamma factor, the completed zeta multiplicity is the analytic order
-of `riemannZeta`. At `1` both sides are zero, with the analytic order taking its default value. -/
+/-- Off the poles of the real gamma factor, the completed zeta multiplicity is the analytic order of
+{name}`riemannZeta`. At $`1` both sides are zero, with the analytic order taking its default value.
+-/
 theorem zetaZeroMult_eq_analyticOrderNatAt_riemannZeta {z : ℂ} (hg : Gammaℝ z ≠ 0) :
     zetaZeroMult z = analyticOrderNatAt riemannZeta z := by
   rcases eq_or_ne z 1 with rfl | h₁
@@ -195,13 +209,14 @@ theorem zetaZeroMult_eq_analyticOrderNatAt_riemannZeta {z : ℂ} (hg : Gammaℝ 
       _ = _ := by simp only [analyticOrderAt_mul hΛ hG, hord, add_zero]
   simpa only [analyticOrderNatAt, hζord] using hΛord
 
-/-- Every point of positive zero multiplicity lies in the open critical strip `0 < Re ρ < 1`. -/
+/-- Every point of positive zero multiplicity lies in the open critical strip
+$`0 < \operatorname{Re} \rho < 1`. -/
 theorem re_mem_Ioo_of_zetaZeroMult_ne_zero {ρ : ℂ} (hρ : zetaZeroMult ρ ≠ 0) :
     ρ.re ∈ Ioo 0 1 :=
   re_mem_Ioo_of_zetaEntireCompletion_eq_zero
     (zetaZeroMult_ne_zero_iff_zetaEntireCompletion_eq_zero.1 hρ)
 
-/-- **The Riemann hypothesis** says exactly that every point of positive zero multiplicity of the
+/-- *The Riemann hypothesis* says exactly that every point of positive zero multiplicity of the
 completed Riemann zeta function lies on the critical line. -/
 theorem riemannHypothesis_iff_forall_re_eq_of_zetaZeroMult_ne_zero :
     RiemannHypothesis ↔ ∀ ρ, zetaZeroMult ρ ≠ 0 → ρ.re = 1 / 2 := by
@@ -210,8 +225,8 @@ theorem riemannHypothesis_iff_forall_re_eq_of_zetaZeroMult_ne_zero :
 
 /-! ### Symmetries -/
 
-/-- The functional equation `Λ(1 - s) = Λ(s)` makes the zero multiset invariant under
-`ρ ↦ 1 - ρ`. -/
+/-- The functional equation $`\Lambda(1 - s) = \Lambda(s)` makes the zero multiset invariant under
+$`\rho \mapsto 1 - \rho`. -/
 @[simp]
 theorem zetaZeroMult_one_sub (ρ : ℂ) : zetaZeroMult (1 - ρ) = zetaZeroMult ρ := by
   have h := riemannZetaData_hasFunctionalEquation.divisor_entireCompletion_one_sub
@@ -220,8 +235,8 @@ theorem zetaZeroMult_one_sub (ρ : ℂ) : zetaZeroMult (1 - ρ) = zetaZeroMult �
   rw [zetaZeroMult_eq_toNat_divisor_zetaEntireCompletion,
     zetaZeroMult_eq_toNat_divisor_zetaEntireCompletion, h]
 
-/-- The conjugation symmetry `Λ(conj s) = conj Λ(s)` makes the zero multiset invariant under
-`ρ ↦ conj ρ`. -/
+/-- The conjugation symmetry $`\Lambda(\operatorname{conj}(s)) = \operatorname{conj}(\Lambda(s))`
+makes the zero multiset invariant under $`\rho \mapsto \operatorname{conj}(\rho)`. -/
 @[simp]
 theorem zetaZeroMult_conj (ρ : ℂ) : zetaZeroMult (conj ρ) = zetaZeroMult ρ := by
   have h := riemannZetaData_hasMeromorphicContinuation.divisor_dual_entireCompletion_conj ρ
@@ -229,12 +244,13 @@ theorem zetaZeroMult_conj (ρ : ℂ) : zetaZeroMult (conj ρ) = zetaZeroMult ρ 
   rw [zetaZeroMult_eq_toNat_divisor_zetaEntireCompletion,
     zetaZeroMult_eq_toNat_divisor_zetaEntireCompletion, h]
 
-/-- The zero multiset is invariant under the reflection `ρ ↦ 1 - conj ρ` in the critical line. -/
+/-- The zero multiset is invariant under the reflection
+$`\rho \mapsto 1 - \operatorname{conj}(\rho)` in the critical line. -/
 theorem zetaZeroMult_one_sub_conj (ρ : ℂ) : zetaZeroMult (1 - conj ρ) = zetaZeroMult ρ := by
   rw [zetaZeroMult_one_sub, zetaZeroMult_conj]
 
 /-- A multiplicity-weighted family over the zeros is summable if and only if its reindexing by the
-reflection `ρ ↦ 1 - conj ρ` in the critical line is. -/
+reflection $`\rho \mapsto 1 - \operatorname{conj}(\rho)` in the critical line is. -/
 theorem summable_zetaZeroMult_smul_one_sub_conj_iff {M : Type*} [AddCommMonoid M]
     [TopologicalSpace M] {f : ℂ → M} :
     (Summable fun ρ ↦ zetaZeroMult ρ • f (1 - conj ρ)) ↔ Summable fun ρ ↦ zetaZeroMult ρ • f ρ := by
@@ -242,8 +258,8 @@ theorem summable_zetaZeroMult_smul_one_sub_conj_iff {M : Type*} [AddCommMonoid M
   simpa only [Function.comp_def, Function.Involutive.coe_toPerm, zetaZeroMult_one_sub_conj] using
     (h.toPerm _).summable_iff (f := fun ρ ↦ zetaZeroMult ρ • f ρ)
 
-/-- Reindexing a multiplicity-weighted sum over the zeros by the reflection `ρ ↦ 1 - conj ρ` in
-the critical line does not change it. -/
+/-- Reindexing a multiplicity-weighted sum over the zeros by the reflection
+$`\rho \mapsto 1 - \operatorname{conj}(\rho)` in the critical line does not change it. -/
 theorem tsum_zetaZeroMult_smul_one_sub_conj {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     (f : ℂ → M) : ∑' ρ, zetaZeroMult ρ • f (1 - conj ρ) = ∑' ρ, zetaZeroMult ρ • f ρ := by
   have h : Function.Involutive fun ρ : ℂ ↦ 1 - conj ρ := fun ρ ↦ by simp
@@ -253,7 +269,7 @@ theorem tsum_zetaZeroMult_smul_one_sub_conj {M : Type*} [AddCommMonoid M] [Topol
 /-! ### Summability -/
 
 /-- The zeros of the completed Riemann zeta function, counted with multiplicity, satisfy
-`∑ zetaZeroMult ρ / (1 + ‖ρ‖)² < ∞`. -/
+$`\sum \operatorname{zetaZeroMult}(\rho) / (1 + \|\rho\|)^2 < \infty`. -/
 theorem summable_zetaZeroMult_div_one_add_norm_sq :
     Summable fun ρ : ℂ ↦ (zetaZeroMult ρ : ℝ) / (1 + ‖ρ‖) ^ 2 := by
   -- The order-one bound gives `∑ m_ρ ‖ρ⁻¹‖² < ∞` over the divisor support of the entire
@@ -277,8 +293,8 @@ theorem summable_zetaZeroMult_div_one_add_norm_sq :
   linarith
 
 /-- The zeros of the completed Riemann zeta function, counted with multiplicity, satisfy
-`∑ zetaZeroMult ρ ‖ρ‖⁻ᵖ < ∞` for every real `p > 1`: their exponent of convergence is at most
-`1`. -/
+$`\sum \operatorname{zetaZeroMult}(\rho) \|\rho\|^{-p} < \infty` for every real $`p > 1`: their
+exponent of convergence is at most $`1`. -/
 theorem summable_zetaZeroMult_mul_norm_inv_rpow {p : ℝ} (hp : 1 < p) :
     Summable fun ρ : ℂ ↦ (zetaZeroMult ρ : ℝ) * ‖ρ‖⁻¹ ^ p := by
   have h := orderLE_zetaEntireCompletion.summable_analyticOrderNatAt_mul_norm_inv_rpow
@@ -290,7 +306,8 @@ theorem summable_zetaZeroMult_mul_norm_inv_rpow {p : ℝ} (hp : 1 < p) :
   simp
 
 /-- The zeros of the completed Riemann zeta function, counted with multiplicity, satisfy
-`∑ zetaZeroMult ρ (1 + |Re ρ|) / (1 + ‖ρ‖)² < ∞`. -/
+$`\sum \operatorname{zetaZeroMult}(\rho) (1 + |\operatorname{Re} \rho|) / (1 + \|\rho\|)^2 < \infty`.
+-/
 theorem summable_zetaZeroMult_mul_one_add_abs_re_div_one_add_norm_sq :
     Summable fun ρ : ℂ ↦ (zetaZeroMult ρ : ℝ) * (1 + |ρ.re|) / (1 + ‖ρ‖) ^ 2 := by
   -- On the support `|Re ρ| < 1`, so each term is at most twice the term of
@@ -305,8 +322,8 @@ theorem summable_zetaZeroMult_mul_one_add_abs_re_div_one_add_norm_sq :
   rw [abs_of_pos h0]
   linarith
 
-/-- The zeros of `completedRiemannZeta`, counted with multiplicity, have summable weights
-`1 / (1 + (Im ρ) ^ 2)`. -/
+/-- The zeros of {name}`completedRiemannZeta`, counted with multiplicity, have summable weights
+$`1 / (1 + (\operatorname{Im} \rho)^2)`. -/
 theorem riemannZeta_zeros_summable_ordinate :
     Summable fun ρ : ℂ ↦
       ((MeromorphicOn.divisor completedRiemannZeta Set.univ ρ).toNat : ℝ) / (1 + ρ.im ^ 2) := by
@@ -338,8 +355,8 @@ theorem Bornology.IsBounded.finite_inter_support_zetaZeroMult {S : Set ℂ}
 
 namespace TauCeti.LFunctions
 
-/-- The nontrivial zeros in the closed ordinate window `[-T, T]`, without repetitions.
-Use `zetaZeroMult` to weight sums over this set. -/
+/-- The nontrivial zeros in the closed ordinate window $`[-T, T]`, without repetitions.
+Use {name}`zetaZeroMult` to weight sums over this set. -/
 noncomputable def zetaZerosWithinHeight (T : ℝ) : Finset ℂ :=
   have h : IsCompact (Icc (0 : ℝ) 1 ×ℂ Icc (-T) T) := isCompact_Icc.reProdIm isCompact_Icc
   h.isBounded.finite_inter_support_zetaZeroMult.toFinset
@@ -368,8 +385,8 @@ theorem sum_zetaZerosWithinHeight_eq_finsum {A : Type*} [AddCommMonoid A] (T : �
     exact ⟨⟨(re_mem_Ioo_of_zetaZeroMult_ne_zero hm).1.le,
       (re_mem_Ioo_of_zetaZeroMult_ne_zero hm).2.le⟩, abs_le.mp hT⟩
 
-/-- A family decaying like `‖ρ‖⁻ᵖ` at infinity, for some real `p > 1`, is summable over the zeros
-of the completed Riemann zeta function, counted with multiplicity. -/
+/-- A family decaying like $`\|\rho\|^{-p}` at infinity, for some real $`p > 1`, is summable over
+the zeros of the completed Riemann zeta function, counted with multiplicity. -/
 theorem summable_zetaZeroMult_smul_of_isBigO_rpow {E : Type*} [NormedAddCommGroup E]
     [CompleteSpace E] {f : ℂ → E} {p : ℝ} (hp : 1 < p)
     (hf : f =O[Bornology.cobounded ℂ] fun ρ ↦ ‖ρ‖⁻¹ ^ p) :
@@ -389,7 +406,7 @@ theorem summable_zetaZeroMult_smul_of_isBigO_rpow {E : Type*} [NormedAddCommGrou
         norm_nsmul_le.trans (by gcongr)
     _ = C * (zetaZeroMult ρ * ‖ρ‖⁻¹ ^ p) := by ring
 
-/-- A family decaying like `‖ρ‖⁻²` at infinity is summable over the zeros of the completed
+/-- A family decaying like $`\|\rho\|^{-2}` at infinity is summable over the zeros of the completed
 Riemann zeta function, counted with multiplicity. -/
 theorem summable_zetaZeroMult_smul_of_isBigO {E : Type*} [NormedAddCommGroup E]
     [CompleteSpace E] {f : ℂ → E} (hf : f =O[Bornology.cobounded ℂ] fun ρ ↦ ρ⁻¹ ^ 2) :
@@ -401,9 +418,9 @@ section DiscLimit
 
 open Filter Topology
 
-/-- Let `S` be a set mapped into itself by complex conjugation, and let `f` commute with
-conjugation. Then the multiplicity-weighted sum of `f` over the zeros in `S` is real: it is its
-own conjugate. -/
+/-- Let {lean}`S` be a set mapped into itself by complex conjugation, and let {lean}`f` commute with
+conjugation. Then the multiplicity-weighted sum of {lean}`f` over the zeros in {lean}`S` is real: it
+is its own conjugate. -/
 theorem conj_finsum_mem_zetaZeroMult_mul {S : Set ℂ} (hS : ∀ z ∈ S, conj z ∈ S) {f : ℂ → ℂ}
     (hf : ∀ z, f (conj z) = conj (f z)) :
     conj (∑ᶠ ρ ∈ S, (zetaZeroMult ρ : ℂ) * f ρ) = ∑ᶠ ρ ∈ S, (zetaZeroMult ρ : ℂ) * f ρ := by
@@ -422,15 +439,16 @@ theorem conj_finsum_mem_zetaZeroMult_mul {S : Set ℂ} (hS : ∀ z ∈ S, conj z
     _ = _ := finsum_mem_eq_of_bijOn conj hbij fun _ _ ↦ rfl
 
 /-- A family vanishing off the zeros of the completed Riemann zeta function has finite support in
-each disc `‖ρ‖ ≤ T`. -/
+each disc $`\|\rho\| \le T`. -/
 theorem finite_setOf_norm_le_inter_support_of_zetaZeroMult {M : Type*} [Zero M] {f : ℂ → M}
     (hf : ∀ ρ, zetaZeroMult ρ = 0 → f ρ = 0) (T : ℝ) :
     ({z : ℂ | ‖z‖ ≤ T} ∩ Function.support f).Finite :=
   (Metric.isBounded_closedBall (x := (0 : ℂ)) (r := T)).finite_inter_support_zetaZeroMult.subset
     fun ρ ⟨hρT, hρ⟩ ↦ ⟨by simpa using hρT, fun hm ↦ hρ (hf ρ hm)⟩
 
-/-- Let `f` vanish off the zeros of the completed Riemann zeta function. If `f` has sum `a`, then
-its sums over the zeros with `‖ρ‖ ≤ T` tend to `a` as `T → ∞`. -/
+/-- Let {lean}`f` vanish off the zeros of the completed Riemann zeta function. If {lean}`f` has sum
+{lean}`a`, then its sums over the zeros with $`\|\rho\| \le T` tend to {lean}`a` as $`T \to \infty`.
+-/
 theorem tendsto_finsum_norm_le_of_hasSum {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     {f : ℂ → M} {a : M} (hf : HasSum f a) (hf₀ : ∀ ρ, zetaZeroMult ρ = 0 → f ρ = 0) :
     Tendsto (fun T : ℝ ↦ ∑ᶠ ρ ∈ {z : ℂ | ‖z‖ ≤ T}, f ρ) atTop (𝓝 a) :=
@@ -438,9 +456,9 @@ theorem tendsto_finsum_norm_le_of_hasSum {M : Type*} [AddCommMonoid M] [Topologi
     (finite_setOf_norm_le_inter_support_of_zetaZeroMult hf₀)
     fun ρ _ ↦ mem_iUnion.2 ⟨‖ρ‖, le_refl ‖ρ‖⟩
 
-/-- Let `h` commute with complex conjugation, and let the multiplicity-weighted real parts of `h`
-be summable over the zeros. Then the multiplicity-weighted sums of `h` over the zeros with
-`‖ρ‖ ≤ T` tend to the sum of those real parts as `T → ∞`. -/
+/-- Let {lean}`h` commute with complex conjugation, and let the multiplicity-weighted real parts of
+{lean}`h` be summable over the zeros. Then the multiplicity-weighted sums of {lean}`h` over the
+zeros with $`\|\rho\| \le T` tend to the sum of those real parts as $`T \to \infty`. -/
 theorem tendsto_finsum_norm_le_zetaZeroMult_mul {h : ℂ → ℂ} (hh : ∀ z, h (conj z) = conj (h z))
     (hs : Summable fun ρ ↦ (zetaZeroMult ρ : ℝ) * (h ρ).re) :
     Tendsto (fun T : ℝ ↦ ∑ᶠ ρ ∈ {z : ℂ | ‖z‖ ≤ T}, (zetaZeroMult ρ : ℂ) * h ρ) atTop

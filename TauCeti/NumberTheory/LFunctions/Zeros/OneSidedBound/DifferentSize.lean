@@ -9,18 +9,25 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.DifferentSize
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Archimedean different bounds in the quadratic cyclotomic tower
 
-After dividing the size of the cyclotomic different generator by `towerDeg s * √d`,
-the remaining logarithmic error depends only on derivatives at level `q₀`, independently of
-`s` and the infinite place. This is the factorization used in
-`New.Parameters.exists_abs_log_le_and_apply_deltaE_eq` of lsernau/grh-lean (`72fead1`).
+After dividing the size of the cyclotomic different generator by
+$`\operatorname{towerDeg}(s) \cdot \sqrt{d}`, the remaining logarithmic error depends only on
+derivatives at level $`q_0`, independently of $`s` and the infinite place. This is the factorization
+used in [New.Parameters.exists\_abs\_log\_le\_and\_apply\_deltaE\_eq][ChosenPlaces-354] of
+lsernau/grh-lean (commit 72fead1).
 
-At the scale `2^s ≍ x^11`, the factor `3 l₀(s)` in the tower degree costs only `O(log x)`,
-so the different expression has size between `x^10` and `x^12` at every complex embedding,
-uniformly in the tower level. This is the interval in `New.Data.hasLogBound_deltaE` in
-`grh/src/New/Derivatives/Field/ChosenPlaces.lean` of the same formalization.
+At the scale $`2^s \asymp x^{11}`, the factor $`3 l_0(s)` in the tower degree costs only
+$`O(\log x)`, so the different expression has size between $`x^{10}` and $`x^{12}` at every complex
+embedding, uniformly in the tower level. This is the interval in the source's lemma giving the
+logarithmic bound on deltaE in
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Field/ChosenPlaces.lean)
+of the same formalization.
+
+[ChosenPlaces-354]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean#L354
 -/
 
 public section
@@ -29,8 +36,9 @@ open Filter NumberField NumberField.IsCMField Polynomial Real Set
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- For a generator in cyclotomic-derivative form, the placewise logarithmic error after
-removing the scale `towerDeg s * √d` is bounded by the cyclotomic contribution at `q₀`. -/
+/-- For a generator in cyclotomic-derivative form, the placewise logarithmic error after removing
+the scale $`\operatorname{towerDeg}(s) \cdot \sqrt{d}` is bounded by the cyclotomic contribution at
+{name}`q₀`. -/
 theorem exists_pos_apply_different_generator (P : Parameters) (s : ℕ) {E : Type*}
     [Field E] [CharZero E] [IsCMField E] [Algebra.IsIntegral ℚ E]
     (v : InfinitePlace E) {ζ u b δ : E}
@@ -76,9 +84,9 @@ private theorem towerDeg_bounds {x : ℝ} (hx : 2 ≤ x) {s : ℕ}
       mul_le_mul hternary hhi (by positivity) ((by positivity : 0 ≤ 3 * (l₀ s : ℝ)).trans hternary)
     _ = _ := by ring
 
-/-- At all sufficiently large `x`, for any exponent with `x^11 ≤ 2^s ≤ 4^11 x^11`, the
+/-- At all sufficiently large $`x`, for any exponent with $`x^{11} \le 2^s \le 4^{11} x^{11}`, the
 absolute value of the cyclotomic different factor times the quadratic factor lies in
-`[x^10, x^12]` at every complex embedding. A root-of-unity correction does not affect the
+$`[x^{10}, x^{12}]` at every complex embedding. A root-of-unity correction does not affect the
 bound. The threshold depends only on the fixed base modulus and quadratic prime. -/
 theorem eventually_norm_cyclotomic_different_factor_mem_Icc (P : Parameters) :
     ∀ᶠ x : ℝ in atTop, ∀ {s : ℕ}, x ^ 11 ≤ (2 : ℝ) ^ s → (2 : ℝ) ^ s ≤ 4 ^ 11 * x ^ 11 →

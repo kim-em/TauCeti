@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.NearPairs.Losses
 
+set_option doc.verso true
+
 /-!
 # Small-prime coupling budget for theta derivatives
 
@@ -14,7 +16,8 @@ Split a degree into the two contributions of the coupled copies and the remainde
 by the other six copies. The error from splitting the factorials is absorbed by the logarithmic
 allowance in the near-pair estimate. This leaves a single interval loss per place.
 
-This is the arithmetic comparison in `New.Data.leastValLE_twelve_localPrimeSumTotal_of_le` in
+This is the arithmetic comparison in the source's lemma
+New.Data.leastValLE\_twelve\_localPrimeSumTotal\_of\_le in
 [Cases.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/Cases.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/

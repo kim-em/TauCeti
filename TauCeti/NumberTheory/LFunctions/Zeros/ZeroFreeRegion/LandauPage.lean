@@ -16,19 +16,21 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Principal
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 
+set_option doc.verso true
+
 /-!
 # The Landau–Page inequality for two Dirichlet L-functions
 
 The positivity of the four-character logarithmic derivative at a common level lets us retain
 one real zero of each of two L-functions against a single principal pole. In particular, for
 distinct primitive quadratic characters, the two real zeros cannot both lie in a window about
-`1` of width inversely proportional to the logarithm of the product of their conductors.
+$`1` of width inversely proportional to the logarithm of the product of their conductors.
 
 ## References
 
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, Proposition 7.1(i), especially (23).
-* `DirichletCharacter.re_add_negLogDerivTaylorCoeff_nonneg` for the four-character positivity
+* {name}`DirichletCharacter.re_add_negLogDerivTaylorCoeff_nonneg` for the four-character positivity
   in the form used here at Taylor index zero.
 -/
 
@@ -82,9 +84,9 @@ private theorem exists_inv_sub_add_inv_sub_le_of_pos_real_zeros :
   linarith [(abs_le.mp hprincipal).1, mul_le_mul_of_nonneg_left hlogq hA.le,
     mul_le_mul_of_nonneg_left hlogq hB.le]
 
-/-- At a common level `q`, the reciprocals of the distances from `σ > 1` to two real zeros,
+/-- At a common level $`q`, the reciprocals of the distances from $`\sigma > 1` to two real zeros,
 one from each of two distinct characters, sum to at most the reciprocal of the distance to
-`1` plus `C log q` for an absolute `C`. Only the second character needs to be quadratic. -/
+$`1` plus $`C \log q` for an absolute $`C`. Only the second character needs to be quadratic. -/
 theorem exists_inv_sub_add_inv_sub_le_of_real_zeros :
     ∃ C : ℝ, 0 < C ∧ ∀ {q : ℕ} [NeZero q] {χ ψ : DirichletCharacter ℂ q},
       χ ≠ ψ → ψ.IsQuadratic → ∀ {β γ σ : ℝ},
@@ -138,8 +140,8 @@ private theorem landauPage_contradiction {t β γ E : ℝ} (ht : 0 < t)
   rw [div_eq_mul_inv] at hupper
   linarith [inv_pos.mpr ht]
 
-/-- At a common modulus `q`, two distinct Dirichlet characters, the second quadratic, cannot
-both have real zeros at or above `1 - c / log q` for one absolute `c > 0`. The characters need
+/-- At a common modulus $`q`, two distinct Dirichlet characters, the second quadratic, cannot
+both have real zeros at or above $`1 - c / \log q` for one absolute $`c > 0`. The characters need
 not be primitive. -/
 theorem exists_min_lt_one_sub_div_log_level_of_real_zeros :
     ∃ c : ℝ, 0 < c ∧ ∀ {q : ℕ} [NeZero q] {χ ψ : DirichletCharacter ℂ q}, χ ≠ ψ →
@@ -176,9 +178,9 @@ theorem exists_min_lt_one_sub_div_log_level_of_real_zeros :
   calc C * L * t = C * a := by rw [← hta]; ring
        _ ≤ 1 / 4 := by nlinarith
 
-/-- **Landau–Page two-real-zero inequality.** Two distinct primitive characters, the second
-quadratic, cannot both have real zeros at or above `1 - c / log (q₁ q₂)`, for one absolute
-`c > 0`. Here `q₁` and `q₂` are their conductors, and a pole is not counted as a zero. -/
+/-- *Landau–Page two-real-zero inequality.* Two distinct primitive characters, the second
+quadratic, cannot both have real zeros at or above $`1 - c / \log(q_1(q_2))`, for one absolute
+$`c > 0`. Here $`q_1` and $`q_2` are their conductors, and a pole is not counted as a zero. -/
 theorem exists_min_lt_one_sub_div_log_of_real_zeros :
     ∃ c : ℝ, 0 < c ∧ ∀ {χ ψ : PrimitiveDirichletCharacter}, χ ≠ ψ →
       ψ.character.IsQuadratic → ∀ {β γ : ℝ},

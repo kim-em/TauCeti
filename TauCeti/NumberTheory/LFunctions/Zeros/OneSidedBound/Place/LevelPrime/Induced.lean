@@ -11,40 +11,56 @@ public import TauCeti.NumberTheory.NumberField.CMField.FinitePlace
 import TauCeti.NumberTheory.NumberField.CMField.PadicEmbedding
 import TauCeti.NumberTheory.NumberField.FinitePlace.Padic.Galois
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The places `Σ_N`: conjugates of the primes induced at the level prime
+# The places $`\Sigma_N`: conjugates of the primes induced at the level prime
 
-Fix an embedding `ι : ℂ →+* F` into a normed division ring over `ℚ_[N]`, `N` the level prime.
-For a cyclotomic place label `τ ∈ Φ`, the induced prime `w_τ` of the host `E` consists of the
-integers `x` with `‖ι (τ x)‖ < 1`. The set `Σ_N := {conj w_τ : τ ∈ Φ}` collects their complex
-conjugates.
+Fix an embedding $`\iota`, a ring homomorphism from $`\mathbb{C}` to $`F`, into a normed division
+ring over $`\mathbb{Q}_N`, $`N` the level prime. For a cyclotomic place label $`\tau \in \Phi`, the
+induced prime $`w_{\tau}` of the host $`E` consists of the integers $`x` with
+$`\|\iota (\tau x)\| < 1`. The set $`\Sigma_N := \{\operatorname{conj}(w_{\tau}) : \tau \in \Phi\}`
+collects their complex conjugates.
 
-Since `N` splits completely in `E`, the Galois group acts simply transitively on the primes
-above `N`, so `τ ↦ w_τ` is a bijection from the complex embeddings of `E` onto those primes.
-The embeddings are the labels of `Φ` and their conjugates, and conjugating an embedding
-conjugates its prime. Hence `Σ_N` contains one prime of each conjugate pair above `N`.
+Since $`N` splits completely in $`E`, the Galois group acts simply transitively on the primes above
+$`N`, so $`\tau \mapsto w_{\tau}` is a bijection from the complex embeddings of $`E` onto those
+primes. The embeddings are the labels of $`\Phi` and their conjugates, and conjugating an embedding
+conjugates its prime. Hence $`\Sigma_N` contains one prime of each conjugate pair above $`N`.
 
 ## Main definitions
 
-* `TauCeti.OneSidedBound.AdmissibleData.conjInducedLevelPlaces`: the set `Σ_N`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.conjInducedLevelPlaces`: the set $`\Sigma_N`.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.AdmissibleData.liesOver_of_mem_conjInducedLevelPlaces`,
-  `absNorm_eq_of_mem_conjInducedLevelPlaces` and
-  `valued_levelPrime_eq_exp_neg_one_of_mem_conjInducedLevelPlaces`: every place of `Σ_N` lies
-  above `N`, has residue field with `N` elements, and has `N` as uniformiser.
-* `TauCeti.OneSidedBound.AdmissibleData.liesOver_iff_mem_conjInducedLevelPlaces_or_conjPlace_mem`
-  and `conjPlace_notMem_conjInducedLevelPlaces`: a place lies above `N` iff it or its conjugate
-  lies in `Σ_N`, and `Σ_N` contains no conjugate pair.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.liesOver_of_mem_conjInducedLevelPlaces`,
+  {forward (full := TauCeti.OneSidedBound.AdmissibleData.absNorm_eq_of_mem_conjInducedLevelPlaces)}`absNorm_eq_of_mem_conjInducedLevelPlaces`
+  and
+  {forward (full := TauCeti.OneSidedBound.AdmissibleData.valued_levelPrime_eq_exp_neg_one_of_mem_conjInducedLevelPlaces)}`valued_levelPrime_eq_exp_neg_one_of_mem_conjInducedLevelPlaces`:
+  every place of $`\Sigma_N` lies above $`N`, has residue field with $`N` elements, and has $`N` as
+  uniformiser.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.liesOver_iff_mem_conjInducedLevelPlaces_or_conjPlace_mem`
+  and
+  {forward (full := TauCeti.OneSidedBound.AdmissibleData.conjPlace_notMem_conjInducedLevelPlaces)}`conjPlace_notMem_conjInducedLevelPlaces`:
+  a place lies above $`N` iff it or its conjugate lies in $`\Sigma_N`, and $`\Sigma_N` contains no
+  conjugate pair.
 
 ## References
 
-The definition and results follow `New.Data.nonInducedPlaces` and
-`New.Data.isSplitLevel_nonInducedPlaces` in `grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+The definition and results follow the source's definition
+[New.Data.nonInducedPlaces][SetupAtLevel-34] and the source's instance
+[New.Data.isSplitLevel\_nonInducedPlaces][SetupAtLevel-48] in
+[grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean][SetupAtLevel] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[SetupAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean
+[SetupAtLevel-34]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean#L34
+[SetupAtLevel-48]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean#L48
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -61,15 +77,16 @@ variable {P : Parameters} {C : ℝ≥0} {x : ℕ} (D : AdmissibleData P C x)
 
 local notation "E" => P.hostField (22 * D.e)
 
-/-- The places `Σ_N = {conj w_τ : τ ∈ Φ}`: the complex conjugates of the primes above the level
-prime `N` induced by `ι` at the cyclotomic place labels. -/
+/-- The places $`\Sigma_N = \{\operatorname{conj}(w_{\tau}) : \tau \in \Phi\}`: the complex
+conjugates of the primes above the level prime {name}`N` induced by {lean}`ι` at the cyclotomic
+place labels. -/
 def conjInducedLevelPlaces (ι : ℂ →+* F) : Finset (HeightOneSpectrum (𝓞 E)) := by
   classical
   exact Finset.univ.image fun u ↦ (P.hostPadicPrime (22 * D.e) D.N ι u).conjPlace
 
 variable {D}
 
-/-- A place lies in `Σ_N` exactly when it is the conjugate of an induced prime. -/
+/-- A place lies in $`\Sigma_N` exactly when it is the conjugate of an induced prime. -/
 @[simp]
 theorem mem_conjInducedLevelPlaces_iff {ι : ℂ →+* F} {w : HeightOneSpectrum (𝓞 E)} :
     w ∈ D.conjInducedLevelPlaces ι ↔ ∃ u, (P.hostPadicPrime (22 * D.e) D.N ι u).conjPlace = w := by
@@ -89,21 +106,21 @@ theorem conjPlace_hostPadicPrime (ι : ℂ →+* F) (u : (ZMod (P.q₁ (22 * D.e
   rw [hconj, ← RingHom.comp_assoc,
     RingHom.padicPrime_comp_complexConj, Parameters.hostPadicPrime_def, AlgHom.toRingHom_eq_coe]
 
-/-- **Every place of `Σ_N` lies above `N`.** -/
+/-- *Every place of $`\Sigma_N` lies above {name}`N`.* -/
 theorem liesOver_of_mem_conjInducedLevelPlaces {ι : ℂ →+* F} {w : HeightOneSpectrum (𝓞 E)}
     (hw : w ∈ D.conjInducedLevelPlaces ι) : w.asIdeal.LiesOver (span {(D.N : ℤ)}) := by
   obtain ⟨u, rfl⟩ := mem_conjInducedLevelPlaces_iff.mp hw
   rw [conjPlace_hostPadicPrime]
   infer_instance
 
-/-- **Every place of `Σ_N` has residue field with `N` elements.** -/
+/-- *Every place of $`\Sigma_N` has residue field with {name}`N` elements.* -/
 theorem absNorm_eq_of_mem_conjInducedLevelPlaces {ι : ℂ →+* F}
     {w : HeightOneSpectrum (𝓞 E)}
     (hw : w ∈ D.conjInducedLevelPlaces ι) : absNorm w.asIdeal = D.N := by
   have := liesOver_of_mem_conjInducedLevelPlaces hw
   exact w.asIdeal.absNorm_eq_of_ncard_primesOver_eq_finrank D.ncard_primesOver_levelPrime
 
-/-- **`N` is a uniformiser at every place of `Σ_N`.** -/
+/-- *{name}`N` is a uniformiser at every place of $`\Sigma_N`.* -/
 theorem valued_levelPrime_eq_exp_neg_one_of_mem_conjInducedLevelPlaces
     {ι : ℂ →+* F} {w : HeightOneSpectrum (𝓞 E)}
     (hw : w ∈ D.conjInducedLevelPlaces ι) :
@@ -122,7 +139,7 @@ theorem hostPadicPrime_ne_conjPlace (ι : ℂ →+* F) (u u' : (ZMod (P.q₁ (22
     Parameters.hostEmbeddingSign_hostEmbedding] at this
   exact absurd this (by decide)
 
-/-- **`Σ_N` contains no conjugate pair.** -/
+/-- *$`\Sigma_N` contains no conjugate pair.* -/
 theorem conjPlace_notMem_conjInducedLevelPlaces {ι : ℂ →+* F}
     {w : HeightOneSpectrum (𝓞 E)}
     (hw : w ∈ D.conjInducedLevelPlaces ι) : w.conjPlace ∉ D.conjInducedLevelPlaces ι := by
@@ -132,7 +149,7 @@ theorem conjPlace_notMem_conjInducedLevelPlaces {ι : ℂ →+* F}
   rw [conjPlace_conjPlace] at hu'
   exact hostPadicPrime_ne_conjPlace ι u' u (by rw [← hu', conjPlace_conjPlace])
 
-/-- **A place lies above `N` iff it or its conjugate lies in `Σ_N`.** -/
+/-- *A place lies above {name}`N` iff it or its conjugate lies in $`\Sigma_N`.* -/
 theorem liesOver_iff_mem_conjInducedLevelPlaces_or_conjPlace_mem (ι : ℂ →+* F)
     (w : HeightOneSpectrum (𝓞 E)) :
     w.asIdeal.LiesOver (span {(D.N : ℤ)}) ↔

@@ -7,23 +7,28 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Multiplicity
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.RiemannZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-free region for the zero multiset of the completed Riemann zeta function
 
-The classical zero-free region of de la Vallée Poussin bounds the zeros of `ζ` away from the line
-`Re s = 1`. Since the zero multiset `zetaZeroMult` is invariant under `ρ ↦ 1 - ρ`, the same bound
-holds near the line `Re s = 0`, so the points of positive multiplicity lie in the region
-`c / log (|Im ρ| + 3) ≤ Re ρ ≤ 1 - c / log (|Im ρ| + 3)`.
+The classical zero-free region of de la Vallée Poussin bounds the zeros of $`\zeta` away from the
+line $`\operatorname{Re} s = 1`. Since the zero multiset
+{forward_lean (ns := TauCeti.LFunctions)}`zetaZeroMult` is invariant under $`\rho \mapsto 1 - \rho`,
+the same bound holds near the line $`\operatorname{Re} s = 0`, so the points of positive
+multiplicity lie in the region
+$`c / \log (|\operatorname{Im} \rho| + 3) \le \operatorname{Re} \rho \le 1 - c / \log (|\operatorname{Im} \rho| + 3)`.
 
 ## Main results
 
-* `TauCeti.LFunctions.exists_div_log_le_re_of_zetaZeroMult_ne_zero`: the zero-free region on both
-  sides of the critical strip, for the points of positive zero multiplicity.
+* {forward}`TauCeti.LFunctions.exists_div_log_le_re_of_zetaZeroMult_ne_zero`: the zero-free region
+  on both sides of the critical strip, for the points of positive zero multiplicity.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §13.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §13.
 -/
 
 public section
@@ -32,9 +37,10 @@ open Complex
 
 namespace TauCeti.LFunctions
 
-/-- **The zero-free region on both sides of the critical strip.** There is `c > 0` such that every
-point `ρ` of positive zero multiplicity satisfies
-`c / log (|Im ρ| + 3) ≤ Re ρ ≤ 1 - c / log (|Im ρ| + 3)`. -/
+/-- *The zero-free region on both sides of the critical strip.* There is $`c > 0` such that every
+point $`\rho` of positive zero multiplicity satisfies
+$`c / \log (|\operatorname{Im} \rho| + 3) \le \operatorname{Re} \rho \le 1 - c / \log (|\operatorname{Im} \rho| + 3)`.
+-/
 theorem exists_div_log_le_re_of_zetaZeroMult_ne_zero :
     ∃ c : ℝ, 0 < c ∧ ∀ ρ : ℂ, zetaZeroMult ρ ≠ 0 →
       c / Real.log (|ρ.im| + 3) ≤ ρ.re ∧ ρ.re ≤ 1 - c / Real.log (|ρ.im| + 3) := by

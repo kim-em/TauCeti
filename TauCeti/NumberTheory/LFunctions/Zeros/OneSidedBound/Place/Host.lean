@@ -10,28 +10,41 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.InfinitePlace.Basic
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 
 import TauCeti.Data.ZMod.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic labels of the places of the prime-sum host
 
-The fixed complex inclusion of the host labels its infinite places by the units modulo
-the tower level. A label also determines the representative embedding that extends the
-fixed inclusion of the imaginary quadratic base. Thus a subset of the labels can specify
-infinite places and their embeddings without an extra choice of basepoint. Every complex
-embedding of the host carries a CM sign `hostEmbeddingSign` (`1` when it agrees with the fixed
-inclusion on `P.baseRoot`, and `-1` otherwise), which determines both its value on `P.hostRoot s`
-and whether it equals `P.hostEmbedding s u` or its complex conjugate.
-The embeddings of CM sign `1` form the CM type `hostCMType`, whose member above each place is
-the embedding of the place label (`embedding_hostCMType`), so its members are indexed by the
-labels (`hostCMTypeEquiv`).
+The fixed complex inclusion of the host labels its infinite places by the units modulo the tower
+level. A label also determines the representative embedding that extends the fixed inclusion of the
+imaginary quadratic base. Thus a subset of the labels can specify infinite places and their
+embeddings without an extra choice of basepoint. Every complex embedding of the host carries a CM
+sign {forward (full := TauCeti.OneSidedBound.Parameters.hostEmbeddingSign)}`hostEmbeddingSign` ($`1`
+when it agrees with the fixed inclusion on {name}`TauCeti.OneSidedBound.Parameters.baseRoot` of
+$`P`, and $`-1` otherwise), which determines both its value on
+{name}`TauCeti.OneSidedBound.Parameters.hostRoot` of $`P` at level $`s` and whether it equals
+{name}`TauCeti.OneSidedBound.Parameters.hostEmbedding` of $`P`, $`s` and $`u` or its complex
+conjugate. The embeddings of CM sign $`1` form the CM type
+{forward (full := TauCeti.OneSidedBound.Parameters.hostCMType)}`hostCMType`, whose member above each
+place is the embedding of the place label
+({forward (full := TauCeti.OneSidedBound.Parameters.embedding_hostCMType)}`embedding_hostCMType`),
+so its members are indexed by the labels
+({forward (full := TauCeti.OneSidedBound.Parameters.hostCMTypeEquiv)}`hostCMTypeEquiv`).
 
-The normalization follows `New.Parameters.placeMulEquiv` in
-`New/Reduction/Data/FieldsAndPlaces.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead1`, including the composition convention for the representative embeddings. We use
-`NumberField.InfinitePlace.equivUnitsZMod` to label the places relative to the inclusion.
-The identification of the chosen embeddings of `hostCMType` and the equivalence
-`hostCMTypeEquiv` with the labels follow the approach of TauCetiProject/TauCeti#48932 by
-sqrt-of-2.
+The normalization follows the source's equivalence New.Parameters.placeMulEquiv in
+[New/Reduction/Data/FieldsAndPlaces.lean][FieldsAndPlaces] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1], including the
+composition convention for the representative embeddings. We use
+{name}`NumberField.InfinitePlace.equivUnitsZMod` to label the places relative to the inclusion. The
+identification of the chosen embeddings of
+{forward (full := TauCeti.OneSidedBound.Parameters.hostCMType)}`hostCMType` and the equivalence
+{forward (full := TauCeti.OneSidedBound.Parameters.hostCMTypeEquiv)}`hostCMTypeEquiv` with the
+labels follow the approach of TauCetiProject/TauCeti#48932 by sqrt-of-2.
+
+[FieldsAndPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -43,7 +56,7 @@ namespace TauCeti.OneSidedBound.Parameters
 
 variable (P : Parameters) (s : ℕ)
 
-/-- The infinite places of the host, labeled relative to the fixed inclusion into `ℂ`. -/
+/-- The infinite places of the host, labeled relative to the fixed inclusion into $`\mathbb{C}`. -/
 def hostPlaceEquiv : InfinitePlace (P.hostField s) ≃ (ZMod (P.q₁ s))ˣ :=
   (InfinitePlace.mk (P.hostField s).val.toRingHom).equivUnitsZMod
     (InfinitePlace.isUnramified_iff.mpr (.inr (IsTotallyComplex.isComplex _)))
@@ -92,7 +105,7 @@ theorem hostEmbedding_bijective : Function.Bijective (P.hostEmbedding s) :=
   -- both sides are the place of the inclusion after the same automorphism
   rfl
 
-/-- The reference inclusion is the embedding for the unit label `1`. -/
+/-- The reference inclusion is the embedding for the unit label $`1`. -/
 @[simp] theorem hostEmbedding_one : P.hostEmbedding s 1 = (P.hostField s).val := by
   apply AlgHom.ext
   intro x
@@ -122,19 +135,20 @@ theorem sum_hostEmbedding_eq_trace (x : P.hostField s) :
     MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv, IntermediateField.coe_val,
     IntermediateField.algebraMap_apply]
 
-/-- The CM sign of a complex embedding `σ : P.hostField s →+* ℂ`: `1` if `σ` agrees with the fixed
-complex inclusion on `P.baseRoot`, and `-1` otherwise. -/
+/-- The CM sign of a complex embedding {lean}`σ : P.hostField s →+* ℂ`: $`1` if {lean}`σ` agrees
+with the fixed complex inclusion on {lean}`P.baseRoot`, and $`-1` otherwise. -/
 def hostEmbeddingSign (σ : P.hostField s →+* ℂ) : ℤˣ :=
   if σ (algebraMap P.baseField (P.hostField s) P.baseRoot) = (P.baseRoot : ℂ) then 1 else -1
 
-/-- Definitional unfolding of `hostEmbeddingSign`. -/
+/-- Definitional unfolding of {name}`hostEmbeddingSign`. -/
 theorem hostEmbeddingSign_def (σ : P.hostField s →+* ℂ) :
     P.hostEmbeddingSign s σ =
       if σ (algebraMap P.baseField (P.hostField s) P.baseRoot) = (P.baseRoot : ℂ) then 1
       else -1 := by
   simp [hostEmbeddingSign]
 
-/-- A complex embedding has CM sign `1` iff it agrees with the fixed inclusion on `P.baseRoot`. -/
+/-- A complex embedding has CM sign $`1` iff it agrees with the fixed inclusion on
+{lean}`P.baseRoot`. -/
 theorem hostEmbeddingSign_eq_one_iff (σ : P.hostField s →+* ℂ) :
     P.hostEmbeddingSign s σ = 1 ↔
       σ (algebraMap P.baseField (P.hostField s) P.baseRoot) = (P.baseRoot : ℂ) := by
@@ -143,7 +157,7 @@ theorem hostEmbeddingSign_eq_one_iff (σ : P.hostField s →+* ℂ) :
   · exact ⟨fun _ ↦ h, fun _ ↦ rfl⟩
   · exact ⟨fun h1 ↦ absurd h1 (by decide), fun h' ↦ absurd h' h⟩
 
-/-- Every complex embedding of `P.hostField s` scales `P.baseRoot` by its CM sign. -/
+/-- Every complex embedding of {lean}`P.hostField s` scales {lean}`P.baseRoot` by its CM sign. -/
 theorem apply_baseRoot_eq_hostEmbeddingSign_mul (σ : P.hostField s →+* ℂ) :
     σ (algebraMap P.baseField (P.hostField s) P.baseRoot) =
       ((P.hostEmbeddingSign s σ : ℤ) : ℂ) * (P.baseRoot : ℂ) := by
@@ -159,7 +173,8 @@ theorem apply_baseRoot_eq_hostEmbeddingSign_mul (σ : P.hostField s →+* ℂ) :
     simp only [hostEmbeddingSign_def, hne, ite_false]
     simp [h]
 
-/-- A complex embedding scaling `P.baseRoot` by `ε : ℤˣ` has CM sign `ε`. -/
+/-- A complex embedding scaling {lean}`P.baseRoot` by $`\varepsilon : \mathbb{Z}^x` has CM sign
+{lean}`ε`. -/
 theorem hostEmbeddingSign_eq_of_apply_baseRoot (σ : P.hostField s →+* ℂ) {ε : ℤˣ}
     (h : σ (algebraMap P.baseField (P.hostField s) P.baseRoot) =
       ((ε : ℤ) : ℂ) * (P.baseRoot : ℂ)) :
@@ -168,7 +183,7 @@ theorem hostEmbeddingSign_eq_of_apply_baseRoot (σ : P.hostField s →+* ℂ) {�
     (mul_right_cancel₀ P.coe_baseRoot_ne_zero
       ((P.apply_baseRoot_eq_hostEmbeddingSign_mul s σ).symm.trans h)))
 
-/-- A complex embedding has CM sign `-1` iff it negates `P.baseRoot`. -/
+/-- A complex embedding has CM sign $`-1` iff it negates {lean}`P.baseRoot`. -/
 theorem hostEmbeddingSign_eq_neg_one_iff (σ : P.hostField s →+* ℂ) :
     P.hostEmbeddingSign s σ = -1 ↔
       σ (algebraMap P.baseField (P.hostField s) P.baseRoot) = -(P.baseRoot : ℂ) := by
@@ -179,7 +194,7 @@ theorem hostEmbeddingSign_eq_neg_one_iff (σ : P.hostField s →+* ℂ) :
   · intro h
     exact P.hostEmbeddingSign_eq_of_apply_baseRoot s σ (by simpa using h)
 
-/-- The reference embeddings `P.hostEmbedding s u` all have CM sign `1`. -/
+/-- The reference embeddings {lean}`P.hostEmbedding s u` all have CM sign $`1`. -/
 @[simp] theorem hostEmbeddingSign_hostEmbedding (u : (ZMod (P.q₁ s))ˣ) :
     P.hostEmbeddingSign s (P.hostEmbedding s u) = 1 :=
   (P.hostEmbeddingSign_eq_one_iff s _).mpr ((P.hostEmbedding s u).commutes P.baseRoot)
@@ -192,13 +207,14 @@ theorem hostEmbeddingSign_eq_neg_one_iff (σ : P.hostField s →+* ℂ) :
   exact P.hostEmbeddingSign_eq_of_apply_baseRoot s (ComplexEmbedding.conjugate σ)
     (by simpa [ComplexEmbedding.conjugate_coe_eq, mul_neg, neg_mul] using h1)
 
-/-- Distinct CM signs are negatives of each other, so their product is `-1`. -/
+/-- Distinct CM signs are negatives of each other, so their product is $`-1`. -/
 theorem hostEmbeddingSign_mul_eq_neg_one_of_ne {σ σ' : P.hostField s →+* ℂ}
     (hne : P.hostEmbeddingSign s σ ≠ P.hostEmbeddingSign s σ') :
     P.hostEmbeddingSign s σ * P.hostEmbeddingSign s σ' = -1 := by
   rw [Int.units_ne_iff_eq_neg.mp hne, neg_mul, Int.units_mul_self]
 
-/-- Two complex embeddings with distinct CM signs send `P.baseRoot` to negatives of each other. -/
+/-- Two complex embeddings with distinct CM signs send {lean}`P.baseRoot` to negatives of each
+other. -/
 theorem apply_baseRoot_eq_neg_of_hostEmbeddingSign_ne {σ σ' : P.hostField s →+* ℂ}
     (hne : P.hostEmbeddingSign s σ ≠ P.hostEmbeddingSign s σ') :
     σ (algebraMap P.baseField (P.hostField s) P.baseRoot) =
@@ -207,8 +223,9 @@ theorem apply_baseRoot_eq_neg_of_hostEmbeddingSign_ne {σ σ' : P.hostField s �
     P.apply_baseRoot_eq_hostEmbeddingSign_mul s σ',
     Int.units_ne_iff_eq_neg.mp hne, Units.val_neg, Int.cast_neg, neg_mul]
 
-/-- A complex embedding `σ` of `P.hostField s` with CM sign `1` equals `P.hostEmbedding s u` for
-its place label `u = P.hostPlaceEquiv s (InfinitePlace.mk σ)`. -/
+/-- A complex embedding {lean}`σ` of {lean}`P.hostField s` with CM sign $`1` equals
+{name}`TauCeti.OneSidedBound.Parameters.hostEmbedding` of $`P`, $`s` and $`u` for its place label
+$`u`, namely {lean}`P.hostPlaceEquiv s (InfinitePlace.mk σ)`. -/
 theorem eq_hostEmbedding_of_hostEmbeddingSign_eq_one (σ : P.hostField s →+* ℂ)
     (hσ : P.hostEmbeddingSign s σ = 1) :
     σ = (P.hostEmbedding s (P.hostPlaceEquiv s (InfinitePlace.mk σ))) := by
@@ -222,8 +239,9 @@ theorem eq_hostEmbedding_of_hostEmbeddingSign_eq_one (σ : P.hostField s →+* �
     rw [P.hostEmbeddingSign_conjugate, P.hostEmbeddingSign_hostEmbedding, hσ] at hsign
     exact (by decide : (1 : ℤˣ) ≠ -1) hsign.symm
 
-/-- A complex embedding `σ` of `P.hostField s` with CM sign `-1` equals the complex conjugate of
-`P.hostEmbedding s u` for its place label `u = P.hostPlaceEquiv s (InfinitePlace.mk σ)`. -/
+/-- A complex embedding {lean}`σ` of {lean}`P.hostField s` with CM sign $`-1` equals the complex
+conjugate of $`\operatorname{hostEmbedding}_P(s, u)` for its place label
+$`u`, namely {lean}`P.hostPlaceEquiv s (InfinitePlace.mk σ)`. -/
 theorem eq_conjugate_hostEmbedding_of_hostEmbeddingSign_eq_neg_one (σ : P.hostField s →+* ℂ)
     (hσ : P.hostEmbeddingSign s σ = -1) :
     σ = ComplexEmbedding.conjugate
@@ -235,9 +253,10 @@ theorem eq_conjugate_hostEmbedding_of_hostEmbeddingSign_eq_neg_one (σ : P.hostF
   have hx := congrArg (fun f : P.hostField s →+* ℂ ↦ starRingEnd ℂ (f x)) h
   simpa [ComplexEmbedding.conjugate_coe_eq] using hx
 
-/-- Evaluating a complex embedding `σ : P.hostField s →+* ℂ` on `P.hostRoot s` raises
-`(P.hostRoot s : ℂ)` to the power `ε(σ) · u(σ)` in `ZMod (P.q₁ s)`, where `ε(σ)` is the CM sign
-and `u(σ)` is the place label of `σ`. -/
+/-- Evaluating a complex embedding {lean}`σ : P.hostField s →+* ℂ` on {lean}`P.hostRoot s` raises
+{lean}`(P.hostRoot s : ℂ)` to the power $`\varepsilon(\sigma) \cdot u(\sigma)` in
+{lean}`ZMod (P.q₁ s)`, where $`\varepsilon(\sigma)` is the CM sign and $`u(\sigma)` is the place
+label of {lean}`σ`. -/
 theorem apply_hostRoot_eq_pow (σ : P.hostField s →+* ℂ) :
     σ (P.hostRoot s) =
       (P.hostRoot s : ℂ) ^
@@ -259,10 +278,10 @@ theorem apply_hostRoot_eq_pow (σ : P.hostField s →+* ℂ) :
       (TauCeti.pow_val_neg (P.isPrimitiveRoot_coe_hostRoot s).pow_eq_one
         (u : ZMod (P.q₁ s))).symm
 
-/-! ### The CM type of the host -/
+/-! ## The CM type of the host -/
 
-/-- The CM type of the host: the complex embeddings of CM sign `1`, that is, the embeddings that
-agree with the fixed inclusion on `P.baseRoot`. -/
+/-- The CM type of the host: the complex embeddings of CM sign $`1`, that is, the embeddings that
+agree with the fixed inclusion on {lean}`P.baseRoot`. -/
 def hostCMType : CMType (P.hostField s) where
   carrier := {σ | P.hostEmbeddingSign s σ = 1}
   star_mem_iff' σ := by
@@ -270,7 +289,7 @@ def hostCMType : CMType (P.hostField s) where
       hostEmbeddingSign_conjugate]
     rcases Int.units_eq_one_or (P.hostEmbeddingSign s σ) with h | h <;> simp [h]
 
-/-- An embedding lies in the host CM type iff its CM sign is `1`. -/
+/-- An embedding lies in the host CM type iff its CM sign is $`1`. -/
 @[simp] theorem mem_hostCMType {σ : P.hostField s →+* ℂ} :
     σ ∈ P.hostCMType s ↔ P.hostEmbeddingSign s σ = 1 :=
   Iff.rfl

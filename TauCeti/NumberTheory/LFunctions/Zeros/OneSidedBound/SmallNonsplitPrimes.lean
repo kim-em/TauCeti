@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.NumberTheory.PrimeCounting
 
+set_option doc.verso true
+
 /-!
 # Small nonsplit primes for theta-chain normalization
 
@@ -18,7 +20,8 @@ public section
 
 namespace TauCeti.OneSidedBound
 
-/-- The primes below `X` that are inert or ramified for the Legendre symbol modulo `d`. -/
+/-- The primes below {lean}`X` that are inert or ramified for the Legendre symbol modulo {lean}`d`.
+-/
 def smallNonsplitPrimes (d : ℕ) [Fact d.Prime] (X : ℕ) : Finset Nat.Primes :=
   ((Nat.primesBelow X).filter fun p : ℕ ↦ legendreSym d p ≠ 1).subtype Nat.Prime
 
@@ -28,8 +31,8 @@ cutoff and its Legendre symbol is not one. -/
     p ∈ smallNonsplitPrimes d X ↔ p.val < X ∧ legendreSym d p.val ≠ 1 := by
   exact (Finset.mem_subtype (a := p)).trans (by simp [Nat.mem_primesBelow, p.property])
 
-/-- When `A` covers the primes below `X`, a sum over the normalization primes can be
-computed by filtering the natural-number primes up to `A`. -/
+/-- When {lean}`A` covers the primes below {lean}`X`, a sum over the normalization primes can be
+computed by filtering the natural-number primes up to {lean}`A`. -/
 theorem sum_smallNonsplitPrimes_eq_sum_filter_primesLE {M : Type*} [AddCommMonoid M]
     (d : ℕ) [Fact d.Prime] {X A : ℕ} (hXA : X ≤ A + 1) (f : ℕ → M) :
     (∑ p ∈ smallNonsplitPrimes d X, f p.val) =

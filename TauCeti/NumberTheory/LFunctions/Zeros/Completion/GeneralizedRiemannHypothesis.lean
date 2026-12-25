@@ -12,6 +12,9 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.CriticalLine
 import TauCeti.Analysis.Meromorphic.Divisor
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroReflection
 import TauCeti.NumberTheory.LFunctions.Continued.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Riemann hypothesis for analytic L-function records
@@ -21,13 +24,15 @@ completed function lies on the critical line. It does not constrain poles or rea
 assigned there. Unlike a statement about the divisor, it rejects an identically zero completed
 function, which has infinite order everywhere.
 
-The functional equation reflects orders across the critical line. Thus one can check just the
-right half-plane, using the uncompleted function there when its gamma factor is regular and
-nonzero. The resulting criterion applies to primitive Dirichlet characters, and for the zeta
-record it is equivalent to Mathlib's `RiemannHypothesis`, via `AllOnCriticalLine` for
-`completedRiemannZeta`; for the record of a primitive Dirichlet character `χ` it is
-`TauCeti.DirichletGRH χ`. The dual has the same zero-free right half-planes by
-`AnalyticLFunctionData.dual_completed` and `zeroFreeRightOf_conj_conj_iff`.
+The functional equation reflects orders across the critical line. Thus one can check just the right
+half-plane, using the uncompleted function there when its gamma factor is regular and nonzero. The
+resulting criterion applies to primitive Dirichlet characters, and for the zeta record it is
+equivalent to Mathlib's {name}`RiemannHypothesis`, via
+{name (full := TauCeti.LFunctions.AllOnCriticalLine)}`AllOnCriticalLine` for
+{name}`completedRiemannZeta`; for the record of a primitive Dirichlet character $`\chi` it is
+$`\operatorname{DirichletGRH}(\chi)`. The dual has the same zero-free right half-planes by
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.dual_completed)}`AnalyticLFunctionData.dual_completed`
+and {name (full := TauCeti.zeroFreeRightOf_conj_conj_iff)}`zeroFreeRightOf_conj_conj_iff`.
 -/
 
 public section
@@ -39,7 +44,7 @@ namespace TauCeti.LFunctions.AnalyticLFunctionData
 variable {d : AnalyticLFunctionData}
 
 /-- All zeros of the completed function, read as points of positive meromorphic order, lie on
-`re s = 1 / 2`. This is intended for records with meromorphic continuation. -/
+{forward_lean}`re s = 1 / 2`. This is intended for records with meromorphic continuation. -/
 def GeneralizedRiemannHypothesis (d : AnalyticLFunctionData) : Prop :=
   ∀ s : ℂ, 0 < meromorphicOrderAt d.completed s → s.re = 1 / 2
 
@@ -107,7 +112,7 @@ theorem HasFunctionalEquation.generalizedRiemannHypothesis_iff_zeroFreeRightOf_c
   rw [d.meromorphicOrderAt_continuedL hm,
     (d.meromorphicOrderAt_gammaFactor_eq_zero_iff s).mpr (hγ s hs), sub_zero]
 
-/-- If every gamma shift has real part at least `-1/2`, the uncompleted function is zero-free
+/-- If every gamma shift has real part at least $`-1/2`, the uncompleted function is zero-free
 right of the critical line exactly when the completed function satisfies the hypothesis. -/
 theorem HasFunctionalEquation.generalizedRiemannHypothesis_iff_zeroFreeRightOf_continuedL_of_shifts
     (hfe : d.HasFunctionalEquation) (hm : Meromorphic d.completed)
@@ -121,7 +126,7 @@ end TauCeti.LFunctions.AnalyticLFunctionData
 
 namespace TauCeti.LFunctions
 
-/-- The Riemann hypothesis for the zeta record is Mathlib's `RiemannHypothesis`. -/
+/-- The Riemann hypothesis for the zeta record is Mathlib's {name}`RiemannHypothesis`. -/
 @[simp] theorem riemannZetaData_generalizedRiemannHypothesis_iff :
     riemannZetaData.GeneralizedRiemannHypothesis ↔ RiemannHypothesis := by
   rw [riemannZetaData.generalizedRiemannHypothesis_iff_allOnCriticalLine
@@ -145,7 +150,7 @@ theorem dirichletData_generalizedRiemannHypothesis_iff {N : ℕ} [NeZero N]
   · simp [dirichletData_gammaC]
 
 /-- For a primitive Dirichlet character, the hypothesis of the completed record is
-`TauCeti.DirichletGRH χ`. -/
+{lean}`TauCeti.DirichletGRH χ`. -/
 theorem dirichletData_generalizedRiemannHypothesis_iff_dirichletGRH {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) :
     (dirichletData χ hχ).GeneralizedRiemannHypothesis ↔ DirichletGRH χ := by

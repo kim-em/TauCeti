@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.NormalizationB
 import TauCeti.NumberTheory.Height.LatticeOverPairs.Seminorm
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ShortForms
 
+set_option doc.verso true
+
 /-!
 # Short spanning sets after prime-gain normalization
 
@@ -18,8 +20,10 @@ used at every translate and every complex conjugate. In the twisted lattice on t
 the rational normalizing factor cancels the local prime gains from the projected size
 bound without requiring complex field automorphisms to preserve norms.
 
-This is the spanning-set transfer in `New.Data.span_short_integralRamified_eq_top` in
-`grh/src/New/Reduction/ShortAndEnough.lean` of lsernau/grh-lean at `72fead1`.
+This is the spanning-set transfer in the source's lemma stating that the short integral ramified
+elements span the whole space in
+[grh/src/New/Reduction/ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/ShortAndEnough.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -31,9 +35,9 @@ namespace TauCeti.OneSidedBound
 /-- Suppose a set of integral source vectors spans the source, and its projected images
 satisfy the squared-norm estimate with the prime gains included. After rescaling the maps
 by the inverse gain factor, integral source vectors satisfying the gain-free estimate at
-all translates and all conjugates still span. The exponent has an arbitrary real baseline `H`;
+all translates and all conjugates still span. The exponent has an arbitrary real baseline {lean}`H`;
 in the Poincaré application it is the main amount minus the weighted remainder.
-The term `θ(X) + log N` pays for rounding the prime exponents. -/
+The term $`\theta(X) + \log N` pays for rounding the prime exponents. -/
 theorem span_short_inverseGainFactor_smul_eq_top
     {T C U V ι : Type*} [One T] [Fintype C] [AddCommMonoid U] [Module ℂ U]
     [AddCommMonoid V] [Module ℂ V] {S : T → Type*}

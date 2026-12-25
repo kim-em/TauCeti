@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Complex.FiniteOrder
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite order of an L-function record
@@ -16,9 +19,9 @@ the raw pole-cleared product with its spurious values at poles. For a meromorphi
 continued record this is equivalent to a global exponential-of-power bound. This is the
 growth hypothesis used when applying strip convexity to a pole-cleared L-function.
 
-No particular order bound, such as order at most one, is built into the predicate. An order bound
-on the entire completion forces it to be analytic outside a bounded set
-(`eventually_analyticAt_entireCompletion`).
+No particular order bound, such as order at most one, is built into the predicate. An order bound on
+the entire completion forces it to be analytic outside a bounded set
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.eventually_analyticAt_entireCompletion)}`eventually_analyticAt_entireCompletion`).
 -/
 
 public section
@@ -48,7 +51,7 @@ theorem HasMeromorphicContinuation.isFiniteOrder_iff_exists_bound
       ∀ z, ‖d.entireCompletion z‖ ≤ C * Real.exp (‖z‖ ^ A) :=
   TauCeti.isFiniteOrder_iff_exists_bound h.differentiable_entireCompletion.continuous
 
-/-- **An entire completion of finite order has no poles outside a bounded set**, whether or not
+/-- *An entire completion of finite order has no poles outside a bounded set*, whether or not
 the record has a meromorphic continuation. -/
 theorem eventually_analyticAt_entireCompletion {A : ℝ} (hA : OrderLE d.entireCompletion A) :
     ∀ᶠ z in Bornology.cobounded ℂ, AnalyticAt ℂ d.entireCompletion z :=

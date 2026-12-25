@@ -11,18 +11,21 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LogCard
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GenusBudget
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 
+set_option doc.verso true
+
 /-!
 # The logarithmic cost of projecting theta lifts
 
 In estimates for the group-order-scaled good projector, a uniform bound on squared norms
 of translates costs at most the fourth power of the order of the finite reduction group.
 Summing over target classes introduces one further factor, the number of classes. At the two
-auxiliary primes the product of residue-field sizes is `(p₀ * p₁)^f`, where `f` counts the
+auxiliary primes the product of residue-field sizes is $`(p_0 \cdot p_1)^f`, where $`f` counts the
 infinite places of the cyclotomic host. This gives a common budget for both factors at the
 initial cutoff.
 
-The cost comparison is the one used by `New.Data.normSqAt_goodProjTranslate_le` in
-[`New/UpperBound/Size/ArchimedeanSize.lean` of lsernau/grh-lean][short-proof].
+The cost comparison is the one used by the source's auxiliary lemma bounding the squared norm of a
+good projection translate in [the archimedean size file of
+lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
 -/
@@ -34,10 +37,10 @@ open scoped BigOperators MatrixGroups NNReal
 
 namespace TauCeti.OneSidedBound.AdmissibleData
 
-/-- If the number of classes is at most `exp(x^30)` and the product of auxiliary residue sizes
-is at most `(p₀ * p₁)^f`, the class count and the fourth power of the order of the rank-`r`
-reduction group together cost at most `x^99` in the exponent. Here `r = 3 ^ D.e'` is the
-target rank. The coefficient rings need not be fields. -/
+/-- If the number of classes is at most $`\exp(x^{30})` and the product of auxiliary residue sizes
+is at most $`(p_0 \cdot p_1)^f`, the class count and the fourth power of the order of the rank-$`r`
+reduction group together cost at most $`x^{99}` in the exponent. Here $`r`, which equals
+{lean}`3 ^ D.e'`, is the target rank. The coefficient rings need not be fields. -/
 theorem log_classCount_add_four_mul_log_reductionOrder_le {P : Parameters}
     {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
     {ι : Type*} [Fintype ι] (R : ι → Type*) [∀ i, Semiring (R i)] [∀ i, Finite (R i)]

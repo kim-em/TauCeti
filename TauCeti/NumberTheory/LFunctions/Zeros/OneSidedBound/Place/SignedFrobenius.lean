@@ -16,19 +16,23 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Compositum
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
 import TauCeti.NumberTheory.NumberField.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Signed Frobenius in the quadratic cyclotomic host
 
 Away from the cyclotomic level and the base discriminant, arithmetic Frobenius raises
 roots of unity to the rational prime and acts on the quadratic generator by the Legendre
 symbol. Using the places indexed over the fixed quadratic embedding, the cyclotomic
-label is therefore `χ(p) * p`: when `χ(p) = -1`, complex conjugation accounts for the
+label is therefore $`\chi(p) \cdot p`: when $`\chi(p) = -1`, complex conjugation accounts for the
 change of base embedding and inverts the cyclotomic generator.
 
-The signed coordinates are those of `New.Parameters.frobElem` in
-`grh/src/New/Derivatives/Field/PrimeDecomposition.lean` of lsernau/grh-lean at `72fead1`.
-For the arithmetic Frobenius and the cyclotomic splitting law, see Neukirch,
-*Algebraic Number Theory*, Chapter I, §§9–10.
+The signed coordinates are those of the source's Frobenius element definition
+New.Parameters.frobElem in
+[grh/src/New/Derivatives/Field/PrimeDecomposition.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Field/PrimeDecomposition.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). For the
+arithmetic Frobenius and the cyclotomic splitting law, see Neukirch, _Algebraic Number Theory_,
+Chapter I, §§9–10.
 -/
 
 public section
@@ -93,9 +97,9 @@ private theorem autEquivPow_symm_placeOfInt_mul_complexConj_pow_apply_hostRoot
   · simp [h, hτζ]
   · simp [h, hcζ, hτζ, AlgEquiv.mul_apply]
 
-/-- At a rational prime `p` not dividing the host level or `d`, arithmetic Frobenius is the
-relative automorphism at the label `χ(p) * p`, composed with complex conjugation exactly
-when the quadratic character `χ(p) = (p/d)` is negative. -/
+/-- At a rational prime {lean}`p` not dividing the host level or {name}`d`, arithmetic Frobenius is
+the relative automorphism at the label $`\chi(p) \cdot p`, composed with complex conjugation exactly
+when the quadratic character $`\chi(p) = (p/d)` is negative. -/
 theorem isArithFrobAt_eq_autEquivPow_symm_placeOfInt_mul_complexConj_pow
     (P : Parameters) (s : ℕ) {p : ℕ} [Fact p.Prime]
     (hp : ¬ p ∣ P.q₁ s * P.d) (Q : Ideal (𝓞 (P.hostField s)))

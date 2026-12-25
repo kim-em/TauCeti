@@ -12,45 +12,48 @@ public import TauCeti.NumberTheory.ArithmeticFunction.CompletelyMultiplicative
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.NumberTheory.EulerProduct.ExpLog
 import Mathlib.NumberTheory.LSeries.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L`-series of completely multiplicative functions
+# $`L`-series of completely multiplicative functions
 
-For a completely multiplicative arithmetic function `f : ArithmeticFunction ℂ` and a point `s` of
-absolute convergence of its `L`-series, this file proves the two identities that Mathlib has for
+For a completely multiplicative arithmetic function `f : ArithmeticFunction ℂ` and a point $`s` of
+absolute convergence of its $`L`-series, this file proves the two identities that Mathlib has for
 Dirichlet characters (`DirichletCharacter.LSeries_eq_exp_LSeries`,
 `DirichletCharacter.LSeries_twist_vonMangoldt_eq`):
 
-* the `L`-series of `f` is the exponential of the `L`-series of `n ↦ f n * Λ n / log n`, the
+* the $`L`-series of $`f` is the exponential of the $`L`-series of `n ↦ f n * Λ n / log n`, the
   logarithm of its Euler product, so it does not vanish;
 * to the right of the abscissa of absolute convergence, the negative logarithmic derivative of
-  the `L`-series of `f` is the `L`-series of `n ↦ f n * Λ n`.
+  the $`L`-series of $`f` is the $`L`-series of `n ↦ f n * Λ n`.
 
 The proofs follow Mathlib's for Dirichlet characters
 (`DirichletCharacter.LSeries_eulerProduct_exp_log`,
 `DirichletCharacter.eulerProduct_log_eq_LSeries`, `DirichletCharacter.LSeries_eq_exp_LSeries` and
 `DirichletCharacter.LSeries_twist_vonMangoldt_eq`). Of the properties of a character, they use
-complete multiplicativity and absolute convergence at `s`, which are the hypotheses here, so the
-bound by `1` and the half-plane `1 < re s` are not needed. The Liouville function and
-`n ↦ n ^ (it)` are covered; they are not Dirichlet characters.
+complete multiplicativity and absolute convergence at $`s`, which are the hypotheses here, so the
+bound by $`1` and the half-plane `1 < re s` are not needed. The Liouville function and
+$`n \mapsto n^{it}` are covered; they are not Dirichlet characters.
 
 ## Main results
 
-* `ArithmeticFunction.IsCompletelyMultiplicative.LSeries_eulerProduct_exp_log`: at a point of
-  absolute convergence, `exp (∑' p, -log (1 - f p * p ^ (-s))) = LSeries f s`.
-* `ArithmeticFunction.IsCompletelyMultiplicative.LSeries_ne_zero`: `LSeries f s ≠ 0` at a point
-  of absolute convergence.
-* `ArithmeticFunction.IsCompletelyMultiplicative.eulerProduct_log_eq_LSeries`: at a point of
-  absolute convergence, `∑' p, -log (1 - f p * p ^ (-s))` is the `L`-series of
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.LSeries_eulerProduct_exp_log`: at a point
+  of absolute convergence, `exp (∑' p, -log (1 - f p * p ^ (-s))) = LSeries f s`.
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.LSeries_ne_zero`:
+  {forward_lean}`LSeries f s ≠ 0` at a point of absolute convergence.
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.eulerProduct_log_eq_LSeries`: at a point
+  of absolute convergence, `∑' p, -log (1 - f p * p ^ (-s))` is the $`L`-series of
   `n ↦ f n * Λ n / log n`.
-* `ArithmeticFunction.IsCompletelyMultiplicative.LSeries_eq_exp_LSeries`: the exponential
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.LSeries_eq_exp_LSeries`: the exponential
   identity.
-* `ArithmeticFunction.IsCompletelyMultiplicative.convolution_mul_vonMangoldt`:
-  `(f Λ) ⍟ f = f log`, for every completely multiplicative `f`.
-* `ArithmeticFunction.LSeriesSummable_mul_vonMangoldt`: for every `f : ℕ → ℂ`, the `L`-series of
-  `n ↦ f n * Λ n` converges absolutely to the right of the abscissa of absolute convergence of
-  `f`.
-* `ArithmeticFunction.IsCompletelyMultiplicative.LSeries_mul_vonMangoldt_eq`: the
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.convolution_mul_vonMangoldt`:
+  `(f Λ) ⍟ f = f log`, for every completely multiplicative $`f`.
+* {forward}`ArithmeticFunction.LSeriesSummable_mul_vonMangoldt`: for every
+  $`f : \mathbb{N} \to \mathbb{C}`, the $`L`-series of `n ↦ f n * Λ n` converges absolutely to the
+  right of the abscissa of absolute convergence of $`f`.
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.LSeries_mul_vonMangoldt_eq`: the
   logarithmic-derivative identity.
 -/
 
@@ -61,8 +64,8 @@ open scoped LSeries.notation
 
 namespace ArithmeticFunction
 
-/-- To the right of the abscissa of absolute convergence of `f : ℕ → ℂ`, the `L`-series of
-`n ↦ f n * Λ n` converges absolutely. -/
+/-- To the right of the abscissa of absolute convergence of $`f : \mathbb{N} \to \mathbb{C}`, the
+$`L`-series of `n ↦ f n * Λ n` converges absolutely. -/
 theorem LSeriesSummable_mul_vonMangoldt {f : ℕ → ℂ} {s : ℂ}
     (hs : LSeries.abscissaOfAbsConv f < s.re) : LSeriesSummable (fun n ↦ f n * (Λ n : ℂ)) s := by
   -- The terms are bounded by those of `n ↦ log n * f n`, because `0 ≤ Λ n ≤ log n`.
@@ -76,8 +79,8 @@ namespace IsCompletelyMultiplicative
 
 variable {f : ArithmeticFunction ℂ} {s : ℂ}
 
-/-- The homomorphism `n ↦ f n * n ^ (-s)` of a completely multiplicative `f`: the summand of its
-`L`-series. -/
+/-- The homomorphism `n ↦ f n * n ^ (-s)` of a completely multiplicative {lean}`f`: the summand of
+its $`L`-series. -/
 private noncomputable def lSeriesSummandHom (hf : f.IsCompletelyMultiplicative) (s : ℂ) :
     ℕ →*₀ ℂ where
   toFun n := f n * (n : ℂ) ^ (-s)
@@ -90,7 +93,7 @@ private noncomputable def lSeriesSummandHom (hf : f.IsCompletelyMultiplicative) 
 private theorem lSeriesSummandHom_apply (hf : f.IsCompletelyMultiplicative) (s : ℂ) (n : ℕ) :
     hf.lSeriesSummandHom s n = f n * (n : ℂ) ^ (-s) := rfl
 
-/-- The terms of the `L`-series of a completely multiplicative `f` are the values of the
+/-- The terms of the $`L`-series of a completely multiplicative {lean}`f` are the values of the
 homomorphism `n ↦ f n * n ^ (-s)`. -/
 private theorem term_eq_lSeriesSummandHom (hf : f.IsCompletelyMultiplicative) (s : ℂ) (n : ℕ) :
     LSeries.term f s n = hf.lSeriesSummandHom s n := by
@@ -104,7 +107,7 @@ private theorem summable_norm_lSeriesSummandHom (hf : f.IsCompletelyMultiplicati
     (hs : LSeriesSummable f s) : Summable (‖hf.lSeriesSummandHom s ·‖) := by
   simpa only [← hf.term_eq_lSeriesSummandHom s] using hs.norm
 
-/-- The Euler product of the `L`-series of a completely multiplicative function at a point of
+/-- The Euler product of the $`L`-series of a completely multiplicative function at a point of
 absolute convergence, as the exponential of a sum of logarithms over the primes. The proof is
 adapted from Mathlib's `DirichletCharacter.LSeries_eulerProduct_exp_log`. -/
 theorem LSeries_eulerProduct_exp_log (hf : f.IsCompletelyMultiplicative)
@@ -113,16 +116,16 @@ theorem LSeries_eulerProduct_exp_log (hf : f.IsCompletelyMultiplicative)
   simpa only [LSeries, hf.term_eq_lSeriesSummandHom s, lSeriesSummandHom_apply] using
     EulerProduct.exp_tsum_primes_log_eq_tsum (hf.summable_norm_lSeriesSummandHom hs)
 
-/-- The `L`-series of a completely multiplicative function does not vanish at a point of absolute
+/-- The $`L`-series of a completely multiplicative function does not vanish at a point of absolute
 convergence. -/
 theorem LSeries_ne_zero (hf : f.IsCompletelyMultiplicative) (hs : LSeriesSummable f s) :
     LSeries f s ≠ 0 := by
   rw [← hf.LSeries_eulerProduct_exp_log hs]
   exact exp_ne_zero _
 
-/-- For a completely multiplicative `f` and a point `s` of absolute convergence, the sum over the
-primes of `-log (1 - f p * p ^ (-s))`, the logarithm of the Euler product, is the `L`-series of
-`n ↦ f n * Λ n / log n`. The proof is adapted from Mathlib's
+/-- For a completely multiplicative {lean}`f` and a point {lean}`s` of absolute convergence, the sum
+over the primes of $`-\log(1 - f(p) \cdot p^{-s})`, the logarithm of the Euler product, is the
+$`L`-series of `n ↦ f n * Λ n / log n`. The proof is adapted from Mathlib's
 `DirichletCharacter.eulerProduct_log_eq_LSeries`. -/
 theorem eulerProduct_log_eq_LSeries (hf : f.IsCompletelyMultiplicative)
     (hs : LSeriesSummable f s) :
@@ -164,14 +167,14 @@ theorem eulerProduct_log_eq_LSeries (hf : f.IsCompletelyMultiplicative)
       contrapose hn
       simp [F, vonMangoldt_eq_zero_iff.mpr hn]
 
-/-- For a completely multiplicative `f` and a point `s` of absolute convergence, the `L`-series
-of `f` is the exponential of the `L`-series of `n ↦ f n * Λ n / log n`. -/
+/-- For a completely multiplicative {lean}`f` and a point {lean}`s` of absolute convergence, the
+$`L`-series of {lean}`f` is the exponential of the $`L`-series of `n ↦ f n * Λ n / log n`. -/
 theorem LSeries_eq_exp_LSeries (hf : f.IsCompletelyMultiplicative) (hs : LSeriesSummable f s) :
     exp (LSeries (fun n ↦ f n * Λ n / Real.log n) s) = LSeries f s := by
   rw [← hf.eulerProduct_log_eq_LSeries hs, hf.LSeries_eulerProduct_exp_log hs]
 
-/-- For a completely multiplicative `f`, the Dirichlet convolution of `n ↦ f n * Λ n` with `f` is
-`n ↦ f n * log n`, because `∑_{d ∣ n} Λ d = log n`. -/
+/-- For a completely multiplicative {lean}`f`, the Dirichlet convolution of `n ↦ f n * Λ n` with
+{lean}`f` is `n ↦ f n * log n`, because $`\sum_{d \mid n} \Lambda d = \log n`. -/
 theorem convolution_mul_vonMangoldt (hf : f.IsCompletelyMultiplicative) :
     (fun n ↦ f n * (Λ n : ℂ)) ⍟ ⇑f = fun n ↦ f n * Complex.log n := by
   funext n
@@ -185,9 +188,9 @@ theorem convolution_mul_vonMangoldt (hf : f.IsCompletelyMultiplicative) :
   rw [hn]
   ring
 
-/-- For a completely multiplicative `f` and `s` to the right of the abscissa of absolute
-convergence of `f`, the `L`-series of `n ↦ f n * Λ n` is the negative logarithmic derivative of
-the `L`-series of `f`. -/
+/-- For a completely multiplicative {lean}`f` and {lean}`s` to the right of the abscissa of absolute
+convergence of {lean}`f`, the $`L`-series of `n ↦ f n * Λ n` is the negative logarithmic derivative
+of the $`L`-series of {lean}`f`. -/
 theorem LSeries_mul_vonMangoldt_eq (hf : f.IsCompletelyMultiplicative)
     (hs : LSeries.abscissaOfAbsConv f < s.re) :
     LSeries (fun n ↦ f n * (Λ n : ℂ)) s = -deriv (LSeries f) s / LSeries f s := by

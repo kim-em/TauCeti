@@ -10,27 +10,40 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Basic
 
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Hadamard
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard factorization and logarithmic derivative of the completed Riemann zeta function
 
-Combining `orderLE_zetaEntireCompletion`, `zetaEntireCompletion 0 = 1`, nonvanishing on `1 ≤ Re s`
-(`zetaEntireCompletion_ne_zero_of_one_le_re`), and the record-level real-part cancellation theorems
-of `TauCeti.NumberTheory.LFunctions.Zeros.Completion.Hadamard` specializes Hadamard factorization
-and constant-free real-part expansion to twice Riemann's ξ-function `zetaEntireCompletion`:
+Combining
+{name (full := TauCeti.LFunctions.orderLE_zetaEntireCompletion)}`orderLE_zetaEntireCompletion`,
+{forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion 0 = 1`, nonvanishing on
+$`1 \le \operatorname{Re} s`
+({name (full := TauCeti.LFunctions.zetaEntireCompletion_ne_zero_of_one_le_re)}`zetaEntireCompletion_ne_zero_of_one_le_re`),
+and the record-level real-part cancellation theorems of
+{module}`TauCeti.NumberTheory.LFunctions.Zeros.Completion.Hadamard` specializes Hadamard
+factorization and constant-free real-part expansion to twice Riemann's ξ-function
+{forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion`:
 
-* **Hadamard factorization** (`zetaEntireCompletion_hadamard`): `zetaEntireCompletion` factors
-  globally as `exp (a + b * s)` times the multipliable genus-one canonical product over its zeros.
-* **Cancelled real-part expansion** (`re_logDeriv_zetaEntireCompletion_zero`,
-  `re_logDeriv_zetaEntireCompletion_eq_tsum`): `(logDeriv zetaEntireCompletion 0).re =`
-  `-∑' ρ, m_ρ * Re (1 / ρ)`, so off the zeros `Re (logDeriv zetaEntireCompletion s)` equals
-  `∑' ρ, m_ρ * Re (1 / (s - ρ))` with no additive constant.
+* *Hadamard factorization*
+  ({forward (full := TauCeti.LFunctions.zetaEntireCompletion_hadamard)}`zetaEntireCompletion_hadamard`):
+  {forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion` factors globally as
+  $`\exp (a + b \cdot s)` times the multipliable genus-one canonical product over its zeros.
+* *Cancelled real-part expansion*
+  ({forward (full := TauCeti.LFunctions.re_logDeriv_zetaEntireCompletion_zero)}`re_logDeriv_zetaEntireCompletion_zero`,
+  {forward (full := TauCeti.LFunctions.re_logDeriv_zetaEntireCompletion_eq_tsum)}`re_logDeriv_zetaEntireCompletion_eq_tsum`):
+  $`\operatorname{Re}(\operatorname{logDeriv}(\operatorname{zetaEntireCompletion})(0)) =`
+  $`-\sum'_{\rho} m_\rho \cdot \operatorname{Re}(1 / \rho)`, so off the zeros
+  $`\operatorname{Re}(\operatorname{logDeriv}(\operatorname{zetaEntireCompletion})(s))` equals
+  $`\sum'_{\rho} m_\rho \cdot \operatorname{Re}(1 / (s - \rho))` with no additive constant.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §11 and §12.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I* (2006), §10.2 and §11.1.
-* E. C. Titchmarsh, rev. D. R. Heath-Brown, *The Theory of the Riemann Zeta-Function*, 2nd ed.,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §11 and §12.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_ (2006), §10.2 and §11.1.
+* E. C. Titchmarsh, rev. D. R. Heath-Brown, _The Theory of the Riemann Zeta-Function_, 2nd ed.,
   §2.12.
 -/
 
@@ -40,9 +53,10 @@ open Complex
 
 namespace TauCeti.LFunctions
 
-/-- **Hadamard product for `zetaEntireCompletion`.** Twice Riemann's ξ-function factors globally as
-`exp (a + b * s)` times the multipliable genus-one canonical product over its zeros, with
-`exp a = zetaEntireCompletion 0` and `b = logDeriv zetaEntireCompletion 0`. -/
+/-- *Hadamard product for {name}`zetaEntireCompletion`.* Twice Riemann's ξ-function factors globally
+as $`\exp (a + b \cdot s)` times the multipliable genus-one canonical product over its zeros, with
+{forward_lean}`exp a = zetaEntireCompletion 0` and
+{forward_lean}`b = logDeriv zetaEntireCompletion 0`. -/
 theorem zetaEntireCompletion_hadamard :
     ∃ a b : ℂ, exp a = zetaEntireCompletion 0 ∧ b = logDeriv zetaEntireCompletion 0 ∧ ∀ s : ℂ,
       Multipliable (fun ρ : ℂ ↦
@@ -53,8 +67,8 @@ theorem zetaEntireCompletion_hadamard :
           (MeromorphicOn.divisor zetaEntireCompletion Set.univ ρ).toNat :=
   hadamard_of_orderLE_one orderLE_zetaEntireCompletion differentiable_zetaEntireCompletion (by simp)
 
-/-- The real part of the Hadamard linear constant `logDeriv zetaEntireCompletion 0` equals
-`-∑' ρ, m_ρ * Re (1 / ρ)`. -/
+/-- The real part of the Hadamard linear constant {lean}`logDeriv zetaEntireCompletion 0` equals
+$`-\sum'_{\rho} m_\rho \cdot \operatorname{Re}(1 / \rho)`. -/
 theorem re_logDeriv_zetaEntireCompletion_zero :
     (logDeriv zetaEntireCompletion 0).re =
       -∑' ρ : (MeromorphicOn.divisor zetaEntireCompletion Set.univ).support,
@@ -67,8 +81,10 @@ theorem re_logDeriv_zetaEntireCompletion_zero :
       rw [riemannZetaData_entireCompletion]
       exact zetaEntireCompletion_ne_zero_of_one_le_re hz)
 
-/-- Cancelled real-part partial-fraction expansion of `logDeriv zetaEntireCompletion` off the
-zeros: `Re (logDeriv zetaEntireCompletion s) = ∑' ρ, m_ρ * Re (1 / (s - ρ))`. -/
+/-- Cancelled real-part partial-fraction expansion of {lean}`logDeriv zetaEntireCompletion` off the
+zeros:
+$`\operatorname{Re}(\operatorname{logDeriv}(\operatorname{zetaEntireCompletion})(s)) = \sum'_{\rho} m_\rho \cdot \operatorname{Re}(1 / (s - \rho))`.
+-/
 theorem re_logDeriv_zetaEntireCompletion_eq_tsum {s : ℂ} (hs : zetaEntireCompletion s ≠ 0) :
     (logDeriv zetaEntireCompletion s).re =
       ∑' ρ : (MeromorphicOn.divisor zetaEntireCompletion Set.univ).support,

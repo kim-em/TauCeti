@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.Algebra.Order.Floor.Semiring
 import TauCeti.Algebra.Order.Floor.Semifield
 
+set_option doc.verso true
+
 /-!
 # Large inert primes in theta jet estimates
 
@@ -19,9 +21,11 @@ dividing leaves room for incoming couplings. Subtracting the resulting coupling 
 from the factorial valuation costs at most twice the valuation of the cutback interval, in
 addition to the local prime sum.
 
-The coupling multiplicities and the estimate follow `New.Data.padicValNat_factorial_sub_min_le`
-and `New.Data.powerDegree_add_partnerDegree_le_of_k_lt` in
-`grh/src/New/Derivatives/Sharpness/Cases.lean` of lsernau/grh-lean (`72fead1`).
+The coupling multiplicities and the estimate follow the source's factorial-valuation lemma
+(padicValNat of a factorial minus a minimum) and the source's degree bound for the power degree plus
+the partner degree in
+[grh/src/New/Derivatives/Sharpness/Cases.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/Cases.lean)
+of lsernau/grh-lean (commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -30,10 +34,10 @@ open scoped Nat
 
 namespace TauCeti.OneSidedBound
 
-/-- At an inert prime, remove `min ((l - n) / p) l'` couplings from the factorial valuation,
-where `l'` is the degree at the first partner. If the quotient fits in the cutback `n`, the
-remaining valuation is bounded by the local prime sum and twice the valuation of the product
-of the `n` integers following `l - n`. -/
+/-- At an inert prime, remove {lean}`min ((l - n) / p) l'` couplings from the factorial valuation,
+where {lean}`l'` is the degree at the first partner. If the quotient fits in the cutback {lean}`n`,
+the remaining valuation is bounded by the local prime sum and twice the valuation of the product of
+the {lean}`n` integers following $`l - n`. -/
 theorem multiplicity_factorial_sub_min_le {d p n l l' κ : ℕ} [Fact d.Prime] [Fact p.Prime]
     (hinert : legendreSym d p = -1) (hcut : (l - n) / p ≤ n) (hl : l ≤ κ + n)
     {w : ℕ → ℝ} (hw : ∀ a, 0 ≤ w a) (hpartner : w p ≤ l') :
@@ -70,9 +74,10 @@ theorem multiplicity_factorial_sub_min_le {d p n l l' κ : ℕ} [Fact d.Prime] [
   have hsplit' : (multiplicity p l ! : ℝ) ≤ i + 2 * multiplicity p B := by exact_mod_cast hsplit
   exact (sub_le_sub_right hsplit' _).trans (by linarith [hmin.trans hlocal])
 
-/-- The simultaneous large-prime couplings fit in the original degrees. For a permutation
-`σ` of places, `j i = min ((l i - n) / p) (l (σ i))` consumes `p * j i` at `i` and `j i`
-at `σ i`. The condition `(l i - n) / p ≤ n` bounds the incoming degree by the amount reserved. -/
+/-- The simultaneous large-prime couplings fit in the original degrees. For a permutation {lean}`σ`
+of places, $`j(i) = \min((l(i) - n) / p, l(\sigma(i)))` consumes $`p \cdot j(i)` at {lean}`i` and
+$`j(i)` at {lean}`σ i`. The condition {lean}`(l i - n) / p ≤ n` bounds the incoming degree by the
+amount reserved. -/
 theorem mul_min_div_add_min_div_le_of_perm {ι : Type*} (l : ι → ℕ) {σ : Equiv.Perm ι}
     {p n : ℕ} (hcut : ∀ i, (l i - n) / p ≤ n) (i : ι) :
     p * min ((l i - n) / p) (l (σ i)) + min ((l (σ.symm i) - n) / p) (l i) ≤ l i := by
@@ -82,11 +87,11 @@ theorem mul_min_div_add_min_div_le_of_perm {ι : Type*} (l : ι → ℕ) {σ : E
     min_le_min_right _ (hcut (σ.symm i))
   omega
 
-/-- With reservation `n`, each place couples to its first partner with multiplicity
-`j i = min ((l i - n) / p) (l (σ i))`. The incoming and outgoing degrees fit at every place,
+/-- With reservation {lean}`n`, each place couples to its first partner with multiplicity
+$`j(i) = \min((l(i) - n) / p, l(\sigma(i)))`. The incoming and outgoing degrees fit at every place,
 and the sum of the uncoupled factorial valuations is bounded by the total local prime sum
-plus twice the valuation of the cutback intervals. The first-partner permutation `σ` comes
-from `partner p`; the other `partner a` need not be bijective. -/
+plus twice the valuation of the cutback intervals. The first-partner permutation $`\sigma` comes
+from {lean}`partner p`; the other $`\operatorname{partner}(a)` need not be bijective. -/
 theorem large_prime_coupling_budget {ι : Type*} [Fintype ι] {d p n : ℕ}
     [Fact d.Prime] [Fact p.Prime] (hinert : legendreSym d p = -1) (partner : ℕ → ι → ι)
     (hbij : Function.Bijective (partner p)) (κ l : ι → ℕ) (hcut : ∀ i, (l i - n) / p ≤ n)
@@ -106,8 +111,8 @@ theorem large_prime_coupling_budget {ι : Type*} [Fintype ι] {d p n : ℕ}
       multiplicity_factorial_sub_min_le hinert (hcut i) (hle i) (fun _ ↦ Nat.cast_nonneg _) ?_
     simpa only [σ, Equiv.ofBijective_apply, Nat.cast_le] using hpartner (σ i)
 
-/-- The large-prime coupling budget for theta jets whose degrees lie in the `x ^ 42`
-window above their weights: reserving `⌈6b/k⌉` degrees lets the first-partner couplings
+/-- The large-prime coupling budget for theta jets whose degrees lie in the $`x^{42}`
+window above their weights: reserving $`\lceil6b/k\rceil` degrees lets the first-partner couplings
 fit, with the same bound on the uncoupled factorial valuations. -/
 theorem large_prime_coupling_budget_of_near_weights {ι : Type*} [Fintype ι] {d p k b x : ℕ}
     [Fact d.Prime] [Fact p.Prime] (hinert : legendreSym d p = -1) (hk : 0 < k) (hkp : k ≤ p)

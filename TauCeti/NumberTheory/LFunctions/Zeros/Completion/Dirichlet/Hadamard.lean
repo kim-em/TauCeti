@@ -17,70 +17,88 @@ public import TauCeti.Analysis.Complex.Hadamard.RealPart
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Growth
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.LogDeriv
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard factorization and retained-zero inequalities for Dirichlet L-functions
 
-Let `χ` be a primitive Dirichlet character modulo `N`, and write
-`Λ₀ = (dirichletData χ hχ).entireCompletion`. For `χ ≠ 1`, `Λ₀` has no poles to clear, while at
-conductor `N = 1` it recovers `zetaEntireCompletion`. In all cases `Λ₀` satisfies `Λ₀ 0 ≠ 0`, has
-growth order at most `1`, has all its zeros inside the open critical strip `0 < Re ρ < 1`, and
-obeys the combined functional and conjugation identity `Λ₀ (1 - z) = ε(χ) * conj (Λ₀ (conj z))`.
-Specializing `TauCeti.hadamard_of_orderLE_one` and the record-level real-part cancellation theorems
-of `TauCeti.NumberTheory.LFunctions.Zeros.Completion.Hadamard` gives:
+Let $`\chi` be a primitive Dirichlet character modulo $`N`, and write
+$`\Lambda_0 = \operatorname{entireCompletion}(\operatorname{dirichletData}(\chi, h\chi))`. For
+$`\chi \ne 1`, $`\Lambda_0` has no poles to clear, while at conductor $`N = 1` it recovers
+{forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion`. In all cases $`\Lambda_0` satisfies
+$`\Lambda_0 0 \ne 0`, has growth order at most $`1`, has all its zeros inside the open critical
+strip $`0 < \operatorname{Re} \rho < 1`, and obeys the combined functional and conjugation identity
+$`\Lambda_0(1 - z) = \varepsilon(\chi) \cdot \operatorname{conj}(\Lambda_0(\operatorname{conj}(z)))`.
+Specializing {name}`TauCeti.hadamard_of_orderLE_one` and the record-level real-part cancellation
+theorems of {module}`TauCeti.NumberTheory.LFunctions.Zeros.Completion.Hadamard` gives:
 
-* **Hadamard factorization** (`dirichletData_entireCompletion_hadamard`): for every primitive `χ`,
-  `Λ₀` factors globally as `exp (a + b * s)` times the multipliable genus-one canonical product over
-  its zeros.
-* **Real-part cancellation** (`re_logDeriv_dirichletData_entireCompletion_zero` and
-  `re_logDeriv_dirichletData_entireCompletion_eq_tsum`): for every primitive `χ` (real or complex),
-  `(logDeriv Λ₀ 0).re = -∑' ρ, m_ρ * (1 / ρ).re`, so off the zeros one has
-  `(logDeriv Λ₀ s).re = ∑' ρ, m_ρ * (1 / (s - ρ)).re` with no additive constant.
-* **The sum through `L'/L`**
-  (`DirichletCharacter.tsum_divisor_mul_re_one_div_sub_eq_re_logDeriv_LFunction_add`): for
-  nonprincipal `χ`, the same sum equals
-  `Re (L'/L)(s, χ) + ½ log N + Re (Γℝ'/Γℝ)(s + κ)`, where `κ` is the parity of `χ`,
-  on the positive half-plane off the zeros.
-* **Retained-zero inequalities** (in `namespace DirichletCharacter`,
-  `sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunction_add`,
-  `analyticOrderNatAt_LFunction_div_sub_le_re_logDeriv_LFunction_add`, and
-  `one_div_sub_le_re_logDeriv_LFunction_add`): for nonprincipal primitive `χ ≠ 1` and `σ ∈ [1, 2]`,
-  every zero summand `m_ρ * Re (1 / (σ - ρ))` is nonnegative and the archimedean logarithmic
-  derivative is bounded in norm by `TauCeti.gammaLogDerivBound` (`C_Γ`), so discarding all zeros
-  outside a chosen finite set `S` (or keeping a single real zero `0 < β`) yields
-  `∑ ρ ∈ S, analyticOrderNatAt χ.LFunction ρ * Re (1 / (σ - ρ)) ≤ Re (L'/L)(σ, χ) + ½ log N + C_Γ`
-  and `1 / (σ - β) ≤ Re (L'/L)(σ, χ) + ½ log N + C_Γ`.
+* *Hadamard factorization*
+  ({forward (full := TauCeti.LFunctions.dirichletData_entireCompletion_hadamard)}`dirichletData_entireCompletion_hadamard`):
+  for every primitive $`\chi`, $`\Lambda_0` factors globally as $`\exp (a + b \cdot s)` times the
+  multipliable genus-one canonical product over its zeros.
+* *Real-part cancellation*
+  ({forward (full := TauCeti.LFunctions.re_logDeriv_dirichletData_entireCompletion_zero)}`re_logDeriv_dirichletData_entireCompletion_zero`
+  and
+  {forward (full := TauCeti.LFunctions.re_logDeriv_dirichletData_entireCompletion_eq_tsum)}`re_logDeriv_dirichletData_entireCompletion_eq_tsum`):
+  for every primitive $`\chi` (real or complex),
+  $`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0, 0)) = -\sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / \rho)`,
+  so off the zeros one has
+  $`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0, s)) = \sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / (s - \rho))`
+  with no additive constant.
+* *The sum through $`L'/L`*
+  ({forward}`DirichletCharacter.tsum_divisor_mul_re_one_div_sub_eq_re_logDeriv_LFunction_add`): for
+  nonprincipal $`\chi`, the same sum equals
+  $`\operatorname{Re} (L'/L)(s, \chi) + \tfrac{1}{2} \log N + \operatorname{Re} (\Gamma_{\mathbb{R}}'/\Gamma_{\mathbb{R}})(s + \kappa)`,
+  where $`\kappa` is the parity of $`\chi`, on the positive half-plane off the zeros.
+* *Retained-zero inequalities* (in the namespace {name}`DirichletCharacter`,
+  {forward (full := DirichletCharacter.sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunction_add)}`sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunction_add`,
+  {forward (full := DirichletCharacter.analyticOrderNatAt_LFunction_div_sub_le_re_logDeriv_LFunction_add)}`analyticOrderNatAt_LFunction_div_sub_le_re_logDeriv_LFunction_add`,
+  and
+  {forward (full := DirichletCharacter.one_div_sub_le_re_logDeriv_LFunction_add)}`one_div_sub_le_re_logDeriv_LFunction_add`):
+  for nonprincipal primitive $`\chi \ne 1` and $`\sigma \in [1, 2]`, every zero summand
+  $`m_{\rho} \cdot \operatorname{Re} (1 / (\sigma - \rho))` is nonnegative and the archimedean
+  logarithmic derivative is bounded in norm by {name}`TauCeti.gammaLogDerivBound` ($`C_{\Gamma}`),
+  so discarding all zeros outside a chosen finite set $`S` (or keeping a single real zero
+  $`0 < \beta`) yields
+  $`\sum_{\rho \in S} \operatorname{analyticOrderNatAt}(L(\chi, \cdot), \rho) \cdot \operatorname{Re}(1 / (\sigma - \rho)) \le \operatorname{Re} (L'/L)(\sigma, \chi) + \tfrac{1}{2} \log N + C_{\Gamma}`
+  and
+  $`1 / (\sigma - \beta) \le \operatorname{Re} (L'/L)(\sigma, \chi) + \tfrac{1}{2} \log N + C_{\Gamma}`.
 
-Dropping outside nonnegative zero terms on `σ ∈ [1, 2]` turns lower bounds on `-Re (L'/L)(σ, χ)`
-(equivalently upper bounds on `Re (L'/L)(σ, χ)`) into quantitative bounds on zeros near `Re s = 1`
-(for zero-free regions and real-zero exclusion), and conversely yields upper bounds on
-`-Re (L'/L)(σ, χ)` from retained zeros.
-In `sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunction_add`, the
-hypothesis `0 < ρ.re` on `S` restricts to the right half-plane where `Λ₀` and `χ.LFunction` share
-the same zero multiplicities, excluding the trivial Gamma-cancelled zero `L(0, χ) = 0` of even
-characters while allowing non-zeros in `S` since they contribute
-`analyticOrderNatAt χ.LFunction ρ = 0`.
+Dropping outside nonnegative zero terms on $`\sigma \in [1, 2]` turns lower bounds on
+$`-\operatorname{Re} (L'/L)(\sigma, \chi)` (equivalently upper bounds on
+$`\operatorname{Re} (L'/L)(\sigma, \chi)`) into quantitative bounds on zeros near
+$`\operatorname{Re} s = 1` (for zero-free regions and real-zero exclusion), and conversely yields
+upper bounds on $`-\operatorname{Re} (L'/L)(\sigma, \chi)` from retained zeros. In
+{forward (full := DirichletCharacter.sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunction_add)}`sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunction_add`,
+the hypothesis $`0 < \operatorname{Re} \rho` on $`S` restricts to the right half-plane where
+$`\Lambda_0` and $`L(\cdot, \chi)` share the same zero multiplicities, excluding the trivial
+Gamma-cancelled zero $`L(0, \chi) = 0` of even characters while allowing non-zeros in $`S` since
+they contribute $`\operatorname{analyticOrderNatAt}(L(\chi, \cdot), \rho) = 0`.
 
-The same cancellation is also stated with the sums over zeros indexed by `ℂ` and weighted by
-`analyticOrderNatAt`, which agrees with the multiplicity of `ρ` as a nontrivial zero of Mathlib's
-`χ.completedLFunction` (`analyticOrderNatAt_dirichletData_entireCompletion`). For nonprincipal
-primitive `χ`, on `0 < Re s` off the zeros of `L(s, χ)`
-(`DirichletCharacter.re_logDeriv_LFunction_add_eq_tsum`),
-`Re (L'/L(s, χ)) + ½ log N + Re (γ'/γ(s, χ)) = ∑' ρ, m_ρ Re (1 / (s - ρ))`, and
-`Re (Λ'/Λ(0, χ)) + ½ log N = -∑' ρ, m_ρ Re (1 / ρ)`
-(`DirichletCharacter.re_logDeriv_completedLFunction_zero_add_eq_neg_tsum`). Dropping nonnegative
-zero terms on `1 ≤ Re s` keeps the exact archimedean term
-(`DirichletCharacter.sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_add_gammaFactor`,
-`DirichletCharacter.re_one_div_sub_le_re_logDeriv_LFunction_add_gammaFactor`), and on `σ ∈ [1, 2]`
-a single complex zero `ρ` with `0 < Re ρ` gives
-`Re (1 / (σ - ρ)) ≤ Re (L'/L)(σ, χ) + ½ log N + C_Γ`
-(`DirichletCharacter.re_one_div_sub_le_re_logDeriv_LFunction_add`).
+The same cancellation is also stated with the sums over zeros indexed by $`\mathbb{C}` and weighted
+by {name}`analyticOrderNatAt`, which agrees with the multiplicity of $`\rho` as a nontrivial zero of
+Mathlib's $`\Lambda(\cdot, \chi)`
+({name (full := TauCeti.LFunctions.analyticOrderNatAt_dirichletData_entireCompletion)}`analyticOrderNatAt_dirichletData_entireCompletion`).
+For nonprincipal primitive $`\chi`, on $`0 < \operatorname{Re} s` off the zeros of $`L(s, \chi)`
+({forward}`DirichletCharacter.re_logDeriv_LFunction_add_eq_tsum`),
+$`\operatorname{Re} (L'/L(s, \chi)) + \tfrac{1}{2} \log N + \operatorname{Re} (\gamma'/\gamma(s, \chi)) = \sum_{\rho} m_{\rho} \operatorname{Re} (1 / (s - \rho))`,
+and
+$`\operatorname{Re} (\Lambda'/\Lambda(0, \chi)) + \tfrac{1}{2} \log N = -\sum_{\rho} m_{\rho} \operatorname{Re} (1 / \rho)`
+({forward}`DirichletCharacter.re_logDeriv_completedLFunction_zero_add_eq_neg_tsum`). Dropping
+nonnegative zero terms on $`1 \le \operatorname{Re} s` keeps the exact archimedean term
+({forward}`DirichletCharacter.sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_add_gammaFactor`,
+{forward}`DirichletCharacter.re_one_div_sub_le_re_logDeriv_LFunction_add_gammaFactor`), and on
+$`\sigma \in [1, 2]` a single complex zero $`\rho` with $`0 < \operatorname{Re} \rho` gives
+$`\operatorname{Re} (1 / (\sigma - \rho)) \le \operatorname{Re} (L'/L)(\sigma, \chi) + \tfrac{1}{2} \log N + C_{\Gamma}`
+({forward}`DirichletCharacter.re_one_div_sub_le_re_logDeriv_LFunction_add`).
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I* (2006), §§10.2 and
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_ (2006), §§10.2 and
   11.1–11.2, Theorem 10.16 and Corollary 10.18, (10.37)–(10.38).
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 12 and 14.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 12 and 14.
 -/
 
 public section
@@ -94,11 +112,12 @@ variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimit
 
 /-! ### Hadamard factorization and real-part cancellation -/
 
-/-- **Hadamard product for primitive Dirichlet completions.** For every primitive Dirichlet
-character `χ`, `(dirichletData χ hχ).entireCompletion` factors globally as `exp (a + b * s)` times
-the multipliable genus-one canonical product over its zeros, with
-`exp a = (dirichletData χ hχ).entireCompletion 0` and
-`b = logDeriv (dirichletData χ hχ).entireCompletion 0`. -/
+/-- *Hadamard product for primitive Dirichlet completions.* For every primitive Dirichlet character
+{lean}`χ`, {lean}`(dirichletData χ hχ).entireCompletion` factors globally as $`\exp (a + b \cdot s)`
+times the multipliable genus-one canonical product over its zeros, with
+$`\exp(a) = \operatorname{entireCompletion}(\operatorname{dirichletData}(\chi, h\chi))(0)` and
+$`b = \operatorname{logDeriv}(\operatorname{entireCompletion}(\operatorname{dirichletData}(\chi, h\chi)), 0)`.
+-/
 theorem dirichletData_entireCompletion_hadamard :
     ∃ a b : ℂ, exp a = (dirichletData χ hχ).entireCompletion 0 ∧
       b = logDeriv (dirichletData χ hχ).entireCompletion 0 ∧ ∀ s : ℂ,
@@ -113,9 +132,10 @@ theorem dirichletData_entireCompletion_hadamard :
     (dirichletData_hasMeromorphicContinuation χ hχ).differentiable_entireCompletion
     (dirichletData_entireCompletion_zero_ne_zero χ hχ)
 
-/-- **Real-part formula for the Hadamard linear constant.** For every primitive Dirichlet character
-`χ` (real or complex), the real part of `logDeriv (dirichletData χ hχ).entireCompletion 0` equals
-`-∑' ρ, m_ρ * Re (1 / ρ)`. -/
+/-- *Real-part formula for the Hadamard linear constant.* For every primitive Dirichlet character
+{lean}`χ` (real or complex), the real part of
+{lean}`logDeriv (dirichletData χ hχ).entireCompletion 0` equals
+$`-\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / \rho)`. -/
 theorem re_logDeriv_dirichletData_entireCompletion_zero :
     (logDeriv (dirichletData χ hχ).entireCompletion 0).re =
       -∑' ρ : (MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion Set.univ).support,
@@ -126,9 +146,9 @@ theorem re_logDeriv_dirichletData_entireCompletion_zero :
     (dirichletData_entireCompletion_orderLE_one χ hχ)
     (fun _ ↦ dirichletData_entireCompletion_ne_zero_of_one_le_re χ hχ)
 
-/-- **Cancelled real-part partial-fraction expansion.** Off the zeros of
-`(dirichletData χ hχ).entireCompletion`, its logarithmic derivative has real part
-`∑' ρ, m_ρ * Re (1 / (s - ρ))`, with no additive constant. -/
+/-- *Cancelled real-part partial-fraction expansion.* Off the zeros of
+{lean}`(dirichletData χ hχ).entireCompletion`, its logarithmic derivative has real part
+$`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))`, with no additive constant. -/
 theorem re_logDeriv_dirichletData_entireCompletion_eq_tsum {s : ℂ}
     (hs : (dirichletData χ hχ).entireCompletion s ≠ 0) :
     (logDeriv (dirichletData χ hχ).entireCompletion s).re =
@@ -142,8 +162,9 @@ theorem re_logDeriv_dirichletData_entireCompletion_eq_tsum {s : ℂ}
 
 /-! ### Partial fractions and positivity -/
 
-/-- **Partial fractions.** Off its zeros, the logarithmic derivative of a primitive
-Dirichlet entire completion is `B(χ) + ∑_ρ m_ρ (1 / (s - ρ) + 1 / ρ)` with `B(χ) = Λ₀'/Λ₀ (0)`. -/
+/-- *Partial fractions.* Off its zeros, the logarithmic derivative of a primitive Dirichlet entire
+completion is $`B(\chi) + \sum_{\rho} m_{\rho} (1 / (s - \rho) + 1 / \rho)` with
+$`B(\chi) = \Lambda_0'/\Lambda_0 (0)`. -/
 theorem logDeriv_dirichletData_entireCompletion_eq_add_tsum {s : ℂ}
     (hs : (dirichletData χ hχ).entireCompletion s ≠ 0) :
     logDeriv (dirichletData χ hχ).entireCompletion s =
@@ -168,7 +189,7 @@ theorem summable_norm_divisor_dirichletData_entireCompletion_mul_one_div_sub_add
     (dirichletData_hasMeromorphicContinuation χ hχ).differentiable_entireCompletion (by norm_num) s
 
 /-- The partial-fraction series of a primitive Dirichlet entire completion converges
-locally uniformly off its zeros to `Λ₀'/Λ₀ - B(χ)`. -/
+locally uniformly off its zeros to $`\Lambda_0'/\Lambda_0 - B(\chi)`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_dirichletData_entireCompletion_sub :
     HasSumLocallyUniformlyOn
       (fun (ρ : (MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion Set.univ).support)
@@ -184,14 +205,15 @@ theorem hasSumLocallyUniformlyOn_logDeriv_dirichletData_entireCompletion_sub :
 
 /-! ### Real parts of the sum over zeros -/
 
-/-- Every zero of `Λ₀` has `|Re ρ| ≤ 1`. -/
+/-- Every zero of $`\Lambda_0` has $`|\operatorname{Re} \rho| \le 1`. -/
 private theorem abs_re_le_one_of_divisor_dirichletData_entireCompletion_pos (ρ : ℂ)
     (hρ : 0 < MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion Set.univ ρ) :
     |ρ.re| ≤ 1 :=
   have h := re_mem_Ioo_of_divisor_dirichletData_entireCompletion_pos χ hχ hρ
   abs_le.mpr ⟨by linarith [h.1], h.2.le⟩
 
-/-- The real parts `m_ρ Re (1 / ρ)` over the zeros form a summable family. -/
+/-- The real parts $`m_{\rho} \operatorname{Re} (1 / \rho)` over the zeros form a summable family.
+-/
 theorem summable_divisor_dirichletData_entireCompletion_mul_re_one_div :
     Summable (fun ρ : (MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion
         Set.univ).support ↦
@@ -201,8 +223,8 @@ theorem summable_divisor_dirichletData_entireCompletion_mul_re_one_div :
     (dirichletData_hasMeromorphicContinuation χ hχ).differentiable_entireCompletion
     (by norm_num) (abs_re_le_one_of_divisor_dirichletData_entireCompletion_pos χ hχ)
 
-/-- The real parts `m_ρ Re (1 / (s - ρ))` form a summable family. The complex terms
-`m_ρ / (s - ρ)` are not absolutely summable. -/
+/-- The real parts $`m_{\rho} \operatorname{Re} (1 / (s - \rho))` form a summable family. The
+complex terms $`m_{\rho} / (s - \rho)` are not absolutely summable. -/
 theorem summable_divisor_dirichletData_entireCompletion_mul_re_one_div_sub (s : ℂ) :
     Summable (fun ρ : (MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion
         Set.univ).support ↦
@@ -212,7 +234,8 @@ theorem summable_divisor_dirichletData_entireCompletion_mul_re_one_div_sub (s : 
     (dirichletData_hasMeromorphicContinuation χ hχ).differentiable_entireCompletion (by norm_num)
     (abs_re_le_one_of_divisor_dirichletData_entireCompletion_pos χ hχ) s
 
-/-- For `1 ≤ Re s`, each weighted summand `m_ρ Re (1 / (s - ρ))` is nonnegative. -/
+/-- For $`1 \le \operatorname{Re} s`, each weighted summand
+$`m_{\rho} \operatorname{Re} (1 / (s - \rho))` is nonnegative. -/
 theorem divisor_dirichletData_entireCompletion_mul_re_one_div_sub_nonneg {s : ℂ}
     (hs : 1 ≤ s.re) (ρ : ℂ) :
     0 ≤ ((MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion Set.univ ρ).toNat : ℝ) *
@@ -220,8 +243,9 @@ theorem divisor_dirichletData_entireCompletion_mul_re_one_div_sub_nonneg {s : �
   divisor_toNat_mul_re_one_div_sub_nonneg fun hρ ↦
     (re_mem_Ioo_of_divisor_dirichletData_entireCompletion_pos χ hχ hρ).2.le.trans hs
 
-/-- For `1 ≤ Re s`, the weighted summand `m_ρ Re (1 / (s - ρ))` at a zero `ρ` is positive, since
-`Re ρ < 1 ≤ Re s`. -/
+/-- For $`1 \le \operatorname{Re} s`, the weighted summand
+$`m_{\rho} \operatorname{Re} (1 / (s - \rho))` at a zero {lean}`ρ` is positive, since
+$`\operatorname{Re} \rho < 1 \le \operatorname{Re} s`. -/
 theorem divisor_dirichletData_entireCompletion_mul_re_one_div_sub_pos {s ρ : ℂ}
     (hs : 1 ≤ s.re)
     (hρ : 0 < MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion Set.univ ρ) :
@@ -230,8 +254,9 @@ theorem divisor_dirichletData_entireCompletion_mul_re_one_div_sub_pos {s ρ : �
   divisor_toNat_mul_re_one_div_sub_pos hρ
     ((re_mem_Ioo_of_divisor_dirichletData_entireCompletion_pos χ hχ hρ).2.trans_le hs)
 
-/-- **Positivity of the sum over zeros.** For `1 ≤ Re s`, `0 ≤ ∑_ρ m_ρ Re (1 / (s - ρ))`, an
-absolutely convergent sum of nonnegative terms. -/
+/-- *Positivity of the sum over zeros.* For $`1 \le \operatorname{Re} s`,
+$`0 \le \sum_{\rho} m_{\rho} \operatorname{Re} (1 / (s - \rho))`, an absolutely convergent sum of
+nonnegative terms. -/
 theorem tsum_divisor_dirichletData_entireCompletion_mul_re_one_div_sub_nonneg
     {s : ℂ} (hs : 1 ≤ s.re) :
     0 ≤ ∑' ρ : (MeromorphicOn.divisor (dirichletData χ hχ).entireCompletion Set.univ).support,
@@ -240,7 +265,8 @@ theorem tsum_divisor_dirichletData_entireCompletion_mul_re_one_div_sub_nonneg
   tsum_nonneg fun ρ ↦
     divisor_dirichletData_entireCompletion_mul_re_one_div_sub_nonneg χ hχ hs ρ
 
-/-- For `1 ≤ Re s`, the real part of `Λ₀'/Λ₀ (s)` is nonnegative. -/
+/-- For $`1 \le \operatorname{Re} s`, the real part of $`\Lambda_0'/\Lambda_0 (s)` is nonnegative.
+-/
 theorem re_logDeriv_dirichletData_entireCompletion_nonneg {s : ℂ}
     (hs : 1 ≤ s.re) : 0 ≤ (logDeriv (dirichletData χ hχ).entireCompletion s).re := by
   rw [re_logDeriv_dirichletData_entireCompletion_eq_tsum χ hχ
@@ -257,8 +283,9 @@ theorem isBounded_re_divisor_support_dirichletData_entireCompletion :
     (dirichletData_hasMeromorphicContinuation χ hχ) (B := 1) fun _ hρ ↦
       (re_mem_Ioo_of_dirichletData_entireCompletion_eq_zero χ hχ hρ).2.le
 
-/-- Absolute summability of `(analyticOrderNatAt Λ₀ ρ) * Re (1 / (s - ρ))` over `ℂ` for a
-primitive Dirichlet entire completion. -/
+/-- Absolute summability of
+$`(\operatorname{analyticOrderNatAt}(\Lambda_0, \rho)) \cdot \operatorname{Re}(1 / (s - \rho))` over
+$`\mathbb{C}` for a primitive Dirichlet entire completion. -/
 theorem summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div_sub
     (s : ℂ) :
     Summable (fun ρ : ℂ ↦
@@ -268,16 +295,18 @@ theorem summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_o
     (dirichletData_entireCompletion_orderLE_one χ hχ) (by norm_num)
     (isBounded_re_divisor_support_dirichletData_entireCompletion χ hχ) s
 
-/-- Signed summability of `(analyticOrderNatAt Λ₀ ρ) * Re (1 / (s - ρ))` over `ℂ` for a primitive
-Dirichlet entire completion. -/
+/-- Signed summability of
+$`(\operatorname{analyticOrderNatAt}(\Lambda_0, \rho)) \cdot \operatorname{Re}(1 / (s - \rho))` over
+$`\mathbb{C}` for a primitive Dirichlet entire completion. -/
 theorem summable_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div_sub (s : ℂ) :
     Summable (fun ρ : ℂ ↦
       (analyticOrderNatAt (dirichletData χ hχ).entireCompletion ρ : ℝ) * (1 / (s - ρ)).re) :=
   (summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div_sub χ hχ
     s).of_norm
 
-/-- Absolute summability of `(analyticOrderNatAt Λ₀ ρ) * Re (1 / ρ)` over `ℂ` for a primitive
-Dirichlet entire completion. -/
+/-- Absolute summability of
+$`(\operatorname{analyticOrderNatAt}(\Lambda_0, \rho)) \cdot \operatorname{Re}(1 / \rho)` over
+$`\mathbb{C}` for a primitive Dirichlet entire completion. -/
 theorem summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div :
     Summable (fun ρ : ℂ ↦
       ‖(analyticOrderNatAt (dirichletData χ hχ).entireCompletion ρ : ℝ) * (1 / ρ).re‖) :=
@@ -286,15 +315,18 @@ theorem summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_o
     (dirichletData_entireCompletion_orderLE_one χ hχ) (by norm_num)
     (isBounded_re_divisor_support_dirichletData_entireCompletion χ hχ)
 
-/-- Signed summability of `(analyticOrderNatAt Λ₀ ρ) * Re (1 / ρ)` over `ℂ` for a primitive
-Dirichlet entire completion. -/
+/-- Signed summability of
+$`(\operatorname{analyticOrderNatAt}(\Lambda_0, \rho)) \cdot \operatorname{Re}(1 / \rho)` over
+$`\mathbb{C}` for a primitive Dirichlet entire completion. -/
 theorem summable_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div :
     Summable (fun ρ : ℂ ↦
       (analyticOrderNatAt (dirichletData χ hχ).entireCompletion ρ : ℝ) * (1 / ρ).re) :=
   (summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div χ hχ).of_norm
 
-/-- **Unpaired real-part partial fractions over `ℂ`.** Off the zeros of `Λ₀(s, χ)`,
-`(logDeriv Λ₀ s).re = ∑' ρ : ℂ, m_ρ Re (1 / (s - ρ))` with `m_ρ = analyticOrderNatAt Λ₀ ρ`. -/
+/-- *Unpaired real-part partial fractions over $`\mathbb{C}`.* Off the zeros of
+$`\Lambda_0(s, \chi)`,
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0, s)) = \sum_{\rho \in \mathbb{C}} m_{\rho} \operatorname{Re} (1 / (s - \rho))`
+with $`m_{\rho} = \operatorname{analyticOrderNatAt}(\Lambda_0, \rho)`. -/
 theorem re_logDeriv_dirichletData_entireCompletion {s : ℂ}
     (hs : (dirichletData χ hχ).entireCompletion s ≠ 0) :
     (logDeriv (dirichletData χ hχ).entireCompletion s).re =
@@ -306,8 +338,8 @@ theorem re_logDeriv_dirichletData_entireCompletion {s : ℂ}
     (dirichletData_entireCompletion_zero_ne_zero χ hχ)
     (isBounded_re_divisor_support_dirichletData_entireCompletion χ hχ) hs
 
-/-- On `1 ≤ Re s`, any finite sum of zero terms of a primitive Dirichlet entire completion is
-bounded by `(logDeriv Λ₀ s).re`. -/
+/-- On $`1 \le \operatorname{Re} s`, any finite sum of zero terms of a primitive Dirichlet entire
+completion is bounded by $`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0, s))`. -/
 theorem sum_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div_sub_le
     {s : ℂ} (hs : 1 ≤ s.re) (S : Finset ℂ) :
     (∑ ρ ∈ S,
@@ -321,8 +353,10 @@ theorem sum_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div_sub
     (dirichletData_entireCompletion_ne_zero_of_one_le_re χ hχ hs)
     (fun _ hρ ↦ (re_mem_Ioo_of_dirichletData_entireCompletion_eq_zero χ hχ hρ).2.le.trans hs) S
 
-/-- On `1 ≤ Re s`, every zero `ρ` of a primitive Dirichlet entire completion satisfies
-`Re (1 / (s - ρ)) ≤ (logDeriv Λ₀ s).re`. -/
+/-- On $`1 \le \operatorname{Re} s`, every zero {lean}`ρ` of a primitive Dirichlet entire completion
+satisfies
+$`\operatorname{Re} (1 / (s - \rho)) \le \operatorname{Re}(\operatorname{logDeriv}(\Lambda_0, s))`.
+-/
 theorem re_one_div_sub_le_re_logDeriv_dirichletData_entireCompletion
     {ρ : ℂ} (hρ : (dirichletData χ hχ).entireCompletion ρ = 0) {s : ℂ} (hs : 1 ≤ s.re) :
     (1 / (s - ρ)).re ≤ (logDeriv (dirichletData χ hχ).entireCompletion s).re :=
@@ -342,9 +376,10 @@ namespace DirichletCharacter
 
 open TauCeti.LFunctions
 
-/-- **The sum over zeros through `L'/L`.** On the positive half-plane, away from the zeros of
-`L(χ, ·)`, `∑_ρ m_ρ Re (1 / (s - ρ)) = Re (L'/L)(s, χ) + ½ log N + Re (Γℝ'/Γℝ)(s + κ)`, the sum
-running over all zeros of the entire completion with multiplicity. -/
+/-- *The sum over zeros through $`L'/L`.* On the positive half-plane, away from the zeros of
+$`L(\chi, \cdot)`,
+$`\sum_{\rho} m_{\rho} \operatorname{Re} (1 / (s - \rho)) = \operatorname{Re} (L'/L)(s, \chi) + \tfrac{1}{2} \log N + \operatorname{Re} (\Gamma_{\mathbb{R}}'/\Gamma_{\mathbb{R}})(s + \kappa)`,
+the sum running over all zeros of the entire completion with multiplicity. -/
 theorem tsum_divisor_mul_re_one_div_sub_eq_re_logDeriv_LFunction_add
     {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (hne : χ ≠ 1) {s : ℂ}
     (hs : 0 < s.re) (hL : χ.LFunction s ≠ 0) :
@@ -358,11 +393,12 @@ theorem tsum_divisor_mul_re_one_div_sub_eq_re_logDeriv_LFunction_add
     χ.re_logDeriv_dirichletData_entireCompletion hχ hne hL]
   ring
 
-/-- **Finite retained-zero inequality.** For any primitive nonprincipal Dirichlet character `χ` of
-conductor `N` (real or complex), any finite set `S ⊆ {ρ : ℂ | 0 < ρ.re}`, and any `σ ∈ [1, 2]`,
-the multiplicity-weighted sum over `S` satisfies
-`∑ ρ ∈ S, analyticOrderNatAt χ.LFunction ρ * Re (1 / (σ - ρ)) ≤`
-`Re (L'/L)(σ, χ) + ½ log N + TauCeti.gammaLogDerivBound`. -/
+/-- *Finite retained-zero inequality.* For any primitive nonprincipal Dirichlet character {lean}`χ`
+of conductor {lean}`N` (real or complex), any finite set {forward_lean}`S ⊆ {ρ : ℂ | 0 < ρ.re}`, and
+any $`\sigma \in [1, 2]`, the multiplicity-weighted sum over {lean}`S` satisfies
+$`\sum_{\rho \in S} \operatorname{analyticOrderNatAt}(L(\chi, \cdot), \rho) \cdot \operatorname{Re} (1 / (\sigma - \rho)) \le`
+$`\operatorname{Re} (L'/L)(\sigma, \chi) + \tfrac{1}{2} \log N +`
+{name}`TauCeti.gammaLogDerivBound`. -/
 theorem sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunction_add
     {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (hne : χ ≠ 1)
     (S : Finset ℂ) (hS : ∀ ρ ∈ S, 0 < ρ.re) {σ : ℝ} (hσ : σ ∈ Set.Icc 1 2) :
@@ -388,9 +424,10 @@ theorem sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_re_logDeriv_LFunc
     (le_abs_self _).trans ((abs_re_le_norm _).trans (χ.norm_logDeriv_gammaFactor_ofReal_le hσ))
   linarith
 
-/-- **A real zero with its multiplicity.** For a nonprincipal primitive character `χ` modulo `N`,
-real `0 < β` and `1 ≤ σ ≤ 2`, `m_β / (σ - β) ≤ Re (L'/L)(σ, χ) + ½ log N + C_Γ`, where `m_β` is the
-analytic order of `L(χ, ·)` at `β`. -/
+/-- *A real zero with its multiplicity.* For a nonprincipal primitive character {lean}`χ` modulo
+{lean}`N`, real $`0 < \beta` and $`1 \le \sigma \le 2`,
+$`m_{\beta} / (\sigma - \beta) \le \operatorname{Re} (L'/L)(\sigma, \chi) + \tfrac{1}{2} \log N + C_{\Gamma}`,
+where $`m_{\beta}` is the analytic order of $`L(\chi, \cdot)` at {lean}`β`. -/
 theorem analyticOrderNatAt_LFunction_div_sub_le_re_logDeriv_LFunction_add
     {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (hne : χ ≠ 1)
     {β σ : ℝ} (hβ : 0 < β)
@@ -403,9 +440,11 @@ theorem analyticOrderNatAt_LFunction_div_sub_le_re_logDeriv_LFunction_add
   have hre : (1 / ((σ : ℂ) - β)).re = 1 / (σ - β) := by norm_cast
   simpa only [Finset.sum_singleton, hre, ← div_eq_mul_one_div] using h
 
-/-- **One-zero inequality.** For any primitive nonprincipal Dirichlet character `χ` of conductor
-`N` (real or complex), any real zero `0 < β` of `L(·, χ)`, and any `σ ∈ [1, 2]`,
-`1 / (σ - β) ≤ Re (L'/L)(σ, χ) + ½ log N + TauCeti.gammaLogDerivBound`. -/
+/-- *One-zero inequality.* For any primitive nonprincipal Dirichlet character {lean}`χ` of conductor
+{lean}`N` (real or complex), any real zero $`0 < \beta` of $`L(\cdot, \chi)`, and any
+$`\sigma \in [1, 2]`,
+$`1 / (\sigma - \beta) \le \operatorname{Re} (L'/L)(\sigma, \chi) + \tfrac{1}{2} \log N +`
+{name}`TauCeti.gammaLogDerivBound`. -/
 theorem one_div_sub_le_re_logDeriv_LFunction_add {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (hχ : χ.IsPrimitive) (hne : χ ≠ 1) {β σ : ℝ} (hβ : 0 < β) (hzero : χ.LFunction β = 0)
     (hσ : σ ∈ Set.Icc 1 2) :
@@ -424,14 +463,15 @@ theorem one_div_sub_le_re_logDeriv_LFunction_add {N : ℕ} [NeZero N] (χ : Diri
     div_le_div_of_nonneg_right (by exact_mod_cast hm_pos) hσβ.le
   exact hle.trans hsingle
 
-/-! ### Formulas in terms of `DirichletCharacter.LFunction` -/
+/-! ### Formulas in terms of {name}`DirichletCharacter.LFunction` -/
 
 section Formulas
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
-/-- Absolute summability of `(analyticOrderNatAt χ.completedLFunction ρ) * Re (1 / (s - ρ))` over
-`ℂ` for a nonprincipal primitive character `χ`. -/
+/-- Absolute summability of
+$`\operatorname{analyticOrderNatAt}(\Lambda(\cdot, \chi), \rho) \cdot \operatorname{Re} (1 / (s - \rho))`
+over $`\mathbb{C}` for a nonprincipal primitive character {lean}`χ`. -/
 theorem summable_norm_analyticOrderNatAt_completedLFunction_mul_re_one_div_sub
     (hχ : χ.IsPrimitive) (hne : χ ≠ 1) (s : ℂ) :
     Summable (fun ρ : ℂ ↦
@@ -439,32 +479,36 @@ theorem summable_norm_analyticOrderNatAt_completedLFunction_mul_re_one_div_sub
   simpa only [analyticOrderNatAt_dirichletData_entireCompletion χ hχ hne] using
     summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div_sub χ hχ s
 
-/-- Signed summability of `(analyticOrderNatAt χ.completedLFunction ρ) * Re (1 / (s - ρ))` over `ℂ`
-for a nonprincipal primitive character `χ`. -/
+/-- Signed summability of
+$`\operatorname{analyticOrderNatAt}(\Lambda(\cdot, \chi), \rho) \cdot \operatorname{Re} (1 / (s - \rho))`
+over $`\mathbb{C}` for a nonprincipal primitive character {lean}`χ`. -/
 theorem summable_analyticOrderNatAt_completedLFunction_mul_re_one_div_sub
     (hχ : χ.IsPrimitive) (hne : χ ≠ 1) (s : ℂ) :
     Summable (fun ρ : ℂ ↦
       (analyticOrderNatAt χ.completedLFunction ρ : ℝ) * (1 / (s - ρ)).re) :=
   (χ.summable_norm_analyticOrderNatAt_completedLFunction_mul_re_one_div_sub hχ hne s).of_norm
 
-/-- Absolute summability of `(analyticOrderNatAt χ.completedLFunction ρ) * Re (1 / ρ)` over `ℂ` for
-a nonprincipal primitive character `χ`. -/
+/-- Absolute summability of
+$`\operatorname{analyticOrderNatAt}(\Lambda(\cdot, \chi), \rho) \cdot \operatorname{Re} (1 / \rho)`
+over $`\mathbb{C}` for a nonprincipal primitive character {lean}`χ`. -/
 theorem summable_norm_analyticOrderNatAt_completedLFunction_mul_re_one_div
     (hχ : χ.IsPrimitive) (hne : χ ≠ 1) :
     Summable (fun ρ : ℂ ↦ ‖(analyticOrderNatAt χ.completedLFunction ρ : ℝ) * (1 / ρ).re‖) := by
   simpa only [analyticOrderNatAt_dirichletData_entireCompletion χ hχ hne] using
     summable_norm_analyticOrderNatAt_dirichletData_entireCompletion_mul_re_one_div χ hχ
 
-/-- Signed summability of `(analyticOrderNatAt χ.completedLFunction ρ) * Re (1 / ρ)` over `ℂ` for a
-nonprincipal primitive character `χ`. -/
+/-- Signed summability of
+$`\operatorname{analyticOrderNatAt}(\Lambda(\cdot, \chi), \rho) \cdot \operatorname{Re} (1 / \rho)`
+over $`\mathbb{C}` for a nonprincipal primitive character {lean}`χ`. -/
 theorem summable_analyticOrderNatAt_completedLFunction_mul_re_one_div
     (hχ : χ.IsPrimitive) (hne : χ ≠ 1) :
     Summable (fun ρ : ℂ ↦ (analyticOrderNatAt χ.completedLFunction ρ : ℝ) * (1 / ρ).re) :=
   (χ.summable_norm_analyticOrderNatAt_completedLFunction_mul_re_one_div hχ hne).of_norm
 
-/-- **Real part of the Hadamard constant for Mathlib's completed Dirichlet L-function.** For a
-nonprincipal primitive character `χ` modulo `N`,
-`Re (logDeriv χ.completedLFunction 0) + ½ log N = -∑' ρ, m_ρ Re (1 / ρ)`. -/
+/-- *Real part of the Hadamard constant for Mathlib's completed Dirichlet L-function.* For a
+nonprincipal primitive character {lean}`χ` modulo {lean}`N`,
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda(\cdot, \chi), 0)) + \tfrac{1}{2} \log N = -\sum_{\rho} m_{\rho} \operatorname{Re} (1 / \rho)`.
+-/
 theorem re_logDeriv_completedLFunction_zero_add_eq_neg_tsum (hχ : χ.IsPrimitive) (hne : χ ≠ 1) :
     (logDeriv χ.completedLFunction 0).re + Real.log N / 2 =
       -∑' ρ : ℂ, (analyticOrderNatAt χ.completedLFunction ρ : ℝ) * (1 / ρ).re := by
@@ -484,10 +528,12 @@ theorem re_logDeriv_completedLFunction_zero_add_eq_neg_tsum (hχ : χ.IsPrimitiv
   simp_rw [← analyticOrderNatAt_dirichletData_entireCompletion χ hχ hne]
   linarith
 
-/-- **Unpaired real-part partial fractions for `DirichletCharacter.LFunction`.** For a nonprincipal
-primitive character `χ` modulo `N`, on `0 < Re s` away from the zeros of `L(s, χ)`,
-`Re (L'/L(s, χ)) + ½ log N + Re (γ'/γ(s, χ)) = ∑' ρ, m_ρ Re (1 / (s - ρ))`, where `m_ρ` is the
-multiplicity of `ρ` as a nontrivial zero (`analyticOrderNatAt χ.completedLFunction ρ`). -/
+/-- *Unpaired real-part partial fractions for {name}`DirichletCharacter.LFunction`.* For a
+nonprincipal primitive character {lean}`χ` modulo {lean}`N`, on $`0 < \operatorname{Re} s` away from
+the zeros of $`L(s, \chi)`,
+$`\operatorname{Re} (L'/L(s, \chi)) + \tfrac{1}{2} \log N + \operatorname{Re} (\gamma'/\gamma(s, \chi)) = \sum_{\rho} m_{\rho} \operatorname{Re} (1 / (s - \rho))`,
+where $`m_{\rho}` is the multiplicity of $`\rho` as a nontrivial zero
+($`\operatorname{analyticOrderNatAt}(\Lambda(\cdot, \chi), \rho)`). -/
 theorem re_logDeriv_LFunction_add_eq_tsum (hχ : χ.IsPrimitive) (hne : χ ≠ 1) {s : ℂ}
     (hs : 0 < s.re) (hL : χ.LFunction s ≠ 0) :
     (logDeriv χ.LFunction s).re + Real.log N / 2 + (logDeriv χ.gammaFactor s).re =
@@ -499,10 +545,13 @@ theorem re_logDeriv_LFunction_add_eq_tsum (hχ : χ.IsPrimitive) (hne : χ ≠ 1
   simp_rw [← analyticOrderNatAt_dirichletData_entireCompletion χ hχ hne]
   linarith
 
-/-- **Retained finite zero sum on `1 ≤ Re s`.** For a nonprincipal primitive character `χ` modulo
-`N`, any finite set `S` in the open right half-plane `0 < Re ρ`, and any `s` with `1 ≤ Re s`, the
-finite sum of `m_ρ Re (1 / (s - ρ))` weighted by the analytic multiplicities of `χ.LFunction` is
-bounded by `Re (L'/L(s, χ)) + ½ log N + Re (γ'/γ(s, χ))`. -/
+/-- *Retained finite zero sum on $`1 \le \operatorname{Re} s`.* For a nonprincipal primitive
+character {lean}`χ` modulo {lean}`N`, any finite set {lean}`S` in the open right half-plane
+$`0 < \operatorname{Re} \rho`, and any {lean}`s` with $`1 \le \operatorname{Re} s`, the finite sum
+of $`m_{\rho} \operatorname{Re} (1 / (s - \rho))` weighted by the analytic multiplicities of
+{lean}`χ.LFunction` is bounded by
+$`\operatorname{Re} (L'/L(s, \chi)) + \tfrac{1}{2} \log N + \operatorname{Re} (\gamma'/\gamma(s, \chi))`.
+-/
 theorem sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_add_gammaFactor
     (hχ : χ.IsPrimitive) (hne : χ ≠ 1) {S : Finset ℂ} (hS : ∀ ρ ∈ S, 0 < ρ.re)
     {s : ℂ} (hs : 1 ≤ s.re) :
@@ -519,9 +568,11 @@ theorem sum_analyticOrderNatAt_LFunction_mul_re_one_div_sub_le_add_gammaFactor
     hs S
   linarith
 
-/-- **Single-zero lower bound on `1 ≤ Re s`.** For a nonprincipal primitive character `χ` modulo
-`N`, if `ρ` is a zero of `χ.LFunction` with `0 < Re ρ` and `1 ≤ Re s`, then
-`Re (1 / (s - ρ)) ≤ Re (L'/L(s, χ)) + ½ log N + Re (γ'/γ(s, χ))`. -/
+/-- *Single-zero lower bound on $`1 \le \operatorname{Re} s`.* For a nonprincipal primitive
+character {lean}`χ` modulo {lean}`N`, if {lean}`ρ` is a zero of {lean}`χ.LFunction` with
+$`0 < \operatorname{Re} \rho` and $`1 \le \operatorname{Re} s`, then
+$`\operatorname{Re} (1 / (s - \rho)) \le \operatorname{Re} (L'/L(s, \chi)) + \tfrac{1}{2} \log N + \operatorname{Re} (\gamma'/\gamma(s, \chi))`.
+-/
 theorem re_one_div_sub_le_re_logDeriv_LFunction_add_gammaFactor (hχ : χ.IsPrimitive) (hne : χ ≠ 1)
     {ρ : ℂ} (hρ : 0 < ρ.re) (hz : χ.LFunction ρ = 0) {s : ℂ} (hs : 1 ≤ s.re) :
     (1 / (s - ρ)).re ≤
@@ -533,9 +584,11 @@ theorem re_one_div_sub_le_re_logDeriv_LFunction_add_gammaFactor (hχ : χ.IsPrim
   have hlog := χ.re_logDeriv_dirichletData_entireCompletion hχ hne hL
   linarith
 
-/-- **Single complex zero lower bound on `[1, 2]`.** For a nonprincipal primitive character `χ`
-modulo `N`, if `ρ` is a zero of `χ.LFunction` with `0 < Re ρ` and `σ ∈ [1, 2]`, then
-`Re (1 / (σ - ρ)) ≤ Re (L'/L(σ, χ)) + ½ log N + TauCeti.gammaLogDerivBound`. -/
+/-- *Single complex zero lower bound on $`[1, 2]`.* For a nonprincipal primitive character {lean}`χ`
+modulo {lean}`N`, if {lean}`ρ` is a zero of {lean}`χ.LFunction` with $`0 < \operatorname{Re} \rho`
+and $`\sigma \in [1, 2]`, then
+$`\operatorname{Re} (1 / (\sigma - \rho)) \le \operatorname{Re} (L'/L(\sigma, \chi)) + \tfrac{1}{2} \log N +`
+{name}`TauCeti.gammaLogDerivBound`. -/
 theorem re_one_div_sub_le_re_logDeriv_LFunction_add (hχ : χ.IsPrimitive) (hne : χ ≠ 1)
     {ρ : ℂ} (hρ : 0 < ρ.re) (hz : χ.LFunction ρ = 0) {σ : ℝ} (hσ : σ ∈ Set.Icc 1 2) :
     (1 / ((σ : ℂ) - ρ)).re ≤

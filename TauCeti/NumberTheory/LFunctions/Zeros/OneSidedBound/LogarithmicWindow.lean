@@ -9,16 +9,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # Logarithmic search bounds for the level primes
 
-For windows of width `W = x^(ε/6)`, the progression modulus and the upper bound on the
-level-window start both fit under a fixed power of `W`. The estimate applies when the
-logarithmic scale `L` lies between `x^ε` and `√x`, not just at a prescribed rounding of `x^ε`.
+For windows of width $`W = x^{\varepsilon/6}`, the progression modulus and the upper bound on the
+level-window start both fit under a fixed power of $`W`. The estimate applies when the logarithmic
+scale $`L` lies between $`x^{\varepsilon}` and $`\sqrt{x}`, not just at a prescribed rounding of
+$`x^{\varepsilon}`.
 
-These are the level-prime window estimates in `New.Parameters.IsLargeScale.exists_isAdmissibleData`
-in `grh/src/New/Reduction/Data/Existence.lean` of
+These are the level-prime window estimates in the source's
+[existence lemma for admissible data at large scale][Existence-820] in
+[grh/src/New/Reduction/Data/Existence.lean][Existence] of
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
+[Existence-820]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L820
 -/
 
 public section
@@ -27,8 +34,8 @@ namespace TauCeti.OneSidedBound
 
 open Filter Real
 
-/-- If `q ≤ x^k` and `2k ≤ (ε/6) A`, then `q²` is at most `W^A` for the logarithmic window
-width `W = x^(ε/6)` at cutoff `x ≥ 1`. -/
+/-- If $`q \le x^k` and $`2k \le (\varepsilon/6) A`, then $`q^2` is at most $`W^A` for the
+logarithmic window width $`W = x^{\varepsilon/6}` at cutoff $`x \ge 1`. -/
 theorem sq_le_window_pow {ε : ℝ} {A k x q : ℕ} (hx : 1 ≤ x)
     (hA : 2 * (k : ℝ) ≤ (ε / 6) * A) (hq : q ≤ x ^ k) :
     (q : ℝ) ^ 2 ≤ ((x : ℝ) ^ (ε / 6)) ^ A := by
@@ -41,10 +48,11 @@ theorem sq_le_window_pow {ε : ℝ} {A k x q : ℕ} (hx : 1 ≤ x)
       push_cast
       linarith)
 
-/-- At sufficiently large integer cutoffs `x`, put `W = x^(ε/6)`. If `q ≤ x^k`, the lift
-count `m` is at most `2√x`, and `x^ε ≤ L ≤ √x`, a fixed power of `W` bounds both the
-progression modulus `q²` and the level-window endpoint cap `24 * m * L`. The width satisfies
-`W ≤ √L` and `W^6 ≤ L`, and `L` is at least `7`. For the level primes, take `L = log b`. -/
+/-- At sufficiently large integer cutoffs $`x`, put $`W = x^{\varepsilon/6}`. If $`q \le x^k`, the
+lift count $`m` is at most $`2\sqrt{x}`, and $`x^{\varepsilon} \le L \le \sqrt{x}`, a fixed power of
+$`W` bounds both the progression modulus $`q^2` and the level-window endpoint cap
+$`24 \cdot m \cdot L`. The width satisfies $`W \le \sqrt{L}` and $`W^6 \le L`, and $`L` is at least
+$`7`. For the level primes, take $`L = \log b`. -/
 theorem eventually_level_prime_window_bounds (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ A : ℕ, ∀ᶠ x : ℕ in atTop, ∀ {q m : ℕ} {L : ℝ},
       q ≤ x ^ k → (m : ℝ) ≤ 2 * √(x : ℝ) → (x : ℝ) ^ ε ≤ L → L ^ 2 ≤ x →

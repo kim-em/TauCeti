@@ -8,30 +8,35 @@ module
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.RayClass
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Zeros
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero counts of primitive Dirichlet entire completions and rational Hecke L-functions
 
-Combining the zero-count bridge between `dirichletData.entireCompletion` and
-`DirichletCharacter.LFunction` (`zeroCount_dirichletData_entireCompletion_eq_LFunction_inter`)
-with the rational Hecke-to-Dirichlet `L`-function dictionary
-(`TauCeti.NumberTheory.LFunctions.Hecke.Dirichlet` and
-`TauCeti.PrimitiveDirichletCharacter.heckeLFunctionC_toPrimitiveRayClassCharacter_eventuallyEq` in
-`TauCeti.NumberTheory.DirichletCharacter.Primitive.RayClass`) identifies critical-strip zero counts
-of primitive Dirichlet entire completions with those of rational presented Hecke `L`-functions
-`TauCeti.LFunctions.heckeLFunctionC`.
+Combining the zero-count bridge between the entire completion of
+{name}`TauCeti.LFunctions.dirichletData` and {name}`DirichletCharacter.LFunction`
+({name (full := TauCeti.LFunctions.zeroCount_dirichletData_entireCompletion_eq_LFunction_inter)}`zeroCount_dirichletData_entireCompletion_eq_LFunction_inter`)
+with the rational Hecke-to-Dirichlet $`L`-function dictionary
+({module}`TauCeti.NumberTheory.LFunctions.Hecke.Dirichlet` and
+{name}`TauCeti.PrimitiveDirichletCharacter.heckeLFunctionC_toPrimitiveRayClassCharacter_eventuallyEq`
+in {module}`TauCeti.NumberTheory.DirichletCharacter.Primitive.RayClass`) identifies critical-strip
+zero counts of primitive Dirichlet entire completions with those of rational presented Hecke
+$`L`-functions {name}`TauCeti.LFunctions.heckeLFunctionC`.
 
 ## Main results
 
-* `TauCeti.LFunctions.zeroCount_dirichletData_entireCompletion_eq_heckeLFunctionC_inter`:
-  zero-count comparison for `toPrimitiveRayClassCharacter ψ` (`ψ : PrimitiveDirichletCharacter`).
-* `TauCeti.LFunctions.zeroCount_zetaEntireCompletion_eq_heckeLFunctionC_one_inter`: zero-count
-  comparison between `zetaEntireCompletion` and
-  `heckeLFunctionC (1 : PrimitiveRayClassCharacter ℚ).character`.
+* {forward}`TauCeti.LFunctions.zeroCount_dirichletData_entireCompletion_eq_heckeLFunctionC_inter`:
+  zero-count comparison for $`\operatorname{toPrimitiveRayClassCharacter}(\psi)`
+  ({forward_lean (ns := TauCeti.LFunctions)}`(ψ : TauCeti.PrimitiveDirichletCharacter)`).
+* {forward}`TauCeti.LFunctions.zeroCount_zetaEntireCompletion_eq_heckeLFunctionC_one_inter`:
+  zero-count comparison between {forward_lean (ns := TauCeti.LFunctions)}`zetaEntireCompletion` and
+  {forward_lean (ns := TauCeti.LFunctions)}`heckeLFunctionC (1 : PrimitiveRayClassCharacter ℚ).character`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 12 and 14.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 12 and 14.
 -/
 
 public section
@@ -40,9 +45,11 @@ open DirichletCharacter Set
 
 namespace TauCeti.LFunctions
 
-/-- **For every primitive Dirichlet bundle `ψ` (including the trivial bundle `1` mod `1`), the
-zero count of `(dirichletData ψ.character ψ.isPrimitive).entireCompletion` on `R` equals the zero
-count of the Hecke L-function of `toPrimitiveRayClassCharacter ψ` on `R ∩ {0 < Re s < 1}`.** -/
+/-- *For every primitive Dirichlet bundle {lean}`ψ` (including the trivial bundle $`1` mod $`1`),
+the zero count of {lean}`(dirichletData ψ.character ψ.isPrimitive).entireCompletion` on {lean}`R`
+equals the zero count of the Hecke L-function of
+$`\operatorname{toPrimitiveRayClassCharacter}(\psi)` on $`R \cap \{0 < \operatorname{Re}(s) < 1\}`.*
+-/
 theorem zeroCount_dirichletData_entireCompletion_eq_heckeLFunctionC_inter
     (ψ : PrimitiveDirichletCharacter) (R : Set ℂ) :
     zeroCount (dirichletData ψ.character ψ.isPrimitive).entireCompletion univ R =
@@ -53,9 +60,10 @@ theorem zeroCount_dirichletData_entireCompletion_eq_heckeLFunctionC_inter
     zeroCount_congr_nhdsNE fun s _ ↦
       (ψ.heckeLFunctionC_toPrimitiveRayClassCharacter_eventuallyEq s).symm]
 
-/-- **For the trivial primitive ray class character `1 : PrimitiveRayClassCharacter ℚ`, the zero
-count of `zetaEntireCompletion` on `R` equals the zero count of `heckeLFunctionC (1).character` on
-`R ∩ {0 < Re s < 1}`.** -/
+/-- *For the trivial primitive ray class character {lean}`1 : PrimitiveRayClassCharacter ℚ`, the
+zero count of {name}`zetaEntireCompletion` on {lean}`R` equals the zero count of
+{lean}`heckeLFunctionC (1 : PrimitiveRayClassCharacter ℚ).character` on
+$`R \cap \{0 < \operatorname{Re}(s) < 1\}`.* -/
 theorem zeroCount_zetaEntireCompletion_eq_heckeLFunctionC_one_inter (R : Set ℂ) :
     zeroCount zetaEntireCompletion univ R =
       zeroCount (heckeLFunctionC (1 : PrimitiveRayClassCharacter ℚ).character)

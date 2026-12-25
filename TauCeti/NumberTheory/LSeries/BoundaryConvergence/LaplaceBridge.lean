@@ -11,35 +11,42 @@ import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.Analysis.LaplaceTransform.ExponentialStep
 import TauCeti.Analysis.SpecialFunctions.Log.NatCastAdd
 import TauCeti.NumberTheory.LSeries.Term
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential-step Laplace transforms of Dirichlet series
 
-For coefficients `a : ℕ → ℂ`, the exponential-step function `t ↦ a ⌊exp t⌋₊` bridges Dirichlet
-series and Laplace transforms independently of Newman's Tauberian theorem (building on the
-single-step integrals in `TauCeti.Analysis.LaplaceTransform.ExponentialStep`):
+For coefficients $`a : \mathbb{N} \to \mathbb{C}`, the exponential-step function
+$`t \mapsto a \lfloor\exp t\rfloor_+` bridges Dirichlet series and Laplace transforms independently
+of Newman's Tauberian theorem (building on the single-step integrals in
+{module}`TauCeti.Analysis.LaplaceTransform.ExponentialStep`):
 
-* summing the steps, its truncated Laplace transform at `log (N + 1)` is the partial sum of the
-  Dirichlet series of `a` at `z + 1` plus the partial sum of the step correction
-  (`intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ`, with unweighted `z = 0` specialization
-  `intervalIntegral_floor_exp_log_succ`);
-* letting `N → ∞` when `a` is bounded from `n = 1` on and `0 < re z`, its Laplace transform is
-  `LSeries a (z + 1) + stepCorrection a z` (`integral_floor_exp_mul_cexp_neg_mul`).
+* summing the steps, its truncated Laplace transform at $`\log (N + 1)` is the partial sum of the
+  Dirichlet series of $`a` at $`z + 1` plus the partial sum of the step correction
+  ({forward (full := TauCeti.LSeries.intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ)}`intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ`,
+  with unweighted $`z = 0` specialization
+  {forward (full := TauCeti.LSeries.intervalIntegral_floor_exp_log_succ)}`intervalIntegral_floor_exp_log_succ`);
+* letting $`N \to \infty` when $`a` is bounded from $`n = 1` on and $`0 < \operatorname{re}(z)`, its
+  Laplace transform is
+  {forward_lean (ns := TauCeti.LSeries)}`LSeries a (z + 1) + stepCorrection a z`
+  ({forward (full := TauCeti.LSeries.integral_floor_exp_mul_cexp_neg_mul)}`integral_floor_exp_mul_cexp_neg_mul`).
 
 ## Main declarations
 
-* `TauCeti.LSeries.intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ`: truncated Laplace
-  transform over `[0, log (N + 1)]`.
-* `TauCeti.LSeries.intervalIntegral_floor_exp_log_succ`: unweighted `z = 0` specialization over
-  `[0, log (N + 1)]`.
-* `TauCeti.LSeries.integral_floor_exp_mul_cexp_neg_mul`: full Laplace–Dirichlet identity on
-  `0 < re z`.
+* {forward}`TauCeti.LSeries.intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ`: truncated Laplace
+  transform over $`[0, \log (N + 1)]`.
+* {forward}`TauCeti.LSeries.intervalIntegral_floor_exp_log_succ`: unweighted $`z = 0` specialization
+  over $`[0, \log (N + 1)]`.
+* {forward}`TauCeti.LSeries.integral_floor_exp_mul_cexp_neg_mul`: full Laplace–Dirichlet identity on
+  $`0 < \operatorname{re}(z)`.
 
 ## References
 
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
-* D. Zagier, *Newman's short proof of the prime number theorem*, Amer. Math. Monthly 104
+* D. Zagier, _Newman's short proof of the prime number theorem_, Amer. Math. Monthly 104
   (1997), 705–708.
 -/
 
@@ -52,9 +59,9 @@ namespace TauCeti.LSeries
 
 variable {a : ℕ → ℂ} {M : ℝ} {z : ℂ}
 
-/-- **The truncated Laplace transform of the step function.** For every `N`, the Laplace integral
-of `t ↦ a ⌊exp t⌋₊` over `[0, log (N + 1)]` is the partial sum up to `N` of the Dirichlet series
-of `a` at `z + 1` plus that of the step correction. -/
+/-- *The truncated Laplace transform of the step function.* For every {lean}`N`, the Laplace
+integral of $`t \mapsto a \lfloor\exp t\rfloor_+` over $`[0, \log (N + 1)]` is the partial sum up to
+{lean}`N` of the Dirichlet series of {lean}`a` at $`z + 1` plus that of the step correction. -/
 theorem intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ (a : ℕ → ℂ) (N : ℕ) (z : ℂ) :
     ∫ t in (0 : ℝ)..Real.log (N + 1), a ⌊Real.exp t⌋₊ * cexp (-z * t) =
       ∑ n ∈ Finset.range (N + 1), (LSeries.term a (z + 1) n + stepCorrectionTerm a n z) := by
@@ -74,9 +81,9 @@ theorem intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ (a : ℕ → ℂ) (
   push_cast
   ring
 
-/-- **The unweighted truncated integral of the step function.** Specializing
-`intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ` to `z = 0` separates the ordered harmonic
-partial sum `∑ n ∈ Finset.Icc 1 N, a n / n` from the `z = 0` step correction. -/
+/-- *The unweighted truncated integral of the step function.* Specializing
+{name}`intervalIntegral_floor_exp_mul_cexp_neg_mul_log_succ` to $`z = 0` separates the ordered
+harmonic partial sum {lean}`∑ n ∈ Finset.Icc 1 N, a n / n` from the $`z = 0` step correction. -/
 theorem intervalIntegral_floor_exp_log_succ (a : ℕ → ℂ) (N : ℕ) :
     ∫ t in (0 : ℝ)..Real.log (N + 1), a ⌊Real.exp t⌋₊ =
       (∑ n ∈ Finset.Icc 1 N, a n / (n : ℂ)) +
@@ -86,8 +93,9 @@ theorem intervalIntegral_floor_exp_log_succ (a : ℕ → ℂ) (N : ℕ) :
     Finset.sum_add_distrib, sum_range_add_one_LSeries_term_one] at h
   exact h
 
-/-- **The Laplace transform of the step function.** For coefficients bounded from `n = 1` on and
-`0 < re z`, the Laplace transform of `t ↦ a ⌊exp t⌋₊` is `LSeries a (z + 1) + stepCorrection a z`.
+/-- *The Laplace transform of the step function.* For coefficients bounded from $`n = 1` on and
+$`0 < \operatorname{re}(z)`, the Laplace transform of $`t \mapsto a \lfloor\exp t\rfloor_+` is
+{lean}`LSeries a (z + 1) + stepCorrection a z`.
 -/
 theorem integral_floor_exp_mul_cexp_neg_mul (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M) (hz : 0 < z.re) :
     ∫ t in Ici (0 : ℝ), a ⌊Real.exp t⌋₊ * cexp (-z * t) =

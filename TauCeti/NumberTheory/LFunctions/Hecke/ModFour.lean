@@ -16,17 +16,20 @@ set_option doc.verso true
 /-!
 # The quadratic ray class character modulo $`(4)\cdot\infty` over $`\mathbb{Q}`
 
-Transporting Mathlib's quadratic Dirichlet character {name}`ZMod.χ₄` across `ratDirichletEquiv`
-produces {forward}`TauCeti.LFunctions.ratModFourChar`, the unique nontrivial ray class character of
-the modulus `ratModulus 4 four_ne_zero` over $`\mathbb{Q}`. It serves as an explicit witness for two
-design constraints of {name}`TauCeti.LFunctions.UnitaryCancelling` and
-{name}`TauCeti.LFunctions.IsUnitaryCharacterFamily`:
+Transporting Mathlib's quadratic Dirichlet character {name}`ZMod.χ₄` across
+{name}`TauCeti.GlobalNumberFields.ratDirichletEquiv` produces
+{forward}`TauCeti.LFunctions.ratModFourChar`, the unique nontrivial ray class character of the
+modulus {lean}`TauCeti.GlobalNumberFields.ratModulus 4 four_ne_zero` over $`\mathbb{Q}`. It serves
+as an explicit witness for two design constraints of {name}`TauCeti.LFunctions.UnitaryCancelling`
+and {name}`TauCeti.LFunctions.IsUnitaryCharacterFamily`:
 
 * {forward (full := TauCeti.LFunctions.ratModFourChar)}`ratModFourChar` satisfies
-  `UnitaryCancelling` through the square-twist branch even though its square is trivial on its good
-  ideals and therefore does *not* have partial-sum cancellation;
-* the identity member `(1 : RayClassCharacter (ratModulus 4 four_ne_zero)).toUnitaryIdealWeight` of
-  the mod-$`4` family vanishes at the bad ideal $`(2 : \mathcal{O} \mathbb{Q})`, showing that the
+  {name (full := TauCeti.LFunctions.UnitaryCancelling)}`UnitaryCancelling` through the square-twist
+  branch even though its square is trivial on its good ideals and therefore does *not* have
+  partial-sum cancellation;
+* the identity member
+  {lean}`(1 : TauCeti.GlobalNumberFields.RayClassCharacter (TauCeti.GlobalNumberFields.ratModulus 4 four_ne_zero)).toUnitaryIdealWeight`
+  of the mod-$`4` family vanishes at the bad ideal $`(2 : \mathcal{O} \mathbb{Q})`, showing that the
   family identity law holds only on good ideals.
 
 ## Main definitions and results
@@ -38,7 +41,7 @@ design constraints of {name}`TauCeti.LFunctions.UnitaryCancelling` and
   {forward}`TauCeti.LFunctions.not_hasCancellation_toUnitaryIdealWeight_ratModFourChar_sq`:
   quadratic instantiation and non-cancellation of the square.
 * {forward}`TauCeti.LFunctions.toUnitaryIdealWeight_one_ratModulus_four_apply_span_two`: the trivial
-  member of the mod-$`4` family vanishes at `Ideal.span {(2 : 𝓞 ℚ)}`.
+  member of the mod-$`4` family vanishes at {lean}`Ideal.span {(2 : NumberField.RingOfIntegers ℚ)}`.
 -/
 
 public section
@@ -120,7 +123,7 @@ theorem continuedLFunctionOfWeight_toUnitaryIdealWeight_ratModFourChar_ne_zero {
 
 /-- The trivial ray class character modulo $`(4)\cdot\infty` over $`\mathbb{Q}` vanishes at
 {lean}`Ideal.span {(2 : 𝓞 ℚ)}`, witnessing that the identity member of a unitary character family
-satisfies `w 1 I = 1` only on its good ideals. -/
+satisfies $`w(1, I) = 1` only on its good ideals. -/
 theorem toUnitaryIdealWeight_one_ratModulus_four_apply_span_two :
     (1 : RayClassCharacter (ratModulus 4 four_ne_zero)).toUnitaryIdealWeight.val
       (Ideal.span {(2 : 𝓞 ℚ)}) = 0 := by

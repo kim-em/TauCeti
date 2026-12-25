@@ -7,23 +7,31 @@ module
 
 public import TauCeti.Analysis.Meromorphic.Counting.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero divisor of a meromorphically continued L-function record
 
-For a record `d` satisfying `HasMeromorphicContinuation`, the divisor of the completed function
-`Λ = d.completed` on any domain `U` is `-d.polarOrder` at the recorded poles in `U` and is
-nonnegative everywhere else. Its negative part is therefore exactly the polar divisor.
+For a record $`d` satisfying
+{forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation)}`HasMeromorphicContinuation`,
+the divisor of the completed function $`\Lambda`, given by
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.completed` of $`d` on any domain $`U` is minus
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.polarOrder` of $`d` at the recorded poles in $`U`
+and is nonnegative everywhere else. Its negative part is therefore exactly the polar divisor.
 
-The entire completion `d.entireCompletion` clears these poles without creating zeros, so it has
-the same zero count as `Λ` on every region. Its signed count equals its zero count, and on a
-bounded region it exceeds the signed count of `Λ` by the number of poles in the region. In
-particular the two signed counts agree on regions avoiding the poles. These adapters let
-counting arguments run on whichever of `Λ` and its entire completion is more convenient.
+The entire completion
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic")}`TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion`
+of $`d` clears these poles without creating zeros, so it has the same zero count as $`\Lambda` on
+every region. Its signed count equals its zero count, and on a bounded region it exceeds the signed
+count of $`\Lambda` by the number of poles in the region. In particular the two signed counts agree
+on regions avoiding the poles. These adapters let counting arguments run on whichever of $`\Lambda`
+and its entire completion is more convenient.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §12 and §15.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §12 and §15.
 -/
 
 public section
@@ -64,8 +72,8 @@ theorem HasMeromorphicContinuation.divisor_completed_neg_iff :
     rw [h.divisor_completed_of_polarOrder_ne_zero hs hp]
     exact neg_neg_of_pos (by exact_mod_cast Nat.pos_of_ne_zero hp)
 
-/-- The negative part of the divisor of the completed function on `U` is the polar divisor on
-`U`. -/
+/-- The negative part of the divisor of the completed function on {lean}`U` is the polar divisor on
+{lean}`U`. -/
 theorem HasMeromorphicContinuation.min_divisor_completed_zero (hs : s ∈ U) :
     min (MeromorphicOn.divisor d.completed U s) 0 = -(d.polarOrder s : ℤ) := by
   by_cases hp : d.polarOrder s = 0

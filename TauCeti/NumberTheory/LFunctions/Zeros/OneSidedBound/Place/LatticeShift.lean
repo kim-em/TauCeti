@@ -7,19 +7,26 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.LevelPrime.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.DiagonalModification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of lattice at a split level prime
 
-On the selected side of the conjugate pairs above the level prime `N`, the direct lattice
-shift multiplies the marked coordinate by `N` at primes dividing `πN`. The shift used for the
-mirror datum multiplies it by `N⁻¹` on the complementary primes. Both shifts are unitary adelic
-points, so their components on the other side are determined by conjugate inverse transpose.
-The local lattice criteria make the changes of integrality explicit in the standard frame.
+On the selected side of the conjugate pairs above the level prime $`N`, the direct lattice shift
+multiplies the marked coordinate by $`N` at primes dividing
+{forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`πN`. The shift used for the mirror datum
+multiplies it by $`N^{-1}` on the complementary primes. Both shifts are unitary adelic points, so
+their components on the other side are determined by conjugate inverse transpose. The local lattice
+criteria make the changes of integrality explicit in the standard frame.
 
-These are the points `New.Data.diagPointN` and `New.Data.dualPointN` in
-`grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+These are the points the source's diagonal point definition and the source's dual point definition
+in [grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean][SetupAtLevel] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[SetupAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -35,30 +42,32 @@ variable {P : Parameters} {C : ℝ≥0} {x : ℕ} (D : AdmissibleData P C x)
 local notation "E" => P.hostField (22 * D.e)
 
 open Classical in
-/-- The direct level shift uses `N` in the marked coordinate at the selected places that
-contain `πN`, and the inverse scaling at their conjugates. -/
+/-- The direct level shift uses {name}`N` in the marked coordinate at the selected places that
+contain {name}`πN`, and the inverse scaling at their conjugates. -/
 def levelLatticeShift (S : Finset (HeightOneSpectrum (𝓞 E))) (l : ι) :
     finiteAdelicUnitaryGroup E ι :=
   finiteAdelicUnitaryGroup.diagonalModification (S ∩ D.levelPrimePlaces)
     (Units.mk0 (D.N : ℚ) (Nat.cast_ne_zero.mpr D.prime_N.ne_zero)) l
 
 open Classical in
-/-- The mirror level shift uses `N⁻¹` in the marked coordinate at the selected places that
-do not contain `πN`, and the inverse scaling at their conjugates. -/
+/-- The mirror level shift uses $`N^{-1}` in the marked coordinate at the selected places that
+do not contain {name}`πN`, and the inverse scaling at their conjugates. -/
 def levelLatticeDualShift (S : Finset (HeightOneSpectrum (𝓞 E))) (l : ι) :
     finiteAdelicUnitaryGroup E ι :=
   finiteAdelicUnitaryGroup.diagonalModification (S \ D.levelPrimePlaces)
     (Units.mk0 (D.N : ℚ) (Nat.cast_ne_zero.mpr D.prime_N.ne_zero))⁻¹ l
 
 open Classical in
-/-- The direct level shift is the diagonal modification by `N` on `S ∩ D.levelPrimePlaces`. -/
+/-- The direct level shift is the diagonal modification by {name}`N` on
+{lean}`S ∩ D.levelPrimePlaces`. -/
 theorem levelLatticeShift_def (S : Finset (HeightOneSpectrum (𝓞 E))) (l : ι) :
     D.levelLatticeShift S l = finiteAdelicUnitaryGroup.diagonalModification (S ∩ D.levelPrimePlaces)
       (Units.mk0 (D.N : ℚ) (Nat.cast_ne_zero.mpr D.prime_N.ne_zero)) l :=
   (rfl)
 
 open Classical in
-/-- The mirror level shift is the diagonal modification by `N⁻¹` on `S \ D.levelPrimePlaces`. -/
+/-- The mirror level shift is the diagonal modification by $`N^{-1}` on
+{lean}`S \ D.levelPrimePlaces`. -/
 theorem levelLatticeDualShift_def (S : Finset (HeightOneSpectrum (𝓞 E))) (l : ι) :
     D.levelLatticeDualShift S l =
       finiteAdelicUnitaryGroup.diagonalModification (S \ D.levelPrimePlaces)
@@ -67,7 +76,7 @@ theorem levelLatticeDualShift_def (S : Finset (HeightOneSpectrum (𝓞 E))) (l :
 
 open Classical in
 /-- The direct level shift tightens the marked coordinate at the intersection with the primes
-of `πN`, loosens it at the conjugate intersection, and is trivial elsewhere. -/
+of {name}`πN`, loosens it at the conjugate intersection, and is trivial elsewhere. -/
 @[simp]
 theorem coe_proj_levelLatticeShift (S : Finset (HeightOneSpectrum (𝓞 E))) (l : ι)
     (w : HeightOneSpectrum (𝓞 E)) :
@@ -81,7 +90,7 @@ theorem coe_proj_levelLatticeShift (S : Finset (HeightOneSpectrum (𝓞 E))) (l 
   simp only [Units.val_mk0, Rat.cast_natCast]
 
 open Classical in
-/-- The mirror level shift has the opposite scaling on the selected primes away from `πN`
+/-- The mirror level shift has the opposite scaling on the selected primes away from {name}`πN`
 and their conjugates; its other components are trivial. -/
 @[simp]
 theorem coe_proj_levelLatticeDualShift (S : Finset (HeightOneSpectrum (𝓞 E))) (l : ι)
@@ -99,7 +108,7 @@ theorem coe_proj_levelLatticeDualShift (S : Finset (HeightOneSpectrum (𝓞 E)))
 
 open Classical in
 /-- On the selected side, a direct shift tightens the marked coordinate precisely at the
-primes containing `πN`; the remaining coordinates are integral without modification. -/
+primes containing {name}`πN`; the remaining coordinates are integral without modification. -/
 theorem mem_range_proj_levelLatticeShift_mulVec_iff (S : Finset (HeightOneSpectrum (𝓞 E)))
     (l : ι) {w : HeightOneSpectrum (𝓞 E)} (hw : w ∈ S) (hwc : w.conjPlace ∉ S)
     (v : ι → w.adicCompletion E) :
@@ -115,9 +124,9 @@ theorem mem_range_proj_levelLatticeShift_mulVec_iff (S : Finset (HeightOneSpectr
     Rat.cast_natCast]
 
 open Classical in
-/-- On the selected side, the marked coordinate of the mirror lattice may be divided by `N`
-at places not dividing `πN`. This adds one denominator power at such places above `N`,
-and changes nothing away from `N`. -/
+/-- On the selected side, the marked coordinate of the mirror lattice may be divided by {name}`N`
+at places not dividing {name}`πN`. This adds one denominator power at such places above {name}`N`,
+and changes nothing away from {name}`N`. -/
 theorem mem_range_proj_levelLatticeDualShift_mulVec_iff (S : Finset (HeightOneSpectrum (𝓞 E)))
     (l : ι) {w : HeightOneSpectrum (𝓞 E)} (hw : w ∈ S) (hwc : w.conjPlace ∉ S)
     (v : ι → w.adicCompletion E) :

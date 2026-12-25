@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion and translation of the norm-one surface measure
 
-The product-over-places normalization of `surfaceHaar` is invariant under coordinatewise
-inversion and under multiplication by any positive norm-one parameter. Thus theta integrals
-can be changed from a unit fundamental domain to its inverse or a translate without changing
-the measure. These are the substitutions in the inversion formula for the averaged theta
-kernel and in the comparison of the Euclidean dual with the trace dual of an ideal lattice.
+The product-over-places normalization of {forward_lean (ns := TauCeti.LFunctions)}`surfaceHaar` is
+invariant under coordinatewise inversion and under multiplication by any positive norm-one
+parameter. Thus theta integrals can be changed from a unit fundamental domain to its inverse or a
+translate without changing the measure. These are the substitutions in the inversion formula for the
+averaged theta kernel and in the comparison of the Euclidean dual with the trace dual of an ideal
+lattice.
 
-The measure is defined using the radial shell `1 ≤ N(y) ≤ e`. Inversion carries that shell
-to `e⁻¹ ≤ N(y) ≤ 1`; both have `dt / t`-mass one. The surface/radial product formula shows
+The measure is defined using the radial shell $`1 \le N(y) \le e`. Inversion carries that shell
+to $`e^{-1} \le N(y) \le 1`; both have $`dt / t`-mass one. The surface/radial product formula shows
 that this change of shell introduces no constant.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5, especially (5.8).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5, especially (5.8).
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Translation by a norm-one parameter preserves `d*x` in the product-over-places
+/-- Translation by a norm-one parameter preserves $`d\cdot x` in the product-over-places
 normalization. -/
 theorem measurePreserving_surfaceMul (c : normOneSurface K) :
     MeasurePreserving (surfaceMul c) (surfaceHaar K) (surfaceHaar K) := by
@@ -59,7 +63,8 @@ theorem measurePreserving_surfaceMul (c : normOneSurface K) :
   rw [measure_congr heq, ← map_apply (measurable_const_mul c.val) hC,
     map_archHaar_mul_left hc.1, ← surfaceHaar_apply hA]
 
-/-- Inversion preserves `d*x`. Its change of radial shell contributes no normalization factor. -/
+/-- Inversion preserves $`d\cdot x`. Its change of radial shell contributes no normalization factor.
+-/
 theorem measurePreserving_surfaceInv :
     MeasurePreserving (surfaceInv K) (surfaceHaar K) (surfaceHaar K) := by
   refine ⟨(surfaceInv K).continuous.measurable, ?_⟩

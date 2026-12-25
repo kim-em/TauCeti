@@ -14,6 +14,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ShortForms
 import TauCeti.RepresentationTheory.BoundedCoefficient
 import TauCeti.RepresentationTheory.GroupAlgebra.IdempotentCoefficients
 
+set_option doc.verso true
+
 /-!
 # Short generators after normalizing projected theta lifts
 
@@ -23,8 +25,8 @@ cancels the log-weighted prime gains in the estimate before projection. A source
 set with the pointwise estimate before projection therefore gives short generators for the
 covolume comparison in the twisted lattice.
 
-This is the transfer in `New.Data.span_short_integralRamified_eq_top` in
-[`New/Reduction/ShortAndEnough.lean` of lsernau/grh-lean][short-proof].
+This is the transfer in the source's lemma that the span of the short integral ramified elements is
+everything in [the ShortAndEnough reduction file of lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
 -/
@@ -48,12 +50,12 @@ local notation "f" => Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ
 local notation "uE" => (f : ℝ) * ((x : ℝ) * D.b) * log (D.b : ℝ) ^ 3
 local notation "gainLog" => ∑ p ∈ smallNonsplitPrimes P.d D.x₁, D.primeGain p * log (p : ℕ)
 
-/-- The order-scaled central projection followed by rational gain normalization turns the
-pointwise estimate on unprojected translates into a bound for the conjugated squared norm.
-The map `A` is the Poincaré map divided by the nonzero seesaw constant in the application.
-The maps `ev` observe its lifted values after conjugating coordinates by `σ`; on the projected
-space their class sum bounds the twisted-lattice norm. The exponent `H` is the main amount less
-the weighted prime remainder. -/
+/-- The order-scaled central projection followed by rational gain normalization turns the pointwise
+estimate on unprojected translates into a bound for the conjugated squared norm. The map {lean}`A`
+is the Poincaré map divided by the nonzero seesaw constant in the application. The maps {lean}`ev`
+observe its lifted values after conjugating coordinates by {lean}`σ`; on the projected space their
+class sum bounds the twisted-lattice norm. The exponent {lean}`H` is the main amount less the
+weighted prime remainder. -/
 theorem normSqAt_normalizedProjectedTranslate_le
     (he : IsIdempotentElem e₀) (A : U →ₗ[ℂ] W) (loss : Nat.Primes → ℝ)
     (hloss : ∀ p ∈ insert (⟨D.N, D.prime_N⟩ : Nat.Primes) (smallNonsplitPrimes P.d D.x₁),
@@ -113,7 +115,7 @@ theorem normSqAt_normalizedProjectedTranslate_le
 
 /-- If integral source vectors satisfying the unprojected pointwise bound span the source, then
 integral source vectors whose every normalized projected translate is short also span it.
-Integrality here is the source condition `X`; the conclusion bounds the distinguished lift at
+Integrality here is the source condition {lean}`X`; the conclusion bounds the distinguished lift at
 every complex field automorphism, without claiming that the normalized images are integral. -/
 theorem span_short_normalizedProjectedTranslate_eq_top
     (he : IsIdempotentElem e₀) (A : U →ₗ[ℂ] W) (loss : Nat.Primes → ℝ)

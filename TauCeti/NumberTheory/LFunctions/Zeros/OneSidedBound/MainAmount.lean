@@ -10,17 +10,20 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.PrimeSumBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Bounds
 
+set_option doc.verso true
+
 /-!
 # A lower bound for the main amount of a theta-lift chain
 
 In each direction, the logarithmic jet size is reduced by a prime sum whose cap varies with
 the prime power. The two-valued weights limit the contributing prime powers to the second
 cutoff. The resulting bound on the subtracted sums leaves a contribution from the directions
-of weight `b`; multiplying by the product of the ranks gives a lower bound for use in
+of weight $`b`; multiplying by the product of the ranks gives a lower bound for use in
 covolume comparisons.
 
-The weights and normalization follow `New.Data.le_mainAmount` in
-`grh/src/New/Reduction/PrimeSums.lean` of lsernau/grh-lean at `72fead1`.
+The weights and normalization follow the source's main-amount lemma in
+[grh/src/New/Reduction/PrimeSums.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/PrimeSums.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -29,10 +32,10 @@ open Finset Real
 
 namespace TauCeti.OneSidedBound
 
-/-- For the two-valued weights `b` on `t` and `x * b / X` elsewhere, the rank-scaled direction
-amount is at least `x⁴ · #s · (xb)`. The cap at the prime power `n` in direction `i` is the
-weight at `next i n`. Here `X` is the second cutoff, `#s = F * T`, and `c` is the logarithmic
-jet scale. -/
+/-- For the two-valued weights {lean}`b` on {lean}`t` and $`x \cdot b / X` elsewhere, the
+rank-scaled direction amount is at least $`x^4 \cdot \#s \cdot (xb)`. The cap at the prime power
+$`n` in direction $`i` is the weight at $`\operatorname{next}(i, n)`. Here {lean}`X` is the second
+cutoff, {lean}`#s = F * T`, and {lean}`c` is the logarithmic jet scale. -/
 theorem le_mul_directionAmount_of_primeWeight {ι : Type*} [DecidableEq ι] (d : ℕ) [Fact d.Prime]
     {s t : Finset ι} {x X b m k F T : ℕ} {c : ℝ} (next : ι → ℕ → ι)
     (ht : t ⊆ s) (hxX : x ≤ X) (hXb : X ∣ b) (hL : 2 ≤ log b)

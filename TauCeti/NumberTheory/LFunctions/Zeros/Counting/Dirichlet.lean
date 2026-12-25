@@ -15,17 +15,19 @@ import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Zeros
 import TauCeti.NumberTheory.LFunctions.Zeros.Counting.CappedReciprocal
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Window
 
+set_option doc.verso true
+
 /-!
 # Weighted counts of Dirichlet zeros
 
-A height band of radius one contains `O(log (N (|t| + 2)))` zeros with multiplicity, by the
+A height band of radius one contains $`O(\log(N(|t| + 2)))` zeros with multiplicity, by the
 Dirichlet and zeta disc counts. Summing the counts with a reciprocal height weight gives a
 logarithmic-square bound. The weight is capped at one so that the estimate does not need a
 lower bound for the distance of a low zero from zero.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, §10.2, Lemma 10.3, for the uniform local count.
+* K. S. Kedlaya, _Notes on analytic number theory_, §10.2, Lemma 10.3, for the uniform local count.
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, §12, Proposition 12.2, for the use of these weights in the half-interval explicit formula.
 -/
@@ -38,7 +40,7 @@ open scoped Nat
 namespace TauCeti
 
 /-- Uniform in the conductor and primitive character, the sum of analytic multiplicities in a
-height band of radius one in the closed critical strip is `O(log (N (|t| + 2)))`. The finite set
+height band of radius one in the closed critical strip is $`O(\log(N(|t| + 2)))`. The finite set
 may include nonzeros, whose multiplicities contribute zero. -/
 theorem exists_sum_analyticOrderNatAt_LFunction_le_mul_log :
     ∃ C : ℝ, 0 < C ∧ ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
@@ -88,9 +90,10 @@ theorem exists_sum_analyticOrderNatAt_LFunction_le_mul_log :
     apply_eq_zero_of_analyticOrderNatAt_ne_zero (fun h ↦ hm (by simp [m, h]))⟩
   simpa [c, abs_of_nonneg hre.1, one_add_one_eq_two] using add_le_add hre.2 him
 
-/-- For every primitive Dirichlet character of conductor `N`, the sum of analytic multiplicities
-weighted by `min(1, 1/‖ρ‖)` over any finite set in `0 ≤ Re ρ ≤ 1`, `|Im ρ| ≤ T`, is at most
-`C log²(N (T + 2))`, with an absolute `C`. Points that are not zeros contribute zero. -/
+/-- For every primitive Dirichlet character of conductor $`N`, the sum of analytic multiplicities
+weighted by $`\min(1, 1/\|\rho\|)` over any finite set in $`0 \le \operatorname{Re} \rho \le 1`,
+$`|\operatorname{Im} \rho| \le T`, is at most $`C \log^2(N (T + 2))`, with an absolute $`C`. Points
+that are not zeros contribute zero. -/
 theorem exists_sum_analyticOrderNatAt_LFunction_mul_min_inv_norm_le :
     ∃ C : ℝ, 0 < C ∧ ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
       ∀ (T : ℝ) (S : Finset ℂ), (∀ ρ ∈ S, ρ.re ∈ Icc 0 1 ∧ |ρ.im| ≤ T) →

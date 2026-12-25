@@ -14,25 +14,36 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.RootDiscr
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root discriminant normalization of the cyclotomic different
 
-Let `K` be a number field whose discriminant is coprime to the level `q₁(s) = q₀ · towerDeg s`
-of the parameters and whose root discriminant is at most `√d`, for instance `|d_K| = d`, and let
-`E/K` be the cyclotomic extension of level `q₁(s)`. The tower degree adds no new prime divisors
-to `q₀`, so `rd(E) = rd(K) · towerDeg s · rd(ℚ(μ_{q₀}))`
-(`rootDiscr_eq_rootDiscr_mul_towerDeg_mul`, in `OneSidedBound/RootDiscriminant`). Since
-`1 ≤ rd(K) ≤ √d`, the scale `towerDeg s · √d` has logarithm within the constant of the parameters
-of `log rd(E)` (`abs_log_towerDeg_mul_sqrt_sub_log_rootDiscr_le`). At an infinite place, the
-different expression `u · Φ′_{q₁(s)}(ζ) · b` has that scale up to the same constant, so its
-logarithm differs from that of the root discriminant by at most twice the constant, at every
-tower level (`abs_log_apply_different_sub_log_rootDiscr_le` for a CM field with `|d_K| = d`, and
-`abs_log_apply_different_sub_log_rootDiscr_le_of_apply_eq` from the two estimates on `K` and the
-sizes of `u` and `b` at the place alone). The expression need not generate the different ideal.
+Let $`K` be a number field whose discriminant is coprime to the level
+$`q_1(s) = q_0 \cdot \operatorname{towerDeg}(s)` of the parameters and whose root discriminant is at
+most $`\sqrt{d}`, for instance $`|d_K| = d`, and let $`E/K` be the cyclotomic extension of level
+$`q_1(s)`. The tower degree adds no new prime divisors to $`q_0`, so
+$`rd(E) = rd(K) \cdot \operatorname{towerDeg}(s) \cdot rd(\mathbb{Q}(\mu_{q_0}))`
+({name (full := TauCeti.OneSidedBound.Parameters.rootDiscr_eq_rootDiscr_mul_towerDeg_mul)}`rootDiscr_eq_rootDiscr_mul_towerDeg_mul`,
+in {module}`TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RootDiscriminant`). Since
+$`1 \le rd(K) \le \sqrt{d}`, the scale $`\operatorname{towerDeg}(s) \cdot \sqrt{d}` has logarithm
+within the constant of the parameters of $`\log rd(E)`
+({forward (full := TauCeti.OneSidedBound.Parameters.abs_log_towerDeg_mul_sqrt_sub_log_rootDiscr_le)}`abs_log_towerDeg_mul_sqrt_sub_log_rootDiscr_le`).
+At an infinite place, the different expression $`u \cdot \Phi'_{q_1(s)}(\zeta) \cdot b` has that
+scale up to the same constant, so its logarithm differs from that of the root discriminant by at
+most twice the constant, at every tower level
+({forward (full := TauCeti.OneSidedBound.Parameters.abs_log_apply_different_sub_log_rootDiscr_le)}`abs_log_apply_different_sub_log_rootDiscr_le`
+for a CM field with $`|d_K| = d`, and
+{forward (full := TauCeti.OneSidedBound.Parameters.abs_log_apply_different_sub_log_rootDiscr_le_of_apply_eq)}`abs_log_apply_different_sub_log_rootDiscr_le_of_apply_eq`
+from the two estimates on $`K` and the sizes of $`u` and $`b` at the place alone). The expression
+need not generate the different ideal.
 
-This is `New.Parameters.abs_log_deltaE_sub_log_rootDiscr_le` in
-`grh/src/New/Derivatives/Field/ChosenPlaces.lean` of lsernau/grh-lean at `72fead1`. Adapted from
+This is the source's lemma bounding the logarithm of the different expression against the logarithm
+of the root discriminant in
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Field/ChosenPlaces.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). Adapted from
 Tau Ceti PR #48353 by sqrt-of-2.
 -/
 
@@ -43,9 +54,10 @@ open scoped NNReal
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- For `E/K` cyclotomic of level `q₁(s)` over a number field whose discriminant is coprime to
-the level and whose root discriminant is at most `√d`, the logarithm of the scale
-`towerDeg s · √d` is within the constant of the parameters of `log rd(E)`. -/
+/-- For $`E/K` cyclotomic of level $`q_1(s)` over a number field whose discriminant is coprime to
+the level and whose root discriminant is at most $`\sqrt{d}`, the logarithm of the scale
+$`\operatorname{towerDeg}(s) \cdot \sqrt{d}` is within the constant of the parameters of
+$`\log rd(E)`. -/
 theorem abs_log_towerDeg_mul_sqrt_sub_log_rootDiscr_le (P : Parameters) (s : ℕ) (K : Type*)
     {E : Type*} [Field K] [Field E] [NumberField K] [NumberField E] [Algebra K E]
     [IsCyclotomicExtension {P.q₁ s} K E] (hcop : (discr K).natAbs.Coprime (P.q₁ s))
@@ -75,10 +87,10 @@ theorem abs_log_towerDeg_mul_sqrt_sub_log_rootDiscr_le (P : Parameters) (s : ℕ
   rw [hsplit, abs_le]
   constructor <;> linarith [log_nonneg hF, log_nonneg hK]
 
-/-- Let `K` have discriminant coprime to the level and root discriminant at most `√d`. At an
-infinite place `v` where `v u = 1` and `v b = √d`, the logarithmic size of the different
-expression `u · Φ′_{q₁(s)}(ζ) · b` differs from the logarithmic root discriminant by at most
-twice the constant of the parameters, at every tower level. -/
+/-- Let {lean}`K` have discriminant coprime to the level and root discriminant at most $`\sqrt{d}`.
+At an infinite place {lean}`v` where {lean}`v u = 1` and $`v b = \sqrt{d}`, the logarithmic size of
+the different expression $`u \cdot \Phi'_{q_1(s)}(\zeta) \cdot b` differs from the logarithmic root
+discriminant by at most twice the constant of the parameters, at every tower level. -/
 theorem abs_log_apply_different_sub_log_rootDiscr_le_of_apply_eq (P : Parameters) (s : ℕ)
     (K : Type*) {E : Type*} [Field K] [Field E] [NumberField K] [NumberField E] [Algebra K E]
     [IsCyclotomicExtension {P.q₁ s} K E] (hcop : (discr K).natAbs.Coprime (P.q₁ s))
@@ -93,11 +105,11 @@ theorem abs_log_apply_different_sub_log_rootDiscr_le_of_apply_eq (P : Parameters
     _ ≤ _ := abs_sub_le _ (log ((towerDeg s : ℝ) * √(P.d : ℝ))) _
     _ ≤ _ := by linarith
 
-/-- **The size of the different at the infinite places, compared with the root discriminant**:
-over a base field `K` with `|d_K| = d`, for `u` with `u · conj u = 1` and `b² = -d` in the CM
-field `E`, at every infinite place the
-logarithmic size of `u · Φ′_{q₁(s)}(ζ) · b` differs from the logarithmic root discriminant by at
-most twice the constant of the parameters, at every tower level. -/
+/-- *The size of the different at the infinite places, compared with the root discriminant*: over a
+base field {lean}`K` with $`|d_K| = d`, for {lean}`u` with $`u \cdot \operatorname{conj}(u) = 1` and
+$`b^2 = -d` in the CM field {lean}`E`, at every infinite place the logarithmic size of
+$`u \cdot \Phi'_{q_1(s)}(\zeta) \cdot b` differs from the logarithmic root discriminant by at most
+twice the constant of the parameters, at every tower level. -/
 theorem abs_log_apply_different_sub_log_rootDiscr_le (P : Parameters) (s : ℕ) (K : Type*)
     {E : Type*} [Field K] [Field E] [NumberField K] [NumberField E] [IsCMField E]
     [Algebra K E] [IsCyclotomicExtension {P.q₁ s} K E] (hd : (discr K).natAbs = P.d)

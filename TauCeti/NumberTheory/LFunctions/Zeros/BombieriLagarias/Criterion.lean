@@ -13,23 +13,26 @@ import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Analysis.Normed.Ring.PowerPerturbation
 import TauCeti.NumberTheory.LFunctions.Zeros.BombieriLagarias
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bombieri–Lagarias multiset criterion
 
-The transformation `w = z / (z - 1)` sends points to the right of the critical line
+The transformation $`w = z / (z - 1)` sends points to the right of the critical line
 outside the unit disc. For a multiset omitting the pole, nonnegativity of all the
-weighted sums of `(1 - w ^ n).re` detects exactly whether such a point occurs.
+weighted sums of $`\operatorname{Re}(1 - w^n)` detects exactly whether such a point occurs.
 
-Under the summability condition of `TauCeti.bombieriLagarias`, the first-order real part
+Under the summability condition of {forward}`TauCeti.bombieriLagarias`, the first-order real part
 and the quadratic remainder of each power are separately summable. If the largest
-modulus is `M > 1`, all smaller moduli have a common bound `r < M`. Their total
-contribution grows at most as `n² rⁿ`, while arbitrarily large powers bring all the
+modulus is $`M > 1`, all smaller moduli have a common bound $`r < M`. Their total
+contribution grows at most as $`n^2 r^n`, while arbitrarily large powers bring all the
 maximal phases close to one simultaneously.
 
 ## References
 
-* E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*,
+* E. Bombieri and J. C. Lagarias, _Complements to Li's criterion for the Riemann hypothesis_,
   J. Number Theory 77 (1999), 274–287, Theorem 1.
 -/
 
@@ -183,9 +186,10 @@ private theorem frequently_tsum_neg_of_maximal_dilation (s : Finset ℂ) {r M : 
   dsimp only [A, C] at hbound
   linarith only [hbound]
 
-/-- **The Bombieri–Lagarias criterion.** For a multiset omitting one with summable weights
-`m z * (1 + |z.re|) / (1 + ‖z‖)²`, the real-part power sums converge absolutely. All of them
-are nonnegative exactly when the multiset is supported in the half-plane `re z ≤ 1/2`. -/
+/-- *The Bombieri–Lagarias criterion.* For a multiset omitting one with summable weights
+$`m(z) (1 + |\operatorname{Re} z|) / (1 + \|z\|)^2`, the real-part power sums converge absolutely.
+All of them are nonnegative exactly when the multiset is supported in the half-plane
+$`re z \le 1/2`. -/
 theorem bombieriLagarias (m : ℂ → ℕ) (h₁ : m 1 = 0)
     (hs : Summable fun z : ℂ ↦ (m z : ℝ) * (1 + |z.re|) / (1 + ‖z‖) ^ 2) :
     (∀ n : ℕ, Summable fun z : ℂ ↦ (m z : ℝ) * (1 - (z / (z - 1)) ^ n).re) ∧

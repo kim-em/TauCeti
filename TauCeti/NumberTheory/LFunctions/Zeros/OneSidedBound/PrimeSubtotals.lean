@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.LocalPrimeSum
 
+set_option doc.verso true
+
 /-!
 # Subtotals of local quadratic prime sums
 
@@ -15,8 +17,10 @@ support on prime powers, the logarithmically weighted subtotal over any such set
 the full signed von Mangoldt sum. Applied row by row to positive-part kernels with varying
 weights, this bounds the total logarithmic cost of local divisibility by the global prime sums.
 
-The finite-prime subtotal for these kernels is `New.Data.sum_localPrimeSumTotal_mul_log_le`
-in `grh/src/New/UpperBound/Size/Estimates.lean` of lsernau/grh-lean (revision `72fead1`).
+The finite-prime subtotal for these kernels is the source's lemma bounding the logarithmically
+weighted local prime sum totals in
+[grh/src/New/UpperBound/Size/Estimates.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/Estimates.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -25,9 +29,9 @@ open ArithmeticFunction Finset
 
 namespace TauCeti.OneSidedBound
 
-/-- A logarithmically weighted subtotal of the local Legendre prime sums is bounded by the
-full Legendre-weighted von Mangoldt sum. The kernel only needs to be nonnegative on prime
-powers and zero at prime powers greater than `A`; `U` can contain primes above `A`. -/
+/-- A logarithmically weighted subtotal of the local Legendre prime sums is bounded by the full
+Legendre-weighted von Mangoldt sum. The kernel only needs to be nonnegative on prime powers and zero
+at prime powers greater than {lean}`A`; {lean}`U` can contain primes above {lean}`A`. -/
 theorem sum_mul_log_mul_localPrimeSum_le (d : ℕ) [Fact d.Prime] {A : ℕ} {U : Finset ℕ}
     (hU : ∀ p ∈ U, Nat.Prime p) {f : ℕ → ℝ} (h₀ : ∀ n, IsPrimePow n → 0 ≤ f n)
     (hA : ∀ n > A, IsPrimePow n → f n = 0) :
@@ -49,10 +53,11 @@ theorem sum_mul_log_mul_localPrimeSum_le (d : ℕ) [Fact d.Prime] {A : ℕ} {U :
       exact mul_nonneg (mul_nonneg (by norm_num) (Real.log_nonneg (by exact_mod_cast hp'.one_le)))
         (localPrimeSum_nonneg fun e he ↦ h₀ _ ((isPrimePow_pow_iff he.ne').mpr hp'.isPrimePow))
 
-/-- Bound the logarithmically weighted local totals over `U` by the sum of the global
-positive-part prime sums over the rows. Here `y i` is the order of row `i`, and `w i n`
-is the weight read at the partner of that row for index `n`. If `W ≥ 0` is a common lower
-bound on the weights, orders at most `A * W` ensure that no index beyond `A` contributes. -/
+/-- Bound the logarithmically weighted local totals over {lean}`U` by the sum of the global
+positive-part prime sums over the rows. Here {lean}`y` at $`i` is the order of row $`i`, and
+$`w(i, n)` is the weight read at the partner of that row for index $`n`. If $`W \ge 0` is a common
+lower bound on the weights, orders at most $`A \cdot W` ensure that no index beyond {lean}`A`
+contributes. -/
 theorem sum_mul_log_mul_sum_localPrimeSum_le (d : ℕ) [Fact d.Prime] {ι : Type*} (s : Finset ι)
     {A : ℕ} {U : Finset ℕ} (hU : ∀ p ∈ U, Nat.Prime p) {y : ι → ℝ} {w : ι → ℕ → ℝ}
     {W : ℝ} (hW : 0 ≤ W) (hy : ∀ i ∈ s, y i ≤ A * W)

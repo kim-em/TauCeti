@@ -15,27 +15,29 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 
+set_option doc.verso true
+
 /-!
 # The critical-line estimate for local positivity of Weil's form
 
-For `g` of class `C¹` on `(0,∞)` and supported in `[b, b exp a]` with `b > 0`, the critical-line
-expression in Bombieri's formula (12.3) consists of two pole terms, a multiple of the energy
-`E = ∫ ‖g‖²`, and the integral of `Re ψ(1/4 + iv/2)` against the Mellin energy density
-`‖𝓜g(1/2 + iv)‖² / (2π)`. Here `ψ` is the digamma function. When
-`0 < a ≤ log 2` their sum is at least `(log (1/a) - C) E` for an absolute constant `C`. The estimate
-concerns this expression itself. Identifying it with the sum over the zeros requires
-the explicit formula.
+For $`g` of class $`C^1` on $`(0,\infty)` and supported in $`[b, b \exp a]` with $`b > 0`, the
+critical-line expression in Bombieri's formula (12.3) consists of two pole terms, a multiple of the
+energy $`E = \int \|g\|^2`, and the integral of $`\operatorname{Re} \psi(1/4 + iv/2)` against the
+Mellin energy density $`\|\mathcal{M}g(1/2 + iv)\|^2 / (2\pi)`. Here $`\psi` is the digamma
+function. When $`0 < a \le \log 2` their sum is at least $`(\log (1/a) - C) E` for an absolute
+constant $`C`. The estimate concerns this expression itself. Identifying it with the sum over the
+zeros requires the explicit formula.
 
 The argument uses the critical-line weights of Bombieri, §12, with a different estimate
 at low frequencies. By Mellin Plancherel and Cauchy–Schwarz the unnormalized density
-has mass `2π E` and is bounded by `a E`. The integral of `log |v|` against this density
-is at least `log (1/a) · 2π E - 2 E`. Only `|v| ≤ 1/a` contributes to the deficit below
-`log (1/a)`, and integrating the difference there gives the error bound `2 E`.
+has mass $`2\pi E` and is bounded by $`a E`. The integral of $`\log |v|` against this density
+is at least $`\log (1/a) \cdot 2\pi E - 2 E`. Only $`|v| \le 1/a` contributes to the deficit below
+$`\log (1/a)`, and integrating the difference there gives the error bound $`2 E`.
 Thus no iterated logarithm is needed in the lower bound.
 
 ## References
 
-* E. Bombieri, *Remarks on Weil's quadratic functional in the theory of prime numbers, I*,
+* E. Bombieri, _Remarks on Weil's quadratic functional in the theory of prime numbers, I_,
   Rend. Mat. Acc. Lincei s. 9 v. 11 (2000), §12, (12.3)–(12.9), pp. 226–227.
 -/
 
@@ -49,7 +51,7 @@ namespace TauCeti.LFunctions
 variable {g : ℝ → ℂ} {a b : ℝ}
 
 /-- The digamma weight in the critical-line expression for Weil's form is absolutely
-integrable against the Mellin energy of a compactly supported `C¹` test on `(0,∞)`. -/
+integrable against the Mellin energy of a compactly supported $`C^1` test on $`(0,\infty)`. -/
 theorem _root_.ContDiffOn.integrable_re_digamma_mul_norm_mellin_sq
     (hg : ContDiffOn ℝ 1 g (Ioi 0))
     (hc : IsCompact (tsupport g ∩ Ioi 0)) :
@@ -79,7 +81,7 @@ theorem _root_.ContDiffOn.integrable_re_digamma_mul_norm_mellin_sq
   simpa [abs_div] using hl
 
 /-- On the critical line the gamma factor samples the digamma function at half
-the height. Its real part lies above `log |v|` up to a uniform additive constant. -/
+the height. Its real part lies above $`\log |v|` up to a uniform additive constant. -/
 private theorem log_abs_sub_le_re_digamma_one_fourth_add_mul_I :
     ∀ᵐ v : ℝ, Real.log |v| - (Real.log 2 + 20) ≤ (digamma (1 / 4 + v / 2 * I)).re := by
   filter_upwards [volume.ae_ne (0 : ℝ)] with v hv
@@ -89,8 +91,8 @@ private theorem log_abs_sub_le_re_digamma_one_fourth_add_mul_I :
   rw [Real.log_abs]
   linarith
 
-/-- If `g` is supported in an interval of logarithmic length `a`, its normalized digamma
-integral over all real frequencies is at least `(log (1/a) - C) ∫ ‖g‖²`. The constant is
+/-- If {lean}`g` is supported in an interval of logarithmic length {lean}`a`, its normalized digamma
+integral over all real frequencies is at least $`(\log (1/a) - C) \int \|g\|^2`. The constant is
 independent of the location and length of the support interval. -/
 theorem integral_re_digamma_mul_norm_mellin_sq_ge (ha : 0 < a) (hb : 0 < b)
     (hg : ContDiffOn ℝ 1 g (Ioi 0)) (hs : tsupport g ⊆ Icc b (b * Real.exp a)) :
@@ -124,9 +126,9 @@ theorem integral_re_digamma_mul_norm_mellin_sq_ge (ha : 0 < a) (hb : 0 < b)
   field_simp
   ring
 
-/-- **Local lower bound for the pole and archimedean terms** in Bombieri's (12.3).
-For logarithmic support length at most `log 2`, the pole terms cost at most twice the
-energy, leaving the leading `log (1/a)` of the digamma integral unchanged. -/
+/-- *Local lower bound for the pole and archimedean terms* in Bombieri's (12.3).
+For logarithmic support length at most {lean}`log 2`, the pole terms cost at most twice the
+energy, leaving the leading {lean}`log (1/a)` of the digamma integral unchanged. -/
 theorem log_sub_mul_integral_norm_sq_le_pole_add_archimedean (ha : 0 < a)
     (ha₂ : a ≤ Real.log 2) (hb : 0 < b) (hg : ContDiffOn ℝ 1 g (Ioi 0))
     (hs : tsupport g ⊆ Icc b (b * Real.exp a)) :

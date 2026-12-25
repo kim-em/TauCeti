@@ -12,19 +12,26 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cardinality
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RootDiscr
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RootDiscriminant
 
+set_option doc.verso true
+
 /-!
 # Sizes of the cyclotomic host at admissible cutoffs
 
 The dyadic subfield gives a lower bound for the root discriminant, while the order of the
 containing rational cyclotomic field bounds the root discriminant and logarithmic class
 number from above. The latter enters the cost of clearing denominators of the lifts.
-The totient `f = φ(q₁)` of the cyclotomic level lies between `x ^ 11` and `x ^ 12`.
+The totient $`f = \varphi(q_1)` of the cyclotomic level lies between $`x^{11}` and $`x^{12}`.
 
-The sizes follow `New.Data.log_classNumber_le` and `New.Data.f_mem_Icc` in
-[`New/Reduction/Data/Sizes.lean` of lsernau/grh-lean][short-proof] and the root-discriminant
-estimate in `New/Derivatives/Field/ChosenPlaces.lean` of the same formalization.
+The sizes follow the source's lemma bounding the logarithm of the class number and
+[New.Data.f_mem_Icc][Sizes-125] in [New/Reduction/Data/Sizes.lean of lsernau/grh-lean][short-proof]
+and the root-discriminant estimate in [New/Derivatives/Field/ChosenPlaces.lean][ChosenPlaces] of
+the same formalization.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean
+
+[ChosenPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean
+
+[Sizes-125]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L125
 -/
 
 public section
@@ -36,7 +43,7 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
 
-/-- The host's root discriminant is between `x^11` and `x^12`. The dyadic cyclotomic
+/-- The host's root discriminant is between $`x^{11}` and $`x^{12}`. The dyadic cyclotomic
 subfield supplies the lower bound. -/
 theorem rootDiscr_hostField_mem_Icc :
     rootDiscr (P.hostField (22 * D.e)) ∈ Set.Icc ((x : ℝ) ^ 11) ((x : ℝ) ^ 12) := by
@@ -45,15 +52,16 @@ theorem rootDiscr_hostField_mem_Icc :
   · exact (P.rootDiscr_mem_Icc (22 * D.e) (P.hostField (22 * D.e)) P.discr_baseField).2.trans
       (by simpa only [mul_comm] using D.d_mul_q₁_le_pow_twelve)
 
-/-- The logarithmic class number of the cyclotomic host of an admissible datum is at most `x^30`. -/
+/-- The logarithmic class number of the cyclotomic host of an admissible datum is at most $`x^{30}`.
+-/
 theorem log_classNumber_hostField_le :
     log (classNumber (P.hostField (22 * D.e))) ≤ (x : ℝ) ^ 30 := by
   apply P.log_classNumber_hostField_le
   exact_mod_cast (by simpa only [mul_comm] using D.d_mul_q₁_le_pow_twelve :
     (P.q₁ (22 * D.e) : ℝ) * P.d ≤ (x : ℝ) ^ 12)
 
-/-- The totient `f = φ(q₁) = φ(q₀) * towerDeg s` of the cyclotomic level lies between `x ^ 11`
-and `x ^ 12`. -/
+/-- The totient $`f = \varphi(q_1) = \varphi(q_0) \cdot \operatorname{towerDeg}(s)` of the
+cyclotomic level lies between $`x^{11}` and $`x^{12}`. -/
 theorem totient_q₁_mem_Icc : (P.q₁ (22 * D.e)).totient ∈ Set.Icc (x ^ 11) (x ^ 12) :=
   ⟨D.pow_eleven_le_towerDeg.trans (P.towerDeg_le_totient_q₁ _),
     (Nat.totient_le _).trans D.q₁_le_pow_twelve⟩

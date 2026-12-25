@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Hecke.RieszRemainder
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.Analysis.Normed.Group.Finsupp
 
+set_option doc.verso true
+
 /-!
 # First Riesz remainders of finitely supported character families
 
@@ -16,11 +18,11 @@ The family remainder is the real-weighted sum of the real parts of the individua
 It is linear in the weights and invariant under relabeling by inverse characters. Taking real
 parts is equivalent to averaging each remainder with the remainder of its inverse character;
 this is the pairing that enters the Mellin transform. The family remainder is continuous and
-its upper-tail Mellin integral is absolutely convergent on `Re s > 1`.
+its upper-tail Mellin integral is absolutely convergent on $`\operatorname{Re} s > 1`.
 
-The rational normalization is Levent Alpöge's `Deduction.Gm` in
-`Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The rational normalization is Levent Alpöge's Deduction.Gm (a declaration of the external source
+project) in the source file Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -96,14 +98,15 @@ theorem exists_norm_finsuppRieszRemainder_le_rpow_of_forall_mem_support
   refine ⟨C, fun y hy ↦ ?_⟩
   simpa only [finsuppRieszRemainder_apply, smul_eq_mul] using hC y hy
 
-/-- The family remainder has growth at most `y ^ σ` for each `σ > 1` on `[1, ∞)`. -/
+/-- The family remainder has growth at most $`y^{\sigma}` for each $`\sigma > 1` on $`[1, \infty)`.
+-/
 theorem exists_norm_finsuppRieszRemainder_le_rpow (w : PrimitiveRayClassCharacter K →₀ ℝ)
     {σ : ℝ} (hσ : 1 < σ) : ∃ C : ℝ, ∀ y ≥ 1, ‖finsuppRieszRemainder w y‖ ≤ C * y ^ σ :=
   exists_norm_finsuppRieszRemainder_le_rpow_of_forall_mem_support w
     fun ψ _ ↦ ψ.exists_norm_rieszRemainder_le_rpow hσ
 
 /-- The upper-tail Mellin integrand for the family remainder is absolutely integrable for
-`Re s > 1`. -/
+$`\operatorname{Re} s > 1`. -/
 theorem integrableOn_finsuppRieszRemainder_mul_cpow (w : PrimitiveRayClassCharacter K →₀ ℝ)
     {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ (finsuppRieszRemainder w y : ℂ) * (y : ℂ) ^ (-s - 1)) (Ioi 1) := by

@@ -7,13 +7,15 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Covolume comparison for a one-sided prime-sum bound
 
-An upper covolume bound on a nearly full-dimensional span and a lower bound involving
-its index share a main term. Cancelling the main term controls the weighted remainder
-that occurs only in the upper bound. The comparison and normalization follow the
-statement of `New.star_inequality` in `lsernau/grh-lean` (commit `72fead1`).
+An upper covolume bound on a nearly full-dimensional span and a lower bound involving its index
+share a main term. Cancelling the main term controls the weighted remainder that occurs only in the
+upper bound. The comparison and normalization follow the statement of the source's main inequality
+lemma in [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit 72fead1).
 -/
 
 public section
@@ -47,10 +49,11 @@ private theorem covolume_scale_bounds {b : ℝ} (hb : 64 ≤ log b) :
     _ ≤ (7 / 8 * log b) * log b ^ 4 := by gcongr; linarith
     _ = _ := by ring
 
-/-- Compare the covolume and index bounds for a family of rank `n` in a target of rank `d`.
-Here `A` is the product of the number of infinite places and the large derivative order,
-`H` is the shared main amount, and `r` is the total remainder weighted by the chain length.
-A span missing at most a fraction `4/b²` of the target suffices for `r ≤ A (log b)^5`. -/
+/-- Compare the covolume and index bounds for a family of rank {lean}`n` in a target of rank
+{lean}`d`. Here {lean}`A` is the product of the number of infinite places and the large derivative
+order, {lean}`H` is the shared main amount, and {lean}`r` is the total remainder weighted by the
+chain length. A span missing at most a fraction $`4/b^2` of the target suffices for
+$`r \le A (\log b)^5`. -/
 theorem weightedRemainder_le_of_covolume_bounds {n d : ℕ} {b A H r c i : ℝ}
     (hb : 64 ≤ log b) (hd : 0 < d) (hnd : n ≤ d)
     (hspan : (1 - 4 / b ^ 2) * (d : ℝ) ≤ n) (hA : 0 ≤ A) (hH : 0 ≤ H + A * log b ^ 4)

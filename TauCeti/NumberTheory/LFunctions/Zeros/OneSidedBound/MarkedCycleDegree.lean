@@ -8,17 +8,22 @@ module
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.LargeDegree
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.CycleBounds
 
+set_option doc.verso true
+
 /-!
 # Large degree at marked primes of a theta chain
 
-For a Frobenius cycle at a marked prime, the chain length supplies a lower bound on the
-logarithm of the residue size. The upper bounds on the cycle length and on the step exponent
-keep the defect budget small. Together the bounds give the `IsLargeDegree` hypothesis for
-the edge Hecke operator at the jet order `x * b`.
+For a Frobenius cycle at a marked prime, the chain length supplies a lower bound on the logarithm of
+the residue size. The upper bounds on the cycle length and on the step exponent keep the defect
+budget small. Together the bounds give the {name}`TauCeti.FrobeniusCycle.IsLargeDegree` hypothesis
+for the edge Hecke operator at the jet order $`x \cdot b`.
 
-The scale comparison is that of `New.Data.isLargeDegree_of_le_card` in
-`grh/src/New/UpperBound/Divisibility/MarkOperator.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (`72fead1`).
+The scale comparison is that of the source's lemma comparing scales for large degree in
+[grh/src/New/UpperBound/Divisibility/MarkOperator.lean][MarkOperator] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) ([72fead1][grhlean-72fead1]).
+
+[MarkOperator]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkOperator.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -28,9 +33,9 @@ open Real
 namespace TauCeti.FrobeniusCycle
 
 /-- The cutoff, chain length, rank and cycle size at a marked prime satisfy the large-degree
-condition with parabolic rank `Nat.clog T.p m` and tolerance `1 / (m² f)`. The hypothesis
-`m ≤ T.e * N` bounds the logarithmic residue size from below, and `N ≤ f` bounds the number of
-letters by `f`, which is the number of infinite places in the marked-prime application. -/
+condition with parabolic rank {lean}`Nat.clog T.p m` and tolerance $`1 / (m^2 f)`. The hypothesis
+{lean}`m ≤ T.e * N` bounds the logarithmic residue size from below, and $`N \le f` bounds the number
+of letters by {lean}`f`, which is the number of infinite places in the marked-prime application. -/
 theorem isLargeDegree_of_chain_scales {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R]
     {N : ℕ} (T : FrobeniusCycle W R N) {x x₁ b m k f : ℕ}
     (hcut : x ^ 235 ≤ x₁) (hsmall : log (x₁ : ℝ) ^ 6 ≤ log b) (hlarge : log (b : ℝ) ^ 8 ≤ x)

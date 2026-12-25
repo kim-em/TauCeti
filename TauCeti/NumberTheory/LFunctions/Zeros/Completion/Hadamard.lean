@@ -9,60 +9,82 @@ public import TauCeti.Analysis.Complex.Hadamard.RealPart
 public import TauCeti.Analysis.Complex.Hadamard.VerticalStrip
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.Divisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-part Hadamard expansions for completed L-function records
 
-For an `AnalyticLFunctionData` record `d` admitting meromorphic continuation, a functional
-equation, growth order at most `1` (or less than `2` for summability alone), and no zeros on the
-closed right half-plane `1 ≤ Re s`, all zeros of `d.entireCompletion` lie in the open critical
-strip `0 < Re ρ < 1` (`HasFunctionalEquation.re_mem_Ioo_of_entireCompletion_eq_zero`),
-`d.entireCompletion 0 ≠ 0`, and `d.entireCompletion` obeys the combined symmetry
-`Λ₀(1 - s) = (-1) ^ deg(P_d) * ε * conj (Λ₀(conj s))`.
+For an
+{forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation)}`AnalyticLFunctionData`
+record $`d` admitting meromorphic continuation, a functional equation, growth order at most $`1` (or
+less than $`2` for summability alone), and no zeros on the closed right half-plane
+$`1 \le \operatorname{Re} s`, all zeros of
+{forward_lean (ns := TauCeti.LFunctions)}`(d : AnalyticLFunctionData).entireCompletion`
+lie in the open critical strip
+$`0 < \operatorname{Re} \rho < 1`
+({name (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_mem_Ioo_of_entireCompletion_eq_zero)}`HasFunctionalEquation.re_mem_Ioo_of_entireCompletion_eq_zero`),
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic")}`TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion`
+of $`d` does not vanish at $`0`, and
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic")}`TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion`
+of $`d` obeys the combined symmetry
+$`\Lambda_0(1 - s) = (-1)^{\deg(P_d)} \cdot \varepsilon \cdot \overline{\Lambda_0(\overline{s})}`.
 
-Specializing `TauCeti.OrderLE` real-part cancellation once at the record level gives:
+Specializing {name}`TauCeti.OrderLE` real-part cancellation once at the record level gives:
 
-* `HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div`,
-  `HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div_sub`: separate
-  summability of `m_ρ * Re (1 / ρ)` and `m_ρ * Re (1 / (s - ρ))` for every order below `2`.
-* `HasFunctionalEquation.re_logDeriv_entireCompletion_zero`,
-  `HasFunctionalEquation.re_logDeriv_entireCompletion_eq_tsum`:
-  `Re (logDeriv d.entireCompletion 0) = -∑' ρ, m_ρ * Re (1 / ρ)` and
-  `Re (logDeriv d.entireCompletion s) = ∑' ρ, m_ρ * Re (1 / (s - ρ))` away from the zeros.
-* `HasFunctionalEquation.sum_divisor_entireCompletion_toNat_mul_re_one_div_sub_le_re_logDeriv`,
-  `HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg`: on `1 ≤ Re s`, every finite subsum
-  over `S : Finset ℂ` is bounded above by `Re (logDeriv d.entireCompletion s)`, which is
-  in particular nonnegative.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div)}`HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div_sub)}`HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div_sub`:
+  separate summability of $`m_{\rho} \cdot \operatorname{Re} (1 / \rho)` and
+  $`m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` for every order below $`2`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_logDeriv_entireCompletion_zero)}`HasFunctionalEquation.re_logDeriv_entireCompletion_zero`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_logDeriv_entireCompletion_eq_tsum)}`HasFunctionalEquation.re_logDeriv_entireCompletion_eq_tsum`:
+  $`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(0)) = -\sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / \rho)`
+  and
+  $`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(s)) = \sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / (s - \rho))`
+  away from the zeros.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.sum_divisor_entireCompletion_toNat_mul_re_one_div_sub_le_re_logDeriv)}`HasFunctionalEquation.sum_divisor_entireCompletion_toNat_mul_re_one_div_sub_le_re_logDeriv`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg)}`HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg`:
+  on $`1 \le \operatorname{Re} s`, every finite subsum over
+  {forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData)}`(S : Finset ℂ)` is bounded above
+  by $`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(s))`, which is in particular
+  nonnegative.
 
-Without assuming nonvanishing on `1 ≤ Re s`, the vertical-strip theorems of
-`TauCeti.Analysis.Complex.Hadamard.VerticalStrip` give the same cancellation in terms of the natural
-zero multiplicities `analyticOrderNatAt d.entireCompletion` (which agree with
-`(MeromorphicOn.divisor d.completed Set.univ ·).toNat` by
-`HasMeromorphicContinuation.analyticOrderNatAt_entireCompletion_eq_toNat_divisor_completed`),
-assuming only `d.entireCompletion 0 ≠ 0` and zeros of bounded real part. Here the functional
-equation gives `(logDeriv d.entireCompletion 1).re = -(logDeriv d.entireCompletion 0).re` whether or
-not `d` has poles, and every upper bound `Re ρ ≤ B` on the zeros yields `1 - B ≤ Re ρ` by
-reflection:
+Without assuming nonvanishing on $`1 \le \operatorname{Re} s`, the vertical-strip theorems of
+{module}`TauCeti.Analysis.Complex.Hadamard.VerticalStrip` give the same cancellation in terms of the
+natural zero multiplicities $`\operatorname{analyticOrderNatAt}(\Lambda_0)` (which agree with the
+natural-number parts of the divisor of the completed function of $`d` by
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation.analyticOrderNatAt_entireCompletion_eq_toNat_divisor_completed)}`HasMeromorphicContinuation.analyticOrderNatAt_entireCompletion_eq_toNat_divisor_completed`),
+assuming only
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic")}`TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion`
+of $`d` does not vanish at $`0` and zeros of bounded real part. Here the functional equation gives
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(1)) = -\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(0))`
+whether or not $`d` has poles, and every upper bound $`\operatorname{Re} \rho \le B` on the zeros
+yields $`1 - B \le \operatorname{Re} \rho` by reflection:
 
-* `HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub`,
-  `HasMeromorphicContinuation.summable_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub`,
-  `HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div`,
-  and `HasMeromorphicContinuation.summable_analyticOrderNatAt_entireCompletion_mul_re_one_div`:
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub)}`HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation.summable_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub)}`HasMeromorphicContinuation.summable_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div)}`HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div`,
+  and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation.summable_analyticOrderNatAt_entireCompletion_mul_re_one_div)}`HasMeromorphicContinuation.summable_analyticOrderNatAt_entireCompletion_mul_re_one_div`:
   absolute and signed convergence of the real-part zero series below order two.
-* `HasFunctionalEquation.isBounded_re_divisor_support_entireCompletion`: strip boundedness of the
-  zeros from any one-sided upper bound `Re ρ ≤ B`.
-* `HasFunctionalEquation.re_logDeriv_entireCompletion_zero_of_isBounded` and
-  `HasFunctionalEquation.re_logDeriv_entireCompletion`: real-part formula for the Hadamard constant
-  and unpaired real-part partial-fraction expansion of `Λ₀'/Λ₀`.
-* `HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg_of_zero_ne_zero`,
-  `HasFunctionalEquation.sum_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub_le`, and
-  `HasFunctionalEquation.re_one_div_sub_le_re_logDeriv_entireCompletion`: positivity, finite-subset
-  lower bounds, and single-zero lower bounds to the right of all zeros.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.isBounded_re_divisor_support_entireCompletion)}`HasFunctionalEquation.isBounded_re_divisor_support_entireCompletion`:
+  strip boundedness of the zeros from any one-sided upper bound $`\operatorname{Re} \rho \le B`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_logDeriv_entireCompletion_zero_of_isBounded)}`HasFunctionalEquation.re_logDeriv_entireCompletion_zero_of_isBounded`
+  and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_logDeriv_entireCompletion)}`HasFunctionalEquation.re_logDeriv_entireCompletion`:
+  real-part formula for the Hadamard constant and unpaired real-part partial-fraction expansion of
+  $`\Lambda_0'/\Lambda_0`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg_of_zero_ne_zero)}`HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg_of_zero_ne_zero`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.sum_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub_le)}`HasFunctionalEquation.sum_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub_le`,
+  and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.re_one_div_sub_le_re_logDeriv_entireCompletion)}`HasFunctionalEquation.re_one_div_sub_le_re_logDeriv_entireCompletion`:
+  positivity, finite-subset lower bounds, and single-zero lower bounds to the right of all zeros.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Chapters 11–12.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Cambridge University
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Chapters 11–12.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Cambridge University
   Press, 2007, §§10.2 and 11.1, Theorem 10.16 and Corollary 10.18.
 -/
 
@@ -75,9 +97,10 @@ namespace TauCeti.LFunctions.AnalyticLFunctionData
 
 variable {d : AnalyticLFunctionData}
 
-/-- For a meromorphically continued record with functional equation, growth order below `2`, and
-no zeros on `1 ≤ Re s`, the reciprocal real-part series `∑' ρ, m_ρ * Re (1 / ρ)` over the zeros of
-`d.entireCompletion` is summable. -/
+/-- For a meromorphically continued record with functional equation, growth order below $`2`, and no
+zeros on $`1 \le \operatorname{Re} s`, the reciprocal real-part series
+$`\sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / \rho)` over the zeros of
+{lean}`d.entireCompletion` is summable. -/
 theorem HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div
     (hfe : d.HasFunctionalEquation) (h : d.HasMeromorphicContinuation)
     {A : ℝ} (hord : OrderLE d.entireCompletion A) (hA : A < 2)
@@ -88,9 +111,10 @@ theorem HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one
     (fun _ hρ ↦ (hfe.re_mem_Ioo_of_entireCompletion_eq_zero h h1 hρ).2.le)
     (hfe.entireCompletion_one_sub_eq_mul_conj_conj h)
 
-/-- For a meromorphically continued record with functional equation, growth order below `2`, and
-no zeros on `1 ≤ Re s`, the unsubtracted real-part series `∑' ρ, m_ρ * Re (1 / (s - ρ))` over the
-zeros of `d.entireCompletion` is summable at every `s : ℂ`. -/
+/-- For a meromorphically continued record with functional equation, growth order below $`2`, and no
+zeros on $`1 \le \operatorname{Re} s`, the unsubtracted real-part series
+$`\sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / (s - \rho))` over the zeros of
+{lean}`d.entireCompletion` is summable at every $`s : \mathbb{C}`. -/
 theorem HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one_div_sub
     (hfe : d.HasFunctionalEquation) (h : d.HasMeromorphicContinuation)
     {A : ℝ} (hord : OrderLE d.entireCompletion A) (hA : A < 2)
@@ -100,9 +124,11 @@ theorem HasFunctionalEquation.summable_divisor_entireCompletion_toNat_mul_re_one
   (hord.summable_divisor_toNat_mul_re_one_div_sub_iff h.differentiable_entireCompletion hA s).mpr
     (hfe.summable_divisor_entireCompletion_toNat_mul_re_one_div h hord hA h1)
 
-/-- **Real-part formula for the Hadamard linear constant of an L-function record.** Under
-meromorphic continuation, functional equation, order at most `1`, and nonvanishing on `1 ≤ Re s`,
-`Re (logDeriv d.entireCompletion 0) = -∑' ρ, m_ρ * Re (1 / ρ)`. -/
+/-- *Real-part formula for the Hadamard linear constant of an L-function record.* Under meromorphic
+continuation, functional equation, order at most $`1`, and nonvanishing on
+$`1 \le \operatorname{Re} s`,
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(0)) = -\sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / \rho)`.
+-/
 theorem HasFunctionalEquation.re_logDeriv_entireCompletion_zero
     (hfe : d.HasFunctionalEquation) (h : d.HasMeromorphicContinuation)
     (hord : OrderLE d.entireCompletion 1)
@@ -115,10 +141,11 @@ theorem HasFunctionalEquation.re_logDeriv_entireCompletion_zero
     (hfe.summable_divisor_entireCompletion_toNat_mul_re_one_div h hord (by norm_num) h1)
     (hfe.entireCompletion_one_sub_eq_mul_conj_conj h)
 
-/-- **Cancelled real-part partial-fraction expansion of an L-function record.** Under meromorphic
-continuation, functional equation, order at most `1`, and nonvanishing on `1 ≤ Re s`, off the
-zeros of `d.entireCompletion` one has
-`Re (logDeriv d.entireCompletion s) = ∑' ρ, m_ρ * Re (1 / (s - ρ))`. -/
+/-- *Cancelled real-part partial-fraction expansion of an L-function record.* Under meromorphic
+continuation, functional equation, order at most $`1`, and nonvanishing on
+$`1 \le \operatorname{Re} s`, off the zeros of {lean}`d.entireCompletion` one has
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(s)) = \sum_{\rho} m_{\rho} \cdot \operatorname{Re}(1 / (s - \rho))`.
+-/
 theorem HasFunctionalEquation.re_logDeriv_entireCompletion_eq_tsum
     (hfe : d.HasFunctionalEquation) (h : d.HasMeromorphicContinuation)
     (hord : OrderLE d.entireCompletion 1)
@@ -132,8 +159,10 @@ theorem HasFunctionalEquation.re_logDeriv_entireCompletion_eq_tsum
     (hfe.summable_divisor_entireCompletion_toNat_mul_re_one_div h hord (by norm_num) h1)
     (hfe.entireCompletion_one_sub_eq_mul_conj_conj h) hs
 
-/-- On `1 ≤ Re s`, every finite subsum `∑ ρ ∈ S, m_ρ * Re (1 / (s - ρ))` over zeros of
-`d.entireCompletion` is bounded above by `Re (logDeriv d.entireCompletion s)`. -/
+/-- On $`1 \le \operatorname{Re} s`, every finite subsum
+$`\sum_{\rho \in S} m_{\rho} \cdot \operatorname{Re}(1 / (s - \rho))` over zeros of
+{lean}`d.entireCompletion` is bounded above by
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(s))`. -/
 theorem HasFunctionalEquation.sum_divisor_entireCompletion_toNat_mul_re_one_div_sub_le_re_logDeriv
     (hfe : d.HasFunctionalEquation) (h : d.HasMeromorphicContinuation)
     (hord : OrderLE d.entireCompletion 1)
@@ -146,7 +175,8 @@ theorem HasFunctionalEquation.sum_divisor_entireCompletion_toNat_mul_re_one_div_
     (hfe.entireCompletion_one_sub_eq_mul_conj_conj h) (h1 s hs) S
     fun _ _ hρ ↦ (hfe.re_mem_Ioo_of_entireCompletion_eq_zero h h1 hρ).2.le.trans hs
 
-/-- On `1 ≤ Re s`, `Re (logDeriv d.entireCompletion s)` is nonnegative. -/
+/-- On $`1 \le \operatorname{Re} s`, $`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(s))` is
+nonnegative. -/
 theorem HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg
     (hfe : d.HasFunctionalEquation) (h : d.HasMeromorphicContinuation)
     (hord : OrderLE d.entireCompletion 1)
@@ -167,9 +197,9 @@ include h
 
 namespace HasMeromorphicContinuation
 
-/-- When `d.entireCompletion` has order strictly below two and zeros of bounded real part, the real
-parts `(analyticOrderNatAt d.entireCompletion ρ : ℝ) * (1 / (z - ρ)).re` are absolutely summable
-over `ℂ` for every `z`. -/
+/-- When {lean}`d.entireCompletion` has order strictly below two and zeros of bounded real part, the
+real parts {lean}`fun ρ : ℂ ↦ (analyticOrderNatAt d.entireCompletion ρ : ℝ) * (1 / (z - ρ)).re` are
+absolutely summable over $`\mathbb{C}` for every {lean}`z`. -/
 theorem summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub
     {A : ℝ} (hord : OrderLE d.entireCompletion A) (hA : A < 2)
     (hre : IsBounded (Complex.re '' (MeromorphicOn.divisor d.entireCompletion Set.univ).support))
@@ -180,7 +210,7 @@ theorem summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub
     hre z
 
 /-- Signed summability companion to
-`HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub`.
+{name}`HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub`.
 -/
 theorem summable_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub
     {A : ℝ} (hord : OrderLE d.entireCompletion A) (hA : A < 2)
@@ -189,9 +219,9 @@ theorem summable_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub
     Summable (fun ρ : ℂ ↦ (analyticOrderNatAt d.entireCompletion ρ : ℝ) * (1 / (z - ρ)).re) :=
   (h.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub hord hA hre z).of_norm
 
-/-- When `d.entireCompletion` has order strictly below two and zeros of bounded real part, the
-reciprocal real parts `(analyticOrderNatAt d.entireCompletion ρ : ℝ) * (1 / ρ).re` are absolutely
-summable over `ℂ`. -/
+/-- When {lean}`d.entireCompletion` has order strictly below two and zeros of bounded real part, the
+reciprocal real parts {lean}`fun ρ : ℂ ↦ (analyticOrderNatAt d.entireCompletion ρ : ℝ) * (1 / ρ).re`
+are absolutely summable over $`\mathbb{C}`. -/
 theorem summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div
     {A : ℝ} (hord : OrderLE d.entireCompletion A) (hA : A < 2)
     (hre : IsBounded (Complex.re '' (MeromorphicOn.divisor d.entireCompletion Set.univ).support)) :
@@ -199,7 +229,8 @@ theorem summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div
   hord.summable_norm_analyticOrderNatAt_mul_re_one_div h.differentiable_entireCompletion hA hre
 
 /-- Signed summability companion to
-`HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div`. -/
+{name}`HasMeromorphicContinuation.summable_norm_analyticOrderNatAt_entireCompletion_mul_re_one_div`.
+-/
 theorem summable_analyticOrderNatAt_entireCompletion_mul_re_one_div
     {A : ℝ} (hord : OrderLE d.entireCompletion A) (hA : A < 2)
     (hre : IsBounded (Complex.re '' (MeromorphicOn.divisor d.entireCompletion Set.univ).support)) :
@@ -210,9 +241,9 @@ end HasMeromorphicContinuation
 
 /-! ### Order-one real-part partial fractions for completed L-functions -/
 
-/-- Under a functional equation, any upper bound `ρ.re ≤ B` on the zeros of `d.entireCompletion`
-confines the real parts of all zeros to `[1 - B, B]` and hence bounds the real parts of its divisor
-support. -/
+/-- Under a functional equation, any upper bound {forward_lean}`(ρ : ℂ).re ≤ B` on the zeros of
+{lean}`d.entireCompletion` confines the real parts of all zeros to $`[1 - B, B]` and hence bounds
+the real parts of its divisor support. -/
 theorem HasFunctionalEquation.isBounded_re_divisor_support_entireCompletion
     (hfe : d.HasFunctionalEquation) {B : ℝ}
     (hB : ∀ ρ, d.entireCompletion ρ = 0 → ρ.re ≤ B) :
@@ -220,9 +251,10 @@ theorem HasFunctionalEquation.isBounded_re_divisor_support_entireCompletion
   h.differentiable_entireCompletion.isBounded_re_divisor_support_of_le (a := 1)
     (by simpa using hfe.analyticOrderNatAt_entireCompletion_one_sub_conj h) hB
 
-/-- **Real part of the Hadamard constant.** For an order-one record with functional equation,
-`d.entireCompletion 0 ≠ 0`, and zeros of bounded real part,
-`(logDeriv d.entireCompletion 0).re = -∑' ρ, m_ρ (1 / ρ).re`. -/
+/-- *Real part of the Hadamard constant.* For an order-one record with functional equation,
+{lean}`d.entireCompletion 0 ≠ 0`, and zeros of bounded real part,
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(0)) = -\sum_{\rho} m_{\rho} \operatorname{Re}(1 / \rho)`.
+-/
 theorem HasFunctionalEquation.re_logDeriv_entireCompletion_zero_of_isBounded
     (hfe : d.HasFunctionalEquation)
     (hord : OrderLE d.entireCompletion 1) (h0 : d.entireCompletion 0 ≠ 0)
@@ -233,9 +265,10 @@ theorem HasFunctionalEquation.re_logDeriv_entireCompletion_zero_of_isBounded
     (by simpa using hfe.analyticOrderNatAt_entireCompletion_one_sub_conj h)
     (by simpa using hfe.re_logDeriv_entireCompletion_one h)
 
-/-- **Unpaired real-part partial fractions for an entire completion.** Off the zeros of an order-one
-record with functional equation, `d.entireCompletion 0 ≠ 0`, and zeros of bounded real part,
-`(logDeriv d.entireCompletion z).re = ∑' ρ, m_ρ (1 / (z - ρ)).re`. -/
+/-- *Unpaired real-part partial fractions for an entire completion.* Off the zeros of an order-one
+record with functional equation, {lean}`d.entireCompletion 0 ≠ 0`, and zeros of bounded real part,
+$`\operatorname{Re}(\operatorname{logDeriv}(\Lambda_0)(z)) = \sum_{\rho} m_{\rho} \operatorname{Re}(1 / (z - \rho))`.
+-/
 theorem HasFunctionalEquation.re_logDeriv_entireCompletion (hfe : d.HasFunctionalEquation)
     (hord : OrderLE d.entireCompletion 1) (h0 : d.entireCompletion 0 ≠ 0)
     (hre : IsBounded (Complex.re '' (MeromorphicOn.divisor d.entireCompletion Set.univ).support))
@@ -246,9 +279,9 @@ theorem HasFunctionalEquation.re_logDeriv_entireCompletion (hfe : d.HasFunctiona
     (by simpa using hfe.analyticOrderNatAt_entireCompletion_one_sub_conj h)
     (by simpa using hfe.re_logDeriv_entireCompletion_one h) hz
 
-/-- For an order-one record with functional equation and `d.entireCompletion 0 ≠ 0`, the real part
-`(logDeriv d.entireCompletion z).re` is nonnegative at every `z` with `d.entireCompletion z ≠ 0`
-lying to the right of all zeros. -/
+/-- For an order-one record with functional equation and {lean}`d.entireCompletion 0 ≠ 0`, the real
+part {lean}`(logDeriv d.entireCompletion z).re` is nonnegative at every {lean}`z` with
+{lean}`d.entireCompletion z ≠ 0` lying to the right of all zeros. -/
 theorem HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg_of_zero_ne_zero
     (hfe : d.HasFunctionalEquation)
     (hord : OrderLE d.entireCompletion 1) (h0 : d.entireCompletion 0 ≠ 0)
@@ -258,9 +291,10 @@ theorem HasFunctionalEquation.re_logDeriv_entireCompletion_nonneg_of_zero_ne_zer
     (by simpa using hfe.analyticOrderNatAt_entireCompletion_one_sub_conj h)
     (by simpa using hfe.re_logDeriv_entireCompletion_one h) hz hle
 
-/-- **Finite-subset zero bound for an entire completion.** For an order-one record with functional
-equation and `d.entireCompletion 0 ≠ 0`, at any `z` with `d.entireCompletion z ≠ 0` to the right of
-all zeros, any finite sum of zero terms is at most `(logDeriv d.entireCompletion z).re`. -/
+/-- *Finite-subset zero bound for an entire completion.* For an order-one record with functional
+equation and {lean}`d.entireCompletion 0 ≠ 0`, at any {lean}`z` with
+{lean}`d.entireCompletion z ≠ 0` to the right of all zeros, any finite sum of zero terms is at most
+{lean}`(logDeriv d.entireCompletion z).re`. -/
 theorem HasFunctionalEquation.sum_analyticOrderNatAt_entireCompletion_mul_re_one_div_sub_le
     (hfe : d.HasFunctionalEquation) (hord : OrderLE d.entireCompletion 1)
     (h0 : d.entireCompletion 0 ≠ 0) {z : ℂ} (hz : d.entireCompletion z ≠ 0)
@@ -271,10 +305,11 @@ theorem HasFunctionalEquation.sum_analyticOrderNatAt_entireCompletion_mul_re_one
     (by simpa using hfe.analyticOrderNatAt_entireCompletion_one_sub_conj h)
     (by simpa using hfe.re_logDeriv_entireCompletion_one h) hz hle S
 
-/-- **Single-zero lower bound for an entire completion.** For an order-one record with functional
-equation and `d.entireCompletion 0 ≠ 0`, at any `z` with `d.entireCompletion z ≠ 0` to the right of
-all zeros, every zero `ρ` of `d.entireCompletion` satisfies
-`(1 / (z - ρ)).re ≤ (logDeriv d.entireCompletion z).re`. -/
+/-- *Single-zero lower bound for an entire completion.* For an order-one record with functional
+equation and {lean}`d.entireCompletion 0 ≠ 0`, at any {lean}`z` with
+{lean}`d.entireCompletion z ≠ 0` to the right of all zeros, every zero {lean}`ρ` of
+{lean}`d.entireCompletion` satisfies {lean}`(1 / (z - ρ)).re ≤ (logDeriv d.entireCompletion z).re`.
+-/
 theorem HasFunctionalEquation.re_one_div_sub_le_re_logDeriv_entireCompletion
     (hfe : d.HasFunctionalEquation) (hord : OrderLE d.entireCompletion 1)
     (h0 : d.entireCompletion 0 ≠ 0) {z : ℂ} (hz : d.entireCompletion z ≠ 0)

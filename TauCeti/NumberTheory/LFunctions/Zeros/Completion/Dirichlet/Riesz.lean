@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Riesz
 import TauCeti.NumberTheory.LFunctions.Continued.Dirichlet
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Growth
 
+set_option doc.verso true
+
 /-!
 # Bounds for the first Riesz zero series of primitive Dirichlet characters
 
@@ -26,9 +28,9 @@ namespace DirichletCharacter.IsPrimitive
 
 open TauCeti TauCeti.LFunctions
 
-/-- For a primitive Dirichlet character, if its L-function is zero-free right of `σ`, the norm
-of its first Riesz zero series is bounded by `C * y ^ σ` on `y ≥ 1`. The same constant works for
-all such `σ`. This also covers the primitive character of conductor one. -/
+/-- For a primitive Dirichlet character, if its L-function is zero-free right of $`\sigma`, the norm
+of its first Riesz zero series is bounded by $`C \cdot y^{\sigma}` on $`y \ge 1`. The same constant
+works for all such $`\sigma`. This also covers the primitive character of conductor one. -/
 theorem exists_norm_rieszZeroSeries_le_of_zeroFreeRightOf {N : ℕ} [NeZero N]
     {χ : DirichletCharacter ℂ N} (hχ : χ.IsPrimitive) :
     ∃ C ≥ 0, ∀ σ : ℝ, ZeroFreeRightOf σ χ.LFunction → ∀ y ≥ 1,

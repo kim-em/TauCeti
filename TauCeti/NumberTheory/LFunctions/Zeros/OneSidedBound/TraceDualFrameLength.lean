@@ -10,17 +10,21 @@ public import Mathlib.RingTheory.Coprime.Basic
 import TauCeti.Algebra.QuadraticAlgebra.TracePower
 import TauCeti.Data.Nat.Factorization.DvdPow
 
+set_option doc.verso true
+
 /-!
 # Arithmetic of the trace-dual frame length
 
-For the cyclotomic order `q₁` and the quadratic half-generator `β` of norm
-`(d+1)/4`, the power with exponent `j = ⌈log₂ q₁⌉` has two uses in the
-trace-dual frame construction. Its norm clears the denominator `q₁`, while
-its trace is one modulo every prime dividing `q₁`. Adding that trace to the
-uncorrected length, a multiple of `q₁`, therefore makes the length coprime to `q₁`.
+For the cyclotomic order $`q_1` and the quadratic half-generator $`\beta` of norm
+$`(d+1)/4`, the power with exponent $`j = \lceil\log_2 q_1\rceil` has two uses in the
+trace-dual frame construction. Its norm clears the denominator $`q_1`, while
+its trace is one modulo every prime dividing $`q_1`. Adding that trace to the
+uncorrected length, a multiple of $`q_1`, therefore makes the length coprime to $`q_1`.
 
-The length and its correction are those of `New.Parameters.dualResolutionFactor` in
-`New/Derivatives/Vacuum/ShortVectors.lean` of lsernau/grh-lean, revision `72fead1`.
+The length and its correction are those of the source's dual resolution factor
+(New.Parameters.dualResolutionFactor) in
+[New/Derivatives/Vacuum/ShortVectors.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Vacuum/ShortVectors.lean)
+of lsernau/grh-lean, revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -34,9 +38,10 @@ theorem q₁_dvd_halfGeneratorNorm_pow (P : Parameters) {s j : ℕ} (hj : P.q₁
   exact (P.q₁ s).dvd_pow_of_le_two_pow_of_forall_prime_dvd (P.q₁_pos s).ne' hj
     fun _ hp hq ↦ P.dvd_d_add_one_div_four hp hq
 
-/-- Adding the trace correction to a multiple of `q₁` gives an integer coprime to `q₁`.
-The pair `β, β'` represents the two roots of the quadratic polynomial of the half-generator;
-the formula also applies after embedding them in the field of the frame coefficients. -/
+/-- Adding the trace correction to a multiple of {name}`q₁` gives an integer coprime to {name}`q₁`.
+The pair $`\beta, \beta'` represents the two roots of the quadratic polynomial of the
+half-generator; the formula also applies after embedding them in the field of the frame
+coefficients. -/
 theorem exists_isCoprime_trace_dual_frame_length (P : Parameters) (s : ℕ)
     {R : Type*} [CommRing R] {β β' : R} (hadd : β + β' = 1)
     (hmul : β * β' = (((P.d + 1) / 4 : ℕ) : R)) {j : ℕ} (hj : 0 < j) (t : ℤ) :

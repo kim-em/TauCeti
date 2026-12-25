@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Expect
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.Level
 import Mathlib.Algebra.Order.BigOperators.Expect
 
+set_option doc.verso true
+
 /-!
 # The level window for integral two-cutoff weights
 
@@ -17,8 +19,11 @@ product of the two auxiliary primes. The separated cutoffs give the mean-weight 
 when the smaller weight is formed by natural-number division. The auxiliary-prime bounds
 then give the required size of the product without a separate assumption on it.
 
-The endpoint and its bounds are those of `New.Parameters.logLevelMin_mem_Icc` in
-`grh/src/New/Reduction/Data/AdmissibleData.lean` in lsernau/grh-lean (revision `72fead1`).
+The endpoint and its bounds are those of
+{name (scope := "TauCeti.NumberTheory.ModularForms.ThetaLift.Level")}`New.Parameters.logLevelMin_mem_Icc`
+in
+[grh/src/New/Reduction/Data/AdmissibleData.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/AdmissibleData.lean)
+in lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -28,11 +33,11 @@ open scoped BigOperators
 
 namespace TauCeti.OneSidedBound
 
-/-- If the cutoffs satisfy `x ≤ x₁` and each auxiliary prime lies in `[b^10, b^11]`, then the
-logarithmic lower endpoint with integral weights `b` and `x * b / x₁` lies in
-`[m * log b, 24 * m * log b]` for `m ≥ 2`, `b ≥ 2π` and root discriminant in `[1,b]`.
-Only the sizes of the auxiliary primes are used. An empty set of places gives mean log weight
-zero. -/
+/-- If the cutoffs satisfy $`x \le x_1` and each auxiliary prime lies in $`[b^{10}, b^{11}]`, then
+the logarithmic lower endpoint with integral weights {lean}`b` and $`x \cdot b / x_1` lies in
+{lean}`[m * log b, 24 * m * log b]` for $`m \ge 2`, $`b \ge 2\pi` and root discriminant in $`[1,b]`.
+Only the sizes of the auxiliary primes are used. An empty set of places gives mean log weight zero.
+-/
 theorem logLevelMin_twoCutoff_weights_mem_Icc {ι : Type*} (s t : Finset ι) [DecidableEq ι]
     {x x₁ b m : ℕ} {p₀ p₁ D : ℝ} (hm : 2 ≤ m) (hx₁ : x ≤ x₁)
     (hb : 2 * π ≤ (b : ℝ)) (hD : D ∈ Icc 1 (b : ℝ))

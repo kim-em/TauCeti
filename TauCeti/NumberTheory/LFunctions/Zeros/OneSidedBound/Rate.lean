@@ -13,18 +13,26 @@ import TauCeti.NumberTheory.Chebyshev.TwistedResidueClass
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Asymptotic
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Laplace
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic decay of the signed prime remainder
 
-`eventually_abs_primeRemainder_le_log_rpow` bounds the signed prime remainder by any
-inverse power of the logarithm. This controls the terms at the larger cutoff in a
-two-cutoff prime sum. Partial summation transfers the prime number theorem at moduli
-`q` and `q * d` to the signed remainder; the zero limit identifies the centering constant.
+{forward (full := TauCeti.OneSidedBound.eventually_abs_primeRemainder_le_log_rpow)}`eventually_abs_primeRemainder_le_log_rpow`
+bounds the signed prime remainder by any inverse power of the logarithm. This controls the terms at
+the larger cutoff in a two-cutoff prime sum. Partial summation transfers the prime number theorem at
+moduli $`q` and $`q \cdot d` to the signed remainder; the zero limit identifies the centering
+constant.
 
-The signed application is `New.eventually_abs_primeRemainder_le` in
-`grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, revision `72fead1`).
+The signed application is the source's lemma on the eventual bound for the absolute prime remainder
+in [grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean][PrimeNumberTheorem] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, revision
+[72fead1][grhlean-72fead1]).
+
+[PrimeNumberTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -34,9 +42,9 @@ open scoped Nat Topology
 
 namespace TauCeti.OneSidedBound
 
-/-- For an odd prime `d` coprime to the nonzero modulus `q`, the absolute signed prime
-remainder is at most `(log y) ^ (-B)` for sufficiently large real cutoffs `y`, for every
-real exponent `B`. -/
+/-- For an odd prime {lean}`d` coprime to the nonzero modulus {lean}`q`, the absolute signed prime
+remainder is at most $`(\log y)^{-B}` for sufficiently large real cutoffs $`y`, for every
+real exponent {lean}`B`. -/
 theorem eventually_abs_primeRemainder_le_log_rpow (d q : ℕ) [Fact d.Prime] [NeZero q]
     (hd : d ≠ 2) (hq : q.Coprime d) (B : ℝ) :
     ∀ᶠ y : ℝ in atTop, |primeRemainder d q y| ≤ Real.log y ^ (-B) := by

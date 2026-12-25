@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetSize
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.PrimeSum
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.TotalRemainder
 
+set_option doc.verso true
+
 /-!
 # Prime sums and gain cancellation on admissible theta-lift data
 
@@ -19,10 +21,14 @@ cost subtracts the deviation of a second capped sum from its logarithmic main te
 The weighted prime gains restore both subtracted sums. The summation uses the small
 nonsplit primes from the rational gain factor.
 
-The normalizations follow `New.Data.mainAmount` and `New.Data.mainPrimeSum` in
-`New/Reduction/PrimeSums.lean`, and the cancellation follows
-`New.Data.mainAmount_sub_add_two_mul_sum_gain` in `New/UpperBound/Size/ArchimedeanSize.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src).
+The normalizations follow the source's main-amount definition and the source's main prime-sum
+definition in [New/Reduction/PrimeSums.lean][PrimeSums], and the cancellation follows the source's
+lemma that cancels the main amount against twice the summed gain in
+[New/UpperBound/Size/ArchimedeanSize.lean][ArchimedeanSize] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src).
+
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[ArchimedeanSize]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
 -/
 
 public section

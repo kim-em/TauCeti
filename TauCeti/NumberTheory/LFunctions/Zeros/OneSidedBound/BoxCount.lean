@@ -10,15 +10,20 @@ public import TauCeti.NumberTheory.ThetaLift.LiftDiagram
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 import TauCeti.NumberTheory.ThetaLift.LiftDiagram.BoxCount
 
+set_option doc.verso true
+
 /-!
 # Box budget for admissible theta-lift diagrams
 
 The logarithmic congruence deduction in a theta jet estimate depends on the total degree of the
-products of minors. At a fixed lift step this degree is bounded by the number of places times
-the number of source rows times twice the long order. The bound also applies after removing
-the long columns at marked places. This is the box count used in
-`New.Data.le_divisibilityBound` in `New/UpperBound/Divisibility/JetExponent.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+products of minors. At a fixed lift step this degree is bounded by the number of places times the
+number of source rows times twice the long order. The bound also applies after removing the long
+columns at marked places. This is the box count used in the source's lemma bounding the divisibility
+exponent in [New/UpperBound/Divisibility/JetExponent.lean][JetExponent] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[JetExponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/JetExponent.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -27,9 +32,9 @@ open Finset
 
 namespace TauCeti.OneSidedBound.AdmissibleData
 
-/-- Bound the total degree of the lift diagrams with the extra height-one block removed at
-places in `S`. The cap uses the source rank `k + j * (5 * r + 1)`, which is strictly below
-the target rank of the lift. Take `S = ∅` to bound the original jet degree. -/
+/-- Bound the total degree of the lift diagrams with the extra height-one block removed at places in
+{lean}`S`. The cap uses the source rank $`k + j \cdot (5 \cdot r + 1)`, which is strictly below the
+target rank of the lift. Take $`S = \emptyset` to bound the original jet degree. -/
 theorem sum_card_liftDiagram_le {P : Parameters} {vacuumBound : NNReal} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) (S : Finset (ZMod (P.q₁ (22 * D.e)))ˣ)
     {j : ℕ} (hj : j ≤ 2 ^ D.e) :

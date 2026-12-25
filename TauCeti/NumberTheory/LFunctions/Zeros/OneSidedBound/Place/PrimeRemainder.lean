@@ -8,17 +8,24 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.TotalRemainder
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Bounds
 
+set_option doc.verso true
+
 /-!
 # The signed prime remainder on labelled places
 
 The unit-coordinate remainder can be evaluated on the places themselves. The label equivalence
 transports the signed prime-power action, the exceptional set, and the mean of the logarithmic
-weights. At order `x * b`, exact division of `x * b` by `x₁` then gives the remainder identity
-for the integral weights `b` and `x * b / x₁`.
+weights. At order $`x \cdot b`, exact division of $`x \cdot b` by $`x_1` then gives the remainder
+identity for the integral weights $`b` and $`x \cdot b / x_1`.
 
-The normalization is that of `New.Data.totalRemainder_eq` in `New/Reduction/PrimeSums.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh) (revision `72fead1`).
-The prime sum identity in unit coordinates is `Parameters.totalRemainder_eq_primeRemainder`.
+The normalization is that of the source's lemma on the total remainder in
+[New/Reduction/PrimeSums.lean][PrimeSums] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh) (revision
+[72fead1][grhlean-72fead1]). The prime sum identity in unit coordinates is
+{name (full := TauCeti.OneSidedBound.Parameters.totalRemainder_eq_primeRemainder)}`Parameters.totalRemainder_eq_primeRemainder`.
+
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -49,10 +56,11 @@ theorem totalRemainder_eq_sum_of_placeEquiv (P : Parameters) {s : ℕ}
   · simp
   · simp [placePrimeSum_def]
 
-/-- At full order `x * b`, the sum over class-one places with integral weights `b` on `B` and
-`x * b / x₁` elsewhere is a weighted combination of signed prime remainders at the two cutoffs.
-The condition on `B` assigns every exceptional place to the class `-1` modulo `q₀`. If the
-order is nonzero, exact division ensures that both cutoffs are within range. -/
+/-- At full order $`x \cdot b`, the sum over class-one places with integral weights {lean}`b` on
+{lean}`B` and $`x \cdot b / x_1` elsewhere is a weighted combination of signed prime remainders at
+the two cutoffs. The condition on {lean}`B` assigns every exceptional place to the class $`-1`
+modulo {name}`q₀`. If the order is nonzero, exact division ensures that both cutoffs are within
+range. -/
 theorem totalRemainder_eq_primeRemainder_of_placeEquiv (P : Parameters) {s : ℕ}
     {Φ : Type*} [Fintype Φ] [DecidableEq Φ] (e : Φ ≃ (ZMod (P.q₁ s))ˣ) {B : Finset Φ}
     (hB : ∀ v ∈ B, ZMod.unitsMap (P.q₀_dvd_q₁ s) (e v) = -1)

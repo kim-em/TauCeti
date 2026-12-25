@@ -11,26 +11,33 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.NumberTheory.NumberField.Ideal.AdicCompletion
 import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 import TauCeti.RingTheory.Ideal.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformizers at unramified primes of the cyclotomic host
 
-A rational prime `p` that divides neither the cyclotomic level `q₁ s` nor the quadratic
-discriminant is unramified in the host `P.hostField s`. Hence `p` is a uniformizer in every
-completion of the host above it. This applies in particular at primes inert in the quadratic
-base, which are the primes used for the minuscule Hecke double cosets at marked primes.
+A rational prime $`p` that divides neither the cyclotomic level $`q_1 s` nor the quadratic
+discriminant is unramified in the host $`\operatorname{hostField}_P(s)`. Hence $`p` is a uniformizer
+in every completion of the host above it. This applies in particular at primes inert in the
+quadratic base, which are the primes used for the minuscule Hecke double cosets at marked primes.
 
 ## Main results
 
-* `Parameters.valued_natCast_hostField_eq_exp_neg_one`: off the level and
-  the discriminant, `p` has valuation `exp (-1)` at every host place above it.
-* `Parameters.valued_natCast_hostField_eq_exp_neg_one_of_legendreSym_eq_neg_one`:
+* {forward (full := TauCeti.OneSidedBound.Parameters.valued_natCast_hostField_eq_exp_neg_one)}`Parameters.valued_natCast_hostField_eq_exp_neg_one`:
+  off the level and the discriminant, $`p` has valuation $`\exp (-1)` at every host place above it.
+* {forward (full := TauCeti.OneSidedBound.Parameters.valued_natCast_hostField_eq_exp_neg_one_of_legendreSym_eq_neg_one)}`Parameters.valued_natCast_hostField_eq_exp_neg_one_of_legendreSym_eq_neg_one`:
   the same at a prime inert in the quadratic base.
 
-The statement follows `New.Data.IsMarked.valuation_natCast_eq_exp_neg_one` in
-`New/UpperBound/Divisibility/MarkedPrimes.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`. The proof is
-adapted from [TauCeti#50597](https://github.com/TauCetiProject/TauCeti/pull/50597) by sqrt-of-2.
+The statement follows the source's lemma computing the valuation of a natural-number cast at a
+marked prime as $`\exp(-1)` in [New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1]. The
+proof is adapted from [TauCeti#50597](https://github.com/TauCetiProject/TauCeti/pull/50597) by
+sqrt-of-2.
+
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

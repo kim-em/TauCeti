@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Sparsity
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.OfInt
 
+set_option doc.verso true
+
 /-!
 # Sparse cyclotomic places
 
@@ -18,14 +20,23 @@ not be distinct. Short, negative-sign transitions at the full level have a uniqu
 exponent at any given endpoint and cannot be composed in the short range. At the ramified
 prime there are no such transitions between places of the same class modulo the base level.
 
-The sparsity condition and its application to near pairs follow `New.Parameters.IsSparse`
-and `New.Data.IsNearPair` in `New/Reduction/Data/AdmissibleData.lean` and
-`New/Derivatives/Sharpness/NearPairs.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit `72fead1`. The short-return and
-ramified-exclusion results adapt `New.Data.notMem_bPlaces_of_two_partners` and
-`New.Data.ne_d_of_placeClass_eq`; the matching results correspond to
-`New.Data.IsNearPair.exponent_unique`, `New.Data.IsNearPair.eq_and_eq_of_partner_eq` and
-`New.Data.IsNearPair.end_ne_start`.
+The sparsity condition and its application to near pairs follow
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Sparsity")}`New.Parameters.IsSparse`
+and
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.NearPairs.Basic")}`New.Data.IsNearPair`
+in [New/Reduction/Data/AdmissibleData.lean][AdmissibleData] and
+[New/Derivatives/Sharpness/NearPairs.lean][NearPairs] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit [72fead1][grhlean-72fead1]. The
+short-return and ramified-exclusion results adapt the source's lemma that a place with two partners
+is not a bad place and [New.Data.ne_d_of_placeClass_eq][NearPairs-61]; the matching results
+correspond to the source's near-pair exponent-uniqueness lemma, the source's near-pair lemma
+that equal partners force equal data and the source's near-pair lemma that the end differs from
+the start.
+
+[AdmissibleData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean
+[NearPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/NearPairs.lean
+[NearPairs-61]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/NearPairs.lean#L61
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -67,8 +78,8 @@ theorem IsSparse.eq_of_signed_pow_mul {P : Parameters} {s L : ℕ} {S : Set (ZMo
   · exact hij
   · exact False.elim (hS hp hpL hj hij hi' σ hσ ρ hρ τ hτ ⟨ε', ε, hε', hε⟩)
 
-/-- A sparse set cannot contain two distinct short positive translates of one of its places
-by the label of `-p`, provided `p` is a prime in the sparsity range and a unit at the base. -/
+/-- A sparse set cannot contain two distinct short positive translates of one of its places by the
+label of $`-p`, provided {lean}`p` is a prime in the sparsity range and a unit at the base. -/
 theorem IsSparse.notMem_placeOfInt_neg_pow_mul {P : Parameters} {s L p : ℕ}
     {S : Set (ZMod (P.q₁ s))ˣ} (hS : P.IsSparse s L S) (hp : p.Prime) (hpL : p ≤ L)
     (hu : IsUnit (p : ZMod P.q₀)) {v : (ZMod (P.q₁ s))ˣ} (hv : v ∈ S)
@@ -140,7 +151,7 @@ theorem IsSparse.eq_of_neg_pow_mul_eq {P : Parameters} {s L : ℕ}
   exact congrArg (·, i) (Units.ext heq)
 
 /-- Multiplication by minus a power of the ramified prime cannot carry a place to another
-place with the same base class modulo `q₀`. -/
+place with the same base class modulo {name}`q₀`. -/
 theorem neg_ramified_pow_mul_ne_of_unitsMap_eq (P : Parameters) {s i : ℕ}
     {σ τ : (ZMod (P.q₁ s))ˣ}
     (hclass : ZMod.unitsMap (P.q₀_dvd_q₁ s) τ = ZMod.unitsMap (P.q₀_dvd_q₁ s) σ) :

@@ -12,31 +12,39 @@ import TauCeti.Analysis.SpecificLimits.Cesaro.Basic
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.BlockCoefficients
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.Endpoint
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous boundary values do not force Dirichlet convergence at `s = 1`
+# Continuous boundary values do not force Dirichlet convergence at $`s = 1`
 
-The bounded Dirichlet endpoint theorem (`boundedDirichlet_tendsto_ordered_at_one`) requires a
-holomorphic continuation across an open neighbourhood of the closed half-plane `1 ≤ re s`. This
-file proves that continuity up to the boundary line `re s = 1`—even together with holomorphy on
-`1 < re s`, vanishing coefficients `a n → 0`, and vanishing Cesàro mean—does not suffice.
+The bounded Dirichlet endpoint theorem
+({name (full := TauCeti.LSeries.boundedDirichlet_tendsto_ordered_at_one)}`boundedDirichlet_tendsto_ordered_at_one`)
+requires a holomorphic continuation across an open neighbourhood of the closed half-plane
+$`1 \le re s`. This file proves that continuity up to the boundary line $`re s = 1`—even together
+with holomorphy on $`1 < re s`, vanishing coefficients $`a n \to 0`, and vanishing Cesàro mean—does
+not suffice.
 
-Taking Fejér's 1911 disc-algebra counterexample `(c, P)`
-(`TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`) with base `b = 2` and
-setting `a n = c (Nat.log 2 n)` (`n ≥ 1`, `a 0 = 0`), the block transfer
-(`exists_continuousOn_LSeries_natLog`) and harmonic unboundedness
-(`unbounded_sum_Icc_natLog_div`) in
-`TauCeti.NumberTheory.LSeries.BoundaryConvergence.BlockCoefficients` produce a function
-`F` continuous on `1 ≤ re s` and holomorphic on `1 < re s` agreeing with `LSeries a s`, while the
-ordered harmonic partial sums `∑ n ∈ Icc 1 N, a n / n` are unbounded above and therefore converge to
-no limit `L : ℂ` (`exists_bounded_continuousOn_LSeries_not_tendsto_sum_Icc_div`).
+Taking Fejér's 1911 disc-algebra counterexample $`(c, P)`
+({name}`TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`) with base $`b = 2` and
+setting $`a(n) = c(\lfloor \log_2 n \rfloor)` ($`n \ge 1`, $`a(0) = 0`), the block transfer
+({name (full := TauCeti.LSeries.exists_continuousOn_LSeries_natLog)}`exists_continuousOn_LSeries_natLog`)
+and harmonic unboundedness
+({name (full := TauCeti.LSeries.unbounded_sum_Icc_natLog_div)}`unbounded_sum_Icc_natLog_div`) in
+{module}`TauCeti.NumberTheory.LSeries.BoundaryConvergence.BlockCoefficients` produce a function $`F`
+continuous on $`1 \le re s` and holomorphic on $`1 < re s` agreeing with
+{forward_lean}`LSeries a s`, while the ordered harmonic partial sums
+$`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` are unbounded above and therefore converge to no
+limit $`L : \mathbb{C}`
+({forward (full := TauCeti.LSeries.exists_bounded_continuousOn_LSeries_not_tendsto_sum_Icc_div)}`exists_bounded_continuousOn_LSeries_not_tendsto_sum_Icc_div`).
 
 ## References
 
-* L. Fejér, *Sur les singularités de la série de Fourier des fonctions continues*, Ann. Sci.
+* L. Fejér, _Sur les singularités de la série de Fourier des fonctions continues_, Ann. Sci.
   École Norm. Sup. (3) 28 (1911), 63–104.
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Ch. III.
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Ch. III.
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
 -/
 
@@ -47,19 +55,21 @@ open scoped Topology
 
 namespace TauCeti.LSeries
 
-/-- **Continuous boundary values do not suffice for bounded Dirichlet series at `s = 1`.**
-There exist real coefficients `a : ℕ → ℝ` with `a 0 = 0`, `|a n| ≤ 1`, `a n → 0`, and vanishing
-Cesàro mean `x⁻¹ * ∑ n ∈ Icc 1 ⌊x⌋₊, a n → 0`, together with a function `F : ℂ → ℂ` continuous on
-the closed half-plane `1 ≤ re s` and holomorphic on `1 < re s` satisfying
-`LSeriesHasSum (fun n ↦ (a n : ℂ)) s (F s)` for `1 < re s`, such that:
+/-- *Continuous boundary values do not suffice for bounded Dirichlet series at $`s = 1`.* There
+exist real coefficients $`a : \mathbb{N} \to \mathbb{R}` with $`a(0) = 0`, $`|a n| \le 1`,
+$`a n \to 0`, and vanishing Cesàro mean
+$`x^{-1} \cdot \sum_{n \in \operatorname{Icc}(1, \lfloor x \rfloor)} a(n) \to 0`, together with a
+function $`F : \mathbb{C} \to \mathbb{C}` continuous on the closed half-plane $`1 \le re s` and
+holomorphic on {forward_lean}`1 < re s` satisfying
+$`\operatorname{LSeriesHasSum}(n \mapsto a(n), s, F(s))` for {forward_lean}`1 < re s`, such that:
 
-* the ordered harmonic partial sums `∑ n ∈ Icc 1 N, a n / n` are unbounded above and therefore
-  converge to no limit `L : ℂ` as `N → ∞`;
-* `F` admits no holomorphic continuation to any open neighbourhood of `{s | 1 ≤ s.re}`.
+* the ordered harmonic partial sums $`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` are unbounded
+  above and therefore converge to no limit $`L : \mathbb{C}` as $`N \to \infty`;
+* $`F` admits no holomorphic continuation to any open neighbourhood of {lean}`{s : ℂ | 1 ≤ s.re}`.
 
-In particular, continuous boundary data on `re s = 1`—even alongside the vanishing mean value of
-Wiener–Ikehara—cannot replace the open-neighbourhood analytic continuation in
-`boundedDirichlet_tendsto_ordered_at_one`. -/
+In particular, continuous boundary data on {forward_lean}`re s = 1`—even alongside the vanishing
+mean value of Wiener–Ikehara—cannot replace the open-neighbourhood analytic continuation in
+{name}`boundedDirichlet_tendsto_ordered_at_one`. -/
 theorem exists_bounded_continuousOn_LSeries_not_tendsto_sum_Icc_div :
     ∃ (a : ℕ → ℝ) (F : ℂ → ℂ),
       a 0 = 0 ∧

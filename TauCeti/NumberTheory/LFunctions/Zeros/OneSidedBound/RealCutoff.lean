@@ -8,14 +8,20 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.Analysis.Asymptotics.NatFloor
 
+set_option doc.verso true
+
 /-!
 # One-sided prime remainder bounds at real cutoffs
 
-The signed prime remainder changes by at most `26 / y` between `⌊y⌋₊` and a nonnegative
-cutoff `y`. This lets the integer-cutoff estimate imply the upper bound at real cutoffs
+The signed prime remainder changes by at most $`26 / y` between $`\lfloor y\rfloor_+` and a
+nonnegative cutoff $`y`. This lets the integer-cutoff estimate imply the upper bound at real cutoffs
 with any positive exponent loss. The floor argument and choice of exponents are those of
-`New.eventually_primeRemainder_le_rpow` in `grh/src/New/Reduction/OneSidedBound.lean` of
+[New.eventually\_primeRemainder\_le\_rpow][OneSidedBound-200] in
+[grh/src/New/Reduction/OneSidedBound.lean][OneSidedBound] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[OneSidedBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
+[OneSidedBound-200]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200
 -/
 
 public section
@@ -26,7 +32,7 @@ open scoped Nat
 namespace TauCeti.OneSidedBound
 
 /-- Rounding a nonnegative cutoff down to a natural number changes the signed prime remainder
-by at most `26 / y`. -/
+by at most $`26 / y`. -/
 theorem abs_primeRemainder_sub_nat_floor_le (d q : ℕ) [Fact d.Prime] [NeZero q]
     {y : ℝ} (hy : 0 ≤ y) :
     |primeRemainder d q y - primeRemainder d q ⌊y⌋₊| ≤ 26 / y := by
@@ -53,8 +59,9 @@ theorem abs_primeRemainder_sub_nat_floor_le (d q : ℕ) [Fact d.Prime] [NeZero q
       _ ≤ y⁻¹ := by linarith only [Real.neg_inv_le_log hy]
       _ ≤ 26 / y := by rw [← one_div]; gcongr; norm_num
 
-/-- The integer-cutoff bound with exponent `-1/2 + 6 * δ` for every sufficiently small `δ > 0`
-implies the one-sided bound with exponent `-1/2 + ε` at real cutoffs for every `ε > 0`. -/
+/-- The integer-cutoff bound with exponent $`-1/2 + 6 \cdot \delta` for every sufficiently small
+$`\delta > 0` implies the one-sided bound with exponent $`-1/2 + \varepsilon` at real cutoffs for
+every $`\varepsilon > 0`. -/
 theorem eventually_primeRemainder_le_rpow (d q : ℕ) [Fact d.Prime] [NeZero q] {C ε : ℝ}
     (h : ∀ δ : ℝ, 0 < δ → δ < 1 / 100 →
       ∀ᶠ n : ℕ in atTop, primeRemainder d q n ≤ C * (n : ℝ) ^ (-(1 / 2 : ℝ) + 6 * δ))

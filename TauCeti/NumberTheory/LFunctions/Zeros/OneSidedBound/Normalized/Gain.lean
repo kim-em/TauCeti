@@ -8,16 +8,19 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Chain.PrimeGain
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.PrimeAdicGain
 
+set_option doc.verso true
+
 /-!
 # The local norm of a theta chain's normalizing factor
 
-For `0 < X`, `0 ≤ a`, and weights between `a / X` and `a`, the chain gain vanishes outside
-nonsplit primes below `X`. At any prime where the loss also vanishes if the prime is outside
+For $`0 < X`, $`0 \le a`, and weights between $`a / X` and $`a`, the chain gain vanishes outside
+nonsplit primes below $`X`. At any prime where the loss also vanishes if the prime is outside
 this set and is not the level prime, the norm formula holds without a membership conditional.
 A negative rounded net gain at the level prime is included in the same formula.
 
-This is the arithmetic specialization of `New.Data.norm_invGainFactor` in
-`grh/src/New/Reduction/ShortAndEnough.lean` of lsernau/grh-lean at `72fead1`.
+This is the arithmetic specialization of the source's inverse-gain-factor norm lemma in
+[grh/src/New/Reduction/ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/ShortAndEnough.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -25,7 +28,7 @@ public section
 namespace TauCeti.OneSidedBound
 
 /-- Outside the small nonsplit primes, the rounded net gain vanishes
-when the loss is zero at that prime, `0 < X`, `0 ≤ a`, and the weights lie in `[a / X, a]`. -/
+when the loss is zero at that prime, $`0 < X`, $`0 \le a`, and the weights lie in $`[a / X, a]`. -/
 theorem floor_chainPrimeGain_sub_loss_eq_zero_of_notMem {ι : Type*} [Fintype ι]
     (d : ℕ) [Fact d.Prime] {X A m k : ℕ} (S : Finset ι)
     {a : ℝ} (κ : ι → ℝ) (next : ℕ → ι → ι) (loss : Nat.Primes → ℝ) {p : Nat.Primes}
@@ -41,9 +44,10 @@ namespace TauCeti.PrimePadicIso
 
 open OneSidedBound
 
-/-- For `0 < X`, `0 ≤ a`, and weights between `a / X` and `a`, the local norm of the
-chain's normalizing scalar is the prime raised to `⌊gain - loss⌋`. If the embedding's prime
-is outside the small nonsplit primes and is not the level prime, its loss must be zero. -/
+/-- For $`0 < X`, $`0 \le a`, and weights between $`a / X` and {lean}`a`, the local norm of the
+chain's normalizing scalar is the prime raised to
+$`\lfloor \operatorname{gain} - \operatorname{loss} \rfloor`. If the embedding's prime is outside
+the small nonsplit primes and is not the level prime, its loss must be zero. -/
 theorem norm_iso_inverseGainFactor_of_chainPrimeGain (w : PrimePadicIso)
     {ι : Type*} [Fintype ι] (d : ℕ) [Fact d.Prime] (N : Nat.Primes) {X A m k : ℕ} (S : Finset ι)
     {a : ℝ} (κ : ι → ℝ) (next : ℕ → ι → ι) (loss : Nat.Primes → ℝ)

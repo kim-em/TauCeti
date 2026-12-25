@@ -13,15 +13,18 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.RootDiscr
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso true
+
 /-!
 # Class-number bounds for cyclotomic subfields
 
 The positive level of a rational cyclotomic field bounds both the number of infinite places
 and the root discriminant of any subfield. For the host, the embedding at level
-`q₁(s) * d` thus bounds the logarithmic class number used to budget denominators of lifts.
+$`q_1(s) \cdot d` thus bounds the logarithmic class number used to budget denominators of lifts.
 
-The bound is that of `New.Data.log_classNumber_le` in `New/Reduction/Data/Sizes.lean`
-of lsernau/grh-lean (`72fead1`). Here both size estimates come from the same cyclotomic
+The bound is that of the source's class number lemma New.Data.log_classNumber_le in
+[New/Reduction/Data/Sizes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Reduction/Data/Sizes.lean)
+of lsernau/grh-lean (commit 72fead1). Here both size estimates come from the same cyclotomic
 embedding.
 -/
 
@@ -31,8 +34,8 @@ open Complex IntermediateField NumberField NumberField.InfinitePlace
 
 namespace TauCeti.OneSidedBound
 
-/-- A number field that embeds into a rational cyclotomic field of level `n ≤ x ^ 12`
-has logarithmic class number at most `x ^ 30`. At level zero the ambient field is rational. -/
+/-- A number field that embeds into a rational cyclotomic field of level $`n \le x^{12}`
+has logarithmic class number at most $`x^{30}`. At level zero the ambient field is rational. -/
 theorem log_classNumber_le_of_embeds_cyclotomic (E : Type*) [Field E] [NumberField E]
     {F : Type*} [Field F] [CharZero F] {n x : ℕ} [IsCyclotomicExtension {n} ℚ F]
     (e : E →ₐ[ℚ] F) (hsize : n ≤ x ^ 12) :
@@ -67,8 +70,8 @@ theorem log_classNumber_le_of_embeds_cyclotomic (E : Type*) [Field E] [NumberFie
 
 namespace Parameters
 
-/-- At a scale `x` bounding the ambient cyclotomic level by `x ^ 12`, the logarithmic class
-number of the cyclotomic host over the imaginary quadratic base is at most `x ^ 30`. -/
+/-- At a scale {lean}`x` bounding the ambient cyclotomic level by $`x^{12}`, the logarithmic class
+number of the cyclotomic host over the imaginary quadratic base is at most $`x^{30}`. -/
 theorem log_classNumber_hostField_le (P : Parameters) {s x : ℕ}
     (hsize : P.q₁ s * P.d ≤ x ^ 12) :
     Real.log (classNumber (P.hostField s)) ≤ (x : ℝ) ^ 30 := by

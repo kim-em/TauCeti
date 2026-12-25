@@ -11,12 +11,14 @@ public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Cancell
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.WeightedClassSum
 import TauCeti.NumberTheory.LFunctions.Hecke.Orthogonality
 
+set_option doc.verso true
+
 /-!
 # Continuation for characters of the ordinary ideal class group
 
 At the unit modulus, Hecke's completed partial zeta functions (Neukirch, *Algebraic Number
-Theory*, VII §5) give a continuation of every character L-series. The residues at `0` and
-`1` do not depend on the ideal class. For a nonprincipal character, the character weights
+Theory*, VII §5) give a continuation of every character L-series. The residues at $`0` and
+$`1` do not depend on the ideal class. For a nonprincipal character, the character weights
 sum to zero, so these two poles cancel and the uncompleted L-function is entire as well.
 The principal character gives the continued Dedekind zeta function.
 -/
@@ -33,7 +35,7 @@ open GlobalNumberFields
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The continued Hecke L-function of a nonprincipal character at the unit modulus is entire
-and agrees with the defining L-series on `Re s > 1`. -/
+and agrees with the defining L-series on $`\operatorname{Re} s > 1`. -/
 private theorem analyticAt_and_eq_LSeries_heckeLFunctionC_of_modulus_one
     {χ : RayClassCharacter (Modulus.one K)} (hχ : χ ≠ 1) :
     (∀ s, AnalyticAt ℂ (heckeLFunctionC χ) s) ∧

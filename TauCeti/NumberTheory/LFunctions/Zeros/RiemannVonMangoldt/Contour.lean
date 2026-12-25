@@ -11,17 +11,20 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Counting.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.RiemannVonMangoldt.Argument
 import TauCeti.Analysis.Contour.Curve.SymmetricRectangle
 import TauCeti.NumberTheory.LFunctions.Zeros.Divisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann–von Mangoldt counting contour
 
-For a nonnegative height that avoids zeta-zero ordinates, the argument principle for the
-entire completion expresses the number of zeros as a contour integral. Reflection and
-conjugation fold the integral onto the path defining `riemannZetaS`. This gives the
-contour reduction before estimating or evaluating the contributions to the argument.
+For a nonnegative height that avoids zeta-zero ordinates, the argument principle for the entire
+completion expresses the number of zeros as a contour integral. Reflection and conjugation fold the
+integral onto the path defining {forward_lean (ns := TauCeti.LFunctions)}`riemannZetaS`. This gives
+the contour reduction before estimating or evaluating the contributions to the argument.
 
 The proof uses the native count and contour APIs to adapt [the boundary nonvanishing proof][xi]
-and [the folded zero-count formula][rvm] in Axiom Math's `ZetaZerosV2`.
+and [the folded zero-count formula][rvm] in Axiom Math's ZetaZerosV2.
 
 [xi]: https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/Analytic/Xi.lean#L221-L271
 [rvm]: https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/ZeroCount/RiemannVonMangoldt.lean#L260-L306
@@ -159,7 +162,7 @@ private theorem riemannZetaSPath_mem_counting_frontier {T t : ℝ} (ht : t ∈ [
       (by simpa [div_re, mul_re] using hre) (Or.inr (by simp))
 
 /-- At every nonnegative height that avoids zero ordinates, the zero count is recovered by the
-imaginary part of the logarithmic-derivative integral on the same path that defines `S(T)`. -/
+imaginary part of the logarithmic-derivative integral on the same path that defines $`S(T)`. -/
 theorem pi_mul_zeroCountingFunction_eq_im_integral_logDeriv_zetaEntireCompletion {T : ℝ}
     (hT : 0 ≤ T) (havoid : ∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T * I) ≠ 0) :
     π * (riemannZetaData.zeroCountingFunction T : ℝ) =

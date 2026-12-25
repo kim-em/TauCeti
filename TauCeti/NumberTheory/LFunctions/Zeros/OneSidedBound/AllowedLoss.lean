@@ -10,17 +10,21 @@ public import Mathlib.NumberTheory.LegendreSymbol.Basic
 import TauCeti.NumberTheory.Harmonic.Basic
 import TauCeti.NumberTheory.Harmonic.Progressions
 
+set_option doc.verso true
+
 /-!
 # The total divisibility-loss budget for a chain of theta lifts
 
-The loss at a small nonsplit prime is amplified on the two classes `±1` modulo the chain
+The loss at a small nonsplit prime is amplified on the two classes $`\pm1` modulo the chain
 length. The total logarithmic cost of both classes is controlled by harmonic sums after
-reindexing by `(p ± 1) / m`. The level prime has a separate cost. The combined bound permits
+reindexing by $`(p \pm 1) / m`. The level prime has a separate cost. The combined bound permits
 using the same losses in local divisibility estimates and in the global normalization.
 
-The normalization and target inequality are those of `New.Data.loss`, `New.Data.allowedLoss`
-and `New.Data.sum_allowedLoss_mul_log_le` in lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+The normalization and target inequality are those of the source's loss function New.Data.loss, the
+source's New.Data.allowedLoss (here {name}`TauCeti.OneSidedBound.allowedLoss`) and the source's
+New.Data.sum_allowedLoss_mul_log_le (here
+{forward}`TauCeti.OneSidedBound.sum_allowedLoss_mul_log_le`) in lsernau/grh-lean at commit
+72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -33,8 +37,8 @@ namespace TauCeti.OneSidedBound
 private noncomputable def primeLossWeight (m p : ℕ) : ℝ :=
   (if m ∣ p - 1 ∨ m ∣ p + 1 then (m : ℝ) else 1) / p
 
-/-- The local loss `fa(log b)²/p`, multiplied by the chain length `m` on the classes `±1`
-modulo `m`. The divisibility tests implement these classes for primes `p`. -/
+/-- The local loss $`fa(\log b)^2/p`, multiplied by the chain length {lean}`m` on the classes
+$`\pm1` modulo {lean}`m`. The divisibility tests implement these classes for primes {lean}`p`. -/
 noncomputable def primeLoss (m f a b p : ℕ) : ℝ :=
   (f : ℝ) * a * Real.log b ^ 2 * primeLossWeight m p
 
@@ -43,12 +47,12 @@ theorem primeLoss_def (m f a b p : ℕ) :
     primeLoss m f a b p =
       (f : ℝ) * a * Real.log b ^ 2 * ((if m ∣ p - 1 ∨ m ∣ p + 1 then (m : ℝ) else 1) / p) := (rfl)
 
-/-- The local loss has the factor `m / p` when `m` divides `p - 1` or `p + 1`. -/
+/-- The local loss has the factor $`m / p` when {lean}`m` divides $`p - 1` or $`p + 1`. -/
 @[simp] theorem primeLoss_of_dvd {m p : ℕ} (f a b : ℕ) (h : m ∣ p - 1 ∨ m ∣ p + 1) :
     primeLoss m f a b p = (f : ℝ) * a * Real.log b ^ 2 * ((m : ℝ) / p) := by
   simp [primeLoss_def, h]
 
-/-- The local loss is unamplified when `m` divides neither `p - 1` nor `p + 1`. -/
+/-- The local loss is unamplified when {lean}`m` divides neither $`p - 1` nor $`p + 1`. -/
 @[simp] theorem primeLoss_of_not_dvd {m p : ℕ} (f a b : ℕ) (h : ¬(m ∣ p - 1 ∨ m ∣ p + 1)) :
     primeLoss m f a b p = (f : ℝ) * a * Real.log b ^ 2 / p := by
   simp only [primeLoss_def, ite_eq_right h, mul_one_div]
@@ -58,7 +62,7 @@ theorem primeLoss_nonneg (m f a b p : ℕ) : 0 ≤ primeLoss m f a b p := by
   rw [primeLoss_def]
   split_ifs <;> positivity
 
-/-- For a chain length `m ≥ 1`, the local loss is at least the unamplified `fa(log b)²/p`. -/
+/-- For a chain length $`m \ge 1`, the local loss is at least the unamplified $`fa(\log b)^2/p`. -/
 theorem div_le_primeLoss {m : ℕ} (hm : 1 ≤ m) (f a b p : ℕ) :
     (f : ℝ) * a * Real.log b ^ 2 / p ≤ primeLoss m f a b p := by
   rw [primeLoss_def, div_eq_mul_one_div]
@@ -67,8 +71,8 @@ theorem div_le_primeLoss {m : ℕ} (hm : 1 ≤ m) (f a b p : ℕ) :
     exact_mod_cast hm
   · exact le_rfl
 
-/-- The allowed loss is twice the local loss on small nonsplit primes, and `2mfb` at the
-level prime `N` (which in the application is outside the small-prime range). It is zero
+/-- The allowed loss is twice the local loss on small nonsplit primes, and $`2mfb` at the
+level prime {lean}`N` (which in the application is outside the small-prime range). It is zero
 elsewhere, including at every nonprime. -/
 noncomputable def allowedLoss (d : ℕ) [Fact d.Prime] (x₁ m N f a b p : ℕ) : ℝ :=
   if p.Prime ∧ p < x₁ ∧ legendreSym d p ≠ 1 then 2 * primeLoss m f a b p
@@ -227,8 +231,8 @@ private theorem lossBudget_le (x₁ : ℕ) {L : ℝ} (hL : 64 ≤ L)
     nlinarith [mul_nonneg hl (sub_nonneg.mpr hlt.le), sq_nonneg (l - 2)]
 
 /-- At separated cutoffs, the primewise allowed losses have total logarithmic cost at most
-`f · a · (log b)³`, where `a = xb`. The only level and chain-size inputs are `log N ≤ 30 m log b`
-and `m² ≤ 4x`. -/
+$`f \cdot a \cdot (\log b)^3`, where $`a = xb`. The only level and chain-size inputs are
+$`\log N \le 30 m \log b` and $`m^2 \le 4x`. -/
 theorem sum_allowedLoss_mul_log_le (d : ℕ) [Fact d.Prime] (U : Finset ℕ)
     {x₁ m N f x b : ℕ} (hb : 64 ≤ Real.log b) (hscale : Real.log x₁ ^ 6 ≤ Real.log b)
     (hm : m ^ 2 ≤ 4 * x) (hN : Real.log N ≤ 30 * m * Real.log b) :

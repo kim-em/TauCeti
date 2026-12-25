@@ -12,6 +12,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 import TauCeti.NumberTheory.ModularForms.ThetaLift.MarkedBudget
 
+set_option doc.verso true
+
 /-!
 # Marked-prime transfer on admissible data
 
@@ -19,9 +21,12 @@ The transfer budget charges the second row of each lift diagram: this is the num
 of columns of height greater than one. The column and scale estimates below allow the
 marked-prime budget to be used on the actual cyclotomic data without extra size premises.
 
-The application follows `New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le`
-in `New/UpperBound/Divisibility/MarkedPrimes.lean` of
+The application follows the source's marked-prime transfer lemma (the analogue of this file's
+cardinality bound with transfer exponent and low columns) in
+[New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src).
+
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
 -/
 
 public section
@@ -62,7 +67,7 @@ private theorem liftDiagram_lowColumns_le (D : AdmissibleData P v x) {j aτ κ :
 
 open Classical in
 /-- The total transfer charge per lift at a marked prime fits the unamplified loss per lift,
-plus one low cutoff weight `a / x₁` for each marked inducing place of base class `1`.
+plus one low cutoff weight $`a / x_1` for each marked inducing place of base class $`1`.
 The column count is taken from the actual lift diagrams. The fiber premise is the signed
 Frobenius orbit description of marked induced primes; no separate rank, weight, or cutoff-scale
 estimates are required. -/

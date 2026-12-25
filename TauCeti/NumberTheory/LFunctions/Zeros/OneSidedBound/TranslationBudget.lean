@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Host
 public import TauCeti.NumberTheory.ThetaLift.TranslationCoefficients
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GenusBudget
 
+set_option doc.verso true
+
 /-!
 # The coefficient budget for expanding a glued theta datum
 
@@ -18,9 +20,13 @@ The auxiliary prime window bounds the input mass, and the level-prime window bou
 number of choices. Together these give the exponential budget used to estimate the composite
 lift at infinity.
 
-The budget is that of `New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq` in
-`New/UpperBound/Divisibility/ChainDatumExpansion.lean` of
+The budget is that of
+[New.Data.IsChainDatum.exists\_isWeakChainDatum\_compositeLift\_eq][ChainDatumExpansion-357] in
+[New/UpperBound/Divisibility/ChainDatumExpansion.lean][ChainDatumExpansion] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[ChainDatumExpansion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainDatumExpansion.lean
+[ChainDatumExpansion-357]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainDatumExpansion.lean#L357
 -/
 
 public section
@@ -77,11 +83,12 @@ private theorem translation_log_budget {n : ℕ} (hn : n ≤ 2 * (r + 1 - m + m 
     _ = (x : ℝ) ^ 31 := by ring
     _ ≤ _ := pow_le_pow_right₀ (by linarith) (by decide)
 
-/-- The total coefficient mass of `gluedTranslationCoeffs s z c` after applying `σ` is at most
-`exp (x ^ 60)` if the number of gluing choices is at most `N ^ (f * (m / 2) * n)`, the input
-coefficient mass after applying `σ` is at most `(p₀ * p₁) ^ (3 * f * m * n ^ 2)`, and the rank `n`
-is at most `2 * (r + 1 - m + m * (5 * r + 1))`. Here `f` counts the infinite places of the host
-field, `m` is the chain length, and `r = 3 ^ e'`. -/
+/-- The total coefficient mass of $`\operatorname{gluedTranslationCoeffs}(s, z, c)` after applying
+{lean}`σ` is at most {lean}`exp (x ^ 60)` if the number of gluing choices is at most
+$`N^{f \cdot (m / 2) \cdot n}`, the input coefficient mass after applying {lean}`σ` is at most
+$`(p_0 \cdot p_1)^{3 \cdot f \cdot m \cdot n^2}`, and the rank {lean}`n` is at most
+$`2 \cdot (r + 1 - m + m \cdot (5 \cdot r + 1))`. Here $`f` counts the infinite places of the host
+field, $`m` is the chain length, and $`r = 3^{e'}`. -/
 theorem sum_norm_gluedTranslationCoeffs_le_exp {J X A B : Type*} [Add X]
     [AddCommMonoid A] [SeminormedAddCommGroup B] {n : ℕ}
     (hn : n ≤ 2 * (r + 1 - m + m * (5 * r + 1)))

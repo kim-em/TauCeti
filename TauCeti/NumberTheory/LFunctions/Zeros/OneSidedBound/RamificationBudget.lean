@@ -12,18 +12,25 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 import TauCeti.NumberTheory.ModularForms.ThetaLift.RamifiedCodimension
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 
+set_option doc.verso true
+
 /-!
 # Ramification budget at the theta-lift level prime
 
-The logarithmic level window forces the level prime to be at least `b ^ m`, where `m` is
+The logarithmic level window forces the level prime to be at least $`b^m`, where $`m` is
 the chain length, and puts it beyond the second prime-sum cutoff and both auxiliary primes.
 In particular the auxiliary level factor is coprime to the level prime. The number of cyclotomic
-place labels is at most `b`, since the cyclotomic order divides `b`. This bounds the fractional
-codimension budget for the ramified source by `b⁻⁸`.
+place labels is at most $`b`, since the cyclotomic order divides $`b`. This bounds the fractional
+codimension budget for the ramified source by $`b^{-8}`.
 
-The estimates follow `New.Data.log_N_mem_Icc` and `New.Data.f_div_N_sub_one_le` in
-`New/Reduction/Data/LevelAndTwists.lean` and `New/UpperBound/Size/ShortColumns.lean` of
+The estimates follow the source's lemma bounding the logarithm of the level in an interval and
+{name (scope := "TauCeti.NumberTheory.ModularForms.ThetaLift.RamifiedCodimension")}`New.Data.f_div_N_sub_one_le`
+in [New/Reduction/Data/LevelAndTwists.lean][LevelAndTwists] and
+[New/UpperBound/Size/ShortColumns.lean][ShortColumns] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New).
+
+[LevelAndTwists]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
 
 public section
@@ -35,7 +42,7 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
 
-/-- The level prime is at least `b ^ m`, where `m = 2 ^ e` is the chain length. -/
+/-- The level prime is at least $`b^m`, where $`m = 2^e` is the chain length. -/
 theorem pow_chainLength_le_level : D.b ^ (2 ^ D.e : ℕ) ≤ D.N := by
   have hb : 0 < (D.b : ℝ) := Nat.cast_pos.mpr D.b_pos
   have hL : log (2 * π) ≤ log (D.b : ℝ) :=
@@ -71,7 +78,7 @@ theorem pow_chainLength_le_level : D.b ^ (2 ^ D.e : ℕ) ≤ D.N := by
     ((log_pow _ _).trans_le hlog)
   exact_mod_cast hpow
 
-/-- The level prime lies beyond the power `b ^ 101` of the large cutoff. -/
+/-- The level prime lies beyond the power $`b^{101}` of the large cutoff. -/
 theorem pow_101_le_level : D.b ^ 101 ≤ D.N := by
   have hx₀ : (10 : ℝ) ^ 8 ≤ x := calc
     _ ≤ log (D.b : ℝ) ^ (8 : ℕ) := by gcongr; linarith [D.sixty_four_le_log_b]
@@ -108,7 +115,7 @@ theorem isCoprime_levelPrime_auxiliaryLevelFactor :
     D.isCoprime_levelPrime_πM.map ((algebraMap (𝓞 P.baseField) (𝓞 (P.hostField (22 * D.e)))).comp
       (ringOfIntegersComplexConj P.baseField).toRingHom)
 
-/-- A place above the rational level prime `N` is not a chosen auxiliary place. -/
+/-- A place above the rational level prime {name}`N` is not a chosen auxiliary place. -/
 theorem notMem_auxiliaryPrimePlaces_of_levelPrime_mem
     {w : HeightOneSpectrum (𝓞 (P.hostField (22 * D.e)))}
     (hw : (D.N : 𝓞 (P.hostField (22 * D.e))) ∈ w.asIdeal) : w ∉ D.auxiliaryPrimePlaces := by
@@ -129,7 +136,7 @@ theorem card_units_le_b : Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ ≤ D.b := b
     ((dvd_mul_right _ D.x₁).trans D.order_mul_dvd_b))
 
 /-- Even with one ramification condition per cyclotomic place, the fractional codimension
-budget at the level prime is at most `1 / b ^ 8`. -/
+budget at the level prime is at most $`1 / b^8`. -/
 theorem f_div_level_sub_one_le :
     (Fintype.card (InfinitePlace (P.hostField (22 * D.e))) : ℝ) / ((D.N : ℝ) - 1) ≤
       1 / (D.b : ℝ) ^ 8 := by

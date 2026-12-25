@@ -15,26 +15,35 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Auxiliary.Cardi
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cardinality
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Ranks
 import TauCeti.NumberTheory.SecondMoment.BadShare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good-label weights at admissible scales
 
-For fields of common size `q ∈ [b¹⁰, b¹¹]`, the good polynomial tuples of degree `r = 3 ^ e'`
-for the root-exclusion modulus `q₂(22e)` have total weight at least `1 - 1/(2b⁸)`. Each tuple
-is assigned weight `((1 - r / q) / q ^ r) ^ f`, where `f` is the number of indices, equal to
-the number of infinite places of the cyclotomic host. This count does not need splitting
-extensions or Green characters.
+For fields of common size $`q \in [b^{10}, b^{11}]`, the good polynomial tuples of degree
+{forward_lean}`r = 3 ^ e'` for the root-exclusion modulus $`q_2(22e)` have total weight at least
+$`1 - 1/(2b^8)`. Each tuple is assigned weight $`((1 - r / q) / q^r)^f`, where $`f` is the number of
+indices, equal to the number of infinite places of the cyclotomic host. This count does not need
+splitting extensions or Green characters.
 
-For fields of size `p ∈ [b¹⁰, b¹¹]`, indexed by as many indices as the host has infinite places,
-the good tuples of degree `3 ^ e'` for modulus `q₂` have summed Green identity coefficient with
-real part at least `1 - 1/(2b⁸)` when the labels split in the chosen extensions. This is the loss
-bound for the good-form projection in the Poincaré second moment.
-`re_coeff_one_sub_sum_good_tuple_idempotent_auxiliary_le` applies it to the actual selected
-residue fields above either auxiliary prime, using their algebraic closures.
+For fields of size $`p \in [b^{10}, b^{11}]`, indexed by as many indices as the host has infinite
+places, the good tuples of degree {forward_lean}`3 ^ e'` for modulus $`q_2` have summed Green
+identity coefficient with real part at least $`1 - 1/(2b^8)` when the labels split in the chosen
+extensions. This is the loss bound for the good-form projection in the Poincaré second moment.
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.re_coeff_one_sub_sum_good_tuple_idempotent_auxiliary_le)}`re_coeff_one_sub_sum_good_tuple_idempotent_auxiliary_le`
+applies it to the actual selected residue fields above either auxiliary prime, using their algebraic
+closures.
 
-The estimate follows `New.Data.re_coeff_one_sub_goodIdempotentAbove_le`, the coefficient bound
-used in `New.Data.bad_types_rare`, in lsernau/grh-lean (`72fead1`,
-`grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean`, Apache 2.0, Copyright 2026 Anthropic PBC).
+The estimate follows
+[New.Data.re\_coeff\_one\_sub\_goodIdempotentAbove\_le][SpanningTheorem-221], the coefficient
+bound used in the source's lemma New.Data.bad_types_rare, in lsernau/grh-lean (commit 72fead1,
+[grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean][SpanningTheorem], Apache 2.0, Copyright
+2026 Anthropic PBC).
+
+[SpanningTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean
+[SpanningTheorem-221]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L221
 -/
 
 public section
@@ -181,12 +190,13 @@ private theorem good_tuple_combined_loss_le {p : ℕ} (hp : D.b ^ 10 ≤ p) :
           _ = (D.b : ℝ) ^ 10 := (pow_add _ 2 8).symm
     exact (add_le_add hallow hprim).trans_eq (by ring)
 
-/-- Let the fields `K w` all have size `q ∈ [b¹⁰, b¹¹]`, and let the number of indices `f`
-equal the number of infinite places of the cyclotomic host. For good polynomial tuples of
-degree `r = 3 ^ e'` and root-exclusion modulus `q₂(22e)`, one minus their count times the
-per-tuple weight `((1 - r / q) / q ^ r) ^ f` is at most `1/(2b⁸)`.
+/-- Let the fields $`K(w)` all have size $`q \in [b^{10}, b^{11}]`, and let the number of indices
+$`f` equal the number of infinite places of the cyclotomic host. For good polynomial tuples of
+degree $`r = 3^{e'}` and root-exclusion modulus $`q_2(22e)`, one minus their count times the
+per-tuple weight $`((1 - r / q) / q^r)^f` is at most $`1/(2b^8)`.
 
-The intended application takes `K w` to be the selected residue fields above `p₀` or `p₁`. -/
+The intended application takes $`K(w)` to be the selected residue fields above {name}`p₀` or
+{name}`p₁`. -/
 theorem one_sub_ncard_isGoodTuple_mul_le_admissible {ι : Type*} [Fintype ι]
     {K : ι → Type*} [∀ w, Field (K w)] {q : ℕ}
     (hq : q ∈ Icc (D.b ^ 10) (D.b ^ 11)) (hK : ∀ w, Nat.card (K w) = q)
@@ -204,15 +214,15 @@ theorem one_sub_ncard_isGoodTuple_mul_le_admissible {ι : Type*} [Fintype ι]
     le_rfl hε hprim).trans hbudget
 
 open scoped Classical in
-/-- Suppose the fields `K w` all have `p` elements with `p ∈ [b¹⁰, b¹¹]`, and there is one
-index per infinite place of the host in cardinality. Sum the Green tuple elements for good
-labels of degree `r = 3 ^ e'` and root-exclusion modulus `q₂`. The real part of the identity
-coefficient of the complement of this sum is at most `1/(2b⁸)` when the labels split in the
-extensions `L w` used for the Green characters.
+/-- Suppose the fields $`K(w)` all have {lean}`p` elements with $`p \in [b^{10}, b^{11}]`, and there
+is one index per infinite place of the host in cardinality. Sum the Green tuple elements for good
+labels of degree $`r = 3^{e'}` and root-exclusion modulus $`q_2`. The real part of the identity
+coefficient of the complement of this sum is at most $`1/(2b^8)` when the labels split in the
+extensions $`L(w)` used for the Green characters.
 
-Each good tuple contributes at least `((1 - r / p) / p ^ r) ^ Fintype.card ι`, without needing
-the character injectivity assumptions for idempotency. The intended application takes `K w` to
-be the selected residue fields above one auxiliary prime. -/
+Each good tuple contributes at least $`((1 - r/p)/p^r)^{\operatorname{card}(\iota)}`, without
+needing the character injectivity assumptions for idempotency. The intended application takes
+$`K(w)` to be the selected residue fields above one auxiliary prime. -/
 theorem re_coeff_one_sub_sum_good_tuple_idempotent_le {ι : Type*} [Fintype ι]
     {K L : ι → Type*} [∀ w, Field (K w)] [∀ w, Finite (K w)]
     [∀ w, Field (L w)] [∀ w, Algebra (K w) (L w)]
@@ -239,10 +249,10 @@ theorem re_coeff_one_sub_sum_good_tuple_idempotent_le {ι : Type*} [Fintype ι]
   exact hcoeff.trans hcount
 
 open scoped Classical in
-/-- At the selected places above either auxiliary prime `p`, the complement of the sum of
-Green tuple elements for good labels of degree `3 ^ e'` and modulus `q₂(22e)` has real identity
-coefficient at most `1/(2b⁸)`. The label characters are taken over the algebraic closures of
-the actual residue fields; no character injectivity is needed for this coefficient estimate. -/
+/-- At the selected places above either auxiliary prime {lean}`p`, the complement of the sum of
+Green tuple elements for good labels of degree {lean}`3 ^ D.e'` and modulus $`q_2(22e)` has real
+identity coefficient at most $`1/(2b^8)`. The label characters are taken over the algebraic closures
+of the actual residue fields; no character injectivity is needed for this coefficient estimate. -/
 theorem re_coeff_one_sub_sum_good_tuple_idempotent_auxiliary_le {p : ℕ}
     (hp : p = D.p₀ ∨ p = D.p₁) :
     let ι := ↥(D.auxiliaryPrimePlaces.filter (fun w ↦ w.asIdeal.LiesOver (Ideal.span {(p : ℤ)})))

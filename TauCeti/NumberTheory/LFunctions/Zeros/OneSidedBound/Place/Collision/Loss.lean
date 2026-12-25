@@ -9,35 +9,46 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Collisio
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SmallNonsplitPrimes.Admissible
 import TauCeti.Analysis.SpecificLimits.Basic
 import TauCeti.NumberTheory.LegendreSymbol.NegOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collision sum against the loss
 
-Let `D` be admissible data with chain length `m = 2 ^ D.e`, `f` cyclotomic place labels and long
-order `a = x * b`. The exponent of a collision at `p` is odd and a multiple of `o₀(p)`, the
-order of `-p` modulo `q₀`. Summing a geometric series bounds the collision sum `coll_p(S)` by
-`2 f a / p ^ o` once every collision outside `S` has exponent at least `o`. At a prime that is
-not exceptional this pays for the collisions of the whole chain: either the loss carries the
-factor `m` (when `p ≡ ±1` modulo `m`), or every collision exponent exceeds `𝔯(p)`, and
-`m ≤ p ^ 𝔯(p)`.
+Let $`D` be admissible data with chain length $`m = 2^e` with $`e` the field
+{name}`TauCeti.OneSidedBound.AdmissibleData.e` of $`D`, $`f` cyclotomic place labels and long order
+$`a = x \cdot b`. The exponent of a collision at $`p` is odd and a multiple of $`o_0(p)`, the order
+of $`-p` modulo $`q_0`. Summing a geometric series bounds the collision sum
+$`\operatorname{coll}_p(S)` by $`2 f a / p^o` once every collision outside $`S` has exponent at
+least $`o`. At a prime that is not exceptional this pays for the collisions of the whole chain:
+either the loss carries the factor $`m` (when $`p \equiv \pm1` modulo $`m`), or every collision
+exponent exceeds $`\mathfrak{r}(p)`, and $`m \le p^{\mathfrak{r}}(p)`.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.AdmissibleData.IsCollision.o₀_dvd`: `o₀(p)` divides the exponent of a
-  collision.
-* `TauCeti.OneSidedBound.AdmissibleData.collisionSum_le`: if every collision outside `S` has
-  exponent at least `o`, then `coll_p(S) ≤ 2 f a / p ^ o`.
-* `TauCeti.OneSidedBound.AdmissibleData.mul_collisionSum_le_primeLoss`: at a prime that is not
-  exceptional, `m · coll_p(S) ≤ loss(p)`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsCollision.o₀_dvd`: $`o_0(p)` divides the exponent
+  of a collision.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.collisionSum_le`: if every collision outside $`S`
+  has exponent at least $`o`, then $`\operatorname{coll}_p(S) \le 2 f a / p^o`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.mul_collisionSum_le_primeLoss`: at a prime that is
+  not exceptional, $`m \cdot \operatorname{coll}_p(S) \le \operatorname{loss}(p)`.
 
 ## References
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/UpperBound/Divisibility/JetExponent.lean`, declarations `New.Data.collisionSum_le`,
-`New.Data.mul_collisionSum_le_loss` and `New.Data.IsCollision.ne_and_odd_and_dvd`. The proofs of
-`collisionSum_le` and `mul_collisionSum_le_primeLoss` follow those of sqrt-of-2 in
-[Tau Ceti PR #49786](https://github.com/TauCetiProject/TauCeti/pull/49786).
+[grh/src/New/UpperBound/Divisibility/JetExponent.lean][JetExponent], declarations the source's
+collision-sum bound, the source's bound of the collision sum by the loss and
+[`New.Data.IsCollision.ne_and_odd_and_dvd`][JetExponent-133]. The proofs
+of
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.collisionSum_le)}`collisionSum_le` and
+{forward (full := TauCeti.OneSidedBound.AdmissibleData.mul_collisionSum_le_primeLoss)}`mul_collisionSum_le_primeLoss`
+follow those of sqrt-of-2 in [Tau Ceti PR
+#49786](https://github.com/TauCetiProject/TauCeti/pull/49786).
+
+[JetExponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/JetExponent.lean
+[JetExponent-133]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/JetExponent.lean#L133
 -/
 
 public section
@@ -49,9 +60,9 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 variable {P : Parameters} {vacuumBound : NNReal} {x : ℕ} {D : AdmissibleData P vacuumBound x}
   {p e : ℕ} {S : Finset (ZMod (P.q₁ (22 * D.e)))ˣ} {τ : (ZMod (P.q₁ (22 * D.e)))ˣ}
 
-/-- The exponent of a collision is a multiple of `o₀(p)`, the order of `-p` modulo `q₀`: the
-partner `u(-p ^ e) τ` of a long-row place `τ` is a long-row place exactly when
-`u(-p) ^ e` reduces to `1` modulo `q₀`. -/
+/-- The exponent of a collision is a multiple of $`o_0(p)`, the order of $`-p` modulo $`q_0`: the
+partner $`u(-p^e) \tau` of a long-row place {lean}`τ` is a long-row place exactly when
+$`u(-p)^e` reduces to $`1` modulo $`q_0`. -/
 theorem IsCollision.o₀_dvd (h : D.IsCollision p S τ e) : P.o₀ p ∣ e := by
   obtain ⟨-, hτ, hσ⟩ := isCollision_iff.mp h
   replace hτ := D.mem_aPlaces.mp (mem_sdiff.mp hτ).1
@@ -59,8 +70,9 @@ theorem IsCollision.o₀_dvd (h : D.IsCollision p S τ e) : P.o₀ p ∣ e := by
   rwa [map_mul, hτ, mul_one, ← h.odd.neg_pow, P.placeOfInt_pow, map_pow,
     ← orderOf_dvd_iff_pow_eq_one, ← P.o₀_eq_orderOf_unitsMap_placeOfInt] at hσ
 
-/-- If every collision outside `S` has exponent at least `o`, then `coll_p(S) ≤ 2 f a / p ^ o`,
-where `f` is the number of cyclotomic place labels and `a = x * b` the long order. -/
+/-- If every collision outside {lean}`S` has exponent at least {lean}`o`, then
+$`\operatorname{coll}_p(S) \le 2 f a / p^o`, where $`f` is the number of cyclotomic place labels and
+$`a = x \cdot b` the long order. -/
 theorem collisionSum_le {o : ℕ} (ho : ∀ {τ e}, D.IsCollision p S τ e → o ≤ e) :
     D.collisionSum p S ≤
       2 * Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ * ((x * D.b : ℕ) : ℝ) / (p : ℝ) ^ o := by
@@ -91,7 +103,8 @@ theorem collisionSum_le {o : ℕ} (ho : ∀ {τ e}, D.IsCollision p S τ e → o
   · rw [sum_const, card_univ, nsmul_eq_mul]
     ring
 
-/-- At a prime `p` that is not exceptional, `2 ^ D.e · coll_p(S) ≤ loss(p)` for every set `S` of
+/-- At a prime {lean}`p` that is not exceptional,
+$`2^{e} \cdot \operatorname{coll}_p(S) \le \operatorname{loss}(p)` for every set {lean}`S` of
 places. -/
 theorem mul_collisionSum_le_primeLoss (hexc : ¬ D.IsExceptional p) :
     (2 : ℝ) ^ D.e * D.collisionSum p S ≤ D.primeLoss p := by

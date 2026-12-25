@@ -9,19 +9,25 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetSize
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.Level
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetExcess
 
+set_option doc.verso true
+
 /-!
 # The reference cost of a theta chain after restriction
 
-The restriction at the level prime saves `a log N` for each long row. The bound on the
+The restriction at the level prime saves $`a \log N` for each long row. The bound on the
 resulting reference cost uses the main amount, the signed prime remainder, and twice a
-supplied gain `G`. The log-weighted sum of local gains can serve as `G` once the
+supplied gain $`G`. The log-weighted sum of local gains can serve as $`G` once the
 prime-sum identity establishes that twice this sum equals the weighted prime sums.
 Only the long rows contribute an error to this comparison: all direction-row costs cancel
 exactly.
 
-This is the comparison `New.Data.chainSize_sub_le` in
-`grh/src/New/UpperBound/Size/ArchimedeanSize.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+This is the comparison [New.Data.chainSize_sub_le][ArchimedeanSize-338] in
+[grh/src/New/UpperBound/Size/ArchimedeanSize.lean][ArchimedeanSize] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[ArchimedeanSize]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ArchimedeanSize-338]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L338
 -/
 
 public section
@@ -30,12 +36,12 @@ open Finset Real
 
 namespace TauCeti.OneSidedBound
 
-/-- Subtracting the level saving from the reference chain cost leaves at most the main
-amount minus `m` times the total remainder plus `2 * G` and `32 * #A * a * L`.
-Here `A` indexes the places with a long row of order `a`, `S` indexes the direction
-rows of orders `κ i`, and `w` is the mean log weight used in the level window.
-The hypothesis `hG` requires `2 * G` to bound the long-row prime sum weighted by `m`
-plus the direction-row prime sum weighted by `m * k`. -/
+/-- Subtracting the level saving from the reference chain cost leaves at most the main amount minus
+{lean}`m` times the total remainder plus $`2 \cdot G` and {lean}`32 * #A * a * L`. Here {lean}`A`
+indexes the places with a long row of order {lean}`a`, {lean}`S` indexes the direction rows of
+orders $`\kappa i`, and {lean}`w` is the mean log weight used in the level window. The hypothesis
+{lean}`hG` requires $`2 \cdot G` to bound the long-row prime sum weighted by {lean}`m` plus the
+direction-row prime sum weighted by $`m \cdot k`. -/
 theorem chainSize_sub_le {ι : Type*} (primeSum : ℕ → ι → ℝ) {A S : Finset ι} {κ : ι → ℕ}
     {a m k : ℕ} {w M D c L logN G : ℝ} (hm : m ≤ a) (hL : 2 ≤ L)
     (ha : log a ≤ 2 * L) (hB : log (M * D / (2 * π)) ≤ 23 * L)

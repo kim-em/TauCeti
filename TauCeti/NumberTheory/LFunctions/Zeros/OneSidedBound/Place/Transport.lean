@@ -7,21 +7,26 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cutoff
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Host
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transported sparse places of an admissible datum
 
-The sparse set `bPlaces` of an admissible datum is stored as a set of cyclotomic
-labels. Read on the infinite places of the host through
-`Parameters.hostPlaceEquiv`, the same set is `bPlacesPlaces`; its cardinality,
-its class `-1` property and its sparsity are the transported ones, and the mean
-of the logarithmic cutoff weights is the same over the places as over the
-labels.
+The sparse set {forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`bPlaces` of an admissible
+datum is stored as a set of cyclotomic labels. Read on the infinite places of the host through
+{name (full := TauCeti.OneSidedBound.Parameters.hostPlaceEquiv)}`Parameters.hostPlaceEquiv`, the
+same set is {forward (full := TauCeti.OneSidedBound.AdmissibleData.bPlacesPlaces)}`bPlacesPlaces`;
+its cardinality, its class $`-1` property and its sparsity are the transported ones, and the mean of
+the logarithmic cutoff weights is the same over the places as over the labels.
 
-The transported forms follow the data of `New.Data` in
-`grh/src/New/Reduction/Data/AdmissibleData.lean` of
+The transported forms follow the data of the source's structure New.Data in
+[grh/src/New/Reduction/Data/AdmissibleData.lean][AdmissibleData] of
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[AdmissibleData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean
 -/
 
 public noncomputable section
@@ -34,7 +39,7 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
 
 /-- The sparse places of the host: the sparse labels read on the infinite places
-through `Parameters.hostPlaceEquiv`. -/
+through {name}`Parameters.hostPlaceEquiv`. -/
 def bPlacesPlaces : Finset (NumberField.InfinitePlace (P.hostField (22 * D.e))) :=
   D.bPlaces.map (P.hostPlaceEquiv (22 * D.e)).symm.toEmbedding
 
@@ -53,14 +58,14 @@ theorem bPlacesPlaces_def : D.bPlacesPlaces =
 @[simp] theorem card_bPlacesPlaces : D.bPlacesPlaces.card = D.bPlaces.card :=
   Finset.card_map _
 
-/-- Every sparse place has class `-1` modulo the base modulus, through its label. -/
+/-- Every sparse place has class $`-1` modulo the base modulus, through its label. -/
 theorem bPlacesPlaces_class
     {w : NumberField.InfinitePlace (P.hostField (22 * D.e))} (hw : w ∈ D.bPlacesPlaces) :
     ZMod.unitsMap (P.q₀_dvd_q₁ (22 * D.e)) (P.hostPlaceEquiv (22 * D.e) w) = -1 :=
   D.bPlaces_class _ (D.mem_bPlacesPlaces.mp hw)
 
 /-- Sparsity of the sparse labels, transported to the sparse places: the image of
-the sparse places under `Parameters.hostPlaceEquiv` is sparse. -/
+the sparse places under {name}`Parameters.hostPlaceEquiv` is sparse. -/
 theorem isSparse_image_bPlacesPlaces :
     P.IsSparse (22 * D.e) ((3 ^ D.e' + 1 - 2 ^ D.e) * (5 * 3 ^ D.e'))
       ((P.hostPlaceEquiv (22 * D.e)) '' ↑D.bPlacesPlaces) := by

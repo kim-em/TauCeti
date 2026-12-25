@@ -11,19 +11,29 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetScale
 
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RootDiscr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The archimedean scale at the separated cutoffs
 
-`Parameters.jetScale_hostField_mem_Icc` bounds the archimedean scale of the cyclotomic host.
-`Parameters.log_M_div_jetScale_hostField_mem_Icc` bounds the resulting logarithmic coefficient
-in the size of theta derivatives. They use the generic `Parameters.jetScale` estimates and the
-root-discriminant bounds `Parameters.pow_le_rootDiscr` and
-`Parameters.rootDiscr_le_pow_twelve`.
+{forward (full := TauCeti.OneSidedBound.Parameters.jetScale_hostField_mem_Icc)}`Parameters.jetScale_hostField_mem_Icc`
+bounds the archimedean scale of the cyclotomic host.
+{forward (full := TauCeti.OneSidedBound.Parameters.log_M_div_jetScale_hostField_mem_Icc)}`Parameters.log_M_div_jetScale_hostField_mem_Icc`
+bounds the resulting logarithmic coefficient in the size of theta derivatives. They use the generic
+{name (full := TauCeti.OneSidedBound.Parameters.jetScale)}`Parameters.jetScale` estimates and the
+root-discriminant bounds
+{name (full := TauCeti.OneSidedBound.Parameters.pow_le_rootDiscr)}`Parameters.pow_le_rootDiscr` and
+{name (full := TauCeti.OneSidedBound.Parameters.rootDiscr_le_pow_twelve)}`Parameters.rootDiscr_le_pow_twelve`.
 
-The bounds follow `New.Data.bigOmega_le_one` and `New.Data.log_M_div_bigOmega_mem_Icc` in
-`New/Reduction/Data/Sizes.lean` of lsernau/grh-lean at `72fead1`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The bounds follow the source's lemma on the size of the big-Omega scale and the source's
+logarithmic-ratio lemma for the big-Omega scale in [New/Reduction/Data/Sizes.lean][Sizes] of
+lsernau/grh-lean at [72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC).
+
+[Sizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,7 +71,7 @@ private theorem jetScale_hostField_bounds (P : Parameters) {vacuumBound : NNReal
     P.rootDiscr_le_pow_twelve P.baseField (P.hostField s) hdiscr hpoly hdyadic⟩
 
 /-- At the separated cutoffs, the archimedean scale of the cyclotomic host lies between
-`x⁻¹³` and `1`. The rank and tower inequalities bound the root discriminant. -/
+$`x^{-13}` and $`1`. The rank and tower inequalities bound the root discriminant. -/
 theorem jetScale_hostField_mem_Icc (P : Parameters) {vacuumBound : NNReal}
     {b x m s : ℕ} (hb : 10 ^ 12 * P.constantBound vacuumBound ≤ log (log (b : ℝ)))
     (hx : log (b : ℝ) ^ 100 ≤ (x : ℝ)) (hm : x ≤ m ^ 2) (hs : m ^ 22 ≤ 2 ^ s)
@@ -70,8 +80,8 @@ theorem jetScale_hostField_mem_Icc (P : Parameters) {vacuumBound : NNReal}
   obtain ⟨hscale, hdisc⟩ := P.jetScale_hostField_bounds hb hx hm hs hdyadic
   exact P.jetScale_mem_Icc (P.hostField s) hscale hdisc
 
-/-- At the separated cutoffs, if the principal level lies in `[b²⁰, b²²]` and
-`x¹³ ≤ b`, its logarithmic ratio to the host scale lies in `[20 log b, 23 log b]`. -/
+/-- At the separated cutoffs, if the principal level lies in $`[b^{20}, b^{22}]` and
+$`x^{13} \le b`, its logarithmic ratio to the host scale lies in $`[20 \log b, 23 \log b]`. -/
 theorem log_M_div_jetScale_hostField_mem_Icc (P : Parameters) {vacuumBound : NNReal}
     {b x m s : ℕ} {M : ℝ} (hb : 10 ^ 12 * P.constantBound vacuumBound ≤ log (log (b : ℝ)))
     (hx : log (b : ℝ) ^ 100 ≤ (x : ℝ)) (hm : x ≤ m ^ 2) (hs : m ^ 22 ≤ 2 ^ s)

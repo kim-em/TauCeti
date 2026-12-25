@@ -11,25 +11,36 @@ public import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 import TauCeti.NumberTheory.NumberField.Cyclotomic.RootDiscr
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 import TauCeti.NumberTheory.NumberField.Quadratic.Model
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root discriminant bound for the cyclotomic tower
 
-Let `K` be a number field of discriminant `-d`, such as the imaginary quadratic field `ℚ(√-d)`
-(`discr_quadraticAlgebra`), and `E` its cyclotomic extension of level `q₁`. The root
-discriminant of `K` is at most `√d` (`TauCeti.NumberField.rootDiscr_le_sqrt_abs_discr`), so
-`rd_E ≤ q₁ √d` (`rootDiscr_le_mul_sqrt`) and `1 ≤ rd_E ≤ q₁ d` (`rootDiscr_mem_Icc`), the
+Let $`K` be a number field of discriminant $`-d`, such as the imaginary quadratic field
+$`\mathbb{Q}(\sqrt{-}d)`
+({forward (full := TauCeti.OneSidedBound.Parameters.discr_quadraticAlgebra)}`discr_quadraticAlgebra`),
+and $`E` its cyclotomic extension of level $`q_1`. The root discriminant of $`K` is at most
+$`\sqrt{d}` ({name}`TauCeti.NumberField.rootDiscr_le_sqrt_abs_discr`), so $`rd_E \le q_1 \sqrt{d}`
+({forward (full := TauCeti.OneSidedBound.Parameters.rootDiscr_le_mul_sqrt)}`rootDiscr_le_mul_sqrt`)
+and $`1 \le rd_E \le q_1 d`
+({forward (full := TauCeti.OneSidedBound.Parameters.rootDiscr_mem_Icc)}`rootDiscr_mem_Icc`), the
 bounds needed when comparing the scale of an auxiliary prime level to the weights and principal
-level. Stating them for every model of `K` lets them apply to `ℚ(√-d)` realized inside `ℂ` as
-well as to `QuadraticAlgebra`.
+level. Stating them for every model of $`K` lets them apply to $`\mathbb{Q}(\sqrt{-}d)` realized
+inside $`\mathbb{C}` as well as to {name}`QuadraticAlgebra`.
 
-The latter estimate is `New.rootDiscr_mem_Icc` in lsernau/grh-lean,
-`New/Reduction/Data/AdmissibleData.lean` at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The latter estimate is the source's root-discriminant interval lemma
+[New.rootDiscr_mem_Icc][AdmissibleData-284] in lsernau/grh-lean, in its file for admissible data,
+at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 
-When `d_K` is coprime to the level, for instance when `|d_K| = d`, the root discriminant of `E`
-is exactly `rd(K) · towerDeg s · rd(ℚ(μ_{q₀}))` (`rootDiscr_eq_rootDiscr_mul_towerDeg_mul`),
-since the tower degree adds no new prime divisors to `q₀`. This formula is adapted from Tau Ceti
+When $`d_K` is coprime to the level, for instance when $`|d_K| = d`, the root discriminant of $`E`
+is exactly $`rd(K) \cdot \operatorname{towerDeg}(s) \cdot rd(\mathbb{Q}(\mu_{q_0}))`
+({forward (full := TauCeti.OneSidedBound.Parameters.rootDiscr_eq_rootDiscr_mul_towerDeg_mul)}`rootDiscr_eq_rootDiscr_mul_towerDeg_mul`),
+since the tower degree adds no new prime divisors to $`q_0`. This formula is adapted from Tau Ceti
 PR #48353 by sqrt-of-2.
+
+[AdmissibleData-284]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L284
 -/
 
 public section
@@ -40,7 +51,8 @@ namespace TauCeti.OneSidedBound.Parameters
 
 variable (P : Parameters)
 
-/-- The quadratic field `ℚ(√-d)` has discriminant `-d`, as `-d ≡ 1 (mod 4)`. -/
+/-- The quadratic field $`\mathbb{Q}(\sqrt{-}d)` has discriminant $`-d`, as
+$`-d \equiv 1 (\operatorname{mod}(4))`. -/
 theorem discr_quadraticAlgebra :
     discr (QuadraticAlgebra ℚ (Int.cast (-(P.d : ℤ))) 0) = -(P.d : ℤ) := by
   have : NeZero P.d := ⟨P.prime_d.ne_zero⟩
@@ -54,8 +66,8 @@ theorem discr_quadraticAlgebra :
 variable (s : ℕ) {K : Type*} (E : Type*) [Field K] [NumberField K] [Field E] [NumberField E]
   [Algebra K E] [IsCyclotomicExtension {P.q₁ s} K E]
 
-/-- Over a number field of discriminant `-d`, such as `ℚ(√-d)`, the cyclotomic extension of level
-`q₁(s)` has root discriminant at most `q₁(s) √d`. -/
+/-- Over a number field of discriminant $`-d`, such as $`\mathbb{Q}(\sqrt{-}d)`, the cyclotomic
+extension of level $`q_1(s)` has root discriminant at most $`q_1(s) \sqrt{d}`. -/
 theorem rootDiscr_le_mul_sqrt (hK : discr K = -(P.d : ℤ)) :
     rootDiscr E ≤ P.q₁ s * √(P.d : ℝ) := by
   have hrd : rootDiscr K ≤ √(P.d : ℝ) := by
@@ -65,17 +77,17 @@ theorem rootDiscr_le_mul_sqrt (hK : discr K = -(P.d : ℤ)) :
   rw [mul_comm]
   exact mul_le_mul_of_nonneg_left hrd (Nat.cast_nonneg _)
 
-/-- **The root discriminant of `K(ζ_{q₁(s)})`** lies between `1` and `q₁(s) · d` when `K` has
-discriminant `-d`. -/
+/-- *The root discriminant of $`K(\zeta_{q_1(s)})`* lies between $`1` and $`q_1(s) \cdot d` when
+{lean}`K` has discriminant $`-d`. -/
 theorem rootDiscr_mem_Icc (hK : discr K = -(P.d : ℤ)) :
     rootDiscr E ∈ Set.Icc 1 ((P.q₁ s : ℝ) * P.d) := by
   have hd : (1 : ℝ) ≤ P.d := by exact_mod_cast P.prime_d.one_lt.le
   refine ⟨TauCeti.NumberField.one_le_rootDiscr E, (P.rootDiscr_le_mul_sqrt s E hK).trans ?_⟩
   exact mul_le_mul_of_nonneg_left (Real.sqrt_le_self_iff.mpr (Or.inr hd)) (Nat.cast_nonneg _)
 
-/-- Over a number field `K` whose discriminant is coprime to `q₁(s)`, the cyclotomic extension of
-level `q₁(s)` has root discriminant `rd(K) · towerDeg s` times the root discriminant of
-`ℚ(μ_{q₀})`. -/
+/-- Over a number field {lean}`K` whose discriminant is coprime to $`q_1(s)`, the cyclotomic
+extension of level $`q_1(s)` has root discriminant $`rd(K) \cdot \operatorname{towerDeg}(s)` times
+the root discriminant of $`\mathbb{Q}(\mu_{q_0})`. -/
 theorem rootDiscr_eq_rootDiscr_mul_towerDeg_mul (hcop : (discr K).natAbs.Coprime (P.q₁ s)) :
     rootDiscr E = rootDiscr K * towerDeg s * rootDiscr (CyclotomicField P.q₀ ℚ) := by
   have : NeZero (towerDeg s) := ⟨(towerDeg_pos s).ne'⟩

@@ -16,20 +16,30 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.GrowthNearOne
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Dirichlet
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.RiemannZeta
 import TauCeti.NumberTheory.LSeries.Quadratic.Siegel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform bounds for logarithmic derivatives near one
 
-The theorem `TauCeti.LFunctions.eventually_entireLFunction_ne_zero_and_norm_logDeriv_le_near_one`
-shows that for sufficiently large `X` and levels `q ≤ X^A`, the pole-removed Dirichlet
-L-functions are nonvanishing on `‖s - 1‖ ≤ 1/X` and their logarithmic derivatives there have
-norm at most `X`. The zero-free region and Siegel's theorem give a larger zero-free disc;
-Borel–Carathéodory bounds the logarithmic derivative from a point just right of `1`.
+The theorem
+{forward}`TauCeti.LFunctions.eventually_entireLFunction_ne_zero_and_norm_logDeriv_le_near_one` shows
+that for sufficiently large $`X` and levels $`q \le X^A`, the pole-removed Dirichlet L-functions are
+nonvanishing on $`\|s - 1\| \le 1/X` and their logarithmic derivatives there have norm at most $`X`.
+The zero-free region and Siegel's theorem give a larger zero-free disc; Borel–Carathéodory bounds
+the logarithmic derivative from a point just right of $`1`.
 
-The near-one estimate is the one used in `New.eventually_norm_logDeriv_entireL_le_near_one`
-in the shorter GRH formalization (lsernau/grh-lean, `Lib/Analytic/Primes.lean`, at `72fead1`).
-Here it holds for all polynomially bounded levels (not just powers of a fixed modulus), with an
-ineffective threshold because the real-zero gap uses Siegel's theorem.
+The near-one estimate is the one used in the source's lemma
+[New.eventually\_norm\_logDeriv\_entireL\_le\_near\_one][Primes-138] (an eventual bound on the
+norm of the log-derivative of the entire L-function near one) in the shorter GRH
+formalization (lsernau/grh-lean, [grh/src/Lib/Analytic/Primes.lean][Primes], at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). Here it holds for all polynomially
+bounded levels (not just powers of a fixed modulus), with an ineffective threshold because the
+real-zero gap uses Siegel's theorem.
+
+[Primes-138]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean#L138
+[Primes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
 -/
 
 public section
@@ -241,9 +251,9 @@ private theorem eventually_norm_logDeriv_near_one_sq (B : ℕ) :
       exact mul_le_mul_of_nonneg_left
         ((le_abs_self _).trans (by simpa only [Real.norm_eq_abs, abs_of_pos hy₀] using hlog)) hy₀.le
 
-/-- Uniform near-one estimate for Dirichlet characters of level at most `X^A`. For sufficiently
-large `X`, the L-function, with the pole of the principal character removed, is nonvanishing on
-`‖s - 1‖ ≤ 1/X` and its logarithmic derivative there has norm at most `X`. -/
+/-- Uniform near-one estimate for Dirichlet characters of level at most $`X^A`. For sufficiently
+large $`X`, the L-function, with the pole of the principal character removed, is nonvanishing on
+$`\|s - 1\| \le 1/X` and its logarithmic derivative there has norm at most $`X`. -/
 theorem eventually_entireLFunction_ne_zero_and_norm_logDeriv_le_near_one (A : ℕ) :
     ∀ᶠ X : ℝ in atTop, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), (q : ℝ) ≤ X ^ A →
       ∀ s : ℂ, ‖s - 1‖ ≤ 1 / X →

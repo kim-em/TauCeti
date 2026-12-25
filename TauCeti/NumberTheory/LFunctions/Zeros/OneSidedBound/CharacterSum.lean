@@ -9,18 +9,23 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Laplace
 
+set_option doc.verso true
+
 /-!
 # Character expansion of the signed prime remainder
 
 Character orthogonality writes the signed prime remainder in terms of first Riesz sums of
 Dirichlet characters and their Legendre twists. The identity keeps the logarithmic correction
-and the constants at `1` explicit; in particular it does not require the twists to be
+and the constants at $`1` explicit; in particular it does not require the twists to be
 nonprincipal. For a zero-exclusion argument, this separates the contribution of the untwisted
 L-functions from the contribution with the opposite sign before taking a transform.
 
-The normalization follows `New.lambdaKResidueClass`, `New.logDerivMean` and
-`New.integral_primeRemainder` in `grh/src/New/Reduction/Zeros/PrimeError.lean` of
+The normalization follows the source's residue-class von Mangoldt sum (lambdaKResidueClass), its
+mean of logarithmic derivatives (logDerivMean) and its integral lemma for the prime remainder in
+[grh/src/New/Reduction/Zeros/PrimeError.lean][PrimeError] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[PrimeError]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace TauCeti.OneSidedBound
 
 /-- The signed prime remainder multiplied by the cutoff and the totient is the real part of
 an untwisted-minus-twisted Riesz sum with its logarithmic and linear corrections. The linear
-correction uses the pole-removed `L`-functions at `1`, including for principal twists. -/
+correction uses the pole-removed $`L`-functions at $`1`, including for principal twists. -/
 theorem mul_primeRemainder_eq_re_signed_rieszSum (d q : ℕ) [Fact d.Prime] [NeZero q]
     (y : ℝ) :
     (q.totient : ℝ) * (y * primeRemainder d q y) =

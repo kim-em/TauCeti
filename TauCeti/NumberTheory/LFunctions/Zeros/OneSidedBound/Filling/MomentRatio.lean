@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.Level
 import Mathlib.Analysis.Real.Pi.Bounds
 
+set_option doc.verso true
+
 /-!
 # Numerical bound for the Bessel filling moment quotient
 
@@ -18,10 +20,14 @@ Applying it to the actual moments requires a separate identification of their ra
 source class count and the orders of the reduced groups. No filling data are modeled here.
 
 The scalar expression and bounds come from
-`New.Data.mainSecondMoment_div_identitySecondMoment_eq` and
-`New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc` in
-`New/Spanning/Unfolding/FillingAdmissible.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+the source's identity for the ratio of the main second moment to the identity second moment and
+[`New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc`][FillingAdmissible-692] in
+[New/Spanning/Unfolding/FillingAdmissible.lean][FillingAdmissible] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[FillingAdmissible]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean
+[FillingAdmissible-692]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L692
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 open Real
@@ -38,8 +44,8 @@ private theorem filling_log_cancellation {f k m r ρ : ℝ}
   rw [eq_sub_of_add_eq hr, hm]
   ring
 
-/-- In the Bessel rank budget, the logarithmic terms left after the main cancellation are
-small on the scale `f k L`. The variables `M`, `D` and `P` are logarithms. -/
+/-- In the Bessel rank budget, the logarithmic terms left after the main cancellation are small on
+the scale {lean}`f * k * L`. The variables {lean}`M`, {lean}`D` and {lean}`P` are logarithms. -/
 private theorem abs_filling_log_residue_le {f k m ρ L M D P : ℝ}
     (hf : 0 ≤ f) (hρ : 0 ≤ ρ) (hm : m = 2 * ρ + 2) (hk : 1000 * m ^ 2 ≤ k)
     (hM : M ∈ Set.Icc (19 * L) (23 * L)) (hD : D ∈ Set.Icc 0 L) (hP : P ∈ Set.Icc 0 L) :
@@ -66,8 +72,8 @@ private theorem abs_filling_log_residue_le {f k m ρ L M D P : ℝ}
     _ ≤ f * (k / 64) * L := by gcongr
     _ = _ := by ring
 
-/-- The degree after adding back its factorials differs from `m k W` by at most
-`f k L / 32` under the rank and weight bounds. -/
+/-- The degree after adding back its factorials differs from {lean}`m * k * W` by at most
+{lean}`f * k * L / 32` under the rank and weight bounds. -/
 private theorem filling_corrected_degree_error {f k m r W L x d : ℝ}
     (hf : 0 ≤ f) (hm : 2 ≤ m) (hr : r + 1 = k + m) (hk : 1000 * m ^ 2 ≤ k)
     (hL : 256 ≤ L) (hx : m / x ≤ 2)
@@ -136,12 +142,13 @@ private theorem filling_log_moment_bounds {f k m r ρ L M D P W N A d mass F J C
 
 public section
 
-/-- Bound the scalar quotient used in the Bessel second-moment comparison between
-`b^(11 k f)` and `(M / b^6)^(k f)` from the logarithmic estimates for its factors.
-In the filling application, `c` counts Bessel coordinates, `massRatio` is the mass in rank `r`
-divided by that in rank `k`, and `F` is the sum of `log (j!)` for `k ≤ j < r`. `W` is the sum
-of the logarithms of the `f` local weights, `rd` is the root discriminant, and `ρ` counts the
-hyperbolic planes. The factor `M ^ (f * ρ * (k + r))` comes from the reduced unipotent order. -/
+/-- Bound the scalar quotient used in the Bessel second-moment comparison between $`b^{11 k f}` and
+$`(M / b^6)^{k f}` from the logarithmic estimates for its factors. In the filling application,
+{lean}`c` counts Bessel coordinates, {lean}`massRatio` is the mass in rank {lean}`r` divided by that
+in rank {lean}`k`, and {lean}`F` is the sum of $`\log (j!)` for $`k \le j < r`. {lean}`W` is the sum
+of the logarithms of the {lean}`f` local weights, {lean}`rd` is the root discriminant, and {lean}`ρ`
+counts the hyperbolic planes. The factor $`M^{f \cdot \rho \cdot (k + r)}` comes from the reduced
+unipotent order. -/
 theorem fillingMomentQuotient_mem_Icc
     {f k m r ρ c : ℕ} {b M N rd deg massRatio F W x : ℝ}
     (hm : m = 2 * ρ + 2) (hr : r + 1 = k + m) (hk : 1000 * m ^ 2 ≤ k)

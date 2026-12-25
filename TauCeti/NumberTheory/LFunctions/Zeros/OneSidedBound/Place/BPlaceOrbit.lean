@@ -14,73 +14,110 @@ import TauCeti.Data.ZMod.Units
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.RootsOfUnity
 import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois orbits of sparse places above a prime
 
-Let `P : TauCeti.OneSidedBound.Parameters` and `s : ℕ`, with cyclotomic host field
-`E = P.hostField s = ℚ(√-d)(ζ)` (`ζ = P.hostRoot s` of order `q₁(s)`), infinite-place labels
-`P.hostPlaceEquiv s : InfinitePlace E ≃ (ZMod (P.q₁ s))ˣ`, and CM signs
-`P.hostEmbeddingSign s : (E →+* ℂ) → ℤˣ` (from `Place/Host.lean`).
+Let $`P` of type {name}`TauCeti.OneSidedBound.Parameters` and $`s : \mathbb{N}`, with cyclotomic
+host field $`E = \operatorname{hostField}(P, s) = \mathbb{Q}(\sqrt{-d})(\zeta)`
+($`\zeta = \operatorname{hostRoot}(P, s)` of order $`q_1(s)`), infinite-place labels $`P`'s
+{name (full := TauCeti.OneSidedBound.Parameters.hostPlaceEquiv)}`Parameters.hostPlaceEquiv` at $`s`,
+an equivalence from {name}`NumberField.InfinitePlace` $`E` to the units of {name}`ZMod` $`q_1(s)`,
+and CM signs
+{name (full := TauCeti.OneSidedBound.Parameters.hostEmbeddingSign)}`Parameters.hostEmbeddingSign`
+at $`s`, sending each ring embedding $`E \to \mathbb{C}` to a unit of $`\mathbb{Z}` (from
+{module}`TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Host`).
 
-Given a field isomorphism `ι : ℂ ≃+* K`, a ring embedding `e : E →+* K`, and an automorphism
-`g : K ≃+* K`, we package the pulled-back complex embedding `σ_e(g) = ι⁻¹ ∘ g⁻¹ ∘ e` as
-`Parameters.orbitEmbedding`. When two complex embeddings `σ, σ'` satisfy a power relation
-`σ (ζ ^ c) = σ' (ζ ^ c) ^ r` on a primitive `m`-th root `ζ ^ c` (`m ∣ q₁(s)`), their place labels
-modulo `m` satisfy `u(σ) ≡ ε(σ) ε(σ') r u(σ') (mod m)`
-(`Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq`). For orbit
-embeddings with `(g' * g⁻¹)(e(ζ) ^ ℓ ^ a) = (e(ζ) ^ ℓ ^ a) ^ ℓ ^ n` (`ℓ` prime), cancelling the
-`ℓ`-part yields `u(σ) ≡ ε(σ) ε(σ') ℓ ^ n u(σ')` modulo `ordCompl[ℓ] (P.q₁ s)`
-(`Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow`). Sparsity of a set
-`S ⊆ (ZMod (P.q₁ s))ˣ` up to `L` then excludes three places of `S` along a short `ℓ`-power arc
-`0 < i < n < l₀(s)` for any prime `ℓ ≤ L` (`Parameters.notMem_of_isSparse_of_pow_eq`).
+Given a field isomorphism $`\iota : \mathbb{C} \simeq_{+*} K`, a ring embedding $`e` from $`E` to
+$`K`, and an automorphism $`g : K \simeq_{+*} K`, we package the pulled-back complex embedding
+$`\sigma_e(g) = \iota^{-1} \circ g^{-1} \circ e` as
+{forward (full := TauCeti.OneSidedBound.Parameters.orbitEmbedding)}`Parameters.orbitEmbedding`. When
+two complex embeddings $`\sigma, \sigma'` satisfy a power relation
+$`\sigma (\zeta^c) = \sigma' (\zeta^c)^r` on a primitive $`m`-th root $`\zeta^c` ($`m \mid q_1(s)`),
+their place labels modulo $`m` satisfy
+$`u(\sigma) \equiv \varepsilon(\sigma) \varepsilon(\sigma') r u(\sigma') \pmod{m}`
+({forward (full := TauCeti.OneSidedBound.Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq)}`Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq`).
+For orbit embeddings with
+$`(g' \cdot g^{-1})(e(\zeta)^{\mathcal{l}^a}) = (e(\zeta)^{\mathcal{l}^a})^{\mathcal{l}^n}`
+($`\mathcal{l}` prime), cancelling the $`\mathcal{l}`-part yields
+$`u(\sigma) \equiv \varepsilon(\sigma) \varepsilon(\sigma') \mathcal{l}^n u(\sigma')` modulo
+$`\operatorname{ordCompl}[\mathcal{l}](q_1(s))`
+({forward (full := TauCeti.OneSidedBound.Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow)}`Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow`).
+Sparsity of a set $`S \subseteq (\operatorname{ZMod}(q_1(s)))^\times` up to $`L` then excludes three
+places of $`S` along a short $`\mathcal{l}`-power arc $`0 < i < n < l_0(s)` for any prime
+$`\mathcal{l} \le L`
+({forward (full := TauCeti.OneSidedBound.Parameters.notMem_of_isSparse_of_pow_eq)}`Parameters.notMem_of_isSparse_of_pow_eq`).
 
-Over `AlgebraicClosure ℚ_[ℓ]`, we establish CM-sign equality for `P.orbitEmbedding s ι e g` and
-`P.orbitEmbedding s ι e g'` (`g, g' : AlgebraicClosure ℚ_[ℓ] ≃ₐ[ℚ_[ℓ]] AlgebraicClosure ℚ_[ℓ]`):
-* When `ℓ ∣ (P.d + 1) / 4` (in particular whenever `ℓ ∣ P.q₁ s`), the ultrametric norm on
-  `(1 ± √-d) / 2` forces every `ℚ_[ℓ]`-automorphism to fix `e(P.baseRoot)`, giving equal CM signs
-  with no place-label restriction (`Parameters.hostEmbeddingSign_eq_of_dvd_d_add_one_div_four`).
-* When `ℓ = P.d`, `gcd(q₁(s), d) = 1` forces `g' * g⁻¹` to act on `e(ζ)` as a power of Frobenius
-  `d ^ k`; if the two embeddings have equal reduced place labels modulo `P.q₀`, opposite CM signs
-  would yield `d ^ k ≡ -1 (mod P.q₀)`, contradicting `Parameters.d_pow_ne_neg_one`
-  (`Parameters.hostEmbeddingSign_eq_of_eq_d`).
-* Combining both cases yields CM-sign equality for any prime `ℓ ∣ P.q₁ s * P.d` when the two
-  embeddings have equal reduced place labels modulo `P.q₀`
-  (`Parameters.hostEmbeddingSign_eq_of_dvd_q₁_mul_d`).
+Over $`\operatorname{AlgebraicClosure}(\mathbb{Q}_{\mathcal{l}})`, we establish CM-sign equality for
+$`\operatorname{orbitEmbedding}(P, s, \iota, e, g)` and
+$`\operatorname{orbitEmbedding}(P, s, \iota, e, g')` ($`g, g'` being
+$`\mathbb{Q}_{\mathcal{l}}`-algebra automorphisms of {name}`AlgebraicClosure`
+$`\mathbb{Q}_{\mathcal{l}}`):
+* When $`\mathcal{l} \mid (d + 1) / 4` (in particular whenever $`\mathcal{l} \mid q_1(s)`), the
+  ultrametric norm on $`(1 \pm \sqrt{-}d) / 2` forces every $`\mathbb{Q}_{\mathcal{l}}`-automorphism
+  to fix $`e` applied to
+  {name (full := TauCeti.OneSidedBound.Parameters.baseRoot)}`Parameters.baseRoot` of $`P`, giving
+  equal CM signs with no place-label restriction
+  ({forward (full := TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_dvd_d_add_one_div_four)}`Parameters.hostEmbeddingSign_eq_of_dvd_d_add_one_div_four`).
+* When $`\mathcal{l} = d`, $`\gcd(q_1(s), d) = 1` forces $`g' \cdot g^{-1}` to act on $`e(\zeta)` as
+  a power of Frobenius $`d^k`; if the two embeddings have equal reduced place labels modulo
+  {name (full := TauCeti.OneSidedBound.Parameters.q₀)}`Parameters.q₀` of $`P`, opposite CM signs
+  would yield $`d^k \equiv -1 \pmod{q_0}`, contradicting
+  {name (full := TauCeti.OneSidedBound.Parameters.d_pow_ne_neg_one)}`Parameters.d_pow_ne_neg_one`
+  ({forward (full := TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_eq_d)}`Parameters.hostEmbeddingSign_eq_of_eq_d`).
+* Combining both cases yields CM-sign equality for any prime $`\mathcal{l} \mid q_1(s) \cdot d` when
+  the two embeddings have equal reduced place labels modulo
+  {name (full := TauCeti.OneSidedBound.Parameters.q₀)}`Parameters.q₀` of $`P`
+  ({forward (full := TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_dvd_q₁_mul_d)}`Parameters.hostEmbeddingSign_eq_of_dvd_q₁_mul_d`).
 
 ## Main definitions
 
-* `TauCeti.OneSidedBound.Parameters.orbitEmbedding`: the pulled-back complex embedding
-  `ι⁻¹ ∘ g⁻¹ ∘ e : P.hostField s →+* ℂ` associated with `ι : ℂ ≃+* K`, `e : P.hostField s →+* K`,
-  and `g : K ≃+* K`.
+* {forward}`TauCeti.OneSidedBound.Parameters.orbitEmbedding`: the pulled-back complex embedding
+  $`\iota^{-1} \circ g^{-1} \circ e`, a ring homomorphism from the host field
+  {name (full := TauCeti.OneSidedBound.Parameters.hostField)}`Parameters.hostField` of $`P` and $`s`
+  to $`\mathbb{C}` associated with $`\iota : \mathbb{C} \simeq_{+*} K`, $`e`, a ring homomorphism
+  from $`\operatorname{hostField}(P, s)` to $`K`, and $`g : K \simeq_{+*} K`.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.Parameters.orbitEmbedding_apply`: evaluation rule for `orbitEmbedding`.
-* `Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq`:
-  intrinsic place-label congruence modulo `m ∣ P.q₁ s` from a power relation on a primitive `m`-th
-  root `P.hostRoot s ^ c`.
-* `Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow`: modulo `ordCompl[ℓ] (P.q₁ s)`,
-  the place labels of `orbitEmbedding s ι e g` and `orbitEmbedding s ι e g'` differ by
-  `ε(σ) ε(σ') ℓ ^ n`.
-* `TauCeti.OneSidedBound.Parameters.notMem_of_isSparse_of_pow_eq`: no three places of a sparse set
-  lie on a short `ℓ`-power arc `0 < i < n < l₀(s)`.
-* `TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_dvd_d_add_one_div_four`: equality of CM
-  signs for `orbitEmbedding s ι e g` and `orbitEmbedding s ι e g'` above a prime
-  `ℓ ∣ (P.d + 1) / 4` (no place-label restriction).
-* `TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_eq_d`: equality of CM signs above
-  `ℓ = P.d` when both orbit embeddings have the same reduced place label modulo `P.q₀`.
-* `TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_dvd_q₁_mul_d`: combined CM-sign
-  equality above any prime `ℓ ∣ P.q₁ s * P.d` when both orbit embeddings have the same reduced
-  place label modulo `P.q₀`.
+* {forward}`TauCeti.OneSidedBound.Parameters.orbitEmbedding_apply`: evaluation rule for
+  {forward (full := TauCeti.OneSidedBound.Parameters.orbitEmbedding)}`orbitEmbedding`.
+* {forward (full := TauCeti.OneSidedBound.Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq)}`Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq`:
+  intrinsic place-label congruence modulo $`m \mid q_1(s)` from a power relation on a primitive
+  $`m`-th root {name (full := TauCeti.OneSidedBound.Parameters.hostRoot)}`Parameters.hostRoot` of
+  $`P` and $`s`, raised to the power $`c`.
+* {forward (full := TauCeti.OneSidedBound.Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow)}`Parameters.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow`:
+  modulo $`\operatorname{ordCompl}[\mathcal{l}](q_1(s))`, the place labels of
+  $`\operatorname{orbitEmbedding}(s, \iota, e, g)` and
+  $`\operatorname{orbitEmbedding}(s, \iota, e, g')` differ by
+  $`\varepsilon(\sigma) \varepsilon(\sigma') \mathcal{l}^n`.
+* {forward}`TauCeti.OneSidedBound.Parameters.notMem_of_isSparse_of_pow_eq`: no three places of a
+  sparse set lie on a short $`\mathcal{l}`-power arc $`0 < i < n < l_0(s)`.
+* {forward}`TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_dvd_d_add_one_div_four`:
+  equality of CM signs for $`\operatorname{orbitEmbedding}(s, \iota, e, g)` and
+  $`\operatorname{orbitEmbedding}(s, \iota, e, g')` above a prime $`\mathcal{l} \mid (d + 1) / 4`
+  (no place-label restriction).
+* {forward}`TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_eq_d`: equality of CM signs
+  above $`\mathcal{l} = d` when both orbit embeddings have the same reduced place label modulo
+  {name (full := TauCeti.OneSidedBound.Parameters.q₀)}`Parameters.q₀` of $`P`.
+* {forward}`TauCeti.OneSidedBound.Parameters.hostEmbeddingSign_eq_of_dvd_q₁_mul_d`: combined CM-sign
+  equality above any prime $`\mathcal{l} \mid q_1(s) \cdot d` when both orbit embeddings have the
+  same reduced place label modulo
+  {name (full := TauCeti.OneSidedBound.Parameters.q₀)}`Parameters.q₀` of $`P`.
 
 ## Provenance
 
-Adapted from `New.Selmer.placeClass_eq_cmSign_mul_pow`, `New.Selmer.notMem_bPlaces_of_short_arc`,
-and `New.Selmer.cmSign_eq_of_mem_bPlaces` in `src/New/Congruences/LocalLoss/Basic.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-expressed over TauCeti's `Parameters.hostField`, `Parameters.hostPlaceEquiv`, `Parameters.IsSparse`,
-and `TauCeti.PadicAlgCl.exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one`.
+Adapted from the source's place-class lemma (placeClass, equal to cmSign times a power), the
+source's short-arc lemma for bPlaces, and the source's CM-sign lemma for members of bPlaces in the
+file src/New/Congruences/LocalLoss/Basic.lean of [grh-lean](https://github.com/lsernau/grh-lean)
+(Apache 2.0, Copyright 2026 Anthropic, PBC), expressed over TauCeti's
+{name (full := TauCeti.OneSidedBound.Parameters.hostField)}`Parameters.hostField`,
+{name (full := TauCeti.OneSidedBound.Parameters.hostPlaceEquiv)}`Parameters.hostPlaceEquiv`,
+{name (full := TauCeti.OneSidedBound.Parameters.IsSparse)}`Parameters.IsSparse`, and
+{name}`TauCeti.PadicAlgCl.exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one`.
 -/
 
 public section
@@ -94,13 +131,15 @@ namespace TauCeti.OneSidedBound.Parameters
 
 variable (P : Parameters) (s : ℕ)
 
-/-- The complex embedding `ι⁻¹ ∘ g⁻¹ ∘ e : P.hostField s →+* ℂ` obtained by pulling back
-`e : P.hostField s →+* K` along `g : K ≃+* K` and `ι : ℂ ≃+* K`. -/
+/-- The complex embedding $`\iota^{-1} \circ g^{-1} \circ e`, a ring homomorphism from the host
+field {name (full := TauCeti.OneSidedBound.Parameters.hostField)}`Parameters.hostField` of $`P` and
+$`s` to $`\mathbb{C}` obtained by pulling back {lean}`e : P.hostField s →+* K` along
+{lean}`g : K ≃+* K` and {lean}`ι : ℂ ≃+* K`. -/
 def orbitEmbedding {K : Type*} [Field K] (ι : ℂ ≃+* K) (e : P.hostField s →+* K)
     (g : K ≃+* K) : P.hostField s →+* ℂ :=
   (ι.symm.toRingHom.comp g.symm.toRingHom).comp e
 
-/-- Evaluation of `P.orbitEmbedding s ι e g` at an element of `P.hostField s`. -/
+/-- Evaluation of {lean}`P.orbitEmbedding s ι e g` at an element of {lean}`P.hostField s`. -/
 @[simp] theorem orbitEmbedding_apply {K : Type*} [Field K] (ι : ℂ ≃+* K)
     (e : P.hostField s →+* K) (g : K ≃+* K) (x : P.hostField s) :
     P.orbitEmbedding s ι e g x = ι.symm (g.symm (e x)) := by
@@ -120,10 +159,11 @@ private theorem orbitEmbedding_apply_eq_pow_of_mul_inv_apply {K : Type*} [Field 
   rw [hcancel, map_pow, map_pow] at h1
   exact h1
 
-/-- **Intrinsic place-label congruence from a root-power relation.** If `m ∣ P.q₁ s`,
-`P.hostRoot s ^ c` is a primitive `m`-th root of unity, and two complex embeddings `σ, σ'` satisfy
-`σ (P.hostRoot s ^ c) = σ' (P.hostRoot s ^ c) ^ r`, then modulo `m` the place label of `σ` equals
-`ε(σ) ε(σ') r` times the place label of `σ'`. -/
+/-- *Intrinsic place-label congruence from a root-power relation.* If {lean}`m ∣ P.q₁ s`,
+{lean}`P.hostRoot s ^ c` is a primitive {lean}`m`-th root of unity, and two complex embeddings
+$`\sigma, \sigma'` satisfy {lean}`σ (P.hostRoot s ^ c) = σ' (P.hostRoot s ^ c) ^ r`, then modulo
+{lean}`m` the place label of {lean}`σ` equals $`\varepsilon(\sigma) \varepsilon(\sigma') r` times
+the place label of {lean}`σ'`. -/
 theorem unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq
     {σ σ' : P.hostField s →+* ℂ}
     {m c r : ℕ} (hm : m ∣ P.q₁ s) (hprim : IsPrimitiveRoot (P.hostRoot s ^ c) m)
@@ -146,11 +186,11 @@ theorem unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq
   simp only [← mul_assoc, hεsq, one_mul, Units.val_mul, Int.cast_mul] at hfin ⊢
   linear_combination hfin
 
-/-- **Place-label ratio along a Galois orbit.** If `σ = P.orbitEmbedding s ι e g` and
-`σ' = P.orbitEmbedding s ι e g'` through a field isomorphism `ι : ℂ ≃+* K` and
-`(g' * g⁻¹)(e(ζ) ^ ℓ ^ a) = (e(ζ) ^ ℓ ^ a) ^ ℓ ^ n` for a prime `ℓ`, then modulo
-`ordCompl[ℓ] (P.q₁ s)` the place label of `σ` equals `ε(σ) ε(σ') ℓ ^ n` times the place label of
-`σ'`. -/
+/-- *Place-label ratio along a Galois orbit.* If $`\sigma` = {lean}`P.orbitEmbedding s ι e g` and
+$`\sigma'` = {lean}`P.orbitEmbedding s ι e g'` through a field isomorphism {lean}`ι : ℂ ≃+* K` and
+$`(g' \cdot g^{-1})(e(\zeta)^{\mathcal{l}^a}) = (e(\zeta)^{\mathcal{l}^a})^{\mathcal{l}^n}` for a
+prime {lean}`ℓ`, then modulo {lean}`ordCompl[ℓ] (P.q₁ s)` the place label of $`\sigma` equals
+$`\varepsilon(\sigma) \varepsilon(\sigma') \mathcal{l}^n` times the place label of $`\sigma'`. -/
 theorem unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow {K : Type*} [Field K] (ι : ℂ ≃+* K)
     (e : P.hostField s →+* K) {g g' : K ≃+* K} {ℓ a n : ℕ} (hℓ : ℓ.Prime)
     (hpow : (g' * g⁻¹) (e (P.hostRoot s) ^ ℓ ^ a) = (e (P.hostRoot s) ^ ℓ ^ a) ^ ℓ ^ n) :
@@ -186,11 +226,13 @@ theorem unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_pow {K : Type*} [Field 
   simpa [Nat.cast_pow] using
     P.unitsMap_hostPlaceEquiv_eq_hostEmbeddingSign_mul_natCast_mul_of_pow_eq hm hprim_comb hrel'
 
-/-- **No three sparse places on a short `ℓ`-power arc.** Let `σ = P.orbitEmbedding s ι e g`,
-`σ' = P.orbitEmbedding s ι e g'`, and `σ₁ = P.orbitEmbedding s ι e g₁`. If `S ⊆ (ZMod (P.q₁ s))ˣ`
-is sparse up to `L`, `ℓ ≤ L` is prime, `0 < i < n < l₀ s`, `(g' * g⁻¹)` raises `e(ζ) ^ ℓ ^ a` to
-the `ℓ ^ n`-th power, `(g' * g₁⁻¹)` raises it to the `ℓ ^ i`-th power, and the places of `σ` and
-`σ'` lie in `S`, then the place of `σ₁` does not lie in `S`. -/
+/-- *No three sparse places on a short {lean}`ℓ`-power arc.* Let $`\sigma` =
+{lean}`P.orbitEmbedding s ι e g`, $`\sigma'` = {lean}`P.orbitEmbedding s ι e g'`, and $`\sigma_1` =
+{lean}`P.orbitEmbedding s ι e g₁`. If $`S \subseteq (\operatorname{ZMod}(q_1(s)))^\times` is sparse
+up to {lean}`L`, $`\mathcal{l} \le L` is prime, $`0 < i < n < l_0 s`, $`(g' \cdot g^{-1})` raises
+$`e(\zeta)^{\mathcal{l}^a}` to the $`\mathcal{l}^n`-th power, $`(g' \cdot g_1^{-1})` raises it to
+the $`\mathcal{l}^i`-th power, and the places of $`\sigma` and $`\sigma'` lie in {lean}`S`, then the
+place of $`\sigma_1` does not lie in {lean}`S`. -/
 theorem notMem_of_isSparse_of_pow_eq {K : Type*} [Field K] {L : ℕ}
     {S : Set (ZMod (P.q₁ s))ˣ} (hS : P.IsSparse s L S) (ι : ℂ ≃+* K)
     (e : P.hostField s →+* K) {g g' g₁ : K ≃+* K} {ℓ a i n : ℕ} (hℓ : ℓ.Prime) (hℓL : ℓ ≤ L)
@@ -243,11 +285,14 @@ private theorem norm_half_one_add_baseRoot_mul_conj_lt_one {ℓ : ℕ} [Fact ℓ
   rw [hprod, ← map_natCast (algebraMap ℚ_[ℓ] (AlgebraicClosure ℚ_[ℓ])), norm_algebraMap']
   exact Padic.norm_natCast_lt_one_iff.mpr hℓ
 
-/-- **Equal CM signs when `ℓ ∣ (P.d + 1) / 4`.** For any field isomorphism
-`ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]`, embedding `e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ]`, and
-`ℚ_[ℓ]`-automorphisms `g, g'`, the orbit embeddings `P.orbitEmbedding s ι e g.toRingEquiv` and
-`P.orbitEmbedding s ι e g'.toRingEquiv` have the same CM sign (with no place-label restriction),
-since the ultrametric norm on `(1 ± √-d) / 2` forces `g * g'⁻¹` to fix `e(P.baseRoot)`. -/
+/-- *Equal CM signs when {lean}`ℓ ∣ (P.d + 1) / 4`.* For any field isomorphism
+{lean}`ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]`, embedding
+{lean}`e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ]`, and {lean}`ℚ_[ℓ]`-automorphisms $`g, g'`, the
+orbit embeddings {lean}`P.orbitEmbedding s ι e g.toRingEquiv` and
+{lean}`P.orbitEmbedding s ι e g'.toRingEquiv` have the same CM sign (with no place-label
+restriction), since the ultrametric norm on $`(1 \pm \sqrt{-}d) / 2` forces $`g \cdot g'^{-1}` to
+fix $`e` applied to {name (full := TauCeti.OneSidedBound.Parameters.baseRoot)}`Parameters.baseRoot`
+of $`P`. -/
 theorem hostEmbeddingSign_eq_of_dvd_d_add_one_div_four {ℓ : ℕ} [Fact ℓ.Prime]
     (hℓ : ℓ ∣ (P.d + 1) / 4) (ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ])
     (e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ])
@@ -273,10 +318,11 @@ theorem hostEmbeddingSign_eq_of_dvd_d_add_one_div_four {ℓ : ℕ} [Fact ℓ.Pri
   rw [hnorm_eq, max_self] at h1
   linarith
 
-/-- **Equal CM signs when `ℓ = P.d`.** For `ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]`,
-`e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ]`, and `ℚ_[ℓ]`-automorphisms `g, g'`, if the orbit
-embeddings `P.orbitEmbedding s ι e g.toRingEquiv` and `P.orbitEmbedding s ι e g'.toRingEquiv` have
-the same reduced place label modulo `P.q₀`, then they have the same CM sign. -/
+/-- *Equal CM signs when {lean}`ℓ = P.d`.* For {lean}`ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]`,
+{lean}`e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ]`, and {lean}`ℚ_[ℓ]`-automorphisms $`g, g'`, if
+the orbit embeddings {lean}`P.orbitEmbedding s ι e g.toRingEquiv` and
+{lean}`P.orbitEmbedding s ι e g'.toRingEquiv` have the same reduced place label modulo {lean}`P.q₀`,
+then they have the same CM sign. -/
 theorem hostEmbeddingSign_eq_of_eq_d {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ = P.d)
     (ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]) (e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ])
     (g g' : AlgebraicClosure ℚ_[ℓ] ≃ₐ[ℚ_[ℓ]] AlgebraicClosure ℚ_[ℓ])
@@ -320,10 +366,11 @@ theorem hostEmbeddingSign_eq_of_eq_d {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ = 
     exact neg_eq_iff_eq_neg.mp h1.symm
   exact P.d_pow_ne_neg_one k hdk
 
-/-- **Equal CM signs above `ℓ ∣ P.q₁ s * P.d`.** For `ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]`,
-`e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ]`, and `ℚ_[ℓ]`-automorphisms `g, g'`, if the orbit
-embeddings `P.orbitEmbedding s ι e g.toRingEquiv` and `P.orbitEmbedding s ι e g'.toRingEquiv` have
-the same reduced place label modulo `P.q₀`, then they have the same CM sign. -/
+/-- *Equal CM signs above {lean}`ℓ ∣ P.q₁ s * P.d`.* For {lean}`ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]`,
+{lean}`e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ]`, and {lean}`ℚ_[ℓ]`-automorphisms $`g, g'`, if
+the orbit embeddings {lean}`P.orbitEmbedding s ι e g.toRingEquiv` and
+{lean}`P.orbitEmbedding s ι e g'.toRingEquiv` have the same reduced place label modulo {lean}`P.q₀`,
+then they have the same CM sign. -/
 theorem hostEmbeddingSign_eq_of_dvd_q₁_mul_d {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ ∣ P.q₁ s * P.d)
     (ι : ℂ ≃+* AlgebraicClosure ℚ_[ℓ]) (e : P.hostField s →+* AlgebraicClosure ℚ_[ℓ])
     (g g' : AlgebraicClosure ℚ_[ℓ] ≃ₐ[ℚ_[ℓ]] AlgebraicClosure ℚ_[ℓ])

@@ -8,18 +8,23 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper bound for the cyclotomic tower degree
 
-The ternary factor of `towerDeg s` is logarithmic in the prime-sum cutoff `x` and can be
-absorbed by a small power of the logarithm of the larger cutoff. This upper bound controls
-the contribution of the tower degree to the archimedean sizes of cyclotomic differents.
+The ternary factor of {forward_lean (ns := TauCeti.OneSidedBound)}`towerDeg s` is logarithmic in the
+prime-sum cutoff $`x` and can be absorbed by a small power of the logarithm of the larger cutoff.
+This upper bound controls the contribution of the tower degree to the archimedean sizes of
+cyclotomic differents.
 
 ## References
 
-* `New.Data.f_mem_Icc` in `grh/src/New/Reduction/Data/Sizes.lean` of lsernau/grh-lean,
-  commit `72fead102f663d5c7a407964a13dc0cf9d977207` (the tower-size estimates).
+* the source's interval-membership lemma for f in
+  [grh/src/New/Reduction/Data/Sizes.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean)
+  of lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207 (the tower-size estimates).
 -/
 
 public section
@@ -48,8 +53,8 @@ private theorem l₀_le_mul_of_two_pow_le {s : ℕ} {x t : ℝ}
   have hl : (l₀ s : ℝ) ≤ 81 * (s : ℝ) := by exact_mod_cast l₀_le hs
   exact hl.trans (mul_le_mul_of_nonneg_left hst (by norm_num))
 
-/-- If `2^s ≤ (4x)^11`, `log x ^ 6 ≤ log b` and `log (log b) ≥ 10^7`, then the tower
-has degree at most `x^11 (log b)^(1/5)`. No separate bound on `s` is needed. -/
+/-- If $`2^s \le (4x)^{11}`, $`\log x^6 \le \log b` and $`\log(\log b) \ge 10^7`, then the tower
+has degree at most $`x^{11} (\log b)^{1/5}`. No separate bound on {lean}`s` is needed. -/
 theorem towerDeg_le_pow_mul_log_rpow {s : ℕ} {x b : ℝ}
     (hdyadic : (2 : ℝ) ^ s ≤ (4 * x) ^ (11 : ℕ))
     (hscale : Real.log x ^ (6 : ℕ) ≤ Real.log b)

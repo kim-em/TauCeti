@@ -10,16 +10,21 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.SpanningCompletion
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AuxiliaryDenominator
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 
+set_option doc.verso true
+
 /-!
 # The covolume lower bound from auxiliary-form estimates
 
-For an independent family missing at most a fraction `4 / b²` of the target dimension, the
+For an independent family missing at most a fraction $`4 / b^2` of the target dimension, the
 separation of the two large cutoffs absorbs the cost of completing the family with auxiliary
 vectors. The resulting lower bound uses the height of the determinant ratio for the chosen twists.
 
-The completion budget is that of `New.Data.mul_completion_cost_le` and
-`New.Data.integral_forms_long` in `New/Determinant/Twist/LongForms.lean` of
+The completion budget is that of
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.CompletionCost")}`New.Data.mul_completion_cost_le`
+and the source's long integral-forms lemma in [New/Determinant/Twist/LongForms.lean][LongForms] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
 -/
 
 public section
@@ -29,10 +34,10 @@ namespace TauCeti.OneSidedBound
 open Module PrimePadicIso Real
 open scoped NNReal
 
-/-- At the admissible scales, the inverse squared clearing modulus has height at most `b`
-if its squared modulus is the square of a prime-to-residue-characteristic norm power times
-at most `(2 ^ D.e)^2` products of at most `5 * 3 ^ D.e'` real ratios, each of inverse height
-at most `x₁`. -/
+/-- At the admissible scales, the inverse squared clearing modulus has height at most $`b` if its
+squared modulus is the square of a prime-to-residue-characteristic norm power times at most
+{lean}`(2 ^ D.e)^2` products of at most {lean}`5 * 3 ^ D.e'` real ratios, each of inverse height at
+most $`x_1`. -/
 theorem AdmissibleData.heightLe_inv_norm_sq_of_turn_factors
     {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
     {α β : Type*} {A : Finset α} {B : α → Finset β} {N : PrimePadicIso → ℕ}
@@ -89,8 +94,8 @@ private theorem auxiliaryCompletionCost_le {P : Parameters} {vacuumBound : ℝ�
 
 /-- Given short vectors that complete the span, local integrality of their scaled lifts, and two
 height bounds, the covolume plus twice the index of a near-full-rank family is at least
-`dim V * (H - 3 * E)`. Here `H` is the main amount and `E` is the fourth-power logarithmic
-error scale of the data. -/
+$`\dim V \cdot (H - 3 \cdot E)`. Here {lean}`H` is the main amount and $`E` is the fourth-power
+logarithmic error scale of the data. -/
 theorem AdmissibleData.finrank_mul_sub_le_covolume_add_two_mul_index
     {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
     {T C V n : Type*} [One T] [Fintype C] [NormedAddCommGroup V] [InnerProductSpace ℂ V]

@@ -12,44 +12,51 @@ import TauCeti.Analysis.Complex.Hadamard.OrderOne
 import TauCeti.Analysis.Complex.IteratedDeriv
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Li's derivative formula and the arithmetic formula for Li's coefficients
 
-Li's coefficient `λₙ = liCoeff n`, a sum over the nontrivial zeros of `ζ`, is a derivative of
-`log ξ` at `s = 1`, with Riemann's `ξ` (`TauCeti.LFunctions.riemannXi`): for `n ≥ 1`,
+Li's coefficient $`\lambda_n` = {forward_lean (ns := TauCeti.LFunctions)}`liCoeff n`, a sum over the
+nontrivial zeros of $`\zeta`, is a derivative of $`\log \xi` at $`s = 1`, with Riemann's $`\xi`
+({name}`TauCeti.LFunctions.riemannXi`): for $`n \ge 1`,
 
-  `λₙ = (1/(n - 1)!) dⁿ/dsⁿ [s^(n-1) log ξ(s)]_{s = 1}`.
+  $`\lambda_n = \frac{1}{(n-1)!} \frac{d^n}{ds^n} \left[ s^{n-1} \log \xi(s) \right]_{s = 1}`.
 
 Evaluating that derivative arithmetically gives the Bombieri–Lagarias formula, which expresses
-`λₙ` through Euler's constant `γ`, `log 4π`, the values `ζ(2), …, ζ(n)` and the coefficients `η_j`
-of `-ζ'/ζ(1 + t) = 1/t + ∑ η_j t^j` (`TauCeti.zetaLogDerivCoeff`), without mentioning the zeros:
+$`\lambda_n` through Euler's constant $`\gamma`, $`\log 4\pi`, the values
+$`\zeta(2), \ldots, \zeta(n)` and the coefficients $`\eta_j` of
+$`-\zeta'/\zeta(1 + t) = 1/t + \sum \eta_j t^j` ({name}`TauCeti.zetaLogDerivCoeff`), without
+mentioning the zeros:
 
-  `λₙ = 1 - (n/2)(γ + log 4π) + ∑_{j=2}^{n} (-1)^j C(n, j)(1 - 2^(-j)) ζ(j)`
-  `    - ∑_{j=1}^{n} C(n, j) η_{j-1}`.
+  $`\lambda_n = 1 - (n/2)(\gamma + \log 4\pi) + \sum_{j=2}^{n} (-1)^j C(n, j)(1 - 2^{-j}) \zeta(j)`
+  $`- \sum_{j=1}^n C(n, j) \eta_{j-1}`.
 
-The proof of the derivative formula reads the derivatives of `ξ'/ξ` at `1` off the Hadamard
-product of `ξ`. For `k ≥ 1` the partial-fraction expansion differentiates termwise to
-`(ξ'/ξ)⁽ᵏ⁾(1) = ∑_ρ m_ρ (-1)^k k!/(1 - ρ)^(k+1)`, an absolutely convergent sum. For `k = 0` only
-the real part has a constant-free expansion, `Re ξ'/ξ(1) = ∑_ρ m_ρ Re (1/(1 - ρ))`. Leibniz's rule
-writes the derivative as `∑_{k=0}^{n-1} C(n, k + 1) (ξ'/ξ)⁽ᵏ⁾(1)/k!`, and for each zero the
-binomial theorem collects `∑_{k=0}^{n-1} C(n, k + 1) (-1)^k/(1 - ρ)^(k+1)` into
-`1 - (ρ/(ρ - 1))^n`. So the real part of the derivative is
-`∑_ρ m_ρ Re (1 - (ρ/(ρ - 1))^n) = λₙ`, while its imaginary part vanishes because `ξ'/ξ` is real
-on the real axis.
+The proof of the derivative formula reads the derivatives of $`\xi'/\xi` at $`1` off the Hadamard
+product of $`\xi`. For $`k \ge 1` the partial-fraction expansion differentiates termwise to
+$`(\xi'/\xi)^{(k)}(1) = \sum_{\rho} m_{\rho} (-1)^k k!/(1 - \rho)^{k+1}`, an absolutely convergent
+sum. For $`k = 0` only the real part has a constant-free expansion,
+$`\operatorname{Re} \xi'/\xi(1) = \sum_{\rho} m_{\rho} \operatorname{Re} (1/(1 - \rho))`. Leibniz's
+rule writes the derivative as $`\sum_{k=0}^{n-1} C(n, k + 1) (\xi'/\xi)^{(k)}(1)/k!`, and for each
+zero the binomial theorem collects $`\sum_{k=0}^{n-1} C(n, k + 1) (-1)^k/(1 - \rho)^{k+1}` into
+$`1 - (\rho/(\rho - 1))^n`. So the real part of the derivative is
+$`\sum_{\rho} m_{\rho} \operatorname{Re} (1 - (\rho/(\rho - 1))^n) = \lambda_n`, while its imaginary
+part vanishes because $`\xi'/\xi` is real on the real axis.
 
 ## Main results
 
-* `TauCeti.LFunctions.liCoeff_eq_iteratedDeriv`: Li's derivative formula.
-* `TauCeti.LFunctions.liCoeff_eq_arithmetic`: the Bombieri–Lagarias arithmetic formula.
+* {forward}`TauCeti.LFunctions.liCoeff_eq_iteratedDeriv`: Li's derivative formula.
+* {forward}`TauCeti.LFunctions.liCoeff_eq_arithmetic`: the Bombieri–Lagarias arithmetic formula.
 
 ## References
 
-* X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory
+* X.-J. Li, _The positivity of a sequence of numbers and the Riemann hypothesis_, J. Number Theory
   65 (1997), 325–333.
-* J. C. Lagarias, *Li coefficients for automorphic L-functions*, Ann. Inst. Fourier 57 (2007),
+* J. C. Lagarias, _Li coefficients for automorphic L-functions_, Ann. Inst. Fourier 57 (2007),
   arXiv:math/0404394, (1.1)–(1.3) and Lemma 4.2.
-* E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*,
+* E. Bombieri and J. C. Lagarias, _Complements to Li's criterion for the Riemann hypothesis_,
   J. Number Theory 77 (1999), Theorem 2.
 -/
 
@@ -60,7 +67,8 @@ open scoped Nat Real
 
 namespace TauCeti.LFunctions
 
-/-- For `k ≥ 1`, `(ξ'/ξ)⁽ᵏ⁾(1) = ∑_ρ m_ρ (-1)^k k!/(1 - ρ)^(k+1)`, summed over the zeros. -/
+/-- For $`k \ge 1`, $`(\xi'/\xi)^{(k)}(1) = \sum_{\rho} m_{\rho} (-1)^k k!/(1 - \rho)^{k+1}`, summed
+over the zeros. -/
 private theorem hasSum_iteratedDeriv_logDeriv_riemannXi_one {k : ℕ} (hk : 1 ≤ k) :
     HasSum (fun ρ : (MeromorphicOn.divisor zetaEntireCompletion Set.univ).support ↦
         ((MeromorphicOn.divisor zetaEntireCompletion Set.univ ρ).toNat : ℂ) *
@@ -71,7 +79,8 @@ private theorem hasSum_iteratedDeriv_logDeriv_riemannXi_one {k : ℕ} (hk : 1 �
     differentiable_zetaEntireCompletion (by simp [zetaEntireCompletion_zero]) hk
     (by simp [zetaEntireCompletion_one])
 
-/-- `Re ξ'/ξ(1) = ∑_ρ m_ρ Re (1/(1 - ρ))`, summed over the zeros. -/
+/-- $`\operatorname{Re} \xi'/\xi(1) = \sum_{\rho} m_{\rho} \operatorname{Re} (1/(1 - \rho))`, summed
+over the zeros. -/
 private theorem hasSum_re_logDeriv_riemannXi_one :
     HasSum (fun ρ : (MeromorphicOn.divisor zetaEntireCompletion Set.univ).support ↦
         ((MeromorphicOn.divisor zetaEntireCompletion Set.univ ρ).toNat : ℝ) *
@@ -84,7 +93,7 @@ private theorem hasSum_re_logDeriv_riemannXi_one :
   have h := re_mem_Ioo_of_zetaEntireCompletion_eq_zero hρ
   exact abs_le.mpr ⟨by linarith [h.1], h.2.le⟩
 
-/-- The derivatives of `ξ'/ξ` at `1` are real, since `ξ'/ξ` is real on the real axis. -/
+/-- The derivatives of $`\xi'/\xi` at $`1` are real, since $`\xi'/\xi` is real on the real axis. -/
 private theorem im_iteratedDeriv_logDeriv_riemannXi_one (k : ℕ) :
     (iteratedDeriv k (logDeriv riemannXi) 1).im = 0 := by
   have hξ : ∀ x : ℝ, riemannXi x ≠ 0 := fun x hx ↦
@@ -101,9 +110,10 @@ private theorem im_iteratedDeriv_logDeriv_riemannXi_one (k : ℕ) :
   rw [ofReal_one] at h
   rw [h, ofReal_im]
 
-/-- For each zero `ρ ≠ 1`, the binomial theorem collects the zero's contributions to Leibniz's
-rule: `1 - (ρ/(ρ - 1))^(N+1)` is
-`(N + 1)/(1 - ρ) + ∑_{k < N} C(N + 1, k + 2)/(k + 1)! · (-1)^(k+1) (k + 1)!/(1 - ρ)^(k+2)`. -/
+/-- For each zero $`\rho \ne 1`, the binomial theorem collects the zero's contributions to Leibniz's
+rule: $`1 - (\rho/(\rho - 1))^{N+1}` is
+$`(N + 1)/(1 - \rho) + \sum_{k < N} C(N + 1, k + 2)/(k + 1)! \cdot (-1)^{k+1} (k + 1)!/(1 - \rho)^{k+2}`.
+-/
 private theorem one_sub_div_sub_one_pow_eq (N : ℕ) {ρ : ℂ} (hρ : ρ ≠ 1) :
     1 - (ρ / (ρ - 1)) ^ (N + 1) =
       (N + 1) * (1 / (1 - ρ)) + ∑ k ∈ range N, ((N + 1).choose (k + 1 + 1) / (k + 1)! : ℂ) *
@@ -113,7 +123,7 @@ private theorem one_sub_div_sub_one_pow_eq (N : ℕ) {ρ : ℂ} (hρ : ρ ≠ 1)
   simp
 
 /-- The real parts of the zero contributions: summed over the zeros, they give the real part of
-the Leibniz sum `∑_{k=0}^{N} C(N + 1, k + 1) (ξ'/ξ)⁽ᵏ⁾(1)/k!`. -/
+the Leibniz sum $`\sum_{k=0}^N C(N + 1, k + 1) (\xi'/\xi)^{(k)}(1)/k!`. -/
 private theorem hasSum_re_one_sub_div_sub_one_pow (N : ℕ) :
     HasSum (fun ρ : (MeromorphicOn.divisor zetaEntireCompletion Set.univ).support ↦
         ((MeromorphicOn.divisor zetaEntireCompletion Set.univ ρ).toNat : ℝ) *
@@ -142,10 +152,10 @@ private theorem hasSum_re_one_sub_div_sub_one_pow (N : ℕ) :
     ring
   · simp [re_sum, mul_re]
 
-/-- **Li's derivative formula.** For `n ≥ 1`, the `n`-th Li coefficient is
-`λₙ = (1/(n - 1)!) dⁿ/dsⁿ [s^(n-1) log ξ(s)]` at `s = 1`, with `log` the principal branch
-(`ξ(1) = 1/2`). At `n = 0` the formula fails: `λ₀ = 0`, while the right side is
-`log ξ(1) = -log 2`. -/
+/-- *Li's derivative formula.* For $`n \ge 1`, the {lean}`n`-th Li coefficient is
+$`\lambda_n = \frac{1}{(n-1)!} \frac{d^n}{ds^n} \left[ s^{n-1} \log \xi(s) \right]` at $`s = 1`,
+with {name}`log` the principal branch ($`\xi(1) = 1/2`). At $`n = 0` the formula fails:
+$`\lambda_0 = 0`, while the right side is $`\log \xi(1) = -\log 2`. -/
 theorem liCoeff_eq_iteratedDeriv {n : ℕ} (hn : 1 ≤ n) :
     (liCoeff n : ℂ) =
       iteratedDeriv n (fun s ↦ s ^ (n - 1) * log (riemannXi s)) 1 / ((n - 1)! : ℂ) := by
@@ -164,10 +174,10 @@ theorem liCoeff_eq_iteratedDeriv {n : ℕ} (hn : 1 ≤ n) :
   -- the imaginary part vanishes, since the derivatives of `ξ'/ξ` at `1` are real
   simp [im_sum, mul_im, im_iteratedDeriv_logDeriv_riemannXi_one]
 
-/-- **The Bombieri–Lagarias arithmetic formula** for Li's coefficients: for `n ≥ 1`,
-`λₙ = 1 - (n/2)(γ + log 4π) + ∑_{j=2}^{n} (-1)^j C(n, j)(1 - 2^(-j)) ζ(j)
-- ∑_{j=1}^{n} C(n, j) η_{j-1}`, with `η_j = TauCeti.zetaLogDerivCoeff j`. The hypothesis `n ≥ 1`
-is needed: at `n = 0` the left side is `0` and the right side is `1`. -/
+/-- *The Bombieri–Lagarias arithmetic formula* for Li's coefficients: for $`n \ge 1`,
+$`\lambda_n = 1 - (n/2)(\gamma + \log 4\pi) + \sum_{j=2}^{n} (-1)^j C(n, j)(1 - 2^{-j}) \zeta(j) - \sum_{j=1}^{n} C(n, j) \eta_{j-1}`,
+with $`\eta_j = \operatorname{zetaLogDerivCoeff}(j)`. The hypothesis $`n \ge 1` is needed: at
+$`n = 0` the left side is $`0` and the right side is $`1`. -/
 theorem liCoeff_eq_arithmetic {n : ℕ} (hn : 1 ≤ n) :
     (liCoeff n : ℂ) =
       1 - (n : ℂ) / 2 * ((Real.eulerMascheroniConstant + Real.log (4 * π) : ℝ) : ℂ) +

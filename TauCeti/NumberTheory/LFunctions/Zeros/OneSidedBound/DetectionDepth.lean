@@ -7,22 +7,28 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Auxiliary.Level
 
+set_option doc.verso true
+
 /-!
 # Depth for detecting forms by restriction periods
 
-The deep level comes from the `b`-th power of the conjugate of the auxiliary norm witness.
+The deep level comes from the {name (full := TauCeti.OneSidedBound.AdmissibleData.b)}`b`-th power
+of the conjugate of the auxiliary norm witness.
 Its absolute value at every complex embedding is large enough for the height threshold
 used to split the period argument into a short-vector region and its complement.
 The decay exponent can be chosen above both the integrability threshold and the exponent
 lost in the local pairing, while still fitting in the gap of the base rows.
 
-The depth and decay conditions come from `New.Data.exists_eq_zero_of_orthogonal_gridLevelForms`
-in [lsernau/grh-lean, `New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean`][short-proof].
+The depth and decay conditions come from
+[`New.Data.exists_eq_zero_of_orthogonal_gridLevelForms`][DeepLevelVanishing-694]
+in [lsernau/grh-lean, {lit}`New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean`][short-proof].
 The local pairing requirement is from
-`New.DiscreteSeries.IsSteep.exists_volume_le_mul_norm_integral_dsCoeff` in
-`New/Appendix/DiscreteSeries/PositionGroup.lean` of the same source.
+[`New.DiscreteSeries.IsSteep.exists_volume_le_mul_norm_integral_dsCoeff`][PositionGroup-678] in
+{lit}`New/Appendix/DiscreteSeries/PositionGroup.lean` of the same source.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean
+[DeepLevelVanishing-694]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean#L694
+[PositionGroup-678]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/PositionGroup.lean#L678
 -/
 
 public noncomputable section
@@ -34,15 +40,15 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
 
-/-- The deep level element is the `b`-th power of the auxiliary level factor in the host. -/
+/-- The deep level element is the {name}`b`-th power of the auxiliary level factor in the host. -/
 def deepLevelGenerator (D : AdmissibleData P vacuumBound x) : 𝓞 (P.hostField (22 * D.e)) :=
   D.auxiliaryLevelFactor ^ D.b
 
-/-- The deep level generator is the `b`-th power of the auxiliary level factor. -/
+/-- The deep level generator is the {name}`b`-th power of the auxiliary level factor. -/
 theorem deepLevelGenerator_def (D : AdmissibleData P vacuumBound x) :
     D.deepLevelGenerator = D.auxiliaryLevelFactor ^ D.b := (rfl)
 
-/-- The deep level generator has absolute value at least `b^(10b)` at every complex embedding. -/
+/-- The deep level generator has absolute value at least $`b^{10b}` at every complex embedding. -/
 theorem pow_le_norm_deepLevelGenerator (D : AdmissibleData P vacuumBound x)
     (σ : P.hostField (22 * D.e) →+* ℂ) :
     (D.b : ℝ) ^ (10 * D.b) ≤ ‖σ (D.deepLevelGenerator : P.hostField (22 * D.e))‖ := by
@@ -80,10 +86,10 @@ private theorem cutoff_pow_forty_le_rank_pow_eight (D : AdmissibleData P vacuumB
   _ = ((x : ℝ) ^ 5) ^ 8 := by rw [← pow_mul]
   _ ≤ _ := by gcongr; exact_mod_cast D.rank_mem.1
 
-/-- At the target rank `n` and host place count `f`, the exponent `A = x^20` is larger
-than both the decay threshold `8(n+1)^2` and the real pairing loss `20(2n+1)^2`, and meets
-`2f(n+1)+2 ≤ A`. The half-gap `n^8` covers `500(n+1)^3 + 4A`, a common upper bound for
-both gap requirements in the restriction criterion: `500n^3 + 4A` and `500(n+1)^3 + 2A`. -/
+/-- At the target rank $`n` and host place count $`f`, the exponent $`A = x^{20}` is larger
+than both the decay threshold $`8(n+1)^2` and the real pairing loss $`20(2n+1)^2`, and meets
+$`2f(n+1)+2 \le A`. The half-gap $`n^8` covers $`500(n+1)^3 + 4A`, a common upper bound for
+both gap requirements in the restriction criterion: $`500n^3 + 4A` and $`500(n+1)^3 + 2A`. -/
 theorem detection_decay_exponent_bounds (D : AdmissibleData P vacuumBound x) :
     let n := (3 : ℝ) ^ D.e'
     let f := (Fintype.card (InfinitePlace (P.hostField (22 * D.e))) : ℝ)
@@ -122,9 +128,9 @@ theorem detection_decay_exponent_bounds (D : AdmissibleData P vacuumBound x) :
       _ ≤ (x : ℝ) ^ 40 := pow_le_pow_right₀ hx₁ (by decide)
       _ ≤ _ := D.cutoff_pow_forty_le_rank_pow_eight
 
-/-- With `A = x^20` and a local size bound `β ≤ b^x`, choose `ρ = β^(20A(f+1))`.
-Then `ρ^(3n+2)` is at most the absolute value of the deep level
-generator at every complex embedding of the host. Here `n` is the target rank and `f`
+/-- With $`A = x^{20}` and a local size bound $`\beta \le b^x`, choose $`\rho = \beta^{20A(f+1)}`.
+Then $`\rho^{3n+2}` is at most the absolute value of the deep level
+generator at every complex embedding of the host. Here $`n` is the target rank and $`f`
 the number of infinite places. -/
 theorem detection_threshold_pow_le_norm_deepLevelGenerator (D : AdmissibleData P vacuumBound x)
     {β : ℝ≥0} (hβ : (β : ℝ) ≤ (D.b : ℝ) ^ x) (σ : P.hostField (22 * D.e) →+* ℂ) :
@@ -156,8 +162,8 @@ theorem detection_threshold_pow_le_norm_deepLevelGenerator (D : AdmissibleData P
       exact rpow_le_rpow_of_exponent_le hb (by simpa only [mul_assoc] using hexp)
     _ ≤ _ := D.pow_le_norm_deepLevelGenerator σ
 
-/-- Even at size cutoff `β = b^x`, the half-gap `n^8` pays the local pairing requirement
-`10^30 ((2n+1)^2 log β)^3` after reserving `500(n+1)^3` for the separated parameters. -/
+/-- Even at size cutoff $`\beta = b^x`, the half-gap $`n^8` pays the local pairing requirement
+$`10^{30} ((2n+1)^2 \log \beta)^3` after reserving $`500(n+1)^3` for the separated parameters. -/
 theorem detection_pairing_gap_le (D : AdmissibleData P vacuumBound x) :
     let n := (3 : ℝ) ^ D.e'
     500 * (n + 1) ^ 3 + 10 ^ 30 * ((2 * n + 1) ^ 2 * log ((D.b : ℝ) ^ x)) ^ 3 ≤ n ^ 8 := by

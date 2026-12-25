@@ -11,40 +11,49 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.WeilF
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.ZeroFreeRegion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil's form at the truncated Li kernels
 
-Li's test function `Gₙ(s) = 1 - (1 - 1 / s) ^ n` is the Mellin transform of Li's kernel `gₙ` on
-`0 < Re s`, and the pairing `∑_ρ m_ρ Gₙ(ρ) conj (Gₖ(1 - conj ρ))` over the zeros of `ζ` is
-`λₙ + λₖ - λ_|n - k|`, in terms of the Li coefficients `λₙ`. The kernels `gₙ` are not
-compactly supported in `(0, ∞)`, but their truncations `g_{n, ε} = (Ioi ε).indicator gₙ` are.
-This file shows that Weil's form `W(g_{n, ε}, g_{k, ε})` tends to the pairing
-`λₙ + λₖ - λ_|n - k|` as `ε → 0+`. In particular, if `λₙ < 0` then `Re W(g_{n, ε}, g_{n, ε}) < 0`
-for all small `ε > 0`: a negative Li coefficient produces a compactly supported function on
-which Weil's form is negative.
+Li's test function $`G_n(s) = 1 - (1 - 1 / s)^n` is the Mellin transform of Li's kernel $`g_n` on
+$`0 < \operatorname{Re} s`, and the pairing
+$`\sum_\rho m_\rho G_n(\rho) \overline{G_k(1 - \overline{\rho})}` over the zeros of $`\zeta` is
+$`\lambda_n + \lambda_k - \lambda_{|n - k|}`, in terms of the Li coefficients $`\lambda_n`. The
+kernels $`g_n` are not compactly supported in $`(0, \infty)`, but their truncations
+$`g_{n, \varepsilon} = \mathbf{1}_{(\varepsilon, \infty)} \cdot g_n` are. This file shows that
+Weil's form $`W(g_{n, \varepsilon}, g_{k, \varepsilon})` tends to the pairing
+$`\lambda_n + \lambda_k - \lambda_{|n - k|}` as $`\varepsilon \to 0+`. In particular, if
+$`\lambda_n < 0` then $`\operatorname{Re} W(g_{n, \varepsilon}, g_{n, \varepsilon}) < 0` for all
+small $`\varepsilon > 0`: a negative Li coefficient produces a compactly supported function on which
+Weil's form is negative.
 
-For each zero the Mellin transforms of `g_{n, ε}` at `ρ` and at `1 - conj ρ` tend to `Gₙ(ρ)` and
-`Gₙ(1 - conj ρ)`, and the statement is an exchange of limit and sum. The truncation error at `s`
-is of size `ε ^ (Re s) (1 + |log ε|) ^ (n - 1) / ‖s‖`, which is bounded uniformly in `ε` only
-by `(Re s) ^ (1 - n) / ‖s‖`, and the real parts of the zeros are not bounded away from `0` or `1`.
-The classical zero-free region supplies the missing control: every zero has
-`c / log (|Im ρ| + 3) ≤ Re ρ ≤ 1 - c / log (|Im ρ| + 3)`. The resulting majorant is
-`O(log (‖ρ‖ + 3) ^ (n - 1) / ‖ρ‖)`, so the products of majorants are summable over the zeros
-because their exponent of convergence is `1`.
+For each zero the Mellin transforms of $`g_{n, \varepsilon}` at $`\rho` and at
+$`1 - \operatorname{conj}(\rho)` tend to $`G_n(\rho)` and $`G_n(1 - \operatorname{conj}(\rho))`, and
+the statement is an exchange of limit and sum. The truncation error at $`s` is of size
+$`\varepsilon^{\operatorname{Re} s} (1 + |\log \varepsilon|)^{n - 1} / \|s\|`, which is bounded
+uniformly in $`\varepsilon` only by $`(\operatorname{Re} s)^{1 - n} / \|s\|`, and the real parts of
+the zeros are not bounded away from $`0` or $`1`. The classical zero-free region supplies the
+missing control: every zero has
+$`c / \log (|\operatorname{Im} \rho| + 3) \le \operatorname{Re} \rho \le 1 - c / \log (|\operatorname{Im} \rho| + 3)`.
+The resulting majorant is $`O(\log (\|\rho\| + 3)^{n - 1} / \|\rho\|)`, so the products of majorants
+are summable over the zeros because their exponent of convergence is $`1`.
 
 ## Main results
 
-* `TauCeti.LFunctions.tendsto_weilForm_indicator_Ioi_liKernel`: as `ε → 0+`,
-  `W(g_{n, ε}, g_{k, ε}) → λₙ + λₖ - λ_|n - k|`.
-* `TauCeti.LFunctions.tendsto_weilForm_indicator_Ioi_liKernel_self`: as `ε → 0+`,
-  `W(g_{n, ε}, g_{n, ε}) → 2 λₙ`.
-* `TauCeti.LFunctions.eventually_re_weilForm_indicator_Ioi_liKernel_self_neg`: if `λₙ < 0`, then
-  `Re W(g_{n, ε}, g_{n, ε}) < 0` for all small `ε > 0`.
+* {forward}`TauCeti.LFunctions.tendsto_weilForm_indicator_Ioi_liKernel`: as $`\varepsilon \to 0+`,
+  $`W(g_{n, \varepsilon}, g_{k, \varepsilon}) \to \lambda_n + \lambda_k - \lambda_{|n - k|}`.
+* {forward}`TauCeti.LFunctions.tendsto_weilForm_indicator_Ioi_liKernel_self`: as
+  $`\varepsilon \to 0+`, $`W(g_{n, \varepsilon}, g_{n, \varepsilon}) \to 2 \lambda_n`.
+* {forward}`TauCeti.LFunctions.eventually_re_weilForm_indicator_Ioi_liKernel_self_neg`: if
+  $`\lambda_n < 0`, then $`\operatorname{Re} W(g_{n, \varepsilon}, g_{n, \varepsilon}) < 0` for all
+  small $`\varepsilon > 0`.
 
 ## References
 
-* E. Bombieri, *Remarks on Weil's quadratic functional in the theory of prime numbers, I*,
+* E. Bombieri, _Remarks on Weil's quadratic functional in the theory of prime numbers, I_,
   Rend. Mat. Acc. Lincei s. 9 v. 11 (2000), 183–233, §3, (3.4), p. 193.
 -/
 
@@ -55,8 +64,9 @@ open scoped ComplexConjugate
 
 namespace TauCeti.LFunctions
 
-/-- A majorant, uniform in `0 < ε ≤ 1`, of the Mellin transform of the truncated Li kernel
-`g_{n, ε}` at points `s` of the region `c / log (|Im s| + 3) ≤ Re s ≤ 1`. -/
+/-- A majorant, uniform in $`0 < \varepsilon \le 1`, of the Mellin transform of the truncated Li
+kernel $`g_{n, \varepsilon}` at points {lean}`s` of the region
+$`c / \log (|\operatorname{Im} s| + 3) \le \operatorname{Re} s \le 1`. -/
 private noncomputable def kernelMajorant (c : ℝ) (n : ℕ) (s : ℂ) : ℝ :=
   ‖liTestFunction n s‖ + 2 ^ n * Real.exp 1 * (n - 1).factorial / c ^ (n - 1) *
     (Real.log (|s.im| + 3) ^ (n - 1) * max 1 ‖s‖⁻¹ ^ (n - 1) / ‖s‖)
@@ -92,7 +102,7 @@ private theorem norm_mellin_indicator_Ioi_liKernel_le_kernelMajorant (n : ℕ) {
         gcongr
     _ = _ := by ring
 
-/-- The majorant decays like `‖s‖ ^ (-3 / 4)` at infinity. -/
+/-- The majorant decays like $`\|s\|^{-3 / 4}` at infinity. -/
 private theorem isBigO_kernelMajorant (c : ℝ) (n : ℕ) :
     kernelMajorant c n =O[Bornology.cobounded ℂ] fun s ↦ ‖s‖⁻¹ ^ (3 / 4 : ℝ) := by
   have hinv : (fun s : ℂ ↦ s⁻¹) =O[Bornology.cobounded ℂ] fun s ↦ ‖s‖⁻¹ ^ (3 / 4 : ℝ) := by
@@ -144,9 +154,10 @@ private theorem summable_zetaZeroMult_mul_kernelMajorant_sq (c : ℝ) (n : ℕ) 
       rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]
       norm_num)
 
-/-- **Weil's form at the truncated Li kernels.** As `ε → 0+`, Weil's form
-`W(g_{n, ε}, g_{k, ε})` at the truncated Li kernels `g_{n, ε} = (Ioi ε).indicator gₙ` tends to
-`λₙ + λₖ - λ_|n - k|`, where `λₙ = liCoeff n`. -/
+/-- *Weil's form at the truncated Li kernels.* As $`\varepsilon \to 0+`, Weil's form
+$`W(g_{n, \varepsilon}, g_{k, \varepsilon})` at the truncated Li kernels
+$`g_{n, \varepsilon} = \mathbf{1}_{(\varepsilon, \infty)} \cdot g_n` tends to
+$`\lambda_n + \lambda_k - \lambda_{|n - k|}`, where $`\lambda_n` = {lean}`liCoeff n`. -/
 theorem tendsto_weilForm_indicator_Ioi_liKernel (n k : ℕ) :
     Tendsto (fun ε : ℝ ↦
         weilForm ((Ioi ε).indicator (liKernel n)) ((Ioi ε).indicator (liKernel k)))
@@ -187,17 +198,19 @@ theorem tendsto_weilForm_indicator_Ioi_liKernel (n k : ℕ) :
     nlinarith [mul_le_mul hn hk (norm_nonneg _) hBn, two_mul_le_add_sq (kernelMajorant c n ρ)
       (kernelMajorant c k (1 - conj ρ)), mul_nonneg hBn hBk]
 
-/-- As `ε → 0+`, the diagonal value `W(g_{n, ε}, g_{n, ε})` of Weil's form at the truncated Li
-kernel `g_{n, ε} = (Ioi ε).indicator gₙ` tends to `2 λₙ`, where `λₙ = liCoeff n`. -/
+/-- As $`\varepsilon \to 0+`, the diagonal value $`W(g_{n, \varepsilon}, g_{n, \varepsilon})` of
+Weil's form at the truncated Li kernel
+$`g_{n, \varepsilon} = \mathbf{1}_{(\varepsilon, \infty)} \cdot g_n` tends to $`2 \lambda_n`, where
+$`\lambda_n` = {lean}`liCoeff n`. -/
 theorem tendsto_weilForm_indicator_Ioi_liKernel_self (n : ℕ) :
     Tendsto (fun ε : ℝ ↦
         weilForm ((Ioi ε).indicator (liKernel n)) ((Ioi ε).indicator (liKernel n)))
       (𝓝[>] 0) (𝓝 (2 * liCoeff n : ℂ)) := by
   simpa [two_mul] using tendsto_weilForm_indicator_Ioi_liKernel n n
 
-/-- If the Li coefficient `λₙ = liCoeff n` is negative, then Weil's form is negative at the
-truncated Li kernel `g_{n, ε} = (Ioi ε).indicator gₙ` for all small `ε > 0`:
-`Re W(g_{n, ε}, g_{n, ε}) < 0`. -/
+/-- If the Li coefficient $`\lambda_n` = {lean}`liCoeff n` is negative, then Weil's form is negative
+at the truncated Li kernel $`g_{n, \varepsilon} = \mathbf{1}_{(\varepsilon, \infty)} \cdot g_n` for
+all small $`\varepsilon > 0`: $`\operatorname{Re} W(g_{n, \varepsilon}, g_{n, \varepsilon}) < 0`. -/
 theorem eventually_re_weilForm_indicator_Ioi_liKernel_self_neg {n : ℕ} (hn : liCoeff n < 0) :
     ∀ᶠ ε in 𝓝[>] 0,
       (weilForm ((Ioi ε).indicator (liKernel n)) ((Ioi ε).indicator (liKernel n))).re < 0 := by

@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.OfInt
 
 import TauCeti.Algebra.GroupWithZero.Basic
 
+set_option doc.verso true
+
 /-!
 # Galois actions on cyclotomic places and frame forms
 
@@ -23,11 +25,21 @@ one-variable Taylor series being substituted.
 The automorphism at an invertible integer place label raises roots of unity to the original
 signed integer power. Nonunit labels give the identity action.
 
-The formulas correspond to `New.Parameters.placePerm`, `New.Parameters.apply_Phi_eq_Phi_placePerm`
-and `New.Parameters.map_zetaLinearSeries` in `New/Derivatives/Field/PrimeDecomposition.lean` and
-`New/Derivatives/Vacuum/IntegralVacuum.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead1`. The integer-label formula is `New.Parameters.galOfPlace_placeOfInt_zeta`
-in `grh/src/New/Reduction/Data/FieldsAndPlaces.lean` at the same revision.
+The formulas correspond to the source's place permutation New.Parameters.placePerm,
+[New.Parameters.apply_Phi_eq_Phi_placePerm][PrimeDecomposition-56] and the source's version of
+{name}`TauCeti.OneSidedBound.Parameters.map_zetaLinearSeries` in
+[New/Derivatives/Field/PrimeDecomposition.lean][PrimeDecomposition] and
+[New/Derivatives/Vacuum/IntegralVacuum.lean][IntegralVacuum] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1]. The
+integer-label formula is the source's lemma computing the Galois element of the place of an integer
+label at zeta in [grh/src/New/Reduction/Data/FieldsAndPlaces.lean][FieldsAndPlaces] at the same
+revision.
+
+[PrimeDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean
+[PrimeDecomposition-56]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean#L56
+[IntegralVacuum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FieldsAndPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean
 -/
 
 public noncomputable section
@@ -71,8 +83,8 @@ with the complex automorphism. -/
     exact AlgEquiv.restrictNormal_apply _ _ _
   exact DFunLike.congr_fun hemb x
 
-/-- The linear series associated to the frame vector `ζ ^ k` in coordinate `i`, using the
-conjugate of each chosen embedding and a common scale `a`. -/
+/-- The linear series associated to the frame vector $`\zeta^k` in coordinate {lean}`i`, using the
+conjugate of each chosen embedding and a common scale {lean}`a`. -/
 def zetaLinearSeries {ι : Type*} (a : ℂ) (k : ℕ) (i : ι) :
     MvPowerSeries ((ZMod (P.q₁ s))ˣ × ι) ℂ :=
   ∑ u : (ZMod (P.q₁ s))ˣ, C (a * conj (P.hostEmbedding s u (P.hostRoot s ^ k))) * X (u, i)
@@ -88,9 +100,10 @@ theorem zetaLinearSeries_def {ι : Type*} (a : ℂ) (k : ℕ) (i : ι) :
     constantCoeff (P.zetaLinearSeries s a k i) = 0 := by
   simp [zetaLinearSeries_def]
 
-/-- The cyclotomic frame form in coordinate `i`, with scale `a` and frame vector `ζ ^ k`,
-transforms by conjugating `a` and renaming only the place variables. The renaming is by the
-inverse permutation because the coefficient at label `u` moves to the value at label `σu`. -/
+/-- The cyclotomic frame form in coordinate {lean}`i`, with scale {lean}`a` and frame vector
+$`\zeta^k`, transforms by conjugating {lean}`a` and renaming only the place variables. The renaming
+is by the inverse permutation because the coefficient at label $`u` moves to the value at label
+$`\sigma u`. -/
 theorem map_zetaLinearSeries {ι : Type*} (σ : ℂ ≃ₐ[P.baseField] ℂ) (a : ℂ) (k : ℕ) (i : ι) :
     map σ.toRingHom (P.zetaLinearSeries s a k i) =
       rename ((P.hostPlaceLabelPerm s σ).symm.prodCongr (Equiv.refl ι))

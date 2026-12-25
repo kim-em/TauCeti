@@ -7,19 +7,21 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetScale
 
+set_option doc.verso true
+
 /-!
 # The complex Taylor scale of the CM theta function
 
-The scale for taking Taylor coefficients combines a Weil scalar, a Chowla–Selberg unit and a
-period. The area formula and the Weil scalar norm determine its squared absolute value, even
-when the scalars and period are taken at a conjugate CM lattice. Multiplication by a quadratic
-level factor of norm `M` then gives the squared absolute value `M / Ω` used to price derivatives.
+The scale for taking Taylor coefficients combines a Weil scalar, a Chowla–Selberg unit and a period.
+The area formula and the Weil scalar norm determine its squared absolute value, even when the
+scalars and period are taken at a conjugate CM lattice. Multiplication by a quadratic level factor
+of norm $`M` then gives the squared absolute value $`M / \Omega` used to price derivatives.
 
-The normalization follows `New.Parameters.norm_jetScale_sq` and
-`New.Parameters.norm_gal_periodFactor_div_mul_areaScale_sq` in lsernau/grh-lean at `72fead1`
-(`grh/src/New/Derivatives/Vacuum/Scale.lean` and `IntegralVacuum.lean`), and the level factor
-calculation is `New.Data.norm_conj_piMBar_mul_jetScale_sq` in
-`grh/src/New/Derivatives/Sharpness/Cases.lean`.
+The normalization follows the source's lemma New.Parameters.norm\_jetScale\_sq and the source's
+lemma New.Parameters.norm\_gal\_periodFactor\_div\_mul\_areaScale\_sq in lsernau/grh-lean at commit
+72fead1 (the file grh/src/New/Derivatives/Vacuum/Scale.lean and IntegralVacuum.lean), and the level
+factor calculation is the source's lemma New.Data.norm\_conj\_piMBar\_mul\_jetScale\_sq in the file
+grh/src/New/Derivatives/Sharpness/Cases.lean.
 -/
 
 public section
@@ -31,8 +33,9 @@ namespace TauCeti.OneSidedBound.Parameters
 
 variable (P : Parameters)
 
-/-- The scale for Taylor expansion of a CM theta function with Weil scalar `s₀`,
-Chowla–Selberg unit `u` and reference period `ω`. Here `s₀ / u` is the period factor. -/
+/-- The scale for Taylor expansion of a CM theta function with Weil scalar {lean}`s₀`,
+Chowla–Selberg unit {lean}`u` and reference period {lean}`ω`. Here $`s_0 / u` is the period factor.
+-/
 noncomputable def cmTaylorScale (s₀ u ω : ℂ) : ℂ :=
   s₀ / u * (√(2 * π / √(P.d : ℝ)) : ℂ) / ω
 
@@ -41,9 +44,10 @@ divided by the reference period. -/
 theorem cmTaylorScale_def (s₀ u ω : ℂ) :
     P.cmTaylorScale s₀ u ω = s₀ / u * (√(2 * π / √(P.d : ℝ)) : ℂ) / ω := (rfl)
 
-/-- If the Weil scalar has its prescribed norm and the area `‖ω‖² √d / 2` satisfies the
-Chowla–Selberg identity with `u`, the complex Taylor scale has squared norm `Ω⁻¹`.
-The statement applies unchanged to the scalar values and period of a conjugate lattice. -/
+/-- If the Weil scalar has its prescribed norm and the area $`\|\omega\|^2 \sqrt{d} / 2` satisfies
+the Chowla–Selberg identity with {lean}`u`, the complex Taylor scale has squared norm
+$`\Omega^{-1}`. The statement applies unchanged to the scalar values and period of a conjugate
+lattice. -/
 theorem norm_cmTaylorScale_sq {E : Type*} [Field E] [NumberField E] {s₀ u ω : ℂ}
     (hs₀ : ‖s₀‖ ^ 2 = NumberField.rootDiscr E / √(P.d : ℝ))
     (harea : ‖ω‖ ^ 2 * √(P.d : ℝ) / 2 * ‖u‖ ^ 2 =
@@ -67,8 +71,8 @@ theorem norm_cmTaylorScale_sq {E : Type*} [Field E] [NumberField E] {s₀ u ω :
   simp only [P.cmTaylorScale_def, div_eq_zero_iff, mul_eq_zero, Complex.ofReal_ne_zero.mpr h.ne',
     or_false, or_assoc]
 
-/-- Rescaling the CM Taylor variable by a quadratic level factor of norm `M` gives
-squared norm `M / Ω`. -/
+/-- Rescaling the CM Taylor variable by a quadratic level factor of norm {lean}`M` gives
+squared norm $`M / \Omega`. -/
 theorem norm_mul_cmTaylorScale_sq {E : Type*} [Field E] [NumberField E] {s₀ u ω z : ℂ} {M : ℝ}
     (hs₀ : ‖s₀‖ ^ 2 = NumberField.rootDiscr E / √(P.d : ℝ))
     (harea : ‖ω‖ ^ 2 * √(P.d : ℝ) / 2 * ‖u‖ ^ 2 =

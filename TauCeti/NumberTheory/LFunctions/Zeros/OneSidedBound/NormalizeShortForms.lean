@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GainFactor
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ShortForms
 
+set_option doc.verso true
+
 /-!
 # Short forms after normalization by the rounded local gains
 
@@ -18,9 +20,13 @@ contribution. The rounding and divisibility losses are included in the final siz
 A rational seminorm can measure size even after applying a complex field automorphism,
 which need not preserve the complex norm but fixes the normalizing factor.
 
-The normalization follows `New.Data.log_invGainFactor_le` and the size comparison in
-`New.Data.span_short_integralRamified_eq_top` of `New/Reduction/ShortAndEnough.lean` in
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The normalization follows the source's lemma bounding the logarithm of the inverse gain factor and
+the size comparison in the source's lemma showing that the short integral ramified elements span
+everything of [New/Reduction/ShortAndEnough.lean][ShortAndEnough] in
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,11 +35,11 @@ open Real TauCeti.OneSidedBound
 
 namespace Seminorm
 
-/-- Normalize a projected lift by the rational product of reciprocal rounded net gains.
-Small nonsplit primes lie in `S` and the level prime is `N`. The input seminorm may include
-an observation of a conjugate of the lift. If the divisibility losses cost at most
-`f * (x * b) * (log b) ^ 3` and rounding costs at most `b`, the size bound after rescaling
-no longer contains the prime gains. -/
+/-- Normalize a projected lift by the rational product of reciprocal rounded net gains. Small
+nonsplit primes lie in {lean}`S` and the level prime is {lean}`N`. The input seminorm may include an
+observation of a conjugate of the lift. If the divisibility losses cost at most
+{lean}`f * (x * b) * (log b) ^ 3` and rounding costs at most {lean}`b`, the size bound after
+rescaling no longer contains the prime gains. -/
 theorem sq_apply_inverseGainFactor_smul_le {V : Type*} [AddGroup V] [SMul ℚ V]
     (q : Seminorm ℚ V) (v : V) (S : Finset Nat.Primes) (N : Nat.Primes)
     (gain loss : Nat.Primes → ℝ) {H f x b X : ℝ}

@@ -9,19 +9,23 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import TauCeti.Combinatorics.Additive.NoRelation
 import TauCeti.Data.ZMod.SignedPowers
 
+set_option doc.verso true
+
 /-!
 # Large sparse sets in a cyclotomic tower
 
 A set of exponents avoiding short modular weighted means gives a large set of units in the
-class `-1` at the base level. Two distinct short signed powers of the same small prime cannot
+class $`-1` at the base level. Two distinct short signed powers of the same small prime cannot
 carry one selected unit to two selected units, even after removing the prime part of the level.
 The units are the labels of cyclotomic places; the statement is independent of a choice of
 embedding used to identify places with labels.
 
-The construction is that of `New.Parameters.exists_large_isSparse` in
-`grh/src/New/Reduction/Data/Existence.lean` of [grh-lean][short-proof].
+The construction is that of the source's existence lemma for large sparse parameters in
+[grh/src/New/Reduction/Data/Existence.lean][Existence] of [grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
 -/
 
 public section
@@ -106,10 +110,10 @@ private theorem not_sparseBase_relations {p a b c i j : ℕ} (hp : p.Prime)
     simpa only [he, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using
       ZMod.not_exists_signed_pow_relations hu hd' hp.one_lt hi hij.le hsmall hmean
 
-/-- A cyclotomic tower has a large finite set of labels above `-1` at the base level whose
-reductions modulo the prime-to-`p` part admit no two short signed transitions from a common
-point. The three labels may coincide. Signs are allowed to be any square roots of `1` in the
-reduced ring, in particular `±1`. -/
+/-- A cyclotomic tower has a large finite set of labels above $`-1` at the base level whose
+reductions modulo the prime-to-$`p` part admit no two short signed transitions from a common
+point. The three labels may coincide. Signs are allowed to be any square roots of $`1` in the
+reduced ring, in particular $`\pm1`. -/
 theorem exists_large_sparse_places {n H L : ℕ} (hbox : (2 * l₀ s * H) ^ n ≤ 2 ^ s)
     (hsize : 2 * l₀ s * (L + 1) < 2 ^ s) :
     ∃ S : Finset (ZMod (P.q₁ s))ˣ,

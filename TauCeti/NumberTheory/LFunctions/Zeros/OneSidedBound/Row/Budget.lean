@@ -10,16 +10,19 @@ public import TauCeti.NumberTheory.ThetaLift.LiftDiagram
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Bounds
 
+set_option doc.verso true
+
 /-!
 # Row budgets for admissible theta-lift chains
 
 On the two-cutoff data, the square of the half-gap absorbs the extra columns from the
 higher blocks of a lift diagram, and the sum of this allowance over the rows costs at
-most `b`. The first row also pays for the cutoff weights. Bounding the resulting orders
-by `2 * x * b` controls the logarithmic jet cost of the additional boxes.
+most $`b`. The first row also pays for the cutoff weights. Bounding the resulting orders
+by $`2 \cdot x \cdot b` controls the logarithmic jet cost of the additional boxes.
 
-The row and allowance are those of `New.Data.diagramWeight_le_rowMainLength_add_rowSlack`
-and `New.Data.rowMainLength_add_rowSlack_le` in `New/UpperBound/Size` of
+The row and allowance are those of the source's lemma bounding the diagram weight by the row main
+length plus the row slack and the source's lemma bounding the row main length plus the row slack in
+the source's upper-bound size file of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src).
 -/
 
@@ -31,14 +34,14 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : NNReal} {x : ℕ}
 
-/-- The half-gap `(3 ^ e') ^ 8` is at most `x ^ 41`. -/
+/-- The half-gap {lean}`((3 : ℕ) ^ D.e') ^ 8` is at most $`x^{41}`. -/
 theorem halfGap_le_pow_forty_one (D : AdmissibleData P vacuumBound x) :
     ((3 : ℕ) ^ D.e') ^ 8 ≤ x ^ 41 := calc
   _ ≤ (3 * x ^ 5) ^ 8 := Nat.pow_le_pow_left D.rank_mem.2 8
   _ = 3 ^ 8 * x ^ 40 := by rw [mul_pow, ← pow_mul]
   _ ≤ x ^ 41 := by rw [pow_succ' x 40]; exact Nat.mul_le_mul_right _ D.three_pow_eight_le_cutoff
 
-/-- The uniform row allowance, the square of the half-gap, costs at most `b` in total
+/-- The uniform row allowance, the square of the half-gap, costs at most {name}`b` in total
 at any stage up to and including the last stage of the definite chain. -/
 theorem definiteRank_mul_halfGap_sq_le (D : AdmissibleData P vacuumBound x) {j : ℕ}
     (hj : j ≤ 2 ^ D.e) :
@@ -56,7 +59,7 @@ theorem definiteRank_mul_halfGap_sq_le (D : AdmissibleData P vacuumBound x) {j :
     _ ≤ D.b := D.pow_x_le_b (by decide)
 
 /-- On admissible data the base row length plus its allowance bounds the actual length
-and is at most twice the long order `x * b`. The first row has base length `x * b` at
+and is at most twice the long order $`x \cdot b`. The first row has base length $`x \cdot b` at
 class-one labels and zero elsewhere; subsequent rows below the initial rank have the
 cutoff weight as base length. -/
 theorem rowLen_liftDiagram_le_row_budget (D : AdmissibleData P vacuumBound x)

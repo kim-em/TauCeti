@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.CMField.QuadraticNorm
 
+set_option doc.verso true
+
 /-!
 # Norm threshold for the auxiliary principal level
 
@@ -20,9 +22,14 @@ trivial class stabilizers, uniformly over the ranks of the definite chain. In pa
 the same threshold applies when enlarging a source level by scalars that preserve this
 auxiliary congruence.
 
-The auxiliary norm convention follows `New.Data.prod_q_chosenPlace` in lsernau/grh-lean,
-`grh/src/New/UpperBound/Objects/LiftChains.lean` at `72fead1`. The trace threshold is that of
-`NumberField.IsCMField.comap_map_conj_eq_bot`.
+The auxiliary norm convention follows the source's definition
+[New.Data.prod_q_chosenPlace][LiftChains-428] in lsernau/grh-lean, in the file
+[grh/src/New/UpperBound/Objects/LiftChains.lean][LiftChains] at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). The trace threshold is that of
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryCongruence")}`NumberField.IsCMField.comap_map_conj_eq_bot`.
+
+[LiftChains-428]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L428
+[LiftChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
 -/
 
 public section
@@ -32,8 +39,8 @@ open scoped NumberField
 
 namespace TauCeti.OneSidedBound.AdmissibleData
 
-/-- The auxiliary level ideal in the host exceeds the trace threshold for rank `n` exactly
-when `(2n)²` is less than the product of the two auxiliary primes. -/
+/-- The auxiliary level ideal in the host exceeds the trace threshold for rank {lean}`n` exactly
+when $`(2n)^2` is less than the product of the two auxiliary primes. -/
 theorem pow_lt_absNorm_auxiliaryLevel_iff {P : Parameters} {C : NNReal} {x : ℕ}
     (D : AdmissibleData P C x) (n : ℕ) :
     let E := P.hostField (22 * D.e)

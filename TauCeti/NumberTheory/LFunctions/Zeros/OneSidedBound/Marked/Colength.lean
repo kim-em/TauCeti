@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.Algebra.Module.Submodule.ColengthDvd
 
+set_option doc.verso true
+
 /-!
 # Colength budget for marked Hecke operators
 
@@ -15,10 +17,10 @@ At an exceptional prime, the individual operator costs count the infinite places
 marked primes, plus one common rounding allowance per mark. Their total is still within the local
 loss budget after taking the power corresponding to the length of the theta-lift chain.
 
-The costs and ceiling are those of `New.Data.IsMarked.mul_sum_heckeScalingExponent_le_loss` in
-`grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean` of lsernau/grh-lean (`72fead1`).
-The product-power colength bound is adapted from
-`New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow` in that same file.
+The costs and ceiling are those of the source's marked-prime Hecke scaling exponent loss lemma in
+[grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean)
+of lsernau/grh-lean at commit 72fead1. The product-power colength bound is adapted from the
+source's colength lemma for powers of products of scaled Hecke operators in that same file.
 -/
 
 public section
@@ -27,10 +29,11 @@ open Finset
 
 namespace TauCeti.OneSidedBound
 
-/-- Sum the individual marked-prime colength allowances over `Λ` and pay for `m` copies of the
-sum. Here `w` sends a place to its induced prime, `S` consists of the long places, and `f` bounds
-both the number of long places and the number of marks. The collision cutoff is `⌈2mfa/p⌉₊`.
-The estimate uses the base loss `fa(log b)²/p`, without any exceptional multiplier. -/
+/-- Sum the individual marked-prime colength allowances over {lean}`Λ` and pay for {lean}`m` copies
+of the sum. Here {lean}`w` sends a place to its induced prime, {lean}`S` consists of the long
+places, and {lean}`f` bounds both the number of long places and the number of marks. The collision
+cutoff is $`\lceil 2mfa/p \rceil_{+}`. The estimate uses the base loss $`fa(\log b)^2/p`, without
+any exceptional multiplier. -/
 theorem mul_sum_card_filter_div_add_ceil_div_le {Φ W : Type*} [DecidableEq W]
     {S : Finset Φ} {Λ : Finset W} (w : Φ → W) {m f a p : ℕ} {b : ℝ}
     (hS : #S ≤ f) (hΛ : #Λ ≤ f) (hp : p ≤ m * f * a) (hb : 15 ≤ (Real.log b) ^ 2) :
@@ -83,11 +86,11 @@ theorem mul_sum_card_filter_div_add_ceil_div_le {Φ W : Type*} [DecidableEq W]
         _ ≤ (Real.log b) ^ 2 * ((f : ℝ) * a / p) := mul_le_mul_of_nonneg_right hb hmfa
         _ = _ := by ring
 
-/-- If each marked Hecke operator has its individual colength bound at the collision cutoff,
-then the `m`-th power of their product is onto up to colength `loss * D`, where `D` is the
-common dimension factor in the individual bounds. The product uses the list order of `Λ`;
-no commutation hypothesis is needed for this bound. The element `π` specifies the modulus
-in the coefficient ring, while `p` specifies the numerical scale in the budget. -/
+/-- If each marked Hecke operator has its individual colength bound at the collision cutoff, then
+the {lean}`m`-th power of their product is onto up to colength $`\operatorname{loss} \cdot D`, where
+{lean}`D` is the common dimension factor in the individual bounds. The product uses the list order
+of {lean}`Λ`; no commutation hypothesis is needed for this bound. The element {lean}`π` specifies
+the modulus in the coefficient ring, while {lean}`p` specifies the numerical scale in the budget. -/
 theorem isOntoUpToColength_marked_prod_pow {Φ W O V : Type*} [DecidableEq W]
     [CommRing O] [AddCommMonoid V] [Module O V] {S : Finset Φ} {Λ : Finset W}
     (w : Φ → W) {M : Submodule O V} {π : O} {m f a p D : ℕ} {b : ℝ}

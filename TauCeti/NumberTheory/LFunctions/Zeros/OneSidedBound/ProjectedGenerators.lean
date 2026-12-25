@@ -9,17 +9,21 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.AuxiliaryVectors
 public import TauCeti.NumberTheory.Height.LatticeOverPairs.ProjectedSpan
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 
+set_option doc.verso true
+
 /-!
 # Short auxiliary generators at the long cutoff
 
-The action of the supplied central idempotent, scaled by the group order, preserves the
-original twist-dependent clearing scalars. If `4 * log |G| ≤ x^99`, the long cutoff absorbs
-the projection cost into a common squared-length bound for completing a basis of the image.
+The action of the supplied central idempotent, scaled by the group order, preserves the original
+twist-dependent clearing scalars. If $`4 \cdot \log |G| \le x^{99}`, the long cutoff absorbs the
+projection cost into a common squared-length bound for completing a basis of the image.
 
-The budgets are those in `New.Data.exists_span_isAuxiliaryForm_eq_top` in
-`New/Determinant/Twist/LongForms.lean` of [lsernau/grh-lean][short-proof].
+The budgets are those in the source's lemma that the auxiliary forms span everything in
+[New/Determinant/Twist/LongForms.lean][LongForms] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
+
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
 -/
 
 public section
@@ -29,10 +33,10 @@ namespace TauCeti.OneSidedBound
 open Real
 open scoped NNReal
 
-/-- The image of the supplied central idempotent is spanned by cleared auxiliary forms of
-conjugated squared length at most `exp (2 * x₁² * b²)`. Scaling the idempotent action by `|G|`
-adds at most `4 * log |G|` to the input logarithmic squared-length bound `x^202 * b²`;
-the cutoff absorbs this cost provided `4 * log |G| ≤ x^99`. -/
+/-- The image of the supplied central idempotent is spanned by cleared auxiliary forms of conjugated
+squared length at most $`\exp (2 \cdot x_1^2 \cdot b^2)`. Scaling the idempotent action by $`|G|`
+adds at most $`4 \cdot \log |G|` to the input logarithmic squared-length bound $`x^{202} \cdot b^2`;
+the cutoff absorbs this cost provided $`4 \cdot \log |G| \le x^{99}`. -/
 theorem AdmissibleData.span_auxiliary_forms_eq_range {P : Parameters} {vacuumBound : ℝ≥0}
     {x : ℕ} (D : AdmissibleData P vacuumBound x)
     {T C V G : Type*} [One T] [Fintype C] [AddCommMonoid V] [Module ℂ V]

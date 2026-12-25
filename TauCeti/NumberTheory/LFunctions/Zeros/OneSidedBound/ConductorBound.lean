@@ -9,15 +9,19 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Ranks
 
+set_option doc.verso true
+
 /-!
 # The conductor bound for the cyclotomic host
 
 The host over the imaginary quadratic field embeds in the rational cyclotomic field of
-order `q₁(s) * d`. Bounding this product controls both the degree and the root discriminant
+order $`q_1(s) \cdot d`. Bounding this product controls both the degree and the root discriminant
 of the host, as used in the class-number estimate for denominators of theta lifts.
 
-The scales follow `New.Data.q₁_le` and `New.Data.log_classNumber_le` in
-`grh/src/New/Reduction/Data/Sizes.lean` of lsernau/grh-lean, commit `72fead1`.
+The scales follow the source's bound on $`q_1` (its lemma q₁ le in the New.Data namespace) and the
+source's bound on the logarithm of the class number in
+[grh/src/New/Reduction/Data/Sizes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/Sizes.lean)
+of lsernau/grh-lean, commit 72fead1.
 -/
 
 public section
@@ -26,9 +30,9 @@ open Real
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- The cyclotomic level times the base discriminant fits into the upper scale `x^12`.
-The dyadic bound follows from `m² ≤ 4x` and `2^s = m^22`. The short cutoff `x` needs only
-a polynomial lower bound in the fixed parameters, not an exponential lower bound. -/
+/-- The cyclotomic level times the base discriminant fits into the upper scale $`x^{12}`. The dyadic
+bound follows from $`m^2 \le 4x` and $`2^s = m^{22}`. The short cutoff {lean}`x` needs only a
+polynomial lower bound in the fixed parameters, not an exponential lower bound. -/
 theorem d_mul_q₁_le_pow_twelve (P : Parameters) {s : ℕ} {x : ℝ}
     (hscale : (max (10 ^ 12) (max (P.q₀ : ℝ) P.d)) ^ 4 ≤ x)
     (hdyadic : (2 : ℝ) ^ s ≤ 2 ^ 22 * x ^ 11) : (P.d : ℝ) * P.q₁ s ≤ x ^ 12 := by

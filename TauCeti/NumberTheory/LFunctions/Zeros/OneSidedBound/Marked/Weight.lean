@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cutoff
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.FrobeniusOrbit
 import TauCeti.GroupTheory.OrderOfElement.MarkedFibers
 
+set_option doc.verso true
+
 /-!
 # Weight balance at conjugate marked places
 
@@ -17,9 +19,12 @@ embedding. At an inert prime of odd reduced signed Frobenius order, the marked f
 their conjugates avoid the large cutoff weights. Multiplication by the signed Frobenius
 interchanges the two families of fibers for the weight sum.
 
-This applies the balance of `New.Data.IsMarked.sum_placesInducing_eq_sum_placesInducingConj`
-in `New/UpperBound/Divisibility/MarkedPrimes.lean` of
+This applies the balance of the source's balance lemma equating the sum over inducing places with
+the sum over conjugate inducing places for marked data in
+[New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src).
+
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
 -/
 
 public section
@@ -41,8 +46,8 @@ local notation "φ" => MulEquiv.symm (autEquivPow E (P.irreducible_cyclotomic_ba
 open Classical in
 /-- The sums of a function of the cutoff weight and prime agree over the marked and
 conjugate fibers at an inert prime with odd reduced signed Frobenius order. The prime
-`Q` is the one at the reference embedding; `w σ` pulls it back along the automorphism
-of label `σ`. Each marked prime must be induced by a long-row label in `D.aPlaces`. -/
+{lean}`Q` is the one at the reference embedding; $`w \sigma` pulls it back along the automorphism
+of label $`\sigma`. Each marked prime must be induced by a long-row label in {lean}`D.aPlaces`. -/
 theorem sum_marked_weight_eq_sum_conj {p : ℕ} (Q : Ideal (𝓞 E)) [Q.IsPrime]
     [Q.LiesOver (Ideal.span {(p : ℤ)})] (hinert : legendreSym P.d p = -1)
     (hg : Odd (orderOf (red (P.placeOfInt s (-(p : ℤ))))))

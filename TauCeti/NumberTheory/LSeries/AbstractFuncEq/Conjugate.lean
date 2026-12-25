@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LSeries.AbstractFuncEq
 import TauCeti.Analysis.MellinTransform.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugating the completed Mellin transform
 

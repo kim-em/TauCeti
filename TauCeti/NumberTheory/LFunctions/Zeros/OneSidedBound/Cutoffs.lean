@@ -10,17 +10,20 @@ import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.NatCastAdd
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Separated cutoffs for one-sided prime sum bounds
 
-For a large cutoff `x`, choose `x₁ = ⌊exp (x ^ (ε / 6))⌋₊` and take `b` to be the least
-multiple of `q * x₁` above `exp (x ^ ε)`. The rounding preserves the logarithmic size of `b`
-uniformly for positive integers `q ≤ x ^ D`. The scales are separated by large powers, as
-needed to estimate a two-cutoff prime remainder and impose a divisibility condition on its
-weights at the same time.
+For a large cutoff $`x`, choose $`x_1 = \lfloor\exp (x^{\varepsilon / 6})\rfloor_+` and take $`b` to
+be the least multiple of $`q \cdot x_1` above $`\exp (x^{\varepsilon})`. The rounding preserves the
+logarithmic size of $`b` uniformly for positive integers $`q \le x^D`. The scales are separated by
+large powers, as needed to estimate a two-cutoff prime remainder and impose a divisibility condition
+on its weights at the same time.
 
-The choice of scales is from `New.Parameters.IsLargeScale.exists_isAdmissibleData` in
-lsernau/grh-lean, `New/Reduction/Data/Existence.lean` (revision `72fead1`).
+The choice of scales is from the source's existence lemma for admissible data at large scales in
+lsernau/grh-lean, file [New/Reduction/Data/Existence.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean)
+(revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -64,8 +67,8 @@ private theorem eventually_exists_least_cutoff {ε : ℝ} (hε : 0 < ε) (D : �
       _ ≤ exp (x ^ ε) * 2 := by linarith
       _ ≤ exp (x ^ ε) * exp 1 := mul_le_mul_of_nonneg_left he (exp_nonneg _)
 
-/-- For every sufficiently large `x`, the prescribed exponential rounding gives an intermediate
-cutoff `x₁` and a least upper cutoff `b`, uniformly over `0 < q ≤ x ^ D`. The logarithmic bounds
+/-- For every sufficiently large $`x`, the prescribed exponential rounding gives an intermediate
+cutoff $`x_1` and a least upper cutoff $`b`, uniformly over $`0 < q \le x^D`. The logarithmic bounds
 control the rounding error, and the power bounds separate the three cutoffs. -/
 theorem eventually_exists_admissible_cutoffs {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 100)
     (C D : ℝ) :

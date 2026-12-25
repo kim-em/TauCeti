@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Subrepresentation.ProjectedTranslate
 import TauCeti.RepresentationTheory.GroupAlgebra.IdempotentCoefficients
 import TauCeti.RepresentationTheory.GroupAlgebra.Ultrametric
 
+set_option doc.verso true
+
 /-!
 # Prime-adic bounds for projected Poincaré translates
 
@@ -19,11 +21,13 @@ any prime-adic coordinate bound valid on the orbit of the composite value. In pa
 net-gain bound is preserved before applying the rational prime-gain normalization. This
 transfer does not shrink the submodule on which the composite estimates hold.
 
-The normalization is that of `New.Data.normalizedPoincare` and
-`New.Data.normalizedPoincare_mem_integralVectors` in
-[lsernau/grh-lean, `New/Reduction/ShortAndEnough.lean` at `72fead1`][short-proof].
+The normalization is that of [New.Data.normalizedPoincare][ShortAndEnough-185] and
+[New.Data.normalizedPoincare_mem_integralVectors][ShortAndEnough-304] in
+[lsernau/grh-lean, file New/Reduction/ShortAndEnough.lean at commit 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[ShortAndEnough-185]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L185
+[ShortAndEnough-304]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L304
 -/
 
 public section

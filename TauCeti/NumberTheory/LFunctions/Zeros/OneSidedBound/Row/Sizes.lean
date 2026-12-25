@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.Factorial
 
+set_option doc.verso true
+
 /-!
 # Logarithmic row costs of a theta lift chain
 
-The cost of differentiating to order `r` at logarithmic scale `C` is `log(r!) + r C`.
+The cost of differentiating to order $`r` at logarithmic scale $`C` is $`\log(r!) + r C`.
 For a row with extra boxes beyond its reference length, the factorial estimate charges
 at most one logarithmic factor per extra box. Summing first over rows and then over
 places and lifts bounds the total cost by the reference cost plus half the allowed error.
 
-The reference lengths and error budget are those in `New.Data.sum_rowSizeSum_le` of
-`New/UpperBound/Size/ArchimedeanSize.lean` in lsernau/grh-lean (`72fead1`).
+The reference lengths and error budget are those in the source's row-size summation lemma of
+[New/UpperBound/Size/ArchimedeanSize.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/UpperBound/Size/ArchimedeanSize.lean)
+in lsernau/grh-lean at commit 72fead1.
 -/
 
 public section
@@ -27,9 +30,9 @@ open Finset
 namespace TauCeti
 
 /-- Bound the cost of one lift diagram at one place by the cost of the first reference
-row and at most `k` equal reference rows. Each extra box costs at most `log B + C`,
-where `B` bounds the actual row lengths. The first row may have additional slack `u`
-on top of the common per-row slack `v`. -/
+row and at most {lean}`k` equal reference rows. Each extra box costs at most $`\log B + C`,
+where {lean}`B` bounds the actual row lengths. The first row may have additional slack {lean}`u`
+on top of the common per-row slack {lean}`v`. -/
 theorem sum_row_cost_le {n k a w u v B : ℕ} {C : ℝ} (hC : 0 ≤ C) (r : ℕ → ℕ)
     (hB : ∀ i < n, r i ≤ B)
     (hr : ∀ i < n, r i ≤ (if i = 0 then a else if i < k then w else 0) +
@@ -106,11 +109,11 @@ private theorem row_slack_cost_le {x x₁ b n g : ℕ} {C : ℝ} (hx₁ : x ≤ 
       mul_le_mul (by linarith only [hlog, hCb]) hslack (by positivity) (by positivity)
     _ = _ := by ring
 
-/-- Sum the row costs of `m` lifts over all places. The first reference row has length `x b`
-at the places in `A` and vanishes elsewhere; the next reference rows have weight `κ`. The first
-row's extra allowance is `b + x b / x₁`, and the common allowance per row is `g²`. If the latter
-costs at most `b` boxes in each diagram, the total excess is bounded by `f x b (log b)³ / 2`,
-where `f` is the number of places. -/
+/-- Sum the row costs of {lean}`m` lifts over all places. The first reference row has length $`x b`
+at the places in {lean}`A` and vanishes elsewhere; the next reference rows have weight {lean}`κ`.
+The first row's extra allowance is $`b + x b / x_1`, and the common allowance per row is $`g^2`. If
+the latter costs at most {lean}`b` boxes in each diagram, the total excess is bounded by
+$`f x b (\log b)^3 / 2`, where $`f` is the number of places. -/
 theorem _root_.Finset.sum_row_size_sum_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : Finset ι) (κ : ι → ℕ) (n : ℕ → ℕ) (r : ℕ → ι → ℕ → ℕ) {x x₁ b m k g : ℕ} {C : ℝ}
     (hm : m ≤ x) (hx₁ : x ≤ x₁) (hxb : x ≤ b) (hb : 13 ≤ Real.log (b : ℝ))

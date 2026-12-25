@@ -17,8 +17,10 @@ set_option doc.verso true
 /-!
 # Deleted Euler factors for rational ray class characters
 
-Mapping height-one primes of $`\mathcal{O} \mathbb{Q}` to their absolute norms identifies
-the support of $`\mathfrak{m}` with {lean}`(Ideal.absNorm 𝔪.finitePart).primeFactors`, expressing
+Mapping height-one primes of $`\mathcal{O} \mathbb{Q}` to their absolute norms identifies the
+support of $`\mathfrak{m}` with the prime factors
+$`\operatorname{primeFactors}(\operatorname{absNorm}(\mathfrak{m}.\mathrm{finitePart}))` (that is,
+{name}`Nat.primeFactors` of {name}`Ideal.absNorm` of the finite part of $`\mathfrak{m}`), expressing
 {name (full := TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection)}`RayClassCharacter.eulerCorrection`
 over $`\mathbb{Q}` in terms of {name}`Nat.primeFactors` and {name}`DirichletCharacter` values.
 
@@ -30,8 +32,8 @@ over $`\mathbb{Q}` in terms of {name}`Nat.primeFactors` and {name}`DirichletChar
 * {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection_ratDirichletEquiv_symm`,
   {forward}`TauCeti.LFunctions.PrimitiveRayClassCharacter.eulerCorrection_character_of`, and
   {forward}`TauCeti.LFunctions.PrimitiveRayClassCharacter.eulerCorrection_toPrimitiveRayClassCharacter`:
-  Euler corrections for $`\operatorname{ratDirichletEquiv}(m, hm)^{-1}(\chi)` and primitive ray class characters over
-  $`\mathbb{Q}`.
+  Euler corrections for $`\operatorname{ratDirichletEquiv}(m, hm)^{-1}(\chi)` and primitive ray
+  class characters over $`\mathbb{Q}`.
 
 ## References
 
@@ -108,11 +110,12 @@ theorem eulerCorrection_character_of {𝔪 : Modulus ℚ} (η : RayClassCharacte
 
 /-- For a primitive Dirichlet bundle {lean}`ψ`,
 {name (full := TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection)}`eulerCorrection` of
-{lean}`(PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter ψ).character` evaluated at any modulus {lean}`𝔫` of $`\mathbb{Q}` is
-the product of {lean}`fun (p : ℕ) => 1 - ψ.character p * (p : ℂ) ^ (-s)` over
-{lean}`fun (p : ℕ) => p ∈ (Ideal.absNorm 𝔫.finitePart).primeFactors \ (ψ.level : ℕ).primeFactors`. When the conductor of
-$`\operatorname{toPrimitiveRayClassCharacter}(\psi)` divides {lean}`𝔫`, this represents the deleted
-Euler factors under induction. -/
+{lean}`(PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter ψ).character` evaluated at any
+modulus {lean}`𝔫` of $`\mathbb{Q}` is the product of
+{lean}`fun (p : ℕ) => 1 - ψ.character p * (p : ℂ) ^ (-s)` over
+{lean}`fun (p : ℕ) => p ∈ (Ideal.absNorm 𝔫.finitePart).primeFactors \ (ψ.level : ℕ).primeFactors`.
+When the conductor of $`\operatorname{toPrimitiveRayClassCharacter}(\psi)` divides {lean}`𝔫`, this
+represents the deleted Euler factors under induction. -/
 theorem eulerCorrection_toPrimitiveRayClassCharacter (ψ : PrimitiveDirichletCharacter)
     (𝔫 : Modulus ℚ) (s : ℂ) :
     (PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter ψ).character.eulerCorrection 𝔫 s =

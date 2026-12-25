@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LFunctions.Mertens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence factors for a number field
 
-Let `K` be a number field. On a nonarchimedean local field whose residue field has `q` elements,
-the form measure `|dx/x|` built from the additive Haar measure giving the integers mass `1` gives
-the units mass `1 - q⁻¹`
-(`MeasureTheory.Measure.withDensity_inv_normalizedAbsoluteValue_setOf_valuation_eq_one`). At the
-completion of `K` at a nonzero prime `𝔭` of `𝓞 K`, `q` is the absolute norm `N𝔭`. This file proves
-that the product of these masses over all primes is `0`: the partial products
-`∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)` tend to `0`. This is why the Tamagawa measure of `𝔾ₘ` over `K` uses the
-convergence factors `(1 - N𝔭⁻¹)⁻¹`; over `ℚ` it is
-`Nat.tendsto_prod_primesLE_filter_notMem_one_sub_inv_atTop_nhds_zero`.
+Let $`K` be a number field. On a nonarchimedean local field whose residue field has $`q` elements,
+the form measure $`|dx/x|` built from the additive Haar measure giving the integers mass $`1` gives
+the units mass $`1 - q^{-1}`
+({name (scope := "TauCeti.NumberTheory.LocalField.ConvergenceFactor")}`MeasureTheory.Measure.withDensity_inv_normalizedAbsoluteValue_setOf_valuation_eq_one`).
+At the completion of $`K` at a nonzero prime $`\mathfrak{p}` of $`\mathcal{O} K`, $`q` is the
+absolute norm $`N\mathfrak{p}`. This file proves that the product of these masses over all primes is
+$`0`: the partial products $`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})` tend to $`0`.
+This is why the Tamagawa measure of $`\mathbb{G}_m` over $`K` uses the convergence factors
+$`(1 - N\mathfrak{p}^{-1})^{-1}`; over $`\mathbb{Q}` it is
+{name (scope := "TauCeti.NumberTheory.SumPrimeReciprocals")}`Nat.tendsto_prod_primesLE_filter_notMem_one_sub_inv_atTop_nhds_zero`.
 
-The divergence comes from the pole of the Dedekind zeta function `ζ_K` at `s = 1`, through
-Mertens' product `∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)⁻¹ ~ e^γ κ_K log x`
-(`TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_div_log`) with `κ_K > 0` the residue of
-`ζ_K` at `s = 1`.
+The divergence comes from the pole of the Dedekind zeta function $`\zeta_K` at $`s = 1`, through
+Mertens' product
+$`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})^{-1} \sim e^{\gamma} \kappa_K \log x`
+({name}`TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_div_log`) with $`\kappa_K > 0` the
+residue of $`\zeta_K` at $`s = 1`.
 
 ## Main statements
 
-* `TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_inv_atTop`: the partial Euler products
-  `∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)⁻¹` of `ζ_K` at `s = 1` tend to infinity.
-* `TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_nhds_zero`: the partial products
-  `∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)` tend to `0`.
-* `TauCeti.LFunctions.hasProd_one_sub_inv_absNorm_zero`: the same limit holds over all finite
-  subsets of primes.
+* {forward}`TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_inv_atTop`: the partial Euler
+  products $`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})^{-1}` of $`\zeta_K` at $`s = 1`
+  tend to infinity.
+* {forward}`TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_nhds_zero`: the partial products
+  $`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})` tend to $`0`.
+* {forward}`TauCeti.LFunctions.hasProd_one_sub_inv_absNorm_zero`: the same limit holds over all
+  finite subsets of primes.
 -/
 
 public section
@@ -44,9 +50,9 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **The Euler product of `ζ_K` diverges at `s = 1`.** The partial products
-`∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)⁻¹` over the nonzero primes of `𝓞 K` tend to infinity, being
-asymptotic to `e^γ κ_K log x` by Mertens' product. -/
+/-- *The Euler product of $`\zeta_K` diverges at $`s = 1`.* The partial products
+$`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})^{-1}` over the nonzero primes of {lean}`𝓞 K`
+tend to infinity, being asymptotic to $`e^{\gamma} \kappa_K \log x` by Mertens' product. -/
 theorem tendsto_prod_one_sub_inv_absNorm_inv_atTop :
     Tendsto (fun x : ℝ ↦
       ∏ᶠ 𝔭 : HeightOneSpectrum (𝓞 K),
@@ -60,8 +66,9 @@ theorem tendsto_prod_one_sub_inv_absNorm_inv_atTop :
   filter_upwards [eventually_gt_atTop 1] with x hx
   exact div_mul_cancel₀ _ (mul_pos hc (Real.log_pos hx)).ne'
 
-/-- **Form measures on `𝔾ₘ` over a number field need convergence factors.** The partial products
-`∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)` over the nonzero primes of `𝓞 K` tend to `0`. -/
+/-- *Form measures on $`\mathbb{G}_m` over a number field need convergence factors.* The partial
+products $`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})` over the nonzero primes of
+{lean}`𝓞 K` tend to $`0`. -/
 theorem tendsto_prod_one_sub_inv_absNorm_nhds_zero :
     Tendsto (fun x : ℝ ↦
       ∏ᶠ 𝔭 : HeightOneSpectrum (𝓞 K),
@@ -72,7 +79,8 @@ theorem tendsto_prod_one_sub_inv_absNorm_nhds_zero :
   exact finprod_congr fun 𝔭 ↦ by split_ifs <;> simp
 
 open scoped ENNReal in
-/-- The unordered product of `1 - (N v)⁻¹` over the finite places of `K` is zero in `ℝ≥0∞`. -/
+/-- The unordered product of $`1 - (N v)^{-1}` over the finite places of {lean}`K` is zero in
+$`\mathbb{R}\ge0\infty`. -/
 theorem hasProd_one_sub_inv_absNorm_zero :
     HasProd (fun v : HeightOneSpectrum (𝓞 K) ↦ 1 - (Ideal.absNorm v.asIdeal : ℝ≥0∞)⁻¹) 0 := by
   let N := fun v : HeightOneSpectrum (𝓞 K) ↦ Ideal.absNorm v.asIdeal

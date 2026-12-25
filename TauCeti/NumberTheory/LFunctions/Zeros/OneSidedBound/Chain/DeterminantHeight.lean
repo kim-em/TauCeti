@@ -11,18 +11,22 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AuxiliaryDenominator
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 
+set_option doc.verso true
+
 /-!
 # The height of the inverse determinant ratio of a theta-lift chain
 
 Inverting the chain determinant factorization separates the single-lift determinant ratios
 from the scalar involving all pairs of distinct lifts. The cost of that scalar is at most
-`b` before it is raised to the target dimension. Summing the single-lift costs then gives
+$`b` before it is raised to the target dimension. Summing the single-lift costs then gives
 the determinant-height budget for the lower covolume bound.
 
-The normalization follows `New.Data.heightLe_chainDeterminant_one_div` in
-`grh/src/New/Determinant/Twist/LongForms.lean` of [lsernau/grh-lean][short-proof].
+The normalization follows the source's chain-determinant normalization lemma in
+[grh/src/New/Determinant/Twist/LongForms.lean][LongForms] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
+
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
 -/
 
 public section
@@ -34,10 +38,10 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
 
-/-- For a factored chain determinant ratio, suppose each special-value ratio `R p l` for
-`p.1 < p.2` has inverse height at most `x₁`, and each single-lift ratio `Z₀' j / Z' j`
-has height at most `d * (A / m - H)`, where `m` is the chain length. Then `Z₀ / Z`
-has height at most `d * (b + A - m * H)`. The twist-modulus power costs no height
+/-- For a factored chain determinant ratio, suppose each special-value ratio $`R(p, l)` for
+$`p_1 < p_2` has inverse height at most {name}`x₁`, and each single-lift ratio $`Z_0' j / Z' j`
+has height at most $`d \cdot (A / m - H)`, where $`m` is the chain length. Then $`Z_0 / Z`
+has height at most $`d \cdot (b + A - m \cdot H)`. The twist-modulus power costs no height
 at embeddings whose prime is coprime to the modulus. -/
 theorem heightLe_div_of_chain_factorization (D : AdmissibleData P vacuumBound x)
     {N : PrimePadicIso → ℕ} (hN : ∀ ι : PrimePadicIso, ι.prime.Coprime (N ι)) (e : ℚ) (d : ℕ)

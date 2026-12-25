@@ -12,38 +12,56 @@ import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Algebra.Group.Units.Countable
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.NumberTheory.NumberField.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-orbit unfolding and the Mellin transform over a unit cone
 
-Let `D` be a fundamental domain (`IsUnitFundamentalDomain K D`) for the action `unitScale` of
-`(𝓞 K)ˣ` on the norm-one hypersurface `S` of a number field `K`. Its positive cone `unitCone D` is a
-fundamental domain for `(𝓞 K)ˣ ⧸ Units.torsion K` acting on `(realSpace K, archHaar K)`
-(`isFundamentalDomain_unitCone`), while the finite torsion subgroup `Units.torsion K` of order
-`w = Units.torsionOrder K` acts trivially on all parameters. Summing over all units `u : (𝓞 K)ˣ`
-therefore unfolds an integral over `archHaar K` with multiplicity `w`:
+Let $`D` be a fundamental domain
+({name (full := TauCeti.LFunctions.IsUnitFundamentalDomain)}`IsUnitFundamentalDomain` of $`K` and
+$`D`) for the action {name (full := TauCeti.LFunctions.unitScale)}`unitScale` of
+$`(\mathcal{O} K)^x` on the norm-one hypersurface $`S` of a number field $`K`. Its positive cone
+$`\operatorname{unitCone}(D)` is a fundamental domain for
+$`(\mathcal{O} K)^x / \operatorname{torsion}(K)` acting on
+$`(\operatorname{realSpace}(K), \operatorname{archHaar}(K))`
+({name (full := TauCeti.LFunctions.isFundamentalDomain_unitCone)}`isFundamentalDomain_unitCone`),
+while the finite torsion subgroup {name (full := NumberField.Units.torsion)}`Units.torsion` $`K` of
+order $`w` = {name (full := NumberField.Units.torsionOrder)}`Units.torsionOrder` $`K` acts trivially
+on all parameters. Summing over all units $`u : (\mathcal{O} K)^x` therefore unfolds an integral
+over $`\operatorname{archHaar}(K)` with multiplicity $`w`:
 
-* `torsionOrder_mul_lintegral_archHaar_eq_tsum_unitCone`:
-  `w * ∫⁻ y, f y ∂archHaar K = ∑' u : (𝓞 K)ˣ, ∫⁻ y in unitCone D, f (unitScale u y) ∂archHaar K`.
-* `summable_setIntegral_norm_unitCone` and `torsionOrder_smul_integral_archHaar_eq_tsum_unitCone`:
-  absolute summability and Bochner integral unfolding for any `archHaar`-integrable function,
-  derived from `IsUnitFundamentalDomain.hasSum_integral_unitCone_unitScale`.
-* `setLIntegral_unitCone_eq` and `setIntegral_unitCone_eq`: integrals over `unitCone D` of
-  functions invariant under `unitScale` on the positive orthant do not depend on the choice of unit
-  fundamental domain `D`.
-* `hasMellin_mellinKernel_sub`: for a measurable bounded set `D`, provided
-  `y ↦ (archNorm y : ℂ) ^ (s / 2) * (latticeTheta L y - 1)` is absolutely integrable on
-  `unitCone D`, the radial Mellin substitution identifying the Mellin transform at `s / 2` of
-  `mellinKernel D L` minus its constant term `(2^r₂ / w) * (surfaceHaar K).real (Subtype.val ⁻¹' D)`
-  with `(2^r₂ / w) (V_L²)^(s/2)` times the integral of that weighted integrand over `unitCone D`.
+* {forward (full := TauCeti.LFunctions.torsionOrder_mul_lintegral_archHaar_eq_tsum_unitCone)}`torsionOrder_mul_lintegral_archHaar_eq_tsum_unitCone`:
+  $`w \int f(y)\, d\operatorname{archHaar}(K) = \sum_{u : (\mathcal{O} K)^x} \int_{\operatorname{unitCone}(D)} f(\operatorname{unitScale}(u, y))\, d\operatorname{archHaar}(K)`.
+* {forward (full := TauCeti.LFunctions.summable_setIntegral_norm_unitCone)}`summable_setIntegral_norm_unitCone`
+  and
+  {forward (full := TauCeti.LFunctions.torsionOrder_smul_integral_archHaar_eq_tsum_unitCone)}`torsionOrder_smul_integral_archHaar_eq_tsum_unitCone`:
+  absolute summability and Bochner integral unfolding for any
+  {forward_lean (ns := TauCeti.LFunctions)}`archHaar`-integrable function, derived from
+  {name (full := TauCeti.LFunctions.IsUnitFundamentalDomain.hasSum_integral_unitCone_unitScale)}`IsUnitFundamentalDomain.hasSum_integral_unitCone_unitScale`.
+* {forward (full := TauCeti.LFunctions.setLIntegral_unitCone_eq)}`setLIntegral_unitCone_eq` and
+  {forward (full := TauCeti.LFunctions.setIntegral_unitCone_eq)}`setIntegral_unitCone_eq`: integrals
+  over $`\operatorname{unitCone}(D)` of functions invariant under
+  {name (full := TauCeti.LFunctions.unitScale)}`unitScale` on the positive orthant do not depend on
+  the choice of unit fundamental domain $`D`.
+* {forward (full := TauCeti.LFunctions.hasMellin_mellinKernel_sub)}`hasMellin_mellinKernel_sub`: for
+  a measurable bounded set $`D`, provided
+  $`y \mapsto \operatorname{archNorm}(y)^{s / 2} (\operatorname{latticeTheta}(L, y) - 1)` is
+  absolutely integrable on $`\operatorname{unitCone}(D)`, the radial Mellin substitution identifying
+  the Mellin transform at $`s / 2` of $`\operatorname{mellinKernel}(D, L)` minus its constant term
+  $`(2^{r_2} / w) \cdot \operatorname{surfaceHaar}(K)(\operatorname{val}^{-1}(D))` with
+  $`(2^r_2 / w) (V_L^2)^{s/2}` times the integral of that weighted integrand over
+  $`\operatorname{unitCone}(D)`.
 
-The unfolding of one unit orbit is recorded separately: for a point `x` of nonzero norm, the
-cone integrals of the Gaussians of the unit multiples `u x` against `N(y)^(s/2)` sum to `w` times
-the full gamma integral of `x` (`hasSum_integral_unitCone_archGaussian_unit_smul`).
+The unfolding of one unit orbit is recorded separately: for a point $`x` of nonzero norm, the cone
+integrals of the Gaussians of the unit multiples $`u x` against $`N(y)^{s/2}` sum to $`w` times the
+full gamma integral of $`x`
+({forward (full := TauCeti.LFunctions.hasSum_integral_unitCone_archGaussian_unit_smul)}`hasSum_integral_unitCone_archGaussian_unit_smul`).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5, (5.5).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5, (5.5).
 -/
 
 public section
@@ -57,11 +75,12 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-! ### Unfolding `archHaar` over unit translates of a cone -/
+/-! ### Unfolding {name}`archHaar` over unit translates of a cone -/
 
-/-- **Unit-orbit unfolding of `archHaar` for nonnegative extended-real integrands.** Summing a
-cone integral over all units `u : (𝓞 K)ˣ` unfolds to `w = Units.torsionOrder K` copies of the
-integral over `realSpace K`. -/
+/-- *Unit-orbit unfolding of {name}`archHaar` for nonnegative extended-real integrands.* Summing a
+cone integral over all units $`u : (\mathcal{O} K)^x` unfolds to $`w` =
+{name (full := NumberField.Units.torsionOrder)}`Units.torsionOrder` $`K` copies of the integral over
+{lean}`realSpace K`. -/
 theorem torsionOrder_mul_lintegral_archHaar_eq_tsum_unitCone {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (f : realSpace K → ℝ≥0∞) :
     (Units.torsionOrder K : ℝ≥0∞) * ∫⁻ y, f y ∂archHaar K =
@@ -85,8 +104,9 @@ theorem torsionOrder_mul_lintegral_archHaar_eq_tsum_unitCone {D : Set (realSpace
   simp_rw [hterm, hinner]
   rw [ENNReal.tsum_mul_left, (isFundamentalDomain_unitCone hD).lintegral_eq_tsum'' f]
 
-/-- As measures on `realSpace K`, the images under `unitScale u` (`u : (𝓞 K)ˣ`) of `archHaar K`
-restricted to `unitCone D` sum to `w • archHaar K`. -/
+/-- As measures on {lean}`realSpace K`, the images under $`\operatorname{unitScale}(u)`
+($`u : (\mathcal{O} K)^x`) of {lean}`archHaar K` restricted to {lean}`unitCone D` sum to
+$`w \cdot \operatorname{archHaar}(K)`. -/
 theorem sum_map_unitScale_restrict_unitCone {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) :
     (Measure.sum fun u : (𝓞 K)ˣ ↦ ((archHaar K).restrict (unitCone D)).map (unitScale u)) =
@@ -98,16 +118,17 @@ theorem sum_map_unitScale_restrict_unitCone {D : Set (realSpace K)}
   rw [← lintegral_indicator_one hs,
     lintegral_map (measurable_one.indicator hs) (continuous_unitScale u).measurable]
 
-/-- If `f` is `archHaar`-integrable, the integrals of `y ↦ ‖f (unitScale u y)‖` over `unitCone D`
-(equivalently, the integrals of `‖f‖` over the unit translates of `unitCone D`) are summable over
-`(𝓞 K)ˣ`. -/
+/-- If {lean}`f` is {name}`archHaar`-integrable, the integrals of
+$`y \mapsto \|f(\operatorname{unitScale}(u, y))\|` over {lean}`unitCone D` (equivalently, the
+integrals of $`\|f\|` over the unit translates of {lean}`unitCone D`) are summable over
+{lean}`(𝓞 K)ˣ`. -/
 theorem summable_setIntegral_norm_unitCone {E : Type*} [NormedAddCommGroup E]
     {D : Set (realSpace K)} (hD : IsUnitFundamentalDomain K D) {f : realSpace K → E}
     (hf : Integrable f (archHaar K)) :
     Summable fun u : (𝓞 K)ˣ ↦ ∫ y in unitCone D, ‖f (unitScale u y)‖ ∂archHaar K :=
   (hD.hasSum_integral_unitCone_unitScale hf.norm).summable
 
-/-- **Unit-orbit unfolding of `archHaar` (`tsum` form).** -/
+/-- *Unit-orbit unfolding of {name}`archHaar` ({name}`tsum` form).* -/
 theorem torsionOrder_smul_integral_archHaar_eq_tsum_unitCone {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {D : Set (realSpace K)} (hD : IsUnitFundamentalDomain K D)
     {f : realSpace K → E} (hf : Integrable f (archHaar K)) :
@@ -133,8 +154,8 @@ private theorem indicator_posOrthant_smul_eq {M : Type*} [Zero M] {f : realSpace
           rwa [unitScale_unitScale, inv_mul_cancel, unitScale_one] at hpos
       rw [indicator_of_notMem huy, indicator_of_notMem hy]
 
-/-- Lebesgue integrals over `unitCone D` of functions invariant under `unitScale` on the positive
-orthant are independent of the unit fundamental domain `D`. -/
+/-- Lebesgue integrals over $`\operatorname{unitCone}(D)` of functions invariant under
+{name}`unitScale` on the positive orthant are independent of the unit fundamental domain $`D`. -/
 theorem setLIntegral_unitCone_eq {D₁ D₂ : Set (realSpace K)}
     (hD₁ : IsUnitFundamentalDomain K D₁) (hD₂ : IsUnitFundamentalDomain K D₂)
     (f : realSpace K → ℝ≥0∞) (hf : ∀ u : (𝓞 K)ˣ, ∀ ⦃y⦄, (∀ w, 0 < y w) → f (unitScale u y) = f y) :
@@ -153,8 +174,8 @@ theorem setLIntegral_unitCone_eq {D₁ D₂ : Set (realSpace K)}
         setLIntegral_congr_fun (measurableSet_unitCone hD₂.measurableSet) fun y hy ↦
           indicator_of_mem (mem_unitCone.mp hy).1 _
 
-/-- Bochner integrals over `unitCone D` of functions invariant under `unitScale` on the positive
-orthant are independent of the unit fundamental domain `D`. -/
+/-- Bochner integrals over $`\operatorname{unitCone}(D)` of functions invariant under
+{name}`unitScale` on the positive orthant are independent of the unit fundamental domain $`D`. -/
 theorem setIntegral_unitCone_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {D₁ D₂ : Set (realSpace K)} (hD₁ : IsUnitFundamentalDomain K D₁)
     (hD₂ : IsUnitFundamentalDomain K D₂) {f : realSpace K → E}
@@ -177,12 +198,14 @@ theorem setIntegral_unitCone_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace 
 /-! ### Radial Mellin transform over a cone -/
 
 open scoped Classical in
-/-- **The radial Mellin substitution in Hecke's integral.** For a measurable bounded set `D`, if
-the norm-weighted theta integrand `y ↦ (archNorm y : ℂ) ^ (s / 2) * (latticeTheta L y - 1)` is
-absolutely integrable over `unitCone D`, then the Mellin transform at `s / 2` of `mellinKernel D L`
-minus its constant term `(2^r₂ / w) * (surfaceHaar K).real (Subtype.val ⁻¹' D)` is
-`(2^r₂ / w) (V_L²)^(s/2)` times that cone integral. The power of the covolume comes from the
-substitution `u = V_L² t`, not from a Jacobian factor in `dt / t`. -/
+/-- *The radial Mellin substitution in Hecke's integral.* For a measurable bounded set {lean}`D`, if
+the norm-weighted theta integrand
+$`y \mapsto \operatorname{archNorm}(y)^{s / 2} (\operatorname{latticeTheta}(L, y) - 1)` is
+absolutely integrable over {lean}`unitCone D`, then the Mellin transform at $`s / 2` of
+{lean}`mellinKernel D L` minus its constant term
+$`(2^{r_2} / w) \cdot \operatorname{surfaceHaar}(K)(\operatorname{val}^{-1}(D))` is
+$`(2^r_2 / w) (V_L^2)^{s/2}` times that cone integral. The power of the covolume comes from the
+substitution $`u = V_L^2 t`, not from a Jacobian factor in $`dt / t`. -/
 theorem hasMellin_mellinKernel_sub {D : Set (realSpace K)} (hDm : MeasurableSet D)
     (hD : Bornology.IsBounded D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] (s : ℂ)
@@ -213,9 +236,10 @@ theorem hasMellin_mellinKernel_sub {D : Set (realSpace K)} (hDm : MeasurableSet 
 
 variable {D : Set (realSpace K)} {s : ℂ}
 
-/-- **The unit orbit of a point.** For `x` of nonzero norm and `0 < Re s`, the integrals of the
-Gaussians of the unit multiples `u x` against `N(y)^(s/2) dy / y` over the cone above a unit
-fundamental domain sum to `w` times the full gamma integral `Γ_ℝ(s)^r₁ Γ_ℝ(2s)^r₂ |N(x)|^(-s)`. -/
+/-- *The unit orbit of a point.* For {lean}`x` of nonzero norm and $`0 < \operatorname{Re} s`, the
+integrals of the Gaussians of the unit multiples $`u x` against $`N(y)^{s/2} dy / y` over the cone
+above a unit fundamental domain sum to $`w` times the full gamma integral
+$`\Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{R}}(2s)^r_2 |N(x)|^{-s}`. -/
 theorem hasSum_integral_unitCone_archGaussian_unit_smul (hD : IsUnitFundamentalDomain K D)
     {x : mixedSpace K} (hx : mixedEmbedding.norm x ≠ 0) (hs : 0 < s.re) :
     HasSum (fun u : (𝓞 K)ˣ ↦

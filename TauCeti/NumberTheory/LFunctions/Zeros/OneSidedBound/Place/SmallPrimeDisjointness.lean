@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 import TauCeti.RingTheory.Ideal.LiesOver
 
+set_option doc.verso true
+
 /-!
 # Separation of the small primes from the theta-lift levels
 
@@ -19,10 +21,11 @@ auxiliary and principal levels. Consequently their finite places are outside the
 level supports, so a local integral subgroup supported there is not constrained by those
 level conditions.
 
-This is the prime separation used in `New.Data.IsMarked.not_dvd_M_mul_N` in
-[lsernau/grh-lean, `New/UpperBound/Divisibility/MarkedPrimes.lean`][short-proof].
+This is the prime separation used in [New.Data.IsMarked.not_dvd_M_mul_N][MarkedPrimes-320] in
+[lsernau/grh-lean, New/UpperBound/Divisibility/MarkedPrimes.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
+[MarkedPrimes-320]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean#L320
 -/
 
 public section

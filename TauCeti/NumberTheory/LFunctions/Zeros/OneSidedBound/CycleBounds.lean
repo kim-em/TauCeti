@@ -11,19 +11,24 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # Numerical bounds for Frobenius cycles in a theta-lift chain
 
-A cycle with `n` letters and step exponent `e` at `p` has step size `P = p^e` and
-residue size `q = P^n`. The elementary-divisor estimates for the corresponding
-Hecke operator need a lower bound for `q` and an upper bound for a product of a
-logarithmic factor and `P^(3 * Nat.clog p m)`. Separating the two factors at `√b`
-allows the bounds to use only numerical scale inequalities, without assumptions
-about the realization of the cycle by field embeddings.
+A cycle with $`n` letters and step exponent $`e` at $`p` has step size $`P = p^e` and residue size
+$`q = P^n`. The elementary-divisor estimates for the corresponding Hecke operator need a lower bound
+for $`q` and an upper bound for a product of a logarithmic factor and
+{forward_lean}`(P : ℕ)^(3 * Nat.clog p m)`. Separating the two factors at $`\sqrt{b}` allows the
+bounds to use only numerical scale inequalities, without assumptions about the realization of the
+cycle by field embeddings.
 
-The estimates follow the statements `New.Data.x₁_pow_le_sqrt_b` and
-`New.Data.isLargeDegree_of_le_card` in the `grh` folder of
-<https://github.com/lsernau/grh-lean> at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The estimates follow the statements the source's lemma bounding a power of $`x_1` by $`\sqrt{b}` and
+the source's lemma deriving large degree from a cardinality bound in the grh folder of
+{url}`https://github.com/lsernau/grh-lean` at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,8 +37,8 @@ open Real
 
 namespace TauCeti.OneSidedBound
 
-/-- A cutoff power with a block length at most `81 log x₁` fits in the square root
-of the larger cutoff if its logarithm dominates the sixth power of `log x₁`. -/
+/-- A cutoff power with a block length at most $`81 \log x_1` fits in the square root
+of the larger cutoff if its logarithm dominates the sixth power of {lean}`log x₁`. -/
 theorem cutoff_pow_le_sqrt_of_le_log {x₁ b : ℝ} {r : ℕ} (hx₁ : 0 < x₁)
     (hlog : 35 ≤ log x₁) (hr : (r : ℝ) ≤ 81 * log x₁) (hb₀ : 0 < b)
     (hb : log x₁ ^ 6 ≤ log b) :
@@ -65,7 +70,7 @@ theorem cutoff_pow_l₀_le_sqrt {x₁ b : ℝ} {s : ℕ} (hx₁ : 0 < x₁)
   exact hbound.trans (mul_le_mul_of_nonneg_left (max_le (by linarith) hs) (by norm_num))
 
 /-- The orbit length forces the residue size to dominate the fourth power of the
-jet order `x * b`. Only `p ≥ 3`, rather than primality, is needed. -/
+jet order $`x \cdot b`. Only $`p \ge 3`, rather than primality, is needed. -/
 theorem jet_order_pow_four_le_residue_size {x b : ℝ} {m p j : ℕ}
     (hB : 2 ≤ log b) (hscale : log b ^ 8 ≤ x) (hxb : x ≤ b)
     (hm : x ≤ (m : ℝ) ^ 2) (hp : 3 ≤ p) (hj : m ≤ j) :
@@ -93,8 +98,8 @@ theorem jet_order_pow_four_le_residue_size {x b : ℝ} {m p j : ℕ}
     _ ≤ (p : ℝ) ^ j := exp_le_pow_of_exp_one_le
       (exp_one_lt_three.le.trans (by exact_mod_cast hp)) (hm'.trans (by exact_mod_cast hj))
 
-/-- The logarithmic factor of the cycle degree condition fits inside `√b`.
-Here `e` is the step exponent and `n` is the number of letters. -/
+/-- The logarithmic factor of the cycle degree condition fits inside $`\sqrt{b}`.
+Here {lean}`e` is the step exponent and {lean}`n` is the number of letters. -/
 private theorem cycle_log_factor_le_sqrt {x x₁ b : ℝ} {m k f e n p : ℕ}
     (hx : 4 ≤ x) (hcut : x ^ 235 ≤ x₁) (hb : x₁ ^ 2 ≤ b)
     (hlog : log x₁ ≤ x) (hp : (p : ℝ) ≤ x₁) (hp₀ : 0 < p)
@@ -117,7 +122,7 @@ private theorem cycle_log_factor_le_sqrt {x x₁ b : ℝ} {m k f e n p : ℕ}
       rw [le_sqrt hx₁.le ((sq_nonneg x₁).trans hb)]
       exact hb
 
-/-- The power separation of the cutoffs gives a logarithmic separation, with `log x ≥ 1`. -/
+/-- The power separation of the cutoffs gives a logarithmic separation, with {lean}`log x ≥ 1`. -/
 private theorem cycle_cutoff_log_separation {x x₁ : ℝ} (hx : 3 ≤ x) (hcut : x ^ 235 ≤ x₁) :
     1 ≤ log x ∧ 235 * log x ≤ log x₁ := by
   have hx₀ : 0 < x := by linarith
@@ -125,7 +130,7 @@ private theorem cycle_cutoff_log_separation {x x₁ : ℝ} (hx : 3 ≤ x) (hcut 
   simpa only [Nat.cast_ofNat] using le_log_of_pow_le hx₀ hcut
 
 /-- The block length grows at most logarithmically in the chain length, uniformly in the
-base `p ≥ 3`. The larger cutoff scale here lets us avoid an extra additive constant. -/
+base $`p \ge 3`. The larger cutoff scale here lets us avoid an extra additive constant. -/
 private theorem clog_le_log_cutoff {x x₁ : ℝ} {p m : ℕ} (hx : 4 ≤ x)
     (hcut : x ^ 235 ≤ x₁) (hm : (m : ℝ) ^ 2 ≤ 4 * x) (hp : 3 ≤ p) :
     (Nat.clog p m : ℝ) ≤ log x₁ := by
@@ -142,8 +147,8 @@ private theorem clog_le_log_cutoff {x x₁ : ℝ} {p m : ℕ} (hx : 4 ≤ x)
   have hceil : (r : ℝ) < log x + 1 := Nat.ceil_lt_add_one (by linarith)
   exact (by exact_mod_cast hr : (Nat.clog p m : ℝ) ≤ r).trans (by linarith)
 
-/-- A step-size factor `(p ^ j) ^ (3 * k)` with `p ≤ x₁` and `j, k ≤ r` is at most the cutoff
-power `x₁ ^ (3 * r ^ 2)`. -/
+/-- A step-size factor $`(p^j)^{3 \cdot k}` with $`p \le x_1` and $`j, k \le r` is at most the
+cutoff power $`x_1^{3 \cdot r^2}`. -/
 theorem step_size_pow_le_cutoff_pow {x₁ : ℝ} {p j k r : ℕ} (hx₁ : 1 ≤ x₁)
     (hp : (p : ℝ) ≤ x₁) (hj : j ≤ r) (hk : k ≤ r) :
     ((p : ℝ) ^ j) ^ (3 * k) ≤ x₁ ^ (3 * r ^ 2) := by
@@ -157,7 +162,7 @@ theorem step_size_pow_le_cutoff_pow {x₁ : ℝ} {p j k r : ℕ} (hx₁ : 1 ≤ 
         _ = 3 * r ^ 2 := by ring
 
 /-- Separation of the cutoffs controls both the smaller logarithm and twice that
-logarithm, which is needed to compare `x₁` with `√b`. -/
+logarithm, which is needed to compare {lean}`x₁` with $`\sqrt{b}`. -/
 private theorem cycle_cutoff_log_bounds {x x₁ b : ℝ} (hx : 4 ≤ x)
     (hcut : x ^ 235 ≤ x₁) (hsmall : log x₁ ^ 6 ≤ log b) :
     235 ≤ log x₁ ∧ 2 * log x₁ ≤ log b := by
@@ -171,10 +176,10 @@ private theorem cycle_cutoff_log_bounds {x x₁ b : ℝ} (hx : 4 ≤ x)
     _ ≤ log x₁ ^ 6 := pow_le_pow_right₀ (by linarith) (by decide)
     _ ≤ log b := hsmall
 
-/-- The size inequalities ensuring large degree for a Frobenius cycle of `n` letters,
-step exponent `e`, and base `p`. The cutoff assumptions are weaker than the
-separations in a theta-lift chain; `m` is the chain length and `k` the source rank.
-The residue size is `p^(e*n)` and the proportion parameter is `1/(m²*f)`. -/
+/-- The size inequalities ensuring large degree for a Frobenius cycle of {lean}`n` letters,
+step exponent {lean}`e`, and base {lean}`p`. The cutoff assumptions are weaker than the
+separations in a theta-lift chain; {lean}`m` is the chain length and {lean}`k` the source rank.
+The residue size is $`p^{e\cdot n}` and the proportion parameter is $`1/(m^2\cdot f)`. -/
 theorem frobenius_cycle_degree_bounds {x x₁ b : ℝ} {m k f n p e : ℕ}
     (hcut : x ^ 235 ≤ x₁) (hb₀ : 0 < b) (hsmall : log x₁ ^ 6 ≤ log b) (hlarge : log b ^ 8 ≤ x)
     (hm : x ≤ (m : ℝ) ^ 2) (hm' : (m : ℝ) ^ 2 ≤ 4 * x)

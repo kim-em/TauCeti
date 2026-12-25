@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Complex.Basic
 import TauCeti.Analysis.Asymptotics.Sum.ExponentialTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted zero sums in Linnik's range
 
-A log-free density bound controls the weighted sum of zeros of real part at least `1/2`.
-Given both an ordinary zero-free region and the Deuring–Heilbronn repulsion, the saving
-from the latter can be taken as a factor `min 1 D`, where `D` is the scaled exceptional gap.
-This is the zero-sum step in the proof of the prime number theorem in Linnik's range;
-see Iwaniec–Kowalski, *Analytic Number Theory*, Chapter 18.
+A log-free density bound controls the weighted sum of zeros of real part at least $`1/2`. Given both
+an ordinary zero-free region and the Deuring–Heilbronn repulsion, the saving from the latter can be
+taken as a factor {forward_lean}`min 1 D`, where $`D` is the scaled exceptional gap. This is the
+zero-sum step in the proof of the prime number theorem in Linnik's range; see Iwaniec–Kowalski,
+_Analytic Number Theory_, Chapter 18.
 -/
 
 public section
@@ -61,16 +64,18 @@ private theorem exp_neg_mul_gap_le {V ℒ c κ D g : ℝ} (hℒ : 0 < ℒ) (hκ 
   rw [show -(V / 2) * g = (-(V / 4) * g) + (-(V / 4) * g) by ring, exp_add]
   exact mul_le_mul hrep' hbase' (exp_pos _).le (le_min zero_le_one hD.le)
 
-/-- A bound for the normalized zero sum `∑ mρ x ^ (Re ρ - 1)` in Linnik's range: suppose
-that for every `σ ∈ [1/2, 1]` the multiplicity count of zeros with `σ ≤ Re ρ` is at most
-`C * exp (A * ℒ * (1 - σ))`, that every zero satisfies
-`max (c / ℒ) (κ / ℒ * log D⁻¹) ≤ 1 - Re ρ`, and that `log x ≥ max (2 * A) (4 / κ) * ℒ`.
-Then the sum is at most `2 * C * min 1 D * exp (-(c / 4) * log x / ℒ)`.
+/-- A bound for the normalized zero sum $`\sum m_\rho x^{\operatorname{Re} \rho - 1}` in Linnik's
+range: suppose that for every $`\sigma \in [1/2, 1]` the multiplicity count of zeros with
+$`\sigma \le \operatorname{Re} \rho` is at most
+$`C \cdot \exp (A \cdot \mathcal{L} \cdot (1 - \sigma))`, that every zero satisfies
+$`\max(c / \mathcal{L}, \kappa / \mathcal{L} \cdot \log D^{-1}) \le 1 - \operatorname{Re} \rho`, and
+that {lean}`log x ≥ max (2 * A) (4 / κ) * ℒ`. Then the sum is at most
+{lean}`2 * C * min 1 D * exp (-(c / 4) * log x / ℒ)`.
 
-The index set contains the retained zeros with real part at least `1/2` and can include
-zeros from many L-functions. The count at each abscissa includes zeros on the boundary.
-In applications `ℒ = log (q * (T + 2))` and `D = (1 - β₁) * ℒ / κ` for the exceptional
-zero `β₁`; set `D = 1` when there is no exceptional zero. -/
+The index set contains the retained zeros with real part at least $`1/2` and can include zeros from
+many L-functions. The count at each abscissa includes zeros on the boundary. In applications
+$`\mathcal{L} = \log (q \cdot (T + 2))` and $`D = (1 - \beta_1) \cdot \mathcal{L} / \kappa` for the
+exceptional zero $`\beta_1`; set $`D = 1` when there is no exceptional zero. -/
 theorem sum_rpow_re_sub_one_le_of_cumulative_le {ι : Type*} {s : Finset ι} (ρ : ι → ℂ)
     (m : ι → ℕ) {x ℒ A C c κ D : ℝ} (hℒ : 0 < ℒ) (hc : 0 ≤ c) (hκ : 0 < κ) (hD : 0 < D)
     (hx : exp (max (2 * A) (4 / κ) * ℒ) ≤ x) (hβ : ∀ i ∈ s, 1 / 2 ≤ (ρ i).re)

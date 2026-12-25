@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Dirichlet
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.ExceptionalSplit
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.PairUniqueness
 
+set_option doc.verso true
+
 /-!
 # The ordinary zero-free gap at a common modulus
 
@@ -20,8 +22,8 @@ other zeros of every character at the modulus must satisfy the ordinary logarith
 principal character is included: the classical zero-free region excludes its zeros near one,
 and its pole is not counted as a zero.
 
-See Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970),
-329–339, (26), and Iwaniec–Kowalski, *Analytic Number Theory*, Chapter 18.
+See Gallagher, _A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970),
+329–339, (26), and Iwaniec–Kowalski, _Analytic Number Theory_, Chapter 18.
 -/
 
 public section
@@ -30,10 +32,10 @@ open DirichletCharacter Real
 
 namespace TauCeti.LFunctions
 
-/-- At each modulus, choose the possible exceptional pair at a fixed absolute width `c`,
-independently of height. The selected zero lies in `(1/2, 1)` and is simple. Every other zero
-through height `T` satisfies the gap `c / log (q * (T + 2))`, including zeros of the principal
-character. Positivity of meromorphic order excludes the principal pole at `1`. -/
+/-- At each modulus, choose the possible exceptional pair at a fixed absolute width $`c`,
+independently of height. The selected zero lies in $`(1/2, 1)` and is simple. Every other zero
+through height $`T` satisfies the gap $`c / \log (q \cdot (T + 2))`, including zeros of the
+principal character. Positivity of meromorphic order excludes the principal pole at $`1`. -/
 theorem exists_exceptionalPair_split :
     ∃ c : ℝ, 0 < c ∧ c ≤ log 3 / 2 ∧
       ∀ (q : ℕ) [NeZero q], ∃ e : Option (DirichletCharacter ℂ q × ℝ),

@@ -8,18 +8,21 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 import TauCeti.Analysis.Normed.Operator.KernelChain
 
+set_option doc.verso true
+
 /-!
 # The archimedean budget of a finite theta-lift chain
 
-At fixed class representatives the finite sums can be iterated even if invariance is known
-only for the full combination, not for individual summands. Pointwise kernel bounds and
-the coefficient `ℓ¹` bound then control the norm of the resulting vector before restriction.
-Squaring doubles these overheads, but not the row costs or the saving in the squared norm
-from restriction. The separated scales absorb the overheads into the exponent's error term
-`f · (x · b) · (log b)^3`, where `f` is the number of infinite places of the host field.
+At fixed class representatives the finite sums can be iterated even if invariance is known only for
+the full combination, not for individual summands. Pointwise kernel bounds and the coefficient
+$`\mathcal{l}^1` bound then control the norm of the resulting vector before restriction. Squaring
+doubles these overheads, but not the row costs or the saving in the squared norm from restriction.
+The separated scales absorb the overheads into the exponent's error term
+$`f \cdot (x \cdot b) \cdot (\log b)^3`, where $`f` is the number of infinite places of the host
+field.
 
-This is the norm aggregation in `New.Data.weylNormSq_restrictedChain_le` in
-[`New/UpperBound/Size/ArchimedeanSize.lean` of lsernau/grh-lean][short-proof].
+This is the norm aggregation in the source's lemma bounding the Weyl norm square of the restricted
+chain in [the file ArchimedeanSize.lean of lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
 -/
@@ -78,12 +81,12 @@ private theorem archimedeanOverheads_le (D : AdmissibleData P vacuumBound x) :
     _ ≤ A * (L ^ 3 / 2) := mul_le_mul_of_nonneg_left hsmall (by positivity)
     _ = _ := by ring
 
-/-- Bound the squared norm of the restricted value of a finite theta-lift combination.
-Use the class representatives `classes`, coefficient function `c` (after conjugation if
-applicable), and kernel-sum evaluations `u`. The initial bound need only hold on `classes 0`,
-and the restriction estimate only at the resulting vector. The quantity `saving` is the
-part of the restriction exponent paid for by the level prime; `reference` is the main exponent
-after subtracting that saving. Neither is required to be nonnegative. -/
+/-- Bound the squared norm of the restricted value of a finite theta-lift combination. Use the class
+representatives {lean}`classes`, coefficient function {lean}`c` (after conjugation if applicable),
+and kernel-sum evaluations {lean}`u`. The initial bound need only hold on {lean}`classes 0`, and the
+restriction estimate only at the resulting vector. The quantity {lean}`saving` is the part of the
+restriction exponent paid for by the level prime; {lean}`reference` is the main exponent after
+subtracting that saving. Neither is required to be nonnegative. -/
 theorem norm_sq_le_exp_of_kernel_chain (D : AdmissibleData P vacuumBound x)
     {η Y : Type*} {X V : ℕ → Type*} [∀ j, SeminormedAddCommGroup (V j)]
     [SMulZeroClass ℂ (V (2 ^ D.e))] [IsBoundedSMul ℂ (V (2 ^ D.e))] [SeminormedAddCommGroup Y]

@@ -8,26 +8,36 @@ module
 public import TauCeti.NumberTheory.Chebyshev.FinitePrimeSums
 public import TauCeti.NumberTheory.Padics.PadicNorm
 
+set_option doc.verso true
+
 /-!
 # Rational normalisation by local divisibility gains
 
 A rational scalar can remove the guaranteed prime powers from an integral lift.
 At each prime, round the net gain down before taking the reciprocal power. The
 scalar then has precisely the required local norm. At the real place, rounding
-costs at most one `log p` per prime; at small primes the total cost is bounded by
+costs at most one $`\log p` per prime; at small primes the total cost is bounded by
 Chebyshev's theta function.
 
-The normalisation and the rounding budget follow the statements `New.Data.norm_invGainFactor`,
-`New.Data.sum_log_smallNonsplitPrimes_union_le` and `New.Data.log_invGainFactor_le` in
-`grh/src/New/Reduction/ShortAndEnough.lean` of lsernau/grh-lean (`72fead1`).
+The normalisation and the rounding budget follow the statements
+[New.Data.norm\_invGainFactor][ShortAndEnough-153],
+[New.Data.sum\_log\_smallNonsplitPrimes\_union\_le][ShortAndEnough-112] and
+[New.Data.log\_invGainFactor\_le][ShortAndEnough-127] in
+[grh/src/New/Reduction/ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/ShortAndEnough.lean)
+of lsernau/grh-lean (commit 72fead1).
+
+[ShortAndEnough-153]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L153
+[ShortAndEnough-112]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L112
+[ShortAndEnough-127]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L127
 -/
 
 public section
 
 namespace Finset
 
-/-- The positive rational normalising factor for real divisibility gains and losses at a finite
-set of primes. The exponent at `p` is the negative of the floor of `gain p - loss p`. -/
+/-- The positive rational normalising factor for real divisibility gains and losses at a finite set
+of primes. The exponent at $`p` is the negative of the floor of
+$`\operatorname{gain}(p) - \operatorname{loss}(p)`. -/
 noncomputable def inverseGainFactor (S : Finset Nat.Primes) (gain loss : Nat.Primes → ℝ) : ℚ :=
   ∏ p ∈ S, (p.val : ℚ) ^ (-⌊gain p - loss p⌋)
 
@@ -35,7 +45,7 @@ noncomputable def inverseGainFactor (S : Finset Nat.Primes) (gain loss : Nat.Pri
 theorem inverseGainFactor_def (S : Finset Nat.Primes) (gain loss : Nat.Primes → ℝ) :
     inverseGainFactor S gain loss = ∏ p ∈ S, (p.val : ℚ) ^ (-⌊gain p - loss p⌋) := (rfl)
 
-/-- Removing no gains gives the factor `1`. -/
+/-- Removing no gains gives the factor $`1`. -/
 @[simp] theorem inverseGainFactor_empty (gain loss : Nat.Primes → ℝ) :
     inverseGainFactor ∅ gain loss = 1 := by simp [inverseGainFactor_def]
 
@@ -46,7 +56,7 @@ theorem inverseGainFactor_pos (S : Finset Nat.Primes) (gain loss : Nat.Primes �
   exact Finset.prod_pos fun p _ ↦ zpow_pos (by exact_mod_cast p.property.pos) _
 
 /-- At a prime in the support of the normalising product the norm is the rounded net gain,
-expressed as a prime power. At every other prime the scalar has norm `1`. -/
+expressed as a prime power. At every other prime the scalar has norm $`1`. -/
 @[simp] theorem _root_.Nat.Primes.padicNorm_inverseGainFactor (p : Nat.Primes)
     (S : Finset Nat.Primes) (gain loss : Nat.Primes → ℝ) :
     padicNorm (p : ℕ) (S.inverseGainFactor gain loss) =
@@ -66,7 +76,7 @@ theorem log_inverseGainFactor (S : Finset Nat.Primes) (gain loss : Nat.Primes �
     exact zpow_ne_zero _ (by exact_mod_cast p.property.ne_zero)
 
 /-- Relative to the unrounded logarithmic factor, flooring increases the logarithm by at most
-one `log p` for each prime. -/
+one $`\log p` for each prime. -/
 theorem log_inverseGainFactor_sub_mem_Icc (S : Finset Nat.Primes) (gain loss : Nat.Primes → ℝ) :
     Real.log (inverseGainFactor S gain loss : ℝ) -
         (∑ p ∈ S, (loss p - gain p) * Real.log p.val) ∈
@@ -85,9 +95,9 @@ theorem log_inverseGainFactor_sub_mem_Icc (S : Finset Nat.Primes) (gain loss : N
         (by linarith [Int.lt_floor_add_one (gain p - loss p)]) (hlog p)
       _ = _ := one_mul _
 
-/-- With nonnegative gain on the primes added to `S`, the log factor on `T` is bounded
-by minus the log-weighted gain on `S`, the loss budget `B` on `T`, and the rounding budget
-`R` on `T`. -/
+/-- With nonnegative gain on the primes added to {lean}`S`, the log factor on {lean}`T` is bounded
+by minus the log-weighted gain on {lean}`S`, the loss budget {lean}`B` on {lean}`T`, and the
+rounding budget {lean}`R` on {lean}`T`. -/
 theorem log_inverseGainFactor_le_of_subset (T : Finset Nat.Primes) {S : Finset Nat.Primes}
     (gain loss : Nat.Primes → ℝ) (hST : S ⊆ T)
     (hgain : ∀ p ∈ T, p ∉ S → 0 ≤ gain p) {B R : ℝ}
@@ -101,9 +111,10 @@ theorem log_inverseGainFactor_le_of_subset (T : Finset Nat.Primes) {S : Finset N
   simp only [sub_mul, sum_sub_distrib] at hround
   linarith only [hsum, hround, hB, hR]
 
-/-- If all primes in `S` are at most `X` and the exceptional level prime `N` has nonnegative gain,
-the logarithm of the factor is bounded above by the negative total gain over `S`, the loss
-budget, and a rounding budget of `θ(X) + log N`. This includes the case `N ∈ S`. -/
+/-- If all primes in {lean}`S` are at most {lean}`X` and the exceptional level prime {lean}`N` has
+nonnegative gain, the logarithm of the factor is bounded above by the negative total gain over
+{lean}`S`, the loss budget, and a rounding budget of $`\theta(X) + \log N`. This includes the case
+$`N \in S`. -/
 theorem log_inverseGainFactor_insert_le (S : Finset Nat.Primes) (N : Nat.Primes)
     (gain loss : Nat.Primes → ℝ) {X B : ℝ} (hS : ∀ p ∈ S, (p.val : ℝ) ≤ X)
     (hN : 0 ≤ gain N) (hB : ∑ p ∈ insert N S, loss p * Real.log p.val ≤ B) :

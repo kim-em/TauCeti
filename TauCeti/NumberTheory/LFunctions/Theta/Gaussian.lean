@@ -10,30 +10,36 @@ public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PoissonSummati
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.UnitAction
 public import TauCeti.NumberTheory.LFunctions.Theta.UnitFundamentalDomain
 import TauCeti.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean Gaussians and the unit-invariant theta kernel
 
-Hecke's theta kernel has one positive parameter per infinite place, not just a radial
-parameter. The Gaussian `archGaussian y x` is `exp (-π ∑ w, y w * |x w|²)`; a complex place
-occurs once in this sum, in accordance with the Euclidean pairing `mixedInner`. At a constant
-parameter `t` it is the one-parameter Gaussian `mixedGaussian K t x = exp (-π t ⟨x, x⟩)`.
+Hecke's theta kernel has one positive parameter per infinite place, not just a radial parameter. The
+Gaussian $`\operatorname{archGaussian}(y, x)` is $`\exp\left(-\pi \sum_w y(w) |x(w)|^2\right)`; a
+complex place occurs once in this sum, in accordance with the Euclidean pairing
+{name (full := TauCeti.NumberField.mixedEmbedding.mixedInner)}`mixedInner`. At a constant parameter
+$`t` it is the one-parameter Gaussian
+$`\operatorname{mixedGaussian}(K, t, x) = \exp(-\pi t \langle x, x \rangle)`.
 
-For positive parameters, the coordinatewise square-root dilation identifies this Gaussian with
-the standard Euclidean Schwartz Gaussian. Its sum over any discrete lattice converges absolutely,
-and the resulting theta series is continuous on the positive parameters
-(`continuousAt_latticeTheta`), being dominated by its value at any smaller positive parameter
-(`norm_latticeTheta_le`).
-The sum `latticeTheta L y` is invariant under the parameter action of a unit when `L` is an ideal
-lattice. This invariance is what allows integration over a fundamental domain on the norm-one
-surface, rather than a divergent sum over infinitely many generators of each ideal.
+For positive parameters, the coordinatewise square-root dilation identifies this Gaussian with the
+standard Euclidean Schwartz Gaussian. Its sum over any discrete lattice converges absolutely, and
+the resulting theta series is continuous on the positive parameters
+({forward (full := TauCeti.LFunctions.continuousAt_latticeTheta)}`continuousAt_latticeTheta`), being
+dominated by its value at any smaller positive parameter
+({forward (full := TauCeti.LFunctions.norm_latticeTheta_le)}`norm_latticeTheta_le`). The sum
+$`\operatorname{latticeTheta}(L, y)` is invariant under the parameter action of a unit when $`L` is
+an ideal lattice. This invariance is what allows integration over a fundamental domain on the
+norm-one surface, rather than a divergent sum over infinitely many generators of each ideal.
 
-The construction uses `SchwartzMap.gaussian` and `ZLattice.summable_poisson_left`; it does not
-introduce another generic Euclidean Gaussian or a theta function on the upper half-plane.
+The construction uses {name}`SchwartzMap.gaussian` and {name}`ZLattice.summable_poisson_left`; it
+does not introduce another generic Euclidean Gaussian or a theta function on the upper half-plane.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§3 and 5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§3 and 5.
 -/
 
 public section
@@ -68,8 +74,8 @@ theorem archGaussian_re_pos (y : realSpace K) (x : mixedSpace K) :
 theorem archGaussian_im (y : realSpace K) (x : mixedSpace K) :
     (archGaussian y x).im = 0 := (rfl)
 
-/-- Multiplying the argument by `a` scales each Gaussian parameter by the squared local
-absolute value of `a`. -/
+/-- Multiplying the argument by {lean}`a` scales each Gaussian parameter by the squared local
+absolute value of {lean}`a`. -/
 theorem archGaussian_mul (y : realSpace K) (a x : mixedSpace K) :
     archGaussian y (a * x) = archGaussian (fun w ↦ normAtPlace w a ^ 2 * y w) x := by
   simp only [archGaussian_apply, map_mul, mul_pow]
@@ -85,8 +91,8 @@ theorem archGaussian_unit_smul (u : (𝓞 K)ˣ) (y : realSpace K) (x : mixedSpac
   simp [unitScale_apply, normAtPlace_apply]
 
 open scoped Classical in
-/-- Coordinatewise dilation by `√(y w)` on the mixed space. Positivity makes it invertible;
-its Euclidean Gaussian is the Gaussian at the parameter `y`. -/
+/-- Coordinatewise dilation by $`\sqrt{y w}` on the mixed space. Positivity makes it invertible;
+its Euclidean Gaussian is the Gaussian at the parameter {lean}`y`. -/
 def archGaussianDilation (y : realSpace K) (hy : ∀ w, 0 < y w) :
     mixedSpace K ≃L[ℝ] mixedSpace K :=
   let a := mixedSpaceOfRealSpace (fun w ↦ √(y w))
@@ -102,22 +108,23 @@ theorem archGaussianDilation_apply (y : realSpace K) (hy : ∀ w, 0 < y w)
     archGaussianDilation y hy x = mixedSpaceOfRealSpace (fun w ↦ √(y w)) * x := by
   simp [archGaussianDilation]
 
-/-- The dilation multiplies the squared absolute value at `w` by `y w`. -/
+/-- The dilation multiplies the squared absolute value at {lean}`w` by {lean}`y w`. -/
 theorem normAtPlace_archGaussianDilation_sq (y : realSpace K) (hy : ∀ w, 0 < y w)
     (x : mixedSpace K) (w : InfinitePlace K) :
     normAtPlace w (archGaussianDilation y hy x) ^ 2 = y w * normAtPlace w x ^ 2 := by
   rw [archGaussianDilation_apply, map_mul,
     normAtPlace_mixedSpaceOfRealSpace (Real.sqrt_nonneg _), mul_pow, Real.sq_sqrt (hy w).le]
 
-/-- The Gaussian at the parameter `y` is the Gaussian at the constant parameter `1` after the
-square-root dilation by `y`. -/
+/-- The Gaussian at the parameter {lean}`y` is the Gaussian at the constant parameter $`1` after the
+square-root dilation by {lean}`y`. -/
 theorem archGaussian_one_archGaussianDilation (y : realSpace K) (hy : ∀ w, 0 < y w)
     (x : mixedSpace K) : archGaussian 1 (archGaussianDilation y hy x) = archGaussian y x := by
   simp only [archGaussian_apply, normAtPlace_archGaussianDilation_sq, Pi.one_apply, one_mul]
 
 variable (K) in
-/-- The one-parameter Gaussian `exp (-π t ⟨x, x⟩)` of the Euclidean pairing `mixedInner`. It is
-the archimedean Gaussian at the constant parameter `t` (`archGaussian_const`). -/
+/-- The one-parameter Gaussian $`\exp(-\pi t \langle x, x \rangle)` of the Euclidean pairing
+{name}`mixedInner`. It is the archimedean Gaussian at the constant parameter {lean}`t`
+({forward}`archGaussian_const`). -/
 def mixedGaussian (t : ℝ) (x : mixedSpace K) : ℂ :=
   ↑(Real.exp (-Real.pi * (t * mixedInner K x x)))
 
@@ -143,7 +150,7 @@ theorem archGaussian_const (t : ℝ) (x : mixedSpace K) :
     archGaussian (fun _ ↦ t) x = mixedGaussian K t x := by
   rw [archGaussian_apply, mixedGaussian_apply, ← Finset.mul_sum, ← mixedInner_self_eq_sum]
 
-/-- At the constant parameter `1`, the Gaussian uses the Euclidean mixed-space pairing. -/
+/-- At the constant parameter $`1`, the Gaussian uses the Euclidean mixed-space pairing. -/
 theorem archGaussian_one (x : mixedSpace K) :
     archGaussian (1 : realSpace K) x = ↑(Real.exp (-Real.pi * mixedInner K x x)) := by
   simpa only [Pi.one_def, mixedGaussian_apply, one_mul] using archGaussian_const (K := K) 1 x
@@ -212,8 +219,9 @@ theorem continuous_archGaussian (x : mixedSpace K) :
   simp only [archGaussian_apply]
   fun_prop
 
-/-- The theta kernel of a lattice at a parameter with one coordinate per infinite place.
-Its defining series converges when `L` is discrete and all the coordinates of `y` are positive. -/
+/-- The theta kernel of a lattice at a parameter with one coordinate per infinite place. Its
+defining series converges when {lean}`L` is discrete and all the coordinates of {lean}`y` are
+positive. -/
 def latticeTheta (L : Submodule ℤ (mixedSpace K)) (y : realSpace K) : ℂ :=
   ∑' x : L, archGaussian y x
 
@@ -221,8 +229,8 @@ theorem latticeTheta_def (L : Submodule ℤ (mixedSpace K)) (y : realSpace K) :
     latticeTheta L y = ∑' x : L, archGaussian y x := (rfl)
 
 /-- The archimedean Gaussian is not summable over a non-discrete lattice: it is continuous with
-value `1` at `0`, so summability would make `0` isolated
-(`Filter.Tendsto.isOpen_singleton_of_cofinite`). -/
+value $`1` at $`0`, so summability would make $`0` isolated
+({name}`Filter.Tendsto.isOpen_singleton_of_cofinite`). -/
 theorem not_summable_archGaussian_of_not_discreteTopology (L : Submodule ℤ (mixedSpace K))
     (hL : ¬ DiscreteTopology L) (y : realSpace K) : ¬ Summable fun x : L ↦ archGaussian y x := by
   intro hs
@@ -231,13 +239,13 @@ theorem not_summable_archGaussian_of_not_discreteTopology (L : Submodule ℤ (mi
   simp only [archGaussian_apply]
   fun_prop
 
-/-- The theta series of a non-discrete lattice is `0`, by the convention for non-summable
+/-- The theta series of a non-discrete lattice is $`0`, by the convention for non-summable
 series. -/
 theorem latticeTheta_eq_zero_of_not_discreteTopology (L : Submodule ℤ (mixedSpace K))
     (hL : ¬ DiscreteTopology L) (y : realSpace K) : latticeTheta L y = 0 :=
   tsum_eq_zero_of_not_summable (not_summable_archGaussian_of_not_discreteTopology L hL y)
 
-/-- The zero lattice point supplies the constant term `1`. -/
+/-- The zero lattice point supplies the constant term $`1`. -/
 theorem latticeTheta_eq_one_add (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     (y : realSpace K) (hy : ∀ w, 0 < y w) :
     latticeTheta L y = 1 + ∑' x : {x : L // x ≠ 0}, archGaussian y x := by
@@ -250,7 +258,7 @@ theorem latticeTheta_eq_one_add (L : Submodule ℤ (mixedSpace K)) [DiscreteTopo
   exact e.tsum_eq (fun x ↦ archGaussian y (x : L))
 
 /-- The theta series is dominated by its value at any smaller positive parameter; for a discrete
-lattice that value is a positive real number, and for a non-discrete one both sides are `0`. -/
+lattice that value is a positive real number, and for a non-discrete one both sides are $`0`. -/
 theorem norm_latticeTheta_le (L : Submodule ℤ (mixedSpace K))
     {y y' : realSpace K} (hy' : ∀ w, 0 < y' w) (h : ∀ w, y' w ≤ y w) :
     ‖latticeTheta L y‖ ≤ ‖latticeTheta L y'‖ := by

@@ -7,12 +7,15 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.Counting.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugation of height-counting functions
 
-Using the rectangular `zeroCount`, we show that
-`AnalyticLFunctionData.symmetricZeroCountingFunction` is twice the upper-half-plane count
-when positive divisor multiplicities are conjugation invariant and vanish on the real segment.
+Using the rectangular {name (full := TauCeti.zeroCount)}`zeroCount`, we show that
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.symmetricZeroCountingFunction)}`AnalyticLFunctionData.symmetricZeroCountingFunction`
+is twice the upper-half-plane count when positive divisor multiplicities are conjugation invariant
+and vanish on the real segment.
 
 For the zeta-function counting convention, see Titchmarsh, *The Theory of the Riemann
 Zeta-Function*, 2nd ed., §9.2.
@@ -25,7 +28,7 @@ open scoped ComplexConjugate
 
 namespace TauCeti.LFunctions.AnalyticLFunctionData
 
-/-- The `symmetricZeroCountingFunction` is twice the upper-half-plane count if the positive
+/-- The {name}`symmetricZeroCountingFunction` is twice the upper-half-plane count if the positive
 divisor multiplicity of each point in the upper rectangle agrees with that of its conjugate
 and the real segment has no positive divisor multiplicities. -/
 theorem symmetricZeroCountingFunction_eq_two_mul_zeroCountingFunction

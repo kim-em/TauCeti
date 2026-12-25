@@ -12,17 +12,25 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SplitPrimes
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 import TauCeti.NumberTheory.NumberField.CMField.ConjugateFactor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Places of the level factor in a cyclotomic host
 
-The places containing the integral level factor `πN` index the scalar translations used
-in ramification conditions on source forms. The congruence of `N` forces residue degree one,
-and `πN * conj πN = N` selects exactly half of the primes above `N`.
+The places containing the integral level factor
+{forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`πN` index the scalar translations used
+in ramification conditions on source forms. The congruence of $`N` forces residue degree one, and
+$`\pi N \cdot \operatorname{conj}(\pi N) = N` selects exactly half of the primes above $`N`.
 
-The level-place convention and count are those of `New.Data.piNPlaces` and
-`New.Data.card_piNPlaces` in `grh/src/New/UpperBound/Objects/Columns.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The level-place convention and count are those of [New.Data.piNPlaces][Columns-593] and
+the source's lemma counting them in [grh/src/New/UpperBound/Objects/Columns.lean][Columns] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[Columns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean
+[Columns-593]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean#L593
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -37,20 +45,20 @@ variable {P : Parameters} {C : ℝ≥0} {x : ℕ} (D : AdmissibleData P C x)
 
 local notation "E" => P.hostField (22 * D.e)
 
-/-- The finite places containing the integral level factor `πN`. -/
+/-- The finite places containing the integral level factor {name}`πN`. -/
 def levelPrimePlaces : Finset (HeightOneSpectrum (𝓞 E)) := by
   classical
   letI : Fact D.N.Prime := ⟨D.prime_N⟩
   exact (heightOneSpectrumPrimesOverFinset E D.N).filter (fun w ↦ D.πN ∈ w.asIdeal)
 
-/-- An ideal of the host containing the level factor `πN` also contains the rational level
-prime `N`. -/
+/-- An ideal of the host containing the level factor {name}`πN` also contains the rational level
+prime {name}`N`. -/
 theorem natCast_levelPrime_mem_of_πN_mem {I : Ideal (𝓞 E)}
     (h : D.πN ∈ I) : (D.N : 𝓞 E) ∈ I := by
   rw [← D.πN_mul_conj]
   exact I.mul_mem_right _ h
 
-/-- A place belongs to the level factor exactly when its prime ideal contains `πN`. -/
+/-- A place belongs to the level factor exactly when its prime ideal contains {name}`πN`. -/
 @[simp] theorem mem_levelPrimePlaces_iff {w : HeightOneSpectrum (𝓞 E)} :
     w ∈ D.levelPrimePlaces ↔ D.πN ∈ w.asIdeal := by
   classical
@@ -84,7 +92,7 @@ def levelPrimeResidueEquiv (w : D.levelPrimePlaces) : ZMod D.N ≃+* (𝓞 E ⧸
   haveI := D.liesOver_of_mem_levelPrimePlaces w.property
   exact w.val.asIdeal.zmodEquivQuotientOfNcardPrimesOverEqFinrank D.ncard_primesOver_levelPrime
 
-/-- Each place of the level factor has residue-field cardinality `N`. -/
+/-- Each place of the level factor has residue-field cardinality {name}`N`. -/
 theorem absNorm_eq_of_mem_levelPrimePlaces {w : HeightOneSpectrum (𝓞 E)}
     (hw : w ∈ D.levelPrimePlaces) : absNorm w.asIdeal = D.N := by
   have := D.liesOver_of_mem_levelPrimePlaces hw

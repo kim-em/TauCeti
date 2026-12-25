@@ -10,34 +10,42 @@ public import TauCeti.NumberTheory.LSeries.BoundaryConvergence.StepCorrection
 import TauCeti.Analysis.LaplaceTransform.UniformStep
 import TauCeti.Analysis.SpecialFunctions.Log.Base
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.LaplaceBridge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-constant Dirichlet series and uniform step transforms
 
-For an integer base `b > 1` and a sequence `c : ℕ → ℂ`, the `b`-adic block-constant sequence
-`n ↦ c (Nat.log b n)` satisfies `Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊` (`Real.natLog_natFloor_exp`),
-so the exponential step function `t ↦ c (Nat.log b ⌊exp t⌋₊)` agrees everywhere with the uniform
-step function `t ↦ c ⌊t / log b⌋₊`:
+For an integer base $`b > 1` and a sequence $`c : \mathbb{N} \to \mathbb{C}`, the $`b`-adic
+block-constant sequence `n ↦ c (Nat.log b n)` satisfies `Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊`
+({name}`Real.natLog_natFloor_exp`), so the exponential step function `t ↦ c (Nat.log b ⌊exp t⌋₊)`
+agrees everywhere with the uniform step function $`t \mapsto c \lfloor t / \log b\rfloor_+`:
 
-* when `c` is bounded and `0 < re z`, `LSeries (fun n ↦ c (Nat.log b n)) (z + 1) +
-  stepCorrection (fun n ↦ c (Nat.log b n)) z` equals
-  `(∫ u in 0..log b, exp (-z * u)) * ∑' k, c k * exp (-log b * z) ^ k`
-  (`LSeries_natLog_add_stepCorrection`);
-* at cutoffs `b ^ K - 1`, the ordered harmonic partial sum plus the step correction at `z = 0`
-  equals `log b * ∑ k ∈ range K, c k` (`sum_Icc_natLog_div_add_stepCorrectionTerm`);
-* a disc-algebra power series `(c, P)` transfers directly to a continuous boundary extension of
-  `LSeries (fun n ↦ c (Nat.log b n))` on `1 ≤ re s` (`exists_continuousOn_LSeries_natLog`), while
-  unbounded partial sums `∑ k ∈ range K, c k` yield unbounded real harmonic sums
-  (`unbounded_sum_Icc_natLog_div`).
+* when $`c` is bounded and $`0 < \operatorname{re} z`,
+  `LSeries (fun n ↦ c (Nat.log b n)) (z + 1) + stepCorrection (fun n ↦ c (Nat.log b n)) z` equals
+  $`\left(\int_{0}^{\log b} \exp(-z u)\,du\right) \cdot \sum_{k} c(k) \exp(-\log b \cdot z)^k`
+  ({forward (full := TauCeti.LSeries.LSeries_natLog_add_stepCorrection)}`LSeries_natLog_add_stepCorrection`);
+* at cutoffs $`b^K - 1`, the ordered harmonic partial sum plus the step correction at $`z = 0`
+  equals $`\log b \cdot \sum_{k \in \operatorname{range} K} c(k)`
+  ({forward (full := TauCeti.LSeries.sum_Icc_natLog_div_add_stepCorrectionTerm)}`sum_Icc_natLog_div_add_stepCorrectionTerm`);
+* a disc-algebra power series $`(c, P)` transfers directly to a continuous boundary extension of
+  `LSeries (fun n ↦ c (Nat.log b n))` on $`1 \le re s`
+  ({forward (full := TauCeti.LSeries.exists_continuousOn_LSeries_natLog)}`exists_continuousOn_LSeries_natLog`),
+  while unbounded partial sums $`\sum_{k \in \operatorname{range} K} c(k)` yield unbounded real
+  harmonic sums
+  ({forward (full := TauCeti.LSeries.unbounded_sum_Icc_natLog_div)}`unbounded_sum_Icc_natLog_div`).
 
 ## Main results
 
-* `TauCeti.LSeries.LSeries_natLog_add_stepCorrection`: Laplace–Dirichlet bridge for block
+* {forward}`TauCeti.LSeries.LSeries_natLog_add_stepCorrection`: Laplace–Dirichlet bridge for block
   coefficients.
-* `TauCeti.LSeries.sum_Icc_natLog_div_add_stepCorrectionTerm`: partial-sum identity at powers
-  of `b`.
-* `TauCeti.LSeries.exists_continuousOn_LSeries_natLog`: disc-algebra transfer to `1 ≤ re s`.
-* `TauCeti.LSeries.unbounded_sum_Icc_natLog_div`: unboundedness of real ordered harmonic sums.
+* {forward}`TauCeti.LSeries.sum_Icc_natLog_div_add_stepCorrectionTerm`: partial-sum identity at
+  powers of $`b`.
+* {forward}`TauCeti.LSeries.exists_continuousOn_LSeries_natLog`: disc-algebra transfer to
+  $`1 \le re s`.
+* {forward}`TauCeti.LSeries.unbounded_sum_Icc_natLog_div`: unboundedness of real ordered harmonic
+  sums.
 -/
 
 public section
@@ -55,10 +63,10 @@ private theorem LSeries_natLog_add_stepCorrection_eq_integral (b : ℕ) {c : ℕ
   rw [← integral_floor_exp_mul_cexp_neg_mul (fun n _ ↦ hbound (Nat.log b n)) hz]
   simp_rw [Real.natLog_natFloor_exp]
 
-/-- **Laplace–Dirichlet bridge for `b`-adic block coefficients.** For an integer base `b > 1`,
-a bounded sequence `c : ℕ → ℂ`, and `0 < re z`, the shifted Dirichlet series of
-`n ↦ c (Nat.log b n)` plus its step correction equals
-`(∫ u in 0..log b, exp (-z * u)) * ∑' k, c k * exp (-log b * z) ^ k`. -/
+/-- *Laplace–Dirichlet bridge for {lean}`b`-adic block coefficients.* For an integer base $`b > 1`,
+a bounded sequence $`c : \mathbb{N} \to \mathbb{C}`, and {lean}`0 < re z`, the shifted Dirichlet
+series of `n ↦ c (Nat.log b n)` plus its step correction equals
+$`\left(\int_{0}^{\log b} \exp(-z u)\,du\right) \cdot \sum_{k} c(k) \exp(-\log b \cdot z)^k`. -/
 theorem LSeries_natLog_add_stepCorrection {b : ℕ} (hb : 1 < b) {c : ℕ → ℂ} {M : ℝ}
     (hbound : ∀ n, ‖c n‖ ≤ M) {z : ℂ} (hz : 0 < z.re) :
     LSeries (fun n ↦ c (Nat.log b n)) (z + 1) +
@@ -69,10 +77,10 @@ theorem LSeries_natLog_add_stepCorrection {b : ℕ} (hb : 1 < b) {c : ℕ → �
   rw [LSeries_natLog_add_stepCorrection_eq_integral b hbound hz,
     integral_floor_div_mul_cexp_neg_mul hbound hlogb hz]
 
-/-- **Partial-sum identity for `b`-adic block coefficients at powers of `b`.** For an integer
-base `b > 1`, any sequence `c : ℕ → ℂ`, and every `K : ℕ`, the ordered harmonic partial sum up to
-`b ^ K - 1` plus the corresponding partial sum of the step correction at `z = 0` equals
-`log b * ∑ k ∈ range K, c k`. -/
+/-- *Partial-sum identity for {lean}`b`-adic block coefficients at powers of {lean}`b`.* For an
+integer base $`b > 1`, any sequence $`c : \mathbb{N} \to \mathbb{C}`, and every $`K : \mathbb{N}`,
+the ordered harmonic partial sum up to $`b^K - 1` plus the corresponding partial sum of the step
+correction at $`z = 0` equals $`\log b \cdot \sum_{k \in \operatorname{range} K} c(k)`. -/
 theorem sum_Icc_natLog_div_add_stepCorrectionTerm {b : ℕ} (hb : 1 < b) (c : ℕ → ℂ) (K : ℕ) :
     (∑ n ∈ Finset.Icc 1 (b ^ K - 1), c (Nat.log b n) / (n : ℂ)) +
         ∑ n ∈ Finset.range (b ^ K),
@@ -89,12 +97,13 @@ theorem sum_Icc_natLog_div_add_stepCorrectionTerm {b : ℕ} (hb : 1 < b) (c : �
   simp_rw [hlog_eq, Nat.sub_add_cancel hpow_pos, Real.natLog_natFloor_exp] at hL
   exact hL.symm.trans (intervalIntegral_floor_div c hlogb K)
 
-/-- **Transfer of a disc-algebra power series to a `b`-adic block Dirichlet series.** Given an
-integer base `b > 1` and a bounded sequence `c : ℕ → ℂ` whose power series `∑' n, c n * w ^ n`
-has a continuous extension `P` to the closed unit disc `‖w‖ ≤ 1`, the block Dirichlet series with
-coefficients `a n = c (Nat.log b n)` admits a function `F : ℂ → ℂ` continuous on
-`{s | 1 ≤ s.re}` and holomorphic on `{s | 1 < s.re}` satisfying `LSeriesHasSum a s (F s)` for
-`1 < s.re`. -/
+/-- *Transfer of a disc-algebra power series to a {lean}`b`-adic block Dirichlet series.* Given an
+integer base $`b > 1` and a bounded sequence $`c : \mathbb{N} \to \mathbb{C}` whose power series
+$`\sum_{n} c(n) w^n` has a continuous extension {lean}`P` to the closed unit disc $`\|w\| \le 1`,
+the block Dirichlet series with coefficients `a n = c (Nat.log b n)` admits a function
+$`F : \mathbb{C} \to \mathbb{C}` continuous on {lean}`{s : ℂ | 1 ≤ s.re}` and holomorphic on
+{lean}`{s : ℂ | 1 < s.re}` satisfying $`\operatorname{LSeriesHasSum}(a, s, F(s))` for
+$`1 < \operatorname{re} s`. -/
 theorem exists_continuousOn_LSeries_natLog {b : ℕ} (hb : 1 < b) {c : ℕ → ℂ} {M : ℝ} {P : ℂ → ℂ}
     (hc_bound : ∀ n, ‖c n‖ ≤ M) (hP_cont : ContinuousOn P (closedBall 0 1))
     (hP_sum : ∀ w : ℂ, ‖w‖ < 1 → HasSum (fun n ↦ c n * w ^ n) (P w)) :
@@ -139,10 +148,10 @@ theorem exists_continuousOn_LSeries_natLog {b : ℕ} (hb : 1 < b) {c : ℕ → �
       exact eq_sub_of_add_eq hlap
     exact hFeq ▸ hsumm.LSeriesHasSum
 
-/-- **Unboundedness of ordered harmonic partial sums for `b`-adic block coefficients.** For an
-integer base `b > 1` and a bounded real sequence `c : ℕ → ℝ` whose partial sums `∑ k ∈ range K, c k`
-are unbounded above, the real ordered harmonic partial sums `∑ n ∈ Icc 1 N, c (Nat.log b n) / n`
-are also unbounded above. -/
+/-- *Unboundedness of ordered harmonic partial sums for {lean}`b`-adic block coefficients.* For an
+integer base $`b > 1` and a bounded real sequence $`c : \mathbb{N} \to \mathbb{R}` whose partial
+sums $`\sum_{k \in \operatorname{range} K} c(k)` are unbounded above, the real ordered harmonic
+partial sums `∑ n ∈ Icc 1 N, c (Nat.log b n) / n` are also unbounded above. -/
 theorem unbounded_sum_Icc_natLog_div {b : ℕ} (hb : 1 < b) {c : ℕ → ℝ} {M : ℝ}
     (hc_bound : ∀ n, |c n| ≤ M) (hc_unb : ∀ B : ℝ, ∃ K : ℕ, B ≤ ∑ k ∈ Finset.range K, c k) :
     ∀ B : ℝ, ∃ N : ℕ, B ≤ ∑ n ∈ Finset.Icc 1 N, c (Nat.log b n) / (n : ℝ) := by

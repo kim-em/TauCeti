@@ -8,16 +8,21 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FrameMass
 public import TauCeti.NumberTheory.NumberField.Discriminant.Archimedean
 
+set_option doc.verso true
+
 /-!
 # The frame-mass bound at the one-sided prime-sum scales
 
 After the archimedean factors cancel in the rank product of successive mass ratios, the
 geometric tail of the logarithmic Euler errors and the level correction fit within a
-single error budget. This gives the comparison with loss at most `1 + b⁻⁹`.
+single error budget. This gives the comparison with loss at most $`1 + b^{-9}`.
 
-The comparison follows `New.Data.prod_frameMass_mul_le` in
-`grh/src/New/Spanning/Unfolding/FrameMass.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The comparison follows the source's frame-mass product comparison lemma in
+[grh/src/New/Spanning/Unfolding/FrameMass.lean][FrameMass] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[FrameMass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -126,9 +131,9 @@ private theorem eulerFactors_mul_levelCorrection_le {q b : ℝ} {f k r : ℕ} {L
       rwa [he] at h
 
 /-- The frame-mass comparison with the level correction. The consecutive mass formula is an
-input, with `L j` the Euler factor at rank `j + 1`. If the starting rank is at least `x^5 / 2`,
-the number of infinite places is at most `x^12`, and `log b ≤ x`, then the product of the
-Euler factors and the level correction cost at most `1 + b⁻⁹`. -/
+input, with $`L(j)` the Euler factor at rank $`j + 1`. If the starting rank is at least $`x^5 / 2`,
+the number of infinite places is at most $`x^{12}`, and {lean}`log b ≤ x`, then the product of the
+Euler factors and the level correction cost at most $`1 + b^{-9}`. -/
 theorem prod_hermitianFrameMass_mul_le_of_mass_ratios {K : Type*} [Field K] [NumberField K]
     [IsTotallyComplex K] {δ : 𝓞 K} (hδ : differentIdeal ℤ (𝓞 K) = Ideal.span {δ})
     {x b N : ℝ} {k r : ℕ} {mass L : ℕ → ℝ} (hkr : k ≤ r) (hmass : 0 ≤ mass k)

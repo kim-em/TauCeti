@@ -9,22 +9,34 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Nat.Factorial.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithmic jet sizes and the sum over directions
 
-A derivative of order `j` contributes the logarithm of `j!` plus `j` times the
+A derivative of order $`j` contributes the logarithm of $`j!` plus $`j` times the
 logarithmic scale. In a comparison of covolumes this size is offset by a prime sum,
 which measures divisibility. We bound the resulting sum over the directions and
 show how a subset of directions of large weight supplies a lower bound for the
 main amount, without requiring a lower bound for the prime sums.
 
-The definitions follow `New.Data.jetSize` and `New.Data.directionAmount` in
-`grh/src/New/Reduction/Data/AdmissibleData.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`. The jet interval bound, the direction bounds,
-and the rank-scaled lower bound adapt `New.Data.jetSize_mem_Icc`,
-`New.Data.directionAmount_mem_Icc`, and `New.Data.le_mainAmount`, respectively, from
-`grh/src/New/Reduction/PrimeSums.lean` at the same commit.
+The definitions follow [New.Data.jetSize][AdmissibleData-259] and
+[New.Data.directionAmount][AdmissibleData-264] in
+[grh/src/New/Reduction/Data/AdmissibleData.lean][AdmissibleData] of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The jet interval bound, the direction
+bounds, and the rank-scaled lower bound adapt [New.Data.jetSize\_mem\_Icc][PrimeSums-235],
+[New.Data.directionAmount\_mem\_Icc][PrimeSums-267], and [New.Data.le\_mainAmount][PrimeSums-289],
+respectively, from [grh/src/New/Reduction/PrimeSums.lean][PrimeSums] at the same commit.
+
+[AdmissibleData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[AdmissibleData-259]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L259
+[AdmissibleData-264]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L264
+[PrimeSums-235]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L235
+[PrimeSums-267]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L267
+[PrimeSums-289]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L289
 -/
 
 public section
@@ -34,7 +46,7 @@ open scoped Nat
 
 namespace TauCeti.OneSidedBound
 
-/-- The logarithmic size charged to a derivative of order `j` at scale `exp c`. -/
+/-- The logarithmic size charged to a derivative of order {lean}`j` at scale {lean}`exp c`. -/
 noncomputable def jetSize (c : ℝ) (j : ℕ) : ℝ := log (j ! : ℝ) + j * c
 
 /-- The factorial term and the logarithmic scale in the jet size. -/
@@ -44,7 +56,7 @@ theorem jetSize_def (c : ℝ) (j : ℕ) : jetSize c j = log (j ! : ℝ) + j * c 
 @[simp] theorem jetSize_zero (c : ℝ) : jetSize c 0 = 0 := by
   simp [jetSize_def]
 
-/-- For orders at most `b²`, the logarithm of the factorial costs at most `2j log b`. -/
+/-- For orders at most $`b^2`, the logarithm of the factorial costs at most $`2j \log b`. -/
 theorem jetSize_le {c b : ℝ} {j : ℕ} (hj : (j : ℝ) ≤ b ^ 2) :
     jetSize c j ≤ j * (c + 2 * log b) := by
   rcases eq_or_ne j 0 with rfl | hj₀
@@ -60,14 +72,14 @@ theorem jetSize_le {c b : ℝ} {j : ℕ} (hj : (j : ℝ) ≤ b ^ 2) :
   rw [jetSize_def, mul_add]
   linarith
 
-/-- The jet size is at most `25 j log b` for orders `j ≤ b²` when the logarithmic scale
-is at most `23 log b`. -/
+/-- The jet size is at most $`25 j \log b` for orders $`j \le b^2` when the logarithmic scale
+is at most $`23 \log b`. -/
 theorem jetSize_le_twentyFive_mul_log {c b : ℝ} {j : ℕ} (hj : (j : ℝ) ≤ b ^ 2)
     (hc : c ≤ 23 * log b) : jetSize c j ≤ 25 * j * log b := by
   linarith only [jetSize_le (c := c) hj, mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg j)]
 
-/-- Bounds for the jet size for orders `j ≤ b²` when the logarithmic scale is between
-`20 log b` and `23 log b`. -/
+/-- Bounds for the jet size for orders $`j \le b^2` when the logarithmic scale is between
+$`20 \log b` and $`23 \log b`. -/
 theorem jetSize_mem_Icc {c b : ℝ} {j : ℕ} (hj : (j : ℝ) ≤ b ^ 2)
     (hc₁ : 20 * log b ≤ c) (hc₂ : c ≤ 23 * log b) :
     jetSize c j ∈ Icc (20 * j * log b) (25 * j * log b) := by
@@ -75,15 +87,15 @@ theorem jetSize_mem_Icc {c b : ℝ} {j : ℕ} (hj : (j : ℝ) ≤ b ^ 2)
   rw [jetSize_def]
   linarith [log_natCast_nonneg (j !), mul_le_mul_of_nonneg_left hc₁ (Nat.cast_nonneg j)]
 
-/-- The size remaining after subtracting a prime sum bounded by `j * l` is at least
-`j * (c - l)`. There is no restriction on the order of the jet. -/
+/-- The size remaining after subtracting a prime sum bounded by $`j \cdot l` is at least
+$`j \cdot (c - l)`. There is no restriction on the order of the jet. -/
 theorem mul_sub_le_jetSize_sub {c l P : ℝ} {j : ℕ} (hP : P ≤ j * l) :
     j * (c - l) ≤ jetSize c j - P := by
   rw [jetSize_def, mul_sub]
   linarith [log_natCast_nonneg (j !)]
 
-/-- The total logarithmic size of the jets, less their prime-sum contributions. Here `κ i`
-is the derivative order in direction `i` and `P i` is the prime sum at that order. -/
+/-- The total logarithmic size of the jets, less their prime-sum contributions. Here $`\kappa i`
+is the derivative order in direction $`i` and $`P(i)` is the prime sum at that order. -/
 noncomputable def directionAmount {ι : Type*} (s : Finset ι) (κ : ι → ℕ)
     (c : ℝ) (P : ι → ℝ) : ℝ :=
   ∑ i ∈ s, (jetSize c (κ i) - P i)
@@ -99,7 +111,7 @@ theorem directionAmount_def {ι : Type*} (s : Finset ι) (κ : ι → ℕ) (c : 
 
 /-- Any subset of directions gives a lower bound for the remaining size when the logarithmic
 scale dominates the prime-sum rate. Each unit of derivative order on the subset contributes
-at least `c - l`. -/
+at least $`c - l`. -/
 theorem sum_mul_sub_le_directionAmount {ι : Type*} {s t : Finset ι} {κ : ι → ℕ}
     {c l : ℝ} {P : ι → ℝ} (ht : t ⊆ s) (hl : l ≤ c)
     (hP : ∀ i ∈ s, P i ≤ κ i * l) :
@@ -113,9 +125,9 @@ theorem sum_mul_sub_le_directionAmount {ι : Type*} {s t : Finset ι} {κ : ι �
         (mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr hl)).trans
           (mul_sub_le_jetSize_sub (hP i hi))
 
-/-- Suppose `0 ≤ log b` and the logarithmic scale `c` is at most `23 log b`. If every derivative
-order is at most `b` and the prime sums are nonnegative, the total remaining size is at most
-`25 b log b` times the number of directions. -/
+/-- Suppose {lean}`0 ≤ log b` and the logarithmic scale {lean}`c` is at most $`23 \log b`. If every
+derivative order is at most {lean}`b` and the prime sums are nonnegative, the total remaining size
+is at most $`25 b \log b` times the number of directions. -/
 theorem directionAmount_le {ι : Type*} {s : Finset ι} {κ : ι → ℕ} {c b : ℝ}
     {P : ι → ℝ} (hlog : 0 ≤ log b) (hc : c ≤ 23 * log b)
     (hκ : ∀ i ∈ s, (κ i : ℝ) ≤ b) (hP : ∀ i ∈ s, 0 ≤ P i) :
@@ -136,9 +148,10 @@ theorem directionAmount_le {ι : Type*} {s : Finset ι} {κ : ι → ℕ} {c b :
       linarith only [hsize, mul_le_mul_of_nonneg_right (hκ i hi) hlog25]
     _ = _ := by rw [sum_const, nsmul_eq_mul]; ring
 
-/-- Suppose `b` is nonnegative, `c - l` is at least both `0` and `log b`, and each prime sum
-`P i` on `s` is at most `κ i * l`. A subset `t ⊆ s` of orders at least `b` then gives a
-lower bound of `b * T` for the total remaining size whenever `T ≤ t.card * log b`. -/
+/-- Suppose {lean}`b` is nonnegative, $`c - l` is at least both $`0` and {lean}`log b`, and each
+prime sum $`P(i)` on {lean}`s` is at most $`\kappa(i) \cdot l`. A subset $`t \subseteq s` of orders
+at least {lean}`b` then gives a lower bound of $`b \cdot T` for the total remaining size whenever
+{lean}`T ≤ t.card * log b`. -/
 theorem mul_le_directionAmount {ι : Type*} {s t : Finset ι} {κ : ι → ℕ} {c b T l : ℝ}
     {P : ι → ℝ} (ht : t ⊆ s) (hb : 0 ≤ b) (hc : max 0 (log b) ≤ c - l)
     (hκ : ∀ i ∈ t, b ≤ κ i) (hT : T ≤ t.card * log b)
@@ -156,8 +169,8 @@ theorem mul_le_directionAmount {ι : Type*} {s t : Finset ι} {κ : ι → ℕ} 
     _ ≤ _ := (mul_le_mul_of_nonneg_right hκsum hl).trans hsum
 
 /-- A bound on the product of the ranks converts the contribution of the large-weight
-subset into a lower bound for the main amount. The number of directions is `F * T`, and
-`a = x * b` is the unscaled derivative order. -/
+subset into a lower bound for the main amount. The number of directions is $`F \cdot T`, and
+$`a = x \cdot b` is the unscaled derivative order. -/
 theorem le_rank_mul_directionAmount {ι : Type*} {s t : Finset ι} {κ : ι → ℕ}
     {c rank : ℝ} {b T F x : ℕ} {P : ι → ℝ} (ht : t ⊆ s) (hc : 2 * log b ≤ c)
     (hκ : ∀ i ∈ t, b ≤ κ i) (hT : T ≤ t.card * log b)
@@ -175,8 +188,9 @@ theorem le_rank_mul_directionAmount {ι : Type*} {s t : Finset ι} {κ : ι → 
       mul_le_mul_of_nonneg_left hBT (by positivity)
     _ ≤ _ := mul_le_mul_of_nonneg_right hrank ((by positivity : 0 ≤ (b : ℝ) * T).trans hBT)
 
-/-- The scale separation and the lower bounds on the ranks pay for a factor `F` in the
-main-amount estimate, provided `F ≤ l` (where `l` is the logarithm of the larger cutoff). -/
+/-- The scale separation and the lower bounds on the ranks pay for a factor {lean}`F` in the
+main-amount estimate, provided $`F \le l` (where {lean}`l` is the logarithm of the larger cutoff).
+-/
 theorem mul_pow_five_le_mul_of_separated_scales {l F x m k : ℝ}
     (hl : 2 ≤ l) (hF : F ≤ l) (hx : l ^ 8 ≤ x) (hm : 0 ≤ m) (hm₂ : x ≤ m ^ 2)
     (hk : exp (-2) * x ^ 5 ≤ k) : F * x ^ 5 ≤ m * k := by

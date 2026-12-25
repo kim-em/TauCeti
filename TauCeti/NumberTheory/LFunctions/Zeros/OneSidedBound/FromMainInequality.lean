@@ -11,35 +11,53 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AtIntegerCutoffs
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Rate
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RealCutoff
 
+set_option doc.verso true
+
 /-!
 # From the aggregate prime-sum inequality to the signed remainder bound
 
 A bound for the total remainder over the cyclotomic places gives a one-sided bound at the
-initial cutoff. `AdmissibleData.totalRemainder_eq_primeRemainder` supplies the two-cutoff
-decomposition for admissible data. At the larger cutoff, both signed remainders are small by
-logarithmic decay. For the integer estimate it suffices to find one admissible datum at each
-large cutoff that satisfies the main inequality and the two logarithmic scale comparisons.
-Floor interpolation then yields the real estimate used in the nonvanishing criterion.
+initial cutoff. {forward}`TauCeti.OneSidedBound.AdmissibleData.totalRemainder_eq_primeRemainder`
+supplies the two-cutoff decomposition for admissible data. At the larger cutoff, both signed
+remainders are small by logarithmic decay. For the integer estimate it suffices to find one
+admissible datum at each large cutoff that satisfies the main inequality and the two logarithmic
+scale comparisons. Floor interpolation then yields the real estimate used in the nonvanishing
+criterion.
 
-The decomposition specializes `Parameters.totalRemainder_eq_primeRemainder` with the normalization
-of `New.Data.totalRemainder_eq` in `New/Reduction/PrimeSums.lean` of [lsernau/grh-lean][prime-sums]
-(revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The decomposition specializes
+{name}`TauCeti.OneSidedBound.Parameters.totalRemainder_eq_primeRemainder` with the normalization of
+[New.Data.totalRemainder\_eq][PrimeSums-177] in [New/Reduction/PrimeSums.lean][PrimeSums] of
+[lsernau/grh-lean][prime-sums] ([revision 72fead1][grh-commit], Apache 2.0,
+Copyright 2026 Anthropic, PBC).
 
 The scalar dictionary below gives names to the two scalar combinations of the main
-inequality: the error scale `f * a`, where `f` is the number of cyclotomic place labels
-and `a = x * b`, and the total remainder weighted by the chain length `2 ^ e`. These
-correspond to quantities of `New.Data` in
-`New/Reduction/{PrimeSums,Data/AdmissibleData}.lean` of [lsernau/grh-lean][prime-sums]
-(Apache 2.0, Copyright 2026 Anthropic, PBC): `errorScale * (log b) ^ 3` is
-ShortProof's `errorUnit`, and `weightedTotalRemainder` is `m * rem` with
-`m = 2 ^ e`, where `rem` is the total remainder.
+inequality: the error scale $`f \cdot a`, where $`f` is the number of cyclotomic place labels
+and $`a = x \cdot b`, and the total remainder weighted by the chain length $`2^e`. These
+correspond to quantities of [New.Data][AdmissibleData-77] in
+[New/Reduction/PrimeSums.lean][PrimeSums] and
+[New/Reduction/Data/AdmissibleData.lean][AdmissibleData] of [lsernau/grh-lean][prime-sums]
+(Apache 2.0, Copyright 2026 Anthropic, PBC):
+{forward}`TauCeti.OneSidedBound.AdmissibleData.errorScale` times $`(\log b)^3` is
+ShortProof's [errorUnit][AdmissibleData-255], and
+{forward}`TauCeti.OneSidedBound.AdmissibleData.weightedTotalRemainder` is
+$`m \cdot \mathrm{rem}` with $`m = 2^e`, where $`\mathrm{rem}` is the total remainder.
 
-This deduction corresponds to `New.Data.primeRemainder_le`,
-`New.eventually_primeRemainder_natCast_le` and `New.eventually_primeRemainder_le_rpow` in
-[lsernau/grh-lean, `New/Reduction/OneSidedBound.lean`][short-proof].
+This deduction corresponds to [New.Data.primeRemainder\_le][OneSidedBound-33],
+[New.eventually\_primeRemainder\_natCast\_le][OneSidedBound-125] and
+[New.eventually\_primeRemainder\_le\_rpow][OneSidedBound-200] in
+[lsernau/grh-lean, New/Reduction/OneSidedBound.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
 [prime-sums]: https://github.com/lsernau/grh-lean/tree/72fead1/grh
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[PrimeSums-177]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L177
+[AdmissibleData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean
+[AdmissibleData-77]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L77
+[AdmissibleData-255]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L255
+[OneSidedBound-33]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33
+[OneSidedBound-125]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L125
+[OneSidedBound-200]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200
 -/
 
 public section
@@ -50,16 +68,16 @@ open scoped NNReal
 namespace TauCeti.OneSidedBound
 
 /-- The main inequality on a datum bounds its total remainder times the chain length
-by `f * (x * b) * (log b)^5`, where `f` is the number of cyclotomic place labels. -/
+by $`f \cdot (x \cdot b) \cdot (\log b)^5`, where $`f` is the number of cyclotomic place labels. -/
 abbrev AdmissibleData.MainInequality {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) : Prop :=
   (2 : ℝ) ^ D.e *
       P.totalRemainder (22 * D.e) D.bPlaces (x * D.b) ((x : ℝ) * D.b) x D.x₁ ≤
     (Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ : ℝ) * ((x : ℝ) * D.b) * log D.b ^ 5
 
-/-- At order `x * D.b`, the total remainder of admissible data is the sum of the signed
-`q₀`-progression difference at `x` and `D.x₁` over the `b`-places and the modulus-one
-remainder at `D.x₁` over the class-one places, scaled by the order. -/
+/-- At order {lean}`x * D.b`, the total remainder of admissible data is the sum of the signed
+$`q_0`-progression difference at {lean}`x` and {lean}`D.x₁` over the $`b`-places and the modulus-one
+remainder at {lean}`D.x₁` over the class-one places, scaled by the order. -/
 theorem AdmissibleData.totalRemainder_eq_primeRemainder {P : Parameters} {vacuumBound : ℝ≥0}
     {x : ℕ} (D : AdmissibleData P vacuumBound x) :
     P.totalRemainder (22 * D.e) D.bPlaces (x * D.b) ((x : ℝ) * D.b) x D.x₁ =
@@ -75,9 +93,9 @@ theorem AdmissibleData.totalRemainder_eq_primeRemainder {P : Parameters} {vacuum
   exact P.totalRemainder_eq_primeRemainder D.bPlaces_class (by positivity)
     (Nat.cast_pos.mpr D.x_pos) (Nat.cast_pos.mpr D.x₁_pos) hcut
 
-/-- The error scale `f * a` of the data, where `f` is the number of cyclotomic place
-labels and `a = x * b`. The unit of loss per dimension is
-`errorScale * (log b) ^ 3`. -/
+/-- The error scale $`f \cdot a` of the data, where $`f` is the number of cyclotomic place
+labels and $`a = x \cdot b`. The unit of loss per dimension is
+$`\operatorname{errorScale} \cdot (\log b)^3`. -/
 noncomputable def AdmissibleData.errorScale {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) : ℝ :=
   (Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ : ℝ) * ((x : ℝ) * D.b)
@@ -88,15 +106,15 @@ theorem AdmissibleData.errorScale_def {P : Parameters} {vacuumBound : ℝ≥0} {
     D.errorScale = (Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ : ℝ) * ((x : ℝ) * D.b) :=
   (rfl)
 
-/-- The place count `f` of the error scale is the totient of the cyclotomic level:
-`errorScale = φ(q₁ (22e)) * (x * b)`. -/
+/-- The place count $`f` of the error scale is the totient of the cyclotomic level:
+$`\operatorname{errorScale} = \varphi(q_1(22e)) \cdot (x \cdot b)`. -/
 theorem AdmissibleData.errorScale_eq_totient_mul {P : Parameters} {vacuumBound : ℝ≥0}
     {x : ℕ} (D : AdmissibleData P vacuumBound x) :
     D.errorScale = ((P.q₁ (22 * D.e)).totient : ℝ) * ((x : ℝ) * D.b) := by
   rw [errorScale_def, ZMod.card_units_eq_totient]
 
-/-- The total remainder weighted by the chain length `2 ^ e`, the left side of
-`AdmissibleData.MainInequality`. -/
+/-- The total remainder weighted by the chain length $`2^e`, the left side of
+{name}`AdmissibleData.MainInequality`. -/
 noncomputable def AdmissibleData.weightedTotalRemainder {P : Parameters}
     {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x) : ℝ :=
   (2 : ℝ) ^ D.e * P.totalRemainder (22 * D.e) D.bPlaces (x * D.b) ((x : ℝ) * D.b) x D.x₁
@@ -110,8 +128,8 @@ theorem AdmissibleData.weightedTotalRemainder_def {P : Parameters} {vacuumBound 
   (rfl)
 
 /-- The weighted total remainder in terms of the signed prime remainders: the order
-`x * b` times the sum of the `q₀`-progression difference over the `b`-places and the
-modulus-one remainder over the class-one places, weighted by `2 ^ e`. -/
+$`x \cdot b` times the sum of the $`q_0`-progression difference over the $`b`-places and the
+modulus-one remainder over the class-one places, weighted by $`2^e`. -/
 theorem AdmissibleData.weightedTotalRemainder_eq_primeRemainder {P : Parameters}
     {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x) :
     D.weightedTotalRemainder =
@@ -122,7 +140,7 @@ theorem AdmissibleData.weightedTotalRemainder_eq_primeRemainder {P : Parameters}
   rw [weightedTotalRemainder_def, D.totalRemainder_eq_primeRemainder]
 
 /-- The main inequality in dictionary form: the weighted total remainder is at most
-the error scale times `(log b) ^ 5`. -/
+the error scale times $`(\log b)^5`. -/
 theorem AdmissibleData.mainInequality_iff {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) :
     D.MainInequality ↔ D.weightedTotalRemainder ≤ D.errorScale * log D.b ^ 5 :=
@@ -145,9 +163,9 @@ theorem AdmissibleData.primeRemainder_le_of_mainInequality {P : Parameters}
     (by positivity) (by simpa only [D.aPlaces_def] using hsize)
     (by simpa only [D.aPlaces_def] using D.totalRemainder_eq_primeRemainder) hmain
 
-/-- One suitable datum at each large integer cutoff suffices for the signed prime remainder
-bound. The second cutoff must grow fast enough to use the logarithmic decay there, and the
-large weight must have `log b ≤ x^ε + 1`. The vacuum bound can vary with the datum. -/
+/-- One suitable datum at each large integer cutoff suffices for the signed prime remainder bound.
+The second cutoff must grow fast enough to use the logarithmic decay there, and the large weight
+must have $`\log b \le x^{\varepsilon} + 1`. The vacuum bound can vary with the datum. -/
 theorem Parameters.eventually_primeRemainder_natCast_le_of_eventually_exists_mainInequality
     (P : Parameters) {ε : ℝ}
     (hmain : ∀ᶠ x : ℕ in atTop, ∃ (vacuumBound : ℝ≥0) (D : AdmissibleData P vacuumBound x),
@@ -204,7 +222,7 @@ private theorem Parameters.eventually_exists_mainInequality_of_forall (P : Param
   exact ⟨vacuumBound, D, hx₁, hb, hD D⟩
 
 /-- If the main inequality holds on all admissible data at sufficiently large integer cutoffs,
-then the signed prime remainder satisfies the integer power bound for any `ε > 0`. -/
+then the signed prime remainder satisfies the integer power bound for any $`\varepsilon > 0`. -/
 theorem Parameters.eventually_primeRemainder_natCast_le_of_mainInequality (P : Parameters)
     {vacuumBound : ℝ≥0} {ε : ℝ} (hε : 0 < ε)
     (hmain : ∀ᶠ x : ℕ in atTop, ∀ D : AdmissibleData P vacuumBound x, D.MainInequality) :

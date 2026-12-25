@@ -14,26 +14,30 @@ import TauCeti.Analysis.Contour.Residue.Germ
 import TauCeti.Analysis.LaplaceTransform.Meromorphic
 import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.FiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poles of the one-sided prime remainder transform
 
-This file studies the meromorphic normal form of `(G_q(z) / z - G_q(1)) / (z - 1)`, where
-`G_q` is the signed mean of logarithmic derivatives. For an odd prime `d` coprime to `q`,
-`TauCeti.OneSidedBound.hasLaplace_primeRemainderTransform` identifies the normal form on
-`Re z > 1` with the Laplace transform of the normalized first Riesz remainder at `z - 1`.
-The point `1` is removable. Away from `0` and `1`, the only possible poles are simple.
+This file studies the meromorphic normal form of $`(G_q(z) / z - G_q(1)) / (z - 1)`, where $`G_q` is
+the signed mean of logarithmic derivatives. For an odd prime $`d` coprime to $`q`,
+{forward}`TauCeti.OneSidedBound.hasLaplace_primeRemainderTransform` identifies the normal form on
+$`\operatorname{Re} z > 1` with the Laplace transform of the normalized first Riesz remainder at
+$`z - 1`. The point $`1` is removable. Away from $`0` and $`1`, the only possible poles are simple.
 The residue is the difference of the total untwisted and twisted zero multiplicities divided by
-`φ(q) z (1 - z)`. Where the twists do not vanish, the untwisted zeros cannot cancel, and
-the residue at a positive real pole is strictly positive. These are the pole and sign
-conditions used in the one-sided Landau argument below: a one-sided bound and nonvanishing
-of the twists on the relevant real interval give absolute convergence past `Re s = 1`.
-At a nonzero point the transform is analytic exactly when the two total multiplicities agree,
-and a two-sided bound gives analyticity and absolute convergence with no condition on the twists.
+$`\varphi(q) z (1 - z)`. Where the twists do not vanish, the untwisted zeros cannot cancel, and the
+residue at a positive real pole is strictly positive. These are the pole and sign conditions used in
+the one-sided Landau argument below: a one-sided bound and nonvanishing of the twists on the
+relevant real interval give absolute convergence past $`\operatorname{Re} s = 1`. At a nonzero point
+the transform is analytic exactly when the two total multiplicities agree, and a two-sided bound
+gives analyticity and absolute convergence with no condition on the twists.
 
-The normalization and signed multiplicities follow `New.isPolar_primeRemainder` in
-`New/Reduction/Zeros/PrimeError` of lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+The normalization and signed multiplicities follow the source's lemma on the polar part of the prime
+remainder in
+[New/Reduction/Zeros/PrimeError](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/New/Reduction/Zeros/PrimeError.lean)
+of lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -45,7 +49,7 @@ namespace TauCeti.OneSidedBound
 
 variable (d q : ℕ) [Fact d.Prime] [NeZero q]
 
-/-- The meromorphic normal form of `(G_q(z) / z - G_q(1)) / (z - 1)`. -/
+/-- The meromorphic normal form of $`(G_q(z) / z - G_q(1)) / (z - 1)`. -/
 noncomputable def primeRemainderTransform : ℂ → ℂ :=
   toMeromorphicNFOn (fun z ↦ (logDerivMean d q z / z - logDerivMean d q 1) / (z - 1)) univ
 
@@ -81,19 +85,20 @@ private theorem primeRemainderTransform_analyticGerm {s : ℂ} (hs : 1 ≤ s.re)
       rw [dslope_of_ne _ hz, slope_def_field, div_one]
   exact ⟨hd.congr he.symm, he⟩
 
-/-- The transform expression is analytic on `Re s ≥ 1`; in particular `1` is removable. -/
+/-- The transform expression is analytic on $`\operatorname{Re} s \ge 1`; in particular $`1` is
+removable. -/
 theorem analyticAt_primeRemainderTransform_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
     AnalyticAt ℂ (primeRemainderTransform d q) s :=
   (primeRemainderTransform_analyticGerm d q hs).1
 
-/-- On `Re s ≥ 1`, the transform is the divided difference of `G_q(z) / z` at `1`.
-At `s = 1` this gives the derivative, not the junk value of the defining quotient. -/
+/-- On $`\operatorname{Re} s \ge 1`, the transform is the divided difference of $`G_q(z) / z` at
+$`1`. At $`s = 1` this gives the derivative, not the junk value of the defining quotient. -/
 theorem primeRemainderTransform_eq_dslope {s : ℂ} (hs : 1 ≤ s.re) :
     primeRemainderTransform d q s = dslope (fun z ↦ logDerivMean d q z / z) 1 s :=
   (primeRemainderTransform_analyticGerm d q hs).2.eq_of_nhds
 
-/-- On `Re s > 1`, the Laplace transform of `v ↦ R_q(exp v)` at `s - 1` agrees with
-its meromorphic normal form. -/
+/-- On $`\operatorname{Re} s > 1`, the Laplace transform of $`v \mapsto R_q(\exp v)` at $`s - 1`
+agrees with its meromorphic normal form. -/
 theorem hasLaplace_primeRemainderTransform (hd : d ≠ 2) (hc : q.Coprime d) {s : ℂ}
     (hs : 1 < s.re) :
     HasLaplace (fun v : ℝ ↦ (primeRemainder d q (Real.exp v) : ℂ)) (s - 1)
@@ -102,7 +107,7 @@ theorem hasLaplace_primeRemainderTransform (hd : d ≠ 2) (hc : q.Coprime d) {s 
     slope_def_field, div_one]
   exact hasLaplace_primeRemainder hd hc hs
 
-/-- The constant `-1` in the numerator of `G_q` contributes the reciprocal term. -/
+/-- The constant $`-1` in the numerator of $`G_q` contributes the reciprocal term. -/
 private theorem primeRemainderTransform_eventuallyEq_rieszRemainderMellin (s : ℂ) :
     primeRemainderTransform d q =ᶠ[𝓝[≠] s]
       (q.totient : ℂ)⁻¹ • (((∑ ψ : DirichletCharacter ℂ q,
@@ -133,7 +138,7 @@ private theorem primeRemainderTransform_eventuallyEq_rieszRemainderMellin (s : �
   field_simp [sub_ne_zero.mpr hz₁]
   ring
 
-/-- Away from `0` the transform has at most a simple pole. -/
+/-- Away from $`0` the transform has at most a simple pole. -/
 theorem neg_one_le_meromorphicOrderAt_primeRemainderTransform {s : ℂ} (h₀ : s ≠ 0) :
     -1 ≤ meromorphicOrderAt (primeRemainderTransform d q) s := by
   have hφ : (q.totient : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
@@ -155,7 +160,7 @@ theorem neg_one_le_meromorphicOrderAt_primeRemainderTransform {s : ℂ} (h₀ : 
           (quadraticTwist d ψ).entireLFunction s)) hinv.meromorphicAt)
 
 /-- The residue is the total untwisted vanishing order minus the total twisted vanishing
-    order, scaled by `1 / (φ(q) s (1 - s))`. -/
+    order, scaled by $`1 / (\varphi(q) s (1 - s))`. -/
 theorem residue_primeRemainderTransform {s : ℂ} (h₀ : s ≠ 0) :
     Contour.residue (primeRemainderTransform d q) s =
       (∑ ψ : DirichletCharacter ℂ q, ((analyticOrderNatAt ψ.entireLFunction s : ℂ) -
@@ -201,10 +206,10 @@ private theorem residue_eq_sum_order_of_twists_ne_zero {s : ℂ} (h₀ : s ≠ 0
   have hψ := not_not.mp (mt apply_eq_zero_of_analyticOrderNatAt_ne_zero (ht ψ))
   simp only [hψ, Nat.cast_zero, sub_zero]
 
-/-- At a nonzero point `s`, the transform is analytic if and only if the entire functions `E_ψ`
-and `E_{ψχ_K}`, `ψ` running over the Dirichlet characters modulo `q`, have the same total order
-of vanishing at `s`, that is, if and only if its residue there vanishes. At `s = 1` both sides
-hold. -/
+/-- At a nonzero point {lean}`s`, the transform is analytic if and only if the entire functions
+$`E_{\psi}` and $`E_{\psi\chi_K}`, $`\psi` running over the Dirichlet characters modulo {lean}`q`,
+have the same total order of vanishing at {lean}`s`, that is, if and only if its residue there
+vanishes. At $`s = 1` both sides hold. -/
 theorem analyticAt_primeRemainderTransform_iff {s : ℂ} (h₀ : s ≠ 0) :
     AnalyticAt ℂ (primeRemainderTransform d q) s ↔
       ∑ ψ : DirichletCharacter ℂ q, analyticOrderNatAt ψ.entireLFunction s =
@@ -271,8 +276,9 @@ theorem re_residue_primeRemainderTransform_pos {σ : ℝ} (hσ : 0 < σ)
       rfl
 
 /-- The last step of the one-sided and two-sided transform theorems below: the conclusions of
-Landau's theorem for `u ↦ exp u * R_q(exp u)` on `Re z > β`, the transform being already in
-normal form, give analyticity at `s` and the Laplace integral of `u ↦ R_q(exp u)` at `s - 1`. -/
+Landau's theorem for $`u \mapsto \exp u \cdot R_q(\exp u)` on $`\operatorname{Re} z > \beta`, the
+transform being already in normal form, give analyticity at {lean}`s` and the Laplace integral of
+$`u \mapsto R_q(\exp u)` at $`s - 1`. -/
 private theorem analyticAt_and_hasLaplace_of_toMeromorphicNFOn {β : ℝ} {s : ℂ} (hs : β < s.re)
     (hord : ∀ z : ℂ, β < z.re → 0 ≤ meromorphicOrderAt (primeRemainderTransform d q) z)
     (hLap : ∀ z : ℂ, β < z.re →
@@ -287,9 +293,10 @@ private theorem analyticAt_and_hasLaplace_of_toMeromorphicNFOn {β : ℝ} {s : �
   exact ⟨(hF hs).meromorphicOrderAt_nonneg_iff_analyticAt.mp (hord s hs),
     hasLaplace_ofReal_exp_mul_iff.mp (hLap s hs)⟩
 
-/-- If `|R_q(x)| ≤ C x^(β - 1)` for all large `x`, for an odd prime `d` coprime to `q`, the
-continued transform of `R_q` is analytic at every `s` with `Re s > β`, and there it is the Laplace
-transform of `u ↦ R_q(exp u)` at `s - 1`. No condition on the twisted L-functions is needed. -/
+/-- If $`|R_q(x)| \le C x^{\beta - 1}` for all large $`x`, for an odd prime {lean}`d` coprime to
+{lean}`q`, the continued transform of $`R_q` is analytic at every {lean}`s` with
+$`\operatorname{Re} s > \beta`, and there it is the Laplace transform of $`u \mapsto R_q(\exp u)` at
+$`s - 1`. No condition on the twisted L-functions is needed. -/
 theorem analyticAt_and_hasLaplace_primeRemainderTransform_of_eventually_abs_le
     (hd : d ≠ 2) (hc : q.Coprime d) {β C : ℝ}
     (hR : ∀ᶠ x : ℝ in atTop, |primeRemainder d q x| ≤ C * x ^ (β - 1)) {s : ℂ} (hs : β < s.re) :
@@ -311,9 +318,10 @@ theorem analyticAt_and_hasLaplace_primeRemainderTransform_of_eventually_abs_le
   obtain ⟨hord, hLap⟩ := hasLaplace_toMeromorphicNFOn_of_ae_abs_le_exp hg hF.meromorphicOn hL
   exact analyticAt_and_hasLaplace_of_toMeromorphicNFOn d q hs hord hLap
 
-/-- An eventual bound `R_q(x) ≤ C * x ^ (β - 1)` and nonvanishing of the twisted
-L-functions on the real interval `(β, 1)` ensure that the continued transform is analytic
-on `Re s > β` and represented there by the absolutely convergent Laplace integral. -/
+/-- An eventual bound $`R_q(x) \le C \cdot x^{\beta - 1}` and nonvanishing of the twisted
+L-functions on the real interval $`(\beta, 1)` ensure that the continued transform is analytic on
+$`\operatorname{Re} s > \beta` and represented there by the absolutely convergent Laplace integral.
+-/
 theorem analyticAt_and_hasLaplace_primeRemainderTransform_of_eventually_le
     (hd : d ≠ 2) (hc : q.Coprime d) {β C : ℝ} (hβ : 0 ≤ β)
     (hR : ∀ᶠ x : ℝ in atTop, primeRemainder d q x ≤ C * x ^ (β - 1))

@@ -12,30 +12,40 @@ import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Data.Nat.Factorial.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial losses for theta jets
 
-To compensate for losses when comparing a theta jet with its local prime sum, take the
-product of `⌈6b/k⌉` consecutive positive integers starting just after `l - ⌈6b/k⌉`
-(truncated at zero). This product both accounts for the removed factorial factors and has
-large enough multiplicity at every natural base `1 < p ≤ k` to pay for the local error budget,
-provided `2 ≤ x`, `x ^ 64 ≤ x₁ ≤ b`, `k ≤ 3 * x ^ 5`, and `s ≤ 32 * log x`.
+To compensate for losses when comparing a theta jet with its local prime sum, take the product of
+$`\lceil6b/k\rceil` consecutive positive integers starting just after $`l - \lceil6b/k\rceil`
+(truncated at zero). This product both accounts for the removed factorial factors and has large
+enough multiplicity at every natural base $`1 < p \le k` to pay for the local error budget, provided
+$`2 \le x`, $`x^{64} \le x_1 \le b`, $`k \le 3 \cdot x^5`, and $`s \le 32 \cdot \log x`.
 
-The bound `multiplicity_factorial_add_add_le_log` uses `Nat.multiplicity_factorial_add_add_le`
-to show that splitting a factorial of order at most `2 * b` costs at most `3 * (log b + 2)`
-in prime multiplicity.
+The bound
+{forward (full := TauCeti.OneSidedBound.multiplicity_factorial_add_add_le_log)}`multiplicity_factorial_add_add_le_log`
+uses {name}`Nat.multiplicity_factorial_add_add_le` to show that splitting a factorial of order at
+most $`2 \cdot b` costs at most $`3 \cdot (\log b + 2)` in prime multiplicity.
 
-The interval, budget, and real-log splitting estimate follow `New.Data.lossProduct`,
-`New.Data.error_le_padicValNat_lossProduct`, and `New.Data.padicValNat_factorial_add_add_le` in
-`grh/src/New/Derivatives/Sharpness/NearPairs.lean`.
+The interval, budget, and real-log splitting estimate follow the source's counterpart of
+{forward}`TauCeti.OneSidedBound.lossProduct`, the source's lemma bounding the error by the p-adic
+valuation of the loss product, and the source's lemma bounding the p-adic valuation of a factorial
+of a sum in [grh/src/New/Derivatives/Sharpness/NearPairs.lean][NearPairs].
 
-The finite sum `sum_multiplicity_factorial_le_add_log` follows
-`New.Data.sum_padicValNat_factorial_le_add` in
+The finite sum
+{forward (full := TauCeti.OneSidedBound.sum_multiplicity_factorial_le_add_log)}`sum_multiplicity_factorial_le_add_log`
+follows the source's lemma bounding the sum of p-adic valuations of a factorial in
 [Cases.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/Cases.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
-The source is [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+The source is [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision
+[72fead1][grhlean-72fead1].
+
+[NearPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/NearPairs.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,19 +58,19 @@ open Nat Real in
 /-- The number of consecutive factors reserved to absorb valuation losses. -/
 noncomputable def lossFactorCount (b k : ℝ) : ℕ := ⌈6 * b / k⌉₊
 
-/-- The length of the loss interval is the natural ceiling of `6b/k`. -/
+/-- The length of the loss interval is the natural ceiling of $`6b/k`. -/
 theorem lossFactorCount_def (b k : ℝ) : lossFactorCount b k = ⌈6 * b / k⌉₊ := (rfl)
 
-/-- The loss product at jet order `l` consists of the consecutive factors after
-`l - lossFactorCount b k`, with subtraction truncated at zero. -/
+/-- The loss product at jet order {lean}`l` consists of the consecutive factors after
+{lean}`l - lossFactorCount b k`, with subtraction truncated at zero. -/
 noncomputable def lossProduct (b k : ℝ) (l : ℕ) : ℕ :=
   (l - lossFactorCount b k + 1).ascFactorial (lossFactorCount b k)
 
-/-- The loss product is the rising factorial starting at `l - ⌈6b/k⌉ + 1`. -/
+/-- The loss product is the rising factorial starting at $`l - \lceil6b/k\rceil + 1`. -/
 theorem lossProduct_def (b k : ℝ) (l : ℕ) : lossProduct b k l =
     (l - lossFactorCount b k + 1).ascFactorial (lossFactorCount b k) := (rfl)
 
-/-- Below the interval length the loss product starts at `1`, so it is a factorial. -/
+/-- Below the interval length the loss product starts at $`1`, so it is a factorial. -/
 @[simp] theorem lossProduct_eq_factorial_of_le {b k : ℝ} {l : ℕ} (hl : l ≤ lossFactorCount b k) :
     lossProduct b k l = (lossFactorCount b k).factorial := by
   rw [lossProduct_def, Nat.sub_eq_zero_of_le hl]
@@ -71,7 +81,8 @@ theorem lossProduct_pos (b k : ℝ) (l : ℕ) : 0 < lossProduct b k l := by
   rw [lossProduct_def]
   exact Nat.ascFactorial_pos (l - lossFactorCount b k) (lossFactorCount b k)
 
-/-- The multiplicity of `p` in the loss product is at least that in the factorial of its length. -/
+/-- The multiplicity of {lean}`p` in the loss product is at least that in the factorial of its
+length. -/
 theorem multiplicity_factorial_lossFactorCount_le (p : ℕ) (b k : ℝ) (l : ℕ) :
     multiplicity p (lossFactorCount b k).factorial ≤ multiplicity p (lossProduct b k l) := by
   rw [lossProduct_def]
@@ -92,7 +103,7 @@ theorem multiplicity_factorial_le_add_lossProduct (p : ℕ) [Fact p.Prime] (b k 
   rw [lossProduct_def]
   exact Nat.multiplicity_factorial_le_add_ascFactorial _ _
 
-/-- The loss interval is at least as long as the allowed increase `x ^ 42` in jet order. -/
+/-- The loss interval is at least as long as the allowed increase $`x^{42}` in jet order. -/
 theorem pow_le_lossFactorCount {x b k : ℝ} (hk0 : 0 < k) (hk : k ≤ 3 * x ^ 5)
     (hb : x ^ 47 ≤ b) : x ^ 42 ≤ (lossFactorCount b k : ℝ) := by
   have hx : 0 < x := (Odd.pow_pos_iff (by decide : Odd 5)).1 (by linarith)
@@ -103,8 +114,8 @@ theorem pow_le_lossFactorCount {x b k : ℝ} (hk0 : 0 < k) (hk : k ≤ 3 * x ^ 5
     _ = 3 * x ^ 47 := by ring
     _ ≤ 6 * b := by linarith [pow_nonneg hx.le 47]
 
-/-- For three natural summands with total at most `2b`, splitting their factorial loses at
-most `3 * (log b + 2)` from the multiplicity of a prime, including the prime two. -/
+/-- For three natural summands with total at most $`2b`, splitting their factorial loses at
+most {lean}`3 * (log b + 2)` from the multiplicity of a prime, including the prime two. -/
 theorem multiplicity_factorial_add_add_le_log {p b u v w : ℕ} [hp : Fact p.Prime]
     (h : u + v + w ≤ 2 * b) :
     (multiplicity p (u + v + w).factorial : ℝ) ≤
@@ -208,8 +219,9 @@ private theorem smallWeightLoss_le {s : ℕ} {x x₁ b kp : ℝ} (hx : 2 ≤ x)
   have h := mul_le_mul_of_nonneg_right hpay hb
   convert h using 1 <;> ring
 
-/-- The loss budget at a natural base `p > 1` fits in the interval product. Here `x₁` is the second
-cutoff, `b` is the large weight, `k` is the initial rank, and `s` is the tower exponent. -/
+/-- The loss budget at a natural base $`p > 1` fits in the interval product. Here {lean}`x₁` is the
+second cutoff, {lean}`b` is the large weight, {lean}`k` is the initial rank, and {lean}`s` is the
+tower exponent. -/
 theorem lossBudget_le_multiplicity_lossProduct {p s : ℕ} (hp : 1 < p)
     {x x₁ b k : ℝ} (hx : 2 ≤ x) (hx₁ : x ^ 64 ≤ x₁) (hb : x₁ ≤ b)
     (hk : k ≤ 3 * x ^ 5) (hpk : (p : ℝ) ≤ k) (hs : (s : ℝ) ≤ 32 * log x) (l : ℕ) :

@@ -14,17 +14,20 @@ import TauCeti.Analysis.Calculus.LogDeriv
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Laplace
 import TauCeti.NumberTheory.LSeries.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Laplace transform of the one-sided prime remainder
 
-The signed prime weight is expanded by character orthogonality. Its Dirichlet series is the
-sum of the principal polar term and the mean of logarithmic derivatives `G_q`. After passing to
-the logarithmic variable, the Laplace transform of the normalized remainder is the divided
-difference at `1` of `s ↦ G_q(s) / s`. This expression lets one use zero-free regions for the
-individual characters to study the decay of the remainder.
+The signed prime weight is expanded by character orthogonality. Its Dirichlet series is the sum of
+the principal polar term and the mean of logarithmic derivatives $`G_q`. After passing to the
+logarithmic variable, the Laplace transform of the normalized remainder is the divided difference at
+$`1` of $`s \mapsto G_q(s) / s`. This expression lets one use zero-free regions for the individual
+characters to study the decay of the remainder.
 
-The normalization is that of `New.integral_primeRemainder` in `New/Reduction/Zeros/PrimeError`
-of lsernau/grh-lean (commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
+The normalization is that of the source's lemma New.integral\_primeRemainder in
+[New/Reduction/Zeros/PrimeError](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/New/Reduction/Zeros/PrimeError.lean)
+of lsernau/grh-lean (commit 72fead102f663d5c7a407964a13dc0cf9d977207).
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace TauCeti.OneSidedBound
 
 variable {d q : ℕ} [Fact d.Prime] [NeZero q]
 
-/-- The logarithmic-derivative mean is meromorphic on `ℂ`. -/
+/-- The logarithmic-derivative mean is meromorphic on $`\mathbb{C}`. -/
 theorem meromorphic_logDerivMean : Meromorphic (logDerivMean d q) := by
   let : NeZero (q * d) := ⟨Nat.mul_ne_zero (NeZero.ne q) (Fact.out : d.Prime).ne_zero⟩
   simp_rw [funext (logDerivMean_def d q)]
@@ -47,7 +50,7 @@ theorem meromorphic_logDerivMean : Meromorphic (logDerivMean d q) := by
     (ψ.analyticAt_entireLFunction s).meromorphicAt.logDeriv
 
 /-- The compensated mean is analytic wherever all the pole-removed L-functions in it are
-nonzero. In particular, this applies on `Re s ≥ 1`. -/
+nonzero. In particular, this applies on $`\operatorname{Re} s \ge 1`. -/
 theorem analyticAt_logDerivMean {s : ℂ}
     (h : haveI : NeZero (q * d) := ⟨Nat.mul_ne_zero (NeZero.ne q) (Fact.out : d.Prime).ne_zero⟩
       ∀ ψ : DirichletCharacter ℂ q,
@@ -63,7 +66,8 @@ theorem analyticAt_logDerivMean {s : ℂ}
   ext z : 1
   simp [logDerivMean_def, quadraticTwist_eq_legendreTwist]
 
-/-- The logarithmic-derivative mean is analytic at every `s` with `Re s ≥ 1`. -/
+/-- The logarithmic-derivative mean is analytic at every {lean}`s` with
+$`\operatorname{Re} s \ge 1`. -/
 theorem analyticAt_logDerivMean_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
     AnalyticAt ℂ (logDerivMean d q) s :=
   analyticAt_logDerivMean fun ψ ↦ ⟨ψ.entireLFunction_ne_zero_of_one_le_re hs,
@@ -99,9 +103,9 @@ private theorem LSeriesHasSum_primeWeight_with_principal_twists {s : ℂ} (hs : 
     apply (inv_mul_eq_iff_eq_mul₀ hq).2
     simpa only [quadraticTwist_eq_legendreTwist] using (totient_mul_primeWeight_eq_sum d q n).symm
 
-/-- On `Re s > 1`, the series of the signed Legendre weight is
-`s / (φ(q) * (s - 1)) + G_q(s)`. If `d` is odd and coprime to `q`, the only principal
-contribution comes from the untwisted family. -/
+/-- On $`\operatorname{Re} s > 1`, the series of the signed Legendre weight is
+$`s / (\varphi(q) \cdot (s - 1)) + G_q(s)`. If {lean}`d` is odd and coprime to {lean}`q`, the only
+principal contribution comes from the untwisted family. -/
 theorem LSeriesHasSum_primeWeight (hd : d ≠ 2) (hc : q.Coprime d) {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n ↦ (primeWeight d q n : ℂ)) s
       (s / ((q.totient : ℂ) * (s - 1)) + logDerivMean d q s) := by
@@ -132,7 +136,7 @@ theorem LSeriesHasSum_primeWeight (hd : d ≠ 2) (hc : q.Coprime d) {s : ℂ} (h
   exact add_left_cancel hconj.symm
 
 /-- After division by its length, the first Riesz sum of the prime weights gives the smoothed
-part of `primeRemainder`. -/
+part of {name}`primeRemainder`. -/
 theorem ofReal_primeRemainder_eq (y : ℝ) :
     (primeRemainder d q y : ℂ) =
       rieszSum (fun n ↦ (primeWeight d q n : ℂ)) y / (y : ℂ) -
@@ -146,8 +150,8 @@ theorem ofReal_primeRemainder_eq (y : ℝ) :
   have hy' : (y : ℂ) ≠ 0 := ofReal_ne_zero.mpr hy
   rw [mul_div_assoc, sub_div, div_right_comm, div_self hy']
 
-/-- The one-sided Laplace transform of `v ↦ R_q(exp v)` at `s - 1` is the divided difference
-at `1` of `s ↦ G_q(s) / s`, for `1 < Re s`. -/
+/-- The one-sided Laplace transform of $`v \mapsto R_q(\exp v)` at $`s - 1` is the divided
+difference at $`1` of $`s \mapsto G_q(s) / s`, for $`1 < \operatorname{Re} s`. -/
 theorem hasLaplace_primeRemainder (hd : d ≠ 2) (hc : q.Coprime d) {s : ℂ} (hs : 1 < s.re) :
     HasLaplace (fun v : ℝ ↦ (primeRemainder d q (Real.exp v) : ℂ)) (s - 1)
       ((logDerivMean d q s / s - logDerivMean d q 1) / (s - 1)) := by

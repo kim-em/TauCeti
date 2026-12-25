@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Galois
 public import Mathlib.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.MvPowerSeries.Rename
 
+set_option doc.verso true
+
 /-!
 # Galois conjugation of Taylor products along cyclotomic frames
 
@@ -18,11 +20,15 @@ place variables by a single permutation. This calculation is formal: it does not
 complex automorphism to be continuous and does not identify the conjugates of the individual
 theta functions.
 
-This is the factorwise substitution step of
-`New.Parameters.IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq` in
-`New/Derivatives/Vacuum/IntegralVacuum.lean` of [grh-lean][short-proof] at `72fead1`.
+This is the factorwise substitution step of the source's lemma that a theta product whose Taylor
+expansions at zero agree under the map is jet-conjugate in
+[New/Derivatives/Vacuum/IntegralVacuum.lean][IntegralVacuum] of [grh-lean][short-proof] at
+[72fead1][grhlean-72fead1].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+
+[IntegralVacuum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

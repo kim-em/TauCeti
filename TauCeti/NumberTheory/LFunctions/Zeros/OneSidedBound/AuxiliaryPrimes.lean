@@ -9,17 +9,20 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Logarithmic window bounds for the principal level
 
 To choose more split primes than the class number of the quadratic field, use disjoint
-windows of width `W` in `[10 log b, 11 log b]`, where `W^6 ≤ log b ≤ W^6 + 1`.
-This file proves that the windows fit and that their left endpoints lie in `[W, W^7]`.
+windows of width $`W` in $`[10 \log b, 11 \log b]`, where $`W^6 \le \log b \le W^6 + 1`.
+This file proves that the windows fit and that their left endpoints lie in $`[W, W^7]`.
 It does not assert that the windows contain primes.
 
-The interval and the scale are from `New.Parameters.IsLargeScale.exists_isAdmissibleData`
-in `New/Reduction/Data/Existence.lean` of lsernau/grh-lean at
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+The interval and the scale are from the source's lemma that large scales admit admissible data in
+[New/Reduction/Data/Existence.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/New/Reduction/Data/Existence.lean)
+of lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207).
 -/
 
 public section
@@ -28,9 +31,9 @@ open Filter
 
 namespace TauCeti.OneSidedBound
 
-/-- For large `W` and `W^6 ≤ L ≤ W^6 + 1`, the interval `[10 * L, 11 * L]` lies in
-`[W, W^7]` and can hold `n` windows of width `W` with left endpoints spaced by `2 * W`.
-For the principal level take `L = log b` and `n` one more than the class number. -/
+/-- For large $`W` and $`W^6 \le L \le W^6 + 1`, the interval $`[10 \cdot L, 11 \cdot L]` lies in
+$`[W, W^7]` and can hold {lean}`n` windows of width $`W` with left endpoints spaced by $`2 \cdot W`.
+For the principal level take $`L = \log b` and {lean}`n` one more than the class number. -/
 theorem eventually_log_window_bounds (n : ℕ) :
     ∀ᶠ W : ℝ in atTop, ∀ L : ℝ, W ^ 6 ≤ L → L ≤ W ^ 6 + 1 →
       1 ≤ W ∧ W ≤ 10 * L ∧ 10 * L + 2 * n * W ≤ 11 * L ∧ 11 * L ≤ W ^ 7 := by

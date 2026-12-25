@@ -11,28 +11,40 @@ import Mathlib.Data.Int.Order.Units
 import TauCeti.Combinatorics.Additive.NoRelation
 import TauCeti.Data.ZMod.SignedPowers
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SparseExponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sparse families of cyclotomic place labels
 
-`Parameters.IsSparse` excludes two short signed prime-power ratios from a common label
-after removing the prime part of the modulus. `Parameters.exists_large_sparse_place_labels`
-constructs a family of class `-1` modulo `q₀` with the cardinality bound of a Behrend digit box.
-Under the identification of unit labels with the infinite places of the cyclotomic extension,
-these families provide candidates for the set `Φ_b` of places assigned weight `b` in the
-admissible data for the one-sided prime sum bound. The cardinality bound helps meet the size
-requirement on `Φ_b` while preserving sparsity up to the required prime cutoff.
+{forward (full := TauCeti.OneSidedBound.Parameters.IsSparse)}`Parameters.IsSparse` excludes two
+short signed prime-power ratios from a common label after removing the prime part of the modulus.
+{forward (full := TauCeti.OneSidedBound.Parameters.exists_large_sparse_place_labels)}`Parameters.exists_large_sparse_place_labels`
+constructs a family of class $`-1` modulo $`q_0` with the cardinality bound of a Behrend digit box.
+Under the identification of unit labels with the infinite places of the cyclotomic extension, these
+families provide candidates for the set $`\Phi_b` of places assigned weight $`b` in the admissible
+data for the one-sided prime sum bound. The cardinality bound helps meet the size requirement on
+$`\Phi_b` while preserving sparsity up to the required prime cutoff.
 
-The cardinality bound comes from `exists_eq_and_eq_of_add_mul_modEq` and is preserved on passing
-to labels by `Parameters.injOn_neg_pow_towerUnit`.
-`Parameters.exists_large_sparse_tower_places` uses `exists_large_sparse_exponents` to give
-a cardinality bound in terms of the tower degree and the loss scale `W`.
+The cardinality bound comes from
+{name (full := TauCeti.exists_eq_and_eq_of_add_mul_modEq)}`exists_eq_and_eq_of_add_mul_modEq` and is
+preserved on passing to labels by
+{name (full := TauCeti.OneSidedBound.Parameters.injOn_neg_pow_towerUnit)}`Parameters.injOn_neg_pow_towerUnit`.
+{forward (full := TauCeti.OneSidedBound.Parameters.exists_large_sparse_tower_places)}`Parameters.exists_large_sparse_tower_places`
+uses
+{name (full := TauCeti.OneSidedBound.exists_large_sparse_exponents)}`exists_large_sparse_exponents`
+to give a cardinality bound in terms of the tower degree and the loss scale $`W`.
 
-The sparsity condition and construction follow `New.Parameters.IsSparse` in
-`grh/src/New/Reduction/Data/AdmissibleData.lean` and `New.Parameters.exists_large_isSparse` in
-`grh/src/New/Reduction/Data/Existence.lean` of
+The sparsity condition and construction follow the source's sparsity predicate
+New.Parameters.IsSparse in [grh/src/New/Reduction/Data/AdmissibleData.lean][AdmissibleData] and the
+source's existence lemma for large sparse families in
+[grh/src/New/Reduction/Data/Existence.lean][Existence] of
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[AdmissibleData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
 -/
 
 public section
@@ -42,9 +54,9 @@ namespace TauCeti.OneSidedBound.Parameters
 
 variable (P : Parameters)
 
-/-- A family of labels is sparse up to `L` if no label in it admits both signed prime-power
-ratios with exponents `0 < i < j < l₀ s` to labels in the family, modulo the prime-to-`p`
-part of the level for any prime `p ≤ L`. The three labels may coincide. -/
+/-- A family of labels is sparse up to {lean}`L` if no label in it admits both signed prime-power
+ratios with exponents $`0 < i < j < l_0 s` to labels in the family, modulo the prime-to-$`p`
+part of the level for any prime $`p \le L`. The three labels may coincide. -/
 def IsSparse (s L : ℕ) (S : Set (ZMod (P.q₁ s))ˣ) : Prop :=
   ∀ ⦃p : ℕ⦄, p.Prime → p ≤ L → ∀ ⦃i j : ℕ⦄, 0 < i → i < j → j < l₀ s →
     ∀ σ ∈ S, ∀ τ ∈ S, ∀ ρ ∈ S, ¬ ∃ ε ε' : ℤˣ,
@@ -156,9 +168,9 @@ theorem isSparse_neg_pow_towerUnit_image {s L : ℕ} {S : Set ℕ}
       ((Nat.mul_le_mul (by omega) (by omega)).trans_lt hsize) hmean'
       ⟨(ε : ℤ), (ε' : ℤ), hε ε, hε ε', hg ▸ hab, hg ▸ hac⟩
 
-/-- A finite set of exponents below `2 ^ s` with no nontrivial short modular mean yields an
-equally large sparse family of labels in class `-1` modulo `q₀` at any cutoff with
-`2 * l₀ s * (L + 1) < 2 ^ s`. -/
+/-- A finite set of exponents below $`2^s` with no nontrivial short modular mean yields an
+equally large sparse family of labels in class $`-1` modulo {name}`q₀` at any cutoff with
+{lean}`2 * l₀ s * (L + 1) < 2 ^ s`. -/
 private theorem exists_sparse_place_labels_of_mean {s L : ℕ} {S : Finset ℕ}
     (hsize : 2 * l₀ s * (L + 1) < 2 ^ s)
     (hS : ∀ e ∈ S, e < 2 ^ s)
@@ -175,9 +187,9 @@ private theorem exists_sparse_place_labels_of_mean {s L : ℕ} {S : Finset ℕ}
   · exact Finset.forall_mem_image.mpr fun {e} _ ↦
       P.unitsMap_neg_pow_towerUnit (dvd_mul_left _ _) (P.q₀_dvd_q₁ s) e
 
-/-- For a Behrend digit box of dimension `n` and side length `H` fitting below `2 ^ s`,
-there is a sparse family of labels of class `-1` modulo `q₀`, with at least
-`H ^ n / (n * H ^ 2)` members. -/
+/-- For a Behrend digit box of dimension {lean}`n` and side length {lean}`H` fitting below $`2^s`,
+there is a sparse family of labels of class $`-1` modulo {name}`q₀`, with at least
+$`H^n / (n \cdot H^2)` members. -/
 theorem exists_large_sparse_place_labels {s L n H : ℕ} (hbox : (2 * l₀ s * H) ^ n ≤ 2 ^ s)
     (hsize : 2 * l₀ s * (L + 1) < 2 ^ s) :
     ∃ T : Finset (ZMod (P.q₁ s))ˣ, (H : ℝ) ^ n / (n * H ^ 2) ≤ #T ∧ P.IsSparse s L T ∧
@@ -189,10 +201,10 @@ theorem exists_large_sparse_place_labels {s L n H : ℕ} (hbox : (2 * l₀ s * H
   rw [← hcard_eq] at hcard
   exact ⟨T, by exact_mod_cast hcard, hT, hclass⟩
 
-/-- If `(2 * l₀ s) ^ (n + 1) ≤ W`, `2 ^ s ≤ W ^ (n + 2)`, and
-`2 * l₀ s * (L + 1) < 2 ^ s`, there is a sparse family of labels of class `-1` modulo `q₀` whose
-cardinality times `W ^ 6` covers the tower degree. This is the loss bound of the sparse
-place construction in `New.Parameters.exists_isSparse` of
+/-- If {lean}`(2 * l₀ s) ^ (n + 1) ≤ W`, $`2^s \le W^{n + 2}`, and
+{lean}`2 * l₀ s * (L + 1) < 2 ^ s`, there is a sparse family of labels of class $`-1` modulo
+{name}`q₀` whose cardinality times $`W^6` covers the tower degree. This is the loss bound of the
+sparse place construction in the source's existence lemma for sparse families of
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
 (Apache 2.0, Copyright 2026 Anthropic, PBC). -/
 theorem exists_large_sparse_tower_places {s n L : ℕ} {W : ℝ}

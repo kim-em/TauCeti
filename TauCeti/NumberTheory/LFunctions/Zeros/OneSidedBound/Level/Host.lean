@@ -17,6 +17,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.PrincipalLevel
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RootDiscriminant
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.WindowSupply
 
+set_option doc.verso true
+
 /-!
 # The auxiliary prime pair and the host level prime
 
@@ -25,9 +27,13 @@ prime. The auxiliary pair has an integral norm witness in the imaginary quadrati
 product enters the logarithmic endpoint for the final prime, whose norm witness is in the
 cyclotomic host. The endpoint uses the actual root discriminant and two-cutoff weights.
 
-This choice is the prime-selection step of `New.Parameters.IsLargeScale.exists_isAdmissibleData`
-in `grh/src/New/Reduction/Data/Existence.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+This choice is the prime-selection step of the source's existence lemma for admissible data at
+large-scale parameters in [grh/src/New/Reduction/Data/Existence.lean][Existence] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -37,7 +43,7 @@ open scoped BigOperators
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- At the two-cutoff scale, `b` is at least `2π` and at least the cyclotomic conductor. -/
+/-- At the two-cutoff scale, $`b` is at least $`2\pi` and at least the cyclotomic conductor. -/
 private theorem eventually_host_level_scale_bounds (P : Parameters) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x : ℕ in atTop,
       ∀ s b : ℕ, P.q₂ s ≤ x ^ (33 * (P.q₀ * P.d)) → (x : ℝ) ^ ε ≤ log b →
@@ -63,15 +69,16 @@ private theorem eventually_host_level_scale_bounds (P : Parameters) {ε : ℝ} (
   exact ⟨by linarith only [hlarge, Real.pi_lt_four, log_le_sub_one_of_pos hb],
     (Nat.le_of_dvd (P.q₂_pos s) (P.q₁_mul_d_dvd_q₂ s)).trans hq₂'⟩
 
-/-- For sufficiently large `x`, put `W = x^(ε/6)`. If the tower modulus `q₂(s)` satisfies
-its polynomial bound in `x`, the chain length satisfies `2 ≤ m ≤ 2√x`, and the cutoffs satisfy
-`x ≤ x₁`, `x^ε ≤ log b ≤ x^ε + 1` and `(log b)^2 ≤ x`, there are two distinct auxiliary
-primes in `[b^10, b^11]` and a host level prime `N` with `log N ∈ [U, U + W]` and
-`W ≤ √(log b)`. The endpoint `U` is `ThetaLift.logLevelMin` applied to the chain length,
-mean log of the two-cutoff weights, auxiliary prime product,
-host root discriminant, and `log b`. All three primes are `1` modulo `q₂(s)^2`. The auxiliary
-product is an integral norm from `ℚ(√-d)`; `N` is a conjugate product of an integer in
-`ℚ(√-d, ζ_{q₁(s)})`. The threshold is uniform in the tower, cutoffs, and large-weight places. -/
+/-- For sufficiently large $`x`, put $`W = x^{\varepsilon/6}`. If the tower modulus $`q_2(s)`
+satisfies its polynomial bound in $`x`, the chain length satisfies $`2 \le m \le 2\sqrt{x}`, and the
+cutoffs satisfy $`x \le x_1`, $`x^{\varepsilon} \le \log b \le x^{\varepsilon} + 1` and
+$`(\log b)^2 \le x`, there are two distinct auxiliary primes in $`[b^{10}, b^{11}]` and a host level
+prime $`N` with $`\log N \in [U, U + W]` and $`W \le \sqrt{\log b}`. The endpoint $`U` is
+{name}`ThetaLift.logLevelMin` applied to the chain length, mean log of the two-cutoff weights,
+auxiliary prime product, host root discriminant, and $`\log b`. All three primes are $`1` modulo
+$`q_2(s)^2`. The auxiliary product is an integral norm from $`\mathbb{Q}(\sqrt{-}d)`; $`N` is a
+conjugate product of an integer in $`\mathbb{Q}(\sqrt{-}d, \zeta_{q_1(s)})`. The threshold is
+uniform in the tower, cutoffs, and large-weight places. -/
 theorem eventually_exists_auxiliary_prime_pair_and_host_level_prime_with_norms
     (P : Parameters) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x : ℕ in atTop,

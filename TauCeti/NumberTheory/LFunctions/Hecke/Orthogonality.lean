@@ -10,60 +10,77 @@ public import TauCeti.NumberTheory.LFunctions.DedekindZeta.PartialZeta.Basic
 public import TauCeti.NumberTheory.LFunctions.Hecke.Primitive.Basic
 import Mathlib.NumberTheory.LSeries.Linearity
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial zeta functions and ray class L-series: orthogonality
 
-For a modulus `𝔪` of a number field `K`, the class indicators `rayClassCoeff 𝔪 c` and the ideal
-weights `χ.toUnitaryIdealWeight` of the ray class characters `χ` of `𝔪` are two bases of the same
-space of coefficient functions, related by a finite Fourier transform on the ray class group
-`Cl_𝔪`. In one direction the weight of `χ` is `∑_c χ(c) 1_c`; in the other, by column
-orthogonality of the characters,
+For a modulus $`\mathfrak{m}` of a number field $`K`, the class indicators
+$`\operatorname{rayClassCoeff}(\mathfrak{m}, c)` and the ideal weights
+{name (full := TauCeti.GlobalNumberFields.RayClassCharacter.toUnitaryIdealWeight)}`RayClassCharacter.toUnitaryIdealWeight`
+of the ray class characters $`\chi` of $`\mathfrak{m}` are two bases of the same space of
+coefficient functions, related by a finite Fourier transform on the ray class group
+$`\operatorname{Cl}_{\mathfrak{m}}`. In one direction the weight of $`\chi` is
+$`\sum_c \chi(c) 1_c`; in the other, by column orthogonality of the characters,
 
-`#Cl_𝔪 · 1_c = ∑_χ χ(c)⁻¹ χ`.
+$`\#\operatorname{Cl}_{\mathfrak{m}} \cdot 1_c = \sum_{\chi} \chi(c)^{-1} \chi`.
 
-Regrouped by norm and summed as Dirichlet series on `Re s > 1`, this says
+Regrouped by norm and summed as Dirichlet series on $`\operatorname{Re} s > 1`, this says
 
-`L(s, χ) = ∑_c χ(c) ζ(s, c)`  and  `#Cl_𝔪 · ζ(s, c) = ∑_χ χ(c)⁻¹ L(s, χ)`,
+$`L(s, \chi) = \sum_c \chi(c) \zeta(s, c)` and
+$`\#\operatorname{Cl}_{\mathfrak{m}} \cdot \zeta(s, c) = \sum_{\chi} \chi(c)^{-1} L(s, \chi)`,
 
-where `ζ(s, c)` is the partial zeta function of the ray class `c` and `L(s, χ)` the L-series of
-`χ`, both summed over the ideals prime to the finite part of `𝔪`. Neither identity carries a
-finite Euler correction: the correction appears only when the series of the trivial character is
-rewritten as the Dedekind zeta function (`sum_LSeries_rayClassCoeff`). Since `χ` takes values in
-the roots of unity, `χ(c)⁻¹` is the complex conjugate of `χ(c)`.
+where $`\zeta(s, c)` is the partial zeta function of the ray class $`c` and $`L(s, \chi)` the
+L-series of $`\chi`, both summed over the ideals prime to the finite part of $`\mathfrak{m}`.
+Neither identity carries a finite Euler correction: the correction appears only when the series of
+the trivial character is rewritten as the Dedekind zeta function
+({name (full := TauCeti.LFunctions.sum_LSeries_rayClassCoeff)}`sum_LSeries_rayClassCoeff`). Since
+$`\chi` takes values in the roots of unity, $`\chi(c)^{-1}` is the complex conjugate of $`\chi(c)`.
 
 The second identity recovers each partial zeta function from the character L-series; the first
-expresses each character L-series through the partial zeta functions, whose individual
-continuation across `Re s = 1` is `exists_differentiableOn_eq_LSeries_rayClassCoeff_sub`.
+expresses each character L-series through the partial zeta functions, whose individual continuation
+across $`\operatorname{Re} s = 1` is
+{name (full := TauCeti.LFunctions.exists_differentiableOn_eq_LSeries_rayClassCoeff_sub)}`exists_differentiableOn_eq_LSeries_rayClassCoeff_sub`.
 
-Across a change of modulus `𝔪 ∣ 𝔫`, the same two identities relate the characters of `𝔪` to the
-partial zeta functions of `𝔫`. Inducing `χ` to `𝔫` multiplies its L-series by the Euler factors
-`E_χ(s) = ∏_{𝔭 ∣ 𝔫₀, 𝔭 ∤ 𝔪₀} (1 - χ(𝔭) N𝔭 ^ (-s))` (`RayClassCharacter.eulerCorrection`), and
-the induced character is constant on the fibres of `classMap : Cl_𝔫 → Cl_𝔪`, so
+Across a change of modulus $`\mathfrak{m} \mid \mathfrak{n}`, the same two identities relate the
+characters of $`\mathfrak{m}` to the partial zeta functions of $`\mathfrak{n}`. Inducing $`\chi` to
+$`\mathfrak{n}` multiplies its L-series by the Euler factors
+$`E_{\chi}(s) = \prod_{\mathfrak{p} \mid \mathfrak{n}_0,\ \mathfrak{p} \nmid \mathfrak{m}_0} (1 - \chi(\mathfrak{p}) N\mathfrak{p}^{-s})`
+({name (full := TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection)}`RayClassCharacter.eulerCorrection`),
+and the induced character is constant on the fibres of
+$`\operatorname{classMap} : \operatorname{Cl}_{\mathfrak{n}} \to \operatorname{Cl}_{\mathfrak{m}}`,
+so
 
-`L(s, χ) E_χ(s) = ∑_d χ(d) Z(s, d)`  and  `#Cl_𝔪 · Z(s, c) = ∑_χ χ(c)⁻¹ L(s, χ) E_χ(s)`,
+$`L(s, \chi) E_{\chi}(s) = \sum_d \chi(d) Z(s, d)` and
+$`\#\operatorname{Cl}_{\mathfrak{m}} \cdot Z(s, c) = \sum_{\chi} \chi(c)^{-1} L(s, \chi) E_{\chi}(s)`,
 
-where `Z(s, c) = ∑_{c' ↦ c} ζ(s, c')` sums the partial zeta functions of the classes of `𝔫` over
-`c`. When `𝔫₀` has no prime outside `𝔪₀` every `E_χ` is `1` and `Z(s, c) = ζ(s, c)`
-(`sum_LSeries_rayClassCoeff_classMap`).
+where $`Z(s, c) = \sum_{c' \mapsto c} \zeta(s, c')` sums the partial zeta functions of the classes
+of $`\mathfrak{n}` over $`c`. When $`\mathfrak{n}_0` has no prime outside $`\mathfrak{m}_0` every
+$`E_{\chi}` is $`1` and $`Z(s, c) = \zeta(s, c)`
+({name (full := TauCeti.LFunctions.sum_LSeries_rayClassCoeff_classMap)}`sum_LSeries_rayClassCoeff_classMap`).
 
 ## Main results
 
-* `TauCeti.LFunctions.sum_smul_rayClassCoeff`: the weight of a ray class character is the
-  `χ`-weighted sum of the class indicators.
-* `TauCeti.LFunctions.sum_inv_smul_toUnitaryIdealWeight`: the class indicator of `c`, scaled by
-  `#Cl_𝔪`, is the `χ(c)⁻¹`-weighted sum of the character weights.
-* `TauCeti.LFunctions.sum_mul_LSeries_rayClassCoeff`: on `Re s > 1`,
-  `L(s, χ) = ∑_c χ(c) ζ(s, c)`.
-* `TauCeti.LFunctions.sum_inv_mul_LSeries_toUnitaryIdealWeight`: on `Re s > 1`,
-  `#Cl_𝔪 · ζ(s, c) = ∑_χ χ(c)⁻¹ L(s, χ)`.
-* `TauCeti.LFunctions.sum_mul_sum_LSeries_rayClassCoeff_classMap` and
-  `TauCeti.LFunctions.sum_inv_mul_LSeries_toUnitaryIdealWeight_mul_eulerCorrection`: the two
-  identities across a change of modulus `𝔪 ∣ 𝔫`, with the deleted Euler factors.
+* {forward}`TauCeti.LFunctions.sum_smul_rayClassCoeff`: the weight of a ray class character is the
+  $`\chi`-weighted sum of the class indicators.
+* {forward}`TauCeti.LFunctions.sum_inv_smul_toUnitaryIdealWeight`: the class indicator of $`c`,
+  scaled by $`\#\operatorname{Cl}_{\mathfrak{m}}`, is the $`\chi(c)^{-1}`-weighted sum of the
+  character weights.
+* {forward}`TauCeti.LFunctions.sum_mul_LSeries_rayClassCoeff`: on $`\operatorname{Re} s > 1`,
+  $`L(s, \chi) = \sum_c \chi(c) \zeta(s, c)`.
+* {forward}`TauCeti.LFunctions.sum_inv_mul_LSeries_toUnitaryIdealWeight`: on
+  $`\operatorname{Re} s > 1`,
+  $`\#\operatorname{Cl}_{\mathfrak{m}} \cdot \zeta(s, c) = \sum_{\chi} \chi(c)^{-1} L(s, \chi)`.
+* {forward}`TauCeti.LFunctions.sum_mul_sum_LSeries_rayClassCoeff_classMap` and
+  {forward}`TauCeti.LFunctions.sum_inv_mul_LSeries_toUnitaryIdealWeight_mul_eulerCorrection`: the
+  two identities across a change of modulus $`\mathfrak{m} \mid \mathfrak{n}`, with the deleted
+  Euler factors.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §8.
 -/
 
 public section
@@ -76,9 +93,10 @@ variable {K : Type*} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
 
 /-! ### Coefficients -/
 
-/-- **A ray class character weight in terms of the class indicators.** The ideal weight of a ray
-class character `χ` of `𝔪` is `∑_c χ(c) 1_c`: at an ideal prime to the finite part of `𝔪` only
-the indicator of its own class is nonzero, and at any other ideal both sides vanish. -/
+/-- *A ray class character weight in terms of the class indicators.* The ideal weight of a ray class
+character {lean}`χ` of {lean}`𝔪` is $`\sum_c \chi(c) 1_c`: at an ideal prime to the finite part of
+{lean}`𝔪` only the indicator of its own class is nonzero, and at any other ideal both sides vanish.
+-/
 theorem sum_smul_rayClassCoeff [Fintype (RayClassGroup 𝔪)] (χ : RayClassCharacter 𝔪) :
     ∑ c : RayClassGroup 𝔪, ((χ c : ℂˣ) : ℂ) • rayClassCoeff 𝔪 c =
       χ.toUnitaryIdealWeight.toIdealArithmeticFunction := by
@@ -93,10 +111,10 @@ theorem sum_smul_rayClassCoeff [Fintype (RayClassGroup 𝔪)] (χ : RayClassChar
       fun h ↦ hI (Modulus.isCoprimeTo_iff.mpr (Ideal.isPrimeTo_iff.mp h))
     simp [rayClassCoeff_apply_of_not_isCoprimeTo _ hI, hI']
 
-/-- **Orthogonality: a class indicator in terms of the character weights.** Summing `χ(c)⁻¹`
-against the ideal weights of all ray class characters `χ` of `𝔪` gives `#Cl_𝔪` times the
-indicator of the ray class `c`. The inverse sits on the class `c`; summing `χ(c)` instead gives
-the indicator of `c⁻¹`. -/
+/-- *Orthogonality: a class indicator in terms of the character weights.* Summing $`\chi(c)^{-1}`
+against the ideal weights of all ray class characters $`\chi` of {lean}`𝔪` gives
+$`\#\operatorname{Cl}_{\mathfrak{m}}` times the indicator of the ray class {lean}`c`. The inverse
+sits on the class {lean}`c`; summing $`\chi(c)` instead gives the indicator of $`c^{-1}`. -/
 theorem sum_inv_smul_toUnitaryIdealWeight (c : RayClassGroup 𝔪) :
     ∑ χ : RayClassCharacter 𝔪,
         (((χ c)⁻¹ : ℂˣ) : ℂ) • χ.toUnitaryIdealWeight.toIdealArithmeticFunction =
@@ -109,9 +127,10 @@ theorem sum_inv_smul_toUnitaryIdealWeight (c : RayClassGroup 𝔪) :
 
 /-! ### Dirichlet series -/
 
-/-- **A ray class L-series in terms of the partial zeta functions.** On `Re s > 1` the L-series
-of a ray class character `χ` of `𝔪` is `∑_c χ(c) ζ(s, c)`, the partial zeta functions `ζ(s, c)`
-of the ray classes of `𝔪` weighted by the character values. -/
+/-- *A ray class L-series in terms of the partial zeta functions.* On $`\operatorname{Re} s > 1` the
+L-series of a ray class character {lean}`χ` of {lean}`𝔪` is $`\sum_c \chi(c) \zeta(s, c)`, the
+partial zeta functions $`\zeta(s, c)` of the ray classes of {lean}`𝔪` weighted by the character
+values. -/
 theorem sum_mul_LSeries_rayClassCoeff [Fintype (RayClassGroup 𝔪)] (χ : RayClassCharacter 𝔪)
     {s : ℂ} (hs : 1 < s.re) :
     ∑ c : RayClassGroup 𝔪, ((χ c : ℂˣ) : ℂ) * LSeries (normCoeff K (rayClassCoeff 𝔪 c)) s =
@@ -125,11 +144,12 @@ theorem sum_mul_LSeries_rayClassCoeff [Fintype (RayClassGroup 𝔪)] (χ : RayCl
     Finset.mul_sum, ← sum_smul_rayClassCoeff χ]
   exact Finset.sum_comm
 
-/-- **Orthogonality: a partial zeta function in terms of the ray class L-series.** On
-`Re s > 1`, `#Cl_𝔪 · ζ(s, c) = ∑_χ χ(c)⁻¹ L(s, χ)`, the sum running over all ray class
-characters `χ` of `𝔪`. Both sides run over the ideals prime to the finite part of `𝔪`, so no
-Euler correction appears; it appears only when the term of the trivial character is rewritten as
-the Dedekind zeta function. -/
+/-- *Orthogonality: a partial zeta function in terms of the ray class L-series.* On
+$`\operatorname{Re} s > 1`,
+$`\#\operatorname{Cl}_{\mathfrak{m}} \cdot \zeta(s, c) = \sum_{\chi} \chi(c)^{-1} L(s, \chi)`, the
+sum running over all ray class characters $`\chi` of {lean}`𝔪`. Both sides run over the ideals prime
+to the finite part of {lean}`𝔪`, so no Euler correction appears; it appears only when the term of
+the trivial character is rewritten as the Dedekind zeta function. -/
 theorem sum_inv_mul_LSeries_toUnitaryIdealWeight (c : RayClassGroup 𝔪) {s : ℂ}
     (hs : 1 < s.re) :
     ∑ χ : RayClassCharacter 𝔪, (((χ c)⁻¹ : ℂˣ) : ℂ) *
@@ -143,11 +163,12 @@ theorem sum_inv_mul_LSeries_toUnitaryIdealWeight (c : RayClassGroup 𝔪) {s : �
 
 /-! ### Change of modulus -/
 
-/-- **An imprimitive L-series in terms of the partial zeta functions of a larger modulus.** For
-`𝔪 ∣ 𝔫` and a ray class character `χ` of `𝔪`, on `Re s > 1` the L-series of `χ` times the Euler
-factors `RayClassCharacter.eulerCorrection χ 𝔫 s` at the primes dividing `𝔫₀` but not `𝔪₀` is
-`∑_d χ(d) Z(s, d)`, where `Z(s, d)` is the sum of the partial zeta functions of the ray classes of
-`𝔫` lying over the class `d` of `𝔪`. -/
+/-- *An imprimitive L-series in terms of the partial zeta functions of a larger modulus.* For
+$`\mathfrak{m} \mid \mathfrak{n}` and a ray class character {lean}`χ` of {lean}`𝔪`, on
+$`\operatorname{Re} s > 1` the L-series of {lean}`χ` times the Euler factors
+{lean}`RayClassCharacter.eulerCorrection χ 𝔫 s` at the primes dividing $`\mathfrak{n}_0` but not
+$`\mathfrak{m}_0` is $`\sum_d \chi(d) Z(s, d)`, where $`Z(s, d)` is the sum of the partial zeta
+functions of the ray classes of {lean}`𝔫` lying over the class $`d` of {lean}`𝔪`. -/
 theorem sum_mul_sum_LSeries_rayClassCoeff_classMap (h : 𝔪 ∣ 𝔫) [Fintype (RayClassGroup 𝔪)]
     [Fintype (RayClassGroup 𝔫)] [DecidableEq (RayClassGroup 𝔪)] (χ : RayClassCharacter 𝔪)
     {s : ℂ} (hs : 1 < s.re) :
@@ -164,11 +185,14 @@ theorem sum_mul_sum_LSeries_rayClassCoeff_classMap (h : 𝔪 ∣ 𝔫) [Fintype 
   refine Finset.sum_congr rfl fun c' hc' ↦ ?_
   rw [RayClassCharacter.induced_apply, (Finset.mem_filter.mp hc').2]
 
-/-- **Orthogonality across a change of modulus.** For `𝔪 ∣ 𝔫` and a ray class `c` of `𝔪`, on
-`Re s > 1` the partial zeta functions of the ray classes of `𝔫` lying over `c` sum, after
-multiplication by `#Cl_𝔪`, to `∑_χ χ(c)⁻¹ L(s, χ) E_χ(s)` over the ray class characters `χ` of
-`𝔪`, where `E_χ(s) = RayClassCharacter.eulerCorrection χ 𝔫 s` is the product of the Euler factors
-of `χ` at the primes dividing `𝔫₀` but not `𝔪₀`. -/
+/-- *Orthogonality across a change of modulus.* For $`\mathfrak{m} \mid \mathfrak{n}` and a ray
+class {lean}`c` of {lean}`𝔪`, on $`\operatorname{Re} s > 1` the partial zeta functions of the ray
+classes of {lean}`𝔫` lying over {lean}`c` sum, after multiplication by
+$`\#\operatorname{Cl}_{\mathfrak{m}}`, to $`\sum_{\chi} \chi(c)^{-1} L(s, \chi) E_{\chi}(s)` over
+the ray class characters $`\chi` of {lean}`𝔪`, where
+$`E_{\chi}(s)`, the value of {name}`RayClassCharacter.eulerCorrection` at $`\chi`, {lean}`𝔫` and
+{lean}`s`, is the product of the Euler factors of $`\chi` at the primes dividing
+$`\mathfrak{n}_0` but not $`\mathfrak{m}_0`. -/
 theorem sum_inv_mul_LSeries_toUnitaryIdealWeight_mul_eulerCorrection (h : 𝔪 ∣ 𝔫)
     [Fintype (RayClassGroup 𝔫)] [DecidableEq (RayClassGroup 𝔪)] (c : RayClassGroup 𝔪) {s : ℂ}
     (hs : 1 < s.re) :

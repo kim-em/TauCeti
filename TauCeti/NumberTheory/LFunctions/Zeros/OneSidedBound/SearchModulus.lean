@@ -10,16 +10,21 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.TwoAdd
 
+set_option doc.verso true
+
 /-!
 # Polynomial bound for the prime-search modulus
 
-The auxiliary progression modulus uses the power `a ^ (s + 6)` with fixed base `a = q₀ * d`.
-A logarithmic upper bound on the tower exponent `s` then gives a polynomial bound at every
-cutoff `x ≥ 2`. This permits prime searches uniform over powers of a fixed modulus without
+The auxiliary progression modulus uses the power $`a^{s + 6}` with fixed base $`a = q_0 \cdot d`.
+A logarithmic upper bound on the tower exponent $`s` then gives a polynomial bound at every
+cutoff $`x \ge 2`. This permits prime searches uniform over powers of a fixed modulus without
 requiring that the tower be constructed from the least admissible rank.
 
-The modulus and target exponent are those of `New.Data.q₂_le` in
-`grh/src/New/Reduction/Data/Sizes.lean` of lsernau/grh-lean (revision `72fead1`).
+The modulus and target exponent are those of [`New.Data.q₂_le`][Sizes-146] in
+[grh/src/New/Reduction/Data/Sizes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/Sizes.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[Sizes-146]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L146
 -/
 
 public section
@@ -28,8 +33,8 @@ open Real
 
 namespace TauCeti.OneSidedBound
 
-/-- The prime-search modulus `a ^ (s + 6)` is at most `x ^ (33 * a)` whenever
-`x > 1` and the tower exponent is at most `32 * log x`. The base `a` need not be positive. -/
+/-- The prime-search modulus $`a^{s + 6}` is at most $`x^{33 \cdot a}` whenever $`x > 1` and the
+tower exponent is at most {lean}`32 * log x`. The base {lean}`a` need not be positive. -/
 theorem primeSearchModulus_le {a x s : ℕ} (hx : 1 < x)
     (hs : (s : ℝ) ≤ 32 * log (x : ℝ)) : a ^ (s + 6) ≤ x ^ (33 * a) := by
   rcases a.eq_zero_or_pos with rfl | ha
@@ -50,8 +55,8 @@ theorem primeSearchModulus_le {a x s : ℕ} (hx : 1 < x)
     _ = log ((x : ℝ) ^ (33 * a : ℕ)) := by rw [log_pow]; push_cast; ring
   exact_mod_cast (log_le_log_iff (by positivity) (pow_pos hx₀ _)).mp hb
 
-/-- The progression modulus is at most `x ^ (33 * (P.q₀ * P.d))` at every integer cutoff
-`x > 1` for which the tower exponent satisfies `s ≤ 32 log x`. -/
+/-- The progression modulus is at most {lean}`x ^ (33 * (P.q₀ * P.d))` at every integer cutoff
+$`x > 1` for which the tower exponent satisfies $`s \le 32 \log x`. -/
 theorem Parameters.q₂_le (P : Parameters) {x s : ℕ} (hx : 1 < x)
     (hs : (s : ℝ) ≤ 32 * log (x : ℝ)) : P.q₂ s ≤ x ^ (33 * (P.q₀ * P.d)) := by
   rw [P.q₂_def]

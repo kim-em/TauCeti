@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GainFactor
 
+set_option doc.verso true
+
 /-!
 # Integrality after prime-gain normalization
 
@@ -16,17 +18,21 @@ Multiplication by it makes a complex coefficient integral precisely when the coe
 local norm is at most the reciprocal of that norm. In particular, an estimate with the
 unrounded net gain suffices, so the same factor can be used on all coefficients of a lift.
 
-The normalization is that of `New.Data.norm_invGainFactor` and its application in
-`New.Data.normalizedPoincare_mem_integralVectors`, in `grh/src/New/Reduction/ShortAndEnough.lean`
-of lsernau/grh-lean (`72fead1`).
+The normalization is that of [`New.Data.norm_invGainFactor`][ShortAndEnough-153] and its
+application in [`New.Data.normalizedPoincare_mem_integralVectors`][ShortAndEnough-304], in
+[grh/src/New/Reduction/ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/ShortAndEnough.lean)
+of lsernau/grh-lean (commit 72fead1).
+
+[ShortAndEnough-153]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L153
+[ShortAndEnough-304]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L304
 -/
 
 public section
 
 namespace PadicAlgCl
 
-/-- The norm of an inverse gain factor at a prime in `S` is the prime raised to the rounded
-net gain. At a prime outside `S` the norm is one. -/
+/-- The norm of an inverse gain factor at a prime in {lean}`S` is the prime raised to the rounded
+net gain. At a prime outside {lean}`S` the norm is one. -/
 @[simp]
 theorem norm_ratCast_inverseGainFactor (p : ℕ) [hp : Fact p.Prime] (S : Finset Nat.Primes)
     (gain loss : Nat.Primes → ℝ) :
@@ -43,8 +49,9 @@ end PadicAlgCl
 
 namespace TauCeti.PrimePadicIso
 
-/-- At the embedding's prime, the inverse gain factor has norm `p ^ ⌊gain - loss⌋` provided
-that the rounded net gain at this prime is zero if it is outside the product. -/
+/-- At the embedding's prime, the inverse gain factor has norm
+$`p^{\lfloor \operatorname{gain} - \operatorname{loss} \rfloor}` provided that the rounded net gain
+at this prime is zero if it is outside the product. -/
 theorem norm_iso_inverseGainFactor_of_floor_sub_eq_zero (w : PrimePadicIso)
     (S : Finset Nat.Primes) (gain loss : Nat.Primes → ℝ)
     (h : let p : Nat.Primes := ⟨w.prime, w.fact_prime.out⟩; p ∉ S → ⌊gain p - loss p⌋ = 0) :

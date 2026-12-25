@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 public import TauCeti.RepresentationTheory.GroupAlgebra.ScaledProjection.DoubleCoset
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ProjectionBudget
 
+set_option doc.verso true
+
 /-!
 # The archimedean cost of the good projection on theta lifts
 
@@ -17,10 +19,11 @@ order-scaled central projector. For the product of general linear groups at the 
 places, the bound in the exponent is independent of the number of classes and residue sizes
 once they fit the admissible data's budget.
 
-This is the archimedean estimate of `New.Data.normSqAt_goodProjTranslate_le` in
-[lsernau/grh-lean, `New/UpperBound/Size/ArchimedeanSize.lean`][source].
+This is the archimedean estimate of [New.Data.normSqAt_goodProjTranslate_le][ArchimedeanSize-526] in
+[lsernau/grh-lean, New/UpperBound/Size/ArchimedeanSize.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
+[ArchimedeanSize-526]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L526
 -/
 
 public section
@@ -30,10 +33,10 @@ open scoped MatrixGroups NNReal
 
 namespace TauCeti.OneSidedBound.AdmissibleData
 
-/-- For the good projection, a squared-norm bound `exp B` on the observed orbit at the
-chosen class representatives gives a class-sum bound `exp (x^99 + B)`. This uses a class
-count of at most `exp (x^30)` and a product of coefficient-ring cardinalities of at most
-`(p₀ * p₁)^f`, where `f` is the number of infinite places of the host field. The semilinear
+/-- For the good projection, a squared-norm bound {lean}`exp B` on the observed orbit at the
+chosen class representatives gives a class-sum bound {lean}`exp (x^99 + B)`. This uses a class
+count of at most {lean}`exp (x^30)` and a product of coefficient-ring cardinalities of at most
+$`(p_0 \cdot p_1)^f`, where $`f` is the number of infinite places of the host field. The semilinear
 observations need not intertwine the group action. -/
 theorem doubleCosetClassSum_norm_sq_card_nsmul_asAlgebraHom_apply_le
     {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
@@ -56,10 +59,10 @@ theorem doubleCosetClassSum_norm_sq_card_nsmul_asAlgebraHom_apply_le
   simpa only [Nat.card_eq_fintype_card, ← Nat.cast_smul_eq_nsmul ℂ, map_smul, LinearMap.smul_apply]
     using ρ.doubleCosetClassSum_norm_sq_asAlgebraHom_natCard_smul_le Γ J he hc σ ev s v hB hlog
 
-/-- For a lift equivariant under right translation, the good projection costs at most
-`x^99` in the exponent of the squared class-sum norm under the stated class-count and
-residue-size bounds. Here `γ` are the translation representatives and `c` is the semilinear
-change of coefficients used for the norm. -/
+/-- For a lift equivariant under right translation, the good projection costs at most $`x^{99}` in
+the exponent of the squared class-sum norm under the stated class-count and residue-size bounds.
+Here {lean}`γ` are the translation representatives and {lean}`c` is the semilinear change of
+coefficients used for the norm. -/
 theorem doubleCosetClassSum_norm_sq_lift_card_nsmul_asAlgebraHom_apply_le
     {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
     {ι G V M E : Type*} [Fintype ι] [Group G] [AddCommMonoid V] [Module ℂ V]

@@ -14,20 +14,25 @@ import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.SumLogDiv.Sq
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples for the Dirichlet completion and the retained-zero inequalities
 
 * The native quadratic character modulo five is even. At zero its ordinary L-function vanishes,
   whereas its entire completion does not. Thus the positive-real-part hypothesis in the comparison
   of ordinary and completed zero multiplicities cannot be extended to include the origin.
-  Its L-function also vanishes at every `-2n`, and admitting all these trivial zeros in the
-  finite-sum inequality would add the divergent series `∑ₙ 1 / (σ + 2n)` to its left side.
-* For a quartic character `χ` modulo five (odd, so its gamma shift is `κ = 1`), the right side of
-  the retained-zero inequalities at `σ = 2` is at least `1.807`. Only the residues `n ≡ 1 mod 5`
-  contribute positively to `-Re (L'/L)(2, χ) = ∑ₙ Λ(n) Re χ(n) / n²`, and the first of those with
-  `Λ(n) ≠ 0` is `n = 11`, so `-Re (L'/L)(2, χ) ≤ ∑_{n ≥ 11} log n / n² ≤ (1 + log 10) / 10`.
-* The one-zero inequality for the odd character `χ_{-4}` modulo four at `σ = 2`: its gamma term
-  is `logDeriv Gammaℝ 3`, negative and inside `[-C_Γ, C_Γ]`, and its conductor term is `½ log 4`.
+  Its L-function also vanishes at every $`-2n`, and admitting all these trivial zeros in the
+  finite-sum inequality would add the divergent series $`\sum_n 1 / (\sigma + 2n)` to its left side.
+* For a quartic character $`\chi` modulo five (odd, so its gamma shift is $`\kappa = 1`), the right
+  side of the retained-zero inequalities at $`\sigma = 2` is at least $`1.807`. Only the residues
+  $`n \equiv 1 \bmod 5` contribute positively to
+  $`-\operatorname{Re} (L'/L)(2, \chi) = \sum_n \Lambda(n) \operatorname{Re} \chi(n) / n^2`, and the
+  first of those with $`\Lambda(n) \ne 0` is $`n = 11`, so
+  $`-\operatorname{Re} (L'/L)(2, \chi) \le \sum_{n \ge 11} \log n / n^2 \le (1 + \log 10) / 10`.
+* The one-zero inequality for the odd character $`\chi_{-4}` modulo four at $`\sigma = 2`: its gamma
+  term is {lean}`logDeriv Complex.Gammaℝ 3`, negative and inside $`[-C_{\Gamma}, C_{\Gamma}]`, and
+  its conductor term is $`\tfrac{1}{2} \log 4`.
 -/
 
 public section

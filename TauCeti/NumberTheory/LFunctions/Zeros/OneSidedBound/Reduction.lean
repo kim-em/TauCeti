@@ -9,22 +9,29 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroFree
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction to the moduli of the one-sided prime sum bound
 
-At each positive multiple `q₀` of `1680`, the designated class `q₀ / 2 - 1` is reduced
-(`Nat.coprime_div_two_sub_one_of_four_dvd`) and congruent to `7` modulo `8`
-(`Nat.sub_one_modEq_sub_one_iff_dvd`). Dirichlet's theorem gives arbitrarily large primes in
-this class, so the possible parameter moduli are exactly the positive multiples of `1680`.
+At each positive multiple $`q_0` of $`1680`, the designated class $`q_0 / 2 - 1` is reduced
+({name}`Nat.coprime_div_two_sub_one_of_four_dvd`) and congruent to $`7` modulo $`8`
+({name}`Nat.sub_one_modEq_sub_one_iff_dvd`). Dirichlet's theorem gives arbitrarily large primes in
+this class, so the possible parameter moduli are exactly the positive multiples of $`1680`.
 
-The reduction `forall_zeroFreeRightOf_LFunction_iff_forall_parameters` shows that it is enough
-to establish pointwise nonvanishing off `s = 1` at these moduli, for every open half-plane with
-threshold strictly greater than `1/2`. The proof uses level change without losing information
-about zeros in the right half-plane.
+The reduction
+{forward (full := TauCeti.OneSidedBound.forall_zeroFreeRightOf_LFunction_iff_forall_parameters)}`forall_zeroFreeRightOf_LFunction_iff_forall_parameters`
+shows that it is enough to establish pointwise nonvanishing off $`s = 1` at these moduli, for every
+open half-plane with threshold strictly greater than $`1/2`. The proof uses level change without
+losing information about zeros in the right half-plane.
 
-The choice of moduli follows `New.grh` in `New/Reduction/OneSidedBound.lean` of
+The choice of moduli follows the source's main theorem in
+[New/Reduction/OneSidedBound.lean][OneSidedBound] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[OneSidedBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
 -/
 
 public section
@@ -33,7 +40,7 @@ namespace TauCeti.OneSidedBound
 
 open DirichletCharacter
 
-/-- Every positive multiple of `1680` occurs as the modulus of parameters with prime `d`
+/-- Every positive multiple of $`1680` occurs as the modulus of parameters with prime $`d`
 larger than any specified bound. -/
 theorem Parameters.exists_q₀_eq_and_lt_d {q₀ : ℕ} (hq₀ : q₀ ≠ 0) (hq : 1680 ∣ q₀) (B : ℕ) :
     ∃ P : Parameters, P.q₀ = q₀ ∧ B < P.d := by
@@ -43,9 +50,10 @@ theorem Parameters.exists_q₀_eq_and_lt_d {q₀ : ℕ} (hq₀ : q₀ ≠ 0) (hq
   exact ⟨Parameters.ofModEq hq hprime hmod, Parameters.ofModEq_q₀ hq hprime hmod,
     (Parameters.ofModEq_d hq hprime hmod).symm ▸ hd⟩
 
-/-- To exclude zeros right of `1/2` for all Dirichlet characters, it suffices to prove
-nonvanishing away from `1` on `Re s > β` for every `β > 1/2` and every parameter modulus.
-The statement on the left concerns meromorphic orders, so the principal pole at `1` is allowed. -/
+/-- To exclude zeros right of $`1/2` for all Dirichlet characters, it suffices to prove nonvanishing
+away from $`1` on $`\operatorname{Re} s > \beta` for every $`\beta > 1/2` and every parameter
+modulus. The statement on the left concerns meromorphic orders, so the principal pole at $`1` is
+allowed. -/
 theorem forall_zeroFreeRightOf_LFunction_iff_forall_parameters :
     (∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), ZeroFreeRightOf (1 / 2) χ.LFunction) ↔
       ∀ (P : Parameters) (β : ℝ), 1 / 2 < β → ∀ (χ : DirichletCharacter ℂ P.q₀) {s : ℂ},

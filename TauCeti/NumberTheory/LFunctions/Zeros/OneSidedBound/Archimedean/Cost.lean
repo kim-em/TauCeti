@@ -19,6 +19,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Sizes
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 
+set_option doc.verso true
+
 /-!
 # The level-corrected cost of the rows of a theta-lift chain
 
@@ -28,10 +30,12 @@ remaining reference costs can then be written using the main amount, the total r
 the log-weighted local prime gains. This is the exponent needed in bounding the sizes of the
 composite-lift kernels.
 
-The estimate corresponds to `New.Data.chainSize_sub_le` in [lsernau/grh-lean,
-`New/UpperBound/Size/ArchimedeanSize.lean`][short-proof].
+The estimate corresponds to [`New.Data.chainSize_sub_le`][short-proof-338] in [lsernau/grh-lean,
+New/UpperBound/Size/ArchimedeanSize.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
+
+[short-proof-338]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L338
 -/
 
 public section
@@ -43,8 +47,8 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
 
-/-- The logarithmic cost of the rows of the lift diagram of step `j`, summed over the
-cyclotomic places, at logarithmic scale `c`. -/
+/-- The logarithmic cost of the rows of the lift diagram of step {lean}`j`, summed over the
+cyclotomic places, at logarithmic scale {lean}`c`. -/
 noncomputable def liftRowCost (c : ℝ) (j : ℕ) : ℝ :=
   let r := (3 : ℕ) ^ D.e'
   let k := r + 1 - 2 ^ D.e
@@ -62,9 +66,9 @@ theorem liftRowCost_def (c : ℝ) (j : ℕ) :
       ((ThetaLift.liftDiagram k t j (if τ ∈ D.aPlaces then x * D.b else 0)
         (D.cutoffWeight τ) (r ^ 8)).rowLen i) := (rfl)
 
-/-- At logarithmic scale `log(M/Ω)` from the auxiliary primes and host jet scale, the sum
+/-- At logarithmic scale $`\log(M/\Omega)` from the auxiliary primes and host jet scale, the sum
 of the lift row costs is bounded by the reference cost of the long rows and direction rows,
-plus half the error unit `f * a * (log b)^3`. -/
+plus half the error unit $`f \cdot a \cdot (\log b)^3`. -/
 theorem sum_liftRowCost_le :
     let m := (2 : ℕ) ^ D.e
     let k := (3 : ℕ) ^ D.e' + 1 - m
@@ -90,7 +94,7 @@ theorem sum_liftRowCost_le :
   · intro j hj τ i _
     simpa only [mem_aPlaces, cutoffWeight_def] using (hrow j hj τ i).1
 
-/-- On admissible data the host root discriminant is at most `b`; this bounds the
+/-- On admissible data the host root discriminant is at most {name}`b`; this bounds the
 archimedean part of the jet scale. -/
 theorem rootDiscr_hostField_le_b :
     rootDiscr (P.hostField (22 * D.e)) ≤ (D.b : ℝ) := by
@@ -149,7 +153,7 @@ private theorem log_longOrder_le : log ((x * D.b : ℕ) : ℝ) ≤ 2 * log (D.b 
 
 /-- Subtracting the level contribution from the total row cost leaves at most the main
 amount minus the weighted total remainder plus the doubled log-weighted prime gains and
-the explicit row error. The gain sum needs only nonsplit primes below `x₁`. -/
+the explicit row error. The gain sum needs only nonsplit primes below {name}`x₁`. -/
 theorem sum_liftRowCost_sub_card_aPlaces_mul_log_N_le :
     let s := 22 * D.e
     let m := (2 : ℕ) ^ D.e

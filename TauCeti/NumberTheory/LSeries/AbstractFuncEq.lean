@@ -8,27 +8,32 @@ module
 public import Mathlib.NumberTheory.LSeries.AbstractFuncEq
 public import TauCeti.Analysis.Meromorphic.Order
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic continuation and exact poles of Mellin pairs
 
-Mathlib constructs the continued Mellin transform `WeakFEPair.Λ` as an entire function minus
+Mathlib constructs the continued Mellin transform {name}`WeakFEPair.Λ` as an entire function minus
 two explicit simple-pole terms. This file gives its meromorphicity and characterizes its
 regular points: the possible poles at zero and at the weight are present exactly when the
 corresponding constant terms are nonzero. These statements apply to Mellin transforms valued
 in any complex Banach space, as well as scalar-valued ones.
 
-In particular, the residue formulas determine exact pole orders, not merely upper bounds.
-This is useful for theta kernels whose nonzero constant terms produce the poles of completed
-zeta functions; vanishing constant terms instead give an entire completion
-(`IsStrongFEPair.Λ_eq_Λ₀`). Clearing the two simple poles defines an explicit entire function
-`WeakFEPair.entireΛ` that agrees with `(s * (s - k)) • Λ s` off `{0, k}`, takes the removable
-residue values `k • f₀` at `0` and `k • (ε • g₀)` at `k`, and satisfies
-`entireΛ (k - s) = ε • symm.entireΛ s` on all of `ℂ`.
+In particular, the residue formulas determine exact pole orders, not merely upper bounds. This is
+useful for theta kernels whose nonzero constant terms produce the poles of completed zeta functions;
+vanishing constant terms instead give an entire completion ({forward}`IsStrongFEPair.Λ_eq_Λ₀`).
+Clearing the two simple poles defines an explicit entire function {forward}`WeakFEPair.entireΛ` that
+agrees with $`(s \cdot (s - k)) \cdot \Lambda(s)` off $`\{0, k\}`, takes the removable residue
+values $`k \cdot f_0` at $`0` and $`k \cdot (\varepsilon \cdot g_0)` at $`k`, and satisfies
+{forward_lean (ns := WeakFEPair)}`∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (P : WeakFEPair E) (s : ℂ), P.entireΛ (P.k - s) = P.ε • P.symm.entireΛ s`
+on all of $`\mathbb{C}`.
 
-The construction and residue formulas are David Loeffler's `WeakFEPair.Λ`,
-`WeakFEPair.differentiable_Λ₀`, `WeakFEPair.Λ_residue_zero` and `WeakFEPair.Λ_residue_k`
-in Mathlib. The Mellin principle follows Neukirch, *Algebraic Number Theory*, VII §1.
+The construction and residue formulas are David Loeffler's {name}`WeakFEPair.Λ`,
+{name}`WeakFEPair.differentiable_Λ₀`, {name}`WeakFEPair.Λ_residue_zero` and
+{name}`WeakFEPair.Λ_residue_k` in Mathlib. The Mellin principle follows Neukirch, _Algebraic Number
+Theory_, VII §1.
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace IsStrongFEPair
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- For a strong functional-equation pair, the completed function equals the entire part `Λ₀`
-pointwise on `ℂ`, including at `0` and `k`. -/
+/-- For a strong functional-equation pair, the completed function equals the entire part
+$`\Lambda_0` pointwise on $`\mathbb{C}`, including at $`0` and $`k`. -/
 theorem Λ_eq_Λ₀ {P : WeakFEPair E} (hP : IsStrongFEPair P) : P.Λ = P.Λ₀ := by
   funext s
   simp [WeakFEPair.Λ, hP.hf₀, hP.hg₀]
@@ -135,7 +140,8 @@ theorem differentiable_Λ_iff : Differentiable ℂ P.Λ ↔ IsStrongFEPair P := 
         (tendsto_nhds_unique P.Λ_residue_k (hzero P.k))
   · exact IsStrongFEPair.differentiable_Λ
 
-/-- The entire part `Λ₀` depends only on `f` on `(0, ∞)` and the constants of the pair. -/
+/-- The entire part {name}`Λ₀` depends only on {name}`f` on $`(0, \infty)` and the constants of the
+pair. -/
 theorem Λ₀_congr {P P' : WeakFEPair E} (hf : Set.EqOn P.f P'.f (Set.Ioi 0)) (hk : P.k = P'.k)
     (hε : P.ε = P'.ε) (hf₀ : P.f₀ = P'.f₀) (hg₀ : P.g₀ = P'.g₀) : P.Λ₀ = P'.Λ₀ := by
   have hmod : Set.EqOn P.f_modif P'.f_modif (Set.Ioi 0) := fun t ht ↦ by
@@ -144,23 +150,25 @@ theorem Λ₀_congr {P P' : WeakFEPair E} (hf : Set.EqOn P.f P'.f (Set.Ioi 0)) (
   simp only [Λ₀, mellin]
   exact MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun t ht ↦ by rw [hmod ht]
 
-/-- Two weak pairs whose functions `f` agree on `(0, ∞)`, with the same weight, root number and
-constants, have the same completed function: `Λ` sees `f` only through a Mellin transform. -/
+/-- Two weak pairs whose functions {name}`f` agree on $`(0, \infty)`, with the same weight, root
+number and constants, have the same completed function: {name}`Λ` sees {name}`f` only through a
+Mellin transform. -/
 theorem Λ_congr {P P' : WeakFEPair E} (hf : Set.EqOn P.f P'.f (Set.Ioi 0)) (hk : P.k = P'.k)
     (hε : P.ε = P'.ε) (hf₀ : P.f₀ = P'.f₀) (hg₀ : P.g₀ = P'.g₀) : P.Λ = P'.Λ := by
   funext s
   simp only [Λ, Λ₀_congr hf hk hε hf₀ hg₀, hk, hε, hf₀, hg₀]
 
-/-- **Pole-cleared entire completion** of a weak functional-equation pair. Away from `0` and `k`
-it equals `(s * (s - k)) • Λ s`, while at `0` and `k` the spurious values of the raw product are
-replaced by the removable values `k • f₀` and `k • (ε • g₀)`. -/
+/-- *Pole-cleared entire completion* of a weak functional-equation pair. Away from $`0` and
+{name}`k` it equals $`(s \cdot (s - k)) \cdot \Lambda(s)`, while at $`0` and {name}`k` the spurious
+values of the raw product are replaced by the removable values $`k \cdot f_0` and
+$`k \cdot (\varepsilon \cdot g_0)`. -/
 noncomputable def entireΛ (s : ℂ) : E :=
   (s * (s - P.k)) • P.Λ₀ s - (s - P.k) • P.f₀ + s • (P.ε • P.g₀)
 
 theorem entireΛ_def (s : ℂ) :
     P.entireΛ s = (s * (s - P.k)) • P.Λ₀ s - (s - P.k) • P.f₀ + s • (P.ε • P.g₀) := (rfl)
 
-/-- The pole-cleared completion `entireΛ` is entire on `ℂ`. -/
+/-- The pole-cleared completion {name}`entireΛ` is entire on $`\mathbb{C}`. -/
 theorem differentiable_entireΛ : Differentiable ℂ P.entireΛ :=
   (((differentiable_id.mul (differentiable_id.sub_const _)).smul P.differentiable_Λ₀).sub
     ((differentiable_id.sub_const _).smul_const P.f₀)).add
@@ -181,8 +189,8 @@ theorem entireΛ_k_eq_zero_iff : P.entireΛ P.k = 0 ↔ P.g₀ = 0 := by
   rw [entireΛ_k, smul_eq_zero_iff_right (Complex.ofReal_ne_zero.mpr P.hk.ne'),
     smul_eq_zero_iff_right P.hε]
 
-/-- Away from the poles of `Λ` (at `s` unless `s = 0` with `f₀ ≠ 0` or `s = k` with `g₀ ≠ 0`),
-`entireΛ s` equals `(s * (s - k)) • Λ s`. -/
+/-- Away from the poles of {name}`Λ` (at {lean}`s` unless $`s = 0` with $`f_0 \ne 0` or $`s = k`
+with $`g_0 \ne 0`), {lean}`P.entireΛ s` equals $`(s \cdot (s - k)) \cdot \Lambda(s)`. -/
 theorem entireΛ_eq_smul_Λ {s : ℂ} (h0 : s ≠ 0 ∨ P.f₀ = 0) (hk : s ≠ P.k ∨ P.g₀ = 0) :
     P.entireΛ s = (s * (s - P.k)) • P.Λ s := by
   have h1 : (s * (s - P.k)) • ((1 / s) • P.f₀) = (s - P.k) • P.f₀ := by
@@ -196,20 +204,22 @@ theorem entireΛ_eq_smul_Λ {s : ℂ} (h0 : s ≠ 0 ∨ P.f₀ = 0) (hk : s ≠ 
     · simp [hg₀]
   rw [Λ, smul_sub, smul_sub, h1, h2, sub_neg_eq_add, entireΛ_def]
 
-/-- `entireΛ` agrees with `(z * (z - k)) • Λ z` as a punctured germ at every point. -/
+/-- {name}`entireΛ` agrees with $`(z \cdot (z - k)) \cdot \Lambda(z)` as a punctured germ at every
+point. -/
 theorem entireΛ_eventuallyEq (s : ℂ) :
     P.entireΛ =ᶠ[𝓝[≠] s] fun z ↦ (z * (z - P.k)) • P.Λ z := by
   filter_upwards [(eventually_cofinite_ne 0).filter_mono (nhdsNE_le_cofinite s),
     (eventually_cofinite_ne (P.k : ℂ)).filter_mono (nhdsNE_le_cofinite s)] with z hz0 hzk
   exact P.entireΛ_eq_smul_Λ (.inl hz0) (.inl hzk)
 
-/-- For a strong pair, `entireΛ` equals `(s * (s - k)) • Λ s` everywhere on `ℂ`. -/
+/-- For a strong pair, {name}`entireΛ` equals $`(s \cdot (s - k)) \cdot \Lambda(s)` everywhere on
+$`\mathbb{C}`. -/
 theorem _root_.IsStrongFEPair.entireΛ_eq_smul_Λ {P : WeakFEPair E} (hP : IsStrongFEPair P)
     (s : ℂ) : P.entireΛ s = (s * (s - P.k)) • P.Λ s :=
   P.entireΛ_eq_smul_Λ (.inr hP.hf₀) (.inr hP.hg₀)
 
-/-- **Functional equation of the pole-cleared completion**, valid on all of `ℂ` including `0`
-and `k`. -/
+/-- *Functional equation of the pole-cleared completion*, valid on all of $`\mathbb{C}` including
+$`0` and {name}`k`. -/
 theorem entireΛ_k_sub (s : ℂ) : P.entireΛ (P.k - s) = P.ε • P.symm.entireΛ s := by
   have hmul : ((P.k : ℂ) - s) * (((P.k : ℂ) - s) - P.k) = s * (s - P.k) := by ring
   have hlin : ((P.k : ℂ) - s) - P.k = -s := by ring
@@ -221,7 +231,7 @@ theorem entireΛ_k_sub (s : ℂ) : P.entireΛ (P.k - s) = P.ε • P.symm.entire
     smul_smul P.ε P.ε⁻¹, mul_inv_cancel₀ P.hε, one_smul, hlin', neg_smul]
   abel
 
-/-- `entireΛ` depends only on `f` on `(0, ∞)` and the constants of the pair. -/
+/-- {name}`entireΛ` depends only on {name}`f` on $`(0, \infty)` and the constants of the pair. -/
 theorem entireΛ_congr {P P' : WeakFEPair E} (hf : Set.EqOn P.f P'.f (Set.Ioi 0))
     (hk : P.k = P'.k) (hε : P.ε = P'.ε) (hf₀ : P.f₀ = P'.f₀) (hg₀ : P.g₀ = P'.g₀) :
     P.entireΛ = P'.entireΛ := by

@@ -20,50 +20,63 @@ import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.RiemannZeta
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical zero-free region for Dirichlet L-functions
 
-For a modulus `q ≥ 1` and a Dirichlet character `χ` modulo `q`, de la Vallée Poussin's method
-combined with Landau's local logarithmic-derivative bound shows that `L(s, χ)` has no zeros in a
-region `Re s ≥ 1 - c / log (q (|Im s| + 3))`, with at most one exception: when `χ` is real
-(`χ ^ 2 = 1`), there may be at most one zero in the region, and any such zero is real and simple.
+For a modulus $`q \ge 1` and a Dirichlet character $`\chi` modulo $`q`, de la Vallée Poussin's
+method combined with Landau's local logarithmic-derivative bound shows that $`L(s, \chi)` has no
+zeros in a region $`\operatorname{Re} s \ge 1 - c / \log (q (|\operatorname{Im} s| + 3))`, with at
+most one exception: when $`\chi` is real ($`\chi^2 = 1`), there may be at most one zero in the
+region, and any such zero is real and simple.
 
-Zeros are formulated via `0 < meromorphicOrderAt χ.LFunction ρ`, which excludes the simple pole of
-the principal character at `s = 1` without a separate side condition and transfers cleanly from the
-level-one character (`riemannZeta`) to any principal character modulo `q` on `Re s > 0`. Taking
-`c ≤ log 3 / 2` places the entire region inside `Re s ≥ 1 / 2`.
+Zeros are formulated via
+$`0 < \operatorname{meromorphicOrderAt}(\operatorname{LFunction}(\chi), \rho)`, which excludes the
+simple pole of the principal character at $`s = 1` without a separate side condition and transfers
+cleanly from the level-one character ({name}`riemannZeta`) to any principal character modulo $`q` on
+$`\operatorname{Re} s > 0`. Taking $`c \le \log 3 / 2` places the entire region inside
+$`\operatorname{Re} s \ge 1 / 2`.
 
-For nonprincipal `χ`, Landau's lemma
-(`TauCeti.exists_neg_re_logDeriv_LFunction_add_sum_le` in
-`TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Bounds`) bounds `-Re (L′/L)` above by
-`A log (q (|t| + 3))`, with an absolute constant `A > 0`, on `1 ≤ σ ≤ 9 / 8` while retaining
-zeros in `S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)` (while the Dirichlet series at `9 / 8`
-yields the half-plane bound `TauCeti.exists_neg_re_logDeriv_LFunction_le` for `1 ≤ Re s` without
-the sum, and `TauCeti.exists_neg_re_logDeriv_LFunction_add_sub_inv_le` provides the uniform
-single-zero bound for all `1 ≤ σ`):
-* When `χ ^ 2 ≠ 1`, or when `χ ^ 2 = 1` and `|Im ρ| ≥ 6 (1 - Re ρ)`, the `3–4–1` inequality at
-  `σ = 1 + 4 (1 - Re ρ)` rules out any zero in the region (using the `(4 |γ|)⁻¹` bound for the
-  pole of `L′/L(σ + 2 i γ, 1_q)` when `χ ^ 2 = 1`).
-* When `χ ^ 2 = 1` and `0 < |Im ρ| < 6 (1 - Re ρ)`, conjugate symmetry gives a distinct zero
-  `conj ρ`, and retaining the pair `{ρ, conj ρ}` in `-Re (ζ′/ζ(σ) + L′/L(σ, χ)) ≥ 0` at
-  `σ = 1 + 12 (1 - Re ρ)` outweighs the pole `1 / (σ - 1)`.
-* Bounding the sum of divisor multiplicities over any finite set of real zeros in the region by `1`
-  via the same `1 + χ` inequality yields both simplicity and uniqueness of the possible Siegel zero.
+For nonprincipal $`\chi`, Landau's lemma
+({name}`TauCeti.exists_neg_re_logDeriv_LFunction_add_sum_le` in
+{module}`TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Bounds`) bounds
+$`-\operatorname{Re} (L'/L)` above by $`A \log(q(|t| + 3))`, with an absolute constant $`A > 0`, on
+$`1 \le \sigma \le 9 / 8` while retaining zeros in
+$`S \cap \operatorname{closedBall}((9 / 8 : \mathbb{R}) + t \cdot I, 1 / 4)` (while the Dirichlet
+series at $`9 / 8` yields the half-plane bound {name}`TauCeti.exists_neg_re_logDeriv_LFunction_le`
+for $`1 \le \operatorname{Re} s` without the sum, and
+{name}`TauCeti.exists_neg_re_logDeriv_LFunction_add_sub_inv_le` provides the uniform single-zero
+bound for all $`1 \le \sigma`):
+* When $`\chi^2 \ne 1`, or when $`\chi^2 = 1` and
+  $`|\operatorname{Im} \rho| \ge 6 (1 - \operatorname{Re} \rho)`, the $`3\text{--}4\text{--}1`
+  inequality at $`\sigma = 1 + 4 (1 - \operatorname{Re} \rho)` rules out any zero in the region
+  (using the $`(4 |\gamma|)^{-1}` bound for the pole of $`L'/L(\sigma + 2 i \gamma, 1_q)` when
+  $`\chi^2 = 1`).
+* When $`\chi^2 = 1` and $`0 < |\operatorname{Im} \rho| < 6 (1 - \operatorname{Re} \rho)`, conjugate
+  symmetry gives a distinct zero $`\operatorname{conj}(\rho)`, and retaining the pair
+  $`\{\rho, \operatorname{conj}(\rho)\}` in
+  $`-\operatorname{Re} (\zeta'/\zeta(\sigma) + L'/L(\sigma, \chi)) \ge 0` at
+  $`\sigma = 1 + 12 (1 - \operatorname{Re} \rho)` outweighs the pole $`1 / (\sigma - 1)`.
+* Bounding the sum of divisor multiplicities over any finite set of real zeros in the region by $`1`
+  via the same $`1 + \chi` inequality yields both simplicity and uniqueness of the possible Siegel
+  zero.
 
 ## Main results
 
-* `TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion`: the classical zero-free region for
-  `DirichletCharacter.LFunction`, including reality, simplicity, and uniqueness of the possible
-  Siegel zero when `χ ^ 2 = 1`.
+* {forward}`TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion`: the classical zero-free region
+  for {name}`DirichletCharacter.LFunction`, including reality, simplicity, and uniqueness of the
+  possible Siegel zero when $`\chi^2 = 1`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §14.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Theorem 11.3.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §14.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Theorem 11.3.
 * Michael Stoll, David Loeffler, and Terence Tao,
-  `DirichletCharacter.LFunction_ne_zero_of_one_le_re` in
-  `Mathlib.NumberTheory.LSeries.Nonvanishing`.
+  {name}`DirichletCharacter.LFunction_ne_zero_of_one_le_re` in
+  {module}`Mathlib.NumberTheory.LSeries.Nonvanishing`.
 -/
 
 public section
@@ -436,11 +449,13 @@ private theorem exists_im_eq_zero_and_sq_eq_one_of_meromorphicOrderAt_pos (c₃ 
       (fun hlt ↦ hno_low χ hχ hsq ρ him0 hlt (hlift (by simp [c])) hord)
   exact ⟨him, hsq, hχ, by simpa [L, him] using hlift (by simp [c])⟩
 
-/-- **The classical zero-free region for Dirichlet `L`-functions.** There is an absolute constant
-`c` with `0 < c ≤ log 3 / 2` such that for every modulus `q ≥ 1` and every Dirichlet character `χ`
-modulo `q`, any zero `ρ` of `L(·, χ)` (in the sense `0 < meromorphicOrderAt χ.LFunction ρ`) with
-`1 - c / log (q (|Im ρ| + 3)) ≤ Re ρ` is real, simple, and occurs only for a real nonprincipal
-character (`χ ^ 2 = 1`, `χ ≠ 1`), and there is at most one such zero. -/
+/-- *The classical zero-free region for Dirichlet $`L`-functions.* There is an absolute constant
+$`c` with $`0 < c \le \log 3 / 2` such that for every modulus $`q \ge 1` and every Dirichlet
+character $`\chi` modulo $`q`, any zero $`\rho` of $`L(\cdot, \chi)` (in the sense
+$`0 < \operatorname{meromorphicOrderAt}(\operatorname{LFunction}(\chi), \rho)`) with
+$`1 - c / \log (q (|\operatorname{Im} \rho| + 3)) \le \operatorname{Re} \rho` is real, simple, and
+occurs only for a real nonprincipal character ($`\chi^2 = 1`, $`\chi \ne 1`), and there is at most
+one such zero. -/
 theorem dirichletLFunction_zeroFreeRegion :
     ∃ c : ℝ, 0 < c ∧ c ≤ Real.log 3 / 2 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),

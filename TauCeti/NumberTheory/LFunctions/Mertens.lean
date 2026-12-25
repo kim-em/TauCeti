@@ -29,100 +29,118 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Rat
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 import TauCeti.NumberTheory.NumberField.DedekindZeta
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mertens' theorems for a number field
 
-Let `K` be a number field. This file proves Mertens' first theorem for `K`: the sum of
-`log N𝔭 / N𝔭` over the nonzero prime ideals `𝔭` of `𝓞 K` of norm at most `x` is `log x + O(1)`.
-Over `ℚ` this is Mertens' classical estimate `∑_{p ≤ x} log p / p = log x + O(1)`. Partial
-summation then gives Mertens' second theorem,
-`∑_{N𝔭 ≤ x} 1 / N𝔭 = log log x + B_K + O(1 / log x)` with a constant `B_K`. Identifying `B_K`
-through the Euler product of `ζ_K` gives Mertens' product (Rosen)
-`∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)⁻¹ = e^γ κ_K log x + O(1)`, with `γ` Euler's constant and `κ_K` the residue
-of `ζ_K` at `s = 1`. Over `ℚ` this is Mertens' third theorem
-`∏_{p ≤ x} (1 - 1 / p)⁻¹ = e^γ log x + O(1)`.
+Let $`K` be a number field. This file proves Mertens' first theorem for $`K`: the sum of
+$`\log N\mathfrak{p} / N\mathfrak{p}` over the nonzero prime ideals $`\mathfrak{p}` of
+$`\mathcal{O} K` of norm at most $`x` is $`\log x + O(1)`. Over $`\mathbb{Q}` this is Mertens'
+classical estimate $`\sum_{p \le x} \log p / p = \log x + O(1)`. Partial summation then gives
+Mertens' second theorem,
+$`\sum_{N\mathfrak{p} \le x} 1 / N\mathfrak{p} = \log \log x + B_K + O(1 / \log x)` with a constant
+$`B_K`. Identifying $`B_K` through the Euler product of $`\zeta_K` gives Mertens' product (Rosen)
+$`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})^{-1} = e^{\gamma} \kappa_K \log x + O(1)`,
+with $`\gamma` Euler's constant and $`\kappa_K` the residue of $`\zeta_K` at $`s = 1`. Over
+$`\mathbb{Q}` this is Mertens' third theorem
+$`\prod_{p \le x} (1 - 1 / p)^{-1} = e^{\gamma} \log x + O(1)`.
 
-The proof of the first theorem evaluates `∑_{N𝔞 ≤ x} log N𝔞` in two ways.
+The proof of the first theorem evaluates $`\sum_{N\mathfrak{a} \le x} \log N\mathfrak{a}` in two
+ways.
 
-* Writing `log N𝔞 = ∑_{𝔟 ∣ 𝔞} Λ_K(𝔟)` and exchanging the order of summation gives
-  `∑_{N𝔟 ≤ x} Λ_K(𝔟) · #{𝔞 : N𝔞 ≤ x / N𝔟}` (`TauCeti.LFunctions.idealSummatory_log_absNorm_eq`).
-  The divisor-sum identity is used in its norm-regrouped form
-  `TauCeti.normCoeff_vonMangoldt_mul_normCoeff_one`, and the exchange is Mathlib's
-  `ArithmeticFunction.sum_Ioc_mul_eq_sum_sum`.
-* Abel summation against the ideal count `#{N𝔞 ≤ y} = κ_K y + O(y ^ (1 - 1 / [K : ℚ]))`
-  (`TauCeti.isBigO_card_idealsLE_sub`) gives `log x · #{N𝔞 ≤ x} + O(x)`.
+* Writing $`\log N\mathfrak{a} = \sum_{\mathfrak{b} \mid \mathfrak{a}} \Lambda_K(\mathfrak{b})` and
+  exchanging the order of summation gives
+  $`\sum_{N\mathfrak{b} \le x} \Lambda_K(\mathfrak{b}) \cdot \#\{\mathfrak{a} : N\mathfrak{a} \le x / N\mathfrak{b}\}`
+  ({forward}`TauCeti.LFunctions.idealSummatory_log_absNorm_eq`). The divisor-sum identity is used in
+  its norm-regrouped form {name}`TauCeti.normCoeff_vonMangoldt_mul_normCoeff_one`, and the exchange
+  is Mathlib's {name}`ArithmeticFunction.sum_Ioc_mul_eq_sum_sum`.
+* Abel summation against the ideal count
+  $`\#\{N\mathfrak{a} \le y\} = \kappa_K y + O(y^{1 - 1 / [K : \mathbb{Q}]})`
+  ({name}`TauCeti.isBigO_card_idealsLE_sub`) gives $`\log x \cdot \#\{N\mathfrak{a} \le x\} + O(x)`.
 
 Inserting the ideal count into the first expression produces the main term
-`κ_K x ∑_{N𝔟 ≤ x} Λ_K(𝔟) / N𝔟`. The error terms sum to
-`O(x ^ (1 - 1 / [K : ℚ]) ∑_{N𝔟 ≤ x} Λ_K(𝔟) N𝔟 ^ (1 / [K : ℚ] - 1))`, which partial summation
-from Chebyshev's bound `ψ_K(t) = O(t)` (a consequence of `TauCeti.primeIdealTheorem`) makes
-`O(x)`. Dividing by `κ_K x`, with `κ_K = dedekindZeta_residue K > 0`, gives the prime-power form
-`∑_{N𝔟 ≤ x} Λ_K(𝔟) / N𝔟 = log x + O(1)`. The higher prime powers `𝔭 ^ k`, `k ≥ 2`, contribute
-`O(1)`, because their weighted count is `O(√t log² t)` (`TauCeti.higherPrimePowerTheta_le`).
+$`\kappa_K x \sum_{N\mathfrak{b} \le x} \Lambda_K(\mathfrak{b}) / N\mathfrak{b}`. The error terms
+sum to
+$`O\left(x^{1 - 1 / [K : \mathbb{Q}]} \sum_{N\mathfrak{b} \le x} \Lambda_K(\mathfrak{b}) N\mathfrak{b}^{1 / [K : \mathbb{Q}] - 1}\right)`,
+which partial summation from Chebyshev's bound $`\psi_K(t) = O(t)` (a consequence of
+{name}`TauCeti.primeIdealTheorem`) makes $`O(x)`. Dividing by $`\kappa_K x`, with
+$`\kappa_K = \operatorname{dedekindZeta\_residue}(K) > 0`, gives the prime-power form
+$`\sum_{N\mathfrak{b} \le x} \Lambda_K(\mathfrak{b}) / N\mathfrak{b} = \log x + O(1)`. The higher
+prime powers $`\mathfrak{p}^k`, $`k \ge 2`, contribute $`O(1)`, because their weighted count is
+$`O(\sqrt{t} \log^2 t)` ({name}`TauCeti.higherPrimePowerTheta_le`).
 
-For the second theorem, write `S(t) = ∑_{N𝔭 ≤ t} log N𝔭 / N𝔭 = log t + R(t)`, so that `R` is
-bounded on `t ≥ 2` by the first theorem. Abel summation against `1 / log t`
-(`TauCeti.primeSummatory_div_log_eq_div_log_add_integral`) gives
-`∑_{N𝔭 ≤ x} 1 / N𝔭 = S(x) / log x + ∫_2^x S(t) / (t log² t) dt`. The main part `log t` of `S`
-integrates to `log log x - log log 2`, and `∫_2^∞ R(t) / (t log² t) dt` converges absolutely with
-tail `O(1 / log x)` beyond `x`; this estimate holds for any measurable `S` with bounded `R`
-(`TauCeti.exists_abs_div_log_add_integral_sub_log_log_sub_le`), and is shared with the rational
-primes. The resulting expansion is that of Lebacque, Proposition 2.
+For the second theorem, write
+$`S(t) = \sum_{N\mathfrak{p} \le t} \log N\mathfrak{p} / N\mathfrak{p} = \log t + R(t)`, so that
+$`R` is bounded on $`t \ge 2` by the first theorem. Abel summation against $`1 / \log t`
+({name}`TauCeti.primeSummatory_div_log_eq_div_log_add_integral`) gives
+$`\sum_{N\mathfrak{p} \le x} 1 / N\mathfrak{p} = S(x) / \log x + \int_2^x S(t) / (t \log^2 t) \, dt`.
+The main part $`\log t` of $`S` integrates to $`\log \log x - \log \log 2`, and
+$`\int_2^{\infty} R(t) / (t \log^2 t) dt` converges absolutely with tail $`O(1 / \log x)` beyond
+$`x`; this estimate holds for any measurable $`S` with bounded $`R`
+({name}`TauCeti.exists_abs_div_log_add_integral_sub_log_log_sub_le`), and is shared with the
+rational primes. The resulting expansion is that of Lebacque, Proposition 2.
 
-For the product, the constant `B_K` is computed from the behaviour of the prime zeta sum
-`P(s) = ∑_𝔭 N𝔭 ^ (-s)` as `s → 1⁺` (Lebacque, Proposition 3). Abel summation writes
-`P(s) = (s - 1) ∫_1^∞ t ^ (-s) (∑_{N𝔭 ≤ t} 1 / N𝔭) dt`. The second theorem and the Abelian
-limit `TauCeti.tendsto_smul_integral_Ioi_rpow_smul_nhdsGT_zero` handle the part
-`∑_{N𝔭 ≤ t} 1 / N𝔭 - log log t → B_K`. Mathlib's
-`Real.eulerMascheroniConstant_eq_neg_integral_log_log` evaluates the `log log t` part exactly:
-`(s - 1) ∫_1^∞ log (log t) t ^ (-s) dt = -γ - log (s - 1)`. Together they give
-`P(s) = log (1 / (s - 1)) + B_K - γ + o(1)`. On the other side, the Euler product writes
-`log ζ_K(s)` as `P(s)` plus the sum of the remainders `-log (1 - N𝔭 ^ (-s)) - N𝔭 ^ (-s)`. That
-sum is continuous at `s = 1` (`TauCeti.tendsto_tsum_neg_log_one_sub_sub_absNorm_rpow`), and the
-residue gives `log ζ_K(s) = log (1 / (s - 1)) + log κ_K + o(1)`.
-Comparing the two expansions gives `B_K = γ + log κ_K + ∑_𝔭 (log (1 - N𝔭⁻¹) + N𝔭⁻¹)`. Since the
-tail of the remainder series beyond `x` is `O(x ^ (-1/2))` by Rankin's trick against `N𝔭 ^ (-3/2)`,
-adding the remainders at `s = 1` to the second theorem gives
-`log log x + γ + log κ_K + O(1 / log x)` for the logarithm of the product, and exponentiating
-yields the additive `O(1)` product estimate.
+For the product, the constant $`B_K` is computed from the behaviour of the prime zeta sum
+$`P(s) = \sum_{\mathfrak{p}} N\mathfrak{p}^{-s}` as $`s \to 1^+` (Lebacque, Proposition 3). Abel
+summation writes
+$`P(s) = (s - 1) \int_1^{\infty} t^{-s} \left(\sum_{N\mathfrak{p} \le t} 1 / N\mathfrak{p}\right) dt`.
+The second theorem and the Abelian limit
+{name}`TauCeti.tendsto_smul_integral_Ioi_rpow_smul_nhdsGT_zero` handle the part
+$`\sum_{N\mathfrak{p} \le t} 1 / N\mathfrak{p} - \log \log t \to B_K`. Mathlib's
+{name}`Real.eulerMascheroniConstant_eq_neg_integral_log_log` evaluates the $`\log \log t` part
+exactly: $`(s - 1) \int_1^{\infty} \log(\log t) \, t^{-s} \, dt = -\gamma - \log(s - 1)`. Together
+they give $`P(s) = \log (1 / (s - 1)) + B_K - \gamma + o(1)`. On the other side, the Euler product
+writes $`\log \zeta_K(s)` as $`P(s)` plus the sum of the remainders
+$`-\log(1 - N\mathfrak{p}^{-s}) - N\mathfrak{p}^{-s}`. That sum is continuous at $`s = 1`
+({name}`TauCeti.tendsto_tsum_neg_log_one_sub_sub_absNorm_rpow`), and the residue gives
+$`\log \zeta_K(s) = \log (1 / (s - 1)) + \log \kappa_K + o(1)`. Comparing the two expansions gives
+$`B_K = \gamma + \log \kappa_K + \sum_{\mathfrak{p}} (\log(1 - N\mathfrak{p}^{-1}) + N\mathfrak{p}^{-1})`.
+Since the tail of the remainder series beyond $`x` is $`O(x^{-1/2})` by Rankin's trick against
+$`N\mathfrak{p}^{-3/2}`, adding the remainders at $`s = 1` to the second theorem gives
+$`\log \log x + \gamma + \log \kappa_K + O(1 / \log x)` for the logarithm of the product, and
+exponentiating yields the additive $`O(1)` product estimate.
 
 ## Main results
 
-* `TauCeti.LFunctions.idealSummatory_log_absNorm_eq`: Chebyshev's identity
-  `∑_{N𝔞 ≤ x} log N𝔞 = ∑_{N(𝔭 ^ k) ≤ x} log N𝔭 · #{𝔞 : N𝔞 ≤ x / N(𝔭 ^ k)}`.
-* `TauCeti.LFunctions.isBigO_primePowerSummatory_div_sub_log`:
-  `∑_{N(𝔭 ^ k) ≤ x} log N𝔭 / N(𝔭 ^ k) = log x + O(1)`.
-* `TauCeti.LFunctions.isBigO_primeSummatory_log_absNorm_div_sub_log`: Mertens' first theorem,
-  `∑_{N𝔭 ≤ x} log N𝔭 / N𝔭 = log x + O(1)`.
-* `TauCeti.LFunctions.mertensConstant`: the constant `B_K`, the limit of
-  `∑_{N𝔭 ≤ x} 1 / N𝔭 - log log x`.
-* `TauCeti.LFunctions.isBigO_primeSummatory_inv_absNorm_sub_log_log_sub_mertensConstant` and
-  `TauCeti.LFunctions.tendsto_primeSummatory_inv_absNorm_sub_log_log`: Mertens' second theorem,
-  `∑_{N𝔭 ≤ x} 1 / N𝔭 = log log x + B_K + O(1 / log x)`.
-* `TauCeti.LFunctions.abs_sum_primesLE_one_div_sub_log_log_sub_mertensConstant_le`: over `ℚ`,
-  `|∑_{p ≤ x} 1 / p - log log x - B_ℚ| ≤ 2 (log 4 + 4) / log x` for every real `x ≥ 2`, the sum
-  running over `Nat.primesLE ⌊x⌋₊`.
-* `TauCeti.LFunctions.tendsto_primeIdealZetaSum_univ_sub_log_one_div_sub_one`:
-  `∑_𝔭 N𝔭 ^ (-s) = log (1 / (s - 1)) + B_K - γ + o(1)` as `s → 1⁺`.
-* `TauCeti.LFunctions.mertensConstant_eq` and
-  `TauCeti.LFunctions.mertensConstant_lt_eulerMascheroniConstant_add_log_dedekindZeta_residue`:
-  `B_K = γ + log κ_K + ∑_𝔭 (log (1 - N𝔭⁻¹) + N𝔭⁻¹) < γ + log κ_K`.
-* `TauCeti.LFunctions.summable_neg_log_one_sub_sub_inv_absNorm`,
-  `TauCeti.LFunctions.isBigO_tsum_sub_primeSummatory_neg_log_one_sub_sub_inv_absNorm`,
-  `TauCeti.LFunctions.isBigO_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log_sub`, and
-  `TauCeti.LFunctions.tendsto_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log`:
-  `∑_{N𝔭 ≤ x} -log (1 - N𝔭⁻¹) = log log x + γ + log κ_K + O(1 / log x)`.
-* `TauCeti.LFunctions.isBigO_prod_one_sub_inv_absNorm_sub_mul_log` and
-  `TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_div_log`: Mertens' product,
-  `∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)⁻¹ = e^γ κ_K log x + O(1)`.
+* {forward}`TauCeti.LFunctions.idealSummatory_log_absNorm_eq`: Chebyshev's identity
+  $`\sum_{N\mathfrak{a} \le x} \log N\mathfrak{a} = \sum_{N(\mathfrak{p}^k) \le x} \log N\mathfrak{p} \cdot \#\{\mathfrak{a} : N\mathfrak{a} \le x / N(\mathfrak{p}^k)\}`.
+* {forward}`TauCeti.LFunctions.isBigO_primePowerSummatory_div_sub_log`:
+  $`\sum_{N(\mathfrak{p}^k) \le x} \log N\mathfrak{p} / N(\mathfrak{p}^k) = \log x + O(1)`.
+* {forward}`TauCeti.LFunctions.isBigO_primeSummatory_log_absNorm_div_sub_log`: Mertens' first
+  theorem, $`\sum_{N\mathfrak{p} \le x} \log N\mathfrak{p} / N\mathfrak{p} = \log x + O(1)`.
+* {forward}`TauCeti.LFunctions.mertensConstant`: the constant $`B_K`, the limit of
+  $`\sum_{N\mathfrak{p} \le x} 1 / N\mathfrak{p} - \log \log x`.
+* {forward}`TauCeti.LFunctions.isBigO_primeSummatory_inv_absNorm_sub_log_log_sub_mertensConstant`
+  and {forward}`TauCeti.LFunctions.tendsto_primeSummatory_inv_absNorm_sub_log_log`: Mertens' second
+  theorem, $`\sum_{N\mathfrak{p} \le x} 1 / N\mathfrak{p} = \log \log x + B_K + O(1 / \log x)`.
+* {forward}`TauCeti.LFunctions.abs_sum_primesLE_one_div_sub_log_log_sub_mertensConstant_le`: over
+  $`\mathbb{Q}`,
+  $`|\sum_{p \le x} 1 / p - \log \log x - B_{\mathbb{Q}}| \le 2 (\log 4 + 4) / \log x` for every
+  real $`x \ge 2`, the sum running over {name}`Nat.primesLE` of $`\lfloor x \rfloor_+`.
+* {forward}`TauCeti.LFunctions.tendsto_primeIdealZetaSum_univ_sub_log_one_div_sub_one`:
+  $`\sum_{\mathfrak{p}} N\mathfrak{p}^{-s} = \log(1 / (s - 1)) + B_K - \gamma + o(1)` as
+  $`s \to 1^+`.
+* {forward}`TauCeti.LFunctions.mertensConstant_eq` and
+  {forward}`TauCeti.LFunctions.mertensConstant_lt_eulerMascheroniConstant_add_log_dedekindZeta_residue`:
+  $`B_K = \gamma + \log \kappa_K + \sum_{\mathfrak{p}} (\log(1 - N\mathfrak{p}^{-1}) + N\mathfrak{p}^{-1}) < \gamma + \log \kappa_K`.
+* {forward}`TauCeti.LFunctions.summable_neg_log_one_sub_sub_inv_absNorm`,
+  {forward}`TauCeti.LFunctions.isBigO_tsum_sub_primeSummatory_neg_log_one_sub_sub_inv_absNorm`,
+  {forward}`TauCeti.LFunctions.isBigO_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log_sub`,
+  and {forward}`TauCeti.LFunctions.tendsto_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log`:
+  $`\sum_{N\mathfrak{p} \le x} -\log(1 - N\mathfrak{p}^{-1}) = \log \log x + \gamma + \log \kappa_K + O(1 / \log x)`.
+* {forward}`TauCeti.LFunctions.isBigO_prod_one_sub_inv_absNorm_sub_mul_log` and
+  {forward}`TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_div_log`: Mertens' product,
+  $`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})^{-1} = e^{\gamma} \kappa_K \log x + O(1)`.
 
 ## References
 
-* M. Rosen, *A generalization of Mertens' theorem*, J. Ramanujan Math. Soc. 14 (1999).
-* P. Lebacque, *Generalised Mertens and Brauer–Siegel theorems*, Acta Arith. 130 (2007),
+* M. Rosen, _A generalization of Mertens' theorem_, J. Ramanujan Math. Soc. 14 (1999).
+* P. Lebacque, _Generalised Mertens and Brauer–Siegel theorems_, Acta Arith. 130 (2007),
   §4.1, Propositions 2 and 3, and Theorem 5 (NF).
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.1, for
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.1, for
   the rational case.
 -/
 
@@ -137,9 +155,11 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-! ### Chebyshev's identity -/
 
-/-- **Chebyshev's identity for a number field.** Summing `log N𝔞 = ∑_{𝔟 ∣ 𝔞} Λ_K(𝔟)` over the
-nonzero integral ideals of norm at most `x` and exchanging the order of summation,
-`∑_{N𝔞 ≤ x} log N𝔞 = ∑_{N(𝔭 ^ k) ≤ x} log N𝔭 · #{𝔞 : N𝔞 ≤ x / N(𝔭 ^ k)}`. -/
+/-- *Chebyshev's identity for a number field.* Summing
+$`\log N\mathfrak{a} = \sum_{\mathfrak{b} \mid \mathfrak{a}} \Lambda_K(\mathfrak{b})` over the
+nonzero integral ideals of norm at most {lean}`x` and exchanging the order of summation,
+$`\sum_{N\mathfrak{a} \le x} \log N\mathfrak{a} = \sum_{N(\mathfrak{p}^k) \le x} \log N\mathfrak{p} \cdot \#\{\mathfrak{a} : N\mathfrak{a} \le x / N(\mathfrak{p}^k)\}`.
+-/
 theorem idealSummatory_log_absNorm_eq (x : ℝ) :
     idealSummatory K (fun I ↦ Real.log (Ideal.absNorm (I : Ideal (𝓞 K)))) x =
       primePowerSummatory K (fun A ↦ primePowerWeight A *
@@ -180,14 +200,15 @@ theorem idealSummatory_log_absNorm_eq (x : ℝ) :
 
 /-! ### Uniform forms of the two counting estimates -/
 
-/-- The exponent `1 - 1 / [K : ℚ]` of the error term of the ideal count lies in `[0, 1)`. -/
+/-- The exponent $`1 - 1 / [K : \mathbb{Q}]` of the error term of the ideal count lies in $`[0, 1)`.
+-/
 private theorem one_sub_inv_finrank_mem_Ico :
     1 - (Module.finrank ℚ K : ℝ)⁻¹ ∈ Set.Ico 0 1 := by
   have hd : (1 : ℝ) ≤ Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
   exact ⟨sub_nonneg.mpr (inv_le_one_of_one_le₀ hd),
     sub_lt_self 1 (inv_pos.mpr (zero_lt_one.trans_le hd))⟩
 
-/-- The ideal count with a power saving, uniformly on `[1, ∞)`. -/
+/-- The ideal count with a power saving, uniformly on $`[1, \infty)`. -/
 private theorem exists_abs_card_idealsLE_sub_le :
     ∃ C, 0 ≤ C ∧ ∀ y, 1 ≤ y → |((idealsLE K y).card : ℝ) - dedekindZeta_residue K * y| ≤
       C * y ^ (1 - (Module.finrank ℚ K : ℝ)⁻¹) := by
@@ -208,9 +229,10 @@ private theorem exists_abs_card_idealsLE_sub_le :
 
 /-! ### Mertens' first theorem -/
 
-/-- **Abel summation of `log N𝔞`.** If the ideal count differs from `ρ y` by at most
-`C y ^ (1 - 1 / [K : ℚ])` on `[1, ∞)`, then `∑_{N𝔞 ≤ x} log N𝔞` is `log x` times the ideal count
-up to `(ρ + C) x`. -/
+/-- *Abel summation of $`\log N\mathfrak{a}`.* If the ideal count differs from $`\rho y` by at most
+$`C y^{1 - 1 / [K : \mathbb{Q}]}` on $`[1, \infty)`, then
+$`\sum_{N\mathfrak{a} \le x} \log N\mathfrak{a}` is $`\log x` times the ideal count up to
+$`(\rho + C) x`. -/
 private theorem abs_idealSummatory_log_absNorm_sub_le {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ y, 1 ≤ y → |((idealsLE K y).card : ℝ) - dedekindZeta_residue K * y| ≤
       C * y ^ (1 - (Module.finrank ℚ K : ℝ)⁻¹)) {x : ℝ} (hx : 1 ≤ x) :
@@ -246,8 +268,9 @@ private theorem abs_idealSummatory_log_absNorm_sub_le {C : ℝ} (hC0 : 0 ≤ C)
   rw [sub_sub_cancel_left, abs_neg, abs_of_nonneg hI0]
   nlinarith [dedekindZeta_residue_pos K]
 
-/-- Abel summation against Chebyshev's bound `ψ_K(t) ≤ D t`: the prime powers weighted by
-`N(𝔭 ^ k) ^ (-θ)`, with `θ = 1 - 1 / [K : ℚ]`, sum to at most `D [K : ℚ] x ^ (1 - θ)`. -/
+/-- Abel summation against Chebyshev's bound $`\psi_K(t) \le D t`: the prime powers weighted by
+$`N(\mathfrak{p}^k)^{-\theta}`, with $`\theta = 1 - 1 / [K : \mathbb{Q}]`, sum to at most
+$`D [K : \mathbb{Q}] x^{1 - \theta}`. -/
 private theorem primePowerSummatory_mul_rpow_neg_le {D θ : ℝ}
     (hθ : θ = 1 - (Module.finrank ℚ K : ℝ)⁻¹) (hD0 : 0 ≤ D)
     (hD : ∀ t, 1 ≤ t → primePsi K Set.univ t ≤ D * t) {x : ℝ} (hx : 1 ≤ x) :
@@ -277,12 +300,13 @@ private theorem primePowerSummatory_mul_rpow_neg_le {D θ : ℝ}
       field_simp
       ring
 
-/-- **The main term of Chebyshev's identity.** Writing the ideal count as `ρ y + E(y)`, the right
-side of `TauCeti.LFunctions.idealSummatory_log_absNorm_eq` is
-`ρ x ∑_{N(𝔭 ^ k) ≤ x} log N𝔭 / N(𝔭 ^ k)` up to `∑ log N𝔭 · E(x / N(𝔭 ^ k))`. With
-`|E(y)| ≤ C y ^ θ`, `θ = 1 - 1 / [K : ℚ]`, that error is at most
-`C x ^ θ ∑ log N𝔭 · N(𝔭 ^ k) ^ (-θ)`, which Chebyshev's bound `ψ_K(t) ≤ D t` makes at most
-`C D [K : ℚ] x`. -/
+/-- *The main term of Chebyshev's identity.* Writing the ideal count as $`\rho y + E(y)`, the right
+side of {name}`TauCeti.LFunctions.idealSummatory_log_absNorm_eq` is
+$`\rho x \sum_{N(\mathfrak{p}^k) \le x} \log N\mathfrak{p} / N(\mathfrak{p}^k)` up to
+$`\sum \log N\mathfrak{p} \cdot E(x / N(\mathfrak{p}^k))`. With $`|E(y)| \le C y^{\theta}`,
+$`\theta = 1 - 1 / [K : \mathbb{Q}]`, that error is at most
+$`C x^{\theta} \sum \log N\mathfrak{p} \cdot N(\mathfrak{p}^k)^{-\theta}`, which Chebyshev's bound
+$`\psi_K(t) \le D t` makes at most $`C D [K : \mathbb{Q}] x`. -/
 private theorem abs_primePowerSummatory_mul_card_sub_le {C D : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ y, 1 ≤ y → |((idealsLE K y).card : ℝ) - dedekindZeta_residue K * y| ≤
       C * y ^ (1 - (Module.finrank ℚ K : ℝ)⁻¹)) (hD0 : 0 ≤ D)
@@ -329,10 +353,10 @@ private theorem abs_primePowerSummatory_mul_card_sub_le {C D : ℝ} (hC0 : 0 ≤
     _ = C * D * d * (x ^ θ * x ^ (1 - θ)) := by ring
     _ = C * D * d * x := by rw [← Real.rpow_add hx0, add_sub_cancel, Real.rpow_one]
 
-/-- **Mertens' first theorem for a number field, prime-power form.** The sum of `Λ_K(𝔞) / N𝔞`
-over the nonzero integral ideals of norm at most `x` is `log x + O(1)`: the weight `log N𝔭` of
-each prime power `𝔭 ^ k` divided by its norm, summed over `N(𝔭 ^ k) ≤ x`, differs from `log x` by
-a bounded amount. -/
+/-- *Mertens' first theorem for a number field, prime-power form.* The sum of
+$`\Lambda_K(\mathfrak{a}) / N\mathfrak{a}` over the nonzero integral ideals of norm at most $`x` is
+$`\log x + O(1)`: the weight $`\log N\mathfrak{p}` of each prime power $`\mathfrak{p}^k` divided by
+its norm, summed over $`N(\mathfrak{p}^k) \le x`, differs from $`\log x` by a bounded amount. -/
 theorem isBigO_primePowerSummatory_div_sub_log :
     (fun x ↦ primePowerSummatory K
         (fun A ↦ primePowerWeight A / Ideal.absNorm (A : Ideal (𝓞 K))) x - Real.log x) =O[atTop]
@@ -376,9 +400,11 @@ theorem isBigO_primePowerSummatory_div_sub_log :
   rw [norm_one, mul_one, Real.norm_eq_abs, le_div_iff₀ hρ]
   nlinarith [key]
 
-/-- **The higher prime powers contribute `O(1)`.** The sum of `log N𝔭 / N(𝔭 ^ k)` over the prime
-powers with `k ≥ 2` and `N(𝔭 ^ k) ≤ x` is bounded uniformly in `x`: their summatory function is
-`O(√t log² t) = O(t ^ (3/4))`, and Abel summation against `1 / t` turns this into a bound. -/
+/-- *The higher prime powers contribute $`O(1)`.* The sum of
+$`\log N\mathfrak{p} / N(\mathfrak{p}^k)` over the prime powers with $`k \ge 2` and
+$`N(\mathfrak{p}^k) \le x` is bounded uniformly in $`x`: their summatory function is
+$`O(\sqrt{t} \log^2 t) = O(t^{3/4})`, and Abel summation against $`1 / t` turns this into a bound.
+-/
 private theorem exists_primePowerSummatory_higherPrimePowerWeight_div_le :
     ∃ B, ∀ x, 1 ≤ x → primePowerSummatory K
       (fun A ↦ higherPrimePowerWeight A / Ideal.absNorm (A : Ideal (𝓞 K))) x ≤ B := by
@@ -418,8 +444,9 @@ private theorem exists_primePowerSummatory_higherPrimePowerWeight_div_le :
   nlinarith [mul_le_mul_of_nonneg_left hpow1 (by positivity : (0 : ℝ) ≤ 64 * c),
     mul_nonneg (by positivity : (0 : ℝ) ≤ 64 * c) hpow0]
 
-/-- **Mertens' first theorem for a number field.** The sum of `log N𝔭 / N𝔭` over the nonzero prime
-ideals `𝔭` of `𝓞 K` of norm at most `x` is `log x + O(1)`. -/
+/-- *Mertens' first theorem for a number field.* The sum of $`\log N\mathfrak{p} / N\mathfrak{p}`
+over the nonzero prime ideals $`\mathfrak{p}` of {lean}`𝓞 K` of norm at most $`x` is
+$`\log x + O(1)`. -/
 theorem isBigO_primeSummatory_log_absNorm_div_sub_log :
     (fun x ↦ primeSummatory K
         (fun v ↦ Real.log (Ideal.absNorm v.asIdeal) / Ideal.absNorm v.asIdeal) x - Real.log x)
@@ -458,14 +485,15 @@ theorem isBigO_primeSummatory_log_absNorm_div_sub_log :
 
 /-! ### Mertens' second theorem -/
 
-/-- The weight `log N𝔭 / N𝔭` of Mertens' first theorem is nonnegative. -/
+/-- The weight $`\log N\mathfrak{p} / N\mathfrak{p}` of Mertens' first theorem is nonnegative. -/
 private theorem log_absNorm_div_absNorm_nonneg (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
     0 ≤ Real.log (Ideal.absNorm v.asIdeal) / Ideal.absNorm v.asIdeal :=
   div_nonneg (log_absNorm_asIdeal_pos v).le (Nat.cast_nonneg _)
 
-/-- **Mertens' first theorem with a uniform constant.** The error
-`∑_{N𝔭 ≤ t} log N𝔭 / N𝔭 - log t` is bounded on the whole half-line `t ≥ 2`, not only
-eventually: below the threshold of the asymptotic bound both terms are bounded by monotonicity. -/
+/-- *Mertens' first theorem with a uniform constant.* The error
+$`\sum_{N\mathfrak{p} \le t} \log N\mathfrak{p} / N\mathfrak{p} - \log t` is bounded on the whole
+half-line $`t \ge 2`, not only eventually: below the threshold of the asymptotic bound both terms
+are bounded by monotonicity. -/
 private theorem exists_abs_primeSummatory_log_absNorm_div_sub_log_le :
     ∃ C, ∀ t, 2 ≤ t → |primeSummatory K
         (fun v ↦ Real.log (Ideal.absNorm v.asIdeal) / Ideal.absNorm v.asIdeal) t -
@@ -486,10 +514,11 @@ private theorem exists_abs_primeSummatory_log_absNorm_div_sub_log_le :
   have h := isBigOWith_principal.mp hC t ht
   rwa [Real.norm_eq_abs, norm_one, mul_one] at h
 
-/-- **Mertens' second theorem with an error term.** There is a constant `B` with
-`∑_{N𝔭 ≤ x} 1 / N𝔭 = log log x + B + O(1 / log x)`. Writing `S(t) = ∑_{N𝔭 ≤ t} log N𝔭 / N𝔭`,
-Abel summation against `1 / log` gives `S(x) / log x + ∫_2^x S(t) / (t log² t) dt`, which
-`TauCeti.exists_abs_div_log_add_integral_sub_log_log_sub_le` estimates. -/
+/-- *Mertens' second theorem with an error term.* There is a constant $`B` with
+$`\sum_{N\mathfrak{p} \le x} 1 / N\mathfrak{p} = \log \log x + B + O(1 / \log x)`. Writing
+$`S(t) = \sum_{N\mathfrak{p} \le t} \log N\mathfrak{p} / N\mathfrak{p}`, Abel summation against
+$`1 / \log` gives $`S(x) / \log x + \int_2^x S(t) / (t \log^2 t) dt`, which
+{name}`TauCeti.exists_abs_div_log_add_integral_sub_log_log_sub_le` estimates. -/
 private theorem exists_isBigO_primeSummatory_inv_absNorm_sub_log_log_sub :
     ∃ B, (fun x ↦ primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) x -
       Real.log (Real.log x) - B) =O[atTop] fun x ↦ (Real.log x)⁻¹ := by
@@ -518,17 +547,18 @@ private theorem exists_isBigO_primeSummatory_inv_absNorm_sub_log_log_sub :
     ← div_eq_mul_inv]
   exact hB x hx
 
-/-- **Mertens' constant of a number field**: the limit `B_K` of
-`∑_{N𝔭 ≤ x} 1 / N𝔭 - log log x` as `x → ∞`, the sum over the nonzero prime ideals of `𝓞 K`.
-It exists by `tendsto_primeSummatory_inv_absNorm_sub_log_log`; over `ℚ` it is the classical
+/-- *Mertens' constant of a number field*: the limit $`B_K` of
+$`\sum_{N\mathfrak{p} \le x} 1 / N\mathfrak{p} - \log \log x` as $`x \to \infty`, the sum over the
+nonzero prime ideals of {lean}`𝓞 K`. It exists by
+{forward}`tendsto_primeSummatory_inv_absNorm_sub_log_log`; over $`\mathbb{Q}` it is the classical
 Meissel–Mertens constant. -/
 noncomputable def mertensConstant : ℝ :=
   limUnder atTop fun x ↦
     primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) x - Real.log (Real.log x)
 
-/-- **Mertens' second theorem for a number field.** The sum of `1 / N𝔭` over the nonzero prime
-ideals `𝔭` of `𝓞 K` of norm at most `x` is `log log x + B_K + O(1 / log x)`, where
-`B_K = mertensConstant K`. -/
+/-- *Mertens' second theorem for a number field.* The sum of $`1 / N\mathfrak{p}` over the nonzero
+prime ideals $`\mathfrak{p}` of {lean}`𝓞 K` of norm at most $`x` is
+$`\log \log x + B_K + O(1 / \log x)`, where $`B_K = \operatorname{mertensConstant}(K)`. -/
 theorem isBigO_primeSummatory_inv_absNorm_sub_log_log_sub_mertensConstant :
     (fun x ↦ primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) x -
       Real.log (Real.log x) - mertensConstant K) =O[atTop] fun x ↦ (Real.log x)⁻¹ := by
@@ -539,8 +569,9 @@ theorem isBigO_primeSummatory_inv_absNorm_sub_log_log_sub_mertensConstant :
     simpa using h
   rwa [mertensConstant, hlim.limUnder_eq]
 
-/-- **Mertens' second theorem for a number field, limit form.** As `x → ∞`,
-`∑_{N𝔭 ≤ x} 1 / N𝔭 - log log x` tends to Mertens' constant `B_K = mertensConstant K`. -/
+/-- *Mertens' second theorem for a number field, limit form.* As $`x \to \infty`,
+$`\sum_{N\mathfrak{p} \le x} 1 / N\mathfrak{p} - \log \log x` tends to Mertens' constant
+$`B_K = \operatorname{mertensConstant}(K)`. -/
 theorem tendsto_primeSummatory_inv_absNorm_sub_log_log :
     Tendsto (fun x ↦ primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) x -
       Real.log (Real.log x)) atTop (𝓝 (mertensConstant K)) := by
@@ -550,11 +581,12 @@ theorem tendsto_primeSummatory_inv_absNorm_sub_log_log :
 
 /-! ### The rational primes -/
 
-/-- **Mertens' second theorem for the rational primes, with its constant.** For every real
-`x ≥ 2`, `|∑_{p ≤ x} 1 / p - log log x - B_ℚ| ≤ 2 (log 4 + 4) / log x`, the sum running over the
-primes in `Nat.primesLE ⌊x⌋₊`, where `B_ℚ = mertensConstant ℚ` is the Meissel–Mertens constant.
-The bound is `Chebyshev.exists_abs_sum_primesLE_one_div_sub_log_log_sub_le`; its constant is
-`B_ℚ`, since both are the limit of `∑_{p ≤ x} 1 / p - log log x`. -/
+/-- *Mertens' second theorem for the rational primes, with its constant.* For every real $`x \ge 2`,
+$`|\sum_{p \le x} 1 / p - \log \log x - B_{\mathbb{Q}}| \le 2 (\log 4 + 4) / \log x`, the sum
+running over the primes in {lean}`Nat.primesLE ⌊x⌋₊`, where
+$`B_{\mathbb{Q}} = \operatorname{mertensConstant}(\mathbb{Q})` is the Meissel–Mertens constant. The
+bound is {name}`Chebyshev.exists_abs_sum_primesLE_one_div_sub_log_log_sub_le`; its constant is
+$`B_{\mathbb{Q}}`, since both are the limit of $`\sum_{p \le x} 1 / p - \log \log x`. -/
 theorem abs_sum_primesLE_one_div_sub_log_log_sub_mertensConstant_le {x : ℝ} (hx : 2 ≤ x) :
     |∑ p ∈ Nat.primesLE ⌊x⌋₊, 1 / (p : ℝ) - Real.log (Real.log x) - mertensConstant ℚ| ≤
       2 * (Real.log 4 + 4) / Real.log x := by
@@ -574,13 +606,16 @@ open IsDedekindDomain
 
 /-! ### Mertens' product -/
 
-/-- The summatory function `∑_{N𝔭 ≤ t} 1 / N𝔭` of Mertens' second theorem is monotone. -/
+/-- The summatory function $`\sum_{N\mathfrak{p} \le t} 1 / N\mathfrak{p}` of Mertens' second
+theorem is monotone. -/
 private theorem monotone_primeSummatory_inv_absNorm :
     Monotone (primeSummatory K fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) :=
   summatory_mono _ fun _ ↦ inv_nonneg.mpr (Nat.cast_nonneg _)
 
-/-- For `σ > 1` and `t ≥ 0`, `∑_{N𝔭 ≤ t} 1 / N𝔭 ≤ t ^ (σ - 1) ∑_𝔭 N𝔭 ^ (-σ)`, since
-`1 / N𝔭 = N𝔭 ^ (σ - 1) N𝔭 ^ (-σ)` and `N𝔭 ≤ t` in the sum. -/
+/-- For $`\sigma > 1` and $`t \ge 0`,
+$`\sum_{N\mathfrak{p} \le t} 1 / N\mathfrak{p} \le t^{\sigma - 1} \sum_{\mathfrak{p}} N\mathfrak{p}^{-\sigma}`,
+since $`1 / N\mathfrak{p} = N\mathfrak{p}^{\sigma - 1} N\mathfrak{p}^{-\sigma}` and
+$`N\mathfrak{p} \le t` in the sum. -/
 private theorem primeSummatory_inv_absNorm_le {σ t : ℝ} (hσ : 1 < σ) (ht : 0 ≤ t) :
     primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) t ≤
       t ^ (σ - 1) * ∑' v : HeightOneSpectrum (𝓞 K), (Ideal.absNorm v.asIdeal : ℝ) ^ (-σ) := by
@@ -603,8 +638,9 @@ private theorem primeSummatory_inv_absNorm_le {σ t : ℝ} (hσ : 1 < σ) (ht : 
           fun v _ ↦ Real.rpow_nonneg (Nat.cast_nonneg _) _)
         (Real.rpow_nonneg ht _)
 
-/-- For `s > 1`, `t ↦ t ^ (-s) ∑_{N𝔭 ≤ t} 1 / N𝔭` is integrable on `(1, ∞)`: by
-`primeSummatory_inv_absNorm_le` at `σ = (1 + s) / 2` it is `O(t ^ (-(1 + s) / 2))`. -/
+/-- For $`s > 1`, $`t \mapsto t^{-s} \sum_{N\mathfrak{p} \le t} 1 / N\mathfrak{p}` is integrable on
+$`(1, \infty)`: by {name}`primeSummatory_inv_absNorm_le` at $`\sigma = (1 + s) / 2` it is
+$`O(t^{-(1 + s) / 2})`. -/
 private theorem integrableOn_rpow_neg_mul_primeSummatory_inv_absNorm {s : ℝ} (hs : 1 < s) :
     IntegrableOn (fun t ↦ t ^ (-s) *
       primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) t) (Set.Ioi 1) := by
@@ -624,9 +660,10 @@ private theorem integrableOn_rpow_neg_mul_primeSummatory_inv_absNorm {s : ℝ} (
           (primeSummatory_inv_absNorm_le K hσ ht0.le) (Real.rpow_nonneg ht0.le _)
       _ = Z * (t ^ (-s) * t ^ (σ - 1)) := by ring
 
-/-- Abel summation of the weight `1 / N𝔭` against `t ^ (1 - s)`: for every cutoff `x`,
-`∑_{N𝔭 ≤ x} N𝔭 ^ (-s) = x ^ (1 - s) P(x) + (s - 1) ∫_2^x t ^ (-s) P(t) dt` with
-`P(t) = ∑_{N𝔭 ≤ t} 1 / N𝔭`. -/
+/-- Abel summation of the weight $`1 / N\mathfrak{p}` against $`t^{1 - s}`: for every cutoff
+{lean}`x`,
+$`\sum_{N\mathfrak{p} \le x} N\mathfrak{p}^{-s} = x^{1 - s} P(x) + (s - 1) \int_2^x t^{-s} P(t) \, dt`
+with $`P(t) = \sum_{N\mathfrak{p} \le t} 1 / N\mathfrak{p}`. -/
 private theorem primeSummatory_absNorm_rpow_neg_eq {s : ℝ} (x : ℝ) :
     primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ) ^ (-s)) x =
       x ^ (1 - s) * primeSummatory K (fun v ↦ (Ideal.absNorm v.asIdeal : ℝ)⁻¹) x +
@@ -658,8 +695,9 @@ private theorem primeSummatory_absNorm_rpow_neg_eq {s : ℝ} (x : ℝ) :
   rw [integral_const_mul]
   ring
 
-/-- For `s > 1`, `∑_𝔭 N𝔭 ^ (-s) = (s - 1) ∫_1^∞ t ^ (-s) (∑_{N𝔭 ≤ t} 1 / N𝔭) dt`, by Abel
-summation of the weight `1 / N𝔭` against `t ^ (1 - s)`. -/
+/-- For $`s > 1`,
+$`\sum_{\mathfrak{p}} N\mathfrak{p}^{-s} = (s - 1) \int_1^{\infty} t^{-s} \left(\sum_{N\mathfrak{p} \le t} 1 / N\mathfrak{p}\right) dt`,
+by Abel summation of the weight $`1 / N\mathfrak{p}` against $`t^{1 - s}`. -/
 private theorem primeIdealZetaSum_univ_eq_mul_integral {s : ℝ} (hs : 1 < s) :
     (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s =
       (s - 1) * ∫ t in Set.Ioi 1,
@@ -708,10 +746,11 @@ private theorem primeIdealZetaSum_univ_eq_mul_integral {s : ℝ} (hs : 1 < s) :
   exact mul_eq_zero_of_right _
     (summatory_eq_zero_of_lt _ two_le_absNorm_asIdeal_real (not_le.mp ht.2) _)
 
-/-- **The prime zeta sum near `s = 1`, with its constant.** As `s → 1⁺`,
-`∑_𝔭 N𝔭 ^ (-s) = log (1 / (s - 1)) + B_K - γ + o(1)`, where `B_K = mertensConstant K` and `γ` is
-Euler's constant. This refines `TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`,
-which bounds the difference by a constant. -/
+/-- *The prime zeta sum near $`s = 1`, with its constant.* As $`s \to 1^+`,
+$`\sum_{\mathfrak{p}} N\mathfrak{p}^{-s} = \log(1 / (s - 1)) + B_K - \gamma + o(1)`, where
+$`B_K = \operatorname{mertensConstant}(K)` and $`\gamma` is Euler's constant. This refines
+{name}`TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`, which bounds the difference
+by a constant. -/
 theorem tendsto_primeIdealZetaSum_univ_sub_log_one_div_sub_one :
     Tendsto (fun s : ℝ ↦ (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s -
       Real.log (1 / (s - 1))) (𝓝[>] 1)
@@ -742,10 +781,11 @@ theorem tendsto_primeIdealZetaSum_univ_sub_log_one_div_sub_one :
     one_div, Real.log_inv]
   linear_combination (-1 : ℝ) * hγ
 
-/-- **Mertens' constant of a number field in closed form** (Rosen; Lebacque, Proposition 3):
-`B_K = γ + log κ_K + ∑_𝔭 (log (1 - N𝔭⁻¹) + N𝔭⁻¹)`, with `γ` Euler's constant and
-`κ_K = dedekindZeta_residue K` the residue of `ζ_K` at `s = 1`. Over `ℚ` this is the classical
-expression of the Meissel–Mertens constant. -/
+/-- *Mertens' constant of a number field in closed form* (Rosen; Lebacque, Proposition 3):
+$`B_K = \gamma + \log \kappa_K + \sum_{\mathfrak{p}} (\log(1 - N\mathfrak{p}^{-1}) + N\mathfrak{p}^{-1})`,
+with $`\gamma` Euler's constant and $`\kappa_K =` {lean}`dedekindZeta_residue K` the residue of
+$`\zeta_K` at $`s = 1`. Over $`\mathbb{Q}` this is the classical expression of the Meissel–Mertens
+constant. -/
 theorem mertensConstant_eq :
     mertensConstant K = Real.eulerMascheroniConstant + Real.log (dedekindZeta_residue K) +
       ∑' v : HeightOneSpectrum (𝓞 K),
@@ -774,23 +814,24 @@ theorem mertensConstant_eq :
   rw [log_dedekindZeta_re_eq_tsum_neg_log_one_sub hs, Set.primeIdealZetaSum_univ, hsum]
   ring
 
-/-- The quadratic Euler-product remainder series `∑_𝔭 (-log (1 - N𝔭⁻¹) - N𝔭⁻¹)` is
-summable. -/
+/-- The quadratic Euler-product remainder series
+$`\sum_{\mathfrak{p}} (-\log(1 - N\mathfrak{p}^{-1}) - N\mathfrak{p}^{-1})` is summable. -/
 theorem summable_neg_log_one_sub_sub_inv_absNorm :
     Summable fun v : HeightOneSpectrum (𝓞 K) ↦
       -Real.log (1 - (Ideal.absNorm v.asIdeal : ℝ)⁻¹) - (Ideal.absNorm v.asIdeal : ℝ)⁻¹ := by
   simpa only [Real.rpow_neg_one] using
     summable_neg_log_one_sub_sub_absNorm_rpow (K := K) (s := 1) (by norm_num)
 
-/-- For every nonzero prime ideal `𝔭` of `𝓞 K`, `-log (1 - N𝔭⁻¹) - N𝔭⁻¹ > 0`. -/
+/-- For every nonzero prime ideal $`\mathfrak{p}` of {lean}`𝓞 K`,
+$`-\log(1 - N\mathfrak{p}^{-1}) - N\mathfrak{p}^{-1} > 0`. -/
 theorem neg_log_one_sub_inv_absNorm_sub_inv_absNorm_pos {K : Type*} [Field K] [NumberField K]
     (v : HeightOneSpectrum (𝓞 K)) :
     0 < -Real.log (1 - (Ideal.absNorm v.asIdeal : ℝ)⁻¹) - (Ideal.absNorm v.asIdeal : ℝ)⁻¹ :=
   Real.neg_log_one_sub_inv_sub_inv_pos (one_lt_two.trans_le (two_le_absNorm_asIdeal_real v))
 
-/-- **Mertens' constant of a number field is strictly smaller than `γ + log κ_K`**, because each
-prime-ideal remainder `-log (1 - N𝔭⁻¹) - N𝔭⁻¹` is strictly positive and `𝓞 K` has at least one
-nonzero prime ideal. -/
+/-- *Mertens' constant of a number field is strictly smaller than $`\gamma + \log \kappa_K`*,
+because each prime-ideal remainder $`-\log(1 - N\mathfrak{p}^{-1}) - N\mathfrak{p}^{-1}` is strictly
+positive and {lean}`𝓞 K` has at least one nonzero prime ideal. -/
 theorem mertensConstant_lt_eulerMascheroniConstant_add_log_dedekindZeta_residue :
     mertensConstant K < Real.eulerMascheroniConstant + Real.log (dedekindZeta_residue K) := by
   obtain ⟨v₀⟩ := (inferInstance : Nonempty (HeightOneSpectrum (𝓞 K)))
@@ -808,9 +849,9 @@ theorem mertensConstant_lt_eulerMascheroniConstant_add_log_dedekindZeta_residue 
   rw [mertensConstant_eq, hneg]
   linarith
 
-/-- **Rankin tail bound for the quadratic Euler-product remainders.** Summing
-`-log (1 - N𝔭⁻¹) - N𝔭⁻¹ ≤ N𝔭 ^ (-2) ≤ x ^ (-1/2) N𝔭 ^ (-3/2)` beyond `N𝔭 > x` bounds the tail
-of the convergent remainder series by `O(x ^ (-1/2))`. -/
+/-- *Rankin tail bound for the quadratic Euler-product remainders.* Summing
+$`-\log(1 - N\mathfrak{p}^{-1}) - N\mathfrak{p}^{-1} \le N\mathfrak{p}^{-2} \le x^{-1/2} N\mathfrak{p}^{-3/2}`
+beyond $`N\mathfrak{p} > x` bounds the tail of the convergent remainder series by $`O(x^{-1/2})`. -/
 theorem isBigO_tsum_sub_primeSummatory_neg_log_one_sub_sub_inv_absNorm :
     (fun x ↦ (∑' v : HeightOneSpectrum (𝓞 K),
         (-Real.log (1 - (Ideal.absNorm v.asIdeal : ℝ)⁻¹) - (Ideal.absNorm v.asIdeal : ℝ)⁻¹)) -
@@ -851,9 +892,9 @@ theorem isBigO_tsum_sub_primeSummatory_neg_log_one_sub_sub_inv_absNorm :
             (Real.rpow_le_rpow_of_nonpos hx0 hvx.le (by norm_num))
             (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
-/-- **Mertens' product for a number field, logarithmic form with `O(1 / log x)` error.** Summing
-`-log (1 - N𝔭⁻¹)` over the nonzero prime ideals of `𝓞 K` of norm at most `x` gives
-`log log x + γ + log κ_K + O(1 / log x)`. -/
+/-- *Mertens' product for a number field, logarithmic form with $`O(1 / \log x)` error.* Summing
+$`-\log(1 - N\mathfrak{p}^{-1})` over the nonzero prime ideals of {lean}`𝓞 K` of norm at most $`x`
+gives $`\log \log x + \gamma + \log \kappa_K + O(1 / \log x)`. -/
 theorem isBigO_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log_sub :
     (fun x ↦ primeSummatory K
         (fun v ↦ -Real.log (1 - (Ideal.absNorm v.asIdeal : ℝ)⁻¹)) x - Real.log (Real.log x) -
@@ -880,10 +921,10 @@ theorem isBigO_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log_sub :
   rw [hsum]
   ring
 
-/-- **Mertens' product for a number field, logarithmic form.** As `x → ∞`,
-`∑_{N𝔭 ≤ x} -log (1 - N𝔭⁻¹) = log log x + γ + log κ_K + o(1)`, the sum over the nonzero prime
-ideals of `𝓞 K` of norm at most `x`, with `γ` Euler's constant and
-`κ_K = dedekindZeta_residue K`. -/
+/-- *Mertens' product for a number field, logarithmic form.* As $`x \to \infty`,
+$`\sum_{N\mathfrak{p} \le x} -\log(1 - N\mathfrak{p}^{-1}) = \log \log x + \gamma + \log \kappa_K + o(1)`,
+the sum over the nonzero prime ideals of {lean}`𝓞 K` of norm at most $`x`, with $`\gamma` Euler's
+constant and $`\kappa_K =` {lean}`dedekindZeta_residue K`. -/
 theorem tendsto_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log :
     Tendsto (fun x ↦ primeSummatory K
         (fun v ↦ -Real.log (1 - (Ideal.absNorm v.asIdeal : ℝ)⁻¹)) x - Real.log (Real.log x))
@@ -893,9 +934,9 @@ theorem tendsto_primeSummatory_neg_log_one_sub_inv_absNorm_sub_log_log :
     (Real.eulerMascheroniConstant + Real.log (dedekindZeta_residue K))
   simpa using h
 
-/-- **Mertens' product for a number field with additive `O(1)` error.** Exponentiating the
-`O(1 / log x)` logarithmic estimate gives
-`∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)⁻¹ = e^γ κ_K log x + O(1)`. -/
+/-- *Mertens' product for a number field with additive $`O(1)` error.* Exponentiating the
+$`O(1 / \log x)` logarithmic estimate gives
+$`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})^{-1} = e^{\gamma} \kappa_K \log x + O(1)`. -/
 theorem isBigO_prod_one_sub_inv_absNorm_sub_mul_log :
     (fun x : ℝ ↦
       (∏ᶠ 𝔭 : HeightOneSpectrum (𝓞 K),
@@ -937,12 +978,14 @@ theorem isBigO_prod_one_sub_inv_absNorm_sub_mul_log :
     Real.exp_add, Real.exp_add, Real.exp_log hκ, Real.exp_log hlog]
   ring
 
-/-- **Mertens' product for a number field** (Rosen; Lebacque, *Generalised Mertens and
-Brauer–Siegel theorems*, Theorem 5 (NF)): as `x → ∞`,
-`∏_{N𝔭 ≤ x} (1 - N𝔭⁻¹)⁻¹ ~ e^γ κ_K log x`, the product over the nonzero prime ideals of `𝓞 K`
-of absolute norm at most `x`, with `γ` Euler's constant and `κ_K = dedekindZeta_residue K` the
-residue of `ζ_K` at `s = 1`. The factor is `1` at every prime of norm above `x`, so the product is
-a `finprod`. Over `ℚ` it is Mertens' third theorem `∏_{p ≤ x} (1 - 1 / p)⁻¹ ~ e^γ log x`. -/
+/-- *Mertens' product for a number field* (Rosen; Lebacque, *Generalised Mertens and Brauer–Siegel
+theorems*, Theorem 5 (NF)): as $`x \to \infty`,
+$`\prod_{N\mathfrak{p} \le x} (1 - N\mathfrak{p}^{-1})^{-1} \sim e^{\gamma} \kappa_K \log x`, the
+product over the nonzero prime ideals of {lean}`𝓞 K` of absolute norm at most $`x`, with $`\gamma`
+Euler's constant and $`\kappa_K =` {lean}`dedekindZeta_residue K` the residue of $`\zeta_K` at
+$`s = 1`. The factor is $`1` at every prime of norm above $`x`, so the product is a {name}`finprod`.
+Over $`\mathbb{Q}` it is Mertens' third theorem
+$`\prod_{p \le x} (1 - 1 / p)^{-1} \sim e^{\gamma} \log x`. -/
 theorem tendsto_prod_one_sub_inv_absNorm_div_log :
     Tendsto (fun x : ℝ ↦
       (∏ᶠ 𝔭 : HeightOneSpectrum (𝓞 K),

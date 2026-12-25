@@ -10,32 +10,40 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.PartnerLoss
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.NearPairs.Basic
 import Mathlib.Algebra.Order.Floor.Semifield
 import TauCeti.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partner losses off the near pairs
 
-Give the cyclotomic place labels weights `κ` with `0 ≤ κ ≤ b`, and at most `c` off a set `S`.
-At a place `v` the partner loss is the local prime sum `R_v` of `min (κ(v) / p ^ e) (κ(-p ^ e v))`.
-Each of its terms with `2 e < l₀ s` is at most `c` unless it comes from a near pair, and the
-terms with larger `e` add up to at most `2 b / p ^ (s + 1)`. So if a near pair at `v` can only
-occur at one exponent, with a controlled term, then `R_v` is at most that term plus
-`l₀ s · c + 2 b / p ^ (s + 1)` (`localPrimeSum_min_le_of_isNearPair`).
+Give the cyclotomic place labels weights $`\kappa` with $`0 \le \kappa \le b`, and at most $`c` off
+a set $`S`. At a place $`v` the partner loss is the local prime sum $`R_v` of
+$`\min (\kappa(v) / p^e) (\kappa(-p^e v))`. Each of its terms with $`2 e < l_0 s` is at most $`c`
+unless it comes from a near pair, and the terms with larger $`e` add up to at most
+$`2 b / p^{s + 1}`. So if a near pair at $`v` can only occur at one exponent, with a controlled
+term, then $`R_v` is at most that term plus $`l_0 s \cdot c + 2 b / p^{s + 1}`
+({forward (full := TauCeti.OneSidedBound.Parameters.localPrimeSum_min_le_of_isNearPair)}`localPrimeSum_min_le_of_isNearPair`).
 
-With weights at most `b` everywhere and at most `x b / x₁` off `S`, the loss budget of the
-interval products `B_v(l_v)` of `FactorialLoss` absorbs these errors. For degrees `l_v` within
-`x ^ 42` above the weights and numbers `j_v` that are the floors `⌊l_v / p ^ e⌋` at the near pairs,
-`γ_p ∑ l_v - ∑ j_v + 3 |places| (log b + 2)` is at most the total local prime sum
-`S_p = ∑_v s_p(κ(v), v)` plus `∑_v v_p(B_v(l_v))`
-(`gammaPrime_mul_sum_sub_sum_add_le_sum_localPrimeSum_add`).
+With weights at most $`b` everywhere and at most $`x b / x_1` off $`S`, the loss budget of the
+interval products $`B_v(l_v)` of the factorial-loss file absorbs these errors. For degrees $`l_v`
+within $`x^{42}` above the weights and numbers $`j_v` that are the floors
+$`\lfloor l_v / p^e\rfloor` at the near pairs,
+$`\gamma_p \sum_v l_v - \sum_v j_v + 3 |\operatorname{places}| (\log b + 2)` is at most the total
+local prime sum $`S_p = \sum_v s_p(\kappa(v), v)` plus $`\sum_v v_p(B_v(l_v))`
+({forward (full := TauCeti.OneSidedBound.Parameters.gammaPrime_mul_sum_sub_sum_add_le_sum_localPrimeSum_add)}`gammaPrime_mul_sum_sub_sum_add_le_sum_localPrimeSum_add`).
 
-The partner-loss bound and the comparison with the total local prime sum follow
-`New.Data.partnerMinSum_le` in `src/New/Derivatives/Sharpness/NearPairs.lean` and
-`New.Data.gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` in
-`src/New/Derivatives/Sharpness/Cases.lean` of
-[leanprover-community/riemann-hypothesis][rh] at `bc0e48a9c6` (Apache 2.0; it descends from
-`lsernau/grh-lean`).
+The partner-loss bound and the comparison with the total local prime sum follow the source's
+partner-loss lemma in [src/New/Derivatives/Sharpness/NearPairs.lean][NearPairs] and the source's
+comparison lemma with the total local prime sum in [src/New/Derivatives/Sharpness/Cases.lean][Cases]
+of [leanprover-community/riemann-hypothesis][rh] at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache
+2.0; it descends from [lsernau/grh-lean](https://github.com/lsernau/grh-lean)).
 
 [rh]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c6
+
+[NearPairs]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Derivatives/Sharpness/NearPairs.lean
+[Cases]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Derivatives/Sharpness/Cases.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -46,8 +54,9 @@ open Finset Real TauCeti.ComplexMultiplication
 
 variable {P : Parameters} {s p : ℕ} {S : Set (ZMod (P.q₁ s))ˣ}
 
-/-- With weights `κ ≥ 0` that are at most `c` off `S`, a term of the partner loss at an exponent
-`e ∈ I_p` with `2 e < l₀ s` is at most `c` unless `(v, e)` is a near pair. -/
+/-- With weights $`\kappa \ge 0` that are at most {lean}`c` off {lean}`S`, a term of the partner
+loss at an exponent $`e \in I_p` with $`2 e < l_0 s` is at most {lean}`c` unless $`(v, e)` is a near
+pair. -/
 private theorem min_le_of_not_isNearPair {κ : (ZMod (P.q₁ s))ˣ → ℝ} {c : ℝ} {e : ℕ}
     {v : (ZMod (P.q₁ s))ˣ} (hκ : ∀ u, 0 ≤ κ u) (hκc : ∀ u ∉ S, κ u ≤ c)
     (hI : e ∈ positivePartnerExponents P.d p) (h2e : 2 * e < l₀ s)
@@ -63,10 +72,10 @@ private theorem min_le_of_not_isNearPair {κ : (ZMod (P.q₁ s))ˣ → ℝ} {c :
   · exact (min_le_left _ _).trans <| (div_le_self (hκ v) (mod_cast Nat.one_le_pow _ _ hp)).trans
       (hκc v hv)
 
-/-- Let the weights satisfy `0 ≤ κ ≤ b`, with `κ ≤ c` off `S`, where `c ≥ 0`. Suppose that every
-near pair `(v, e)` at `p` has `e = e₀` and `κ(v) / p ^ e ≤ r`, where `r ≥ 0`. Then the
-partner loss at `v`, the local prime sum of `min (κ(v) / p ^ e) (κ(-p ^ e v))`, is at most
-`r + l₀ s · c + 2 b / p ^ (s + 1)`. -/
+/-- Let the weights satisfy $`0 \le \kappa \le b`, with $`\kappa \le c` off {lean}`S`, where
+$`c \ge 0`. Suppose that every near pair $`(v, e)` at {lean}`p` has $`e = e_0` and
+$`\kappa(v) / p^e \le r`, where $`r \ge 0`. Then the partner loss at {lean}`v`, the local prime sum
+of $`\min (\kappa(v) / p^e) (\kappa(-p^e v))`, is at most $`r + l_0 s \cdot c + 2 b / p^{s + 1}`. -/
 theorem localPrimeSum_min_le_of_isNearPair {κ : (ZMod (P.q₁ s))ˣ → ℝ}
     {b c r : ℝ} {e₀ : ℕ} {v : (ZMod (P.q₁ s))ˣ} (hκ : ∀ u, 0 ≤ κ u) (hκb : ∀ u, κ u ≤ b)
     (hκc : ∀ u ∉ S, κ u ≤ c) (hc : 0 ≤ c) (hr : 0 ≤ r)
@@ -124,13 +133,15 @@ theorem localPrimeSum_min_le_of_isNearPair {κ : (ZMod (P.q₁ s))ˣ → ℝ}
         rw [← (summable_of_le_div_pow (by linarith) ht_nonneg ht_le_b).sum_add_tsum_nat_add n]
         linarith
 
-/-- Comparison with the total local prime sum at `p ≤ k`, where `p > 1`. Let the weights satisfy
-`0 ≤ κ ≤ b`, with `κ ≤ x b / x₁` off `S`, under the size conditions of the loss budget
-`lossBudget_le_multiplicity_lossProduct`, and `k ≤ 2 ^ s`. Let `κ(v) ≤ l_v ≤ κ(v) + x ^ 42` at
-every place, and suppose every near pair `(v, e')` has `e' = e_v` and `j_v = ⌊l_v / p ^ e'⌋`.
-Then `γ_p ∑ l_v - ∑ j_v + 3 |places| (log b + 2)` is at most the total local prime sum
-`∑_v s_p(κ(v), v)`, with `s_p(κ(v), v)` the local sum of `(κ(v) / p ^ e - κ(-p ^ e v))₊`, plus
-`∑_v v_p(B_v(l_v))` for the interval products `B_v(l_v) = lossProduct b k l_v`. -/
+/-- Comparison with the total local prime sum at $`p \le k`, where $`p > 1`. Let the weights satisfy
+$`0 \le \kappa \le b`, with $`\kappa \le x b / x_1` off {lean}`S`, under the size conditions of the
+loss budget {name}`lossBudget_le_multiplicity_lossProduct`, and $`k \le 2^s`. Let
+$`\kappa(v) \le l_v \le \kappa(v) + x^{42}` at every place, and suppose every near pair $`(v, e')`
+has $`e' = e_v` and $`j_v = \lfloor l_v / p^{e'} \rfloor`. Then
+$`\gamma_p \sum_v l_v - \sum_v j_v + 3 |\operatorname{places}| (\log b + 2)` is at most the total
+local prime sum $`\sum_v s_p(\kappa(v), v)`, with $`s_p(\kappa(v), v)` the local sum of
+$`(\kappa(v) / p^e - \kappa(-p^e v))_+`, plus $`\sum_v v_p(B_v(l_v))` for the interval products
+$`B_v(l_v) = \operatorname{lossProduct}(b, k, l_v)`. -/
 theorem gammaPrime_mul_sum_sub_sum_add_le_sum_localPrimeSum_add (hp : 1 < p)
     {κ : (ZMod (P.q₁ s))ˣ → ℝ} {x x₁ b k : ℝ} (hx : 2 ≤ x) (hx₁ : x ^ 64 ≤ x₁) (hb : x₁ ≤ b)
     (hk : k ≤ 3 * x ^ 5) (hpk : (p : ℝ) ≤ k) (hs : (s : ℝ) ≤ 32 * log x) (hks : k ≤ 2 ^ s)

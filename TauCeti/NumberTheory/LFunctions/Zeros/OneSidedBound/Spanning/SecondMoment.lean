@@ -8,21 +8,25 @@ module
 public import TauCeti.Analysis.InnerProductSpace.NearIsometry.SecondMoment
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Spanning.Basic
 public import TauCeti.RepresentationTheory.Subrepresentation.ProjectedTranslate.SecondMoment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramified translates from the second moment
 
-A second-moment bound on the scaled Poincaré map supplies enough translates of the
-ramified source to span almost all of the good target. The moment estimates are taken in
-the coordinates of the scaled map, while the span can be taken in the original source
-coordinates and with any nonzero scalar normalization of the translates.
-With the same constants,
-`isSpread_normalizedProjectedTranslate_of_seventyTwo_le_sq` gives the spreading estimate for the
-normalized projected translates of an intertwining symmetric projection.
+A second-moment bound on the scaled Poincaré map supplies enough translates of the ramified source
+to span almost all of the good target. The moment estimates are taken in the coordinates of the
+scaled map, while the span can be taken in the original source coordinates and with any nonzero
+scalar normalization of the translates. With the same constants,
+{forward (full := TauCeti.OneSidedBound.isSpread_normalizedProjectedTranslate_of_seventyTwo_le_sq)}`isSpread_normalizedProjectedTranslate_of_seventyTwo_le_sq`
+gives the spreading estimate for the normalized projected translates of an intertwining symmetric
+projection.
 
-The constants are those of `New.Data.isSpread_goodPoincare` and `New.Data.enough_forms`
-in lsernau/grh-lean at `72fead1` (`New/Spanning/SecondMoment/SpanningTheorem.lean` and
-`New/Reduction/ShortAndEnough.lean`, respectively).
+The constants are those of the source's spreading theorem New.Data.isSpread\_goodPoincare and the
+source's lemma New.Data.enough\_forms in lsernau/grh-lean at commit 72fead1 (the file
+New/Spanning/SecondMoment/SpanningTheorem.lean and the file New/Reduction/ShortAndEnough.lean,
+respectively).
 -/
 
 public section
@@ -32,13 +36,15 @@ open scoped InnerProductSpace
 
 namespace TauCeti.OneSidedBound
 
-/-- Suppose the source is nontrivial, `72 ≤ b²`, and `ρ` preserves norms and commutes with the
-orthogonal projection onto `T₀`. A projected near-isometry error of `5/b⁴` and a relative
-second-moment error of `9/b⁴` imply that `T₀` has positive dimension. If `U` has relative
-codimension at most `b⁻⁸`, there is a finite set `t` of translates whose projected images of `U`
-span at least `1 - 4/b²` of the dimension of `T₀`, with total cost `#t * finrank 𝕜 U` at most
-`5 * Real.log (1 + 2 * b ^ 2) * finrank 𝕜 T₀`. `e` identifies the original source with the
-coordinates of the second-moment computation; `c` allows a nonzero change of normalization. -/
+/-- Suppose the source is nontrivial, $`72 \le b^2`, and {lean}`ρ` preserves norms and commutes with
+the orthogonal projection onto {lean}`T₀`. A projected near-isometry error of $`5/b^4` and a
+relative second-moment error of $`9/b^4` imply that {lean}`T₀` has positive dimension. If {lean}`U`
+has relative codimension at most $`b^{-8}`, there is a finite set $`t` of translates whose projected
+images of {lean}`U` span at least $`1 - 4/b^2` of the dimension of {lean}`T₀`, with total cost
+$`\#t \cdot \operatorname{finrank}_{\Bbbk}(U)` at most
+{lean}`5 * Real.log (1 + 2 * b ^ 2) * finrank 𝕜 T₀`. {lean}`e` identifies the original source with
+the coordinates of the second-moment computation; {lean}`c` allows a nonzero change of
+normalization. -/
 theorem exists_card_mul_finrank_le_and_le_finrank_biSup_map_of_second_moment
     {𝕜 V S T Γ : Type*} [RCLike 𝕜] [AddCommGroup V] [Module 𝕜 V]
     [NormedAddCommGroup S] [InnerProductSpace 𝕜 S] [FiniteDimensional 𝕜 S] [Nontrivial S]
@@ -97,13 +103,13 @@ theorem exists_card_mul_finrank_le_and_le_finrank_biSup_map_of_second_moment
   rw [hsup]
   exact hspan
 
-/-- **Spreading with the constants of the spanning theorem.** Let `72 ≤ b²`, and let
-`Q = a • P ∘ e⁻¹` be the scaled map in the source coordinates `e`. The near-isometry bound
-`5/b⁴` on the projection of `Q` onto `range p` (the projected map at `1`) and the moment bound
-with excess `9/b⁴` on `Q` give spreading with error `3/(16 b²)` of the
-normalized projected translates of the original source map `P`, at every nonzero output scale
-`c`. This specializes
-`Representation.IntertwiningMap.isSpread_normalizedProjectedTranslate_of_isNearIsometry`. -/
+/-- *Spreading with the constants of the spanning theorem.* Let $`72 \le b^2`, and let
+$`Q = a \cdot P \circ e^{-1}` be the scaled map in the source coordinates {lean}`e`. The
+near-isometry bound $`5/b^4` on the projection of $`Q` onto {forward_lean}`range p` (the projected
+map at $`1`) and the moment bound with excess $`9/b^4` on $`Q` give spreading with error
+$`3/(16 b^2)` of the normalized projected translates of the original source map {lean}`P`, at every
+nonzero output scale {lean}`c`. This specializes
+{name}`Representation.IntertwiningMap.isSpread_normalizedProjectedTranslate_of_isNearIsometry`. -/
 theorem isSpread_normalizedProjectedTranslate_of_seventyTwo_le_sq
     {𝕜 V S T G : Type*} [RCLike 𝕜] [AddCommGroup V] [Module 𝕜 V]
     [NormedAddCommGroup S] [InnerProductSpace 𝕜 S] [FiniteDimensional 𝕜 S]

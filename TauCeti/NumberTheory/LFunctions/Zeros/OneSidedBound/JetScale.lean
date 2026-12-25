@@ -11,17 +11,20 @@ public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 
+set_option doc.verso true
+
 /-!
 # The archimedean scale in the size of theta derivatives
 
-The size of a derivative of order `j` at principal level `M` is measured by
-`log (j!) + j * log (M / Ω)`. Here `Ω` incorporates the root discriminant and the
+The size of a derivative of order $`j` at principal level $`M` is measured by
+$`\log (j!) + j \cdot \log (M / \Omega)`. Here $`\Omega` incorporates the root discriminant and the
 constant from the logarithmic derivative of the base quadratic L-function at one.
-The estimates below control the coefficient of `j` in terms of the large cutoff `b`,
+The estimates below control the coefficient of $`j` in terms of the large cutoff $`b`,
 using the root-discriminant bounds and the separation of the cutoffs.
 
-The normalization and constants follow `New.Parameters.bigOmega` and
-`New.Data.log_M_div_bigOmega_mem_Icc` in lsernau/grh-lean, commit `72fead1`.
+The normalization and constants follow the source's big-Omega scale definition in its parameters
+namespace and the source's lemma bounding the log of the level divided by big Omega in
+lsernau/grh-lean, commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207).
 -/
 
 public section
@@ -33,18 +36,18 @@ namespace TauCeti.OneSidedBound.Parameters
 variable (P : Parameters)
 
 /-- The quadratic logarithmic correction to the archimedean scale, for the Legendre
-character of `ℚ(√-d)` at the prime `d` of `P`. -/
+character of $`\mathbb{Q}(\sqrt{-}d)` at the prime {name}`d` of {lean}`P`. -/
 noncomputable def jetLogCorrection : ℝ :=
   eulerMascheroniConstant - (logDeriv (DirichletCharacter.LFunction
     (N := P.d) ((quadraticChar (ZMod P.d)).ringHomComp (Int.castRingHom ℂ))) 1).re
 
-/-- The logarithmic correction is Euler's constant minus the real part of `L′/L` at one. -/
+/-- The logarithmic correction is Euler's constant minus the real part of $`L'/L` at one. -/
 theorem jetLogCorrection_def :
     P.jetLogCorrection = eulerMascheroniConstant - (logDeriv (DirichletCharacter.LFunction
       (N := P.d) ((quadraticChar (ZMod P.d)).ringHomComp (Int.castRingHom ℂ))) 1).re := (rfl)
 
-/-- If the log-log scale of `b` dominates the quadratic correction and `log (2π)`, then the
-cutoff condition `(log b)^100 ≤ x` supplies the logarithmic budget for `Ω`. -/
+/-- If the log-log scale of {lean}`b` dominates the quadratic correction and $`\log (2\pi)`, then
+the cutoff condition {lean}`(log b)^100 ≤ x` supplies the logarithmic budget for $`\Omega`. -/
 theorem abs_jetLogCorrection_add_log_le_log_of_cutoffs {x b : ℕ}
     (hcor : |P.jetLogCorrection| ≤ log (log (b : ℝ)))
     (hπ : log (2 * π) ≤ log (log (b : ℝ))) (hx : log (b : ℝ) ^ 100 ≤ (x : ℝ)) :
@@ -64,11 +67,13 @@ theorem abs_jetLogCorrection_add_log_le_log_of_cutoffs {x b : ℕ}
 
 variable (E : Type*) [Field E] [NumberField E]
 
-/-- The scale `Ω` relating the principal level to the size of theta derivatives over `E`. -/
+/-- The scale $`\Omega` relating the principal level to the size of theta derivatives over
+{lean}`E`. -/
 noncomputable def jetScale : ℝ :=
   exp P.jetLogCorrection * (2 * π) / NumberField.rootDiscr E
 
-/-- The scale is `2π` times the exponential of the correction, divided by the root discriminant. -/
+/-- The scale is $`2\pi` times the exponential of the correction, divided by the root discriminant.
+-/
 theorem jetScale_def :
     P.jetScale E = exp P.jetLogCorrection * (2 * π) / NumberField.rootDiscr E := (rfl)
 
@@ -84,8 +89,8 @@ theorem jetScale_pos : 0 < P.jetScale E := by
   rw [jetScale_eq_exp]
   exact exp_pos _
 
-/-- The correction, `log (2π)`, and the log root discriminant contribute additively to
-`log Ω`, with the discriminant contribution subtracted. -/
+/-- The correction, $`\log (2\pi)`, and the log root discriminant contribute additively to
+$`\log \Omega`, with the discriminant contribution subtracted. -/
 theorem log_jetScale :
     log (P.jetScale E) = P.jetLogCorrection + log (2 * π) - log (NumberField.rootDiscr E) := by
   rw [jetScale_eq_exp, log_exp]
@@ -95,8 +100,9 @@ private theorem one_lt_of_jetScale_budget {x : ℕ}
   have hπ : 0 < log (2 * π) := log_pos (by linarith [Real.two_le_pi])
   exact (log_pos_iff (by positivity)).mp (by linarith [abs_nonneg P.jetLogCorrection])
 
-/-- If the root discriminant is between `x^10` and `x^12`, the archimedean scale is between
-`x^(-13)` and `1` once the logarithmic correction and the constant `2π` fit in `log x`. -/
+/-- If the root discriminant is between $`x^{10}` and $`x^{12}`, the archimedean scale is between
+$`x^{-13}` and $`1` once the logarithmic correction and the constant $`2\pi` fit in {lean}`log x`.
+-/
 theorem jetScale_mem_Icc {x : ℕ} (hscale : |P.jetLogCorrection| + log (2 * π) ≤ log (x : ℝ))
     (hdiscr : NumberField.rootDiscr E ∈ Icc ((x : ℝ) ^ 10) ((x : ℝ) ^ 12)) :
     P.jetScale E ∈ Icc ((x : ℝ) ^ (-13 : ℤ)) 1 := by
@@ -115,7 +121,7 @@ theorem jetScale_mem_Icc {x : ℕ} (hscale : |P.jetLogCorrection| + log (2 * π)
     linarith [le_abs_self P.jetLogCorrection]
 
 /-- Given the discriminant bounds and separated cutoffs, the log of the principal level divided
-by the archimedean scale lies between `20 log b` and `23 log b`. -/
+by the archimedean scale lies between {lean}`20 * log (b : ℝ)` and {lean}`23 * log (b : ℝ)`. -/
 theorem log_M_div_jetScale_mem_Icc {x b : ℕ} {M : ℝ}
     (hscale : |P.jetLogCorrection| + log (2 * π) ≤ log (x : ℝ))
     (hdiscr : NumberField.rootDiscr E ∈ Icc ((x : ℝ) ^ 10) ((x : ℝ) ^ 12))

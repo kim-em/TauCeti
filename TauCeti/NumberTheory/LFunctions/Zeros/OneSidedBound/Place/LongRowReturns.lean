@@ -15,22 +15,29 @@ import TauCeti.Analysis.SpecificLimits.OddGeometric
 import TauCeti.NumberTheory.LegendreSymbol.NegOne
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cardinality
 
+set_option doc.verso true
+
 /-!
 # Prime-power returns to the long rows
 
-The long rows of a theta lift belong to the places of base class `1`. For an allowed
-prime-power exponent, the partner returns to this class exactly at base residue `-1`.
+The long rows of a theta lift belong to the places of base class $`1`. For an allowed
+prime-power exponent, the partner returns to this class exactly at base residue $`-1`.
 For an inert prime the returning exponents are the odd multiples of the order of the
 signed base residue. Summing that geometric progression gives the collision cost and
 hence the power of the rational prime that clears the cost through a chain of lifts.
 
-The collision weights and the clearing scale come from `New.Data.collisionSum` and
-`New.Data.collisionExponent` in `src/New/UpperBound/Size/ShortColumns.lean` of
-[lsernau/grh-lean][short-proof]. The coefficient scaling follows
-`New.Data.IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` in
-`src/New/UpperBound/Divisibility/LocalDivisibility.lean` at the same revision.
+The collision weights and the clearing scale come from the source's definition New.Data.collisionSum
+and the source's definition New.Data.collisionExponent in
+[src/New/UpperBound/Size/ShortColumns.lean][ShortColumns] of [lsernau/grh-lean][short-proof]. The
+coefficient scaling follows the source's lemma
+[New.Data.IsWeakChainDatum.gaugeLe\_pow\_collisionExponent\_smul][LocalDivisibility-222] in
+[src/New/UpperBound/Divisibility/LocalDivisibility.lean][LocalDivisibility] at the same revision.
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[LocalDivisibility]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean
+[LocalDivisibility-222]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L222
 -/
 
 public section
@@ -40,11 +47,11 @@ namespace TauCeti.OneSidedBound.Parameters
 open ComplexMultiplication
 
 /-- The positive partner exponents whose signed prime power returns a long row to the
-base class `1`. The exponent set is independent of the starting place and tower level. -/
+base class $`1`. The exponent set is independent of the starting place and tower level. -/
 def longRowReturnExponents (P : Parameters) (p : ℕ) : Set ℕ :=
   {e | e ∈ positivePartnerExponents P.d p ∧ (p : ZMod P.q₀) ^ e = -1}
 
-/-- A return requires an allowed exponent and base residue `-1` for the prime power. -/
+/-- A return requires an allowed exponent and base residue $`-1` for the prime power. -/
 @[simp]
 theorem mem_longRowReturnExponents_iff (P : Parameters) {p e : ℕ} :
     e ∈ P.longRowReturnExponents p ↔
@@ -90,8 +97,8 @@ theorem mem_longRowReturnExponents_iff_odd_and_dvd (P : Parameters) {p e : ℕ}
   refine and_congr_right fun he ↦ ?_
   rw [orderOf_dvd_iff_pow_eq_one, he.neg_pow, neg_eq_iff_eq_neg]
 
-/-- For an inert prime with odd signed order `o`, the unmarked collision cost of one long
-row of order `a` is `a · p^o / (p^(2o) - 1)`. It vanishes when the signed order is not odd. -/
+/-- For an inert prime with odd signed order $`o`, the unmarked collision cost of one long row of
+order {lean}`a` is $`a \cdot p^o / (p^{2o} - 1)`. It vanishes when the signed order is not odd. -/
 theorem hasSum_div_pow_longRowReturnExponents (P : Parameters) {p : ℕ}
     (h : legendreSym P.d p = -1) (a : ℝ) :
     let o := orderOf (-(p : ZMod P.q₀))
@@ -162,8 +169,9 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 open scoped NNReal
 
-/-- The power of `p` used to clear all long-row collisions: the ceiling of
-`2 * m * f * a / p` for the chain length `m`, place count `f`, and total order `a`. -/
+/-- The power of {lean}`p` used to clear all long-row collisions: the ceiling of
+$`2 \cdot m \cdot f \cdot a / p` for the chain length $`m`, place count $`f`, and total order $`a`.
+-/
 noncomputable def collisionClearingExponent {P : Parameters} {vacuumBound : ℝ≥0}
     {x : ℕ} (D : AdmissibleData P vacuumBound x) (p : ℕ) : ℕ :=
   ⌈2 * (2 : ℝ) ^ D.e * Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ * ((x : ℝ) * D.b) / p⌉₊
@@ -174,9 +182,9 @@ theorem collisionClearingExponent_def {P : Parameters} {vacuumBound : ℝ≥0}
     D.collisionClearingExponent p =
       ⌈2 * (2 : ℝ) ^ D.e * Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ * ((x : ℝ) * D.b) / p⌉₊ := (rfl)
 
-/-- The collision clearing exponent `⌈2mfa/p⌉₊` pays for all long-row returns along the
-chain, including at the exceptional primes. Here `m = 2 ^ D.e`, `a = x * D.b`, and `f`
-is the number of places of the host. -/
+/-- The collision clearing exponent $`\lceil 2mfa/p \rceil_+` pays for all long-row returns along
+the chain, including at the exceptional primes. Here $`m` = {lean}`2 ^ D.e`, $`a` = {lean}`x * D.b`,
+and $`f` is the number of places of the host. -/
 theorem mul_longRowCollisionCost_le_collisionClearingExponent {P : Parameters} {vacuumBound : ℝ≥0}
     {x : ℕ} (D : AdmissibleData P vacuumBound x) (p : ℕ) :
     (2 : ℝ) ^ D.e * P.longRowCollisionCost (22 * D.e) p ((x : ℝ) * D.b) ≤
@@ -209,7 +217,7 @@ theorem mul_longRowCollisionCost_le_collisionClearingExponent {P : Parameters} {
 
 /-- Multiplying a complex coefficient by the prescribed rational prime power removes the
 long-row collision loss from its prime-adic norm bound. For a linear output coefficient,
-`map_smul` moves the input scaling to this multiplication. -/
+{name}`map_smul` moves the input scaling to this multiplication. -/
 theorem norm_iso_pow_mul_le_of_longRowCollisionCost {P : Parameters} {vacuumBound : ℝ≥0}
     {x : ℕ} (D : AdmissibleData P vacuumBound x) (ι : PrimePadicIso) {z : ℂ} {B : ℝ}
     (hz : ‖ι.iso z‖ ≤ (ι.prime : ℝ) ^

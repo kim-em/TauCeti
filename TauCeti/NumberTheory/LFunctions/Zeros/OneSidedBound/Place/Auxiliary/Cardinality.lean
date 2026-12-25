@@ -12,18 +12,25 @@ import TauCeti.NumberTheory.NumberField.CMField.ConjugateFactor
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 
+set_option doc.verso true
+
 /-!
 # Residue sizes at the chosen auxiliary places
 
 The conjugate quadratic level factor selects half the primes above each auxiliary prime.
 Complete splitting makes every residue degree one, so the two blocks have the same number
-of factors and their residue sizes have product `(p₀ * p₁) ^ f`. This counts the possible
+of factors and their residue sizes have product $`(p_0 \cdot p_1)^f`. This counts the possible
 scalar tuples when bounding the scalar-coset contribution to a second moment.
 
-The counts are those of `New.Data.card_chosenPlace` and `New.Data.prod_q_chosenPlace` in
-`New/UpperBound/Objects/LiftChains.lean` of [lsernau/grh-lean][short-proof].
+The counts are those of [`New.Data.card_chosenPlace`][ChosenPlaceLevels-23] and the source's
+lemma on the product of $`q` over the chosen places in
+[New/UpperBound/Objects/LiftChains.lean][LiftChains] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+
+[LiftChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+
+[ChosenPlaceLevels-23]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean#L23
 -/
 
 public noncomputable section
@@ -50,8 +57,8 @@ private theorem auxiliary_split {p : ℕ} (hp : p = D.p₀ ∨ p = D.p₁) :
     (hp.elim (· ▸ D.p₀_modEq_one_q₂) (· ▸ D.p₁_modEq_one_q₂))
 
 open scoped Classical in
-/-- Over a completely split auxiliary prime `p`, the places selected by the quadratic
-level factor are exactly `f` in number, where `f` is the number of infinite places. -/
+/-- Over a completely split auxiliary prime {lean}`p`, the places selected by the quadratic
+level factor are exactly $`f` in number, where $`f` is the number of infinite places. -/
 theorem card_filter_auxiliaryPrimePlaces_liesOver {p : ℕ} (hp : p = D.p₀ ∨ p = D.p₁) :
     (D.auxiliaryPrimePlaces.filter (fun w ↦ w.asIdeal.LiesOver (span {(p : ℤ)}))).card =
       Fintype.card (InfinitePlace E) := by
@@ -71,15 +78,16 @@ theorem card_filter_auxiliaryPrimePlaces_liesOver {p : ℕ} (hp : p = D.p₀ ∨
   intro w
   rw [Finset.mem_filter, D.mem_auxiliaryPrimePlaces_iff, and_comm]
 
-/-- Every place of the host above either auxiliary prime `p` has residue-field size `p`. -/
+/-- Every place of the host above either auxiliary prime {lean}`p` has residue-field size {lean}`p`.
+-/
 theorem absNorm_eq_of_liesOver_auxiliary {p : ℕ} (hp : p = D.p₀ ∨ p = D.p₁)
     (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver (span {(p : ℤ)})] :
     w.asIdeal.absNorm = p := by
   let : Fact p.Prime := ⟨D.prime_of_auxiliary hp⟩
   exact w.asIdeal.absNorm_eq_of_ncard_primesOver_eq_finrank (D.auxiliary_split hp)
 
-/-- The product of residue-field sizes at the chosen auxiliary places is `(p₀ * p₁) ^ f`,
-where `f` is the number of infinite places of the host. -/
+/-- The product of residue-field sizes at the chosen auxiliary places is $`(p_0 \cdot p_1)^f`,
+where $`f` is the number of infinite places of the host. -/
 theorem prod_absNorm_auxiliaryPrimePlaces :
     ∏ w ∈ D.auxiliaryPrimePlaces, w.asIdeal.absNorm =
       (D.p₀ * D.p₁) ^ Fintype.card (InfinitePlace E) := by

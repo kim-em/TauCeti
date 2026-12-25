@@ -8,14 +8,19 @@ module
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Archimedean size after prime-gain normalization
 
-The divisibility gain of an unnormalized composite theta lift occurs with a factor of two in
-its squared-norm bound. The logarithm of the normalizing scalar contains minus that gain;
-rescaling cancels it and leaves only the analytic and rounding errors. This is the size
-calculation of `New.Data.span_short_integralRamified_eq_top` in `New/Reduction/ShortAndEnough`
-of lsernau/grh-lean (`72fead1`).
+The divisibility gain of an unnormalized composite theta lift occurs with a factor of two in its
+squared-norm bound. The logarithm of the normalizing scalar contains minus that gain; rescaling
+cancels it and leaves only the analytic and rounding errors. This is the size calculation of
+[`New.Data.span_short_integralRamified_eq_top`][ShortAndEnough-254] in
+[New/Reduction/ShortAndEnough](https://github.com/lsernau/grh-lean/blob/72fead1/New/Reduction/ShortAndEnough.lean)
+of lsernau/grh-lean (commit 72fead1).
+
+[ShortAndEnough-254]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254
 -/
 
 public section
@@ -24,9 +29,9 @@ namespace TauCeti.OneSidedBound
 
 open Real
 
-/-- Multiplying by a scalar whose log norm removes `gain` cancels the gain term in the
-squared norm. With `a = x * b`, the two costs `2 * f * a * (log b)^3`, the rounding cost
-`2 * b`, and the projection cost `x^99` fit in `f * a * (log b)^4`. -/
+/-- Multiplying by a scalar whose log norm removes {lean}`gain` cancels the gain term in the squared
+norm. With $`a = x \cdot b`, the two costs $`2 \cdot f \cdot a \cdot (\log b)^3`, the rounding cost
+$`2 \cdot b`, and the projection cost $`x^{99}` fit in $`f \cdot a \cdot (\log b)^4`. -/
 theorem norm_sq_smul_le_exp_of_prime_gain_bound {𝕜 V : Type*}
     [SeminormedAddGroup 𝕜] [SeminormedAddGroup V] [SMulZeroClass 𝕜 V] [IsBoundedSMul 𝕜 V]
     (c : 𝕜) (v : V) {H gain f x b : ℝ}

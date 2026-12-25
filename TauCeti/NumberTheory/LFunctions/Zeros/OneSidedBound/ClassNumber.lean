@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.EffectiveBounds.ClassNumber.RootDiscr
 import TauCeti.NumberTheory.NumberField.ClassNumber.RingEquiv
 
+set_option doc.verso true
+
 /-!
 # Class numbers at the theta-lift scale
 
@@ -15,9 +17,10 @@ For a coefficient field, control its logarithmic class number by the
 same scale that bounds the root discriminant and the number of infinite places. The
 logarithmic bound is used to budget the denominators of projections onto theta lifts.
 
-The scale and target follow `New.Data.log_classNumber_le` in the shorter formalization of
-Dirichlet GRH (`grh/src/New/Reduction/Data/Sizes.lean` in `lsernau/grh-lean`, commit `72fead1`).
-The estimate here uses `NumberField.classNumber_le_bound` instead of counting ideals anew.
+The scale and target follow the source's lemma bounding the logarithm of the class number in the
+shorter formalization of Dirichlet GRH (the file Sizes.lean of the source in
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit 72fead1). The estimate here uses
+{name}`NumberField.classNumber_le_bound` instead of counting ideals anew.
 -/
 
 public section
@@ -27,7 +30,7 @@ open Module NumberField NumberField.InfinitePlace Real
 namespace TauCeti.OneSidedBound
 
 /-- If the number of infinite places and the root discriminant of a number field are both
-bounded by `x ^ 12`, its logarithmic class number is at most `x ^ 30`. -/
+bounded by $`x^{12}`, its logarithmic class number is at most $`x^{30}`. -/
 theorem log_classNumber_le (K : Type*) [Field K] [NumberField K]
     {x : ℕ} (hplaces : Fintype.card (InfinitePlace K) ≤ x ^ 12)
     (hroot : rootDiscr K ≤ (x : ℝ) ^ 12) : log (classNumber K) ≤ (x : ℝ) ^ 30 := by

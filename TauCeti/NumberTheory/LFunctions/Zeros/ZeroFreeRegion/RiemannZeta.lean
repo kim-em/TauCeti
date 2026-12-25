@@ -13,37 +13,46 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical zero-free region for the Riemann zeta function
 
-De la Vallée Poussin proved that `ζ(s)` has no zeros in a region of the form
-`Re s ≥ 1 - c / log (|Im s| + 3)` away from its simple pole at `s = 1`.
+De la Vallée Poussin proved that $`\zeta(s)` has no zeros in a region of the form
+$`\operatorname{Re} s \ge 1 - c / \log (|\operatorname{Im} s| + 3)` away from its simple pole at
+$`s = 1`.
 
-For `|Im s| ≥ 1`, `TauCeti.exists_neg_re_logDeriv_riemannZeta_add_sub_inv_le` (proved in
-`TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Bounds`) combines Landau's local
-logarithmic-derivative lemma on the disc of radius `1 / 2` centred at `9 / 8 + i t`—retaining the
-partial-fraction term `(σ - β)⁻¹` for `1 ≤ σ ≤ 9 / 8` and a same-height zero `ρ = β + i t` with
-`β ≥ 7 / 8`—with the right-tail bound `TauCeti.exists_neg_re_logDeriv_riemannZeta_le`, which drops
-the zero term via the Dirichlet series at `9 / 8` (and is also used directly at `σ + 2 i t`).
-Combined with the pole bound `-Re (ζ′/ζ(1 + η)) ≤ η⁻¹ + O(1)` and the `3–4–1` trigonometric
-inequality at `σ = 1 + 4 (1 - β)`, this forces `1 - β ≫ (log (|t| + 3))⁻¹`.
+For $`|\operatorname{Im} s| \ge 1`,
+{name}`TauCeti.exists_neg_re_logDeriv_riemannZeta_add_sub_inv_le` (proved in
+{module}`TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Bounds`) combines Landau's local
+logarithmic-derivative lemma on the disc of radius $`1 / 2` centred at $`9 / 8 + i t`—retaining the
+partial-fraction term $`(\sigma - \beta)^{-1}` for $`1 \le \sigma \le 9 / 8` and a same-height zero
+$`\rho = \beta + i t` with $`\beta \ge 7 / 8`—with the right-tail bound
+{name}`TauCeti.exists_neg_re_logDeriv_riemannZeta_le`, which drops the zero term via the Dirichlet
+series at $`9 / 8` (and is also used directly at $`\sigma + 2 i t`). Combined with the pole bound
+$`-\operatorname{Re} (\zeta'/\zeta(1 + \eta)) \le \eta^{-1} + O(1)` and the $`3`–$`4`–$`1`
+trigonometric inequality at $`\sigma = 1 + 4 (1 - \beta)`, this forces
+$`1 - \beta \gg (\log (|t| + 3))^{-1}`.
 
-For `|Im s| ≤ 1`, the regularized function `LFunctionTrivChar₁ 1` (equal to `(s - 1) ζ(s)` away
-from `s = 1`) is entire and nonvanishing along the segment `{1} × [-1, 1]`, so compactness separates
-its zeros in `[1/2, 1] × [-1, 1]` from the line `Re s = 1` by a uniform strip.
+For $`|\operatorname{Im} s| \le 1`, the regularized function
+{lean}`DirichletCharacter.LFunctionTrivChar₁ 1` (equal to $`(s - 1) \zeta(s)` away from $`s = 1`) is
+entire and nonvanishing along the segment $`\{1\} \times [-1, 1]`, so compactness separates its
+zeros in $`[1/2, 1] \times [-1, 1]` from the line $`\operatorname{Re} s = 1` by a uniform strip.
 
 ## Main results
 
-* `TauCeti.LFunctions.riemannZeta_zeroFreeRegion`: the classical de la Vallée Poussin zero-free
-  region `Re s ≥ 1 - c / log (|Im s| + 3)` for `riemannZeta` away from `s = 1`.
+* {forward}`TauCeti.LFunctions.riemannZeta_zeroFreeRegion`: the classical de la Vallée Poussin
+  zero-free region $`\operatorname{Re} s \ge 1 - c / \log (|\operatorname{Im} s| + 3)` for
+  {name}`riemannZeta` away from $`s = 1`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §13.
-* Michael Stoll, David Loeffler, and Terence Tao, `riemannZeta_ne_zero_of_one_le_re` in
-  `Mathlib.NumberTheory.LSeries.Nonvanishing`.
-* E. C. Titchmarsh, rev. D. R. Heath-Brown, *The Theory of the Riemann Zeta-Function*, 2nd ed.,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §13.
+* Michael Stoll, David Loeffler, and Terence Tao, {name}`riemannZeta_ne_zero_of_one_le_re` in
+  {module}`Mathlib.NumberTheory.LSeries.Nonvanishing`.
+* E. C. Titchmarsh, rev. D. R. Heath-Brown, _The Theory of the Riemann Zeta-Function_, 2nd ed.,
   §3.11.
 -/
 
@@ -128,9 +137,9 @@ private theorem exists_riemannZeta_ne_zero_of_abs_im_le_one :
   have hmin : min (1 / 2) ((1 - z₀.re) / 2) ≤ (1 - z₀.re) / 2 := min_le_right _ _
   linarith
 
-/-- **The classical de la Vallée Poussin zero-free region for `ζ`.** There is an absolute constant
-`c > 0` such that `riemannZeta s ≠ 0` whenever `s ≠ 1` and
-`1 - c / Real.log (|s.im| + 3) ≤ s.re`. -/
+/-- *The classical de la Vallée Poussin zero-free region for $`\zeta`.* There is an absolute
+constant $`c > 0` such that {forward_lean}`riemannZeta s ≠ 0` whenever $`s \ne 1` and
+{forward_lean}`1 - (c : ℝ) / Real.log (|(s : ℂ).im| + 3) ≤ (s : ℂ).re`. -/
 theorem riemannZeta_zeroFreeRegion :
     ∃ c : ℝ, 0 < c ∧ ∀ s : ℂ, s ≠ 1 → 1 - c / Real.log (|s.im| + 3) ≤ s.re →
       riemannZeta s ≠ 0 := by

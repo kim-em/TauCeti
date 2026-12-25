@@ -7,19 +7,29 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.Analysis.Asymptotics.NatFloor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real cutoffs for the signed prime remainder
 
-The theorem `eventually_primeRemainder_le_rpow_iff_natCast` gives the real-cutoff estimate
-from integer estimates with arbitrarily small exponent losses, using the local variation bound
-`abs_primeRemainder_sub_le` and floor interpolation. Taking `ε = β - 1/2` for `β > 1/2`
-supplies the eventual upper bound `y ^ (β - 1)` required by the Dirichlet L-function
-zero-exclusion criterion `LFunction_ne_zero_of_primeRemainder_le`.
+The theorem
+{forward (full := TauCeti.OneSidedBound.eventually_primeRemainder_le_rpow_iff_natCast)}`eventually_primeRemainder_le_rpow_iff_natCast`
+gives the real-cutoff estimate from integer estimates with arbitrarily small exponent losses, using
+the local variation bound
+{name (full := TauCeti.OneSidedBound.abs_primeRemainder_sub_le)}`abs_primeRemainder_sub_le` and
+floor interpolation. Taking $`\varepsilon = \beta - 1/2` for $`\beta > 1/2` supplies the eventual
+upper bound $`y^{\beta - 1}` required by the Dirichlet L-function zero-exclusion criterion
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Criterion")}`TauCeti.OneSidedBound.LFunction_ne_zero_of_primeRemainder_le`.
 
-The transfer is the step in `New.eventually_primeRemainder_le_rpow` in
-`grh/src/New/Reduction/OneSidedBound.lean` of lsernau/grh-lean, revision `72fead1`
-(<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The transfer is the step in the source's eventual prime-remainder power bound theorem in
+[grh/src/New/Reduction/OneSidedBound.lean][OneSidedBound] of lsernau/grh-lean, revision
+[72fead1][grhlean-72fead1] ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[OneSidedBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,9 +39,10 @@ open scoped Nat
 
 namespace TauCeti.OneSidedBound
 
-/-- The signed prime remainder has eventual upper bounds `y ^ (-1/2 + ε)` at real cutoffs
-for every positive `ε` if and only if it has the corresponding bounds up to an
-`ε`-dependent constant at natural cutoffs. Here `d` is prime and `q` is a nonzero modulus. -/
+/-- The signed prime remainder has eventual upper bounds $`y^{-1/2 + \varepsilon}` at real cutoffs
+for every positive $`\varepsilon` if and only if it has the corresponding bounds up to an
+$`\varepsilon`-dependent constant at natural cutoffs. Here {lean}`d` is prime and {lean}`q` is a
+nonzero modulus. -/
 theorem eventually_primeRemainder_le_rpow_iff_natCast {d q : ℕ} [Fact d.Prime] [NeZero q] :
     (∀ ε : ℝ, 0 < ε → ∀ᶠ y : ℝ in atTop, primeRemainder d q y ≤ y ^ (-(1 / 2) + ε)) ↔
       (∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,

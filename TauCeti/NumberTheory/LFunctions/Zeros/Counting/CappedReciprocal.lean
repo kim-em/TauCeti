@@ -10,12 +10,14 @@ public import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.Floor.Semiring
 
+set_option doc.verso true
+
 /-!
 # Capped reciprocal weights and height bands
 
-Split each absolute-height band into positive and negative ordinates. An upper bound on the
-mass in each band bounds the sum weighted by `min 1 ‖ρ‖⁻¹` in terms of a harmonic number.
-Conversely, in a strip of bounded height the weighted sum controls the total mass.
+Split each absolute-height band into positive and negative ordinates. An upper bound on the mass in
+each band bounds the sum weighted by {lean}`fun ρ : ℂ => min (1 : ℝ) ‖ρ‖⁻¹` in terms of a harmonic
+number. Conversely, in a strip of bounded height the weighted sum controls the total mass.
 -/
 
 public section
@@ -40,8 +42,8 @@ private theorem min_one_inv_norm_le_two_div_floor_add_one (ρ : ℂ) :
       have : (1 : ℝ) ≤ k := by exact_mod_cast hp
       linarith
 
-/-- For points of the open strip `0 < re ρ < 1` with `|im ρ| ≤ T`, the total mass is at most
-`T + 1` times the mass weighted by `min 1 ‖ρ‖⁻¹`. -/
+/-- For points of the open strip $`0 < re \rho < 1` with $`|im \rho| \le T`, the total mass is at
+most $`T + 1` times the mass weighted by {lean}`fun ρ : ℂ => min (1 : ℝ) ‖ρ‖⁻¹`. -/
 theorem sum_le_mul_of_sum_mul_min_inv_norm_le (m : ℂ → ℝ) {S : Finset ℂ} {T B : ℝ}
     (hT : 0 ≤ T) (hm : ∀ ρ ∈ S, 0 ≤ m ρ)
     (hS : ∀ ρ ∈ S, ρ.re ∈ Set.Ioo 0 1 ∧ |ρ.im| ≤ T)
@@ -60,8 +62,8 @@ theorem sum_le_mul_of_sum_mul_min_inv_norm_le (m : ℂ → ℝ) {S : Finset ℂ}
     rw [abs_of_pos hr.1]
     linarith [hr.2]))
 
-/-- A uniform mass bound `B` on each of the first `K` absolute-height bands gives a
-`2 * B * harmonic K` bound on the sum with capped reciprocal norm weights. -/
+/-- A uniform mass bound {lean}`B` on each of the first {lean}`K` absolute-height bands gives a
+{lean}`2 * B * harmonic K` bound on the sum with capped reciprocal norm weights. -/
 theorem sum_mul_min_inv_norm_le_harmonic (m : ℂ → ℝ) {S : Finset ℂ} {K : ℕ} {B : ℝ}
     (hm : ∀ ρ ∈ S, 0 ≤ m ρ) (hS : ∀ ρ ∈ S, ⌊|ρ.im|⌋₊ < K)
     (hcount : ∀ k < K, ∑ ρ ∈ S with ⌊|ρ.im|⌋₊ = k, m ρ ≤ B) :
@@ -85,9 +87,9 @@ theorem sum_mul_min_inv_norm_le_harmonic (m : ℂ → ℝ) {S : Finset ℂ} {K :
           (by positivity : 0 ≤ 2 / (j + 1 : ℝ))
     _ = _ := by simp [harmonic, Finset.mul_sum]
 
-/-- The mass in the absolute-height band `k ≤ |Im ρ| < k + 1` is bounded by the sum
-of the budgets for the signed bands of radius one about `k` and `-k`. The two pieces
-are disjoint even at `k = 0`. -/
+/-- The mass in the absolute-height band $`k \le |\operatorname{Im} \rho| < k + 1` is bounded by the
+sum of the budgets for the signed bands of radius one about {lean}`k` and $`-k`. The two pieces are
+disjoint even at $`k = 0`. -/
 theorem sum_filter_floor_abs_im_eq_le_of_band_le (m : ℂ → ℝ) {S : Finset ℂ} {k : ℕ} {B : ℝ → ℝ}
     (hband : ∀ t : ℝ, |t| = k → ∀ V ⊆ S,
       (∀ ρ ∈ V, |ρ.im - t| ≤ 1) → ∑ ρ ∈ V, m ρ ≤ B t) :

@@ -9,23 +9,26 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.NumberTheory.PrimeCounting
 import TauCeti.Analysis.SpecificLimits.ReciprocalSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute control of the higher prime powers at the boundary
 
-For coefficients `c p` of modulus at most one, the terms
-`c p ^ k / (k * p ^ k)` with `p` prime and `k ≥ 2` form an absolutely summable
+For coefficients $`c(p)` of modulus at most one, the terms
+$`c(p)^k / (k \cdot p^k)` with $`p` prime and $`k \ge 2` form an absolutely summable
 family, with sum of norms at most one. Thus the higher powers in an Euler logarithm
 can be removed without changing the ordering of its conditionally convergent
-first-power terms. The exponent is indexed as `k + 2` throughout.
+first-power terms. The exponent is indexed as $`k + 2` throughout.
 
-The majorant sums the geometric series at each integer `m ≥ 2` to
-`1 / (m * (m - 1))`; summing over all such integers telescopes to one.
+The majorant sums the geometric series at each integer $`m \ge 2` to
+$`1 / (m \cdot (m - 1))`; summing over all such integers telescopes to one.
 Only the higher-power tail is summed unconditionally here, not the boundary
 Dirichlet series or the full Euler logarithm. The identification with the local
-logarithmic remainders uses Mathlib's `Complex.hasSum_taylorSeries_neg_log'`. Extending these
-remainders by zero off the primes, their ordered sums over the primes `p ≤ N` tend to the same
-tail (`TauCeti.LSeries.tendsto_sum_primesLE_log_one_sub_inv_sub_div`).
+logarithmic remainders uses Mathlib's {name}`Complex.hasSum_taylorSeries_neg_log'`. Extending these
+remainders by zero off the primes, their ordered sums over the primes $`p \le N` tend to the same
+tail ({forward}`TauCeti.LSeries.tendsto_sum_primesLE_log_one_sub_inv_sub_div`).
 -/
 
 public section
@@ -123,9 +126,9 @@ theorem hasSum_neg_log_one_sub_sub_div (hc : ∀ p : Nat.Primes, ‖c p‖ ≤ 1
       div_pow, div_div, mul_one, mul_comm] using h
   exact (summable_norm_higher_prime_powers hc).of_norm.hasSum.prod_fiberwise hfiber
 
-/-- **The local remainders of an Euler logarithm.** If `‖c p‖ ≤ 1` at every prime `p`, the ordered
-sums over the primes `p ≤ N` of `log (1 - c p / p)⁻¹ - c p / p` converge to the sum of the
-higher-prime-power terms `c p ^ (k + 2) / ((k + 2) * p ^ (k + 2))`. -/
+/-- *The local remainders of an Euler logarithm.* If $`\|c p\| \le 1` at every prime $`p`, the
+ordered sums over the primes $`p \le N` of $`\log (1 - c p / p)^{-1} - c p / p` converge to the sum
+of the higher-prime-power terms $`c(p)^{k + 2} / ((k + 2) \cdot p^{k + 2})`. -/
 theorem tendsto_sum_primesLE_log_one_sub_inv_sub_div (hc : ∀ p, p.Prime → ‖c p‖ ≤ 1) :
     Tendsto (fun N : ℕ ↦ ∑ p ∈ Nat.primesLE N, (Complex.log (1 - c p / p)⁻¹ - c p / p)) atTop
       (𝓝 (∑' q : Nat.Primes × ℕ,

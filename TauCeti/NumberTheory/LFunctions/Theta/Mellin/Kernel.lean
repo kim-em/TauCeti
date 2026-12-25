@@ -9,48 +9,61 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.LFunctions.Theta.Decay
 public import TauCeti.NumberTheory.LFunctions.Theta.Inversion
 public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mellin kernel of a lattice
 
-Hecke's integral representation of a partial zeta function averages the theta series `θ_L(y)` of
-a lattice `L` of the mixed space over a set `D` of the norm-one hypersurface `S`, normally a unit
-fundamental domain, and keeps only the norm of the parameter as a radial variable. This file
+Hecke's integral representation of a partial zeta function averages the theta series $`\theta_L(y)`
+of a lattice $`L` of the mixed space over a set $`D` of the norm-one hypersurface $`S`, normally a
+unit fundamental domain, and keeps only the norm of the parameter as a radial variable. This file
 defines that average, Neukirch's kernel of VII (5.5),
 
-`f_D(L, u) = (2^r₂ / w) ∫_D θ_L(x (u / V_L²)^(1/n)) d*x`,
+$`f_D(L, u) = \frac{2^{r_2}}{w} \int_D \theta_L\left(x \left(\frac{u}{V_L^2}\right)^{1/n}\right) d\cdot x`,
 
-where `V_L` is the covolume of `L`, `n = [K : ℚ]`, `r₂` is the number of complex places, `w` is
-the number of roots of unity and `d*x` is `surfaceHaar K`. The factor `2^r₂` compensates the
-product-over-places normalization of `d*x`, which is `2^(-r₂)` times Neukirch's canonical measure,
-and `1/w` accounts for the roots of unity, which act trivially on the parameters.
+where $`V_L` is the covolume of $`L`, $`n = [K : \mathbb{Q}]`, $`r_2` is the number of complex
+places, $`w` is the number of roots of unity and $`d\cdot x` is $`\operatorname{surfaceHaar}(K)`.
+The factor $`2^r_2` compensates the product-over-places normalization of $`d\cdot x`, which is
+$`2^{-r_2}` times Neukirch's canonical measure, and $`1/w` accounts for the roots of unity, which
+act trivially on the parameters.
 
-* `mellinKernel_inv`: the transformation law `f_D(L, 1/u) = u^(1/2) f_{D⁻¹}(L^∨, u)` for every
-  full lattice `L` and every `D`, the first half of Neukirch (5.8). It follows from the theta
-  transformation `latticeTheta_inv` and the invariance of `d*x` under inversion; the covolumes
-  `V_L V_{L^∨} = 1` make the two rescalings match.
-* `continuousOn_mellinKernel`: for a bounded measurable `D` the kernel is continuous on `(0, ∞)`.
-  A bounded subset of `S` lies in a box `[C⁻¹, C]` of the open orthant, so near a positive `u` the
-  theta series is dominated by a constant, which is integrable because `D` has finite `d*x`-mass.
-* `exists_norm_mellinKernel_sub_le`: for a bounded measurable `D` the kernel tends to
-  `(2^r₂ / w) vol(D)` with error `O(exp(-c u^(1/n)))`, uniformly from the decay of the theta
-  series on bounded subsets of `S`, the second half of Neukirch (5.8);
-  `exists_norm_mellinKernel_sub_le_on_Ici` promotes this to any ray `[a, ∞)` (`a > 0`) via
-  continuity, and `isBigO_mellinKernel_sub_rpow` is the resulting decay faster than every power.
-* `mellinKernel_mixedDual_idealLattice`: for the lattice `σ(I)` of a fractional ideal, the dual
-  side is again the kernel of an ideal lattice, that of the trace dual `J = I^∨`, over the
-  translate of `D` by the point `traceShift K` of `S`. The Euclidean dual of `σ(I)` is
-  `traceToEuclidean K` applied to `σ(J)` (`mixedDual_idealLattice`); this map multiplies the
-  absolute value at `w` by `mult w`, which on the Gaussian multiplies the parameter by `mult w ^ 2`,
-  and the radial part `16 ^ r₂` of that multiplication is absorbed by the covolumes
-  `V_J = 4^(-r₂) V_I⁻¹` (`covolume_idealLattice_dual`).
+* {forward (full := TauCeti.LFunctions.mellinKernel_inv)}`mellinKernel_inv`: the transformation law
+  $`f_D(L, 1/u) = u^{1/2} f_{D^{-1}}(L^\vee, u)` for every full lattice $`L` and every $`D`, the
+  first half of Neukirch (5.8). It follows from the theta transformation
+  {name (full := TauCeti.LFunctions.latticeTheta_inv)}`latticeTheta_inv` and the invariance of
+  $`d\cdot x` under inversion; the covolumes $`V_L V_{L^\vee} = 1` make the two rescalings match.
+* {forward (full := TauCeti.LFunctions.continuousOn_mellinKernel)}`continuousOn_mellinKernel`: for a
+  bounded measurable $`D` the kernel is continuous on $`(0, \infty)`. A bounded subset of $`S` lies
+  in a box $`[C^{-1}, C]` of the open orthant, so near a positive $`u` the theta series is dominated
+  by a constant, which is integrable because $`D` has finite $`d\cdot x`-mass.
+* {forward (full := TauCeti.LFunctions.exists_norm_mellinKernel_sub_le)}`exists_norm_mellinKernel_sub_le`:
+  for a bounded measurable $`D` the kernel tends to $`(2^r_2 / w) \operatorname{vol}(D)` with error
+  $`O(\exp(-c u^{1/n}))`, uniformly from the decay of the theta series on bounded subsets of $`S`,
+  the second half of Neukirch (5.8);
+  {forward (full := TauCeti.LFunctions.exists_norm_mellinKernel_sub_le_on_Ici)}`exists_norm_mellinKernel_sub_le_on_Ici`
+  promotes this to any ray $`[a, \infty)` ($`a > 0`) via continuity, and
+  {forward (full := TauCeti.LFunctions.isBigO_mellinKernel_sub_rpow)}`isBigO_mellinKernel_sub_rpow`
+  is the resulting decay faster than every power.
+* {forward (full := TauCeti.LFunctions.mellinKernel_mixedDual_idealLattice)}`mellinKernel_mixedDual_idealLattice`:
+  for the lattice $`\sigma(I)` of a fractional ideal, the dual side is again the kernel of an ideal
+  lattice, that of the trace dual $`J = I^\vee`, over the translate of $`D` by the point
+  {forward_lean (ns := TauCeti.LFunctions)}`traceShift K` of $`S`. The Euclidean dual of
+  $`\sigma(I)` is $`\operatorname{traceToEuclidean}(K)` applied to $`\sigma(J)`
+  ({name (full := TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice)}`mixedDual_idealLattice`);
+  this map multiplies the absolute value at $`w` by $`\operatorname{mult}(w)`, which on the Gaussian
+  multiplies the parameter by $`\operatorname{mult}(w)^2`, and the radial part $`16^r_2` of that
+  multiplication is absorbed by the covolumes $`V_J = 4^{-r_2} V_I^{-1}`
+  ({name (full := TauCeti.NumberField.mixedEmbedding.covolume_idealLattice_dual)}`covolume_idealLattice_dual`).
 
-The transformation law, the local integrability and the decay at `∞` are what Mathlib's
-Mellin principle `WeakFEPair` asks of a pair of kernels.
+The transformation law, the local integrability and the decay at $`\infty` are what Mathlib's
+Mellin principle {name (scope := "Mathlib.NumberTheory.LSeries.AbstractFuncEq")}`WeakFEPair`
+asks of a pair of kernels.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5, (5.5) and (5.8).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5, (5.5) and (5.8).
 -/
 
 public section
@@ -66,10 +79,12 @@ namespace TauCeti.LFunctions
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **The Mellin kernel** of a lattice `L` over a set `D` of parameters, Neukirch VII (5.5):
-`f_D(L, u) = (2^r₂ / w) ∫_D θ_L(x (u / V_L²)^(1/n)) d*x`, the theta series of `L` averaged over
-the points `x` of `D` on the norm-one hypersurface at the norm `u / V_L²`, with `V_L` the covolume
-of `L` and `d*x = surfaceHaar K`. -/
+/-- *The Mellin kernel* of a lattice {lean}`L` over a set {lean}`D` of parameters, Neukirch VII
+(5.5):
+$`f_D(L, u) = \frac{2^{r_2}}{w} \int_D \theta_L\left(x \left(\frac{u}{V_L^2}\right)^{1/n}\right) d\cdot x`,
+the theta series of {lean}`L` averaged over the points $`x` of {lean}`D` on the norm-one
+hypersurface at the norm $`u / V_L^2`, with $`V_L` the covolume of {lean}`L` and
+$`d\cdot x = \operatorname{surfaceHaar}(K)`. -/
 def mellinKernel (D : Set (realSpace K)) (L : Submodule ℤ (mixedSpace K)) (u : ℝ) : ℂ :=
   (2 : ℂ) ^ nrComplexPlaces K / (Units.torsionOrder K : ℂ) *
     ∫ x in Subtype.val ⁻¹' D,
@@ -83,9 +98,9 @@ theorem mellinKernel_def (D : Set (realSpace K)) (L : Submodule ℤ (mixedSpace 
           ∂surfaceHaar K := (rfl)
 
 open scoped Classical in
-/-- The theta transformation `latticeTheta_inv` in norm-one and radial coordinates: at a point
-`x` of `S` and the norm `u⁻¹ / V_L²`, the theta series of `L` is `√u` times that of the dual
-lattice at `x⁻¹` and the norm `u / V_{L^∨}²`. -/
+/-- The theta transformation {name}`latticeTheta_inv` in norm-one and radial coordinates: at a point
+{lean}`x` of $`S` and the norm $`u^{-1} / V_L^2`, the theta series of {lean}`L` is $`\sqrt{u}` times
+that of the dual lattice at $`x^{-1}` and the norm $`u / V_{L^\vee}^2`. -/
 theorem latticeTheta_surfaceScale_inv (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] {x : realSpace K} (hx : x ∈ normOneSurface K) {u : ℝ} (hu : 0 < u) :
     latticeTheta L (surfaceScale x (u⁻¹ / ZLattice.covolume L ^ 2)) =
@@ -106,9 +121,9 @@ theorem latticeTheta_surfaceScale_inv (L : Submodule ℤ (mixedSpace K)) [Discre
     covolume_mixedDual, hc, ht']
 
 open scoped Classical in
-/-- **The transformation law of the Mellin kernel**, the first half of Neukirch VII (5.8):
-`f_D(L, 1/u) = u^(1/2) f_{D⁻¹}(L^∨, u)` for every full lattice `L`, with the Euclidean dual
-`L^∨ = mixedDual K L`, and every set `D` of parameters. -/
+/-- *The transformation law of the Mellin kernel*, the first half of Neukirch VII (5.8):
+$`f_D(L, 1/u) = u^{1/2} f_{D^{-1}}(L^\vee, u)` for every full lattice {lean}`L`, with the Euclidean
+dual $`L^\vee` = {lean}`mixedDual K L`, and every set {lean}`D` of parameters. -/
 theorem mellinKernel_inv (D : Set (realSpace K)) (L : Submodule ℤ (mixedSpace K))
     [DiscreteTopology L] [IsZLattice ℝ L] {u : ℝ} (hu : 0 < u) :
     mellinKernel D L u⁻¹ = (√u : ℂ) * mellinKernel D⁻¹ (mixedDual K L) u := by
@@ -172,8 +187,8 @@ theorem integrableOn_latticeTheta_surfaceScale {D : Set (realSpace K)} (hDm : Me
   exact hB t le_rfl x hx
 
 open scoped Classical in
-/-- Subtracting the constant term of the kernel subtracts `1` from the theta series before
-averaging. The constant is the surface mass times `2^r₂ / w`. -/
+/-- Subtracting the constant term of the kernel subtracts $`1` from the theta series before
+averaging. The constant is the surface mass times $`2^r_2 / w`. -/
 theorem mellinKernel_sub_eq_integral_sub_one {D : Set (realSpace K)}
     (hDm : MeasurableSet D) (hD : Bornology.IsBounded D)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L]
@@ -192,7 +207,7 @@ theorem mellinKernel_sub_eq_integral_sub_one {D : Set (realSpace K)}
   ring
 
 open scoped Classical in
-/-- **The Mellin kernel is continuous on `(0, ∞)`** for a bounded measurable set `D` of
+/-- *The Mellin kernel is continuous on $`(0, \infty)`* for a bounded measurable set {lean}`D` of
 parameters, such as a unit fundamental domain. -/
 theorem continuousOn_mellinKernel {D : Set (realSpace K)} (hDm : MeasurableSet D)
     (hD : Bornology.IsBounded D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
@@ -228,13 +243,13 @@ theorem continuousOn_mellinKernel {D : Set (realSpace K)} (hDm : MeasurableSet D
       (surfaceScale_pos (mem_normOneSurface.mp x.property).1 (by positivity))) hu.continuousAt
   exact continuousAt_const.mul (continuousAt_of_dominated hmeas hbound hint hcont)
 
-/-! ### The kernel at `∞` -/
+/-! ### The kernel at $`\infty` -/
 
 section
 
 open Filter Set
 
-/-- At a positive norm `t`, the theta series of a lattice is continuous along the norm-one
+/-- At a positive norm {lean}`t`, the theta series of a lattice is continuous along the norm-one
 surface. -/
 theorem continuous_latticeTheta_surfaceScale (L : Submodule ℤ (mixedSpace K))
     {t : ℝ} (ht : 0 < t) :
@@ -244,9 +259,10 @@ theorem continuous_latticeTheta_surfaceScale (L : Submodule ℤ (mixedSpace K))
     (continuous_surfaceScale.comp (continuous_subtypeVal.prodMk continuous_const)).continuousAt
 
 open scoped Classical in
-/-- **The Mellin kernel at `∞`**: over a bounded measurable set `D` of parameters the kernel of a
-full lattice tends to `(2^r₂ / w) vol(D)`, `vol = surfaceHaar K`, with an error
-`O(exp(-c u^(1/n)))`, `n = [K : ℚ]`. -/
+/-- *The Mellin kernel at $`\infty`*: over a bounded measurable set {lean}`D` of parameters the
+kernel of a full lattice tends to $`(2^r_2 / w) \operatorname{vol}(D)`,
+$`\operatorname{vol} = \operatorname{surfaceHaar}(K)`, with an error $`O(\exp(-c u^{1/n}))`,
+$`n = [K : \mathbb{Q}]`. -/
 theorem exists_norm_mellinKernel_sub_le {D : Set (realSpace K)} (hDm : MeasurableSet D)
     (hD : Bornology.IsBounded D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] :
@@ -294,9 +310,9 @@ theorem exists_norm_mellinKernel_sub_le {D : Set (realSpace K)} (hDm : Measurabl
     _ = ‖A‖ * (C * (surfaceHaar K).real S) * e := by ring
 
 open scoped Classical in
-/-- Over any bounded measurable set `D` of parameters, `mellinKernel D L` minus its asymptotic
-constant `(2 ^ r₂ / w) vol(D)` satisfies a stretched-exponential bound with exponent
-`[K : ℚ]⁻¹` on every ray `[a, ∞)` with `a > 0`. -/
+/-- Over any bounded measurable set {lean}`D` of parameters, {lean}`mellinKernel D L` minus its
+asymptotic constant $`(2^r_2 / w) \operatorname{vol}(D)` satisfies a stretched-exponential bound
+with exponent $`[K : \mathbb{Q}]^{-1}` on every ray $`[a, \infty)` with $`a > 0`. -/
 theorem exists_norm_mellinKernel_sub_le_on_Ici {D : Set (realSpace K)} (hDm : MeasurableSet D)
     (hD : Bornology.IsBounded D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] {a : ℝ} (ha : 0 < a) :
@@ -315,8 +331,9 @@ theorem exists_norm_mellinKernel_sub_le_on_Ici {D : Set (realSpace K)} (hDm : Me
   exact ⟨c, hc, C, hC, hbound⟩
 
 open scoped Classical in
-/-- Over a bounded measurable set `D` of parameters the kernel of a full lattice minus
-`(2^r₂ / w) vol(D)` decays faster than every power, as the Mellin principle requires. -/
+/-- Over a bounded measurable set {lean}`D` of parameters the kernel of a full lattice minus
+$`(2^r_2 / w) \operatorname{vol}(D)` decays faster than every power, as the Mellin principle
+requires. -/
 theorem isBigO_mellinKernel_sub_rpow {D : Set (realSpace K)} (hDm : MeasurableSet D)
     (hD : Bornology.IsBounded D) (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] (r : ℝ) :
@@ -334,10 +351,10 @@ end
 /-! ### The dual of an ideal lattice -/
 
 variable (K) in
-/-- The point of the norm-one hypersurface by which the parameters are translated when the
-Euclidean dual of an ideal lattice is read as the lattice of its trace dual: the surface part of
-`(mult w ^ 2)_w`, that is `mult w ^ 2 / (16 ^ r₂) ^ (1 / n)`. `traceToEuclidean K` doubles the
-complex coordinates, and `|2 z|² = 4 |z|²`. -/
+/-- The point of the norm-one hypersurface by which the parameters are translated when the Euclidean
+dual of an ideal lattice is read as the lattice of its trace dual: the surface part of
+$`(\operatorname{mult}(w)^2)_w`, that is $`\operatorname{mult}(w)^2 / (16^{r_2})^{1/n}`.
+{lean}`traceToEuclidean K` doubles the complex coordinates, and $`|2 z|^2 = 4 |z|^2`. -/
 def traceShift : realSpace K :=
   surfacePart fun w ↦ (mult w : ℝ) ^ 2
 
@@ -347,7 +364,7 @@ theorem traceShift_def : traceShift K = surfacePart fun w ↦ (mult w : ℝ) ^ 2
 theorem traceShift_mem_normOneSurface : traceShift K ∈ normOneSurface K :=
   surfacePart_mem_normOneSurface fun _ ↦ pow_pos (zero_lt_one.trans_le one_le_mult) 2
 
-/-- The coordinates of `traceShift K`: `mult w ^ 2 / (16 ^ r₂) ^ (1 / n)`. -/
+/-- The coordinates of {lean}`traceShift K`: $`\operatorname{mult}(w)^2 / (16^{r_2})^{1/n}`. -/
 @[simp]
 theorem traceShift_apply (w : InfinitePlace K) :
     traceShift K w =
@@ -356,12 +373,14 @@ theorem traceShift_apply (w : InfinitePlace K) :
     archNorm_mult_sq]
 
 open scoped Classical in
-/-- **The dual side of the transformation law is an ideal kernel.** For the lattice `σ(I)` of a
-fractional ideal `I` and its trace dual `J = I^∨`, the kernel of the Euclidean dual of `σ(I)` over
-`D` is the kernel of `σ(J)` over the translate of `D` by `traceShift K`. The Euclidean dual is
-`traceToEuclidean K` applied to `σ(J)`, which multiplies the parameter by `(mult w ^ 2)_w`; its
-surface part is the translation by `traceShift K`, and its norm `16 ^ r₂` is absorbed by the
-covolume `V_J = 4^(-r₂) V_I⁻¹`. -/
+/-- *The dual side of the transformation law is an ideal kernel.* For the lattice $`\sigma(I)` of a
+fractional ideal {lean}`I` and its trace dual $`J = I^\vee`, the kernel of the Euclidean dual of
+$`\sigma(I)` over {lean}`D` is the kernel of $`\sigma(J)` over the translate of {lean}`D` by
+{lean}`traceShift K`. The Euclidean dual is {lean}`traceToEuclidean K` applied to $`\sigma(J)`,
+which multiplies the parameter by $`(\operatorname{mult}(w)^2)_w`; its surface part is the
+translation by {lean}`traceShift K`, and its norm $`16^r_2` is absorbed by the covolume
+$`V_J = 4^{-r_2} V_I^{-1}`.
+-/
 theorem mellinKernel_mixedDual_idealLattice {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) =
       FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K))

@@ -8,15 +8,20 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 import TauCeti.NumberTheory.ModularForms.ThetaLift.Target.Gap
 
+set_option doc.verso true
+
 /-!
 # Signatures of the descent-pair sources on admissible data
 
 The negative block loses one coordinate at each step of the chain and is empty at the last
 step, so the last descent-pair source has the standard signs.
 
-The signs and their count are those of `New.Data.signsW` and `New.Data.negCount_signsW` in
-`New/UpperBound/Objects/{LabelsAndIndexTypes,Rows}.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+The signs and their count are those of the source's sign definition (signsW in namespace New.Data)
+and the source's lemma counting its negative signs in the files
+[New/UpperBound/Objects/LabelsAndIndexTypes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/New/UpperBound/Objects/LabelsAndIndexTypes.lean)
+and
+[New/UpperBound/Objects/Rows.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/New/UpperBound/Objects/Rows.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
 -/
 
 public section
@@ -27,8 +32,8 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {C : NNReal} {x : ℕ}
 
-/-- The source of descent pair `j` has `m - j` negative signs for the admissible chain
-of length `m`. No stage bound is needed for the formula with truncated subtraction. -/
+/-- The source of descent pair {lean}`j` has $`m - j` negative signs for the admissible chain
+of length $`m`. No stage bound is needed for the formula with truncated subtraction. -/
 theorem card_filter_descent_cut_eq_neg_one (D : AdmissibleData P C x) (j : ℕ) :
     let m := (2 : ℕ) ^ D.e
     let r := (3 : ℕ) ^ D.e'

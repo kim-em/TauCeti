@@ -8,16 +8,22 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import TauCeti.Combinatorics.Additive.ModularBehrend
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.DigitBox.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large sets of exponents for sparse places
 
-To construct sparse sets of places in a cyclotomic tower, one takes powers of a unit of
-order `2 ^ s` with exponents from a modular Behrend set. The exponents must avoid weighted
-means with total weight at most `2 * l₀ s`, and the set must be large compared with
-`towerDeg s = 3 * l₀ s * 2 ^ s`. The theorem `exists_large_sparse_exponents` specializes
-`exists_large_modular_behrend_set` and uses `sparse_place_cardinality_factor_le` for the
-tower-specific loss.
+To construct sparse sets of places in a cyclotomic tower, one takes powers of a unit of order $`2^s`
+with exponents from a modular Behrend set. The exponents must avoid weighted means with total weight
+at most {forward_lean (ns := TauCeti.OneSidedBound)}`2 * l₀ s`, and the set must be large compared
+with {forward_lean (ns := TauCeti.OneSidedBound)}`towerDeg s = 3 * l₀ s * 2 ^ s`. The theorem
+{forward (full := TauCeti.OneSidedBound.exists_large_sparse_exponents)}`exists_large_sparse_exponents`
+specializes
+{name (full := TauCeti.exists_large_modular_behrend_set)}`exists_large_modular_behrend_set` and uses
+{name (full := TauCeti.OneSidedBound.sparse_place_cardinality_factor_le)}`sparse_place_cardinality_factor_le`
+for the tower-specific loss.
 -/
 
 public section
@@ -26,9 +32,9 @@ open Finset
 
 namespace TauCeti.OneSidedBound
 
-/-- At tower exponent `s`, there is a set of exponents below `2 ^ s` with cardinality at least
-`towerDeg s / W ^ 6`, avoiding all nontrivial modular weighted means with positive weights
-of sum at most `2 * l₀ s`. -/
+/-- At tower exponent {lean}`s`, there is a set of exponents below $`2^s` with cardinality at least
+{lean}`towerDeg s / W ^ 6`, avoiding all nontrivial modular weighted means with positive weights
+of sum at most {lean}`2 * l₀ s`. -/
 theorem exists_large_sparse_exponents {s n : ℕ} {W : ℝ} (hn : 0 < n)
     (ho : (2 : ℝ) ^ s ≤ W ^ (n + 1)) (hbase : (2 * (l₀ s : ℝ)) ^ n ≤ W) :
     ∃ S : Finset ℕ, (∀ e ∈ S, e < 2 ^ s) ∧ (towerDeg s : ℝ) ≤ #S * W ^ 6 ∧

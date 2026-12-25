@@ -17,21 +17,24 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.LogDeriv
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Zeros
 
+set_option doc.verso true
+
 /-!
 # The Laurent data of a Dirichlet L-function at the origin
 
-Let `χ` be a primitive nonprincipal Dirichlet character of conductor `N`, let `a` be `2` for
-even and `1` for odd `χ`, and write `Λ₀ = (dirichletData χ hχ).entireCompletion`. Shifting the
-real gamma factor by `2` in the even case moves its pole at the origin into the term
-`(a - 1) / s`, so that near the origin
-`L'/L (s, χ) = Λ₀'/Λ₀ (s) - ½ log N - Γℝ'/Γℝ (s + a) + (a - 1) / s`,
-with the first three terms analytic at `0`. Consequently `L(χ, ·)` has order `1` at the origin
-for even and order `0` for odd `χ`, and the finite part of `L'/L` at the origin is
-`Λ₀'/Λ₀ (0) - ½ log N - Γℝ'/Γℝ (a)`.
+Let $`\chi` be a primitive nonprincipal Dirichlet character of conductor $`N`, let $`a` be $`2` for
+even and $`1` for odd $`\chi`, and write
+$`\Lambda_0 = \operatorname{entireCompletion}(\operatorname{dirichletData}(\chi, h\chi))`. Shifting
+the real gamma factor by $`2` in the even case moves its pole at the origin into the term
+$`(a - 1) / s`, so that near the origin
+$`L'/L(s, \chi) = \Lambda_0'/\Lambda_0(s) - \tfrac{1}{2} \log N - \Gamma_{\mathbb{R}}'/\Gamma_{\mathbb{R}}(s + a) + (a - 1) / s`,
+with the first three terms analytic at $`0`. Consequently $`L(\chi, \cdot)` has order $`1` at the
+origin for even and order $`0` for odd $`\chi`, and the finite part of $`L'/L` at the origin is
+$`\Lambda_0'/\Lambda_0(0) - \tfrac{1}{2} \log N - \Gamma_{\mathbb{R}}'/\Gamma_{\mathbb{R}}(a)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 12 and 14.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 12 and 14.
 -/
 
 public section
@@ -44,7 +47,7 @@ variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
 variable (hχ : χ.IsPrimitive)
 
-/-- The analytic term in the Laurent expansion of `L'/L` at the origin. -/
+/-- The analytic term in the Laurent expansion of $`L'/L` at the origin. -/
 private noncomputable def logDerivLFunctionRegularPart (z : ℂ) : ℂ :=
   logDeriv (dirichletData χ hχ).entireCompletion z - (Real.log N : ℂ) / 2 -
     logDeriv Gammaℝ (z + χ.gammaPoleOffset)
@@ -54,7 +57,7 @@ private theorem logDerivLFunctionRegularPart_apply (z : ℂ) :
       logDeriv (dirichletData χ hχ).entireCompletion z - (Real.log N : ℂ) / 2 -
         logDeriv Gammaℝ (z + χ.gammaPoleOffset) := rfl
 
-/-- Near the origin, `L'/L` is an analytic function plus `(a - 1) / z`. -/
+/-- Near the origin, $`L'/L` is an analytic function plus $`(a - 1) / z`. -/
 private theorem logDeriv_LFunction_eventuallyEq_nhdsNE_zero (hne : χ ≠ 1) :
     AnalyticAt ℂ (χ.logDerivLFunctionRegularPart hχ) 0 ∧
       logDeriv χ.LFunction =ᶠ[𝓝[≠] 0] fun z ↦
@@ -88,7 +91,7 @@ private theorem logDeriv_LFunction_eventuallyEq_nhdsNE_zero (hne : χ ≠ 1) :
 
 include hχ in
 open scoped Classical in
-/-- A primitive nonprincipal Dirichlet L-function vanishes to order `1` at the origin for even
+/-- A primitive nonprincipal Dirichlet L-function vanishes to order $`1` at the origin for even
 characters and does not vanish there for odd characters. -/
 theorem meromorphicOrderAt_LFunction_zero (hne : χ ≠ 1) :
     meromorphicOrderAt χ.LFunction 0 = if χ.Even then 1 else 0 := by
@@ -110,7 +113,7 @@ theorem meromorphicOrderAt_LFunction_zero (hne : χ ≠ 1) :
     exact_mod_cast h.symm
 
 include hχ in
-/-- The complex order coefficient at the origin is the gamma-pole offset minus `1`. -/
+/-- The complex order coefficient at the origin is the gamma-pole offset minus $`1`. -/
 theorem untop₀_meromorphicOrderAt_LFunction_zero (hne : χ ≠ 1) :
     ((meromorphicOrderAt χ.LFunction 0).untop₀ : ℂ) = (χ.gammaPoleOffset : ℂ) - 1 := by
   rw [χ.meromorphicOrderAt_LFunction_zero hχ hne]
@@ -118,7 +121,7 @@ theorem untop₀_meromorphicOrderAt_LFunction_zero (hne : χ ≠ 1) :
   · norm_num [he, χ.gammaPoleOffset_of_even he]
   · norm_num [ho.not_even, χ.gammaPoleOffset_of_odd ho]
 
-/-- The finite part of `L'/L` at the origin for a primitive nonprincipal Dirichlet character. -/
+/-- The finite part of $`L'/L` at the origin for a primitive nonprincipal Dirichlet character. -/
 theorem logDerivFinitePart_LFunction_zero (hne : χ ≠ 1) :
     logDerivFinitePart χ.LFunction 0 =
       logDeriv (dirichletData χ hχ).entireCompletion 0 - (Real.log N : ℂ) / 2 -

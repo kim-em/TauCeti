@@ -14,21 +14,29 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cardinality
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RemainingJetSize
 
+set_option doc.verso true
+
 /-!
 # The main amount on admissible theta-lift data
 
 The logarithmic sizes of the jets, reduced by their prime sums and scaled by the chain
 length and source rank, give a common term in the upper and lower covolume bounds.
-The sparse labels of weight `b` alone give a lower bound for the sum of the remaining
+The sparse labels of weight $`b` alone give a lower bound for the sum of the remaining
 sizes; the other labels still contribute nonnegatively. In particular, the full main
 amount is nonnegative, as required when comparing families of different ranks.
 
-The definitions and estimates follow `New.Data.directionAmount`, `New.Data.mainAmount`
-and `New.Data.le_mainAmount` of [lsernau/grh-lean][short-proof], in
-`New/Reduction/Data/AdmissibleData.lean` and `New/Reduction/PrimeSums.lean` (Apache 2.0,
-Copyright 2026 Anthropic, PBC).
+The definitions and estimates follow [New.Data.directionAmount][AdmissibleData-264],
+[New.Data.mainAmount][PrimeSums-62] and [New.Data.le\_mainAmount][PrimeSums-289] of
+[lsernau/grh-lean][short-proof], in [New/Reduction/Data/AdmissibleData.lean][AdmissibleData] and
+[New/Reduction/PrimeSums.lean][PrimeSums] (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
+
+[AdmissibleData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[AdmissibleData-264]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L264
+[PrimeSums-62]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L62
+[PrimeSums-289]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L289
 -/
 
 public section
@@ -53,8 +61,8 @@ theorem directionAmount_def :
         P.primeSum D (D.cutoffWeight τ) τ) :=
   OneSidedBound.directionAmount_def _ _ _ _
 
-/-- The direction amount lies between `b * towerDeg (22 * e)` and `25 * f * b * log b`,
-where `f` is the number of cyclotomic place labels. -/
+/-- The direction amount lies between $`b \cdot \operatorname{towerDeg}(22 \cdot e)` and
+$`25 \cdot f \cdot b \cdot \log b`, where $`f` is the number of cyclotomic place labels. -/
 theorem directionAmount_mem_Icc : D.directionAmount ∈
     Set.Icc ((D.b : ℝ) * towerDeg (22 * D.e))
       (25 * (Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ : ℝ) * D.b * log D.b) := by
@@ -77,7 +85,7 @@ theorem directionAmount_mem_Icc : D.directionAmount ∈
 noncomputable def mainAmount : ℝ :=
   (2 : ℝ) ^ D.e * ((3 ^ D.e' + 1 - 2 ^ D.e : ℕ) : ℝ) * D.directionAmount
 
-/-- The rank factor of the main amount is `mk`, with `m = 2^e` and `k = 3^e' + 1 - m`. -/
+/-- The rank factor of the main amount is {name}`mk`, with $`m = 2^e` and $`k = 3^{e'} + 1 - m`. -/
 theorem mainAmount_def :
     D.mainAmount = (2 : ℝ) ^ D.e * ((3 ^ D.e' + 1 - 2 ^ D.e : ℕ) : ℝ) * D.directionAmount := (rfl)
 
@@ -91,7 +99,7 @@ theorem mainAmount_eq_rank_mul_directionAmount :
             (D.cutoffWeight τ) τ) := by
   simp only [mainAmount_def, directionAmount, Parameters.primeSum_def, Nat.cast_pow, Nat.cast_ofNat]
 
-/-- The main amount dominates `x⁴fa`, where `f` counts the places and `a = xb`. -/
+/-- The main amount dominates $`x^4fa`, where $`f` counts the places and $`a = xb`. -/
 theorem le_mainAmount :
     (x : ℝ) ^ 4 * Fintype.card (ZMod (P.q₁ (22 * D.e)))ˣ * ((x : ℝ) * D.b) ≤ D.mainAmount := by
   have hl : 2 ≤ log (D.b : ℝ) := by linarith only [D.sixty_four_le_log_b]

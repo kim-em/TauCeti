@@ -7,26 +7,33 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import TauCeti.Combinatorics.Additive.ModularBehrend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic digit boxes for sparse places
 
-Given the tower parameters from `Parameters`, `exists_sparse_place_digit_bound` chooses
-a positive dyadic side `H` that fits modulo `2 ^ s`. Its sphere-count lower bound
-covers `towerDeg s` after multiplication by `W ^ 6`.
+Given the tower parameters from {forward_lean (ns := TauCeti.OneSidedBound)}`Parameters`,
+{forward (full := TauCeti.OneSidedBound.exists_sparse_place_digit_bound)}`exists_sparse_place_digit_bound`
+chooses a positive dyadic side $`H` that fits modulo $`2^s`. Its sphere-count lower bound covers
+{forward_lean (ns := TauCeti.OneSidedBound)}`towerDeg s` after multiplication by $`W^6`.
 
-The dyadic choice and cardinality budget follow `New.Parameters.exists_isSparse` in
-`grh/src/New/Reduction/Data/Existence.lean` of lsernau/grh-lean
+The dyadic choice and cardinality budget follow the external project's sparse-parameter existence
+lemma in [grh/src/New/Reduction/Data/Existence.lean][Existence] of lsernau/grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at
-`72fead1`.
+[72fead1][grhlean-72fead1].
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound
 
-/-- The tower factor `3 * l₀ s` and the digit loss `n * 2 ^ n` together cost at most
-`W ^ 3` when the digit base raised to dimension `n` is at most `W`. -/
+/-- The tower factor {lean}`3 * l₀ s` and the digit loss $`n \cdot 2^n` together cost at most
+$`W^3` when the digit base raised to dimension {lean}`n` is at most {lean}`W`. -/
 theorem sparse_place_cardinality_factor_le {s n : ℕ} {W : ℝ}
     (hbase : (2 * (l₀ s : ℝ)) ^ n ≤ W) : (3 * l₀ s * n * 2 ^ n : ℝ) ≤ W ^ 3 := by
   obtain rfl | hn := eq_or_ne n 0
@@ -72,10 +79,10 @@ private theorem towerDeg_le_sparse_bound {s n H : ℕ} {W : ℝ} (hn : 0 < n)
       rw [← hWW]
       gcongr
 
-/-- For a positive dimension `n` and a scale `W` satisfying the base, overlap, and
-modulus bounds, choose a side length `H = 2 ^ k` for the modular Behrend construction.
-The digit box fits modulo `2 ^ s`, and its sphere-count lower bound covers the tower
-degree after multiplication by `W ^ 6`. -/
+/-- For a positive dimension {lean}`n` and a scale {lean}`W` satisfying the base, overlap, and
+modulus bounds, choose a side length $`H = 2^k` for the modular Behrend construction.
+The digit box fits modulo $`2^s`, and its sphere-count lower bound covers the tower
+degree after multiplication by $`W^6`. -/
 theorem exists_sparse_place_digit_bound {s n : ℕ} {W : ℝ} (hn : 0 < n)
     (hmod : (2 * l₀ s) ^ n ≤ 2 ^ s) (ho : (2 : ℝ) ^ s ≤ W ^ (n + 1))
     (hbase : (2 * (l₀ s : ℝ)) ^ n ≤ W) :

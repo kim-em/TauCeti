@@ -14,29 +14,37 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Auxiliary.ReductionOrder
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.FreeLevel
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.StabilizerOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizer orders at integral levels via the auxiliary reduction group
 
-For a definite framed Hermitian space over the cyclotomic host of an admissible datum, the
-principal level of the auxiliary level factor is free
-(`mackeySubgroup_eq_bot_of_le_principalUnitaryLevel`). Because the auxiliary level ideal is the
-intersection of the chosen auxiliary prime ideals, reduction at those places embeds every
-integral-level class stabilizer into the finite product of general linear groups over their
-residue fields.
+For a definite framed Hermitian space over the cyclotomic host of an admissible datum, the principal
+level of the auxiliary level factor is free
+({forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`mackeySubgroup_eq_bot_of_le_principalUnitaryLevel`).
+Because the auxiliary level ideal is the intersection of the chosen auxiliary prime ideals,
+reduction at those places embeds every integral-level class stabilizer into the finite product of
+general linear groups over their residue fields.
 
-For any finite index type `ι` of cardinality at most `κ`, embedding `GL ι` into `GL κ` shows
-that the stabilizer order divides the order of the rank-`κ` auxiliary reduction group. In
-particular, up to the rank `r · t = 5 · (3 ^ e') ^ 2`, the order of the rank-`r · t` auxiliary
-reduction group is a single common multiple of all integral-level stabilizer orders, and its
-logarithm is at most `x ^ 32`.
+For any finite index type $`\iota` of cardinality at most $`\kappa`, embedding
+$`\operatorname{GL} \iota` into $`\operatorname{GL} \kappa` shows that the stabilizer order divides
+the order of the rank-$`\kappa` auxiliary reduction group. In particular, up to the rank
+$`r \cdot t = 5 \cdot (3^{e'})^2`, the order of the rank-$`r \cdot t` auxiliary reduction group is a
+single common multiple of all integral-level stabilizer orders, and its logarithm is at most
+$`x^{32}`.
 
 ## Provenance
 
 The divisibility into the auxiliary reduction group follows
-`New.Data.card_classAut_dvd_chosenGroupOrder` in `grh/src/New/UpperBound/Objects/LiftChains.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache-2.0,
-Copyright 2026 Lucas Sernau).
+the source's lemma bounding the class automorphism count by the chosen group order in
+[grh/src/New/UpperBound/Objects/LiftChains.lean][LiftChains] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1],
+Apache-2.0, Copyright 2026 Lucas Sernau).
+
+[LiftChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -80,10 +88,10 @@ theorem natCard_mackeySubgroup_dvd_auxiliaryReduction
   exact V.natCard_mackeySubgroup_dvd_prod_card_GL_of_eq_bot
     (I := fun w : D.auxiliaryPrimePlaces ↦ w.val.asIdeal) hne hJ g hfree
 
-/-- On a definite framed space over the cyclotomic host, if `|ι| ≤ |κ|` then the order of every
-integral-level class stabilizer divides the order of the rank-`κ` auxiliary reduction group.
-Taking `κ = Fin (5 * (3 ^ D.e') ^ 2)` gives a single common stabilizer denominator across all
-ranks up to `r · t`. -/
+/-- On a definite framed space over the cyclotomic host, if $`|\iota| \le |\kappa|` then the order
+of every integral-level class stabilizer divides the order of the rank-{lean}`κ` auxiliary reduction
+group. Taking {lean}`κ` equal to {lean}`Fin (5 * (3 ^ D.e') ^ 2)` gives a single common stabilizer
+denominator across all ranks up to $`r \cdot t`. -/
 theorem natCard_mackeySubgroup_dvd_auxiliaryReduction_of_card_le
     {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (V : FramedHermitianSpace E (1 : ι → ℤˣ))
@@ -96,8 +104,8 @@ theorem natCard_mackeySubgroup_dvd_auxiliaryReduction_of_card_le
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
   exact (D.natCard_mackeySubgroup_dvd_auxiliaryReduction V hJ g).trans (e.natCard_pi_GL_dvd _)
 
-/-- On a definite framed space of rank at most `r · t = 5 · (3 ^ D.e') ^ 2`, the logarithm of
-every integral-level class stabilizer order is at most `x ^ 32`. -/
+/-- On a definite framed space of rank at most $`r \cdot t` = {lean}`5 * (3 ^ D.e') ^ 2`, the
+logarithm of every integral-level class stabilizer order is at most $`x^{32}`. -/
 theorem log_natCard_mackeySubgroup_le_cutoff_pow
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (V : FramedHermitianSpace E (1 : ι → ℤˣ))

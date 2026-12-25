@@ -8,18 +8,23 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetScale.Admissible
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Jet.Cost
 
+set_option doc.verso true
+
 /-!
 # Jet costs on admissible theta-lift data
 
 The auxiliary primes and host scale bound the logarithmic size of a jet. At each direction
 order, the cutoff weights bound the prime-sum deduction, leaving at least the order times
-`log b` even outside the sparse places.
+$`\log b` even outside the sparse places.
 
-These are the estimates of `New.Data.jetSize_mem_Icc` and `New.Data.jetSize_sub_primeSum_mem_Icc`
-in [grh-lean, `New/Reduction/PrimeSums.lean`][prime-sums] (Apache 2.0,
+These are the estimates of [`New.Data.jetSize_mem_Icc`][PrimeSums-235] and
+[`New.Data.jetSize_sub_primeSum_mem_Icc`][PrimeSums-253]
+in [grh-lean, {lit}`New/Reduction/PrimeSums.lean`][prime-sums] (Apache 2.0,
 Copyright 2026 Anthropic, PBC).
 
 [prime-sums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[PrimeSums-235]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L235
+[PrimeSums-253]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L253
 -/
 
 public section
@@ -31,16 +36,16 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData P vacuumBound x)
 
-/-- At every integral order `j ≤ b²`, the logarithmic jet size is between `20j log b`
-and `25j log b`. -/
+/-- At every integral order $`j \le b^2`, the logarithmic jet size is between $`20 j \log b`
+and $`25 j \log b`. -/
 theorem jetSize_mem_Icc {j : ℕ} (hj : j ≤ D.b ^ 2) :
     jetSize (log ((D.p₀ : ℝ) * D.p₁ / P.jetScale (P.hostField (22 * D.e)))) j ∈
       Icc (20 * j * log D.b) (25 * j * log D.b) := by
   obtain ⟨hl, hu⟩ := D.log_auxiliaryLevel_div_jetScale_mem_Icc
   exact OneSidedBound.jetSize_mem_Icc (by exact_mod_cast hj) hl hu
 
-/-- At a place with direction order `κ`, the jet size after subtracting the capped prime sum
-lies between `κ log b` and `25κ log b`. -/
+/-- At a place with direction order $`\kappa`, the jet size after subtracting the capped prime sum
+lies between $`\kappa \log b` and $`25\kappa \log b`. -/
 theorem jetSize_sub_primeSum_mem_Icc (τ : (ZMod (P.q₁ (22 * D.e)))ˣ) :
     jetSize (log ((D.p₀ : ℝ) * D.p₁ / P.jetScale (P.hostField (22 * D.e)))) (D.cutoffWeight τ) -
       P.primeSum D (D.cutoffWeight τ) τ ∈

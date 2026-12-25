@@ -13,6 +13,8 @@ import TauCeti.RingTheory.DedekindDomain.Factorization
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.RamificationInertia.ConjugateFactors
 
+set_option doc.verso true
+
 /-!
 # The auxiliary level factor and its residue fields
 
@@ -22,9 +24,12 @@ two auxiliary primes. Its ideal in the cyclotomic host has multiplicity one at e
 prime. Reduction modulo this factor is simultaneous reduction to the prime fields of the
 selected places, with characteristics given by the two auxiliary primes.
 
-The choice of level factor and residue fields follows `New.Data.chosenPlace` and
-`New.Data.chosenGroup` in `New/UpperBound/Objects/LiftChains.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit `72fead1`.
+The choice of level factor and residue fields follows the source's chosen-place definition and
+the source's chosen-group definition in [New/UpperBound/Objects/LiftChains.lean][LiftChains] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit [72fead1][grhlean-72fead1].
+
+[LiftChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -98,7 +103,7 @@ theorem liesOver_of_auxiliaryLevelFactor_mem {w : HeightOneSpectrum (𝓞 E)}
   · let : Fact D.p₁.Prime := ⟨D.prime_p₁⟩
     exact Or.inr ((TauCeti.NumberField.liesOver_span_natCast_iff w.isPrime.ne_top).2 h₁)
 
-/-- At a place containing the auxiliary factor, the rational auxiliary modulus `p₀ p₁` is not in
+/-- At a place containing the auxiliary factor, the rational auxiliary modulus $`p_0 p_1` is not in
 the square of the prime: the two auxiliary primes split completely in the host. -/
 theorem natCast_mul_notMem_sq_of_auxiliaryLevelFactor_mem {w : HeightOneSpectrum (𝓞 E)}
     (hw : D.auxiliaryLevelFactor ∈ w.asIdeal) : (D.p₀ : 𝓞 E) * D.p₁ ∉ w.asIdeal ^ 2 := by

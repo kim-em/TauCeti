@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Invariance
 public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Cone
 
+set_option doc.verso true
+
 /-!
 # Integrals over unit fundamental domains on the norm-one surface
 

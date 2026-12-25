@@ -8,24 +8,27 @@ module
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
 
+set_option doc.verso true
+
 /-!
 # Level changes of ordered Dirichlet Euler products
 
-Raising the level of a Dirichlet character from `M` to a multiple `N` deletes the Euler
-factors at primes dividing `N`. For a finite set of primes we prove the exact correction,
-and for ordered cutoffs we identify the correction once the cutoff is at least `N`.
-Primes already dividing `M` contribute the factor `1` automatically.
+Raising the level of a Dirichlet character from $`M` to a multiple $`N` deletes the Euler
+factors at primes dividing $`N`. For a finite set of primes we prove the exact correction,
+and for ordered cutoffs we identify the correction once the cutoff is at least $`N`.
+Primes already dividing $`M` contribute the factor $`1` automatically.
 
-The correction is nonzero at `s = 1`, so convergence transports in both directions.
-This also works when an arbitrary finite set of primes has already been omitted. For
-nontrivial characters, Mathlib's `DirichletCharacter.LFunction_changeLevel` identifies the
-corrected boundary value with the native `LFunction` at the raised level. Thus proving the
-ordered Euler-product endpoint at one level proves it at every multiple of that level.
+The correction is nonzero at $`s = 1`, so convergence transports in both directions. This also works
+when an arbitrary finite set of primes has already been omitted. For nontrivial characters,
+Mathlib's {name}`DirichletCharacter.LFunction_changeLevel` identifies the corrected boundary value
+with the native {name (full := DirichletCharacter.LFunction)}`LFunction` at the raised level. Thus
+proving the ordered Euler-product endpoint at one level proves it at every multiple of that level.
 No convergence hypothesis is established here, and no unconditional product is asserted.
 
 The finite-factor calculation follows the local calculation in Mathlib's
-`DirichletCharacter.LSeries_changeLevel`. Nonvanishing of each boundary factor uses
-`Complex.one_sub_div_natCast_ne_zero` and the native character bound `norm_le_one`.
+{name}`DirichletCharacter.LSeries_changeLevel`. Nonvanishing of each boundary factor uses
+{name}`Complex.one_sub_div_natCast_ne_zero` and the native character bound
+{name (full := DirichletCharacter.norm_le_one)}`norm_le_one`.
 -/
 
 public section
@@ -82,7 +85,7 @@ theorem prod_primesLE_filter_notMem_inv_changeLevel (χ : DirichletCharacter ℂ
 
 /-- Ordered Euler-product convergence transports in both directions under a level
 change, with its explicit nonzero finite correction. The same finite set of primes may
-be omitted on both sides. The limit `L` may be zero. -/
+be omitted on both sides. The limit {lean}`L` may be zero. -/
 theorem tendsto_prod_primesLE_filter_notMem_inv_changeLevel_iff
     (χ : DirichletCharacter ℂ M) [NeZero N] (hMN : M ∣ N) (S : Finset ℕ) (L : ℂ) :
     Tendsto (fun B : ℕ ↦ ∏ p ∈ Nat.primesLE B with p ∉ S,
@@ -104,7 +107,7 @@ theorem tendsto_prod_primesLE_filter_notMem_inv_changeLevel_iff
   exact tendsto_mul_iff_of_ne_zero tendsto_const_nhds hne
 
 /-- For a nontrivial character, the ordered Euler-product endpoint with its native
-`LFunction` value holds at the raised level if and only if it holds at the original level.
+{name}`LFunction` value holds at the raised level if and only if it holds at the original level.
 This is a transport theorem, not an assertion of boundary convergence. -/
 theorem tendsto_prod_primesLE_inv_changeLevel_iff [NeZero M] [NeZero N]
     (χ : DirichletCharacter ℂ M) (hχ : χ ≠ 1) (hMN : M ∣ N) :

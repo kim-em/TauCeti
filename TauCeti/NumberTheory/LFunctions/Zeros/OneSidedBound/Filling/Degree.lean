@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Log
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.Target.Parameter
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Bounds
 
+set_option doc.verso true
+
 /-!
 # The degree of a family of theta-lift target parameters
 
@@ -17,9 +19,11 @@ quotient. Each subsequent column of the product has one large factor for each in
 Bounding the remaining factors by the shifted weights controls the product of the local degrees
 in the second moment of a Poincaré series.
 
-The degree estimate is `New.Data.log_filling_besselDegree_mem_Icc` in
-`New/Spanning/Unfolding/FillingAdmissible.lean` of
-<https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>.
+The degree estimate is the source's lemma bounding the logarithm of the filling Bessel degree in
+[New/Spanning/Unfolding/FillingAdmissible.lean][FillingAdmissible] of
+{url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`.
+
+[FillingAdmissible]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean
 -/
 
 public section
@@ -67,9 +71,9 @@ private theorem sum_log_targetParameter_sub_mem_Icc {a m κ g : ℕ}
         exact_mod_cast targetParameter_sub_le_liftWeight (κ := κ) (i := i.val) (j := j.val) hg₂
       _ = _ := by rw [sum_const, nsmul_eq_mul, Fin.card_Iio, Fin.val_natAdd]
 
-/-- Bounds for the logarithm of the product of Weyl degrees of the theta-lift target rows,
-corrected by the factorials in the tail. Here `a = k - 1` is the stem length, `m` is the number of
-lifts, and the target rank is `a + m`. The degree of a row is computed from the dominant weight
+/-- Bounds for the logarithm of the product of Weyl degrees of the theta-lift target rows, corrected
+by the factorials in the tail. Here $`a = k - 1` is the stem length, {lean}`m` is the number of
+lifts, and the target rank is $`a + m`. The degree of a row is computed from the dominant weight
 whose rho shift is that row. -/
 theorem log_prod_weylDimension_targetParameter_mem_Icc {ι : Type*} (S : Finset ι)
     {a m x : ℕ} (κ : ι → ℕ) (l : ι → DominantWeight (a + m))

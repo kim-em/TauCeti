@@ -7,15 +7,20 @@ module
 
 public import TauCeti.Analysis.Meromorphic.Counting.Rectangle
 public import TauCeti.NumberTheory.LFunctions.Data.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height-counting functions of completed L-functions
 
-`AnalyticLFunctionData.zeroCountingFunction d T` counts zeros of the completed function
-in `0 ≤ Re s ≤ 1`, `0 < Im s ≤ T`, with their positive divisor multiplicities.
-`AnalyticLFunctionData.symmetricZeroCountingFunction d T` instead uses `-T ≤ Im s ≤ T`,
-including real zeros when `0 ≤ T`. Poles do not contribute to either count. These are counts of the
-completion, not of the uncompleted function's trivial zeros.
+{forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData)}`AnalyticLFunctionData.zeroCountingFunction d T`
+counts zeros of the completed function in $`0 \le \operatorname{Re} s \le 1`,
+$`0 < \operatorname{Im} s \le T`, with their positive divisor multiplicities.
+{forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData)}`AnalyticLFunctionData.symmetricZeroCountingFunction d T`
+instead uses $`-T \le \operatorname{Im} s \le T`, including real zeros when $`0 \le T`. Poles do not
+contribute to either count. These are counts of the completion, not of the uncompleted function's
+trivial zeros.
 
 Both functions are monotone and locally constant from the right at every height, hence
 right-continuous even at ordinates of zeros. The one-sided count is zero at nonpositive heights.
@@ -29,7 +34,7 @@ identically zero. No boundary nonvanishing or finite-growth assumption is needed
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §§9.2–9.4.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §§9.2–9.4.
 -/
 
 public section
@@ -39,13 +44,13 @@ open Set Complex Filter Topology
 namespace TauCeti.LFunctions.AnalyticLFunctionData
 
 /-- Zeros of the completed function in the closed critical strip with
-`0 < Im s ≤ T`, counted with positive divisor multiplicity. -/
+$`0 < \operatorname{Im} s \le T`, counted with positive divisor multiplicity. -/
 noncomputable def zeroCountingFunction (d : AnalyticLFunctionData) (T : ℝ) : ℕ :=
   zeroCount d.completed univ (Icc 0 1 ×ℂ Ioc 0 T)
 
 /-- Zeros of the completed function in the closed critical strip with
-`-T ≤ Im s ≤ T`, counted with positive divisor multiplicity. Real zeros are included when
-`0 ≤ T`. -/
+$`-T \le \operatorname{Im} s \le T`, counted with positive divisor multiplicity. Real zeros are
+included when $`0 \le T`. -/
 noncomputable def symmetricZeroCountingFunction (d : AnalyticLFunctionData) (T : ℝ) : ℕ :=
   zeroCount d.completed univ (Icc 0 1 ×ℂ Icc (-T) T)
 
@@ -92,8 +97,8 @@ theorem monotone_symmetricZeroCountingFunction : Monotone d.symmetricZeroCountin
   simp only [symmetricZeroCountingFunction_def]
   exact zeroCount_reProdIm_Icc_le (neg_le_neg hST) hST (subset_univ _)
 
-/-- Exact splitting at nonnegative heights `0 ≤ S ≤ T`. Zeros at height `S` belong to the
-lower piece when `0 < S`, and are excluded from both pieces when `S = 0`. No nonvanishing
+/-- Exact splitting at nonnegative heights $`0 \le S \le T`. Zeros at height {lean}`S` belong to the
+lower piece when $`0 < S`, and are excluded from both pieces when $`S = 0`. No nonvanishing
 assumption is needed on the splitting edge. -/
 theorem zeroCountingFunction_eq_add {S T : ℝ} (hS : 0 ≤ S) (hST : S ≤ T) :
     d.zeroCountingFunction T = d.zeroCountingFunction S +

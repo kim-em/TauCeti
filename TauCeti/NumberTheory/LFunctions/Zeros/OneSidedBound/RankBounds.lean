@@ -8,33 +8,43 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank bounds for chains of theta lifts
 
-Let `m` be the chain length and `r` the rank of the target forms' Hermitian space. The definite
-chain starts at rank `r + 1 - m` and adds `5 * r + 1` at each step. The bounds below separate
+Let $`m` be the chain length and $`r` the rank of the target forms' Hermitian space. The definite
+chain starts at rank $`r + 1 - m` and adds $`5 \cdot r + 1` at each step. The bounds below separate
 its initial rank from the chain length, control the final definite rank and the weight gap, and
 compare the tower exponent with the logarithmic scale of the second prime-sum cutoff. They depend
 only on numerical rank and scale inequalities, not on the cyclotomic field or the prime levels.
 
-For a dyadic chain length `m = 2^e` with `e ≠ 0` and a ternary target rank `r = 3^j`, the initial
-rank is even, as needed for indexing the derivative rows. When `r ≥ 2`, the half-gap is at least
-the initial rank plus one rank increment. At the dyadic chain length, `m^594 ≤ 2 ^ l₀ (22 * e)`,
-and the ceiling logarithm of `m` in every base is at most `l₀ (22 * e)`.
+For a dyadic chain length $`m = 2^e` with $`e \ne 0` and a ternary target rank $`r = 3^j`, the
+initial rank is even, as needed for indexing the derivative rows. When $`r \ge 2`, the half-gap is
+at least the initial rank plus one rank increment. At the dyadic chain length,
+{forward_lean (ns := TauCeti.OneSidedBound)}`m^594 ≤ 2 ^ l₀ (22 * e)`, and the ceiling logarithm of
+$`m` in every base is at most {forward_lean (ns := TauCeti.OneSidedBound)}`l₀ (22 * e)`.
 
-The normalization and constants are those of `New.Data` in `New/Reduction/Data/Magnitudes.lean`
-and `New/Reduction/Data/Sizes.lean` in the `grh` folder of
-<https://github.com/lsernau/grh-lean> at commit `72fead1`. The ceiling-logarithm bound adapts
-`New.Data.ceilLogLifts_le_l₀` in `New/UpperBound/Divisibility/MarkedPrimes.lean`; its statement
-started from TauCetiProject/TauCeti#49989 by sqrt-of-2.
+The normalization and constants are those of the source's data structure for the reduction in
+[New/Reduction/Data/Magnitudes.lean][Magnitudes] and [New/Reduction/Data/Sizes.lean][Sizes] in the
+grh folder of {url}`https://github.com/lsernau/grh-lean` at commit [72fead1][grhlean-72fead1]. The
+ceiling-logarithm bound adapts the source's lemma bounding the ceiling logarithms of the lifts by
+$`l_0` in [New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes]; its statement started from
+TauCetiProject/TauCeti#49989 by sqrt-of-2.
+
+[Magnitudes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean
+[Sizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound
 
-/-- A chain whose length is at least `√x` has length at least `10⁴` when `x ≥ 10⁸`. -/
+/-- A chain whose length is at least $`\sqrt{x}` has length at least $`10^4` when $`x \ge 10^8`. -/
 theorem ten_thousand_le_chainLength {x m : ℕ} (hx : 10 ^ 8 ≤ x) (hm : x ≤ m ^ 2) :
     10 ^ 4 ≤ m := by
   apply le_of_pow_le_pow_left₀ (n := 2) (by decide) (Nat.zero_le m)
@@ -59,8 +69,8 @@ theorem hundred_mul_chainLength_le_sourceRank {x m r : ℕ} (hx : 4 ≤ x)
     _ ≤ r := hr
   omega
 
-/-- If the chain length is at most `x` and the target rank is between `x ^ 5` and
-`3 * x ^ 5`, the source rank lies between `x ^ 3` and `x ^ 6` for `x ≥ 4`. -/
+/-- If the chain length is at most {lean}`x` and the target rank is between $`x^5` and
+$`3 \cdot x^5`, the source rank lies between $`x^3` and $`x^6` for $`x \ge 4`. -/
 theorem sourceRank_mem_Icc {x m r : ℕ} (hx : 4 ≤ x) (hm : m ≤ x)
     (hr₁ : x ^ 5 ≤ r) (hr₂ : r ≤ 3 * x ^ 5) : r + 1 - m ∈ Set.Icc (x ^ 3) (x ^ 6) := by
   refine ⟨?_, ?_⟩
@@ -78,7 +88,7 @@ theorem even_sourceRank_of_pow {e j : ℕ} (he : e ≠ 0) :
   ((by decide : Odd (3 : ℕ)).pow.add_odd (by decide : Odd (1 : ℕ))).tsub
     ((by decide : Even (2 : ℕ)).pow_of_ne_zero he)
 
-/-- The initial rank is at least `exp(-2) * x^5` under the rank separation inequality. -/
+/-- The initial rank is at least $`\exp(-2) \cdot x^5` under the rank separation inequality. -/
 theorem exp_neg_two_mul_le_sourceRank {x m r : ℕ} (hr : x ^ 5 ≤ r)
     (hm : 2 * m ≤ r + 2) :
     Real.exp (-2) * (x : ℝ) ^ 5 ≤ ((r + 1 - m : ℕ) : ℝ) := by
@@ -93,7 +103,7 @@ theorem exp_neg_two_mul_le_sourceRank {x m r : ℕ} (hr : x ^ 5 ≤ r)
     Real.exp (-2) * (x : ℝ) ^ 5 ≤ (1 / 2) * (x : ℝ) ^ 5 := by gcongr
     _ ≤ ((r + 1 - m : ℕ) : ℝ) := by linarith
 
-/-- The row step `5r` is bounded by `exp(8) * x^5` when `r ≤ 3x^5`. -/
+/-- The row step $`5r` is bounded by $`\exp(8) \cdot x^5` when $`r \le 3x^5`. -/
 theorem rowStep_le_exp_mul {x r : ℕ} (hr : r ≤ 3 * x ^ 5) :
     (5 * r : ℝ) ≤ Real.exp 8 * (x : ℝ) ^ 5 := by
   have hr' : (r : ℝ) ≤ 3 * (x : ℝ) ^ 5 := by exact_mod_cast hr
@@ -113,7 +123,8 @@ theorem sourceRank_add_rowStep_add_one_le_halfGap {m r : ℕ} (hr : 2 ≤ r) :
     _ ≤ r ^ 7 * r := Nat.mul_le_mul_right _ h
     _ = r ^ 8 := (pow_succ r 7).symm
 
-/-- The full weight gap is at most `exp(27) * x^40` when the target rank is at most `3x^5`. -/
+/-- The full weight gap is at most $`\exp(27) \cdot x^{40}` when the target rank is at most $`3x^5`.
+-/
 theorem gap_le_exp_mul {x r : ℕ} (hr : r ≤ 3 * x ^ 5) :
     2 * (r : ℝ) ^ 8 ≤ Real.exp 27 * (x : ℝ) ^ 40 := by
   have hr' : (r : ℝ) ≤ 3 * (x : ℝ) ^ 5 := by exact_mod_cast hr
@@ -124,8 +135,8 @@ theorem gap_le_exp_mul {x r : ℕ} (hr : r ≤ 3 * x ^ 5) :
       gcongr
       exact le_trans (by norm_num) (Real.one_add_div_pow_le_exp (m := 27) (by norm_num))
 
-/-- The final definite rank has size `x^(11/2)` up to a factor of `exp(12)` when the chain length is
-between `√x` and `2√x` and the target rank is between `x^5` and `3x^5`. -/
+/-- The final definite rank has size $`x^{11/2}` up to a factor of $`\exp(12)` when the chain length
+is between $`\sqrt{x}` and $`2\sqrt{x}` and the target rank is between $`x^5` and $`3x^5`. -/
 theorem lastRank_mem_Icc {x m r : ℕ} (hx : 0 < x) (hm₁ : √(x : ℝ) ≤ m)
     (hm₂ : (m : ℝ) ≤ 2 * √(x : ℝ)) (hr₁ : x ^ 5 ≤ r) (hr₂ : r ≤ 3 * x ^ 5) :
     ((r + 1 - m + m * (5 * r + 1) : ℕ) : ℝ) ∈
@@ -157,9 +168,9 @@ theorem lastRank_mem_Icc {x m r : ℕ} (hx : 0 < x) (hm₁ : √(x : ℝ) ≤ m)
       _ = 42 * (√(x : ℝ) * (x : ℝ) ^ 5) := by ring
       _ ≤ Real.exp 12 * (√(x : ℝ) * (x : ℝ) ^ 5) := by gcongr
 
-/-- At a step `j ≤ x`, the definite rank is at most `x^7` when the target rank is
-at most `3x^5` and `x ≥ 20`. In particular this applies at the final step `j = m`
-when the chain length `m` is at most `x`. -/
+/-- At a step $`j \le x`, the definite rank is at most $`x^7` when the target rank is
+at most $`3x^5` and $`x \ge 20`. In particular this applies at the final step $`j = m`
+when the chain length {lean}`m` is at most {lean}`x`. -/
 theorem definiteRank_le_pow_seven {x m r j : ℕ} (hx : 20 ≤ x) (hj : j ≤ x)
     (hr : r ≤ 3 * x ^ 5) : r + 1 - m + j * (5 * r + 1) ≤ x ^ 7 := by
   have hx₀ : 0 < x := by omega
@@ -172,8 +183,9 @@ theorem definiteRank_le_pow_seven {x m r j : ℕ} (hx : 20 ≤ x) (hj : j ≤ x)
     _ ≤ 20 * x ^ 6 := by omega
     _ ≤ x ^ 7 := by rw [pow_succ' x 6]; exact Nat.mul_le_mul_right _ hx
 
-/-- If `2 ≤ x ≤ x₁`, `m ≤ 2 * x`, `n ≤ x^7` and `x₁^24 ≤ b`, then the product of the
-chain length `m`, the cube of the rank `n` and the second cutoff `x₁` is at most `b`. -/
+/-- If $`2 \le x \le x_1`, $`m \le 2 \cdot x`, $`n \le x^7` and $`x_1^{24} \le b`, then the product
+of the chain length {lean}`m`, the cube of the rank {lean}`n` and the second cutoff {lean}`x₁` is at
+most {lean}`b`. -/
 theorem chainLength_mul_rank_pow_three_mul_cutoff_le {x m n x₁ b : ℕ}
     (hx : 2 ≤ x) (hm : m ≤ 2 * x) (hn : n ≤ x ^ 7) (hxx₁ : x ≤ x₁) (hsep : x₁ ^ 24 ≤ b) :
     m * n ^ 3 * x₁ ≤ b := by
@@ -188,7 +200,7 @@ theorem chainLength_mul_rank_pow_three_mul_cutoff_le {x m n x₁ b : ℕ}
     _ ≤ b := hsep
 
 /-- Scale separation converts the logarithmic bound for the tower exponent into a bound by
-`log x₁`, where `x₁` is the second cutoff. -/
+$`\log x_1`, where {lean}`x₁` is the second cutoff. -/
 theorem towerExponent_le_log_cutoff {x x₁ s : ℕ} (hscale : x ^ 1000000 ≤ x₁)
     (hs : (s : ℝ) ≤ 32 * Real.log x) : (s : ℝ) ≤ Real.log x₁ := by
   rcases x.eq_zero_or_pos with rfl | hx
@@ -203,8 +215,8 @@ theorem towerExponent_le_log_cutoff {x x₁ s : ℕ} (hscale : x ^ 1000000 ≤ x
     _ = Real.log ((x : ℝ) ^ (1000000 : ℕ)) := by simp [Real.log_pow]
     _ ≤ Real.log x₁ := Real.log_le_log (pow_pos hx' _) hs'
 
-/-- At chain length `m = 2^e` and tower exponent `s = 22e`, the auxiliary exponent `l₀ s`
-gives `m^594 ≤ 2^(l₀ s)`. -/
+/-- At chain length $`m = 2^e` and tower exponent $`s = 22e`, the auxiliary exponent $`l_0 s`
+gives $`m^{594} \le 2^{l_0 s}`. -/
 theorem chainLength_pow_le_two_pow_l₀ (e : ℕ) :
     ((2 : ℕ) ^ e) ^ 594 ≤ 2 ^ l₀ (22 * e) := by
   rw [← pow_mul]
@@ -212,8 +224,8 @@ theorem chainLength_pow_le_two_pow_l₀ (e : ℕ) :
   have h := lt_l₀ (22 * e)
   omega
 
-/-- In every natural base `p`, the ceiling logarithm of the dyadic chain length `2 ^ e` is at
-most `l₀ (22 * e)`; for `p ≤ 1` it is `0` by the convention of `Nat.clog`. -/
+/-- In every natural base {lean}`p`, the ceiling logarithm of the dyadic chain length $`2^e` is at
+most {lean}`l₀ (22 * e)`; for $`p \le 1` it is $`0` by the convention of {name}`Nat.clog`. -/
 theorem clog_chainLength_le_l₀ (p e : ℕ) : Nat.clog p (2 ^ e) ≤ l₀ (22 * e) := by
   rcases le_or_gt p 1 with hp | hp
   · simp [Nat.clog_of_left_le_one hp]

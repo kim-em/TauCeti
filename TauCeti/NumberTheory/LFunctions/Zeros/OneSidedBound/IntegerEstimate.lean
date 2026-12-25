@@ -9,15 +9,18 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.PowerDecay
 
+set_option doc.verso true
+
 /-!
 # One-sided estimates from a second cutoff
 
 An inequality at an integer cutoff has a main term controlled by the size of the lift count and
 errors from two remainders evaluated at a much larger cutoff. Inverse-logarithmic decay at that
-second cutoff gives a weighted error bound in terms of the initial cutoff. The long-cutoff
-argument and the integer estimate follow `New.eventually_abs_primeRemainder_exp_le` and
-`New.eventually_primeRemainder_natCast_le` in [`New/Reduction/OneSidedBound.lean` of
-lsernau/grh-lean at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/OneSidedBound.lean).
+second cutoff gives a weighted error bound in terms of the initial cutoff. The long-cutoff argument
+and the integer estimate follow the source's eventual bound on the absolute prime remainder at
+exponential cutoffs and the source's eventual bound on the prime remainder at natural-number cutoffs
+in [the file New/Reduction/OneSidedBound.lean of lsernau/grh-lean at commit
+72fead1](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/OneSidedBound.lean).
 -/
 
 public section
@@ -26,9 +29,9 @@ open Filter Real
 
 namespace TauCeti
 
-/-- Transfer the two-cutoff inequality to a one-sided power bound at integer cutoffs. Here `C`
-is the coefficient of the main term, `y` the second cutoff, `L` the logarithmic scale, and `m`
-the lift count. The two remainders need rapid logarithmic decay at `y`, not at the initial
+/-- Transfer the two-cutoff inequality to a one-sided power bound at integer cutoffs. Here {lean}`C`
+is the coefficient of the main term, $`y` the second cutoff, $`L` the logarithmic scale, and $`m`
+the lift count. The two remainders need rapid logarithmic decay at $`y`, not at the initial
 cutoff. -/
 theorem eventually_le_rpow_natCast_of_two_cutoffs {R S : ℝ → ℝ} {C ε : ℝ} {B : ℕ} (hC : 0 ≤ C)
     (hB : 24 ≤ ε * (B : ℝ)) (hR : ∀ᶠ y : ℝ in atTop, |R y| ≤ log y ^ (-(B : ℝ)))

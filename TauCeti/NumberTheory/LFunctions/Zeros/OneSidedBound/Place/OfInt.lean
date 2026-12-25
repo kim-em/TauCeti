@@ -12,20 +12,29 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 
 import TauCeti.Data.ZMod.Units
 
+set_option doc.verso true
+
 /-!
 # Integer labels in the cyclotomic tower
 
 We work in the unit group modulo the cyclotomic order, which labels the infinite places of
 an imaginary quadratic cyclotomic tower. An integer acts through its residue if it is prime
-to the order and through the identity otherwise. Reducing the label of `-n` to the base modulus
+to the order and through the identity otherwise. Reducing the label of $`-n` to the base modulus
 tests exactly the residue class used in the short prime sum.
 
 ## References
 
-The conventions for integer labels and their reduction follow `New.Parameters.placeOfInt`
-and `New.Parameters.placeClass_placeOfInt_eq_neg_one_iff` in
-`grh/src/New/Reduction/Data/FieldsAndPlaces.lean` of https://github.com/lsernau/grh-lean at
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The conventions for integer labels and their reduction follow the source's definition
+[New.Parameters.placeOfInt][placeOfInt-287] and the source's lemma
+[New.Parameters.placeClass\_placeOfInt\_eq\_neg\_one\_iff][placeClass-458] in
+[grh/src/New/Reduction/Data/FieldsAndPlaces.lean][FieldsAndPlaces] of
+https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[FieldsAndPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean
+[placeOfInt-287]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L287
+[placeClass-458]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L458
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -34,7 +43,7 @@ namespace TauCeti.OneSidedBound.Parameters
 
 variable (P : Parameters)
 
-/-- The unit label of an integer at cyclotomic level `q₁ s`, with identity label for nonunits. -/
+/-- The unit label of an integer at cyclotomic level $`q_1 s`, with identity label for nonunits. -/
 noncomputable def placeOfInt (s : ℕ) (a : ℤ) : (ZMod (P.q₁ s))ˣ :=
   Units.unitOrOne (a : ZMod (P.q₁ s))
 
@@ -51,12 +60,12 @@ theorem isUnit_intCast_q₁_iff (s : ℕ) (a : ℤ) :
   exact Nat.coprime_of_dvd fun p hp ha hq ↦
     (hp.coprime_iff_not_dvd.mp (h.coprime_dvd_left ha)) (P.dvd_q₀_of_dvd_q₁ hp hq)
 
-/-- For an integer invertible modulo `q₀`, the underlying residue of its label is its cast. -/
+/-- For an integer invertible modulo {name}`q₀`, the underlying residue of its label is its cast. -/
 @[simp] theorem val_placeOfInt_of_isUnit (s : ℕ) {a : ℤ} (ha : IsUnit (a : ZMod P.q₀)) :
     (P.placeOfInt s a : ZMod (P.q₁ s)) = a := by
   rw [placeOfInt_def, Units.val_unitOrOne_of_isUnit ((P.isUnit_intCast_q₁_iff s a).mpr ha)]
 
-/-- An integer not invertible modulo `q₀` has identity label. -/
+/-- An integer not invertible modulo {name}`q₀` has identity label. -/
 @[simp] theorem placeOfInt_of_not_isUnit (s : ℕ) {a : ℤ} (ha : ¬ IsUnit (a : ZMod P.q₀)) :
     P.placeOfInt s a = 1 := by
   rw [placeOfInt_def, Units.unitOrOne_of_not_isUnit (mt (P.isUnit_intCast_q₁_iff s a).mp ha)]
@@ -71,7 +80,7 @@ theorem isUnit_intCast_q₁_iff (s : ℕ) (a : ℤ) :
     P.placeOfInt s (-(a ^ k)) = P.placeOfInt s (-a) ^ k := by
   rw [← P.placeOfInt_pow, hk.neg_pow]
 
-/-- On integers invertible at the base, reduction to any divisor of `q₁` gives the residue. -/
+/-- On integers invertible at the base, reduction to any divisor of {name}`q₁` gives the residue. -/
 @[simp] theorem val_unitsMap_placeOfInt_of_isUnit {s m : ℕ} (hm : m ∣ P.q₁ s) {a : ℤ}
     (ha : IsUnit (a : ZMod P.q₀)) : (ZMod.unitsMap hm (P.placeOfInt s a) : ZMod m) = a := by
   rw [ZMod.unitsMap_val, P.val_placeOfInt_of_isUnit s ha, ZMod.cast_intCast hm]
@@ -83,15 +92,15 @@ theorem isUnit_intCast_q₁_iff (s : ℕ) (a : ℤ) :
   · simp
   · simpa using (P.isUnit_intCast_q₁_iff s a).mpr
 
-/-- A label is in the `-1` fiber over the base exactly for integers congruent to `-1`. -/
+/-- A label is in the $`-1` fiber over the base exactly for integers congruent to $`-1`. -/
 theorem unitsMap_placeOfInt_eq_neg_one_iff (s : ℕ) (a : ℤ) :
     ZMod.unitsMap (P.q₀_dvd_q₁ s) (P.placeOfInt s a) = -1 ↔ a ≡ -1 [ZMOD P.q₀] := by
   rw [P.unitsMap_placeOfInt, Units.unitOrOne_eq_iff_of_ne_one P.units_q₀_neg_one_ne_one]
   simpa only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one] using
     ZMod.intCast_eq_intCast_iff a (-1) P.q₀
 
-/-- Restricting the unrestricted weight to the `-1` fiber of the label of `-n` gives precisely
-`λ_q₀(n)`, the weight of the base progression `n ≡ 1 (mod q₀)`. -/
+/-- Restricting the unrestricted weight to the $`-1` fiber of the label of $`-n` gives precisely
+$`\lambda_{q_0}(n)`, the weight of the base progression $`n \equiv 1 (\operatorname{mod}(q_0))`. -/
 theorem primeWeight_eq_ite_unitsMap_placeOfInt (s n : ℕ) :
     primeWeight P.d P.q₀ n =
       if ZMod.unitsMap (P.q₀_dvd_q₁ s) (P.placeOfInt s (-(n : ℤ))) = -1 then

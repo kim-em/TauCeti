@@ -10,39 +10,46 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import TauCeti.Analysis.LaplaceTransform.Truncated
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.MeasureTheory.Integral.Exp.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The step correction of a bounded Dirichlet series
 
-For coefficients `a : ℕ → ℂ`, the step function `t ↦ a ⌊exp t⌋₊` has, at least formally,
-Laplace transform `∑ n ≥ 1, a n ∫ x in n..n+1, x ^ (-z - 1)`. Comparing each integral with the
-value `n ^ (-z - 1)` at the left endpoint, this differs from the shifted Dirichlet series
-`∑ n ≥ 1, a n n ^ (-z - 1)` by the *step correction*
-`H z = ∑ n ≥ 1, a n (∫ x in n..n+1, x ^ (-z - 1) - n ^ (-z - 1))`.
+For coefficients $`a : \mathbb{N} \to \mathbb{C}`, the step function
+$`t \mapsto a \lfloor\exp t\rfloor_+` has, at least formally, Laplace transform
+$`\sum_{n \ge 1} a(n) \int_n^{n+1} x^{-z-1}\,dx`. Comparing each integral with the value
+$`n^{-z - 1}` at the left endpoint, this differs from the shifted Dirichlet series
+$`\sum_{n \ge 1} a(n)\, n^{-z-1}` by the _step correction_
+$`H(z) = \sum_{n \ge 1} a(n) \left(\int_n^{n+1} x^{-z-1}\,dx - n^{-z-1}\right)`.
 
-When `a` is bounded, the Dirichlet series is only guaranteed to converge absolutely for
-`re z > 0`, whereas the step correction is guaranteed to be holomorphic on the larger half-plane
-`-1 < re z`: by the mean value theorem its `n`-th term is at most
-`‖a n‖ ‖z + 1‖ n ^ (-re z - 2)`. This is what lets the bounded-Laplace (Newman) Tauberian theorem
-for the step function transfer to ordered partial sums `∑ n ≤ N, a n / n` of the Dirichlet series
-at `s = 1`, where the step correction takes the absolutely convergent value
-`∑ n ≥ 1, a n (log (1 + 1 / n) - 1 / n)`.
+When $`a` is bounded, the Dirichlet series is only guaranteed to converge absolutely for
+$`\operatorname{re} z > 0`, whereas the step correction is guaranteed to be holomorphic on the
+larger half-plane $`-1 < \operatorname{re} z`: by the mean value theorem its $`n`-th term is at most
+$`\|a n\| \|z + 1\| n^{-re z - 2}`. This is what lets the bounded-Laplace (Newman) Tauberian theorem
+for the step function transfer to ordered partial sums $`\sum_{n \le N} a(n) / n` of the Dirichlet
+series at $`s = 1`, where the step correction takes the absolutely convergent value
+$`\sum_{n \ge 1} a(n) \left(\log(1 + 1/n) - 1/n\right)`.
 
 ## Main declarations
 
-* `TauCeti.LSeries.stepCorrectionTerm a n z`: the `n`-th term of the step correction, zero for
-  `n = 0`;
-* `TauCeti.LSeries.stepCorrection a z`: the step correction `H z`;
-* `TauCeti.LSeries.norm_stepCorrectionTerm_le`: the mean value bound on the terms;
-* `TauCeti.LSeries.hasSum_stepCorrection`: absolute convergence for `-1 < re z`;
-* `TauCeti.LSeries.differentiableOn_stepCorrection`: holomorphy on `-1 < re z`;
-* `TauCeti.LSeries.stepCorrection_zero`: the value `∑ a n (log (1 + 1 / n) - 1 / n)` at `0`.
+* {forward_lean}`TauCeti.LSeries.stepCorrectionTerm a n z`: the $`n`-th term of the step correction,
+  zero for $`n = 0`;
+* {forward_lean}`TauCeti.LSeries.stepCorrection a z`: the step correction $`H(z)`;
+* {forward}`TauCeti.LSeries.norm_stepCorrectionTerm_le`: the mean value bound on the terms;
+* {forward}`TauCeti.LSeries.hasSum_stepCorrection`: absolute convergence for
+  $`-1 < \operatorname{re} z`;
+* {forward}`TauCeti.LSeries.differentiableOn_stepCorrection`: holomorphy on
+  $`-1 < \operatorname{re} z`;
+* {forward}`TauCeti.LSeries.stepCorrection_zero`: the value
+  $`\sum a(n) \left(\log(1 + 1/n) - 1/n\right)` at $`0`.
 
 ## References
 
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
-* D. Zagier, *Newman's short proof of the prime number theorem*, Amer. Math. Monthly 104
+* D. Zagier, _Newman's short proof of the prime number theorem_, Amer. Math. Monthly 104
   (1997), 705–708.
 -/
 
@@ -55,38 +62,41 @@ namespace TauCeti.LSeries
 
 variable {a : ℕ → ℂ} {M : ℝ} {z : ℂ}
 
-/-- The `n`-th term of the step correction of the coefficients `a` at `z`: it is `0` for `n = 0`,
-and otherwise `a n * (∫ x in n..n+1, x ^ (-z - 1) - n ^ (-z - 1))`, the difference between the
-contribution of the step `[n, n + 1)` to the Laplace transform of `t ↦ a ⌊exp t⌋₊` and the
-`n`-th term of the Dirichlet series of `a` at `z + 1`. -/
+/-- The {lean}`n`-th term of the step correction of the coefficients {lean}`a` at {lean}`z`: it is
+$`0` for $`n = 0`, and otherwise
+{lean}`a n * ((∫ x in (n : ℝ)..n + 1, (x : ℂ) ^ (-z - 1)) - (n : ℂ) ^ (-z - 1))`, the difference
+between the contribution of the step $`[n, n + 1)` to the Laplace transform of
+$`t \mapsto a \lfloor\exp t\rfloor_+` and the {lean}`n`-th term of the Dirichlet series of {lean}`a`
+at $`z + 1`. -/
 noncomputable def stepCorrectionTerm (a : ℕ → ℂ) (n : ℕ) (z : ℂ) : ℂ :=
   if n = 0 then 0 else a n * ((∫ x in (n : ℝ)..n + 1, (x : ℂ) ^ (-z - 1)) - (n : ℂ) ^ (-z - 1))
 
-/-- The step correction `∑ n ≥ 1, a n (∫ x in n..n+1, x ^ (-z - 1) - n ^ (-z - 1))` of the
-coefficients `a`. For bounded `a` the series converges absolutely and is holomorphic on
-`-1 < re z` (`hasSum_stepCorrection`, `differentiableOn_stepCorrection`). -/
+/-- The step correction $`\sum_{n \ge 1} a(n) \left(\int_n^{n+1} x^{-z-1}\,dx - n^{-z-1}\right)` of
+the coefficients {lean}`a`. For bounded {lean}`a` the series converges absolutely and is holomorphic
+on $`-1 < \operatorname{re} z` ({forward}`hasSum_stepCorrection`,
+{forward}`differentiableOn_stepCorrection`). -/
 noncomputable def stepCorrection (a : ℕ → ℂ) (z : ℂ) : ℂ :=
   ∑' n, stepCorrectionTerm a n z
 
-/-- The step correction is the sum of its terms (unconditionally, as a `tsum`). -/
+/-- The step correction is the sum of its terms (unconditionally, as a {name}`tsum`). -/
 theorem stepCorrection_def (a : ℕ → ℂ) (z : ℂ) :
     stepCorrection a z = ∑' n, stepCorrectionTerm a n z :=
   (rfl)
 
-/-- The `0`-th term of the step correction vanishes identically. -/
+/-- The $`0`-th term of the step correction vanishes identically. -/
 @[simp]
 theorem stepCorrectionTerm_zero (a : ℕ → ℂ) : stepCorrectionTerm a 0 = 0 := by
   ext z
   simp [stepCorrectionTerm]
 
-/-- For `n ≠ 0`, the `n`-th term of the step correction is
-`a n * (∫ x in n..n+1, x ^ (-z - 1) - n ^ (-z - 1))`. -/
+/-- For $`n \ne 0`, the {lean}`n`-th term of the step correction is
+{lean}`a n * ((∫ x in (n : ℝ)..n + 1, (x : ℂ) ^ (-z - 1)) - (n : ℂ) ^ (-z - 1))`. -/
 theorem stepCorrectionTerm_of_ne_zero (a : ℕ → ℂ) {n : ℕ} (hn : n ≠ 0) (z : ℂ) :
     stepCorrectionTerm a n z =
       a n * ((∫ x in (n : ℝ)..n + 1, (x : ℂ) ^ (-z - 1)) - (n : ℂ) ^ (-z - 1)) := by
   simp only [stepCorrectionTerm, hn, ↓reduceIte]
 
-/-- Each term of the step correction is entire in `z`. -/
+/-- Each term of the step correction is entire in $`z`. -/
 theorem differentiable_stepCorrectionTerm (a : ℕ → ℂ) (n : ℕ) :
     Differentiable ℂ (stepCorrectionTerm a n) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -105,9 +115,9 @@ theorem differentiable_stepCorrectionTerm (a : ℕ → ℂ) (n : ℕ) :
   rw [h]
   exact (hint.sub hpow).const_mul _
 
-/-- **Mean value bound.** For `-2 ≤ re z`, the `n`-th term of the step correction is at most
-`‖a n‖ ‖z + 1‖ n ^ (-re z - 2)`: on `[n, n + 1]` the derivative `-(z + 1) x ^ (-z - 2)` of
-`x ^ (-z - 1)` has norm at most `‖z + 1‖ n ^ (-re z - 2)`. -/
+/-- *Mean value bound.* For $`-2 \le re z`, the {lean}`n`-th term of the step correction is at most
+$`\|a n\| \|z + 1\| n^{-re z - 2}`: on $`[n, n + 1]` the derivative $`-(z + 1) x^{-z - 2}` of
+$`x^{-z - 1}` has norm at most $`\|z + 1\| n^{-re z - 2}`. -/
 theorem norm_stepCorrectionTerm_le (a : ℕ → ℂ) (n : ℕ) (hz : -2 ≤ z.re) :
     ‖stepCorrectionTerm a n z‖ ≤ ‖a n‖ * ‖z + 1‖ * (n : ℝ) ^ (-z.re - 2) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -155,8 +165,8 @@ theorem norm_stepCorrectionTerm_le (a : ℕ → ℂ) (n : ℕ) (hz : -2 ≤ z.re
   calc _ ≤ C * |(n + 1 : ℝ) - n| := intervalIntegral.norm_integral_le_of_norm_le_const hbound
     _ = C := by simp
 
-/-- For coefficients bounded by `M` from `n = 1` on, the step correction terms are bounded by
-`M ‖z + 1‖ n ^ (-re z - 2)` on `-2 ≤ re z`. -/
+/-- For coefficients bounded by {lean}`M` from $`n = 1` on, the step correction terms are bounded by
+$`M \|z + 1\| n^{-re z - 2}` on $`-2 \le re z`. -/
 private theorem norm_stepCorrectionTerm_le_of_bound (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M)
     (n : ℕ) (hz : -2 ≤ z.re) :
     ‖stepCorrectionTerm a n z‖ ≤ M * ‖z + 1‖ * (n : ℝ) ^ (-z.re - 2) := by
@@ -167,23 +177,24 @@ private theorem norm_stepCorrectionTerm_le_of_bound (hbound : ∀ n, 1 ≤ n →
   exact (norm_stepCorrectionTerm_le a n hz).trans
     (by gcongr; exact hbound n (Nat.one_le_iff_ne_zero.mpr hn))
 
-/-- For coefficients bounded from `n = 1` on, the step correction converges absolutely on
-`-1 < re z`. -/
+/-- For coefficients bounded from $`n = 1` on, the step correction converges absolutely on
+$`-1 < \operatorname{re} z`. -/
 theorem summable_norm_stepCorrectionTerm (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M) (hz : -1 < z.re) :
     Summable fun n ↦ ‖stepCorrectionTerm a n z‖ :=
   .of_nonneg_of_le (fun _ ↦ norm_nonneg _)
     (fun n ↦ norm_stepCorrectionTerm_le_of_bound hbound n (by linarith))
     ((Real.summable_nat_rpow.mpr (by linarith)).mul_left _)
 
-/-- For coefficients bounded from `n = 1` on, the series defining the step correction converges
-(absolutely) to `stepCorrection a z` on `-1 < re z`. -/
+/-- For coefficients bounded from $`n = 1` on, the series defining the step correction converges
+(absolutely) to {lean}`stepCorrection a z` on $`-1 < \operatorname{re} z`. -/
 theorem hasSum_stepCorrection (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M) (hz : -1 < z.re) :
     HasSum (fun n ↦ stepCorrectionTerm a n z) (stepCorrection a z) :=
   (summable_norm_stepCorrectionTerm hbound hz).of_norm.hasSum
 
-/-- **Holomorphy of the step correction.** For coefficients bounded from `n = 1` on, the step
-correction is holomorphic on the half-plane `-1 < re z`: near `z₀`, the terms are bounded
-uniformly by a multiple of the summable `n ^ (-1 - ε)` for `ε = (re z₀ + 1) / 2`. -/
+/-- *Holomorphy of the step correction.* For coefficients bounded from $`n = 1` on, the step
+correction is holomorphic on the half-plane $`-1 < \operatorname{re} z`: near $`z_0`, the terms are
+bounded uniformly by a multiple of the summable $`n^{-1 - \varepsilon}` for
+$`\varepsilon = (re z_0 + 1) / 2`. -/
 theorem differentiableOn_stepCorrection (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M) :
     DifferentiableOn ℂ (stepCorrection a) {z | -1 < z.re} := by
   intro z₀ hz₀
@@ -222,8 +233,8 @@ theorem differentiableOn_stepCorrection (hbound : ∀ n, 1 ≤ n → ‖a n‖ �
       (Real.rpow_le_rpow_of_exponent_le hn' (by linarith)) (by positivity) (by positivity)
   exact (hball.differentiableAt (ball_mem_nhds z₀ hε)).differentiableWithinAt
 
-/-- At `z = 0`, the `n`-th term of the step correction is `a n (log (1 + 1 / n) - 1 / n)`; for
-`n = 0` both sides vanish. -/
+/-- At $`z = 0`, the {lean}`n`-th term of the step correction is
+$`a(n) \left(\log(1 + 1/n) - 1/n\right)`; for $`n = 0` both sides vanish. -/
 theorem stepCorrectionTerm_apply_zero (a : ℕ → ℂ) (n : ℕ) :
     stepCorrectionTerm a n 0 = a n * (Real.log (1 + 1 / n) - 1 / n : ℝ) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -239,7 +250,8 @@ theorem stepCorrectionTerm_apply_zero (a : ℕ → ℂ) (n : ℕ) :
   push_cast
   ring
 
-/-- **The step correction at `0`:** `stepCorrection a 0 = ∑' n, a n (log (1 + 1 / n) - 1 / n)`. -/
+/-- *The step correction at $`0`:*
+{lean}`stepCorrection a 0 = ∑' n : ℕ, a n * (Real.log (1 + 1 / n) - 1 / n : ℝ)`. -/
 theorem stepCorrection_zero (a : ℕ → ℂ) :
     stepCorrection a 0 = ∑' n : ℕ, a n * (Real.log (1 + 1 / n) - 1 / n : ℝ) :=
   tsum_congr (stepCorrectionTerm_apply_zero a)

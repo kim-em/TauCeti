@@ -9,40 +9,51 @@ public import TauCeti.Analysis.Meromorphic.Counting.Jensen
 public import TauCeti.NumberTheory.LFunctions.Continued.StripGrowth
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.FiniteOrder
 import TauCeti.Analysis.Polynomial.AtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local zero counts of entire completions at large height
 
-For an analytic L-function record `d` of degree `n`, with conductor `N`, gamma factor `γ`,
-continued function `L = d.continuedL`, polar polynomial `P` and analytic conductor
-`𝔮 = d.analyticConductorAt`, the entire completion `Λ⁺ = d.entireCompletion` factors as
-`Λ⁺(s) = P(s) N ^ (s/2) γ(s) L(s)` away from the poles of `γ` and the roots of `P`. This file
-bounds the number of zeros of `Λ⁺` in the disc `closedBall (1/2 + iT) 1` by `B log 𝔮(iT)` at
-every height `|T| ≥ T₁`, with `T₁` and `B` independent of the record within a family.
+For an analytic L-function record $`d` of degree $`n`, with conductor $`N`, gamma factor $`\gamma`,
+continued function $`L` = {name}`TauCeti.LFunctions.AnalyticLFunctionData.continuedL` of $`d`, polar
+polynomial $`P` and analytic conductor $`\mathfrak{q}` =
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.analyticConductorAt` of $`d`, the entire completion
+$`\Lambda^+` = {name}`TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion` of $`d` factors as
+$`\Lambda^+(s) = P(s) N^{s/2} \gamma(s) L(s)` away from the poles of $`\gamma` and the roots of
+$`P`. This file bounds the number of zeros of $`\Lambda^+` in the disc
+$`\operatorname{closedBall}(1/2 + iT, 1)` by $`B \log \mathfrak{q}(iT)` at every height
+$`|T| \ge T_1`, with $`T_1` and $`B` independent of the record within a family.
 
-The family is fixed by the degree `n`, a bound `M` on the gamma shifts with a margin `ε`, the
-polar polynomial `P`, a lower bound `κ` for `‖L‖` at the base point `2 + iT` (an Euler product
-gives one for the Dedekind zeta functions and Hecke L-functions) and a bound `S₀` for
-`∑ ‖a(k)‖ k ^ (-3)`.
+The family is fixed by the degree $`n`, a bound $`M` on the gamma shifts with a margin
+$`\varepsilon`, the polar polynomial $`P`, a lower bound $`\kappa` for $`\|L\|` at the base point
+$`2 + iT` (an Euler product gives one for the Dedekind zeta functions and Hecke L-functions) and a
+bound $`S_0` for $`\sum \|a(k)\| k^{-3}`.
 
-* **The ratio bound** (`exists_norm_entireCompletion_le_mul_analyticConductorAt_rpow`): on
-  `closedBall (2 + iT) 4`, `‖Λ⁺(s)‖ ≤ K 𝔮(iT) ^ B ‖Λ⁺(2 + iT)‖`, and `Λ⁺(2 + iT) ≠ 0`. The four
-  factors are compared separately: the polynomial and `N ^ (s/2)` cost powers of `𝔮(iT)`, the
-  two gamma factors are compared by Stirling at the same height range, and `L` is bounded above
-  by the wide-strip convexity corollary and below by `κ` at `2 + iT`. Bounding `Λ⁺` alone and
-  dividing would leave a factor `exp (π n |T| / 4)`.
-* **The local count** (`exists_zeroCount_entireCompletion_closedBall_le_mul_log`): Jensen's bound
-  on the discs of radii `3` and `4` about `2 + iT`, which contain `closedBall (1/2 + iT) 1`, turns
-  the ratio bound into `B log 𝔮(iT)` zeros, as `𝔮(iT) ≥ 3`.
+* *The ratio bound*
+  ({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_entireCompletion_le_mul_analyticConductorAt_rpow)}`exists_norm_entireCompletion_le_mul_analyticConductorAt_rpow`):
+  on $`\operatorname{closedBall}(2 + iT, 4)`,
+  $`\|\Lambda^+(s)\| \le K \mathfrak{q}(iT)^B \|\Lambda^+(2 + iT)\|`, and
+  $`\Lambda^+(2 + iT) \ne 0`. The four factors are compared separately: the polynomial and
+  $`N^{s/2}` cost powers of $`\mathfrak{q}(iT)`, the two gamma factors are compared by Stirling at
+  the same height range, and $`L` is bounded above by the wide-strip convexity corollary and below
+  by $`\kappa` at $`2 + iT`. Bounding $`\Lambda^+` alone and dividing would leave a factor
+  $`\exp (\pi n |T| / 4)`.
+* *The local count*
+  ({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_zeroCount_entireCompletion_closedBall_le_mul_log)}`exists_zeroCount_entireCompletion_closedBall_le_mul_log`):
+  Jensen's bound on the discs of radii $`3` and $`4` about $`2 + iT`, which contain
+  $`\operatorname{closedBall}(1/2 + iT, 1)`, turns the ratio bound into $`B \log \mathfrak{q}(iT)`
+  zeros, as $`\mathfrak{q}(iT) \ge 3`.
 
-Low heights are not treated here: there the disc of radius `4` can meet the poles of `γ` and of
-`L`, where neither Stirling nor the convexity corollary applies, and the functional equation is
+Low heights are not treated here: there the disc of radius $`4` can meet the poles of $`\gamma` and
+of $`L`, where neither Stirling nor the convexity corollary applies, and the functional equation is
 needed to reflect the left half of the disc into the right.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.3, Proposition 5.7.
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, §§15–16.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.3, Proposition 5.7.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, §§15–16.
 -/
 
 public section
@@ -53,8 +64,8 @@ namespace TauCeti.LFunctions.AnalyticLFunctionData
 
 /-! ### Auxiliary estimates -/
 
-/-- A point of `closedBall (2 + iT) 4` has real part in `[-2, 6]`, and its height differs from
-`|T|` by at most `4`. -/
+/-- A point of $`\operatorname{closedBall}(2 + iT, 4)` has real part in $`[-2, 6]`, and its height
+differs from $`|T|` by at most $`4`. -/
 private theorem re_mem_Icc_and_abs_im_of_mem_closedBall {T : ℝ} {s : ℂ}
     (hs : s ∈ closedBall (2 + T * I) 4) :
     s.re ∈ Icc (-2 : ℝ) 6 ∧ |T| ≤ |s.im| + 4 ∧ |s.im| ≤ |T| + 4 := by
@@ -65,9 +76,9 @@ private theorem re_mem_Icc_and_abs_im_of_mem_closedBall {T : ℝ} {s : ℂ}
     linarith [abs_le.1 hre, abs_sub_abs_le_abs_sub T s.im, abs_sub_comm s.im T,
       abs_sub_abs_le_abs_sub s.im T]
 
-/-- Two Stirling bounds at heights `t` and `τ ≤ t + 4` compare the two values: the exponential
-factors differ by at most `exp (4 a)`, and each power of a height is at most `Z ^ A₀` once the
-heights lie in `[1, Z]` and the exponents in `[-A₀, A₀]`. -/
+/-- Two Stirling bounds at heights {lean}`t` and $`\tau \le t + 4` compare the two values: the
+exponential factors differ by at most $`\exp(4 a)`, and each power of a height is at most $`Z^A_0`
+once the heights lie in $`[1, Z]` and the exponents in $`[-A_0, A_0]`. -/
 private theorem le_mul_of_stirling_bounds {x y C₁ C₂ a t τ α β A₀ Z : ℝ} (hC₁ : 0 < C₁)
     (hC₂ : 0 < C₂) (ha : 0 ≤ a) (hx : x ≤ C₂ * Real.exp (-a * t) * t ^ α)
     (hy : C₁ * Real.exp (-a * τ) * τ ^ β ≤ y) (ht : 1 ≤ t) (hτ : 1 ≤ τ) (htZ : t ≤ Z)
@@ -99,8 +110,8 @@ private theorem le_mul_of_stirling_bounds {x y C₁ C₂ a t τ α β A₀ Z : �
 
 variable {d : AnalyticLFunctionData} {M : ℝ}
 
-/-- Near the height `T`, the height is controlled by the analytic conductor at `iT`:
-`|T| + 7 ≤ (7/3 (M + 8) (M + 2)) ^ n 𝔮(iT)`. -/
+/-- Near the height {lean}`T`, the height is controlled by the analytic conductor at $`iT`:
+$`|T| + 7 \le (7/3 (M + 8) (M + 2))^n \mathfrak{q}(iT)`. -/
 private theorem abs_add_seven_le_mul_analyticConductorAt (hM : 0 ≤ M)
     (hR : ∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) (hC : ∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) (hn : d.degree ≠ 0) (T : ℝ) :
     |T| + 7 ≤ (7 / 3 * (M + 8) * (M + 2)) ^ d.degree * d.analyticConductorAt (T * I) := by
@@ -117,8 +128,8 @@ private theorem abs_add_seven_le_mul_analyticConductorAt (hM : 0 ≤ M)
     _ = 7 / 3 * (M + 2) ^ d.degree * d.analyticConductorAt (T * I) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hW (d.analyticConductorAt_pos _).le
 
-/-- On `|Re s| ≤ 6` at heights `|Im s| ≤ |T| + 4`, the analytic conductor is at most
-`(7/3 (M + 8) (M + 2)) ^ n 𝔮(iT)`. -/
+/-- On $`|\operatorname{Re} s| \le 6` at heights $`|\operatorname{Im} s| \le |T| + 4`, the analytic
+conductor is at most $`(7/3 (M + 8) (M + 2))^n \mathfrak{q}(iT)`. -/
 private theorem analyticConductorAt_le_mul_analyticConductorAt (hM : 0 ≤ M)
     (hR : ∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) (hC : ∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) {T : ℝ} {s : ℂ}
     (hs : |s.re| ≤ 6) (ht : |s.im| ≤ |T| + 4) :
@@ -141,8 +152,8 @@ private theorem analyticConductorAt_le_mul_analyticConductorAt (hM : 0 ≤ M)
         gcongr
     _ = _ := by simp only [mul_pow]; ring
 
-/-- Above the roots of the polar polynomial and off the poles of `γ`, the entire completion
-factors as `‖Λ⁺(s)‖ = ‖P(s)‖ N ^ (Re s / 2) ‖γ(s)‖ ‖L(s)‖`. -/
+/-- Above the roots of the polar polynomial and off the poles of $`\gamma`, the entire completion
+factors as $`\|\Lambda^+(s)\| = \|P(s)\| N^{\operatorname{Re} s / 2} \|\gamma(s)\| \|L(s)\|`. -/
 private theorem norm_entireCompletion_eq_of_le_abs_im (hm : d.HasMeromorphicContinuation)
     {T₀ : ℝ} (hroots : ∀ r ∈ d.polarPolynomial.roots, |r.im| < T₀) {s : ℂ} (hs : T₀ ≤ |s.im|)
     (hγ : d.gammaFactor s ≠ 0) :
@@ -158,8 +169,9 @@ private theorem norm_entireCompletion_eq_of_le_abs_im (hm : d.HasMeromorphicCont
     norm_mul, norm_natCast_cpow_of_pos d.conductor.pos, div_ofNat_re]
   ring
 
-/-- **Non-vanishing from a Stirling lower bound.** If `‖γ(s)‖` is bounded below by
-`C₁ exp (-π n |Im s| / 4) |Im s| ^ A(Re s)` with `C₁ > 0` and `Im s ≠ 0`, then `γ(s) ≠ 0`. -/
+/-- *Non-vanishing from a Stirling lower bound.* If $`\|\gamma(s)\|` is bounded below by
+$`C_1 \exp (-\pi n |\operatorname{Im} s| / 4) |\operatorname{Im} s|^A(\operatorname{Re} s)` with
+$`C_1 > 0` and $`\operatorname{Im} s \ne 0`, then $`\gamma(s) \ne 0`. -/
 private theorem gammaFactor_ne_zero_of_stirling {C₁ : ℝ} (hC₁ : 0 < C₁) {s : ℂ}
     (him : 0 < |s.im|)
     (hlo : C₁ * Real.exp (-(Real.pi * d.degree / 4) * |s.im|) * |s.im| ^ d.gammaLogExponent s.re ≤
@@ -168,10 +180,11 @@ private theorem gammaFactor_ne_zero_of_stirling {C₁ : ℝ} (hC₁ : 0 < C₁) 
   norm_pos_iff.1 <| (mul_pos (mul_pos hC₁ (Real.exp_pos _)) (Real.rpow_pos_of_pos him _)).trans_le
     hlo
 
-/-- **The gamma factors on the disc.** Given Stirling bounds for `γ` on `-2 ≤ Re s ≤ 6` above
-`Tγ`, every `s ∈ closedBall (2 + iT) 4` with `|T| ≥ max Tγ 1 + 4` is not a pole of `γ`, and
-`‖γ(s)‖ ≤ (C₂/C₁) exp (π n) Z ^ A₀ Z ^ A₀ ‖γ(2 + iT)‖` with `A₀ = n (M + 7)`, for every
-`Z ≥ |T| + 4`. -/
+/-- *The gamma factors on the disc.* Given Stirling bounds for $`\gamma` on
+$`-2 \le \operatorname{Re} s \le 6` above {lean}`Tγ`, every
+$`s \in \operatorname{closedBall}(2 + iT, 4)` with {lean}`|T| ≥ max Tγ 1 + 4` is not a pole of
+$`\gamma`, and $`\|\gamma(s)\| \le (C_2/C_1) \exp(\pi n) Z^{A_0} Z^{A_0} \|\gamma(2 + iT)\|` with
+$`A_0 = n (M + 7)`, for every $`Z \ge |T| + 4`. -/
 private theorem norm_gammaFactor_le_mul_of_mem_closedBall (hM : 0 ≤ M)
     (hR : ∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) (hC : ∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) {Tγ C₁ C₂ T Z : ℝ}
     (hC₁ : 0 < C₁) (hC₂ : 0 < C₂)
@@ -199,12 +212,14 @@ private theorem norm_gammaFactor_le_mul_of_mem_closedBall (hM : 0 ≤ M)
     (by linarith) (by linarith) hTt (hA _ (abs_le.2 ⟨by linarith [hσ.1], hσ.2⟩))
     (hA 2 (by norm_num))
 
-/-- **The upper half of the ratio bound, for one record.** Given, for the record `d`, Stirling
-bounds for `γ` on `-2 ≤ Re s ≤ 6` above `Tγ`, a bound `‖P(s)‖ ≤ K_P (3 + |Im s|) ^ deg P` on
-`|Re s| ≤ 6` and a bound `‖L(s)‖ ≤ K_L 𝔮(s) ^ e` on `Re s ≥ -2` above `T₀`, every
-`s ∈ closedBall (2 + iT) 4` with `|T| ≥ max T₀ (max Tγ 1) + 4` satisfies
-`‖Λ⁺(s)‖ ≤ K_P K_γ K_L Z ^ E N ‖γ(2 + iT)‖`, with `Z = (7/3 (M + 8) (M + 2)) ^ n 𝔮(iT)`,
-`K_γ = (C₂/C₁) exp (π n)` and `E = deg P + 2 + 2 A₀ + e`, `A₀ = n (M + 7)`. -/
+/-- *The upper half of the ratio bound, for one record.* Given, for the record {lean}`d`, Stirling
+bounds for $`\gamma` on $`-2 \le \operatorname{Re} s \le 6` above {lean}`Tγ`, a bound
+$`\|P(s)\| \le K_P (3 + |\operatorname{Im} s|)^{\deg P}` on $`|\operatorname{Re} s| \le 6` and a
+bound $`\|L(s)\| \le K_L \mathfrak{q}(s)^e` on $`\operatorname{Re} s \ge -2` above {lean}`T₀`, every
+$`s \in \operatorname{closedBall}(2 + iT, 4)` with {lean}`|T| ≥ max T₀ (max Tγ 1) + 4` satisfies
+$`\|\Lambda^+(s)\| \le K_P K_\gamma K_L Z^E N \|\gamma(2 + iT)\|`, with
+$`Z = (7/3 (M + 8) (M + 2))^n \mathfrak{q}(iT)`, $`K_\gamma = (C_2/C_1) \exp(\pi n)` and
+$`E = \deg P + 2 + 2 A_0 + e`, $`A_0 = n (M + 7)`. -/
 private theorem norm_entireCompletion_le_of_mem_closedBall (hm : d.HasMeromorphicContinuation)
     (hM : 0 ≤ M) (hR : ∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) (hC : ∀ ν ∈ d.gammaC, ‖ν‖ ≤ M)
     (hn : d.degree ≠ 0) {T₀ Tγ C₁ C₂ KP KL e T : ℝ} (hC₁ : 0 < C₁) (hC₂ : 0 < C₂) (he : 0 ≤ e)
@@ -266,9 +281,9 @@ private theorem norm_entireCompletion_le_of_mem_closedBall (hm : d.HasMeromorphi
         gcongr
     _ = _ := by ring
 
-/-- **The lower half of the ratio bound, for one record.** At `c = 2 + iT` above the roots of the
-polar polynomial, if `γ(c) ≠ 0`, `κ_P ≤ ‖P(c)‖` and `κ ≤ ‖L(c)‖`, then
-`κ_P κ N ‖γ(c)‖ ≤ ‖Λ⁺(c)‖`. -/
+/-- *The lower half of the ratio bound, for one record.* At $`c = 2 + iT` above the roots of the
+polar polynomial, if $`\gamma(c) \ne 0`, $`\kappa_P \le \|P(c)\|` and $`\kappa \le \|L(c)\|`, then
+$`\kappa_P \kappa N \|\gamma(c)\| \le \|\Lambda^+(c)\|`. -/
 private theorem mul_le_norm_entireCompletion_two_add (hm : d.HasMeromorphicContinuation)
     {T₀ κP κ T : ℝ} (hroots : ∀ r ∈ d.polarPolynomial.roots, |r.im| < T₀) (hT : T₀ ≤ |T|)
     (hγ : d.gammaFactor (2 + T * I) ≠ 0)
@@ -286,13 +301,16 @@ private theorem mul_le_norm_entireCompletion_two_add (hm : d.HasMeromorphicConti
 
 /-! ### The ratio bound and the local count -/
 
-/-- **The ratio bound at large height, uniformly in the conductor.** Fix a degree `n`, a bound `M`
-for the gamma shifts with a margin `ε > 0` (`ε ≤ 3 + Re μ`), a polynomial `P`, a lower bound
-`κ > 0` and a bound `S₀`. There are `T₁, K, B > 0` such that for every record `d` with these data,
-Dirichlet agreement, meromorphic continuation with exact poles, a functional equation, finite
-order, polar polynomial `P` and `∑ ‖a(k)‖ k ^ (-3) ≤ S₀`, and every height `|T| ≥ T₁` at which
-`κ ≤ ‖d.continuedL (2 + iT)‖`, the entire completion `Λ⁺` does not vanish at `2 + iT` and
-`‖Λ⁺(s)‖ ≤ K 𝔮(iT) ^ B ‖Λ⁺(2 + iT)‖` on `closedBall (2 + iT) 4`. -/
+/-- *The ratio bound at large height, uniformly in the conductor.* Fix a degree {lean}`n`, a bound
+{lean}`M` for the gamma shifts with a margin $`\varepsilon > 0`
+($`\varepsilon \le 3 + \operatorname{Re} \mu`), a polynomial {lean}`P`, a lower bound $`\kappa > 0`
+and a bound {lean}`S₀`. There are $`T_1, K, B > 0` such that for every record $`d` with these data,
+Dirichlet agreement, meromorphic continuation with exact poles, a functional equation, finite order,
+polar polynomial {lean}`P` and $`\sum \|a(k)\| k^{-3} \le S_0`, and every height $`|T| \ge T_1` at
+which $`\kappa \le \|L(2 + iT)\|` with $`L` = {name}`continuedL` of $`d`, the entire completion
+$`\Lambda^+` does not vanish at $`2 + iT` and
+$`\|\Lambda^+(s)\| \le K \mathfrak{q}(iT)^B \|\Lambda^+(2 + iT)\|` on
+$`\operatorname{closedBall}(2 + iT, 4)`. -/
 theorem exists_norm_entireCompletion_le_mul_analyticConductorAt_rpow {ε : ℝ} (hε : 0 < ε)
     (n : ℕ) (M : ℝ) (P : ℂ[X]) {κ : ℝ} (hκ : 0 < κ) (S₀ : ℝ) :
     ∃ T₁ > 0, ∃ K > 0, ∃ B > (0 : ℝ), ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -361,13 +379,15 @@ theorem exists_norm_entireCompletion_le_mul_analyticConductorAt_rpow {ε : ℝ} 
     _ ≤ _ := mul_le_mul_of_nonneg_left hlow (by positivity)
 
 
-/-- **The local zero count at large height, uniformly in the conductor.** Fix a degree `n`, a
-bound `M` for the gamma shifts with a margin `ε > 0` (`ε ≤ 3 + Re μ`), a polynomial `P`, a lower
-bound `κ > 0` and a bound `S₀`. There are `T₁, B > 0` such that for every record `d` with these
-data, Dirichlet agreement, meromorphic continuation with exact poles, a functional equation, finite
-order, polar polynomial `P` and `∑ ‖a(k)‖ k ^ (-3) ≤ S₀`, and every height `|T| ≥ T₁` at which
-`κ ≤ ‖d.continuedL (2 + iT)‖`, the entire completion has at most `B log 𝔮(iT)` zeros in
-`closedBall (1/2 + iT) 1`, counted with multiplicity. -/
+/-- *The local zero count at large height, uniformly in the conductor.* Fix a degree {lean}`n`, a
+bound {lean}`M` for the gamma shifts with a margin $`\varepsilon > 0`
+($`\varepsilon \le 3 + \operatorname{Re} \mu`), a polynomial {lean}`P`, a lower bound $`\kappa > 0`
+and a bound {lean}`S₀`. There are $`T_1, B > 0` such that for every record $`d` with these data,
+Dirichlet agreement, meromorphic continuation with exact poles, a functional equation, finite order,
+polar polynomial {lean}`P` and $`\sum \|a(k)\| k^{-3} \le S_0`, and every height $`|T| \ge T_1` at
+which $`\kappa \le \|L(2 + iT)\|` with $`L` = {name}`continuedL` of $`d`, the entire completion has
+at most $`B \log \mathfrak{q}(iT)` zeros in $`\operatorname{closedBall}(1/2 + iT, 1)`, counted with
+multiplicity. -/
 theorem exists_zeroCount_entireCompletion_closedBall_le_mul_log {ε : ℝ} (hε : 0 < ε)
     (n : ℕ) (M : ℝ) (P : ℂ[X]) {κ : ℝ} (hκ : 0 < κ) (S₀ : ℝ) :
     ∃ T₁ > 0, ∃ B > 0, ∀ d : AnalyticLFunctionData, d.degree = n →

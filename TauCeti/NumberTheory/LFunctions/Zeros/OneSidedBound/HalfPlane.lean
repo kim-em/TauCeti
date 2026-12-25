@@ -10,36 +10,40 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.HalfPlane
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroFree
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.CharacterSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed prime remainder in a zero-free half-plane
 
-Let `d` be an odd prime, `χ_K = (· / d)` and `q ≥ 1` prime to `d`. If no `L(s, ψ)` and no
-`L(s, ψ χ_K)`, for `ψ` modulo `q`, vanishes in `Re s > β`, then the signed prime remainder
-`R_q = TauCeti.OneSidedBound.primeRemainder d q` satisfies
-`|R_q(y)| ≤ C y ^ (max β (1 / 2) - 1)` for every `y ≥ 1`, with `C` depending on `q`, `d` and
-`β`; for `β ≥ 1 / 2` the exponent is `β - 1`.
+Let $`d` be an odd prime, $`\chi_K = (\cdot / d)` and $`q \ge 1` prime to $`d`. If no $`L(s, \psi)`
+and no $`L(s, \psi \chi_K)`, for $`\psi` modulo $`q`, vanishes in $`\operatorname{Re} s > \beta`,
+then the signed prime remainder $`R_q`, that is {name}`TauCeti.OneSidedBound.primeRemainder` applied
+to $`d` and $`q`, satisfies $`|R_q(y)| \le C y^{\max \beta (1 / 2) - 1}` for every $`y \ge 1`, with
+$`C` depending on $`q`, $`d` and $`\beta`; for $`\beta \ge 1 / 2` the exponent is $`\beta - 1`.
 
-The proof writes `φ(q) y R_q(y)` as the real part of the sum over `ψ` of the differences of the
-first Riesz remainders of `ψ` and of `ψ χ_K`
-(`TauCeti.OneSidedBound.mul_primeRemainder_eq_re_signed_rieszSum`): the main term `y log y - y`
-belongs to the principal `ψ` alone, as no `ψ χ_K` is principal
-(`DirichletCharacter.legendreTwist_ne_one`). Each Riesz remainder is at most a constant times
-`y ^ max β (1 / 2)` by
-`DirichletCharacter.exists_norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_le_rpow`.
+The proof writes $`\varphi(q) y R_q(y)` as the real part of the sum over $`\psi` of the differences
+of the first Riesz remainders of $`\psi` and of $`\psi \chi_K`
+({name}`TauCeti.OneSidedBound.mul_primeRemainder_eq_re_signed_rieszSum`): the main term
+$`y \log y - y` belongs to the principal $`\psi` alone, as no $`\psi \chi_K` is principal
+({name}`DirichletCharacter.legendreTwist_ne_one`). Each Riesz remainder is at most a constant times
+$`y^{\max \beta (1 / 2)}` by
+{name}`DirichletCharacter.exists_norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_le_rpow`.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.exists_abs_primeRemainder_le_rpow_of_zeroFreeRightOf`: the bound
-  `|R_q(y)| ≤ C y ^ (max β (1 / 2) - 1)` for `y ≥ 1` under zero-free half-planes `Re s > β` for
-  the L-functions of the characters `ψ` modulo `q` and of their twists `ψ χ_K`.
-* `TauCeti.OneSidedBound.exists_abs_primeRemainder_le_rpow_neg_one_half`: the case `β = 1 / 2`,
-  `|R_q(y)| ≤ C y ^ (-1 / 2)`, when no Dirichlet L-function modulo `q d` vanishes in
-  `Re s > 1 / 2`.
+* {forward}`TauCeti.OneSidedBound.exists_abs_primeRemainder_le_rpow_of_zeroFreeRightOf`: the bound
+  $`|R_q(y)| \le C y^{\max \beta (1 / 2) - 1}` for $`y \ge 1` under zero-free half-planes
+  $`\operatorname{Re} s > \beta` for the L-functions of the characters $`\psi` modulo $`q` and of
+  their twists $`\psi \chi_K`.
+* {forward}`TauCeti.OneSidedBound.exists_abs_primeRemainder_le_rpow_neg_one_half`: the case
+  $`\beta = 1 / 2`, $`|R_q(y)| \le C y^{-1 / 2}`, when no Dirichlet L-function modulo $`q d`
+  vanishes in $`\operatorname{Re} s > 1 / 2`.
 
 ## References
 
-* The remainder `R_q` is that of the formal proof in the folder `grh` of
+* The remainder $`R_q` is that of the formal proof in the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207; that
   proof does not state the bound proved here.
 -/
@@ -50,10 +54,11 @@ open ArithmeticFunction Complex DirichletCharacter
 
 namespace TauCeti.OneSidedBound
 
-/-- **The signed prime remainder in a zero-free half-plane.** Let `d` be an odd prime and `q ≥ 1`
-prime to `d`. If, for every Dirichlet character `ψ` modulo `q`, neither `L(s, ψ)` nor
-`L(s, ψ χ_K)`, `χ_K = (· / d)`, vanishes in `Re s > β`, then there is `C` with
-`|R_q(y)| ≤ C y ^ (max β (1 / 2) - 1)` for every `y ≥ 1`. -/
+/-- *The signed prime remainder in a zero-free half-plane.* Let {lean}`d` be an odd prime and
+$`q \ge 1` prime to {lean}`d`. If, for every Dirichlet character $`\psi` modulo {lean}`q`, neither
+$`L(s, \psi)` nor $`L(s, \psi \chi_K)`, $`\chi_K = (\cdot / d)`, vanishes in
+$`\operatorname{Re} s > \beta`, then there is $`C` with $`|R_q(y)| \le C y^{\max \beta (1 / 2) - 1}`
+for every $`y \ge 1`. -/
 theorem exists_abs_primeRemainder_le_rpow_of_zeroFreeRightOf {d q : ℕ} [Fact d.Prime] [NeZero q]
     (hd : d ≠ 2) (hc : q.Coprime d) {β : ℝ}
     (hψ : ∀ ψ : DirichletCharacter ℂ q, ZeroFreeRightOf β ψ.LFunction)
@@ -97,10 +102,11 @@ theorem exists_abs_primeRemainder_le_rpow_of_zeroFreeRightOf {d q : ℕ} [Fact d
   linarith [show |primeRemainder d q y| * (q.totient * y) =
     q.totient * (y * |primeRemainder d q y|) by ring]
 
-/-- **The signed prime remainder under the Riemann hypothesis at level `q d`.** Let `d` be an odd
-prime and `q ≥ 1` prime to `d`. If no Dirichlet L-function modulo `q d` vanishes in `Re s > 1 / 2`,
-then there is `C` with `|R_q(y)| ≤ C y ^ (-1 / 2)` for every `y ≥ 1`. The characters modulo `q`
-need no hypothesis of their own: raising the level to `q d` keeps their zeros in `Re s > 0`. -/
+/-- *The signed prime remainder under the Riemann hypothesis at level $`q d`.* Let {lean}`d` be an
+odd prime and $`q \ge 1` prime to {lean}`d`. If no Dirichlet L-function modulo $`q d` vanishes in
+$`\operatorname{Re} s > 1 / 2`, then there is $`C` with $`|R_q(y)| \le C y^{-1 / 2}` for every
+$`y \ge 1`. The characters modulo {lean}`q` need no hypothesis of their own: raising the level to
+$`q d` keeps their zeros in $`\operatorname{Re} s > 0`. -/
 theorem exists_abs_primeRemainder_le_rpow_neg_one_half {d q : ℕ} [Fact d.Prime] [NeZero q]
     (hd : d ≠ 2) (hc : q.Coprime d)
     (hqd : ∀ χ : DirichletCharacter ℂ (q * d), ZeroFreeRightOf (1 / 2) χ.LFunction) :

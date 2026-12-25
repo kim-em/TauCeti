@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.Covolume
 import TauCeti.LinearAlgebra.Basis.MappedFamilies
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Covolume
 
+set_option doc.verso true
+
 /-!
 # The main inequality from short spanning images
 
@@ -18,10 +20,12 @@ translates can have relations. Choose an independent family from the actual imag
 pointwise size estimate and the index bound for a single translate both apply. The lower
 covolume-plus-index bound then controls the weighted prime remainder.
 
-The comparison is that of `New.star_inequality` in `New/Reduction/MainInequality.lean` of
-[lsernau/grh-lean][short-proof].
+The comparison is that of the source's star inequality lemma in
+[New/Reduction/MainInequality.lean][MainInequality] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean
+
+[MainInequality]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean
 -/
 
 public section
@@ -30,11 +34,11 @@ open Module Real
 
 namespace TauCeti.OneSidedBound
 
-/-- Suppose that a finite choice of translates of short vectors spans all but a fraction
-`4 / b²` of a target with a twisted lattice. Given the bound on the number of translates,
-the squared-norm bound on their short images, the index bound per translate, and the lower
-bound on covolume plus twice the index for near-full-rank families, the weighted remainder
-`r` satisfies `r ≤ A * (log b)^5`. Here `A` is the scale factor in the error terms and `H` is
+/-- Suppose that a finite choice of translates of short vectors spans all but a fraction $`4 / b^2`
+of a target with a twisted lattice. Given the bound on the number of translates, the squared-norm
+bound on their short images, the index bound per translate, and the lower bound on covolume plus
+twice the index for near-full-rank families, the weighted remainder {lean}`r` satisfies
+{lean}`r ≤ A * (log b)^5`. Here {lean}`A` is the scale factor in the error terms and {lean}`H` is
 the common main amount in the upper and lower bounds. -/
 theorem weightedRemainder_le_of_short_spanning_images
     {T C U V ι : Type*} [One T] [Fintype C] [AddCommMonoid U] [Module ℂ U]

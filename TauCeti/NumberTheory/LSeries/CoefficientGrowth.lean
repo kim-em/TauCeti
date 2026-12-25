@@ -8,16 +8,17 @@ module
 public import Mathlib.NumberTheory.LSeries.Convergence
 public import Mathlib.NumberTheory.LSeries.SumCoeff
 
+set_option doc.verso true
+
 /-!
 # Absolute convergence and average coefficient growth
 
-Absolute convergence at `s` bounds the sum of the absolute values of the first `n`
-coefficients by `O(n ^ s.re)`, provided `s.re ≥ 0`. Together with Mathlib's
-`LSeriesSummable_of_sum_norm_bigO` (Xavier Roblot), this characterizes an upper bound
-on the abscissa of absolute convergence by average coefficient bounds with every
-slightly larger exponent, and yields absolute convergence on `Re s > 1` from a real-cutoff
-Chebyshev bound `O(x)`. The sums start at one, so the unused coefficient at zero
-is unrestricted.
+Absolute convergence at $`s` bounds the sum of the absolute values of the first $`n` coefficients by
+$`O(n^{\operatorname{Re} s})`, provided $`\operatorname{Re} s \ge 0`. Together with Mathlib's {name}`LSeriesSummable_of_sum_norm_bigO`
+(Xavier Roblot), this characterizes an upper bound on the abscissa of absolute convergence by
+average coefficient bounds with every slightly larger exponent, and yields absolute convergence on
+$`\operatorname{Re} s > 1` from a real-cutoff Chebyshev bound $`O(x)`. The sums start at one, so the
+unused coefficient at zero is unrestricted.
 -/
 
 public section
@@ -59,8 +60,8 @@ end LSeriesSummable
 
 namespace TauCeti.LSeries
 
-/-- For a nonnegative `r`, absolute convergence to the right of `r` is equivalent
-to average absolute coefficient bounds with every exponent larger than `r`. -/
+/-- For a nonnegative {lean}`r`, absolute convergence to the right of {lean}`r` is equivalent
+to average absolute coefficient bounds with every exponent larger than {lean}`r`. -/
 theorem abscissaOfAbsConv_le_iff_sum_norm_isBigO {f : ℕ → ℂ} {r : ℝ} (hr : 0 ≤ r) :
     _root_.LSeries.abscissaOfAbsConv f ≤ (r : EReal) ↔
       ∀ t : ℝ, r < t →
@@ -76,8 +77,8 @@ theorem abscissaOfAbsConv_le_iff_sum_norm_isBigO {f : ℕ → ℂ} {r : ℝ} (hr
     obtain ⟨u, hru, hut⟩ := exists_between ht
     exact LSeriesSummable_of_sum_norm_bigO (h u hru) (hr.trans hru.le) (by simpa using hut)
 
-/-- Under the Chebyshev bound `∑_{1 ≤ n ≤ x} ‖f n‖ = O(x)`, the Dirichlet series of `f`
-converges at every `s` with `Re s > 1`. -/
+/-- Under the Chebyshev bound $`\sum_{1 \le n \le x} \|f n\| = O(x)`, the Dirichlet series of
+{lean}`f` converges at every {lean}`s` with $`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_of_isBigO_sum_Icc_norm_id {f : ℕ → ℂ}
     (hcheby : (fun x : ℝ ↦ ∑ n ∈ Icc 1 ⌊x⌋₊, ‖f n‖) =O[atTop] fun x ↦ x)
     {s : ℂ} (hs : 1 < s.re) : LSeriesSummable f s := by

@@ -7,13 +7,19 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Auxiliary.Level
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.AuxiliaryLevelNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of an auxiliary place
 
-An admissible datum has at least one auxiliary place (`auxiliaryPrimePlaces_nonempty`): the
-auxiliary level ideal has norm greater than `1`, so it is proper and lies in a maximal ideal.
-This is kept apart from `Place.Auxiliary.Level`, which does not import the norm computation.
+An admissible datum has at least one auxiliary place
+({forward (full := TauCeti.OneSidedBound.AdmissibleData.auxiliaryPrimePlaces_nonempty)}`auxiliaryPrimePlaces_nonempty`):
+the auxiliary level ideal has norm greater than $`1`, so it is proper and lies in a maximal ideal.
+This is kept apart from
+{module}`TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Auxiliary.Level`, which does not
+import the norm computation.
 -/
 
 public section

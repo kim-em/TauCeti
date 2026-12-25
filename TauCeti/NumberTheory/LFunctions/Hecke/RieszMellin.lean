@@ -9,6 +9,8 @@ public import Mathlib.Data.Finsupp.BigOperators
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.RemainderMellin
 public import TauCeti.NumberTheory.LFunctions.Hecke.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Conjugation of Hecke Riesz Mellin expressions
 
@@ -17,8 +19,8 @@ axis. Thus an inverse-paired average, the expression that corresponds to the rea
 Riesz remainder, has conjugation symmetry, as does any finite real-weighted sum of such averages.
 The equality includes the canonical values of the individual expressions at poles.
 
-The application to real parts of Riesz remainders follows the normalization in L. Alpöge's
-`Deduction.Gm` and `Deduction.Gchi_conj`.
+The application to real parts of Riesz remainders follows the normalization in L. Alpöge's the
+source's deduction for $`\mathbb{G}_m` and the source's deduction for conjugate characters $`\chi`.
 -/
 
 public section

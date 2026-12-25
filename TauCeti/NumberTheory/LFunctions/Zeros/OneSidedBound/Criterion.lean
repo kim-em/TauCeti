@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Laplace
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.FiniteFamily.CompensatedRiesz
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Poles
 
+set_option doc.verso true
+
 /-!
 # One-sided zero exclusion for the signed prime remainder
 
@@ -19,9 +21,12 @@ For zero exclusion we use the meromorphic normal form of the signed transform:
 a one-sided upper bound and twist nonvanishing on the real segment give analyticity.
 At a point where the twists do not vanish, analyticity rules out an untwisted zero.
 
-This is the fixed-prime step of `New.LFunction_ne_zero_of_primeRemainder_le` in
-`grh/src/New/Reduction/Zeros/Criterion.lean` of [grh-lean](https://github.com/lsernau/grh-lean),
-revision `72fead1`.
+This is the fixed-prime step of the source's lemma that the L-function does not vanish under a bound
+on the prime remainder in [grh/src/New/Reduction/Zeros/Criterion.lean][Criterion] of
+[grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1].
+
+[Criterion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,7 +56,7 @@ private theorem logDerivMean_eq_residueClassAux_add {d q : ℕ} [Fact d.Prime] [
   simp only [LFunctionResidueClassAux, ZMod.inv_one, MulChar.map_one, one_mul, logDeriv_apply]
   ring
 
-/-- After shifting the Laplace parameter by one and multiplying by `φ(q)`, the signed
+/-- After shifting the Laplace parameter by one and multiplying by $`\varphi(q)`, the signed
 prime remainder has transform equal to the difference of the untwisted and twisted
 Dirichlet Riesz expressions. -/
 theorem hasLaplace_totient_mul_exp_mul_primeRemainder (d q : ℕ) [Fact d.Prime] [NeZero q]
@@ -73,9 +78,10 @@ theorem hasLaplace_totient_mul_exp_mul_primeRemainder (d q : ℕ) [Fact d.Prime]
     logDerivMean_eq_residueClassAux_add hd hc, logDerivMean_eq_residueClassAux_add hd hc]
   simpa only [Finset.sum_sub_distrib] using H
 
-/-- An eventual upper bound `C * y ^ (β - 1)` for the signed remainder gives nonvanishing
-at `ρ` with `0 ≤ β < Re ρ`, except at the principal pole, provided the Legendre twists by
-the chosen odd prime have no zero with `β < Re z < 1` and `|Im z| ≤ |Im ρ|`. -/
+/-- An eventual upper bound $`C \cdot y^{\beta - 1}` for the signed remainder gives nonvanishing at
+{lean}`ρ` with $`0 \le \beta < \operatorname{Re} \rho`, except at the principal pole, provided the
+Legendre twists by the chosen odd prime have no zero with $`\beta < \operatorname{Re} z < 1` and
+$`|\operatorname{Im} z| \le |\operatorname{Im} \rho|`. -/
 theorem LFunction_ne_zero_of_primeRemainder_le {q d : ℕ} [NeZero q] [Fact d.Prime]
     (hd : d ≠ 2) (hc : q.Coprime d) (χ : DirichletCharacter ℂ q) {β C : ℝ} {ρ : ℂ}
     (hβ : 0 ≤ β) (hρ : β < ρ.re) (hreg : ρ ≠ 1 ∨ χ ≠ 1)

@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.CycleBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree bounds for marked Frobenius cycles on admissible data
@@ -19,14 +22,19 @@ both bounds follow from the two cutoffs, the dyadic and ternary ranks, and the n
 infinite places of the actual cyclotomic host. Only the prime range and the bounds on the
 cycle length, step exponent and number of letters remain as inputs.
 
-The second cutoff raised to `3 * l₀ ^ 2` is at most the square root of the larger cutoff, so a
-step-size factor `(p ^ j) ^ (3 * Nat.clog p (2 ^ e))` with `p ≤ x₁` and `j ≤ l₀` is too.
+The second cutoff raised to $`3 \cdot l_0^2` is at most the square root of the larger cutoff, so a
+step-size factor {forward_lean}`(p ^ j) ^ (3 * Nat.clog p (2 ^ e))` with $`p \le x_1` and
+$`j \le l_0` is too.
 
-The numerical conditions are those of `New.Data.isLargeDegree_of_le_card` in
-`New/UpperBound/Divisibility/MarkOperator.lean` and `New.Data.x₁_pow_le_sqrt_b` in
-`New/Reduction/Data/Sizes.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
-`72fead1`. The cutoff-power and step-size bounds started from TauCetiProject/TauCeti#49989 by
-sqrt-of-2.
+The numerical conditions are those of the source's large-degree lemma (from a lower bound on the
+cardinality) in [New/UpperBound/Divisibility/MarkOperator.lean][MarkOperator] and the source's lemma
+bounding a power of $`x_1` by $`\sqrt{b}` in [New/Reduction/Data/Sizes.lean][Sizes] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1]. The
+cutoff-power and step-size bounds started from TauCetiProject/TauCeti#49989 by sqrt-of-2.
+
+[MarkOperator]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkOperator.lean
+[Sizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -37,7 +45,7 @@ namespace TauCeti.OneSidedBound.AdmissibleData
 
 variable {P : Parameters} {vacuumBound : NNReal} {x : ℕ}
 
-/-- The power separation of the two cutoffs gives `log x₁ ≥ 35`. -/
+/-- The power separation of the two cutoffs gives $`\log x_1 \ge 35`. -/
 private theorem thirty_five_le_log_x₁ (D : AdmissibleData P vacuumBound x) :
     35 ≤ log (D.x₁ : ℝ) := by
   have hx : (3 : ℝ) ≤ x := by linarith [D.sixty_four_le_log_b, D.log_b_le_cutoff]
@@ -47,7 +55,7 @@ private theorem thirty_five_le_log_x₁ (D : AdmissibleData P vacuumBound x) :
   push_cast at hsep
   linarith
 
-/-- The second cutoff raised to `3 * l₀ ^ 2` is at most the square root of the larger
+/-- The second cutoff raised to $`3 \cdot l_0^2` is at most the square root of the larger
 cutoff. -/
 theorem x₁_pow_l₀_le_sqrt_b (D : AdmissibleData P vacuumBound x) :
     (D.x₁ : ℝ) ^ (3 * l₀ (22 * D.e) ^ 2) ≤ √(D.b : ℝ) :=
@@ -55,8 +63,8 @@ theorem x₁_pow_l₀_le_sqrt_b (D : AdmissibleData P vacuumBound x) :
     (towerExponent_le_log_cutoff D.pow_x_le_x₁ D.exponent_le) (Nat.cast_pos.mpr D.b_pos)
     D.log_x₁_pow_le
 
-/-- For a marked-cycle step `p ^ j` with `p` at most the second cutoff and `j ≤ l₀`, the
-step-size factor in the Hecke degree condition is at most the square root of `b`. -/
+/-- For a marked-cycle step $`p^j` with {lean}`p` at most the second cutoff and $`j \le l_0`, the
+step-size factor in the Hecke degree condition is at most the square root of {name}`b`. -/
 theorem step_size_pow_le_sqrt_b (D : AdmissibleData P vacuumBound x) {p j : ℕ}
     (hp : p ≤ D.x₁) (hj : j ≤ l₀ (22 * D.e)) :
     ((p : ℝ) ^ j) ^ (3 * Nat.clog p (2 ^ D.e)) ≤ √(D.b : ℝ) :=
@@ -64,9 +72,9 @@ theorem step_size_pow_le_sqrt_b (D : AdmissibleData P vacuumBound x) {p j : ℕ}
     (clog_chainLength_le_l₀ p D.e)).trans D.x₁_pow_l₀_le_sqrt_b
 
 /-- At the marked-prime scale, the residue size and the edge interpolation cost satisfy the
-large-degree inequalities. Here `n` is the number of letters, `j` the step exponent, and `f`
-is the number of infinite places of the cyclotomic host of `D`. The rank, cutoff, and field
-bounds are consequences of `D`, not additional assumptions on the cycle. -/
+large-degree inequalities. Here {lean}`n` is the number of letters, {lean}`j` the step exponent, and
+$`f` is the number of infinite places of the cyclotomic host of {lean}`D`. The rank, cutoff, and
+field bounds are consequences of {lean}`D`, not additional assumptions on the cycle. -/
 theorem frobenius_cycle_degree_bounds (D : AdmissibleData P vacuumBound x) {p j n : ℕ}
     (hp : 3 ≤ p) (hp₁ : p ≤ D.x₁) (hj : j ≤ Nat.clog p (2 ^ D.e))
     (hlen : 2 ^ D.e ≤ j * n)

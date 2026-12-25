@@ -10,46 +10,55 @@ import Mathlib.Analysis.Complex.ReImTopology
 import Mathlib.NumberTheory.LSeries.SumCoeff
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ordered boundary limits of Dirichlet series at `s = 1`
+# Ordered boundary limits of Dirichlet series at $`s = 1`
 
-At the boundary point `s = 1` of the half-plane `1 < re s`, a Dirichlet series with coefficients
-`a : ℕ → ℂ` is studied through the ordered partial sums `∑ n ∈ Finset.Icc 1 N, a n / n`. Their
-limit, when it exists, is a conditional limit of finite cutoffs: it says nothing about
-unconditional summability at `1` or about the totalized value `LSeries a 1`. This file collects
-the basic facts about such limits that do not depend on how the limit was obtained.
+At the boundary point $`s = 1` of the half-plane $`1 < \operatorname{re} s`, a Dirichlet series with
+coefficients $`a : \mathbb{N} \to \mathbb{C}` is studied through the ordered partial sums
+$`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n`. Their limit, when it exists, is a conditional
+limit of finite cutoffs: it says nothing about unconditional summability at $`1` or about the
+totalized value {forward_lean}`LSeries a 1`. This file collects the basic facts about such limits
+that do not depend on how the limit was obtained.
 
-* **Abelian theorem.** If the ordered sums tend to `L` and the series converges absolutely on
-  `1 < σ`, then `LSeries a σ → L` as the real number `σ` decreases to `1`. The proof writes
-  `LSeries a (1 + ε)` as `ε ∫_1^∞ t ^ (-ε - 1) S(t) dt`, with `S(t)` the partial sum up to `t`,
-  using Mathlib's `LSeries_eq_mul_integral`, and averages `S(t) → L` against these weights.
-* **Uniqueness.** Consequently the ordered limit equals `F 1` for every function `F` that sums
-  the series at real `σ > 1` and satisfies `F σ → F 1` as `σ → 1⁺`, for instance any extension
-  continuous at `1`. Two continuous extensions of the series to the closed half-plane
-  `σ ≤ re s` agree there.
-* **Linearity.** Ordered limits are additive and homogeneous in the coefficients.
+* *Abelian theorem.* If the ordered sums tend to $`L` and the series converges absolutely on
+  $`1 < \sigma`, then $`\operatorname{LSeries}(a, \sigma) \to L` as the real number $`\sigma`
+  decreases to $`1`. The proof writes {forward_lean}`LSeries a (1 + ε)` as
+  $`\varepsilon \int_1^{\infty} t^{-\varepsilon - 1} S(t) dt`, with $`S(t)` the partial sum up to
+  $`t`, using Mathlib's {name}`LSeries_eq_mul_integral`, and averages $`S(t) \to L` against these
+  weights.
+* *Uniqueness.* Consequently the ordered limit equals $`F(1)` for every function $`F` that sums the
+  series at real $`\sigma > 1` and satisfies $`F \sigma \to F 1` as $`\sigma \to 1^+`, for instance
+  any extension continuous at $`1`. Two continuous extensions of the series to the closed half-plane
+  $`\sigma \le re s` agree there.
+* *Linearity.* Ordered limits are additive and homogeneous in the coefficients.
 
-Limits over real cutoffs `∑ n ≤ x` are equivalent to those over natural cutoffs by
-`TauCeti.tendsto_comp_natFloor_iff`.
+Limits over real cutoffs $`\sum_{n \le x}` are equivalent to those over natural cutoffs by
+{name}`TauCeti.tendsto_comp_natFloor_iff`.
 
 The Abelian theorem is classical (see Hardy and Riesz); its proof here follows the integral
 representation and the split of the range of integration used in Mathlib's
-`LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div`.
+{name}`LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div`.
 
 ## Main declarations
 
-* `TauCeti.LSeries.tendsto_LSeries_nhdsGT_one`: the Abelian theorem at `s = 1`.
-* `TauCeti.LSeries.eq_of_tendsto_sum_Icc_div`: the ordered limit is the boundary value of any
-  extension that is continuous at `1` along the real axis.
-* `TauCeti.LSeries.eqOn_of_LSeriesHasSum`: uniqueness of continuous extensions to a closed
+* {forward}`TauCeti.LSeries.tendsto_LSeries_nhdsGT_one`: the Abelian theorem at $`s = 1`.
+* {forward}`TauCeti.LSeries.eq_of_tendsto_sum_Icc_div`: the ordered limit is the boundary value of
+  any extension that is continuous at $`1` along the real axis.
+* {forward}`TauCeti.LSeries.eqOn_of_LSeriesHasSum`: uniqueness of continuous extensions to a closed
   half-plane.
-* `TauCeti.LSeries.tendsto_sum_Icc_div_add`, `tendsto_sum_Icc_div_smul`,
-  `tendsto_sum_Icc_div_neg`, `tendsto_sum_Icc_div_sub`: linearity of ordered limits.
+* {forward}`TauCeti.LSeries.tendsto_sum_Icc_div_add`,
+  {forward (full := TauCeti.LSeries.tendsto_sum_Icc_div_smul)}`tendsto_sum_Icc_div_smul`,
+  {forward (full := TauCeti.LSeries.tendsto_sum_Icc_div_neg)}`tendsto_sum_Icc_div_neg`,
+  {forward (full := TauCeti.LSeries.tendsto_sum_Icc_div_sub)}`tendsto_sum_Icc_div_sub`: linearity of
+  ordered limits.
 
 ## References
 
-* G. H. Hardy and M. Riesz, *The General Theory of Dirichlet's Series*, Cambridge Tracts in
+* G. H. Hardy and M. Riesz, _The General Theory of Dirichlet's Series_, Cambridge Tracts in
   Mathematics and Mathematical Physics 18, Cambridge University Press, 1915.
 -/
 
@@ -60,9 +69,10 @@ open scoped Topology
 
 namespace TauCeti.LSeries
 
-/-- **Abelian theorem for Dirichlet series at `s = 1`.** If the ordered partial sums
-`∑ n ∈ Icc 1 N, a n / n` tend to `L` and the Dirichlet series of `a` converges absolutely at
-every real `σ > 1`, then `LSeries a σ → L` as `σ` decreases to `1`. -/
+/-- *Abelian theorem for Dirichlet series at $`s = 1`.* If the ordered partial sums
+$`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` tend to {lean}`L` and the Dirichlet series of
+{lean}`a` converges absolutely at every real $`\sigma > 1`, then
+$`\operatorname{LSeries}(a, \sigma) \to L` as $`\sigma` decreases to $`1`. -/
 theorem tendsto_LSeries_nhdsGT_one {a : ℕ → ℂ} {L : ℂ}
     (hlim : Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.Icc 1 N, a n / n) atTop (𝓝 L))
     (hsum : ∀ σ : ℝ, 1 < σ → LSeriesSummable a σ) :
@@ -100,10 +110,11 @@ theorem tendsto_LSeries_nhdsGT_one {a : ℕ → ℂ} {L : ℂ}
   simp only [S]
   ring_nf
 
-/-- **Uniqueness of the ordered boundary limit.** If the ordered partial sums
-`∑ n ∈ Icc 1 N, a n / n` tend to `L`, and `F σ` is the sum of the Dirichlet series of `a` at every
-real `σ > 1` with `F σ → F 1` as `σ` decreases to `1`, then `F 1 = L`. No holomorphy of `F` and no
-bound on `a` is needed; any extension continuous at `1` from the half-plane `1 < re s` qualifies. -/
+/-- *Uniqueness of the ordered boundary limit.* If the ordered partial sums
+$`\sum_{n \in \operatorname{Icc}(1, N)} a(n) / n` tend to {lean}`L`, and $`F \sigma` is the sum of
+the Dirichlet series of {lean}`a` at every real $`\sigma > 1` with $`F \sigma \to F 1` as $`\sigma`
+decreases to $`1`, then {lean}`F 1 = L`. No holomorphy of {lean}`F` and no bound on {lean}`a` is
+needed; any extension continuous at $`1` from the half-plane {forward_lean}`1 < re s` qualifies. -/
 theorem eq_of_tendsto_sum_Icc_div {a : ℕ → ℂ} {L : ℂ} {F : ℂ → ℂ}
     (hlim : Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.Icc 1 N, a n / n) atTop (𝓝 L))
     (hF : Tendsto (fun σ : ℝ ↦ F σ) (𝓝[>] 1) (𝓝 (F 1)))
@@ -114,9 +125,9 @@ theorem eq_of_tendsto_sum_Icc_div {a : ℕ → ℂ} {L : ℂ} {F : ℂ → ℂ}
   filter_upwards [self_mem_nhdsWithin] with σ (hσ : 1 < σ)
   exact (hseries σ hσ).LSeries_eq.symm
 
-/-- **Uniqueness of boundary extensions.** Two functions continuous on the closed half-plane
-`σ ≤ re s` that both sum the Dirichlet series of `a` on the open half-plane `σ < re s` agree
-on the closed half-plane. -/
+/-- *Uniqueness of boundary extensions.* Two functions continuous on the closed half-plane
+$`\sigma \le re s` that both sum the Dirichlet series of {lean}`a` on the open half-plane
+$`\sigma < re s` agree on the closed half-plane. -/
 theorem eqOn_of_LSeriesHasSum {a : ℕ → ℂ} {σ : ℝ} {F G : ℂ → ℂ}
     (hF : ContinuousOn F {s | σ ≤ s.re}) (hG : ContinuousOn G {s | σ ≤ s.re})
     (hFa : ∀ s : ℂ, σ < s.re → LSeriesHasSum a s (F s))

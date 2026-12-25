@@ -11,17 +11,24 @@ import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.DifferentSize
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # The scale constant controls the placewise size of a different generator
 
-The fixed scale constant `Parameters.constantBound` bounds the error in the placewise
-logarithmic size of a cyclotomic different generator, uniformly through the cyclotomic tower.
+The fixed scale constant
+{name (full := TauCeti.OneSidedBound.Parameters.constantBound)}`Parameters.constantBound` bounds the
+error in the placewise logarithmic size of a cyclotomic different generator, uniformly through the
+cyclotomic tower.
 
-The normalization is that of `New.Parameters.constantBound` in
-`grh/src/New/Reduction/Data/AdmissibleData.lean` of lsernau/grh-lean (revision `72fead1`). The
+The normalization is that of
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ConstantBound")}`New.Parameters.constantBound`
+in
+[grh/src/New/Reduction/Data/AdmissibleData.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/AdmissibleData.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). The
 placewise bound uses
-`NumberField.InfinitePlace.exists_pos_apply_cyclotomic_different_generator_of_apply_eq`, which
-needs only the size of the correction `u` at the place.
+{name}`NumberField.InfinitePlace.exists_pos_apply_cyclotomic_different_generator_of_apply_eq`, which
+needs only the size of the correction $`u` at the place.
 -/
 
 public section
@@ -31,9 +38,9 @@ open scoped NNReal
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- At an infinite place `v` with `v u = 1` and `v b = √d`, the logarithmic size of the
-cyclotomic different expression `u * Φ′(ζ) * b` differs from `log (T * √d)` by at most the scale
-constant, uniformly in the tower exponent. -/
+/-- At an infinite place {lean}`v` with {lean}`v u = 1` and $`v b = \sqrt{d}`, the logarithmic size
+of the cyclotomic different expression $`u \cdot \Phi'(\zeta) \cdot b` differs from
+$`\log (T \cdot \sqrt{d})` by at most the scale constant, uniformly in the tower exponent. -/
 theorem abs_log_apply_different_sub_le_constantBound_of_apply_eq (P : Parameters) (s : ℕ)
     {E : Type*} [Field E] (v : InfinitePlace E) {ζ u b : E} (hζ : IsPrimitiveRoot ζ (P.q₁ s))
     (hu : v u = 1) (hb : v b = √(P.d : ℝ)) (vacuumBound : ℝ≥0) :
@@ -48,8 +55,8 @@ theorem abs_log_apply_different_sub_le_constantBound_of_apply_eq (P : Parameters
   exact hlog.trans (P.sum_abs_log_norm_eval_cyclotomic_derivative_le_constantBound vacuumBound)
 
 /-- At each infinite place the logarithmic size of the cyclotomic different expression
-`u * Φ′(ζ) * b`, where `u` has norm one and `b² = -d`, differs from `log (T * √d)` by at most
-the scale constant, uniformly in the tower exponent. -/
+$`u \cdot \Phi'(\zeta) \cdot b`, where {lean}`u` has norm one and $`b^2 = -d`, differs from
+$`\log (T \cdot \sqrt{d})` by at most the scale constant, uniformly in the tower exponent. -/
 theorem abs_log_apply_different_sub_le_constantBound (P : Parameters) (s : ℕ)
     {E : Type*} [Field E] [CharZero E] [IsCMField E] [Algebra.IsIntegral ℚ E]
     (v : InfinitePlace E) {ζ u b : E} (hζ : IsPrimitiveRoot ζ (P.q₁ s))

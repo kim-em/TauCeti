@@ -11,19 +11,22 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.NumberTheory.LocalField.Haar.Pi
 import TauCeti.NumberTheory.NumberField.ResidueDegree
 
+set_option doc.verso true
+
 /-!
 # Nonunit volume at the auxiliary places of a cyclotomic host
 
 For the product of completions at any subset of the primes above the auxiliary modulus,
 normalize additive Haar measure by giving the product of integer rings mass one. At most
-`b⁻⁹` of that mass consists of nonunits. The bound controls the loss when restricting
+$`b^{-9}` of that mass consists of nonunits. The bound controls the loss when restricting
 finite-place Bessel integrals to tuples of integral units.
 
-This is the estimate `New.Filling.volume_integers_diff_intUnits_le` from
-[lsernau/grh-lean, `New/Spanning/Frames/FixedLines.lean` at `72fead1`][source], using the
+This is the estimate [New.Filling.volume_integers_diff_intUnits_le][FixedLines-105] from
+[lsernau/grh-lean, New/Spanning/Frames/FixedLines.lean at 72fead1][source], using the
 bound on the number of primes in each fibre of the rational prime below a place.
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FixedLines.lean
+[FixedLines-105]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FixedLines.lean#L105
 -/
 
 public noncomputable section
@@ -67,9 +70,9 @@ private theorem card_le_b_of_forall_mem_auxiliary_modulus
       simpa only [mul_comm 4] using Nat.mul_le_mul (Nat.totient_le _) hx₁
     _ ≤ D.b := Nat.le_of_dvd D.b_pos D.order_mul_dvd_b
 
-/-- In a product of completions at distinct places above the auxiliary modulus `p₀p₁`,
+/-- In a product of completions at distinct places above the auxiliary modulus $`p_0p_1`,
 the tuples that are integral but not units of the product of integer rings have additive
-Haar volume at most `1 / b⁹`, when the product of integer rings has mass one.
+Haar volume at most $`1 / b^9`, when the product of integer rings has mass one.
 This includes any subset of the chosen places and their conjugates. -/
 theorem measure_nonunits_le_inv_pow_nine (T : Finset (HeightOneSpectrum (𝓞 E)))
     (hT : ∀ w ∈ T, ((D.p₀ * D.p₁ : ℕ) : 𝓞 E) ∈ w.asIdeal)

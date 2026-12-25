@@ -33,8 +33,8 @@ ramified at $`w` in {name}`TauCeti.GlobalNumberFields.Modulus.infinitePart` of �
 factor $`x_w`). At a complex place $`w`,
 {name}`TauCeti.LFunctions.Grossencharacter.agreesOnIdentityComponent` of χ identifies the angular
 frequency of {name}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType` of
-{name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ with $`n(\tau) - n(\operatorname{conj}(\tau))`, so
-all four archimedean quantities agree with their
+{name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ with
+$`n(\tau) - n(\operatorname{conj}(\tau))`, so all four archimedean quantities agree with their
 {name}`TauCeti.GlobalNumberFields.ContinuousInfinityType` counterparts on
 {name}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType` of
 {name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ and are independent of the
@@ -47,8 +47,8 @@ presentation modulus $`\mathfrak{m}`:
 * multiplying {forward}`TauCeti.LFunctions.Grossencharacter.harmonicFactor` of χ at
   {name}`NumberField.mixedEmbedding` K x by the archimedean components of
   {name}`TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart` of
-  {name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ clears all signs and phases on $`K^x`, leaving
-  $`\prod_w |x_w|^{P_w}` (and likewise for the unnormalized
+  {name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ clears all signs and phases on
+  $`K^x`, leaving $`\prod_w |x_w|^{P_w}` (and likewise for the unnormalized
   {name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ on $`(\mathcal{O} K)^x`).
 
 ## Main definitions

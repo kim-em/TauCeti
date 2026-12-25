@@ -9,45 +9,53 @@ public import Mathlib.Analysis.MellinTransform
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Multiplicity
 import TauCeti.Analysis.MellinTransform.Convolution
 import TauCeti.Analysis.MellinTransform.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil's quadratic form on the zeros of the Riemann zeta function
 
-For functions `g, h : ℝ → ℂ` on `(0, ∞)` with Mellin transforms `𝓜g = mellin g`, `𝓜h = mellin h`,
-Weil's form in Bombieri's normalization is the sum over the nontrivial zeros `ρ` of `ζ`, counted
-with their multiplicities `m_ρ = TauCeti.LFunctions.zetaZeroMult ρ`,
-`W(g, h) = ∑_ρ m_ρ 𝓜g(ρ) conj (𝓜h(1 - conj ρ))`.
-Weil's criterion says that the Riemann hypothesis holds exactly when `W(g, g) ≥ 0` for all smooth
-`g` with compact support in `(0, ∞)`, and Yoshida's local positivity bounds `Re W(g, g)` from
-below when the support of `g` is short.
+For functions $`g, h : \mathbb{R} \to \mathbb{C}` on $`(0, \infty)` with Mellin transforms
+$`\mathcal{M}g`, the {name}`mellin` transform of $`g`, $`\mathcal{M}h`, the {name}`mellin` transform
+of $`h`, Weil's form in Bombieri's normalization is the sum over the nontrivial zeros $`\rho` of
+$`\zeta`, counted with their multiplicities $`m_{\rho}`, the value of
+{name}`TauCeti.LFunctions.zetaZeroMult` at $`\rho`,
+$`W(g, h) = \sum_{\rho} m_{\rho}\, \mathcal{M}g(\rho)\, \operatorname{conj}(\mathcal{M}h(1 - \operatorname{conj}(\rho)))`.
+Weil's criterion says that the Riemann hypothesis holds exactly when $`W(g, g) \ge 0` for all smooth
+$`g` with compact support in $`(0, \infty)`, and Yoshida's local positivity bounds
+$`\operatorname{Re} W(g, g)` from below when the support of $`g` is short.
 
-The reflection `ρ ↦ 1 - conj ρ` in the critical line permutes the zeros with their multiplicities
-and exchanges the two transforms, so `W` is Hermitian: `conj (W(h, g)) = W(g, h)`, and `W(g, g)` is
-real. If `g` and `h` are of class `C^N` and `C^M` on `(0, ∞)` with compact closed support there and
-`N + M ≥ 2`, the Mellin transforms decay on the critical strip fast enough that the family
-defining `W(g, h)` is summable. Finally `𝓜g(s) conj (𝓜h(1 - conj s))` is the Mellin transform of the
-autocorrelation `x ↦ ∫₀^∞ conj (h t) g(xt) dt`, so `W(g, h)` is the sum over the zeros of the Mellin
-transform of a single function, the form in which it enters Weil's explicit formula.
+The reflection $`\rho \mapsto 1 - \operatorname{conj}(\rho)` in the critical line permutes the zeros
+with their multiplicities and exchanges the two transforms, so $`W` is Hermitian:
+$`\operatorname{conj}(W(h, g)) = W(g, h)`, and $`W(g, g)` is real. If $`g` and $`h` are of class
+$`C^N` and $`C^M` on $`(0, \infty)` with compact closed support there and $`N + M \ge 2`, the Mellin
+transforms decay on the critical strip fast enough that the family defining $`W(g, h)` is summable.
+Finally $`\mathcal{M}g(s)\, \operatorname{conj}(\mathcal{M}h(1 - \operatorname{conj}(s)))` is the
+Mellin transform of the autocorrelation
+$`x \mapsto \int_0^\infty \operatorname{conj}(h(t))\, g(xt)\, dt`, so $`W(g, h)` is the sum over the
+zeros of the Mellin transform of a single function, the form in which it enters Weil's explicit
+formula.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.weilForm`: Weil's form `W(g, h)`.
+* {forward}`TauCeti.LFunctions.weilForm`: Weil's form $`W(g, h)`.
 
 ## Main results
 
-* `TauCeti.LFunctions.weilForm_conj_symm`: `conj (W(h, g)) = W(g, h)`.
-* `TauCeti.LFunctions.weilForm_self_im`, `TauCeti.LFunctions.weilForm_self_ofReal_re`: `W(g, g)`
-  is real.
-* `TauCeti.LFunctions.summable_weilForm`: the family defining `W(g, h)` is summable for test
-  functions of total smoothness at least `2` with compact support in `(0, ∞)`.
-* `TauCeti.LFunctions.weilForm_eq_tsum_mellin`: `W(g, h)` is the sum over the zeros of the Mellin
-  transform of the autocorrelation of `g` against `h`.
+* {forward}`TauCeti.LFunctions.weilForm_conj_symm`: $`\operatorname{conj}(W(h, g)) = W(g, h)`.
+* {forward}`TauCeti.LFunctions.weilForm_self_im`,
+  {forward}`TauCeti.LFunctions.weilForm_self_ofReal_re`: $`W(g, g)` is real.
+* {forward}`TauCeti.LFunctions.summable_weilForm`: the family defining $`W(g, h)` is summable for
+  test functions of total smoothness at least $`2` with compact support in $`(0, \infty)`.
+* {forward}`TauCeti.LFunctions.weilForm_eq_tsum_mellin`: $`W(g, h)` is the sum over the zeros of the
+  Mellin transform of the autocorrelation of $`g` against $`h`.
 
 ## References
 
-* E. Bombieri, *Remarks on Weil's quadratic functional in the theory of prime numbers, I*,
+* E. Bombieri, _Remarks on Weil's quadratic functional in the theory of prime numbers, I_,
   Rend. Mat. Acc. Lincei s. 9 v. 11 (2000), 183–233, §3, (3.1).
-* J. C. Lagarias, *Li coefficients for automorphic L-functions*, Ann. Inst. Fourier 57 (2007),
+* J. C. Lagarias, _Li coefficients for automorphic L-functions_, Ann. Inst. Fourier 57 (2007),
   arXiv:math/0404394, (3.1).
 -/
 
@@ -58,17 +66,20 @@ open Complex ComplexConjugate Set
 namespace TauCeti.LFunctions
 
 /-- Weil's quadratic form in Bombieri's normalization:
-`W(g, h) = ∑_ρ m_ρ 𝓜g(ρ) conj (𝓜h(1 - conj ρ))`, summed over the nontrivial zeros of `ζ` with
-their multiplicities `m_ρ = zetaZeroMult ρ`, where `𝓜g = mellin g`. -/
+$`W(g, h) = \sum_{\rho} m_{\rho}\, \mathcal{M}g(\rho)\, \operatorname{conj}(\mathcal{M}h(1 - \operatorname{conj}(\rho)))`,
+summed over the nontrivial zeros of $`\zeta` with their multiplicities
+$`m_{\rho} = \operatorname{zetaZeroMult}(\rho)`, where $`\mathcal{M}g`, the {name}`mellin` transform
+of $`g`. -/
 noncomputable def weilForm (g h : ℝ → ℂ) : ℂ :=
   ∑' ρ : ℂ, (zetaZeroMult ρ : ℂ) * (mellin g ρ * conj (mellin h (1 - conj ρ)))
 
-/-- Unfolding of `weilForm`. -/
+/-- Unfolding of {name}`weilForm`. -/
 theorem weilForm_def (g h : ℝ → ℂ) :
     weilForm g h = ∑' ρ : ℂ, (zetaZeroMult ρ : ℂ) * (mellin g ρ * conj (mellin h (1 - conj ρ))) :=
   (rfl)
 
-/-- Weil's form is Hermitian: `conj (W(h, g)) = W(g, h)`, for all `g` and `h`. -/
+/-- Weil's form is Hermitian: $`\operatorname{conj}(W(h, g)) = W(g, h)`, for all {lean}`g` and
+{lean}`h`. -/
 @[simp]
 theorem weilForm_conj_symm (g h : ℝ → ℂ) : conj (weilForm h g) = weilForm g h := by
   have h := tsum_zetaZeroMult_smul_one_sub_conj fun ρ ↦ mellin g ρ * conj (mellin h (1 - conj ρ))
@@ -78,19 +89,19 @@ theorem weilForm_conj_symm (g h : ℝ → ℂ) : conj (weilForm h g) = weilForm 
   simp only [map_mul, map_natCast, conj_conj, map_sub, map_one, sub_sub_cancel]
   ring
 
-/-- The diagonal value `W(g, g)` of Weil's form is real. -/
+/-- The diagonal value $`W(g, g)` of Weil's form is real. -/
 @[simp]
 theorem weilForm_self_im (g : ℝ → ℂ) : (weilForm g g).im = 0 :=
   conj_eq_iff_im.mp (weilForm_conj_symm g g)
 
-/-- The diagonal value `W(g, g)` of Weil's form is the real number `Re W(g, g)`. -/
+/-- The diagonal value $`W(g, g)` of Weil's form is the real number $`\operatorname{Re} W(g, g)`. -/
 theorem weilForm_self_ofReal_re (g : ℝ → ℂ) : ((weilForm g g).re : ℂ) = weilForm g g :=
   conj_eq_iff_re.mp (weilForm_conj_symm g g)
 
-/-- The family defining Weil's form `W(g, h)` is summable when `g` and `h` are of class `C^N` and
-`C^M` on `(0, ∞)`, `N + M ≥ 2`, and the positive closed supports `tsupport g ∩ Ioi 0` and
-`tsupport h ∩ Ioi 0` are compact. This covers smooth `g` and `h` with compact support in
-`(0, ∞)`. -/
+/-- The family defining Weil's form $`W(g, h)` is summable when {lean}`g` and {lean}`h` are of class
+$`C^N` and $`C^M` on $`(0, \infty)`, $`N + M \ge 2`, and the positive closed supports
+{lean}`tsupport g ∩ Ioi 0` and {lean}`tsupport h ∩ Ioi 0` are compact. This covers smooth {lean}`g`
+and {lean}`h` with compact support in $`(0, \infty)`. -/
 theorem summable_weilForm {g h : ℝ → ℂ} {N M : ℕ} (hNM : 2 ≤ N + M)
     (hg : ContDiffOn ℝ N g (Ioi 0)) (hgc : IsCompact (tsupport g ∩ Ioi 0))
     (hh : ContDiffOn ℝ M h (Ioi 0)) (hhc : IsCompact (tsupport h ∩ Ioi 0)) :
@@ -124,9 +135,9 @@ theorem summable_weilForm {g h : ℝ → ℂ} {N M : ℕ} (hNM : 2 ≤ N + M)
     _ ≤ zetaZeroMult ρ * (Cg * Ch) := by gcongr
     _ = _ := by ring
 
-/-- Weil's form `W(g, h)` is the sum over the zeros of the Mellin transform of the autocorrelation
-`x ↦ ∫₀^∞ conj (h t) g(xt) dt`, provided the Mellin transforms of `g` and `h` converge absolutely
-on the open critical strip. -/
+/-- Weil's form $`W(g, h)` is the sum over the zeros of the Mellin transform of the autocorrelation
+$`x \mapsto \int_0^\infty \operatorname{conj}(h(t))\, g(xt)\, dt`, provided the Mellin transforms of
+{lean}`g` and {lean}`h` converge absolutely on the open critical strip. -/
 theorem weilForm_eq_tsum_mellin {g h : ℝ → ℂ}
     (hg : ∀ s : ℂ, s.re ∈ Ioo 0 1 → MellinConvergent g s)
     (hh : ∀ s : ℂ, s.re ∈ Ioo 0 1 → MellinConvergent h s) :

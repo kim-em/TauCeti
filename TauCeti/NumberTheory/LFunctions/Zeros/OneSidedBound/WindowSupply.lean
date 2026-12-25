@@ -11,16 +11,20 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogarithmicWindows.PolynomialModulus
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.LogarithmicWindow
 
+set_option doc.verso true
+
 /-!
 # Prime windows at the one-sided prime-sum scales
 
-For `ε > 0` and all sufficiently large cutoffs `x`, the prime-window theorem supplies primes
-congruent to `1` modulo `q₂(s)²` in windows of width `x ^ (ε / 6)` with nonnegative,
-polynomially bounded starts. This is uniform in `s` satisfying `q₂(s) ≤ x ^ (33 * (q₀ * d))`,
-both for the auxiliary prime pair and for the level prime.
+For $`\varepsilon > 0` and all sufficiently large cutoffs $`x`, the prime-window theorem supplies
+primes congruent to $`1` modulo $`q_2(s)^2` in windows of width $`x^{\varepsilon / 6}` with
+nonnegative, polynomially bounded starts. This is uniform in $`s` satisfying
+$`q_2(s) \le x^{33 \cdot (q_0 \cdot d)}`, both for the auxiliary prime pair and for the level prime.
 
-The width and modulus are those in `New.Parameters.IsLargeScale.exists_isAdmissibleData`
-in `grh/src/New/Reduction/Data/Existence.lean` of lsernau/grh-lean at `72fead1`.
+The width and modulus are those in the source's existence lemma for admissible data of large-scale
+parameters in
+[grh/src/New/Reduction/Data/Existence.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/Existence.lean)
+of lsernau/grh-lean at [commit 72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -29,9 +33,10 @@ open Filter Real Set
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- For `ε > 0` and all sufficiently large cutoffs `x`, if `q₂(s) ≤ x ^ (33 * (q₀ * d))`,
-there is a prime `1 mod q₂(s)²` in every logarithmic window of width `x ^ (ε / 6)` whose
-nonnegative start is at most the `B`-th power of the width. The threshold is uniform in `s`. -/
+/-- For $`\varepsilon > 0` and all sufficiently large cutoffs $`x`, if
+$`q_2(s) \le x^{33 \cdot (q_0 \cdot d)}`, there is a prime $`1 \bmod q_2(s)^2` in every logarithmic
+window of width $`x^{\varepsilon / 6}` whose nonnegative start is at most the {lean}`B`-th power of
+the width. The threshold is uniform in $`s`. -/
 theorem eventually_exists_prime_log_mem_Icc_modEq_one (P : Parameters) {ε : ℝ} (hε : 0 < ε)
     (B : ℕ) :
     ∀ᶠ x : ℕ in atTop, ∀ s : ℕ, P.q₂ s ≤ x ^ (33 * (P.q₀ * P.d)) →

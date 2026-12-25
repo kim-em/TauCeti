@@ -10,62 +10,71 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Ideal
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.UnitaryWeight
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive Euler factors and central values of Hecke characters
 
-Let `η` be a Hecke character of a number field `K` and `ϖ_v` a uniformizer of `K_v` at each
-finite place `v`. The **primitive Euler factor** of `η` at `v` is
+Let $`\eta` be a Hecke character of a number field $`K` and $`\varpi_v` a uniformizer of $`K_v` at
+each finite place $`v`. The *primitive Euler factor* of $`\eta` at $`v` is
 
-`(1 - η(ϖ_v) N(v) ^ (-s))⁻¹` if `η` is unramified at `v`, and `1` otherwise,
+$`(1 - \eta(\varpi_v) N(v)^{-s})^{-1}` if $`\eta` is unramified at $`v`, and $`1` otherwise,
 
-where `η(ϖ_v)` is the component of `η` at `v` evaluated on `ϖ_v`. At an unramified place this
-value does not depend on the uniformizer, and it is the value of the ideal character of `η` at the
-prime `v`. The Euler factors at the ramified places are `1`: their product is the Euler product of
-the primitive `L`-function `L(η, s) = ∑_a η(a) N(a) ^ (-s)`, summed over the integral ideals prime
-to the conductor.
+where $`\eta(\varpi_v)` is the component of $`\eta` at $`v` evaluated on $`\varpi_v`. At an
+unramified place this value does not depend on the uniformizer, and it is the value of the ideal
+character of $`\eta` at the prime $`v`. The Euler factors at the ramified places are $`1`: their
+product is the Euler product of the primitive $`L`-function
+$`L(\eta, s) = \sum_a \eta(a) N(a)^{-s}`, summed over the integral ideals prime to the conductor.
 
-If `|η| = ‖·‖ ^ σ` (`σ` is the shift of `η`), then `|η(ϖ_v)| = N(v) ^ (-σ)`. Writing
-`η = η_u ‖·‖ ^ σ` with `η_u` unitary, the Euler factor at `v` is the factor
-`(1 - η_u(v) N(v) ^ (-(s + σ)))⁻¹` of the Euler product of the unitary ideal weight of `η` at
-`s + σ`. Hence the Euler product converges unconditionally, to a nonzero value, on the
-half-plane `Re s > 1 - σ`.
+If $`|\eta| = \|\cdot\|^{\sigma}` ($`\sigma` is the shift of $`\eta`), then
+$`|\eta(\varpi_v)| = N(v)^{-\sigma}`. Writing $`\eta = \eta_u \|\cdot\|^{\sigma}` with $`\eta_u`
+unitary, the Euler factor at $`v` is the factor $`(1 - \eta_u(v) N(v)^{-(s + \sigma)})^{-1}` of the
+Euler product of the unitary ideal weight of $`\eta` at $`s + \sigma`. Hence the Euler product
+converges unconditionally, to a nonzero value, on the half-plane
+$`\operatorname{Re} s > 1 - \sigma`.
 
-We say that `η` **has central value** `z` (for the family `ϖ`) when some entire function agrees
-with the product of the Euler factors on `Re s > 3/2` and takes the value `z` at `1`. The
-predicate is stated for every `η` and every family `ϖ`. Because an entire function is determined
-by its values on an open set, such a `z` is unique. It is the central value `L(η, 1)` when the
-`ϖ_v` are uniformizers and `η` has weight one, i.e. shift `σ = -1/2`, as for the character of a
-CM elliptic curve or its twists by characters of finite order: then the Euler product converges
-for `Re s > 3/2`, the central point is `s = 1`, and `z` is the value at `1` of the analytic
-continuation of `L(η, s)`, when that continuation exists.
+We say that $`\eta` *has central value* $`z` (for the family $`\varpi`) when some entire function
+agrees with the product of the Euler factors on $`\operatorname{Re} s > 3/2` and takes the value
+$`z` at $`1`. The predicate is stated for every $`\eta` and every family $`\varpi`. Because an
+entire function is determined by its values on an open set, such a $`z` is unique. It is the central
+value $`L(\eta, 1)` when the $`\varpi_v` are uniformizers and $`\eta` has weight one, i.e. shift
+$`\sigma = -1/2`, as for the character of a CM elliptic curve or its twists by characters of finite
+order: then the Euler product converges for $`\operatorname{Re} s > 3/2`, the central point is
+$`s = 1`, and $`z` is the value at $`1` of the analytic continuation of $`L(\eta, s)`, when that
+continuation exists.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.eulerFactor η ϖ v s`: the primitive Euler factor of
-  `η` at `v`, computed with the uniformizers `ϖ`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.HasCentralValue η ϖ z`: the product of the Euler
-  factors of `η` agrees on `Re s > 3/2` with an entire function with value `z` at `s = 1`; for
-  uniformizers and `η` of weight one, `z` is the central value `L(η, 1)`.
+* {forward_lean (ns := TauCeti.GlobalNumberFields.HeckeCharacter)}`eulerFactor η ϖ v s`: the
+  primitive Euler factor of $`\eta` at $`v`, computed with the uniformizers $`\varpi`.
+* {forward_lean (ns := TauCeti.GlobalNumberFields.HeckeCharacter)}`HasCentralValue η ϖ z`: the
+  product of the Euler factors of $`\eta` agrees on $`\operatorname{Re} s > 3/2` with an entire
+  function with value $`z` at $`s = 1`; for uniformizers and $`\eta` of weight one, $`z` is the
+  central value $`L(\eta, 1)`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.eulerFactor_congr`: at each place, the Euler factor
-  depends on the uniformizer only through its valuation.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.eulerFactor_eq_idealCharacter`: at an unramified
-  prime the Euler factor is `(1 - η(v) N(v) ^ (-s))⁻¹` for the ideal value `η(v)`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.hasProd_eulerFactor`: the Euler product converges
-  for `Re s > 1 - σ`, to the Euler product of the unitary ideal weight of `η` at `s + σ`, and
-  `TauCeti.GlobalNumberFields.HeckeCharacter.tprod_eulerFactor_ne_zero`: its value is nonzero.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.HasCentralValue.unique`: the central value is
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.eulerFactor_congr`: at each place, the Euler
+  factor depends on the uniformizer only through its valuation.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.eulerFactor_eq_idealCharacter`: at an
+  unramified prime the Euler factor is $`(1 - \eta(v) N(v)^{-s})^{-1}` for the ideal value
+  $`\eta(v)`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.hasProd_eulerFactor`: the Euler product
+  converges for $`\operatorname{Re} s > 1 - \sigma`, to the Euler product of the unitary ideal
+  weight of $`\eta` at $`s + \sigma`, and
+  {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.tprod_eulerFactor_ne_zero`: its value is
+  nonzero.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.HasCentralValue.unique`: the central value is
   unique.
 
 ## References
 
-* D. E. Rohrlich, *On L-functions of elliptic curves and anticyclotomic towers*, Invent. Math. 75
+* D. E. Rohrlich, _On L-functions of elliptic curves and anticyclotomic towers_, Invent. Math. 75
   (1984), 383–408, §1.
-* H. Jia, *On L-functions of Hecke characters and anticyclotomic towers*, arXiv:2412.05867, §1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §8.
+* H. Jia, _On L-functions of Hecke characters and anticyclotomic towers_, arXiv:2412.05867, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §8.
 -/
 
 public section
@@ -80,11 +89,12 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Euler factors -/
 
-/-- **The primitive Euler factor** of a Hecke character `η` at the finite place `v`, computed
-with the family `ϖ` of local elements, meant to be uniformizers: `(1 - η(ϖ_v) N(v) ^ (-s))⁻¹`
-when `η` is unramified at `v`, and `1` when `η` is ramified at `v`. For uniformizers, its value
-at an unramified place is `(1 - η(v) N(v) ^ (-s))⁻¹` for the ideal value `η(v)`
-(`eulerFactor_eq_idealCharacter`). -/
+/-- *The primitive Euler factor* of a Hecke character {lean}`η` at the finite place {lean}`v`,
+computed with the family {lean}`ϖ` of local elements, meant to be uniformizers:
+$`(1 - \eta(\varpi_v) N(v)^{-s})^{-1}` when {lean}`η` is unramified at {lean}`v`, and $`1` when
+{lean}`η` is ramified at {lean}`v`. For uniformizers, its value at an unramified place is
+$`(1 - \eta(v) N(v)^{-s})^{-1}` for the ideal value $`\eta(v)`
+({forward}`eulerFactor_eq_idealCharacter`). -/
 def eulerFactor (η : HeckeCharacter K) (ϖ : (v : HeightOneSpectrum (𝓞 K)) → (v.adicCompletion K)ˣ)
     (v : HeightOneSpectrum (𝓞 K)) (s : ℂ) : ℂ :=
   if η.conductorExponent v = 0 then
@@ -100,19 +110,19 @@ theorem eulerFactor_of_conductorExponent_eq_zero (hv : η.conductorExponent v = 
       (1 - (η.finiteComponent v (ϖ v) : ℂ) * (v.asIdeal.absNorm : ℂ) ^ (-s))⁻¹ := by
   simp [eulerFactor, hv]
 
-/-- The Euler factor at a ramified place is `1`. -/
+/-- The Euler factor at a ramified place is $`1`. -/
 @[simp]
 theorem eulerFactor_of_conductorExponent_ne_zero (hv : η.conductorExponent v ≠ 0) :
     η.eulerFactor ϖ v s = 1 := by
   simp [eulerFactor, hv]
 
-/-- The Euler factor at a place dividing the finite conductor is `1`. -/
+/-- The Euler factor at a place dividing the finite conductor is $`1`. -/
 theorem eulerFactor_of_dvd_finiteConductor (hv : v.asIdeal ∣ η.finiteConductor) :
     η.eulerFactor ϖ v s = 1 :=
   eulerFactor_of_conductorExponent_ne_zero ((η.dvd_finiteConductor_iff v).mp hv)
 
-/-- **Independence of the uniformizer**: the Euler factor at `v` depends on `ϖ_v` only through its
-valuation. In particular any two uniformizers give the same Euler factor. -/
+/-- *Independence of the uniformizer*: the Euler factor at {lean}`v` depends on $`\varpi_v` only
+through its valuation. In particular any two uniformizers give the same Euler factor. -/
 theorem eulerFactor_congr
     (h : Valued.v (ϖ v : v.adicCompletion K) = Valued.v (ϖ' v : v.adicCompletion K)) :
     η.eulerFactor ϖ v s = η.eulerFactor ϖ' v s := by
@@ -121,9 +131,9 @@ theorem eulerFactor_congr
       η.finiteComponent_eq_of_valued_eq hv h]
   · rw [eulerFactor_of_conductorExponent_ne_zero hv, eulerFactor_of_conductorExponent_ne_zero hv]
 
-/-- **The Euler factor through the ideal character**: at a prime `v` not dividing the finite
-conductor and a uniformizer `ϖ_v`, the Euler factor is `(1 - η(v) N(v) ^ (-s))⁻¹`, where `η(v)` is
-the value of the ideal character of `η` at `v`. -/
+/-- *The Euler factor through the ideal character*: at a prime {lean}`v` not dividing the finite
+conductor and a uniformizer $`\varpi_v`, the Euler factor is $`(1 - \eta(v) N(v)^{-s})^{-1}`, where
+$`\eta(v)` is the value of the ideal character of {lean}`η` at {lean}`v`. -/
 theorem eulerFactor_eq_idealCharacter
     (hϖ : Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (I : idealsPrimeTo η.conductorModulus)
@@ -134,9 +144,10 @@ theorem eulerFactor_eq_idealCharacter
   rw [η.mem_support_conductorModulus_iff, not_not] at hv
   rw [eulerFactor_of_conductorExponent_eq_zero hv, η.idealCharacter_apply_prime I v hI _ hϖ]
 
-/-- **The Euler factor through the unitary ideal weight**: for a uniformizer `ϖ_v`, the Euler
-factor at every place is `(1 - η_u(v) N(v) ^ (-(s + σ)))⁻¹`, where `η_u(v)` is the unitary ideal
-weight of `η` at `v` and `σ` is the shift of `η`. At a ramified place both sides are `1`. -/
+/-- *The Euler factor through the unitary ideal weight*: for a uniformizer $`\varpi_v`, the Euler
+factor at every place is $`(1 - \eta_u(v) N(v)^{-(s + \sigma)})^{-1}`, where $`\eta_u(v)` is the
+unitary ideal weight of {lean}`η` at {lean}`v` and $`\sigma` is the shift of {lean}`η`. At a
+ramified place both sides are $`1`. -/
 theorem eulerFactor_eq_unitaryIdealWeight
     (hϖ : Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1)) (s : ℂ) :
     η.eulerFactor ϖ v s = (1 - η.unitaryIdealWeight.val v.asIdeal /
@@ -153,8 +164,9 @@ theorem eulerFactor_eq_unitaryIdealWeight
     congr 4
     ring
 
-/-- **The Euler factors do not vanish** for a uniformizer `ϖ_v` and `Re s > -σ`, where `σ` is the
-shift of `η`: there `|η(ϖ_v) N(v) ^ (-s)| = N(v) ^ (-(Re s + σ)) < 1`. -/
+/-- *The Euler factors do not vanish* for a uniformizer $`\varpi_v` and
+$`\operatorname{Re} s > -\sigma`, where $`\sigma` is the shift of {lean}`η`: there
+$`|\eta(\varpi_v) N(v)^{-s}| = N(v)^{-(\operatorname{Re} s + \sigma)} < 1`. -/
 theorem eulerFactor_ne_zero (hϖ : Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (hs : 0 < s.re + η.shift) : η.eulerFactor ϖ v s ≠ 0 := by
   rw [eulerFactor_eq_unitaryIdealWeight hϖ, ne_eq, inv_eq_zero, sub_eq_zero]
@@ -171,9 +183,10 @@ theorem eulerFactor_ne_zero (hϖ : Valued.v (ϖ v : v.adicCompletion K) = WithZe
   rw [← h, norm_one] at hlt
   exact lt_irrefl _ hlt
 
-/-- **The Euler product converges.** For uniformizers `ϖ` and `Re s > 1 - σ`, where `σ` is the
-shift of `η`, the product of the Euler factors of `η` converges unconditionally to the Euler
-product of the unitary ideal weight of `η` at `s + σ`. -/
+/-- *The Euler product converges.* For uniformizers {lean}`ϖ` and
+$`\operatorname{Re} s > 1 - \sigma`, where $`\sigma` is the shift of {lean}`η`, the product of the
+Euler factors of {lean}`η` converges unconditionally to the Euler product of the unitary ideal
+weight of {lean}`η` at $`s + \sigma`. -/
 theorem hasProd_eulerFactor (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (hs : 1 < s.re + η.shift) :
     HasProd (fun v ↦ η.eulerFactor ϖ v s)
@@ -184,15 +197,15 @@ theorem hasProd_eulerFactor (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) =
   rwa [show (fun v ↦ η.eulerFactor ϖ v s) = _ from
     funext fun v ↦ eulerFactor_eq_unitaryIdealWeight (hϖ v) s]
 
-/-- For uniformizers `ϖ` and `Re s > 1 - σ`, where `σ` is the shift of `η`, the Euler factors of
-`η` are multipliable. -/
+/-- For uniformizers {lean}`ϖ` and $`\operatorname{Re} s > 1 - \sigma`, where $`\sigma` is the shift
+of {lean}`η`, the Euler factors of {lean}`η` are multipliable. -/
 theorem multipliable_eulerFactor
     (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (hs : 1 < s.re + η.shift) : Multipliable fun v ↦ η.eulerFactor ϖ v s :=
   (hasProd_eulerFactor hϖ hs).multipliable
 
-/-- **The Euler product does not vanish** for uniformizers `ϖ` and `Re s > 1 - σ`, where `σ` is
-the shift of `η`. -/
+/-- *The Euler product does not vanish* for uniformizers {lean}`ϖ` and
+$`\operatorname{Re} s > 1 - \sigma`, where $`\sigma` is the shift of {lean}`η`. -/
 theorem tprod_eulerFactor_ne_zero
     (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (hs : 1 < s.re + η.shift) : ∏' v, η.eulerFactor ϖ v s ≠ 0 := by
@@ -202,26 +215,28 @@ theorem tprod_eulerFactor_ne_zero
 
 /-! ### Central values -/
 
-/-- **`η` has central value `z`** for the family `ϖ`: some entire function `F` is the product of
-the Euler factors `η.eulerFactor ϖ v s` on the half-plane `Re s > 3/2`, and `F 1 = z`. Such a `z`
-is unique (`HasCentralValue.unique`). The predicate is defined for every `η` and `ϖ`; it describes
-the central value `L(η, 1)` when the `ϖ_v` are uniformizers and `η` has weight one (shift
-`-1/2`), since then the product converges on `Re s > 3/2` (`hasProd_eulerFactor`) and `s = 1` is
-the central point. -/
+/-- *{lean}`η` has central value {lean}`z`* for the family {lean}`ϖ`: some entire function $`F` is
+the product of the Euler factors {lean}`fun v s => η.eulerFactor ϖ v s` on the half-plane
+$`\operatorname{Re} s > 3/2`, and $`F(1) = z`. Such a {lean}`z` is unique
+({forward}`HasCentralValue.unique`). The predicate is defined for every {lean}`η` and {lean}`ϖ`; it
+describes the central value $`L(\eta, 1)` when the $`\varpi_v` are uniformizers and {lean}`η` has
+weight one (shift $`-1/2`), since then the product converges on $`\operatorname{Re} s > 3/2`
+({name}`hasProd_eulerFactor`) and $`s = 1` is the central point. -/
 def HasCentralValue (η : HeckeCharacter K)
     (ϖ : (v : HeightOneSpectrum (𝓞 K)) → (v.adicCompletion K)ˣ) (z : ℂ) : Prop :=
   ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
     (∀ s : ℂ, 3 / 2 < s.re → HasProd (fun v ↦ η.eulerFactor ϖ v s) (F s)) ∧ F 1 = z
 
-/-- The defining property of `HasCentralValue`. -/
+/-- The defining property of {name}`HasCentralValue`. -/
 theorem hasCentralValue_iff {z : ℂ} :
     η.HasCentralValue ϖ z ↔ ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
       (∀ s : ℂ, 3 / 2 < s.re → HasProd (fun v ↦ η.eulerFactor ϖ v s) (F s)) ∧ F 1 = z :=
   Iff.rfl
 
-/-- **Uniqueness of the central value.** Two entire functions that both equal the product of the
-Euler factors on the open half-plane `Re s > 3/2` coincide everywhere, by the identity theorem, so
-they have the same value at `1`. This holds for every `η` and every family `ϖ`. -/
+/-- *Uniqueness of the central value.* Two entire functions that both equal the product of the Euler
+factors on the open half-plane $`\operatorname{Re} s > 3/2` coincide everywhere, by the identity
+theorem, so they have the same value at $`1`. This holds for every {lean}`η` and every family
+{lean}`ϖ`. -/
 theorem HasCentralValue.unique {z z' : ℂ} (hz : η.HasCentralValue ϖ z)
     (hz' : η.HasCentralValue ϖ z') : z = z' := by
   obtain ⟨F, hF, hFprod, rfl⟩ := hasCentralValue_iff.mp hz
@@ -234,9 +249,9 @@ theorem HasCentralValue.unique {z z' : ℂ} (hz : η.HasCentralValue ϖ z)
     (fun s _ ↦ hG.analyticAt s) hEq
   exact congrFun hFG 1
 
-/-- **The central value does not depend on the uniformizers**: if `ϖ_v` and `ϖ'_v` have the same
-valuation at every place, for instance if both are uniformizers, then `η` has the same central
-values for `ϖ` and `ϖ'`. -/
+/-- *The central value does not depend on the uniformizers*: if $`\varpi_v` and $`\varpi'_v` have
+the same valuation at every place, for instance if both are uniformizers, then {lean}`η` has the
+same central values for {lean}`ϖ` and {lean}`ϖ'`. -/
 theorem hasCentralValue_congr
     (h : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = Valued.v (ϖ' v : v.adicCompletion K))
     {z : ℂ} : η.HasCentralValue ϖ z ↔ η.HasCentralValue ϖ' z := by

@@ -8,44 +8,59 @@ module
 public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 public import TauCeti.MeasureTheory.Measure.PiWithDensity
 public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haar measures of the archimedean parameters and of the norm-one hypersurface
 
 Hecke's integral representation of a partial zeta function integrates a theta series against the
-multiplicative Haar measure `dy / y` of the positive archimedean parameters `y = (y_w)_w` of a
-number field `K`, and then splits off the norm `t = N(y)` as a radial coordinate, along
-`y = x t^(1/n)` with `x` on the norm-one hypersurface `S` and `n = [K : ℚ]`. This file constructs
-the measures of that decomposition:
+multiplicative Haar measure $`dy / y` of the positive archimedean parameters $`y = (y_w)_w` of a
+number field $`K`, and then splits off the norm $`t = N(y)` as a radial coordinate, along
+$`y = x t^{1/n}` with $`x` on the norm-one hypersurface $`S` and $`n = [K : \mathbb{Q}]`. This file
+constructs the measures of that decomposition:
 
-* `archHaar K` is `dy / y = ∏_w dy_w / y_w`, the product over the infinite places of the measure
-  `TauCeti.multHaar = dt / t` of `(0, ∞)`; it is Lebesgue measure on the positive orthant with
-  density `∏_w y_w⁻¹` (`archHaar_eq_withDensity`), and it is invariant under the dilations
-  `y ↦ c y`, `c > 0` (`map_archHaar_smul`), as well as independent positive dilations
-  (`map_archHaar_mul_left`), coordinatewise inversion (`map_archHaar_inv`) and the action of the
-  units (`map_archHaar_unitScale`, `measurePreserving_unitScale`).
-* `surfaceHaar K` is the measure `d*x` on `S` induced by the product-over-places normalization of
-  `dy / y`: the mass of `A ⊆ S` is the `dy / y`-mass of the parameters with surface part in `A`
-  and norm in `[1, e]` (`surfaceHaar_apply`). It is σ-finite, and a bounded set of parameters
-  meets `S` in a set of finite mass (`surfaceHaar_preimage_lt_top`). Neukirch's canonical surface
-  measure is `2 ^ r₂` times `surfaceHaar K`.
-* `archHaar_eq_map`: `dy / y` is the image of the product measure `d*x × dt / t` under
-  `(x, t) ↦ x t^(1/n)`. The corresponding rectangle-mass formula is
-  `archHaar_surfacePart_preimage_inter`, allowing any measurable radial shell.
+* {forward}`TauCeti.LFunctions.archHaar` of $`K` is $`dy / y = \prod_w dy_w / y_w`, the product over
+  the infinite places of the measure {name}`TauCeti.multHaar` $`= dt / t` of $`(0, \infty)`; it is
+  Lebesgue measure on the positive orthant with density $`\prod_w y_w^{-1}`
+  ({forward (full := TauCeti.LFunctions.archHaar_eq_withDensity)}`archHaar_eq_withDensity`), and it
+  is invariant under the dilations $`y \mapsto c y`, $`c > 0`
+  ({forward (full := TauCeti.LFunctions.map_archHaar_smul)}`map_archHaar_smul`), as well as
+  independent positive dilations
+  ({forward (full := TauCeti.LFunctions.map_archHaar_mul_left)}`map_archHaar_mul_left`),
+  coordinatewise inversion
+  ({forward (full := TauCeti.LFunctions.map_archHaar_inv)}`map_archHaar_inv`) and the action of the
+  units ({forward (full := TauCeti.LFunctions.map_archHaar_unitScale)}`map_archHaar_unitScale`,
+  {forward (full := TauCeti.LFunctions.measurePreserving_unitScale)}`measurePreserving_unitScale`).
+* {forward}`TauCeti.LFunctions.surfaceHaar` of $`K` is the measure $`d\cdot x` on $`S` induced by
+  the product-over-places normalization of $`dy / y`: the mass of $`A \subseteq S` is the
+  $`dy / y`-mass of the parameters with surface part in $`A` and norm in $`[1, e]`
+  ({forward (full := TauCeti.LFunctions.surfaceHaar_apply)}`surfaceHaar_apply`). It is σ-finite, and
+  a bounded set of parameters meets $`S` in a set of finite mass
+  ({forward (full := TauCeti.LFunctions.surfaceHaar_preimage_lt_top)}`surfaceHaar_preimage_lt_top`).
+  Neukirch's canonical surface measure is $`2^r_2` times {forward}`TauCeti.LFunctions.surfaceHaar`
+  of $`K`.
+* {forward (full := TauCeti.LFunctions.archHaar_eq_map)}`archHaar_eq_map`: $`dy / y` is the image of
+  the product measure $`d\cdot x \times dt / t` under $`(x, t) \mapsto x t^{1/n}`. The corresponding
+  rectangle-mass formula is
+  {forward (full := TauCeti.LFunctions.archHaar_surfacePart_preimage_inter)}`archHaar_surfacePart_preimage_inter`,
+  allowing any measurable radial shell.
 
-The proof of the decomposition fixes a measurable `A ⊆ S` and pushes `dy / y`, restricted to the
-parameters with surface part in `A`, forward along the norm. The dilations of `y` move the norm by
-any factor `c > 0` and fix the surface part, so this image measure is invariant under the
-dilations of `(0, ∞)`. It is therefore its mass on `[1, e]`, which is the `d*x`-mass of `A`,
-times `dt / t` (`TauCeti.eq_smul_multHaar`), as soon as that mass is finite, and σ-finiteness of
-`d*x` removes the finiteness assumption.
+The proof of the decomposition fixes a measurable $`A \subseteq S` and pushes $`dy / y`, restricted
+to the parameters with surface part in $`A`, forward along the norm. The dilations of $`y` move the
+norm by any factor $`c > 0` and fix the surface part, so this image measure is invariant under the
+dilations of $`(0, \infty)`. It is therefore its mass on $`[1, e]`, which is the $`d\cdot x`-mass of
+$`A`, times $`dt / t` ({name}`TauCeti.eq_smul_multHaar`), as soon as that mass is finite, and
+σ-finiteness of $`d\cdot x` removes the finiteness assumption.
 
-⚠ The measure is the product over places: Neukirch's canonical `dy / y` carries the factor
-`e_𝔭 = 2` at each complex place and is `2 ^ r₂` times `archHaar K`.
+⚠ The measure is the product over places: Neukirch's canonical $`dy / y` carries the factor
+$`e_{\mathfrak{p}} = 2` at each complex place and is $`2^r_2` times
+{forward}`TauCeti.LFunctions.archHaar` of $`K`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 -/
 
 public section
@@ -61,22 +76,22 @@ variable {K : Type*} [Field K] [NumberField K]
 /-! ### The multiplicative Haar measure of the parameters -/
 
 variable (K) in
-/-- The multiplicative Haar measure `dy / y = ∏_w dy_w / y_w` of the positive archimedean
-parameters: the product over the infinite places of `dt / t`. ⚠ It is the product over places;
-Neukirch's canonical `dy / y` carries the factor `e_𝔭 = 2` at each complex place and is `2 ^ r₂`
-times this one. -/
+/-- The multiplicative Haar measure $`dy / y = \prod_w dy_w / y_w` of the positive archimedean
+parameters: the product over the infinite places of $`dt / t`. ⚠ It is the product over places;
+Neukirch's canonical $`dy / y` carries the factor $`e_{\mathfrak{p}} = 2` at each complex place and
+is $`2^r_2` times this one. -/
 def archHaar : Measure (realSpace K) :=
   Measure.pi fun _ ↦ multHaar
 
 variable (K) in
-/-- The defining formula of `dy / y`, as the product over the infinite places of `dt / t`. -/
+/-- The defining formula of $`dy / y`, as the product over the infinite places of $`dt / t`. -/
 theorem archHaar_def : archHaar K = Measure.pi fun _ ↦ multHaar := (rfl)
 
 instance : SigmaFinite (archHaar K) := by
   rw [archHaar_def]
   infer_instance
 
-/-- `dy / y` is Lebesgue measure on the positive orthant with density `∏_w y_w⁻¹`. -/
+/-- $`dy / y` is Lebesgue measure on the positive orthant with density $`\prod_w y_w^{-1}`. -/
 theorem archHaar_eq_withDensity :
     archHaar K = (volume.restrict {y : realSpace K | ∀ w, 0 < y w}).withDensity
       fun y ↦ ENNReal.ofReal (∏ w, (y w)⁻¹) := by
@@ -91,14 +106,14 @@ theorem archHaar_eq_withDensity :
   filter_upwards [ae_restrict_mem hPmeas] with y hy
   exact (ENNReal.ofReal_prod_of_nonneg fun w _ ↦ (inv_pos.mpr (hy w)).le).symm
 
-/-- `dy / y` is concentrated on the positive orthant. -/
+/-- $`dy / y` is concentrated on the positive orthant. -/
 theorem ae_archHaar_pos : ∀ᵐ y ∂archHaar K, ∀ w, 0 < y w := by
   refine ae_all_iff.mpr fun w ↦ ae_iff.mpr ?_
   simp only [not_lt]
   exact pi_eval_preimage_null (μ := fun _ : InfinitePlace K ↦ multHaar) (i := w)
     multHaar_Iic_zero
 
-/-- The product measure `dy / y` is invariant under independent positive dilations at the
+/-- The product measure $`dy / y` is invariant under independent positive dilations at the
 infinite places, not just a common scalar dilation. -/
 theorem map_archHaar_mul_left {c : realSpace K} (hc : ∀ w, 0 < c w) :
     (archHaar K).map (c * ·) = archHaar K := by
@@ -111,7 +126,7 @@ theorem map_archHaar_mul_left {c : realSpace K} (hc : ∀ w, 0 < c w) :
   rw [hmul, archHaar, pi_map_pi fun w ↦ (measurable_const_mul (c w)).aemeasurable]
   simp_rw [map_multHaar_mul_left (hc _)]
 
-/-- `dy / y` is invariant under the dilations `y ↦ c y`, `c > 0`. -/
+/-- $`dy / y` is invariant under the dilations $`y \mapsto c y`, $`c > 0`. -/
 theorem map_archHaar_smul {c : ℝ} (hc : 0 < c) : (archHaar K).map (c • ·) = archHaar K := by
   have hsmul : (c • · : realSpace K → realSpace K) = ((fun _ ↦ c) * ·) := by
     ext
@@ -119,7 +134,7 @@ theorem map_archHaar_smul {c : ℝ} (hc : 0 < c) : (archHaar K).map (c • ·) =
   rw [hsmul]
   exact map_archHaar_mul_left fun _ ↦ hc
 
-/-- Coordinatewise inversion preserves the product measure `dy / y`. -/
+/-- Coordinatewise inversion preserves the product measure $`dy / y`. -/
 theorem map_archHaar_inv : (archHaar K).map Inv.inv = archHaar K := by
   have : SigmaFinite (multHaar.map Inv.inv) := by
     rw [map_multHaar_inv]
@@ -130,8 +145,8 @@ theorem map_archHaar_inv : (archHaar K).map Inv.inv = archHaar K := by
   rw [hinv, archHaar, pi_map_pi fun _ ↦ measurable_inv.aemeasurable]
   simp_rw [map_multHaar_inv]
 
-/-- The action `y_w ↦ |u|_w² y_w` of a unit on the parameters is an independent positive
-dilation at each place, so it preserves `dy / y`. -/
+/-- The action $`y_w \mapsto |u|_w^2 y_w` of a unit on the parameters is an independent positive
+dilation at each place, so it preserves $`dy / y`. -/
 theorem map_archHaar_unitScale (u : (𝓞 K)ˣ) : (archHaar K).map (unitScale u) = archHaar K := by
   have hscale : unitScale u = ((fun w : InfinitePlace K ↦ w (u : K) ^ 2) * ·) := by
     ext y w
@@ -139,7 +154,7 @@ theorem map_archHaar_unitScale (u : (𝓞 K)ˣ) : (archHaar K).map (unitScale u)
   rw [hscale]
   exact map_archHaar_mul_left fun w ↦ pow_pos (pos_iff.mpr (by simp)) 2
 
-/-- Scaling by a unit preserves the multiplicative Haar measure `archHaar K`. -/
+/-- Scaling by a unit preserves the multiplicative Haar measure {lean}`archHaar K`. -/
 theorem measurePreserving_unitScale (u : (𝓞 K)ˣ) :
     MeasurePreserving (unitScale u) (archHaar K) (archHaar K) where
   measurable := (continuous_unitScale u).measurable
@@ -148,18 +163,19 @@ theorem measurePreserving_unitScale (u : (𝓞 K)ˣ) :
 /-! ### The Haar measure of the norm-one hypersurface -/
 
 variable (K) in
-/-- The measure `d*x` on the norm-one hypersurface `S` induced by the product-over-places
-normalization `archHaar K` of `dy / y`: the Haar measure for which `dy / y` is the product
-`d*x × dt / t` along `(x, t) ↦ x t^(1/n)` (`archHaar_eq_map`). Since `dt / t` gives `[1, e]` mass
-one, the mass of `A ⊆ S` is the `dy / y`-mass of the parameters with surface part in `A` and norm
-in `[1, e]` (`surfaceHaar_apply`). Neukirch's canonical surface measure is `2 ^ r₂` times this
-measure, as his `dy / y` is `2 ^ r₂` times `archHaar K`. -/
+/-- The measure $`d\cdot x` on the norm-one hypersurface $`S` induced by the product-over-places
+normalization {lean}`archHaar K` of $`dy / y`: the Haar measure for which $`dy / y` is the product
+$`d\cdot x \times dt / t` along $`(x, t) \mapsto x t^{1/n}` ({forward}`archHaar_eq_map`). Since
+$`dt / t` gives $`[1, e]` mass one, the mass of $`A \subseteq S` is the $`dy / y`-mass of the
+parameters with surface part in $`A` and norm in $`[1, e]` ({forward}`surfaceHaar_apply`).
+Neukirch's canonical surface measure is $`2^r_2` times this measure, as his $`dy / y` is $`2^r_2`
+times {lean}`archHaar K`. -/
 def surfaceHaar : Measure (normOneSurface K) :=
   comap Subtype.val
     (map surfacePart ((archHaar K).restrict (archNorm ⁻¹' Icc 1 (Real.exp 1))))
 
-/-- The mass of a measurable `A ⊆ S` is the `dy / y`-mass of the parameters with surface part in
-`A` and norm in `[1, e]`. -/
+/-- The mass of a measurable $`A \subseteq S` is the $`dy / y`-mass of the parameters with surface
+part in {lean}`A` and norm in $`[1, e]`. -/
 theorem surfaceHaar_apply {A : Set (normOneSurface K)} (hA : MeasurableSet A) :
     surfaceHaar K A =
       archHaar K (surfacePart ⁻¹' (Subtype.val '' A) ∩ archNorm ⁻¹' Icc 1 (Real.exp 1)) := by
@@ -169,8 +185,8 @@ theorem surfaceHaar_apply {A : Set (normOneSurface K)} (hA : MeasurableSet A) :
     map_apply measurable_surfacePart hA',
     Measure.restrict_apply (measurable_surfacePart hA')]
 
-/-- The points of `S` with all coordinates in `[(k + 1)⁻¹, k + 1]`. They have finite `d*x`-mass
-and exhaust `S`. -/
+/-- The points of $`S` with all coordinates in $`[(k + 1)^{-1}, k + 1]`. They have finite
+$`d\cdot x`-mass and exhaust $`S`. -/
 private def surfaceBox (k : ℕ) : Set (normOneSurface K) :=
   Subtype.val ⁻¹' univ.pi fun _ ↦ Icc ((k + 1 : ℝ)⁻¹) (k + 1)
 
@@ -228,8 +244,8 @@ instance : SigmaFinite (surfaceHaar K) :=
       finite := surfaceHaar_surfaceBox_lt_top
       spanning := iUnion_surfaceBox }
 
-/-- A bounded set of parameters meets `S` in a set of finite `d*x`-mass: on `S` an upper bound on
-the coordinates is also a positive lower bound. -/
+/-- A bounded set of parameters meets $`S` in a set of finite $`d\cdot x`-mass: on $`S` an upper
+bound on the coordinates is also a positive lower bound. -/
 theorem surfaceHaar_preimage_lt_top {D : Set (realSpace K)} (hD : Bornology.IsBounded D) :
     surfaceHaar K (Subtype.val ⁻¹' D) < ∞ := by
   obtain ⟨C, hC1, hC⟩ := exists_forall_mem_Icc_of_isBounded hD
@@ -240,11 +256,11 @@ theorem surfaceHaar_preimage_lt_top {D : Set (realSpace K)} (hD : Bornology.IsBo
   obtain ⟨h1, h2⟩ := hC x hx x.property w
   exact ⟨(inv_anti₀ (zero_lt_one.trans_le hC1) hCk).trans h1, h2.trans hCk⟩
 
-/-! ### The decomposition `dy / y = d*x × dt / t` -/
+/-! ### The decomposition $`dy / y = d\cdot x \times dt / t` -/
 
 open scoped Classical in
-/-- The surface part of a parameter as a point of `S`, extended by the point `1` off the positive
-orthant, where `dy / y` vanishes. -/
+/-- The surface part of a parameter as a point of $`S`, extended by the point $`1` off the positive
+orthant, where $`dy / y` vanishes. -/
 private def toSurface (y : realSpace K) : normOneSurface K :=
   ⟨if ∀ w, 0 < y w then surfacePart y else 1, by
     split_ifs with hy
@@ -283,7 +299,8 @@ private theorem toSurface_smul {c : ℝ} (hc : 0 < c) (y : realSpace K) :
     simp [toSurface, hy, hcy]
 
 variable (K) in
-/-- The image along the norm of `dy / y`, restricted to the parameters with surface part in `A`.
+/-- The image along the norm of $`dy / y`, restricted to the parameters with surface part in
+{lean}`A`.
 -/
 private def normImage (A : Set (normOneSurface K)) : Measure ℝ :=
   ((archHaar K).restrict (toSurface ⁻¹' A)).map archNorm
@@ -299,8 +316,8 @@ private theorem normImage_Iic_zero (A : Set (normOneSurface K)) : normImage K A 
   filter_upwards [ae_archHaar_pos] with y hy
   exact (archNorm_pos hy).not_ge
 
-/-- The image along the norm is invariant under the dilations of `(0, ∞)`: the dilation of the
-parameters by `c ^ (1 / n)` moves the norm by `c` and fixes the surface part. -/
+/-- The image along the norm is invariant under the dilations of $`(0, \infty)`: the dilation of the
+parameters by $`c^{1 / n}` moves the norm by {lean}`c` and fixes the surface part. -/
 private theorem map_normImage_mul_left {A : Set (normOneSurface K)} (hA : MeasurableSet A)
     {c : ℝ} (hc : 0 < c) : (normImage K A).map (c * ·) = normImage K A := by
   set d := c ^ (1 / (Module.finrank ℚ K : ℝ))
@@ -321,16 +338,16 @@ private theorem map_normImage_mul_left {A : Set (normOneSurface K)} (hA : Measur
   rw [normImage, map_map (measurable_const_mul c) continuous_archNorm.measurable, hcomp,
     ← map_map continuous_archNorm.measurable (measurable_const_smul d), hmap]
 
-/-- The mass of the image along the norm on `[1, e]` is the `d*x`-mass of `A`. -/
+/-- The mass of the image along the norm on $`[1, e]` is the $`d\cdot x`-mass of {lean}`A`. -/
 private theorem normImage_Icc_one_exp_one {A : Set (normOneSurface K)} (hA : MeasurableSet A) :
     normImage K A (Icc 1 (Real.exp 1)) = surfaceHaar K A := by
   rw [normImage_apply A measurableSet_Icc, surfaceHaar_apply hA]
   exact measure_congr ((toSurface_preimage_ae_eq A).inter (Filter.EventuallyEqSet.refl _ _))
 
-/-- For a measurable `A ⊆ S` of finite `d*x`-mass and a measurable set of norms `B`, the
-`dy / y`-mass of the parameters with surface part in `A` and norm in `B` is
-`d*x(A) · dt / t (B)`: the image along the norm is a dilation-invariant measure of `(0, ∞)`, hence
-a multiple of `dt / t`. -/
+/-- For a measurable $`A \subseteq S` of finite $`d\cdot x`-mass and a measurable set of norms
+{lean}`B`, the $`dy / y`-mass of the parameters with surface part in {lean}`A` and norm in {lean}`B`
+is $`d\cdot x(A) \cdot dt / t(B)`: the image along the norm is a dilation-invariant measure of
+$`(0, \infty)`, hence a multiple of $`dt / t`. -/
 private theorem archHaar_toSurface_preimage_inter_of_ne_top {A : Set (normOneSurface K)}
     (hA : MeasurableSet A) (hAfin : surfaceHaar K A ≠ ∞) {B : Set ℝ} (hB : MeasurableSet B) :
     archHaar K (toSurface ⁻¹' A ∩ archNorm ⁻¹' B) = surfaceHaar K A * multHaar B := by
@@ -338,9 +355,10 @@ private theorem archHaar_toSurface_preimage_inter_of_ne_top {A : Set (normOneSur
     (fun _ ↦ map_normImage_mul_left hA) ((normImage_Icc_one_exp_one hA).symm ▸ hAfin),
     normImage_Icc_one_exp_one hA, smul_apply, smul_eq_mul]
 
-/-- For a measurable `A ⊆ S` and a measurable set of norms `B`, the `dy / y`-mass of the parameters
-with surface part in `A` and norm in `B` is `d*x(A) · dt / t (B)`. The finite case applies on the
-sets of finite `d*x`-mass that exhaust `S`. -/
+/-- For a measurable $`A \subseteq S` and a measurable set of norms {lean}`B`, the $`dy / y`-mass of
+the parameters with surface part in {lean}`A` and norm in {lean}`B` is
+$`d\cdot x(A) \cdot dt / t(B)`. The finite case applies on the sets of finite $`d\cdot x`-mass that
+exhaust $`S`. -/
 private theorem archHaar_toSurface_preimage_inter {A : Set (normOneSurface K)}
     (hA : MeasurableSet A) {B : Set ℝ} (hB : MeasurableSet B) :
     archHaar K (toSurface ⁻¹' A ∩ archNorm ⁻¹' B) = surfaceHaar K A * multHaar B := by
@@ -356,9 +374,9 @@ private theorem archHaar_toSurface_preimage_inter {A : Set (normOneSurface K)}
   rw [← Measure.restrict_apply (measurable_toSurface hA), ← map_apply measurable_toSurface hA,
     hmeas, smul_apply, smul_eq_mul, mul_comm]
 
-/-- The mass of parameters with surface coordinate in `A` and norm in `B` is the product
-of their surface and radial masses. In particular the defining shell `[1, e]` can be replaced
-by any measurable radial set of `dt / t`-mass one. -/
+/-- The mass of parameters with surface coordinate in {lean}`A` and norm in {lean}`B` is the product
+of their surface and radial masses. In particular the defining shell $`[1, e]` can be replaced
+by any measurable radial set of $`dt / t`-mass one. -/
 theorem archHaar_surfacePart_preimage_inter {A : Set (normOneSurface K)}
     (hA : MeasurableSet A) {B : Set ℝ} (hB : MeasurableSet B) :
     archHaar K (surfacePart ⁻¹' (Subtype.val '' A) ∩ archNorm ⁻¹' B) =
@@ -371,9 +389,9 @@ theorem measurable_surfaceScale_prod :
     Measurable fun p : normOneSurface K × ℝ ↦ surfaceScale (p.1 : realSpace K) p.2 :=
   continuous_surfaceScale.measurable.comp (measurable_subtypeVal.prodMap measurable_id)
 
-/-- **The decomposition `dy / y = d*x × dt / t`** (Neukirch VII §5): the multiplicative Haar measure
-of the archimedean parameters is the image of the product of `surfaceHaar K` and `dt / t` under
-`(x, t) ↦ x t^(1/n)`, `n = [K : ℚ]`. -/
+/-- *The decomposition $`dy / y = d\cdot x \times dt / t`* (Neukirch VII §5): the multiplicative
+Haar measure of the archimedean parameters is the image of the product of {lean}`surfaceHaar K` and
+$`dt / t` under $`(x, t) \mapsto x t^{1/n}`, $`n = [K : \mathbb{Q}]`. -/
 theorem archHaar_eq_map :
     archHaar K = ((surfaceHaar K).prod multHaar).map
       fun p : normOneSurface K × ℝ ↦ surfaceScale (p.1 : realSpace K) p.2 := by

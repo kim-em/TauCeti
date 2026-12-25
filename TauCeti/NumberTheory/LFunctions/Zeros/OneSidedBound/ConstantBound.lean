@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A parameter bound for cyclotomic differents
@@ -18,12 +21,15 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 The bound collects a nonnegative budget for a vacuum vector, the constants of the quadratic
 base, and the absolute logarithms of the cyclotomic derivative at the primitive roots of the
 fixed base level. It absorbs the placewise error in the norm of a different generator, whose
-common scale is the tower degree times `√d`. The loss in passing from this common scale to a
+common scale is the tower degree times $`\sqrt{d}`. The loss in passing from this common scale to a
 placewise norm is small relative to the logarithm of the cutoff.
 
-The normalization and scale comparison follow `New.Parameters.constantBound` and
-`New.Data.hasLogBound_deltaE` in `New/Reduction/Data/AdmissibleData.lean` and
-`New/Derivatives/Field/ChosenPlaces.lean` of lsernau/grh-lean at `72fead1`.
+The normalization and scale comparison follow the source's definition New.Parameters.constantBound
+and the source's logarithmic-bound lemma for the scale in
+[New/Reduction/Data/AdmissibleData.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Reduction/Data/AdmissibleData.lean)
+and
+[New/Derivatives/Field/ChosenPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Field/ChosenPlaces.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -33,13 +39,14 @@ open scoped NNReal
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- The fixed parameter constant `C_P` is the sum of:
-* `vacuumBound`, the exponent coefficient in the bound for conjugates of the integral vacuum;
-* `2d + 6` and `q₀`, which cover the quadratic prime, `64`, the base modulus and its totient;
-* `|γ − Re (L′/L)(1, χ_K)|`, the correction for the archimedean scale from Euler's constant
-  and the quadratic `L`-function;
-* `∑_ζ |log ‖Φ′_{q₀}(ζ)‖|` over the primitive `q₀`-th roots of unity, which bounds the
-  placewise logarithmic error of the different generator. -/
+/-- The fixed parameter constant $`C_P` is the sum of:
+* {lean}`vacuumBound`, the exponent coefficient in the bound for conjugates of the integral vacuum;
+* $`2d + 6` and {name}`q₀`, which cover the quadratic prime, $`64`, the base modulus and its
+  totient;
+* $`|\gamma - \operatorname{Re} (L'/L)(1, \chi_K)|`, the correction for the archimedean scale from
+  Euler's constant and the quadratic $`L`-function;
+* $`\sum_{\zeta} |\log \|\Phi'_{q_0}(\zeta)\||` over the primitive {name}`q₀`-th roots of unity,
+  which bounds the placewise logarithmic error of the different generator. -/
 noncomputable def constantBound (P : Parameters) (vacuumBound : ℝ≥0) : ℝ :=
   (vacuumBound : ℝ) + (2 * (P.d : ℝ) + 6) + (P.q₀ : ℝ) +
     |eulerMascheroniConstant -
@@ -66,7 +73,7 @@ theorem vacuumBound_le_constantBound (P : Parameters) (vacuumBound : ℝ≥0) :
     _ ≤ _ + _ := le_add_of_nonneg_right (abs_nonneg _)
     _ ≤ _ := le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ ↦ abs_nonneg _)
 
-/-- The bound dominates the quadratic prime and the modulus, and is at least `64`. -/
+/-- The bound dominates the quadratic prime and the modulus, and is at least $`64`. -/
 theorem max_le_constantBound (P : Parameters) (vacuumBound : ℝ≥0) :
     max 64 (max (P.d : ℝ) (P.q₀ : ℝ)) ≤ P.constantBound vacuumBound := by
   have hd : (64 : ℝ) ≤ P.d := by exact_mod_cast P.sixty_four_lt_d.le
@@ -108,7 +115,7 @@ theorem sum_abs_log_norm_eval_cyclotomic_derivative_le_constantBound (P : Parame
   rw [P.constantBound_def]
   exact le_add_of_nonneg_left (by positivity)
 
-/-- The quadratic `L`-function correction to the archimedean scale fits in the parameter bound. -/
+/-- The quadratic $`L`-function correction to the archimedean scale fits in the parameter bound. -/
 theorem abs_eulerMascheroniConstant_sub_re_logDeriv_le_constantBound (P : Parameters)
     (vacuumBound : ℝ≥0) :
     |eulerMascheroniConstant -
@@ -119,7 +126,7 @@ theorem abs_eulerMascheroniConstant_sub_re_logDeriv_le_constantBound (P : Parame
   exact (le_add_of_nonneg_left (by positivity)).trans
     (le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ ↦ abs_nonneg _))
 
-/-- Once the log-log cutoff is at least `10¹²` times the parameter bound, the logarithm of the
+/-- Once the log-log cutoff is at least $`10^{12}` times the parameter bound, the logarithm of the
 cutoff itself dominates that bound. -/
 theorem constantBound_le_log (P : Parameters) (vacuumBound : ℝ≥0) {b : ℕ}
     (hb : 10 ^ 12 * P.constantBound vacuumBound ≤ log (log (b : ℝ))) :
@@ -128,8 +135,8 @@ theorem constantBound_le_log (P : Parameters) (vacuumBound : ℝ≥0) {b : ℕ}
     (le_max_left _ _).trans (P.max_le_constantBound vacuumBound)
   linarith [Real.log_le_self (Real.log_natCast_nonneg b)]
 
-/-- At the separated cutoffs, the fourth power of the largest of `10¹²`, the base modulus,
-and the quadratic prime is bounded by the short cutoff `x`. -/
+/-- At the separated cutoffs, the fourth power of the largest of $`10^{12}`, the base modulus,
+and the quadratic prime is bounded by the short cutoff {lean}`x`. -/
 theorem max_pow_four_le_of_cutoffs (P : Parameters) {vacuumBound : ℝ≥0} {b : ℕ} {x : ℝ}
     (hb : 10 ^ 12 * P.constantBound vacuumBound ≤ log (log (b : ℝ)))
     (hx : log (b : ℝ) ^ 100 ≤ x) :
@@ -145,9 +152,10 @@ theorem max_pow_four_le_of_cutoffs (P : Parameters) {vacuumBound : ℝ≥0} {b :
   exact (pow_le_pow_left₀ (by positivity) hbase 4).trans
     ((pow_le_pow_right₀ (by linarith only [h64, hlog]) (by decide : 4 ≤ 100)).trans hx)
 
-/-- A positive factor `A` whose absolute logarithm fits the parameter bound preserves the
-`[x¹⁰, x¹²]` budget for a norm of scale `T * √d` under the cutoff and scale inequalities.
-For the placewise size of a different generator, take `T = towerDeg s`. -/
+/-- A positive factor {lean}`A` whose absolute logarithm fits the parameter bound preserves the
+$`[x^{10}, x^{12}]` budget for a norm of scale $`T \cdot \sqrt{d}` under the cutoff and scale
+inequalities. For the placewise size of a different generator, take {forward_lean}`T = towerDeg s`.
+-/
 theorem mul_sqrt_mem_Icc (P : Parameters) (vacuumBound : ℝ≥0) {b : ℕ} {x A T : ℝ}
     (hb : 10 ^ 12 * P.constantBound vacuumBound ≤ log (log (b : ℝ)))
     (hx : log (b : ℝ) ^ 100 ≤ x)

@@ -15,47 +15,59 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Gamma.SpecialValues
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic evaluation of Li's derivative formula
 
-Li's derivative formula expresses the Li coefficient `λₙ`, `n ≥ 1`, as
-`(1/(n - 1)!) dⁿ/dsⁿ [s^(n-1) log ξ(s)]` at `s = 1`, with Riemann's `ξ`
-(`TauCeti.LFunctions.riemannXi`). This file evaluates that derivative in quantities that do not
-mention the zeros of `ζ`: Euler's constant `γ`, `log 4π`, the values `ζ(2), …, ζ(n)`, and the
-coefficients `η_j` of `-ζ'/ζ(1 + t) = 1/t + ∑ η_j t^j` (`TauCeti.zetaLogDerivCoeff`):
+Li's derivative formula expresses the Li coefficient $`\lambda_n`, $`n \ge 1`, as
+$`(1/(n - 1)!) d^n/ds^n [s^{n-1} \log \xi(s)]` at $`s = 1`, with Riemann's $`\xi`
+({name}`TauCeti.LFunctions.riemannXi`). This file evaluates that derivative in quantities that do
+not mention the zeros of $`\zeta`: Euler's constant $`\gamma`, $`\log 4\pi`, the values
+$`\zeta(2), \ldots, \zeta(n)`, and the coefficients $`\eta_j` of
+$`-\zeta'/\zeta(1 + t) = 1/t + \sum \eta_j t^j` ({name}`TauCeti.zetaLogDerivCoeff`):
 
-  `(1/(n - 1)!) dⁿ/dsⁿ [s^(n-1) log ξ(s)]_{s = 1}`
-  `  = 1 - (n/2)(γ + log 4π) + ∑_{j=2}^{n} (-1)^j C(n, j)(1 - 2^(-j)) ζ(j)`
-  `    - ∑_{j=1}^{n} C(n, j) η_{j-1}`.
+  $`(1/(n - 1)!) d^n/ds^n [s^{n-1} \log \xi(s)]_{s = 1}`
+  $`= 1 - (n/2)(\gamma + \log 4\pi) + \sum_{j=2}^n (-1)^j C(n, j)(1 - 2^{-j}) \zeta(j)`
+  $`- \sum_{j=1}^n C(n, j) \eta_{j-1}`.
 
-Combined with Li's derivative formula (`TauCeti.LFunctions.liCoeff_eq_iteratedDeriv`) this is the
-Bombieri–Lagarias arithmetic formula for `λₙ` (`TauCeti.LFunctions.liCoeff_eq_arithmetic`).
+Combined with Li's derivative formula
+({name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Li.DerivativeFormula")}`TauCeti.LFunctions.liCoeff_eq_iteratedDeriv`)
+this is the Bombieri–Lagarias arithmetic formula for $`\lambda_n`
+({name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Li.DerivativeFormula")}`TauCeti.LFunctions.liCoeff_eq_arithmetic`).
 
-Near `1`, `ξ(s) = ½ s Γℝ(s) ζ₁(s)` with `ζ₁ = riemannZeta₁ = (s - 1) ζ(s)`, so
-`ξ'/ξ = 1/s + Γℝ'/Γℝ + ζ₁'/ζ₁`. The Taylor coefficients at `1` of the three terms are `(-1)^m`,
-the polygamma values `ψ⁽ᵐ⁾(1/2)/(m! 2^(m+1)) = (-1)^(m+1)(1 - 2^(-(m+1))) ζ(m + 1)` for `m ≥ 1`
-(and `-½(γ + log 4π)` for `m = 0`), and `-η_m`. Leibniz's rule turns the derivative of
-`s^(n-1) log ξ(s)` into `∑_{k=1}^{n} C(n, k) c_{k-1}`, where `c_m` is the coefficient of
-`(s - 1)^m` in `ξ'/ξ`, and the alternating sum `∑_{k=1}^{n} (-1)^(k-1) C(n, k) = 1` collects the
-contribution of `1/s`.
+Near $`1`, $`\xi(s) = \tfrac{1}{2} s \Gamma_\mathbb{R}(s) \zeta_1(s)` with
+$`\zeta_1 = \operatorname{riemannZeta}_1 = (s - 1) \zeta(s)`, so
+$`\xi'/\xi = 1/s + \Gamma_\mathbb{R}'/\Gamma_\mathbb{R} + \zeta_1'/\zeta_1`. The Taylor coefficients
+at $`1` of the three terms are $`(-1)^m`, the polygamma values
+$`\psi^{(m)}(1/2)/(m! 2^{m+1}) = (-1)^{m+1}(1 - 2^{-(m+1)}) \zeta(m + 1)` for $`m \ge 1` (and
+$`-\tfrac{1}{2}(\gamma + \log 4\pi)` for $`m = 0`), and $`-\eta_m`. Leibniz's rule turns the
+derivative of $`s^{n-1} \log \xi(s)` into $`\sum_{k=1}^n C(n, k) c_{k-1}`, where $`c_m` is the
+coefficient of $`(s - 1)^m` in $`\xi'/\xi`, and the alternating sum
+$`\sum_{k=1}^n (-1)^{k-1} C(n, k) = 1` collects the contribution of $`1/s`.
 
 ## Main results
 
-* `TauCeti.LFunctions.logDeriv_riemannXi`: `ξ'/ξ(s) = 1/s + Γℝ'/Γℝ(s) + ζ₁'/ζ₁(s)` wherever `ξ`
-  and `Γℝ` do not vanish.
-* `TauCeti.LFunctions.logDeriv_riemannXi_one`: `ξ'/ξ(1) = 1 + γ/2 - ½ log 4π`.
-* `TauCeti.LFunctions.iteratedDeriv_logDeriv_riemannXi_one`: for `m ≥ 1`,
-  `(ξ'/ξ)⁽ᵐ⁾(1) = m! ((-1)^m + (-1)^(m+1)(1 - 2^(-(m+1))) ζ(m + 1) - η_m)`.
-* `TauCeti.LFunctions.iteratedDeriv_pow_mul_log_riemannXi_one_div_factorial_eq_sum`: Leibniz's
-  rule, `(1/N!) dᴺ⁺¹/dsᴺ⁺¹ [s^N log ξ(s)]_{s = 1} = ∑_{k=0}^{N} C(N + 1, k + 1) (ξ'/ξ)⁽ᵏ⁾(1)/k!`.
-* `TauCeti.LFunctions.iteratedDeriv_pow_mul_log_riemannXi_one_div_factorial`: the closed form above.
+* {forward}`TauCeti.LFunctions.logDeriv_riemannXi`:
+  $`\xi'/\xi(s) = 1/s + \Gamma_\mathbb{R}'/\Gamma_\mathbb{R}(s) + \zeta_1'/\zeta_1(s)` wherever
+  $`\xi` and $`\Gamma_\mathbb{R}` do not vanish.
+* {forward}`TauCeti.LFunctions.logDeriv_riemannXi_one`:
+  $`\xi'/\xi(1) = 1 + \gamma/2 - \tfrac{1}{2} \log 4\pi`.
+* {forward}`TauCeti.LFunctions.iteratedDeriv_logDeriv_riemannXi_one`: for $`m \ge 1`,
+  $`(\xi'/\xi)^{(m)}(1) = m! ((-1)^m + (-1)^{m+1}(1 - 2^{-(m+1)}) \zeta(m + 1) - \eta_m)`.
+* {forward}`TauCeti.LFunctions.iteratedDeriv_pow_mul_log_riemannXi_one_div_factorial_eq_sum`:
+  Leibniz's rule,
+  $`(1/N!) \, d^{N+1}/ds^{N+1} [s^N \log \xi(s)]_{s = 1} = \sum_{k=0}^{N} C(N + 1, k + 1) (\xi'/\xi)^{(k)}(1)/k!`.
+* {forward}`TauCeti.LFunctions.iteratedDeriv_pow_mul_log_riemannXi_one_div_factorial`: the closed
+  form above.
 
 ## References
 
-* J. C. Lagarias, *Li coefficients for automorphic L-functions*, Ann. Inst. Fourier 57 (2007),
+* J. C. Lagarias, _Li coefficients for automorphic L-functions_, Ann. Inst. Fourier 57 (2007),
   arXiv:math/0404394, Lemma 4.2, (4.6), (4.8) and (4.11).
-* E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*,
+* E. Bombieri and J. C. Lagarias, _Complements to Li's criterion for the Riemann hypothesis_,
   J. Number Theory 77 (1999), Theorem 2.
 -/
 
@@ -66,9 +78,11 @@ open scoped Nat Real
 
 namespace TauCeti.LFunctions
 
-/-- The logarithmic derivative of `ξ` splits along `ξ(s) = ½ s Γℝ(s) ζ₁(s)`:
-`ξ'/ξ(s) = 1/s + Γℝ'/Γℝ(s) + ζ₁'/ζ₁(s)` wherever `ξ(s) ≠ 0` and `Γℝ(s) ≠ 0`, including at `s = 1`,
-where `ζ₁ = riemannZeta₁` is the entire function `(s - 1) ζ(s)`. -/
+/-- The logarithmic derivative of $`\xi` splits along
+$`\xi(s) = \tfrac{1}{2} s \Gamma_\mathbb{R}(s) \zeta_1(s)`:
+$`\xi'/\xi(s) = 1/s + \Gamma_\mathbb{R}'/\Gamma_\mathbb{R}(s) + \zeta_1'/\zeta_1(s)` wherever
+$`\xi(s) \ne 0` and $`\Gamma_\mathbb{R}(s) \ne 0`, including at $`s = 1`, where
+{forward_lean}`ζ₁ = riemannZeta₁` is the entire function $`(s - 1) \zeta(s)`. -/
 theorem logDeriv_riemannXi {s : ℂ} (hξ : riemannXi s ≠ 0) (hΓ : Gammaℝ s ≠ 0) :
     logDeriv riemannXi s = s⁻¹ + logDeriv Gammaℝ s + logDeriv riemannZeta₁ s := by
   have hξ' : zetaEntireCompletion s ≠ 0 := by
@@ -79,7 +93,7 @@ theorem logDeriv_riemannXi {s : ℂ} (hξ : riemannXi s ≠ 0) (hΓ : Gammaℝ s
     logDeriv_Gammaℝ_add_two hΓ, DirichletCharacter.LFunctionTrivChar₁_one_eq_riemannZeta₁]
   ring
 
-/-- The value `ξ'/ξ(1) = 1 + γ/2 - ½ log 4π`. -/
+/-- The value $`\xi'/\xi(1) = 1 + \gamma/2 - \tfrac{1}{2} \log 4\pi`. -/
 theorem logDeriv_riemannXi_one :
     logDeriv riemannXi 1 =
       1 + (Real.eulerMascheroniConstant : ℂ) / 2 - (Real.log (4 * π) : ℂ) / 2 := by
@@ -89,7 +103,7 @@ theorem logDeriv_riemannXi_one :
   push_cast
   ring
 
-/-- The splitting of `ξ'/ξ` holds on a neighbourhood of `1`. -/
+/-- The splitting of $`\xi'/\xi` holds on a neighbourhood of $`1`. -/
 private theorem logDeriv_riemannXi_eventuallyEq :
     logDeriv riemannXi =ᶠ[𝓝 1] fun s ↦ s⁻¹ + logDeriv Gammaℝ s + logDeriv riemannZeta₁ s := by
   have hΓ : Gammaℝ 1 ≠ 0 := by simp [Gammaℝ_one]
@@ -98,9 +112,9 @@ private theorem logDeriv_riemannXi_eventuallyEq :
     (analyticAt_Gammaℝ_of_ne_zero hΓ).continuousAt.eventually_ne hΓ] with s hξ hΓs
   exact logDeriv_riemannXi hξ hΓs
 
-/-- The higher derivatives of `ξ'/ξ` at `1`: for `m ≥ 1`,
-`(ξ'/ξ)⁽ᵐ⁾(1) = m! ((-1)^m + (-1)^(m+1)(1 - 2^(-(m+1))) ζ(m + 1) - η_m)`, with
-`η_m = TauCeti.zetaLogDerivCoeff m`. -/
+/-- The higher derivatives of $`\xi'/\xi` at $`1`: for $`m \ge 1`,
+$`(\xi'/\xi)^{(m)}(1) = m! ((-1)^m + (-1)^{m+1}(1 - 2^{-(m+1)}) \zeta(m + 1) - \eta_m)`, with
+$`\eta_m` = {lean}`TauCeti.zetaLogDerivCoeff m`. -/
 theorem iteratedDeriv_logDeriv_riemannXi_one {m : ℕ} (hm : 1 ≤ m) :
     iteratedDeriv m (logDeriv riemannXi) 1 =
       m ! * ((-1) ^ m + (-1) ^ (m + 1) * (1 - 1 / 2 ^ (m + 1)) * riemannZeta (m + 1) -
@@ -118,7 +132,8 @@ theorem iteratedDeriv_logDeriv_riemannXi_one {m : ℕ} (hm : 1 ≤ m) :
   field_simp
   ring
 
-/-- The `k + 1`-th derivative of `log ξ` at `1` is the `k`-th derivative of `ξ'/ξ` there. -/
+/-- The $`k + 1`-th derivative of $`\log \xi` at $`1` is the {lean}`k`-th derivative of $`\xi'/\xi`
+there. -/
 private theorem iteratedDeriv_succ_log_riemannXi_one (k : ℕ) :
     iteratedDeriv (k + 1) (fun s ↦ log (riemannXi s)) 1 =
       iteratedDeriv k (logDeriv riemannXi) 1 := by
@@ -129,8 +144,8 @@ private theorem iteratedDeriv_succ_log_riemannXi_one (k : ℕ) :
     (isOpen_slitPlane.mem_nhds h1)] with s hs
   rw [((differentiable_riemannXi s).hasDerivAt.clog hs).deriv, logDeriv_apply]
 
-/-- **Leibniz's rule at `s = 1`.** `(1/N!) dᴺ⁺¹/dsᴺ⁺¹ [s^N log ξ(s)]` at `s = 1` is
-`∑_{k=0}^{N} C(N + 1, k + 1) (ξ'/ξ)⁽ᵏ⁾(1)/k!`. -/
+/-- *Leibniz's rule at $`s = 1`.* $`(1/N!) \, d^{N+1}/ds^{N+1} [s^N \log \xi(s)]` at $`s = 1` is
+$`\sum_{k=0}^N C(N + 1, k + 1) (\xi'/\xi)^{(k)}(1)/k!`. -/
 theorem iteratedDeriv_pow_mul_log_riemannXi_one_div_factorial_eq_sum (N : ℕ) :
     iteratedDeriv (N + 1) (fun s ↦ s ^ N * log (riemannXi s)) 1 / (N ! : ℂ) =
       ∑ k ∈ range (N + 1), ((N + 1).choose (k + 1) / k ! : ℂ) *
@@ -141,8 +156,8 @@ theorem iteratedDeriv_pow_mul_log_riemannXi_one_div_factorial_eq_sum (N : ℕ) :
   simp only [smul_eq_mul, one_pow, mul_one, iteratedDeriv_succ_log_riemannXi_one] at hL
   rw [div_eq_inv_mul, hL]
 
-/-- The terms `k ≥ 1` of Leibniz's rule: `C(N + 1, k + 2) (ξ'/ξ)⁽ᵏ⁺¹⁾(1)/(k + 1)!` in terms of
-`ζ(k + 2)` and `η_{k+1}`. -/
+/-- The terms $`k \ge 1` of Leibniz's rule: $`C(N + 1, k + 2) (\xi'/\xi)^{(k+1)}(1)/(k + 1)!` in
+terms of $`\zeta(k + 2)` and $`\eta_{k+1}`. -/
 private theorem choose_div_factorial_mul_iteratedDeriv_logDeriv_riemannXi_one (N k : ℕ) :
     ((N + 1).choose (k + 1 + 1) : ℂ) / ((k + 1)! : ℂ) *
       iteratedDeriv (k + 1) (logDeriv riemannXi) 1 =
@@ -156,8 +171,8 @@ private theorem choose_div_factorial_mul_iteratedDeriv_logDeriv_riemannXi_one (N
   rw [iteratedDeriv_logDeriv_riemannXi_one (by omega), hk2]
   field_simp
 
-/-- The alternating binomial sum `∑_{k=2}^{N+1} (-1)^(k-1) C(N + 1, k) = -N`, which collects the
-contribution of `1/s` to Leibniz's rule. -/
+/-- The alternating binomial sum $`\sum_{k=2}^{N+1} (-1)^{k-1} C(N + 1, k) = -N`, which collects the
+contribution of $`1/s` to Leibniz's rule. -/
 private theorem sum_range_choose_add_two_mul_neg_one_pow (N : ℕ) :
     ∑ k ∈ range N, ((N + 1).choose (k + 2) : ℂ) * (-1) ^ (k + 1) = -N := by
   have h := congrArg (Int.cast : ℤ → ℂ)
@@ -173,11 +188,11 @@ private theorem sum_range_choose_add_two_mul_neg_one_pow (N : ℕ) :
   push_cast at h
   linear_combination -h
 
-/-- **The arithmetic evaluation of Li's derivative formula** (Bombieri–Lagarias): for `n ≥ 1`,
-`(1/(n - 1)!) dⁿ/dsⁿ [s^(n-1) log ξ(s)]` at `s = 1` equals
-`1 - (n/2)(γ + log 4π) + ∑_{j=2}^{n} (-1)^j C(n, j)(1 - 2^(-j)) ζ(j) - ∑_{j=1}^{n} C(n, j) η_{j-1}`,
-with `η_j = TauCeti.zetaLogDerivCoeff j`. At `n = 0` the right side is `1` while the left side
-is `log ξ(1) = -log 2`. -/
+/-- *The arithmetic evaluation of Li's derivative formula* (Bombieri–Lagarias): for $`n \ge 1`,
+$`(1/(n - 1)!) d^n/ds^n [s^{n-1} \log \xi(s)]` at $`s = 1` equals
+$`1 - (n/2)(\gamma + \log 4\pi) + \sum_{j=2}^n (-1)^j C(n, j)(1 - 2^{-j}) \zeta(j) - \sum_{j=1}^n C(n, j) \eta_{j-1}`,
+with $`\eta_j` = {name}`TauCeti.zetaLogDerivCoeff` $`j`. At $`n = 0` the right side is $`1` while
+the left side is $`\log \xi(1) = -\log 2`. -/
 theorem iteratedDeriv_pow_mul_log_riemannXi_one_div_factorial {n : ℕ} (hn : 1 ≤ n) :
     iteratedDeriv n (fun s ↦ s ^ (n - 1) * log (riemannXi s)) 1 / ((n - 1)! : ℂ) =
       1 - (n : ℂ) / 2 * ((Real.eulerMascheroniConstant + Real.log (4 * π) : ℝ) : ℂ) +

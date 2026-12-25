@@ -9,16 +9,20 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Boundary
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Laplace
 
+set_option doc.verso true
+
 /-!
 # The constant term of the signed prime sum
 
-For an odd prime `d` coprime to the progression modulus `q`, the signed prime remainder
-`R_q(y)` tends to zero. In particular, the real part of `G_q(1)` used to define the remainder
+For an odd prime $`d` coprime to the progression modulus $`q`, the signed prime remainder
+$`R_q(y)` tends to zero. In particular, the real part of $`G_q(1)` used to define the remainder
 is the actual constant term of the normalized smoothed sum. This limit uses Newman's
 Tauberian theorem and does not require a prime number theorem with a rate.
 
-For the signed normalization see `lsernau/grh-lean`, revision `72fead1`,
-`grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean` (`New.tendsto_primeRemainder`).
+For the signed normalization see [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1),
+[grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean)
+(the source's limit theorem for the prime remainder).
 -/
 
 public section
@@ -28,7 +32,7 @@ open scoped Topology
 
 namespace TauCeti.OneSidedBound
 
-/-- At a nonzero modulus coprime to the odd prime `d`, the signed prime remainder tends to
+/-- At a nonzero modulus coprime to the odd prime {lean}`d`, the signed prime remainder tends to
 zero as the real cutoff tends to infinity. -/
 theorem tendsto_primeRemainder (d q : ℕ) [Fact d.Prime] [NeZero q]
     (hd : d ≠ 2) (hq : q.Coprime d) : Tendsto (primeRemainder d q) atTop (𝓝 0) := by

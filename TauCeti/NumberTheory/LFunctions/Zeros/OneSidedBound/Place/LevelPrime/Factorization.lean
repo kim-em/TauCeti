@@ -13,18 +13,28 @@ import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.DedekindDomain.Factorization
 import TauCeti.RingTheory.DedekindDomain.Ideal.Squarefree
 import TauCeti.RingTheory.RamificationInertia.ConjugateFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime factorization of the theta-lift level factor
 
-The selected factor `πN` of the split rational prime `N` generates the product of its selected
-prime ideals, with no repetitions and no conjugate of a selected place. Row congruences
-modulo `(πN)` can therefore be tested in the residue fields of the selected places. This
-quotient equivalence packages those congruence tests for the Tau Ceti scaling argument.
+The selected factor {forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`πN` of the split
+rational prime $`N` generates the product of its selected prime ideals, with no repetitions and no
+conjugate of a selected place. Row congruences modulo
+{forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`(πN)` can therefore be tested in the
+residue fields of the selected places. This quotient equivalence packages those congruence tests for
+the Tau Ceti scaling argument.
 
 The placewise scaling argument is motivated by
-`New.Data.scalarFin_scalingGenerator_pow_mem_levelX_iff` in `New/UpperBound/Size/ShortColumns.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`).
+[`New.Data.scalarFin_scalingGenerator_pow_mem_levelX_iff`][ShortColumns-681] in
+[New/UpperBound/Size/ShortColumns.lean][ShortColumns] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ShortColumns-681]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L681
 -/
 
 public section
@@ -89,7 +99,8 @@ theorem prod_asIdeal_eq_span_πN :
     exact dvd_mul_right _ _
   · rw [Ideal.dvd_span_singleton, D.mem_levelPrimePlaces_iff]
 
-/-- Reduction modulo the level factor splits into one copy of `ZMod N` per selected place. -/
+/-- Reduction modulo the level factor splits into one copy of {lean}`ZMod D.N` per selected place.
+-/
 noncomputable def levelFactorQuotientEquiv :
     (𝓞 E ⧸ span {D.πN}) ≃+* (D.levelPrimePlaces → ZMod D.N) :=
   (HeightOneSpectrum.quotientEquivPiOfProdEq _ (fun w : D.levelPrimePlaces ↦ w.val) (fun _ ↦ 1)

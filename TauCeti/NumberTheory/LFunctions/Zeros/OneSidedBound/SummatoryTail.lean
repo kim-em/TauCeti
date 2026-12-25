@@ -11,17 +11,22 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.SummatoryTail
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Laplace
 
+set_option doc.verso true
+
 /-!
 # Summatory tails for the signed prime remainder
 
-The remainder `R_q(y)` is the negative integral over `(y, ∞)` of the summatory error of the
-Legendre-weighted von Mangoldt coefficients against `dt / t²`, when that error is absolutely
-integrable against this weight. In particular, the subtraction of `Re G_q(1)` in `R_q` removes
-exactly the constant at infinity. The tail identity transfers estimates for the unsmoothed
-summatory error to the remainder at a large cutoff.
+The remainder $`R_q(y)` is the negative integral over $`(y, \infty)` of the summatory error of the
+Legendre-weighted von Mangoldt coefficients against $`dt / t^2`, when that error is absolutely
+integrable against this weight. In particular, the subtraction of $`\operatorname{Re} G_q(1)` in
+$`R_q` removes exactly the constant at infinity. The tail identity transfers estimates for the
+unsmoothed summatory error to the remainder at a large cutoff.
 
-The normalization is that of `New.primeRemainder` in `grh/src/New/Reduction/Zeros/PrimeError.lean`
-in [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+The normalization is that of the source's prime remainder function (New.primeRemainder) in
+[grh/src/New/Reduction/Zeros/PrimeError.lean][PrimeError] in
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[PrimeError]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean
 -/
 
 public section
@@ -113,8 +118,8 @@ private theorem primeRemainder_eq_neg_integral_tail_of_one_le
   simp_rw [he, integral_complex_ofReal] at h
   simpa only [ofReal_re, neg_re] using congrArg Complex.re h
 
-/-- The signed prime remainder at a positive cutoff is minus the tail of the summatory
-error weighted by `t⁻²`, provided the weighted error is absolutely integrable on `(1, ∞)`. -/
+/-- The signed prime remainder at a positive cutoff is minus the tail of the summatory error
+weighted by $`t^{-2}`, provided the weighted error is absolutely integrable on $`(1, \infty)`. -/
 theorem primeRemainder_eq_neg_integral_tail
     (hE : IntegrableOn (fun t : ℝ ↦ ((∑ n ∈ Finset.Icc 1 ⌊t⌋₊, primeWeight d q n) -
       (q.totient : ℝ)⁻¹ * t) / t ^ 2) (Ioi 1)) {y : ℝ} (hy : 0 < y) :

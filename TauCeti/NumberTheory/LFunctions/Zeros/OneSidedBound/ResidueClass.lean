@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.LSeries.Quadratic.TwistSelection
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Criterion
 import TauCeti.NumberTheory.LSeries.Quadratic.LegendreTwistSelection
 
+set_option doc.verso true
+
 /-!
 # The one-sided prime-sum criterion in a residue class
 
@@ -19,11 +21,15 @@ Landau's criterion at any height bounding the ordinate where we want nonvanishin
 exponent, the coefficient and starting point of the remainder bound can depend on the prime. The
 reduction to parameter moduli then gives a criterion for every level.
 
-The selection argument and the choice of residue classes follow
-`New.LFunction_ne_zero_of_primeRemainder_le` and `New.grh` in [lsernau/grh-lean][short-proof],
-in `New/Reduction/Zeros/Criterion.lean` and `New/Reduction/OneSidedBound.lean`, respectively.
+The selection argument and the choice of residue classes follow the source's criterion lemma (that
+the $`L`-function does not vanish when the prime remainder is small) and the source's main GRH
+theorem in [lsernau/grh-lean][short-proof], in [New/Reduction/Zeros/Criterion.lean][Criterion] and
+[New/Reduction/OneSidedBound.lean][OneSidedBound], respectively.
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
+
+[Criterion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean
+[OneSidedBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
 -/
 
 public section
@@ -32,11 +38,11 @@ open Asymptotics DirichletCharacter Filter
 
 namespace TauCeti.OneSidedBound
 
-/-- For `0 ≤ β`, a one-sided prime-remainder bound with exponent `β - 1` for the odd primes
-in a reduced class and a power saving for the count of bad quadratic twists at cutoff `β`
-and height `H` give nonvanishing at `ρ` with `β < Re ρ` and `|Im ρ| ≤ H`, except when
-`ρ = 1` and the character is principal. The coefficient and starting point of the remainder
-bound can depend on the prime. -/
+/-- For $`0 \le \beta`, a one-sided prime-remainder bound with exponent $`\beta - 1` for the odd
+primes in a reduced class and a power saving for the count of bad quadratic twists at cutoff
+{lean}`β` and height {lean}`H` give nonvanishing at {lean}`ρ` with $`\beta < \operatorname{Re} \rho`
+and $`|\operatorname{Im} \rho| \le H`, except when $`\rho = 1` and the character is principal. The
+coefficient and starting point of the remainder bound can depend on the prime. -/
 theorem LFunction_ne_zero_of_primeRemainder_le_of_density {q : ℕ} [NeZero q] {a : ZMod q}
     (ha : IsUnit a) (χ : DirichletCharacter ℂ q) {β H : ℝ} {ρ : ℂ} (hβ : 0 ≤ β)
     (hρ : β < ρ.re) (hH : |ρ.im| ≤ H) (hreg : ρ ≠ 1 ∨ χ ≠ 1)
@@ -57,7 +63,7 @@ theorem LFunction_ne_zero_of_primeRemainder_le_of_density {q : ℕ} [NeZero q] {
 
 /-- To exclude zeros right of the critical line at all levels, it suffices to bound the
 signed remainders for all admissible parameters, and to have a power saving in bad-twist
-counts for their reduced classes at each threshold `β > 1/2` and height `H`. -/
+counts for their reduced classes at each threshold $`\beta > 1/2` and height $`H`. -/
 theorem forall_zeroFreeRightOf_LFunction_of_primeRemainder_le_of_density
     (hcount : ∀ (q : ℕ) [NeZero q], 1680 ∣ q → ∀ β H : ℝ, 1 / 2 < β →
       ∃ B < (1 : ℝ), (fun x : ℝ ↦ ({d ∈ quadraticTwistBadPrimes ((q / 2 - 1 : ℕ) : ZMod q) β H |

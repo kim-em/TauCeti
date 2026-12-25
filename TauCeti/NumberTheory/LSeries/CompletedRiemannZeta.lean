@@ -11,30 +11,35 @@ public import TauCeti.Analysis.Meromorphic.Divisor
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 -- `re_mem_Ioo_of_riemannZeta_eq_zero` confines the zeros of `Λ` to the open critical strip.
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphy and poles of the completed Riemann zeta function
 
-Mathlib's `completedRiemannZeta` is `Λ(s) = Λ₀(s) - 1/s - 1/(1 - s)` with `Λ₀` entire
-(`completedRiemannZeta_eq`, `differentiable_completedZeta₀`). This file reads off the
-consequences in the language of meromorphic functions: `Λ` is meromorphic on `ℂ`, analytic away
-from `0` and `1`, and has a simple pole, of order exactly `-1`, at each of `0` and `1`.
+Mathlib's {name}`completedRiemannZeta` is $`\Lambda(s) = \Lambda_0(s) - 1/s - 1/(1 - s)` with
+$`\Lambda_0` entire ({name}`completedRiemannZeta_eq`, {name}`differentiable_completedZeta₀`). This
+file reads off the consequences in the language of meromorphic functions: $`\Lambda` is meromorphic
+on $`\mathbb{C}`, analytic away from $`0` and $`1`, and has a simple pole, of order exactly $`-1`,
+at each of $`0` and $`1`.
 
 ## Main results
 
-* `TauCeti.meromorphic_completedRiemannZeta`
-* `TauCeti.analyticAt_completedRiemannZeta`
-* `TauCeti.meromorphicOrderAt_completedRiemannZeta_zero`,
-  `TauCeti.meromorphicOrderAt_completedRiemannZeta_one`
-* `TauCeti.meromorphicOrderAt_completedRiemannZeta_neg_two_mul_nat_add_one`: `Λ` is regular and
-  nonzero at the trivial zeros `-2(n + 1)` of `riemannZeta`, where `Γ_ℝ` has its poles.
-* `TauCeti.zero_lt_divisor_completedRiemannZeta_iff`,
-  `TauCeti.zero_lt_divisor_completedRiemannZeta_iff_mem_Ioo`: the points of positive divisor of
-  `Λ` are the nontrivial zeros of `riemannZeta`, equivalently its zeros in the open critical strip
-  `0 < re s < 1`.
-* `TauCeti.completedRiemannZeta_ne_zero_of_one_le_re`: `Λ` does not vanish on `1 ≤ re s`,
-  including its totalized value at `s = 1`.
-* `TauCeti.completedRiemannZeta_two`: the value `Λ(2) = π / 6`.
+* {forward}`TauCeti.meromorphic_completedRiemannZeta`
+* {forward}`TauCeti.analyticAt_completedRiemannZeta`
+* {forward}`TauCeti.meromorphicOrderAt_completedRiemannZeta_zero`,
+  {forward}`TauCeti.meromorphicOrderAt_completedRiemannZeta_one`
+* {forward}`TauCeti.meromorphicOrderAt_completedRiemannZeta_neg_two_mul_nat_add_one`: $`\Lambda` is
+  regular and nonzero at the trivial zeros $`-2(n + 1)` of {name}`riemannZeta`, where
+  $`\Gamma_{\mathbb{R}}` has its poles.
+* {forward}`TauCeti.zero_lt_divisor_completedRiemannZeta_iff`,
+  {forward}`TauCeti.zero_lt_divisor_completedRiemannZeta_iff_mem_Ioo`: the points of positive
+  divisor of $`\Lambda` are the nontrivial zeros of {name}`riemannZeta`, equivalently its zeros in
+  the open critical strip $`0 < \operatorname{re} s < 1`.
+* {forward}`TauCeti.completedRiemannZeta_ne_zero_of_one_le_re`: $`\Lambda` does not vanish on
+  $`1 \le re s`, including its totalized value at $`s = 1`.
+* {forward}`TauCeti.completedRiemannZeta_two`: the value $`\Lambda(2) = \pi / 6`.
 -/
 
 public section
@@ -44,14 +49,14 @@ open scoped Real
 
 namespace TauCeti
 
-/-- Mathlib's completed Riemann zeta function is meromorphic on `ℂ`. -/
+/-- Mathlib's completed Riemann zeta function is meromorphic on $`\mathbb{C}`. -/
 theorem meromorphic_completedRiemannZeta : Meromorphic completedRiemannZeta := by
   intro z
   have h₀ : AnalyticAt ℂ completedRiemannZeta₀ z := differentiable_completedZeta₀.analyticAt z
   rw [funext completedRiemannZeta_eq]
   fun_prop
 
-/-- Mathlib's completed Riemann zeta function is analytic away from `0` and `1`. -/
+/-- Mathlib's completed Riemann zeta function is analytic away from $`0` and $`1`. -/
 theorem analyticAt_completedRiemannZeta {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
     AnalyticAt ℂ completedRiemannZeta s := by
   have h₀ : AnalyticAt ℂ completedRiemannZeta₀ s := differentiable_completedZeta₀.analyticAt s
@@ -59,7 +64,7 @@ theorem analyticAt_completedRiemannZeta {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) 
   rw [funext completedRiemannZeta_eq]
   fun_prop (disch := assumption)
 
-/-- The completed Riemann zeta function has a simple pole at `0`. -/
+/-- The completed Riemann zeta function has a simple pole at $`0`. -/
 theorem meromorphicOrderAt_completedRiemannZeta_zero :
     meromorphicOrderAt completedRiemannZeta 0 = (-1 : ℤ) := by
   have h₀ : AnalyticAt ℂ completedRiemannZeta₀ 0 := differentiable_completedZeta₀.analyticAt 0
@@ -73,7 +78,7 @@ theorem meromorphicOrderAt_completedRiemannZeta_zero :
   rw [completedRiemannZeta_eq, sub_zero, zpow_neg_one, smul_eq_mul]
   field_simp
 
-/-- The completed Riemann zeta function has a simple pole at `1`. -/
+/-- The completed Riemann zeta function has a simple pole at $`1`. -/
 theorem meromorphicOrderAt_completedRiemannZeta_one :
     meromorphicOrderAt completedRiemannZeta 1 = (-1 : ℤ) := by
   -- Transport the pole at `0` along the functional equation `completedRiemannZeta_one_sub`.
@@ -84,7 +89,8 @@ theorem meromorphicOrderAt_completedRiemannZeta_one :
   congr 1
   exact funext fun z ↦ (completedRiemannZeta_one_sub z).symm
 
-/-- The completed Riemann zeta function does not vanish on the closed half-plane `1 ≤ re s`. -/
+/-- The completed Riemann zeta function does not vanish on the closed half-plane {lean}`1 ≤ re s`.
+-/
 theorem completedRiemannZeta_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
     completedRiemannZeta s ≠ 0 := by
   have hs0 : s ≠ 0 := by
@@ -94,7 +100,8 @@ theorem completedRiemannZeta_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
   apply riemannZeta_ne_zero_of_one_le_re hs
   rw [riemannZeta_def_of_ne_zero hs0, h, zero_div]
 
-/-- The completed Riemann zeta function does not vanish at the trivial zeros of `riemannZeta`. -/
+/-- The completed Riemann zeta function does not vanish at the trivial zeros of {name}`riemannZeta`.
+-/
 theorem completedRiemannZeta_neg_two_mul_nat_add_one_ne_zero (n : ℕ) :
     completedRiemannZeta (-2 * (n + 1)) ≠ 0 := by
   rw [← completedRiemannZeta_one_sub]
@@ -104,7 +111,8 @@ theorem completedRiemannZeta_neg_two_mul_nat_add_one_ne_zero (n : ℕ) :
   linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
 
 /-- The completed Riemann zeta function is regular and nonzero at the trivial zeros of
-`riemannZeta`: there the zero of `riemannZeta` comes from the pole of `Γ_ℝ`. -/
+{name}`riemannZeta`: there the zero of {name}`riemannZeta` comes from the pole of
+$`\Gamma_{\mathbb{R}}`. -/
 theorem meromorphicOrderAt_completedRiemannZeta_neg_two_mul_nat_add_one (n : ℕ) :
     meromorphicOrderAt completedRiemannZeta (-2 * (n + 1)) = 0 := by
   have h0 : (-2 * (n + 1) : ℂ) ≠ 0 := by
@@ -130,23 +138,23 @@ theorem meromorphicOrderAt_completedRiemannZeta_ne_top (s : ℂ) :
   exact (meromorphicOn_univ.2 meromorphic_completedRiemannZeta)
     |>.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_univ (mem_univ 2) (mem_univ s) h2
 
-/-- The divisor of the completed Riemann zeta function is `-1` at its pole `0`. -/
+/-- The divisor of the completed Riemann zeta function is $`-1` at its pole $`0`. -/
 theorem divisor_completedRiemannZeta_zero :
     MeromorphicOn.divisor completedRiemannZeta univ 0 = -1 := by
   rw [(meromorphicOn_univ.2 meromorphic_completedRiemannZeta).divisor_apply (mem_univ 0),
     meromorphicOrderAt_completedRiemannZeta_zero]
   rfl
 
-/-- The divisor of the completed Riemann zeta function is `-1` at its pole `1`. -/
+/-- The divisor of the completed Riemann zeta function is $`-1` at its pole $`1`. -/
 theorem divisor_completedRiemannZeta_one :
     MeromorphicOn.divisor completedRiemannZeta univ 1 = -1 := by
   rw [(meromorphicOn_univ.2 meromorphic_completedRiemannZeta).divisor_apply (mem_univ 1),
     meromorphicOrderAt_completedRiemannZeta_one]
   rfl
 
-/-- The completed Riemann zeta function has a zero of positive multiplicity exactly at the zeros
-of `riemannZeta` which are neither trivial zeros `-2(n + 1)` nor the junk value at the pole `1`,
-the hypotheses under which `RiemannHypothesis` constrains a zero. -/
+/-- The completed Riemann zeta function has a zero of positive multiplicity exactly at the zeros of
+{name}`riemannZeta` which are neither trivial zeros $`-2(n + 1)` nor the junk value at the pole
+$`1`, the hypotheses under which {name}`RiemannHypothesis` constrains a zero. -/
 theorem zero_lt_divisor_completedRiemannZeta_iff {s : ℂ} :
     0 < MeromorphicOn.divisor completedRiemannZeta univ s ↔
       riemannZeta s = 0 ∧ (¬∃ n : ℕ, s = -2 * (n + 1)) ∧ s ≠ 1 := by
@@ -170,14 +178,14 @@ theorem zero_lt_divisor_completedRiemannZeta_iff {s : ℂ} :
       | zero => simp at hs0
       | succ m => exact absurd ⟨m, by push_cast; ring⟩ htriv
 
-/-- Every zero of `completedRiemannZeta` lies in the open critical strip `0 < re s < 1`. -/
+/-- Every zero of {name}`completedRiemannZeta` lies in the open critical strip $`0 < \operatorname{re} s < 1`. -/
 theorem re_mem_Ioo_of_zero_lt_divisor_completedRiemannZeta {s : ℂ}
     (hs : 0 < MeromorphicOn.divisor completedRiemannZeta univ s) : s.re ∈ Ioo 0 1 := by
   obtain ⟨hζ, htriv, -⟩ := zero_lt_divisor_completedRiemannZeta_iff.1 hs
   exact re_mem_Ioo_of_riemannZeta_eq_zero hζ htriv
 
-/-- The points of positive divisor of `completedRiemannZeta` are precisely the zeros of
-`riemannZeta` in the open critical strip `0 < re s < 1`. -/
+/-- The points of positive divisor of {name}`completedRiemannZeta` are precisely the zeros of
+{name}`riemannZeta` in the open critical strip $`0 < \operatorname{re} s < 1`. -/
 theorem zero_lt_divisor_completedRiemannZeta_iff_mem_Ioo {s : ℂ} :
     0 < MeromorphicOn.divisor completedRiemannZeta univ s ↔
       riemannZeta s = 0 ∧ s.re ∈ Ioo 0 1 := by
@@ -190,7 +198,7 @@ theorem zero_lt_divisor_completedRiemannZeta_iff_mem_Ioo {s : ℂ} :
   · rintro rfl
     norm_num at h1
 
-/-- The completed Riemann zeta function takes the value `π / 6` at `2`. -/
+/-- The completed Riemann zeta function takes the value $`\pi / 6` at $`2`. -/
 @[simp]
 theorem completedRiemannZeta_two : completedRiemannZeta 2 = (π : ℂ) / 6 := by
   have h := riemannZeta_def_of_ne_zero (s := 2) two_ne_zero

@@ -14,54 +14,67 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 public import TauCeti.NumberTheory.DirichletCharacter.Quadratic.LegendreTwist
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.LocalPrimeSum
 import TauCeti.NumberTheory.Chebyshev.ResidueClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The remainders `R_q` of the one-sided prime sum bound
+# The remainders $`R_q` of the one-sided prime sum bound
 
-Let `d` be a prime, `χ_K = (· / d)` its Legendre symbol and `q` a natural number. This file
-defines
+Let $`d` be a prime, $`\chi_K = (\cdot / d)` its Legendre symbol and $`q` a natural number. This
+file defines
 
-* the weight `λ_q(n) = Λ(n) (1 - χ_K(n))` if `n ≡ 1 (mod q)` and `λ_q(n) = 0` otherwise
-  (`primeWeight d q`);
-* the product `ψ χ_K`, a Dirichlet character modulo `q d` (`quadraticTwist d ψ`);
+* the weight $`\lambda_q(n) = \Lambda(n) (1 - \chi_K(n))` if $`n \equiv 1 (\operatorname{mod}(q))`
+  and $`\lambda_q(n) = 0` otherwise ({forward}`TauCeti.OneSidedBound.primeWeight` applied to d and
+  q);
+* the product $`\psi \chi_K`, a Dirichlet character modulo $`q d`
+  ({forward}`TauCeti.OneSidedBound.quadraticTwist` applied to d and ψ);
 * the mean of logarithmic derivatives
-  `G_q(s) = φ(q)⁻¹ (Σ_ψ (E'_{ψχ_K} / E_{ψχ_K}(s) - E'_ψ / E_ψ(s)) - 1)`, the sum over all
-  Dirichlet characters modulo `q`, where `E_ψ = DirichletCharacter.entireLFunction ψ` is `L(s, ψ)`
-  if `ψ` is not principal and the entire continuation of `(s - 1) L(s, ψ)` if it is
-  (`logDerivMean d q`);
-* the remainder `R_q(y) = Σ_{1 ≤ n ≤ y} λ_q(n) (1/n - 1/y) - (log y) / φ(q) - c_q` with
-  `c_q = Re G_q(1)` (`primeRemainder d q`),
+  $`G_q(s) = \varphi(q)^{-1} \left(\sum_\psi \left(E'_{\psi\chi_K} / E_{\psi\chi_K}(s) - E'_\psi / E_\psi(s)\right) - 1\right)`,
+  the sum over all Dirichlet characters modulo $`q`, where $`E_\psi`
+  ({name}`DirichletCharacter.entireLFunction` applied to ψ) is $`L(s, \psi)` if $`\psi` is not
+  principal and the entire continuation of $`(s - 1) L(s, \psi)` if it is
+  ({forward}`TauCeti.OneSidedBound.logDerivMean` applied to d and q);
+* the remainder
+  $`R_q(y) = \sum_{1 \le n \le y} \lambda_q(n) (1/n - 1/y) - (\log y) / \varphi(q) - c_q` with
+  $`c_q = \operatorname{Re} G_q(1)` ({forward}`TauCeti.OneSidedBound.primeRemainder` applied to d
+  and q),
 
-and proves the elementary facts about them: `0 ≤ λ_q(n) ≤ 2 Λ(n)`; the positive-part identity
-`Σ_{n=1}^{A} λ_q(n) (A/n - A/z)₊ = A (R_q(z) + (log z) / φ(q) + c_q)` for `0 < z` and an
-integer `A ≥ ⌊z⌋`; and the Lipschitz-type bound `|R_q(z) - R_q(y)| ≤ 13 (z - y) / y` for
-`0 < y ≤ z`. The value of `c_q` is not used: it cancels in each of these statements.
+and proves the elementary facts about them: $`0 \le \lambda_q(n) \le 2 \Lambda(n)`; the
+positive-part identity
+$`\sum_{n=1}^{A} \lambda_q(n) (A/n - A/z)_+ = A (R_q(z) + (\log z) / \varphi(q) + c_q)` for $`0 < z`
+and an integer $`A \ge \lfloor z\rfloor`; and the Lipschitz-type bound
+$`|R_q(z) - R_q(y)| \le 13 (z - y) / y` for $`0 < y \le z`. The value of $`c_q` is not used: it
+cancels in each of these statements.
 
-The remainder `R_q(y)` compares the smoothed sum of `λ_q` up to `y` with its expected size
-`(log y) / φ(q) + c_q`. A one-sided bound for the zeros of Dirichlet `L`-functions is a bound on
-`R_q(y)` from one side for all large `y`: the positive-part identity writes such sums at an
-integer length `A`, and the Lipschitz-type bound passes from a real `y` to nearby real points.
+The remainder $`R_q(y)` compares the smoothed sum of $`\lambda_q` up to $`y` with its expected size
+$`(\log y) / \varphi(q) + c_q`. A one-sided bound for the zeros of Dirichlet $`L`-functions is a
+bound on $`R_q(y)` from one side for all large $`y`: the positive-part identity writes such sums at
+an integer length $`A`, and the Lipschitz-type bound passes from a real $`y` to nearby real points.
 
 ## Main definitions
 
-* `TauCeti.OneSidedBound.primeWeight`, `TauCeti.OneSidedBound.quadraticTwist`,
-  `TauCeti.OneSidedBound.logDerivMean`, `TauCeti.OneSidedBound.primeRemainder`.
+* {forward}`TauCeti.OneSidedBound.primeWeight`, {forward}`TauCeti.OneSidedBound.quadraticTwist`,
+  {forward}`TauCeti.OneSidedBound.logDerivMean`, {forward}`TauCeti.OneSidedBound.primeRemainder`.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.primeWeight_nonneg`,
-  `TauCeti.OneSidedBound.primeWeight_le_two_mul_vonMangoldt`: `0 ≤ λ_q(n) ≤ 2 Λ(n)`.
-* `TauCeti.OneSidedBound.sum_primeWeight_le`: `Σ_{n ≤ z} λ_q(n) ≤ 2 (log 4 + 4) z`.
-* `TauCeti.OneSidedBound.sum_primeWeight_mul_max_eq`: the positive-part identity.
-* `TauCeti.OneSidedBound.abs_primeRemainder_sub_le`: `|R_q(z) - R_q(y)| ≤ 13 (z - y) / y`.
+* {forward}`TauCeti.OneSidedBound.primeWeight_nonneg`,
+  {forward}`TauCeti.OneSidedBound.primeWeight_le_two_mul_vonMangoldt`:
+  $`0 \le \lambda_q(n) \le 2 \Lambda(n)`.
+* {forward}`TauCeti.OneSidedBound.sum_primeWeight_le`:
+  $`\sum_{n \le z} \lambda_q(n) \le 2 (\log 4 + 4) z`.
+* {forward}`TauCeti.OneSidedBound.sum_primeWeight_mul_max_eq`: the positive-part identity.
+* {forward}`TauCeti.OneSidedBound.abs_primeRemainder_sub_le`:
+  $`|R_q(z) - R_q(y)| \le 13 (z - y) / y`.
 
 ## References
 
-* The definitions and statements follow the formal proof in the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207:
-  `New.lambdaKResidueClass`, `New.logDerivMean`, `New.primeRemainder`,
-  `New.lambdaKResidueClass_le_two_mul_vonMangoldt`, `New.primeRemainder_eq_sum` and
-  `New.abs_primeRemainder_sub_le`.
+* The definitions and statements follow the formal proof in the folder grh of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207: the
+  source's weight lambdaKResidueClass, the source's logDerivMean, the source's primeRemainder, the
+  source's bound of the weight by twice the von Mangoldt function, the source's sum formula for the
+  remainder and the source's Lipschitz-type bound on the remainder.
 -/
 
 public section
@@ -74,17 +87,17 @@ section Remainder
 
 variable (d : ℕ) [Fact d.Prime] (q : ℕ)
 
-/-- The weight `λ_q(n) = Λ(n) (1 - χ_K(n))` if `n ≡ 1 (mod q)` and `0` otherwise, with
-`χ_K = (· / d)` the Legendre symbol of the prime `d`. -/
+/-- The weight $`\lambda_q(n) = \Lambda(n) (1 - \chi_K(n))` if $`n \equiv 1 (\operatorname{mod}(q))`
+and $`0` otherwise, with $`\chi_K = (\cdot / d)` the Legendre symbol of the prime {lean}`d`. -/
 noncomputable def primeWeight (n : ℕ) : ℝ :=
   if (n : ZMod q) = 1 then Λ n * (1 - (legendreSym d n : ℝ)) else 0
 
-/-- The definition of `primeWeight`. -/
+/-- The definition of {name}`primeWeight`. -/
 theorem primeWeight_def (n : ℕ) :
     primeWeight d q n = if (n : ZMod q) = 1 then Λ n * (1 - (legendreSym d n : ℝ)) else 0 :=
   (rfl)
 
-/-- The signed weight in the class `1` is the restricted von Mangoldt weight scaled by
+/-- The signed weight in the class $`1` is the restricted von Mangoldt weight scaled by
 one minus the complex-valued quadratic character. -/
 theorem residueClass_smul_one_sub_quadraticChar_eq_primeWeight (n : ℕ) :
     ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod q) n •
@@ -98,13 +111,13 @@ theorem residueClass_smul_one_sub_quadraticChar_eq_primeWeight (n : ℕ) :
       eq_intCast]
   · rw [zero_smul, Complex.ofReal_zero]
 
-/-- At modulus one the congruence condition on `primeWeight` is automatic. -/
+/-- At modulus one the congruence condition on {name}`primeWeight` is automatic. -/
 theorem primeWeight_one (n : ℕ) : primeWeight d 1 n = Λ n * (1 - (legendreSym d n : ℝ)) :=
   (primeWeight_def d 1 n).trans (ite_eq_left (Subsingleton.elim _ _))
 
-/-- For a kernel truncated at `A`, multiplication by `2 log p` recovers the terms of the
-Legendre-weighted von Mangoldt sum at the positive powers of `p` up to `A`, without any
-assumption on the original kernel beyond `A`. -/
+/-- For a kernel truncated at {lean}`A`, multiplication by {lean}`2 * Real.log p` recovers the terms
+of the Legendre-weighted von Mangoldt sum at the positive powers of {lean}`p` up to {lean}`A`,
+without any assumption on the original kernel beyond {lean}`A`. -/
 theorem two_mul_log_mul_localPrimeSum_ite_le_eq_sum_primeWeight {A p : ℕ} (hp : p.Prime)
     (f : ℕ → ℝ) :
     (2 * Real.log p) * localPrimeSum d p (fun n ↦ if n ≤ A then f n else 0) =
@@ -114,32 +127,32 @@ theorem two_mul_log_mul_localPrimeSum_ite_le_eq_sum_primeWeight {A p : ℕ} (hp 
   have hA : A ≠ 0 := by rintro rfl; simp at he
   rw [ite_eq_left (Nat.pow_le_of_le_log hA (Finset.mem_Icc.mp he).2), primeWeight_one]
 
-/-- The product `ψ χ_K` of a Dirichlet character `ψ` modulo `q` and the quadratic character
-`χ_K = (· / d)`, a Dirichlet character modulo `q d`. The second factor is Mathlib's quadratic
-character of `ZMod d` with values cast to `ℂ`, which is `TauCeti.jacobiChar ℂ d` by
-`TauCeti.jacobiChar_eq_ringHomComp_quadraticChar`. -/
+/-- The product $`\psi \chi_K` of a Dirichlet character {lean}`ψ` modulo {lean}`q` and the quadratic
+character $`\chi_K = (\cdot / d)`, a Dirichlet character modulo $`q d`. The second factor is
+Mathlib's quadratic character of {lean}`ZMod d` with values cast to $`\mathbb{C}`, which is
+{lean}`TauCeti.jacobiChar ℂ d` by {name}`TauCeti.jacobiChar_eq_ringHomComp_quadraticChar`. -/
 noncomputable def quadraticTwist {q : ℕ} (ψ : DirichletCharacter ℂ q) :
     DirichletCharacter ℂ (q * d) :=
   DirichletCharacter.changeLevel (Dvd.intro d rfl) ψ *
     DirichletCharacter.changeLevel (Dvd.intro_left q rfl)
       ((quadraticChar (ZMod d)).ringHomComp (Int.castRingHom ℂ))
 
-/-- The definition of `quadraticTwist`. -/
+/-- The definition of {name}`quadraticTwist`. -/
 theorem quadraticTwist_def {q : ℕ} (ψ : DirichletCharacter ℂ q) :
     quadraticTwist d ψ = DirichletCharacter.changeLevel (Dvd.intro d rfl) ψ *
       DirichletCharacter.changeLevel (Dvd.intro_left q rfl)
         ((quadraticChar (ZMod d)).ringHomComp (Int.castRingHom ℂ)) :=
   (rfl)
 
-/-- The value of `ψ χ_K` at a unit `a` modulo `q d`: the product of `ψ` and `χ_K` at the
-reductions of `a` modulo `q` and modulo `d`. -/
+/-- The value of $`\psi \chi_K` at a unit {lean}`a` modulo $`q d`: the product of {lean}`ψ` and
+$`\chi_K` at the reductions of {lean}`a` modulo {lean}`q` and modulo {lean}`d`. -/
 @[simp]
 theorem quadraticTwist_apply {q : ℕ} (ψ : DirichletCharacter ℂ q) (a : (ZMod (q * d))ˣ) :
     quadraticTwist d ψ a =
       ψ (ZMod.cast (a : ZMod (q * d))) * quadraticChar (ZMod d) (ZMod.cast (a : ZMod (q * d))) := by
   simp [quadraticTwist_def, DirichletCharacter.changeLevel_eq_cast_of_dvd]
 
-/-- The quadratic twist at level `q * d` is the Legendre twist by `d`. -/
+/-- The quadratic twist at level $`q \cdot d` is the Legendre twist by {lean}`d`. -/
 theorem quadraticTwist_eq_legendreTwist {q : ℕ} (ψ : DirichletCharacter ℂ q) :
     quadraticTwist d ψ = ψ.legendreTwist d := by
   refine MulChar.ext fun a ↦ ?_
@@ -147,7 +160,7 @@ theorem quadraticTwist_eq_legendreTwist {q : ℕ} (ψ : DirichletCharacter ℂ q
     DirichletCharacter.legendreTwist_apply]
   simp [legendreSym]
 
-/-- At a natural number `n`, the quadratic twist has value `ψ(n) (n / d)`. -/
+/-- At a natural number {lean}`n`, the quadratic twist has value $`\psi(n) (n / d)`. -/
 @[simp]
 theorem quadraticTwist_apply_natCast {q : ℕ} (ψ : DirichletCharacter ℂ q) (n : ℕ) :
     quadraticTwist d ψ n = ψ n * legendreSym d n := by
@@ -166,14 +179,14 @@ theorem totient_mul_primeWeight_eq_sum (n : ℕ) :
   ring
 
 /-- The mean of logarithmic derivatives
-`G_q(s) = φ(q)⁻¹ (Σ_ψ (E'_{ψχ_K} / E_{ψχ_K}(s) - E'_ψ / E_ψ(s)) - 1)`, the sum over all
-Dirichlet characters `ψ` modulo `q`. -/
+$`G_q(s) = \varphi(q)^{-1} \left(\sum_\psi \left(E'_{\psi\chi_K} / E_{\psi\chi_K}(s) - E'_\psi / E_\psi(s)\right) - 1\right)`,
+the sum over all Dirichlet characters $`\psi` modulo {lean}`q`. -/
 noncomputable def logDerivMean (s : ℂ) : ℂ :=
   (∑ ψ : DirichletCharacter ℂ q,
     (logDeriv (quadraticTwist d ψ).entireLFunction s - logDeriv ψ.entireLFunction s) - 1) /
       (Nat.totient q : ℂ)
 
-/-- The definition of `logDerivMean`. -/
+/-- The definition of {name}`logDerivMean`. -/
 theorem logDerivMean_def (s : ℂ) :
     logDerivMean d q s =
       (∑ ψ : DirichletCharacter ℂ q,
@@ -181,13 +194,14 @@ theorem logDerivMean_def (s : ℂ) :
           logDeriv ψ.entireLFunction s) - 1) / (Nat.totient q : ℂ) :=
   (rfl)
 
-/-- The remainder `R_q(y) = Σ_{1 ≤ n ≤ y} λ_q(n) (1/n - 1/y) - (log y) / φ(q) - c_q`, with
-`c_q = Re G_q(1)` the real part of `logDerivMean d q 1`. -/
+/-- The remainder
+$`R_q(y) = \sum_{1 \le n \le y} \lambda_q(n) (1/n - 1/y) - (\log y) / \varphi(q) - c_q`, with
+$`c_q = \operatorname{Re} G_q(1)` the real part of {lean}`logDerivMean d q 1`. -/
 noncomputable def primeRemainder (y : ℝ) : ℝ :=
   ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, primeWeight d q n * (1 / (n : ℝ) - 1 / y) -
     Real.log y / (Nat.totient q : ℝ) - (logDerivMean d q 1).re
 
-/-- The definition of `primeRemainder`. -/
+/-- The definition of {name}`primeRemainder`. -/
 theorem primeRemainder_def (y : ℝ) :
     primeRemainder d q y =
       ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, primeWeight d q n * (1 / (n : ℝ) - 1 / y) -
@@ -199,7 +213,8 @@ end Remainder
 section Bounds
 
 /-- The weight vanishes when the Legendre prime divides the progression modulus: any
-`n ≡ 1 (mod q)` is then `1` modulo `d`, so its Legendre symbol is `1`. -/
+$`n \equiv 1 (\operatorname{mod}(q))` is then $`1` modulo {lean}`d`, so its Legendre symbol is $`1`.
+-/
 @[simp]
 theorem primeWeight_eq_zero_of_dvd_level {d q : ℕ} [Fact d.Prime] (hdq : d ∣ q) (n : ℕ) :
     primeWeight d q n = 0 := by
@@ -213,7 +228,7 @@ theorem primeWeight_eq_zero_of_dvd_level {d q : ℕ} [Fact d.Prime] (hdq : d ∣
 
 variable (d : ℕ) [Fact d.Prime] (q : ℕ)
 
-/-- The weight `λ_q` is nonnegative. -/
+/-- The weight $`\lambda_q` is nonnegative. -/
 theorem primeWeight_nonneg (n : ℕ) : 0 ≤ primeWeight d q n := by
   rw [primeWeight_def]
   split_ifs
@@ -223,7 +238,7 @@ theorem primeWeight_nonneg (n : ℕ) : 0 ≤ primeWeight d q n := by
       norm_num [legendreSym, h]
   · exact le_rfl
 
-/-- The weight `λ_q` is at most twice the von Mangoldt function. -/
+/-- The weight $`\lambda_q` is at most twice the von Mangoldt function. -/
 theorem primeWeight_le_two_mul_vonMangoldt (n : ℕ) : primeWeight d q n ≤ 2 * Λ n := by
   have hΛ : 0 ≤ Λ n := vonMangoldt_nonneg
   rw [primeWeight_def]
@@ -235,8 +250,8 @@ theorem primeWeight_le_two_mul_vonMangoldt (n : ℕ) : primeWeight d q n ≤ 2 *
       norm_num [legendreSym, h]
   · linarith
 
-/-- Chebyshev's bound for the weight: `Σ_{1 ≤ n ≤ z} λ_q(n) ≤ 2 (log 4 + 4) z` for `z ≥ 0`,
-from `λ_q ≤ 2 Λ` and `Chebyshev.psi_le_const_mul_self`. -/
+/-- Chebyshev's bound for the weight: $`\sum_{1 \le n \le z} \lambda_q(n) \le 2 (\log 4 + 4) z` for
+$`z \ge 0`, from $`\lambda_q \le 2 \Lambda` and {name}`Chebyshev.psi_le_const_mul_self`. -/
 theorem sum_primeWeight_le {z : ℝ} (hz : 0 ≤ z) :
     ∑ n ∈ Finset.Icc 1 ⌊z⌋₊, primeWeight d q n ≤ 2 * (Real.log 4 + 4) * z := by
   have hψ : ∑ n ∈ Finset.Icc 1 ⌊z⌋₊, Λ n = Chebyshev.psi z := by
@@ -248,8 +263,8 @@ theorem sum_primeWeight_le {z : ℝ} (hz : 0 ≤ z) :
     _ ≤ 2 * (Real.log 4 + 4) * z := by
         linarith [Chebyshev.psi_le_const_mul_self hz]
 
-/-- For the Legendre prime `2`, only even prime powers contribute to the weight, so its
-sum up to `t ≥ 1` is at most `log t`. -/
+/-- For the Legendre prime $`2`, only even prime powers contribute to the weight, so its
+sum up to $`t \ge 1` is at most $`\log t`. -/
 theorem sum_primeWeight_two_le_log {q : ℕ} {t : ℝ} (ht : 1 ≤ t) :
     ∑ n ∈ Finset.Icc 1 ⌊t⌋₊, primeWeight 2 q n ≤ Real.log t := by
   refine le_trans (b := Chebyshev.psiAP 2 0 t) ?_ (Chebyshev.psiAP_zero_le_log Nat.prime_two ht)
@@ -262,8 +277,8 @@ theorem sum_primeWeight_two_le_log {q : ℕ} {t : ℝ} (ht : 1 ≤ t) :
   · simp [primeWeight_def, legendreSym, hn,
       quadraticChar_eq_one_of_char_two (ZMod.ringChar_zmod_n 2) hn]
 
-/-- For `0 < y` and `⌊y⌋ ≤ N`, a sum against `(1/n - 1/y)₊` over `1 ≤ n ≤ N` is the sum
-against `1/n - 1/y` over `1 ≤ n ≤ y`. -/
+/-- For $`0 < y` and $`\lfloor y\rfloor \le N`, a sum against $`(1/n - 1/y)_+` over $`1 \le n \le N`
+is the sum against $`1/n - 1/y` over $`1 \le n \le y`. -/
 private lemma sum_mul_max_eq (f : ℕ → ℝ) {y : ℝ} (hy : 0 < y) {N : ℕ} (hN : ⌊y⌋₊ ≤ N) :
     ∑ n ∈ Finset.Icc 1 N, f n * max (1 / (n : ℝ) - 1 / y) 0 =
       ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, f n * (1 / (n : ℝ) - 1 / y) := by
@@ -278,8 +293,9 @@ private lemma sum_mul_max_eq (f : ℕ → ℝ) {y : ℝ} (hy : 0 < y) {N : ℕ} 
       Nat.lt_of_not_le fun h ↦ hn' (Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 hn).1, h⟩)
     rw [max_eq_right (sub_nonpos.2 (one_div_le_one_div_of_le hy hyn.le)), mul_zero]
 
-/-- **The positive-part identity.** For `0 < z` and a natural number `A ≥ ⌊z⌋` (in particular
-for `0 < z ≤ A`), `Σ_{n=1}^{A} λ_q(n) (A/n - A/z)₊ = A (R_q(z) + (log z) / φ(q) + c_q)`. -/
+/-- *The positive-part identity.* For $`0 < z` and a natural number $`A \ge \lfloor z\rfloor` (in
+particular for $`0 < z \le A`),
+$`\sum_{n=1}^{A} \lambda_q(n) (A/n - A/z)_+ = A (R_q(z) + (\log z) / \varphi(q) + c_q)`. -/
 theorem sum_primeWeight_mul_max_eq [NeZero q] {z : ℝ} (hz : 0 < z) {A : ℕ} (hA : ⌊z⌋₊ ≤ A) :
     ∑ n ∈ Finset.Icc 1 A, primeWeight d q n * max ((A : ℝ) / n - A / z) 0 =
       A * (primeRemainder d q z + Real.log z / (Nat.totient q : ℝ) +
@@ -296,7 +312,8 @@ theorem sum_primeWeight_mul_max_eq [NeZero q] {z : ℝ} (hz : 0 < z) {A : ℕ} (
   rw [← Finset.mul_sum, sum_mul_max_eq _ hz hA, primeRemainder_def]
   ring
 
-/-- The smoothed sums at `y ≤ z` differ by at most `(1/y - 1/z) Σ_{n ≤ z} f(n)` for `f ≥ 0`. -/
+/-- The smoothed sums at $`y \le z` differ by at most $`(1/y - 1/z) \Sigma_{n \le z} f(n)` for
+$`f \ge 0`. -/
 private lemma sum_sub_sum_mem_Icc (f : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n) {y z : ℝ} (hy : 0 < y)
     (hyz : y ≤ z) :
     0 ≤ ∑ n ∈ Finset.Icc 1 ⌊z⌋₊, f n * (1 / (n : ℝ) - 1 / z) -
@@ -318,7 +335,7 @@ private lemma sum_sub_sum_mem_Icc (f : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n) {y z
     exact max_le (by linarith [le_max_left (1 / (n : ℝ) - 1 / y) 0])
       (by linarith [le_max_right (1 / (n : ℝ) - 1 / y) 0])
 
-/-- **The Lipschitz-type bound** `|R_q(z) - R_q(y)| ≤ 13 (z - y) / y` for `0 < y ≤ z`. -/
+/-- *The Lipschitz-type bound* $`|R_q(z) - R_q(y)| \le 13 (z - y) / y` for $`0 < y \le z`. -/
 theorem abs_primeRemainder_sub_le [NeZero q] {y z : ℝ} (hy : 0 < y) (hyz : y ≤ z) :
     |primeRemainder d q z - primeRemainder d q y| ≤ 13 * (z - y) / y := by
   -- No integrals: with `t = (z - y) / y`, the smoothed sums differ by a quantity in

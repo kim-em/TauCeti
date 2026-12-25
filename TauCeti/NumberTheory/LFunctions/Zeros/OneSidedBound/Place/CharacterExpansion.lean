@@ -9,39 +9,43 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.PrimeSum
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.DirichletCharacter
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capped prime sums at cyclotomic places as Riesz sums of characters
 
-Write `λ₁(n) = Λ(n) (1 - (n / d))` and `q₁ = q₁ s`. The capped prime sum at a place `σ` charges
-each `n` against the cap `κ` at the place `[-n] σ`. For `n` prime to `q₁` this place is `-u σ`,
-with `u` the class of `n` in `(ℤ/q₁)ˣ`; the terms with `n` not prime to `q₁` vanish, because such
-an `n` with `Λ(n) ≠ 0` is a power of a prime `p ∣ q₁`, and `(p / d) = 1`. Since
-`(y/n - κ)₊ = κ (y/(κ n) - 1)₊` for `κ > 0`, the prime sum is the sum over the classes `u` of
-`κ(-u σ)` times the Riesz sum of `λ₁` over the class `u` at the length `y / κ(-u σ)`, as soon as
-the cutoff `N` is at least every such length. Orthogonality of the Dirichlet characters modulo
-`q₁` then writes `φ(q₁)` times the prime sum through the Riesz sums of `Λ ψ` and of `Λ ψ χ_K`,
-with `χ_K = (· / d)`.
+Write $`\lambda_1(n) = \Lambda(n) (1 - (n / d))` and $`q_1 = q_1 s`. The capped prime sum at a place
+$`\sigma` charges each $`n` against the cap $`\kappa` at the place $`[-n] \sigma`. For $`n` prime to
+$`q_1` this place is $`-u \sigma`, with $`u` the class of $`n` in $`(\mathbb{Z}/q_1)^x`; the terms
+with $`n` not prime to $`q_1` vanish, because such an $`n` with $`\Lambda(n) \ne 0` is a power of a
+prime $`p \mid q_1`, and $`(p / d) = 1`. Since $`(y/n - \kappa)_+ = \kappa (y/(\kappa n) - 1)_+` for
+$`\kappa > 0`, the prime sum is the sum over the classes $`u` of $`\kappa(-u \sigma)` times the
+Riesz sum of $`\lambda_1` over the class $`u` at the length $`y / \kappa(-u \sigma)`, as soon as the
+cutoff $`N` is at least every such length. Orthogonality of the Dirichlet characters modulo $`q_1`
+then writes $`\varphi(q_1)` times the prime sum through the Riesz sums of $`\Lambda \psi` and of
+$`\Lambda \psi \chi_K`, with $`\chi_K = (\cdot / d)`.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.Parameters.primeWeight_one_eq_zero_of_not_isUnit`: `λ₁(n) = 0` when `n`
-  is not a unit modulo `q₁`.
-* `TauCeti.OneSidedBound.Parameters.ofReal_placePrimeSum_eq_sum_mul_rieszSum`: for positive caps
-  `κ` and `y ≤ N κ(τ)` at every place `τ`, the prime sum is
-  `∑_u κ(-u σ) rieszSum(1_{n ≡ u} λ₁, y / κ(-u σ))`.
-* `TauCeti.OneSidedBound.Parameters.totient_mul_placePrimeSum_eq_sum_sum`: under the same
-  hypotheses, `φ(q₁)` times the prime sum is
-  `∑_u ∑_ψ κ(-u σ) ψ(u⁻¹) (rieszSum(Λ ψ, y / κ(-u σ)) - rieszSum(Λ ψ χ_K, y / κ(-u σ)))`.
-* `TauCeti.OneSidedBound.Parameters.ofReal_primeSum_eq_sum_mul_rieszSum`,
-  `TauCeti.OneSidedBound.Parameters.totient_mul_primeSum_eq_sum_sum`: the two identities for the
-  prime sum of admissible data at every order `y ≤ x b`.
+* {forward}`TauCeti.OneSidedBound.Parameters.primeWeight_one_eq_zero_of_not_isUnit`:
+  $`\lambda_1(n) = 0` when $`n` is not a unit modulo $`q_1`.
+* {forward}`TauCeti.OneSidedBound.Parameters.ofReal_placePrimeSum_eq_sum_mul_rieszSum`: for positive
+  caps $`\kappa` and $`y \le N \kappa(\tau)` at every place $`\tau`, the prime sum is
+  $`\sum_u \kappa(-u \sigma) \operatorname{rieszSum}(1_{n \equiv u} \lambda_1, y / \kappa(-u \sigma))`.
+* {forward}`TauCeti.OneSidedBound.Parameters.totient_mul_placePrimeSum_eq_sum_sum`: under the same
+  hypotheses, $`\varphi(q_1)` times the prime sum is
+  $`\sum_u \sum_\psi \kappa(-u \sigma) \psi(u^{-1}) (\operatorname{rieszSum}(\Lambda \psi, y / \kappa(-u \sigma)) - \operatorname{rieszSum}(\Lambda \psi \chi_K, y / \kappa(-u \sigma)))`.
+* {forward}`TauCeti.OneSidedBound.Parameters.ofReal_primeSum_eq_sum_mul_rieszSum`,
+  {forward}`TauCeti.OneSidedBound.Parameters.totient_mul_primeSum_eq_sum_sum`: the two identities
+  for the prime sum of admissible data at every order $`y \le x b`.
 
 ## References
 
-* The prime sums are those of the formal proof in the folder `grh` of
+* The prime sums are those of the formal proof in the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (`New.Data.primeSum`).
+  (the source's definition of the prime sum).
 -/
 
 public section
@@ -51,9 +55,9 @@ open scoped NNReal
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- The weight `λ₁(n) = Λ(n) (1 - (n / d))` vanishes at every `n` that is not a unit modulo
-`q₁ s`: such an `n` with `Λ(n) ≠ 0` is a power of a prime dividing `q₁ s`, and every prime
-dividing `q₁ s` has Legendre symbol `1` at `d`. -/
+/-- The weight $`\lambda_1(n) = \Lambda(n) (1 - (n / d))` vanishes at every {lean}`n` that is not a
+unit modulo $`q_1 s`: such an {lean}`n` with $`\Lambda(n) \ne 0` is a power of a prime dividing
+$`q_1 s`, and every prime dividing $`q_1 s` has Legendre symbol $`1` at {name}`d`. -/
 theorem primeWeight_one_eq_zero_of_not_isUnit (P : Parameters) {s n : ℕ}
     (hn : ¬ IsUnit (n : ZMod (P.q₁ s))) : primeWeight P.d 1 n = 0 := by
   rw [primeWeight_one]
@@ -66,10 +70,10 @@ theorem primeWeight_one_eq_zero_of_not_isUnit (P : Parameters) {s n : ℕ}
     P.legendreSym_eq_one_of_dvd_q₁ ((Nat.Prime.dvd_iff_not_coprime hp).mpr hn), one_pow] at hχ
   rw [Nat.cast_pow, hχ, Int.cast_one, sub_self, mul_zero]
 
-/-- For positive caps `κ` and a cutoff `N` with `y ≤ N κ(τ)` at every place `τ`, the capped prime
-sum at `σ` is the sum over the classes `u` modulo `q₁ s` of `κ(-u σ)` times the first Riesz sum,
-at the length `y / κ(-u σ)`, of the weight `λ₁(n) = Λ(n) (1 - (n / d))` restricted to the
-class `u`. -/
+/-- For positive caps {lean}`κ` and a cutoff {lean}`N` with $`y \le N \kappa(\tau)` at every place
+$`\tau`, the capped prime sum at {lean}`σ` is the sum over the classes $`u` modulo $`q_1 s` of
+$`\kappa(-u \sigma)` times the first Riesz sum, at the length $`y / \kappa(-u \sigma)`, of the
+weight $`\lambda_1(n) = \Lambda(n) (1 - (n / d))` restricted to the class $`u`. -/
 theorem ofReal_placePrimeSum_eq_sum_mul_rieszSum (P : Parameters) {s N : ℕ}
     {κ : (ZMod (P.q₁ s))ˣ → ℝ} {y : ℝ} (hκ : ∀ τ, 0 < κ τ) (hy : ∀ τ, y ≤ N * κ τ)
     (σ : (ZMod (P.q₁ s))ˣ) :
@@ -91,11 +95,13 @@ theorem ofReal_placePrimeSum_eq_sum_mul_rieszSum (P : Parameters) {s N : ℕ}
     simp only [hclass, sum_ite_eq', mem_univ, ite_true, hplace, Complex.ofReal_mul]
   · simp [P.primeWeight_one_eq_zero_of_not_isUnit hn]
 
-/-- For positive caps `κ` and a cutoff `N` with `y ≤ N κ(τ)` at every place `τ`, `φ(q₁ s)` times
-the capped prime sum at `σ` is the combination, with coefficients `κ(-u σ) ψ(u⁻¹)`, of the
-differences between the first Riesz sums of `Λ ψ` and of `Λ ψ χ_K` at the lengths `y / κ(-u σ)`.
-Here `u` runs over the units modulo `q₁ s`, `ψ` over the Dirichlet characters modulo `q₁ s`, and
-`ψ χ_K` is the twist of `ψ` by `χ_K = (· / d)`, a character modulo `q₁ s * d`. -/
+/-- For positive caps {lean}`κ` and a cutoff {lean}`N` with $`y \le N \kappa(\tau)` at every place
+$`\tau`, $`\varphi(q_1 s)` times the capped prime sum at {lean}`σ` is the combination, with
+coefficients $`\kappa(-u \sigma) \psi(u^{-1})`, of the differences between the first Riesz sums of
+$`\Lambda \psi` and of $`\Lambda \psi \chi_K` at the lengths $`y / \kappa(-u \sigma)`. Here $`u`
+runs over the units modulo $`q_1 s`, $`\psi` over the Dirichlet characters modulo $`q_1 s`, and
+$`\psi \chi_K` is the twist of $`\psi` by $`\chi_K = (\cdot / d)`, a character modulo
+$`q_1(s) \cdot d`. -/
 theorem totient_mul_placePrimeSum_eq_sum_sum (P : Parameters) {s N : ℕ}
     {κ : (ZMod (P.q₁ s))ˣ → ℝ} {y : ℝ} (hκ : ∀ τ, 0 < κ τ) (hy : ∀ τ, y ≤ N * κ τ)
     (σ : (ZMod (P.q₁ s))ˣ) :
@@ -119,7 +125,7 @@ theorem totient_mul_placePrimeSum_eq_sum_sum (P : Parameters) {s N : ℕ}
   refine sum_congr rfl fun ψ _ ↦ ?_
   rw [hsplit, rieszSum_sub, mul_assoc]
 
-/-- An order `y ≤ x b` is at most the cutoff `x b` times every cutoff weight. -/
+/-- An order $`y \le x b` is at most the cutoff $`x b` times every cutoff weight. -/
 private theorem le_mul_cast_cutoffWeight {vacuumBound : ℝ≥0} {x : ℕ} {P : Parameters}
     (D : AdmissibleData P vacuumBound x) {y : ℝ} (hy : y ≤ (x : ℝ) * D.b)
     (τ : (ZMod (P.q₁ (22 * D.e)))ˣ) : y ≤ ((x * D.b : ℕ) : ℝ) * D.cutoffWeight τ := by
@@ -127,9 +133,11 @@ private theorem le_mul_cast_cutoffWeight {vacuumBound : ℝ≥0} {x : ℕ} {P : 
   exact hy.trans (le_mul_of_one_le_right (by positivity)
     (Nat.one_le_cast.mpr (D.one_le_cutoffWeight τ)))
 
-/-- For admissible data and an order `y ≤ x b`, the prime sum at `σ` is the sum over the classes
-`u` modulo `q₁` of the cutoff weight at `-u σ` times the first Riesz sum, at the length `y` over
-that weight, of `λ₁(n) = Λ(n) (1 - (n / d))` restricted to the class `u`. -/
+/-- For admissible data and an order $`y \le x b`, the prime sum at {lean}`σ` is the sum over the
+classes $`u` modulo {name}`q₁` of the cutoff weight at $`-u \sigma` times the first Riesz sum, at
+the length {lean}`y` over that weight, of $`\lambda_1(n) = \Lambda(n) (1 - (n / d))` restricted to
+the class $`u`.
+-/
 theorem ofReal_primeSum_eq_sum_mul_rieszSum (P : Parameters) {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) {y : ℝ} (hy : y ≤ (x : ℝ) * D.b)
     (σ : (ZMod (P.q₁ (22 * D.e)))ˣ) :
@@ -141,10 +149,11 @@ theorem ofReal_primeSum_eq_sum_mul_rieszSum (P : Parameters) {vacuumBound : ℝ�
     (le_mul_cast_cutoffWeight D hy) σ
   simpa only [primeSum_def, Complex.ofReal_natCast] using h
 
-/-- For admissible data and an order `y ≤ x b`, `φ(q₁)` times the prime sum at `σ` is the
-combination, with coefficients `w(-u σ) ψ(u⁻¹)` for the cutoff weight `w`, of the differences
-between the first Riesz sums of `Λ ψ` and of `Λ ψ χ_K` at the lengths `y / w(-u σ)`, over the
-units `u` and the Dirichlet characters `ψ` modulo `q₁`. -/
+/-- For admissible data and an order $`y \le x b`, $`\varphi(q_1)` times the prime sum at {lean}`σ`
+is the combination, with coefficients $`w(-u \sigma) \psi(u^{-1})` for the cutoff weight $`w`, of
+the differences between the first Riesz sums of $`\Lambda \psi` and of $`\Lambda \psi \chi_K` at the
+lengths $`y / w(-u \sigma)`, over the units $`u` and the Dirichlet characters $`\psi` modulo
+{name}`q₁`. -/
 theorem totient_mul_primeSum_eq_sum_sum (P : Parameters) {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x) {y : ℝ} (hy : y ≤ (x : ℝ) * D.b)
     (σ : (ZMod (P.q₁ (22 * D.e)))ˣ) :

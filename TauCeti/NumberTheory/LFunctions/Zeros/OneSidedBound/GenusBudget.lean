@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RankBounds
 
+set_option doc.verso true
+
 /-!
 # The genus-count budgets for admissible theta-lift data
 
-The standard-genus bound from counting bounded Gram data is `(1 + 2 c³)^(4 f n²)`,
-where `f` counts infinite places and `c = 6 (d q₁) (f n)²`. We bound `c` and `f n²`
+The standard-genus bound from counting bounded Gram data is $`(1 + 2 c^3)^{4 f n^2}`,
+where $`f` counts infinite places and $`c = 6 (d q_1) (f n)^2`. We bound $`c` and $`f n^2`
 for ranks up to twice the final definite rank, so the genus count and the increase
-under a congruence level can both be estimated at the prime-sum scale `x`.
+under a congruence level can both be estimated at the prime-sum scale $`x`.
 
-The genus-count expression is that of `New.Space.card_stdClasses_le`, and its use at
-these ranks is from `New.Data.card_stdClasses_le_exp_mul_log` in
+The genus-count expression is that of the source's genus-count bound on standard classes, and its
+use at these ranks is from the source's exponential-times-logarithm bound on standard classes in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New/UpperBound/Size).
 -/
 
@@ -52,7 +54,7 @@ private theorem twice_last_definite_rank_le (D : AdmissibleData P vacuumBound x)
     _ = (x : ℝ) ^ 7 := (pow_succ' (x : ℝ) 6).symm
 
 /-- For rank at most twice the final definite rank, the number of infinite places times
-rank squared is at most `x^26`. This controls the exponent both in the genus count and
+rank squared is at most $`x^{26}`. This controls the exponent both in the genus count and
 in the index of a congruence level. -/
 theorem place_count_mul_rank_sq_le (D : AdmissibleData P vacuumBound x) {n : ℕ}
     (hn : let r := (3 : ℕ) ^ D.e'
@@ -64,8 +66,8 @@ theorem place_count_mul_rank_sq_le (D : AdmissibleData P vacuumBound x) {n : ℕ
     _ ≤ (x : ℝ) ^ 12 * ((x : ℝ) ^ 7) ^ 2 := by gcongr; exact D.host_place_count_le
     _ = _ := by ring
 
-/-- For the same range of ranks, the short-basis bound `6 (d q₁) (f n)²` used to bound
-Gram data in the standard definite genus fits the scale `x^52`. -/
+/-- For the same range of ranks, the short-basis bound $`6 (d q_1) (f n)^2` used to bound
+Gram data in the standard definite genus fits the scale $`x^{52}`. -/
 theorem short_basis_radius_le (D : AdmissibleData P vacuumBound x) {n : ℕ}
     (hn : let r := (3 : ℕ) ^ D.e'
           let m := (2 : ℕ) ^ D.e
@@ -92,12 +94,12 @@ variable (D : AdmissibleData P vacuumBound x)
 
 local notation "f" => Fintype.card (InfinitePlace (P.hostField (22 * D.e)))
 
-/-- The product `p₀ p₁ N` of the two auxiliary primes and the level prime is positive. -/
+/-- The product $`p_0 p_1 N` of the two auxiliary primes and the level prime is positive. -/
 theorem prime_product_pos : 0 < D.p₀ * D.p₁ * D.N :=
   Nat.mul_pos (Nat.mul_pos D.prime_p₀.pos D.prime_p₁.pos) D.prime_N.pos
 
-/-- The logarithm of the product `p₀ p₁ N` of the auxiliary and level primes is at most
-`31 x²`. This bounds the norm of the principal level at the scale `x`. -/
+/-- The logarithm of the product $`p_0 p_1 N` of the auxiliary and level primes is at most
+$`31 x^2`. This bounds the norm of the principal level at the scale {lean}`x`. -/
 theorem log_prime_product_le :
     log ((D.p₀ * D.p₁ * D.N : ℕ) : ℝ) ≤ 31 * (x : ℝ) ^ 2 := by
   have hx : (6561 : ℝ) ≤ x := by exact_mod_cast D.three_pow_eight_le_cutoff
@@ -111,7 +113,7 @@ theorem log_prime_product_le :
   nlinarith only [D.log_auxiliaryModulus_le, D.log_N_le, hmL, hL, hx]
 
 /-- For rank at most twice the final definite rank, the standard genus bound
-`(1 + 2 c³)^(4 f n²)`, with `c = 6 (d q₁) (f n)²`, is at most `exp (x^28)`. -/
+$`(1 + 2 c^3)^{4 f n^2}`, with $`c = 6 (d q_1) (f n)^2`, is at most {lean}`exp (x^28)`. -/
 theorem genus_bound_le {n : ℕ}
     (hn : let r := (3 : ℕ) ^ D.e'
           let m := (2 : ℕ) ^ D.e

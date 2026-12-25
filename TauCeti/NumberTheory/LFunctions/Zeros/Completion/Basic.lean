@@ -13,35 +13,42 @@ public import TauCeti.NumberTheory.LFunctions.Data.Basic
 import TauCeti.Analysis.Calculus.LogDeriv.Symmetry
 import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.Analysis.Polynomial.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire completions of meromorphic L-function records
 
-The polar polynomial has precisely the recorded poles as roots, with their recorded
-multiplicities. Multiplying it by the completed function cancels the poles at the level of
-germs, but the pointwise product still has the wrong values at those points. The function
-`AnalyticLFunctionData.entireCompletion` repairs these values using Mathlib's normal-form
-representative `toMeromorphicNFOn`.
+The polar polynomial has precisely the recorded poles as roots, with their recorded multiplicities.
+Multiplying it by the completed function cancels the poles at the level of germs, but the pointwise
+product still has the wrong values at those points. The function
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion)}`AnalyticLFunctionData.entireCompletion`
+repairs these values using Mathlib's normal-form representative {name}`toMeromorphicNFOn`.
 
 For a record with meromorphic continuation, the resulting function is entire, has the
 expected orders and divisor, and is nonzero at every cleared pole. The uniqueness theorem
 allows identification with explicit entire formulas without unfolding the extension.
 
-The entire completion inherits both value, logarithmic-derivative, and order symmetries:
-reflection across the real axis gives `Λ₀(d^∨)(s) = conj (Λ₀(d)(conj s))` and
-`logDeriv Λ₀(d^∨) (conj s) = conj (logDeriv Λ₀(d) s)`, and with a functional equation
-`Λ₀(d)(1 - s) = (-1) ^ deg(P_d) * ε * Λ₀(d^∨)(s)` and
-`logDeriv Λ₀(d) (1 - s) = -logDeriv Λ₀(d^∨) s`. Together, `s ↦ 1 - conj s` preserves the orders
-and divisor of `Λ₀(d)`, and nonvanishing on `1 ≤ Re s` reflects to `Re s ≤ 0`, confining all zeros
-of `Λ₀(d)` to the open critical strip `0 < Re ρ < 1`. Reflection `s ↦ 1 - conj s` likewise
-preserves the analytic orders and natural zero multiplicities of `Λ₀(d)`, sends
-`logDeriv Λ₀(d) s` to `-conj (logDeriv Λ₀(d) s)` at every point, including zeros and cleared poles,
-and hence `Re (logDeriv Λ₀(d) 1) = -Re (logDeriv Λ₀(d) 0)`.
+The entire completion inherits both value, logarithmic-derivative, and order symmetries: reflection
+across the real axis gives $`\Lambda_0(d^\vee)(s) = \overline{\Lambda_0(d)(\overline{s})}` and
+$`\operatorname{logDeriv} \Lambda_0(d^\vee)(\overline{s}) = \overline{\operatorname{logDeriv} \Lambda_0(d)(s)}`,
+and with a functional equation
+$`\Lambda_0(d)(1 - s) = (-1)^{\deg(P_d)} \cdot \varepsilon \cdot \Lambda_0(d^\vee)(s)` and
+$`\operatorname{logDeriv} \Lambda_0(d)(1 - s) = -\operatorname{logDeriv} \Lambda_0(d^\vee)(s)`.
+Together, $`s \mapsto 1 - \overline{s}` preserves the orders and divisor of $`\Lambda_0(d)`, and
+nonvanishing on $`1 \le \operatorname{Re} s` reflects to $`\operatorname{Re} s \le 0`, confining all
+zeros of $`\Lambda_0(d)` to the open critical strip $`0 < \operatorname{Re} \rho < 1`. Reflection
+$`s \mapsto 1 - \overline{s}` likewise preserves the analytic orders and natural zero multiplicities
+of $`\Lambda_0(d)`, sends $`\operatorname{logDeriv} \Lambda_0(d)(s)` to
+$`-\overline{\operatorname{logDeriv} \Lambda_0(d)(s)}` at every point, including zeros and cleared
+poles, and hence
+$`\operatorname{Re}(\operatorname{logDeriv} \Lambda_0(d)(1)) = -\operatorname{Re}(\operatorname{logDeriv} \Lambda_0(d)(0))`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §11–12.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I* (2006), §10.2.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §11–12.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_ (2006), §10.2.
 -/
 
 public section
@@ -111,7 +118,7 @@ theorem natDegree_polarPolynomial :
     natDegree_prod_of_monic _ _ fun p _ ↦ (monic_X_sub_C p).pow _]
   simp [natDegree_pow]
 
-/-- The polar polynomial of the dual card has the same degree as that of `d`. -/
+/-- The polar polynomial of the dual card has the same degree as that of {lean}`d`. -/
 @[simp]
 theorem natDegree_dual_polarPolynomial :
     d.dual.polarPolynomial.natDegree = d.polarPolynomial.natDegree := by
@@ -124,7 +131,8 @@ theorem natDegree_dual_polarPolynomial :
   · intro p _
     simp [e]
 
-/-- Evaluating the dual polar polynomial at `s` conjugates the polar polynomial at `conj s`. -/
+/-- Evaluating the dual polar polynomial at {lean}`s` conjugates the polar polynomial at
+{lean}`conj s`. -/
 theorem dual_polarPolynomial_eval (s : ℂ) :
     d.dual.polarPolynomial.eval s = conj (d.polarPolynomial.eval (conj s)) := by
   classical
@@ -136,8 +144,8 @@ theorem dual_polarPolynomial_eval (s : ℂ) :
     polarPolynomial_eval, map_prod]
   simp [Finsupp.prod, Polynomial.eval_prod]
 
-/-- Under a functional equation, reflecting the polar polynomial across `1/2` recovers the dual
-polar polynomial up to the sign `(-1) ^ deg(P_d)`. -/
+/-- Under a functional equation, reflecting the polar polynomial across $`1/2` recovers the dual
+polar polynomial up to the sign $`(-1)^{\deg(P_d)}`. -/
 theorem HasFunctionalEquation.polarPolynomial_eval_one_sub {d : AnalyticLFunctionData}
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     d.polarPolynomial.eval (1 - s) =
@@ -208,7 +216,7 @@ theorem HasMeromorphicContinuation.differentiable_entireCompletion :
     Differentiable ℂ d.entireCompletion :=
   fun s ↦ (h.analyticAt_entireCompletion s).differentiableAt
 
-/-- The entire completion is meromorphic on `ℂ`. -/
+/-- The entire completion is meromorphic on $`\mathbb{C}`. -/
 theorem HasMeromorphicContinuation.meromorphicOn_entireCompletion :
     MeromorphicOn d.entireCompletion Set.univ :=
   fun s _ ↦ (h.analyticAt_entireCompletion s).meromorphicAt
@@ -274,8 +282,8 @@ theorem HasMeromorphicContinuation.entireCompletion_unique {F : ℂ → ℂ}
 
 /-! ### Symmetries of the orders -/
 
-/-- Reflection across the real axis carries the orders of the entire completion at `s` to those
-of the entire completion of the dual card at `conj s`. -/
+/-- Reflection across the real axis carries the orders of the entire completion at {lean}`s` to
+those of the entire completion of the dual card at {lean}`conj s`. -/
 theorem HasMeromorphicContinuation.meromorphicOrderAt_dual_entireCompletion_conj (s : ℂ) :
     meromorphicOrderAt d.dual.entireCompletion (conj s) =
       meromorphicOrderAt d.entireCompletion s := by
@@ -283,8 +291,8 @@ theorem HasMeromorphicContinuation.meromorphicOrderAt_dual_entireCompletion_conj
     dual_completed, TauCeti.meromorphicOrderAt_conj_conj, dual_polarOrder_apply,
     Complex.conj_conj]
 
-/-- Reflection across the real axis carries the analytic order of the entire completion at `s` to
-that of the dual card at `conj s`. -/
+/-- Reflection across the real axis carries the analytic order of the entire completion at {lean}`s`
+to that of the dual card at {lean}`conj s`. -/
 theorem HasMeromorphicContinuation.analyticOrderAt_dual_entireCompletion_conj (s : ℂ) :
     analyticOrderAt d.dual.entireCompletion (conj s) = analyticOrderAt d.entireCompletion s := by
   have hm := h.meromorphicOrderAt_dual_entireCompletion_conj s
@@ -293,13 +301,14 @@ theorem HasMeromorphicContinuation.analyticOrderAt_dual_entireCompletion_conj (s
   exact ENat.map_natCast_injective hm
 
 /-- Reflection across the real axis carries the natural zero multiplicity of the entire completion
-at `s` to that of the dual card at `conj s`. -/
+at {lean}`s` to that of the dual card at {lean}`conj s`. -/
 theorem HasMeromorphicContinuation.analyticOrderNatAt_dual_entireCompletion_conj (s : ℂ) :
     analyticOrderNatAt d.dual.entireCompletion (conj s) =
       analyticOrderNatAt d.entireCompletion s :=
   congrArg ENat.toNat (h.analyticOrderAt_dual_entireCompletion_conj s)
 
-/-- The divisor form of `HasMeromorphicContinuation.meromorphicOrderAt_dual_entireCompletion_conj`.
+/-- The divisor form of
+{name}`HasMeromorphicContinuation.meromorphicOrderAt_dual_entireCompletion_conj`.
 -/
 theorem HasMeromorphicContinuation.divisor_dual_entireCompletion_conj (s : ℂ) :
     MeromorphicOn.divisor d.dual.entireCompletion Set.univ (conj s) =
@@ -308,8 +317,8 @@ theorem HasMeromorphicContinuation.divisor_dual_entireCompletion_conj (s : ℂ) 
     MeromorphicOn.divisor_apply h.meromorphicOn_entireCompletion (Set.mem_univ _),
     h.meromorphicOrderAt_dual_entireCompletion_conj]
 
-/-- The functional equation carries the orders of the entire completion of the dual card at `s`
-to those of the entire completion at `1 - s`. -/
+/-- The functional equation carries the orders of the entire completion of the dual card at
+{lean}`s` to those of the entire completion at $`1 - s`. -/
 theorem HasFunctionalEquation.meromorphicOrderAt_entireCompletion_one_sub
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     meromorphicOrderAt d.entireCompletion (1 - s) =
@@ -318,8 +327,8 @@ theorem HasFunctionalEquation.meromorphicOrderAt_entireCompletion_one_sub
     hfe.meromorphicOrderAt_completed_one_sub, dual_polarOrder_apply,
     ← hfe.polarOrder_one_sub_conj (conj s), Complex.conj_conj]
 
-/-- The functional equation carries the analytic order of the dual entire completion at `s` to that
-of `d.entireCompletion` at `1 - s`. -/
+/-- The functional equation carries the analytic order of the dual entire completion at {lean}`s` to
+that of {lean}`d.entireCompletion` at $`1 - s`. -/
 theorem HasFunctionalEquation.analyticOrderAt_entireCompletion_one_sub
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     analyticOrderAt d.entireCompletion (1 - s) = analyticOrderAt d.dual.entireCompletion s := by
@@ -329,14 +338,15 @@ theorem HasFunctionalEquation.analyticOrderAt_entireCompletion_one_sub
   exact ENat.map_natCast_injective hm
 
 /-- The functional equation carries the natural zero multiplicity of the dual entire completion at
-`s` to that of `d.entireCompletion` at `1 - s`. -/
+{lean}`s` to that of {lean}`d.entireCompletion` at $`1 - s`. -/
 theorem HasFunctionalEquation.analyticOrderNatAt_entireCompletion_one_sub
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     analyticOrderNatAt d.entireCompletion (1 - s) =
       analyticOrderNatAt d.dual.entireCompletion s :=
   congrArg ENat.toNat (hfe.analyticOrderAt_entireCompletion_one_sub h s)
 
-/-- The divisor form of `HasFunctionalEquation.meromorphicOrderAt_entireCompletion_one_sub`. -/
+/-- The divisor form of {name}`HasFunctionalEquation.meromorphicOrderAt_entireCompletion_one_sub`.
+-/
 theorem HasFunctionalEquation.divisor_entireCompletion_one_sub (hfe : d.HasFunctionalEquation)
     (s : ℂ) :
     MeromorphicOn.divisor d.entireCompletion Set.univ (1 - s) =
@@ -345,7 +355,7 @@ theorem HasFunctionalEquation.divisor_entireCompletion_one_sub (hfe : d.HasFunct
     MeromorphicOn.divisor_apply h.dual.meromorphicOn_entireCompletion (Set.mem_univ _),
     hfe.meromorphicOrderAt_entireCompletion_one_sub h]
 
-/-- The reflection `s ↦ 1 - conj s` preserves the orders of the entire completion. -/
+/-- The reflection $`s \mapsto 1 - \overline{s}` preserves the orders of the entire completion. -/
 theorem HasFunctionalEquation.meromorphicOrderAt_entireCompletion_one_sub_conj
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     meromorphicOrderAt d.entireCompletion (1 - conj s) =
@@ -353,20 +363,22 @@ theorem HasFunctionalEquation.meromorphicOrderAt_entireCompletion_one_sub_conj
   rw [hfe.meromorphicOrderAt_entireCompletion_one_sub h,
     h.meromorphicOrderAt_dual_entireCompletion_conj]
 
-/-- Reflection `s ↦ 1 - conj s` preserves the analytic order of the entire completion. -/
+/-- Reflection $`s \mapsto 1 - \overline{s}` preserves the analytic order of the entire completion.
+-/
 theorem HasFunctionalEquation.analyticOrderAt_entireCompletion_one_sub_conj
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     analyticOrderAt d.entireCompletion (1 - conj s) = analyticOrderAt d.entireCompletion s := by
   rw [hfe.analyticOrderAt_entireCompletion_one_sub h, h.analyticOrderAt_dual_entireCompletion_conj]
 
-/-- Reflection `s ↦ 1 - conj s` preserves the natural zero multiplicity of the entire completion. -/
+/-- Reflection $`s \mapsto 1 - \overline{s}` preserves the natural zero multiplicity of the entire
+completion. -/
 theorem HasFunctionalEquation.analyticOrderNatAt_entireCompletion_one_sub_conj
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     analyticOrderNatAt d.entireCompletion (1 - conj s) =
       analyticOrderNatAt d.entireCompletion s :=
   congrArg ENat.toNat (hfe.analyticOrderAt_entireCompletion_one_sub_conj h s)
 
-/-- The reflection `s ↦ 1 - conj s` preserves the divisor of the entire completion. -/
+/-- The reflection $`s \mapsto 1 - \overline{s}` preserves the divisor of the entire completion. -/
 theorem HasFunctionalEquation.divisor_entireCompletion_one_sub_conj
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     MeromorphicOn.divisor d.entireCompletion Set.univ (1 - conj s) =
@@ -392,8 +404,8 @@ theorem HasMeromorphicContinuation.dual_entireCompletion_conj (s : ℂ) :
     d.dual.entireCompletion (conj s) = conj (d.entireCompletion s) := by
   rw [h.dual_entireCompletion, Complex.conj_conj]
 
-/-- The functional equation of the entire completion, with the sign `(-1) ^ deg(P_d)` from
-reflecting the polar polynomial across `1/2`. -/
+/-- The functional equation of the entire completion, with the sign $`(-1)^{\deg(P_d)}` from
+reflecting the polar polynomial across $`1/2`. -/
 theorem HasFunctionalEquation.entireCompletion_one_sub (hfe : d.HasFunctionalEquation) (s : ℂ) :
     d.entireCompletion (1 - s) =
       (-1) ^ d.polarPolynomial.natDegree * d.rootNumber * d.dual.entireCompletion s := by
@@ -422,8 +434,8 @@ theorem HasFunctionalEquation.entireCompletion_one_sub_eq_mul_conj_conj
         conj (d.entireCompletion (conj s)) := by
   rw [hfe.entireCompletion_one_sub h, h.dual_entireCompletion]
 
-/-- Reflection `s ↦ 1 - conj s` conjugates the entire completion and multiplies by
-`(-1) ^ d.polarPolynomial.natDegree * d.rootNumber`. -/
+/-- Reflection $`s \mapsto 1 - \overline{s}` conjugates the entire completion and multiplies by
+{lean}`(-1) ^ d.polarPolynomial.natDegree * d.rootNumber`. -/
 theorem HasFunctionalEquation.entireCompletion_one_sub_conj (hfe : d.HasFunctionalEquation)
     (s : ℂ) :
     d.entireCompletion (1 - conj s) =
@@ -431,8 +443,8 @@ theorem HasFunctionalEquation.entireCompletion_one_sub_conj (hfe : d.HasFunction
   rw [hfe.entireCompletion_one_sub h, h.dual_entireCompletion_conj]
 
 /-- Reflection across the real axis conjugates and dualizes the logarithmic derivative of the
-entire completion, relating `logDeriv d.dual.entireCompletion (conj s)` to
-`conj (logDeriv d.entireCompletion s)`. -/
+entire completion, relating {lean}`logDeriv d.dual.entireCompletion (conj s)` to
+{lean}`conj (logDeriv d.entireCompletion s)`. -/
 theorem HasMeromorphicContinuation.logDeriv_dual_entireCompletion_conj (s : ℂ) :
     logDeriv d.dual.entireCompletion (conj s) = conj (logDeriv d.entireCompletion s) := by
   have hfun : d.dual.entireCompletion = conj ∘ d.entireCompletion ∘ conj :=
@@ -440,7 +452,7 @@ theorem HasMeromorphicContinuation.logDeriv_dual_entireCompletion_conj (s : ℂ)
   rw [hfun, TauCeti.logDeriv_conj_conj, Complex.conj_conj]
 
 /-- The functional equation negates and dualizes the logarithmic derivative of the entire
-completion across `s ↦ 1 - s`. -/
+completion across $`s \mapsto 1 - s`. -/
 theorem HasFunctionalEquation.logDeriv_entireCompletion_one_sub
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     logDeriv d.entireCompletion (1 - s) = -logDeriv d.dual.entireCompletion s := by
@@ -454,17 +466,20 @@ theorem HasFunctionalEquation.logDeriv_entireCompletion_one_sub
   rw [TauCeti.logDeriv_comp_const_sub, logDeriv_const_mul _ _ hc] at h1
   exact neg_eq_iff_eq_neg.mp h1
 
-/-- Reflection `s ↦ 1 - conj s` sends `logDeriv d.entireCompletion s` to `-conj` of itself. -/
+/-- Reflection $`s \mapsto 1 - \overline{s}` sends {lean}`logDeriv d.entireCompletion s` to
+$`-\overline{\,\cdot\,}` of itself. -/
 theorem HasFunctionalEquation.logDeriv_entireCompletion_one_sub_conj (hfe : d.HasFunctionalEquation)
     (s : ℂ) : logDeriv d.entireCompletion (1 - conj s) = -conj (logDeriv d.entireCompletion s) := by
   rw [hfe.logDeriv_entireCompletion_one_sub h, h.logDeriv_dual_entireCompletion_conj]
 
-/-- At `0` and `1`, the real parts of `logDeriv d.entireCompletion` are negatives of one another. -/
+/-- At $`0` and $`1`, the real parts of {lean}`logDeriv d.entireCompletion` are negatives of one
+another. -/
 theorem HasFunctionalEquation.re_logDeriv_entireCompletion_one (hfe : d.HasFunctionalEquation) :
     (logDeriv d.entireCompletion 1).re = -(logDeriv d.entireCompletion 0).re := by
   simpa using congrArg Complex.re (hfe.logDeriv_entireCompletion_one_sub_conj h 0)
 
-/-- Under a functional equation, `s ↦ 1 - conj s` preserves zeros of the entire completion. -/
+/-- Under a functional equation, $`s \mapsto 1 - \overline{s}` preserves zeros of the entire
+completion. -/
 theorem HasFunctionalEquation.entireCompletion_eq_zero_iff_one_sub_conj
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     d.entireCompletion (1 - conj s) = 0 ↔ d.entireCompletion s = 0 := by
@@ -473,27 +488,28 @@ theorem HasFunctionalEquation.entireCompletion_eq_zero_iff_one_sub_conj
   rw [hfe.entireCompletion_one_sub_eq_mul_conj_conj h (conj s), Complex.conj_conj,
     mul_eq_zero, or_iff_right hc, map_eq_zero]
 
-/-- Under a functional equation, `d.entireCompletion` vanishes at `1` if and only if it vanishes at
-`0`. -/
+/-- Under a functional equation, {lean}`d.entireCompletion` vanishes at $`1` if and only if it
+vanishes at $`0`. -/
 theorem HasFunctionalEquation.entireCompletion_one_eq_zero_iff (hfe : d.HasFunctionalEquation) :
     d.entireCompletion 1 = 0 ↔ d.entireCompletion 0 = 0 := by
   simpa using hfe.entireCompletion_eq_zero_iff_one_sub_conj h 0
 
-/-- Nonvanishing of the entire completion at `0` transfers to `1` under a functional equation. -/
+/-- Nonvanishing of the entire completion at $`0` transfers to $`1` under a functional equation. -/
 theorem HasFunctionalEquation.entireCompletion_one_ne_zero (hfe : d.HasFunctionalEquation)
     (h0 : d.entireCompletion 0 ≠ 0) : d.entireCompletion 1 ≠ 0 :=
   (hfe.entireCompletion_one_eq_zero_iff h).not.mpr h0
 
-/-- Under a functional equation, nonvanishing of the entire completion on `1 ≤ Re s` reflects to
-nonvanishing on `Re s ≤ 0`. -/
+/-- Under a functional equation, nonvanishing of the entire completion on
+$`1 \le \operatorname{Re} s` reflects to nonvanishing on $`\operatorname{Re} s \le 0`. -/
 theorem HasFunctionalEquation.entireCompletion_ne_zero_of_re_nonpos
     (hfe : d.HasFunctionalEquation) (h1 : ∀ z : ℂ, 1 ≤ z.re → d.entireCompletion z ≠ 0)
     {s : ℂ} (hs : s.re ≤ 0) : d.entireCompletion s ≠ 0 :=
   mt (hfe.entireCompletion_eq_zero_iff_one_sub_conj h s).mpr <|
     h1 (1 - conj s) (by simp; linarith)
 
-/-- Under a functional equation, nonvanishing of the entire completion on `1 ≤ Re s` confines all
-zeros of `d.entireCompletion` to the open critical strip `0 < Re ρ < 1`. -/
+/-- Under a functional equation, nonvanishing of the entire completion on
+$`1 \le \operatorname{Re} s` confines all zeros of {lean}`d.entireCompletion` to the open critical
+strip $`0 < \operatorname{Re} \rho < 1`. -/
 theorem HasFunctionalEquation.re_mem_Ioo_of_entireCompletion_eq_zero
     (hfe : d.HasFunctionalEquation) (h1 : ∀ z : ℂ, 1 ≤ z.re → d.entireCompletion z ≠ 0)
     {ρ : ℂ} (hρ : d.entireCompletion ρ = 0) : ρ.re ∈ Set.Ioo 0 1 := by

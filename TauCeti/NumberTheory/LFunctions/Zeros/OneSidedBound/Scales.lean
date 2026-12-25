@@ -10,18 +10,24 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Separated integral scales for prime sums
 
-For a large integral cutoff `x`, round down `exp (x ^ (ε/6))` to obtain the second cutoff `x₁`,
-and round strictly up from `exp (x ^ ε)` to a multiple of `q * x₁` to obtain `b`. The divisibility
-keeps the weights integral, while the separation of the scales allows a logarithmic error at
-`x₁` to be small compared to a power of `x`.
+For a large integral cutoff $`x`, round down $`\exp (x^{\varepsilon/6})` to obtain the second cutoff
+$`x_1`, and round strictly up from $`\exp (x^{\varepsilon})` to a multiple of $`q \cdot x_1` to
+obtain $`b`. The divisibility keeps the weights integral, while the separation of the scales allows
+a logarithmic error at $`x_1` to be small compared to a power of $`x`.
 
-The normalization `ε/6` and the rounding choices come from `New.eventually_exists_data` in
-`New/Reduction/Data/Existence.lean` of [the shorter GRH formalization] (revision `72fead1`).
+The normalization $`\varepsilon/6` and the rounding choices come from the source's data-existence
+lemma in [New/Reduction/Data/Existence.lean][Existence] of [the shorter GRH formalization][grhlean]
+(revision [72fead1][grhlean-72fead1]).
 
-[the shorter GRH formalization]: https://github.com/lsernau/grh-lean
+[grhlean]: https://github.com/lsernau/grh-lean
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,9 +37,9 @@ open scoped Topology
 
 namespace TauCeti.OneSidedBound
 
-/-- Round `exp u` down to a natural number `y` and `exp v` strictly up to the least multiple `b`
-of `q * y`. If `0 ≤ u`, `0 < q`, and `q * exp u ≤ exp v`, both cutoffs are positive and rounding
-changes their logarithms by at most one. -/
+/-- Round $`\exp u` down to a natural number $`y` and $`\exp v` strictly up to the least multiple
+$`b` of $`q \cdot y`. If $`0 \le u`, $`0 < q`, and $`q \cdot \exp u \le \exp v`, both cutoffs are
+positive and rounding changes their logarithms by at most one. -/
 theorem exists_rounded_scales {u v : ℝ} {q : ℕ} (hu : 0 ≤ u) (hq : 0 < q)
     (hstep : (q : ℝ) * Real.exp u ≤ Real.exp v) :
     let y := ⌊Real.exp u⌋₊
@@ -80,10 +86,11 @@ theorem exists_rounded_scales {u v : ℝ} {q : ℕ} (hu : 0 ≤ u) (hq : 0 < q)
       _ ≤ Real.exp v * 2 := by linarith
       _ ≤ Real.exp v * Real.exp 1 := mul_le_mul_of_nonneg_left he (Real.exp_pos _).le
 
-/-- Construct the separated integral scales for large natural `x`. The second cutoff `x₁` is
-`⌊exp (x ^ (ε/6))⌋₊` and `b` is the least multiple of `q x * x₁` strictly above `exp (x ^ ε)`.
-The modulus can vary with `x`, provided it is eventually positive and bounded by a fixed power.
-For `0 < ε < 1 / 100`, one can take `N = M = 10^6` and `p = 100`. -/
+/-- Construct the separated integral scales for large natural $`x`. The second cutoff $`x_1` is
+$`\lfloor\exp (x^{\varepsilon/6})\rfloor_+` and $`b` is the least multiple of $`q(x) \cdot x_1`
+strictly above $`\exp (x^{\varepsilon})`. The modulus can vary with $`x`, provided it is eventually
+positive and bounded by a fixed power. For $`0 < \varepsilon < 1 / 100`, one can take
+$`N = M = 10^6` and $`p = 100`. -/
 theorem eventually_exists_admissible_scales {q : ℕ → ℕ} {A C ε : ℝ} (hε : 0 < ε)
     (N M p : ℕ) (hp : ε * p < 1) (hq₀ : ∀ᶠ x in atTop, 0 < q x)
     (hq : ∀ᶠ x in atTop, (q x : ℝ) ≤ (x : ℝ) ^ A) :

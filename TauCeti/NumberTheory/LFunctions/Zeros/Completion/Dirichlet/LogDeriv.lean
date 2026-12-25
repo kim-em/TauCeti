@@ -10,33 +10,40 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Basic
 
 import TauCeti.NumberTheory.LFunctions.Dirichlet.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivatives of completed Dirichlet functions
 
-Let `χ` be a primitive Dirichlet character of conductor `N`, and write
-`Λ₀ = (dirichletData χ hχ).entireCompletion`. For `χ ≠ 1`, `Λ₀ s = N ^ (s / 2) Λ(χ, s)`.
-Away from the zeros of `L(χ, ·)`,
-`Λ₀'/Λ₀ (s) = ½ log N + Γℝ'/Γℝ (s + a) + L'/L (s, χ)`, where `a` is `0` for even and `1` for odd
-characters; the gamma term equals `ψ((s + a)/2)/2 − ½ log π`. These are the terms of the
-partial-fraction expansion of `Λ₀'/Λ₀` other than its sum over zeros.
+Let $`\chi` be a primitive Dirichlet character of conductor $`N`, and write $`\Lambda_0`, the entire
+completion of {name}`TauCeti.LFunctions.dirichletData` applied to $`\chi` and $`h\chi`. For
+$`\chi \ne 1`, $`\Lambda_0 s = N^{s / 2} \Lambda(\chi, s)`. Away from the zeros of
+$`L(\chi, \cdot)`,
+$`\Lambda_0'/\Lambda_0 (s) = \tfrac{1}{2} \log N + \Gamma_\mathbb{R}'/\Gamma_\mathbb{R} (s + a) + L'/L (s, \chi)`,
+where $`a` is $`0` for even and $`1` for odd characters; the gamma term equals
+$`\psi((s + a)/2)/2 - \tfrac{1}{2} \log \pi`. These are the terms of the partial-fraction expansion
+of $`\Lambda_0'/\Lambda_0` other than its sum over zeros.
 
-For every primitive character `χ` (including conductor `1`), the functional equation gives
-`Λ₀'/Λ₀(χ, 1 − s) = −Λ₀'/Λ₀(χ⁻¹, s)` and conjugation gives
-`Λ₀'/Λ₀(χ⁻¹, conj s) = conj (Λ₀'/Λ₀(χ, s))`. Both hold at every `s`, including zeros, where every
-logarithmic derivative involved is zero. Together they reflect `Λ₀'/Λ₀(χ, ·)` across the
-critical line: `Λ₀'/Λ₀(χ, 1 − conj s) = −conj (Λ₀'/Λ₀(χ, s))`. For a quadratic character
-`Λ₀'/Λ₀` is therefore real on the real axis.
+For every primitive character $`\chi` (including conductor $`1`), the functional equation gives
+$`\Lambda_0'/\Lambda_0(\chi, 1 - s) = -\Lambda_0'/\Lambda_0(\chi^{-1}, s)` and conjugation gives
+$`\Lambda_0'/\Lambda_0(\chi^{-1}, \operatorname{conj}(s)) = \operatorname{conj}(\Lambda_0'/\Lambda_0(\chi, s))`.
+Both hold at every $`s`, including zeros, where every logarithmic derivative involved is zero.
+Together they reflect $`\Lambda_0'/\Lambda_0(\chi, \cdot)` across the critical line:
+$`\Lambda_0'/\Lambda_0(\chi, 1 - \operatorname{conj}(s)) = -\operatorname{conj}(\Lambda_0'/\Lambda_0(\chi, s))`.
+For a quadratic character $`\Lambda_0'/\Lambda_0` is therefore real on the real axis.
 
-On each compact subset of the positive half-plane, away from the zeros of `L(χ, ·)`, the
-difference `Λ₀'/Λ₀ (s) − ½ log N − L'/L (s, χ)` is bounded for all `χ ≠ 1` by one constant, chosen
-before the modulus and the character. On `[1, 2]` the condition `L(χ, σ) ≠ 0` holds automatically,
-so this compares `Re Λ₀'/Λ₀(σ)` with `½ log N + Re L'/L(σ, χ)` everywhere there, as in the
-real-zero estimates for Dirichlet L-functions.
+On each compact subset of the positive half-plane, away from the zeros of $`L(\chi, \cdot)`, the
+difference $`\Lambda_0'/\Lambda_0 (s) - \tfrac{1}{2} \log N - L'/L (s, \chi)` is bounded for all
+$`\chi \ne 1` by one constant, chosen before the modulus and the character. On $`[1, 2]` the
+condition $`L(\chi, \sigma) \ne 0` holds automatically, so this compares
+$`\operatorname{Re} \Lambda_0'/\Lambda_0(\sigma)` with
+$`\tfrac{1}{2} \log N + \operatorname{Re} L'/L(\sigma, \chi)` everywhere there, as in the real-zero
+estimates for Dirichlet L-functions.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 12 and 14.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I* (2006), §§10.2 and 11.2.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 12 and 14.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_ (2006), §§10.2 and 11.2.
 -/
 
 public section
@@ -47,8 +54,8 @@ namespace TauCeti.LFunctions
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
 
-/-- The conductor factor contributes `½ log N` to the logarithmic derivative of the entire
-completion. -/
+/-- The conductor factor contributes $`\tfrac{1}{2} \log N` to the logarithmic derivative of the
+entire completion. -/
 theorem logDeriv_dirichletData_entireCompletion_eq_completed (hne : χ ≠ 1) {s : ℂ}
     (hs : χ.completedLFunction s ≠ 0) :
     logDeriv (dirichletData χ hχ).entireCompletion s =
@@ -56,8 +63,10 @@ theorem logDeriv_dirichletData_entireCompletion_eq_completed (hne : χ ≠ 1) {s
   rw [dirichletData_entireCompletion_of_ne_one χ hχ hne,
     hχ.logDeriv_dirichletData_completed_eq_completed hs]
 
-/-- Away from the zeros of a primitive nonprincipal `L(χ, ·)`, the logarithmic derivative of
-its entire completion is `½ log N + Γℝ'/Γℝ (s + a) + L'/L (s, χ)`, for parity `a`. -/
+/-- Away from the zeros of a primitive nonprincipal $`L(\chi, \cdot)`, the logarithmic derivative of
+its entire completion is
+$`\tfrac{1}{2} \log N + \Gamma_\mathbb{R}'/\Gamma_\mathbb{R} (s + a) + L'/L (s, \chi)`, for parity
+$`a`. -/
 theorem logDeriv_dirichletData_entireCompletion (hne : χ ≠ 1) {s : ℂ}
     (hL : χ.LFunction s ≠ 0) :
     logDeriv (dirichletData χ hχ).entireCompletion s =
@@ -67,8 +76,8 @@ theorem logDeriv_dirichletData_entireCompletion (hne : χ ≠ 1) {s : ℂ}
   rw [logDeriv_dirichletData_entireCompletion_eq_completed χ hχ hne hΛ,
     χ.logDeriv_completedLFunction (.inr hN) (.inr hne) hL, add_assoc]
 
-/-- Away from the zeros of `L(χ, ·)`, the real part of the
-entire completion's logarithmic derivative is the sum of the conductor, gamma and `L'/L`
+/-- Away from the zeros of $`L(\chi, \cdot)`, the real part of the
+entire completion's logarithmic derivative is the sum of the conductor, gamma and $`L'/L`
 real parts. -/
 theorem _root_.DirichletCharacter.re_logDeriv_dirichletData_entireCompletion
     (hne : χ ≠ 1) {s : ℂ} (hL : χ.LFunction s ≠ 0) :
@@ -89,9 +98,9 @@ theorem logDeriv_dirichletData_entireCompletion_eq_digamma (hne : χ ≠ 1) {s :
   rw [dirichletData_entireCompletion_of_ne_one χ hχ hne,
     hχ.logDeriv_dirichletData_completed_eq_digamma (.inr hN) (.inr hne) hL]
 
-/-- Away from the zeros of a primitive nonprincipal Dirichlet L-function, the logarithmic
-derivative of its entire completion has a shifted real gamma term. The correction
-`-(a - 1) / s`, with `a = χ.gammaPoleOffset`, accounts for the even gamma factor's pole at zero. -/
+/-- Away from the zeros of a primitive nonprincipal Dirichlet L-function, the logarithmic derivative
+of its entire completion has a shifted real gamma term. The correction $`-(a - 1) / s`, with $`a` =
+{lean}`χ.gammaPoleOffset`, accounts for the even gamma factor's pole at zero. -/
 theorem _root_.DirichletCharacter.logDeriv_dirichletData_entireCompletion_eq_logDeriv_Gammaℝ_add
     (hne : χ ≠ 1) {s : ℂ} (hL : χ.LFunction s ≠ 0) :
     logDeriv (dirichletData χ hχ).entireCompletion s =
@@ -119,8 +128,10 @@ theorem logDeriv_dirichletData_entireCompletion_inv_conj (s : ℂ) :
   simpa only [dirichletData_dual] using
     (dirichletData_hasMeromorphicContinuation χ hχ).logDeriv_dual_entireCompletion_conj s
 
-/-- The functional equation against `χ⁻¹` and conjugation together reflect the logarithmic
-derivative across the critical line: `Λ₀'/Λ₀ (1 - conj s) = -conj (Λ₀'/Λ₀ (s))`. -/
+/-- The functional equation against $`\chi^{-1}` and conjugation together reflect the logarithmic
+derivative across the critical line:
+$`\Lambda_0'/\Lambda_0(1 - \operatorname{conj}(s)) = -\operatorname{conj}(\Lambda_0'/\Lambda_0(s))`.
+-/
 theorem logDeriv_dirichletData_entireCompletion_one_sub_conj (s : ℂ) :
     logDeriv (dirichletData χ hχ).entireCompletion (1 - conj s) =
       -conj (logDeriv (dirichletData χ hχ).entireCompletion s) := by
@@ -143,10 +154,10 @@ theorem im_logDeriv_dirichletData_entireCompletion_ofReal (hq : χ.IsQuadratic)
   rw [conj_ofReal] at h
   exact conj_eq_iff_im.mp h.symm
 
-/-- The logarithmic derivative of the entire completion differs from `½ log N + L'/L` by at most
-one constant at every point of a compact subset of the positive half-plane where `L(χ, s) ≠ 0`,
-for every nonprincipal primitive character. The constant is chosen before the modulus and the
-character. -/
+/-- The logarithmic derivative of the entire completion differs from $`\tfrac{1}{2} \log N + L'/L`
+by at most one constant at every point of a compact subset of the positive half-plane where
+$`L(\chi, s) \ne 0`, for every nonprincipal primitive character. The constant is chosen before the
+modulus and the character. -/
 theorem exists_norm_logDeriv_dirichletData_entireCompletion_sub_le (K : Set ℂ)
     (hK : IsCompact K) (hKre : K ⊆ {s : ℂ | 0 < s.re}) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive),
@@ -159,10 +170,11 @@ theorem exists_norm_logDeriv_dirichletData_entireCompletion_sub_le (K : Set ℂ)
   convert hC χ s hs using 2
   ring
 
-/-- **The gamma term in real-zero estimates.** One absolute constant, chosen before the
-modulus, the character and the point, bounds the difference between `Re Λ₀'/Λ₀(σ)` and
-`½ log N + Re L'/L(σ, χ)` for `σ ∈ [1, 2]`, for every nonprincipal primitive character
-of either parity. -/
+/-- *The gamma term in real-zero estimates.* One absolute constant, chosen before the modulus, the
+character and the point, bounds the difference between
+$`\operatorname{Re} \Lambda_0'/\Lambda_0(\sigma)` and
+$`\tfrac{1}{2} \log N + \operatorname{Re} L'/L(\sigma, \chi)` for $`\sigma \in [1, 2]`, for every
+nonprincipal primitive character of either parity. -/
 theorem exists_abs_re_logDeriv_dirichletData_entireCompletion_sub_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive),
       χ ≠ 1 → ∀ σ ∈ Set.Icc (1 : ℝ) 2,

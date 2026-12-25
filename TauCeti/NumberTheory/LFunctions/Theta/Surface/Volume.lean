@@ -9,46 +9,62 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import TauCeti.NumberTheory.LFunctions.Theta.Surface.Haar
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ExpMapBasis
 public import TauCeti.NumberTheory.NumberField.Units.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of a unit fundamental domain
 
-Let `K` be a number field with `r₁` real and `r₂` complex places, `r = r₁ + r₂`, regulator `R`
-and degree `n = [K : ℚ]`. This file proves Neukirch's (5.6): every fundamental domain `D` for the
-action `y ↦ |u|² y` of the units on the norm-one hypersurface `S` of the archimedean parameters
-has volume
+Let $`K` be a number field with $`r_1` real and $`r_2` complex places, $`r = r_1 + r_2`, regulator
+$`R` and degree $`n = [K : \mathbb{Q}]`. This file proves Neukirch's (5.6): every fundamental domain
+$`D` for the action $`y \mapsto |u|^2 y` of the units on the norm-one hypersurface $`S` of the
+archimedean parameters has volume
 
-`d*x (D) = 2^(r - 1) R / 2^r₂`
+$`d^*x(D) = 2^{r - 1} R / 2^{r_2}`
 
-for the measure `surfaceHaar K` (`surfaceHaar_of_isUnitFundamentalDomain`). Neukirch's value
-`2^(r - 1) R` is for his canonical measure, which is `2^r₂` times `surfaceHaar K`. The `2^(r - 1)`
-is the index of the lattice `2 log |𝓞ˣ|` of the action by squares in the logarithmic unit
-lattice. Up to the factor `2^r₂ / w`, `w` the number of roots of unity, this volume is the
-constant term of the Mellin kernel of a partial zeta function, which gives its residue at `s = 1`.
+for the measure $`\operatorname{surfaceHaar}(K)`
+({forward (full := TauCeti.LFunctions.surfaceHaar_of_isUnitFundamentalDomain)}`surfaceHaar_of_isUnitFundamentalDomain`).
+Neukirch's value $`2^{r - 1} R` is for his canonical measure, which is $`2^r_2` times
+$`\operatorname{surfaceHaar}(K)`. The $`2^{r - 1}` is the index of the lattice
+$`2 \log |\mathcal{O}^x|` of the action by squares in the logarithmic unit lattice. Up to the factor
+$`2^r_2 / w`, $`w` the number of roots of unity, this volume is the constant term of the Mellin
+kernel of a partial zeta function, which gives its residue at $`s = 1`.
 
 The computation takes place in the coordinates of Mathlib's
-`NumberField.mixedEmbedding.fundamentalCone.expMapBasis`, which parametrizes the positive orthant
-by `z ↦ e^(z_{w₀}) ∏_i |η_i|^(z_i)` for a fundamental system of units `η_i`:
+{name}`NumberField.mixedEmbedding.fundamentalCone.expMapBasis`, which parametrizes the positive
+orthant by $`z \mapsto e^{z_{w_0}} \prod_i |\eta_i|^{z_i}` for a fundamental system of units
+$`\eta_i`:
 
-* the norm of `expMapBasis z` is `e^(n z_{w₀})` (`archNorm_expMapBasis`) and its surface part is
-  `expMapBasis` of `z` with the `w₀`-coordinate replaced by `0` (`surfacePart_expMapBasis`);
-* `dy / y` is `2^(-r₂) R n` times Lebesgue measure (`archHaar_image_expMapBasis`), by Mathlib's
-  change of variables `setLIntegral_expMapBasis_image`;
-* the unit `∏_i η_i ^ c_i` acts by the translation by `2 c` (`unitScale_expMapBasis`).
+* the norm of $`\operatorname{expMapBasis}(z)` is $`e^{n z_{w_0}}`
+  ({forward (full := TauCeti.LFunctions.archNorm_expMapBasis)}`archNorm_expMapBasis`) and its
+  surface part is
+  {name (full := NumberField.mixedEmbedding.fundamentalCone.expMapBasis)}`expMapBasis` of $`z` with
+  the $`w_0`-coordinate replaced by $`0`
+  ({forward (full := TauCeti.LFunctions.surfacePart_expMapBasis)}`surfacePart_expMapBasis`);
+* $`dy / y` is $`2^{-r_2} R n` times Lebesgue measure
+  ({forward (full := TauCeti.LFunctions.archHaar_image_expMapBasis)}`archHaar_image_expMapBasis`),
+  by Mathlib's change of variables
+  {name (full := NumberField.mixedEmbedding.fundamentalCone.setLIntegral_expMapBasis_image)}`setLIntegral_expMapBasis_image`;
+* the unit $`\prod_i \eta_i^{c_i}` acts by the translation by $`2 c`
+  ({forward (full := TauCeti.LFunctions.unitScale_expMapBasis)}`unitScale_expMapBasis`).
 
-So a unit fundamental domain becomes, in these coordinates and after thickening it by the
-interval `[0, 1/n]` in the `w₀`-direction, a fundamental domain for the translations by the
-lattice `(2ℤ)^(r - 1)`, and all such domains have the same Lebesgue measure
-(`MeasureTheory.IsAddFundamentalDomain.measure_set_eq`). For the domain
-`unitFundamentalDomain K` cut out by Mathlib's fundamental cone, the thickened domain is the box
-`[0, 1/n] × [0, 2)^(r - 1)`, of measure `2^(r - 1) / n`.
+So a unit fundamental domain becomes, in these coordinates and after thickening it by the interval
+$`[0, 1/n]` in the $`w_0`-direction, a fundamental domain for the translations by the lattice
+$`(2\mathbb{Z})^{r - 1}`, and all such domains have the same Lebesgue measure
+({name}`MeasureTheory.IsAddFundamentalDomain.measure_set_eq`). For the domain
+$`\operatorname{unitFundamentalDomain}(K)` cut out by Mathlib's fundamental cone, the thickened
+domain is the box $`[0, 1/n] \times [0, 2)^{r - 1}`, of measure $`2^{r - 1} / n`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5, (5.6).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5, (5.6).
 * The coordinates are those through which Mathlib computes the volume of
-  `NumberField.mixedEmbedding.fundamentalCone.normLeOne K`: `expMapBasis` and its change of
-  variables `setLIntegral_expMapBasis_image` (X. Roblot).
+  $`\operatorname{normLeOne}(K)`:
+  {name (full := NumberField.mixedEmbedding.fundamentalCone.expMapBasis)}`expMapBasis` and its
+  change of variables
+  {name (full := NumberField.mixedEmbedding.fundamentalCone.setLIntegral_expMapBasis_image)}`setLIntegral_expMapBasis_image`
+  (X. Roblot).
 -/
 
 public section
@@ -63,9 +79,9 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-! ### The archimedean parameters in the coordinates of `expMapBasis` -/
+/-! ### The archimedean parameters in the coordinates of {name}`expMapBasis` -/
 
-/-- The norm of `expMapBasis z` is `e^(n z_{w₀})`, `n = [K : ℚ]`. -/
+/-- The norm of {lean}`expMapBasis z` is $`e^{n z_{w_0}}`, $`n = [K : \mathbb{Q}]`. -/
 @[simp]
 theorem archNorm_expMapBasis (z : realSpace K) :
     archNorm (expMapBasis z) = Real.exp (z w₀) ^ Module.finrank ℚ K := by
@@ -73,7 +89,7 @@ theorem archNorm_expMapBasis (z : realSpace K) :
   exact prod_expMapBasis_pow z
 
 open scoped Classical in
-/-- The surface part of `expMapBasis z` forgets the `w₀`-coordinate of `z`. -/
+/-- The surface part of {lean}`expMapBasis z` forgets the {name}`w₀`-coordinate of {lean}`z`. -/
 @[simp]
 theorem surfacePart_expMapBasis (z : realSpace K) :
     surfacePart (expMapBasis z) = expMapBasis fun w ↦ if w = w₀ then 0 else z w := by
@@ -86,8 +102,8 @@ theorem surfacePart_expMapBasis (z : realSpace K) :
     Pi.smul_apply, smul_eq_mul, mul_div_cancel_left₀ _ (Real.exp_ne_zero _)]
 
 open scoped Classical in
-/-- In the coordinates of `expMapBasis`, the unit `∏_i η_i ^ c_i` acts on the archimedean
-parameters by the translation by `2 c`. -/
+/-- In the coordinates of {name}`expMapBasis`, the unit $`\prod_i \eta_i^{c_i}` acts on the
+archimedean parameters by the translation by $`2 c`. -/
 theorem unitScale_expMapBasis (c : {w : InfinitePlace K // w ≠ w₀} → ℤ) (z : realSpace K) :
     unitScale (∏ i, fundSystem K ((equivFinRank K).symm i) ^ c i) (expMapBasis z) =
       expMapBasis (2 • intCoord c + z) := by
@@ -96,8 +112,8 @@ theorem unitScale_expMapBasis (c : {w : InfinitePlace K // w ≠ w₀} → ℤ) 
   simp only [Pi.mul_apply, sq]
 
 open scoped Classical in
-/-- The density of `dy / y` against `dy` at `y = expMapBasis z`, multiplied by the Jacobian of
-`expMapBasis` at `z` without its constant factor, is `1`. -/
+/-- The density of $`dy / y` against $`dy` at $`y = \operatorname{expMapBasis}(z)`, multiplied by
+the Jacobian of {name}`expMapBasis` at {lean}`z` without its constant factor, is $`1`. -/
 private theorem expMapBasis_jacobian_mul_density (z : realSpace K) :
     ENNReal.ofReal (Real.exp (z w₀ * Module.finrank ℚ K)) *
         (∏ w : {w : InfinitePlace K // IsComplex w}, ENNReal.ofReal (expMapBasis z w.val))⁻¹ *
@@ -113,8 +129,8 @@ private theorem expMapBasis_jacobian_mul_density (z : realSpace K) :
     ← ENNReal.ofReal_mul (Real.exp_nonneg _), hprod, ENNReal.mul_inv_cancel
       (ENNReal.ofReal_pos.mpr (Finset.prod_pos fun w _ ↦ he w.val)).ne' ENNReal.ofReal_ne_top]
 
-/-- **`dy / y` in the coordinates of `expMapBasis`**: it is Lebesgue measure times
-`2^(-r₂) R [K : ℚ]`, where `R` is the regulator. -/
+/-- *$`dy / y` in the coordinates of {name}`expMapBasis`*: it is Lebesgue measure times
+$`2^{-r_2} R [K : \mathbb{Q}]`, where $`R` is the regulator. -/
 theorem archHaar_image_expMapBasis {s : Set (realSpace K)} (hs : MeasurableSet s) :
     archHaar K (expMapBasis '' s) =
       2⁻¹ ^ nrComplexPlaces K * ENNReal.ofReal (regulator K) * Module.finrank ℚ K * volume s := by
@@ -133,12 +149,13 @@ theorem archHaar_image_expMapBasis {s : Set (realSpace K)} (hs : MeasurableSet s
 
 variable (K) in
 open scoped Classical in
-/-- The slab `0 ≤ z_{w₀} ≤ 1/n` of coordinates of parameters with norm in `[1, e]`. -/
+/-- The slab $`0 \le z_{w_0} \le 1/n` of coordinates of parameters with norm in $`[1, e]`. -/
 private def normSlab : Set (realSpace K) :=
   {z | z w₀ ∈ Icc 0 (Module.finrank ℚ K : ℝ)⁻¹}
 
 open scoped Classical in
-/-- The coordinates whose point, with its `w₀`-coordinate replaced by `0`, lies in `A`. -/
+/-- The coordinates whose point, with its {name}`w₀`-coordinate replaced by $`0`, lies in {lean}`A`.
+-/
 private def coordCylinder (A : Set (realSpace K)) : Set (realSpace K) :=
   (fun z ↦ expMapBasis fun w ↦ if w = w₀ then 0 else z w) ⁻¹' A
 
@@ -164,8 +181,8 @@ private theorem expMapBasis_preimage_shell (A : Set (realSpace K)) :
   rw [← Real.exp_natCast_mul, Real.one_le_exp_iff, Real.exp_le_exp, mul_comm, ← le_div_iff₀ hn,
     mul_nonneg_iff_of_pos_right hn, one_div, and_comm]
 
-/-- The parameters with surface part in a subset of `S` and norm in `[1, e]` are positive, so they
-are values of `expMapBasis`. -/
+/-- The parameters with surface part in a subset of $`S` and norm in $`[1, e]` are positive, so they
+are values of {name}`expMapBasis`. -/
 private theorem shell_subset_range {A : Set (realSpace K)} (hA : A ⊆ normOneSurface K) :
     surfacePart ⁻¹' A ∩ archNorm ⁻¹' Icc 1 (Real.exp 1) ⊆ range expMapBasis := by
   rintro y ⟨hy, h1, -⟩
@@ -175,8 +192,8 @@ private theorem shell_subset_range {A : Set (realSpace K)} (hA : A ⊆ normOneSu
     exact (div_pos_iff_of_pos_right (Real.rpow_pos_of_pos (one_pos.trans_le h1) _)).mp this
   exact ⟨_, expMapBasis.right_inv (mem_univ_pi.mpr hpos)⟩
 
-/-- The `d*x`-mass of a measurable `A ⊆ S` is `2^(-r₂) R n` times the Lebesgue measure of its
-thickened coordinate cylinder. -/
+/-- The $`d\cdot x`-mass of a measurable $`A \subseteq S` is $`2^{-r_2} R n` times the Lebesgue
+measure of its thickened coordinate cylinder. -/
 private theorem surfaceHaar_preimage_eq_volume {A : Set (realSpace K)}
     (hA : A ⊆ normOneSurface K) (hAm : MeasurableSet A) :
     surfaceHaar K (Subtype.val ⁻¹' A) =
@@ -188,9 +205,9 @@ private theorem surfaceHaar_preimage_eq_volume {A : Set (realSpace K)}
       (measurableSet_normSlab.inter (measurableSet_coordCylinder hAm))]
 
 open scoped Classical in
-/-- A point `expMapBasis z` with `z_{w₀} = 0` lies in `unitFundamentalDomain K` exactly when its
-other coordinates `z_w` lie in `[0, 2)`: membership in Mathlib's fundamental cone reads `z / 2`
-in the box `[0, 1)`, as the domain is defined through square roots. -/
+/-- A point {lean}`expMapBasis z` with $`z_{w_0} = 0` lies in {lean}`unitFundamentalDomain K`
+exactly when its other coordinates $`z_w` lie in $`[0, 2)`: membership in Mathlib's fundamental cone
+reads $`z / 2` in the box $`[0, 1)`, as the domain is defined through square roots. -/
 private theorem expMapBasis_mem_unitFundamentalDomain_iff {z : realSpace K} (hz : z w₀ = 0) :
     expMapBasis z ∈ unitFundamentalDomain K ↔ ∀ w, w ≠ w₀ → z w ∈ Ico 0 2 := by
   have hS : expMapBasis z ∈ normOneSurface K := mem_normOneSurface.mpr
@@ -206,8 +223,8 @@ private theorem expMapBasis_mem_unitFundamentalDomain_iff {z : realSpace K} (hz 
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 
 open scoped Classical in
-/-- The thickened coordinate cylinder of `unitFundamentalDomain K` is the box
-`[0, 1/n] × [0, 2)^(r - 1)`. -/
+/-- The thickened coordinate cylinder of {lean}`unitFundamentalDomain K` is the box
+$`[0, 1/n] \times [0, 2)^{r - 1}`. -/
 private theorem normSlab_inter_coordCylinder_unitFundamentalDomain :
     normSlab K ∩ coordCylinder (unitFundamentalDomain K) =
       univ.pi fun w ↦ if w = w₀ then Icc 0 (Module.finrank ℚ K : ℝ)⁻¹ else Ico 0 2 := by
@@ -232,22 +249,22 @@ private theorem volume_normSlab_inter_coordCylinder_unitFundamentalDomain :
   simp [apply_ite volume, Fintype.prod_eq_mul_prod_compl w₀, Finset.prod_ite_of_false,
     Finset.card_compl, card_eq_nrRealPlaces_add_nrComplexPlaces, ENNReal.ofReal_inv_of_pos hn]
 
-/-- The translations of the coordinates of `expMapBasis` by the lattice `2 c`, `c` integral with
-`c_{w₀} = 0`, through which the units act on the archimedean parameters
-(`unitScale_expMapBasis`). -/
+/-- The translations of the coordinates of {name}`expMapBasis` by the lattice $`2 c`, $`c` integral
+with $`c_{w_0} = 0`, through which the units act on the archimedean parameters
+({name}`unitScale_expMapBasis`). -/
 private abbrev unitTranslations : AddSubgroup (realSpace K) :=
   (2 • intCoord (K := K)).range
 
-/-- The translation by `2 c`, `c` integral with `c_{w₀} = 0`. -/
+/-- The translation by $`2 c`, {lean}`c` integral with $`c_{w_0} = 0`. -/
 private def unitTranslation (c : {w : InfinitePlace K // w ≠ w₀} → ℤ) :
     unitTranslations (K := K) :=
   ⟨_, AddMonoidHom.mem_range.mpr ⟨c, rfl⟩⟩
 
 open scoped Classical in
-/-- **A unit fundamental domain gives a fundamental domain for the unit translations** of the
-coordinates of `expMapBasis`: the units act on the point with its `w₀`-coordinate replaced by
-`0` by the translations of `unitTranslations` (`unitScale_expMapBasis`), the roots of unity
-acting trivially. -/
+/-- *A unit fundamental domain gives a fundamental domain for the unit translations* of the
+coordinates of {name}`expMapBasis`: the units act on the point with its {name}`w₀`-coordinate
+replaced by $`0` by the translations of {name}`unitTranslations` ({name}`unitScale_expMapBasis`),
+the roots of unity acting trivially. -/
 private theorem isAddFundamentalDomain_coordCylinder {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) :
     IsAddFundamentalDomain (unitTranslations (K := K)) (coordCylinder D) := by
@@ -291,10 +308,11 @@ private theorem isAddFundamentalDomain_coordCylinder {D : Set (realSpace K)}
 
 /-! ### The volume -/
 
-/-- **The volume of a unit fundamental domain** (Neukirch VII (5.6)): every fundamental domain `D`
-for the action of the units on the norm-one hypersurface has `d*x`-mass `2^(r - 1) R / 2^r₂`,
-where `r = r₁ + r₂` is the number of infinite places and `R` the regulator. Neukirch's value
-`2^(r - 1) R` is for his canonical measure, which is `2^r₂` times `surfaceHaar K`. -/
+/-- *The volume of a unit fundamental domain* (Neukirch VII (5.6)): every fundamental domain
+{lean}`D` for the action of the units on the norm-one hypersurface has $`d\cdot x`-mass
+$`2^{r - 1} R / 2^r_2`, where $`r = r_1 + r_2` is the number of infinite places and $`R` the
+regulator. Neukirch's value $`2^{r - 1} R` is for his canonical measure, which is $`2^r_2` times
+{lean}`surfaceHaar K`. -/
 theorem surfaceHaar_of_isUnitFundamentalDomain {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) :
     surfaceHaar K (Subtype.val ⁻¹' D) =

@@ -8,19 +8,25 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Bounds
 
+set_option doc.verso true
+
 /-!
 # Bounds for capped Legendre prime sums
 
 A pointwise lower bound on the caps limits contributing prime powers to the cutoff.
 For two-valued place weights, read the weight of each prime power at its destination place.
-With weights `b` and `xb / x₁`, every destination admits the same upper cutoff `x₁` for
-orders through `xb`. This controls both the value of the prime sum and its increment when
+With weights $`b` and $`xb / x_1`, every destination admits the same upper cutoff $`x_1` for
+orders through $`xb`. This controls both the value of the prime sum and its increment when
 the order increases.
 
-The cutoff-scale bound follows `New.Data.primeSum_le`; the rescaled interval appears in
-`New.Data.primeSum_mem_Icc`, both in
-`New/Reduction/PrimeSums.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead1`).
+The cutoff-scale bound follows [New.Data.primeSum\_le][PrimeSums-206]; the rescaled interval
+appears in the source's prime-sum interval lemma, both in
+[New/Reduction/PrimeSums.lean][PrimeSums] of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+(revision [72fead1][grhlean-72fead1]).
+
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[PrimeSums-206]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L206
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,8 +35,9 @@ open Finset
 
 namespace TauCeti.OneSidedBound
 
-/-- For nonnegative order `y` and cutoff `X ≥ 1`, if each cap is at least `y / X`, the
-Legendre-weighted prime sum lies in `[0, 4 y log X]`, regardless of the ambient cutoff `N`. -/
+/-- For nonnegative order {lean}`y` and cutoff $`X \ge 1`, if each cap is at least $`y / X`, the
+Legendre-weighted prime sum lies in $`[0, 4 y \log X]`, regardless of the ambient cutoff {lean}`N`.
+-/
 theorem sum_primeWeight_mul_max_mem_Icc (d q : ℕ) [Fact d.Prime] {w : ℕ → ℝ} {N : ℕ}
     {y X : ℝ} (hy : 0 ≤ y) (hX : 1 ≤ X) (hcap : ∀ n ∈ Ioc 0 N, y ≤ X * w n) :
     (∑ n ∈ Ioc 0 N, primeWeight d q n * max (y / n - w n) 0) ∈
@@ -38,9 +45,10 @@ theorem sum_primeWeight_mul_max_mem_Icc (d q : ℕ) [Fact d.Prime] {w : ℕ → 
   sum_prime_weight_mul_max_mem_Icc hy hX
     (fun n _ ↦ ⟨primeWeight_nonneg d q n, primeWeight_le_two_mul_vonMangoldt d q n⟩) hcap
 
-/-- With weight `b` on `t` and `xb / x₁` off `t`, the increment of the smoothed quadratic
-prime sum from `z` to `y` is at most `4 (y - z) log x₁` at orders up to `xb`. The estimate is
-uniform in the place `i` and the choice of destination `next n i` for each prime power `n`. -/
+/-- With weight {lean}`b` on {lean}`t` and $`xb / x_1` off {lean}`t`, the increment of the smoothed
+quadratic prime sum from {lean}`z` to {lean}`y` is at most $`4 (y - z) \log x_1` at orders up to
+$`xb`. The estimate is uniform in the place {lean}`i` and the choice of destination
+$`\operatorname{next}(n, i)` for each prime power $`n`. -/
 theorem sum_primeWeight_mul_max_sub_mem_Icc_of_two_cutoffs {ι : Type*} [DecidableEq ι]
     (d : ℕ) [Fact d.Prime] (t : Finset ι) (next : ℕ → ι → ι) (i : ι)
     {x x₁ b : ℕ} {z y : ℝ} (hx : x ≤ x₁) (hdiv : x₁ ∣ x * b)
@@ -64,8 +72,8 @@ theorem sum_primeWeight_mul_max_sub_mem_Icc_of_two_cutoffs {ι : Type*} [Decidab
         x * b = x₁ * (x * b / x₁) := (Nat.mul_div_cancel' hdiv).symm
         _ ≤ x₁ * κ (next n i) := Nat.mul_le_mul_left _ (hκ _))))
 
-/-- At a nonnegative order at most `xb`, the two-cutoff prime sum lies between zero and
-`4 y log x₁`. -/
+/-- At a nonnegative order at most $`xb`, the two-cutoff prime sum lies between zero and
+$`4 y \log x_1`. -/
 theorem sum_primeWeight_mul_max_mem_Icc_of_two_cutoffs {ι : Type*} [DecidableEq ι]
     (d : ℕ) [Fact d.Prime] (t : Finset ι) (next : ℕ → ι → ι) (i : ι)
     {x x₁ b : ℕ} {y : ℝ} (hx : x ≤ x₁) (hdiv : x₁ ∣ x * b)

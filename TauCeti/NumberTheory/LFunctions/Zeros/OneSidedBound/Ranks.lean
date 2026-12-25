@@ -10,15 +10,21 @@ public import Mathlib.Analysis.Real.Sqrt
 public import TauCeti.Data.Nat.Log
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SearchModulus
 
+set_option doc.verso true
+
 /-!
 # Ranks and tower bounds for one-sided prime sums
 
-The length of the lift chain is the least power of two above `√x`, and the target rank is
-the least power of three above `x ^ 5`. At these ranks the cyclotomic order is polynomial
-in `x`, and the dyadic part of the tower is large enough for the sparse-set construction.
+The length of the lift chain is the least power of two above $`\sqrt{x}`, and the target rank is
+the least power of three above $`x^5`. At these ranks the cyclotomic order is polynomial
+in $`x`, and the dyadic part of the tower is large enough for the sparse-set construction.
 
-The rank choices and tower formulas are from `New/Reduction/Data/Existence.lean` and
-`New/Reduction/Data/Magnitudes.lean` of the `grh` folder of lsernau/grh-lean, revision `72fead1`.
+The rank choices and tower formulas are from
+[New/Reduction/Data/Existence.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/New/Reduction/Data/Existence.lean)
+and
+[New/Reduction/Data/Magnitudes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/New/Reduction/Data/Magnitudes.lean)
+of the [grh](https://github.com/lsernau/grh-lean/tree/72fead1/grh) folder of lsernau/grh-lean,
+revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -27,7 +33,7 @@ namespace TauCeti.OneSidedBound
 
 open Filter Real
 
-/-- The prescribed dyadic chain length and ternary target rank exist at every integer `x > 1`.
+/-- The prescribed dyadic chain length and ternary target rank exist at every integer $`x > 1`.
 Rounding increases the lower thresholds by factors strictly less than two and three. -/
 theorem exists_admissible_ranks {x : ℕ} (hx : 1 < x) :
     ∃ e e' : ℕ, 0 < e ∧ 0 < e' ∧
@@ -59,8 +65,8 @@ theorem exists_admissible_ranks {x : ℕ} (hx : 1 < x) :
     exact_mod_cast Nat.pow_clog_lt_mul_self (b := 4) (by decide) (zero_lt_one.trans hx)
   · exact Nat.pow_clog_lt_mul_self (by decide) (zero_lt_one.trans hx₅)
 
-/-- A dyadic tower bounded by `2 ^ 22 * x ^ 11` has exponent at most `32 log x` once
-`log x ≥ 6`. -/
+/-- A dyadic tower bounded by $`2^{22} \cdot x^{11}` has exponent at most {lean}`32 * log x` once
+{lean}`log x ≥ 6`. -/
 theorem towerExponent_le {x : ℝ} {s : ℕ} (hlog : 6 ≤ log x)
     (hs : (2 : ℝ) ^ s ≤ 2 ^ 22 * x ^ 11) : (s : ℝ) ≤ 32 * log x := by
   have hx : x ≠ 0 := by
@@ -91,7 +97,7 @@ theorem dyadicTower_bounds {x e : ℕ} (hm : √(x : ℝ) ≤ (2 : ℝ) ^ e)
   · exact_mod_cast (by simpa only [← pow_mul', mul_pow, hpow] using hhi :
       (2 : ℝ) ^ (22 * e) ≤ 2 ^ 22 * (x : ℝ) ^ 11)
 
-/-- The rank condition bounds the sparsity cutoff `k t + 1` by `46 x ^ 10`. -/
+/-- The rank condition bounds the sparsity cutoff $`k t + 1` by $`46 x^{10}`. -/
 private theorem sparseCutoff_le {x r m : ℕ} (hx : 0 < x) (hm : 0 < m) (hr : r ≤ 3 * x ^ 5) :
     (r + 1 - m) * (5 * r) + 1 ≤ 46 * x ^ 10 := by
   have hk : r + 1 - m ≤ r := by omega
@@ -102,11 +108,11 @@ private theorem sparseCutoff_le {x r m : ℕ} (hx : 0 < x) (hm : 0 < m) (hr : r 
       have : (0 : ℕ) < x ^ 10 := pow_pos hx _
       omega
 
-/-- At the prescribed ranks, the tower exponent `s = 22 e` eventually satisfies the logarithmic
-bound, the cyclotomic order `q₁` is positive and at most `x ^ 12`, and the prime-search modulus
-`q₂` is at most `x ^ (33 * q₀ * d)`. The dyadic order `2 ^ s` is at least `x ^ 11` and
-exceeds the threshold for avoiding short relations at the primes up to `k t`, where
-`k = r + 1 - m` and `t = 5 r`. -/
+/-- At the prescribed ranks, the tower exponent $`s = 22 e` eventually satisfies the logarithmic
+bound, the cyclotomic order $`q_1` is positive and at most $`x^{12}`, and the prime-search modulus
+$`q_2` is at most $`x^{33 \cdot q_0 \cdot d}`. The dyadic order $`2^s` is at least $`x^{11}` and
+exceeds the threshold for avoiding short relations at the primes up to $`k t`, where
+$`k = r + 1 - m` and $`t = 5 r`. -/
 theorem eventually_exists_admissible_ranks (q₀ d : ℕ) (hq₀ : 0 < q₀) :
     ∀ᶠ x : ℕ in atTop, ∃ e e' : ℕ,
       let m : ℕ := 2 ^ e

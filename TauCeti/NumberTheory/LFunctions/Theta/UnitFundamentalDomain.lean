@@ -6,44 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit action on the archimedean parameters
 
-Hecke's proof of the functional equation of a partial zeta function integrates a theta series
-with one positive parameter `y_w` per infinite place `w` of a number field `K`. Those parameters
-are the points of Mathlib's `NumberField.mixedEmbedding.realSpace K` with positive coordinates.
-A unit `u` acts on them by `y_w ↦ |u|_w² y_w`: this is the substitution that carries the Gaussian
-`exp (-π ∑_w y_w |(u • x)_w|²)` back to the point `x`, and it is the only place where the unit
-group enters the theta series of an ideal lattice. Integrating over a fundamental domain for this
-action on the norm-one hypersurface cuts the sum over lattice points down to a sum over ideals.
+Hecke's proof of the functional equation of a partial zeta function integrates a theta series with
+one positive parameter $`y_w` per infinite place $`w` of a number field $`K`. Those parameters are
+the points of Mathlib's {name}`NumberField.mixedEmbedding.realSpace` $`K` with positive coordinates.
+A unit $`u` acts on them by $`y_w \mapsto |u|_w^2 y_w`: this is the substitution that carries the
+Gaussian $`\exp(-\pi \sum_w y_w |(u \cdot x)_w|^2)` back to the point $`x`, and it is the only place
+where the unit group enters the theta series of an ideal lattice. Integrating over a fundamental
+domain for this action on the norm-one hypersurface cuts the sum over lattice points down to a sum
+over ideals.
 
 This file sets up that action and its fundamental domains:
 
-* `archNorm y = ∏_w y_w ^ mult w` is the norm of a parameter, so that a complex place counts
-  twice. It is the determinant of the quadratic form `x ↦ ∑_w y_w |x_w|²` on the mixed space.
-  The parameter `(mult w ^ 2)_w` has norm `16 ^ r₂` (`archNorm_mult_sq`).
-* `unitScale u y` is the action `y_w ↦ |u|_w² y_w` of a unit. It is continuous
-  (`continuous_unitScale`), preserves the norm (`archNorm_unitScale`), and its kernel on parameters
-  with nonzero coordinates is the torsion (`unitScale_eq_self_iff`,
-  `unitScale_eq_self_of_mem_torsion`).
-* `normOneSurface K` is the hypersurface `S = {y > 0 | N(y) = 1}` on which the units act.
-  Coordinatewise inversion and translation by a point of `S` give the self-homeomorphisms
-  `surfaceInv` and `surfaceMul`. A bounded set of parameters meets `S` inside a box `[C⁻¹, C]`
-  (`exists_forall_mem_Icc_of_isBounded`), so a bounded subset of `S` stays uniformly away from
-  the coordinate hyperplanes (`exists_pos_le_of_isBounded_normOneSurface`).
-* `IsUnitFundamentalDomain K D` says that `D` is a bounded measurable subset of `S` meeting every
-  unit orbit, and meeting the orbit of each of its points exactly in the torsion translates.
-* `unitFundamentalDomain K` is the set of points of `S` whose coordinatewise square root lies in
-  Mathlib's `NumberField.mixedEmbedding.fundamentalCone K`. It is a unit fundamental domain
-  (`isUnitFundamentalDomain_unitFundamentalDomain`), bounded because Mathlib's
-  `NumberField.mixedEmbedding.fundamentalCone.isBounded_normLeOne` is.
-* Inversion and translation by a point of `S` carry unit fundamental domains to unit fundamental
-  domains (`IsUnitFundamentalDomain.inv`, `IsUnitFundamentalDomain.mul`).
+* $`\operatorname{archNorm}(y) = \prod_w y_w^{\operatorname{mult}(w)}` is the norm of a parameter,
+  so that a complex place counts twice. It is the determinant of the quadratic form
+  $`x \mapsto \sum_w y_w |x_w|^2` on the mixed space. The parameter $`(\operatorname{mult}(w)^2)_w`
+  has norm $`16^r_2` ({forward (full := TauCeti.LFunctions.archNorm_mult_sq)}`archNorm_mult_sq`).
+* {forward}`TauCeti.LFunctions.unitScale` applied to $`u` and $`y` is the action
+  $`y_w \mapsto |u|_w^2 y_w` of a unit. It is continuous
+  ({forward (full := TauCeti.LFunctions.continuous_unitScale)}`continuous_unitScale`), preserves the
+  norm ({forward (full := TauCeti.LFunctions.archNorm_unitScale)}`archNorm_unitScale`), and its
+  kernel on parameters with nonzero coordinates is the torsion
+  ({forward (full := TauCeti.LFunctions.unitScale_eq_self_iff)}`unitScale_eq_self_iff`,
+  {forward (full := TauCeti.LFunctions.unitScale_eq_self_of_mem_torsion)}`unitScale_eq_self_of_mem_torsion`).
+* {forward}`TauCeti.LFunctions.normOneSurface` $`K` is the hypersurface
+  $`S = \{y > 0 \mid N(y) = 1\}` on which the units act. Coordinatewise inversion and translation by
+  a point of $`S` give the self-homeomorphisms
+  {forward (full := TauCeti.LFunctions.surfaceInv)}`surfaceInv` and
+  {forward (full := TauCeti.LFunctions.surfaceMul)}`surfaceMul`. A bounded set of parameters meets
+  $`S` inside a box $`[C^{-1}, C]`
+  ({forward (full := TauCeti.LFunctions.exists_forall_mem_Icc_of_isBounded)}`exists_forall_mem_Icc_of_isBounded`),
+  so a bounded subset of $`S` stays uniformly away from the coordinate hyperplanes
+  ({forward (full := TauCeti.LFunctions.exists_pos_le_of_isBounded_normOneSurface)}`exists_pos_le_of_isBounded_normOneSurface`).
+* {forward}`TauCeti.LFunctions.IsUnitFundamentalDomain` for $`K` and $`D` says that $`D` is a
+  bounded measurable subset of $`S` meeting every unit orbit, and meeting the orbit of each of its
+  points exactly in the torsion translates.
+* {forward}`TauCeti.LFunctions.unitFundamentalDomain` $`K` is the set of points of $`S` whose
+  coordinatewise square root lies in Mathlib's {name}`NumberField.mixedEmbedding.fundamentalCone`
+  $`K`. It is a unit fundamental domain
+  ({forward (full := TauCeti.LFunctions.isUnitFundamentalDomain_unitFundamentalDomain)}`isUnitFundamentalDomain_unitFundamentalDomain`),
+  bounded because Mathlib's {name}`NumberField.mixedEmbedding.fundamentalCone.isBounded_normLeOne`
+  is.
+* Inversion and translation by a point of $`S` carry unit fundamental domains to unit fundamental
+  domains
+  ({forward (full := TauCeti.LFunctions.IsUnitFundamentalDomain.inv)}`IsUnitFundamentalDomain.inv`,
+  {forward (full := TauCeti.LFunctions.IsUnitFundamentalDomain.mul)}`IsUnitFundamentalDomain.mul`).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 -/
 
 public section
@@ -58,9 +75,10 @@ variable {K : Type*} [Field K]
 
 /-! ### The action of the units -/
 
-/-- The action `y_w ↦ |u|_w² y_w` of a unit `u` on the archimedean parameters, Neukirch's
-`|ε|² y`. It is the square of the action `x ↦ u • x` on the mixed space read on absolute values
-(`unitScale_sq_normAtPlace`), squared because a Gaussian is quadratic in `x`. -/
+/-- The action $`y_w \mapsto |u|_w^2 y_w` of a unit {lean}`u` on the archimedean parameters,
+Neukirch's $`|\varepsilon|^2 y`. It is the square of the action $`x \mapsto u \cdot x` on the mixed
+space read on absolute values ({forward}`unitScale_sq_normAtPlace`), squared because a Gaussian is
+quadratic in $`x`. -/
 noncomputable def unitScale (u : (𝓞 K)ˣ) (y : realSpace K) : realSpace K :=
   fun w ↦ w (u : K) ^ 2 * y w
 
@@ -95,8 +113,8 @@ theorem unitScale_inv (u : (𝓞 K)ˣ) (y : realSpace K) :
     rw [← map_mul, ← map_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, map_one, map_one]
   rw [Pi.inv_apply, unitScale_apply, unitScale_apply, Pi.inv_apply, hu, mul_inv, inv_pow, inv_inv]
 
-/-- On absolute values, the unit action on parameters is the square of the action of `u` on the
-mixed space. -/
+/-- On absolute values, the unit action on parameters is the square of the action of {lean}`u` on
+the mixed space. -/
 theorem unitScale_sq_normAtPlace (u : (𝓞 K)ˣ) (x : mixedSpace K) :
     unitScale u (fun w ↦ normAtPlace w x ^ 2) = fun w ↦ normAtPlace w (u • x) ^ 2 := by
   ext w
@@ -106,7 +124,7 @@ theorem unitScale_pos {y : realSpace K} {w : InfinitePlace K} (hy : 0 < y w) (u 
     0 < unitScale u y w :=
   mul_pos (pow_pos (pos_iff.mpr (by simp)) 2) hy
 
-/-- Scaling by a fixed unit is continuous on `realSpace K`. -/
+/-- Scaling by a fixed unit is continuous on {lean}`realSpace K`. -/
 @[fun_prop]
 theorem continuous_unitScale (u : (𝓞 K)ˣ) : Continuous (unitScale u : realSpace K → realSpace K) :=
   (continuous_const_mul (unitScale u 1)).congr fun y ↦ by
@@ -117,9 +135,9 @@ variable [NumberField K]
 
 /-! ### The norm of a parameter -/
 
-/-- The norm `N(y) = ∏_w y_w ^ mult w` of an archimedean parameter, a complex place counting
-twice. For a positive parameter it is the determinant of the quadratic form
-`x ↦ ∑_w y_w |x_w|²` on the mixed space, a complex coordinate being two real ones. -/
+/-- The norm $`N(y) = \prod_w y_w^{\operatorname{mult}(w)}` of an archimedean parameter, a complex
+place counting twice. For a positive parameter it is the determinant of the quadratic form
+$`x \mapsto \sum_w y_w |x_w|^2` on the mixed space, a complex coordinate being two real ones. -/
 noncomputable def archNorm : realSpace K →*₀ ℝ where
   toFun y := ∏ w, y w ^ mult w
   map_zero' := by
@@ -131,7 +149,7 @@ noncomputable def archNorm : realSpace K →*₀ ℝ where
 theorem archNorm_apply (y : realSpace K) : archNorm y = ∏ w, y w ^ mult w := (rfl)
 
 /-- The norm of the coordinatewise absolute values of a point of the mixed space is Mathlib's
-`mixedEmbedding.norm` of that point. -/
+{name}`mixedEmbedding.norm` of that point. -/
 @[simp]
 theorem archNorm_normAtAllPlaces (x : mixedSpace K) :
     archNorm (normAtAllPlaces x) = mixedEmbedding.norm x := (rfl)
@@ -140,7 +158,7 @@ theorem archNorm_pos {y : realSpace K} (hy : ∀ w, 0 < y w) : 0 < archNorm y :=
   prod_pos fun w _ ↦ pow_pos (hy w) _
 
 /-- The coordinatewise square root of a nonnegative parameter, read in the mixed space, has
-mixed norm `√(archNorm y)`. -/
+mixed norm {lean}`√(archNorm y)`. -/
 theorem norm_mixedSpaceOfRealSpace_sqrt {y : realSpace K} (hy : ∀ w, 0 ≤ y w) :
     mixedEmbedding.norm (mixedSpaceOfRealSpace fun w ↦ √(y w)) = √(archNorm y) := by
   have hsq : archNorm (fun w ↦ √(y w)) ^ 2 = archNorm y := by
@@ -155,20 +173,21 @@ theorem norm_mixedSpaceOfRealSpace_sqrt {y : realSpace K} (hy : ∀ w, 0 ≤ y w
 theorem archNorm_inv (y : realSpace K) : archNorm y⁻¹ = (archNorm y)⁻¹ := by
   simp [archNorm_apply, inv_pow, prod_inv_distrib]
 
-/-- Scaling every coordinate by `c` multiplies the norm by `c ^ [K : ℚ]`, since the multiplicities
-of the places add up to the degree. -/
+/-- Scaling every coordinate by {lean}`c` multiplies the norm by $`c^{[K : \mathbb{Q}]}`, since the
+multiplicities of the places add up to the degree. -/
 @[simp]
 theorem archNorm_smul (c : ℝ) (y : realSpace K) :
     archNorm (c • y) = c ^ Module.finrank ℚ K * archNorm y := by
   simp [archNorm_apply, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum, sum_mult_eq]
 
-/-- The constant parameter `c` has norm `c ^ [K : ℚ]`. -/
+/-- The constant parameter {lean}`c` has norm $`c^{[K : \mathbb{Q}]}`. -/
 @[simp]
 theorem archNorm_const (c : ℝ) : archNorm (fun _ ↦ c : realSpace K) = c ^ Module.finrank ℚ K := by
   simp [archNorm_apply, prod_pow_eq_pow_sum, sum_mult_eq]
 
 variable (K) in
-/-- The norm of `(mult w ^ 2)_w` is `16 ^ r₂`: a complex place contributes `(2 ^ 2) ^ 2`. -/
+/-- The norm of $`(\operatorname{mult}(w)^2)_w` is $`16^r_2`: a complex place contributes
+$`(2^2)^2`. -/
 theorem archNorm_mult_sq :
     archNorm (fun w : InfinitePlace K ↦ (mult w : ℝ) ^ 2) = 16 ^ nrComplexPlaces K := by
   classical
@@ -182,7 +201,7 @@ theorem continuous_archNorm : Continuous (archNorm : realSpace K → ℝ) :=
   (continuous_finsetProd univ fun w _ ↦ (continuous_apply w).pow (mult w)).congr
     fun y ↦ (archNorm_apply y).symm
 
-/-- A unit has norm `±1`, so its action preserves the norm of a parameter. -/
+/-- A unit has norm $`\pm1`, so its action preserves the norm of a parameter. -/
 @[simp]
 theorem archNorm_unitScale (u : (𝓞 K)ˣ) (y : realSpace K) :
     archNorm (unitScale u y) = archNorm y := by
@@ -191,7 +210,7 @@ theorem archNorm_unitScale (u : (𝓞 K)ˣ) (y : realSpace K) :
       one_pow]
   simp only [archNorm_apply, unitScale_apply, mul_pow, prod_mul_distrib, hu, one_mul]
 
-/-- Roots of unity have absolute value `1` at every infinite place, so they act trivially on all
+/-- Roots of unity have absolute value $`1` at every infinite place, so they act trivially on all
 archimedean parameters. -/
 theorem unitScale_eq_self_of_mem_torsion {u : (𝓞 K)ˣ} (hu : u ∈ torsion K) (y : realSpace K) :
     unitScale u y = y := by
@@ -201,7 +220,7 @@ theorem unitScale_eq_self_of_mem_torsion {u : (𝓞 K)ˣ} (hu : u ∈ torsion K)
 
 /-- The kernel of the unit action on parameters with nonzero coordinates, positive ones in
 particular, is the torsion: a unit fixes such a parameter exactly when all its absolute values
-are `1`. -/
+are $`1`. -/
 theorem unitScale_eq_self_iff {y : realSpace K} (hy : ∀ w, y w ≠ 0) (u : (𝓞 K)ˣ) :
     unitScale u y = y ↔ u ∈ torsion K := by
   rw [mem_torsion, funext_iff]
@@ -212,8 +231,9 @@ theorem unitScale_eq_self_iff {y : realSpace K} (hy : ∀ w, y w ≠ 0) (u : (�
 /-! ### The norm-one hypersurface -/
 
 variable (K) in
-/-- The norm-one hypersurface `S = {y | ∀ w, 0 < y w, N(y) = 1}` of the positive archimedean
-parameters, on which the unit group acts through `unitScale` (`unitScale_mem_normOneSurface`). -/
+/-- The norm-one hypersurface $`S = \{y \mid \forall w,\ 0 < y(w),\ N(y) = 1\}` of the positive
+archimedean parameters, on which the unit group acts through {name}`unitScale`
+({forward}`unitScale_mem_normOneSurface`). -/
 def normOneSurface : Set (realSpace K) :=
   {y | (∀ w, 0 < y w) ∧ archNorm y = 1}
 
@@ -293,8 +313,8 @@ theorem surfaceMul_symm (c : normOneSurface K) :
   ext x : 1
   rfl
 
-/-- A point of the norm-one hypersurface with coordinates at most `C` has inverse coordinates at
-most `C ^ [K : ℚ]`: the other coordinates cannot make up for a small one. -/
+/-- A point of the norm-one hypersurface with coordinates at most {lean}`C` has inverse coordinates
+at most $`C^{[K : \mathbb{Q}]}`: the other coordinates cannot make up for a small one. -/
 theorem inv_le_pow_finrank_of_mem_normOneSurface {y : realSpace K} (hy : y ∈ normOneSurface K)
     {C : ℝ} (hyC : ∀ w, y w ≤ C) (w : InfinitePlace K) :
     (y w)⁻¹ ≤ C ^ Module.finrank ℚ K := by
@@ -322,8 +342,8 @@ theorem inv_le_pow_finrank_of_mem_normOneSurface {y : realSpace K} (hy : y ∈ n
   · exact h.trans h1
   · exact (le_self_pow₀ h.le mult_ne_zero).trans hpow
 
-/-- A bounded set of parameters meets the norm-one hypersurface inside a box `[C⁻¹, C]`: on `S` an
-upper bound on the coordinates is also a positive lower bound. -/
+/-- A bounded set of parameters meets the norm-one hypersurface inside a box $`[C^{-1}, C]`: on $`S`
+an upper bound on the coordinates is also a positive lower bound. -/
 theorem exists_forall_mem_Icc_of_isBounded {D : Set (realSpace K)} (hD : IsBounded D) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ y ∈ D, y ∈ normOneSurface K → ∀ w, y w ∈ Set.Icc C⁻¹ C := by
   obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.mp hD
@@ -348,9 +368,9 @@ theorem exists_pos_le_of_isBounded_normOneSurface {D : Set (realSpace K)}
 
 variable (K) in
 /-- A fundamental domain for the unit action on the norm-one hypersurface: a bounded measurable
-subset `D` of `S` meeting every orbit of `unitScale`, such that a unit carries a point of `D`
-back into `D` exactly when it is a root of unity. Boundedness, which Neukirch's fundamental domain
-has, gives `D` compact closure in the open positive orthant. -/
+subset {lean}`D` of $`S` meeting every orbit of {name}`unitScale`, such that a unit carries a point
+of {lean}`D` back into {lean}`D` exactly when it is a root of unity. Boundedness, which Neukirch's
+fundamental domain has, gives {lean}`D` compact closure in the open positive orthant. -/
 structure IsUnitFundamentalDomain (D : Set (realSpace K)) : Prop where
   subset : D ⊆ normOneSurface K
   measurableSet : MeasurableSet D
@@ -359,11 +379,13 @@ structure IsUnitFundamentalDomain (D : Set (realSpace K)) : Prop where
   unitScale_mem_iff : ∀ y ∈ D, ∀ u : (𝓞 K)ˣ, unitScale u y ∈ D ↔ u ∈ torsion K
 
 variable (K) in
-/-- The unit fundamental domain taken from Mathlib: the points of `S` whose coordinatewise square
-root, read as a point of the mixed space, lies in `NumberField.mixedEmbedding.fundamentalCone K`.
-Since the cone depends only on the absolute values of the coordinates and `unitScale u` is
-`x ↦ u • x` read on `|x|²`, it is a fundamental domain for the unit action
-(`isUnitFundamentalDomain_unitFundamentalDomain`). -/
+/-- The unit fundamental domain taken from Mathlib: the points of $`S` whose coordinatewise square
+root, read as a point of the mixed space, lies in
+{lean}`NumberField.mixedEmbedding.fundamentalCone K`. Since the cone depends only on the absolute
+values of the coordinates and {name}`unitScale` $`u` is $`x \mapsto u \cdot x` read on $`|x|^2`, it
+is a fundamental domain for the unit action
+({forward}`isUnitFundamentalDomain_unitFundamentalDomain`).
+-/
 def unitFundamentalDomain : Set (realSpace K) :=
   {y ∈ normOneSurface K | mixedSpaceOfRealSpace (fun w ↦ √(y w)) ∈ fundamentalCone K}
 
@@ -373,8 +395,8 @@ theorem mem_unitFundamentalDomain {y : realSpace K} :
   Iff.rfl
 
 omit [NumberField K] in
-/-- The square root of `unitScale u y` is the square root of `y` moved by `u` in the mixed
-space, up to the coordinatewise absolute values that the fundamental cone ignores. -/
+/-- The square root of {lean}`unitScale u y` is the square root of {lean}`y` moved by {lean}`u` in
+the mixed space, up to the coordinatewise absolute values that the fundamental cone ignores. -/
 private theorem normAtPlace_sqrt_unitScale (u : (𝓞 K)ˣ) (y : realSpace K) (w : InfinitePlace K) :
     normAtPlace w (mixedSpaceOfRealSpace (fun v ↦ √(unitScale u y v))) =
       normAtPlace w (u • mixedSpaceOfRealSpace (fun v ↦ √(y v))) := by
@@ -388,7 +410,7 @@ private theorem unitScale_mem_fundamentalCone_iff (u : (𝓞 K)ˣ) (y : realSpac
   ⟨fun h ↦ fundamentalCone.mem_of_normAtPlace_eq h fun w ↦ (normAtPlace_sqrt_unitScale u y w).symm,
     fun h ↦ fundamentalCone.mem_of_normAtPlace_eq h (normAtPlace_sqrt_unitScale u y)⟩
 
-/-- The square root of a point of `S`, read in the mixed space, has norm `1`. -/
+/-- The square root of a point of $`S`, read in the mixed space, has norm $`1`. -/
 private theorem norm_sqrt_of_mem_normOneSurface {y : realSpace K} (hy : y ∈ normOneSurface K) :
     mixedEmbedding.norm (mixedSpaceOfRealSpace (fun v ↦ √(y v))) = 1 := by
   rw [norm_mixedSpaceOfRealSpace_sqrt fun v ↦ (hy.1 v).le, hy.2, Real.sqrt_one]
@@ -414,7 +436,7 @@ private theorem isBounded_unitFundamentalDomain : IsBounded (unitFundamentalDoma
   rw [Real.norm_of_nonneg (hy.1.1 w).le, ← Real.sq_sqrt (hy.1.1 w).le]
   exact pow_le_pow_left₀ (Real.sqrt_nonneg _) hw 2
 
-/-- **Mathlib's fundamental cone gives a unit fundamental domain.** -/
+/-- *Mathlib's fundamental cone gives a unit fundamental domain.* -/
 theorem isUnitFundamentalDomain_unitFundamentalDomain :
     IsUnitFundamentalDomain K (unitFundamentalDomain K) where
   subset _ hy := hy.1
@@ -434,7 +456,7 @@ namespace IsUnitFundamentalDomain
 
 variable {D : Set (realSpace K)}
 
-/-- Inversion of `S` carries unit fundamental domains to unit fundamental domains. -/
+/-- Inversion of $`S` carries unit fundamental domains to unit fundamental domains. -/
 theorem inv (hD : IsUnitFundamentalDomain K D) : IsUnitFundamentalDomain K D⁻¹ where
   subset y hy := by simpa using inv_mem_normOneSurface (hD.subset hy)
   measurableSet := hD.measurableSet.preimage <|
@@ -456,7 +478,7 @@ theorem inv (hD : IsUnitFundamentalDomain K D) : IsUnitFundamentalDomain K D⁻�
     rw [Set.mem_inv]
     rwa [inv_mem_iff, ← inv_inv (unitScale u⁻¹ y⁻¹), ← unitScale_inv, inv_inv] at h
 
-/-- Translation by a point `c` of `S` carries unit fundamental domains to unit fundamental
+/-- Translation by a point {lean}`c` of $`S` carries unit fundamental domains to unit fundamental
 domains. -/
 theorem mul (hD : IsUnitFundamentalDomain K D) {c : realSpace K} (hc : c ∈ normOneSurface K) :
     IsUnitFundamentalDomain K ((c * ·) '' D) := by

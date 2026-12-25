@@ -9,26 +9,32 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import TauCeti.Data.ZMod.DyadicOrder
 import TauCeti.GroupTheory.OrderOfElement.Basic
 
+set_option doc.verso true
+
 /-!
 # Orders of exceptional prime labels
 
-When the chain length is `2^e`, an exceptional prime avoids both `1` and `-1` modulo `2^e`.
-At the cyclotomic tower level `q₁(22e)`, its signed label then has order divisible by the
+When the chain length is $`2^e`, an exceptional prime avoids both $`1` and $`-1` modulo $`2^e`.
+At the cyclotomic tower level $`q_1(22e)`, its signed label then has order divisible by the
 chain length. This divisibility persists when taking the odd power that defines the step
 of the Frobenius cycle over a marked prime.
 
-The order bound is the one used in `New.Data.IsExceptional.m_dvd_orderOf` in lsernau/grh-lean
-(`grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean`, revision `72fead1`).
+The order bound is the one used in the source's lemma that $`m` divides the order (for exceptional
+data) in lsernau/grh-lean (file
+[grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes], revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound.Parameters
 
-/-- If `p` avoids both signs of `1` modulo the chain length `2^e`, then the order of the
-signed residue at `q₁(22e)`, even after raising to any odd power, is divisible by `2^e`.
+/-- If {lean}`p` avoids both signs of $`1` modulo the chain length $`2^e`, then the order of the
+signed residue at $`q_1(22e)`, even after raising to any odd power, is divisible by $`2^e`.
 For an exceptional prime this applies to the signed label itself and to the odd step
-exponent of its orbit inside the residue class `1` modulo `q₀`. -/
+exponent of its orbit inside the residue class $`1` modulo {name}`q₀`. -/
 theorem two_pow_dvd_orderOf_neg_natCast_pow_q₁ (P : Parameters) {p e r : ℕ}
     (hminus : ¬ 2 ^ e ∣ p - 1) (hplus : ¬ 2 ^ e ∣ p + 1) (hr : Odd r) :
     2 ^ e ∣ orderOf ((-(p : ZMod (P.q₁ (22 * e)))) ^ r) := by

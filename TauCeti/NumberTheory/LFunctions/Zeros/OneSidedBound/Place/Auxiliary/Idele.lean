@@ -10,39 +10,47 @@ public import TauCeti.NumberTheory.ModularForms.ThetaLift.WeilIdele.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel.Support
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ClassGroup
 import TauCeti.NumberTheory.ModularForms.ThetaLift.WeilIdele.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary idele and the levels at the chosen places
 
-Let `ϖ` be the auxiliary level factor of admissible data, the conjugate of the stored
-quadratic norm witness, viewed in the host `E`; the chosen places are the primes dividing it.
-The *auxiliary idele* `ϖ_M` is the finite idele with component `ϖ` at the chosen places and `1`
-elsewhere. It has the valuations of `ϖ` at every finite place, and its fractional ideal is `(ϖ)`.
+Let $`\varpi` be the auxiliary level factor of admissible data, the conjugate of the stored
+quadratic norm witness, viewed in the host $`E`; the chosen places are the primes dividing it. The
+_auxiliary idele_ $`\varpi_M` is the finite idele with component $`\varpi` at the chosen places and
+$`1` elsewhere. It has the valuations of $`\varpi` at every finite place, and its fractional ideal
+is $`(\varpi)`.
 
-The level `J_M` is the principal unitary level of `(ϖ)`, the integral points reducing to `1` at
-the chosen places. An element of `J_M` that is `1` at the places of a finite set `Q` lies in
-the principal level of the product of the primes of the chosen places and of `Q`, that is, it
-reduces to `1` at all these places.
+The level $`J_M` is the principal unitary level of $`(\varpi)`, the integral points reducing to $`1`
+at the chosen places. An element of $`J_M` that is $`1` at the places of a finite set $`Q` lies in
+the principal level of the product of the primes of the chosen places and of $`Q`, that is, it
+reduces to $`1` at all these places.
 
 ## Main definitions and results
 
-* `TauCeti.OneSidedBound.AdmissibleData.auxiliaryIdele`: the idele `ϖ_M`.
-* `TauCeti.OneSidedBound.AdmissibleData.valued_auxiliaryIdele`: `ϖ_M` has the valuations of
-  `ϖ`.
-* `TauCeti.OneSidedBound.AdmissibleData.toFractionalIdeal_auxiliaryIdele`: the fractional ideal
-  of `ϖ_M` is `(ϖ)`.
-* `TauCeti.OneSidedBound.AdmissibleData.principalUnitaryLevel_inf_supportedOn_compl_le`: an
-  element of `J_M` that is `1` at the places of `Q` reduces to `1` at the chosen places and at
-  `Q`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.auxiliaryIdele`: the idele $`\varpi_M`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.valued_auxiliaryIdele`: $`\varpi_M` has the
+  valuations of $`\varpi`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.toFractionalIdeal_auxiliaryIdele`: the fractional
+  ideal of $`\varpi_M` is $`(\varpi)`.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.principalUnitaryLevel_inf_supportedOn_compl_le`: an
+  element of $`J_M` that is $`1` at the places of $`Q` reduces to $`1` at the chosen places and at
+  $`Q`.
 
-The norm of the ideal of `πM` (the conjugate of `(ϖ)`) is
-`TauCeti.OneSidedBound.AdmissibleData.absNorm_auxiliaryIdeal`; `(ϖ)` has the same norm by
-conjugation.
+The norm of the ideal of {forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`πM` (the
+conjugate of $`(\varpi)`) is
+{name (scope := "TauCeti.NumberTheory.ModularForms.ThetaLift.AuxiliaryModulus")}`TauCeti.OneSidedBound.AdmissibleData.absNorm_auxiliaryIdeal`;
+$`(\varpi)` has the same norm by conjugation.
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/UpperBound/Seesaw/LevelIdeles.lean`, declarations `New.Data.v_chosenIdele` and
-`New.Data.chosenLevel_inf_trivialOn_le`.
+[grh/src/New/UpperBound/Seesaw/LevelIdeles.lean][LevelIdeles], declarations the source's lemma on
+the valuations of the chosen idele and the source's lemma bounding the chosen level by the infimum
+of levels on which the idele is trivial.
+
+[LevelIdeles]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/LevelIdeles.lean
 -/
 
 public noncomputable section
@@ -59,8 +67,8 @@ variable {P : Parameters} {C : ℝ≥0} {x : ℕ} (D : AdmissibleData P C x)
 
 local notation "E" => P.hostField (22 * D.e)
 
-/-- The auxiliary idele `ϖ_M`: the finite idele with component the auxiliary level factor at
-the chosen places, the primes containing that factor, and `1` elsewhere. -/
+/-- The auxiliary idele $`\varpi_M`: the finite idele with component the auxiliary level factor at
+the chosen places, the primes containing that factor, and $`1` elsewhere. -/
 def auxiliaryIdele : (FiniteAdeleRing (𝓞 E) E)ˣ :=
   (finiteWeilIdele E D.auxiliaryLevelFactor D.auxiliaryLevelFactor_ne_zero)⁻¹
 
@@ -87,9 +95,9 @@ theorem toFractionalIdeal_auxiliaryIdele :
 variable [IsCMField (P.hostField (22 * D.e))]
 
 open Classical in
-/-- An element of the principal level of the auxiliary level factor that is `1` at the places of
-a finite set `Q` reduces to `1` at the chosen places and at the places of `Q`: it lies in the
-principal level of the product of their primes. -/
+/-- An element of the principal level of the auxiliary level factor that is $`1` at the places of a
+finite set {lean}`Q` reduces to $`1` at the chosen places and at the places of {lean}`Q`: it lies in
+the principal level of the product of their primes. -/
 theorem principalUnitaryLevel_inf_supportedOn_compl_le (ι : Type*) [Fintype ι] [DecidableEq ι]
     (Q : Finset (HeightOneSpectrum (𝓞 E))) :
     principalUnitaryLevel E ι (span {D.auxiliaryLevelFactor}) ⊓ supportedOn E ι (↑Q)ᶜ ≤

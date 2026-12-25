@@ -7,27 +7,32 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # The cost of completing a family in the covolume lower bound
 
-Assume `2 ≤ x₁` and `x₁⁶ ≤ b`. When a family misses at most a fraction `4 / b²` of the target
-dimension, the vectors added to complete it to a basis cost at most `d * b` if each costs at most
-`2 * x₁² * b² + b`. Here `d` is the target dimension, `2 * x₁² * b²` bounds each added vector's
-logarithmic squared norm, and `b` is a height allowance for its denominator. If the additional
-absorption condition `b ≤ A * (log b)^4` holds, this cost plus the stated determinant-ratio
-error is at most `3 * d * A * (log b)^4`. The real parameter `A` is an arbitrary allowance.
+Assume $`2 \le x_1` and $`x_1^6 \le b`. When a family misses at most a fraction $`4 / b^2` of the
+target dimension, the vectors added to complete it to a basis cost at most $`d \cdot b` if each
+costs at most $`2 \cdot x_1^2 \cdot b^2 + b`. Here $`d` is the target dimension,
+$`2 \cdot x_1^2 \cdot b^2` bounds each added vector's logarithmic squared norm, and $`b` is a height
+allowance for its denominator. If the additional absorption condition $`b \le A \cdot (\log b)^4`
+holds, this cost plus the stated determinant-ratio error is at most
+$`3 \cdot d \cdot A \cdot (\log b)^4`. The real parameter $`A` is an arbitrary allowance.
 
-The budgets and comparison are those of `New.Data.mul_completion_cost_le` and the final
-estimate in `New.Data.integral_forms_long`, in `grh/src/New/Determinant/Twist/LongForms.lean`
-of lsernau/grh-lean at commit `72fead1`.
+The budgets and comparison are those of the source's completion-cost lemma for products and the
+final estimate in the source's lemma on long integral forms, in
+[grh/src/New/Determinant/Twist/LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Determinant/Twist/LongForms.lean)
+of lsernau/grh-lean at commit 72fead1.
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound
 
-/-- At the separated scales `2 ≤ x₁` and `x₁⁶ ≤ b`, the cost of the `n'` vectors added to
-complete a nearly spanning family to a basis in dimension `d` is at most `d * b`. -/
+/-- At the separated scales $`2 \le x_1` and $`x_1^6 \le b`, the cost of the {lean}`n'` vectors
+added to complete a nearly spanning family to a basis in dimension {lean}`d` is at most
+$`d \cdot b`. -/
 theorem mul_completion_cost_le {n' d : ℕ} {x₁ b : ℝ}
     (hx₁ : 2 ≤ x₁) (hb : x₁ ^ 6 ≤ b) (hn' : (n' : ℝ) ≤ 4 / b ^ 2 * d) :
     (n' : ℝ) * (2 * x₁ ^ 2 * b ^ 2 + b) ≤ d * b := by
@@ -55,10 +60,10 @@ theorem mul_completion_cost_le {n' d : ℕ} {x₁ b : ℝ}
     _ ≤ d * b := mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
 
 /-- The cost of the added basis vectors and the error in the determinant ratio fit within
-`3 d A (log b)^4`, provided `b ≤ A * (log b)^4`, so this allowance absorbs the linear
-error in `b`. The real parameter `A` is free subject to this absorption condition; in applications
-it may be chosen as a product of the number of places and a derivative order. The same bound works
-in dimension zero. -/
+$`3 d A (\log b)^4`, provided $`b \le A \cdot (\log b)^4`, so this allowance absorbs the linear
+error in {lean}`b`. The real parameter {lean}`A` is free subject to this absorption condition; in
+applications it may be chosen as a product of the number of places and a derivative order. The same
+bound works in dimension zero. -/
 theorem completion_cost_add_ratio_error_le {n' d : ℕ} {x₁ b A : ℝ}
     (hx₁ : 2 ≤ x₁) (hb : x₁ ^ 6 ≤ b) (hn' : (n' : ℝ) ≤ 4 / b ^ 2 * d)
     (herror : b ≤ A * Real.log b ^ 4) :

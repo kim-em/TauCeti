@@ -8,20 +8,25 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choice of scales for sparse cyclotomic places
 
-The Behrend construction of sparse places uses a dimension `n` and a loss scale `W`.
-When the order `2 ^ s` of the cyclic subgroup is between `x ^ 11` and `x ^ 12`,
-we can take `W = x ^ δ` and one dimension `n` for all sufficiently large `x`.
-The coefficient cap `2 * l₀ s` is logarithmic in `x`, so the fixed powers of the cap
-and the dimension-dependent cost both fit within the Behrend size budget.
+The Behrend construction of sparse places uses a dimension $`n` and a loss scale $`W`. When the
+order $`2^s` of the cyclic subgroup is between $`x^{11}` and $`x^{12}`, we can take
+$`W = x^{\delta}` and one dimension $`n` for all sufficiently large $`x`. The coefficient cap
+{forward_lean (ns := TauCeti.OneSidedBound)}`2 * l₀ s` is logarithmic in $`x`, so the fixed powers
+of the cap and the dimension-dependent cost both fit within the Behrend size budget.
 
-The scale choice follows `New.Parameters.exists_isSparse_of_ranks` in
-`grh/src/New/Reduction/Data/Existence.lean` of [lsernau/grh-lean][short-proof].
+The scale choice follows the source's lemma on the existence of sparse parameters from ranks in
+[grh/src/New/Reduction/Data/Existence.lean][Existence] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/Existence.lean
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
 -/
 
 public section
@@ -30,9 +35,9 @@ open Filter Real
 
 namespace TauCeti.OneSidedBound
 
-/-- For a polynomial-sized dyadic tower, a fixed dimension works in the sparse-place
-size estimates with loss scale `x ^ δ`. In particular `δ = ε / 6` makes the sixth
-power of the loss scale equal to `x ^ ε`. -/
+/-- For a polynomial-sized dyadic tower, a fixed dimension works in the sparse-place size estimates
+with loss scale $`x^{\delta}`. In particular $`\delta = \varepsilon / 6` makes the sixth power of
+the loss scale equal to $`x^{\varepsilon}`. -/
 theorem eventually_sparse_place_parameter_bounds {δ : ℝ} (hδ : 0 < δ) (hδle : δ ≤ 11) :
     ∃ n : ℕ, 0 < n ∧ ∀ᶠ x : ℝ in atTop, ∀ s : ℕ,
       x ^ (11 : ℕ) ≤ (2 : ℝ) ^ s → (2 : ℝ) ^ s ≤ x ^ (12 : ℕ) →

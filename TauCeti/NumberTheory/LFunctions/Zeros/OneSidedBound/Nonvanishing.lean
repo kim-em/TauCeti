@@ -10,18 +10,22 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ResidueClass
 import TauCeti.NumberTheory.LSeries.Quadratic.ZeroFreePrime
 
+set_option doc.verso true
+
 /-!
 # The one-sided prime-sum criterion for nonvanishing
 
-The quadratic-twist density estimate allows the twisting prime in Landau's criterion to be
-chosen after the threshold and height are fixed. For `β > 1/2`, an eventual upper bound
-`R(y) ≤ C * y ^ (β - 1)` for each prime in a reduced class of primes `7 mod 8` at modulus `q`
-gives zero-freeness in `Re s > β` at every divisor level of `q`. Bounds at every exponent
-`-1/2 + ε`, for `ε > 0`, give zero-freeness strictly to the right of the critical line.
-The parametrized classes at `1680 * N` apply this criterion to all levels.
+The quadratic-twist density estimate allows the twisting prime in Landau's criterion to be chosen
+after the threshold and height are fixed. For $`\beta > 1/2`, an eventual upper bound
+$`R(y) \le C \cdot y^{\beta - 1}` for each prime in a reduced class of primes $`7 \bmod 8` at
+modulus $`q` gives zero-freeness in $`\operatorname{Re} s > \beta` at every divisor level of $`q`.
+Bounds at every exponent $`-1/2 + \varepsilon`, for $`\varepsilon > 0`, give zero-freeness strictly
+to the right of the critical line. The parametrized classes at $`1680 \cdot N` apply this criterion
+to all levels.
 
-The criterion and modulus reduction follow `New.LFunction_ne_zero_of_primeRemainder_le` and
-`New.grh` from [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New/Reduction).
+The criterion and modulus reduction follow the source's criterion lemma and
+the source's modulus reduction theorem from
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New/Reduction).
 -/
 
 public section
@@ -30,9 +34,9 @@ open DirichletCharacter Filter
 
 namespace TauCeti.OneSidedBound
 
-/-- An eventual one-sided bound `R(y) ≤ C * y ^ (β - 1)` for each twisting prime in a reduced
-class of primes `7 mod 8` excludes zeros to the right of `β > 1/2`, except at the principal
-pole. The coefficient and starting point of the bound can depend on the twisting prime. -/
+/-- An eventual one-sided bound $`R(y) \le C \cdot y^{\beta - 1}` for each twisting prime in a
+reduced class of primes $`7 \bmod 8` excludes zeros to the right of $`\beta > 1/2`, except at the
+principal pole. The coefficient and starting point of the bound can depend on the twisting prime. -/
 theorem LFunction_ne_zero_of_eventually_primeRemainder_le {q : ℕ} [NeZero q] {a : ZMod q}
     (ha : IsUnit a) (ha₈ : ∀ ⦃d : ℕ⦄, d.Prime → (d : ZMod q) = a → d % 8 = 7)
     (χ : DirichletCharacter ℂ q) {β : ℝ} {ρ : ℂ} (hβ : 1 / 2 < β) (hρ : β < ρ.re)
@@ -46,9 +50,10 @@ theorem LFunction_ne_zero_of_eventually_primeRemainder_le {q : ℕ} [NeZero q] {
   intro d hd hda
   exact ⟨ha₈ hd hda, ((ZMod.isUnit_iff_coprime d q).mp (hda ▸ ha)).symm⟩
 
-/-- At modulus `q`, an eventual bound `R(y) ≤ C * y ^ (β - 1)` for each prime in a reduced
-class of primes `7 mod 8` excludes zeros in `Re s > β` for `β > 1/2` at each divisor level of
-`q`. The coefficient and cutoff may depend on the prime. The principal pole is allowed. -/
+/-- At modulus {lean}`q`, an eventual bound $`R(y) \le C \cdot y^{\beta - 1}` for each prime in a
+reduced class of primes $`7 \bmod 8` excludes zeros in $`\operatorname{Re} s > \beta` for
+$`\beta > 1/2` at each divisor level of {lean}`q`. The coefficient and cutoff may depend on the
+prime. The principal pole is allowed. -/
 theorem zeroFreeRightOf_LFunction_of_eventually_primeRemainder_le {q N : ℕ}
     [NeZero q] [NeZero N] {a : ZMod q}
     (ha : IsUnit a) (ha₈ : ∀ ⦃d : ℕ⦄, d.Prime → (d : ZMod q) = a → d % 8 = 7)
@@ -62,9 +67,9 @@ theorem zeroFreeRightOf_LFunction_of_eventually_primeRemainder_le {q N : ℕ}
   exact LFunction_ne_zero_of_eventually_primeRemainder_le ha ha₈ (χ.changeLevel hN)
     hβ hs hreg.symm hR
 
-/-- At modulus `q`, eventual bounds `R(y) ≤ y ^ (-1/2 + ε)` for each prime in a reduced class
-of primes `7 mod 8` and every `ε > 0` exclude zeros strictly to the right of the critical line
-at each divisor level of `q`. The principal pole is allowed. -/
+/-- At modulus {lean}`q`, eventual bounds $`R(y) \le y^{-1/2 + \varepsilon}` for each prime in a
+reduced class of primes $`7 \bmod 8` and every $`\varepsilon > 0` exclude zeros strictly to the
+right of the critical line at each divisor level of {lean}`q`. The principal pole is allowed. -/
 theorem zeroFreeRightOf_LFunction_of_primeRemainder_le {q N : ℕ} [NeZero q] [NeZero N] {a : ZMod q}
     (ha : IsUnit a) (ha₈ : ∀ ⦃d : ℕ⦄, d.Prime → (d : ZMod q) = a → d % 8 = 7)
     (hN : N ∣ q) (χ : DirichletCharacter ℂ N)
@@ -79,9 +84,9 @@ theorem zeroFreeRightOf_LFunction_of_primeRemainder_le {q N : ℕ} [NeZero q] [N
   have hexp : -(1 / 2 : ℝ) + (β - 1 / 2) = β - 1 := by ring
   simpa only [hexp, one_mul] using hR hd (β - 1 / 2) (sub_pos.mpr hβ)
 
-/-- At a positive multiple `q` of `1680`, one-sided remainder bounds for the parameters of
-modulus `q` imply zero-freeness right of the critical line for every Dirichlet character
-of modulus `q`. -/
+/-- At a positive multiple {lean}`q` of $`1680`, one-sided remainder bounds for the parameters of
+modulus {lean}`q` imply zero-freeness right of the critical line for every Dirichlet character
+of modulus {lean}`q`. -/
 theorem forall_zeroFreeRightOf_LFunction_of_primeRemainder_le_at_level {q : ℕ} [NeZero q]
     (hq : 1680 ∣ q)
     (hR : ∀ (P : Parameters), P.q₀ = q → ∀ ε : ℝ, 0 < ε →
@@ -100,9 +105,9 @@ theorem forall_zeroFreeRightOf_LFunction_of_primeRemainder_le_at_level {q : ℕ}
     simpa only [Parameters.ofModEq_q₀, Parameters.ofModEq_d] using
       hR (Parameters.ofModEq hq hd.out hdmod) (Parameters.ofModEq_q₀ hq hd.out hdmod) ε hε
 
-/-- Eventual upper bounds `R(y) ≤ y^(-1/2+ε)` for every admissible parameter pair and every
-`ε > 0` imply zero-freeness right of the critical line for all Dirichlet L-functions. No
-quadratic-twist density estimate is required as a hypothesis. -/
+/-- Eventual upper bounds $`R(y) \le y^{-1/2+\varepsilon}` for every admissible parameter pair and
+every $`\varepsilon > 0` imply zero-freeness right of the critical line for all Dirichlet
+L-functions. No quadratic-twist density estimate is required as a hypothesis. -/
 theorem forall_zeroFreeRightOf_LFunction_of_primeRemainder_le
     (hR : ∀ (P : Parameters) (ε : ℝ), 0 < ε →
       ∀ᶠ y : ℝ in atTop, primeRemainder P.d P.q₀ y ≤ y ^ (-(1 / 2) + ε)) :

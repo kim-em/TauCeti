@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.ShortInterval
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.PartialZeta.Basic
 
+set_option doc.verso true
+
 /-!
 # Degree-one primes in a ray class
 
@@ -25,9 +27,10 @@ namespace TauCeti.LFunctions
 
 open GlobalNumberFields
 
-/-- Extract degree-one primes in `(x, y]` in the ray class `c` from its smoothed von Mangoldt sum.
-The weight is bounded by one in absolute value and vanishes at norms at most `x`; the sum includes
-norms equal to `y`. For `y > 1`, the discarded weight is at most `2 [K : ℚ] √y log y`. -/
+/-- Extract degree-one primes in $`(x, y]` in the ray class {lean}`c` from its smoothed von Mangoldt
+sum. The weight is bounded by one in absolute value and vanishes at norms at most {lean}`x`; the sum
+includes norms equal to {lean}`y`. For $`y > 1`, the discarded weight is at most
+$`2 [K : \mathbb{Q}] \sqrt{y} \log y`. -/
 theorem re_idealSummatory_rayClassCoeff_div_log_sub_le_primeCount {K : Type*} [Field K]
     [NumberField K] {𝔪 : Modulus K} (c : RayClassGroup 𝔪) {w : ℝ → ℝ} {x y : ℝ}
     (hw : ∀ n : ℕ, |w n| ≤ 1) (hx : ∀ n : ℕ, (n : ℝ) ≤ x → w n = 0) :

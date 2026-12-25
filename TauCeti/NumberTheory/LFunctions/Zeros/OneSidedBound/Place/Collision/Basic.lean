@@ -7,37 +7,45 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cutoff
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.LongRowReturns
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long-row collisions outside a set of places
 
-Let `D` be admissible data with long order `a = x * b`. For a set `S` of cyclotomic places, a
-*collision outside `S`* at `p` is a pair `(τ, e)` with `e ∈ I_p` and both `τ` and its partner
-`u(-p ^ e) τ` long-row places outside `S`. The *collision sum* `coll_p(S)` adds `a / p ^ e` over
-the collisions. At a prime `p`, with no places removed, it is the unmarked long-row collision
-cost `Parameters.longRowCollisionCost` of `LongRowReturns`.
+Let $`D` be admissible data with long order $`a = x \cdot b`. For a set $`S` of cyclotomic places, a
+_collision outside $`S`_ at $`p` is a pair $`(\tau, e)` with $`e \in I_p` and both $`\tau` and its
+partner $`u(-p^e) \tau` long-row places outside $`S`. The _collision sum_
+$`\operatorname{coll}_p(S)` adds $`a / p^e` over the collisions. At a prime $`p`, with no places
+removed, it is the unmarked long-row collision cost
+{name (full := TauCeti.OneSidedBound.Parameters.longRowCollisionCost)}`Parameters.longRowCollisionCost`
+of {module}`TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.LongRowReturns`.
 
 ## Main definitions
 
-* `TauCeti.OneSidedBound.AdmissibleData.IsCollision`
-* `TauCeti.OneSidedBound.AdmissibleData.collisionSum`
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsCollision`
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.collisionSum`
 
 ## Main results
 
-* `TauCeti.OneSidedBound.AdmissibleData.collisionSum_empty`: at a prime, `coll_p(∅)` is the
-  long-row collision cost.
-* `TauCeti.OneSidedBound.AdmissibleData.collisionSum_eq_zero_of_legendreSym_ne_neg_one` and
-  `TauCeti.OneSidedBound.AdmissibleData.collisionSum_eq_zero_of_aPlaces_subset`: ramified and
-  split primes, and sets containing all long-row places, have no collisions.
-* `TauCeti.OneSidedBound.AdmissibleData.IsCollision.legendreSym_eq_neg_one`: a prime with a
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.collisionSum_empty`: at a prime,
+  $`\operatorname{coll}_p(\emptyset)` is the long-row collision cost.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.collisionSum_eq_zero_of_legendreSym_ne_neg_one` and
+  {forward}`TauCeti.OneSidedBound.AdmissibleData.collisionSum_eq_zero_of_aPlaces_subset`: ramified
+  and split primes, and sets containing all long-row places, have no collisions.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.IsCollision.legendreSym_eq_neg_one`: a prime with a
   collision is inert in the quadratic base.
 
 ## References
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/UpperBound/Size/ShortColumns.lean`, declarations `New.Data.IsCollision` and
-`New.Data.collisionSum`.
+[grh/src/New/UpperBound/Size/ShortColumns.lean][ShortColumns], declarations the source's collision
+predicate (here {forward}`TauCeti.OneSidedBound.AdmissibleData.IsCollision`) and the source's
+collision sum (here {forward}`TauCeti.OneSidedBound.AdmissibleData.collisionSum`).
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
 
 public noncomputable section
@@ -50,8 +58,8 @@ variable {P : Parameters} {vacuumBound : NNReal} {x : ℕ} (D : AdmissibleData P
 
 /-! ### Collisions -/
 
-/-- A *collision outside `S`* at `p`: an exponent `e ∈ I_p` such that `τ` and its partner
-`u(-p ^ e) τ` are both long-row places outside `S`. -/
+/-- A _collision outside {lean}`S`_ at {lean}`p`: an exponent $`e \in I_p` such that {lean}`τ` and
+its partner $`u(-p^e) \tau` are both long-row places outside {lean}`S`. -/
 def IsCollision (p : ℕ) (S : Finset (ZMod (P.q₁ (22 * D.e)))ˣ)
     (τ : (ZMod (P.q₁ (22 * D.e)))ˣ) (e : ℕ) : Prop :=
   e ∈ positivePartnerExponents P.d p ∧ τ ∈ D.aPlaces \ S ∧
@@ -72,7 +80,8 @@ theorem IsCollision.mono (hST : S ⊆ T) (h : D.IsCollision p T τ e) : D.IsColl
 theorem not_isCollision_of_aPlaces_subset (hS : D.aPlaces ⊆ S) : ¬ D.IsCollision p S τ e :=
   fun h ↦ (mem_sdiff.mp h.2.1).2 (hS (mem_sdiff.mp h.2.1).1)
 
-/-- At a long-row place and a prime, the collisions outside `∅` are the long-row returns. -/
+/-- At a long-row place and a prime, the collisions outside
+{lean}`(∅ : Finset (ZMod (P.q₁ (22 * D.e)))ˣ)` are the long-row returns. -/
 theorem isCollision_empty_iff (hp : p.Prime) (hτ : τ ∈ D.aPlaces) :
     D.IsCollision p ∅ τ e ↔ e ∈ P.longRowReturnExponents p := by
   rw [isCollision_iff, sdiff_empty, mem_aPlaces, mem_aPlaces]
@@ -109,7 +118,7 @@ theorem IsCollision.odd (h : D.IsCollision p S τ e) : Odd e := by
 
 variable (D) in
 open scoped Classical in
-/-- The collision sum: `a / p ^ e` added over the collisions `(τ, e)` outside `S`. -/
+/-- The collision sum: $`a / p^e` added over the collisions $`(\tau, e)` outside {lean}`S`. -/
 def collisionSum (p : ℕ) (S : Finset (ZMod (P.q₁ (22 * D.e)))ˣ) : ℝ :=
   ∑ τ, ∑' e : ℕ, if D.IsCollision p S τ e then ((x * D.b : ℕ) : ℝ) / (p : ℝ) ^ e else 0
 
@@ -141,8 +150,10 @@ theorem collisionSum_eq_zero_of_forall_not_isCollision
     D.collisionSum p S = 0 :=
   collisionSum_eq_zero_of_forall_not_isCollision fun _ _ ↦ not_isCollision_of_aPlaces_subset hS
 
-/-- At a prime, the collision sum outside `∅` is the long-row collision cost of `LongRowReturns`
-at level `22 e` and long order `x * b`. -/
+/-- At a prime, the collision sum outside {lean}`(∅ : Finset (ZMod (P.q₁ (22 * D.e)))ˣ)` is the
+long-row collision cost of
+{module}`TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.LongRowReturns` at level
+{lean}`22 * D.e` and long order $`x \cdot b`. -/
 @[simp] theorem collisionSum_empty (hp : p.Prime) :
     D.collisionSum p ∅ = P.longRowCollisionCost (22 * D.e) p ((x : ℝ) * D.b) := by
   classical

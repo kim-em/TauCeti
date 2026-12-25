@@ -8,18 +8,25 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.ProdPowDvd
 
+set_option doc.verso true
+
 /-!
 # Logarithmic budget for odd classes in theta-lift denominators
 
-The odd-class construction supplies an integer whose prime valuations bound the normalized
-local odd-class lengths. This module assumes its size estimate `o ≤ 2 ^ (4 * (N + t + 3) ^ 27) * h`,
-where `N` is a cyclotomic level containing the host, `t` bounds the Tate weights, and `h` is the
-class number. We use this estimate to bound the logarithmically weighted sum of prime valuations
-in the projection denominator budget.
+The odd-class construction supplies an integer whose prime valuations bound the normalized local
+odd-class lengths. This module assumes its size estimate
+$`o \le 2^{4 \cdot (N + t + 3)^{27}} \cdot h`, where $`N` is a cyclotomic level containing the host,
+$`t` bounds the Tate weights, and $`h` is the class number. We use this estimate to bound the
+logarithmically weighted sum of prime valuations in the projection denominator budget.
 
-The exponent and size bound are those of `New.Selmer.isNegligible_padicValNat_oddClassBound`
-in `New/Congruences/FitTwistsExist.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead1`).
+The exponent and size bound are those of
+[New.Selmer.isNegligible_padicValNat_oddClassBound][FitTwistsExist-158] in
+[New/Congruences/FitTwistsExist.lean][FitTwistsExist] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[FitTwistsExist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FitTwistsExist-158]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L158
 -/
 
 public section
@@ -28,10 +35,10 @@ namespace TauCeti.OneSidedBound
 
 open Real
 
-/-- Under the stated bounds on `x`, `N`, `t`, `log h`, and `o`, the logarithmically weighted sum
-of the prime valuations of `o` over any finite set of primes is at most `x ^ 2000`.
-Here `N` is the cyclotomic level, `t` bounds the Tate weights, and `h` is the class number.
-No cohomological properties of `o` are needed. -/
+/-- Under the stated bounds on {lean}`x`, {lean}`N`, {lean}`t`, {lean}`log h`, and {lean}`o`, the
+logarithmically weighted sum of the prime valuations of {lean}`o` over any finite set of primes is
+at most $`x^{2000}`. Here {lean}`N` is the cyclotomic level, {lean}`t` bounds the Tate weights, and
+{lean}`h` is the class number. No cohomological properties of {lean}`o` are needed. -/
 theorem sum_padicValNat_oddClassBound_mul_log_le {S : Finset Nat.Primes}
     {x : ℝ} {N t h o : ℕ} (hx : 2 ≤ x) (hN : (N : ℝ) ≤ x ^ 13)
     (ht : (t : ℝ) ≤ 15 * x ^ 5) (hh : log h ≤ x ^ 30)

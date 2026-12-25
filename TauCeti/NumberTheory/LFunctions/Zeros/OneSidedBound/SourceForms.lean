@@ -11,16 +11,20 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Source
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.FreeLevel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.Weight
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RowLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The source forms of an admissible datum
 
-On the standard definite space of the source rank over the cyclotomic host, the source forms are
-the algebraic modular forms of the source weight, in tableau coordinates, that are invariant under
-the source level: the integral points congruent to the identity modulo the auxiliary level factor
-whose marked row is congruent to that of the identity modulo the selected level factor `πN`, an
-integral factor of the level prime. The source weight has one row of length `xb` at each class-one
-infinite place and no boxes at the other places, and the determinant is not twisted.
+On the standard definite space of the source rank over the cyclotomic host, the source forms are the
+algebraic modular forms of the source weight, in tableau coordinates, that are invariant under the
+source level: the integral points congruent to the identity modulo the auxiliary level factor whose
+marked row is congruent to that of the identity modulo the selected level factor
+{forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData)}`πN`, an integral factor of the level
+prime. The source weight has one row of length {forward}`TauCeti.OneSidedBound.AdmissibleData.xb` at
+each class-one infinite place and no boxes at the other places, and the determinant is not twisted.
 
 The source level is free, as it imposes trivial reduction at an auxiliary place, and it has finitely
 many rational classes, as it contains a principal level. The dimension of the source forms is
@@ -29,28 +33,34 @@ semistandard tableaux of the source diagrams.
 
 ## Main definitions
 
-* `TauCeti.OneSidedBound.AdmissibleData.sourceLevel`: the level of the source forms.
-* `TauCeti.OneSidedBound.AdmissibleData.sourceWeightRep`: the coefficient representation of the
-  source weight in tableau coordinates.
-* `TauCeti.OneSidedBound.AdmissibleData.sourceForms`: the source forms.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.sourceLevel`: the level of the source forms.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.sourceWeightRep`: the coefficient representation of
+  the source weight in tableau coordinates.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.sourceForms`: the source forms.
 
 ## Main results
 
-* `TauCeti.OneSidedBound.AdmissibleData.mem_sourceForms_iff`: a coinduced function is a source form
-  exactly when it is invariant under right translation by the source level.
-* `TauCeti.OneSidedBound.AdmissibleData.mackeySubgroup_sourceLevel_eq_bot`: the source level is
-  free.
-* `TauCeti.OneSidedBound.AdmissibleData.finite_quotient_sourceLevel`: the source level has finitely
-  many rational classes.
-* `TauCeti.OneSidedBound.AdmissibleData.finrank_sourceForms`: the dimension of the source forms.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.mem_sourceForms_iff`: a coinduced function is a
+  source form exactly when it is invariant under right translation by the source level.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.mackeySubgroup_sourceLevel_eq_bot`: the source
+  level is free.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.finite_quotient_sourceLevel`: the source level has
+  finitely many rational classes.
+* {forward}`TauCeti.OneSidedBound.AdmissibleData.finrank_sourceForms`: the dimension of the source
+  forms.
 
 ## Provenance
 
-The space and its level follow `New.Data.SourceForm`, `New.Data.levelX`,
-`New.Data.principalLevel_le_levelX` and `New.Data.classAut_levelX_zero_eq_bot` of
-`grh/src/New/UpperBound/Objects/Columns.lean` in
+The space and its level follow the source's definition of the source forms, the source's definition
+of the level, the source's lemma that the principal level is contained in the level and
+[New.Data.classAut_levelX_zero_eq_bot][Columns-752] of
+[grh/src/New/UpperBound/Objects/Columns.lean][Columns] in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC)
-at revision `72fead102f663d5c7a407964a13dc0cf9d977207`.
+at revision [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[Columns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Columns-752]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean#L752
 -/
 
 public section
@@ -70,7 +80,7 @@ local notation "X₀" => FramedHermitianSpace.standard (P.hostField (22 * D.e)) 
 /-! ### The level of the source -/
 
 /-- The marked row of the definite source space: the last one, on which the source level imposes a
-congruence modulo the selected level factor `πN`. -/
+congruence modulo the selected level factor {name}`πN`. -/
 def sourceRow : Fin n₀ := ⟨3 ^ D.e' - 2 ^ D.e, by have := D.chainLength_le_rank; omega⟩
 
 /-- The marked row is the last index of the source rank. -/
@@ -78,12 +88,12 @@ def sourceRow : Fin n₀ := ⟨3 ^ D.e' - 2 ^ D.e, by have := D.chainLength_le_r
 
 /-- The level of the source: the integral points of the definite source space congruent to the
 identity modulo the auxiliary level factor whose marked row is congruent to that of the identity
-modulo the selected level factor `πN`. -/
+modulo the selected level factor {name}`πN`. -/
 def sourceLevel : Subgroup (finiteAdelicUnitaryGroup E (Fin n₀)) :=
   rowUnitaryLevel E (span {D.auxiliaryLevelFactor}) (span {D.πN}) D.sourceRow
 
 /-- The source level is the row level of the auxiliary level factor and the selected level factor
-`πN` at the marked row. -/
+{name}`πN` at the marked row. -/
 theorem sourceLevel_def : D.sourceLevel =
     rowUnitaryLevel E (span {D.auxiliaryLevelFactor}) (span {D.πN}) D.sourceRow :=
   (rfl)
@@ -94,7 +104,7 @@ theorem isUnitaryLevel_sourceLevel : IsUnitaryLevel D.sourceLevel :=
     (span_singleton_eq_bot.not.mpr D.auxiliaryLevelFactor_ne_zero)
     (span_singleton_eq_bot.not.mpr D.πN_ne_zero)
 
-/-- **The source level is free**: all its class stabilizers on the definite source space are
+/-- *The source level is free*: all its class stabilizers on the definite source space are
 trivial, as it imposes trivial reduction at an auxiliary place. -/
 @[simp]
 theorem mackeySubgroup_sourceLevel_eq_bot (g : finiteAdelicUnitaryGroup E (Fin n₀)) :
@@ -103,7 +113,7 @@ theorem mackeySubgroup_sourceLevel_eq_bot (g : finiteAdelicUnitaryGroup E (Fin n
     (rowUnitaryLevel_le_principalUnitaryLevel _ _ D.sourceRow) g
 
 /-- The source level contains the principal level of the product of the auxiliary level factor and
-the selected level factor `πN`. -/
+the selected level factor {name}`πN`. -/
 theorem principalUnitaryLevel_le_sourceLevel :
     principalUnitaryLevel E (Fin n₀) (span {D.auxiliaryLevelFactor * D.πN}) ≤ D.sourceLevel := by
   rw [← span_singleton_mul_span_singleton]
@@ -128,13 +138,13 @@ abbrev sourceWeightRep :
       (WeylCoord (fun _ : InfinitePlace E ↦ n₀) D.sourceWeightDiagram) :=
   (P.hostCMType (22 * D.e)).schurWeightRep n₀ D.sourceWeightDiagram 0
 
-/-- The **source forms**: the algebraic modular forms of the source weight on the standard definite
+/-- The *source forms*: the algebraic modular forms of the source weight on the standard definite
 space of the source rank that are invariant under the source level. -/
 abbrev sourceForms : Submodule ℂ (Representation.coindV (X₀).finiteRationalEmbedding
     ((X₀).coefficientRep D.sourceWeightRep)) :=
   (X₀).algebraicModularFormsOfLevel D.sourceWeightRep D.sourceLevel 1
 
-/-- **Membership in the source forms.** A coinduced function is a source form exactly when it is
+/-- *Membership in the source forms.* A coinduced function is a source form exactly when it is
 invariant under right translation by the source level: smoothness is automatic, the level being
 open. -/
 theorem mem_sourceForms_iff {φ : Representation.coindV (X₀).finiteRationalEmbedding
@@ -145,7 +155,7 @@ theorem mem_sourceForms_iff {φ : Representation.coindV (X₀).finiteRationalEmb
     Representation.mem_weightSpace_coind_comp_subtype_iff]
   simp only [MonoidHom.one_apply, one_smul]
 
-/-- **The dimension of the source forms** is the number of rational classes of the source level
+/-- *The dimension of the source forms* is the number of rational classes of the source level
 times the number of tuples of bounded semistandard tableaux of the source diagrams. -/
 theorem finrank_sourceForms : finrank ℂ D.sourceForms =
     Nat.card (DoubleCoset.Quotient

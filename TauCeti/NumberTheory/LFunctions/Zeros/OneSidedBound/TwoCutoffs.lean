@@ -9,16 +9,19 @@ public import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # One-sided prime remainder bound from the two-cutoff identity
 
-The total remainder for a prime sum with two cutoffs combines the short-cutoff remainder `R`
-with the two remainders `Rq` and `R₁` at the large cutoff. An upper bound on the total gives
-an upper bound on `R`. The ratio of the two place counts costs one power of `log b`, so a
-fifth power of `log b` in the total bound gives a sixth power in the individual bound.
+The total remainder for a prime sum with two cutoffs combines the short-cutoff remainder $`R`
+with the two remainders $`R_q` and $`R_1` at the large cutoff. An upper bound on the total gives
+an upper bound on $`R`. The ratio of the two place counts costs one power of $`\log b`, so a
+fifth power of $`\log b` in the total bound gives a sixth power in the individual bound.
 
-The identity and normalization are those of `New.Data.primeRemainder_le` in lsernau/grh-lean,
-`grh/src/New/Reduction/OneSidedBound.lean` at `72fead1`.
+The identity and normalization are those of the source's prime-remainder bound in lsernau/grh-lean,
+[grh/src/New/Reduction/OneSidedBound.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean) at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -26,8 +29,8 @@ public section
 namespace TauCeti
 
 /-- Extract the short-cutoff bound from the two-cutoff identity and an upper bound for the total
-remainder. Here `A` and `B` are the two place counts, `C` is the totient of the modulus, and `L`
-is `log b`. The large-cutoff terms may have either sign. -/
+remainder. Here {lean}`A` and {lean}`B` are the two place counts, {lean}`C` is the totient of the
+modulus, and {lean}`L` is $`\log b`. The large-cutoff terms may have either sign. -/
 theorem primeRemainder_le_of_two_cutoff_identity {𝕜 : Type*}
     [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {a m A B C L R Rq R₁ rem : 𝕜} (ha : 0 < a) (hm : 0 < m) (hA : 0 ≤ A)

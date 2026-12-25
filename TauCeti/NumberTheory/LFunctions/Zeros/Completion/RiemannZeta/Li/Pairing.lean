@@ -7,35 +7,42 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Li.DiscLimit
 import TauCeti.Algebra.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pairing of Li's test functions over the zeros
 
-For Li's test functions `Gₙ(s) = 1 - (1 - 1 / s) ^ n` (`liTestFunction`), the pairing
-`∑_ρ m_ρ Gₙ(ρ) conj (Gₖ(1 - conj ρ))` over the zeros of the completed Riemann zeta function,
-counted with multiplicity `m_ρ = zetaZeroMult ρ`, converges absolutely and equals
-`λₙ + λₖ - λ_|n - k|` in terms of the Li coefficients `λₙ = liCoeff n`. On the diagonal it is
-`2 λₙ`, so positivity of this Hermitian form on the span of the `Gₙ` is a statement about the
-Li coefficients.
+For Li's test functions $`G_n(s) = 1 - (1 - 1 / s)^n`
+({forward_lean (ns := TauCeti.LFunctions)}`liTestFunction`), the pairing
+$`\sum_{\rho} m_{\rho} G_n(\rho) \operatorname{conj}(G_k(1 - \operatorname{conj}(\rho)))` over the
+zeros of the completed Riemann zeta function, counted with multiplicity
+$`m_{\rho} = \operatorname{zetaZeroMult}(\rho)`, converges absolutely and equals
+$`\lambda_n + \lambda_k - \lambda_{|n - k|}` in terms of the Li coefficients $`\lambda_n` $`=`
+{forward_lean (ns := TauCeti.LFunctions)}`liCoeff n`. On the diagonal it is $`2 \lambda_n`, so
+positivity of this Hermitian form on the span of the $`G_n` is a statement about the Li
+coefficients.
 
-With `u = 1 - 1 / ρ` one has `conj (Gₖ(1 - conj ρ)) = 1 - u⁻ᵏ`, so each term of the pairing is
-`(1 - uⁿ) (1 - u⁻ᵏ) = (1 - uⁿ) + (1 - u⁻ᵏ) - (1 - uⁿ⁻ᵏ)`. Both factors are `O(1 / ‖ρ‖)`, which
-gives absolute convergence. The three pieces on the right do not converge absolutely
-separately, but their sums over the discs `‖ρ‖ ≤ T` tend to the Li coefficients
-(`TauCeti.LFunctions.tendsto_liCoeff`, `TauCeti.LFunctions.tendsto_liCoeff_div_sub_one`), and
-so do the sums of the pairing itself.
+With $`u = 1 - 1 / \rho` one has
+$`\operatorname{conj}(G_k(1 - \operatorname{conj}(\rho))) = 1 - u^{-k}`, so each term of the pairing
+is $`(1 - u^n) (1 - u^{-k}) = (1 - u^n) + (1 - u^{-k}) - (1 - u^{n-k})`. Both factors are
+$`O(1 / \|\rho\|)`, which gives absolute convergence. The three pieces on the right do not converge
+absolutely separately, but their sums over the discs $`\|\rho\| \le T` tend to the Li coefficients
+({name}`TauCeti.LFunctions.tendsto_liCoeff`,
+{name}`TauCeti.LFunctions.tendsto_liCoeff_div_sub_one`), and so do the sums of the pairing itself.
 
 ## Main results
 
-* `TauCeti.LFunctions.summable_zetaZeroMult_mul_liTestFunction_mul_conj`: the pairing converges
-  absolutely.
-* `TauCeti.LFunctions.tsum_zetaZeroMult_mul_liTestFunction_mul_conj`: its value is
-  `λₙ + λₖ - λ_|n - k|`, and `2 λₙ` on the diagonal
-  (`TauCeti.LFunctions.tsum_zetaZeroMult_mul_liTestFunction_mul_conj_self`).
+* {forward}`TauCeti.LFunctions.summable_zetaZeroMult_mul_liTestFunction_mul_conj`: the pairing
+  converges absolutely.
+* {forward}`TauCeti.LFunctions.tsum_zetaZeroMult_mul_liTestFunction_mul_conj`: its value is
+  $`\lambda_n + \lambda_k - \lambda_{|n - k|}`, and $`2 \lambda_n` on the diagonal
+  ({forward}`TauCeti.LFunctions.tsum_zetaZeroMult_mul_liTestFunction_mul_conj_self`).
 
 ## References
 
-* J. C. Lagarias, *Li coefficients for automorphic L-functions*, arXiv:math/0404394v4,
+* J. C. Lagarias, _Li coefficients for automorphic L-functions_, arXiv:math/0404394v4,
   Theorem 3.1, equations (3.3)–(3.4), p. 13.
 -/
 
@@ -46,8 +53,9 @@ open scoped ComplexConjugate
 
 namespace TauCeti.LFunctions
 
-/-- The pairing `∑_ρ m_ρ Gₙ(ρ) conj (Gₖ(1 - conj ρ))` of two Li test functions over the zeros of
-the completed Riemann zeta function converges absolutely. -/
+/-- The pairing
+$`\sum_{\rho} m_{\rho} G_n(\rho) \operatorname{conj}(G_k(1 - \operatorname{conj}(\rho)))` of two Li
+test functions over the zeros of the completed Riemann zeta function converges absolutely. -/
 theorem summable_zetaZeroMult_mul_liTestFunction_mul_conj (n k : ℕ) :
     Summable fun ρ : ℂ ↦
       (zetaZeroMult ρ : ℂ) * (liTestFunction n ρ * conj (liTestFunction k (1 - conj ρ))) := by
@@ -55,9 +63,9 @@ theorem summable_zetaZeroMult_mul_liTestFunction_mul_conj (n k : ℕ) :
     (((isBigO_liTestFunction n).mul (isBigO_conj_liTestFunction_one_sub_conj k)).congr_right
       fun s ↦ (sq s⁻¹).symm)
 
-/-- A pointwise relation `a + c = b + d` at the zeros gives the relation
-`Sₜ(a) = Sₜ(b) + Sₜ(d) - Sₜ(c)` between the multiplicity-weighted sums over each disc
-`‖ρ‖ ≤ T`. -/
+/-- A pointwise relation $`a + c = b + d` at the zeros gives the relation
+$`S_t(a) = S_t(b) + S_t(d) - S_t(c)` between the multiplicity-weighted sums over each disc
+$`\|\rho\| \le T`. -/
 private theorem finsum_norm_le_zetaZeroMult_mul_eq_add_sub {a b c d : ℂ → ℂ}
     (h : ∀ ρ, zetaZeroMult ρ ≠ 0 → a ρ + c ρ = b ρ + d ρ) (T : ℝ) :
     ∑ᶠ ρ ∈ {z : ℂ | ‖z‖ ≤ T}, (zetaZeroMult ρ : ℂ) * a ρ =
@@ -74,9 +82,12 @@ private theorem finsum_norm_le_zetaZeroMult_mul_eq_add_sub {a b c d : ℂ → �
   · simp [hm]
   · rw [← mul_add, ← mul_add, h ρ hm]
 
-/-- At a zero `ρ`, write `u = 1 - 1 / ρ`, so that `ρ / (ρ - 1) = u⁻¹`. Then the term
-`Gₗ₊ᵢ(ρ) conj (Gₗ₊ⱼ(1 - conj ρ)) = (1 - uˡ⁺ⁱ) (1 - u⁻⁽ˡ⁺ʲ⁾)` of the pairing satisfies
-`Gₗ₊ᵢ(ρ) conj (Gₗ₊ⱼ(1 - conj ρ)) + (1 - uⁱ u⁻ʲ) = (1 - uˡ⁺ⁱ) + (1 - u⁻⁽ˡ⁺ʲ⁾)`. -/
+/-- At a zero {lean}`ρ`, write $`u = 1 - 1 / \rho`, so that $`\rho / (\rho - 1) = u^{-1}`. Then the
+term
+$`G_{l+i}(\rho) \operatorname{conj}(G_{l+j}(1 - \operatorname{conj}(\rho))) = (1 - u^{l+i}) (1 - u^{-(l+j)})`
+of the pairing satisfies
+$`G_{l+i}(\rho) \operatorname{conj}(G_{l+j}(1 - \operatorname{conj}(\rho))) + (1 - u^{i} u^{-j}) = (1 - u^{l+i}) + (1 - u^{-(l+j)})`.
+-/
 private theorem liTestFunction_add_mul_conj_add_one_sub {ρ : ℂ} (hm : zetaZeroMult ρ ≠ 0)
     (i l j : ℕ) :
     liTestFunction (l + i) ρ * conj (liTestFunction (l + j) (1 - conj ρ)) +
@@ -90,9 +101,11 @@ private theorem liTestFunction_add_mul_conj_add_one_sub {ρ : ℂ} (hm : zetaZer
   rw [conj_liTestFunction_one_sub_conj _ h1, liTestFunction_def]
   linear_combination hpow
 
-/-- **The pairing of Li's test functions.** The pairing
-`∑_ρ m_ρ Gₙ(ρ) conj (Gₖ(1 - conj ρ))` of two Li test functions over the zeros of the completed
-Riemann zeta function is `λₙ + λₖ - λ_|n - k|`, where `λₙ = liCoeff n`. -/
+/-- *The pairing of Li's test functions.* The pairing
+$`\sum_{\rho} m_{\rho} G_n(\rho) \operatorname{conj}(G_k(1 - \operatorname{conj}(\rho)))` of two Li
+test functions over the zeros of the completed Riemann zeta function is
+$`\lambda_n + \lambda_k - \lambda_{|n - k|}`, where $`\lambda_n` $`=`
+{forward_lean (ns := TauCeti.LFunctions)}`liCoeff n`. -/
 theorem tsum_zetaZeroMult_mul_liTestFunction_mul_conj (n k : ℕ) :
     ∑' ρ : ℂ, (zetaZeroMult ρ : ℂ) * (liTestFunction n ρ * conj (liTestFunction k (1 - conj ρ))) =
       (liCoeff n : ℂ) + liCoeff k - liCoeff (max n k - min n k) := by
@@ -119,8 +132,9 @@ theorem tsum_zetaZeroMult_mul_liTestFunction_mul_conj (n k : ℕ) :
     simpa only [add_zero, pow_zero, one_mul] using
       liTestFunction_add_mul_conj_add_one_sub hm 0 n j
 
-/-- On the diagonal, the pairing `∑_ρ m_ρ Gₙ(ρ) conj (Gₙ(1 - conj ρ))` of a Li test function with
-itself is `2 λₙ`. -/
+/-- On the diagonal, the pairing
+$`\sum_{\rho} m_{\rho} G_n(\rho) \operatorname{conj}(G_n(1 - \operatorname{conj}(\rho)))` of a Li
+test function with itself is $`2 \lambda_n`. -/
 theorem tsum_zetaZeroMult_mul_liTestFunction_mul_conj_self (n : ℕ) :
     ∑' ρ : ℂ, (zetaZeroMult ρ : ℂ) * (liTestFunction n ρ * conj (liTestFunction n (1 - conj ρ))) =
       2 * liCoeff n := by

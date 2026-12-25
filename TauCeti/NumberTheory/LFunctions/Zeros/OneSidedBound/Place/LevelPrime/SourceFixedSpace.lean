@@ -13,18 +13,22 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.FreeLevel
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RowLevel.Scalar
 
+set_option doc.verso true
+
 /-!
 # Fixed-space dimension for a source-level scaling
 
 A scalar supported on a level-prime conjugate pair returns to the source row level
-exactly at multiples of `N - 1`. Adjoining it preserves the auxiliary congruences, so the
+exactly at multiples of $`N - 1`. Adjoining it preserves the auxiliary congruences, so the
 resulting level is free. The kernel of one minus scalar translation therefore has dimension
-exactly the dimension at the source level divided by `N - 1`.
+exactly the dimension at the source level divided by $`N - 1`.
 
-This is the single-place step of `New.Data.finrank_ker_one_sub_scalingGenerator_le` in
-[`New/UpperBound/Size/ShortColumns.lean` of lsernau/grh-lean at `72fead1`][short-proof].
+This is the single-place step of the source's
+[bound on the kernel dimension of one minus the scaling generator][ShortColumns-857] in
+[New/UpperBound/Size/ShortColumns.lean of lsernau/grh-lean at commit 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[ShortColumns-857]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L857
 -/
 
 public section
@@ -79,9 +83,9 @@ private theorem exists_integralScalar_pow_mem_rowUnitaryLevel_iff_dvd
       (Finset.notMem_erase _ _) hrest n).trans hn
 
 /-- At each place of the level factor, there is an integral norm-one scalar supported on that
-place and its conjugate, with return period `N - 1` at the source row level. The kernel of one
-minus its translation has rank exactly `1 / (N - 1)` of the source-level rank, in multiplicative
-form. Both ranks are `Module.finrank`, with the usual zero convention for infinite rank. -/
+place and its conjugate, with return period $`N - 1` at the source row level. The kernel of one
+minus its translation has rank exactly $`1 / (N - 1)` of the source-level rank, in multiplicative
+form. Both ranks are {name}`Module.finrank`, with the usual zero convention for infinite rank. -/
 theorem exists_integralScalar_finrank_ker_one_sub_eq
     {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)
     (V : FramedHermitianSpace E (1 : ι → ℤˣ))

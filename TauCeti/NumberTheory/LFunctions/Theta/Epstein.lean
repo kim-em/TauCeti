@@ -10,26 +10,28 @@ import Mathlib.Algebra.Module.ZLattice.Summable
 import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 import Mathlib.LinearAlgebra.Countable
 
+set_option doc.verso true
+
 /-!
 # The radial Mellin transform and Epstein zeta
 
-For `rank(L) / 2 < Re s`, the Mellin transform of the radial theta series `θ_L(t) − 1`
-is `π^(-s) Γ(s)` times the Epstein zeta series of its Euclidean quadratic form. The series
-sums over nonzero lattice points, not over ideals or unit orbits. Thus the radial integral
-alone is not the integral representation of a partial Dedekind zeta function when the unit
-rank is positive.
+For $`\operatorname{rank}(L) / 2 < \operatorname{Re} s`, the Mellin transform of the radial theta
+series $`\theta_L(t) - 1` is $`\pi^{-s} \Gamma(s)` times the Epstein zeta series of its Euclidean
+quadratic form. The series sums over nonzero lattice points, not over ideals or unit orbits. Thus
+the radial integral alone is not the integral representation of a partial Dedekind zeta function
+when the unit rank is positive.
 
-We use the mixed-space form `mixedInner`, where each complex place counts once. Absolute
-convergence of the Epstein series and summability of the integrals of the norms justify
-interchanging the lattice sum with the Mellin integral. The zero term is removed from the
-whole theta series, rather than subtracting a constant from each summand.
+We use the mixed-space form {name}`TauCeti.NumberField.mixedEmbedding.mixedInner`, where each
+complex place counts once. Absolute convergence of the Epstein series and summability of the
+integrals of the norms justify interchanging the lattice sum with the Mellin integral. The zero term
+is removed from the whole theta series, rather than subtracting a constant from each summand.
 
-The convergence proof uses Mathlib's `ZLattice.summable_norm_rpow`. The Mellin identity
-specializes Mathlib's `hasSum_mellin_pi_mul` for sums of exponentials.
+The convergence proof uses Mathlib's {name}`ZLattice.summable_norm_rpow`. The Mellin identity
+specializes Mathlib's {name}`hasSum_mellin_pi_mul` for sums of exponentials.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§3–5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§3–5.
 -/
 
 public section
@@ -44,7 +46,7 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The Epstein zeta series of a mixed-space lattice for the Euclidean form `mixedInner`.
+/-- The Epstein zeta series of a mixed-space lattice for the Euclidean form {name}`mixedInner`.
 The sum is over nonzero lattice points, not ideals modulo units. -/
 def epsteinZeta (L : Submodule ℤ (mixedSpace K)) (s : ℂ) : ℂ :=
   ∑' x : {x : L // x ≠ 0}, (mixedInner K x x : ℂ) ^ (-s)
@@ -74,10 +76,10 @@ theorem summable_epsteinZeta (L : Submodule ℤ (mixedSpace K)) [DiscreteTopolog
       congr 1
       ring
 
-/-- For `rank(L) / 2 < Re s`, the Mellin transform of `θ_L(t) − 1` is `π^(-s) Γ(s)` times
-Epstein zeta. The constant term is removed from the whole theta series. A single radial
-parameter gives a sum over lattice points, rather than the unit quotient required for a
-partial Dedekind zeta function. -/
+/-- For $`\operatorname{rank}(L) / 2 < \operatorname{Re} s`, the Mellin transform of
+$`\theta_L(t) - 1` is $`\pi^{-s} \Gamma(s)` times Epstein zeta. The constant term is removed from
+the whole theta series. A single radial parameter gives a sum over lattice points, rather than the
+unit quotient required for a partial Dedekind zeta function. -/
 theorem radialMellin_eq_epsteinZeta (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     {s : ℂ} (hs : (Module.finrank ℤ L : ℝ) / 2 < s.re) :
     mellin (fun t ↦ latticeTheta L (fun _ ↦ t) - 1) s =

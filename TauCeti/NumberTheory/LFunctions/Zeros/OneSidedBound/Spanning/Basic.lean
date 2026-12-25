@@ -7,17 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.Spreading
 
+set_option doc.verso true
+
 /-!
 # Spanning by translates restricted to a large subspace
 
 A spreading family admits a small set of maps whose images span most of the target. In the
-covolume comparison for theta lifts one needs the images of *ramified* source forms instead.
+covolume comparison for theta lifts one needs the images of _ramified_ source forms instead.
 Restricting to this subspace loses at most its codimension per selected map. The theorem below
-combines these estimates at a scale `b`, where the ramified source misses at most a share `b⁻⁸`
+combines these estimates at a scale $`b`, where the ramified source misses at most a share $`b^{-8}`
 of the source dimensions.
 
-The constants are from `New.Data.enough_forms` in `New/Reduction/ShortAndEnough.lean` of
-<https://github.com/lsernau/grh-lean> at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The constants are from the declaration New.Data.enough\_forms in
+[New/Reduction/ShortAndEnough.lean][ShortAndEnough] of {url}`https://github.com/lsernau/grh-lean` at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 open Module Finset
@@ -38,7 +44,7 @@ private theorem translate_log_budget {b : ℝ} (hb : b ≠ 0) :
   have hn := Real.log_nonneg (by linarith : 1 ≤ 1 + 2 * b ^ 2)
   linarith
 
-/-- At the translate budget, a missing share `b⁻⁸` costs at most `2/b²`. -/
+/-- At the translate budget, a missing share $`b^{-8}` costs at most $`2/b^2`. -/
 private theorem translate_loss_budget {b : ℝ} (hb : 4 < b ^ 2) :
     5 * Real.log (1 + 2 * b ^ 2) * (b ^ 8)⁻¹ ≤ 2 / b ^ 2 := by
   have hb₀ : b ≠ 0 := by rintro rfl; norm_num at hb
@@ -52,9 +58,10 @@ private theorem translate_loss_budget {b : ℝ} (hb : 4 < b ^ 2) :
 
 public section
 
-/-- Select a finite set of maps from a spreading family so that their images of `U` span at least
-`1 - 4/b²` of the target dimensions. The cost counts each selected map with weight `dim U`.
-This applies to the ramified subspace when its codimension is at most `b⁻⁸ · dim V`. -/
+/-- Select a finite set of maps from a spreading family so that their images of {lean}`U` span at
+least $`1 - 4/b^2` of the target dimensions. The cost counts each selected map with weight
+$`\dim U`. This applies to the ramified subspace when its codimension is at most
+$`b^{-8} \cdot \dim V`. -/
 theorem IsSpread.exists_card_mul_finrank_le_and_le_finrank_biSup_map
     {K V W Θ : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
     [AddCommGroup W] [Module K W] {B : Θ → V →ₗ[K] W} {b : ℝ}

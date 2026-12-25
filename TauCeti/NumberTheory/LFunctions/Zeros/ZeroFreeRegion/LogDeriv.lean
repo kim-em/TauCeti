@@ -18,45 +18,53 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Local
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ZeroFreeRegion
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic derivative in the classical zero-free region
 
-Let `χ` be a Dirichlet character modulo `q ≥ 1`, primitive or not, and `E_χ`
-(`DirichletCharacter.entireLFunction`) its L-function, with the pole of the principal character
-removed. Write `ℒ(s) = log (q (|Im s| + 3))`. The classical zero-free region
-(`TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion`) gives a constant `c₀ > 0` such that
-`E_χ` has at most one zero `β₁` in the region `Re s ≥ 1 - c₀ / ℒ(s)`: a real and simple zero of a
-real nonprincipal character, the exceptional zero of `χ`. On the narrower region
-`Re s ≥ 1 - c₁ / ℒ(s)`, `c₁ = c₀ / 3`, this file bounds the logarithmic derivative:
+Let $`\chi` be a Dirichlet character modulo $`q \ge 1`, primitive or not, and $`E_{\chi}`
+({name}`DirichletCharacter.entireLFunction`) its L-function, with the pole of the principal
+character removed. Write $`\mathcal{L}(s) = \log (q (|\operatorname{Im} s| + 3))`. The classical
+zero-free region ({name}`TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion`) gives a constant
+$`c_0 > 0` such that $`E_{\chi}` has at most one zero $`\beta_1` in the region
+$`\operatorname{Re} s \ge 1 - c_0 / \mathcal{L}(s)`: a real and simple zero of a real nonprincipal
+character, the exceptional zero of $`\chi`. On the narrower region
+$`\operatorname{Re} s \ge 1 - c_1 / \mathcal{L}(s)`, $`c_1 = c_0 / 3`, this file bounds the
+logarithmic derivative:
 
-`‖E_χ′(s) / E_χ(s)‖ ≤ C₁ ℒ(s)² + 1 / ‖s - β₁‖`,
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le C_1 \mathcal{L}(s)^2 + 1 / \|s - \beta_1\|`,
 
-the last term only when `χ` has an exceptional zero, with absolute constants
-(`TauCeti.LFunctions.exists_norm_logDeriv_entireLFunction_le`). On a box of size `e^l`, with
-`q ≤ e^l`, this gives `E_χ(s) ≠ 0` and `‖E_χ′(s) / E_χ(s)‖ ≤ 2 l²⁵` on `Re s ≥ 1 - l⁻²⁵`,
-`‖s‖ ≤ e^l`, for all large `l`, provided `L(·, χ)` has no zero in `[1 - 1 / l, 1)` when `χ` is
-real, so that the exceptional zero, if any, satisfies `β₁ < 1 - 1 / l`
-(`TauCeti.LFunctions.exists_entireLFunction_ne_zero_and_norm_logDeriv_le`). This is the
-conclusion of `DirichletCharacter.entireLFunction_ne_zero_and_norm_logDeriv_le`, a region
-of width `l⁻²⁵` where the classical region has width of order `1 / l`. A uniform lower bound
-`(1 - β) log q' ≥ c₂` for the real zeros `β` of the real primitive characters of conductor `q'`,
-the uniform exclusion of Landau–Siegel zeros, removes the hypothesis on real characters
-(`TauCeti.LFunctions.exists_entireLFunction_ne_zero_and_norm_logDeriv_le_of_le_one_sub_mul_log`);
+the last term only when $`\chi` has an exceptional zero, with absolute constants
+({forward}`TauCeti.LFunctions.exists_norm_logDeriv_entireLFunction_le`). On a box of size $`e^l`,
+with $`q \le e^l`, this gives $`E_{\chi}(s) \ne 0` and
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le 2 l^{25}` on $`\operatorname{Re} s \ge 1 - l^{-25}`,
+$`\|s\| \le e^l`, for all large $`l`, provided $`L(\cdot, \chi)` has no zero in $`[1 - 1 / l, 1)`
+when $`\chi` is real, so that the exceptional zero, if any, satisfies $`\beta_1 < 1 - 1 / l`
+({forward}`TauCeti.LFunctions.exists_entireLFunction_ne_zero_and_norm_logDeriv_le`). This is the
+conclusion of {name}`DirichletCharacter.entireLFunction_ne_zero_and_norm_logDeriv_le`, a region of
+width $`l^{-25}` where the classical region has width of order $`1 / l`. A uniform lower bound
+$`(1 - \beta) \log q' \ge c_2` for the real zeros $`\beta` of the real primitive characters of
+conductor $`q'`, the uniform exclusion of Landau–Siegel zeros, removes the hypothesis on real
+characters
+({forward}`TauCeti.LFunctions.exists_entireLFunction_ne_zero_and_norm_logDeriv_le_of_le_one_sub_mul_log`);
 the classical zero-free region does not contain this bound.
 
 ## Implementation notes
 
-The bound combines the level-uniform local expansion of `E_χ′ / E_χ` on discs centred on
-`Re s = 2` (`TauCeti.entireLFunction_local_logDeriv`), the count `O(ℒ(s))` of the zeros in such a
-disc (`DirichletCharacter.exists_sum_divisor_entireLFunction_le`) and the classical region, which
-keeps every zero other than `β₁` at distance at least `c₁ / ℒ(s)` from `s`
-(`TauCeti.norm_finsum_div_sub_sub_div_sub_le`).
+The bound combines the level-uniform local expansion of $`E_{\chi}' / E_{\chi}` on discs centred on
+$`\operatorname{Re} s = 2` ({name}`TauCeti.entireLFunction_local_logDeriv`), the count
+$`O(\mathcal{L}(s))` of the zeros in such a disc
+({name}`DirichletCharacter.exists_sum_divisor_entireLFunction_le`) and the classical region, which
+keeps every zero other than $`\beta_1` at distance at least $`c_1 / \mathcal{L}(s)` from $`s`
+({name}`TauCeti.norm_finsum_div_sub_sub_div_sub_le`).
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 14 and 16.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I* (2007), Theorem 11.3 and
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 14 and 16.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_ (2007), Theorem 11.3 and
   Lemma 6.3.
 -/
 
@@ -66,7 +74,8 @@ open Complex Metric DirichletCharacter
 
 namespace TauCeti.LFunctions
 
-/-- The region `Re s ≥ 1 - c / (3 ℒ(s))` lies in the region `Re s ≥ 1 - c / ℒ(s)`. -/
+/-- The region $`\operatorname{Re} s \ge 1 - c / (3 \mathcal{L}(s))` lies in the region
+$`\operatorname{Re} s \ge 1 - c / \mathcal{L}(s)`. -/
 private lemma le_of_one_sub_div_three_le {q : ℕ} [NeZero q] {c : ℝ} (hc : 0 ≤ c) {s : ℂ}
     (hs : 1 - c / 3 / Real.log (q * (|s.im| + 3)) ≤ s.re) :
     1 - c / Real.log (q * (|s.im| + 3)) ≤ s.re := by
@@ -76,9 +85,10 @@ private lemma le_of_one_sub_div_three_le {q : ℕ} [NeZero q] {c : ℝ} (hc : 0 
     div_le_div_of_nonneg_right (by linarith) (by linarith)
   linarith
 
-/-- Near the line `Re s = 1`: if every zero of `E_χ` within `2` of the height of `s`, other than
-`β`, lies at distance at least `δ` from `s`, then
-`‖E_χ′(s) / E_χ(s)‖ ≤ (A + B / δ) ℒ(s) + m / ‖s - β‖`, with `m` the order of `E_χ` at `β`. -/
+/-- Near the line $`\operatorname{Re} s = 1`: if every zero of $`E_{\chi}` within $`2` of the height
+of $`s`, other than $`\beta`, lies at distance at least $`\delta` from $`s`, then
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le (A + B / \delta) \mathcal{L}(s) + m / \|s - \beta\|`, with $`m`
+the order of $`E_{\chi}` at $`\beta`. -/
 private theorem exists_norm_logDeriv_entireLFunction_le_of_le_norm_sub :
     ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {s β : ℂ}
       {δ : ℝ}, 1 / 2 ≤ s.re → s.re ≤ 2 → χ.entireLFunction s ≠ 0 → 0 < δ →
@@ -137,9 +147,11 @@ private theorem exists_norm_logDeriv_entireLFunction_le_of_le_norm_sub :
           exact div_le_div_of_nonneg_right hβ (norm_nonneg _)
     _ = _ := by ring
 
-/-- If every zero of `E_χ` in the region `Re ρ ≥ 1 - c₀ / ℒ(ρ)` is `β`, then every other zero `ρ`
-within `2` of the height of a point `s` of the region `Re s ≥ 1 - c₀ / (3 ℒ(s))` lies at distance
-at least `c₀ / (3 ℒ(s))` from `s`. -/
+/-- If every zero of $`E_{\chi}` in the region
+$`\operatorname{Re} \rho \ge 1 - c_0 / \mathcal{L}(\rho)` is {lean}`β`, then every other zero
+{lean}`ρ` within $`2` of the height of a point {lean}`s` of the region
+$`\operatorname{Re} s \ge 1 - c_0 / (3 \mathcal{L}(s))` lies at distance at least
+$`c_0 / (3 \mathcal{L}(s))` from {lean}`s`. -/
 private lemma div_le_norm_sub_of_forall_eq {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     {c₀ : ℝ} (hc₀ : 0 < c₀) {s β ρ : ℂ} (hs : 1 - c₀ / 3 / Real.log (q * (|s.im| + 3)) ≤ s.re)
     (hzero : ∀ ρ : ℂ, 1 - c₀ / Real.log (q * (|ρ.im| + 3)) ≤ ρ.re → χ.entireLFunction ρ = 0 →
@@ -161,9 +173,11 @@ private lemma div_le_norm_sub_of_forall_eq {q : ℕ} [NeZero q] (χ : DirichletC
     _ = (s - ρ).re := (sub_re s ρ).symm
     _ ≤ ‖s - ρ‖ := re_le_norm _
 
-/-- The core estimate. If every zero of `E_χ` in the region `Re ρ ≥ 1 - c₀ / ℒ(ρ)` is `β`, then on
-`Re s ≥ 1 - c₀ / (3 ℒ(s))`, away from the zeros, `‖E_χ′(s) / E_χ(s)‖ ≤ C ℒ(s)² + m / ‖s - β‖`,
-with `m` the order of `E_χ` at `β`; the term vanishes when `β` is not a zero. -/
+/-- The core estimate. If every zero of $`E_{\chi}` in the region
+$`\operatorname{Re} \rho \ge 1 - c_0 / \mathcal{L}(\rho)` is $`\beta`, then on
+$`\operatorname{Re} s \ge 1 - c_0 / (3 \mathcal{L}(s))`, away from the zeros,
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le C \mathcal{L}(s)^2 + m / \|s - \beta\|`, with $`m` the order of
+$`E_{\chi}` at $`\beta`; the term vanishes when $`\beta` is not a zero. -/
 private theorem exists_norm_logDeriv_entireLFunction_le_of_forall_eq {c₀ : ℝ} (hc₀ : 0 < c₀)
     (hc₀' : c₀ ≤ Real.log 3 / 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {s β : ℂ},
@@ -199,9 +213,9 @@ private theorem exists_norm_logDeriv_entireLFunction_le_of_forall_eq {c₀ : ℝ
   rw [hdiv] at h
   linarith [(by positivity : 0 ≤ K * L ^ 2)]
 
-/-- The zeros of `E_χ` in the classical region of
-`TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion` are real and simple, occur only for real
-nonprincipal characters, and there is at most one. -/
+/-- The zeros of $`E_{\chi}` in the classical region of
+{name}`TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion` are real and simple, occur only for
+real nonprincipal characters, and there is at most one. -/
 private theorem exists_entireLFunction_zero_im_eq_zero_and_unique :
     ∃ c₀ : ℝ, 0 < c₀ ∧ c₀ ≤ Real.log 3 / 2 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (ρ : ℂ),
@@ -227,15 +241,18 @@ private theorem exists_entireLFunction_zero_im_eq_zero_and_unique :
   exact (χ.meromorphicOrderAt_LFunction_eq_natCast_iff (n := 1) one_ne_zero).mp
     (by simpa using hord)
 
-/-- **The logarithmic derivative in the classical zero-free region.** There are constants `c₀`,
-`c₁` and `C₁`, with `0 < c₁ ≤ c₀ / 3`, with the following properties, for every Dirichlet
-character `χ` modulo `q ≥ 1`, primitive or not, writing `ℒ(s) = log (q (|Im s| + 3))`.
+/-- *The logarithmic derivative in the classical zero-free region.* There are constants $`c_0`,
+$`c_1` and $`C_1`, with $`0 < c_1 \le c_0 / 3`, with the following properties, for every Dirichlet
+character $`\chi` modulo $`q \ge 1`, primitive or not, writing
+$`\mathcal{L}(s) = \log (q (|\operatorname{Im} s| + 3))`.
 
-* In the region `Re β ≥ 1 - c₀ / ℒ(β)` the function `E_χ` has at most one zero `β₁`, which is
-  real and simple, and only for a real nonprincipal `χ`: the exceptional zero of `χ`.
-* On the region `Re s ≥ 1 - c₁ / ℒ(s)`, away from `β₁`, `E_χ(s) ≠ 0` and
-  `‖E_χ′(s) / E_χ(s)‖ ≤ C₁ ℒ(s)² + 1 / ‖s - β₁‖`, where the last term is present only when `χ`
-  has an exceptional zero. -/
+* In the region $`\operatorname{Re} \beta \ge 1 - c_0 / \mathcal{L}(\beta)` the function $`E_{\chi}`
+  has at most one zero $`\beta_1`, which is real and simple, and only for a real nonprincipal
+  $`\chi`: the exceptional zero of $`\chi`.
+* On the region $`\operatorname{Re} s \ge 1 - c_1 / \mathcal{L}(s)`, away from $`\beta_1`,
+  $`E_{\chi}(s) \ne 0` and
+  $`\|E_{\chi}'(s) / E_{\chi}(s)\| \le C_1 \mathcal{L}(s)^2 + 1 / \|s - \beta_1\|`, where the last
+  term is present only when $`\chi` has an exceptional zero. -/
 theorem exists_norm_logDeriv_entireLFunction_le :
     ∃ c₀ c₁ C₁ : ℝ, 0 < c₁ ∧ c₁ ≤ c₀ / 3 ∧ c₀ ≤ Real.log 3 / 2 ∧ 0 ≤ C₁ ∧
       (∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (β : ℂ),
@@ -268,9 +285,9 @@ theorem exists_norm_logDeriv_entireLFunction_le :
     have h := hbound χ hs hEs fun ρ hρ hEρ ↦ (hzero q χ β hβ hEβ).2.2.2.2 ρ hρ hEρ
     rwa [(hzero q χ β hβ hEβ).2.2.2.1, Nat.cast_one] at h
 
-/-- The numerical inequalities behind the region of width `l⁻²⁵`: once `l` is at least `1`,
-`4 / c₁` and `16 C₁ + 2 / κ`, the width `l⁻²⁵` is at most `c₁ / (2 l + 2)` and `κ / (2 l)`, and
-`C₁ (2 l + 2)² + (2 / κ) l² ≤ 2 l²⁵`. -/
+/-- The numerical inequalities behind the region of width $`l^{-25}`: once {lean}`l` is at least
+$`1`, $`4 / c_1` and $`16 C_1 + 2 / \kappa`, the width $`l^{-25}` is at most $`c_1 / (2 l + 2)` and
+$`\kappa / (2 l)`, and $`C_1 (2 l + 2)^2 + (2 / \kappa) l^2 \le 2 l^{25}`. -/
 private lemma one_le_and_one_div_pow_le {c₁ κ C₁ l : ℝ} (hc₁ : 0 < c₁) (hκ : 0 < κ)
     (hC₁ : 0 ≤ C₁) (hl : max 1 (max (4 / c₁) (16 * C₁ + 2 / κ)) ≤ l) :
     1 ≤ l ∧ 1 / l ^ 25 ≤ c₁ / (2 * l + 2) ∧ 1 / l ^ 25 ≤ κ / (2 * l) ∧
@@ -296,10 +313,11 @@ private lemma one_le_and_one_div_pow_le {c₁ κ C₁ l : ℝ} (hc₁ : 0 < c₁
     have : (2 * l + 2) ^ 2 ≤ 16 * l ^ 2 := by nlinarith
     nlinarith
 
-/-- The common step of the two forms of the region of width `l⁻²⁵`: if the real zeros `β` in
-`(0, 1)` of every real nonprincipal character modulo `q ≤ e^l` satisfy `κ / l ≤ 1 - β`, then for
-all large `l`, depending on `κ` only, `E_χ` has no zero and `‖E_χ′ / E_χ‖ ≤ 2 l²⁵` on the region
-`Re s ≥ 1 - l⁻²⁵`, `‖s‖ ≤ e^l`. -/
+/-- The common step of the two forms of the region of width $`l^{-25}`: if the real zeros $`\beta`
+in $`(0, 1)` of every real nonprincipal character modulo $`q \le e^l` satisfy
+$`\kappa / l \le 1 - \beta`, then for all large $`l`, depending on {lean}`κ` only, $`E_{\chi}` has
+no zero and $`\|E_{\chi}' / E_{\chi}\| \le 2 l^{25}` on the region
+$`\operatorname{Re} s \ge 1 - l^{-25}`, $`\|s\| \le e^l`. -/
 private theorem exists_entireLFunction_ne_zero_and_norm_logDeriv_le_of_div_le_one_sub {κ : ℝ}
     (hκ : 0 < κ) :
     ∃ l₀ : ℝ, 1 ≤ l₀ ∧ ∀ l ≥ l₀, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
@@ -354,10 +372,11 @@ private theorem exists_entireLFunction_ne_zero_and_norm_logDeriv_le_of_div_le_on
   · obtain ⟨hEs, hb⟩ := (hbound q χ s hreg).1 fun β hβ hEβ ↦ hex ⟨β, hβ, hEβ⟩
     exact ⟨hEs, by linarith⟩
 
-/-- **The region of width `l⁻²⁵` from the classical region.** There is `l₁` such that for every
-`l ≥ l₁`, every Dirichlet character `χ` modulo `q ≤ e^l`, primitive or not, such that `L(·, χ)`
-has no zero in `[1 - 1 / l, 1)` when `χ` is real, and every `s` with `Re s ≥ 1 - l⁻²⁵` and
-`‖s‖ ≤ e^l`: `E_χ(s) ≠ 0` and `‖E_χ′(s) / E_χ(s)‖ ≤ 2 l²⁵`. -/
+/-- *The region of width $`l^{-25}` from the classical region.* There is $`l_1` such that for every
+$`l \ge l_1`, every Dirichlet character $`\chi` modulo $`q \le e^l`, primitive or not, such that
+$`L(\cdot, \chi)` has no zero in $`[1 - 1 / l, 1)` when $`\chi` is real, and every $`s` with
+$`\operatorname{Re} s \ge 1 - l^{-25}` and $`\|s\| \le e^l`: $`E_{\chi}(s) \ne 0` and
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le 2 l^{25}`. -/
 theorem exists_entireLFunction_ne_zero_and_norm_logDeriv_le :
     ∃ l₁ : ℝ, ∀ l ≥ l₁, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
       (q : ℝ) ≤ Real.exp l →
@@ -370,12 +389,13 @@ theorem exists_entireLFunction_ne_zero_and_norm_logDeriv_le :
   by_contra! hlt
   exact hreal hsq β (by linarith) hβ1 hLβ
 
-/-- **The region of width `l⁻²⁵` under a uniform exclusion of Landau–Siegel zeros.** Let `c₂ > 0`
-and suppose that every real zero `β ∈ (0, 1)` of `L(·, ψ)`, for every real primitive nonprincipal
-Dirichlet character `ψ` of conductor `q' ≥ 3`, satisfies `(1 - β) log q' ≥ c₂`. Then there is
-`l₂`, depending only on `c₂`, such that for every `l ≥ l₂`, every Dirichlet character `χ` modulo
-`q ≤ e^l` and every `s` with `Re s ≥ 1 - l⁻²⁵` and `‖s‖ ≤ e^l`: `E_χ(s) ≠ 0` and
-`‖E_χ′(s) / E_χ(s)‖ ≤ 2 l²⁵`. -/
+/-- *The region of width $`l^{-25}` under a uniform exclusion of Landau–Siegel zeros.* Let
+$`c_2 > 0` and suppose that every real zero $`\beta \in (0, 1)` of $`L(\cdot, \psi)`, for every real
+primitive nonprincipal Dirichlet character $`\psi` of conductor $`q' \ge 3`, satisfies
+$`(1 - \beta) \log q' \ge c_2`. Then there is $`l_2`, depending only on {lean}`c₂`, such that for
+every $`l \ge l_2`, every Dirichlet character $`\chi` modulo $`q \le e^l` and every $`s` with
+$`\operatorname{Re} s \ge 1 - l^{-25}` and $`\|s\| \le e^l`: $`E_{\chi}(s) \ne 0` and
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le 2 l^{25}`. -/
 theorem exists_entireLFunction_ne_zero_and_norm_logDeriv_le_of_le_one_sub_mul_log {c₂ : ℝ}
     (hc₂ : 0 < c₂)
     (hsiegel : ∀ (q' : ℕ) [NeZero q'] (ψ : DirichletCharacter ℂ q'), 3 ≤ q' → ψ.IsPrimitive →

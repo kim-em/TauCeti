@@ -10,14 +10,16 @@ import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Dirichlet
 
+set_option doc.verso true
+
 /-!
 # Separating an exceptional Dirichlet zero at every height
 
-In the character prime number theorem (Iwaniec–Kowalski, *Analytic Number Theory*,
+In the character prime number theorem (Iwaniec–Kowalski, _Analytic Number Theory_,
 Theorem 5.27), the exceptional main term must not depend on the truncation height of
 the explicit formula. We select the possible simple real zero using a window scaled
-by the logarithm of the modulus alone. Every other zero up to height `T` satisfies
-a uniform real-part bound scaled by `log (q * (T + 2))`.
+by the logarithm of the modulus alone. Every other zero up to height $`T` satisfies
+a uniform real-part bound scaled by $`\log (q \cdot (T + 2))`.
 -/
 
 public section
@@ -26,10 +28,11 @@ open Complex
 
 namespace TauCeti.LFunctions
 
-/-- A point within `c / log (q * (T + 2))` of the line `re = 1`, at height `|ρ.im| ≤ T`, lies in
-the classical region `1 - d / log (q * (|ρ.im| + 3)) ≤ re` for every width `d ≥ 2 * c`. The
-factor of two covers the change from `+ 3` in the zero-free region to `+ 2` in the height
-estimates for the explicit formula, via `q * (|ρ.im| + 3) ≤ (q * (T + 2)) ^ 2`. -/
+/-- A point within {lean}`c / log (q * (T + 2))` of the line {lean}`re = 1`, at height
+{lean}`|ρ.im| ≤ T`, lies in the classical region {lean}`1 - d / Real.log (q * (|ρ.im| + 3)) ≤ ρ.re`
+for every width $`d \ge 2 \cdot c`. The factor of two covers the change from $`+ 3` in the zero-free
+region to $`+ 2` in the height estimates for the explicit formula, via
+{lean}`q * (|ρ.im| + 3) ≤ (q * (T + 2)) ^ 2`. -/
 theorem mem_classical_region_of_height {q c d T : ℝ} {ρ : ℂ} (hq : 1 ≤ q) (hc : 0 ≤ c)
     (hcd : 2 * c ≤ d) (hT : |ρ.im| ≤ T) (hre : 1 - c / Real.log (q * (T + 2)) ≤ ρ.re) :
     1 - d / Real.log (q * (|ρ.im| + 3)) ≤ ρ.re := by
@@ -66,9 +69,9 @@ private theorem mem_classical_region_of_exceptional_window {q c β : ℝ} (hq : 
   linarith
 
 /-- The possible exceptional zero of a nonprincipal Dirichlet character is determined by the
-real window `(1 - c / log q, 1)`, independently of any height cutoff. It is simple, belongs to a
-real character, and exceeds `1/2`. Every other zero through height `T` has real part at most
-`1 - c / log (q * (T + 2))`. The same `c` works for all moduli, including imprimitive
+real window $`(1 - c / \log q, 1)`, independently of any height cutoff. It is simple, belongs to a
+real character, and exceeds $`1/2`. Every other zero through height $`T` has real part at most
+$`1 - c / \log (q \cdot (T + 2))`. The same $`c` works for all moduli, including imprimitive
 characters. -/
 theorem exists_exceptionalZero_split :
     ∃ c : ℝ, 0 < c ∧ c ≤ Real.log 3 / 2 ∧

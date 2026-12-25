@@ -15,6 +15,8 @@ import TauCeti.NumberTheory.Multiquadratic.Quadratic.Character
 import TauCeti.NumberTheory.NumberField.CMField.QuadraticNorm
 import TauCeti.NumberTheory.NumberField.Quadratic.Prime.PairNorm
 
+set_option doc.verso true
+
 /-!
 # The principal-level prime pair for theta lifts
 
@@ -23,9 +25,12 @@ norm of an algebraic integer in an imaginary quadratic field. Sampling more prim
 class number allows a product to be principal even if individual primes above the selected
 rational primes are not principal.
 
-The norm witness and logarithmic intervals follow `New.Parameters.exists_prime_pair_norm` and
-`New.Parameters.IsLargeScale.exists_isAdmissibleData` in `New/Reduction/Data/Existence.lean` of
-lsernau/grh-lean at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The norm witness and logarithmic intervals follow the source's prime-pair norm lemma
+(New.Parameters.exists\_prime\_pair\_norm) and the source's admissible-data existence lemma for
+large scales (New.Parameters.IsLargeScale.exists\_isAdmissibleData) in
+[New/Reduction/Data/Existence.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/New/Reduction/Data/Existence.lean)
+of lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207).
 -/
 
 public section
@@ -35,10 +40,11 @@ open scoped NumberField
 
 namespace TauCeti.OneSidedBound
 
-/-- Given a prime in the progression `1 mod Q` in every window of width `W` inside `[L, R]`,
-choose a pair of distinct such primes in `[L, R]` on the logarithmic scale with product
-`z * conj z` in `𝓞 K`. The modulus is a multiple of the absolute discriminant of the
-imaginary quadratic field, and the interval fits one window per ideal class plus one. -/
+/-- Given a prime in the progression $`1 \bmod Q` in every window of width {lean}`W` inside
+$`[L, R]`, choose a pair of distinct such primes in $`[L, R]` on the logarithmic scale with product
+$`z \cdot \operatorname{conj}(z)` in {lean}`𝓞 K`. The modulus is a multiple of the absolute
+discriminant of the imaginary quadratic field, and the interval fits one window per ideal class plus
+one. -/
 theorem exists_prime_pair_log_mem_Icc_mul_complexConj_eq (K : Type*)
     [Field K] [NumberField K] [IsCMField K] [Algebra.IsQuadraticExtension ℚ K]
     {Q : ℕ} (hQ : (discr K).natAbs ∣ Q) {L R W : ℝ} (hW : 0 < W)
@@ -60,9 +66,10 @@ theorem exists_prime_pair_log_mem_Icc_mul_complexConj_eq (K : Type*)
   refine ⟨p, q, hpq, hp', hq', hpQ, hqQ, hpI, hqI, z, ?_⟩
   simp only [← z.intCast_norm_eq_mul_complexConj, hz, Int.cast_mul, Int.cast_natCast]
 
-/-- At large scale `W`, the logarithmic search over `[W, W⁷]` supplies the principal-level
-prime pair in `[b¹⁰, b¹¹]` with its integral norm witness if `W⁶ ≤ log b` and `11 log b ≤ W⁷`.
-In particular the scale `W⁶ ≤ log b ≤ W⁶ + 1` fits. The threshold in `W` does not depend on `Q`. -/
+/-- At large scale $`W`, the logarithmic search over $`[W, W^7]` supplies the principal-level prime
+pair in $`[b^{10}, b^{11}]` with its integral norm witness if $`W^6 \le \log b` and
+$`11 \log b \le W^7`. In particular the scale $`W^6 \le \log b \le W^6 + 1` fits. The threshold in
+$`W` does not depend on $`Q`. -/
 theorem eventually_exists_auxiliary_prime_pair_norm (K : Type*)
     [Field K] [NumberField K] [IsCMField K] [Algebra.IsQuadraticExtension ℚ K] :
     ∀ᶠ W : ℝ in atTop, ∀ b Q : ℕ, W ^ 6 ≤ Real.log b → 11 * Real.log b ≤ W ^ 7 →

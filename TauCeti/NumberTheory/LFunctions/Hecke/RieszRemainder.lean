@@ -13,17 +13,19 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.VonMangoldtCoeff
 
+set_option doc.verso true
+
 /-!
 # First Riesz remainders for primitive ray class characters
 
-Subtract the linear main term from the norm-regrouped Riesz sum of a primitive character's
-von Mangoldt coefficients. For the trivial character, subtract instead the logarithmic and
-linear main terms associated with the simple pole of the Dedekind zeta function.
-The remainders are continuous, respect conjugation, and for `Re s > 1` their Mellin integrals
-`∫_1^∞ R(y) y ^ (-s - 1) dy` converge absolutely.
+Subtract the linear main term from the norm-regrouped Riesz sum of a primitive character's von
+Mangoldt coefficients. For the trivial character, subtract instead the logarithmic and linear main
+terms associated with the simple pole of the Dedekind zeta function. The remainders are continuous,
+respect conjugation, and for $`\operatorname{Re} s > 1` their Mellin integrals
+$`\int_1^{\infty} R(y) y^{-s - 1} dy` converge absolutely.
 
-The rational normalization is that of Levent Alpöge's `Deduction.Gchi`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The rational normalization is that of Levent Alpöge's definition Deduction.Gchi from an external
+project ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -61,16 +63,16 @@ theorem rieszCoeff_def (ψ : PrimitiveRayClassCharacter K) : ψ.rieszCoeff =
     IdealArithmeticFunction.vonMangoldtTransform_star, normCoeff_star_apply, Complex.star_def]
 
 /-- The twisted von Mangoldt coefficients have an absolutely convergent Dirichlet series on
-`Re s > 1`: the case of `ψ`'s unitary weight in
-`UnitaryIdealWeight.LSeriesSummable_normCoeff_vonMangoldtTransform`. -/
+$`\operatorname{Re} s > 1`: the case of {lean}`ψ`'s unitary weight in
+{name}`UnitaryIdealWeight.LSeriesSummable_normCoeff_vonMangoldtTransform`. -/
 theorem LSeriesSummable_rieszCoeff (ψ : PrimitiveRayClassCharacter K) {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable ψ.rieszCoeff s := by
   rw [rieszCoeff_def]
   exact ψ.character.toUnitaryIdealWeight.LSeriesSummable_normCoeff_vonMangoldtTransform hs
 
 /-- The first Riesz sum of the twisted von Mangoldt coefficients with its main term removed.
-The trivial character uses the logarithmic term and the Euler–Kronecker constant of `K`; the
-other characters use the logarithmic derivative at `1`. -/
+The trivial character uses the logarithmic term and the Euler–Kronecker constant of {lean}`K`; the
+other characters use the logarithmic derivative at $`1`. -/
 noncomputable def rieszRemainder (ψ : PrimitiveRayClassCharacter K) (y : ℝ) : ℂ := by
   classical
   exact rieszSum ψ.rieszCoeff y +
@@ -85,13 +87,13 @@ subtracted. -/
   simp [rieszRemainder]
 
 /-- The Riesz remainder of a nontrivial primitive character subtracts the linear main term
-with coefficient `-L′(1)/L(1)`. -/
+with coefficient $`-L'(1)/L(1)`. -/
 theorem rieszRemainder_of_ne_one (ψ : PrimitiveRayClassCharacter K) (hψ : ψ ≠ 1) (y : ℝ) :
     ψ.rieszRemainder y =
       rieszSum ψ.rieszCoeff y + (y : ℂ) * logDeriv (heckeLFunctionC ψ.character) 1 := by
   simp [rieszRemainder, hψ]
 
-/-- The first Riesz remainder is continuous, including at the integer cutoffs and at `0`. -/
+/-- The first Riesz remainder is continuous, including at the integer cutoffs and at $`0`. -/
 @[fun_prop] theorem continuous_rieszRemainder (ψ : PrimitiveRayClassCharacter K) :
     Continuous ψ.rieszRemainder := by
   by_cases hψ : ψ = 1
@@ -121,8 +123,8 @@ theorem rieszRemainder_of_ne_one (ψ : PrimitiveRayClassCharacter K) (hψ : ψ �
     simp only [rieszRemainder_of_ne_one _ hinv, rieszRemainder_of_ne_one _ hψ, hcoeff,
       character_inv, hlog, rieszSum_conj, map_add, map_mul, conj_ofReal]
 
-/-- For each exponent `σ > 1`, the first Riesz remainder is bounded by a constant times
-`y ^ σ` for every `y ≥ 1`. -/
+/-- For each exponent $`\sigma > 1`, the first Riesz remainder is bounded by a constant times
+$`y^{\sigma}` for every $`y \ge 1`. -/
 theorem exists_norm_rieszRemainder_le_rpow (ψ : PrimitiveRayClassCharacter K) {σ : ℝ}
     (hσ : 1 < σ) : ∃ C : ℝ, ∀ y ≥ 1, ‖ψ.rieszRemainder y‖ ≤ C * y ^ σ := by
   let M := ∑' n : ℕ, ‖LSeries.term ψ.rieszCoeff (σ : ℂ) n‖
@@ -163,7 +165,7 @@ theorem exists_norm_rieszRemainder_le_rpow (ψ : PrimitiveRayClassCharacter K) {
     exact mul_le_mul_of_nonneg_left (Real.self_le_rpow_of_one_le hy hσ.le) (norm_nonneg D)
 
 /-- The Mellin integrand of the first Riesz remainder is absolutely integrable on the upper
-ray for `Re s > 1`. -/
+ray for $`\operatorname{Re} s > 1`. -/
 theorem integrableOn_rieszRemainder_mul_cpow (ψ : PrimitiveRayClassCharacter K) {s : ℂ}
     (hs : 1 < s.re) : IntegrableOn (fun y : ℝ ↦ ψ.rieszRemainder y * (y : ℂ) ^ (-s - 1))
       (Ioi 1) := by

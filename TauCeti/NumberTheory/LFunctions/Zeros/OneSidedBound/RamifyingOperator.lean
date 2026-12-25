@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 import TauCeti.NumberTheory.ModularForms.ThetaLift.RamifiedCodimension
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Ramifying operators on source forms
 
@@ -20,14 +22,20 @@ can be applied in any order. Their product over all the places has image exactly
 ramified source forms. This lets one construct ramified generators from generators of the
 whole source space.
 
-Each condition costs at most a fraction `1 / (N - 1)` of the source dimension. The resulting
+Each condition costs at most a fraction $`1 / (N - 1)` of the source dimension. The resulting
 bound for the product over any subset of places gives the dimension comparison needed to
 charge an index bound in terms of the dimension of the ramified space.
 
-The image and kernel statements are those of `New.Data.ramifiedSourceForms_eq_range` and
-`New.Data.finrank_ker_ramifyingOp_le` in `New/UpperBound/Size/ShortColumns.lean`, and the
-factor of two is used in `New/Reduction/ShortAndEnough.lean` of
+The image and kernel statements are those of
+[New.Data.ramifiedSourceForms_eq_range][ShortColumns-758] and the
+source's lemma bounding the finrank of the kernel of the ramifying operator in
+[New/UpperBound/Size/ShortColumns.lean][ShortColumns], and the factor of two is used in
+[New/Reduction/ShortAndEnough.lean][ShortAndEnough] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src).
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[ShortColumns-758]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L758
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
 -/
 
 public section
@@ -51,7 +59,7 @@ section RowLevel
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)
 
-/-- When `N - 1` is invertible in the coefficient ring, the cyclic sum at a single place
+/-- When $`N - 1` is invertible in the coefficient ring, the cyclic sum at a single place
 vanishes precisely on differences of a form and its translate by the chosen scaling.
 This holds at every row level in the chain, with both forms at the same level. -/
 theorem sum_scalingGenerator_pow_eq_zero_iff_exists_eq_sub (w : D.levelPrimePlaces)
@@ -136,7 +144,7 @@ theorem ramifiedSourceForms_eq_range :
     D.ramifiedSourceForms = (D.ramifyingOperator univ).range := by
   simp only [range_ramifyingOperator, mem_univ, iInf_true, ramifiedSourceForms_def]
 
-/-- The image loses at most one share of size `1 / (N - 1)` for each place. -/
+/-- The image loses at most one share of size $`1 / (N - 1)` for each place. -/
 theorem le_finrank_range_ramifyingOperator (s : Finset D.levelPrimePlaces) :
     (1 - (#s : ℝ) / (D.N - 1)) * finrank ℂ D.sourceForms ≤
       (finrank ℂ (D.ramifyingOperator s).range : ℝ) := by

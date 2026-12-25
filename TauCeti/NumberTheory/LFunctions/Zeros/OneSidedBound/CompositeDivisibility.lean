@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Module.Submodule.ColengthDvd
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.NormalizationBudget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisibility budget for composite theta lifts
@@ -20,20 +23,24 @@ colength, and the same numerical loss pays for both the local bounds and their l
 
 ## Main results
 
-* `TauCeti.OneSidedBound.compositeLift_divisibility_budget`: one submodule of the ramified
-  integral source per prime-adic embedding, of colength at most `p ^ (allowedLoss · D)`, on which
-  every coefficient test of the allowed lifts has norm at most `p ^ (allowedLoss − gain)`; the
-  log-weighted sums of `allowedLoss` fit the global budget.
+* {forward}`TauCeti.OneSidedBound.compositeLift_divisibility_budget`: one submodule of the ramified
+  integral source per prime-adic embedding, of colength at most
+  $`p^{\operatorname{allowedLoss} \cdot D}`, on which every coefficient test of the allowed lifts
+  has norm at most $`p^{\operatorname{allowedLoss} - \operatorname{gain}}`; the log-weighted sums of
+  {forward_lean (ns := TauCeti.OneSidedBound)}`allowedLoss` fit the global budget.
 
 ## Provenance
 
-* The four-prime-case comparison is that of `New.Data.exists_colengthDvd_gaugeLe_compositeLift`
-  and `New.Data.exists_err_gaugeLe_compositeLift` in
-  `New/UpperBound/Divisibility/LocalDivisibility.lean` of
-  [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`
-  (Apache 2.0, Copyright 2026 Anthropic, PBC).
+* The four-prime-case comparison is that of the source's colength-divisibility gauge lemma for
+  composite lifts and the source's error gauge lemma for composite lifts in
+  [New/UpperBound/Divisibility/LocalDivisibility.lean][LocalDivisibility] of
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1] (Apache 2.0,
+  Copyright 2026 Anthropic, PBC).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #48979](https://github.com/TauCetiProject/TauCeti/pull/48979).
+
+[LocalDivisibility]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,13 +48,13 @@ public section
 namespace TauCeti.OneSidedBound
 
 /-- Combine the local coefficient estimates for a composite lift on its ramified source.
-`M` is the integral source at each embedding and `R` is the ramified complex subspace.
-The index `J ι` enumerates the coefficient tests of all allowed lifts at `ι`. One common
-submodule suffices for these tests. Its colength exponent is bounded in terms of `D`, the
+{lean}`M` is the integral source at each embedding and {lean}`R` is the ramified complex subspace.
+The index $`J \iota` enumerates the coefficient tests of all allowed lifts at $`\iota`. One common
+submodule suffices for these tests. Its colength exponent is bounded in terms of {lean}`D`, the
 numerical scale of the assumed colength bounds (applications take the dimension of the full
-source), and the losses are precisely `allowedLoss`, whose finite log-weighted
+source), and the losses are precisely {name}`allowedLoss`, whose finite log-weighted
 sums fit the global budget. When the level prime is small and nonsplit, the small-prime
-case takes precedence, as in the definition of `allowedLoss`. -/
+case takes precedence, as in the definition of {name}`allowedLoss`. -/
 theorem compositeLift_divisibility_budget {V : Type*} [AddCommMonoid V] [Module ℂ V]
     {J : PrimePadicIso → Type*} (coeff : (ι : PrimePadicIso) → J ι → V → ℂ)
     (M : (ι : PrimePadicIso) → Submodule ι.integers V) (R : Submodule ℂ V)

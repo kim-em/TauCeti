@@ -8,20 +8,26 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.JetSize
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.PrimeSumBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for jet sizes after Legendre prime sums
 
-The bound `TauCeti.OneSidedBound.sum_primeWeight_mul_max_mem_Icc` controls the cost
+The bound {name}`TauCeti.OneSidedBound.sum_primeWeight_mul_max_mem_Icc` controls the cost
 subtracted from each jet by its order times the logarithmic cutoff. The theorem
-`TauCeti.OneSidedBound.directionAmount_mem_Icc_of_primeWeight` applies this estimate to
+{forward}`TauCeti.OneSidedBound.directionAmount_mem_Icc_of_primeWeight` applies this estimate to
 the direction amount. Its lower bound uses just the directions of large order, while its
 upper bound uses the jet-size estimate in every direction.
 
-The direction estimate follows `New.Data.directionAmount_mem_Icc` in
-`grh/src/New/Reduction/PrimeSums.lean` of lsernau/grh-lean
+The direction estimate follows the source's lemma New.Data.directionAmount_mem_Icc in
+[grh/src/New/Reduction/PrimeSums.lean][PrimeSums] of lsernau/grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC)
-at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[PrimeSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -30,11 +36,11 @@ open Finset Real
 
 namespace TauCeti.OneSidedBound
 
-/-- Bound the direction amount formed from the actual unrestricted Legendre prime sums.
-The orders are at most `b`, with order at least `b` on the distinguished directions `t`.
-The cutoff ratio limits contributing prime powers to `X`. The scale `c` pays for both the
-prime-sum bound `4 log X` and the large-direction contribution `log b`, and `c ≤ 23 log b`.
-Here `T` is any lower bound on `t.card * log b`. -/
+/-- Bound the direction amount formed from the actual unrestricted Legendre prime sums. The orders
+are at most {lean}`b`, with order at least {lean}`b` on the distinguished directions {lean}`t`. The
+cutoff ratio limits contributing prime powers to {lean}`X`. The scale {lean}`c` pays for both the
+prime-sum bound {lean}`4 * log X` and the large-direction contribution {lean}`log b`, and
+$`c \le 23 \log b`. Here {lean}`T` is any lower bound on {lean}`t.card * log b`. -/
 theorem directionAmount_mem_Icc_of_primeWeight {ι : Type*} (d : ℕ) [Fact d.Prime]
     {s t : Finset ι} {κ : ι → ℕ} {N b : ℕ} {c T X : ℝ} (next : ι → ℕ → ι)
     (ht : t ⊆ s) (hX : 1 ≤ X)

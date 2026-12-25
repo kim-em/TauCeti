@@ -9,18 +9,22 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GainFactor
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AllowedLoss
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SmallNonsplitPrimes
 
+set_option doc.verso true
+
 /-!
 # The logarithmic budget for prime-gain normalization
 
 In a chain of theta lifts, the inverse gain factor removes the net local gains at the
 small nonsplit primes and at the level prime. A pointwise bound by the allowed losses
 pays for the loss term in the real logarithm of this factor. The remaining rounding
-cost is bounded by Chebyshev's `θ` at the second cutoff plus the logarithm of the level.
+cost is bounded by Chebyshev's $`\theta` at the second cutoff plus the logarithm of the level.
 
-This is the loss-budget step in `New.Data.log_invGainFactor_le` in
-`grh/src/New/Reduction/ShortAndEnough.lean` of [lsernau/grh-lean][short-proof].
+This is the loss-budget step in the source's lemma bounding the logarithm of the inverse gain factor
+in [grh/src/New/Reduction/ShortAndEnough.lean][ShortAndEnough] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
 -/
 
 public section
@@ -30,8 +34,8 @@ open Finset
 namespace TauCeti.OneSidedBound
 
 /-- If each loss in the normalizing product is bounded by the allowed loss for the chain,
-its total contribution to the real logarithm costs at most `f * (x * b) * log b ^ 3`.
-The rounding cost is kept separate, bounded by `θ(X) + log N`, so this estimate does not
+its total contribution to the real logarithm costs at most $`f \cdot (x \cdot b) \cdot \log b^3`.
+The rounding cost is kept separate, bounded by $`\theta(X) + \log N`, so this estimate does not
 require a lower bound on the level prime or that it be outside the small-prime set.
 The sum of gains includes the level prime, which contributes zero if its gain vanishes. -/
 theorem log_inverseGainFactor_le_of_le_allowedLoss (d : ℕ) [Fact d.Prime] (N : Nat.Primes)

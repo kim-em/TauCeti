@@ -8,19 +8,27 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.TotalRemainder
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.IntegerEstimate
 
+set_option doc.verso true
+
 /-!
 # The signed prime remainder at integer cutoffs
 
 The bound on the total remainder over cyclotomic place labels implies a power bound at integer
 cutoffs when the two signed remainders decay as inverse powers of the logarithm. The transfer also
 requires witnesses with controlled cutoff scales and enough lifts, including the fixed-order decay
-condition `24 ≤ ε * B`. It uses `Parameters.primeRemainder_le_of_totalRemainder_bound` to isolate
-the short cutoff and `eventually_le_rpow_natCast_of_two_cutoffs` to estimate the terms at the long
-cutoff.
+condition $`24 \le \varepsilon \cdot B`. It uses
+{name (full := TauCeti.OneSidedBound.Parameters.primeRemainder_le_of_totalRemainder_bound)}`Parameters.primeRemainder_le_of_totalRemainder_bound`
+to isolate the short cutoff and
+{name (full := TauCeti.eventually_le_rpow_natCast_of_two_cutoffs)}`eventually_le_rpow_natCast_of_two_cutoffs`
+to estimate the terms at the long cutoff.
 
-The bound follows `New.eventually_primeRemainder_natCast_le` in
-`grh/src/New/Reduction/OneSidedBound.lean` of grh-lean at revision `72fead1`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The bound follows the source's lemma that the prime remainder at natural-number cutoffs is
+eventually bounded in [grh/src/New/Reduction/OneSidedBound.lean][OneSidedBound] of grh-lean at
+revision [72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[OneSidedBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -30,10 +38,11 @@ open Filter Real
 namespace TauCeti.OneSidedBound.Parameters
 
 /-- If the cyclotomic total remainder satisfies its scaled upper bound at sufficiently large integer
-cutoffs, and witnesses have the stated cutoff and lift-count bounds, inverse-log decay of order `B`
-at levels `q₀` and `1` gives the one-sided bound with coefficient `64 * φ(q₀) + 3` and exponent
-`-1/2 + 6 * ε`, provided `24 ≤ ε * B`. Only the cardinality and residue class of the exceptional
-labels enter this transfer. -/
+cutoffs, and witnesses have the stated cutoff and lift-count bounds, inverse-log decay of order
+{lean}`B` at levels {name}`q₀` and $`1` gives the one-sided bound with coefficient
+$`64 \cdot \varphi(q_0) + 3` and exponent $`-1/2 + 6 \cdot \varepsilon`, provided
+$`24 \le \varepsilon \cdot B`. Only the cardinality and residue class of the exceptional labels
+enter this transfer. -/
 theorem eventually_primeRemainder_natCast_le_of_totalRemainder_bound (P : Parameters)
     {ε : ℝ} {B : ℕ} (hB : 24 ≤ ε * (B : ℝ))
     (hR : ∀ᶠ y : ℝ in atTop, |primeRemainder P.d P.q₀ y| ≤ log y ^ (-(B : ℝ)))

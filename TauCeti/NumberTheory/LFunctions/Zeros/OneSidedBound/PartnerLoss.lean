@@ -10,17 +10,21 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.LocalPrimeSum
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 
+set_option doc.verso true
+
 /-!
 # Loss from partner weights in local prime sums
 
-A local prime sum clips each term `y / p ^ e - w(p ^ e)` at zero, where the weight can
+A local prime sum clips each term $`y / p^e - w(p^e)` at zero, where the weight can
 vary with the prime power. Its deficit from the uncut reciprocal sum is the local sum of
-`min (y / p ^ e) (w(p ^ e))`. The reciprocal coefficient is the sum of `p ^ (-e)` over the
+$`\min (y / p^e) (w(p^e))`. The reciprocal coefficient is the sum of $`p^{-e}` over the
 contributing exponents, with the same ramified half weight as in the capped sum. Summing
 this identity over the places isolates the term to be bounded by sparsity of the large weights.
 
-The normalization and place-summed identity follow `New.Data.mul_sum_weight_sub_localPrimeSumTotal`
-in `New/Derivatives/Sharpness/NearPairs.lean` of lsernau/grh-lean at `72fead1`.
+The normalization and place-summed identity follow the source's lemma on the weighted sum minus the
+total local prime sum in
+[New/Derivatives/Sharpness/NearPairs.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Sharpness/NearPairs.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace TauCeti.OneSidedBound
 
 open Filter TauCeti.ComplexMultiplication
 
-/-- The reciprocal coefficient of the local prime sum is the rate `γ_p`:
-`v(π_p) ∑_{e ∈ I_p} p ^ (-e) = γ_p`. -/
+/-- The reciprocal coefficient of the local prime sum is the rate $`\gamma_p`:
+$`v(\pi_p) \sum_{e \in I_p} p^{-e} = \gamma_p`. -/
 theorem localPrimeSum_inv_eq_gammaPrime (d p : ℕ) [Fact d.Prime] :
     localPrimeSum d p (fun n ↦ (n : ℝ)⁻¹) = gammaPrime d p := by
   have h := hasSum_div_pow_positivePartnerExponents (d := d) (p := p) 1

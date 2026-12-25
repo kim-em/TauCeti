@@ -8,13 +8,15 @@ module
 public import Mathlib.NumberTheory.LSeries.Basic
 import TauCeti.NumberTheory.LSeries.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Real boundary values of compensated Dirichlet series
 
-A Dirichlet series with real coefficients still has real boundary values after subtracting a
-real counterterm. This works even if the two terms do not separately have finite limits, as
-when the counterterm is the principal part at a real pole. The proof uses `LSeries_star` and
-uniqueness of the right-hand limit.
+A Dirichlet series with real coefficients still has real boundary values after subtracting a real
+counterterm. This works even if the two terms do not separately have finite limits, as when the
+counterterm is the principal part at a real pole. The proof uses
+{name (full := TauCeti.LSeries.LSeries_star)}`LSeries_star` and uniqueness of the right-hand limit.
 -/
 
 public section

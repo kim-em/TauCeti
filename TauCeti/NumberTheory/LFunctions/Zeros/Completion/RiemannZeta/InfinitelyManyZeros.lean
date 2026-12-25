@@ -11,33 +11,39 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 import TauCeti.Analysis.Complex.GrowthOrder.Zero.Factorization
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed Riemann zeta function has infinitely many zeros
 
-The zero multiset `TauCeti.LFunctions.zetaZeroMult` of the completed Riemann zeta function `Λ`
-has infinite support (`TauCeti.LFunctions.infinite_support_zetaZeroMult`). Sums over the zeros
-whose terms are nonnegative, such as the Li coefficients under the Riemann hypothesis, are then
-positive as soon as the terms vanish at only finitely many zeros.
+The zero multiset {name}`TauCeti.LFunctions.zetaZeroMult` of the completed Riemann zeta function
+$`\Lambda` has infinite support ({forward}`TauCeti.LFunctions.infinite_support_zetaZeroMult`). Sums
+over the zeros whose terms are nonnegative, such as the Li coefficients under the Riemann
+hypothesis, are then positive as soon as the terms vanish at only finitely many zeros.
 
 ## Proof outline
 
-Two growth rates of the entire function `E = zetaEntireCompletion`, equal to `s (s - 1) Λ(s)`
-for `s ≠ 0, 1` (twice Riemann's ξ-function `TauCeti.LFunctions.riemannXi`), are compared along
-the even integers. On the one hand `E(2n + 2) = (2n + 2) (2n + 1) π^(-(n + 1)) n! ζ(2n + 2)` with
-`ζ(2n + 2) ≥ 1`, so `‖E(2n + 2)‖ ≥ n! / π^(n + 1)`
-(`TauCeti.LFunctions.factorial_div_pi_pow_le_norm_zetaEntireCompletion`). On the other hand
-`E` has order at most one, so with finitely many zeros it would be `P(s) exp(a + b s)` for a
-polynomial `P`, and `‖E(2n + 2)‖` would grow at most exponentially in `n`
-(`TauCeti.exists_isBigO_polynomial_eval_mul_cexp_of_natDegree_le_one`).
-Since `n!` outgrows every exponential (`TauCeti.not_isBigO_exp_mul_norm_of_factorial_le`), there
-are infinitely many zeros.
+Two growth rates of the entire function
+{forward_lean (ns := TauCeti.LFunctions)}`E = zetaEntireCompletion`, equal to
+$`s (s - 1) \Lambda(s)` for $`s \ne 0, 1` (twice Riemann's ξ-function
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannXi")}`TauCeti.LFunctions.riemannXi`),
+are compared along the even integers. On the one hand
+$`E(2n + 2) = (2n + 2) (2n + 1) \pi^{-(n + 1)} n! \zeta(2n + 2)` with $`\zeta(2n + 2) \ge 1`, so
+$`\|E(2n + 2)\| \ge n! / \pi^{n + 1}`
+({forward}`TauCeti.LFunctions.factorial_div_pi_pow_le_norm_zetaEntireCompletion`). On the other hand
+$`E` has order at most one, so with finitely many zeros it would be $`P(s) \exp(a + b s)` for a
+polynomial $`P`, and $`\|E(2n + 2)\|` would grow at most exponentially in $`n`
+({name}`TauCeti.exists_isBigO_polynomial_eval_mul_cexp_of_natDegree_le_one`). Since $`n!` outgrows
+every exponential ({name}`TauCeti.not_isBigO_exp_mul_norm_of_factorial_le`), there are infinitely
+many zeros.
 
 ## References
 
-* E. C. Titchmarsh, rev. D. R. Heath-Brown, *The Theory of the Riemann Zeta-Function*, 2nd ed.,
+* E. C. Titchmarsh, rev. D. R. Heath-Brown, _The Theory of the Riemann Zeta-Function_, 2nd ed.,
   §2.12.
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 12.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 12.
 -/
 
 public section
@@ -48,8 +54,8 @@ open scoped Nat
 namespace TauCeti.LFunctions
 
 /-- Along the even integers,
-`zetaEntireCompletion (2n + 2) = (2n + 2) (2n + 1) π^(-(n + 1)) n! ζ(2n + 2)` is at least
-`n! / π^(n + 1)` in norm. -/
+$`\operatorname{zetaEntireCompletion}(2n + 2) = (2n + 2) (2n + 1) \pi^{-(n + 1)} n! \zeta(2n + 2)`
+is at least $`n! / \pi^{n + 1}` in norm. -/
 theorem factorial_div_pi_pow_le_norm_zetaEntireCompletion (n : ℕ) :
     (n ! : ℝ) / Real.pi ^ (n + 1) ≤ ‖zetaEntireCompletion (2 * n + 2)‖ := by
   have hre : (2 * n + 2 : ℂ).re = 2 * n + 2 := by simp
@@ -72,8 +78,8 @@ theorem factorial_div_pi_pow_le_norm_zetaEntireCompletion (n : ℕ) :
         simp [Gammaℝ_two_mul_natCast_add_two, abs_of_pos Real.pi_pos]
     _ ≤ _ := by gcongr
 
-/-- **The zeros of the completed Riemann zeta function are infinite in number.** The zero
-multiset `zetaZeroMult` has infinite support. -/
+/-- *The zeros of the completed Riemann zeta function are infinite in number.* The zero
+multiset {name}`zetaZeroMult` has infinite support. -/
 theorem infinite_support_zetaZeroMult : (Function.support zetaZeroMult).Infinite := by
   intro hfin
   have hzeros : {z | zetaEntireCompletion z = 0}.Finite :=

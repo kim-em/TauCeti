@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.Hadamard.Riesz
 public import TauCeti.Analysis.Meromorphic.ZeroFree
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.ContinuedL
 
+set_option doc.verso true
+
 /-!
 # Riesz zero-series bounds for L-function records
 
@@ -20,9 +22,9 @@ public section
 
 namespace TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation
 
-/-- If the entire completion has order below two, a zero-free half-plane right of `σ` for the
-continued L-function gives a bound `C * y ^ σ` on the norm of the first Riesz zero series for
-`y ≥ 1`. The constant is independent of `σ`. -/
+/-- If the entire completion has order below two, a zero-free half-plane right of $`\sigma` for the
+continued L-function gives a bound $`C \cdot y^{\sigma}` on the norm of the first Riesz zero series
+for $`y \ge 1`. The constant is independent of $`\sigma`. -/
 theorem exists_norm_rieszZeroSeries_le_of_zeroFreeRightOf {d : AnalyticLFunctionData}
     (h : d.HasMeromorphicContinuation) {A : ℝ} (hord : OrderLE d.entireCompletion A) (hA : A < 2) :
     ∃ C ≥ 0, ∀ σ : ℝ, ZeroFreeRightOf σ d.continuedL → ∀ y ≥ 1,

@@ -11,33 +11,42 @@ public import TauCeti.Analysis.MellinTransform
 import TauCeti.NumberTheory.NumberField.Countable
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial integration over a surface cone
 
-The cone above a set `D` of norm-one archimedean parameters consists of the positive parameters
-whose surface part lies in `D`. Restricting `archHaar` to this cone gives the image of
-`(surfaceHaar.restrict D) × multHaar` under radial scaling. Consequently integration over the
-cone splits into a surface integral and a radial Mellin transform.
+The cone above a set $`D` of norm-one archimedean parameters consists of the positive parameters
+whose surface part lies in $`D`. Restricting
+{forward_lean (ns := TauCeti.LFunctions.IsUnitFundamentalDomain)}`archHaar` to this cone gives the
+image of $`(\operatorname{surfaceHaar}|_D) \times \operatorname{multHaar}` under radial scaling.
+Consequently integration over the cone splits into a surface integral and a radial Mellin transform.
 
-Furthermore, the squared unit action `unitScale` factors through an action of
-`(𝓞 K)ˣ ⧸ torsion K` on `realSpace K` in which each quotient element acts continuously and
-preserves `archHaar K` (registered as scoped instances in `TauCeti.LFunctions`), and for every
-unit fundamental domain `D`, `unitCone D` is a measure-theoretic fundamental domain for this
-action (`isFundamentalDomain_unitCone`).
+Furthermore, the squared unit action {forward}`TauCeti.LFunctions.unitScale` factors through an
+action of $`(\mathcal{O}_K)^\times / \operatorname{torsion}(K)` on $`\operatorname{realSpace}(K)` in
+which each quotient element acts continuously and preserves $`\operatorname{archHaar}(K)`
+(registered as scoped instances in the namespace TauCeti.LFunctions), and for every
+unit fundamental domain $`D`, $`\operatorname{unitCone}(D)` is a measure-theoretic
+fundamental domain for this action
+({forward (full := TauCeti.LFunctions.isFundamentalDomain_unitCone)}`isFundamentalDomain_unitCone`).
 
-Over a unit fundamental domain `D`, the translates of the cone by the action
-`y ↦ (|u|_w² y_w)_w` of the units cover the positive orthant, every point exactly `w = #μ(K)`
-times (`IsUnitFundamentalDomain.hasSum_indicator_unitScale_inv_mem_unitCone`). Hence the integrals
-over the cone of `g ∘ (y ↦ |u|² y)`, summed over the units, are `w` times the integral of `g`
-over all parameters (`IsUnitFundamentalDomain.hasSum_integral_unitCone_unitScale`); this is the
-unfolding of the unit sum in Hecke's integral representation of a partial zeta function. Mathlib's
-`MeasureTheory.IsFundamentalDomain.integral_eq_tsum` does not apply as it stands: the torsion
-acts trivially on the parameters, so the translates of the cone by the units are not disjoint.
+Over a unit fundamental domain $`D`, the translates of the cone by the action
+$`y \mapsto (|u|_w^2 y_w)_w` of the units cover the positive orthant, every point exactly
+$`w = \#\mu(K)` times
+({forward (full := TauCeti.LFunctions.IsUnitFundamentalDomain.hasSum_indicator_unitScale_inv_mem_unitCone)}`IsUnitFundamentalDomain.hasSum_indicator_unitScale_inv_mem_unitCone`).
+Hence the integrals over the cone of $`g \circ (y \mapsto |u|^2 y)`, summed over the units, are $`w`
+times the integral of $`g` over all parameters
+({forward (full := TauCeti.LFunctions.IsUnitFundamentalDomain.hasSum_integral_unitCone_unitScale)}`IsUnitFundamentalDomain.hasSum_integral_unitCone_unitScale`);
+this is the unfolding of the unit sum in Hecke's integral representation of a partial zeta function.
+Mathlib's {name}`MeasureTheory.IsFundamentalDomain.integral_eq_tsum` does not apply as it stands:
+the torsion acts trivially on the parameters, so the translates of the cone by the units are not
+disjoint.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5, (5.5).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5, (5.5).
 -/
 
 public section
@@ -50,12 +59,12 @@ namespace TauCeti.LFunctions
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The cone of positive parameters above `D`: their surface coordinate belongs to `D`.
+/-- The cone of positive parameters above {lean}`D`: their surface coordinate belongs to {lean}`D`.
 For a unit fundamental domain this is the domain of Hecke's unfolding integral. -/
 def unitCone (D : Set (realSpace K)) : Set (realSpace K) :=
   {y | (∀ w, 0 < y w) ∧ surfacePart y ∈ D}
 
-/-- Cone membership requires positivity and membership of the normalized parameter in `D`. -/
+/-- Cone membership requires positivity and membership of the normalized parameter in {lean}`D`. -/
 @[simp]
 theorem mem_unitCone {D : Set (realSpace K)} {y : realSpace K} :
     y ∈ unitCone D ↔ (∀ w, 0 < y w) ∧ surfacePart y ∈ D := Iff.rfl
@@ -75,8 +84,8 @@ theorem measurableSet_unitCone {D : Set (realSpace K)} (hD : MeasurableSet D) :
       measurableSet_lt (measurable_const (a := (0 : ℝ))) (measurable_pi_apply w)
   exact hpos.inter (measurable_surfacePart hD)
 
-/-- **The measure on the cone splits into surface and radial measures.** There is no extra
-Jacobian: the radial coordinate is the archimedean norm and its measure is `dt / t`. -/
+/-- *The measure on the cone splits into surface and radial measures.* There is no extra
+Jacobian: the radial coordinate is the archimedean norm and its measure is $`dt / t`. -/
 theorem archHaar_restrict_unitCone {D : Set (realSpace K)} (hD : MeasurableSet D) :
     (archHaar K).restrict (unitCone D) =
       (((surfaceHaar K).restrict (Subtype.val ⁻¹' D)).prod multHaar).map
@@ -148,12 +157,12 @@ theorem hasMellin_integral_surfaceScale {D : Set (realSpace K)} (hD : Measurable
   · rw [← integral_multHaar_cpow_smul, integral_unitCone_eq_integral_surfaceScale hD hf]
     exact (integral_congr_ae havg).symm
 
-/-! ### The unit-quotient action and fundamental domain property of `unitCone` -/
+/-! ### The unit-quotient action and fundamental domain property of {forward}`unitCone` -/
 
-/-- The action of `(𝓞 K)ˣ ⧸ torsion K` on `realSpace K` induced by `unitScale`. Roots of unity have
-absolute value `1` at every infinite place, so `unitScale` factors through the torsion quotient.
-Scoped to `TauCeti.LFunctions` so it does not leak globally onto
-`realSpace K = InfinitePlace K → ℝ`. -/
+/-- The action of {lean}`(𝓞 K)ˣ ⧸ torsion K` on {lean}`realSpace K` induced by {name}`unitScale`.
+Roots of unity have absolute value $`1` at every infinite place, so {name}`unitScale` factors
+through the torsion quotient. Scoped to the namespace TauCeti.LFunctions so it does not leak
+globally onto {lean}`realSpace K = InfinitePlace K → ℝ`. -/
 scoped instance instMulActionQuotientTorsionRealSpace :
     MulAction ((𝓞 K)ˣ ⧸ torsion K) (realSpace K) :=
   let unitScaleHom : (𝓞 K)ˣ →* Function.End (realSpace K) :=
@@ -163,28 +172,28 @@ scoped instance instMulActionQuotientTorsionRealSpace :
   MulAction.ofEndHom <| QuotientGroup.lift (torsion K) unitScaleHom fun _ hu ↦
     funext (unitScale_eq_self_of_mem_torsion hu)
 
-/-- On cosets `QuotientGroup.mk u`, the scoped `(𝓞 K)ˣ ⧸ torsion K` action on `realSpace K` is
-`unitScale u`. -/
+/-- On cosets {lean}`QuotientGroup.mk u`, the scoped {lean}`(𝓞 K)ˣ ⧸ torsion K` action on
+{lean}`realSpace K` is {lean}`unitScale u`. -/
 @[simp]
 theorem mk_smul_realSpace (u : (𝓞 K)ˣ) (y : realSpace K) :
     (QuotientGroup.mk u : (𝓞 K)ˣ ⧸ torsion K) • y = unitScale u y :=
   (rfl)
 
-/-- Each element of `(𝓞 K)ˣ ⧸ torsion K` acts continuously on `realSpace K`. -/
+/-- Each element of {lean}`(𝓞 K)ˣ ⧸ torsion K` acts continuously on {lean}`realSpace K`. -/
 scoped instance instContinuousConstSMulQuotientTorsionRealSpace :
     ContinuousConstSMul ((𝓞 K)ˣ ⧸ torsion K) (realSpace K) :=
   ⟨fun g ↦ QuotientGroup.induction_on g continuous_unitScale⟩
 
-/-- The multiplicative Haar measure `archHaar K` is invariant under the scoped
-`(𝓞 K)ˣ ⧸ torsion K` action on `realSpace K`. -/
+/-- The multiplicative Haar measure {lean}`archHaar K` is invariant under the scoped
+{lean}`(𝓞 K)ˣ ⧸ torsion K` action on {lean}`realSpace K`. -/
 scoped instance instSMulInvariantMeasureQuotientTorsionRealSpace :
     SMulInvariantMeasure ((𝓞 K)ˣ ⧸ torsion K) (realSpace K) (archHaar K) :=
   ⟨fun g _ hs ↦ QuotientGroup.induction_on g fun u ↦
     (measurePreserving_unitScale u).measure_preimage hs.nullMeasurableSet⟩
 
-/-- For any unit fundamental domain `D` on the norm-one hypersurface, the cone `unitCone D` is a
-measure-theoretic fundamental domain for `(𝓞 K)ˣ ⧸ torsion K` on `realSpace K` with respect to
-`archHaar K`. -/
+/-- For any unit fundamental domain {lean}`D` on the norm-one hypersurface, the cone
+{lean}`unitCone D` is a measure-theoretic fundamental domain for {lean}`(𝓞 K)ˣ ⧸ torsion K` on
+{lean}`realSpace K` with respect to {lean}`archHaar K`. -/
 theorem isFundamentalDomain_unitCone {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) :
     IsFundamentalDomain ((𝓞 K)ˣ ⧸ torsion K) (unitCone D) (archHaar K) := by
@@ -213,8 +222,8 @@ namespace IsUnitFundamentalDomain
 
 variable {D : Set (realSpace K)}
 
-/-- Over a unit fundamental domain `D`, the units carrying a positive parameter into the cone
-above `D` form a coset of the torsion. -/
+/-- Over a unit fundamental domain {lean}`D`, the units carrying a positive parameter into the cone
+above {lean}`D` form a coset of the torsion. -/
 theorem exists_forall_unitScale_mem_unitCone_iff_mul_inv_mem_torsion
     (hD : IsUnitFundamentalDomain K D) {y : realSpace K} (hy : ∀ w, 0 < y w) :
     ∃ u₀ : (𝓞 K)ˣ, ∀ u, unitScale u y ∈ unitCone D ↔ u * u₀⁻¹ ∈ Units.torsion K := by
@@ -223,9 +232,9 @@ theorem exists_forall_unitScale_mem_unitCone_iff_mul_inv_mem_torsion
   rw [mem_unitCone, and_iff_right fun w ↦ unitScale_pos (hy w) u, surfacePart_unitScale,
     ← hD.unitScale_mem_iff _ hu₀, unitScale_unitScale, inv_mul_cancel_right]
 
-/-- Over a unit fundamental domain, a positive parameter `y` lies in exactly `w = #μ(K)` of the
-translates `u (cone D)` of the cone by the units: summing a constant `c` over the units `u` with
-`u⁻¹ y` in the cone gives `w • c`. -/
+/-- Over a unit fundamental domain, a positive parameter {lean}`y` lies in exactly $`w = \#\mu(K)`
+of the translates $`u(\operatorname{cone}(D))` of the cone by the units: summing a constant
+{lean}`c` over the units $`u` with $`u^{-1} y` in the cone gives $`w \cdot c`. -/
 theorem hasSum_indicator_unitScale_inv_mem_unitCone (hD : IsUnitFundamentalDomain K D)
     {y : realSpace K} (hy : ∀ w, 0 < y w) {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     (c : M) :
@@ -246,10 +255,11 @@ theorem hasSum_indicator_unitScale_inv_mem_unitCone (hD : IsUnitFundamentalDomai
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Unfolding over the unit orbit of a cone.** If `D` is a unit fundamental domain and `g` is
-integrable for `dy / y`, then the integrals of `g ∘ (y ↦ |u|² y)` over the cone above `D`, summed
-over all the units `u`, give `w = #μ(K)` times the integral of `g` over all parameters: the
-translates of the cone by the units cover the positive orthant, every point exactly `w` times. -/
+/-- *Unfolding over the unit orbit of a cone.* If {lean}`D` is a unit fundamental domain and
+{lean}`g` is integrable for $`dy / y`, then the integrals of $`g \circ (y \mapsto |u|^2 y)` over the
+cone above {lean}`D`, summed over all the units $`u`, give $`w = \#\mu(K)` times the integral of
+{lean}`g` over all parameters: the translates of the cone by the units cover the positive orthant,
+every point exactly $`w` times. -/
 theorem hasSum_integral_unitCone_unitScale (hD : IsUnitFundamentalDomain K D)
     {g : realSpace K → E} (hg : Integrable g (archHaar K)) :
     HasSum (fun u : (𝓞 K)ˣ ↦ ∫ y in unitCone D, g (unitScale u y) ∂archHaar K)
