@@ -10,28 +10,34 @@ public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Group.Convolution.Support
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm estimates for convolution-type integrals over a group
 
-If a compactly supported continuous function `F : C_c(G, E₃)` on a topological group `G` is
-dominated pointwise in norm by the scalar convolution `s ↦ ∫ r, ‖f r‖ * ‖g (r⁻¹ * s)‖ ∂μ` of
-compactly supported continuous functions `f : C_c(G, E₁)` and `g : C_c(G, E₂)` against a
-left-invariant measure `μ` finite on compact sets, then
+If a compactly supported continuous function $`F : C_c(G, E_3)` on a topological group $`G` is
+dominated pointwise in norm by the scalar convolution
+$`s \mapsto \int \|f(r)\| \cdot \|g(r^{-1} s)\| \, d\mu(r)` of compactly supported continuous
+functions $`f : C_c(G, E_1)` and $`g : C_c(G, E_2)` against a left-invariant measure $`\mu` finite
+on compact sets, then
 
-`∫ s, ‖F s‖ ∂μ ≤ (∫ s, ‖f s‖ ∂μ) * ∫ s, ‖g s‖ ∂μ`.
+$`\int \|F(s)\| \, d\mu(s) \le \left(\int \|f(s)\| \, d\mu(s)\right) \cdot \int \|g(s)\| \, d\mu(s)`.
 
-Neither local compactness, separability, nor σ-finiteness of `μ` is assumed: continuity of the
-scalar convolution comes from `TauCeti.continuous_integral_of_compact_support`, its compact support
-from `TauCeti.hasCompactSupport_integral_of_inv_mul_mem`, and the Fubini swap from
-`MeasureTheory.integral_integral_swap_of_hasCompactSupport`.
+Neither local compactness, separability, nor σ-finiteness of $`\mu` is assumed: continuity of the
+scalar convolution comes from {name}`TauCeti.continuous_integral_of_compact_support`, its compact
+support from {name}`TauCeti.hasCompactSupport_integral_of_inv_mul_mem`, and the Fubini swap from
+{name}`MeasureTheory.integral_integral_swap_of_hasCompactSupport`.
 
 ## Main statements
 
-* `TauCeti.integral_integral_mul_inv_mul`: for continuous compactly supported scalar functions,
-  `∫ s, ∫ r, u r * v (r⁻¹ * s) ∂μ ∂μ = (∫ u) * ∫ v`.
-* `TauCeti.integral_norm_le_mul_of_norm_le_integral`: pointwise domination of `‖F s‖` by the scalar
-  convolution `∫ r, ‖f r‖ * ‖g (r⁻¹ * s)‖ ∂μ` implies `∫ ‖F‖ ≤ (∫ ‖f‖) * ∫ ‖g‖`.
+* {forward}`TauCeti.integral_integral_mul_inv_mul`: for continuous compactly supported scalar
+  functions,
+  $`\int \int u(r) \cdot v(r^{-1} s) \, d\mu(r) \, d\mu(s) = \left(\int u\right) \cdot \int v`.
+* {forward}`TauCeti.integral_norm_le_mul_of_norm_le_integral`: pointwise domination of $`\|F s\|` by
+  the scalar convolution $`\int \|f(r)\| \cdot \|g(r^{-1} s)\| \, d\mu(r)` implies
+  $`\int \|F\| \le \left(\int \|f\|\right) \cdot \int \|g\|`.
 -/
 
 public section
@@ -41,8 +47,9 @@ open scoped CompactlySupported
 
 namespace TauCeti
 
-/-- For continuous compactly supported `u v : G → 𝕜` and a left-invariant measure `μ` finite on
-compacts, `∫ s, ∫ r, u r * v (r⁻¹ * s) ∂μ ∂μ = (∫ s, u s ∂μ) * ∫ s, v s ∂μ`. -/
+/-- For continuous compactly supported $`u v : G \to \mathbb{k}` and a left-invariant measure
+{lean}`μ` finite on compacts,
+{lean}`∫ s, ∫ r, u r * v (r⁻¹ * s) ∂μ ∂μ = (∫ s, u s ∂μ) * ∫ s, v s ∂μ`. -/
 theorem integral_integral_mul_inv_mul {G 𝕜 : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [MeasurableSpace G] [OpensMeasurableSpace G] [MeasurableMul G]
     [RCLike 𝕜] (μ : Measure G) [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
@@ -64,10 +71,10 @@ theorem integral_integral_mul_inv_mul {G 𝕜 : Type*} [Group G] [TopologicalSpa
         rw [integral_const_mul, integral_mul_left_eq_self v r⁻¹]
     _ = (∫ s, u s ∂μ) * ∫ s, v s ∂μ := integral_mul_const _ _
 
-/-- If `F : C_c(G, E₃)` is bounded in norm pointwise by the scalar convolution
-`s ↦ ∫ r, ‖f r‖ * ‖g (r⁻¹ * s)‖ ∂μ` of `f : C_c(G, E₁)` and `g : C_c(G, E₂)` against a
-left-invariant measure `μ` finite on compacts, then
-`∫ s, ‖F s‖ ∂μ ≤ (∫ s, ‖f s‖ ∂μ) * ∫ s, ‖g s‖ ∂μ`. -/
+/-- If $`F : C_c(G, E_3)` is bounded in norm pointwise by the scalar convolution
+{lean}`fun s => ∫ r, ‖f r‖ * ‖g (r⁻¹ * s)‖ ∂μ` of $`f : C_c(G, E_1)` and $`g : C_c(G, E_2)` against
+a left-invariant measure {lean}`μ` finite on compacts, then
+{lean}`∫ s, ‖F s‖ ∂μ ≤ (∫ s, ‖f s‖ ∂μ) * ∫ s, ‖g s‖ ∂μ`. -/
 theorem integral_norm_le_mul_of_norm_le_integral {G E₁ E₂ E₃ : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
     [OpensMeasurableSpace G] [MeasurableMul G]

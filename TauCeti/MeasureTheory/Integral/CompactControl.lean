@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.Analysis.Normed.Group.Bounded
 
+set_option doc.verso true
+
 /-!
 # Integrability along a measurable parameter in a compact set
 
@@ -22,9 +24,9 @@ open Function MeasureTheory Set TopologicalSpace
 
 namespace TauCeti
 
-/-- If `G` is continuous on `X × U` with `U` compact, then along a curve `y` continuous on
-`[a, b]` and a measurable `α` with values in `U`, the function `s ↦ G (y s) (α s)` is integrable
-on `[a, b]`. -/
+/-- If {lean}`G` is continuous on $`X \times U` with {lean}`U` compact, then along a curve {lean}`y`
+continuous on $`[a, b]` and a measurable {lean}`α` with values in {lean}`U`, the function
+{lean}`fun s => G (y s) (α s)` is integrable on $`[a, b]`. -/
 theorem integrableOn_Icc_apply_apply {E : Type*} [NormedAddCommGroup E]
     {X Y : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
     [TopologicalSpace Y] [PseudoMetrizableSpace Y]

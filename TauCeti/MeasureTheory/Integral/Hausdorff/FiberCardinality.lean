@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.Integral.FiberCardinality
 public import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff measure counted with multiplicity
@@ -17,7 +20,7 @@ Lipschitz constant raised to the Hausdorff dimension. The estimate uses Euclidea
 Hausdorff measure and applies to extended metric targets.
 
 A bi-Lipschitz coordinate change on the target compares the Hausdorff integrals of weighted fiber
-sums in both directions (`MeasureTheory.tsum_fiber_comparison_of_comp_eqOn`).
+sums in both directions ({forward}`MeasureTheory.tsum_fiber_comparison_of_comp_eqOn`).
 -/
 
 public section

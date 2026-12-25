@@ -10,20 +10,23 @@ public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of functions with a rescaled polynomial-decay majorant
 
-On a finite-dimensional real normed space `E` of dimension `d` with an additive Haar measure `μ`,
-the function `w ↦ (1 + ‖w‖) ^ (-(d + 1))` is integrable. Translating it to the centre `x₀` and
-dilating it to the scale `R > 0` multiplies its integral by `R ^ d`. Hence a function bounded by
-`D (1 + ‖x₀ - w‖ / R) ^ (-(d + 1))` has lower integral at most `D R ^ d ∫ (1 + ‖w‖) ^ (-(d + 1))`.
-This is the form in which row and column bounds for Schur's test are obtained from off-diagonal
-decay of an integral kernel at scale `R`.
+On a finite-dimensional real normed space $`E` of dimension $`d` with an additive Haar measure
+$`\mu`, the function $`w \mapsto (1 + \|w\|)^{-(d + 1)}` is integrable. Translating it to the centre
+$`x_0` and dilating it to the scale $`R > 0` multiplies its integral by $`R^d`. Hence a function
+bounded by $`D (1 + \|x_0 - w\| / R)^{-(d + 1)}` has lower integral at most
+$`D R^d \int (1 + \|w\|)^{-(d + 1)}`. This is the form in which row and column bounds for Schur's
+test are obtained from off-diagonal decay of an integral kernel at scale $`R`.
 
 ## Main declarations
 
-* `TauCeti.lintegral_le_of_le_inv_one_add_norm_div_pow`: the bound above.
+* {forward}`TauCeti.lintegral_le_of_le_inv_one_add_norm_div_pow`: the bound above.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- A function bounded by `D (1 + ‖x₀ - w‖ / R) ^ (-(d + 1))`, where `d` is the dimension, has
-lower integral at most `D R ^ d ∫ (1 + ‖w‖) ^ (-(d + 1)) dw`. -/
+/-- A function bounded by $`D (1 + \|x_0 - w\| / R)^{-(d + 1)}`, where $`d` is the dimension, has
+lower integral at most $`D R^d \int (1 + \|w\|)^{-(d + 1)} \, dw`. -/
 theorem lintegral_le_of_le_inv_one_add_norm_div_pow {R D : ℝ} (hR : 0 < R) (hD : 0 ≤ D) (x₀ : E)
     {f : E → ℝ≥0∞}
     (hf : ∀ w, f w ≤ ENNReal.ofReal (D * ((1 + ‖x₀ - w‖ / R) ^ (finrank ℝ E + 1))⁻¹)) :

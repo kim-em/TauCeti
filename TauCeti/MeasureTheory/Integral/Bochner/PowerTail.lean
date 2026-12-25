@@ -11,20 +11,27 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+
 /-!
 # Tail bounds from finite second moments
 
 An almost-everywhere bound on the Euclidean norm of a finite family by an integrable
 function controls the sum of the integrals of the individual norms. For an inverse-power
 bound on a positive half-line, this gives an explicit bound on the sum of the tail
-integrals with logarithmic weight `dt / t`. This estimate passes from a pointwise second
+integrals with logarithmic weight $`dt / t`. This estimate passes from a pointwise second
 moment of twisted theta series to a first moment of their tail integrals.
 
 ## References
 
-* The tail averaging step of `New.sum_thetaTailIntegral_le` in
-  `grh/src/Lib/Analytic/QuadraticTwist.lean` of <https://github.com/lsernau/grh-lean>
-  (revision `72fead102f663d5c7a407964a13dc0cf9d977207`).
+* The tail averaging step of [New.sum_thetaTailIntegral_le][QuadraticTwist-615] in
+  [grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
+  {url}`https://github.com/lsernau/grh-lean` (revision
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[QuadraticTwist-615]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L615
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,9 +65,9 @@ theorem Integrable.sum_integral_norm_le_of_sqrt_sum_sq_le {α ι E : Type*} [Mea
   simp only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one, sq_abs] at hCS
   exact hCS.trans (mul_le_mul_of_nonneg_left hx (Real.sqrt_nonneg _))
 
-/-- If the sum of the squared norms of a finite family is at most `C t⁻²ᵟ` above a positive
-cutoff `r`, the sum of the norm tails with weight `dt / t` is at most
-`√(#s) √C r⁻ᵟ / δ`, for `δ > 0`. -/
+/-- If the sum of the squared norms of a finite family is at most $`C t^{-2\delta}` above a positive
+cutoff {lean}`r`, the sum of the norm tails with weight $`dt / t` is at most
+$`\sqrt{\#s} \sqrt{C} r^{-\delta} / \delta`, for $`\delta > 0`. -/
 theorem sum_setIntegral_norm_div_le_of_sum_sq_le {ι E : Type*} [Norm E]
     {s : Finset ι} {f : ι → ℝ → E} {r δ C : ℝ} (hr : 0 < r) (hδ : 0 < δ)
     (hbound : ∀ᵐ t ∂volume.restrict (Ioi r), ∑ i ∈ s, ‖f i t‖ ^ 2 ≤ C * t ^ (-2 * δ)) :

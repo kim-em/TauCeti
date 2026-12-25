@@ -13,50 +13,58 @@ import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral operators with continuous kernels on spaces of continuous functions
 
-Let `G` be a compact space with a finite measure `μ` for which open sets are measurable, and let
-`k` be a continuous kernel on `G × G` with values in `𝕜 = ℝ` or `ℂ`. The integral operator
-`(A φ)(x) = ∫ k(x, y) φ(y) dμ(y)` is a bounded operator on `C(G, 𝕜)` with the sup norm. Its norm
-is `‖A‖ = sup_x ∫ |k(x, y)| dμ(y)`, and it is a compact operator. These are the operators of
-Fredholm's integral equations of the second kind `φ - A φ = f` with continuous kernels: their
-compactness is what makes the Riesz–Fredholm theory apply to them.
+Let $`G` be a compact space with a finite measure $`\mu` for which open sets are measurable, and let
+$`k` be a continuous kernel on $`G \times G` with values in $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. The integral operator $`(A \varphi)(x) = \int k(x, y)\, \varphi(y)\, d\mu(y)` is a
+bounded operator on $`C(G, \mathbb{k})` with the sup norm. Its norm is
+$`\|A\| = \sup_x \int |k(x, y)|\, d\mu(y)`, and it is a compact operator. These are the operators of
+Fredholm's integral equations of the second kind $`\varphi - A \varphi = f` with continuous kernels:
+their compactness is what makes the Riesz–Fredholm theory apply to them.
 
 ## Main definitions
 
-* `TauCeti.IsKernelOperator μ k A`: `A` is the integral operator with kernel `k` against `μ`, that
-  is `A φ x = ∫ k x y * φ y ∂μ` for all continuous `φ` and all `x`.
-* `TauCeti.kernelOperator μ k`: the integral operator of a continuous kernel `k : C(G × G, 𝕜)`.
+* {forward}`TauCeti.IsKernelOperator` μ k A: $`A` is the integral operator with kernel $`k` against
+  $`\mu`, that is $`(A \varphi)(x) = \int k(x, y)\, \varphi(y)\, d\mu(y)` for all continuous
+  $`\varphi` and all $`x`.
+* {forward}`TauCeti.kernelOperator` μ k: the integral operator of a continuous kernel
+  $`k : C(G \times G, \mathbb{k})`.
 
 ## Main results
 
-* `TauCeti.IsKernelOperator.unique`: an operator is determined by its kernel.
-* `TauCeti.IsKernelOperator.apply_eq_zero_of_ae_eq_zero`: an integral operator vanishes on the
-  functions that vanish `μ`-almost everywhere.
-* `TauCeti.isKernelOperator_iff_eq_kernelOperator`: an operator has the continuous kernel `k`
-  exactly when it is `kernelOperator μ k`.
-* `TauCeti.exists_norm_le_one_integral_norm_sub_le_norm_integral`: for each point `x`, test
-  functions of sup norm at most `1` bring `‖∫ k(x, y) ψ(y) dμ(y)‖` arbitrarily close to
-  `∫ |k(x, y)| dμ(y)`.
-* `TauCeti.norm_kernelOperator`: `‖kernelOperator μ k‖ = ⨆ x, ∫ y, ‖k (x, y)‖ ∂μ`.
-* `TauCeti.exists_isKernelOperator_of_continuous`: every continuous kernel is the kernel of an
-  operator on `C(G, 𝕜)`, with the norm above.
-* `TauCeti.isCompactOperator_of_continuousKernel`: an integral operator with a continuous kernel
-  is compact.
-* `TauCeti.exists_isCompactOperator_of_tendsto_integral_norm_sub`: a kernel whose sections are
-  approximated in `L¹(μ)`, uniformly in `x`, by continuous kernels is the kernel of a compact
-  operator, the limit in operator norm of the operators of the continuous kernels.
+* {forward}`TauCeti.IsKernelOperator.unique`: an operator is determined by its kernel.
+* {forward}`TauCeti.IsKernelOperator.apply_eq_zero_of_ae_eq_zero`: an integral operator vanishes on
+  the functions that vanish $`\mu`-almost everywhere.
+* {forward}`TauCeti.isKernelOperator_iff_eq_kernelOperator`: an operator has the continuous kernel
+  $`k` exactly when it is {forward}`TauCeti.kernelOperator` μ k.
+* {forward}`TauCeti.exists_norm_le_one_integral_norm_sub_le_norm_integral`: for each point $`x`,
+  test functions of sup norm at most $`1` bring $`\left\|\int k(x, y)\, \psi(y)\, d\mu(y)\right\|`
+  arbitrarily close to $`\int |k(x, y)|\, d\mu(y)`.
+* {forward}`TauCeti.norm_kernelOperator`:
+  $`\|\operatorname{kernelOperator}(\mu, k)\| = \sup_x \int \|k(x, y)\|\, d\mu(y)`.
+* {forward}`TauCeti.exists_isKernelOperator_of_continuous`: every continuous kernel is the kernel of
+  an operator on $`C(G, \mathbb{k})`, with the norm above.
+* {forward}`TauCeti.isCompactOperator_of_continuousKernel`: an integral operator with a continuous
+  kernel is compact.
+* {forward}`TauCeti.exists_isCompactOperator_of_tendsto_integral_norm_sub`: a kernel whose sections
+  are approximated in $`L^1(\mu)`, uniformly in $`x`, by continuous kernels is the kernel of a
+  compact operator, the limit in operator norm of the operators of the continuous kernels.
 
-The lower bound for the norm tests the operator at a point `x` on the continuous functions
-`y ↦ conj k(x, y) / max (|k(x, y)|, ε)`, which have sup norm at most `1`, and lets `ε → 0`; no
-regularity of `μ` is needed. Compactness is the Arzelà–Ascoli theorem: the image of the unit
-ball is bounded and equicontinuous because `x ↦ k(x, ·)` is continuous for the sup norm.
+The lower bound for the norm tests the operator at a point $`x` on the continuous functions
+$`y \mapsto \overline{k(x, y)} / \max(|k(x, y)|, \varepsilon)`, which have sup norm at most $`1`,
+and lets $`\varepsilon \to 0`; no regularity of $`\mu` is needed. Compactness is the Arzelà–Ascoli
+theorem: the image of the unit ball is bounded and equicontinuous because $`x \mapsto k(x, \cdot)`
+is continuous for the sup norm.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer 2014, Theorem 2.13 (the norm),
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer 2014, Theorem 2.13 (the norm),
   Theorem 2.27 (compactness) and the proof of Theorem 2.29 (approximation by continuous kernels).
 -/
 
@@ -71,12 +79,13 @@ namespace TauCeti
 
 variable {𝕜 G : Type*} [RCLike 𝕜] [TopologicalSpace G] [MeasurableSpace G]
 
-/-- An operator `A` on `C(G, 𝕜)` is the *integral operator with kernel `k`* against the measure
-`μ` when `A φ x = ∫ k x y * φ y ∂μ` for every continuous `φ` and every `x`. -/
+/-- An operator {lean}`A` on $`C(G, \mathbb{k})` is the _integral operator with kernel {lean}`k`_
+against the measure {lean}`μ` when $`(A \varphi)(x) = \int k(x, y)\, \varphi(y)\, d\mu(y)` for every
+continuous $`\varphi` and every $`x`. -/
 def IsKernelOperator (μ : Measure G) (k : G → G → 𝕜) (A : C(G, 𝕜) →L[𝕜] C(G, 𝕜)) : Prop :=
   ∀ (φ : C(G, 𝕜)) (x : G), A φ x = ∫ y, k x y * φ y ∂μ
 
-/-- Unfolding lemma for `IsKernelOperator`. -/
+/-- Unfolding lemma for {name}`IsKernelOperator`. -/
 theorem isKernelOperator_iff {μ : Measure G} {k : G → G → 𝕜} {A : C(G, 𝕜) →L[𝕜] C(G, 𝕜)} :
     IsKernelOperator μ k A ↔ ∀ (φ : C(G, 𝕜)) (x : G), A φ x = ∫ y, k x y * φ y ∂μ :=
   Iff.rfl
@@ -87,8 +96,8 @@ theorem IsKernelOperator.unique {μ : Measure G} {k : G → G → 𝕜} {A B : C
   ext φ x
   rw [hA, hB]
 
-/-- An integral operator only sees its argument up to equality `μ`-almost everywhere: it sends a
-continuous function vanishing `μ`-almost everywhere to `0`. -/
+/-- An integral operator only sees its argument up to equality {lean}`μ`-almost everywhere: it sends
+a continuous function vanishing {lean}`μ`-almost everywhere to $`0`. -/
 theorem IsKernelOperator.apply_eq_zero_of_ae_eq_zero {μ : Measure G} {k : G → G → 𝕜}
     {A : C(G, 𝕜) →L[𝕜] C(G, 𝕜)} (hA : IsKernelOperator μ k A) {φ : C(G, 𝕜)}
     (hφ : ⇑φ =ᵐ[μ] 0) : A φ = 0 := by
@@ -98,8 +107,8 @@ theorem IsKernelOperator.apply_eq_zero_of_ae_eq_zero {μ : Measure G} {k : G →
 
 variable [CompactSpace G] [OpensMeasurableSpace G] (μ : Measure G) [IsFiniteMeasure μ]
 
-/-- The integral operator `φ ↦ (x ↦ ∫ k (x, y) * φ y ∂μ)` of a continuous kernel `k` on
-`C(G, 𝕜)`. -/
+/-- The integral operator {lean}`fun φ : C(G, 𝕜) ↦ (fun x ↦ ∫ y, k (x, y) * φ y ∂μ)` of a continuous
+kernel {lean}`k` on $`C(G, \mathbb{k})`. -/
 def kernelOperator (k : C(G × G, 𝕜)) : C(G, 𝕜) →L[𝕜] C(G, 𝕜) :=
   LinearMap.mkContinuous
     { toFun φ := ⟨fun x ↦ ∫ y, k (x, y) * φ y ∂μ,
@@ -118,26 +127,28 @@ def kernelOperator (k : C(G × G, 𝕜)) : C(G, 𝕜) →L[𝕜] C(G, 𝕜) :=
         (f := fun y ↦ k (x, y) * φ y) <| ae_of_all μ fun y ↦ (norm_mul_le _ _).trans <|
           mul_le_mul (k.norm_coe_le_norm _) (φ.norm_coe_le_norm y) (norm_nonneg _) (norm_nonneg _)
 
-/-- The value of `kernelOperator μ k φ` at `x` is `∫ k (x, y) * φ y ∂μ`. -/
+/-- The value of {lean}`kernelOperator μ k φ` at {lean}`x` is {lean}`∫ y, k (x, y) * φ y ∂μ`. -/
 @[simp]
 theorem kernelOperator_apply (k : C(G × G, 𝕜)) (φ : C(G, 𝕜)) (x : G) :
     kernelOperator μ k φ x = ∫ y, k (x, y) * φ y ∂μ :=
   (rfl)
 
-/-- `kernelOperator μ k` is the integral operator with kernel `k`. -/
+/-- {lean}`kernelOperator μ k` is the integral operator with kernel {lean}`k`. -/
 @[simp]
 theorem isKernelOperator_kernelOperator (k : C(G × G, 𝕜)) :
     IsKernelOperator μ (fun x y ↦ k (x, y)) (kernelOperator μ k) :=
   fun φ x ↦ kernelOperator_apply μ k φ x
 
-/-- An operator has the continuous kernel `k` exactly when it is `kernelOperator μ k`. -/
+/-- An operator has the continuous kernel {lean}`k` exactly when it is {lean}`kernelOperator μ k`.
+-/
 theorem isKernelOperator_iff_eq_kernelOperator {k : C(G × G, 𝕜)} {A : C(G, 𝕜) →L[𝕜] C(G, 𝕜)} :
     IsKernelOperator μ (fun x y ↦ k (x, y)) A ↔ A = kernelOperator μ k :=
   ⟨fun hA ↦ hA.unique (isKernelOperator_kernelOperator μ k),
     fun h ↦ h ▸ isKernelOperator_kernelOperator μ k⟩
 
-/-- **Norming test functions.** For a continuous kernel `k`, a point `x` and `δ > 0` there is a
-continuous `ψ` with `‖ψ‖ ≤ 1` and `∫ |k(x, y)| dμ(y) - δ ≤ ‖∫ k(x, y) ψ(y) dμ(y)‖`. -/
+/-- *Norming test functions.* For a continuous kernel {lean}`k`, a point {lean}`x` and $`\delta > 0`
+there is a continuous $`\psi` with $`\|\psi\| \le 1` and
+$`\int |k(x, y)|\, d\mu(y) - \delta \le \left\|\int k(x, y)\, \psi(y)\, d\mu(y)\right\|`. -/
 theorem exists_norm_le_one_integral_norm_sub_le_norm_integral (k : C(G × G, 𝕜)) (x : G)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ ψ : C(G, 𝕜), ‖ψ‖ ≤ 1 ∧ ∫ y, ‖k (x, y)‖ ∂μ - δ ≤ ‖∫ y, k (x, y) * ψ y ∂μ‖ := by
@@ -185,8 +196,8 @@ theorem exists_norm_le_one_integral_norm_sub_le_norm_integral (k : C(G × G, �
     nlinarith [measureReal_nonneg (μ := μ) (s := univ)]
   exact ⟨ψ, hψ, by linarith⟩
 
-/-- The integral of `|k(x, ·)|` at any point `x` is a lower bound for the norm of the integral
-operator. -/
+/-- The integral of $`|k(x, \cdot)|` at any point {lean}`x` is a lower bound for the norm of the
+integral operator. -/
 private theorem integral_norm_le_norm_kernelOperator (k : C(G × G, 𝕜)) (x : G) :
     ∫ y, ‖k (x, y)‖ ∂μ ≤ ‖kernelOperator μ k‖ := by
   refine le_of_forall_pos_le_add fun δ hδ ↦ ?_
@@ -197,8 +208,9 @@ private theorem integral_norm_le_norm_kernelOperator (k : C(G × G, 𝕜)) (x : 
     _ ≤ ‖kernelOperator μ k‖ := (kernelOperator μ k).unit_le_opNorm ψ hψ
   linarith
 
-/-- **The norm of an integral operator with a continuous kernel** is
-`‖A‖ = sup_x ∫ |k(x, y)| dμ(y)` (Kress, Theorem 2.13). On an empty space both sides are `0`. -/
+/-- *The norm of an integral operator with a continuous kernel* is
+$`\|A\| = \sup_x \int |k(x, y)|\, d\mu(y)` (Kress, Theorem 2.13). On an empty space both sides are
+$`0`. -/
 theorem norm_kernelOperator (k : C(G × G, 𝕜)) :
     ‖kernelOperator μ k‖ = ⨆ x, ∫ y, ‖k (x, y)‖ ∂μ := by
   have hcont : Continuous fun x ↦ ∫ y, ‖k (x, y)‖ ∂μ :=
@@ -221,15 +233,16 @@ theorem norm_kernelOperator (k : C(G × G, 𝕜)) :
     _ ≤ (⨆ x, ∫ y, ‖k (x, y)‖ ∂μ) * ‖φ‖ :=
         mul_le_mul_of_nonneg_right (le_ciSup hbdd x) (norm_nonneg _)
 
-/-- **Continuous kernels define integral operators** (Kress, Theorem 2.13): a continuous kernel
-`k` on a compact space with a finite measure is the kernel of an operator `A` on `C(G, 𝕜)`, and
-`‖A‖ = sup_x ∫ |k(x, y)| dμ(y)`. The operator is `kernelOperator μ k`. -/
+/-- *Continuous kernels define integral operators* (Kress, Theorem 2.13): a continuous kernel
+{lean}`k` on a compact space with a finite measure is the kernel of an operator $`A` on
+$`C(G, \mathbb{k})`, and $`\|A\| = \sup_x \int |k(x, y)|\, d\mu(y)`. The operator is
+{lean}`kernelOperator μ k`. -/
 theorem exists_isKernelOperator_of_continuous (k : C(G × G, 𝕜)) :
     ∃ A : C(G, 𝕜) →L[𝕜] C(G, 𝕜), IsKernelOperator μ (fun x y ↦ k (x, y)) A ∧
       ‖A‖ = ⨆ x, ∫ y, ‖k (x, y)‖ ∂μ :=
   ⟨kernelOperator μ k, isKernelOperator_kernelOperator μ k, norm_kernelOperator μ k⟩
 
-/-- **Integral operators with continuous kernels are compact** (Kress, Theorem 2.27). -/
+/-- *Integral operators with continuous kernels are compact* (Kress, Theorem 2.27). -/
 theorem isCompactOperator_of_continuousKernel (k : C(G × G, 𝕜)) {A : C(G, 𝕜) →L[𝕜] C(G, 𝕜)}
     (hA : IsKernelOperator μ (fun x y ↦ k (x, y)) A) : IsCompactOperator A := by
   obtain rfl := (isKernelOperator_iff_eq_kernelOperator μ).1 hA
@@ -260,11 +273,12 @@ theorem isCompactOperator_of_continuousKernel (k : C(G × G, 𝕜)) {A : C(G, �
     rw [dist_eq_norm, ← sub_mul, dist_eq_norm (k.curry x₀)]
     exact (norm_mul_le _ _).trans (mul_le_of_le_one_right dist_nonneg hφ)
 
-/-- **Kernels approximable by continuous kernels define compact operators.** Let `k` be a kernel
-with integrable sections `k x`, and let `kₙ` be continuous kernels with
-`∫ |k(x, y) - kₙ(x, y)| dμ(y) ≤ εₙ` for every `x`, where `εₙ → 0`. Then `k` is the kernel of a
-compact operator `A` on `C(G, 𝕜)`, and the integral operators of the `kₙ` converge to `A` in
-operator norm. -/
+/-- *Kernels approximable by continuous kernels define compact operators.* Let {lean}`k` be a kernel
+with integrable sections $`k(x, \cdot)`, and let {lean}`kₙ` be continuous kernels with
+$`\int |k(x, y) - k_n(x, y)|\, d\mu(y) \le \varepsilon_n` for every $`x`, where
+$`\varepsilon_n \to 0`. Then {lean}`k` is the kernel of a compact operator $`A` on
+$`C(G, \mathbb{k})`, and the integral operators of the {lean}`kₙ` converge to $`A` in operator norm.
+-/
 theorem exists_isCompactOperator_of_tendsto_integral_norm_sub (k : G → G → 𝕜)
     (hk : ∀ x, Integrable (k x) μ) (kₙ : ℕ → C(G × G, 𝕜)) {ε : ℕ → ℝ}
     (hε : Tendsto ε atTop (𝓝 0)) (hkₙ : ∀ n x, ∫ y, ‖k x y - kₙ n (x, y)‖ ∂μ ≤ ε n) :

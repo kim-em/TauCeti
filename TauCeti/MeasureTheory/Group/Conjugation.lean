@@ -15,7 +15,7 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Conjugation-invariance in `Lp`, and the class functions
+# Conjugation-invariance in {name (full := MeasureTheory.Lp)}`Lp`, and the class functions
 
 Conjugation $`g \mapsto h \cdot g \cdot h^{-1}` on a group is left translation followed by right
 translation, so a measure that is invariant under both is invariant under conjugation. Normalized
@@ -25,41 +25,44 @@ condition on an almost-everywhere equivalence class.
 This file records that invariance as the two typeclasses Mathlib's machinery consumes: the
 conjugation action of {forward_lean}`ConjAct G` on $`G` is measurable and measure-preserving, so
 Mathlib's {name}`DomMulAct` action supplies an isometric action of {forward_lean}`(ConjAct G)ᵈᵐᵃ` on
-`Lp E p μ` by precomposition, $`(c \cdot f)(g) = f(h \cdot g \cdot h^{-1})`. The *class functions*
-{forward (full := TauCeti.classFunctionLp)}`classFunctionLp` are the vectors that action fixes: a
-closed submodule, since each conjugation acts by an isometry.
+$`\operatorname{Lp}(E, p, \mu)` by precomposition, $`(c \cdot f)(g) = f(h \cdot g \cdot h^{-1})`.
+The *class functions* {forward (full := TauCeti.classFunctionLp)}`classFunctionLp` are the vectors
+that action fixes: a closed submodule, since each conjugation acts by an isometry.
 
-Only conjugation-invariance, `SMulInvariantMeasure (ConjAct G) G μ`, is asked of $`\mu` for that
+Only conjugation-invariance,
+{forward_lean}`MeasureTheory.SMulInvariantMeasure (ConjAct G) G μ`, is asked of $`\mu` for that
 theory; two-sided translation invariance appears just once, as the hypothesis under which
 {forward}`TauCeti.instSMulInvariantMeasureConjAct` supplies it.
 
 The statements about the conjugation action itself (its measurability, its invariant measures and
-its action on `Lp`) need only a {name}`DivInvMonoid`, the level at which Mathlib defines that
-action; the class functions are developed over a group.
+its action on {name (full := MeasureTheory.Lp)}`Lp`) need only a {name}`DivInvMonoid`, the level at
+which Mathlib defines that action; the class functions are developed over a group.
 
-The condition is on the _class_, not on a representative, and that is the point of packaging it
-this way rather than as a pointwise slogan: pointwise conjugation-invariance of a function is not
-stable under changing it on a null set, so it does not descend to `Lp` at all.  What descends is
-{forward}`TauCeti.mem_classFunctionLp_iff_ae`, invariance up to a null set.
+The condition is on the _class_, not on a representative, and that is the point of packaging it this
+way rather than as a pointwise slogan: pointwise conjugation-invariance of a function is not stable
+under changing it on a null set, so it does not descend to {name (full := MeasureTheory.Lp)}`Lp` at
+all. What descends is {forward}`TauCeti.mem_classFunctionLp_iff_ae`, invariance up to a null set.
 
 ## Main definitions
 
-* {forward}`TauCeti.classFunctionLp`: the class functions in `Lp E p μ`, a submodule.
+* {forward}`TauCeti.classFunctionLp`: the class functions in $`\operatorname{Lp}(E, p, \mu)`, a
+  submodule.
 * {forward}`TauCeti.conjLpₗᵢ`: conjugation by a fixed element, as a linear isometric equivalence of
-  `Lp E p μ`. This is the same operation as the {forward_lean}`(ConjAct G)ᵈᵐᵃ`-action; for $`p = 2`,
-  the bundled linear isometry gives inner-product preservation through
+  $`\operatorname{Lp}(E, p, \mu)`. This is the same operation as the
+  {forward_lean}`(ConjAct G)ᵈᵐᵃ`-action; for $`p = 2`, the bundled linear isometry gives
+  inner-product preservation through
   {name (scope := "Mathlib.Analysis.InnerProductSpace.LinearMap")}`LinearIsometry.inner_map_map`.
 
 ## Main statements
 
 * {forward}`TauCeti.instMeasurableConstSMulConjAct` and
   {forward}`TauCeti.instSMulInvariantMeasureConjAct`: the two instances that unlock
-  {name}`DomMulAct`'s action on `Lp`, the second deriving conjugation-invariance from two-sided
-  translation invariance.
+  {name}`DomMulAct`'s action on {name (full := MeasureTheory.Lp)}`Lp`, the second deriving
+  conjugation-invariance from two-sided translation invariance.
 * {forward}`TauCeti.measurePreserving_conj`: conjugation preserves a conjugation-invariant measure,
   stated through the group operation.
-* {forward}`TauCeti.conjAct_smul_Lp_ae_eq`: the induced action on `Lp` is precomposition with
-  conjugation.
+* {forward}`TauCeti.conjAct_smul_Lp_ae_eq`: the induced action on
+  {name (full := MeasureTheory.Lp)}`Lp` is precomposition with conjugation.
 * {forward}`TauCeti.compMeasurePreserving_conj_eq_smul`: precomposition with conjugation is that
   action.
 * {forward}`TauCeti.mem_classFunctionLp_iff_ae`: membership read on representatives, as invariance
@@ -114,7 +117,7 @@ theorem measurePreserving_conj (μ : Measure G) [SMulInvariantMeasure (ConjAct G
 variable [SMulInvariantMeasure (ConjAct G) G μ]
 
 /-- The action of {lean}`(ConjAct G)ᵈᵐᵃ` on {lean}`Lp E p μ` is precomposition with conjugation: the
-class of {lean}`f` is sent to the class of `g ↦ f (h * g * h⁻¹)`. -/
+class of {lean}`f` is sent to the class of {lean}`fun g ↦ f (h * g * h⁻¹)`. -/
 theorem conjAct_smul_Lp_ae_eq (h : G) (f : Lp E p μ) :
     DomMulAct.mk (ConjAct.toConjAct h) • f =ᵐ[μ] fun g ↦ f (h * g * h⁻¹) := by
   simpa only [Equiv.symm_apply_apply, ConjAct.smul_def, ConjAct.ofConjAct_toConjAct] using
@@ -234,7 +237,7 @@ theorem conjLpₗᵢ_apply (h : G) (f : Lp E p μ) :
       (measurePreserving_conj μ h) f :=
   Lp.compMeasurePreservingₗᵢEquiv_apply 𝕜 _ _ _ f
 
-/-- The conjugation isometry is represented by `g ↦ f (h * g * h⁻¹)`. -/
+/-- The conjugation isometry is represented by {lean}`fun g ↦ f (h * g * h⁻¹)`. -/
 theorem coeFn_conjLpₗᵢ (h : G) (f : Lp E p μ) : conjLpₗᵢ 𝕜 h f =ᵐ[μ] fun g ↦ f (h * g * h⁻¹) :=
   Lp.coeFn_compMeasurePreservingₗᵢEquiv 𝕜 (measurePreserving_conj μ h)
     (measurePreserving_conj μ h⁻¹) _ f

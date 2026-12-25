@@ -6,30 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Group.Lattice.SpecialLinearTwo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The covolume of `SL(2, ℤ)` in `SL(2, ℝ)`
+# The covolume of $`\operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{SL}(2, \mathbb{R})`
 
-Normalize the Haar measure of `SL(2, ℝ)` as in `Matrix.SpecialLinearGroup.instMeasureSpaceSL2R`:
-the orbit map `g ↦ g • i` pushes it forward to the hyperbolic area `dx dy / y²` of `ℍ`, and the
-stabilizer `K` of `i` has mass one. In this normalization `SL(2, ℤ)` has covolume `π / 6`, half the
-area `π / 3` of the modular fundamental domain `𝒟ᵒ`: the central element `-1 ∈ SL(2, ℤ)` acts
-trivially on `ℍ` but freely on `SL(2, ℝ)`.
+Normalize the Haar measure of $`\operatorname{SL}(2, \mathbb{R})` as in
+{name}`Matrix.SpecialLinearGroup.instMeasureSpaceSL2R`: the orbit map $`g \mapsto g \cdot i` pushes
+it forward to the hyperbolic area $`dx dy / y^2` of $`\mathbb{H}`, and the stabilizer $`K` of $`i`
+has mass one. In this normalization $`\operatorname{SL}(2, \mathbb{Z})` has covolume $`\pi / 6`,
+half the area $`\pi / 3` of the modular fundamental domain $`\mathcal{D}^o`: the central element
+$`-1 \in \operatorname{SL}(2, \mathbb{Z})` acts trivially on $`\mathbb{H}` but freely on
+$`\operatorname{SL}(2, \mathbb{R})`.
 
-The proof counts. Let `D` be a fundamental domain for `SL(2, ℤ)` acting on `SL(2, ℝ)` by left
-multiplication, and `A` the preimage of `𝒟ᵒ` under the orbit map, of measure `π / 3`. Unfolding
-over `D`, `μ(A) = ∫_D #{γ : γ⁻¹ g • i ∈ 𝒟ᵒ} dg`. For almost every `g` the orbit of `g • i` meets
-`𝒟ᵒ`, and then exactly two elements `γ` qualify, `γ₀` and `-γ₀`
-(`ModularGroup.eq_one_or_neg_one_of_mem_fdo_mem_fdo`). So `μ(A) = 2 μ(D)`.
+The proof counts. Let $`D` be a fundamental domain for $`\operatorname{SL}(2, \mathbb{Z})` acting on
+$`\operatorname{SL}(2, \mathbb{R})` by left multiplication, and $`A` the preimage of
+$`\mathcal{D}^o` under the orbit map, of measure $`\pi / 3`. Unfolding over $`D`,
+$`\mu(A) = \int_D \#\{\gamma : \gamma^{-1} g \cdot i \in \mathcal{D}^o\} \, dg`. For almost every
+$`g` the orbit of $`g \cdot i` meets $`\mathcal{D}^o`, and then exactly two elements $`\gamma`
+qualify, $`\gamma_0` and $`-\gamma_0` ({name}`ModularGroup.eq_one_or_neg_one_of_mem_fdo_mem_fdo`).
+So $`\mu(A) = 2 \mu(D)`.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.two_mul_volume_of_isFundamentalDomain`: every fundamental domain `D`
-  of the left action of `SL(2, ℤ)` on `SL(2, ℝ)` has `2 μ(D) = π / 3`.
-* `Matrix.SpecialLinearGroup.covolume_range_map_intCast`: the covolume of the left action is
-  `π / 6`.
-* `Matrix.SpecialLinearGroup.covolume_op_range_map_intCast`: so is the covolume of the right
-  action `g ↦ g γ`, the covolume of the lattice `SL(2, ℤ)` (`Subgroup.IsLattice`).
+* {forward}`Matrix.SpecialLinearGroup.two_mul_volume_of_isFundamentalDomain`: every fundamental
+  domain $`D` of the left action of $`\operatorname{SL}(2, \mathbb{Z})` on
+  $`\operatorname{SL}(2, \mathbb{R})` has $`2 \mu(D) = \pi / 3`.
+* {forward}`Matrix.SpecialLinearGroup.covolume_range_map_intCast`: the covolume of the left action
+  is $`\pi / 6`.
+* {forward}`Matrix.SpecialLinearGroup.covolume_op_range_map_intCast`: so is the covolume of the
+  right action $`g \mapsto g \gamma`, the covolume of the lattice
+  $`\operatorname{SL}(2, \mathbb{Z})` ({name}`Subgroup.IsLattice`).
 
 ## References
 
@@ -45,8 +54,10 @@ open scoped MatrixGroups ENNReal Pointwise Real
 
 namespace Matrix.SpecialLinearGroup
 
-/-- **Two elements bring a point into `𝒟ᵒ`.** If `γ₀ • w ∈ 𝒟ᵒ`, then exactly two elements `γ` of
-the image of `SL(2, ℤ)` in `SL(2, ℝ)` have `γ⁻¹ • w ∈ 𝒟ᵒ`, namely `γ₀⁻¹` and `-γ₀⁻¹`. -/
+/-- *Two elements bring a point into $`\mathcal{D}^o`.* If $`\gamma_0 \cdot w \in \mathcal{D}^o`,
+then exactly two elements $`\gamma` of the image of $`\operatorname{SL}(2, \mathbb{Z})` in
+$`\operatorname{SL}(2, \mathbb{R})` have $`\gamma^{-1} \cdot w \in \mathcal{D}^o`, namely
+$`\gamma_0^{-1}` and $`-\gamma_0^{-1}`. -/
 private theorem tsum_indicator_eq_two {w : ℍ} {γ₀ : SL(2, ℤ)} (h : γ₀ • w ∈ ModularGroup.fdo) :
     ∑' γ : (map (Int.castRingHom ℝ) : SL(2, ℤ) →* SL(2, ℝ)).range,
       (ModularGroup.fdo : Set ℍ).indicator (1 : ℍ → ℝ≥0∞) ((γ : SL(2, ℝ))⁻¹ • w) = 2 := by
@@ -79,8 +90,9 @@ private theorem tsum_indicator_eq_two {w : ℍ} {γ₀ : SL(2, ℤ)} (h : γ₀ 
       exact Or.inr (by simpa [neg_eq_iff_eq_neg] using mul_eq_one_iff_inv_eq.mp this)
   rcases hδ'' with rfl | rfl <;> simp [a, b] at hγ
 
-/-- **Every fundamental domain of `SL(2, ℤ)` has measure `π / 6`.** If `D` is a fundamental domain
-for `SL(2, ℤ)` acting on `SL(2, ℝ)` by left multiplication, then `2 μ(D) = π / 3`, the area of
+/-- *Every fundamental domain of $`\operatorname{SL}(2, \mathbb{Z})` has measure $`\pi / 6`.* If
+{lean}`D` is a fundamental domain for $`\operatorname{SL}(2, \mathbb{Z})` acting on
+$`\operatorname{SL}(2, \mathbb{R})` by left multiplication, then $`2 \mu(D) = \pi / 3`, the area of
 the modular fundamental domain. -/
 theorem two_mul_volume_of_isFundamentalDomain {D : Set SL(2, ℝ)}
     (hD : IsFundamentalDomain (map (Int.castRingHom ℝ) : SL(2, ℤ) →* SL(2, ℝ)).range D volume) :
@@ -103,7 +115,8 @@ theorem two_mul_volume_of_isFundamentalDomain {D : Set SL(2, ℝ)}
   -- `A.indicator 1` is `𝒟ᵒ.indicator 1` composed with the orbit map
   exact (indicator_comp_right (· • I)).symm
 
-/-- **The covolume of `SL(2, ℤ)` acting on `SL(2, ℝ)` by left multiplication** is `π / 6`. -/
+/-- *The covolume of $`\operatorname{SL}(2, \mathbb{Z})` acting on
+$`\operatorname{SL}(2, \mathbb{R})` by left multiplication* is $`\pi / 6`. -/
 theorem covolume_range_map_intCast :
     covolume (map (Int.castRingHom ℝ) : SL(2, ℤ) →* SL(2, ℝ)).range SL(2, ℝ) =
       ENNReal.ofReal (π / 6) := by
@@ -117,9 +130,10 @@ theorem covolume_range_map_intCast :
   rw [h6] at h
   exact (ENNReal.mul_right_inj two_ne_zero ENNReal.ofNat_ne_top).1 h
 
-/-- **The covolume of the lattice `SL(2, ℤ)` in `SL(2, ℝ)`** is `π / 6`: the covolume of its right
-action `g ↦ g γ`, in the normalization of the Haar measure for which the orbit map `g ↦ g • i`
-pushes it forward to the hyperbolic area. -/
+/-- *The covolume of the lattice $`\operatorname{SL}(2, \mathbb{Z})` in
+$`\operatorname{SL}(2, \mathbb{R})`* is $`\pi / 6`: the covolume of its right action
+$`g \mapsto g \gamma`, in the normalization of the Haar measure for which the orbit map
+$`g \mapsto g \cdot i` pushes it forward to the hyperbolic area. -/
 theorem covolume_op_range_map_intCast :
     covolume (map (Int.castRingHom ℝ) : SL(2, ℤ) →* SL(2, ℝ)).range.op SL(2, ℝ) =
       ENNReal.ofReal (π / 6) := by

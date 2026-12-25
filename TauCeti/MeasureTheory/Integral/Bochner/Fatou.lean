@@ -8,23 +8,26 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.OuterMeasure.AE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fatou's lemma for real integrals
 
 An almost everywhere limit along a countably generated filter of eventually nonnegative,
-integrable functions whose integrals are frequently at most `D` is integrable, with integral
-at most `D`. No dominating function is needed, so integrability of the limit is a conclusion.
+integrable functions whose integrals are frequently at most $`D` is integrable, with integral
+at most $`D`. No dominating function is needed, so integrability of the limit is a conclusion.
 
 ## Main results
 
-* `TauCeti.lintegral_ofReal_le_of_tendsto_of_integral_le`: the lower-integral bound.
-* `TauCeti.integrable_of_tendsto_of_integral_le`: integrability of the limit.
-* `TauCeti.integral_le_of_tendsto_of_integral_le`: the real-integral bound.
-* `TauCeti.integrableOn_and_setIntegral_le_of_tendsto`: Fatou's lemma along domains. For
-  nonnegative functions `Fᵢ` integrable on domains `Uᵢ` that eventually contain almost every point
-  of `s`, with `∫_{Uᵢ} Fᵢ` frequently at most `D`, the limit on `s` is integrable on `s` with
-  integral at most `D`.
+* {forward}`TauCeti.lintegral_ofReal_le_of_tendsto_of_integral_le`: the lower-integral bound.
+* {forward}`TauCeti.integrable_of_tendsto_of_integral_le`: integrability of the limit.
+* {forward}`TauCeti.integral_le_of_tendsto_of_integral_le`: the real-integral bound.
+* {forward}`TauCeti.integrableOn_and_setIntegral_le_of_tendsto`: Fatou's lemma along domains. For
+  nonnegative functions $`F_i` integrable on domains $`U_i` that eventually contain almost every
+  point of $`s`, with $`\int_{U_i} F_i` frequently at most $`D`, the limit on $`s` is integrable on
+  $`s` with integral at most $`D`.
 -/
 
 public section
@@ -39,7 +42,7 @@ variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {l : Filter ι}
 
 /-- Fatou's lemma for lower integrals: an almost everywhere limit along a countably generated
 filter of eventually nonnegative, integrable real functions whose integrals are frequently at
-most `D` has lower integral at most `ENNReal.ofReal D`. -/
+most {lean}`D` has lower integral at most {lean}`ENNReal.ofReal D`. -/
 theorem lintegral_ofReal_le_of_tendsto_of_integral_le (hF : ∀ᶠ i in l, Integrable (F i) μ)
     (hF₀ : ∀ᶠ i in l, 0 ≤ᵐ[μ] F i)
     (hlim : ∀ᵐ x ∂μ, Tendsto (fun i ↦ F i x) l (𝓝 (G x)))
@@ -56,9 +59,9 @@ theorem lintegral_ofReal_le_of_tendsto_of_integral_le (hF : ∀ᶠ i in l, Integ
         rw [← ofReal_integral_eq_lintegral_ofReal (h n).2.1 (h n).2.2]
         exact ENNReal.ofReal_le_ofReal (h n).1
 
-/-- **Fatou's lemma for real integrals**, integrability: an almost everywhere limit along a
+/-- *Fatou's lemma for real integrals*, integrability: an almost everywhere limit along a
 countably generated filter of eventually nonnegative, integrable functions whose integrals are
-frequently at most `D` is integrable. -/
+frequently at most {lean}`D` is integrable. -/
 theorem integrable_of_tendsto_of_integral_le (hF : ∀ᶠ i in l, Integrable (F i) μ)
     (hF₀ : ∀ᶠ i in l, 0 ≤ᵐ[μ] F i)
     (hlim : ∀ᵐ x ∂μ, Tendsto (fun i ↦ F i x) l (𝓝 (G x)))
@@ -73,9 +76,9 @@ theorem integrable_of_tendsto_of_integral_le (hF : ∀ᶠ i in l, Integrable (F 
       (lintegral_ofReal_le_of_tendsto_of_integral_le hF hF₀ hlim hD).trans_lt
         ENNReal.ofReal_lt_top⟩
 
-/-- **Fatou's lemma for real integrals**, integral bound: an almost everywhere limit along a
+/-- *Fatou's lemma for real integrals*, integral bound: an almost everywhere limit along a
 countably generated filter of eventually nonnegative, integrable functions whose integrals are
-frequently at most `D` has integral at most `D`. -/
+frequently at most {lean}`D` has integral at most {lean}`D`. -/
 theorem integral_le_of_tendsto_of_integral_le (hF : ∀ᶠ i in l, Integrable (F i) μ)
     (hF₀ : ∀ᶠ i in l, 0 ≤ᵐ[μ] F i)
     (hlim : ∀ᵐ x ∂μ, Tendsto (fun i ↦ F i x) l (𝓝 (G x)))
@@ -89,11 +92,12 @@ theorem integral_le_of_tendsto_of_integral_le (hF : ∀ᶠ i in l, Integrable (F
   exact ENNReal.toReal_le_of_le_ofReal ((integral_nonneg_of_ae hi₀).trans hiD)
     (lintegral_ofReal_le_of_tendsto_of_integral_le hF hF₀ hlim hD)
 
-/-- **Fatou's lemma along domains.** Let `Fᵢ` be eventually almost everywhere nonnegative and
-integrable on measurable sets `Uᵢ` along a countably generated filter, with `∫_{Uᵢ} Fᵢ` frequently
-at most `D`, and let almost every point of `s` eventually lie in `Uᵢ`, with `Fᵢ` converging to `G`
-there. Then `G` is integrable on `s` and `∫_s G ≤ D`. Nothing is assumed of `Fᵢ` off `Uᵢ`: this is
-Fatou's lemma on `s` for the `Fᵢ` extended by zero off `Uᵢ`. -/
+/-- *Fatou's lemma along domains.* Let $`F_i` be eventually almost everywhere nonnegative and
+integrable on measurable sets $`U_i` along a countably generated filter, with $`\int_{U_i} F_i`
+frequently at most {lean}`D`, and let almost every point of {lean}`s` eventually lie in $`U_i`, with
+$`F_i` converging to {lean}`G` there. Then {lean}`G` is integrable on {lean}`s` and
+$`\int_s G \le D`. Nothing is assumed of $`F_i` off $`U_i`: this is Fatou's lemma on {lean}`s` for
+the $`F_i` extended by zero off $`U_i`. -/
 theorem integrableOn_and_setIntegral_le_of_tendsto {U : ι → Set α} {s : Set α}
     (hU : ∀ᶠ i in l, MeasurableSet (U i)) (hF : ∀ᶠ i in l, IntegrableOn (F i) (U i) μ)
     (hF₀ : ∀ᶠ i in l, 0 ≤ᵐ[μ.restrict (U i)] F i) (hD : ∃ᶠ i in l, ∫ x in U i, F i x ∂μ ≤ D)

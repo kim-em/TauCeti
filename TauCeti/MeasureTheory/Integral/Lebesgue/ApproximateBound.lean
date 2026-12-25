@@ -7,21 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions approximately bounded by functions of vanishing integral
 
-Let `f i : α → ℝ≥0∞` have Lebesgue integrals tending to zero along a filter, and let `g` be
-bounded by `f i + ε` almost everywhere for eventually all `i`, for each `ε > 0`. On a finite
-measure space, `g` then has zero integral: its integral is at most `∫⁻ f i + ε μ(α)` for each `ε`.
+Let $`f i : \alpha \to \mathbb{R}\ge0\infty` have Lebesgue integrals tending to zero along a filter,
+and let $`g` be bounded by $`f i + \varepsilon` almost everywhere for eventually all $`i`, for each
+$`\varepsilon > 0`. On a finite measure space, $`g` then has zero integral: its integral is at most
+`∫⁻ f i + ε μ(α)` for each $`\varepsilon`.
 
-This applies to a uniform limit `g` of functions bounded by `f i`, for instance to the norm of a
-defect that is the uniform limit of defects controlled in `L¹`.
+This applies to a uniform limit $`g` of functions bounded by `f i`, for instance to the norm of a
+defect that is the uniform limit of defects controlled in $`L^1`.
 
 ## Main statements
 
-* `TauCeti.lintegral_eq_zero_of_eventually_le_add`: a function approximately bounded by functions
-  whose integrals tend to zero has zero integral.
+* {forward}`TauCeti.lintegral_eq_zero_of_eventually_le_add`: a function approximately bounded by
+  functions whose integrals tend to zero has zero integral.
 -/
 
 public section
@@ -33,9 +37,9 @@ open scoped ENNReal NNReal
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- **Approximate bounds by functions of vanishing integral.** On a finite measure space, if
-`∫⁻ f i → 0` along a nontrivial filter and, for every `ε > 0`, eventually `g ≤ f i + ε` almost
-everywhere, then `∫⁻ g = 0`. -/
+/-- *Approximate bounds by functions of vanishing integral.* On a finite measure space, if
+`∫⁻ f i → 0` along a nontrivial filter and, for every $`\varepsilon > 0`, eventually
+$`g \le f i + \varepsilon` almost everywhere, then `∫⁻ g = 0`. -/
 theorem lintegral_eq_zero_of_eventually_le_add [IsFiniteMeasure μ] {l : Filter ι} [l.NeBot]
     {g : α → ℝ≥0∞} {f : ι → α → ℝ≥0∞} (hf : Tendsto (fun i ↦ ∫⁻ x, f i x ∂μ) l (𝓝 0))
     (h : ∀ ε : ℝ≥0, 0 < ε → ∀ᶠ i in l, ∀ᵐ x ∂μ, g x ≤ f i x + ε) :

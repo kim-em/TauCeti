@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Group.Measure
 
+set_option doc.verso true
+
 /-!
 # Invariant measures on the opposite magma
 

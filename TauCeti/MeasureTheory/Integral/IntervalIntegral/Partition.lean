@@ -8,11 +8,14 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval integrals over a prefix of a partition
 
-`Monotone.integral_eq_sum_add` splits the integral of an interval-integrable function
+{forward}`Monotone.integral_eq_sum_add` splits the integral of an interval-integrable function
 at an initial segment of a nondecreasing sequence of knots. The sum uses the indices of the
 original partition.
 -/
@@ -21,9 +24,9 @@ public section
 
 open Finset MeasureTheory TauCeti
 
-/-- For nondecreasing knots `t` and `τ ≥ tᵢ`, split the integral of an interval-integrable
-function on `[t₀, τ]` into the complete cells before `i` and the integral from `tᵢ` to `τ`.
-The endpoint can lie beyond the last knot. -/
+/-- For nondecreasing knots {lean}`t` and $`\tau \ge t_i`, split the integral of an
+interval-integrable function on $`[t_0, \tau]` into the complete cells before {lean}`i` and the
+integral from $`t_i` to {lean}`τ`. The endpoint can lie beyond the last knot. -/
 theorem Monotone.integral_eq_sum_add {N : ℕ} {t : Fin (N + 1) → ℝ} (ht : Monotone t) {i : Fin N}
     {τ : ℝ} (hτ : t i.castSucc ≤ τ) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : ℝ → E} {μ : Measure ℝ} (hf : IntervalIntegrable f μ (t 0) τ) :

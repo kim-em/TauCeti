@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Pi
 public import TauCeti.LinearAlgebra.Matrix.Determinant.WeightedStar
 
+set_option doc.verso true
+
 /-!
 # Andréief's integration identity
 
@@ -19,7 +21,7 @@ normalizes their determinantal probability density.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Lemma 3.2.3.
 -/
 
@@ -70,7 +72,7 @@ private theorem integral_prod_mul_det
     simpa only [prod_mul_distrib, mul_assoc, mul_left_comm, mul_comm] using
       (Integrable.fintype_prod (fun j ↦ hfg (σ j) (τ j))).const_mul (Perm.sign τ : 𝕜)
 
-/-- **Andréief's identity**, for an arbitrary finite index type and a sigma-finite reference
+/-- *Andréief's identity*, for an arbitrary finite index type and a sigma-finite reference
 measure. The integrability hypotheses concern the pairwise products, not the factors. -/
 theorem integral_det_mul_det
     (hfg : ∀ i j, Integrable (fun x ↦ f i x * g j x) μ) :
@@ -109,7 +111,7 @@ theorem integrable_prod_mul_norm_det_sq {u : E → 𝕜}
   exact (integrable_det_mul_det hu).congr (.of_forall (fun x ↦ Matrix.det_mul_det_weighted_star
     (Matrix.of fun i j ↦ φ i (x j)) (fun j ↦ u (x j))))
 
-/-- **Weighted Hermitian Andréief identity.** Multiplying the squared evaluation determinant
+/-- *Weighted Hermitian Andréief identity.* Multiplying the squared evaluation determinant
 by one weight per particle inserts that weight into every pairwise integral. -/
 theorem integral_prod_mul_norm_det_sq {u : E → 𝕜}
     (hu : ∀ i j, Integrable (fun x ↦ φ i x * (u x * star (φ j x))) μ) :
@@ -132,7 +134,7 @@ theorem integrable_norm_det_sq (hφ : ∀ i, MemLp (φ i) 2 μ) :
       simpa only [one_mul] using hi)
   simpa using hi.norm
 
-/-- **The partition function** of an orthonormal evaluation determinant is `n!`. -/
+/-- *The partition function* of an orthonormal evaluation determinant is $`n!`. -/
 theorem integral_norm_det_sq (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) :
     ∫ x : ι → E, ‖det (Matrix.of fun i j ↦ φ i (x j))‖ ^ 2

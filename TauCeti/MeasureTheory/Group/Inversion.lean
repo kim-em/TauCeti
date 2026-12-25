@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Group.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Precomposition with inversion on `Lp` of a group
+# Precomposition with inversion on {name (full := MeasureTheory.Lp)}`Lp` of a group
 
 A measure on a type with involutive inversion that is invariant under inversion — normalized Haar
-measure on a compact group, for instance — makes `g ↦ g⁻¹` measure preserving, so precomposition
-with it is a linear isometric equivalence of `Lp E p μ`. Inversion is an involution, so this
-equivalence is its own inverse: an element of `Lp` vanishes exactly when its inverse-translate does.
+measure on a compact group, for instance — makes $`g \mapsto g^{-1}` measure preserving, so
+precomposition with it is a linear isometric equivalence of $`\operatorname{Lp}(E, p, \mu)`.
+Inversion is an involution, so this equivalence is its own inverse: an element of
+{name (full := MeasureTheory.Lp)}`Lp` vanishes exactly when its inverse-translate does.
 
-The construction is `MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv`
-(`TauCeti/MeasureTheory/Function/Lp/CompMeasurePreserving/Equiv.lean`) at the inverse pair
-`Inv.inv`, `Inv.inv`; what this file adds is the interaction with the class functions of
-`TauCeti/MeasureTheory/Group/Conjugation.lean` and the compatibility with the continuous functions
-that supply the elements of `Lp` in practice.
+The construction is {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv`
+({module}`TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv`) at the inverse pair
+{name}`Inv.inv`, {name}`Inv.inv`; what this file adds is the interaction with the class functions of
+{module}`TauCeti.MeasureTheory.Group.Conjugation` and the compatibility with the continuous
+functions that supply the elements of {name (full := MeasureTheory.Lp)}`Lp` in practice.
 
-The intended use is the change of variables `∫ f g⁻¹ dg = ∫ f g dg` in inner-product form: for `p`
-equal to `2` this map preserves the inner product, which is what turns a statement about a function
-into the corresponding statement about its inverse-translate.
+The intended use is the change of variables $`\int f(g^{-1})\, dg = \int f(g)\, dg` in inner-product
+form: for $`p` equal to $`2` this map preserves the inner product, which is what turns a statement
+about a function into the corresponding statement about its inverse-translate.
 
 ## Main definitions
 
-* `TauCeti.invLpₗᵢ`: precomposition with inversion, as a linear isometric equivalence of `Lp E p μ`.
+* {forward}`TauCeti.invLpₗᵢ`: precomposition with inversion, as a linear isometric equivalence of
+  $`\operatorname{Lp}(E, p, \mu)`.
 
 ## Main statements
 
-* `TauCeti.invLpₗᵢ_apply`: it is precomposition with `Inv.inv`.
-* `TauCeti.coeFn_invLpₗᵢ`: it is represented by `g ↦ f g⁻¹`.
-* `TauCeti.invLpₗᵢ_invLpₗᵢ`: it is an involution.
-* `TauCeti.invLpₗᵢ_mem_classFunctionLp` and `TauCeti.invLpₗᵢ_mem_classFunctionLp_iff`: it preserves
-  the class functions, because inversion commutes with conjugation, and being an involution it
-  reflects them too.
-* `TauCeti.invLpₗᵢ_toLp`: on a continuous function it is precomposition with inversion.
+* {forward}`TauCeti.invLpₗᵢ_apply`: it is precomposition with {name}`Inv.inv`.
+* {forward}`TauCeti.coeFn_invLpₗᵢ`: it is represented by $`g \mapsto f g^{-1}`.
+* {forward}`TauCeti.invLpₗᵢ_invLpₗᵢ`: it is an involution.
+* {forward}`TauCeti.invLpₗᵢ_mem_classFunctionLp` and
+  {forward}`TauCeti.invLpₗᵢ_mem_classFunctionLp_iff`: it preserves the class functions, because
+  inversion commutes with conjugation, and being an involution it reflects them too.
+* {forward}`TauCeti.invLpₗᵢ_toLp`: on a continuous function it is precomposition with inversion.
 -/
 
 public section
@@ -55,30 +60,32 @@ section Involution
 
 variable [InvolutiveInv G] [MeasurableInv G] [μ.IsInvInvariant]
 
-/-- **Precomposition with inversion on `Lp`**, for a measure invariant under inversion. It is a
-linear isometric equivalence because `g ↦ g⁻¹` preserves `μ` and is its own inverse. -/
+/-- *Precomposition with inversion on {name}`Lp`*, for a measure invariant under inversion. It is a
+linear isometric equivalence because $`g \mapsto g^{-1}` preserves {lean}`μ` and is its own inverse.
+-/
 noncomputable def invLpₗᵢ : Lp E p μ ≃ₗᵢ[𝕜] Lp E p μ :=
   Lp.compMeasurePreservingₗᵢEquiv 𝕜 (Measure.measurePreserving_inv μ)
     (Measure.measurePreserving_inv μ) (.of_eq (funext inv_inv))
 
 variable {𝕜}
 
-/-- The inversion equivalence is precomposition with `Inv.inv`.
+/-- The inversion equivalence is precomposition with {name}`Inv.inv`.
 
-Not a `simp` lemma: unfolding to `Lp.compMeasurePreserving` dissolves the abstraction, and it
-would take `TauCeti.invLpₗᵢ_invLpₗᵢ` out of simp normal form (the `simpNF` linter rejects the
-pair). Use it to rewrite by hand where the underlying precomposition is wanted. -/
+Not a {tactic}`simp` lemma: unfolding to {name}`Lp.compMeasurePreserving` dissolves the abstraction,
+and it would take {forward}`TauCeti.invLpₗᵢ_invLpₗᵢ` out of simp normal form (the
+{name}`Batteries.Linter.simpNF` linter rejects the pair). Use it to rewrite by hand
+where the underlying precomposition is wanted. -/
 theorem invLpₗᵢ_apply (f : Lp E p μ) :
     invLpₗᵢ 𝕜 f = Lp.compMeasurePreserving Inv.inv (Measure.measurePreserving_inv μ) f :=
   Lp.compMeasurePreservingₗᵢEquiv_apply 𝕜 _ _ _ f
 
-/-- The inverse-translate of a class of functions is represented by `g ↦ f g⁻¹`. -/
+/-- The inverse-translate of a class of functions is represented by $`g \mapsto f g^{-1}`. -/
 theorem coeFn_invLpₗᵢ (f : Lp E p μ) : invLpₗᵢ 𝕜 f =ᵐ[μ] fun g ↦ f g⁻¹ :=
   Lp.coeFn_compMeasurePreservingₗᵢEquiv 𝕜 (Measure.measurePreserving_inv μ)
     (Measure.measurePreserving_inv μ) _ f
 
-/-- **Inverting twice is the identity.**  The two precompositions compose to precomposition with
-`g ↦ (g⁻¹)⁻¹`, which is the identity on the nose. -/
+/-- *Inverting twice is the identity.*  The two precompositions compose to precomposition with
+$`g \mapsto (g^{-1})^{-1}`, which is the identity on the nose. -/
 @[simp]
 theorem invLpₗᵢ_invLpₗᵢ (f : Lp E p μ) : invLpₗᵢ 𝕜 (invLpₗᵢ 𝕜 f) = f := by
   simpa only [invLpₗᵢ_apply] using
@@ -99,9 +106,9 @@ section ClassFunction
 variable [Group G] [MeasurableInv G] [μ.IsInvInvariant] [MeasurableMul G]
   [SMulInvariantMeasure (ConjAct G) G μ]
 
-/-- **Inversion preserves the class functions.**  Conjugation commutes with inversion,
-`(h * g * h⁻¹)⁻¹ = h * g⁻¹ * h⁻¹`, so the conjugates of the inverse-translate of `f` are the
-inverse-translates of the conjugates of `f`. -/
+/-- *Inversion preserves the class functions.* Conjugation commutes with inversion,
+$`(h \cdot g \cdot h^{-1})^{-1} = h \cdot g^{-1} \cdot h^{-1}`, so the conjugates of the
+inverse-translate of {lean}`f` are the inverse-translates of the conjugates of {lean}`f`. -/
 theorem invLpₗᵢ_mem_classFunctionLp {f : Lp E p μ} (hf : f ∈ classFunctionLp 𝕜 E p μ) :
     invLpₗᵢ 𝕜 f ∈ classFunctionLp 𝕜 E p μ := by
   rw [mem_classFunctionLp_iff] at hf ⊢
@@ -124,11 +131,12 @@ theorem invLpₗᵢ_mem_classFunctionLp {f : Lp E p μ} (hf : f ∈ classFunctio
     _ = invLpₗᵢ 𝕜 f := congrArg (invLpₗᵢ 𝕜)
       ((conjLpₗᵢ_apply h f).trans ((compMeasurePreserving_conj_eq_smul h f).trans (hf _)))
 
-/-- **Inversion reflects the class functions.**  Preservation both ways, since inversion is an
-involution: the inverse-translate of `f` is a class function exactly when `f` is one.
+/-- *Inversion reflects the class functions.*  Preservation both ways, since inversion is an
+involution: the inverse-translate of {lean}`f` is a class function exactly when {lean}`f` is one.
 
-Not a `simp` lemma: `TauCeti.mem_classFunctionLp_iff` already rewrites the left-hand side to the
-invariance condition, so `simp` never reaches this one (the `simpNF` linter rejects it). -/
+Not a {tactic}`simp` lemma: {name}`TauCeti.mem_classFunctionLp_iff` already rewrites the left-hand
+side to the invariance condition, so {tactic}`simp` never reaches this one (the
+{name}`Batteries.Linter.simpNF` linter rejects it). -/
 theorem invLpₗᵢ_mem_classFunctionLp_iff {f : Lp E p μ} :
     invLpₗᵢ 𝕜 f ∈ classFunctionLp 𝕜 E p μ ↔ f ∈ classFunctionLp 𝕜 E p μ :=
   ⟨fun hf ↦ by simpa only [invLpₗᵢ_invLpₗᵢ] using invLpₗᵢ_mem_classFunctionLp (𝕜 := 𝕜) hf,
@@ -142,7 +150,7 @@ variable [InvolutiveInv G] [MeasurableInv G] [μ.IsInvInvariant] [TopologicalSpa
   [ContinuousInv G] [CompactSpace G] [BorelSpace G] [SecondCountableTopologyEither G E]
   [IsFiniteMeasure μ]
 
-/-- **On a continuous function, inversion on `Lp` is precomposition with inversion.** -/
+/-- *On a continuous function, inversion on {name}`Lp` is precomposition with inversion.* -/
 theorem invLpₗᵢ_toLp (F : C(G, E)) :
     invLpₗᵢ 𝕜 (ContinuousMap.toLp p μ 𝕜 F) =
       ContinuousMap.toLp p μ 𝕜 (F.comp ⟨Inv.inv, continuous_inv⟩) := by

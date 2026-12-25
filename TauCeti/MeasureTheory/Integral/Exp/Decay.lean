@@ -21,6 +21,9 @@ import TauCeti.MeasureTheory.Integral.Asymptotics
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.SchurTest
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential integrals on the real line and radial exponentials
@@ -29,96 +32,112 @@ This file records integrability and evaluation of exponential integrands: on a h
 whole real line, natural powers multiplied by an exponentially decaying factor, the exact rate at
 which a bare exponential is integrable on a right half-line, and integrability and the integral
 of the two-sided exponential; and, on a finite-dimensional real normed space, integrability of the
-radial exponential `exp (-a ‖x‖)` for every additive Haar measure, by integrating in polar
-coordinates, and the resulting `Lᵖ` membership of continuous functions decaying at that rate.
+radial exponential $`\exp (-a \|x\|)` for every additive Haar measure, by integrating in polar
+coordinates, and the resulting $`L^p` membership of continuous functions decaying at that rate.
 The radial exponential then bounds the overlap of two functions that decay exponentially about two
 points: it decays exponentially in the distance between the points.
 
-Mathlib supplies the *sufficient* direction of the right-half-line integrability criterion,
-`integrableOn_exp_mul_Ioi`, for a negative rate.  `integrableOn_exp_mul_Ioi_iff` adds the converse,
-which is what lets a caller describe an exponential-moment domain as an exact set rather than an
-inclusion.
+Mathlib supplies the _sufficient_ direction of the right-half-line integrability criterion,
+{name}`integrableOn_exp_mul_Ioi`, for a negative rate.
+{forward (full := TauCeti.integrableOn_exp_mul_Ioi_iff)}`integrableOn_exp_mul_Ioi_iff` adds the
+converse, which is what lets a caller describe an exponential-moment domain as an exact set rather
+than an inclusion.
 
 ## Main results
 
-* `TauCeti.integrableOn_pow_mul_exp_neg_mul_Ioi`: integrability on `(0, ∞)`.
-* `TauCeti.integrableOn_rpow_mul_exp_mul_sub_mul_rpow`: integrability of
-  `t ^ q * exp (a * t - b * t ^ p)` on `(0, ∞)` when `1 < p`, `-1 < q`, and `0 < b`.
-* `TauCeti.integrableOn_exp_neg_mul_mul_rpow_mul_one_add_rpow`: integrability of
-  `exp (-(b * t)) * t ^ s * (1 + t) ^ m` on `(0, ∞)` when `0 < b` and `-1 < s`, for every real `m`.
-* `TauCeti.integral_pow_mul_exp_neg_mul_Ioi`: evaluation in terms of a factorial.
-* `TauCeti.lintegral_ofReal_exp_neg_mul_mul_lintegral`: an iterated exponential integral is a
-  Stieltjes-kernel integral.
-* `TauCeti.integrableOn_exp_mul_Ioi_iff`: `exp (a * ·)` is integrable on `(c, ∞)` exactly when
-  `a < 0`.
-* `TauCeti.integrableOn_exp_mul_Iic_iff`: `exp (a * ·)` is integrable on `(-∞, c]` exactly when
-  `0 < a`.
-* `TauCeti.not_integrableOn_rpow_mul_exp_mul_Ioi`,
-  `TauCeti.integrableOn_rpow_mul_exp_mul_Ioi_iff`,
-  `TauCeti.integrableOn_rpow_mul_exp_neg_mul_Ioi_of_pos`: `x ↦ x ^ s * exp (a * x)` is not
-  integrable on `(c, ∞)` for any `c : ℝ` when `0 < a`, and for `0 < c` is integrable on `(c, ∞)`
-  precisely when `a < 0`, or `a = 0` and `s < -1`.
-* `TauCeti.integrable_exp_neg_mul_pow_four_add_mul_sq_iff`: the quartic weight
-  `exp (-λ x⁴ + b x²)` is integrable on `ℝ` exactly when `0 < λ`, or `λ = 0` and `b < 0`;
-  `TauCeti.integrable_exp_neg_mul_pow_four_add_mul_sq` is the case `0 < λ`.
-* `TauCeti.integrable_exp_neg_mul_abs`: `exp (-(a * |·|))` is integrable when `0 < a`.
-* `TauCeti.integrable_sign_mul_exp_neg_mul_abs`: so is the odd two-sided exponential
-  `sign · exp (-(a * |·|))`.
-* `TauCeti.memLp_exp_neg_mul_abs`: it lies in every `Lᵖ` with `p ≠ 0`.
-* `TauCeti.memLp_exp_neg_mul_Ioi`: the decaying exponential `exp (-a t)` lies in every `Lᵖ`,
-  `p ≠ 0`, of a right half-line.
-* `TauCeti.integral_exp_neg_mul_abs`: its integral is `2 / a`.
-* `TauCeti.lintegral_ofReal_mul_exp_neg_mul_abs`: the same evaluation as a lower Lebesgue integral
-  of `c * exp (-(a * |·|))`.
-* `TauCeti.eLpNorm_le_of_enorm_le_lintegral_exp_neg_mul_abs`: an integral operator whose kernel is
-  bounded by `c * exp (-(a * |t - s|))` is bounded on every `Lᵖ` with norm at most `2 c / a`.
-* `TauCeti.integrable_exp_mul_I_mul_exp_neg_mul_abs`: the same times the oscillation
-  `exp (b * x * I)`.
-* `TauCeti.integrable_one_add_abs_rpow_mul_exp_neg_mul_abs`: `(1 + |·|) ^ K * exp (-(a * |·|))`
-  is integrable for every `K : ℝ` when `0 < a`.
-* `TauCeti.tendsto_one_add_abs_rpow_mul_exp_neg_mul_abs`: it tends to `0` along `cocompact ℝ`.
-* `TauCeti.ae_norm_neg_le_one_add_abs_rpow_mul_exp_neg_mul_abs`: reflecting `y ↦ -y` preserves
-  the polynomial–exponential decay bound `‖g y‖ ≤ C (1 + |y|) ^ R e^{-α |y|}` almost everywhere.
-* `TauCeti.integrable_exp_neg_mul_norm`: `exp (-(a * ‖·‖))` is integrable on a finite-dimensional
-  space when `0 < a`.
-* `TauCeti.memLp_exp_neg_mul_norm`: it lies in every `Lᵖ` with `p ≠ 0`.
-* `Continuous.memLp_of_isBigO_exp_neg_mul_norm`: so does every continuous function which is
-  `O(exp (-(a * ‖·‖)))` at infinity.
-* `TauCeti.integral_norm_mul_norm_le_mul_exp_neg_mul_norm`: two functions decaying
-  exponentially at rates `c₁` and `c₂` about points at distance `‖a‖` overlap, after integration,
-  by `O(exp (-(c' ‖a‖)))` for every `0 ≤ c'` with `c' < c₁` and `c' ≤ c₂`, with an explicit
-  constant depending only on the two decay constants.
-  `TauCeti.exists_integral_mul_le_mul_exp_neg_mul_norm_of_forall_lt` restates the bound for
-  nonnegative functions decaying at every rate below a threshold. The pointwise overlap bounds
-  are in `TauCeti.Analysis.SpecialFunctions.Exp.Overlap`.
-* `TauCeti.integral_mul_le_mul_exp_of_forall_le_norm_sub`: the same for functions decaying in the
-  distance to two finite multisets of centres at distance at least `δ` from each other: their
-  overlap integral is `O(exp (-(c δ)))`, with a constant depending only on the decay constants and
-  the number of centres. It integrates the radial exponentials about finitely many centres,
-  `TauCeti.integrable_sum_map_exp_neg_mul_norm_sub` and
-  `TauCeti.integral_sum_map_exp_neg_mul_norm_sub`.
-* `TauCeti.integrable_norm_mul_norm_comp_add`, `TauCeti.integrable_mul_comp_add`: the overlap of
-  an exponentially decaying function with a translate of a bounded one is integrable, and
-  `TauCeti.integrable_mul_comp_add_of_forall_lt` restates this for nonnegative functions decaying
-  at every rate below a threshold.
-* `TauCeti.locallyIntegrableOn_of_integrableOn_exp_neg_mul_smul`: for any measure `μ` with
-  `NullSingletonClass μ`, integrability of `t ↦ exp (-(p * t)) • f t` on `(a, ∞)` implies
-  `LocallyIntegrableOn f (Ici a) μ`.
-* `TauCeti.integrableOn_exp_neg_mul_mul_pow_smul_of_lt`: integrability of
-  `t ↦ exp (-(q * t)) • f t` on `(0, ∞)` with respect to `μ` implies integrability of all
-  polynomial moments `t ↦ (exp (-(p * t)) * t ^ j) • f t` for every `p > q`.
-* `TauCeti.integrableOn_exp_neg_mul_mul_pow_smul_of_isBigO_one`: exponential-polynomial moment
-  integrability on `(0, ∞)` for a function continuous on `[0, ∞)` and bounded at `+∞`.
-* `TauCeti.integrableOn_and_norm_integral_exp_neg_mul_mul_pow_smul_le`: quantitative moment
-  integrability and norm bound on `(0, ∞)` for a locally integrable function bounded on a tail.
-* `TauCeti.memLp_exp_mul_mul_of_eventually_eq`,
-  `TauCeti.not_memLp_exp_mul_of_eventually_eq_one`: a cutoff `χ` equal to `1` near `-∞` and `0`
-  near `+∞` stays in every `Lᵖ` against a growing exponential, `exp (c s) χ s` for `c > 0`, but
-  against a weight `w` bounded below near `-∞` the product `exp (w s) χ s` is in no `Lᵖ` with
-  `0 < p < ∞`.
-* `TauCeti.memLp_exp_mul_smul_exp_neg_smul_add_smul`: if `exp (c s - w s)` is bounded and
-  `exp (c s) χ s ∈ Lᵖ(μ)`, then `exp (c s) • (exp (-w s) • x s + χ s • d) ∈ Lᵖ(μ)` for every
-  `x ∈ Lᵖ(μ)`.
+* {forward}`TauCeti.integrableOn_pow_mul_exp_neg_mul_Ioi`: integrability on $`(0, \infty)`.
+* {forward}`TauCeti.integrableOn_rpow_mul_exp_mul_sub_mul_rpow`: integrability of
+  $`t^q \cdot \exp (a \cdot t - b \cdot t^p)` on $`(0, \infty)` when $`1 < p`, $`-1 < q`, and
+  $`0 < b`.
+* {forward}`TauCeti.integrableOn_exp_neg_mul_mul_rpow_mul_one_add_rpow`: integrability of
+  $`\exp (-(b \cdot t)) \cdot t^s \cdot (1 + t)^m` on $`(0, \infty)` when $`0 < b` and $`-1 < s`,
+  for every real $`m`.
+* {forward}`TauCeti.integral_pow_mul_exp_neg_mul_Ioi`: evaluation in terms of a factorial.
+* {forward}`TauCeti.lintegral_ofReal_exp_neg_mul_mul_lintegral`: an iterated exponential integral is
+  a Stieltjes-kernel integral.
+* {forward}`TauCeti.integrableOn_exp_mul_Ioi_iff`: $`\exp (a \cdot \cdot)` is integrable on
+  $`(c, \infty)` exactly when $`a < 0`.
+* {forward}`TauCeti.integrableOn_exp_mul_Iic_iff`: $`\exp (a \cdot \cdot)` is integrable on
+  $`(-\infty, c]` exactly when $`0 < a`.
+* {forward}`TauCeti.not_integrableOn_rpow_mul_exp_mul_Ioi`,
+  {forward}`TauCeti.integrableOn_rpow_mul_exp_mul_Ioi_iff`,
+  {forward}`TauCeti.integrableOn_rpow_mul_exp_neg_mul_Ioi_of_pos`:
+  $`x \mapsto x^s \cdot \exp (a \cdot x)` is not integrable on $`(c, \infty)` for any
+  $`c : \mathbb{R}` when $`0 < a`, and for $`0 < c` is integrable on $`(c, \infty)` precisely when
+  $`a < 0`, or $`a = 0` and $`s < -1`.
+* {forward}`TauCeti.integrable_exp_neg_mul_pow_four_add_mul_sq_iff`: the quartic weight
+  $`\exp(-\lambda x^4 + b x^2)` is integrable on $`\mathbb{R}` exactly when $`0 < \lambda`, or
+  $`\lambda = 0` and $`b < 0`; {forward}`TauCeti.integrable_exp_neg_mul_pow_four_add_mul_sq` is the
+  case $`0 < \lambda`.
+* {forward}`TauCeti.integrable_exp_neg_mul_abs`: $`\exp (-(a \cdot |\cdot|))` is integrable when
+  $`0 < a`.
+* {forward}`TauCeti.integrable_sign_mul_exp_neg_mul_abs`: so is the odd two-sided exponential
+  $`\operatorname{sign} \cdot \exp(-(a \cdot |\cdot|))`.
+* {forward}`TauCeti.memLp_exp_neg_mul_abs`: it lies in every $`L^p` with $`p \ne 0`.
+* {forward}`TauCeti.memLp_exp_neg_mul_Ioi`: the decaying exponential $`\exp(-a(t))` lies in every
+  $`L^p`, $`p \ne 0`, of a right half-line.
+* {forward}`TauCeti.integral_exp_neg_mul_abs`: its integral is $`2 / a`.
+* {forward}`TauCeti.lintegral_ofReal_mul_exp_neg_mul_abs`: the same evaluation as a lower Lebesgue
+  integral of $`c \cdot \exp (-(a \cdot |\cdot|))`.
+* {forward}`TauCeti.eLpNorm_le_of_enorm_le_lintegral_exp_neg_mul_abs`: an integral operator whose
+  kernel is bounded by $`c \cdot \exp (-(a \cdot |t - s|))` is bounded on every $`L^p` with norm at
+  most $`2 c / a`.
+* {forward}`TauCeti.integrable_exp_mul_I_mul_exp_neg_mul_abs`: the same times the oscillation
+  $`\exp (b \cdot x \cdot I)`.
+* {forward}`TauCeti.integrable_one_add_abs_rpow_mul_exp_neg_mul_abs`:
+  $`(1 + |\cdot|)^K \cdot \exp (-(a \cdot |\cdot|))` is integrable for every $`K : \mathbb{R}` when
+  $`0 < a`.
+* {forward}`TauCeti.tendsto_one_add_abs_rpow_mul_exp_neg_mul_abs`: it tends to $`0` along
+  $`\operatorname{cocompact}(\mathbb{R})`.
+* {forward}`TauCeti.ae_norm_neg_le_one_add_abs_rpow_mul_exp_neg_mul_abs`: reflecting $`y \mapsto -y`
+  preserves the polynomial–exponential decay bound $`\|g y\| \le C (1 + |y|)^R e^{-\alpha |y|}`
+  almost everywhere.
+* {forward}`TauCeti.integrable_exp_neg_mul_norm`: $`\exp (-(a \cdot \|\cdot\|))` is integrable on a
+  finite-dimensional space when $`0 < a`.
+* {forward}`TauCeti.memLp_exp_neg_mul_norm`: it lies in every $`L^p` with $`p \ne 0`.
+* {forward}`Continuous.memLp_of_isBigO_exp_neg_mul_norm`: so does every continuous function which is
+  $`O(\exp (-(a \cdot \|\cdot\|)))` at infinity.
+* {forward}`TauCeti.integral_norm_mul_norm_le_mul_exp_neg_mul_norm`: two functions decaying
+  exponentially at rates $`c_1` and $`c_2` about points at distance $`\|a\|` overlap, after
+  integration, by $`O(\exp (-(c' \|a\|)))` for every $`0 \le c'` with $`c' < c_1` and $`c' \le c_2`,
+  with an explicit constant depending only on the two decay constants.
+  {forward}`TauCeti.exists_integral_mul_le_mul_exp_neg_mul_norm_of_forall_lt` restates the bound for
+  nonnegative functions decaying at every rate below a threshold. The pointwise overlap bounds are
+  in {module}`TauCeti.Analysis.SpecialFunctions.Exp.Overlap`.
+* {forward}`TauCeti.integral_mul_le_mul_exp_of_forall_le_norm_sub`: the same for functions decaying
+  in the distance to two finite multisets of centres at distance at least $`\delta` from each other:
+  their overlap integral is $`O(\exp (-(c \delta)))`, with a constant depending only on the decay
+  constants and the number of centres. It integrates the radial exponentials about finitely many
+  centres, {forward}`TauCeti.integrable_sum_map_exp_neg_mul_norm_sub` and
+  {forward}`TauCeti.integral_sum_map_exp_neg_mul_norm_sub`.
+* {forward}`TauCeti.integrable_norm_mul_norm_comp_add`, {forward}`TauCeti.integrable_mul_comp_add`:
+  the overlap of an exponentially decaying function with a translate of a bounded one is integrable,
+  and {forward}`TauCeti.integrable_mul_comp_add_of_forall_lt` restates this for nonnegative
+  functions decaying at every rate below a threshold.
+* {forward}`TauCeti.locallyIntegrableOn_of_integrableOn_exp_neg_mul_smul`: for any measure $`\mu`
+  with
+  {forward_lean (ns := TauCeti)}`MeasureTheory.NullSingletonClass (μ : MeasureTheory.Measure ℝ)`,
+  integrability of $`t \mapsto \exp(-(p t)) \cdot f(t)` on $`(a, \infty)` implies
+  {forward_lean (ns := TauCeti)}`MeasureTheory.LocallyIntegrableOn f (Set.Ici a) μ`.
+* {forward}`TauCeti.integrableOn_exp_neg_mul_mul_pow_smul_of_lt`: integrability of
+  $`t \mapsto \exp(-(q t)) \cdot f(t)` on $`(0, \infty)` with respect to $`\mu` implies
+  integrability of all polynomial moments $`t \mapsto (\exp(-(p t)) \cdot t^j) \cdot f(t)` for every
+  $`p > q`.
+* {forward}`TauCeti.integrableOn_exp_neg_mul_mul_pow_smul_of_isBigO_one`: exponential-polynomial
+  moment integrability on $`(0, \infty)` for a function continuous on $`[0, \infty)` and bounded at
+  $`+\infty`.
+* {forward}`TauCeti.integrableOn_and_norm_integral_exp_neg_mul_mul_pow_smul_le`: quantitative moment
+  integrability and norm bound on $`(0, \infty)` for a locally integrable function bounded on a
+  tail.
+* {forward}`TauCeti.memLp_exp_mul_mul_of_eventually_eq`,
+  {forward}`TauCeti.not_memLp_exp_mul_of_eventually_eq_one`: a cutoff $`\chi` equal to $`1` near
+  $`-\infty` and $`0` near $`+\infty` stays in every $`L^p` against a growing exponential,
+  $`\exp(c(s), \chi, s)` for $`c > 0`, but against a weight $`w` bounded below near $`-\infty` the
+  product $`\exp(w(s), \chi, s)` is in no $`L^p` with $`0 < p < \infty`.
+* {forward}`TauCeti.memLp_exp_mul_smul_exp_neg_smul_add_smul`: if $`\exp(c(s) - w(s))` is bounded
+  and $`\exp(c(s), \chi, s) \in L^p(\mu)`, then
+  $`\exp(c(s)) \cdot (\exp(-w(s)) \cdot x(s) + \chi(s) \cdot d) \in L^p(\mu)` for every
+  $`x \in L^p(\mu)`.
 -/
 
 public section
@@ -130,7 +149,7 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- Natural powers times an exponentially decaying factor are integrable on `(0, ∞)`. -/
+/-- Natural powers times an exponentially decaying factor are integrable on $`(0, \infty)`. -/
 theorem integrableOn_pow_mul_exp_neg_mul_Ioi (n : ℕ) {b : ℝ} (hb : 0 < b) :
     IntegrableOn (fun t : ℝ => t ^ n * Real.exp (-(b * t))) (Set.Ioi 0) := by
   have h := integrableOn_rpow_mul_exp_neg_mul_rpow
@@ -138,8 +157,9 @@ theorem integrableOn_pow_mul_exp_neg_mul_Ioi (n : ℕ) {b : ℝ} (hb : 0 < b) :
     (lt_of_lt_of_le (by norm_num) (Nat.cast_nonneg n)) one_pos hb
   simpa only [Real.rpow_one, Real.rpow_natCast, neg_mul] using h
 
-/-- For `1 < p`, `-1 < q`, and `0 < b`, a linear drift `a * t` in the exponent is dominated by
-`-b * t ^ p`, so `t ^ q * exp (a * t - b * t ^ p)` is integrable on `(0, ∞)`. -/
+/-- For $`1 < p`, $`-1 < q`, and $`0 < b`, a linear drift $`a \cdot t` in the exponent is dominated
+by $`-b \cdot t^p`, so $`t^q \cdot \exp (a \cdot t - b \cdot t^p)` is integrable on $`(0, \infty)`.
+-/
 theorem integrableOn_rpow_mul_exp_mul_sub_mul_rpow {p q b : ℝ} (hp : 1 < p) (hq : -1 < q)
     (hb : 0 < b) (a : ℝ) :
     IntegrableOn (fun t : ℝ => t ^ q * Real.exp (a * t - b * t ^ p)) (Set.Ioi 0) := by
@@ -179,8 +199,8 @@ theorem integrableOn_rpow_mul_exp_mul_sub_mul_rpow {p q b : ℝ} (hp : 1 < p) (h
   gcongr
   linarith
 
-/-- The weight `exp (-(b * t)) * t ^ s * (1 + t) ^ m` is integrable on `(0, ∞)` for `0 < b`,
-`-1 < s` and every real `m`. -/
+/-- The weight $`\exp (-(b \cdot t)) \cdot t^s \cdot (1 + t)^m` is integrable on $`(0, \infty)` for
+$`0 < b`, $`-1 < s` and every real {lean}`m`. -/
 theorem integrableOn_exp_neg_mul_mul_rpow_mul_one_add_rpow {b s : ℝ} (hb : 0 < b) (hs : -1 < s)
     (m : ℝ) :
     IntegrableOn (fun t : ℝ ↦ Real.exp (-(b * t)) * t ^ s * (1 + t) ^ m) (Ioi 0) := by
@@ -207,7 +227,7 @@ theorem integrableOn_exp_neg_mul_mul_rpow_mul_one_add_rpow {b s : ℝ} (hb : 0 <
       ≤ Real.exp (-(b * t)) * t ^ s * (2 ^ max 0 m * (1 + t ^ max 0 m)) := by gcongr
     _ = _ := by ring
 
-/-- The integral of a natural power times an exponentially decaying factor on `(0, ∞)`. -/
+/-- The integral of a natural power times an exponentially decaying factor on $`(0, \infty)`. -/
 theorem integral_pow_mul_exp_neg_mul_Ioi (n : ℕ) {a : ℝ} (ha : 0 < a) :
     ∫ t : ℝ in Set.Ioi 0, t ^ n * Real.exp (-(a * t)) = n.factorial / a ^ (n + 1) := by
   have h := Real.integral_rpow_mul_exp_neg_mul_Ioi
@@ -226,8 +246,8 @@ theorem integral_pow_mul_exp_neg_mul_Ioi (n : ℕ) {a : ℝ} (ha : 0 < a) :
   rw [h', one_div, div_eq_mul_inv, inv_pow]
   ring
 
-/-- **The Stieltjes kernel is an iterated exponential integral.** Swapping the two integrations
-turns the outer Laplace integral of the inner one into the Stieltjes integral of `ν`. -/
+/-- *The Stieltjes kernel is an iterated exponential integral.* Swapping the two integrations
+turns the outer Laplace integral of the inner one into the Stieltjes integral of {lean}`ν`. -/
 theorem lintegral_ofReal_exp_neg_mul_mul_lintegral (ν : Measure ℝ≥0) [SFinite ν] {t : ℝ}
     (ht : 0 < t) :
     ∫⁻ s in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-(t * s))) *
@@ -264,8 +284,8 @@ theorem lintegral_ofReal_exp_neg_mul_mul_lintegral (ν : Measure ℝ≥0) [SFini
           simpa using congrArg ENNReal.ofReal
             (integral_pow_mul_exp_neg_mul_Ioi 0 htx)
 
-/-- The radial exponential `exp (-(a * ‖x‖))` is integrable for every additive Haar measure on a
-finite-dimensional real normed space, when `0 < a`. -/
+/-- The radial exponential $`\exp (-(a \cdot \|x\|))` is integrable for every additive Haar measure
+on a finite-dimensional real normed space, when $`0 < a`. -/
 theorem integrable_exp_neg_mul_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {a : ℝ} (ha : 0 < a) :
@@ -276,9 +296,9 @@ theorem integrable_exp_neg_mul_norm {E : Type*} [NormedAddCommGroup E] [NormedSp
   · refine (integrable_fun_norm_addHaar μ (f := fun t ↦ Real.exp (-(a * t)))).mpr ?_
     simpa only [smul_eq_mul] using integrableOn_pow_mul_exp_neg_mul_Ioi _ ha
 
-/-- The radial exponential `exp (-a ‖x‖)` lies in every `Lᵖ`, `p ≠ 0`, for every additive Haar
-measure on a finite-dimensional real normed space, when `0 < a`: its `p`-th power is the radial
-exponential with rate `p a`. -/
+/-- The radial exponential $`\exp (-a \|x\|)` lies in every $`L^p`, $`p \ne 0`, for every additive
+Haar measure on a finite-dimensional real normed space, when $`0 < a`: its {lean}`p`-th power is the
+radial exponential with rate $`p a`. -/
 theorem memLp_exp_neg_mul_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {a : ℝ} (ha : 0 < a) (p : ℝ≥0∞) (hp0 : p ≠ 0) :
@@ -296,8 +316,9 @@ theorem memLp_exp_neg_mul_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), ← Real.exp_mul]
     ring_nf
 
-/-- A continuous function which is `O(exp (-a ‖x‖))` at infinity, for some `0 < a`, lies in every
-`Lᵖ`, `p ≠ 0`, for every additive Haar measure on a finite-dimensional real normed space. -/
+/-- A continuous function which is $`O(\exp (-a \|x\|))` at infinity, for some $`0 < a`, lies in
+every $`L^p`, $`p \ne 0`, for every additive Haar measure on a finite-dimensional real normed space.
+-/
 theorem _root_.Continuous.memLp_of_isBigO_exp_neg_mul_norm {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F] {f : E → F}
@@ -318,11 +339,13 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
   [SeminormedAddCommGroup F] [SeminormedAddCommGroup G] {K L c : ℝ}
 
-/-- **Overlap of exponentially decaying functions, integrated.** If `‖f z‖ ≤ K exp (-(c₁ ‖z‖))`
-and `‖g z‖ ≤ L exp (-(c₂ ‖z‖))` on a finite-dimensional space, then for every rate `0 ≤ c'` with
-`c' < c₁` and `c' ≤ c₂` the overlap integral `∫ ‖f z‖ ‖g (z + a)‖` of `f` with the translate
-`g (· + a)` is at most `K L (∫ exp (-((c₁ - c') ‖z‖))) exp (-(c' ‖a‖))`, for every additive Haar
-measure. The constant depends on `f` and `g` only through `K` and `L`. -/
+/-- *Overlap of exponentially decaying functions, integrated.* If
+$`\|f z\| \le K \exp (-(c_1 \|z\|))` and $`\|g z\| \le L \exp (-(c_2 \|z\|))` on a
+finite-dimensional space, then for every rate $`0 \le c'` with $`c' < c_1` and $`c' \le c_2` the
+overlap integral $`\int \|f(z)\| \|g(z + a)\|` of {lean}`f` with the translate $`g (\cdot + a)` is
+at most $`K L \left(\int \exp(-((c_1 - c') \|z\|))\right) \exp(-(c' \|a\|))`, for every additive
+Haar measure. The constant depends on {lean}`f` and {lean}`g` only through {lean}`K` and {lean}`L`.
+-/
 theorem integral_norm_mul_norm_le_mul_exp_neg_mul_norm {f : E → F} {g : E → G} {c₁ c₂ c' : ℝ}
     (hc'₀ : 0 ≤ c') (hc'₁ : c' < c₁) (hc'₂ : c' ≤ c₂)
     (hf : ∀ z, ‖f z‖ ≤ K * Real.exp (-(c₁ * ‖z‖)))
@@ -338,10 +361,11 @@ theorem integral_norm_mul_norm_le_mul_exp_neg_mul_norm {f : E → F} {g : E → 
         integral_const_mul _ _
     _ = _ := by ring
 
-/-- **Integrability of the overlap of an exponentially decaying function with a bounded one.**
-If `f` and `g` are almost everywhere strongly measurable with `‖f z‖ ≤ K exp (-(c ‖z‖))` for some
-`0 < c` on a finite-dimensional space and `‖g z‖ ≤ L`, then the overlap `‖f z‖ ‖g (z + a)‖` of
-`f` with the translate `g (· + a)` is integrable for every additive Haar measure. -/
+/-- *Integrability of the overlap of an exponentially decaying function with a bounded one.* If
+{lean}`f` and {lean}`g` are almost everywhere strongly measurable with
+$`\|f z\| \le K \exp (-(c \|z\|))` for some $`0 < c` on a finite-dimensional space and
+$`\|g z\| \le L`, then the overlap $`\|f z\| \|g (z + a)\|` of {lean}`f` with the translate
+$`g (\cdot + a)` is integrable for every additive Haar measure. -/
 theorem integrable_norm_mul_norm_comp_add {f : E → F} {g : E → G} (hc : 0 < c)
     (hfm : AEStronglyMeasurable f μ) (hgm : AEStronglyMeasurable g μ)
     (hf : ∀ z, ‖f z‖ ≤ K * Real.exp (-(c * ‖z‖))) (hg : ∀ z, ‖g z‖ ≤ L) (a : E) :
@@ -356,11 +380,11 @@ theorem integrable_norm_mul_norm_comp_add {f : E → F} {g : E → G} (hc : 0 < 
         mul_le_mul (hf z) (hg _) (norm_nonneg _) hK
     _ = K * L * Real.exp (-(c * ‖z‖)) := by ring
 
-/-- **Integrability of the product of an exponentially decaying function with a bounded one.**
-In a normed ring, if `f` and `g` are almost everywhere strongly measurable with
-`‖f z‖ ≤ K exp (-(c ‖z‖))` for some `0 < c` on a finite-dimensional space and `‖g z‖ ≤ L`, then
-the product `f z * g (z + a)` of `f` with the translate `g (· + a)` is integrable for every
-additive Haar measure. -/
+/-- *Integrability of the product of an exponentially decaying function with a bounded one.* In a
+normed ring, if {lean}`f` and {lean}`g` are almost everywhere strongly measurable with
+$`\|f z\| \le K \exp (-(c \|z\|))` for some $`0 < c` on a finite-dimensional space and
+$`\|g z\| \le L`, then the product $`f(z) \cdot g(z + a)` of {lean}`f` with the translate
+$`g (\cdot + a)` is integrable for every additive Haar measure. -/
 theorem integrable_mul_comp_add {R : Type*} [NonUnitalNormedRing R] {f g : E → R} (hc : 0 < c)
     (hfm : AEStronglyMeasurable f μ) (hgm : AEStronglyMeasurable g μ)
     (hf : ∀ z, ‖f z‖ ≤ K * Real.exp (-(c * ‖z‖))) (hg : ∀ z, ‖g z‖ ≤ L) (a : E) :
@@ -370,10 +394,10 @@ theorem integrable_mul_comp_add {R : Type*} [NonUnitalNormedRing R] {f g : E →
       (measurePreserving_add_right μ a).quasiMeasurePreserving))
     (.of_forall fun _ ↦ norm_mul_le _ _)
 
-/-- **Overlap of nonnegative functions decaying at every rate below `r`, integrated.** If
-`0 ≤ f`, `0 ≤ g` and both are at most `K exp (-(c ‖z‖))` for every rate `c < r`, with `K`
-depending on `c`, then `∫ f z g (z + a) ≤ K exp (-(c ‖a‖))` for every rate `c < r`, on a
-finite-dimensional space with an additive Haar measure. -/
+/-- *Overlap of nonnegative functions decaying at every rate below {lean}`r`, integrated.* If
+$`0 \le f`, $`0 \le g` and both are at most $`K \exp (-(c \|z\|))` for every rate $`c < r`, with
+$`K` depending on {lean}`c`, then $`\int f(z) g(z + a) \le K \exp(-(c \|a\|))` for every rate
+$`c < r`, on a finite-dimensional space with an additive Haar measure. -/
 theorem exists_integral_mul_le_mul_exp_neg_mul_norm_of_forall_lt {f g : E → ℝ} {r : ℝ}
     (hf₀ : ∀ z, 0 ≤ f z) (hg₀ : ∀ z, 0 ≤ g z)
     (hf : ∀ c < r, ∃ K, ∀ z, f z ≤ K * Real.exp (-(c * ‖z‖)))
@@ -395,10 +419,11 @@ theorem exists_integral_mul_le_mul_exp_neg_mul_norm_of_forall_lt {f g : E → �
   exact Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_right (le_max_left _ _)
     (norm_nonneg a)))
 
-/-- **Integrability of the overlap of nonnegative functions decaying at every rate below `r`.**
-If `f` and `g` are nonnegative and almost everywhere strongly measurable, and both are at most
-`K exp (-(c ‖z‖))` for every rate `c < r`, with `K` depending on `c`, then for `0 < r` the overlap
-`f z g (z + a)` is integrable on a finite-dimensional space with an additive Haar measure. -/
+/-- *Integrability of the overlap of nonnegative functions decaying at every rate below {lean}`r`.*
+If {lean}`f` and {lean}`g` are nonnegative and almost everywhere strongly measurable, and both are
+at most $`K \exp (-(c \|z\|))` for every rate $`c < r`, with $`K` depending on $`c`, then for
+$`0 < r` the overlap $`f(z) g(z + a)` is integrable on a finite-dimensional space with an additive
+Haar measure. -/
 theorem integrable_mul_comp_add_of_forall_lt {f g : E → ℝ} {r : ℝ}
     (hfm : AEStronglyMeasurable f μ) (hgm : AEStronglyMeasurable g μ)
     (hf₀ : ∀ z, 0 ≤ f z) (hg₀ : ∀ z, 0 ≤ g z)
@@ -411,9 +436,9 @@ theorem integrable_mul_comp_add_of_forall_lt {f g : E → ℝ} {r : ℝ}
     (fun z ↦ (Real.norm_of_nonneg (hf₀ z)).trans_le (hKf z))
     (fun z ↦ (Real.norm_of_nonneg (hg₀ z)).trans_le (by simpa using hKg z)) a
 
-/-- **Radial exponentials about finitely many centres are integrable.** For `0 < a` and a finite
-multiset `S` of centres, `z ↦ ∑_{x ∈ S} exp (-(a ‖z - x‖))` is integrable on a finite-dimensional
-space for every additive Haar measure. -/
+/-- *Radial exponentials about finitely many centres are integrable.* For $`0 < a` and a finite
+multiset {lean}`S` of centres, $`z \mapsto \sum_{x \in S} \exp (-(a \|z - x\|))` is integrable on a
+finite-dimensional space for every additive Haar measure. -/
 theorem integrable_sum_map_exp_neg_mul_norm_sub {a : ℝ} (ha : 0 < a) (S : Multiset E) :
     Integrable (fun z ↦ (S.map fun x ↦ Real.exp (-(a * ‖z - x‖))).sum) μ := by
   induction S using Multiset.induction_on with
@@ -422,8 +447,9 @@ theorem integrable_sum_map_exp_neg_mul_norm_sub {a : ℝ} (ha : 0 < a) (S : Mult
     simp only [Multiset.map_cons, Multiset.sum_cons]
     exact ((integrable_exp_neg_mul_norm μ ha).comp_sub_right x).add ih
 
-/-- **The integral of radial exponentials about finitely many centres.** For `0 < a` and a finite
-multiset `S` of centres, `∫ ∑_{x ∈ S} exp (-(a ‖z - x‖)) = card S ∫ exp (-(a ‖z‖))` on a
+/-- *The integral of radial exponentials about finitely many centres.* For $`0 < a` and a finite
+multiset {lean}`S` of centres,
+$`\int \sum_{x \in S} \exp(-(a \|z - x\|)) = \operatorname{card}(S) \int \exp(-(a \|z\|))` on a
 finite-dimensional space, for every additive Haar measure. -/
 theorem integral_sum_map_exp_neg_mul_norm_sub {a : ℝ} (ha : 0 < a) (S : Multiset E) :
     ∫ z, (S.map fun x ↦ Real.exp (-(a * ‖z - x‖))).sum ∂μ =
@@ -438,16 +464,17 @@ theorem integral_sum_map_exp_neg_mul_norm_sub {a : ℝ} (ha : 0 < a) (S : Multis
     push_cast
     ring
 
-/-- **Overlap of functions decaying away from separated finite sets of centres, integrated.**
-Let `0 ≤ c < b`. Suppose that `0 ≤ f z ≤ K exp (-(b ρ))` whenever every point of the multiset
-`S` is at distance at least `ρ` from `z`, that `0 ≤ g z ≤ L exp (-(b ρ))` whenever every point of
-`T` is, and that every point of `S` is at distance at least `δ` from every point of `T`. Then on a
+/-- *Overlap of functions decaying away from separated finite sets of centres, integrated.* Let
+$`0 \le c < b`. Suppose that $`0 \le f z \le K \exp (-(b \rho))` whenever every point of the
+multiset {lean}`S` is at distance at least $`\rho` from $`z`, that
+$`0 \le g z \le L \exp (-(b \rho))` whenever every point of {lean}`T` is, and that every point of
+{lean}`S` is at distance at least {lean}`δ` from every point of {lean}`T`. Then on a
 finite-dimensional space, for every additive Haar measure,
 
-`∫ f z g z ≤ K L (card S ∫ exp (-((b - c) ‖z‖))) exp (-(c δ))`.
+$`\int f(z) g(z) \le K L \left(\operatorname{card}(S) \int \exp(-((b - c) \|z\|))\right) \exp(-(c \delta))`.
 
-The constant depends on `f`, `g`, `S` and `T` only through `K`, `L` and the number of points
-of `S`. -/
+The constant depends on {lean}`f`, {lean}`g`, {lean}`S` and {lean}`T` only through {lean}`K`,
+{lean}`L` and the number of points of {lean}`S`. -/
 theorem integral_mul_le_mul_exp_of_forall_le_norm_sub {f g : E → ℝ} {S T : Multiset E}
     {b δ : ℝ} (hc : 0 ≤ c) (hcb : c < b) (hf₀ : ∀ z, 0 ≤ f z) (hg₀ : ∀ z, 0 ≤ g z)
     (hf : ∀ z ρ, (∀ a ∈ S, ρ ≤ ‖z - a‖) → f z ≤ K * Real.exp (-(b * ρ)))
@@ -475,7 +502,8 @@ theorem integrable_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
   simpa only [neg_mul] using MeasureTheory.integrable_comp_abs
     (integrableOn_exp_mul_Ioi (a := -a) (by linarith) 0)
 
-/-- The odd two-sided exponential `x ↦ sign x * exp (-(a * |x|))` is integrable for `0 < a`. -/
+/-- The odd two-sided exponential {lean}`fun x : ℝ ↦ Real.sign x * Real.exp (-(a * |x|))` is
+integrable for $`0 < a`. -/
 theorem integrable_sign_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
     Integrable (fun x : ℝ ↦ Real.sign x * Real.exp (-(a * |x|))) := by
   refine (integrable_exp_neg_mul_abs ha).mono'
@@ -483,7 +511,7 @@ theorem integrable_sign_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
   rw [norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le]
   exact mul_le_of_le_one_left (Real.exp_pos _).le (Real.abs_sign_le_one x)
 
-/-- The two-sided exponential lies in every `Lᵖ` space, `p ≠ 0`, of the line when `0 < a`. -/
+/-- The two-sided exponential lies in every $`L^p` space, $`p \ne 0`, of the line when $`0 < a`. -/
 theorem memLp_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) (p : ℝ≥0∞) (hp0 : p ≠ 0) :
     MemLp (fun x : ℝ ↦ Real.exp (-(a * |x|))) p := by
   have hm : AEStronglyMeasurable (fun x : ℝ ↦ Real.exp (-(a * |x|))) :=
@@ -499,8 +527,8 @@ theorem memLp_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) (p : ℝ≥0∞) (hp0 : p �
   congr 1
   ring
 
-/-- The decaying exponential `exp (-a t)` lies in every `Lᵖ` space, `p ≠ 0`, of a right half-line
-`(c, ∞)` when `0 < a`. -/
+/-- The decaying exponential $`\exp(-a(t))` lies in every $`L^p` space, $`p \ne 0`, of a right
+half-line $`(c, \infty)` when $`0 < a`. -/
 theorem memLp_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) (c : ℝ) (p : ℝ≥0∞) (hp0 : p ≠ 0) :
     MemLp (fun t : ℝ ↦ Real.exp (-a * t)) p (volume.restrict (Ioi c)) := by
   have hm : AEStronglyMeasurable (fun t : ℝ ↦ Real.exp (-a * t)) (volume.restrict (Ioi c)) :=
@@ -518,7 +546,7 @@ theorem memLp_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) (c : ℝ) (p : ℝ≥0∞) 
   congr 1
   ring
 
-/-- The two-sided exponential `exp (-(a * |x|))` has integral `2 / a` when `0 < a`. -/
+/-- The two-sided exponential $`\exp (-(a \cdot |x|))` has integral $`2 / a` when $`0 < a`. -/
 theorem integral_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
     ∫ x : ℝ, Real.exp (-(a * |x|)) = 2 / a := by
   rw [integral_comp_abs (f := fun x ↦ Real.exp (-(a * x)))]
@@ -527,8 +555,8 @@ theorem integral_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
   ring
 
 /-- The lower Lebesgue integral of a constant multiple of the two-sided exponential:
-`∫⁻ x, ofReal (c * exp (-(a * |x|))) = ofReal (2 * c / a)` when `0 < a`. For `c ≤ 0` both sides
-vanish. -/
+{lean}`∫⁻ x : ℝ, ENNReal.ofReal (c * Real.exp (-(a * |x|))) = ENNReal.ofReal (2 * c / a)` when
+$`0 < a`. For $`c \le 0` both sides vanish. -/
 theorem lintegral_ofReal_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) (c : ℝ) :
     ∫⁻ x : ℝ, ENNReal.ofReal (c * Real.exp (-(a * |x|))) = ENNReal.ofReal (2 * c / a) := by
   rcases le_total 0 c with hc | hc
@@ -540,11 +568,11 @@ theorem lintegral_ofReal_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) (c : ℝ) :
       ENNReal.ofReal_of_nonpos (mul_nonpos_of_nonpos_of_nonneg hc (Real.exp_pos _).le),
       lintegral_zero]
 
-/-- **Integral operators with a two-sided exponential kernel are bounded on `Lᵖ`.** If `‖u t‖ₑ` is
-at most the integral of `‖f‖ₑ` against the kernel `c * exp (-(a * |t - s|))` for almost every `t`,
-then `‖u‖_{Lᵖ} ≤ 2 c / a * ‖f‖_{Lᵖ}` for every `1 ≤ p ≤ ∞`. This is Schur's test
-(`TauCeti.eLpNorm_lintegral_mul_le`) for a kernel whose row and column integrals are both
-`2 c / a`. -/
+/-- *Integral operators with a two-sided exponential kernel are bounded on $`L^p`.* If $`\|u(t)\|_e`
+is at most the integral of $`\|f\|_e` against the kernel $`c \cdot \exp (-(a \cdot |t - s|))` for
+almost every $`t`, then $`\|u\|_{L^p} \le 2 c / a \cdot \|f\|_{L^p}` for every
+$`1 \le p \le \infty`. This is Schur's test ({name}`TauCeti.eLpNorm_lintegral_mul_le`) for a kernel
+whose row and column integrals are both $`2 c / a`. -/
 theorem eLpNorm_le_of_enorm_le_lintegral_exp_neg_mul_abs {E F : Type*} [TopologicalSpace E]
     [ENorm E] [TopologicalSpace F] [ContinuousENorm F] {a : ℝ} (ha : 0 < a) (c : ℝ) {u : ℝ → E}
     {f : ℝ → F} (hu : AEStronglyMeasurable u) (hf : AEStronglyMeasurable f)
@@ -574,16 +602,16 @@ theorem eLpNorm_le_of_enorm_le_lintegral_exp_neg_mul_abs {E F : Type*} [Topologi
       rw [← ENNReal.rpow_add_of_nonneg _ _ h₀ (inv_nonneg.2 ENNReal.toReal_nonneg), hexp,
         ENNReal.rpow_one, eLpNorm_eNorm _ hf]
 
-/-- The two-sided exponential times a unimodular oscillation `exp (b * x * I)` is integrable on
-the line. -/
+/-- The two-sided exponential times a unimodular oscillation $`\exp (b \cdot x \cdot I)` is
+integrable on the line. -/
 theorem integrable_exp_mul_I_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) (b : ℝ) :
     Integrable
       (fun x : ℝ ↦ Complex.exp ((b : ℂ) * x * Complex.I) * (Real.exp (-(a * |x|)) : ℂ)) :=
   ((integrable_exp_neg_mul_abs ha).ofReal).bdd_mul (c := 1) (by fun_prop)
     (.of_forall fun x ↦ by simp [Complex.norm_exp])
 
-/-- Any real power of `1 + |x|` times a two-sided decaying exponential `exp (-(a * |x|))` is
-integrable on the line when `0 < a`. -/
+/-- Any real power of $`1 + |x|` times a two-sided decaying exponential $`\exp (-(a \cdot |x|))` is
+integrable on the line when $`0 < a`. -/
 theorem integrable_one_add_abs_rpow_mul_exp_neg_mul_abs (K : ℝ) {a : ℝ} (ha : 0 < a) :
     Integrable (fun x : ℝ ↦ (1 + |x|) ^ K * Real.exp (-(a * |x|))) := by
   set M : ℝ := max K 0
@@ -630,8 +658,8 @@ theorem integrable_one_add_abs_rpow_mul_exp_neg_mul_abs (K : ℝ) {a : ℝ} (ha 
             ring
 
 open Filter Topology in
-/-- Any real power of `1 + |x|` times a two-sided decaying exponential `exp (-(a * |x|))` tends to
-`0` as `|x| → ∞` when `0 < a`. -/
+/-- Any real power of $`1 + |x|` times a two-sided decaying exponential $`\exp (-(a \cdot |x|))`
+tends to $`0` as $`|x| \to \infty` when $`0 < a`. -/
 theorem tendsto_one_add_abs_rpow_mul_exp_neg_mul_abs (K : ℝ) {a : ℝ} (ha : 0 < a) :
     Tendsto (fun x : ℝ ↦ (1 + |x|) ^ K * Real.exp (-(a * |x|))) (cocompact ℝ) (𝓝 0) := by
   have h1 := tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero K a ha
@@ -644,8 +672,8 @@ theorem tendsto_one_add_abs_rpow_mul_exp_neg_mul_abs (K : ℝ) {a : ℝ} (ha : 0
   rw [mul_left_comm, ← Real.exp_add]
   ring_nf
 
-/-- Reflecting `y ↦ -y` preserves the polynomial–exponential decay bound
-`‖g y‖ ≤ C * (1 + |y|) ^ R * Real.exp (-α * |y|)` almost everywhere on `ℝ`. -/
+/-- Reflecting $`y \mapsto -y` preserves the polynomial–exponential decay bound
+$`\|g(y)\| \le C (1 + |y|)^R \exp(-\alpha |y|)` almost everywhere on $`\mathbb{R}`. -/
 theorem ae_norm_neg_le_one_add_abs_rpow_mul_exp_neg_mul_abs {E : Type*}
     [SeminormedAddCommGroup E] {g : ℝ → E} {C R α : ℝ}
     (hg : ∀ᵐ y : ℝ, ‖g y‖ ≤ C * (1 + |y|) ^ R * Real.exp (-α * |y|)) :
@@ -654,8 +682,8 @@ theorem ae_norm_neg_le_one_add_abs_rpow_mul_exp_neg_mul_abs {E : Type*}
   filter_upwards [hqmp.tendsto_ae.eventually hg] with y hy
   simpa only [abs_neg] using hy
 
-/-- At a nonnegative rate the integrand is bounded below by a positive constant on `(c, ∞)`, a set
-of infinite measure, so it is not integrable there. -/
+/-- At a nonnegative rate the integrand is bounded below by a positive constant on $`(c, \infty)`, a
+set of infinite measure, so it is not integrable there. -/
 private theorem not_integrableOn_exp_mul_Ioi {a c : ℝ} (ha : 0 ≤ a) :
     ¬ IntegrableOn (fun x : ℝ => Real.exp (a * x)) (Set.Ioi c) := by
   intro h
@@ -667,8 +695,9 @@ private theorem not_integrableOn_exp_mul_Ioi {a c : ℝ} (ha : 0 ≤ a) :
   rw [Measure.restrict_apply_self, Real.volume_Ioi] at h1
   exact absurd h1 (by simp)
 
-/-- **The exact integrability rate.**  `fun x => exp (a * x)` is integrable on `(c, ∞)` precisely
-when the rate is negative.  Mathlib's `integrableOn_exp_mul_Ioi` is the `←` direction. -/
+/-- *The exact integrability rate.* {lean}`fun x : ℝ => Real.exp (a * x)` is integrable on
+$`(c, \infty)` precisely when the rate is negative. Mathlib's {name}`integrableOn_exp_mul_Ioi` is
+the $`\leftarrow` direction. -/
 @[simp]
 theorem integrableOn_exp_mul_Ioi_iff {a c : ℝ} :
     IntegrableOn (fun x : ℝ => Real.exp (a * x)) (Set.Ioi c) ↔ a < 0 := by
@@ -676,8 +705,8 @@ theorem integrableOn_exp_mul_Ioi_iff {a c : ℝ} :
   by_contra hne
   exact not_integrableOn_exp_mul_Ioi (not_lt.mp hne) h
 
-/-- **The exact integrability rate on a left half-line.** `fun x => exp (a * x)` is integrable
-on `(-∞, c]` precisely when the rate is positive. -/
+/-- *The exact integrability rate on a left half-line.* {lean}`fun x : ℝ => Real.exp (a * x)` is
+integrable on $`(-\infty, c]` precisely when the rate is positive. -/
 @[simp]
 theorem integrableOn_exp_mul_Iic_iff {a c : ℝ} :
     IntegrableOn (fun x : ℝ => Real.exp (a * x)) (Set.Iic c) ↔ 0 < a := by
@@ -687,8 +716,8 @@ theorem integrableOn_exp_mul_Iic_iff {a c : ℝ} :
   simpa only [Function.comp_def, neg_preimage, neg_Iio, neg_neg, mul_neg, neg_mul,
     neg_lt_zero] using (integrableOn_exp_mul_Ioi_iff (a := -a) (c := -c))
 
-/-- The weight `exp (-λ φ⁴ + b φ²)` is Lebesgue integrable for `λ > 0`, since
-`-λ φ⁴ + b φ² ≤ (b + 1)² / (4 λ) - φ²`. -/
+/-- The weight $`\exp(-\lambda \varphi^4 + b \varphi^2)` is Lebesgue integrable for $`\lambda > 0`,
+since $`-\lambda \varphi^4 + b \varphi^2 \le (b + 1)^2 / (4 \lambda) - \varphi^2`. -/
 theorem integrable_exp_neg_mul_pow_four_add_mul_sq {lam : ℝ} (hlam : 0 < lam) (b : ℝ) :
     Integrable fun φ : ℝ ↦ Real.exp (-lam * φ ^ 4 + b * φ ^ 2) := by
   refine ((integrable_exp_neg_mul_sq one_pos).const_mul
@@ -701,8 +730,8 @@ theorem integrable_exp_neg_mul_pow_four_add_mul_sq {lam : ℝ} (hlam : 0 < lam) 
   have : 0 ≤ (2 * lam * φ ^ 2 - (b + 1)) ^ 2 / (4 * lam) := by positivity
   linarith
 
-/-- For `λ < 0`, and for `λ = 0` and `b ≥ 0`, the exponent `-λ φ⁴ + b φ²` is eventually
-nonnegative as `φ → ∞`. -/
+/-- For $`\lambda < 0`, and for $`\lambda = 0` and $`b \ge 0`, the exponent
+$`-\lambda \varphi^4 + b \varphi^2` is eventually nonnegative as $`\varphi \to \infty`. -/
 private theorem eventually_nonneg_neg_mul_pow_four_add_mul_sq {lam b : ℝ} (hlam : lam ≤ 0)
     (hb : lam = 0 → 0 ≤ b) : ∀ᶠ φ in atTop, 0 ≤ -lam * φ ^ 4 + b * φ ^ 2 := by
   rcases hlam.lt_or_eq with hlam | rfl
@@ -719,8 +748,8 @@ private theorem eventually_nonneg_neg_mul_pow_four_add_mul_sq {lam b : ℝ} (hla
     exact mul_nonneg h4 (sq_nonneg φ)
   · exact Eventually.of_forall fun φ ↦ by simpa using mul_nonneg (hb rfl) (sq_nonneg φ)
 
-/-- The weight `exp (-λ φ⁴ + b φ²)` is Lebesgue integrable exactly when `0 < λ`, or `λ = 0` and
-`b < 0`. -/
+/-- The weight $`\exp(-\lambda \varphi^4 + b \varphi^2)` is Lebesgue integrable exactly when
+$`0 < \lambda`, or $`\lambda = 0` and $`b < 0`. -/
 theorem integrable_exp_neg_mul_pow_four_add_mul_sq_iff {lam b : ℝ} :
     (Integrable fun φ : ℝ ↦ Real.exp (-lam * φ ^ 4 + b * φ ^ 2)) ↔ 0 < lam ∨ lam = 0 ∧ b < 0 := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -736,8 +765,9 @@ theorem integrable_exp_neg_mul_pow_four_add_mul_sq_iff {lam b : ℝ} :
     · exact integrable_exp_neg_mul_pow_four_add_mul_sq hlam b
     · simpa using integrable_exp_neg_mul_sq (neg_pos.mpr hb)
 
-/-- If `t ↦ exp (-(p * t)) • f t` is integrable on `(a, ∞)` with respect to a measure `μ`
-satisfying `NullSingletonClass μ`, then `f` is locally integrable on `[a, ∞)` with respect to `μ`.
+/-- If $`t \mapsto \exp(-(p t)) \cdot f(t)` is integrable on $`(a, \infty)` with respect to a
+measure {lean}`μ` satisfying {lean}`NullSingletonClass μ`, then {lean}`f` is locally integrable on
+$`[a, \infty)` with respect to {lean}`μ`.
 -/
 theorem locallyIntegrableOn_of_integrableOn_exp_neg_mul_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {μ : Measure ℝ} [NullSingletonClass μ] {f : ℝ → E} {a p : ℝ}
@@ -748,8 +778,9 @@ theorem locallyIntegrableOn_of_integrableOn_exp_neg_mul_smul {E : Type*} [Normed
       (by fun_prop : ContinuousOn (fun t : ℝ ↦ Real.exp (p * t)) (Ici a))).congr
     (ae_of_all _ fun t ↦ by simp [smul_smul, ← Real.exp_add])
 
-/-- At a positive rate `0 < a`, `exp (a * x)` dominates `x ^ (-s)` for large `x`, so
-`x ↦ x ^ s * exp (a * x)` is not integrable on `(c, ∞)` for any `c : ℝ`. -/
+/-- At a positive rate $`0 < a`, $`\exp (a \cdot x)` dominates $`x^{-s}` for large $`x`, so
+$`x \mapsto x^s \cdot \exp (a \cdot x)` is not integrable on $`(c, \infty)` for any
+$`c : \mathbb{R}`. -/
 theorem not_integrableOn_rpow_mul_exp_mul_Ioi {a s c : ℝ} (ha : 0 < a) :
     ¬ IntegrableOn (fun x : ℝ => x ^ s * Real.exp (a * x)) (Set.Ioi c) := by
   refine MeasureTheory.not_integrableOn_Ioi_of_eventually_le_norm one_pos c ?_
@@ -758,9 +789,9 @@ theorem not_integrableOn_rpow_mul_exp_mul_Ioi {a s c : ℝ} (ha : 0 < a) :
   rw [Real.rpow_neg hx.le, div_inv_eq_mul, mul_comm] at hge
   exact hge.trans ((le_abs_self _).trans_eq (Real.norm_eq_abs _).symm)
 
-/-- On a right half-line `(c, ∞)` bounded away from zero (`0 < c`), a real power times an
-exponential `x ↦ x ^ s * exp (a * x)` is integrable precisely when either `a < 0`, or `a = 0` and
-`s < -1`. -/
+/-- On a right half-line $`(c, \infty)` bounded away from zero ($`0 < c`), a real power times an
+exponential $`x \mapsto x^s \cdot \exp (a \cdot x)` is integrable precisely when either $`a < 0`, or
+$`a = 0` and $`s < -1`. -/
 @[simp]
 theorem integrableOn_rpow_mul_exp_mul_Ioi_iff {a s c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun x : ℝ => x ^ s * Real.exp (a * x)) (Set.Ioi c) ↔
@@ -795,8 +826,9 @@ theorem integrableOn_rpow_mul_exp_mul_Ioi_iff {a s c : ℝ} (hc : 0 < c) :
         _ = c ^ s * (c ^ s')⁻¹ * (x ^ s' * Real.exp (a * x)) := by ring
     · simpa using integrableOn_Ioi_rpow_of_lt hs hc
 
-/-- Sufficient condition for integrability of `x ↦ x ^ s * exp (-a * x)` on `(c, ∞)` (`0 < c`):
-either positive decay rate `0 < a`, or nonnegative rate `0 ≤ a` with integrable power `s < -1`. -/
+/-- Sufficient condition for integrability of $`x \mapsto x^s \cdot \exp (-a \cdot x)` on
+$`(c, \infty)` ($`0 < c`): either positive decay rate $`0 < a`, or nonnegative rate $`0 \le a` with
+integrable power $`s < -1`. -/
 theorem integrableOn_rpow_mul_exp_neg_mul_Ioi_of_pos {a s c : ℝ} (hc : 0 < c)
     (h : 0 < a ∨ (0 ≤ a ∧ s < -1)) :
     IntegrableOn (fun x : ℝ => x ^ s * Real.exp (-a * x)) (Set.Ioi c) := by
@@ -807,9 +839,10 @@ theorem integrableOn_rpow_mul_exp_neg_mul_Ioi_of_pos {a s c : ℝ} (hc : 0 < c)
     · exact Or.inr ⟨neg_zero, hs⟩
     · exact Or.inl (neg_lt_zero.mpr ha')
 
-/-- If `t ↦ exp (-(q * t)) • f t` is Bochner integrable on `(0, ∞)` with respect to `μ` and
-`q < p`, then every polynomial moment `t ↦ (exp (-(p * t)) * t ^ j) • f t` is Bochner integrable on
-`(0, ∞)` with respect to `μ`. -/
+/-- If $`t \mapsto \exp(-(q t)) \cdot f(t)` is Bochner integrable on $`(0, \infty)` with respect to
+{lean}`μ` and $`q < p`, then every polynomial moment
+$`t \mapsto (\exp(-(p t)) \cdot t^j) \cdot f(t)` is Bochner integrable on $`(0, \infty)` with
+respect to {lean}`μ`. -/
 theorem integrableOn_exp_neg_mul_mul_pow_smul_of_lt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {μ : Measure ℝ} {f : ℝ → E} {q p : ℝ} (hqp : q < p)
     (hf : IntegrableOn (fun t : ℝ ↦ Real.exp (-(q * t)) • f t) (Ioi 0) μ) (j : ℕ) :
@@ -825,8 +858,8 @@ theorem integrableOn_exp_neg_mul_mul_pow_smul_of_lt {E : Type*} [NormedAddCommGr
   · have hexp : -((p - q) * t) + -(q * t) = -(p * t) := by ring
     rw [Pi.smul_apply', smul_smul, mul_right_comm, ← Real.exp_add, hexp]
 
-/-- Exponential-polynomial moment integrability on `(0, ∞)` for a function `h` continuous on
-`[0, ∞)` and bounded at `+∞` (`h =O[atTop] (1 : ℝ → ℝ)`). -/
+/-- Exponential-polynomial moment integrability on $`(0, \infty)` for a function {lean}`h`
+continuous on $`[0, \infty)` and bounded at $`+\infty` ({lean}`h =O[atTop] (1 : ℝ → ℝ)`). -/
 theorem integrableOn_exp_neg_mul_mul_pow_smul_of_isBigO_one {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {h : ℝ → E} {p : ℝ} (hp : 0 < p) (k : ℕ)
     (hh_cont : ContinuousOn h (Ici 0)) (hh_top : h =O[atTop] (1 : ℝ → ℝ)) :
@@ -835,10 +868,11 @@ theorem integrableOn_exp_neg_mul_mul_pow_smul_of_isBigO_one {E : Type*} [NormedA
     (fun t _ ↦ mul_comm (t ^ k) (Real.exp (-(p * t))))
     measurableSet_Ioi).smul_of_continuousOn_of_isBigO_one Ioi_subset_Ici_self hh_cont hh_top
 
-/-- Quantitative exponential-polynomial moment integrability and norm bound on `(0, ∞)`: if `h` is
-locally integrable on `[0, ∞)` and bounded by `c` on `(T, ∞)` (`0 ≤ T`), then
-`t ↦ (exp (-(p * t)) * t ^ j) • h t` is integrable on `(0, ∞)` with norm integral at most
-`T ^ j * ∫ t in Ioc 0 T, ‖h t‖ + c * (j ! / p ^ (j + 1))`. -/
+/-- Quantitative exponential-polynomial moment integrability and norm bound on $`(0, \infty)`: if
+{lean}`h` is locally integrable on $`[0, \infty)` and bounded by {lean}`c` on $`(T, \infty)`
+($`0 \le T`), then {lean}`fun t : ℝ ↦ (Real.exp (-(p * t)) * t ^ j) • h t` is integrable on
+$`(0, \infty)` with norm integral at most
+{lean}`T ^ j * (∫ t in Ioc 0 T, ‖h t‖) + c * (j.factorial / p ^ (j + 1))`. -/
 theorem integrableOn_and_norm_integral_exp_neg_mul_mul_pow_smul_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {h : ℝ → E} {p T c : ℝ} (hp : 0 < p) (hT : 0 ≤ T)
     (j : ℕ) (hh : LocallyIntegrableOn h (Ici 0)) (hbound : ∀ t ∈ Ioi T, ‖h t‖ ≤ c) :
@@ -886,10 +920,11 @@ theorem integrableOn_and_norm_integral_exp_neg_mul_mul_pow_smul_le {E : Type*}
 
 section Cutoff
 
-/-- **A cutoff at `-∞` against a growing exponential.** If the continuous cutoff `χ` is `1` near
-`-∞` and `0` near `+∞`, then `exp (c s) χ s` lies in every `Lᵖ` with `p ≠ 0` for every `c > 0`
-(not in `L⁰`, as `χ = 1` on a half-line): it vanishes near `+∞` and decays like `exp (c s)` at
-`-∞`, so it is dominated by a multiple of the two-sided exponential `exp (-(c |s|))`. -/
+/-- *A cutoff at $`-\infty` against a growing exponential.* If the continuous cutoff {lean}`χ` is
+$`1` near $`-\infty` and $`0` near $`+\infty`, then $`\exp(c(s), \chi, s)` lies in every $`L^p` with
+$`p \ne 0` for every $`c > 0` (not in $`L^0`, as $`\chi = 1` on a half-line): it vanishes near
+$`+\infty` and decays like $`\exp(c(s))` at $`-\infty`, so it is dominated by a multiple of the
+two-sided exponential $`\exp(-(c |s|))`. -/
 theorem memLp_exp_mul_mul_of_eventually_eq {χ : ℝ → ℝ} {c : ℝ} (hc : 0 < c) (hχ : Continuous χ)
     (hbot : ∀ᶠ s in atBot, χ s = 1) (htop : ∀ᶠ s in atTop, χ s = 0) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (fun s ↦ Real.exp (c * s) * χ s) p := by
@@ -925,10 +960,10 @@ theorem memLp_exp_mul_mul_of_eventually_eq {χ : ℝ → ℝ} {c : ℝ} (hc : 0 
   · rw [ha s hs.le, abs_zero, mul_zero]
     exact mul_nonneg ((zero_le_one).trans (le_max_right _ _)) (Real.exp_pos _).le
 
-/-- **A cutoff at `-∞` against a weight bounded below.** If the cutoff `χ` is `1` near `-∞` and
-the weight `w` is bounded below there, then `exp (w s) χ s` is in no `Lᵖ` with `0 < p < ∞`: it is
-at least `exp m` on a half-line. So a free variable extended into the line by `χ` is never in the
-weighted space. -/
+/-- *A cutoff at $`-\infty` against a weight bounded below.* If the cutoff {lean}`χ` is $`1` near
+$`-\infty` and the weight {lean}`w` is bounded below there, then $`\exp(w(s), \chi, s)` is in no
+$`L^p` with $`0 < p < \infty`: it is at least $`\exp m` on a half-line. So a free variable extended
+into the line by {lean}`χ` is never in the weighted space. -/
 theorem not_memLp_exp_mul_of_eventually_eq_one {w χ : ℝ → ℝ} {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hp : p ≠ ∞) {m : ℝ} (hw : ∀ᶠ s in atBot, m ≤ w s) (hχ : ∀ᶠ s in atBot, χ s = 1) :
     ¬MemLp (fun s ↦ Real.exp (w s) * χ s) p := by
@@ -942,9 +977,10 @@ theorem not_memLp_exp_mul_of_eventually_eq_one {w χ : ℝ → ℝ} {p : ℝ≥0
   rw [coe_nnNorm, hχs, mul_one, Real.norm_of_nonneg (Real.exp_pos _).le]
   exact Real.exp_le_exp.2 hws
 
-/-- **Rescaling a weighted path with a cutoff tail.** If `exp (c s - w s)` is bounded and
-`exp (c s) χ s` lies in `Lᵖ(μ)`, then the rescaling by `exp (c s)` of `exp (-w) • x + χ • d` lies
-in `Lᵖ(μ)` for every `x ∈ Lᵖ(μ)` and every constant vector `d`. -/
+/-- *Rescaling a weighted path with a cutoff tail.* If $`\exp(c(s) - w(s))` is bounded and
+$`\exp(c(s), \chi, s)` lies in $`L^p(\mu)`, then the rescaling by $`\exp(c(s))` of
+$`\exp (-w) \cdot x + \chi \cdot d` lies in $`L^p(\mu)` for every $`x \in L^p(\mu)` and every
+constant vector {lean}`d`. -/
 theorem memLp_exp_mul_smul_exp_neg_smul_add_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {μ : Measure ℝ} {p : ℝ≥0∞} {w χ : ℝ → ℝ} {c : ℝ} {x : ℝ → E}
     (hw : Continuous w) (hbdd : ∃ M, ∀ s, c * s - w s ≤ M)

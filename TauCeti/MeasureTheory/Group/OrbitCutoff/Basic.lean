@@ -11,72 +11,87 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Probability.IdentDistrib
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity.Fibre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration over orbit spaces by cutoffs
 
-Let a group `H` with a measure `ν` act measurably on a measure space `(X, μ)`. An integral over the
-orbit space `H \ X` can be taken on `X` itself, against a weight whose integral along every orbit is
-one. Such a weight is an *orbit cutoff* (`MeasureTheory.IsOrbitCutoff ν β`): a measurable
-`β : X → [0, ∞]` with `∫ β (h • x) dν(h) = 1` for every `x`. For an `H`-invariant function `F`,
-`∫_{H\X} F` is `∫_X F β dμ`. No orbit space, section or quotient measure is needed, and the action
+Let a group $`H` with a measure $`\nu` act measurably on a measure space $`(X, \mu)`. An integral
+over the orbit space $`H \backslash X` can be taken on $`X` itself, against a weight whose integral
+along every orbit is one. Such a weight is an _orbit cutoff_ ({forward}`MeasureTheory.IsOrbitCutoff`
+for ν and β): a measurable $`\beta : X \to [0, \infty]` with $`\int \beta(h \cdot x) \, d\nu(h) = 1`
+for every $`x`. For an $`H`-invariant function $`F`, $`\int_{H \backslash X} F` is
+$`\int_X F \beta \, d\mu`. No orbit space, section or quotient measure is needed, and the action
 need not come from a subgroup acting on its group.
 
-When `ν` is invariant under inversion and `μ` is `H`-invariant, both s-finite, the map
-`(x, h) ↦ h • x` carries `(β μ) × ν` to `μ` (`MeasureTheory.IsOrbitCutoff.measurePreserving_smul`).
-This is the unfolding identity `∫_X (∫_H f (h • x) dν(h)) β(x) dμ(x) = ∫_X f dμ`, from which the
-rest follows by Fubini's theorem. In particular an invariant function has the same distribution
-under `β μ` for every cutoff `β` (`MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`), so the
-integral over the orbit space does not depend on the cutoff.
+When $`\nu` is invariant under inversion and $`\mu` is $`H`-invariant, both s-finite, the map
+$`(x, h) \mapsto h \cdot x` carries $`(\beta \mu) \times \nu` to $`\mu`
+({forward}`MeasureTheory.IsOrbitCutoff.measurePreserving_smul`). This is the unfolding identity
+$`\int_X \left(\int_H f(h \cdot x) \, d\nu(h)\right) \beta(x) \, d\mu(x) = \int_X f \, d\mu`, from
+which the rest follows by Fubini's theorem. In particular an invariant function has the same
+distribution under $`\beta \mu` for every cutoff $`\beta`
+({forward}`MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`), so the integral over the orbit
+space does not depend on the cutoff.
 
-`MeasureTheory.Measure.cutoffMeasure ν μ` is `μ` weighted by a cutoff chosen once and for all; it is
-the measure that computes integrals over `H \ X` when the action has a cutoff
-(`MeasureTheory.HasOrbitCutoff`). For a subgroup `Γ` of a group `G`, acting by left multiplication
-with counting measure, `Subgroup.cutoffMeasure Γ μ` computes integrals over `Γ \ G`.
+{forward}`MeasureTheory.Measure.cutoffMeasure` applied to ν and μ is $`\mu` weighted by a cutoff
+chosen once and for all; it is the measure that computes integrals over $`H \backslash X` when the
+action has a cutoff ({forward}`MeasureTheory.HasOrbitCutoff`). For a subgroup $`\Gamma` of a group
+$`G`, acting by left multiplication with counting measure, {forward}`Subgroup.cutoffMeasure` applied
+to Γ and μ computes integrals over $`\Gamma \backslash G`.
 
 This is a measure-theoretic notion, distinct from the topological cutoff functions
-`TauCeti.MulAction.IsCutoff`: real-valued nonnegative functions whose translates sum to one at every
-point and whose support meets the translates of each compact set for only finitely many group
-elements. For a countable group with counting measure an orbit cutoff is a measurable weight whose
-values along every orbit sum to one (`MeasureTheory.isOrbitCutoff_count_iff`).
+{name (scope := "TauCeti.Topology.Algebra.GroupAction.Cutoff")}`TauCeti.MulAction.IsCutoff`:
+real-valued nonnegative functions whose translates sum to one at every point and whose support meets
+the translates of each compact set for only finitely many group elements. For a countable group with
+counting measure an orbit cutoff is a measurable weight whose values along every orbit sum to one
+({forward}`MeasureTheory.isOrbitCutoff_count_iff`).
 
 ## Main definitions
 
-* `MeasureTheory.IsOrbitCutoff ν β`: `β` is a measurable weight with integral one on every orbit.
-* `MeasureTheory.HasOrbitCutoff ν X`: the action of `H` on `X` has an orbit cutoff for `ν`.
-* `MeasureTheory.Measure.cutoffMeasure ν μ`: `μ` weighted by a chosen orbit cutoff.
-* `Subgroup.cutoffMeasure Γ μ`: the measure computing integrals over `Γ \ G`.
-* `MeasureTheory.IsAddOrbitCutoff`, `MeasureTheory.HasAddOrbitCutoff`,
-  `MeasureTheory.Measure.addCutoffMeasure` and `AddSubgroup.cutoffMeasure`: the same for an
-  additive action. Each result below has an additive form.
+* {forward}`MeasureTheory.IsOrbitCutoff` for ν and β: $`\beta` is a measurable weight with integral
+  one on every orbit.
+* {forward}`MeasureTheory.HasOrbitCutoff` for ν and X: the action of $`H` on $`X` has an orbit
+  cutoff for $`\nu`.
+* {forward}`MeasureTheory.Measure.cutoffMeasure` applied to ν and μ: $`\mu` weighted by a chosen
+  orbit cutoff.
+* {forward}`Subgroup.cutoffMeasure` applied to Γ and μ: the measure computing integrals over
+  $`\Gamma \backslash G`.
+* {forward}`MeasureTheory.IsAddOrbitCutoff`, {forward}`MeasureTheory.HasAddOrbitCutoff`,
+  {forward}`MeasureTheory.Measure.addCutoffMeasure` and {forward}`AddSubgroup.cutoffMeasure`: the
+  same for an additive action. Each result below has an additive form.
 
 ## Main results
 
-* `MeasureTheory.IsOrbitCutoff.measurePreserving_smul`: unfolding, `(β μ) × ν ↦ μ`.
-* `MeasureTheory.IsOrbitCutoff.lintegral_lintegral_smul_mul`,
-  `MeasureTheory.IsOrbitCutoff.integral_integral_smul`: unfolding for nonnegative and for integrable
-  functions.
-* `MeasureTheory.IsOrbitCutoff.identDistrib_withDensity_of_measurePreserving`: an invariant `F`
-  under `β μ` has the distribution of `F ∘ T` under any measure `m` unfolding to `μ` along `T`.
-* `MeasureTheory.identDistrib_cutoffMeasure_of_measurePreserving`: the same for the measure
-  `ν.cutoffMeasure μ` weighted by the chosen cutoff.
-* `MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`: independence of the cutoff.
-* `MeasureTheory.identDistrib_cutoffMeasure_comp`: change of variables along an equivariant measure
-  preserving map.
+* {forward}`MeasureTheory.IsOrbitCutoff.measurePreserving_smul`: unfolding,
+  $`(\beta \mu) \times \nu \mapsto \mu`.
+* {forward}`MeasureTheory.IsOrbitCutoff.lintegral_lintegral_smul_mul`,
+  {forward}`MeasureTheory.IsOrbitCutoff.integral_integral_smul`: unfolding for nonnegative and for
+  integrable functions.
+* {forward}`MeasureTheory.IsOrbitCutoff.identDistrib_withDensity_of_measurePreserving`: an invariant
+  $`F` under $`\beta \mu` has the distribution of $`F \circ T` under any measure $`m` unfolding to
+  $`\mu` along $`T`.
+* {forward}`MeasureTheory.identDistrib_cutoffMeasure_of_measurePreserving`: the same for the measure
+  {forward}`MeasureTheory.Measure.cutoffMeasure` applied to ν and μ weighted by the chosen cutoff.
+* {forward}`MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`: independence of the cutoff.
+* {forward}`MeasureTheory.identDistrib_cutoffMeasure_comp`: change of variables along an equivariant
+  measure preserving map.
 
 ## References
 
 * O. Kallenberg, *Invariant measures and disintegrations with applications to Palm and related
   kernels*, Probab. Theory Related Fields 139 (2007), 285–310, as cited in D. Gentner and G. Last,
-  *Palm pairs and the general mass-transport principle*, Math. Z. 267 (2011), §2.
-* N. Bourbaki, *Intégration*, chapitre VII, Hermann, 1963.
+  _Palm pairs and the general mass-transport principle_, Math. Z. 267 (2011), §2.
+* N. Bourbaki, _Intégration_, chapitre VII, Hermann, 1963.
 
 The statements and proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache
-2.0, Copyright 2026 Anthropic PBC), `src/Lib/Adelic/QuotientMeasure/Basic.lean` (`New.IsCutoff`,
-`New.measurePreserving_smul_prod`, `New.IsCutoff.measurePreserving`,
-`New.identDistrib_orbitMeasure_of_unfold`, `New.identDistrib_orbitMeasure`,
-`New.identDistrib_orbitMeasure_comp`) and `src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean`
-(`New.IsCutoff.integrable_orbitMeasure_iff`).
+2.0, Copyright 2026 Anthropic PBC), the file src/Lib/Adelic/QuotientMeasure/Basic.lean (its cutoff
+predicate, its measure preservation lemma for the product action, its measure preservation lemma for
+cutoffs, its identical distribution lemma from unfolding, its identical distribution lemma for orbit
+measures, its change of variables lemma for orbit measures) and the file
+src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean (its integrability criterion for orbit
+measures).
 -/
 
 public section
@@ -94,18 +109,19 @@ section Defs
 variable [SMul H X]
 
 omit [SMul H X] in
-/-- An **additive orbit cutoff** for the additive action of `H` on `X` and the measure `ν` on `H`
-is a measurable weight `β : X → [0, ∞]` whose integral along every orbit is one:
-`∫ β (h +ᵥ x) dν(h) = 1` for every `x`. -/
+/-- An *additive orbit cutoff* for the additive action of {lean}`H` on {lean}`X` and the measure
+{lean}`ν` on {lean}`H` is a measurable weight $`\beta : X \to [0, \infty]` whose integral along
+every orbit is one: $`\int \beta(h +_v x) \, d\nu(h) = 1` for every $`x`. -/
 structure IsAddOrbitCutoff [VAdd H X] (ν : Measure H) (β : X → ℝ≥0∞) : Prop where
   /-- An additive orbit cutoff is measurable. -/
   measurable : Measurable β
   /-- An additive orbit cutoff has integral one along every orbit. -/
   lintegral_vadd (x : X) : ∫⁻ h, β (h +ᵥ x) ∂ν = 1
 
-/-- An **orbit cutoff** for the action of `H` on `X` and the measure `ν` on `H` is a measurable
-weight `β : X → [0, ∞]` whose integral along every orbit is one: `∫ β (h • x) dν(h) = 1` for every
-`x`. Integrating an `H`-invariant function against `β μ` computes its integral over `H \ X`. -/
+/-- An *orbit cutoff* for the action of {lean}`H` on {lean}`X` and the measure {lean}`ν` on
+{lean}`H` is a measurable weight $`\beta : X \to [0, \infty]` whose integral along every orbit is
+one: $`\int \beta(h \cdot x) \, d\nu(h) = 1` for every $`x`. Integrating an {lean}`H`-invariant
+function against $`\beta \mu` computes its integral over $`H \backslash X`. -/
 @[to_additive existing IsAddOrbitCutoff]
 structure IsOrbitCutoff (ν : Measure H) (β : X → ℝ≥0∞) : Prop where
   /-- An orbit cutoff is measurable. -/
@@ -113,12 +129,14 @@ structure IsOrbitCutoff (ν : Measure H) (β : X → ℝ≥0∞) : Prop where
   /-- An orbit cutoff has integral one along every orbit. -/
   lintegral_smul (x : X) : ∫⁻ h, β (h • x) ∂ν = 1
 
-/-- The additive action of `H` on `X` **has an orbit cutoff** for the measure `ν` on `H`. -/
+/-- The additive action of {lean}`H` on {lean}`X` *has an orbit cutoff* for the measure {lean}`ν` on
+{lean}`H`. -/
 class HasAddOrbitCutoff (ν : Measure H) (X : Type*) [MeasurableSpace X] [VAdd H X] : Prop where
   /-- Some weight is an additive orbit cutoff. -/
   exists_isAddOrbitCutoff : ∃ β : X → ℝ≥0∞, IsAddOrbitCutoff ν β
 
-/-- The action of `H` on `X` **has an orbit cutoff** for the measure `ν` on `H`. -/
+/-- The action of {lean}`H` on {lean}`X` *has an orbit cutoff* for the measure {lean}`ν` on
+{lean}`H`. -/
 @[to_additive existing HasAddOrbitCutoff]
 class HasOrbitCutoff (ν : Measure H) (X : Type*) [MeasurableSpace X] [SMul H X] : Prop where
   /-- Some weight is an orbit cutoff. -/
@@ -126,9 +144,9 @@ class HasOrbitCutoff (ν : Measure H) (X : Type*) [MeasurableSpace X] [SMul H X]
 
 variable (ν : Measure H)
 
-/-- A weight on `X` that is an orbit cutoff for `ν` whenever the action has one
-(`MeasureTheory.Measure.isOrbitCutoff_orbitCutoff`), chosen once and for all; otherwise it is an
-unspecified function. -/
+/-- A weight on {lean}`X` that is an orbit cutoff for {lean}`ν` whenever the action has one
+({forward}`MeasureTheory.Measure.isOrbitCutoff_orbitCutoff`), chosen once and for all; otherwise it
+is an unspecified function. -/
 @[to_additive Measure.addOrbitCutoff
   /-- A weight on `X` that is an additive orbit cutoff for `ν` whenever the additive action has
 one (`MeasureTheory.Measure.isAddOrbitCutoff_addOrbitCutoff`), chosen once and for all;
@@ -136,16 +154,18 @@ otherwise it is an unspecified function. -/]
 noncomputable def Measure.orbitCutoff : X → ℝ≥0∞ :=
   Classical.epsilon (IsOrbitCutoff ν)
 
-/-- The measure `μ` weighted by the chosen orbit cutoff `ν.orbitCutoff`. When the action has a
-cutoff, `ν` is inversion invariant and `μ` is `H`-invariant, both s-finite, integrating an
-`H`-invariant function against it computes its integral over `H \ X`, and every cutoff gives the
-same result (`MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`). -/
+/-- The measure {lean}`μ` weighted by the chosen orbit cutoff {lean}`(ν.orbitCutoff : X → ℝ≥0∞)`.
+When the action has a cutoff, {lean}`ν` is inversion invariant and {lean}`μ` is {lean}`H`-invariant,
+both s-finite, integrating an {lean}`H`-invariant function against it computes its integral over
+$`H \backslash X`, and every cutoff gives the same result
+({forward}`MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`). -/
 @[to_additive Measure.addCutoffMeasure
   /-- The measure `μ` weighted by the chosen additive orbit cutoff `ν.addOrbitCutoff`. -/]
 noncomputable def Measure.cutoffMeasure (μ : Measure X) : Measure X :=
   μ.withDensity ν.orbitCutoff
 
-/-- If the action has an orbit cutoff, the chosen weight `ν.orbitCutoff` is an orbit cutoff. -/
+/-- If the action has an orbit cutoff, the chosen weight {lean}`(ν.orbitCutoff : X → ℝ≥0∞)` is an
+orbit cutoff. -/
 @[to_additive Measure.isAddOrbitCutoff_addOrbitCutoff]
 theorem Measure.isOrbitCutoff_orbitCutoff [h : HasOrbitCutoff ν X] :
     IsOrbitCutoff ν (ν.orbitCutoff : X → ℝ≥0∞) :=
@@ -173,7 +193,7 @@ theorem IsOrbitCutoff.map {ν : Measure H} {β : X → ℝ≥0∞} (hβ : IsOrbi
     (hm.comp (measurable_smul_const (T x))) hσ]
   simp only [Function.comp_apply, ← hT, MeasurableEquiv.symm_apply_apply, hβ.lintegral_smul]
 
-/-- The measure `cutoffMeasure ν μ` is `μ` weighted by the chosen cutoff. -/
+/-- The measure {lean}`cutoffMeasure ν μ` is {lean}`μ` weighted by the chosen cutoff. -/
 @[to_additive Measure.addCutoffMeasure_def]
 theorem Measure.cutoffMeasure_def (μ : Measure X) :
     ν.cutoffMeasure μ = μ.withDensity ν.orbitCutoff :=
@@ -216,17 +236,18 @@ theorem IsOrbitCutoff.le_one [Monoid H] [MulAction H X] [MeasurableSingletonClas
   rw [← (isOrbitCutoff_count_iff.mp hβ).2 x]
   simpa using le_tsum (fun h : H ↦ β (h • x)) 1
 
-/-! ### Unfolding along a measure that unfolds to `μ` -/
+/-! ### Unfolding along a measure that unfolds to $`\mu` -/
 
 section Unfold
 
 variable [SMul H X] [MeasurableSMul₂ H X] {ν : Measure H} {μ : Measure X} {β : X → ℝ≥0∞}
   {Y : Type*} [MeasurableSpace Y] {F : X → Y}
 
-/-- **The quotient integral does not depend on how `μ` is unfolded.** Let `β` be an orbit cutoff
-for `ν`, let `σ` carry an s-finite measure `ρ` to `ν`, and let `(z, l) ↦ σ l • T z` carry `m × ρ`
-to `μ`, with `T` measurable. Then a measurable `H`-invariant function `F` has the
-same distribution under `β μ` as `F ∘ T` under `m`. -/
+/-- *The quotient integral does not depend on how {lean}`μ` is unfolded.* Let {lean}`β` be an orbit
+cutoff for {lean}`ν`, let {lean}`σ` carry an s-finite measure {lean}`ρ` to {lean}`ν`, and let
+$`(z, l) \mapsto \sigma l \cdot T z` carry $`m \times \rho` to {lean}`μ`, with {lean}`T` measurable.
+Then a measurable {lean}`H`-invariant function {lean}`F` has the same distribution under
+$`\beta \mu` as $`F \circ T` under {lean}`m`. -/
 @[to_additive]
 theorem IsOrbitCutoff.identDistrib_withDensity_of_measurePreserving (hβ : IsOrbitCutoff ν β)
     {Z L : Type*} [MeasurableSpace Z] [MeasurableSpace L] {ρ : Measure L} [SFinite ρ]
@@ -240,10 +261,11 @@ theorem IsOrbitCutoff.identDistrib_withDensity_of_measurePreserving (hβ : IsOrb
   simpa only [one_smul] using hT_unfold.identDistrib_withDensity_of_lintegral_const
     hβ.measurable (ae_of_all _ h_orbit) hF (hF.comp hT) (ae_of_all _ fun p ↦ hF_inv _ _)
 
-/-- **The quotient integral does not depend on how `μ` is unfolded**, for the chosen cutoff. Let `σ`
-carry an s-finite measure `ρ` to `ν`, and let `(z, l) ↦ σ l • T z` carry `m × ρ` to `μ`, with `T`
-measurable. Then a measurable `H`-invariant function `F` has the same distribution under
-`ν.cutoffMeasure μ` as `F ∘ T` under `m`. -/
+/-- *The quotient integral does not depend on how {lean}`μ` is unfolded*, for the chosen cutoff. Let
+{lean}`σ` carry an s-finite measure {lean}`ρ` to {lean}`ν`, and let
+$`(z, l) \mapsto \sigma l \cdot T z` carry $`m \times \rho` to {lean}`μ`, with {lean}`T` measurable.
+Then a measurable {lean}`H`-invariant function {lean}`F` has the same distribution under
+{lean}`ν.cutoffMeasure μ` as $`F \circ T` under {lean}`m`. -/
 @[to_additive identDistrib_addCutoffMeasure_of_measurePreserving]
 theorem identDistrib_cutoffMeasure_of_measurePreserving [HasOrbitCutoff ν X] {Z L : Type*}
     [MeasurableSpace Z] [MeasurableSpace L] {ρ : Measure L} [SFinite ρ] {σ : L → H}
@@ -265,8 +287,9 @@ variable [Group H] [MulAction H X] [MeasurableInv H] [MeasurableSMul₂ H X]
   {ν : Measure H} [SFinite ν] {μ : Measure X} [SFinite μ] [SMulInvariantMeasure H X μ]
   {β : X → ℝ≥0∞}
 
-/-- For any measurable weight `β`, the map `(x, h) ↦ h • x` carries `(β μ) × ν` to `μ` weighted by
-the integral of `β` along orbits, `x ↦ ∫ β (h • x) dν⁻¹(h)`. -/
+/-- For any measurable weight {lean}`β`, the map $`(x, h) \mapsto h \cdot x` carries
+$`(\beta \mu) \times \nu` to {lean}`μ` weighted by the integral of {lean}`β` along orbits,
+$`x \mapsto \int \beta(h \cdot x) \, d\nu^{-1}(h)`. -/
 @[to_additive measurePreserving_vadd_prod_withDensity]
 theorem measurePreserving_smul_prod_withDensity (hβ : Measurable β) :
     MeasurePreserving (fun p : X × H ↦ p.2 • p.1) ((μ.withDensity β).prod ν)
@@ -288,16 +311,18 @@ theorem measurePreserving_smul_prod_withDensity (hβ : Measurable β) :
 
 variable [ν.IsInvInvariant]
 
-/-- **Unfolding.** For an orbit cutoff `β`, an inversion-invariant measure `ν` and an
-`H`-invariant measure `μ`, both s-finite, the map `(x, h) ↦ h • x` carries `(β μ) × ν` to `μ`. -/
+/-- *Unfolding.* For an orbit cutoff {lean}`β`, an inversion-invariant measure {lean}`ν` and an
+{lean}`H`-invariant measure {lean}`μ`, both s-finite, the map $`(x, h) \mapsto h \cdot x` carries
+$`(\beta \mu) \times \nu` to {lean}`μ`. -/
 @[to_additive]
 theorem IsOrbitCutoff.measurePreserving_smul (hβ : IsOrbitCutoff ν β) :
     MeasurePreserving (fun p : X × H ↦ p.2 • p.1) ((μ.withDensity β).prod ν) μ := by
   simpa [Measure.inv_eq_self, hβ.lintegral_smul] using
     measurePreserving_smul_prod_withDensity (ν := ν) (μ := μ) hβ.measurable
 
-/-- **Unfolding for nonnegative functions**: for an orbit cutoff `β`,
-`∫_X (∫_H f (h • x) dν(h)) β(x) dμ(x) = ∫_X f dμ` for every measurable `f ≥ 0`. -/
+/-- *Unfolding for nonnegative functions*: for an orbit cutoff {lean}`β`,
+$`\int_X \left(\int_H f(h \cdot x) \, d\nu(h)\right) \beta(x) \, d\mu(x) = \int_X f \, d\mu` for
+every measurable $`f \ge 0`. -/
 @[to_additive IsAddOrbitCutoff.lintegral_lintegral_vadd_mul]
 theorem IsOrbitCutoff.lintegral_lintegral_smul_mul (hβ : IsOrbitCutoff ν β) {f : X → ℝ≥0∞}
     (hf : Measurable f) :
@@ -306,9 +331,10 @@ theorem IsOrbitCutoff.lintegral_lintegral_smul_mul (hβ : IsOrbitCutoff ν β) {
     lintegral_withDensity_eq_lintegral_mul _ hβ.measurable (by fun_prop)]
   simp only [Pi.mul_apply, mul_comm]
 
-/-- **Unfolding for integrable functions**: for an orbit cutoff `β` and a `μ`-integrable `f` with
-values in a real Banach space, `x ↦ ∫_H f (h • x) dν(h)` is integrable for `β μ`, and
-`∫_X (∫_H f (h • x) dν(h)) β(x) dμ(x) = ∫_X f dμ`. -/
+/-- *Unfolding for integrable functions*: for an orbit cutoff {lean}`β` and a {lean}`μ`-integrable
+{lean}`f` with values in a real Banach space, $`x \mapsto \int_H f(h \cdot x) \, d\nu(h)` is
+integrable for $`\beta \mu`, and
+$`\int_X \left(\int_H f(h \cdot x) \, d\nu(h)\right) \beta(x) \, d\mu(x) = \int_X f \, d\mu`. -/
 @[to_additive]
 theorem IsOrbitCutoff.integral_integral_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hβ : IsOrbitCutoff ν β) {f : X → E} (hf : Integrable f μ) :
@@ -317,8 +343,9 @@ theorem IsOrbitCutoff.integral_integral_smul {E : Type*} [NormedAddCommGroup E] 
   ⟨(hβ.measurePreserving_smul.integrable_comp_of_integrable hf).integral_prod_left,
     hβ.measurePreserving_smul.integral_integral_comp hf⟩
 
-/-- **Independence of the cutoff.** For two orbit cutoffs `β` and `β'`, a measurable
-`H`-invariant function has the same distribution under `β μ` and under `β' μ`. -/
+/-- *Independence of the cutoff.* For two orbit cutoffs {lean}`β` and {lean}`β'`, a measurable
+{lean}`H`-invariant function has the same distribution under $`\beta \mu` and under $`\beta' \mu`.
+-/
 @[to_additive]
 theorem IsOrbitCutoff.identDistrib_withDensity {Y : Type*} [MeasurableSpace Y] {F : X → Y}
     {β' : X → ℝ≥0∞} (hβ : IsOrbitCutoff ν β) (hβ' : IsOrbitCutoff ν β') (hF : Measurable F)
@@ -354,23 +381,25 @@ variable [Group H] [MulAction H X] [MeasurableInv H] [MeasurableSMul₂ H X]
 instance (ν : Measure H) (μ : Measure X) [SFinite μ] : SFinite (ν.cutoffMeasure μ) := by
   rw [cutoffMeasure_def]; infer_instance
 
-/-- **Unfolding** for the chosen cutoff: `(x, h) ↦ h • x` carries `ν.cutoffMeasure μ × ν` to
-`μ`. -/
+/-- *Unfolding* for the chosen cutoff: $`(x, h) \mapsto h \cdot x` carries
+{lean}`(ν.cutoffMeasure μ).prod ν` to {lean}`μ`. -/
 @[to_additive measurePreserving_addCutoffMeasure]
 theorem measurePreserving_cutoffMeasure [HasOrbitCutoff ν X] :
     MeasurePreserving (fun p : X × H ↦ p.2 • p.1) ((ν.cutoffMeasure μ).prod ν) μ :=
   (isOrbitCutoff_orbitCutoff ν).measurePreserving_smul
 
-/-- **Unfolding for nonnegative functions** over the orbit space:
-`∫_{H\X} ∫_H f (h • x) dν(h) = ∫_X f dμ`. -/
+/-- *Unfolding for nonnegative functions* over the orbit space:
+$`\int_{H \backslash X} \int_H f(h \cdot x) \, d\nu(h) = \int_X f \, d\mu`. -/
 @[to_additive lintegral_addCutoffMeasure_lintegral]
 theorem lintegral_cutoffMeasure_lintegral [HasOrbitCutoff ν X] {f : X → ℝ≥0∞}
     (hf : Measurable f) : ∫⁻ x, ∫⁻ h, f (h • x) ∂ν ∂ν.cutoffMeasure μ = ∫⁻ x, f x ∂μ := by
   rw [← (measurePreserving_cutoffMeasure (ν := ν) (μ := μ)).lintegral_comp hf]
   exact lintegral_lintegral (by fun_prop)
 
-/-- **Unfolding for integrable functions** over the orbit space: for `f` integrable on `X`,
-`x ↦ ∫_H f (h • x) dν(h)` is integrable on `H \ X` and its integral there is `∫_X f dμ`. -/
+/-- *Unfolding for integrable functions* over the orbit space: for {lean}`f` integrable on
+{lean}`X`, $`x \mapsto \int_H f(h \cdot x) \, d\nu(h)` is integrable on $`H \backslash X` and its
+integral there is $`\int_X f \, d\mu`.
+-/
 @[to_additive integral_addCutoffMeasure_integral]
 theorem integral_cutoffMeasure_integral [HasOrbitCutoff ν X] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : X → E} (hf : Integrable f μ) :
@@ -378,8 +407,8 @@ theorem integral_cutoffMeasure_integral [HasOrbitCutoff ν X] {E : Type*} [Norme
       ∫ x, ∫ h, f (h • x) ∂ν ∂ν.cutoffMeasure μ = ∫ x, f x ∂μ :=
   (isOrbitCutoff_orbitCutoff ν).integral_integral_smul hf
 
-/-- For any orbit cutoff `β`, a measurable `H`-invariant function has the same distribution under
-`ν.cutoffMeasure μ` as under `β μ`. -/
+/-- For any orbit cutoff {lean}`β`, a measurable {lean}`H`-invariant function has the same
+distribution under {lean}`ν.cutoffMeasure μ` as under $`\beta \mu`. -/
 @[to_additive IsAddOrbitCutoff.identDistrib_addCutoffMeasure]
 theorem IsOrbitCutoff.identDistrib_cutoffMeasure (hβ : IsOrbitCutoff ν β) (hF : Measurable F)
     (hF_inv : ∀ (h : H) (x : X), F (h • x) = F x) :
@@ -387,8 +416,8 @@ theorem IsOrbitCutoff.identDistrib_cutoffMeasure (hβ : IsOrbitCutoff ν β) (hF
   haveI : HasOrbitCutoff ν X := hβ.hasOrbitCutoff
   (isOrbitCutoff_orbitCutoff ν).identDistrib_withDensity hβ hF hF_inv
 
-/-- For any orbit cutoff `β`, the lower integral of a measurable `H`-invariant function over `H \ X`
-is `∫_X F β dμ`. -/
+/-- For any orbit cutoff {lean}`β`, the lower integral of a measurable {lean}`H`-invariant function
+over $`H \backslash X` is $`\int_X F \beta \, d\mu`. -/
 @[to_additive IsAddOrbitCutoff.lintegral_addCutoffMeasure]
 theorem IsOrbitCutoff.lintegral_cutoffMeasure (hβ : IsOrbitCutoff ν β) {F : X → ℝ≥0∞}
     (hF : Measurable F) (hF_inv : ∀ (h : H) (x : X), F (h • x) = F x) :
@@ -397,8 +426,8 @@ theorem IsOrbitCutoff.lintegral_cutoffMeasure (hβ : IsOrbitCutoff ν β) {F : X
     lintegral_withDensity_eq_lintegral_mul _ hβ.measurable hF]
   simp only [Pi.mul_apply]
 
-/-- For any orbit cutoff `β`, the integral of a measurable `H`-invariant function over `H \ X` is
-`∫_X β F dμ`. -/
+/-- For any orbit cutoff {lean}`β`, the integral of a measurable {lean}`H`-invariant function over
+$`H \backslash X` is $`\int_X \beta F \, d\mu`. -/
 @[to_additive IsAddOrbitCutoff.integral_addCutoffMeasure]
 theorem IsOrbitCutoff.integral_cutoffMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] (hβ : IsOrbitCutoff ν β) {F : X → E} (hF : Measurable F)
@@ -407,8 +436,8 @@ theorem IsOrbitCutoff.integral_cutoffMeasure {E : Type*} [NormedAddCommGroup E] 
   rw [(hβ.identDistrib_cutoffMeasure hF hF_inv).integral_eq,
     integral_withDensity_eq_integral_toReal_smul hβ.measurable hβ.ae_lt_top]
 
-/-- For any orbit cutoff `β`, a measurable `H`-invariant function is integrable over `H \ X` if and
-only if `β F` is `μ`-integrable. -/
+/-- For any orbit cutoff {lean}`β`, a measurable {lean}`H`-invariant function is integrable over
+$`H \backslash X` if and only if $`\beta F` is {lean}`μ`-integrable. -/
 @[to_additive IsAddOrbitCutoff.integrable_addCutoffMeasure_iff]
 theorem IsOrbitCutoff.integrable_cutoffMeasure_iff {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (hβ : IsOrbitCutoff ν β) {F : X → E}
@@ -418,10 +447,10 @@ theorem IsOrbitCutoff.integrable_cutoffMeasure_iff {E : Type*} [NormedAddCommGro
   rw [(hβ.identDistrib_cutoffMeasure hF hF_inv).integrable_iff,
     integrable_withDensity_iff_integrable_smul' hβ.measurable hβ.ae_lt_top]
 
-/-- **Change of variables on orbit spaces.** Let `σ : H → H'` and `T : X → Y` preserve the measures,
-with `T (h • x) = σ h • T x`, and let both actions have orbit cutoffs. For a measurable
-`H'`-invariant `F` on `Y`, the function `F ∘ T` on `H \ X` and the function `F` on `H' \ Y` have the
-same distribution. -/
+/-- *Change of variables on orbit spaces.* Let $`\sigma : H \to H'` and $`T : X \to Y` preserve the
+measures, with $`T (h \cdot x) = \sigma h \cdot T x`, and let both actions have orbit cutoffs. For a
+measurable {lean}`H'`-invariant {lean}`F` on {lean}`Y`, the function $`F \circ T` on
+$`H \backslash X` and the function {lean}`F` on $`H' \backslash Y` have the same distribution. -/
 @[to_additive identDistrib_addCutoffMeasure_comp]
 theorem identDistrib_cutoffMeasure_comp [HasOrbitCutoff ν X] {H' Z : Type*} [MeasurableSpace H']
     [MeasurableSpace Z] [SMul H' Y] [MeasurableSMul₂ H' Y] {ν' : Measure H'} {μ' : Measure Y}
@@ -437,9 +466,9 @@ theorem identDistrib_cutoffMeasure_comp [HasOrbitCutoff ν X] {H' Z : Type*} [Me
   exact ((isOrbitCutoff_orbitCutoff ν').identDistrib_withDensity_of_measurePreserving hσ h_unfold
     hF hT.measurable hF_inv).symm
 
-/-- If `μ` is right invariant on the group `X`, and the action of `H` commutes with right
-multiplication, then right translation by `g` does not change the distribution on `H \ X` of a
-measurable `H`-invariant function. -/
+/-- If {lean}`μ` is right invariant on the group {lean}`X`, and the action of {lean}`H` commutes
+with right multiplication, then right translation by {lean}`g` does not change the distribution on
+$`H \backslash X` of a measurable {lean}`H`-invariant function. -/
 @[to_additive identDistrib_addCutoffMeasure_add_right]
 theorem identDistrib_cutoffMeasure_mul_right [HasOrbitCutoff ν X] [Group X] [MeasurableMul X]
     [IsScalarTower H X X] [μ.IsMulRightInvariant] (g : X) (hF : Measurable F)
@@ -452,10 +481,12 @@ end CutoffMeasure
 
 end MeasureTheory
 
-/-- For a subgroup `Γ` of a group `G` acting on `G` by left multiplication, with counting measure,
-`Γ.cutoffMeasure μ` is `μ` weighted by a chosen orbit cutoff. When `Γ` is discrete in a second
-countable locally compact group and `μ` is a left Haar measure, it computes integrals over `Γ \ G`
-(`Subgroup.integral_cutoffMeasure_tsum`), and its total mass is the covolume `vol(Γ \ G)`. -/
+/-- For a subgroup {lean}`Γ` of a group {lean}`G` acting on {lean}`G` by left multiplication, with
+counting measure, {lean}`Γ.cutoffMeasure μ` is {lean}`μ` weighted by a chosen orbit cutoff. When
+{lean}`Γ` is discrete in a second countable locally compact group and {lean}`μ` is a left Haar
+measure, it computes integrals over $`\Gamma \backslash G`
+({name (scope := "TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete")}`Subgroup.integral_cutoffMeasure_tsum`),
+and its total mass is the covolume $`\operatorname{vol}(\Gamma \backslash G)`. -/
 @[to_additive
   /-- For an additive subgroup `Γ` of an additive group `G` acting on `G` by left addition, with
 counting measure, `Γ.cutoffMeasure μ` is `μ` weighted by a chosen additive orbit cutoff. -/]
@@ -465,13 +496,15 @@ noncomputable abbrev Subgroup.cutoffMeasure {G : Type*} [Group G] [MeasurableSpa
 
 namespace Subgroup
 
-/-- An almost-everywhere bound for the averages of a nonnegative left `Λ`-invariant function
-bounds its integral over `Λ \ H` by the same constant times the covolume. The s-finite measure `ν`
-is invariant under left multiplication by `Λ` and under `κ`-almost every selected right
-translation. The averaging measure `κ` is finite and nonzero; it need not be normalized.
+/-- An almost-everywhere bound for the averages of a nonnegative left {lean}`Λ`-invariant function
+bounds its integral over $`\Lambda \backslash H` by the same constant times the covolume. The
+s-finite measure {lean}`ν` is invariant under left multiplication by {lean}`Λ` and under
+{lean}`κ`-almost every selected right translation. The averaging measure {lean}`κ` is finite and
+nonzero; it need not be normalized.
 
-Adapted from `New.Filling.lintegral_cutoff_mul_le_of_average` in
-[grh-lean, SchurTest.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/RemainingTerms/SchurTest.lean). -/
+Adapted from the source's averaging bound for cutoff integrals in [grh-lean,
+SchurTest.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/RemainingTerms/SchurTest.lean).
+-/
 @[to_additive]
 theorem lintegral_cutoffMeasure_le_of_mul_right_average {H X : Type*} [Group H]
     [MeasurableSpace H] [MeasurableMul₂ H] [MeasurableSpace X]

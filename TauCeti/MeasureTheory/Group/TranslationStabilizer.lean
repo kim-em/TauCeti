@@ -10,39 +10,48 @@ public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 public import TauCeti.Topology.Algebra.Group.Connected
 -- Proof-only: continuity of a parametric integral under a uniform bound.
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group elements preserving a measure
 
-For an action of a group `G` on a measurable space `X` and a measure `ν` on `X`, the elements
-`g` with `ν.map (g • ·) = ν` form a subgroup of `G`. For a continuous action of a first-countable
-topological group on a space in which bounded continuous integrals determine finite measures
-(`HasOuterApproxClosed`, for instance a pseudometrizable space), this subgroup is closed when `ν`
-is finite: `g ↦ ∫ x, f (g • x) ∂ν` is continuous for every bounded continuous `f`. Consequently a
-finite measure preserved by the action of an element `a` whose integer powers `a ^ n` are dense
-is invariant under the whole group. For left translation of a group on itself, this says that
-the measure is left-invariant.
+For an action of a group $`G` on a measurable space $`X` and a measure $`\nu` on $`X`, the elements
+$`g` with
+{lean}`∀ {G X : Type} [Group G] [MulAction G X] [MeasurableSpace X] (ν : MeasureTheory.Measure X) (g : G), (ν.map (g • ·) = ν) = (ν.map (g • ·) = ν)`
+form a subgroup of $`G`. For a continuous action of a first-countable topological group on a space
+in which bounded continuous integrals determine finite measures ({name}`HasOuterApproxClosed`, for
+instance a pseudometrizable space), this subgroup is closed when $`\nu` is finite:
+$`g \mapsto \int f(g \cdot x)\, d\nu(x)` is continuous for every bounded continuous $`f`.
+Consequently a finite measure preserved by the action of an element $`a` whose integer powers $`a^n`
+are dense is invariant under the whole group. For left translation of a group on itself, this says
+that the measure is left-invariant.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.smulStabilizer`: the subgroup that preserves the measure.
-* `MeasureTheory.Measure.connectedSMulStabilizer`: its identity component in the ambient group.
+* {forward}`MeasureTheory.Measure.smulStabilizer`: the subgroup that preserves the measure.
+* {forward}`MeasureTheory.Measure.connectedSMulStabilizer`: its identity component in the ambient
+  group.
 
 ## Main results
 
 * For a finite measure, the stabilizer and its identity component are closed
-  (`Measure.isClosed_smulStabilizer` and `Measure.isClosed_connectedSMulStabilizer`).
-* A connected subgroup that preserves the measure lies in the identity component
-  of its stabilizer (`Measure.le_connectedSMulStabilizer`).
-* `MeasureTheory.Measure.isClosed_setOf_map_smul_eq_self`,
-  `MeasureTheory.Measure.isClosed_setOf_map_vadd_eq_self`: the elements whose action preserves a
-  finite measure form a closed set.
-* `MeasureTheory.Measure.smulInvariantMeasure_of_denseRange_zpow`,
-  `MeasureTheory.Measure.vaddInvariantMeasure_of_denseRange_zsmul`: a finite measure preserved by
-  the action of an element with dense powers (or multiples) is invariant under the whole group.
-* `MeasureTheory.Measure.isMulLeftInvariant_of_denseRange_zpow`,
-  `MeasureTheory.Measure.isAddLeftInvariant_of_denseRange_zsmul`: a finite measure preserved by a
-  translation with dense powers (or multiples) is left-invariant.
+  ({forward (full := MeasureTheory.Measure.isClosed_smulStabilizer)}`Measure.isClosed_smulStabilizer`
+  and
+  {forward (full := MeasureTheory.Measure.isClosed_connectedSMulStabilizer)}`Measure.isClosed_connectedSMulStabilizer`).
+* A connected subgroup that preserves the measure lies in the identity component of its stabilizer
+  ({forward (full := MeasureTheory.Measure.le_connectedSMulStabilizer)}`Measure.le_connectedSMulStabilizer`).
+* {forward}`MeasureTheory.Measure.isClosed_setOf_map_smul_eq_self`,
+  {forward}`MeasureTheory.Measure.isClosed_setOf_map_vadd_eq_self`: the elements whose action
+  preserves a finite measure form a closed set.
+* {forward}`MeasureTheory.Measure.smulInvariantMeasure_of_denseRange_zpow`,
+  {forward}`MeasureTheory.Measure.vaddInvariantMeasure_of_denseRange_zsmul`: a finite measure
+  preserved by the action of an element with dense powers (or multiples) is invariant under the
+  whole group.
+* {forward}`MeasureTheory.Measure.isMulLeftInvariant_of_denseRange_zpow`,
+  {forward}`MeasureTheory.Measure.isAddLeftInvariant_of_denseRange_zsmul`: a finite measure
+  preserved by a translation with dense powers (or multiples) is left-invariant.
 -/
 
 public section
@@ -57,9 +66,10 @@ section ClosedSet
 variable {M G X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [HasOuterApproxClosed X]
 
-/-- The elements of `M` whose action preserves a finite measure on `X` form a closed set. -/
-@[to_additive /-- The elements of `M` whose action preserves a finite measure on `X` form a closed
-set. -/]
+/-- The elements of {lean}`M` whose action preserves a finite measure on {lean}`X` form a closed
+set. -/
+@[to_additive /-- The elements of {lean}`M` whose action preserves a finite measure on {lean}`X`
+form a closed set. -/]
 theorem isClosed_setOf_map_smul_eq_self [TopologicalSpace M] [FirstCountableTopology M] [SMul M X]
     [ContinuousSMul M X] (ν : Measure X) [IsFiniteMeasure ν] :
     IsClosed {g : M | ν.map (g • ·) = ν} := by
@@ -220,11 +230,11 @@ section DensePowers
 variable {G X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [HasOuterApproxClosed X]
 
-/-- **Actions with dense powers.** A finite measure preserved by the action of `a`, where the
-integer powers of `a` are dense, is invariant under the action of the whole group. -/
-@[to_additive /-- **Actions with dense multiples.** A finite measure preserved by the action of
-`a`, where the integer multiples of `a` are dense, is invariant under the action of the whole
-group. -/]
+/-- *Actions with dense powers.* A finite measure preserved by the action of {lean}`a`, where the
+integer powers of {lean}`a` are dense, is invariant under the action of the whole group. -/
+@[to_additive /-- *Actions with dense multiples.* A finite measure preserved by the action of
+{lean}`a`, where the integer multiples of {lean}`a` are dense, is invariant under the action of the
+whole group. -/]
 theorem smulInvariantMeasure_of_denseRange_zpow [Group G] [TopologicalSpace G]
     [FirstCountableTopology G] [MulAction G X] [ContinuousSMul G X] {a : G}
     (ha : DenseRange (fun n : ℤ ↦ a ^ n)) {ν : Measure X} [IsFiniteMeasure ν]
@@ -237,11 +247,12 @@ theorem smulInvariantMeasure_of_denseRange_zpow [Group G] [TopologicalSpace G]
   exact ⟨fun g _ hs ↦
     (mem_smulStabilizer.mp (hall (mem_univ g))).measure_preimage hs.nullMeasurableSet⟩
 
-/-- **Translations with dense powers.** A finite measure preserved by the left translation by
-`a`, where the integer powers of `a` are dense, is preserved by every left translation. -/
-@[to_additive /-- **Translations with dense multiples.** A finite measure preserved by the left
-translation by `a`, where the integer multiples of `a` are dense, is preserved by every left
-translation. -/]
+/-- *Translations with dense powers.* A finite measure preserved by the left translation by
+{lean}`a`, where the integer powers of {lean}`a` are dense, is preserved by every left translation.
+-/
+@[to_additive /-- *Translations with dense multiples.* A finite measure preserved by the left
+translation by {lean}`a`, where the integer multiples of {lean}`a` are dense, is preserved by every
+left translation. -/]
 theorem isMulLeftInvariant_of_denseRange_zpow [Group G] [TopologicalSpace G]
     [FirstCountableTopology G] [MeasurableSpace G] [BorelSpace G] [HasOuterApproxClosed G]
     [ContinuousMul G] {a : G} (ha : DenseRange (fun n : ℤ ↦ a ^ n)) {ν : Measure G}

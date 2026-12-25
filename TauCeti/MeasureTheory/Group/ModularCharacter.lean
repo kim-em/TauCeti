@@ -12,6 +12,9 @@ public import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Measure.Count.Topology
 import TauCeti.Topology.Instances.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modular character under translation, inversion and isomorphisms
@@ -28,7 +31,7 @@ inverses, and on the centre, where right translation is left translation.
 
 We use Mathlib's convention: right translation of the argument multiplies an integral by
 `c(g) = Measure.modularCharacter g`. This is the inverse of the modular function in Dana Williams,
-*Crossed Products of C*-Algebras*, Lemma 1.61.
+_Crossed Products of C\*-Algebras_, Lemma 1.61.
 
 For a left-invariant measure `μ` that is finite on compact sets (in particular, a Haar measure) and
 a compactly supported continuous function `f` with values in a real normed space, we prove the
@@ -98,7 +101,7 @@ cover gives the right translation identity for every Haar measure on this group.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Lemma 1.61, for the modular function and
+* Dana Williams, _Crossed Products of C\*-Algebras_, Lemma 1.61, for the modular function and
   the inversion formula in the convention `Δ = c⁻¹`.
 
 ## Attribution
@@ -156,25 +159,25 @@ theorem continuous_modularCharacter : Continuous (Measure.modularCharacter : G �
   exact continuous_induced_rng.mpr <| (hc.div_const _).congr fun g =>
     (modularCharacter_eq_integral_div f.continuous hfc hfi g).symm
 
-/-- The real powers `c(x)^r` and `c(x⁻¹)^r` of the modular character multiply to one. -/
+/-- The real powers $`c(x)^r` and $`c(x^{-1})^r` of the modular character multiply to one. -/
 theorem modularCharacter_rpow_mul_inv (r : ℝ) (x : G) :
     (Measure.modularCharacter x : ℝ) ^ r * (Measure.modularCharacter x⁻¹ : ℝ) ^ r = 1 := by
   rw [← Real.mul_rpow (by positivity) (by positivity), ← NNReal.coe_mul, ← map_mul,
     mul_inv_cancel, map_one, NNReal.coe_one, Real.one_rpow]
 
-/-- The values `c(x)` and `c(x⁻¹)` of the modular character multiply to one. -/
+/-- The values $`c(x)` and $`c(x^{-1})` of the modular character multiply to one. -/
 theorem modularCharacter_mul_inv (x : G) :
     (Measure.modularCharacter x : ℝ) * (Measure.modularCharacter x⁻¹ : ℝ) = 1 := by
   simpa using modularCharacter_rpow_mul_inv 1 x
 
-/-- The values `c(x * y)` and `c(y⁻¹)` of the modular character multiply to `c(x)`. -/
+/-- The values $`c(x \cdot y)` and $`c(y^{-1})` of the modular character multiply to $`c(x)`. -/
 theorem modularCharacter_mul_inv_cancel_right (x y : G) :
     (Measure.modularCharacter (x * y) : ℝ) * (Measure.modularCharacter y⁻¹ : ℝ) =
       Measure.modularCharacter x := by
   rw [map_mul, NNReal.coe_mul, mul_assoc, modularCharacter_mul_inv, mul_one]
 
 /-- The modular character is trivial on every compact subgroup
-(`MonoidHom.eq_one_of_mem_of_isCompact`). -/
+({name}`MonoidHom.eq_one_of_mem_of_isCompact`). -/
 theorem modularCharacter_eq_one_of_mem_of_isCompact {K : Subgroup G}
     (hK : IsCompact (K : Set G)) {k : G} (hk : k ∈ K) :
     Measure.modularCharacter k = 1 :=
@@ -203,7 +206,7 @@ theorem center_le_ker_modularCharacter :
   modularCharacter_eq_one_of_mem_center hz
 
 /-- An element conjugate to its square has trivial modular character: the modular character
-takes values in a commutative group, where `Δ(m) = Δ(m)²` forces `Δ(m) = 1`. -/
+takes values in a commutative group, where $`\Delta(m) = \Delta(m)^2` forces $`\Delta(m) = 1`. -/
 theorem modularCharacter_eq_one_of_isConj_mul_self {m : G} (h : IsConj m (m * m)) :
     Measure.modularCharacter m = 1 := by
   have h' := isConj_iff_eq.1 (Measure.modularCharacter.map_isConj h)
@@ -217,9 +220,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [MeasurableSpace G] [BorelSpace G] {μ : Measure G}
   [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
 
-/-- **Right translation of a compactly supported integrand** multiplies its integral against a
+/-- *Right translation of a compactly supported integrand* multiplies its integral against a
 left-invariant measure finite on compact sets by the modular character. No full-support or
-regularity assumption on `μ` is needed. -/
+regularity assumption on {lean}`μ` is needed. -/
 theorem integral_mul_right_eq_modularCharacter_smul {f : G → E} (hf : Continuous f)
     (hfc : HasCompactSupport f) (g : G) :
     ∫ x, f (x * g) ∂μ = (Measure.modularCharacter g : ℝ) • ∫ x, f x ∂μ := by
@@ -249,8 +252,10 @@ theorem integral_mul_right_eq_modularCharacter_smul {f : G → E} (hf : Continuo
     exact hreal (φ.continuous.comp hf) (hfc.comp_left φ.map_zero)
   · simp [integral_of_not_completeSpace hE]
 
-/-- The real-valued case of `integral_modularCharacter_smul_inv_eq_self` for a Haar measure:
-`∫ c(x) * F x⁻¹ dμ = ∫ F dμ` for a continuous compactly supported `F : G → ℝ`. -/
+/-- The real-valued case of {forward}`integral_modularCharacter_smul_inv_eq_self` for a Haar
+measure: $`\int c(x) \cdot F(x^{-1})\, d\mu = \int F\, d\mu` for a continuous compactly supported
+$`F : G \to \mathbb{R}`.
+-/
 private theorem integral_modularCharacter_mul_inv_eq_self_real_haar {ν : Measure G}
     [ν.IsHaarMeasure] {F : G → ℝ} (hF : Continuous F) (hFc : HasCompactSupport F) :
     ∫ x, (Measure.modularCharacter x : ℝ) * F x⁻¹ ∂ν = ∫ x, F x ∂ν := by
@@ -276,9 +281,9 @@ private theorem integral_modularCharacter_mul_inv_eq_self_real_haar {ν : Measur
   congr with x
   ring
 
-/-- The real-valued case of `integral_modularCharacter_smul_inv_eq_self`:
-`∫ c(x) * F x⁻¹ dμ = ∫ F dμ` for a continuous compactly supported `F : G → ℝ` and any
-left-invariant measure `μ` finite on compact sets. -/
+/-- The real-valued case of {forward}`integral_modularCharacter_smul_inv_eq_self`:
+$`\int c(x) \cdot F(x^{-1})\, d\mu = \int F\, d\mu` for a continuous compactly supported
+$`F : G \to \mathbb{R}` and any left-invariant measure {lean}`μ` finite on compact sets. -/
 private theorem integral_modularCharacter_mul_inv_eq_self_real {F : G → ℝ} (hF : Continuous F)
     (hFc : HasCompactSupport F) :
     ∫ x, (Measure.modularCharacter x : ℝ) * F x⁻¹ ∂μ = ∫ x, F x ∂μ := by
@@ -290,10 +295,10 @@ private theorem integral_modularCharacter_mul_inv_eq_self_real {F : G → ℝ} (
     integral_smul_nnreal_measure, integral_smul_nnreal_measure,
     integral_modularCharacter_mul_inv_eq_self_real_haar hF hFc]
 
-/-- **The inversion formula** for a compactly supported integrand, in the form used by the
-twisted involution `f*(x) = c(x) f(x⁻¹)`: weighting by the modular character makes inversion
+/-- *The inversion formula* for a compactly supported integrand, in the form used by the
+twisted involution $`f^*(x) = c(x) f(x^{-1})`: weighting by the modular character makes inversion
 preserve integrals against any left-invariant measure finite on compact sets. No full-support or
-regularity assumption on `μ` is needed. -/
+regularity assumption on {lean}`μ` is needed. -/
 theorem integral_modularCharacter_smul_inv_eq_self {f : G → E} (hf : Continuous f)
     (hfc : HasCompactSupport f) :
     ∫ x, (Measure.modularCharacter x : ℝ) • f x⁻¹ ∂μ = ∫ x, f x ∂μ := by
@@ -311,9 +316,9 @@ theorem integral_modularCharacter_smul_inv_eq_self {f : G → E} (hf : Continuou
       (φ.continuous.comp hf) (hfc.comp_left φ.map_zero)
   · simp [integral_of_not_completeSpace hE]
 
-/-- **The inversion formula** for a compactly supported integrand: inverting the argument weights
+/-- *The inversion formula* for a compactly supported integrand: inverting the argument weights
 an integral against a left-invariant measure finite on compact sets by the modular character. No
-full-support or regularity assumption on `μ` is needed. -/
+full-support or regularity assumption on {lean}`μ` is needed. -/
 theorem integral_inv_eq_integral_modularCharacter_smul {f : G → E} (hf : Continuous f)
     (hfc : HasCompactSupport f) :
     ∫ x, f x⁻¹ ∂μ = ∫ x, (Measure.modularCharacter x : ℝ) • f x ∂μ := by
@@ -332,8 +337,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G]
 variable [MeasurableSpace G] [BorelSpace G] (μ : Measure G)
 
-/-- Inverting `μ.withDensity c` and weighting the result by `c` gives back `μ.inv`, for any
-measure `μ`, since `c(y⁻¹) c(y) = 1`. -/
+/-- Inverting {name}`MeasureTheory.Measure.withDensity` {lean}`μ` $`c` and weighting the result by
+$`c` gives back {lean}`μ.inv`, for any measure {lean}`μ`, since $`c(y^{-1}) c(y) = 1`. -/
 private theorem inv_withDensity_modularCharacter_withDensity :
     (μ.withDensity fun x => (modularCharacter x : ℝ≥0∞)).inv.withDensity
       (fun x => (modularCharacter x : ℝ≥0∞)) = μ.inv := by
@@ -351,9 +356,9 @@ private theorem inv_withDensity_modularCharacter_withDensity :
     withDensity_withDensity_inv_of_monoidHom μ.inv hd.aemeasurable
 
 /-- Right translation preserves null sets of an inner regular locally finite left-invariant
-measure on a locally compact group, without requiring `[μ.IsOpenPosMeasure]` or
-`[MeasurableMul₂ G]`. In particular, this applies on any σ-compact locally compact group when
-`[IsLocallyFiniteMeasure μ]` and `[μ.InnerRegularCompactLTTop]` hold. -/
+measure on a locally compact group, without requiring {lean}`[μ.IsOpenPosMeasure]` or
+{lean}`[MeasurableMul₂ G]`. In particular, this applies on any σ-compact locally compact group when
+{lean}`[IsLocallyFiniteMeasure μ]` and {lean}`[μ.InnerRegularCompactLTTop]` hold. -/
 theorem measure_mul_right_null_of_innerRegular [μ.IsMulLeftInvariant]
     [IsFiniteMeasureOnCompacts μ] [μ.InnerRegular] (g : G) {s : Set G} :
     μ ((· * g) ⁻¹' s) = 0 ↔ μ s = 0 := by
@@ -372,10 +377,12 @@ theorem measure_mul_right_null_of_innerRegular [μ.IsMulLeftInvariant]
 
 variable [μ.IsHaarMeasure]
 
-/-- Right translation by an element conjugate to its square preserves an inner regular Haar
-measure. For example, the elements of the unipotent radical `he.radicalHom.range` of an idempotent
-are of this kind when `2` is invertible
-(`IsIdempotentElem.isConj_mul_self_of_mem_range_radicalHom`). -/
+/-- Right translation by an element conjugate to its square preserves an inner regular Haar measure.
+For example, the elements of the unipotent radical
+$`\operatorname{range}(\operatorname{radicalHom}(he))` of an idempotent are of this kind when $`2`
+is invertible
+({name (scope := "TauCeti.RingTheory.Idempotents.Radical")}`IsIdempotentElem.isConj_mul_self_of_mem_range_radicalHom`).
+-/
 theorem measurePreserving_mul_right_of_isConj_mul_self [μ.InnerRegular] {m : G}
     (h : IsConj m (m * m)) : MeasurePreserving (· * m) μ μ := by
   refine ⟨measurable_mul_const m, ?_⟩
@@ -389,8 +396,8 @@ theorem isMulRightInvariant_withDensity_modularCharacter [μ.InnerRegular] :
   isMulRightInvariant_withDensity_of_map μ (c := modularCharacter)
     (map_right_mul_eq_modularCharacterFun_smul μ)
 
-/-- If `μ.withDensity c` is right invariant, then its inverse is a left invariant measure with
-the same Haar scalar factor as `μ`. -/
+/-- If {name}`MeasureTheory.Measure.withDensity` {lean}`μ` $`c` is right invariant, then its inverse
+is a left invariant measure with the same Haar scalar factor as {lean}`μ`. -/
 private theorem haarScalarFactor_inv_withDensity_modularCharacter
     [(μ.withDensity fun x => (modularCharacter x : ℝ≥0∞)).IsMulRightInvariant]
     [IsFiniteMeasureOnCompacts (μ.withDensity fun x => (modularCharacter x : ℝ≥0∞)).inv] :
@@ -410,8 +417,8 @@ private theorem haarScalarFactor_inv_withDensity_modularCharacter
   rw [hint, integral_smul_nnreal_measure, NNReal.smul_def, smul_eq_mul] at h
   exact_mod_cast (mul_eq_right₀ hgi.ne').1 h.symm
 
-/-- If `μ.withDensity c` is right invariant, then its inverse agrees with `μ` on compact
-sets. -/
+/-- If {name}`MeasureTheory.Measure.withDensity` {lean}`μ` $`c` is right invariant, then its inverse
+agrees with {lean}`μ` on compact sets. -/
 private theorem inv_withDensity_modularCharacter_apply_of_isCompact
     [(μ.withDensity fun x => (modularCharacter x : ℝ≥0∞)).IsMulRightInvariant] {K : Set G}
     (hK : IsCompact K) :
@@ -422,8 +429,8 @@ private theorem inv_withDensity_modularCharacter_apply_of_isCompact
     measure_isMulInvariant_eq_smul_of_isCompact_closure
       (μ.withDensity fun x => (modularCharacter x : ℝ≥0∞)).inv μ hK.closure
 
-/-- **The inversion formula** for an inner regular Haar measure: the inverse measure `μ.inv`,
-that is `μ.map Inv.inv`, has density `modularCharacter` with respect to `μ`. -/
+/-- *The inversion formula* for an inner regular Haar measure: the inverse measure {lean}`μ.inv`,
+that is {lean}`μ.map Inv.inv`, has density {name}`modularCharacter` with respect to {lean}`μ`. -/
 theorem inv_eq_withDensity_modularCharacter [μ.InnerRegular] :
     μ.inv = μ.withDensity fun x => (modularCharacter x : ℝ≥0∞) := by
   set ν := μ.withDensity fun x => (modularCharacter x : ℝ≥0∞) with hν
@@ -472,9 +479,9 @@ section Regular
 
 variable [μ.Regular]
 
-/-- **Right translation of a regular Haar measure** multiplies it by the modular character.
+/-- *Right translation of a regular Haar measure* multiplies it by the modular character.
 This is the counterpart, for regular instead of inner regular Haar measures, of Mathlib's
-`MeasureTheory.Measure.map_right_mul_eq_modularCharacterFun_smul`. -/
+{name}`MeasureTheory.Measure.map_right_mul_eq_modularCharacterFun_smul`. -/
 theorem map_right_mul_eq_modularCharacter_smul_of_regular (g : G) :
     map (· * g) μ = modularCharacter g • μ := by
   have := Regular.map (μ := μ) (Homeomorph.mulRight g)
@@ -512,9 +519,9 @@ theorem isMulRightInvariant_withDensity_modularCharacter_of_regular :
   isMulRightInvariant_withDensity_of_map μ (c := modularCharacter)
     (map_right_mul_eq_modularCharacter_smul_of_regular μ)
 
-/-- **The inversion formula** for a regular Haar measure: the inverse measure `μ.inv`, that is
-`μ.map Inv.inv`, has density `modularCharacter` with respect to `μ`. No inner regularity or
-σ-finiteness of `μ` is assumed. -/
+/-- *The inversion formula* for a regular Haar measure: the inverse measure {lean}`μ.inv`, that is
+{lean}`μ.map Inv.inv`, has density {name}`modularCharacter` with respect to {lean}`μ`. No inner
+regularity or σ-finiteness of {lean}`μ` is assumed. -/
 theorem inv_eq_withDensity_modularCharacter_of_regular :
     μ.inv = μ.withDensity fun x => (modularCharacter x : ℝ≥0∞) := by
   set ν := μ.withDensity fun x => (modularCharacter x : ℝ≥0∞) with hν
@@ -550,8 +557,8 @@ theorem inv_eq_withDensity_modularCharacter_of_regular :
         rw [hν, withDensity_apply _ hs, withDensity_apply _ hs]
         exact lintegral_mono' (restrict_mono subset_rfl hle) le_rfl
 
-/-- Inversion maps null sets of a regular Haar measure to null sets: `μ.inv ≪ μ`. Mathlib's
-`MeasureTheory.inv_absolutelyContinuous` needs σ-finiteness instead of regularity. -/
+/-- Inversion maps null sets of a regular Haar measure to null sets: {lean}`μ.inv ≪ μ`. Mathlib's
+{name}`MeasureTheory.inv_absolutelyContinuous` needs σ-finiteness instead of regularity. -/
 theorem inv_absolutelyContinuous_of_regular : μ.inv ≪ μ := by
   rw [inv_eq_withDensity_modularCharacter_of_regular μ]
   exact withDensity_absolutelyContinuous _ _
@@ -575,8 +582,8 @@ theorem measure_inv_null_of_regular {s : Set G} : μ s⁻¹ = 0 ↔ μ s = 0 := 
 theorem quasiMeasurePreserving_inv_of_regular : QuasiMeasurePreserving Inv.inv μ μ :=
   ⟨measurable_inv.aemeasurable, inv_absolutelyContinuous_of_regular μ⟩
 
-/-- For a regular Haar measure, `y ↦ y⁻¹ * x` is quasi-measure-preserving: it is inversion
-followed by right translation by `x`. -/
+/-- For a regular Haar measure, $`y \mapsto y^{-1} \cdot x` is quasi-measure-preserving: it is
+inversion followed by right translation by {lean}`x`. -/
 @[fun_prop]
 theorem quasiMeasurePreserving_inv_mul_of_regular (x : G) :
     QuasiMeasurePreserving (fun y => y⁻¹ * x) μ μ :=
@@ -592,7 +599,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G] {μ : Measure G}
   [μ.IsHaarMeasure] [μ.Regular]
 
-/-- **Right translation of a lower Lebesgue integral** against a regular Haar measure multiplies
+/-- *Right translation of a lower Lebesgue integral* against a regular Haar measure multiplies
 it by the modular character, for every integrand. -/
 theorem lintegral_mul_right_eq_modularCharacter_mul_of_regular (f : G → ℝ≥0∞) (g : G) :
     ∫⁻ x, f (x * g) ∂μ = Measure.modularCharacter g * ∫⁻ x, f x ∂μ := by
@@ -602,7 +609,7 @@ theorem lintegral_mul_right_eq_modularCharacter_mul_of_regular (f : G → ℝ≥
     ENNReal.smul_def, smul_eq_mul] at h
   exact h.symm
 
-/-- **The inversion formula** for a regular Haar measure: inverting the argument weights the
+/-- *The inversion formula* for a regular Haar measure: inverting the argument weights the
 lower Lebesgue integral by the modular character, for every integrand. -/
 theorem lintegral_inv_eq_lintegral_modularCharacter_mul_of_regular (f : G → ℝ≥0∞) :
     ∫⁻ x, f x⁻¹ ∂μ = ∫⁻ x, Measure.modularCharacter x * f x ∂μ := by
@@ -616,7 +623,7 @@ theorem lintegral_inv_eq_lintegral_modularCharacter_mul_of_regular (f : G → �
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Right translation of a Bochner integral** against a regular Haar measure multiplies it by
+/-- *Right translation of a Bochner integral* against a regular Haar measure multiplies it by
 the modular character, for every integrand. -/
 theorem integral_mul_right_eq_modularCharacter_smul_of_regular (f : G → E) (g : G) :
     ∫ x, f (x * g) ∂μ = (Measure.modularCharacter g : ℝ) • ∫ x, f x ∂μ := by
@@ -626,7 +633,7 @@ theorem integral_mul_right_eq_modularCharacter_smul_of_regular (f : G → E) (g 
     NNReal.smul_def] at h
   exact h.symm
 
-/-- **The inversion formula** for a regular Haar measure: inverting the argument weights the
+/-- *The inversion formula* for a regular Haar measure: inverting the argument weights the
 Bochner integral by the modular character, for every integrand. -/
 theorem integral_inv_eq_integral_modularCharacter_smul_of_regular (f : G → E) :
     ∫ x, f x⁻¹ ∂μ = ∫ x, (Measure.modularCharacter x : ℝ) • f x ∂μ := by
@@ -634,10 +641,10 @@ theorem integral_inv_eq_integral_modularCharacter_smul_of_regular (f : G → E) 
     integral_withDensity_eq_integral_smul continuous_modularCharacter.measurable]
   simp_rw [NNReal.smul_def]
 
-/-- **Right-variable form of a pointwise group convolution integral.** For a regular left Haar
-measure `μ` on a locally compact group `G`, substituting `y = x * z⁻¹` using left invariance and
-the modular inversion formula transforms `∫ y, g y • u (y⁻¹ * x) ∂μ` into
-`∫ z, c(z) • (g (x * z⁻¹) • u z) ∂μ`, where `c` is the modular character. -/
+/-- *Right-variable form of a pointwise group convolution integral.* For a regular left Haar measure
+{lean}`μ` on a locally compact group {lean}`G`, substituting $`y = x \cdot z^{-1}` using left
+invariance and the modular inversion formula transforms {lean}`∫ y, g y • u (y⁻¹ * x) ∂μ` into
+$`\int c(z) \cdot (g(x z^{-1}) \cdot u(z))\, d\mu`, where $`c` is the modular character. -/
 theorem integral_smul_inv_mul_eq_integral_modularCharacter_smul_of_regular
     {α : Type*} [SMul α E] (g : G → α) (u : G → E) (x : G) :
     ∫ y, g y • u (y⁻¹ * x) ∂μ =

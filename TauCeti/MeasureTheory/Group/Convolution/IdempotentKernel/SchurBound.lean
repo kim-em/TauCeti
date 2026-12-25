@@ -14,6 +14,8 @@ import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 
+set_option doc.verso true
+
 /-!
 # Schur's bound for an idempotent kernel
 
@@ -26,7 +28,7 @@ Such an `x` is continuous and bounded (`TauCeti.IsIdempotentKernel.continuous_of
 `TauCeti.IsIdempotentKernel.norm_le_of_convolution_eq`), and its left translates satisfy Schur's
 orthogonality relation (`TauCeti.IsIdempotentKernel.integral_mul_conj_left_translate_eq`).
 
-**Schur's bound**: let `w : G → E` be vectors of an inner product space with
+*Schur's bound*: let `w : G → E` be vectors of an inner product space with
 `⟪w a, w b⟫ = e (a⁻¹ * b) / e 1 * q`, as the translates `π(a) v₀` of a vector of a unitary
 representation `π` reproduced by `e`. Then the vectors `v g = (w ⋆ x) g` satisfy
 `‖∫ g, z g • v g ∂μ‖ₑ² ≤ ‖v 1‖² / ‖e 1‖ * ∫⁻ g, ‖z g‖ₑ²` for every `z : G → ℂ`. The factor
@@ -61,10 +63,10 @@ discrete series coefficient.
 
 ## References
 
-* R. Godement, *Sur les relations d'orthogonalité de V. Bargmann*, C. R. Acad. Sci. Paris 225
+* R. Godement, _Sur les relations d'orthogonalité de V. Bargmann_, C. R. Acad. Sci. Paris 225
   (1947), 521–523 and 657–659 (the orthogonality relations for square integrable representations
   of unimodular groups).
-* J. Dixmier, *C*-Algebras*, North-Holland (1977), Chapter 14 (square integrable
+* J. Dixmier, _C\*-Algebras_, North-Holland (1977), Chapter 14 (square integrable
   representations).
 * The statement of Schur's bound follows `New.IsIdempotentKernel.enorm_integral_convolve_sq_le` in
   `grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean` of grh-lean
@@ -106,14 +108,15 @@ namespace IsIdempotentKernel
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
   [BorelSpace G] {μ : Measure G} [μ.IsMulLeftInvariant] [μ.IsInvInvariant] {e x : G → ℂ}
 
-/-! ### Schur's bound -/
+/-! # Schur's bound -/
 
 section Vectors
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {w : G → E} {q : ℝ}
 
 omit [IsTopologicalGroup G] [BorelSpace G] [μ.IsMulLeftInvariant] [μ.IsInvInvariant] in
-/-- Vectors with `⟪w a, w b⟫ = e (a⁻¹ * b) / e 1 * q` all have squared norm `q`. -/
+/-- Vectors with {lean}`∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q` all have squared norm
+{lean}`q`. -/
 theorem norm_sq_of_inner_eq (he : IsIdempotentKernel e μ)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) (a : G) : ‖w a‖ ^ 2 = q := by
   have h := hw a a
@@ -121,8 +124,8 @@ theorem norm_sq_of_inner_eq (he : IsIdempotentKernel e μ)
   exact Complex.ofReal_injective (by simpa using h)
 
 omit [BorelSpace G] [μ.IsMulLeftInvariant] [μ.IsInvInvariant] in
-/-- Vectors with `⟪w a, w b⟫ = e (a⁻¹ * b) / e 1 * q` depend continuously on `a`, since
-`‖w b - w a‖² = 2 q - 2 Re (e (b⁻¹ * a) / e 1 * q)`. -/
+/-- Vectors with {lean}`∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q` depend continuously on $`a`,
+since $`\|w(b) - w(a)\|^2 = 2 q - 2 \operatorname{Re}(e(b^{-1} a) / e(1) \cdot q)`. -/
 theorem continuous_of_inner_eq (he : IsIdempotentKernel e μ)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) : Continuous w := by
   refine continuous_iff_continuousAt.2 fun a => tendsto_iff_norm_sub_tendsto_zero.2 ?_
@@ -141,8 +144,9 @@ theorem continuous_of_inner_eq (he : IsIdempotentKernel e μ)
 variable [SecondCountableTopologyEither G E]
 
 omit [μ.IsMulLeftInvariant] in
-/-- For vectors `w` with `⟪w a, w b⟫ = e (a⁻¹ * b) / e 1 * q` and integrable `x`, the function
-`a ↦ x a⁻¹ • w (g * a)` whose integral is `(w ⋆ x) g` is integrable. -/
+/-- For vectors {lean}`w` with {lean}`∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q` and integrable
+{lean}`x`, the function {lean}`fun a => x a⁻¹ • w (g * a)` whose integral is $`(w \star x)(g)` is
+integrable. -/
 theorem integrable_smul (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) (g : G) :
     Integrable (fun a => x a⁻¹ • w (g * a)) μ := by
@@ -154,8 +158,9 @@ theorem integrable_smul (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
 variable [CompleteSpace E]
 
 omit [μ.IsMulLeftInvariant] in
-/-- The coefficients of `(w ⋆ x) g = ∫ a, x a⁻¹ • w (g * a)` against the vectors `w b` are
-translates of `x`: `⟪w b, (w ⋆ x) g⟫ = q / e 1 * x (b⁻¹ * g)`, when `e ⋆ x = x`. -/
+/-- The coefficients of $`(w \star x)(g) = \int x(a^{-1}) \cdot w(g a) \, da` against the vectors
+{lean}`w b` are translates of {lean}`x`:
+$`\langle w(b), (w \star x)(g)\rangle = q / e(1) \cdot x(b^{-1} g)`, when $`e \star x = x`. -/
 theorem inner_integral_smul_eq (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) (b g : G) :
@@ -166,8 +171,8 @@ theorem inner_integral_smul_eq (he : IsIdempotentKernel e μ) (hx : Integrable x
   ring
 
 omit [μ.IsMulLeftInvariant] in
-/-- The squared norm of `(w ⋆ x) g = ∫ a, x a⁻¹ • w (g * a)` is `q / ‖e 1‖ * ∫ ‖x‖²`, for every
-`g`, when `e ⋆ x = x`. -/
+/-- The squared norm of $`(w \star x)(g) = \int x(a^{-1}) \cdot w(g a) \, da` is
+$`q / \|e(1)\| \cdot \int \|x\|^2`, for every {lean}`g`, when $`e \star x = x`. -/
 theorem norm_integral_smul_sq (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) (g : G) :
@@ -196,7 +201,8 @@ theorem norm_integral_smul_sq (he : IsIdempotentKernel e μ) (hx : Integrable x 
   ring
 
 omit [μ.IsMulLeftInvariant] [SecondCountableTopologyEither G E] [CompleteSpace E] in
-/-- The vectors `(w ⋆ x) g = ∫ a, x a⁻¹ • w (g * a)` have norm at most `(∫ ‖x‖) * √q`. -/
+/-- The vectors $`(w \star x)(g) = \int x(a^{-1}) \cdot w(g a) \, da` have norm at most
+$`\left(\int \|x\|\right) \cdot \sqrt{q}`. -/
 private theorem norm_integral_inv_smul_le (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) (g : G) :
     ‖∫ a, x a⁻¹ • w (g * a) ∂μ‖ ≤ (∫ a, ‖x a‖ ∂μ) * √q := by
@@ -205,15 +211,17 @@ private theorem norm_integral_inv_smul_le (he : IsIdempotentKernel e μ) (hx : I
     rw [← he.norm_sq_of_inner_eq hw (g * a), Real.sqrt_sq (norm_nonneg _)])
 
 omit [μ.IsMulLeftInvariant] [SecondCountableTopologyEither G E] [CompleteSpace E] in
-/-- The coefficients `⟪u, (w ⋆ x) g⟫` are bounded by `‖u‖ * (√q * ∫ ‖x‖)`. -/
+/-- The coefficients $`\langle u, (w \star x)(g)\rangle` are bounded by
+$`\|u\| \cdot \left(\sqrt{q} \cdot \int \|x\|\right)`. -/
 private theorem norm_inner_integral_smul_le (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) (u : E) (g : G) :
     ‖⟪u, ∫ a, x a⁻¹ • w (g * a) ∂μ⟫_ℂ‖ ≤ ‖u‖ * ((∫ a, ‖x a‖ ∂μ) * √q) :=
   (norm_inner_le_norm _ _).trans <|
     mul_le_mul_of_nonneg_left (norm_integral_inv_smul_le he hx hw g) (norm_nonneg _)
 
-/-- For `u` in the span of the vectors `w a`, the coefficient `g ↦ ⟪u, (w ⋆ x) g⟫` is a finite
-combination of left translates of `x`, hence integrable. -/
+/-- For {lean}`u` in the span of the vectors $`w(a)`, the coefficient
+$`g \mapsto \langle u, (w \star x)(g)\rangle` is a finite combination of left translates of
+{lean}`x`, hence integrable. -/
 private theorem integrable_inner_integral_smul (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) {u : E}
@@ -231,7 +239,8 @@ private theorem integrable_inner_integral_smul (he : IsIdempotentKernel e μ) (h
 variable [FirstCountableTopology G]
 
 omit [μ.IsMulLeftInvariant] [CompleteSpace E] in
-/-- The vectors `(w ⋆ x) g = ∫ a, x a⁻¹ • w (g * a)` depend continuously on `g`. -/
+/-- The vectors $`(w \star x)(g) = \int x(a^{-1}) \cdot w(g a) \, da` depend continuously on $`g`.
+-/
 theorem continuous_integral_smul (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) :
     Continuous fun g => ∫ a, x a⁻¹ • w (g * a) ∂μ := by
@@ -243,8 +252,8 @@ theorem continuous_integral_smul (he : IsIdempotentKernel e μ) (hx : Integrable
   rw [norm_smul, ← he.norm_sq_of_inner_eq hw (g * a), Real.sqrt_sq (norm_nonneg _)]
 
 omit [μ.IsMulLeftInvariant] [CompleteSpace E] in
-/-- For an integrable weight `z`, the function `g ↦ z g • (w ⋆ x) g` is integrable, since
-`w ⋆ x` is continuous and bounded by `√q * ∫ ‖x‖`. -/
+/-- For an integrable weight {lean}`z`, the function $`g \mapsto z(g) \cdot (w \star x)(g)` is
+integrable, since $`w \star x` is continuous and bounded by $`\sqrt{q} \cdot \int \|x\|`. -/
 theorem integrable_smul_integral_smul (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) {z : G → ℂ} (hz : Integrable z μ) :
     Integrable (fun g => z g • ∫ a, x a⁻¹ • w (g * a) ∂μ) μ :=
@@ -253,8 +262,10 @@ theorem integrable_smul_integral_smul (he : IsIdempotentKernel e μ) (hx : Integ
 
 variable [MeasurableMul₂ G] [SFinite μ]
 
-/-- Schur's orthogonality relation for the coefficients of `w ⋆ x`: for `u`, `u'` in the span of
-the vectors `w a`, `∫ g, ⟪u, (w ⋆ x) g⟫ * ⟪(w ⋆ x) g, u'⟫ = q / e 1 * ∫ ‖x‖² / e 1 * ⟪u, u'⟫`. -/
+/-- Schur's orthogonality relation for the coefficients of $`w \star x`: for {lean}`u`, {lean}`u'`
+in the span of the vectors $`w(a)`,
+$`\int \langle u, (w \star x)(g)\rangle \cdot \langle (w \star x)(g), u'\rangle \, dg = q / e(1) \cdot \int \|x\|^2 / e(1) \cdot \langle u, u'\rangle`.
+-/
 private theorem integral_inner_mul_inner_eq (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) {u u' : E}
@@ -301,8 +312,9 @@ private theorem integral_inner_mul_inner_eq (he : IsIdempotentKernel e μ) (hx :
   | smul_right c u u' _ _ ih =>
     simp only [inner_smul_right, mul_left_comm _ c, integral_const_mul, ih]
 
-/-- For `u` in the span of the vectors `w a`, the coefficient `g ↦ ⟪u, (w ⋆ x) g⟫` has squared
-`L²` norm `‖(w ⋆ x) 1‖² / ‖e 1‖ * ‖u‖²`. -/
+/-- For {lean}`u` in the span of the vectors $`w(a)`, the coefficient
+$`g \mapsto \langle u, (w \star x)(g)\rangle` has squared $`L^2` norm
+$`\|(w \star x)(1)\|^2 / \|e(1)\| \cdot \|u\|^2`. -/
 private theorem lintegral_eNorm_inner_integral_smul_sq (he : IsIdempotentKernel e μ)
     (hx : Integrable x μ) (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) {u : E}
@@ -335,10 +347,11 @@ private theorem lintegral_eNorm_inner_integral_smul_sq (he : IsIdempotentKernel 
   refine lintegral_congr fun g => ?_
   rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
-/-- Schur's bound against the vectors `u` of the span of the `w a`: for the integral
-`V = ∫ g, z g • (w ⋆ x) g` of an integrable `z • (w ⋆ x)`,
-`‖⟪u, V⟫‖ₑ² ≤ ‖(w ⋆ x) 1‖² / ‖e 1‖ * ∫⁻ g, ‖z g‖ₑ² * ‖u‖ₑ²`, by the
-Cauchy–Schwarz inequality and the orthogonality relation for the coefficients of `w ⋆ x`. -/
+/-- Schur's bound against the vectors {lean}`u` of the span of the $`w(a)`: for the integral
+$`V = \int z(g) \cdot (w \star x)(g) \, dg` of an integrable $`z \cdot (w \star x)`,
+$`\|\langle u, V\rangle\|_e^2 \le \|(w \star x)(1)\|^2 / \|e(1)\| \cdot \int^{-} \|z(g)\|_e^2 \, dg \cdot \|u\|_e^2`,
+by the Cauchy–Schwarz inequality and the orthogonality relation for the coefficients of
+$`w \star x`. -/
 private theorem eNorm_inner_integral_smul_sq_le (he : IsIdempotentKernel e μ)
     (hx : Integrable x μ) (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) {z : G → ℂ}
@@ -384,19 +397,21 @@ private theorem eNorm_inner_integral_smul_sq_le (he : IsIdempotentKernel e μ)
     _ = _ := by rw [hlin]; ring
 
 omit [CompleteSpace E] in
-/-- **Schur's bound.** Let `e` be an idempotent kernel for a measure `μ` invariant under left
-translations and inversion, `x` integrable with `e ⋆ x = x`, and `w` vectors of an inner product
-space with `⟪w a, w b⟫ = e (a⁻¹ * b) / e 1 * q`. Then the integral of the vectors
-`(w ⋆ x) g = ∫ a, x a⁻¹ • w (g * a)` against any `z : G → ℂ` satisfies
-`‖∫ g, z g • (w ⋆ x) g‖ₑ² ≤ ‖(w ⋆ x) 1‖² / ‖e 1‖ * ∫⁻ g, ‖z g‖ₑ²`.
+/-- *Schur's bound.* Let {lean}`e` be an idempotent kernel for a measure {lean}`μ` invariant under
+left translations and inversion, {lean}`x` integrable with $`e \star x = x`, and {lean}`w` vectors
+of an inner product space with {lean}`∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q`. Then the
+integral of the vectors $`(w \star x)(g) = \int x(a^{-1}) \cdot w(g a) \, da` against any
+$`z : G \to \mathbb{C}` satisfies
+$`\left\|\int z(g) \cdot (w \star x)(g) \, dg\right\|_e^2 \le \|(w \star x)(1)\|^2 / \|e(1)\| \cdot \int^{-} \|z(g)\|_e^2 \, dg`.
 
-The factor `∫⁻ g, ‖z g‖ₑ²` is a lower Lebesgue integral, which may be `∞`; for an a.e. strongly
-measurable `z` it is finite exactly when `z` is square integrable. The whole right side is `0`
-when the coefficient `‖(w ⋆ x) 1‖² / ‖e 1‖` vanishes (Lean's `0 * ∞ = 0`). The left side is a
-Bochner integral, which is `0` when `g ↦ z g • (w ⋆ x) g` is not integrable or `E` is not
-complete; when `E` is a Hilbert space and `z • (w ⋆ x)` is integrable (for instance when `z` is
-integrable, `TauCeti.IsIdempotentKernel.integrable_smul_integral_smul`), this is a bound on the
-genuine Bochner integral. -/
+The factor $`\int^{-} \|z(g)\|_e^2 \, dg` is a lower Lebesgue integral, which may be $`\infty`; for
+an a.e. strongly measurable {lean}`z` it is finite exactly when {lean}`z` is square integrable. The
+whole right side is $`0` when the coefficient $`\|(w \star x)(1)\|^2 / \|e(1)\|` vanishes (Lean's
+$`0 \cdot \infty = 0`). The left side is a Bochner integral, which is $`0` when
+$`g \mapsto z(g) \cdot (w \star x)(g)` is not integrable or {lean}`E` is not complete; when
+{lean}`E` is a Hilbert space and $`z \cdot (w \star x)` is integrable (for instance when {lean}`z`
+is integrable, {name}`TauCeti.IsIdempotentKernel.integrable_smul_integral_smul`), this is a bound on
+the genuine Bochner integral. -/
 theorem eNorm_integral_smul_sq_le (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y)
     (hw : ∀ a b, ⟪w a, w b⟫_ℂ = e (a⁻¹ * b) / e 1 * q) (z : G → ℂ) :

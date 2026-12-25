@@ -8,28 +8,40 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` contraction bounds for product integral operators
+# $`L^2` contraction bounds for product integral operators
 
-This file defines `TauCeti.IsL2Contraction` for finite families of integral-operator kernels and
-proves invariance under measure-preserving reindexing and closure under binary and finite dependent
-products of measure spaces.
+This file defines {forward}`TauCeti.IsL2Contraction` for finite families of integral-operator
+kernels and proves invariance under measure-preserving reindexing and closure under binary and
+finite dependent products of measure spaces.
 
 ## Main declarations
 
-* `TauCeti.IsL2Contraction`, `TauCeti.isL2Contraction_iff`: the `L²` contraction predicate.
-* `TauCeti.IsL2Contraction.of_comp_equiv`: invariance under index and measure-preserving maps.
-* `TauCeti.IsL2Contraction.prod`: closure under binary products of measure spaces.
-* `TauCeti.IsL2Contraction.pi`: closure under finite dependent products of `SigmaFinite` spaces.
+* {forward}`TauCeti.IsL2Contraction`, {forward}`TauCeti.isL2Contraction_iff`: the $`L^2` contraction
+  predicate.
+* {forward}`TauCeti.IsL2Contraction.of_comp_equiv`: invariance under index and measure-preserving
+  maps.
+* {forward}`TauCeti.IsL2Contraction.prod`: closure under binary products of measure spaces.
+* {forward}`TauCeti.IsL2Contraction.pi`: closure under finite dependent products of
+  {name (full := MeasureTheory.SigmaFinite)}`SigmaFinite` spaces.
 
 ## Attribution
 
-Adapted from `New.IsL2Contraction`, `of_comp_equiv`, `prod`, and `pi` in
-`grh/src/Lib/General/Measure/IntegralOperators.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to normed (commutative) real algebras and
-dependent families of measure spaces.
+Adapted from the source's predicate New.IsL2Contraction,
+{forward (full := TauCeti.IsL2Contraction.of_comp_equiv)}`of_comp_equiv`,
+{forward (full := TauCeti.IsL2Contraction.prod)}`prod`, and
+{forward (full := TauCeti.IsL2Contraction.pi)}`pi` in
+[grh/src/Lib/General/Measure/IntegralOperators.lean][IntegralOperators] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized to normed (commutative) real algebras and dependent families of measure spaces.
+
+[IntegralOperators]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Measure/IntegralOperators.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,21 +53,25 @@ section Basic
 variable {𝕜 X Y I : Type*} [NormedRing 𝕜] [NormedSpace ℝ 𝕜] [MeasurableSpace 𝕜]
   [MeasurableSpace X] [MeasurableSpace Y] [Fintype I]
 
-/-- A finite family of kernels `k i : X → Y → 𝕜` is an `L²` contraction for `(m, μ, n)` when
-`∫⁻ x, ∑ i, ‖∫ y, φ y * k i x y ∂μ‖ₑ ^ 2 ∂m ≤ ∫⁻ y, ‖φ y‖ₑ ^ 2 ∂n` for every bounded measurable
-`φ : Y → 𝕜`. Note that Lean's Bochner integral defaults to `0` when `y ↦ φ y * k i x y` is not
-`μ`-integrable, so this predicate is only meaningful for `μ`-integrable kernels (as assumed via
-`hi` in `IsL2Contraction.prod` and `IsL2Contraction.pi`). -/
+/-- A finite family of kernels $`k i : X \to Y \to \mathbb{k}` is an $`L^2` contraction for
+$`(m, \mu, n)` when
+{lean}`∀ φ : Y → 𝕜, ∫⁻ x, ∑ i, ‖∫ y, φ y * k i x y ∂μ‖ₑ ^ 2 ∂m ≤ ∫⁻ y, ‖φ y‖ₑ ^ 2 ∂n` for every
+bounded measurable $`\varphi : Y \to \mathbb{k}`. Note that Lean's Bochner integral defaults to $`0`
+when {lean}`fun (φ : Y → 𝕜) (i : I) (x : X) (y : Y) => φ y * k i x y` is not {lean}`μ`-integrable,
+so this predicate is only meaningful for {lean}`μ`-integrable kernels (as assumed via the
+integrability hypothesis hi in {forward}`IsL2Contraction.prod` and {forward}`IsL2Contraction.pi`).
+-/
 def IsL2Contraction (m : Measure X) (μ n : Measure Y) (k : I → X → Y → 𝕜) : Prop :=
   ∀ (φ : Y → 𝕜) (C : ℝ), Measurable φ → (∀ y : Y, ‖φ y‖ ≤ C) →
     ∫⁻ x : X, ∑ i : I, ‖∫ y : Y, φ y * k i x y ∂μ‖ₑ ^ 2 ∂m ≤ ∫⁻ y : Y, ‖φ y‖ₑ ^ 2 ∂n
 
-/-- Unfolds `IsL2Contraction` for modules that import it. -/
+/-- Unfolds {name}`IsL2Contraction` for modules that import it. -/
 theorem isL2Contraction_iff {m : Measure X} {μ n : Measure Y} {k : I → X → Y → 𝕜} :
     IsL2Contraction m μ n k ↔ ∀ (φ : Y → 𝕜) (C : ℝ), Measurable φ → (∀ y : Y, ‖φ y‖ ≤ C) →
       ∫⁻ x : X, ∑ i : I, ‖∫ y : Y, φ y * k i x y ∂μ‖ₑ ^ 2 ∂m ≤ ∫⁻ y : Y, ‖φ y‖ₑ ^ 2 ∂n := Iff.rfl
 
-/-- `IsL2Contraction` is invariant under index and measure-preserving measurable equivalences. -/
+/-- {name}`IsL2Contraction` is invariant under index and measure-preserving measurable equivalences.
+-/
 theorem IsL2Contraction.of_comp_equiv {X' Y' I' : Type*} [MeasurableSpace X'] [MeasurableSpace Y']
     [Fintype I'] {m : Measure X} {m' : Measure X'} {μ n : Measure Y} {μ' n' : Measure Y'}
     {k : I → X → Y → 𝕜} {k' : I' → X' → Y' → 𝕜} (EI : I' ≃ I) {EX : X' ≃ᵐ X} {EY : Y' ≃ᵐ Y}
@@ -74,8 +90,8 @@ variable {𝕜 X Y I X' Y' I' : Type*} [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜
   [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace X'] [MeasurableSpace Y']
   [Fintype I] [Fintype I']
 
-/-- Pointwise products of two finite families of measurable, last-variable-integrable `L²`
-contraction kernels form an `L²` contraction for the product measures. -/
+/-- Pointwise products of two finite families of measurable, last-variable-integrable $`L^2`
+contraction kernels form an $`L^2` contraction for the product measures. -/
 theorem IsL2Contraction.prod {m : Measure X} {m' : Measure X'} {μ n : Measure Y}
     {μ' n' : Measure Y'} [SFinite m] [SFinite μ] [SFinite μ'] [SFinite n] [SFinite n']
     {k : I → X → Y → 𝕜} {k' : I' → X' → Y' → 𝕜}
@@ -165,8 +181,8 @@ private theorem IsL2Contraction.pi_fin {N : ℕ} {X Y I : Fin N → Type*}
         (μ := fun j : Fin N ↦ μ j.succ) fun j ↦ hi j.succ (i j) (x j))
         (ih (fun j ↦ hk j.succ) (fun j ↦ hi j.succ) fun j ↦ h j.succ))
 
-/-- Finite product of `L²` contractions over a finite index type `ι` and dependent `SigmaFinite`
-measure spaces. -/
+/-- Finite product of $`L^2` contractions over a finite index type {lean}`ι` and dependent
+{name}`SigmaFinite` measure spaces. -/
 theorem IsL2Contraction.pi {ι : Type*} [Fintype ι] [DecidableEq ι] {X Y I : ι → Type*}
     [∀ v, MeasurableSpace (X v)] [∀ v, MeasurableSpace (Y v)] [∀ v, Fintype (I v)]
     {m : ∀ v, Measure (X v)} {μ n : ∀ v, Measure (Y v)} [∀ v, SigmaFinite (m v)]

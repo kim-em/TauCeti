@@ -7,31 +7,39 @@ module
 
 public import TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Basic
 public import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of idempotent kernels
 
-For a finite family of groups `G i` with σ-finite measures `μ i` and idempotent kernels `e i`
-(`TauCeti.IsIdempotentKernel`), the product `x ↦ ∏ i, e i (x i)` is an idempotent kernel on
-`∀ i, G i` for the product measure `Measure.pi μ`: every condition, the defining identity
-included, is the product of the conditions at the factors, the identity by Fubini's theorem for
-products of functions of one coordinate each (`MeasureTheory.integral_fintype_prod_eq_prod`).
+For a finite family of groups $`G(i)` with σ-finite measures $`\mu i` and idempotent kernels $`e(i)`
+({name}`TauCeti.IsIdempotentKernel`), the product $`x \mapsto \prod_{i} e(i)(x(i))` is an idempotent
+kernel on $`\forall i, G(i)` for the product measure
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` of the $`\mu i`: every condition, the
+defining identity included, is the product of the conditions at the factors, the identity by
+Fubini's theorem for products of functions of one coordinate each
+({name}`MeasureTheory.integral_fintype_prod_eq_prod`).
 
 Applied to the factors at the infinite places, this shows that a product over the infinite places
 of idempotent kernels on the archimedean adelic unitary group is idempotent.
 
 ## Main results
 
-* `TauCeti.IsIdempotentKernel.pi`: the product of idempotent kernels is an idempotent kernel for
-  the product measure.
+* {forward}`TauCeti.IsIdempotentKernel.pi`: the product of idempotent kernels is an idempotent
+  kernel for the product measure.
 
 ## Provenance
 
-The product step is the proof of `New.isIdempotentKernel_typeKernel` in
-`grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean` of grh-lean
-(https://github.com/lsernau/grh-lean at `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-there for the discrete series kernels on the product of the complex unitary groups; here it is
-stated for arbitrary factors.
+The product step is the proof of the source's theorem that the type kernel is an idempotent kernel
+in [grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean][RealConvolution] of grh-lean
+(https://github.com/lsernau/grh-lean at [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), there for the discrete series kernels on the product of the complex unitary groups;
+here it is stated for arbitrary factors.
+
+[RealConvolution]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,9 +50,10 @@ open MeasureTheory
 
 namespace TauCeti.IsIdempotentKernel
 
-/-- **The product of idempotent kernels is an idempotent kernel**: for idempotent kernels `e i`
-on finitely many groups `G i` with σ-finite measures `μ i`, the product `x ↦ ∏ i, e i (x i)` is
-an idempotent kernel on `∀ i, G i` for the product measure `Measure.pi μ`. -/
+/-- *The product of idempotent kernels is an idempotent kernel*: for idempotent kernels $`e(i)` on
+finitely many groups $`G(i)` with σ-finite measures $`\mu i`, the product
+$`x \mapsto \prod_{i} e(i)(x(i))` is an idempotent kernel on {lean}`∀ i, G i` for the product
+measure {lean}`Measure.pi μ`. -/
 theorem pi {ι : Type*} [Fintype ι] {G : ι → Type*} [∀ i, Group (G i)]
     [∀ i, TopologicalSpace (G i)] [∀ i, MeasurableSpace (G i)] {μ : ∀ i, Measure (G i)}
     [∀ i, SigmaFinite (μ i)] {e : ∀ i, G i → ℂ} (he : ∀ i, IsIdempotentKernel (e i) (μ i)) :

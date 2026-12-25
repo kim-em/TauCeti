@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Group.OrbitCutoff.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.CountDensity
 import TauCeti.MeasureTheory.Measure.Count.Basic
 
+set_option doc.verso true
+
 /-!
 # Replacing the cutoff in a double-orbit integral
 
@@ -20,11 +22,13 @@ weight whose translates sum to one. The distributional form also preserves the i
 of the norm of a difference of kernels, as needed for estimates after cutting a Bessel
 function.
 
-The Bessel application is `New.Filling.hasSum_amplitudeSum_of_cutoff` in
-[lsernau/grh-lean, `AmplitudeSums.lean` at `72fead1`][amplitude]. The argument here uses the
-independence of orbit cutoffs via `MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`.
+The Bessel application is
+[New.Filling.hasSum\_amplitudeSum\_of\_cutoff][AmplitudeSums-717] in [lsernau/grh-lean, file
+AmplitudeSums.lean at commit 72fead1][amplitude]. The argument here uses the independence of
+orbit cutoffs via {name}`MeasureTheory.IsOrbitCutoff.identDistrib_withDensity`.
 
 [amplitude]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/AmplitudeSums.lean
+[AmplitudeSums-717]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/AmplitudeSums.lean#L717
 -/
 
 public section
@@ -42,9 +46,9 @@ variable {Γ Λ X Z T : Type*} [Group Γ] [Group Λ] [Countable Γ] [Countable �
   {μ : Measure X} [SFinite μ] [MeasurableConstSMul Γ X] [SMulInvariantMeasure Γ X μ]
   {β : X → ℝ≥0∞} {β' : Z → ℝ≥0∞}
 
-/-- The product of two counting orbit cutoffs, evaluated at `x` and `q (x, t)`, can be exchanged
-for any weight of orbit sum one on `(x, t)` without changing the law of an invariant kernel.
-The map `q` sends the simultaneous action to the action of the second factor. -/
+/-- The product of two counting orbit cutoffs, evaluated at $`x` and $`q(x, t)`, can be exchanged
+for any weight of orbit sum one on $`(x, t)` without changing the law of an invariant kernel.
+The map {lean}`q` sends the simultaneous action to the action of the second factor. -/
 theorem identDistrib_withDensity_mul_comp_count {Y : Type*} [MeasurableSpace Y]
     (hβ : IsOrbitCutoff (count : Measure Γ) β) (hβ' : IsOrbitCutoff (count : Measure Λ) β')
     {q : X × T → Z} (hq : Measurable q)
@@ -106,10 +110,10 @@ theorem hasSum_integral_withDensity_mul_comp_count {E : Type*}
   · rw [(hasSum_integral_withDensity_prod_count h_int.norm).tsum_eq, h.norm.integral_eq]
     exact hasSum_integral_withDensity_prod_count h_int'.norm
 
-/-- In a countable block of terms stable under `t ↦ u t v⁻¹`, replace the product of the cutoffs
-at `x` and `t⁻¹ x` by any weight normalized for simultaneous translation of `x` and `t`.
-The kernel on the two arguments must be invariant under left translation of each argument
-by its corresponding subgroup. -/
+/-- In a countable block of terms stable under $`t \mapsto u t v^{-1}`, replace the product of the
+cutoffs at $`x` and $`t^{-1} x` by any weight normalized for simultaneous translation of $`x` and
+$`t`. The kernel on the two arguments must be invariant under left translation of each argument by
+its corresponding subgroup. -/
 theorem hasSum_integral_withDensity_doubleOrbit {G E : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul G] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     {Γ Λ : Subgroup G} [Countable Γ] [Countable Λ] [MeasurableSingletonClass Γ]

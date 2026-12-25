@@ -11,15 +11,17 @@ public import Mathlib.Probability.Moments.Variance
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.Analysis.Calculus.SecondOrderExpansion
 
+set_option doc.verso true
+
 /-!
 # Entropy at a constant function on a finite state space
 
 The quadratic entropy limit at the constant function one turns log-Sobolev inequalities
 into variance bounds. Entropy continuity for the separate strictly positive approximation
-argument is available in `TauCeti.MeasureTheory.Integral.Entropy.Finite.Basic`.
+argument is available in {module -checked}`TauCeti.MeasureTheory.Integral.Entropy.Finite.Basic`.
 
-The constant-function perturbation follows the strategy of Colin Defant's
-[CycleCutoff proof](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/LsiImpliesPoincare.lean#L60-L130).
+The constant-function perturbation follows the strategy of Colin Defant's [CycleCutoff
+proof](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/LsiImpliesPoincare.lean#L60-L130).
 This proof computes the coefficient by differentiation and uses the caller's probability measure.
 -/
 
@@ -30,8 +32,9 @@ open scoped Topology ProbabilityTheory
 
 namespace MeasureTheory.Measure
 
-/-- For a probability measure on a finite state space with measurable singletons, the entropy
-of `(1 + t f)²` divided by `t²` tends to twice the variance of `f` as nonzero `t` tends to zero. -/
+/-- For a probability measure on a finite state space with measurable singletons, the entropy of
+$`(1 + t f)^2` divided by $`t^2` tends to twice the variance of {lean}`f` as nonzero $`t` tends to
+zero. -/
 theorem tendsto_entropy_sq_affine_div_sq {S : Type*} [Finite S] [MeasurableSpace S]
     [MeasurableSingletonClass S] (μ : Measure S) [IsProbabilityMeasure μ] (f : S → ℝ) :
     Tendsto (fun t : ℝ => μ.entropy (fun x => (1 + t * f x) ^ 2) / t ^ 2)

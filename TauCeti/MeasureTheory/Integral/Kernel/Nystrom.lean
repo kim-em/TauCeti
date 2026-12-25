@@ -14,61 +14,69 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UrysohnsLemma
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Topology.ContinuousMap.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nyström method
 
-Let `G` be a compact metric space with a finite measure `μ` and `k` a continuous kernel on
-`G × G`. A quadrature rule with nodes `x₁, …, x_N` and weights `w₁, …, w_N` replaces the integral
-operator `(A φ)(y) = ∫ k(y, z) φ(z) dμ(z)` on `C(G, 𝕜)` by the *Nyström operator*
-`(Aₙ φ)(y) = ∑ⱼ wⱼ φ(xⱼ) k(y, xⱼ)`, and the integral equation `φ - A φ = f` by `φ - Aₙ φ = f`.
-The second equation is equivalent to an `N × N` linear system for the nodal values `φ(xⱼ)`,
-together with the Nyström interpolation formula.
+Let $`G` be a compact metric space with a finite measure $`\mu` and $`k` a continuous kernel on
+$`G \times G`. A quadrature rule with nodes $`x_1, \ldots, x_N` and weights $`w_1, \ldots, w_N`
+replaces the integral operator $`(A \varphi)(y) = \int k(y, z) \varphi(z) \, d\mu(z)` on
+$`C(G, \mathbb{k})` by the _Nyström operator_
+$`(A_n \varphi)(y) = \sum_j w_j \varphi(x_j) k(y, x_j)`, and the integral equation
+$`\varphi - A \varphi = f` by $`\varphi - A_n \varphi = f`. The second equation is equivalent to an
+$`N \times N` linear system for the nodal values $`\varphi(x_j)`, together with the Nyström
+interpolation formula.
 
 For a sequence of rules that converge on every continuous function, the Nyström operators are
-collectively compact and converge pointwise to `A`, but not in norm: if `μ` vanishes on
-singletons (`NullSingletonClass μ`), then `‖A‖ ≤ ‖A - Aₙ‖` for every single rule. Collective
-compactness is enough for convergence of the method: if `1 - A` is injective, then from some index
-on the Nyström equations are uniquely solvable with uniformly bounded inverses, and the error is
-bounded by the quadrature error `‖(A - Aₙ) φ‖` of the exact solution.
+collectively compact and converge pointwise to $`A`, but not in norm: if $`\mu` vanishes on
+singletons ({forward_lean (ns := MeasureTheory)}`NullSingletonClass μ`), then
+$`\|A\| \le \|A - A_n\|` for every single rule. Collective compactness is enough for convergence of
+the method: if $`1 - A` is injective, then from some index on the Nyström equations are uniquely
+solvable with uniformly bounded inverses, and the error is bounded by the quadrature error
+$`\|(A - A_n) \varphi\|` of the exact solution.
 
 ## Main definitions
 
-* `TauCeti.nystromOperator k x w`: the Nyström operator `φ ↦ ∑ⱼ wⱼ φ(xⱼ) k(·, xⱼ)`.
+* {forward}`TauCeti.nystromOperator` k x w: the Nyström operator
+  $`\varphi \mapsto \sum_j w_j \varphi(x_j) k(\cdot, x_j)`.
 
 ## Main results
 
-* `TauCeti.isCollectivelyCompact_of_apply_curry_mul`: operators `(Bᵢ g)(y) = Lᵢ(k(y, ·) g)` with
-  a continuous kernel `k` and uniformly bounded functionals `Lᵢ` are collectively compact, and
-  `TauCeti.tendsto_of_apply_curry_mul`: for them pointwise convergence is uniform convergence.
-* `TauCeti.nystrom_iff_nodal_system`: the Nyström equation is equivalent to the nodal system
-  together with the Nyström interpolation formula.
-* `TauCeti.norm_kernelOperator_le_norm_sub_nystromOperator`: for a measure that vanishes on
-  singletons, `‖A‖ ≤ ‖A - Aₙ‖`.
-* `TauCeti.isCollectivelyCompact_nystromOperator`: the Nyström operators of convergent rules are
-  collectively compact and converge pointwise to the integral operator.
-* `TauCeti.exists_nystrom_convergence`: convergence of the Nyström method.
+* {forward}`TauCeti.isCollectivelyCompact_of_apply_curry_mul`: operators
+  $`(B_i g)(y) = L_i(k(y, \cdot) g)` with a continuous kernel $`k` and uniformly bounded functionals
+  $`L_i` are collectively compact, and {forward}`TauCeti.tendsto_of_apply_curry_mul`: for them
+  pointwise convergence is uniform convergence.
+* {forward}`TauCeti.nystrom_iff_nodal_system`: the Nyström equation is equivalent to the nodal
+  system together with the Nyström interpolation formula.
+* {forward}`TauCeti.norm_kernelOperator_le_norm_sub_nystromOperator`: for a measure that vanishes on
+  singletons, $`\|A\| \le \|A - A_n\|`.
+* {forward}`TauCeti.isCollectivelyCompact_nystromOperator`: the Nyström operators of convergent
+  rules are collectively compact and converge pointwise to the integral operator.
+* {forward}`TauCeti.exists_nystrom_convergence`: convergence of the Nyström method.
 
 ## Implementation notes
 
-Writing `Lₙ g = ∑ⱼ wₙⱼ g(xₙⱼ)`, we have `(Aₙ φ)(y) = Lₙ(k(y, ·) φ)`. By the Banach–Steinhaus
-theorem the functionals `Lₙ` are uniformly bounded, so the uniform continuity of `y ↦ k(y, ·)`
-makes the images of the unit ball uniformly equicontinuous
-(`TauCeti.uniformEquicontinuous_apply_curry_mul`), and the Arzelà–Ascoli theorem gives
-collective compactness. Equicontinuity also upgrades pointwise convergence of `Aₙ φ` to uniform
-convergence. For the norm inequality, a continuous cutoff that vanishes at the nodes and equals
-`1` off a set of small measure turns the norming test functions of `A` into test functions
-annihilated by `Aₙ`.
+Writing $`L_n g = \sum_j w_{nj} g(x_{nj})`, we have $`(A_n \varphi)(y) = L_n(k(y, \cdot) \varphi)`.
+By the Banach–Steinhaus theorem the functionals $`L_n` are uniformly bounded, so the uniform
+continuity of $`y \mapsto k(y, \cdot)` makes the images of the unit ball uniformly equicontinuous
+({forward}`TauCeti.uniformEquicontinuous_apply_curry_mul`), and the Arzelà–Ascoli theorem gives
+collective compactness. Equicontinuity also upgrades pointwise convergence of $`A_n \varphi` to
+uniform convergence. For the norm inequality, a continuous cutoff that vanishes at the nodes and
+equals $`1` off a set of small measure turns the norming test functions of $`A` into test functions
+annihilated by $`A_n`.
 
 The collective compactness and the convergence of the method are adapted from B. Braams,
-`lean-NASC` (https://github.com/bjbraams/lean-NASC), file
-`NASC/IntegralEquations/Fredholm.lean`.
+[lean-NASC](https://github.com/bjbraams/lean-NASC), file
+[NASC/IntegralEquations/Fredholm.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/IntegralEquations/Fredholm.lean).
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer 2014, Theorems 12.7 and 12.8 and
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer 2014, Theorems 12.7 and 12.8 and
   Corollary 12.9.
-* K. E. Atkinson, *The Numerical Solution of Integral Equations of the Second Kind*, Cambridge
+* K. E. Atkinson, _The Numerical Solution of Integral Equations of the Second Kind_, Cambridge
   University Press 1997, Section 4.1.
 -/
 
@@ -85,8 +93,8 @@ section Nystrom
 
 variable {𝕜 : Type*} [RCLike 𝕜] {G : Type*} [TopologicalSpace G]
 
-/-- **The Nyström operator** of the kernel `k` and the rule with nodes `x` and weights `w`:
-`φ ↦ ∑ⱼ wⱼ φ(xⱼ) k(·, xⱼ)`. -/
+/-- *The Nyström operator* of the kernel {lean}`k` and the rule with nodes {lean}`x` and weights
+{lean}`w`: $`\varphi \mapsto \sum_j w_j \varphi(x_j) k(\cdot, x_j)`. -/
 def nystromOperator (k : C(G × G, 𝕜)) {N : ℕ} (x : Fin N → G) (w : Fin N → 𝕜) :
     C(G, 𝕜) →L[𝕜] C(G, 𝕜) :=
   ∑ j, (w j • ContinuousMap.evalCLM (M := 𝕜) 𝕜 (x j)).smulRight
@@ -99,10 +107,10 @@ theorem nystromOperator_apply (k : C(G × G, 𝕜)) {N : ℕ} (x : Fin N → G) 
     nystromOperator k x w φ y = ∑ j, w j * φ (x j) * k (y, x j) := by
   simp [nystromOperator, mul_assoc]
 
-/-- **The nodal system** (Kress, Theorem 12.7): `φ` solves the Nyström equation iff its nodal
-values solve the linear system and `φ` is given by the Nyström interpolation formula; conversely
-every solution `c` of the system gives the solution `f + ∑ⱼ wⱼ cⱼ k(·, xⱼ)`, with nodal
-values `c`. -/
+/-- *The nodal system* (Kress, Theorem 12.7): $`\varphi` solves the Nyström equation iff its nodal
+values solve the linear system and $`\varphi` is given by the Nyström interpolation formula;
+conversely every solution $`c` of the system gives the solution $`f + \sum_j w_j c_j k(\cdot, x_j)`,
+with nodal values $`c`. -/
 theorem nystrom_iff_nodal_system (k : C(G × G, 𝕜)) {N : ℕ} (x : Fin N → G) (w : Fin N → 𝕜)
     (f : C(G, 𝕜)) :
     (∀ φ : C(G, 𝕜), φ - nystromOperator k x w φ = f ↔
@@ -142,17 +150,19 @@ theorem nystrom_iff_nodal_system (k : C(G × G, 𝕜)) {N : ℕ} (x : Fin N → 
     refine ⟨(hφ φ).2 fun y ↦ ?_, hnod⟩
     rw [hval y]; simp only [hnod]
 
-/-- The quadrature functional `g ↦ ∑ⱼ wⱼ g(xⱼ)` of the rule with nodes `x` and weights `w`. -/
+/-- The quadrature functional $`g \mapsto \sum_j w_j g(x_j)` of the rule with nodes {lean}`x` and
+weights {lean}`w`. -/
 private def quadratureCLM {N : ℕ} (x : Fin N → G) (w : Fin N → 𝕜) : C(G, 𝕜) →L[𝕜] 𝕜 :=
   ∑ j, w j • ContinuousMap.evalCLM (M := 𝕜) 𝕜 (x j)
 
-/-- The quadrature functional evaluates as `∑ⱼ wⱼ g(xⱼ)`. -/
+/-- The quadrature functional evaluates as $`\sum_j w_j g(x_j)`. -/
 private theorem quadratureCLM_apply {N : ℕ} (x : Fin N → G) (w : Fin N → 𝕜) (g : C(G, 𝕜)) :
     quadratureCLM x w g = ∑ j, w j * g (x j) := by
   simp only [quadratureCLM, FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
     ContinuousMap.evalCLM_apply, smul_eq_mul]
 
-/-- The Nyström operator applies the quadrature functional `g ↦ ∑ⱼ wⱼ g(xⱼ)` to `k(y, ·) φ`. -/
+/-- The Nyström operator applies the quadrature functional $`g \mapsto \sum_j w_j g(x_j)` to
+$`k(y, \cdot) \varphi`. -/
 private theorem nystromOperator_apply_eq_quadrature (k : C(G × G, 𝕜)) {N : ℕ} (x : Fin N → G)
     (w : Fin N → 𝕜) (φ : C(G, 𝕜)) (y : G) :
     nystromOperator k x w φ y = quadratureCLM x w (k.curry y * φ) := by
@@ -166,9 +176,10 @@ section Convergence
 
 variable {𝕜 : Type*} [RCLike 𝕜] {G : Type*} [MetricSpace G] [CompactSpace G]
 
-/-- **Bounded functionals of kernel sections are equicontinuous.** For a continuous kernel `k`
-and functionals `Lᵢ` on `C(G, 𝕜)` of norm at most `M`, the functions `y ↦ Lᵢ(k(y, ·) g)`, for all
-`i` and all `g` with `‖g‖ ≤ R`, are uniformly equicontinuous. -/
+/-- *Bounded functionals of kernel sections are equicontinuous.* For a continuous kernel {lean}`k`
+and functionals $`L_i` on $`C(G, \mathbb{k})` of norm at most {lean}`M`, the functions
+$`y \mapsto L_i(k(y, \cdot) g)`, for all $`i` and all $`g` with $`\|g\| \le R`, are uniformly
+equicontinuous. -/
 theorem uniformEquicontinuous_apply_curry_mul {ι : Type*} (k : C(G × G, 𝕜))
     (L : ι → C(G, 𝕜) →L[𝕜] 𝕜) {M : ℝ} (hL : ∀ i, ‖L i‖ ≤ M) (R : ℝ) :
     UniformEquicontinuous (fun t : ι × closedBall (0 : C(G, 𝕜)) R ↦
@@ -198,9 +209,10 @@ theorem uniformEquicontinuous_apply_curry_mul {ι : Type*} (k : C(G × G, 𝕜))
         mul_one, mul_comm ε]
       linarith
 
-/-- **Collective compactness from bounded functionals of kernel sections.** Operators `Bᵢ` on
-`C(G, 𝕜)` of the form `(Bᵢ g)(y) = Lᵢ(k(y, ·) g)`, with a continuous kernel `k` and uniformly
-bounded functionals `Lᵢ`, are collectively compact, by the Arzelà–Ascoli theorem. -/
+/-- *Collective compactness from bounded functionals of kernel sections.* Operators $`B_i` on
+$`C(G, \mathbb{k})` of the form $`(B_i g)(y) = L_i(k(y, \cdot) g)`, with a continuous kernel
+{lean}`k` and uniformly bounded functionals $`L_i`, are collectively compact, by the Arzelà–Ascoli
+theorem. -/
 theorem isCollectivelyCompact_of_apply_curry_mul {ι : Type*} (k : C(G × G, 𝕜))
     {B : ι → C(G, 𝕜) →L[𝕜] C(G, 𝕜)} (L : ι → C(G, 𝕜) →L[𝕜] 𝕜) {M : ℝ}
     (hL : ∀ i, ‖L i‖ ≤ M) (hB : ∀ i g y, B i g y = L i (k.curry y * g)) :
@@ -225,9 +237,10 @@ theorem isCollectivelyCompact_of_apply_curry_mul {ι : Type*} (k : C(G × G, �
   exact .of_isCompact_subset hc fun i g hg ↦
     subset_closure ⟨(i, ⟨g, mem_closedBall_zero_iff.2 hg⟩), rfl⟩
 
-/-- **Uniform convergence from bounded functionals of kernel sections.** For operators `Bᵢ` on
-`C(G, 𝕜)` of the form `(Bᵢ g)(y) = Lᵢ(k(y, ·) g)`, with a continuous kernel `k` and uniformly
-bounded functionals `Lᵢ`, pointwise convergence of `Bᵢ g` to `f` is uniform convergence. -/
+/-- *Uniform convergence from bounded functionals of kernel sections.* For operators $`B_i` on
+$`C(G, \mathbb{k})` of the form $`(B_i g)(y) = L_i(k(y, \cdot) g)`, with a continuous kernel
+{lean}`k` and uniformly bounded functionals $`L_i`, pointwise convergence of $`B_i g` to {lean}`f`
+is uniform convergence. -/
 theorem tendsto_of_apply_curry_mul {ι : Type*} {l : Filter ι} (k : C(G × G, 𝕜))
     {B : ι → C(G, 𝕜) →L[𝕜] C(G, 𝕜)} (L : ι → C(G, 𝕜) →L[𝕜] 𝕜) {M : ℝ}
     (hL : ∀ i, ‖L i‖ ≤ M) (hB : ∀ i g y, B i g y = L i (k.curry y * g)) {g f : C(G, 𝕜)}
@@ -246,10 +259,9 @@ theorem tendsto_of_apply_curry_mul {ι : Type*} {l : Filter ι} (k : C(G × G, �
 
 variable [MeasurableSpace G] [OpensMeasurableSpace G]
 
-/-- For a finite measure that vanishes on singletons (`NullSingletonClass μ`), the norming test
-functions of the integral operator at a
-point `y₀` can be chosen to vanish at the nodes of a rule, so that the Nyström operator
-annihilates them. -/
+/-- For a finite measure that vanishes on singletons ({lean}`NullSingletonClass μ`), the norming
+test functions of the integral operator at a point {lean}`y₀` can be chosen to vanish at the nodes
+of a rule, so that the Nyström operator annihilates them. -/
 private theorem exists_nystromOperator_eq_zero (μ : Measure G) [IsFiniteMeasure μ]
     [NullSingletonClass μ] (k : C(G × G, 𝕜)) {N : ℕ} (x : Fin N → G) (w : Fin N → 𝕜) (y₀ : G)
     {δ : ℝ} (hδ : 0 < δ) :
@@ -302,10 +314,10 @@ private theorem exists_nystromOperator_eq_zero (μ : Measure G) [IsFiniteMeasure
       _ = ‖k‖ := by ring
   linarith [norm_sub_norm_le (∫ y, k (y₀, y) * ψ y ∂μ) (∫ y, k (y₀, y) * ψ' y ∂μ)]
 
-/-- **The Nyström operators stay away from the integral operator** (Kress, proof of
-Theorem 12.8): for a finite measure that vanishes on singletons (`NullSingletonClass μ`),
-`‖A‖ ≤ ‖A - Aₙ‖` for the integral operator `A` of a continuous kernel and the Nyström operator
-`Aₙ` of any rule. -/
+/-- *The Nyström operators stay away from the integral operator* (Kress, proof of Theorem 12.8): for
+a finite measure that vanishes on singletons ({lean}`NullSingletonClass μ`),
+$`\|A\| \le \|A - A_n\|` for the integral operator $`A` of a continuous kernel and the Nyström
+operator $`A_n` of any rule. -/
 theorem norm_kernelOperator_le_norm_sub_nystromOperator (μ : Measure G) [IsFiniteMeasure μ]
     [NullSingletonClass μ] (k : C(G × G, 𝕜)) {N : ℕ} (x : Fin N → G) (w : Fin N → 𝕜) :
     ‖kernelOperator μ k‖ ≤ ‖kernelOperator μ k - nystromOperator k x w‖ := by
@@ -319,10 +331,10 @@ theorem norm_kernelOperator_le_norm_sub_nystromOperator (μ : Measure G) [IsFini
     _ ≤ _ := ContinuousLinearMap.unit_le_opNorm _ ψ hψ
   linarith
 
-/-- **Nyström operators of convergent rules** (Kress, Theorem 12.8): if `∑ⱼ wₙⱼ g(xₙⱼ) → ∫ g dμ`
-for every continuous `g`, the Nyström operators are collectively compact and converge pointwise to
-the integral operator, and for a measure that vanishes on singletons (`NullSingletonClass μ`)
-`‖A‖ ≤ ‖A - Aₙ‖` for every `n`. -/
+/-- *Nyström operators of convergent rules* (Kress, Theorem 12.8): if
+$`\sum_j w_{nj} g(x_{nj}) \to \int g \, d\mu` for every continuous $`g`, the Nyström operators are
+collectively compact and converge pointwise to the integral operator, and for a measure that
+vanishes on singletons ({lean}`NullSingletonClass μ`) $`\|A\| \le \|A - A_n\|` for every $`n`. -/
 theorem isCollectivelyCompact_nystromOperator (μ : Measure G) [IsFiniteMeasure μ]
     (k : C(G × G, 𝕜)) {N : ℕ → ℕ} {x : (n : ℕ) → Fin (N n) → G} {w : (n : ℕ) → Fin (N n) → 𝕜}
     (hQ : ∀ g : C(G, 𝕜),
@@ -349,9 +361,10 @@ theorem isCollectivelyCompact_nystromOperator (μ : Measure G) [IsFiniteMeasure 
   rw [(isKernelOperator_iff_eq_kernelOperator μ).1 hA]
   exact norm_kernelOperator_le_norm_sub_nystromOperator μ k (x n) (w n)
 
-/-- **Convergence of the Nyström method** (Kress, Corollary 12.9; Atkinson, Theorem 4.1.2): for
-a convergent quadrature and a uniquely solvable equation, eventually the Nyström equations are
-uniquely solvable with uniformly bounded inverses and `‖φ - φₙ‖ ≤ C ‖(A - Aₙ) φ‖`. -/
+/-- *Convergence of the Nyström method* (Kress, Corollary 12.9; Atkinson, Theorem 4.1.2): for a
+convergent quadrature and a uniquely solvable equation, eventually the Nyström equations are
+uniquely solvable with uniformly bounded inverses and
+$`\|\varphi - \varphi_n\| \le C \|(A - A_n) \varphi\|`. -/
 theorem exists_nystrom_convergence (μ : Measure G) [IsFiniteMeasure μ] (k : C(G × G, 𝕜))
     {N : ℕ → ℕ} {x : (n : ℕ) → Fin (N n) → G} {w : (n : ℕ) → Fin (N n) → 𝕜}
     (hQ : ∀ g : C(G, 𝕜),

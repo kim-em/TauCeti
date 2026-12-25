@@ -10,29 +10,33 @@ import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Endpoint estimates for `C¹` curves
+# Endpoint estimates for $`C^1` curves
 
-A curve with values in a real normed space that is `C¹` on a finite closed interval has both
+A curve with values in a real normed space that is $`C^1` on a finite closed interval has both
 endpoint norms controlled by its value and derivative energies on that interval, with an explicit
-width-dependent constant (`norm_sq_add_norm_sq_le_integral_norm_sq_add_norm_deriv_sq`). No
-compact support is needed for this finite-interval estimate.
+width-dependent constant
+({forward (full := TauCeti.norm_sq_add_norm_sq_le_integral_norm_sq_add_norm_deriv_sq)}`norm_sq_add_norm_sq_le_integral_norm_sq_add_norm_deriv_sq`).
+No compact support is needed for this finite-interval estimate.
 
-For `1 ≤ r`, a compactly supported `C¹` curve in a real normed space has the `r`-th power
-of the norm of its value at the endpoint of a half-line bounded by the integral of
-`(r - 1) ‖g‖ʳ + ‖g'‖ʳ` over that half-line (`ContDiff.norm_rpow_le_integral_Ioi`); for `r = 2`
-this is the `H¹` energy. Integrating this estimate over the transverse variables supplies the
-flat-boundary `W^{1,p}` trace inequality. The energy density `(r - 1) ‖u‖ʳ + ‖Du‖ʳ` of a
-compactly supported `C¹` function between normed spaces is continuous for `0 ≤ r` and has
-compact support for every `r` (`ContDiff.continuous_rpow_energy`,
-`HasCompactSupport.rpow_energy`).
+For $`1 \le r`, a compactly supported $`C^1` curve in a real normed space has the $`r`-th power of
+the norm of its value at the endpoint of a half-line bounded by the integral of
+$`(r - 1) \|g\|^r + \|g'\|^r` over that half-line ({forward}`ContDiff.norm_rpow_le_integral_Ioi`);
+for $`r = 2` this is the $`H^1` energy. Integrating this estimate over the transverse variables
+supplies the flat-boundary $`W^{1,p}` trace inequality. The energy density
+$`(r - 1) \|u\|^r + \|Du\|^r` of a compactly supported $`C^1` function between normed spaces is
+continuous for $`0 \le r` and has compact support for every $`r`
+({forward}`ContDiff.continuous_rpow_energy`, {forward}`HasCompactSupport.rpow_energy`).
 
 Both estimates reduce to real-valued curves: composing with a continuous linear functional of
-norm at most `1` that norms the endpoint value (Hahn–Banach) does not increase the energy.
+norm at most $`1` that norms the endpoint value (Hahn–Banach) does not increase the energy.
 
 The estimates follow the fundamental-theorem-of-calculus proof of the trace theorem in
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.5.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.5.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace TauCeti
 
 open MeasureTheory Set
 
-/-- On `(a, b)`, the derivative of a curve that is `C¹` on `[a, b]` agrees with its derivative
-within `[a, b]`, which is continuous there, so its energy density is interval integrable. -/
+/-- On $`(a, b)`, the derivative of a curve that is $`C^1` on $`[a, b]` agrees with its derivative
+within $`[a, b]`, which is continuous there, so its energy density is interval integrable. -/
 private theorem intervalIntegrable_norm_sq_add_norm_deriv_sq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : ℝ → F} {a b : ℝ} (hg : ContDiffOn ℝ 1 g (Icc a b)) (hab : a ≤ b)
     (c : ℝ) : IntervalIntegrable (fun t ↦ c * ‖g t‖ ^ 2 + ‖deriv g t‖ ^ 2) volume a b := by
@@ -56,9 +60,10 @@ private theorem intervalIntegrable_norm_sq_add_norm_deriv_sq {F : Type*} [Normed
     measurableSet_Ioo
   simp only [derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
 
-/-- For an affine weight `(t - m) / ℓ` of absolute value at most `1` on `[a, b]`, a curve `g`
-that is `C¹` on `[a, b]` and a functional `φ` of norm at most `1`, the energy of `g` on `[a, b]`
-bounds the weighted square of `φ ∘ g` at `b` minus the weighted square of `φ ∘ g` at `a`. -/
+/-- For an affine weight $`(t - m) / \mathcal{l}` of absolute value at most $`1` on $`[a, b]`, a
+curve {lean}`g` that is $`C^1` on $`[a, b]` and a functional {lean}`φ` of norm at most $`1`, the
+energy of {lean}`g` on $`[a, b]` bounds the weighted square of $`\varphi \circ g` at {lean}`b` minus
+the weighted square of $`\varphi \circ g` at {lean}`a`. -/
 private theorem weighted_sq_sub_weighted_sq_le_integral {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : ℝ → F} {a b m ℓ : ℝ} (hg : ContDiffOn ℝ 1 g (Icc a b))
     (hab : a ≤ b) (hm : ∀ t ∈ Icc a b, |t - m| ≤ ℓ) (φ : StrongDual ℝ F) (hφ : ‖φ‖ ≤ 1) :
@@ -113,7 +118,7 @@ private theorem weighted_sq_sub_weighted_sq_le_integral {F : Type*} [NormedAddCo
   nlinarith [two_mul_le_add_sq |φ (g t)| |φ (g' t)|,
     sq_abs (φ (g t)), sq_abs (φ (g' t)), mul_le_mul_of_nonneg_left hx (inv_nonneg.2 hℓ.le)]
 
-/-- Both endpoint norms of a curve that is `C¹` on a closed interval are controlled by
+/-- Both endpoint norms of a curve that is $`C^1` on a closed interval are controlled by
 its energy on that interval.
 The coefficient of the value energy depends on the interval width; no compact support,
 regularity or integrability outside the interval is required. -/
@@ -153,15 +158,15 @@ section Energy
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
   [NormedSpace ℝ G]
 
-/-- For `0 ≤ r`, the density `(r - 1) ‖u‖ʳ + ‖Du‖ʳ` of a `C¹` function is continuous. For
-`1 ≤ r` this is the `Lʳ` energy density. -/
+/-- For $`0 \le r`, the density $`(r - 1) \|u\|^r + \|Du\|^r` of a $`C^1` function is continuous.
+For $`1 \le r` this is the $`L^r` energy density. -/
 theorem _root_.ContDiff.continuous_rpow_energy {u : F → G} (hu : ContDiff ℝ 1 u) {r : ℝ}
     (hr : 0 ≤ r) : Continuous fun x ↦ (r - 1) * ‖u x‖ ^ r + ‖fderiv ℝ u x‖ ^ r :=
   (continuous_const.mul (hu.continuous.norm.rpow_const fun _ ↦ Or.inr hr)).add
     ((hu.continuous_fderiv one_ne_zero).norm.rpow_const fun _ ↦ Or.inr hr)
 
-/-- The density `(r - 1) ‖u‖ʳ + ‖Du‖ʳ` of a compactly supported function has compact support,
-for every exponent `r`. For `r = 0` it vanishes identically. -/
+/-- The density $`(r - 1) \|u\|^r + \|Du\|^r` of a compactly supported function has compact support,
+for every exponent {lean}`r`. For $`r = 0` it vanishes identically. -/
 theorem _root_.HasCompactSupport.rpow_energy {u : F → G} (hsupp : HasCompactSupport u) (r : ℝ) :
     HasCompactSupport fun x ↦ (r - 1) * ‖u x‖ ^ r + ‖fderiv ℝ u x‖ ^ r := by
   rcases eq_or_ne r 0 with rfl | hr0
@@ -169,7 +174,7 @@ theorem _root_.HasCompactSupport.rpow_energy {u : F → G} (hsupp : HasCompactSu
     exact HasCompactSupport.zero
   exact (hsupp.norm.rpow_const hr0).mul_left.add ((hsupp.fderiv ℝ).norm.rpow_const hr0)
 
-/-- For `0 ≤ r`, the energy density of a compactly supported `C¹` curve is integrable. -/
+/-- For $`0 \le r`, the energy density of a compactly supported $`C^1` curve is integrable. -/
 private theorem _root_.ContDiff.integrable_rpow_energy {g : ℝ → G} (hg : ContDiff ℝ 1 g)
     (hs : HasCompactSupport g) {r : ℝ} (hr : 0 ≤ r) :
     Integrable (fun t ↦ (r - 1) * ‖g t‖ ^ r + ‖deriv g t‖ ^ r) volume := by
@@ -178,7 +183,7 @@ private theorem _root_.ContDiff.integrable_rpow_energy {g : ℝ → G} (hg : Con
 
 end Energy
 
-/-- The scalar case of `ContDiff.norm_rpow_le_integral_Ioi`. -/
+/-- The scalar case of {forward}`ContDiff.norm_rpow_le_integral_Ioi`. -/
 private theorem _root_.ContDiff.norm_rpow_le_integral_Ioi_of_real {g : ℝ → ℝ}
     (hg : ContDiff ℝ 1 g) (hs : HasCompactSupport g) (a : ℝ) {r : ℝ} (hr : 1 ≤ r) :
     ‖g a‖ ^ r ≤ ∫ t in Ioi a, (r - 1) * ‖g t‖ ^ r + ‖deriv g t‖ ^ r := by
@@ -225,10 +230,10 @@ section Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The one-dimensional `Lᵖ` trace estimate.** For `1 ≤ r`, the `r`-th power of the norm of the
-value at the endpoint of a half-line of a compactly supported `C¹` curve in a real normed space
-is controlled by the integral of `(r - 1) ‖g‖ʳ + ‖g'‖ʳ` over that half-line. For `r = 2` the
-right side is the `H¹` energy. -/
+/-- *The one-dimensional $`L^p` trace estimate.* For $`1 \le r`, the {lean}`r`-th power of the norm
+of the value at the endpoint of a half-line of a compactly supported $`C^1` curve in a real normed
+space is controlled by the integral of $`(r - 1) \|g\|^r + \|g'\|^r` over that half-line. For
+$`r = 2` the right side is the $`H^1` energy. -/
 theorem _root_.ContDiff.norm_rpow_le_integral_Ioi {g : ℝ → E} (hg : ContDiff ℝ 1 g)
     (hs : HasCompactSupport g) (a : ℝ) {r : ℝ} (hr : 1 ≤ r) :
     ‖g a‖ ^ r ≤ ∫ t in Ioi a, (r - 1) * ‖g t‖ ^ r + ‖deriv g t‖ ^ r := by
@@ -251,9 +256,9 @@ theorem _root_.ContDiff.norm_rpow_le_integral_Ioi {g : ℝ → E} (hg : ContDiff
             simp only [Function.comp_apply, hd]
             gcongr <;> exact hle _
 
-/-- For `1 ≤ r`, the `r`-th power of the norm of a point value of a compactly supported `C¹`
-curve in a real normed space is controlled by the integral of `(r - 1) ‖g‖ʳ + ‖g'‖ʳ` over the
-whole line. -/
+/-- For $`1 \le r`, the {lean}`r`-th power of the norm of a point value of a compactly supported
+$`C^1` curve in a real normed space is controlled by the integral of $`(r - 1) \|g\|^r + \|g'\|^r`
+over the whole line. -/
 theorem _root_.ContDiff.norm_rpow_le_integral {g : ℝ → E} (hg : ContDiff ℝ 1 g)
     (hs : HasCompactSupport g) (a : ℝ) {r : ℝ} (hr : 1 ≤ r) :
     ‖g a‖ ^ r ≤ ∫ t, (r - 1) * ‖g t‖ ^ r + ‖deriv g t‖ ^ r :=

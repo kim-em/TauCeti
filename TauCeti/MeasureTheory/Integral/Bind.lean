@@ -9,30 +9,33 @@ public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.Bochner.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner integration against mixtures
 
-The Bochner integral against `Measure.bind` of an observable integrable under the mixture is the
-iterated integral against its components. The `L¹` seminorm of the component integrals is at most
-that of the observable under the mixture. More generally, if almost every component has mass at
-most a constant `c`, then for `1 ≤ p` the `Lᵖ` seminorm of the component integrals is at most
-`c ^ (1 - 1 / p)` times that of the observable under the mixture, so an observable in `Lᵖ` of the
-mixture has its component integrals in `Lᵖ` of the mixing measure. An observable that is almost
-everywhere strongly measurable, or in `Lᵖ`, with respect to the mixture is so with respect to
-almost every component. For an observable that is almost everywhere strongly measurable with
-respect to the mixture, integrability is characterized by almost-everywhere component
-integrability and integrability of the component absolute moments, and square-integrability by
-almost-everywhere component square-integrability and integrability of the component second
-moments; the latter supports covariance calculations for mixtures. The real mass of a measurable
-set is the integral of its component real masses when those component masses are finite almost
-everywhere.
+The Bochner integral against {name (full := MeasureTheory.Measure.bind)}`Measure.bind` of an
+observable integrable under the mixture is the iterated integral against its components. The $`L^1`
+seminorm of the component integrals is at most that of the observable under the mixture. More
+generally, if almost every component has mass at most a constant $`c`, then for $`1 \le p` the
+$`L^p` seminorm of the component integrals is at most $`c^{1 - 1 / p}` times that of the observable
+under the mixture, so an observable in $`L^p` of the mixture has its component integrals in $`L^p`
+of the mixing measure. An observable that is almost everywhere strongly measurable, or in $`L^p`,
+with respect to the mixture is so with respect to almost every component. For an observable that is
+almost everywhere strongly measurable with respect to the mixture, integrability is characterized by
+almost-everywhere component integrability and integrability of the component absolute moments, and
+square-integrability by almost-everywhere component square-integrability and integrability of the
+component second moments; the latter supports covariance calculations for mixtures. The real mass of
+a measurable set is the integral of its component real masses when those component masses are finite
+almost everywhere.
 
 These results use Mathlib's integration theory for kernel composition, with the mixing measure
 viewed as a constant kernel. The component family need only be almost everywhere measurable: it
-agrees almost everywhere with a measurable modification, which is a kernel and has the same
-mixture. No global finiteness assumption is made on the mixing measure or on the components: the
-`Lᵖ` estimate for `p > 1` assumes the component masses bounded almost everywhere, and the real-mass
+agrees almost everywhere with a measurable modification, which is a kernel and has the same mixture.
+No global finiteness assumption is made on the mixing measure or on the components: the $`L^p`
+estimate for $`p > 1` assumes the component masses bounded almost everywhere, and the real-mass
 identity assumes almost every component finite on the given set.
 -/
 
@@ -71,7 +74,7 @@ theorem _root_.MeasureTheory.ae_integral_map_prodMk {α β F : Type*}
     Measurable.map_prodMk_left.aemeasurable hf] with x hx
   exact integral_map measurable_prodMk_left.aemeasurable hx
 
-/-- If an observable is in `Lᵖ` of the mixture, then it is in `Lᵖ` of almost every component. -/
+/-- If an observable is in $`L^p` of the mixture, then it is in $`L^p` of almost every component. -/
 theorem ae_memLp_bind [ContinuousENorm E] {p : ℝ≥0∞} (hK : AEMeasurable K μ)
     (hf : MemLp f p (μ.bind K)) : ∀ᵐ a ∂μ, MemLp f p (K a) := by
   have hfae := ae_aestronglyMeasurable_bind hK hf.aestronglyMeasurable
@@ -168,10 +171,10 @@ theorem aestronglyMeasurable_integral_bind [NormedSpace ℝ E] (hK : AEMeasurabl
   filter_upwards [hKκ] with a ha
   simp only [κ, Kernel.coe_mk, ha]
 
-/-- The `L¹` seminorm of the component Bochner integrals of an observable against the mixing
-measure is at most the `L¹` seminorm of the observable against the mixture. No measurability of
-the observable and no bound on the component masses is needed: the `L¹` seminorm of a function
-that is not almost everywhere strongly measurable is `∞`. -/
+/-- The $`L^1` seminorm of the component Bochner integrals of an observable against the mixing
+measure is at most the $`L^1` seminorm of the observable against the mixture. No measurability of
+the observable and no bound on the component masses is needed: the $`L^1` seminorm of a function
+that is not almost everywhere strongly measurable is $`\infty`. -/
 theorem eLpNorm_one_integral_bind_le [NormedSpace ℝ E] (hK : AEMeasurable K μ) :
     eLpNorm (fun a ↦ ∫ x, f x ∂K a) 1 μ ≤ eLpNorm f 1 (μ.bind K) := by
   by_cases hf : AEStronglyMeasurable f (μ.bind K)
@@ -204,8 +207,8 @@ theorem memLp_two_bind_iff (hK : AEMeasurable K μ)
   exact and_congr (eventually_congr ((ae_aestronglyMeasurable_bind hK hf).mono fun a ha ↦
     (memLp_two_iff_integrable_sq_norm ha).symm)) Iff.rfl
 
-/-- `eLpNorm_integral_bind_le` for an observable that is almost everywhere strongly measurable
-with respect to the mixture. -/
+/-- {forward}`eLpNorm_integral_bind_le` for an observable that is almost everywhere strongly
+measurable with respect to the mixture. -/
 private theorem eLpNorm_integral_bind_le_of_aestronglyMeasurable [NormedSpace ℝ E] {p : ℝ≥0∞}
     (hp : 1 ≤ p) {c : ℝ≥0} (hK : AEMeasurable K μ) (hmass : ∀ᵐ a ∂μ, K a Set.univ ≤ c)
     (hf : AEStronglyMeasurable f (μ.bind K)) :
@@ -246,10 +249,11 @@ private theorem eLpNorm_integral_bind_le_of_aestronglyMeasurable [NormedSpace �
   rwa [← ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity), hC, ← ENNReal.rpow_mul,
     sub_mul, inv_mul_cancel₀ hr0, one_mul]
 
-/-- If almost every component has mass at most `c`, then for `1 ≤ p` the `Lᵖ` seminorm of the
-component Bochner integrals of an observable is at most `c ^ (1 - 1 / p)` times its `Lᵖ` seminorm
-under the mixture. For `p = ∞` the factor is `c`. No measurability of the observable is needed:
-the `Lᵖ` seminorm of a function that is not almost everywhere strongly measurable is `∞`. -/
+/-- If almost every component has mass at most {lean}`c`, then for $`1 \le p` the $`L^p` seminorm of
+the component Bochner integrals of an observable is at most $`c^{1 - 1 / p}` times its $`L^p`
+seminorm under the mixture. For $`p = \infty` the factor is {lean}`c`. No measurability of the
+observable is needed: the $`L^p` seminorm of a function that is not almost everywhere strongly
+measurable is $`\infty`. -/
 theorem eLpNorm_integral_bind_le [NormedSpace ℝ E] {p : ℝ≥0∞} (hp : 1 ≤ p) {c : ℝ≥0}
     (hK : AEMeasurable K μ) (hmass : ∀ᵐ a ∂μ, K a Set.univ ≤ c) :
     eLpNorm (fun a ↦ ∫ x, f x ∂K a) p μ ≤
@@ -272,9 +276,9 @@ theorem eLpNorm_integral_bind_le [NormedSpace ℝ E] {p : ℝ≥0∞} (hp : 1 �
   · rw [ENNReal.mul_top h0]
     exact le_top
 
-/-- If almost every component has mass at most `c`, then for `1 ≤ p` the component Bochner
-integrals of an observable in `Lᵖ` of the mixture, with values in a real normed space, are in `Lᵖ`
-of the mixing measure. -/
+/-- If almost every component has mass at most {lean}`c`, then for $`1 \le p` the component Bochner
+integrals of an observable in $`L^p` of the mixture, with values in a real normed space, are in
+$`L^p` of the mixing measure. -/
 theorem memLp_integral_bind [NormedSpace ℝ E] {p : ℝ≥0∞} (hp : 1 ≤ p) {c : ℝ≥0}
     (hK : AEMeasurable K μ) (hmass : ∀ᵐ a ∂μ, K a Set.univ ≤ c) (hf : MemLp f p (μ.bind K)) :
     MemLp (fun a ↦ ∫ x, f x ∂K a) p μ := by

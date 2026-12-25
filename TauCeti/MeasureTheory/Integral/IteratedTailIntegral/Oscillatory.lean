@@ -14,44 +14,53 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repeated improper tail integrals of oscillatory functions
 
-Integration by parts for power-damped oscillations `t ^ (-α) * cos (c * t ^ p + φ)` with `c ≠ 0`,
-`1 ≤ p`, and `0 < α + p - 1` improves polynomial decay by `p - 1` at each step while preserving
-the oscillatory form `TauCeti.HasOscillatoryDecay c p α₀ f` (defined in
-`TauCeti.Analysis.Asymptotics.Oscillatory`). This file proves that `TauCeti.iteratedTailIntegral`
-preserves `HasOscillatoryDecay` to all orders:
+Integration by parts for power-damped oscillations $`t^{-\alpha} \cdot \cos (c \cdot t^p + \varphi)`
+with $`c \ne 0`, $`1 \le p`, and $`0 < \alpha + p - 1` improves polynomial decay by $`p - 1` at each
+step while preserving the oscillatory form {forward_lean}`TauCeti.HasOscillatoryDecay c p α₀ f`
+(defined in {module}`TauCeti.Analysis.Asymptotics.Oscillatory`). This file proves that
+{name}`TauCeti.iteratedTailIntegral` preserves
+{forward_lean (ns := TauCeti.HasOscillatoryDecay)}`HasOscillatoryDecay` to all orders:
 
-* Every `iteratedTailIntegral f n` satisfies `HasOscillatoryDecay c p (α₀ + n * (p - 1))`
-  (`TauCeti.HasOscillatoryDecay.iteratedTailIntegral`), hence
-  `iteratedTailIntegral f n =O[atTop] fun t ↦ t ^ (-(α₀ + n * (p - 1)))` via
-  `TauCeti.HasOscillatoryDecay.isBigO_rpow_neg`.
-* For every `n : ℕ` and `x : ℝ`, `R ↦ ∫ t in x..R, iteratedTailIntegral f n t` converges to
-  `iteratedTailIntegral f (n + 1) x` as `R → ∞`
-  (`TauCeti.HasOscillatoryDecay.tendsto_intervalIntegral_iteratedTailIntegral`). When
+* Every {forward_lean (ns := TauCeti.HasOscillatoryDecay)}`iteratedTailIntegral f n` satisfies
+  {forward_lean (ns := TauCeti.HasOscillatoryDecay)}`HasOscillatoryDecay c p (α₀ + n * (p - 1))`
+  ({forward}`TauCeti.HasOscillatoryDecay.iteratedTailIntegral`), hence
+  $`\operatorname{iteratedTailIntegral}(f, n)(t) = O\left(t^{-(\alpha_0 + n (p - 1))}\right)` as
+  $`t \to \infty` via {name}`TauCeti.HasOscillatoryDecay.isBigO_rpow_neg`.
+* For every $`n : \mathbb{N}` and $`x : \mathbb{R}`,
+  $`R \mapsto \int_x^R \operatorname{iteratedTailIntegral}(f, n)(t)\, dt` converges to
+  $`\operatorname{iteratedTailIntegral}(f, n + 1)(x)` as $`R \to \infty`
+  ({forward}`TauCeti.HasOscillatoryDecay.tendsto_intervalIntegral_iteratedTailIntegral`). When
   `LocallyIntegrableOn (iteratedTailIntegral f n) (Ici x)` holds, this represents a genuine
-  convergent improper integral; where local integrability of `iteratedTailIntegral f n` on
-  `[x, ∞)` fails, truncated integrals vanish for large `R` by Mathlib's
-  `intervalIntegral.integral_undef` convention (and positive-order iterates collapse to `0` if `f`
-  is locally integrable on no ray `[a, ∞)`).
+  convergent improper integral; where local integrability of
+  {forward_lean (ns := TauCeti.HasOscillatoryDecay)}`iteratedTailIntegral f n` on $`[x, \infty)`
+  fails, truncated integrals vanish for large $`R` by Mathlib's
+  {name}`intervalIntegral.integral_undef` convention (and positive-order iterates collapse to $`0`
+  if $`f` is locally integrable on no ray $`[a, \infty)`).
 
 ## Main declarations
 
-* `TauCeti.iteratedTailIntegral_one_rpow_mul_cos_add`: single-mode integration-by-parts tail
-  recurrence for `0 < p` and `0 < α + p - 1`.
-* `TauCeti.HasOscillatoryDecay.iteratedTailIntegral_one` and
-  `TauCeti.HasOscillatoryDecay.tendsto_intervalIntegral`: one-step oscillatory decay preservation
-  and improper integral convergence under `0 < p` and `0 < α₀ + p - 1`.
-* `TauCeti.HasOscillatoryDecay.iteratedTailIntegral`: preservation of `HasOscillatoryDecay` under
-  `TauCeti.iteratedTailIntegral` for all orders `n` with exponent shift `n * (p - 1)` when `1 ≤ p`.
-* `TauCeti.HasOscillatoryDecay.tendsto_intervalIntegral_iteratedTailIntegral`: convergence of all
-  repeated improper tail integrals when `1 ≤ p`.
+* {forward}`TauCeti.iteratedTailIntegral_one_rpow_mul_cos_add`: single-mode integration-by-parts
+  tail recurrence for $`0 < p` and $`0 < \alpha + p - 1`.
+* {forward}`TauCeti.HasOscillatoryDecay.iteratedTailIntegral_one` and
+  {forward}`TauCeti.HasOscillatoryDecay.tendsto_intervalIntegral`: one-step oscillatory decay
+  preservation and improper integral convergence under $`0 < p` and $`0 < \alpha_0 + p - 1`.
+* {forward}`TauCeti.HasOscillatoryDecay.iteratedTailIntegral`: preservation of
+  {forward_lean (ns := TauCeti.HasOscillatoryDecay)}`HasOscillatoryDecay` under
+  {name}`TauCeti.iteratedTailIntegral` for all orders $`n` with exponent shift $`n \cdot (p - 1)`
+  when $`1 \le p`.
+* {forward}`TauCeti.HasOscillatoryDecay.tendsto_intervalIntegral_iteratedTailIntegral`: convergence
+  of all repeated improper tail integrals when $`1 \le p`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974.
 * NIST Digital Library of Mathematical Functions, §9.10(v).
 -/
 
@@ -62,8 +71,8 @@ namespace TauCeti
 open Asymptotics Filter MeasureTheory Set
 open scoped Topology Interval
 
-/-- Improper oscillatory integration by parts on `(x, ∞)` (`0 < x`, `0 < α + p - 1`) for a
-phase-shifted cosine mode `t ^ (-α) * cos (c * t ^ p + φ)`. -/
+/-- Improper oscillatory integration by parts on $`(x, \infty)` ($`0 < x`, $`0 < \alpha + p - 1`)
+for a phase-shifted cosine mode $`t^{-\alpha} \cdot \cos (c \cdot t^p + \varphi)`. -/
 private theorem tendsto_and_tail_rpow_mul_cos_add {c p α φ x : ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α + p - 1) (hx : 0 < x) :
     (∃ L, Tendsto (fun R : ℝ ↦ ∫ t in x..R, t ^ (-α) * Real.cos (c * t ^ p + φ)) atTop (𝓝 L)) ∧
@@ -106,10 +115,10 @@ private theorem tendsto_and_tail_rpow_mul_cos_add {c p α φ x : ℝ}
   refine ⟨⟨_, ht⟩, ?_⟩
   rw [iteratedTailIntegral_one_eq_of_tendsto ht, iteratedTailIntegral_one_eq_integral_Ioi hrem_int]
 
-/-- **Single-mode oscillatory integration-by-parts recurrence.** For `c ≠ 0`, `0 < p`,
-`0 < α + p - 1`, and `0 < x`, the first tail integral of `t ↦ t ^ (-α) * cos (c * t ^ p + φ)`
-at `x` equals the leading boundary term plus `(α + p - 1) / (c * p)` times the tail integral of
-order `-(α + p)`. -/
+/-- *Single-mode oscillatory integration-by-parts recurrence.* For $`c \ne 0`, $`0 < p`,
+$`0 < \alpha + p - 1`, and $`0 < x`, the first tail integral of
+$`t \mapsto t^{-\alpha} \cdot \cos (c \cdot t^p + \varphi)` at {lean}`x` equals the leading boundary
+term plus $`(\alpha + p - 1) / (c \cdot p)` times the tail integral of order $`-(\alpha + p)`. -/
 theorem iteratedTailIntegral_one_rpow_mul_cos_add {c p α φ x : ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α + p - 1) (hx : 0 < x) :
     iteratedTailIntegral (fun t ↦ t ^ (-α) * Real.cos (c * t ^ p + φ)) 1 x =
@@ -119,7 +128,7 @@ theorem iteratedTailIntegral_one_rpow_mul_cos_add {c p α φ x : ℝ}
             (fun t ↦ t ^ (-(α + p)) * Real.cos (c * t ^ p + (φ - Real.pi / 2))) 1 x :=
   (tendsto_and_tail_rpow_mul_cos_add hc hp hα hx).2
 
-/-- Inductive step in `m` for `hasOscillatoryDecay_tail_rpow_mul_cos_add`. -/
+/-- Inductive step in {lean}`m` for {forward}`TauCeti.hasOscillatoryDecay_tail_rpow_mul_cos_add`. -/
 private theorem hasOscillatoryDecayAt_tail_rpow_mul_cos_add_aux {c p : ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (m : ℕ) {γ B : ℝ} (φ : ℝ)
     (hγ : 0 < γ + p - 1) (hB : B ≤ γ + p - 1 + m * p) :
@@ -150,9 +159,9 @@ private theorem hasOscillatoryDecayAt_tail_rpow_mul_cos_add_aux {c p : ℝ}
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
   simpa only [Pi.add_apply] using iteratedTailIntegral_one_rpow_mul_cos_add hc hp hγ hx |>.symm
 
-/-- Iterated oscillatory integration by parts shows that the tail integral of a single
-phase-shifted cosine mode `t ^ (-α) * cos (c * t ^ p + φ)` (`0 < α + p - 1`, `0 < p`, `c ≠ 0`) has
-`HasOscillatoryDecay c p (α + p - 1)`. -/
+/-- Iterated oscillatory integration by parts shows that the tail integral of a single phase-shifted
+cosine mode $`t^{-\alpha} \cdot \cos (c \cdot t^p + \varphi)` ($`0 < \alpha + p - 1`, $`0 < p`,
+$`c \ne 0`) has {lean}`HasOscillatoryDecay c p (α + p - 1)`. -/
 private theorem hasOscillatoryDecay_tail_rpow_mul_cos_add {c p α : ℝ} (φ : ℝ)
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α + p - 1) :
     HasOscillatoryDecay c p (α + p - 1)
@@ -161,7 +170,7 @@ private theorem hasOscillatoryDecay_tail_rpow_mul_cos_add {c p α : ℝ} (φ : �
     ⌈(B - (α + p - 1)) / p⌉₊ φ hα (by
       have := (div_le_iff₀ hp).mp (Nat.le_ceil ((B - (α + p - 1)) / p)); linarith)
 
-/-- Improper tail integral of a finite oscillatory sum on `[x, ∞)` (`0 < x`). -/
+/-- Improper tail integral of a finite oscillatory sum on $`[x, \infty)` ($`0 < x`). -/
 private theorem tendsto_oscillatorySum {c p x : ℝ} {k : ℕ} {α u v : Fin k → ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : ∀ i, 0 < α i + p - 1) (hx : 0 < x) :
     Tendsto (fun R : ℝ ↦ ∫ t in x..R,
@@ -195,8 +204,8 @@ private theorem tendsto_oscillatorySum {c p x : ℝ} {k : ℕ} {α u v : Fin k �
       (hint i (v i) Real.continuous_sin),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
 
-/-- `HasOscillatoryDecayAt` bound for the tail of a finite oscillatory decomposition plus a fast
-remainder. -/
+/-- {name}`HasOscillatoryDecayAt` bound for the tail of a finite oscillatory decomposition plus a
+fast remainder. -/
 private theorem hasOscillatoryDecayAt_sum_tail_add {c p α₀ B : ℝ} {k : ℕ} {α u v : Fin k → ℝ}
     {r : ℝ → ℝ} (hc : c ≠ 0) (hp : 0 < p) (hαi : ∀ i, α₀ ≤ α i) (hα_pos : ∀ i, 0 < α i + p - 1)
     (hr_tail : iteratedTailIntegral r 1 =O[atTop] fun x ↦ x ^ (-B)) :
@@ -217,8 +226,8 @@ private theorem hasOscillatoryDecayAt_sum_tail_add {c p α₀ B : ℝ} {k : ℕ}
   exact (((hdc.hasOscillatoryDecayAt B).mono (by linarith [hαi i])).const_mul (u i)).add
     (((hds.hasOscillatoryDecayAt B).mono (by linarith [hαi i])).const_mul (v i))
 
-/-- Single-step convergence and `HasOscillatoryDecay` preservation for a locally integrable
-function on `[a, ∞)`. -/
+/-- Single-step convergence and {name}`HasOscillatoryDecay` preservation for a locally integrable
+function on $`[a, \infty)`. -/
 private theorem tendsto_and_hasOscillatoryDecay_step {c p α₀ a : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α₀ + p - 1)
     (hf : HasOscillatoryDecay c p α₀ f) (hloc : LocallyIntegrableOn f (Ici a)) :
@@ -266,9 +275,10 @@ private theorem tendsto_and_hasOscillatoryDecay_step {c p α₀ a : ℝ} {f : �
       iteratedTailIntegral_one_eq_of_tendsto (hfx_of_ge hx)]
   exact ⟨(hB 0).1, HasOscillatoryDecay.of_forall fun B ↦ (hB B).2⟩
 
-/-- Single-step convergence (for every basepoint `x : ℝ`, genuinely when `LocallyIntegrableOn f
-(Ici x)` holds and vacuously to `0` by `intervalIntegral.integral_undef` otherwise) and
-`HasOscillatoryDecay` preservation (`0 < p`, `0 < α₀ + p - 1`). -/
+/-- Single-step convergence (for every basepoint $`x : \mathbb{R}`, genuinely when
+`LocallyIntegrableOn f (Ici x)` holds and vacuously to $`0` by
+{name}`intervalIntegral.integral_undef` otherwise) and {name}`HasOscillatoryDecay` preservation
+($`0 < p`, $`0 < \alpha_0 + p - 1`). -/
 private theorem tendsto_and_hasOscillatoryDecay_one {c p α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α₀ + p - 1) (hf : HasOscillatoryDecay c p α₀ f) :
     (∀ x : ℝ, Tendsto (fun R : ℝ ↦ ∫ t in x..R, f t) atTop
@@ -295,24 +305,28 @@ private theorem tendsto_and_hasOscillatoryDecay_one {c p α₀ : ℝ} {f : ℝ �
 
 namespace HasOscillatoryDecay
 
-/-- **One-step oscillatory decay preservation under `iteratedTailIntegral`.** If `f` satisfies
-`HasOscillatoryDecay c p α₀ f` with `c ≠ 0`, `0 < p`, and `0 < α₀ + p - 1`, then
-`iteratedTailIntegral f 1` satisfies `HasOscillatoryDecay c p (α₀ + p - 1)` (and hence
-`iteratedTailIntegral f 1 =O[atTop] fun t ↦ t ^ (-(α₀ + p - 1)))` via
-`HasOscillatoryDecay.isBigO_rpow_neg`). If `f` fails `LocallyIntegrableOn` on every ray `[a, ∞)`,
-`iteratedTailIntegral f 1` collapses to `0` by `intervalIntegral.integral_undef`. -/
+/-- *One-step oscillatory decay preservation under {forward}`iteratedTailIntegral`.* If {lean}`f`
+satisfies {lean}`HasOscillatoryDecay c p α₀ f` with $`c \ne 0`, $`0 < p`, and
+$`0 < \alpha_0 + p - 1`, then $`\operatorname{iteratedTailIntegral}(f, 1)` satisfies
+{lean}`HasOscillatoryDecay c p (α₀ + p - 1)` (and hence
+$`\operatorname{iteratedTailIntegral}(f, 1)(t) = O\left(t^{-(\alpha_0 + p - 1)}\right)` as
+$`t \to \infty` via {name}`HasOscillatoryDecay.isBigO_rpow_neg`). If {lean}`f` fails
+{name (full := MeasureTheory.LocallyIntegrableOn)}`LocallyIntegrableOn` on every ray $`[a, \infty)`,
+$`\operatorname{iteratedTailIntegral}(f, 1)` collapses to $`0` by
+{name}`intervalIntegral.integral_undef`. -/
 theorem iteratedTailIntegral_one {c p α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α₀ + p - 1)
     (hf : HasOscillatoryDecay c p α₀ f) :
     HasOscillatoryDecay c p (α₀ + p - 1) (TauCeti.iteratedTailIntegral f 1) :=
   (tendsto_and_hasOscillatoryDecay_one hc hp hα hf).2
 
-/-- **One-step convergence of improper tail integrals** of a function satisfying
-`HasOscillatoryDecay c p α₀ f` (`c ≠ 0`, `0 < p`, `0 < α₀ + p - 1`). For every `x : ℝ`,
-`R ↦ ∫ t in x..R, f t` tends to `iteratedTailIntegral f 1 x` as `R → ∞`. This represents a
-genuine convergent improper integral whenever `LocallyIntegrableOn f (Ici x)` holds; where local
-integrability on `[x, ∞)` fails, truncated integrals vanish for large `R` by Mathlib's
-`intervalIntegral.integral_undef` convention and the limit holds vacuously with value `0`. -/
+/-- *One-step convergence of improper tail integrals* of a function satisfying
+{lean}`HasOscillatoryDecay c p α₀ f` ($`c \ne 0`, $`0 < p`, $`0 < \alpha_0 + p - 1`). For every
+$`x : \mathbb{R}`, {lean}`fun R ↦ ∫ t in x..R, f t` tends to
+$`\operatorname{iteratedTailIntegral}(f, 1)(x)` as $`R \to \infty`. This represents a genuine
+convergent improper integral whenever `LocallyIntegrableOn f (Ici x)` holds; where local
+integrability on $`[x, \infty)` fails, truncated integrals vanish for large $`R` by Mathlib's
+{name}`intervalIntegral.integral_undef` convention and the limit holds vacuously with value $`0`. -/
 theorem tendsto_intervalIntegral {c p α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α₀ + p - 1)
     (hf : HasOscillatoryDecay c p α₀ f) (x : ℝ) :
@@ -320,19 +334,21 @@ theorem tendsto_intervalIntegral {c p α₀ : ℝ} {f : ℝ → ℝ}
       (𝓝 (TauCeti.iteratedTailIntegral f 1 x)) :=
   (tendsto_and_hasOscillatoryDecay_one hc hp hα hf).1 x
 
-/-- Positivity of the shifted damping exponent after `n + 1` tail integrals when `1 ≤ p` and
-`0 < α₀ + p - 1`. -/
+/-- Positivity of the shifted damping exponent after $`n + 1` tail integrals when $`1 \le p` and
+$`0 < \alpha_0 + p - 1`. -/
 private theorem add_nat_mul_sub_one_pos {p α₀ : ℝ} (hp : 1 ≤ p) (hα : 0 < α₀ + p - 1) (n : ℕ) :
     0 < (α₀ + n * (p - 1)) + p - 1 := by
   have : 0 ≤ (n : ℝ) * (p - 1) := mul_nonneg (Nat.cast_nonneg n) (sub_nonneg.mpr hp)
   linarith
 
-/-- **Oscillatory decay preservation under `iteratedTailIntegral`.** If `f` satisfies
-`HasOscillatoryDecay c p α₀ f` with `c ≠ 0`, `1 ≤ p`, and `0 < α₀ + p - 1`, then for every
-`n : ℕ`, `iteratedTailIntegral f n` satisfies `HasOscillatoryDecay c p (α₀ + n * (p - 1))` (and
-hence `iteratedTailIntegral f n =O[atTop] fun t ↦ t ^ (-(α₀ + n * (p - 1)))` via
-`HasOscillatoryDecay.isBigO_rpow_neg`). If `f` fails `LocallyIntegrableOn` on every ray `[a, ∞)`,
-positive-order iterates collapse to `0` by `intervalIntegral.integral_undef`. -/
+/-- *Oscillatory decay preservation under {name}`iteratedTailIntegral`.* If {lean}`f` satisfies
+{lean}`HasOscillatoryDecay c p α₀ f` with $`c \ne 0`, $`1 \le p`, and $`0 < \alpha_0 + p - 1`, then
+for every $`n : \mathbb{N}`, {forward_lean}`iteratedTailIntegral f n` satisfies
+{lean}`HasOscillatoryDecay c p (α₀ + n * (p - 1))` (and hence
+$`\operatorname{iteratedTailIntegral}(f, n)(t) = O\left(t^{-(\alpha_0 + n (p - 1))}\right)` as
+$`t \to \infty` via {name}`HasOscillatoryDecay.isBigO_rpow_neg`). If {lean}`f` fails
+{name (full := MeasureTheory.LocallyIntegrableOn)}`LocallyIntegrableOn` on every ray $`[a, \infty)`,
+positive-order iterates collapse to $`0` by {name}`intervalIntegral.integral_undef`. -/
 theorem iteratedTailIntegral {c p α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hp : 1 ≤ p) (hα : 0 < α₀ + p - 1)
     (hf : HasOscillatoryDecay c p α₀ f) (n : ℕ) :
@@ -345,13 +361,15 @@ theorem iteratedTailIntegral {c p α₀ : ℝ} {f : ℝ → ℝ}
     have hshift : (α₀ + n * (p - 1)) + p - 1 = α₀ + ↑(n + 1) * (p - 1) := by push_cast; ring
     rwa [← iteratedTailIntegral_succ, hshift] at hstep
 
-/-- **Convergence of repeated improper tail integrals** of a function satisfying
-`HasOscillatoryDecay c p α₀ f` (`c ≠ 0`, `1 ≤ p`, `0 < α₀ + p - 1`). For every `n : ℕ` and
-`x : ℝ`, `R ↦ ∫ t in x..R, iteratedTailIntegral f n t` tends to `iteratedTailIntegral f (n + 1) x`
-as `R → ∞`. This represents a genuine convergent improper integral whenever
-`LocallyIntegrableOn (iteratedTailIntegral f n) (Ici x)` holds; where local integrability of
-`iteratedTailIntegral f n` on `[x, ∞)` fails, truncated integrals vanish for large `R` by Mathlib's
-`intervalIntegral.integral_undef` convention and the limit holds vacuously with value `0`. -/
+/-- *Convergence of repeated improper tail integrals* of a function satisfying
+{lean}`HasOscillatoryDecay c p α₀ f` ($`c \ne 0`, $`1 \le p`, $`0 < \alpha_0 + p - 1`). For every
+$`n : \mathbb{N}` and $`x : \mathbb{R}`,
+$`R \mapsto \int_x^R \operatorname{iteratedTailIntegral}(f, n)(t)\, dt` tends to
+$`\operatorname{iteratedTailIntegral}(f, n + 1)(x)` as $`R \to \infty`. This represents a genuine
+convergent improper integral whenever `LocallyIntegrableOn (iteratedTailIntegral f n) (Ici x)`
+holds; where local integrability of {forward_lean}`iteratedTailIntegral f n` on $`[x, \infty)`
+fails, truncated integrals vanish for large $`R` by Mathlib's
+{name}`intervalIntegral.integral_undef` convention and the limit holds vacuously with value $`0`. -/
 theorem tendsto_intervalIntegral_iteratedTailIntegral {c p α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hp : 1 ≤ p) (hα : 0 < α₀ + p - 1)
     (hf : HasOscillatoryDecay c p α₀ f) (n : ℕ) (x : ℝ) :

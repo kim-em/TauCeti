@@ -20,9 +20,10 @@ set_option doc.verso true
 
 For an almost-everywhere-positive real weight $`w` on an arbitrary measurable space, multiplication
 by $`\sqrt{w}` is a linear isometric equivalence from the weighted $`L^2` space $`L^2(w\cdot\mu; E)`
-onto $`L^2(\mu; E)`, where `w·μ := μ.withDensity (ENNReal.ofReal ∘ w)` and $`E` is any real normed
-space. It is an _equivalence_ precisely because $`w > 0` almost everywhere: the inverse is
-multiplication by $`(\sqrt{w})^{-1}`.
+onto $`L^2(\mu; E)`, where
+$`w\cdot\mu := \mu.\operatorname{withDensity}(\operatorname{ENNReal.ofReal} \circ w)` and $`E` is
+any real normed space. It is an _equivalence_ precisely because $`w > 0` almost everywhere: the
+inverse is multiplication by $`(\sqrt{w})^{-1}`.
 
 This is the single map converting a weight-in-the-measure normalization to a weight-in-the-function
 normalization. Combined with

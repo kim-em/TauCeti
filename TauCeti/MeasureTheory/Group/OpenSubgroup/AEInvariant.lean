@@ -8,28 +8,32 @@ module
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.MeasureTheory.Group.Prod
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions almost everywhere invariant under an open subgroup
 
-Let `H` be an open subgroup of a second countable topological group `G` with a right-invariant
-s-finite measure `μ`, and let `f : G → E` be almost everywhere strongly measurable. Suppose that
-each right translation by an element of `H` fixes `f` almost everywhere:
-`f (u * x) = f u` for `μ`-almost every `u`, the null set depending on `x ∈ H`. Then `f` is almost
-everywhere equal to a function `g` with `g (u * x) = g u` for *every* `u` and every `x ∈ H`; such a
-`g` is constant on the open cosets `u • H`, hence locally constant
-(`MeasureTheory.exists_isLocallyConstant_ae_eq_of_forall_ae_mul_eq`).
+Let $`H` be an open subgroup of a second countable topological group $`G` with a right-invariant
+s-finite measure $`\mu`, and let $`f : G \to E` be almost everywhere strongly measurable. Suppose
+that each right translation by an element of $`H` fixes $`f` almost everywhere:
+$`f(u \cdot x) = f(u)` for $`\mu`-almost every $`u`, the null set depending on $`x \in H`. Then $`f`
+is almost everywhere equal to a function $`g` with $`g(u \cdot x) = g(u)` for _every_ $`u` and every
+$`x \in H`; such a $`g` is constant on the open cosets $`u \cdot H`, hence locally constant
+({forward}`MeasureTheory.exists_isLocallyConstant_ae_eq_of_forall_ae_mul_eq`).
 
-The proof first swaps the two almost-everywhere quantifiers (Fubini, `MeasureTheory.ae_ae_comm`):
-almost every `a` is *good*, in the sense that `f (a * x) = f a` for almost every `x ∈ H`. On a coset
-of `H` containing a good point `a`, the function `f` is then almost everywhere equal to `f a`,
-since left translation by `a⁻¹` is quasi-measure-preserving for a right-invariant measure; on a
-coset with no good point, `f` may be changed arbitrarily, because that coset is null. Choosing a
-good representative of each coset that has one defines `g`, and the set where `f ≠ g` is null
-near every point, hence null by second countability (`MeasureTheory.measure_null_of_locally_null`).
+The proof first swaps the two almost-everywhere quantifiers (Fubini,
+{name (scope := "Mathlib.MeasureTheory.Measure.Prod")}`MeasureTheory.ae_ae_comm`): almost every $`a`
+is _good_, in the sense that $`f(a \cdot x) = f(a)` for almost every $`x \in H`. On a coset of $`H`
+containing a good point $`a`, the function $`f` is then almost everywhere equal to $`f(a)`, since
+left translation by $`a^{-1}` is quasi-measure-preserving for a right-invariant measure; on a coset
+with no good point, $`f` may be changed arbitrarily, because that coset is null. Choosing a good
+representative of each coset that has one defines $`g`, and the set where $`f \ne g` is null near
+every point, hence null by second countability ({name}`MeasureTheory.measure_null_of_locally_null`).
 
 For the additive group of a finite-dimensional space over a nonarchimedean local field, this is
-the step showing that an `Lᵖ` class invariant under translations by a compact open subgroup has a
+the step showing that an $`L^p` class invariant under translations by a compact open subgroup has a
 locally constant representative.
 -/
 
@@ -45,7 +49,7 @@ variable {G E : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [Measu
   [TopologicalSpace E] [TopologicalSpace.MetrizableSpace E] {H : Subgroup G} {f : G → E}
 
 /-- The strongly measurable case of
-`MeasureTheory.exists_isLocallyConstant_ae_eq_of_forall_ae_mul_eq`. -/
+{forward}`MeasureTheory.exists_isLocallyConstant_ae_eq_of_forall_ae_mul_eq`. -/
 @[to_additive]
 private theorem exists_forall_mul_eq_ae_eq_of_stronglyMeasurable (hH : IsOpen (H : Set G))
     (hf : StronglyMeasurable f) (h : ∀ x ∈ H, (fun u ↦ f (u * x)) =ᵐ[μ] f) :
@@ -89,16 +93,17 @@ private theorem exists_forall_mul_eq_ae_eq_of_stronglyMeasurable (hH : IsOpen (H
     refine measure_mono_null (fun u hu ↦ ?_) (ae_iff.mp hgood)
     exact fun hu' ↦ hex ⟨u, hu', hu.2⟩
 
-/-- **An almost invariant function has an invariant locally constant representative.** Let `H` be
-an open subgroup of a second countable topological group with a right-invariant s-finite measure
-`μ`. If `f` is almost everywhere strongly measurable and, for each `x ∈ H`,
-`f (u * x) = f u` for almost every `u`, then `f` is almost everywhere equal to a locally constant
-function `g` satisfying `g (u * x) = g u` for all `u` and all `x ∈ H`. -/
-@[to_additive /-- **An almost invariant function has an invariant locally constant
-representative.** Let `H` be an open subgroup of a second countable topological additive group
-with a right-invariant s-finite measure `μ`. If `f` is almost everywhere strongly measurable and,
-for each `x ∈ H`, `f (u + x) = f u` for almost every `u`, then `f` is almost everywhere equal to a
-locally constant function `g` satisfying `g (u + x) = g u` for all `u` and all `x ∈ H`. -/]
+/-- *An almost invariant function has an invariant locally constant representative.* Let {lean}`H`
+be an open subgroup of a second countable topological group with a right-invariant s-finite measure
+{lean}`μ`. If {lean}`f` is almost everywhere strongly measurable and, for each $`x \in H`,
+$`f(u \cdot x) = f(u)` for almost every $`u`, then {lean}`f` is almost everywhere equal to a locally
+constant function $`g` satisfying $`g(u \cdot x) = g(u)` for all $`u` and all $`x \in H`. -/
+@[to_additive /-- *An almost invariant function has an invariant locally constant representative.*
+Let {lean}`H` be an open subgroup of a second countable topological additive group with a
+right-invariant s-finite measure {lean}`μ`. If {lean}`f` is almost everywhere strongly measurable
+and, for each $`x \in H`, $`f(u + x) = f(u)` for almost every $`u`, then {lean}`f` is almost
+everywhere equal to a locally constant function $`g` satisfying $`g(u + x) = g(u)` for all $`u` and
+all $`x \in H`. -/]
 theorem exists_isLocallyConstant_ae_eq_of_forall_ae_mul_eq (hH : IsOpen (H : Set G))
     (hf : AEStronglyMeasurable f μ) (h : ∀ x ∈ H, (fun u ↦ f (u * x)) =ᵐ[μ] f) :
     ∃ g : G → E, IsLocallyConstant g ∧ (∀ u, ∀ x ∈ H, g (u * x) = g u) ∧ f =ᵐ[μ] g := by

@@ -10,52 +10,61 @@ public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Prod
 public import TauCeti.Topology.LocallyConstant.CompactSupport.Prod
 import TauCeti.Topology.LocallyConstant.Algebra
 import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini's theorem for Haar measures with values in a ring
 
-Let `G` and `H` be Hausdorff topological groups, `A` a commutative semiring, `μ` and `ν`
-`A`-valued Haar measures on `G` and `H`, and `M` an `A`-module. For a locally constant function
-`f : G × H → M` with compact support, each slice `h ↦ f (g, h)` lies in `C_c^∞(H, M)`
-(`LocallyConstant.compactlySupported.sliceRight`), and integrating it against `ν` gives a
-function of `g` that again lies in `C_c^∞(G, M)` (`TauCeti.HaarMeasureWithValues.integralRight`):
-for an indicator `1_K • m` it is `g ↦ ν(K_g) • m`
-(`TauCeti.HaarMeasureWithValues.integralRight_compactOpenIndicator`), and the slices `K_g` of a
-compact open set depend locally constantly on `g`. Integrating in the other variable gives
-`TauCeti.HaarMeasureWithValues.integralLeft`.
+Let $`G` and $`H` be Hausdorff topological groups, $`A` a commutative semiring, $`\mu` and $`\nu`
+$`A`-valued Haar measures on $`G` and $`H`, and $`M` an $`A`-module. For a locally constant function
+$`f : G \times H \to M` with compact support, each slice $`h \mapsto f (g, h)` lies in
+$`C_c^{\infty}(H, M)` ({name}`LocallyConstant.compactlySupported.sliceRight`), and integrating it
+against $`\nu` gives a function of $`g` that again lies in $`C_c^{\infty}(G, M)`
+({forward}`TauCeti.HaarMeasureWithValues.integralRight`): for an indicator $`1_K \cdot m` it is
+$`g \mapsto \nu(K_g) \cdot m`
+({forward}`TauCeti.HaarMeasureWithValues.integralRight_compactOpenIndicator`), and the slices $`K_g`
+of a compact open set depend locally constantly on $`g`. Integrating in the other variable gives
+{forward}`TauCeti.HaarMeasureWithValues.integralLeft`.
 
-**Fubini's theorem** (`TauCeti.HaarMeasureWithValues.integral_integralRight` and
-`TauCeti.HaarMeasureWithValues.integral_integralLeft`) says that both iterated integrals are the
-integral against the product measure `μ.prod ν`. Both sides are `A`-linear in `f`, so by the
-uniqueness of the integral it suffices to treat an indicator `1_K • m`, where the first iterated
-integral is the sum over the slices `T` of `K` of `μ{g | K_g = T} • ν(T) • m`, the product volume
-of `K` times `m`. The second order follows from the first applied to `ν` and `μ`, since exchanging
-the factors carries `ν.prod μ` to `μ.prod ν` when `A` is commutative
-(`TauCeti.HaarMeasureWithValues.prod_apply_swap`).
+*Fubini's theorem* ({forward}`TauCeti.HaarMeasureWithValues.integral_integralRight` and
+{forward}`TauCeti.HaarMeasureWithValues.integral_integralLeft`) says that both iterated integrals
+are the integral against the product measure {name}`TauCeti.HaarMeasureWithValues.prod` of μ and ν.
+Both sides are $`A`-linear in $`f`, so by the uniqueness of the integral it suffices to treat an
+indicator $`1_K \cdot m`, where the first iterated integral is the sum over the slices $`T` of $`K`
+of $`\mu(\{g \mid K_g = T\}) \cdot \nu(T) \cdot m`, the product volume of $`K` times $`m`. The
+second order follows from the first applied to $`\nu` and $`\mu`, since exchanging the factors
+carries {name}`TauCeti.HaarMeasureWithValues.prod` of ν and μ to
+{name}`TauCeti.HaarMeasureWithValues.prod` of μ and ν when $`A` is commutative
+({name}`TauCeti.HaarMeasureWithValues.prod_apply_swap`).
 
 ## Main definitions
 
-* `TauCeti.HaarMeasureWithValues.integralRight ν`: `C_c^∞(G × H, M) → C_c^∞(G, M)`,
-  `f ↦ (g ↦ ∫ f (g, h) dν(h))`.
-* `TauCeti.HaarMeasureWithValues.integralLeft μ`: `C_c^∞(G × H, M) → C_c^∞(H, M)`,
-  `f ↦ (h ↦ ∫ f (g, h) dμ(g))`.
+* {forward}`TauCeti.HaarMeasureWithValues.integralRight` ν:
+  $`C_c^{\infty}(G \times H, M) \to C_c^{\infty}(G, M)`,
+  $`f \mapsto \left(g \mapsto \int f(g, h) \, d\nu(h)\right)`.
+* {forward}`TauCeti.HaarMeasureWithValues.integralLeft` μ:
+  $`C_c^{\infty}(G \times H, M) \to C_c^{\infty}(H, M)`,
+  $`f \mapsto \left(h \mapsto \int f(g, h) \, d\mu(g)\right)`.
 
 ## Main results
 
-* `TauCeti.HaarMeasureWithValues.integral_integralRight`:
-  `∫ (∫ f (g, h) dν(h)) dμ(g) = ∫ f d(μ.prod ν)`.
-* `TauCeti.HaarMeasureWithValues.integral_integralLeft`:
-  `∫ (∫ f (g, h) dμ(g)) dν(h) = ∫ f d(μ.prod ν)`.
-* `TauCeti.HaarMeasureWithValues.isLocallyConstant_integral_sliceRight`,
-  `TauCeti.HaarMeasureWithValues.hasCompactSupport_integral_sliceRight`: the partial integral
-  `g ↦ ∫ f (g, h) dν(h)` is locally constant with compact support.
-* `TauCeti.HaarMeasureWithValues.integralRight_compactOpenIndicator`,
-  `TauCeti.HaarMeasureWithValues.integralLeft_compactOpenIndicator`: the partial integrals of an
-  indicator `1_K • m` are `g ↦ ν(K_g) • m` and `h ↦ μ(K^h) • m`.
+* {forward}`TauCeti.HaarMeasureWithValues.integral_integralRight`:
+  $`\int \left(\int f(g, h) \, d\nu(h)\right) d\mu(g) = \int f \, d(\mu \times \nu)`.
+* {forward}`TauCeti.HaarMeasureWithValues.integral_integralLeft`:
+  $`\int \left(\int f(g, h) \, d\mu(g)\right) d\nu(h) = \int f \, d(\mu \times \nu)`.
+* {forward}`TauCeti.HaarMeasureWithValues.isLocallyConstant_integral_sliceRight`,
+  {forward}`TauCeti.HaarMeasureWithValues.hasCompactSupport_integral_sliceRight`: the partial
+  integral $`g \mapsto \int f(g, h) \, d\nu(h)` is locally constant with compact support.
+* {forward}`TauCeti.HaarMeasureWithValues.integralRight_compactOpenIndicator`,
+  {forward}`TauCeti.HaarMeasureWithValues.integralLeft_compactOpenIndicator`: the partial integrals
+  of an indicator $`1_K \cdot m` are $`g \mapsto \nu(K_g) \cdot m` and
+  $`h \mapsto \mu(K^h) \cdot m`.
 
 ## References
 
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §3.2, pp. 28–29.
 -/
 
@@ -77,7 +86,8 @@ section Right
 
 variable [Group H] [ContinuousConstSMul H H]
 
-/-- The function `g ↦ ∫ f (g, h) dν(h)` is a locally constant function with compact support. -/
+/-- The function $`g \mapsto \int f(g, h) \, d\nu(h)` is a locally constant function with compact
+support. -/
 private theorem exists_eq_integral_sliceRight (ν : HaarMeasureWithValues A H)
     (f : compactlySupported A (G × H) M) :
     ∃ F : LocallyConstant G M, HasCompactSupport F ∧
@@ -108,14 +118,16 @@ private theorem exists_eq_integral_sliceRight (ν : HaarMeasureWithValues A H)
   simp only [mem_iUnion, not_exists] at hg
   rw [CompactOpens.slice_eq_bot_of_notMem (hg m hm), CompactOpensAddContent.apply_bot, zero_smul]
 
-/-- The partial integral `g ↦ ∫ f (g, h) dν(h)` of `f ∈ C_c^∞(G × H, M)` is locally constant. -/
+/-- The partial integral $`g \mapsto \int f(g, h) \, d\nu(h)` of
+$`f \in C_c^{\infty}(G \times H, M)` is locally constant. -/
 theorem isLocallyConstant_integral_sliceRight (ν : HaarMeasureWithValues A H)
     (f : compactlySupported A (G × H) M) :
     IsLocallyConstant fun g : G ↦ ν.integral (compactlySupported.sliceRight A M g f) := by
   obtain ⟨F, -, hF⟩ := exists_eq_integral_sliceRight ν f
   exact hF ▸ F.isLocallyConstant
 
-/-- The partial integral `g ↦ ∫ f (g, h) dν(h)` of `f ∈ C_c^∞(G × H, M)` has compact support. -/
+/-- The partial integral $`g \mapsto \int f(g, h) \, d\nu(h)` of
+$`f \in C_c^{\infty}(G \times H, M)` has compact support. -/
 theorem hasCompactSupport_integral_sliceRight (ν : HaarMeasureWithValues A H)
     (f : compactlySupported A (G × H) M) :
     HasCompactSupport fun g : G ↦ ν.integral (compactlySupported.sliceRight A M g f) := by
@@ -123,8 +135,9 @@ theorem hasCompactSupport_integral_sliceRight (ν : HaarMeasureWithValues A H)
   exact hF ▸ hFc
 
 variable (M) in
-/-- **Integration in the second variable**: `f ↦ (g ↦ ∫ f (g, h) dν(h))`, an `A`-linear map
-`C_c^∞(G × H, M) → C_c^∞(G, M)`. -/
+/-- *Integration in the second variable*:
+$`f \mapsto \left(g \mapsto \int f(g, h) \, d\nu(h)\right)`, an {lean}`A`-linear map
+$`C_c^{\infty}(G \times H, M) \to C_c^{\infty}(G, M)`. -/
 noncomputable def integralRight (ν : HaarMeasureWithValues A H) :
     compactlySupported A (G × H) M →ₗ[A] compactlySupported A G M where
   toFun f := ⟨⟨fun g ↦ ν.integral (compactlySupported.sliceRight A M g f),
@@ -140,7 +153,8 @@ theorem integralRight_apply (ν : HaarMeasureWithValues A H) (f : compactlySuppo
       ν.integral (compactlySupported.sliceRight A M g f) :=
   (rfl)
 
-/-- Integrating an indicator `1_K • m` in the second variable gives `g ↦ ν(K_g) • m`. -/
+/-- Integrating an indicator $`1_K \cdot m` in the second variable gives
+$`g \mapsto \nu(K_g) \cdot m`. -/
 theorem integralRight_compactOpenIndicator (ν : HaarMeasureWithValues A H)
     (K : CompactOpens (G × H)) (m : M) (g : G) :
     (integralRight M ν ⟨compactOpenIndicator K m, compactOpenIndicator_mem_compactlySupported K m⟩ :
@@ -155,8 +169,9 @@ section Left
 variable [Group G] [ContinuousConstSMul G G]
 
 variable (M) in
-/-- **Integration in the first variable**: `f ↦ (h ↦ ∫ f (g, h) dμ(g))`, an `A`-linear map
-`C_c^∞(G × H, M) → C_c^∞(H, M)`. -/
+/-- *Integration in the first variable*:
+$`f \mapsto \left(h \mapsto \int f(g, h) \, d\mu(g)\right)`, an {lean}`A`-linear map
+$`C_c^{\infty}(G \times H, M) \to C_c^{\infty}(H, M)`. -/
 noncomputable def integralLeft (μ : HaarMeasureWithValues A G) :
     compactlySupported A (G × H) M →ₗ[A] compactlySupported A H M :=
   integralRight M μ ∘ₗ compactlySupported.swap A M
@@ -168,8 +183,10 @@ theorem integralLeft_apply (μ : HaarMeasureWithValues A G) (f : compactlySuppor
       μ.integral (compactlySupported.sliceLeft A M h f) := by
   rw [integralLeft, LinearMap.comp_apply, integralRight_apply, compactlySupported.sliceRight_swap]
 
-/-- Integrating an indicator `1_K • m` in the first variable gives `h ↦ μ(K^h) • m`, where
-`K^h = {g | (g, h) ∈ K}` is the slice `K.swap.slice h`. -/
+/-- Integrating an indicator $`1_K \cdot m` in the first variable gives
+$`h \mapsto \mu(K^h) \cdot m`, where $`K^h = \{g \mid (g, h) \in K\}` is the slice
+{lean}`K.swap.slice h`.
+-/
 theorem integralLeft_compactOpenIndicator (μ : HaarMeasureWithValues A G)
     (K : CompactOpens (G × H)) (m : M) (h : H) :
     (integralLeft M μ ⟨compactOpenIndicator K m, compactOpenIndicator_mem_compactlySupported K m⟩ :
@@ -183,8 +200,8 @@ end Left
 
 variable [Group G] [ContinuousMul G] [Group H] [ContinuousMul H]
 
-/-- **Fubini's theorem**, integrating first in the second variable:
-`∫ (∫ f (g, h) dν(h)) dμ(g) = ∫ f d(μ.prod ν)`. -/
+/-- *Fubini's theorem*, integrating first in the second variable:
+$`\int \left(\int f(g, h) \, d\nu(h)\right) d\mu(g) = \int f \, d(\mu \times \nu)`. -/
 theorem integral_integralRight (μ : HaarMeasureWithValues A G) (ν : HaarMeasureWithValues A H)
     (f : compactlySupported A (G × H) M) :
     μ.integral (integralRight M ν f) = (μ.prod ν).integral f := by
@@ -205,8 +222,8 @@ theorem integral_integralRight (μ : HaarMeasureWithValues A G) (ν : HaarMeasur
       CompactOpens.mem_slices.2 ⟨g, ⟨(g, h), CompactOpens.mem_slice.1 hh, rfl⟩, rfl⟩,
       CompactOpens.mem_sliceFiber.2 ⟨rfl, hK⟩⟩
 
-/-- The integral against `ν.prod μ` of `(h, g) ↦ f (g, h)` is the integral of `f` against
-`μ.prod ν`. -/
+/-- The integral against {lean}`ν.prod μ` of $`(h, g) \mapsto f (g, h)` is the integral of {lean}`f`
+against {lean}`μ.prod ν`. -/
 theorem integral_prod_swap (μ : HaarMeasureWithValues A G) (ν : HaarMeasureWithValues A H)
     (f : compactlySupported A (G × H) M) :
     (ν.prod μ).integral (compactlySupported.swap A M f) = (μ.prod ν).integral f := by
@@ -215,8 +232,8 @@ theorem integral_prod_swap (μ : HaarMeasureWithValues A G) (ν : HaarMeasureWit
   rw [LinearMap.comp_apply, compactlySupported.swap_compactOpenIndicator,
     CompactOpensAddContent.integral_compactOpenIndicator, prod_apply_swap]
 
-/-- **Fubini's theorem**, integrating first in the first variable:
-`∫ (∫ f (g, h) dμ(g)) dν(h) = ∫ f d(μ.prod ν)`. -/
+/-- *Fubini's theorem*, integrating first in the first variable:
+$`\int \left(\int f(g, h) \, d\mu(g)\right) d\nu(h) = \int f \, d(\mu \times \nu)`. -/
 theorem integral_integralLeft (μ : HaarMeasureWithValues A G) (ν : HaarMeasureWithValues A H)
     (f : compactlySupported A (G × H) M) :
     ν.integral (integralLeft M μ f) = (μ.prod ν).integral f := by

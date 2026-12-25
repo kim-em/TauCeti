@@ -14,94 +14,104 @@ import TauCeti.MeasureTheory.Function.Lp.Exhaustion
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calderón–Zygmund operators
 
-A **Calderón–Zygmund operator** on a finite-dimensional real inner product space `V` of dimension
-`n` is a bounded linear operator `T` on `L²(V)` which, away from the support of its argument, is
-integration against a **standard kernel** `K`: `‖K x y‖ ≤ C / dist x y ^ n`, `K` is `δ`-Hölder in
-each variable off the diagonal at the scale of `dist x y`, and `T f x = ∫ K x y f y dy` for almost
-every `x` outside a compact set carrying `f` (`TauCeti.HasStandardKernel`). This file proves the
-basic theorems about this class.
+A *Calderón–Zygmund operator* on a finite-dimensional real inner product space $`V` of dimension
+$`n` is a bounded linear operator $`T` on $`L^2(V)` which, away from the support of its argument, is
+integration against a *standard kernel* $`K`: $`\|K x y\| \le C / \operatorname{dist} x y^n`, $`K`
+is $`\delta`-Hölder in each variable off the diagonal at the scale of $`\operatorname{dist}(x, y)`,
+and $`(T f)(x) = \int K(x, y) f(y) \, dy` for almost every $`x` outside a compact set carrying $`f`
+({forward}`TauCeti.HasStandardKernel`). This file proves the basic theorems about this class.
 
-* **Adjoints.** The adjoint of an `L²` operator with an off-diagonal kernel `k` has the transposed
-  kernel `(x, y) ↦ (k y x)†` (`ContinuousLinearMap.ae_adjoint_apply_eq_integral`, proved for any
-  proper metric measure space and operator-valued kernels bounded away from the diagonal in
-  `TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Adjoint`). Hence the adjoint of a
-  Calderón–Zygmund operator with kernel `K` is a Calderón–Zygmund operator with the kernel
-  `(x, y) ↦ conj (K y x)` and the same constants (`TauCeti.HasStandardKernel.adjoint`).
-* **The Calderón–Zygmund theorem.** A Calderón–Zygmund operator is of weak type `(1, 1)`
-  (`TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le`) and bounded in the `Lᵖ` norm for
-  every `1 < p < ∞` (`TauCeti.HasStandardKernel.exists_eLpNorm_le`), with constants depending
-  only on `p`, `C`, `δ`, a bound for `‖T‖` and the dimension of `V`
-  (`TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel`,
-  `TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). A standard kernel satisfies Hörmander's
-  condition in each variable with a bound depending only on `C`, `δ` and `V`
-  (`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`,
-  `TauCeti.HasStandardKernel.setLIntegral_enorm_sub_left_le`), so these are the real
-  Calderón–Zygmund theorems under Hörmander's condition on `V`
-  (`TauCeti.exists_mul_volume_lt_enorm_le_of_hormander`, `TauCeti.exists_eLpNorm_le_of_hormander`),
-  whose hypotheses on the adjoint the adjoint theorem supplies.
-* **The kernel off an open set.** If `f ∈ L²` vanishes on an open set `U`, then
-  `T f x = ∫ K x y • f y dy` for almost every `x ∈ U`, the integral converging absolutely
-  (`TauCeti.HasStandardKernel.ae_apply_eq_integral_of_isOpen`,
-  `TauCeti.HasStandardKernel.integrable_smul_of_isOpen`): the definition asks this only when `f`
-  also vanishes off a compact set, and the size estimate removes that condition.
-* **The `L^∞` endpoint.** A Calderón–Zygmund operator maps bounded functions to functions of
-  bounded mean oscillation. This bound, and the extension of `T` to every essentially bounded
+* *Adjoints.* The adjoint of an $`L^2` operator with an off-diagonal kernel $`k` has the transposed
+  kernel $`(x, y) \mapsto k(y, x)^{\dagger}`
+  ({name}`ContinuousLinearMap.ae_adjoint_apply_eq_integral`, proved for any proper metric measure
+  space and operator-valued kernels bounded away from the diagonal in
+  {module}`TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Adjoint`). Hence the adjoint of a
+  Calderón–Zygmund operator with kernel $`K` is a Calderón–Zygmund operator with the kernel
+  $`(x, y) \mapsto \overline{K(y, x)}` and the same constants
+  ({forward}`TauCeti.HasStandardKernel.adjoint`).
+* *The Calderón–Zygmund theorem.* A Calderón–Zygmund operator is of weak type $`(1, 1)`
+  ({forward}`TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le`) and bounded in the $`L^p`
+  norm for every $`1 < p < \infty` ({forward}`TauCeti.HasStandardKernel.exists_eLpNorm_le`), with
+  constants depending only on $`p`, $`C`, $`\delta`, a bound for $`\|T\|` and the dimension of $`V`
+  ({forward}`TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel`,
+  {forward}`TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). A standard kernel satisfies
+  Hörmander's condition in each variable with a bound depending only on $`C`, $`\delta` and $`V`
+  ({forward}`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`,
+  {forward}`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_left_le`), so these are the real
+  Calderón–Zygmund theorems under Hörmander's condition on $`V`
+  ({name}`TauCeti.exists_mul_volume_lt_enorm_le_of_hormander`,
+  {name}`TauCeti.exists_eLpNorm_le_of_hormander`), whose hypotheses on the adjoint the adjoint
+  theorem supplies.
+* *The kernel off an open set.* If $`f \in L^2` vanishes on an open set $`U`, then
+  $`(T f)(x) = \int K(x, y) \cdot f(y) \, dy` for almost every $`x \in U`, the integral converging
+  absolutely ({forward}`TauCeti.HasStandardKernel.ae_apply_eq_integral_of_isOpen`,
+  {forward}`TauCeti.HasStandardKernel.integrable_smul_of_isOpen`): the definition asks this only
+  when $`f` also vanishes off a compact set, and the size estimate removes that condition.
+* *The $`L^{\infty}` endpoint.* A Calderón–Zygmund operator maps bounded functions to functions of
+  bounded mean oscillation. This bound, and the extension of $`T` to every essentially bounded
   function, defined modulo constants, are in
-  `TauCeti.MeasureTheory.Integral.CalderonZygmund.EssentiallyBounded`.
-* **The Coifman–Rochberg–Weiss theorem.** For `b : V → ℝ` of bounded mean oscillation and
-  `1 < p < ∞`, the commutator `[b, T] f = b T f - T (b f)` satisfies
-  `‖[b, T] f‖_p ≤ A ‖b‖_{BMO} ‖f‖_p` (`TauCeti.HasStandardKernel.exists_eLpNorm_smul_sub_le`), and
-  so extends uniquely to a bounded complex-linear operator on `Lᵖ(V, F)` of norm at most
-  `A ‖b‖_{BMO}` (`TauCeti.HasStandardKernel.exists_continuousLinearMap_apply_ae_eq_smul_sub`). On
-  a ball `B(x₀, r)` the commutator applied to functions carried by the ball is bounded by the VMO
-  modulus `η_b(r)` of `b` at the scale of the ball
-  (`TauCeti.HasStandardKernel.exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le`), so it
-  is small on small balls when `b` has vanishing mean oscillation. The constant `A` depends only
-  on `p`, `C`, `δ`, a bound for `‖T‖` and the dimension of `V`
-  (`TauCeti.exists_eLpNorm_smul_sub_le_of_hasStandardKernel`,
-  `TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_hasStandardKernel`,
-  `TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_hasStandardKernel_of_vmoModulus_le`).
-  These follow from the commutator theorems on `V`
-  (`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`).
-* **Linear combinations.** If `T₁` and `T₂` have the standard kernels `K₁` and `K₂`, then
-  `T₁ + T₂`, `T₁ - T₂`, `c • T₁` and `-T₁` have the kernels `K₁ + K₂`, `K₁ - K₂`, `c • K₁` and `-K₁`
-  (`TauCeti.HasStandardKernel.add`, `TauCeti.HasStandardKernel.sub`,
-  `TauCeti.HasStandardKernel.smul`, `TauCeti.HasStandardKernel.neg`), and the zero operator has
-  the kernel `0` (`TauCeti.hasStandardKernel_zero`). Lowering the exponent keeps a standard kernel
-  (`TauCeti.HasStandardKernel.mono_exponent`), so kernels with different exponents can be added.
-  The class is not closed under composition with multiplication operators: on the real line,
-  `f ↦ a · H f` for the Hilbert transform `H` has a standard kernel only for almost everywhere
-  constant `a ∈ L^∞`
-  (`TauCeti.exists_hasStandardKernel_multiplicationOperator_comp_rieszTransform_iff`).
-* **Examples.** The identity has the kernel `0` (`TauCeti.hasStandardKernel_id`), and the Riesz
-  transforms are Calderón–Zygmund operators (`TauCeti.hasStandardKernel_rieszTransform`). The
-  multiples `M • id` of the identity have the kernel `0` and norm at most `M`, and multiply every
-  norm by `M`, so the uniform constants of the Calderón–Zygmund theorem are at least the bound `M`
-  for `‖T‖`, and at least `1` once the identity is admitted
-  (`TauCeti.le_of_forall_eLpNorm_le_of_hasStandardKernel`,
-  `TauCeti.le_of_forall_mul_volume_lt_enorm_le_of_hasStandardKernel`). A difference kernel
-  `(x, y) ↦ k (x - y)` satisfies the smoothness estimate in both variables once `k` satisfies it
-  in one (`TauCeti.norm_sub_add_norm_sub_le_of_norm_sub_le`).
+  {module -checked}`TauCeti.MeasureTheory.Integral.CalderonZygmund.EssentiallyBounded`.
+* *The Coifman–Rochberg–Weiss theorem.* For $`b : V \to \mathbb{R}` of bounded mean oscillation and
+  $`1 < p < \infty`, the commutator $`[b, T] f = b \, T f - T(b f)` satisfies
+  $`\|[b, T] f\|_p \le A \|b\|_{\mathrm{BMO}} \|f\|_p`
+  ({forward}`TauCeti.HasStandardKernel.exists_eLpNorm_smul_sub_le`), and so extends uniquely to a
+  bounded complex-linear operator on $`L^p(V, F)` of norm at most $`A \|b\|_{\mathrm{BMO}}`
+  ({forward}`TauCeti.HasStandardKernel.exists_continuousLinearMap_apply_ae_eq_smul_sub`). On a ball
+  $`B(x_0, r)` the commutator applied to functions carried by the ball is bounded by the VMO modulus
+  $`\eta_b(r)` of $`b` at the scale of the ball
+  ({forward}`TauCeti.HasStandardKernel.exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le`),
+  so it is small on small balls when $`b` has vanishing mean oscillation. The constant $`A` depends
+  only on $`p`, $`C`, $`\delta`, a bound for $`\|T\|` and the dimension of $`V`
+  ({forward}`TauCeti.exists_eLpNorm_smul_sub_le_of_hasStandardKernel`,
+  {forward}`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_hasStandardKernel`,
+  {forward}`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_hasStandardKernel_of_vmoModulus_le`).
+  These follow from the commutator theorems on $`V`
+  ({name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`).
+* *Linear combinations.* If $`T_1` and $`T_2` have the standard kernels $`K_1` and $`K_2`, then
+  $`T_1 + T_2`, $`T_1 - T_2`, $`c \cdot T_1` and $`-T_1` have the kernels $`K_1 + K_2`,
+  $`K_1 - K_2`, $`c \cdot K_1` and $`-K_1` ({forward}`TauCeti.HasStandardKernel.add`,
+  {forward}`TauCeti.HasStandardKernel.sub`, {forward}`TauCeti.HasStandardKernel.smul`,
+  {forward}`TauCeti.HasStandardKernel.neg`), and the zero operator has the kernel $`0`
+  ({forward}`TauCeti.hasStandardKernel_zero`). Lowering the exponent keeps a standard kernel
+  ({forward}`TauCeti.HasStandardKernel.mono_exponent`), so kernels with different exponents can be
+  added. The class is not closed under composition with multiplication operators: on the real line,
+  $`f \mapsto a \cdot H f` for the Hilbert transform $`H` has a standard kernel only for almost
+  everywhere constant $`a \in L^{\infty}`
+  ({name (scope := "TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Basic")}`TauCeti.exists_hasStandardKernel_multiplicationOperator_comp_rieszTransform_iff`).
+* *Examples.* The identity has the kernel $`0` ({forward}`TauCeti.hasStandardKernel_id`), and the
+  Riesz transforms are Calderón–Zygmund operators
+  ({name (scope := "TauCeti.Analysis.Fourier.RieszTransform.Kernel")}`TauCeti.hasStandardKernel_rieszTransform`).
+  The multiples $`M \cdot id` of the identity have the kernel $`0` and norm at most $`M`, and
+  multiply every norm by $`M`, so the uniform constants of the Calderón–Zygmund theorem are at least
+  the bound $`M` for $`\|T\|`, and at least $`1` once the identity is admitted
+  ({forward}`TauCeti.le_of_forall_eLpNorm_le_of_hasStandardKernel`,
+  {forward}`TauCeti.le_of_forall_mul_volume_lt_enorm_le_of_hasStandardKernel`). A difference kernel
+  $`(x, y) \mapsto k (x - y)` satisfies the smoothness estimate in both variables once $`k`
+  satisfies it in one ({forward}`TauCeti.norm_sub_add_norm_sub_le_of_norm_sub_le`).
 
-The definition asks nothing of `K` on the diagonal, and no measurability: the smoothness estimate
-makes `K` continuous off the diagonal (`TauCeti.HasStandardKernel.continuousOn_uncurry`), which is
-all the measure theory needs. Boundedness on `L²` is part of the definition, since the kernel
-estimates do not imply it: multiplication by `x` on `ℝ` has the kernel `0` off the diagonal and is
-unbounded (`TauCeti.Examples.CoordinateMultiplication.not_exists_continuousLinearMap_ae_eq_smul`).
+The definition asks nothing of $`K` on the diagonal, and no measurability: the smoothness estimate
+makes $`K` continuous off the diagonal ({forward}`TauCeti.HasStandardKernel.continuousOn_uncurry`),
+which is all the measure theory needs. Boundedness on $`L^2` is part of the definition, since the
+kernel estimates do not imply it: multiplication by $`x` on $`\mathbb{R}` has the kernel $`0` off
+the diagonal and is unbounded
+({name (scope := "TauCeti.Examples.MeasureTheory.Integral.CalderonZygmund")}`TauCeti.Examples.CoordinateMultiplication.not_exists_continuousLinearMap_ae_eq_smul`).
 
 ## References
 
-* E. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals*,
+* E. Stein, _Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals_,
   Chapter I, §6, and Chapter VII, §3.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.3 (standard kernels and the
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.3 (standard kernels and the
   Calderón–Zygmund theorem, Theorem 5.3.3).
-* L. Grafakos, *Modern Fourier Analysis*, Section 3.1 (functions of bounded mean oscillation).
+* L. Grafakos, _Modern Fourier Analysis_, Section 3.1 (functions of bounded mean oscillation).
 * R. R. Coifman, R. Rochberg, G. Weiss, *Factorization theorems for Hardy spaces in several
-  variables*, Ann. of Math. **103** (1976), 611–635 (the commutator theorem).
+  variables*, Ann. of Math. *103* (1976), 611–635 (the commutator theorem).
 -/
 
 public section
@@ -113,10 +123,10 @@ open scoped ENNReal NNReal InnerProductSpace ComplexConjugate Topology
 
 namespace TauCeti
 
-/-- **The smoothness estimate for a difference kernel.** If `k` satisfies the one-variable estimate
-`‖k a - k b‖ ≤ c ‖a - b‖ ^ δ / ‖b‖ ^ e` whenever `2 ‖a - b‖ < ‖b‖`, then the kernel
-`(x, y) ↦ k (x - y)` satisfies the smoothness estimate in both variables with the constant `2 c`,
-as in the field `TauCeti.HasStandardKernel.norm_sub_add_norm_sub_le`. -/
+/-- *The smoothness estimate for a difference kernel.* If {lean}`k` satisfies the one-variable
+estimate $`\|k a - k b\| \le c \|a - b\|^{\delta} / \|b\|^e` whenever $`2 \|a - b\| < \|b\|`, then
+the kernel $`(x, y) \mapsto k (x - y)` satisfies the smoothness estimate in both variables with the
+constant $`2 c`, as in the field {forward}`TauCeti.HasStandardKernel.norm_sub_add_norm_sub_le`. -/
 theorem norm_sub_add_norm_sub_le_of_norm_sub_le {X E : Type*} [SeminormedAddCommGroup X]
     [SeminormedAddCommGroup E] {k : X → E} {c δ e : ℝ}
     (hk : ∀ a b, 2 * ‖a - b‖ < ‖b‖ → ‖k a - k b‖ ≤ c * ‖a - b‖ ^ δ / ‖b‖ ^ e) {x y y' : X}
@@ -134,20 +144,22 @@ theorem norm_sub_add_norm_sub_le_of_norm_sub_le {X E : Type*} [SeminormedAddComm
 variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **Calderón–Zygmund operators.** A bounded operator `T` on `L²(V, F)` **has the standard kernel**
-`K` with constant `C` and exponent `δ > 0` when, writing `n` for the dimension of `V`,
+/-- *Calderón–Zygmund operators.* A bounded operator {lean}`T` on $`L^2(V, F)` *has the standard
+kernel* {lean}`K` with constant {lean}`C` and exponent $`\delta > 0` when, writing $`n` for the
+dimension of {lean}`V`,
 
-* `K` satisfies the size estimate `‖K x y‖ ≤ C / dist x y ^ n` for `x ≠ y`;
-* `K` satisfies the smoothness estimate in both variables,
-  `‖K x y - K x y'‖ + ‖K y x - K y' x‖ ≤ C dist y y' ^ δ / dist x y ^ (n + δ)` whenever
-  `2 dist y y' < dist x y`;
-* `T` is given by `K` away from the support of its argument: if `f` vanishes outside a compact
-  set `s`, then `T f x = ∫ K x y • f y dy` for almost every `x ∉ s`.
+* {lean}`K` satisfies the size estimate $`\|K x y\| \le C / \operatorname{dist} x y^n` for
+  $`x \ne y`;
+* {lean}`K` satisfies the smoothness estimate in both variables,
+  $`\|K x y - K x y'\| + \|K y x - K y' x\| \le C \operatorname{dist} y y'^{\delta} / \operatorname{dist} x y^{n + \delta}`
+  whenever $`2 \operatorname{dist}(y, y') < \operatorname{dist}(x, y)`;
+* {lean}`T` is given by {lean}`K` away from the support of its argument: if $`f` vanishes outside a
+  compact set $`s`, then $`(T f)(x) = \int K(x, y) \cdot f(y) \, dy` for almost every $`x \notin s`.
 
-Such a `T` is a **Calderón–Zygmund operator**. Boundedness on `L²` is part of the data, since the
-kernel estimates alone do not imply it: multiplication by `x` on `ℝ` has the kernel `0` off the
-diagonal but is unbounded on `L²`. The kernel acts on `F`-valued functions by scalar
-multiplication, as the Riesz transforms do. -/
+Such a {lean}`T` is a *Calderón–Zygmund operator*. Boundedness on $`L^2` is part of the data, since
+the kernel estimates alone do not imply it: multiplication by $`x` on $`\mathbb{R}` has the kernel
+$`0` off the diagonal but is unbounded on $`L^2`. The kernel acts on {lean}`F`-valued functions by
+scalar multiplication, as the Riesz transforms do. -/
 structure HasStandardKernel (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
     (K : V → V → ℂ) (C : ℝ≥0) (δ : ℝ) : Prop where
   /-- The smoothness exponent is positive. -/
@@ -158,7 +170,7 @@ structure HasStandardKernel (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (v
   norm_sub_add_norm_sub_le : ∀ x y y', 2 * dist y y' < dist x y →
     ‖K x y - K x y'‖ + ‖K y x - K y' x‖ ≤
       C * dist y y' ^ δ / dist x y ^ (Module.finrank ℝ V + δ)
-  /-- `T` is integration against `K` away from the support of its argument. -/
+  /-- {lean}`T` is integration against {lean}`K` away from the support of its argument. -/
   ae_apply_eq_integral : ∀ (f : Lp F 2 (volume : Measure V)) (s : Set V), IsCompact s →
     (∀ᵐ x, x ∉ s → f x = 0) → ∀ᵐ x, x ∉ s → T f x = ∫ y, K x y • f y
 
@@ -214,7 +226,8 @@ theorem continuousOn_uncurry (h : HasStandardKernel T K C δ) :
         ((le_add_of_nonneg_right (norm_nonneg _)).trans (h.norm_sub_add_norm_sub_le x y y₀ hp₁))
         ((le_add_of_nonneg_left (norm_nonneg _)).trans (h.norm_sub_add_norm_sub_le y₀ x x₀ hp₂))
 
-/-- For fixed `x`, the kernel `y ↦ K x y` is continuous on every set avoiding `x`. -/
+/-- For fixed {lean}`x`, the kernel $`y \mapsto K x y` is continuous on every set avoiding
+{lean}`x`. -/
 theorem continuousOn_of_notMem (h : HasStandardKernel T K C δ) {x : V} {s : Set V} (hx : x ∉ s) :
     ContinuousOn (K x) s :=
   -- Membership of `(x, y)` in the off-diagonal `{p | p.1 ≠ p.2}` is `x ≠ y` by definition.
@@ -223,14 +236,15 @@ theorem continuousOn_of_notMem (h : HasStandardKernel T K C δ) {x : V} {s : Set
 
 /-! ### The kernel off an open set
 
-The definition asks that `T f x = ∫ K x y • f y dy` only off a compact set carrying `f`. The size
-estimate extends this to every `f ∈ L²` vanishing on an open set `U`, at almost every point of
-`U`: off a ball about `x ∈ U` the kernel `y ↦ K x y` is square integrable, so the integral
-converges, and cutting `f` off to large balls passes to the limit. This is the form in which
-the kernel enters the commutator theorem below and the `L^∞ → BMO` bound. -/
+The definition asks that $`(T f)(x) = \int K(x, y) \cdot f(y) \, dy` only off a compact set carrying
+$`f`. The size estimate extends this to every $`f \in L^2` vanishing on an open set $`U`, at almost
+every point of $`U`: off a ball about $`x \in U` the kernel $`y \mapsto K x y` is square integrable,
+so the integral converges, and cutting $`f` off to large balls passes to the limit. This is the form
+in which the kernel enters the commutator theorem below and the $`L^{\infty} \to \mathrm{BMO}`
+bound. -/
 
-/-- **The kernel integral converges off an open set.** If `f ∈ L²` vanishes almost everywhere on
-an open set `U` and `x ∈ U`, then `y ↦ K x y • f y` is integrable. -/
+/-- *The kernel integral converges off an open set.* If $`f \in L^2` vanishes almost everywhere on
+an open set {lean}`U` and $`x \in U`, then $`y \mapsto K x y \cdot f y` is integrable. -/
 theorem integrable_smul_of_isOpen (h : HasStandardKernel T K C δ)
     {f : Lp F 2 (volume : Measure V)} {U : Set V} (hU : IsOpen U) (hf : ∀ᵐ y, y ∈ U → f y = 0)
     {x : V} (hx : x ∈ U) :
@@ -275,10 +289,10 @@ theorem integrable_smul_of_isOpen (h : HasStandardKernel T K C δ)
   · filter_upwards [hf] with y hy hyU
     rw [hy (not_not.1 hyU), smul_zero]
 
-/-- **The kernel represents `T` off an open set.** If `f ∈ L²` vanishes almost everywhere on an
-open set `U`, then `T f x = ∫ K x y • f y dy` for almost every `x ∈ U`, the integral converging
-by `TauCeti.HasStandardKernel.integrable_smul_of_isOpen`. The definition of a standard kernel asks
-this only when `f` also vanishes off a compact set. -/
+/-- *The kernel represents {lean}`T` off an open set.* If $`f \in L^2` vanishes almost everywhere on
+an open set {lean}`U`, then $`(T f)(x) = \int K(x, y) \cdot f(y) \, dy` for almost every $`x \in U`,
+the integral converging by {name}`TauCeti.HasStandardKernel.integrable_smul_of_isOpen`. The
+definition of a standard kernel asks this only when {lean}`f` also vanishes off a compact set. -/
 theorem ae_apply_eq_integral_of_isOpen (h : HasStandardKernel T K C δ)
     (f : Lp F 2 (volume : Measure V)) {U : Set V} (hU : IsOpen U)
     (hf : ∀ᵐ y, y ∈ U → f y = 0) :
@@ -321,13 +335,13 @@ theorem ae_apply_eq_integral_of_isOpen (h : HasStandardKernel T K C δ)
 
 /-! ### Linear combinations
 
-The Calderón–Zygmund operators on `L²(V, F)` form a complex vector space, and their standard
-kernels combine in the same way: `T₁ + T₂` has the kernel `K₁ + K₂` and `c • T` the kernel `c • K`.
-Two kernels with different exponents are combined after lowering the larger exponent, which only
-weakens the smoothness estimate. -/
+The Calderón–Zygmund operators on $`L^2(V, F)` form a complex vector space, and their standard
+kernels combine in the same way: $`T_1 + T_2` has the kernel $`K_1 + K_2` and $`c \cdot T` the
+kernel $`c \cdot K`. Two kernels with different exponents are combined after lowering the larger
+exponent, which only weakens the smoothness estimate. -/
 
 /-- The estimates of a standard kernel persist under a smaller positive exponent: the smoothness
-estimate is only asked where `dist y y' / dist x y < 1 / 2`. -/
+estimate is only asked where $`\operatorname{dist}(y, y') / \operatorname{dist}(x, y) < 1 / 2`. -/
 theorem mono_exponent (h : HasStandardKernel T K C δ) {δ' : ℝ} (hδ' : 0 < δ') (hδ : δ' ≤ δ) :
     HasStandardKernel T K C δ' where
   exponent_pos := hδ'
@@ -347,9 +361,9 @@ theorem mono_exponent (h : HasStandardKernel T K C δ) {δ' : ℝ} (hδ' : 0 < �
       ((div_le_one hd).2 (by linarith [dist_nonneg (x := y) (y := y')])) hδ'.le hδ
   ae_apply_eq_integral := h.ae_apply_eq_integral
 
-/-- **Sums of Calderón–Zygmund operators.** If `T₁` and `T₂` have the standard kernels `K₁` and
-`K₂` with the same exponent, then `T₁ + T₂` has the standard kernel `K₁ + K₂`, with the sum of the
-constants. -/
+/-- *Sums of Calderón–Zygmund operators.* If {lean}`T₁` and {lean}`T₂` have the standard kernels
+{lean}`K₁` and {lean}`K₂` with the same exponent, then $`T_1 + T_2` has the standard kernel
+$`K_1 + K_2`, with the sum of the constants. -/
 theorem add {T₁ T₂ : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V)}
     {K₁ K₂ : V → V → ℂ} {C₁ C₂ : ℝ≥0} (h₁ : HasStandardKernel T₁ K₁ C₁ δ)
     (h₂ : HasStandardKernel T₂ K₂ C₂ δ) : HasStandardKernel (T₁ + T₂) (K₁ + K₂) (C₁ + C₂) δ where
@@ -372,8 +386,9 @@ theorem add {T₁ T₂ : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : 
         (h₂.integrable_smul_of_isOpen hU hf' (mem_compl hxs))]
     simp only [Pi.add_apply, add_smul]
 
-/-- **Scalar multiples of Calderón–Zygmund operators.** If `T` has the standard kernel `K`, then
-`c • T` has the standard kernel `c • K`, with the constant multiplied by `‖c‖`. -/
+/-- *Scalar multiples of Calderón–Zygmund operators.* If {lean}`T` has the standard kernel
+{lean}`K`, then $`c \cdot T` has the standard kernel $`c \cdot K`, with the constant multiplied by
+$`\|c\|`. -/
 theorem smul (h : HasStandardKernel T K C δ) (c : ℂ) :
     HasStandardKernel (c • T) (c • K) (‖c‖₊ * C) δ where
   exponent_pos := h.exponent_pos
@@ -390,15 +405,15 @@ theorem smul (h : HasStandardKernel T K C δ) (c : ℂ) :
     rw [smul_apply, hsmul, Pi.smul_apply, hx hxs, ← integral_smul]
     simp only [Pi.smul_apply, smul_eq_mul, mul_smul]
 
-/-- **Negatives of Calderón–Zygmund operators.** If `T` has the standard kernel `K`, then `-T` has
-the standard kernel `-K`, with the same constants. -/
+/-- *Negatives of Calderón–Zygmund operators.* If {lean}`T` has the standard kernel {lean}`K`, then
+$`-T` has the standard kernel $`-K`, with the same constants. -/
 theorem neg (h : HasStandardKernel T K C δ) : HasStandardKernel (-T) (-K) C δ := by
   have h' := h.smul (-1)
   rwa [neg_one_smul ℂ T, neg_one_smul ℂ K, nnNorm_neg, nnNorm_one, one_mul] at h'
 
-/-- **Differences of Calderón–Zygmund operators.** If `T₁` and `T₂` have the standard kernels `K₁`
-and `K₂` with the same exponent, then `T₁ - T₂` has the standard kernel `K₁ - K₂`, with the sum of
-the constants. -/
+/-- *Differences of Calderón–Zygmund operators.* If {lean}`T₁` and {lean}`T₂` have the standard
+kernels {lean}`K₁` and {lean}`K₂` with the same exponent, then $`T_1 - T_2` has the standard kernel
+$`K_1 - K_2`, with the sum of the constants. -/
 theorem sub {T₁ T₂ : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V)}
     {K₁ K₂ : V → V → ℂ} {C₁ C₂ : ℝ≥0} (h₁ : HasStandardKernel T₁ K₁ C₁ δ)
     (h₂ : HasStandardKernel T₂ K₂ C₂ δ) : HasStandardKernel (T₁ - T₂) (K₁ - K₂) (C₁ + C₂) δ := by
@@ -406,14 +421,14 @@ theorem sub {T₁ T₂ : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : 
 
 /-! ### The kernel modified on the diagonal
 
-The estimates say nothing about `K` on the diagonal, where it need not even be measurable. The
-real Calderón–Zygmund theorems and the kernel of the adjoint take a strongly measurable
-operator-valued kernel, so they are applied to `K` set to `0` on the diagonal, which is continuous
-off the diagonal. The change is invisible in the integrals `∫ K x y • f y dy` for `x` outside the
-set carrying `f`. -/
+The estimates say nothing about $`K` on the diagonal, where it need not even be measurable. The real
+Calderón–Zygmund theorems and the kernel of the adjoint take a strongly measurable operator-valued
+kernel, so they are applied to $`K` set to $`0` on the diagonal, which is continuous off the
+diagonal. The change is invisible in the integrals $`\int K(x, y) \cdot f(y) \, dy` for $`x` outside
+the set carrying $`f`. -/
 
 open scoped Classical in
-/-- The kernel `K` set to `0` on the diagonal. -/
+/-- The kernel {lean}`K` set to $`0` on the diagonal. -/
 private def offDiag (K : V → V → ℂ) (x y : V) : ℂ := if x = y then 0 else K x y
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
@@ -472,8 +487,8 @@ private theorem norm_sub_le_mul_rpow (h : HasStandardKernel T K C δ) {x y y' : 
   exact ⟨(le_add_of_nonneg_right (norm_nonneg _)).trans hle,
     (le_add_of_nonneg_left (norm_nonneg _)).trans hle⟩
 
-/-- **Hörmander's condition.** A standard kernel satisfies Hörmander's integral condition, with a
-bound depending only on `C`, `δ` and `V`. -/
+/-- *Hörmander's condition.* A standard kernel satisfies Hörmander's integral condition, with a
+bound depending only on {lean}`C`, {lean}`δ` and {lean}`V`. -/
 theorem setLIntegral_enorm_sub_le (h : HasStandardKernel T K C δ) (y y' : V) :
     ∫⁻ x in {x | 2 * dist y y' < dist x y'}, ‖K x y - K x y'‖ₑ ≤
       C * volume (ball (0 : V) 1) *
@@ -482,9 +497,10 @@ theorem setLIntegral_enorm_sub_le (h : HasStandardKernel T K C δ) (y y' : V) :
     (fun r hr ↦ by rw [Measure.addHaar_closedBall _ _ hr.le, Real.rpow_natCast, mul_comm])
     h.exponent_pos fun _ hx ↦ (h.norm_sub_le_mul_rpow hx).1
 
-/-- **Hörmander's condition in the first variable.** A standard kernel satisfies Hörmander's
-integral condition in its first variable, `∫_{dist y x' > 2 dist x x'} ‖K x y - K x' y‖ dy ≤ B`,
-with the bound `B` of `TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`. -/
+/-- *Hörmander's condition in the first variable.* A standard kernel satisfies Hörmander's integral
+condition in its first variable,
+$`\int_{\operatorname{dist} y x' > 2 \operatorname{dist} x x'} \|K x y - K x' y\| dy \le B`, with
+the bound $`B` of {name}`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`. -/
 theorem setLIntegral_enorm_sub_left_le (h : HasStandardKernel T K C δ) (x x' : V) :
     ∫⁻ y in {y | 2 * dist x x' < dist y x'}, ‖K x y - K x' y‖ₑ ≤
       C * volume (ball (0 : V) 1) *
@@ -494,8 +510,8 @@ theorem setLIntegral_enorm_sub_left_le (h : HasStandardKernel T K C δ) (x x' : 
     h.exponent_pos fun _ hy ↦ (h.norm_sub_le_mul_rpow hy).2
 
 variable (V C δ) in
-/-- The bound in Hörmander's condition (`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`) is
-finite. -/
+/-- The bound in Hörmander's condition ({name}`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`)
+is finite. -/
 theorem coe_mul_volume_ball_mul_ofReal_ne_top :
     C * volume (ball (0 : V) 1) *
       ENNReal.ofReal (2 ^ (Module.finrank ℝ V : ℝ) / (2 ^ δ - 1)) ≠ ∞ :=
@@ -507,9 +523,10 @@ section OpKernel
 variable {𝕜 : Type*} [RCLike 𝕜] [NormedAlgebra 𝕜 ℂ] [NormedSpace 𝕜 F] [IsScalarTower 𝕜 ℂ F]
 
 variable (F 𝕜) in
-/-- The kernel as a `𝕜`-linear operator-valued kernel `v ↦ K x y • v`, set to `0` on the
-diagonal. For `𝕜 = ℝ` it is in the form taken by the real Calderón–Zygmund theorems, and for
-`𝕜 = ℂ` in the form taken by `ContinuousLinearMap.ae_adjoint_apply_eq_integral`. -/
+/-- The kernel as a {lean}`𝕜`-linear operator-valued kernel $`v \mapsto K x y \cdot v`, set to $`0`
+on the diagonal. For $`\mathbb{k} = \mathbb{R}` it is in the form taken by the real Calderón–Zygmund
+theorems, and for $`\mathbb{k} = \mathbb{C}` in the form taken by
+{name}`ContinuousLinearMap.ae_adjoint_apply_eq_integral`. -/
 private def opKernel (K : V → V → ℂ) (x y : V) : F →L[𝕜] F :=
   ContinuousLinearMap.lsmul 𝕜 ℂ (offDiag K x y)
 
@@ -528,7 +545,7 @@ private theorem norm_opKernel_sub_le {x y y' : V} (hy : 2 * dist y y' < dist x y
   rw [opKernel, opKernel, ← map_sub, offDiag_sub_offDiag hy]
   exact ContinuousLinearMap.opNorm_lsmul_apply_le _
 
-/-- Hörmander's condition (`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`) for the
+/-- Hörmander's condition ({name}`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_le`) for the
 operator-valued kernel. -/
 private theorem setLIntegral_enorm_opKernel_sub_le (h : HasStandardKernel T K C δ) (y y' : V) :
     ∫⁻ x in {x | 2 * dist y y' < dist x y'}, ‖opKernel F 𝕜 K x y - opKernel F 𝕜 K x y'‖ₑ ≤
@@ -546,8 +563,8 @@ private theorem ae_apply_eq_integral_opKernel (h : HasStandardKernel T K C δ)
   rw [hx hxs, ← integral_offDiag_smul K hf hxs]
   simp [opKernel]
 
-/-- `ae_apply_eq_integral_opKernel` for the realification `T.restrictScalars ℝ`, the operator
-taken by the real Calderón–Zygmund theorems. -/
+/-- {name}`ae_apply_eq_integral_opKernel` for the realification {lean}`T.restrictScalars ℝ`, the
+operator taken by the real Calderón–Zygmund theorems. -/
 private theorem ae_restrictScalars_apply_eq_integral_opKernel (h : HasStandardKernel T K C δ)
     (f : Lp F 2 (volume : Measure V)) (s : Set V) (hs : IsCompact s)
     (hf : ∀ᵐ x, x ∉ s → f x = 0) :
@@ -565,7 +582,7 @@ variable [CompleteSpace F]
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
   [BorelSpace V] in
 /-- The adjoint of the operator kernel is the operator kernel of the conjugate transposed kernel
-`(x, y) ↦ conj (K y x)`. -/
+$`(x, y) \mapsto \overline{K(y, x)}`. -/
 private theorem adjoint_opKernel (x y : V) :
     ContinuousLinearMap.adjoint (opKernel F ℂ K x y) =
       opKernel F ℂ (fun x y ↦ conj (K y x)) y x := by
@@ -577,9 +594,9 @@ private theorem adjoint_opKernel (x y : V) :
     simp [opKernel, offDiag_of_ne hxy, offDiag_of_ne (Ne.symm hxy), hid, map_smulₛₗ,
       ContinuousLinearMap.adjoint_id]
 
-/-- **Calderón–Zygmund operators are closed under adjoints.** The adjoint of a Calderón–Zygmund
-operator with kernel `K` is a Calderón–Zygmund operator with the conjugate transposed kernel
-`(x, y) ↦ conj (K y x)`, with the same constants. -/
+/-- *Calderón–Zygmund operators are closed under adjoints.* The adjoint of a Calderón–Zygmund
+operator with kernel {lean}`K` is a Calderón–Zygmund operator with the conjugate transposed kernel
+$`(x, y) \mapsto \overline{K(y, x)}`, with the same constants. -/
 theorem adjoint (h : HasStandardKernel T K C δ) :
     HasStandardKernel (ContinuousLinearMap.adjoint T) (fun x y ↦ conj (K y x)) C δ where
   exponent_pos := h.exponent_pos
@@ -598,11 +615,12 @@ theorem adjoint (h : HasStandardKernel T K C δ) :
     rw [← integral_offDiag_smul (fun x y ↦ conj (K y x)) hg hxs]
     simp [opKernel]
 
-/-- **Calderón–Zygmund operators are of weak type `(1, 1)`, uniformly.** Given `C`, `δ` and `M`,
-there is a constant `A` with `t · |{x | ‖T f x‖ > t}| ≤ A ‖f‖₁` for every `f ∈ L²` and every `t`,
-whenever `T` is a Calderón–Zygmund operator with constant `C`, exponent `δ` and `‖T‖ ≤ M`. So `A`
-depends only on `C`, `δ`, `M` and the dimension of `V`, and the bound holds uniformly over families
-of operators. -/
+/-- *Calderón–Zygmund operators are of weak type $`(1, 1)`, uniformly.* Given {lean}`C`, {lean}`δ`
+and {lean}`M`, there is a constant $`A` with $`t \cdot |\{x \mid \|T f(x)\| > t\}| \le A \|f\|_1`
+for every $`f \in L^2` and every $`t`, whenever $`T` is a Calderón–Zygmund operator with constant
+{lean}`C`, exponent {lean}`δ` and $`\|T\| \le M`. So $`A` depends only on {lean}`C`, {lean}`δ`,
+{lean}`M` and the dimension of {lean}`V`, and the bound holds uniformly over families of operators.
+-/
 theorem _root_.TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel (C : ℝ≥0) (δ M : ℝ) :
     ∃ A : ℝ≥0, ∀ (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
       (K : V → V → ℂ), ‖T‖ ≤ M → HasStandardKernel T K C δ →
@@ -621,23 +639,24 @@ theorem _root_.TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel (C : �
       h.stronglyMeasurable_opKernel h.setLIntegral_enorm_opKernel_sub_le
       h.ae_restrictScalars_apply_eq_integral_opKernel f t
 
-/-- **Calderón–Zygmund operators are of weak type `(1, 1)`**: there is a constant `A` with
-`t · |{x | ‖T f x‖ > t}| ≤ A ‖f‖₁` for every `f ∈ L²` and every `t`. A Calderón–Zygmund operator
-need not be bounded on `L¹`, and this is the substitute at the endpoint. The constant depends only
-on `C`, `δ`, `‖T‖` and the dimension of `V`
-(`TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel`). -/
+/-- *Calderón–Zygmund operators are of weak type $`(1, 1)`*: there is a constant $`A` with
+$`t \cdot |\{x \mid \|T f(x)\| > t\}| \le A \|f\|_1` for every $`f \in L^2` and every $`t`. A
+Calderón–Zygmund operator need not be bounded on $`L^1`, and this is the substitute at the endpoint.
+The constant depends only on {lean}`C`, {lean}`δ`, $`\|T\|` and the dimension of {lean}`V`
+({name}`TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel`). -/
 theorem exists_mul_volume_lt_enorm_le (h : HasStandardKernel T K C δ) :
     ∃ A : ℝ≥0, ∀ (f : Lp F 2 (volume : Measure V)) (t : ℝ≥0∞),
       t * volume {x | t < ‖T f x‖ₑ} ≤ A * eLpNorm f 1 volume :=
   let ⟨A, hA⟩ := exists_mul_volume_lt_enorm_le_of_hasStandardKernel (V := V) (F := F) C δ ‖T‖
   ⟨A, hA T K le_rfl h⟩
 
-/-- **Calderón–Zygmund operators are bounded on `Lᵖ`, uniformly**, for `1 < p < ∞`. Given `C`, `δ`
-and `M`, there is a constant `A` with `‖T f‖_p ≤ A ‖f‖_p` for every `f ∈ L²`, whenever `T` is a
-Calderón–Zygmund operator with constant `C`, exponent `δ` and `‖T‖ ≤ M`. So `A` depends only on
-`p`, `C`, `δ`, `M` and the dimension of `V`, and the bound holds uniformly over families of
-operators. The adjoint of `T` is a Calderón–Zygmund operator with the same constants
-(`TauCeti.HasStandardKernel.adjoint`), which gives the range `p > 2` by duality. -/
+/-- *Calderón–Zygmund operators are bounded on $`L^p`, uniformly*, for $`1 < p < \infty`. Given
+{lean}`C`, {lean}`δ` and {lean}`M`, there is a constant $`A` with $`\|T f\|_p \le A \|f\|_p` for
+every $`f \in L^2`, whenever $`T` is a Calderón–Zygmund operator with constant {lean}`C`, exponent
+{lean}`δ` and $`\|T\| \le M`. So $`A` depends only on {lean}`p`, {lean}`C`, {lean}`δ`, {lean}`M` and
+the dimension of {lean}`V`, and the bound holds uniformly over families of operators. The adjoint of
+$`T` is a Calderón–Zygmund operator with the same constants
+({name}`TauCeti.HasStandardKernel.adjoint`), which gives the range $`p > 2` by duality. -/
 theorem _root_.TauCeti.exists_eLpNorm_le_of_hasStandardKernel (C : ℝ≥0) (δ M : ℝ) {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ A : ℝ≥0, ∀ (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -662,9 +681,10 @@ theorem _root_.TauCeti.exists_eLpNorm_le_of_hasStandardKernel (C : ℝ≥0) (δ 
         rw [L2.adjoint_restrictScalars]
         exact h'.ae_restrictScalars_apply_eq_integral_opKernel f s hs hf) f
 
-/-- **Calderón–Zygmund operators are bounded on `Lᵖ`** for `1 < p < ∞`: there is a constant `A`
-with `‖T f‖_p ≤ A ‖f‖_p` for every `f ∈ L²`. The constant depends only on `p`, `C`, `δ`, `‖T‖` and
-the dimension of `V` (`TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). -/
+/-- *Calderón–Zygmund operators are bounded on $`L^p`* for $`1 < p < \infty`: there is a constant
+$`A` with $`\|T f\|_p \le A \|f\|_p` for every $`f \in L^2`. The constant depends only on {lean}`p`,
+{lean}`C`, {lean}`δ`, $`\|T\|` and the dimension of {lean}`V`
+({name}`TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). -/
 theorem exists_eLpNorm_le (h : HasStandardKernel T K C δ) {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ A : ℝ≥0, ∀ f : Lp F 2 (volume : Measure V),
@@ -674,20 +694,21 @@ theorem exists_eLpNorm_le (h : HasStandardKernel T K C δ) {p : ℝ≥0∞} (hp 
 
 /-! ### The Coifman–Rochberg–Weiss theorem
 
-For `b` of bounded mean oscillation, the commutator `[b, T] f = b T f - T (b f)` of a
-Calderón–Zygmund operator is bounded on `Lᵖ` for `1 < p < ∞`, although multiplication by `b` need
-not be. This is the commutator theorem on `V`
-(`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`), whose hypotheses a standard kernel
+For $`b` of bounded mean oscillation, the commutator $`[b, T] f = b \, T f - T(b f)` of a
+Calderón–Zygmund operator is bounded on $`L^p` for $`1 < p < \infty`, although multiplication by
+$`b` need not be. This is the commutator theorem on $`V`
+({name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`), whose hypotheses a standard kernel
 supplies: the size estimate is a field of the structure, the smoothness estimate in the first
-variable is half of the field `TauCeti.HasStandardKernel.norm_sub_add_norm_sub_le`, the kernel
-represents `T` on every ball on which the argument vanishes
-(`TauCeti.HasStandardKernel.ae_apply_eq_integral_of_isOpen`), and `T` is bounded in the `Lˢ` and
-`Lᵖ` norms for any `1 < s < p` (`TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). As there, the
-constants depend only on `p`, `C`, `δ`, a bound for `‖T‖` and the dimension of `V`. -/
+variable is half of the field {forward}`TauCeti.HasStandardKernel.norm_sub_add_norm_sub_le`, the
+kernel represents $`T` on every ball on which the argument vanishes
+({forward}`TauCeti.HasStandardKernel.ae_apply_eq_integral_of_isOpen`), and $`T` is bounded in the
+$`L^s` and $`L^p` norms for any $`1 < s < p`
+({forward}`TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). As there, the constants depend only on
+$`p`, $`C`, $`\delta`, a bound for $`\|T\|` and the dimension of $`V`. -/
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
   [CompleteSpace F] in
-/-- The first-variable counterpart of `norm_opKernel_sub_le`. -/
+/-- The first-variable counterpart of {name}`norm_opKernel_sub_le`. -/
 private theorem norm_opKernel_sub_left_le {x x' y : V} (hy : 2 * dist x x' < dist y x') :
     ‖opKernel F ℝ K x y - opKernel F ℝ K x' y‖ ≤ ‖K x y - K x' y‖ := by
   have hd := dist_nonneg (x := x) (y := x')
@@ -702,8 +723,8 @@ private theorem norm_opKernel_sub_left_le {x x' y : V} (hy : 2 * dist x x' < dis
   exact ContinuousLinearMap.opNorm_lsmul_apply_le _
 
 omit [CompleteSpace F] in
-/-- `TauCeti.HasStandardKernel.ae_apply_eq_integral_of_isOpen` for the realification
-`T.restrictScalars ℝ` and the operator-valued kernel. -/
+/-- {name}`TauCeti.HasStandardKernel.ae_apply_eq_integral_of_isOpen` for the realification
+{lean}`T.restrictScalars ℝ` and the operator-valued kernel. -/
 private theorem ae_restrictScalars_apply_eq_integral_opKernel_of_isOpen
     (h : HasStandardKernel T K C δ) (f : Lp F 2 (volume : Measure V)) {U : Set V}
     (hU : IsOpen U) (hf : ∀ᵐ y, y ∈ U → f y = 0) :
@@ -715,9 +736,10 @@ private theorem ae_restrictScalars_apply_eq_integral_opKernel_of_isOpen
     ← integral_offDiag_smul K hf' (notMem_compl_iff.2 hxU)]
   simp [opKernel]
 
-/-- The hypotheses of the commutator theorems on `V` for the realification `T.restrictScalars ℝ`
-and the operator-valued kernel: measurability, the size estimate, the smoothness estimate in the
-first variable, and the representation on balls on which the argument vanishes. -/
+/-- The hypotheses of the commutator theorems on {lean}`V` for the realification
+{lean}`T.restrictScalars ℝ` and the operator-valued kernel: measurability, the size estimate, the
+smoothness estimate in the first variable, and the representation on balls on which the argument
+vanishes. -/
 private theorem commutator_hyps (h : HasStandardKernel T K C δ) :
     (∀ x, AEStronglyMeasurable (opKernel F ℝ K x) volume) ∧
     (∀ x y, x ≠ y → ‖opKernel F ℝ K x y‖ ≤ C * dist x y ^ (-(Module.finrank ℝ V : ℝ))) ∧
@@ -732,12 +754,13 @@ private theorem commutator_hyps (h : HasStandardKernel T K C δ) :
       simpa only [← map_sub, RCLike.norm_conj] using (h.adjoint.norm_sub_le_mul_rpow hy).1,
     fun u y ρ hu ↦ h.ae_restrictScalars_apply_eq_integral_opKernel_of_isOpen u isOpen_ball hu⟩
 
-/-- The bounds on `T` taken by the commutator theorems on `V`. Unless `δ ≤ 0`, when there is no
-Calderón–Zygmund operator, there is an auxiliary exponent `1 ≤ s < p` such that every
-Calderón–Zygmund operator with constant `C`, exponent `δ` and `‖T‖ ≤ M` is bounded in the `Lˢ` and
-`Lᵖ` norms with constants independent of `T`
-(`TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). The exponents are written as
-`ENNReal.ofReal s` and `ENNReal.ofReal p.toReal`, as the commutator theorems on `V` take them. -/
+/-- The bounds on $`T` taken by the commutator theorems on {lean}`V`. Unless $`\delta \le 0`, when
+there is no Calderón–Zygmund operator, there is an auxiliary exponent $`1 \le s < p` such that every
+Calderón–Zygmund operator with constant {lean}`C`, exponent {lean}`δ` and $`\|T\| \le M` is bounded
+in the $`L^s` and $`L^p` norms with constants independent of $`T`
+({name}`TauCeti.exists_eLpNorm_le_of_hasStandardKernel`). The exponents are written as
+{forward_lean}`ENNReal.ofReal s` and {lean}`ENNReal.ofReal p.toReal`, as the commutator theorems on
+{lean}`V` take them. -/
 private theorem commutator_bounds (C : ℝ≥0) (δ M : ℝ) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     δ ≤ 0 ∨ 0 < δ ∧ ∃ s : ℝ, 1 ≤ s ∧ s < p.toReal ∧ ∃ A Aₚ : ℝ≥0,
       ∀ (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V)) (K : V → V → ℂ),
@@ -756,15 +779,17 @@ private theorem commutator_bounds (C : ℝ≥0) (δ M : ℝ) {p : ℝ≥0∞} (h
   rw [ENNReal.ofReal_toReal hp_top]
   exact ⟨s, hs.le, hsp, A, Aₚ, fun T K hT h ↦ ⟨hA T K hT h, hAₚ T K hT h⟩⟩
 
-/-- **The Coifman–Rochberg–Weiss theorem for Calderón–Zygmund operators, uniformly.** Let
-`1 < p < ∞`. Given `C`, `δ` and `M`, there is a constant `A` with the following property. Let `T`
-be a Calderón–Zygmund operator with constant `C`, exponent `δ` and `‖T‖ ≤ M`, let `b : V → ℝ` be
-almost everywhere strongly measurable with `‖b‖_{BMO} ≤ N`, and let `f, g ∈ L²` with `g = b f`.
-Then the commutator `[b, T] f = b T f - T g` satisfies
+/-- *The Coifman–Rochberg–Weiss theorem for Calderón–Zygmund operators, uniformly.* Let
+$`1 < p < \infty`. Given {lean}`C`, {lean}`δ` and {lean}`M`, there is a constant $`A` with the
+following property. Let $`T` be a Calderón–Zygmund operator with constant {lean}`C`, exponent
+{lean}`δ` and $`\|T\| \le M`, let $`b : V \to \mathbb{R}` be almost everywhere strongly measurable
+with $`\|b\|_{\mathrm{BMO}} \le N`, and let $`f, g \in L^2` with $`g = b f`. Then the commutator
+$`[b, T] f = b \, T f - T g` satisfies
 
-`‖[b, T] f‖_p ≤ A N ‖f‖_p`.
+$`\|[b, T] f\|_p \le A N \|f\|_p`.
 
-So `A` depends only on `p`, `C`, `δ`, `M` and the dimension of `V`. -/
+So $`A` depends only on {lean}`p`, {lean}`C`, {lean}`δ`, {lean}`M` and the dimension of {lean}`V`.
+-/
 theorem _root_.TauCeti.exists_eLpNorm_smul_sub_le_of_hasStandardKernel (C : ℝ≥0) (δ M : ℝ)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ A : ℝ≥0, ∀ (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -783,15 +808,15 @@ theorem _root_.TauCeti.exists_eLpNorm_smul_sub_le_of_hasStandardKernel (C : ℝ�
   simpa only [ContinuousLinearMap.coe_restrictScalars', ENNReal.ofReal_toReal hp_top] using
     hA' (T.restrictScalars ℝ) h₁ h₂ h₃ h₄ hs hp hb hN f g hg
 
-/-- **The Coifman–Rochberg–Weiss theorem for Calderón–Zygmund operators.** Let `1 < p < ∞`. There
-is a constant `A` with the following property. Let `b : V → ℝ` be almost everywhere strongly
-measurable with `‖b‖_{BMO} ≤ N`, and let `f, g ∈ L²` with `g = b f`. Then the commutator
-`[b, T] f = b T f - T g` satisfies
+/-- *The Coifman–Rochberg–Weiss theorem for Calderón–Zygmund operators.* Let $`1 < p < \infty`.
+There is a constant $`A` with the following property. Let $`b : V \to \mathbb{R}` be almost
+everywhere strongly measurable with $`\|b\|_{\mathrm{BMO}} \le N`, and let $`f, g \in L^2` with
+$`g = b f`. Then the commutator $`[b, T] f = b \, T f - T g` satisfies
 
-`‖[b, T] f‖_p ≤ A N ‖f‖_p`.
+$`\|[b, T] f\|_p \le A N \|f\|_p`.
 
-The constant depends only on `p`, `C`, `δ`, `‖T‖` and the dimension of `V`
-(`TauCeti.exists_eLpNorm_smul_sub_le_of_hasStandardKernel`). -/
+The constant depends only on {lean}`p`, {lean}`C`, {lean}`δ`, $`\|T\|` and the dimension of
+{lean}`V` ({name}`TauCeti.exists_eLpNorm_smul_sub_le_of_hasStandardKernel`). -/
 theorem exists_eLpNorm_smul_sub_le (h : HasStandardKernel T K C δ) {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ A : ℝ≥0, ∀ {b : V → ℝ} {N : ℝ≥0}, AEStronglyMeasurable b volume →
@@ -802,16 +827,18 @@ theorem exists_eLpNorm_smul_sub_le (h : HasStandardKernel T K C δ) {p : ℝ≥0
     hp_top
   ⟨A, hA T K le_rfl h⟩
 
-/-- **The commutator of a Calderón–Zygmund operator is bounded on `Lᵖ`, uniformly.** Let
-`1 < p < ∞`. Given `C`, `δ` and `M`, there is a constant `A` with the following property. Let `T`
-be a Calderón–Zygmund operator with constant `C`, exponent `δ` and `‖T‖ ≤ M`, and let `b : V → ℝ`
-be almost everywhere strongly measurable with `‖b‖_{BMO} ≤ N`. Then the commutator
-`[b, T] f = b T f - T (b f)` extends to a bounded complex-linear operator `S` on `Lᵖ(V, F)` with
+/-- *The commutator of a Calderón–Zygmund operator is bounded on $`L^p`, uniformly.* Let
+$`1 < p < \infty`. Given {lean}`C`, {lean}`δ` and {lean}`M`, there is a constant $`A` with the
+following property. Let $`T` be a Calderón–Zygmund operator with constant {lean}`C`, exponent
+{lean}`δ` and $`\|T\| \le M`, and let $`b : V \to \mathbb{R}` be almost everywhere strongly
+measurable with $`\|b\|_{\mathrm{BMO}} \le N`. Then the commutator $`[b, T] f = b \, T f - T(b f)`
+extends to a bounded complex-linear operator $`S` on $`L^p(V, F)` with
 
-`‖S‖ ≤ A N`,
+$`\|S\| \le A N`,
 
-in the sense that `S f = b T f - T g` for all `f, g ∈ L²` with `f ∈ Lᵖ` and `g = b f`. These `f`
-are dense in `Lᵖ`, so `S` is the only bounded operator on `Lᵖ` with this property. -/
+in the sense that $`S f = b \, T f - T g` for all $`f, g \in L^2` with $`f \in L^p` and $`g = b f`.
+These $`f` are dense in $`L^p`, so $`S` is the only bounded operator on $`L^p` with this property.
+-/
 theorem _root_.TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_hasStandardKernel
     (C : ℝ≥0) (δ M : ℝ) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ A : ℝ≥0, ∀ (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -837,13 +864,14 @@ theorem _root_.TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_hasSta
         simpa only [Complex.coe_smul, ENNReal.coe_mul] using
           hA T K hT h hb hN f g (by simpa only [Complex.coe_smul] using hg)
 
-/-- **The commutator of a Calderón–Zygmund operator is bounded on `Lᵖ`.** Let `1 < p < ∞`. There is
-a constant `A` with the following property. For `b : V → ℝ` almost everywhere strongly measurable
-with `‖b‖_{BMO} ≤ N`, the commutator `[b, T] f = b T f - T (b f)` extends to a bounded
-complex-linear operator `S` on `Lᵖ(V, F)` with `‖S‖ ≤ A N`, in the sense that `S f = b T f - T g`
-for all `f, g ∈ L²` with `f ∈ Lᵖ` and `g = b f`, and `S` is the only bounded operator with this
-property. The constant depends only on `p`, `C`, `δ`, `‖T‖` and the dimension of `V`
-(`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_hasStandardKernel`). -/
+/-- *The commutator of a Calderón–Zygmund operator is bounded on $`L^p`.* Let $`1 < p < \infty`.
+There is a constant $`A` with the following property. For $`b : V \to \mathbb{R}` almost everywhere
+strongly measurable with $`\|b\|_{\mathrm{BMO}} \le N`, the commutator
+$`[b, T] f = b \, T f - T(b f)` extends to a bounded complex-linear operator $`S` on $`L^p(V, F)`
+with $`\|S\| \le A N`, in the sense that $`S f = b \, T f - T g` for all $`f, g \in L^2` with
+$`f \in L^p` and $`g = b f`, and $`S` is the only bounded operator with this property. The constant
+depends only on {lean}`p`, {lean}`C`, {lean}`δ`, $`\|T\|` and the dimension of {lean}`V`
+({name}`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_hasStandardKernel`). -/
 theorem exists_continuousLinearMap_apply_ae_eq_smul_sub (h : HasStandardKernel T K C δ)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ A : ℝ≥0, ∀ {b : V → ℝ} {N : ℝ≥0}, AEStronglyMeasurable b volume →
@@ -860,16 +888,18 @@ theorem exists_continuousLinearMap_apply_ae_eq_smul_sub (h : HasStandardKernel T
     (F := F) C δ ‖T‖ hp hp_top
   ⟨A, hA T K le_rfl h⟩
 
-/-- **The small-radius commutator estimate for Calderón–Zygmund operators, uniformly.** Let
-`1 < p < ∞`. Given `C`, `δ` and `M`, there is a constant `A` with the following property. Let `T`
-be a Calderón–Zygmund operator with constant `C`, exponent `δ` and `‖T‖ ≤ M` on the
-`n`-dimensional space `V`. Then for every locally integrable `b : V → ℝ`, every ball
-`B = B(x₀, r)` and all `f, g ∈ L²` with `f` vanishing off `B` and `g = b f`,
+/-- *The small-radius commutator estimate for Calderón–Zygmund operators, uniformly.* Let
+$`1 < p < \infty`. Given {lean}`C`, {lean}`δ` and {lean}`M`, there is a constant $`A` with the
+following property. Let $`T` be a Calderón–Zygmund operator with constant {lean}`C`, exponent
+{lean}`δ` and $`\|T\| \le M` on the $`n`-dimensional space {lean}`V`. Then for every locally
+integrable $`b : V \to \mathbb{R}`, every ball $`B = B(x_0, r)` and all $`f, g \in L^2` with $`f`
+vanishing off $`B` and $`g = b f`,
 
-`‖[b, T] f‖_{Lᵖ(B)} = ‖b T f - T g‖_{Lᵖ(B)} ≤ A η_b(r) ‖f‖_p`,
+$`\|[b, T] f\|_{L^p(B)} = \|b T f - T g\|_{L^p(B)} \le A \eta_b(r) \|f\|_p`,
 
-where `η_b` is the VMO modulus of `b`, bounded here by `N`. For `b` of vanishing mean oscillation
-the commutator is therefore small on small balls, uniformly in their centre and in the operator. -/
+where $`\eta_b` is the VMO modulus of $`b`, bounded here by $`N`. For $`b` of vanishing mean
+oscillation the commutator is therefore small on small balls, uniformly in their centre and in the
+operator. -/
 theorem
     _root_.TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_hasStandardKernel_of_vmoModulus_le
     (C : ℝ≥0) (δ M : ℝ) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
@@ -891,16 +921,16 @@ theorem
   simpa only [ContinuousLinearMap.coe_restrictScalars', ENNReal.ofReal_toReal hp_top] using
     hA' (T.restrictScalars ℝ) h₁ h₂ h₃ h₄ hs hp hb x₀ r hN f g hf hg
 
-/-- **The small-radius commutator estimate for Calderón–Zygmund operators.** Let `1 < p < ∞`.
-There is a constant `A` with the following property. For every locally integrable `b : V → ℝ`,
-every ball `B = B(x₀, r)` of the `n`-dimensional space `V` and all `f, g ∈ L²` with `f` vanishing
-off `B` and `g = b f`,
+/-- *The small-radius commutator estimate for Calderón–Zygmund operators.* Let $`1 < p < \infty`.
+There is a constant $`A` with the following property. For every locally integrable
+$`b : V \to \mathbb{R}`, every ball $`B = B(x_0, r)` of the $`n`-dimensional space {lean}`V` and all
+$`f, g \in L^2` with $`f` vanishing off $`B` and $`g = b f`,
 
-`‖[b, T] f‖_{Lᵖ(B)} = ‖b T f - T g‖_{Lᵖ(B)} ≤ A η_b(r) ‖f‖_p`,
+$`\|[b, T] f\|_{L^p(B)} = \|b T f - T g\|_{L^p(B)} \le A \eta_b(r) \|f\|_p`,
 
-where `η_b` is the VMO modulus of `b`, bounded here by `N`. The constant depends only on `p`, `C`,
-`δ`, `‖T‖` and the dimension of `V`
-(`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_hasStandardKernel_of_vmoModulus_le`). -/
+where $`\eta_b` is the VMO modulus of $`b`, bounded here by $`N`. The constant depends only on
+{lean}`p`, {lean}`C`, {lean}`δ`, $`\|T\|` and the dimension of {lean}`V`
+({name}`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_hasStandardKernel_of_vmoModulus_le`). -/
 theorem exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le (h : HasStandardKernel T K C δ)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ A : ℝ≥0, ∀ {b : V → ℝ} {N : ℝ≥0}, LocallyIntegrable b volume → ∀ (x₀ : V) (r : ℝ),
@@ -915,7 +945,7 @@ theorem exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le (h : HasStanda
 
 end HasStandardKernel
 
-/-- The identity is a Calderón–Zygmund operator, with the kernel `0`. -/
+/-- The identity is a Calderón–Zygmund operator, with the kernel $`0`. -/
 theorem hasStandardKernel_id (C : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     HasStandardKernel (ContinuousLinearMap.id ℂ (Lp F 2 (volume : Measure V))) 0 C δ where
   exponent_pos := hδ
@@ -929,7 +959,7 @@ theorem hasStandardKernel_id (C : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     filter_upwards [hf] with x hx hxs
     simp [hx hxs]
 
-/-- The zero operator is a Calderón–Zygmund operator, with the kernel `0`. -/
+/-- The zero operator is a Calderón–Zygmund operator, with the kernel $`0`. -/
 theorem hasStandardKernel_zero (C : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     HasStandardKernel (0 : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V)) 0 C δ
     where
@@ -944,8 +974,8 @@ theorem hasStandardKernel_zero (C : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
 
 /-! ### Lower bounds for the constants -/
 
-/-- For `0 < M`, the multiple `M • id` of the identity on `L²(V, F)` is a Calderón–Zygmund operator
-with the kernel `0`, any constant and norm at most `M`. -/
+/-- For $`0 < M`, the multiple $`M \cdot id` of the identity on $`L^2(V, F)` is a Calderón–Zygmund
+operator with the kernel $`0`, any constant and norm at most {lean}`M`. -/
 private theorem norm_le_and_hasStandardKernel_smul_id (C : ℝ≥0) {δ M : ℝ} (hδ : 0 < δ)
     (hM : 0 < M) :
     ‖(M : ℂ) • ContinuousLinearMap.id ℂ (Lp F 2 (volume : Measure V))‖ ≤ M ∧
@@ -959,7 +989,7 @@ private theorem norm_le_and_hasStandardKernel_smul_id (C : ℝ≥0) {δ M : ℝ}
     rwa [mul_div_cancel₀ _ (nnNorm_ne_zero_iff.2 (by exact_mod_cast hM.ne')), smul_zero] at hK
 
 omit [InnerProductSpace ℂ F] in
-/-- The `Lᵖ` norm of `c 1_B` for the unit ball `B`, the test function for the lower bounds. -/
+/-- The $`L^p` norm of $`c 1_B` for the unit ball $`B`, the test function for the lower bounds. -/
 private theorem eLpNorm_indicatorConstLp_ball (c : F) (hs : volume (ball (0 : V) 1) ≠ ∞)
     {p : ℝ≥0∞} (hp : p ≠ 0) :
     eLpNorm (indicatorConstLp 2 measurableSet_ball hs c) p volume =
@@ -967,7 +997,8 @@ private theorem eLpNorm_indicatorConstLp_ball (c : F) (hs : volume (ball (0 : V)
   rw [eLpNorm_congr_ae indicatorConstLp_coeFn, eLpNorm_indicator_const'
     measurableSet_ball.nullMeasurableSet (measure_ball_pos volume 0 one_pos).ne' hp]
 
-/-- Cancelling a nonzero finite factor `a` from `‖M‖ₑ a ≤ A a` gives `M ≤ A`. -/
+/-- Cancelling a nonzero finite factor {lean}`a` from {lean}`‖(M : ℂ)‖ₑ * a ≤ A * a` gives
+$`M \le A`. -/
 private theorem le_of_enorm_mul_le_mul {M : ℝ} (hM : 0 ≤ M) {A : ℝ≥0} {a : ℝ≥0∞} (ha0 : a ≠ 0)
     (ha : a ≠ ∞) (h : ‖(M : ℂ)‖ₑ * a ≤ A * a) : M ≤ A := by
   have h := (ENNReal.mul_le_mul_iff_left ha0 ha).1 h
@@ -975,12 +1006,13 @@ private theorem le_of_enorm_mul_le_mul {M : ℝ} (hM : 0 ≤ M) {A : ℝ≥0} {a
     ENNReal.ofReal_le_ofReal_iff A.coe_nonneg] at h
   exact h
 
-/-- **The constants of the Calderón–Zygmund theorem in `Lᵖ` are at least the `L²` bound.** If `A`
-satisfies `‖T f‖_p ≤ A ‖f‖_p` for every `f ∈ L²` and every Calderón–Zygmund operator `T` with
-constant `C`, exponent `δ` and `‖T‖ ≤ M`, as the constant of
-`TauCeti.exists_eLpNorm_le_of_hasStandardKernel` does, then `M ≤ A`. The multiple `M • id` of the
-identity, with the kernel `0`, is one of these operators, and it multiplies every `Lᵖ` norm by `M`.
-In particular `1 ≤ A` once `1 ≤ M`, the case that admits the identity itself. -/
+/-- *The constants of the Calderón–Zygmund theorem in $`L^p` are at least the $`L^2` bound.* If
+{lean}`A` satisfies $`\|T f\|_p \le A \|f\|_p` for every $`f \in L^2` and every Calderón–Zygmund
+operator $`T` with constant {lean}`C`, exponent {lean}`δ` and $`\|T\| \le M`, as the constant of
+{name}`TauCeti.exists_eLpNorm_le_of_hasStandardKernel` does, then $`M \le A`. The multiple
+$`M \cdot id` of the identity, with the kernel $`0`, is one of these operators, and it multiplies
+every $`L^p` norm by {lean}`M`. In particular $`1 \le A` once $`1 \le M`, the case that admits the
+identity itself. -/
 theorem le_of_forall_eLpNorm_le_of_hasStandardKernel [Nontrivial F] {C : ℝ≥0} {δ M : ℝ}
     (hδ : 0 < δ) {p : ℝ≥0∞} (hp : p ≠ 0) {A : ℝ≥0}
     (hA : ∀ (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -1006,13 +1038,14 @@ theorem le_of_forall_eLpNorm_le_of_hasStandardKernel [Nontrivial F] {C : ℝ≥0
     eLpNorm_const_smul] at key
   exact le_of_enorm_mul_le_mul hM.le hf0 hftop key
 
-/-- **The weak type `(1, 1)` constants of the Calderón–Zygmund theorem are at least the `L²`
-bound.** If `A` satisfies `t · |{x | ‖T f x‖ > t}| ≤ A ‖f‖₁` for every `f ∈ L²`, every `t` and every
-Calderón–Zygmund operator `T` with constant `C`, exponent `δ` and `‖T‖ ≤ M`, as the constant of
-`TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel` does, then `M ≤ A`. The multiple
-`M • id` of the identity, with the kernel `0`, is one of these operators, and for `f = c 1_B` on a
-ball `B` the level sets `{‖M f‖ > t}` with `t < M ‖c‖` are `B`. In particular `1 ≤ A` once
-`1 ≤ M`, the case that admits the identity itself. -/
+/-- *The weak type $`(1, 1)` constants of the Calderón–Zygmund theorem are at least the $`L^2`
+bound.* If {lean}`A` satisfies $`t \cdot |\{x \mid \|T f(x)\| > t\}| \le A \|f\|_1` for every
+$`f \in L^2`, every $`t` and every Calderón–Zygmund operator $`T` with constant {lean}`C`, exponent
+{lean}`δ` and $`\|T\| \le M`, as the constant of
+{name}`TauCeti.exists_mul_volume_lt_enorm_le_of_hasStandardKernel` does, then $`M \le A`. The
+multiple $`M \cdot id` of the identity, with the kernel $`0`, is one of these operators, and for
+$`f = c 1_B` on a ball $`B` the level sets $`\{\|M f\| > t\}` with $`t < M \|c\|` are $`B`. In
+particular $`1 \le A` once $`1 \le M`, the case that admits the identity itself. -/
 theorem le_of_forall_mul_volume_lt_enorm_le_of_hasStandardKernel [Nontrivial F] {C : ℝ≥0}
     {δ M : ℝ} (hδ : 0 < δ) {A : ℝ≥0}
     (hA : ∀ (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))

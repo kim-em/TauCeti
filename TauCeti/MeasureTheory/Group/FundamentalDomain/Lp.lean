@@ -11,43 +11,54 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` of a space tiled by a fundamental domain
+# $`L^p` of a space tiled by a fundamental domain
 
-Let a countable group `Γ` act measurably on `α`, preserving a measure `μ`, and let `D` be a
-fundamental domain for this action. The translates `γ⁻¹ • D` tile `α` up to null sets, so for
-`1 ≤ p < ∞` a function `f ∈ Lᵖ(α, μ)` is the same as the family of its translates `x ↦ f (γ • x)`
-restricted to `D`, and `‖f‖ ^ p = ∑ γ, ‖f (γ • ·)|_D‖ ^ p`. This file proves that this is an
+Let a countable group $`\Gamma` act measurably on $`\alpha`, preserving a measure $`\mu`, and let
+$`D` be a fundamental domain for this action. The translates $`\gamma^{-1} \cdot D` tile $`\alpha`
+up to null sets, so for $`1 \le p < \infty` a function $`f \in L^p(\alpha, \mu)` is the same as the
+family of its translates $`x \mapsto f (\gamma \cdot x)` restricted to $`D`, and
+$`\|f\|^p = \sum_{\gamma} \|f(\gamma \cdot \cdot)|_D\|^p`. This file proves that this is an
 isometric isomorphism
 
-`Lᵖ(α, μ; E) ≃ ℓᵖ(Γ, Lᵖ(D, μ; E))`, `f ↦ (γ ↦ f (γ • ·)|_D)`,
+$`L^p(\alpha, \mu; E) \simeq \ell^p(\Gamma, L^p(D, \mu; E))`,
+$`f \mapsto (\gamma \mapsto f (\gamma \cdot \cdot)|_D)`,
 
-together with its additive version for `IsAddFundamentalDomain`.
+together with its additive version for
+{name (full := MeasureTheory.IsAddFundamentalDomain)}`IsAddFundamentalDomain`.
 
-For a countable subgroup `Γ` of a group `G` carrying a right-invariant measure (for instance a
-right Haar measure), acting by right translation (the action of `Γᵐᵒᵖ`, `x ↦ x * γ`), and a
-fundamental domain `D` for it, this gives `L²(G) ≃ ℓ²(Γ, L²(D))`.
+For a countable subgroup $`\Gamma` of a group $`G` carrying a right-invariant measure (for instance
+a right Haar measure), acting by right translation (the action of $`\Gamma^{mop}`,
+$`x \mapsto x \cdot \gamma`), and a fundamental domain $`D` for it, this gives
+$`L^2(G) \simeq \mathcal{l}^2(\Gamma, L^2(D))`.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.restrictSMul 𝕜 p D γ`: the continuous linear map
-  `Lp E p μ →L[𝕜] Lp E p (μ.restrict D)`, `f ↦ f (γ • ·)|_D`.
-* `MeasureTheory.IsFundamentalDomain.lpEquiv 𝕜 h hp`: for a fundamental domain `D` and `p ≠ ∞`,
-  the linear isometry equivalence `Lp E p μ ≃ₗᵢ[𝕜] lp (fun _ : Γ ↦ Lp E p (μ.restrict D)) p`
-  whose `γ`-component is `MeasureTheory.Lp.restrictSMul 𝕜 p D γ`.
+* {forward}`MeasureTheory.Lp.restrictSMul` 𝕜 p D γ: the continuous linear map
+  from $`L^p(\alpha, \mu; E)` to $`L^p(D, \mu; E)`, $`f \mapsto f (\gamma \cdot \cdot)|_D`.
+* {forward}`MeasureTheory.IsFundamentalDomain.lpEquiv` 𝕜 h hp: for a fundamental domain $`D` and
+  $`p \ne \infty`, the linear isometry equivalence
+  between $`L^p(\alpha, \mu; E)` and $`\ell^p(\Gamma, L^p(D, \mu; E))` whose $`\gamma`-component is
+  {forward}`MeasureTheory.Lp.restrictSMul` 𝕜 p D γ.
 
 ## Main results
 
-* `MeasureTheory.IsFundamentalDomain.hasSum_norm_restrictSMul_rpow`:
-  `∑ γ, ‖f (γ • ·)|_D‖ ^ p = ‖f‖ ^ p`.
-* `MeasureTheory.IsFundamentalDomain.lpEquiv_apply`,
-  `MeasureTheory.IsFundamentalDomain.coeFn_lpEquiv_apply`: the components of `lpEquiv`.
-* `MeasureTheory.IsFundamentalDomain.lpEquiv_mk_smul_apply`: `lpEquiv` turns the translation
-  `DomMulAct.mk γ • f` by `γ` into the shift of the index by `γ`.
-* `MeasureTheory.IsFundamentalDomain.lpEquiv_symm_single`,
-  `MeasureTheory.IsFundamentalDomain.coeFn_lpEquiv_symm_single`: the inverse of `lpEquiv` sends
-  `g` placed at index `γ` to the translate by `γ⁻¹` of the extension of `g` by zero.
+* {forward}`MeasureTheory.IsFundamentalDomain.hasSum_norm_restrictSMul_rpow`:
+  $`\sum_{\gamma} \|f(\gamma \cdot \cdot)|_D\|^p = \|f\|^p`.
+* {forward}`MeasureTheory.IsFundamentalDomain.lpEquiv_apply`,
+  {forward}`MeasureTheory.IsFundamentalDomain.coeFn_lpEquiv_apply`: the components of
+  {forward_lean (ns := MeasureTheory.IsAddFundamentalDomain.toLpₗᵢ)}`lpEquiv`.
+* {forward}`MeasureTheory.IsFundamentalDomain.lpEquiv_mk_smul_apply`:
+  {forward_lean (ns := MeasureTheory.IsAddFundamentalDomain.toLpₗᵢ)}`lpEquiv` turns the translation
+  {name}`DomMulAct.mk` γ • f by $`\gamma` into the shift of the index by $`\gamma`.
+* {forward}`MeasureTheory.IsFundamentalDomain.lpEquiv_symm_single`,
+  {forward}`MeasureTheory.IsFundamentalDomain.coeFn_lpEquiv_symm_single`: the inverse of
+  {forward_lean (ns := MeasureTheory.IsAddFundamentalDomain.toLpₗᵢ)}`lpEquiv` sends $`g` placed at
+  index $`\gamma` to the translate by $`\gamma^{-1}` of the extension of $`g` by zero.
 -/
 
 public section
@@ -65,23 +76,26 @@ variable {Γ α E : Type*} (𝕜 : Type*) [Group Γ] [MulAction Γ α] [Measurab
 namespace Lp
 
 variable (p) in
-/-- The restriction to `D` of the translate `x ↦ f (γ • x)` of `f ∈ Lᵖ(α, μ)`, as a continuous
-linear map `Lp E p μ →L[𝕜] Lp E p (μ.restrict D)`. -/
-@[to_additive (dont_translate := 𝕜) /-- The restriction to `D` of the translate `x ↦ f (γ +ᵥ x)`
-of `f ∈ Lᵖ(α, μ)`, as a continuous linear map `Lp E p μ →L[𝕜] Lp E p (μ.restrict D)`. -/]
+/-- The restriction to {lean}`D` of the translate $`x \mapsto f (\gamma \cdot x)` of
+$`f \in L^p(\alpha, \mu)`, as a continuous linear map {lean}`Lp E p μ →L[𝕜] Lp E p (μ.restrict D)`.
+-/
+@[to_additive (dont_translate := 𝕜) /-- The restriction to {lean}`D` of the translate
+$`x \mapsto f(\gamma +_{v} x)` of $`f \in L^p(\alpha, \mu)`, as a continuous linear map
+{lean}`Lp E p μ →L[𝕜] Lp E p (μ.restrict D)`. -/]
 noncomputable def restrictSMul (D : Set α) (γ : Γ) : Lp E p μ →L[𝕜] Lp E p (μ.restrict D) :=
   (LpToLpRestrictCLM α E 𝕜 μ p D).comp
     (compMeasurePreservingₗᵢ 𝕜 (γ • · : α → α) (measurePreserving_smul γ μ)).toContinuousLinearMap
 
-/-- `restrictSMul 𝕜 p D γ f` is the restriction to `D` of the `DomMulAct` translate
-`DomMulAct.mk γ • f`. -/
-@[to_additive (dont_translate := 𝕜) /-- `restrictVAdd 𝕜 p D γ f` is the restriction to `D` of
-the `DomAddAct` translate `DomAddAct.mk γ +ᵥ f`. -/]
+/-- {lean}`restrictSMul 𝕜 p D γ f` is the restriction to {lean}`D` of the {name}`DomMulAct`
+translate {lean}`DomMulAct.mk γ • f`. -/
+@[to_additive (dont_translate := 𝕜) /-- {lean}`restrictVAdd 𝕜 p D γ f` is the restriction to
+{lean}`D` of the {name}`DomAddAct` translate {lean}`DomAddAct.mk γ +ᵥ f`. -/]
 theorem restrictSMul_apply (D : Set α) (γ : Γ) (f : Lp E p μ) :
     restrictSMul 𝕜 p D γ f = LpToLpRestrictCLM α E 𝕜 μ p D (DomMulAct.mk γ • f) :=
   (rfl)
 
-/-- `restrictSMul 𝕜 p D γ f` is `x ↦ f (γ • x)` almost everywhere on `D`. -/
+/-- {lean}`restrictSMul 𝕜 p D γ f` is $`x \mapsto f (\gamma \cdot x)` almost everywhere on
+{lean}`D`. -/
 @[to_additive (dont_translate := 𝕜)
   /-- `restrictVAdd 𝕜 p D γ f` is `x ↦ f (γ +ᵥ x)` almost everywhere on `D`. -/]
 theorem coeFn_restrictSMul (D : Set α) (γ : Γ) (f : Lp E p μ) :
@@ -89,10 +103,10 @@ theorem coeFn_restrictSMul (D : Set α) (γ : Γ) (f : Lp E p μ) :
   rw [restrictSMul_apply]
   exact (LpToLpRestrictCLM_coeFn 𝕜 D _).trans (ae_restrict_of_ae (DomMulAct.smul_Lp_ae_eq _ f))
 
-/-- The `p`-th power of the norm of `restrictSMul 𝕜 p D γ f` is
-`∫⁻ x in D, ‖f (γ • x)‖ₑ ^ p`. -/
-@[to_additive (dont_translate := 𝕜) /-- The `p`-th power of the norm of
-`restrictVAdd 𝕜 p D γ f` is `∫⁻ x in D, ‖f (γ +ᵥ x)‖ₑ ^ p`. -/]
+/-- The {lean}`p`-th power of the norm of {lean}`restrictSMul 𝕜 p D γ f` is
+{lean}`∫⁻ x in D, ‖f (γ • x)‖ₑ ^ p.toReal ∂μ`. -/
+@[to_additive (dont_translate := 𝕜) /-- The {lean}`p`-th power of the norm of
+{lean}`restrictVAdd 𝕜 p D γ f` is $`\int_{x \in D} \|f(\gamma +_{v} x)\|_{e}^{p}`. -/]
 theorem norm_restrictSMul_rpow (hp : p ≠ ∞) (D : Set α) (γ : Γ) (f : Lp E p μ) :
     ‖restrictSMul 𝕜 p D γ f‖ ^ p.toReal =
       (∫⁻ x in D, ‖f (γ • x)‖ₑ ^ p.toReal ∂μ).toReal := by
@@ -100,7 +114,7 @@ theorem norm_restrictSMul_rpow (hp : p ≠ ∞) (D : Set α) (γ : Γ) (f : Lp E
       (zero_lt_one.trans_le Fact.out).ne' hp (Lp.aestronglyMeasurable _),
     lintegral_congr_ae ((coeFn_restrictSMul 𝕜 D γ f).mono fun x hx ↦ by rw [hx])]
 
-/-- Restricting the translates of `DomMulAct.mk γ • f` shifts the index by `γ`. -/
+/-- Restricting the translates of {lean}`DomMulAct.mk γ • f` shifts the index by {lean}`γ`. -/
 @[to_additive (dont_translate := 𝕜)
   /-- Restricting the translates of `DomAddAct.mk γ +ᵥ f` shifts the index by `γ`. -/]
 theorem restrictSMul_mk_smul (D : Set α) (γ δ : Γ) (f : Lp E p μ) :
@@ -115,11 +129,11 @@ variable [Countable Γ] {D : Set α}
 
 open Lp
 
-/-- **Parseval for a fundamental domain.** The `p`-th powers of the norms of the restrictions to
-`D` of the translates of `f` sum to the `p`-th power of the norm of `f`. -/
-@[to_additive (dont_translate := 𝕜) /-- **Parseval for an additive fundamental domain.** The
-`p`-th powers of the norms of the restrictions to `D` of the translates of `f` sum to the `p`-th
-power of the norm of `f`. -/]
+/-- *Parseval for a fundamental domain.* The {lean}`p`-th powers of the norms of the restrictions to
+{lean}`D` of the translates of {lean}`f` sum to the {lean}`p`-th power of the norm of {lean}`f`. -/
+@[to_additive (dont_translate := 𝕜) /-- *Parseval for an additive fundamental domain.* The
+{lean}`p`-th powers of the norms of the restrictions to {lean}`D` of the translates of {lean}`f` sum
+to the {lean}`p`-th power of the norm of {lean}`f`. -/]
 theorem hasSum_norm_restrictSMul_rpow (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞)
     (f : Lp E p μ) :
     HasSum (fun γ : Γ ↦ ‖restrictSMul 𝕜 p D γ f‖ ^ p.toReal) (‖f‖ ^ p.toReal) := by
@@ -135,7 +149,8 @@ theorem hasSum_norm_restrictSMul_rpow (h : IsFundamentalDomain Γ D μ) (hp : p 
 
 variable {𝕜}
 
-/-- The isometry `f ↦ (γ ↦ f (γ • ·)|_D)` from `Lᵖ(α, μ)` to `ℓᵖ(Γ, Lᵖ(D, μ))`. -/
+/-- The isometry $`f \mapsto (\gamma \mapsto f (\gamma \cdot \cdot)|_D)` from $`L^p(\alpha, \mu)` to
+$`\mathcal{l}^p(\Gamma, L^p(D, \mu))`. -/
 @[to_additive (dont_translate := 𝕜)
   /-- The isometry `f ↦ (γ ↦ f (γ +ᵥ ·)|_D)` from `Lᵖ(α, μ)` to `ℓᵖ(Γ, Lᵖ(D, μ))`. -/]
 private noncomputable def toLpₗᵢ (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞) :
@@ -156,11 +171,11 @@ private theorem toLpₗᵢ_apply (h : IsFundamentalDomain Γ D μ) (hp : p ≠ �
   rfl
 
 omit [Countable Γ] in
-/-- On a fundamental domain `D`, the extension by zero of `g ∈ Lᵖ(D, μ)` has translates restricting
-to `g` at `γ = 1` and to `0` at every other `γ`. -/
-@[to_additive (dont_translate := 𝕜) /-- On an additive fundamental domain `D`, the extension by
-zero of `g ∈ Lᵖ(D, μ)` has translates restricting to `g` at `γ = 0` and to `0` at every other
-`γ`. -/]
+/-- On a fundamental domain {lean}`D`, the extension by zero of $`g \in L^p(D, \mu)` has translates
+restricting to {lean}`g` at $`\gamma = 1` and to $`0` at every other {lean}`γ`. -/
+@[to_additive (dont_translate := 𝕜) /-- On an additive fundamental domain {lean}`D`, the extension
+by zero of $`g \in L^p(D, \mu)` has translates restricting to {lean}`g` at $`\gamma = 0` and to $`0`
+at every other {lean}`γ`. -/]
 private theorem restrictSMul_castLpₗᵢ_extendByZeroLpₗᵢ [DecidableEq Γ]
     (h : IsFundamentalDomain Γ D μ) (γ : Γ) (g : Lp E p (μ.restrict D)) :
     restrictSMul 𝕜 p D γ (castLpₗᵢ (𝕜 := 𝕜) Measure.restrict_univ
@@ -181,10 +196,10 @@ private theorem restrictSMul_castLpₗᵢ_extendByZeroLpₗᵢ [DecidableEq Γ]
     rw [hx0, Pi.zero_apply, Function.comp_apply, indicator_of_notMem fun hγx ↦ hx ?_]
     exact mem_inv_smul_set_iff.2 hγx
 
-/-- The translate by `γ⁻¹` of the extension by zero of `g` is sent by `toLpₗᵢ` to `g` placed at
-index `γ`. -/
-@[to_additive (dont_translate := 𝕜) /-- The translate by `-γ` of the extension by zero of `g` is
-sent by `toLpₗᵢ` to `g` placed at index `γ`. -/]
+/-- The translate by $`\gamma^{-1}` of the extension by zero of {lean}`g` is sent by {name}`toLpₗᵢ`
+to {lean}`g` placed at index {lean}`γ`. -/
+@[to_additive (dont_translate := 𝕜) /-- The translate by $`-\gamma` of the extension by zero of
+{lean}`g` is sent by {name}`toLpₗᵢ` to {lean}`g` placed at index {lean}`γ`. -/]
 private theorem toLpₗᵢ_mk_smul_extendByZeroLpₗᵢ [DecidableEq Γ]
     (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞) (γ : Γ)
     (g : Lp E p (μ.restrict D)) :
@@ -213,46 +228,50 @@ private theorem surjective_toLpₗᵢ (h : IsFundamentalDomain Γ D μ) (hp : p 
 
 variable (𝕜)
 
-/-- **`Lᵖ` of a space tiled by a fundamental domain.** For a fundamental domain `D` of a countable
-group `Γ` acting measurably on `α` and preserving `μ`, and `1 ≤ p < ∞`, the linear isometry
-equivalence `Lᵖ(α, μ; E) ≃ ℓᵖ(Γ, Lᵖ(D, μ; E))` sending `f` to the family of restrictions to `D` of
-its translates `x ↦ f (γ • x)`. -/
-@[to_additive (dont_translate := 𝕜) /-- **`Lᵖ` of a space tiled by an additive fundamental
-domain.** For a fundamental domain `D` of a countable additive group `Γ` acting measurably on `α`
-and preserving `μ`, and `1 ≤ p < ∞`, the linear isometry equivalence
-`Lᵖ(α, μ; E) ≃ ℓᵖ(Γ, Lᵖ(D, μ; E))` sending `f` to the family of restrictions to `D` of its
-translates `x ↦ f (γ +ᵥ x)`. -/]
+/-- *$`L^p` of a space tiled by a fundamental domain.* For a fundamental domain {lean}`D` of a
+countable group {lean}`Γ` acting measurably on {lean}`α` and preserving {lean}`μ`, and
+$`1 \le p < \infty`, the linear isometry equivalence
+$`L^p(\alpha, \mu; E) \simeq \ell^p(\Gamma, L^p(D, \mu; E))` sending $`f` to the family of
+restrictions to {lean}`D` of its translates $`x \mapsto f (\gamma \cdot x)`. -/
+@[to_additive (dont_translate := 𝕜) /-- *$`L^p` of a space tiled by an additive fundamental domain.*
+For a fundamental domain {lean}`D` of a countable additive group {lean}`Γ` acting measurably on
+{lean}`α` and preserving {lean}`μ`, and $`1 \le p < \infty`, the linear isometry equivalence
+$`L^p(\alpha, \mu; E) \simeq \ell^p(\Gamma, L^p(D, \mu; E))` sending $`f` to the family of
+restrictions to {lean}`D` of its translates $`x \mapsto f(\gamma +_{v} x)`. -/]
 noncomputable def lpEquiv (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞) :
     Lp E p μ ≃ₗᵢ[𝕜] lp (fun _ : Γ ↦ Lp E p (μ.restrict D)) p :=
   LinearIsometryEquiv.ofSurjective (h.toLpₗᵢ hp) (h.surjective_toLpₗᵢ hp)
 
-/-- The `γ`-component of `lpEquiv 𝕜 h hp f` is the restriction to `D` of `x ↦ f (γ • x)`. -/
-@[to_additive (attr := simp) (dont_translate := 𝕜) /-- The `γ`-component of
-`lpEquiv 𝕜 h hp f` is the restriction to `D` of `x ↦ f (γ +ᵥ x)`. -/]
+/-- The {lean}`γ`-component of {lean}`lpEquiv 𝕜 h hp f` is the restriction to {lean}`D` of
+$`x \mapsto f (\gamma \cdot x)`. -/
+@[to_additive (attr := simp) (dont_translate := 𝕜) /-- The {lean}`γ`-component of
+{lean}`h.lpEquiv 𝕜 hp f` is the restriction to {lean}`D` of $`x \mapsto f(\gamma +_{v} x)`. -/]
 theorem lpEquiv_apply (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞) (f : Lp E p μ) (γ : Γ) :
     h.lpEquiv 𝕜 hp f γ = restrictSMul 𝕜 p D γ f := by
   rw [lpEquiv, LinearIsometryEquiv.coe_ofSurjective, toLpₗᵢ_apply]
 
-/-- The `γ`-component of `lpEquiv 𝕜 h hp f` is `x ↦ f (γ • x)` almost everywhere on `D`. -/
-@[to_additive (dont_translate := 𝕜) /-- The `γ`-component of `lpEquiv 𝕜 h hp f` is
-`x ↦ f (γ +ᵥ x)` almost everywhere on `D`. -/]
+/-- The {lean}`γ`-component of {lean}`lpEquiv 𝕜 h hp f` is $`x \mapsto f (\gamma \cdot x)` almost
+everywhere on {lean}`D`. -/
+@[to_additive (dont_translate := 𝕜) /-- The {lean}`γ`-component of {lean}`h.lpEquiv 𝕜 hp f` is
+$`x \mapsto f(\gamma +_{v} x)` almost everywhere on {lean}`D`. -/]
 theorem coeFn_lpEquiv_apply (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞) (f : Lp E p μ)
     (γ : Γ) : h.lpEquiv 𝕜 hp f γ =ᵐ[μ.restrict D] fun x ↦ f (γ • x) := by
   rw [lpEquiv_apply]
   exact coeFn_restrictSMul 𝕜 D γ f
 
-/-- `lpEquiv` turns the translation `DomMulAct.mk γ • f` into the shift of the index by `γ`. -/
-@[to_additive (dont_translate := 𝕜) /-- `lpEquiv` turns the translation `DomAddAct.mk γ +ᵥ f`
-into the shift of the index by `γ`. -/]
+/-- {name}`lpEquiv` turns the translation {lean}`DomMulAct.mk γ • f` into the shift of the index by
+{lean}`γ`. -/
+@[to_additive (dont_translate := 𝕜) /-- {name}`lpEquiv` turns the translation
+{lean}`DomAddAct.mk γ +ᵥ f` into the shift of the index by {lean}`γ`. -/]
 theorem lpEquiv_mk_smul_apply (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞)
     (γ δ : Γ) (f : Lp E p μ) :
     h.lpEquiv 𝕜 hp (DomMulAct.mk γ • f) δ = h.lpEquiv 𝕜 hp f (γ * δ) := by
   rw [lpEquiv_apply, lpEquiv_apply, restrictSMul_mk_smul]
 
-/-- The inverse of `lpEquiv` sends `g ∈ Lᵖ(D, μ)` placed at index `γ` to the translate by `γ⁻¹` of
-the extension of `g` by zero. -/
-@[to_additive (dont_translate := 𝕜) /-- The inverse of `lpEquiv` sends `g ∈ Lᵖ(D, μ)` placed at
-index `γ` to the translate by `-γ` of the extension of `g` by zero. -/]
+/-- The inverse of {name}`lpEquiv` sends $`g \in L^p(D, \mu)` placed at index {lean}`γ` to the
+translate by $`\gamma^{-1}` of the extension of {lean}`g` by zero. -/
+@[to_additive (dont_translate := 𝕜) /-- The inverse of {name}`lpEquiv` sends $`g \in L^p(D, \mu)`
+placed at index {lean}`γ` to the translate by $`-\gamma` of the extension of {lean}`g` by zero. -/]
 theorem lpEquiv_symm_single [DecidableEq Γ] (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞)
     (γ : Γ) (g : Lp E p (μ.restrict D)) :
     (h.lpEquiv 𝕜 hp).symm (lp.single p γ g) =
@@ -260,10 +279,11 @@ theorem lpEquiv_symm_single [DecidableEq Γ] (h : IsFundamentalDomain Γ D μ) (
         (extendByZeroLpₗᵢ 𝕜 μ h.nullMeasurableSet (subset_univ D) g) :=
   (LinearIsometryEquiv.symm_apply_eq _).2 (h.toLpₗᵢ_mk_smul_extendByZeroLpₗᵢ hp γ g).symm
 
-/-- The inverse of `lpEquiv` sends `g ∈ Lᵖ(D, μ)` placed at index `γ` to `x ↦ g (γ⁻¹ • x)` on
-`γ • D`, extended by zero. -/
-@[to_additive (dont_translate := 𝕜) /-- The inverse of `lpEquiv` sends `g ∈ Lᵖ(D, μ)` placed at
-index `γ` to `x ↦ g (-γ +ᵥ x)` on `γ +ᵥ D`, extended by zero. -/]
+/-- The inverse of {name}`lpEquiv` sends $`g \in L^p(D, \mu)` placed at index {lean}`γ` to
+$`x \mapsto g (\gamma^{-1} \cdot x)` on $`\gamma \cdot D`, extended by zero. -/
+@[to_additive (dont_translate := 𝕜) /-- The inverse of {name}`lpEquiv` sends $`g \in L^p(D, \mu)`
+placed at index {lean}`γ` to $`x \mapsto g(-\gamma +_{v} x)` on {lean}`γ +ᵥ D`, extended by zero.
+-/]
 theorem coeFn_lpEquiv_symm_single [DecidableEq Γ] (h : IsFundamentalDomain Γ D μ) (hp : p ≠ ∞)
     (γ : Γ) (g : Lp E p (μ.restrict D)) :
     (h.lpEquiv 𝕜 hp).symm (lp.single p γ g) =ᵐ[μ] fun x ↦ D.indicator g (γ⁻¹ • x) := by

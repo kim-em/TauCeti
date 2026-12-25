@@ -10,24 +10,29 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem.CompactSupport
 public import Mathlib.Analysis.Normed.Group.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divergence on the coordinate quadrant
 
-The closed coordinate quadrant `Set.Ici 0 = {x | ∀ i, 0 ≤ x i}` of `Fin (n + 1) → ℝ` is the
-local model of a manifold with corners. Its boundary is the union of the faces `x i = 0`,
-each parametrized by the quadrant one dimension down through `Fin.insertNth i 0`.
+The closed coordinate quadrant
+{forward_lean}`(Set.Ici 0 : Set (Fin (n + 1) → ℝ)) = {x | ∀ i, 0 ≤ x i}` of
+{forward_lean}`Fin (n + 1) → ℝ` is the local model of a manifold with corners. Its boundary is the
+union of the faces $`x(i) = 0`, each parametrized by the quadrant one dimension down through
+{name}`Fin.insertNth` applied to $`i` and $`0`.
 
-For a compactly supported field that is `C¹` on the closed quadrant, the divergence integral is
+For a compactly supported field that is $`C^1` on the closed quadrant, the divergence integral is
 minus the sum of the normal components over all the faces: the outward normal of the face
-`x i = 0` is `-eᵢ`. Compact support eliminates every far face of a sufficiently
-large bounding box, which specializes Mathlib's
-`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`. Only regularity on the closed
-quadrant is required.
+$`x(i) = 0` is $`-e_i`. Compact support eliminates every far face of a sufficiently large bounding
+box, which specializes Mathlib's
+{name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`. Only regularity on the
+closed quadrant is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 16.25 (Stokes' theorem on
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 16.25 (Stokes' theorem on
   manifolds with corners), whose local computation in the quadrant this is.
 -/
 
@@ -42,9 +47,9 @@ namespace MeasureTheory
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The `i`-th component of a field along the face `x i = 0` of the quadrant, parametrized by the
-quadrant one dimension down, is integrable when it vanishes outside a cube `[0, R]ⁿ`, and its
-integral over the face is the integral over that cube. -/
+/-- The {lean}`i`-th component of a field along the face $`x(i) = 0` of the quadrant, parametrized
+by the quadrant one dimension down, is integrable when it vanishes outside a cube $`[0, R]^n`, and
+its integral over the face is the integral over that cube. -/
 private lemma integrableOn_and_setIntegral_face_quadrant {n : ℕ}
     {f : (Fin (n + 1) → ℝ) → (Fin (n + 1) → F)} (hf : ContDiffOn ℝ 1 f (Ici 0)) {R : ℝ}
     (i : Fin (n + 1)) (hzero : ∀ y ∈ Ici (0 : Fin n → ℝ), y ∉ Icc 0 (fun _ ↦ R) →
@@ -65,9 +70,9 @@ private lemma integrableOn_and_setIntegral_face_quadrant {n : ℕ}
     (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ici
       (s := Icc 0 fun _ ↦ R) (fun _ hy ↦ hy.1) fun y hy ↦ hzero y hy.1 hy.2).symm⟩
 
-/-- Compactly supported `C¹` fields on the closed coordinate quadrant satisfy the divergence
-theorem: the divergence integral is minus the sum, over the faces `x i = 0`, of the integral of
-the `i`-th component over the face, parametrized by the quadrant one dimension down. Both the
+/-- Compactly supported $`C^1` fields on the closed coordinate quadrant satisfy the divergence
+theorem: the divergence integral is minus the sum, over the faces $`x(i) = 0`, of the integral of
+the $`i`-th component over the face, parametrized by the quadrant one dimension down. Both the
 divergence and every face integrand are integrable. -/
 theorem _root_.ContDiffOn.integral_divergence_coordinate_quadrant {n : ℕ}
     {f : (Fin (n + 1) → ℝ) → (Fin (n + 1) → F)}

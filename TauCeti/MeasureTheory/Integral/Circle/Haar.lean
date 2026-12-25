@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.Complex.MeanValue
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Integral.CircleAverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar integrals on the additive circle as circle averages
 
-For any positive period, normalized Haar measure on `AddCircle T` corresponds to normalized
-arc length under `AddCircle.toCircle`. Parametrizing a circle with this map therefore turns its
-circle average into a Haar integral. For period `2 * π`, `Complex.arg` also gives the reverse
-transport: a Haar integral of `g` equals the circle average of `g ∘ Complex.arg` over the unit
-circle. These comparisons let results such as the Poisson integral formula be read as statements
-about integrals over the additive circle. In particular the mean value property and the Cauchy
-integral formula become statements about Haar integrals over any positive-period additive circle
-(`integral_haarAddCircle_comp_toCircle_eq_apply`,
-`integral_haarAddCircle_comp_toCircle_smul_div_eq_apply`).
+For any positive period, normalized Haar measure on {name}`AddCircle` of period $`T` corresponds to
+normalized arc length under {name}`AddCircle.toCircle`. Parametrizing a circle with this map
+therefore turns its circle average into a Haar integral. For period $`2 \cdot \pi`,
+{name}`Complex.arg` also gives the reverse transport: a Haar integral of $`g` equals the circle
+average of {forward_lean}`g ∘ Complex.arg` over the unit circle. These comparisons let results such
+as the Poisson integral formula be read as statements about integrals over the additive circle. In
+particular the mean value property and the Cauchy integral formula become statements about Haar
+integrals over any positive-period additive circle
+({forward (full := AddCircle.integral_haarAddCircle_comp_toCircle_eq_apply)}`integral_haarAddCircle_comp_toCircle_eq_apply`,
+{forward (full := AddCircle.integral_haarAddCircle_comp_toCircle_smul_div_eq_apply)}`integral_haarAddCircle_comp_toCircle_smul_div_eq_apply`).
 -/
 
 public section
@@ -30,7 +34,7 @@ open Complex MeasureTheory Real
 namespace AddCircle
 
 /-- Normalized Haar integration on any positive-period additive circle agrees with the
-circle average after parametrizing a circle by `AddCircle.toCircle`. -/
+circle average after parametrizing a circle by {name}`AddCircle.toCircle`. -/
 theorem integral_haarAddCircle_comp_toCircle {T : ℝ} [Fact (0 < T)]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℂ → E) (c : ℂ) (R : ℝ) :
@@ -51,9 +55,10 @@ theorem integral_haarAddCircle_comp_toCircle {T : ℝ} [Fact (0 < T)]
   congr 1
   field_simp
 
-/-- **Mean value property on the additive circle.** If `f` is complex differentiable on the open
-disc of center `c` and radius `|R|` and continuous on its closure, then its normalized Haar
-integral over the circle `t ↦ R * toCircle t + c` is its value at the center. -/
+/-- *Mean value property on the additive circle.* If {lean}`f` is complex differentiable on the open
+disc of center {lean}`c` and radius $`|R|` and continuous on its closure, then its normalized Haar
+integral over the circle {lean}`fun t : AddCircle T ↦ R * (toCircle t : ℂ) + c` is its value at the
+center. -/
 theorem integral_haarAddCircle_comp_toCircle_eq_apply {T : ℝ} [Fact (0 < T)]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {f : ℂ → E} {c : ℂ} {R : ℝ} (hf : DiffContOnCl ℂ f (Metric.ball c |R|)) :
@@ -61,10 +66,11 @@ theorem integral_haarAddCircle_comp_toCircle_eq_apply {T : ℝ} [Fact (0 < T)]
   rw [integral_haarAddCircle_comp_toCircle]
   exact hf.circleAverage
 
-/-- **Cauchy integral formula on the additive circle.** If `f` is complex differentiable on the
-open disc of center `c` and radius `|R|` and continuous on its closure, then for every `w` in the
-disc, the normalized Haar integral over the circle `z = R * toCircle t + c` of
-`((z - c) / (z - w)) • f z` is `f w`; here `z - c = R * toCircle t`. -/
+/-- *Cauchy integral formula on the additive circle.* If {lean}`f` is complex differentiable on the
+open disc of center {lean}`c` and radius $`|R|` and continuous on its closure, then for every
+{lean}`w` in the disc, the normalized Haar integral over the circle
+$`z = R \cdot \operatorname{toCircle}(t) + c` of $`((z - c) / (z - w)) \cdot f z` is {lean}`f w`;
+here $`z - c = R \cdot \operatorname{toCircle}(t)`. -/
 theorem integral_haarAddCircle_comp_toCircle_smul_div_eq_apply {T : ℝ} [Fact (0 < T)]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {f : ℂ → E} {c w : ℂ} {R : ℝ} (hf : DiffContOnCl ℂ f (Metric.ball c |R|))
@@ -77,15 +83,15 @@ theorem integral_haarAddCircle_comp_toCircle_smul_div_eq_apply {T : ℝ} [Fact (
 
 local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- On the unit circle, `AddCircle.toCircle` inverts `Complex.arg`. -/
+/-- On the unit circle, {name}`AddCircle.toCircle` inverts {name}`Complex.arg`. -/
 theorem toCircle_arg_of_mem_sphere {z : ℂ} (hz : z ∈ Metric.sphere 0 1) :
     (toCircle (Complex.arg z : AddCircle (2 * π)) : ℂ) = z := by
   let u : Circle := ⟨z, by simpa [Submonoid.unitSphere] using hz⟩
   have hu := Circle.exp_arg u
   simpa [u, toCircle_apply_mk, circleMap] using congrArg Subtype.val hu
 
-/-- A Haar integral over `AddCircle (2 * π)` is the circle average over the unit circle of the
-integrand composed with `Complex.arg`. -/
+/-- A Haar integral over {lean}`AddCircle (2 * π)` is the circle average over the unit circle of the
+integrand composed with {name}`Complex.arg`. -/
 theorem integral_haarAddCircle_eq_circleAverage_arg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (g : AddCircle (2 * π) → E) :

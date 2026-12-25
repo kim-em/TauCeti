@@ -10,15 +10,18 @@ import Mathlib.MeasureTheory.Function.Holder
 import TauCeti.Topology.Instances.RealVectorSpace
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Apply
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of integrals of bounded operator fields
 
-Pairing integrable functions that converge in `L¹` with a fixed bounded measurable operator
+Pairing integrable functions that converge in $`L^1` with a fixed bounded measurable operator
 field gives convergence of the Bochner integrals of the pairings, along an arbitrary filter; the
 case of right multiplication by a fixed bounded measurable function in a normed ring follows.
-Both rest on the fact that pairing integrable functions tending to zero in `L¹` with eventually
-uniformly bounded operator fields gives integrals tending to zero. Pairing `L¹`-convergent
+Both rest on the fact that pairing integrable functions tending to zero in $`L^1` with eventually
+uniformly bounded operator fields gives integrals tending to zero. Pairing $`L^1`-convergent
 integrable functions with eventually bounded operator fields that converge almost everywhere
 likewise gives convergence of the Bochner integrals of the pairings, along a countably generated
 filter. Separating the changes of field and function avoids a pointwise bound on the
@@ -26,8 +29,8 @@ approximating functions, and no bound or measurability is assumed of the limit f
 
 An operator field bounded almost everywhere sends integrable functions to integrable functions as
 soon as its fixed-vector orbits are almost everywhere strongly measurable
-(`MeasureTheory.Integrable.clm_apply_of_forall`); the field need not be measurable for the operator
-norm. This is the case `p = 1` of `MeasureTheory.MemLp.clm_apply_of_forall`.
+({forward}`MeasureTheory.Integrable.clm_apply_of_forall`); the field need not be measurable for the
+operator norm. This is the case $`p = 1` of {name}`MeasureTheory.MemLp.clm_apply_of_forall`.
 -/
 
 public section
@@ -42,9 +45,9 @@ variable {α ι 𝕜 E F : Type*} [MeasurableSpace α] [NontriviallyNormedField 
   [NormedSpace ℝ F] {μ : Measure α} {l : Filter ι} [l.IsCountablyGenerated]
 
 omit [NormedSpace ℝ F] [l.IsCountablyGenerated] in
-/-- An operator field bounded almost everywhere, whose orbits `x ↦ ω x y` are almost everywhere
-strongly measurable, sends integrable functions to integrable functions. The field need not be
-measurable for the operator norm. -/
+/-- An operator field bounded almost everywhere, whose orbits $`x \mapsto \omega x y` are almost
+everywhere strongly measurable, sends integrable functions to integrable functions. The field need
+not be measurable for the operator norm. -/
 theorem Integrable.clm_apply_of_forall {u : α → E} (hu : Integrable u μ) {ω : α → E →L[𝕜] F}
     (hω : ∀ y, AEStronglyMeasurable (fun x ↦ ω x y) μ) {C : ℝ} (hC : ∀ᵐ x ∂μ, ‖ω x‖ ≤ C) :
     Integrable (fun x ↦ ω x (u x)) μ :=
@@ -52,7 +55,7 @@ theorem Integrable.clm_apply_of_forall {u : α → E} (hu : Integrable u μ) {ω
     fun y ↦ hC.mono fun x hx ↦ (ω x).le_of_opNorm_le hx y
 
 omit [l.IsCountablyGenerated] in
-/-- Pairing integrable functions tending to zero in `L¹` with operator fields that are eventually
+/-- Pairing integrable functions tending to zero in $`L^1` with operator fields that are eventually
 bounded almost everywhere by a common constant gives Bochner integrals of the pairings tending to
 zero, along any filter. No measurability of the operator fields is needed. -/
 theorem tendsto_integral_clm_apply_of_integral_norm {ωn : ι → α → E →L[𝕜] F}
@@ -70,7 +73,7 @@ theorem tendsto_integral_clm_apply_of_integral_norm {ωn : ι → α → E →L[
     _ = C * ∫ x, ‖un n x‖ ∂μ := integral_const_mul _ _
 
 omit [l.IsCountablyGenerated] in
-/-- Pairing integrable functions converging in `L¹` with a fixed bounded measurable operator
+/-- Pairing integrable functions converging in $`L^1` with a fixed bounded measurable operator
 field gives convergence of the Bochner integrals of the pairings, along any filter. -/
 theorem tendsto_integral_clm_apply_of_integral_norm_sub {ω : α → E →L[𝕜] F}
     {vn : ι → α → E} {v : α → E} {C : ℝ}
@@ -106,7 +109,7 @@ theorem tendsto_integral_clm_apply_of_ae_tendsto
   · filter_upwards [hωconv] with x hx
     exact ((continuous_eval_const (v x)).tendsto (ω x)).comp hx
 
-/-- Pairing integrable functions converging in `L¹` with eventually bounded operator fields
+/-- Pairing integrable functions converging in $`L^1` with eventually bounded operator fields
 converging almost everywhere gives convergence of the Bochner integrals of the pairings, along a
 countably generated filter. -/
 theorem tendsto_integral_clm_apply_of_ae_tendsto_of_integral_norm_sub
@@ -129,7 +132,7 @@ theorem tendsto_integral_clm_apply_of_ae_tendsto_of_integral_norm_sub
   simpa using (integral_add (hint hv) (hint (hi.sub hv))).symm
 
 omit [l.IsCountablyGenerated] in
-/-- Multiplying integrable functions converging in `L¹` on the right by a fixed bounded
+/-- Multiplying integrable functions converging in $`L^1` on the right by a fixed bounded
 measurable function gives convergence of the Bochner integrals of the products, along any
 filter. -/
 theorem tendsto_integral_mul_of_integral_norm_sub {A : Type*} [NonUnitalNormedRing A]

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 
+set_option doc.verso true
+
 /-!
 # Bounds on quotient integrals from translate averages
 
-Let `Λ` be a discrete subgroup of a unimodular group `H` with a closed embedding `i` into `G`.
-To bound a nonnegative integral over `i(Λ) \ G`, one can average over right translates on each
-fibre `Λ \ H` before integrating transverse to `H`. A weight constant along the `H`-orbits needs
-no bound on the translate averages where the weight vanishes.
+Let $`\Lambda` be a discrete subgroup of a unimodular group $`H` with a closed embedding $`i` into
+$`G`. To bound a nonnegative integral over $`i(\Lambda) \backslash G`, one can average over right
+translates on each fibre $`\Lambda \backslash H` before integrating transverse to $`H`. A weight
+constant along the $`H`-orbits needs no bound on the translate averages where the weight vanishes.
 
-The weighted estimate follows the integration-in-stages argument of
-`New.Filling.lintegral_boxCutoff_le_of_average` in `New/Spanning/RemainingTerms/SchurTest.lean`
-of lsernau/grh-lean at `72fead1`. It uses
-`Subgroup.lintegral_cutoffMeasure_eq_lintegral_cosetMeasure` for integration in stages and
-`Subgroup.lintegral_cutoffMeasure_le_of_mul_right_average` for the fibre estimate.
+The weighted estimate follows the integration-in-stages argument of the source's box-cutoff
+averaging lemma in
+[New/Spanning/RemainingTerms/SchurTest.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Spanning/RemainingTerms/SchurTest.lean)
+of lsernau/grh-lean at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). It uses
+{name}`Subgroup.lintegral_cutoffMeasure_eq_lintegral_cosetMeasure` for integration in stages and
+{name}`Subgroup.lintegral_cutoffMeasure_le_of_mul_right_average` for the fibre estimate.
 -/
 
 public section
@@ -33,13 +36,14 @@ variable {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
 
-/-- Let `i : H → G` be a closed embedding, `Λ` a discrete subgroup of `H`, and `μ` and `ν` left
-Haar measures on `G` and `H`, with `ν` also right invariant. Let `F` be measurable and left
-`i(Λ)`-invariant, and let `w` be a measurable `H`-invariant weight. Suppose a single constant
-bounds the right-translate averages of `F` (with respect to a finite nonzero measure `κ`) for
-almost every starting point on almost every fibre with nonzero weight. Then the weighted integral
-over `i(Λ) \ G` is at most that constant times the covolume of `Λ` in `H` times the integral of
-`w` over `i(H) \ G`. -/
+/-- Let $`i : H \to G` be a closed embedding, {lean}`Λ` a discrete subgroup of {lean}`H`, and
+{lean}`μ` and {lean}`ν` left Haar measures on {lean}`G` and {lean}`H`, with {lean}`ν` also right
+invariant. Let {lean}`F` be measurable and left $`i(\Lambda)`-invariant, and let {lean}`w` be a
+measurable {lean}`H`-invariant weight. Suppose a single constant bounds the right-translate averages
+of {lean}`F` (with respect to a finite nonzero measure {lean}`κ`) for almost every starting point on
+almost every fibre with nonzero weight. Then the weighted integral over $`i(\Lambda) \backslash G`
+is at most that constant times the covolume of {lean}`Λ` in {lean}`H` times the integral of
+{lean}`w` over $`i(H) \backslash G`. -/
 theorem lintegral_cutoffMeasure_mul_le_of_translate_average
     (Λ : Subgroup H) [DiscreteTopology Λ] (μ : Measure G) [μ.IsHaarMeasure]
     (ν : Measure H) [ν.IsHaarMeasure] [ν.IsMulRightInvariant] {i : H →* G}

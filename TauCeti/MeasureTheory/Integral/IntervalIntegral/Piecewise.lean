@@ -7,10 +7,13 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrals of spliced curves
 
-A function spliced at `τ` can be integrated on either side without a matching condition at `τ`.
+A function spliced at $`\tau` can be integrated on either side without a matching condition at
+$`\tau`.
 -/
 
 public section
@@ -32,7 +35,7 @@ theorem integral_piecewise_Iio_right [NormedSpace ℝ E] (hτT : τ ≤ T) :
   intervalIntegral.integral_congr_Ioo_of_le hτT fun _ hr ↦
     piecewise_eq_of_notMem _ _ _ (notMem_Iio.2 hr.1.le)
 
-/-- Splicing integrable functions at `τ` preserves integrability on `[t, T]`. -/
+/-- Splicing integrable functions at {lean}`τ` preserves integrability on $`[t, T]`. -/
 theorem integrableOn_piecewise_Iio {μ : Measure ℝ} (h₁ : IntegrableOn F₁ (Icc t T) μ)
     (h₂ : IntegrableOn F₂ (Icc τ T) μ) : IntegrableOn ((Iio τ).piecewise F₁ F₂) (Icc t T) μ := by
   apply Integrable.piecewise measurableSet_Iio.nullMeasurableSet

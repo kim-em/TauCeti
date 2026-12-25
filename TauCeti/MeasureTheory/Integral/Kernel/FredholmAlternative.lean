@@ -10,34 +10,40 @@ import TauCeti.Analysis.Fredholm.DualSystem
 import TauCeti.Analysis.Normed.Operator.Compact.RieszTheory
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Integral.Kernel.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm's alternative for continuous kernels
 
-Let `G` be a compact space with a finite measure `μ`, and let `k` be a continuous kernel on
-`G × G`. Let `A` be the integral operator `(A φ)(x) = ∫ k(x, y) φ(y) dμ(y)` on `C(G, 𝕜)` and `B`
-the integral operator of the transposed kernel `(x, y) ↦ k(y, x)`. Then
+Let $`G` be a compact space with a finite measure $`\mu`, and let $`k` be a continuous kernel on
+$`G \times G`. Let $`A` be the integral operator
+$`(A \varphi)(x) = \int k(x, y) \varphi(y) \, d\mu(y)` on $`C(G, \mathbb{k})` and $`B` the integral
+operator of the transposed kernel $`(x, y) \mapsto k(y, x)`. Then
 
-* `1 - A` is bijective if and only if `1 - B` is;
-* the nullspaces of `1 - A` and `1 - B` are finite dimensional of the same dimension;
-* the integral equation of the second kind `φ - A φ = f` is solvable if and only if
-  `∫ f ψ dμ = 0` for every solution `ψ` of the homogeneous adjoint equation `ψ = B ψ`
+* $`1 - A` is bijective if and only if $`1 - B` is;
+* the nullspaces of $`1 - A` and $`1 - B` are finite dimensional of the same dimension;
+* the integral equation of the second kind $`\varphi - A \varphi = f` is solvable if and only if
+  $`\int f \psi \, d\mu = 0` for every solution $`\psi` of the homogeneous adjoint equation
+  $`\psi = B \psi`
 
-(`TauCeti.fredholm_alternative_continuousKernel`).
+({forward}`TauCeti.fredholm_alternative_continuousKernel`).
 
-`A` and `B` are compact (`TauCeti.isCompactOperator_of_continuousKernel`) and adjoint for the
-bilinear pairing `⟨φ, ψ⟩ = ∫ φ ψ dμ` of continuous functions, by Fubini's theorem; no complex
-conjugation enters. No support condition on `μ` is assumed, so this pairing may be degenerate: its
-radical consists of the continuous functions vanishing `μ`-almost everywhere, which need not be
-`0` when `μ` does not charge every open set. The radical is closed, and the integral operators
-vanish on it, since they only see their argument `μ`-almost everywhere. So Fredholm's theorems
-for degenerate pairings (`LinearMap.finrank_ker_one_sub_eq_of_ker_le`,
-`LinearMap.exists_sub_eq_iff_pairing_of_ker_le`) apply. Bijectivity of `1 - A` is injectivity, by
-Riesz's theorem, and so is governed by the dimension of the nullspace.
+$`A` and $`B` are compact ({name}`TauCeti.isCompactOperator_of_continuousKernel`) and adjoint for
+the bilinear pairing $`\langle \varphi, \psi \rangle = \int \varphi \psi \, d\mu` of continuous
+functions, by Fubini's theorem; no complex conjugation enters. No support condition on $`\mu` is
+assumed, so this pairing may be degenerate: its radical consists of the continuous functions
+vanishing $`\mu`-almost everywhere, which need not be $`0` when $`\mu` does not charge every open
+set. The radical is closed, and the integral operators vanish on it, since they only see their
+argument $`\mu`-almost everywhere. So Fredholm's theorems for degenerate pairings
+({name}`LinearMap.finrank_ker_one_sub_eq_of_ker_le`,
+{name}`LinearMap.exists_sub_eq_iff_pairing_of_ker_le`) apply. Bijectivity of $`1 - A` is
+injectivity, by Riesz's theorem, and so is governed by the dimension of the nullspace.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, Corollary 4.18, p. 55 (for
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, Corollary 4.18, p. 55 (for
   Lebesgue measure on a compact Jordan measurable set equal to the closure of its interior).
 -/
 
@@ -54,8 +60,8 @@ variable {𝕜 G : Type*} [RCLike 𝕜] [TopologicalSpace G] [CompactSpace G] [M
   [OpensMeasurableSpace G] {μ : Measure G} [IsFiniteMeasure μ]
 
 variable (μ) in
-/-- The bilinear pairing `⟨φ, ψ⟩ = ∫ φ ψ dμ` of continuous functions, without complex
-conjugation. -/
+/-- The bilinear pairing $`\langle \varphi, \psi \rangle = \int \varphi \psi \, d\mu` of continuous
+functions, without complex conjugation. -/
 private def integralPairing : C(G, 𝕜) →ₗ[𝕜] C(G, 𝕜) →ₗ[𝕜] 𝕜 :=
   LinearMap.mk₂ 𝕜 (fun φ ψ ↦ ∫ x, φ x * ψ x ∂μ)
     (fun φ₁ φ₂ ψ ↦ by
@@ -69,7 +75,7 @@ private def integralPairing : C(G, 𝕜) →ₗ[𝕜] C(G, 𝕜) →ₗ[𝕜] �
         (f := fun x ↦ φ x * ψ₂ x) (by fun_prop)))
     (fun c φ ψ ↦ by simp [mul_left_comm _ c, integral_const_mul])
 
-/-- Unfolding lemma for `integralPairing`. -/
+/-- Unfolding lemma for {name}`integralPairing`. -/
 private theorem integralPairing_apply (φ ψ : C(G, 𝕜)) :
     integralPairing μ φ ψ = ∫ x, φ x * ψ x ∂μ :=
   rfl
@@ -79,8 +85,8 @@ private theorem flip_integralPairing : (integralPairing μ (𝕜 := 𝕜)).flip 
   ext φ ψ
   simp [integralPairing_apply, mul_comm]
 
-/-- A continuous function in the radical of the pairing vanishes `μ`-almost everywhere: pair it
-with its complex conjugate. -/
+/-- A continuous function in the radical of the pairing vanishes {lean}`μ`-almost everywhere: pair
+it with its complex conjugate. -/
 private theorem ae_eq_zero_of_mem_ker_integralPairing {φ : C(G, 𝕜)}
     (hφ : φ ∈ LinearMap.ker (integralPairing μ)) : ⇑φ =ᵐ[μ] 0 := by
   have h := LinearMap.congr_fun (LinearMap.mem_ker.1 hφ)
@@ -92,7 +98,7 @@ private theorem ae_eq_zero_of_mem_ker_integralPairing {φ : C(G, 𝕜)}
   exact hae.mono fun x hx ↦ by simpa using hx
 
 /-- The radical of the pairing is closed: it is the intersection of the kernels of the
-continuous functionals `φ ↦ ∫ φ ψ dμ`. -/
+continuous functionals $`\varphi \mapsto \int \varphi \psi \, d\mu`. -/
 private theorem isClosed_ker_integralPairing :
     IsClosed (LinearMap.ker (integralPairing μ (𝕜 := 𝕜)) : Set C(G, 𝕜)) := by
   have h : (LinearMap.ker (integralPairing μ (𝕜 := 𝕜)) : Set C(G, 𝕜)) =
@@ -126,12 +132,12 @@ private theorem integralPairing_apply_eq_of_isKernelOperator (k : C(G × G, 𝕜
         rw [mul_comm, integral_congr_ae (.of_forall fun x ↦ mul_comm (ψ x) (k (x, y)))])
 
 variable (μ) in
-/-- **Fredholm's alternative for continuous kernels.** Let `μ` be a finite measure on a compact
-space `G`, `k` a continuous kernel, `A` the integral operator of `k` on `C(G, 𝕜)` and `B` that of
-the transposed kernel `(x, y) ↦ k(y, x)`. Then `1 - A` is bijective if and only if `1 - B` is,
-their nullspaces are finite dimensional of the same dimension, and `φ - A φ = f` is solvable if
-and only if `∫ f ψ dμ = 0` for every solution of `ψ = B ψ`. No support condition on `μ` is
-needed. -/
+/-- *Fredholm's alternative for continuous kernels.* Let {lean}`μ` be a finite measure on a compact
+space {lean}`G`, {lean}`k` a continuous kernel, {lean}`A` the integral operator of {lean}`k` on
+$`C(G, \mathbb{k})` and {lean}`B` that of the transposed kernel $`(x, y) \mapsto k(y, x)`. Then
+$`1 - A` is bijective if and only if $`1 - B` is, their nullspaces are finite dimensional of the
+same dimension, and $`\varphi - A \varphi = f` is solvable if and only if $`\int f \psi \, d\mu = 0`
+for every solution of $`\psi = B \psi`. No support condition on {lean}`μ` is needed. -/
 theorem fredholm_alternative_continuousKernel (k : C(G × G, 𝕜)) {A B : C(G, 𝕜) →L[𝕜] C(G, 𝕜)}
     (hA : IsKernelOperator μ (fun x y ↦ k (x, y)) A)
     (hB : IsKernelOperator μ (fun x y ↦ k (y, x)) B) :

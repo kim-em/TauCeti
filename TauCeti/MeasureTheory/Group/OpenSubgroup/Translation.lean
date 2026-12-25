@@ -8,34 +8,39 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.LeftTranslation
 public import TauCeti.MeasureTheory.Function.Lp.RightTranslation
 public import TauCeti.MeasureTheory.Group.OpenSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subgroup equivariance of `Lᵖ` restriction and extension by zero
+# Subgroup equivariance of $`L^p` restriction and extension by zero
 
-This file shows that subtype restriction `MeasureTheory.Lp.restrictComapCLM` (for *all*
-`f ∈ Lᵖ(G, μ)`, with no support assumption) and extension by zero
-`MeasureTheory.Lp.extendByZeroComapₗᵢ` (for `f₀ ∈ Lᵖ(H, μ.comap (↑))`) intertwine ambient and
-subgroup `Lᵖ` translations by elements `u : H`:
+This file shows that subtype restriction {name}`MeasureTheory.Lp.restrictComapCLM` (for _all_
+$`f \in L^p(G, \mu)`, with no support assumption) and extension by zero
+{name}`MeasureTheory.Lp.extendByZeroComapₗᵢ` (for
+$`f_0 \in L^p(H, \operatorname{comap}((\uparrow), \mu))`) intertwine ambient and subgroup $`L^p`
+translations by elements $`u : H`:
 
-* **Left translation (`LeftTranslation`):** Stated for any measurable `SubgroupClass` `H`; the
-  left invariance of `μ.comap ((↑) : H → G)` is the instance
-  `Measure.isMulLeftInvariant_comap_subtype`.
-* **Right translation (`RightTranslation`):** Stated for `H : OpenSubgroup G` on a locally compact
-  group with a regular Haar measure `μ`, using `OpenSubgroup.modularCharacter_eq` to match the
-  modular-character weights on `H` and on `G`.
+* *Left translation:* Stated for any measurable {name}`SubgroupClass` $`H`; the
+  left invariance of $`\operatorname{comap}((\uparrow) : H \to G, \mu)` is the instance
+  {name (full := MeasureTheory.Measure.isMulLeftInvariant_comap_subtype)}`Measure.isMulLeftInvariant_comap_subtype`.
+* *Right translation:* Stated for $`H` of type {name}`OpenSubgroup` $`G` on a
+  locally compact group with a regular Haar measure $`\mu`, using
+  {name}`OpenSubgroup.modularCharacter_eq` to match the modular-character weights on $`H` and on
+  $`G`.
 
 ## Main statements
 
-* `MeasureTheory.Lp.restrictComapCLM_leftTranslation`,
-  `MeasureTheory.Lp.leftTranslation_extendByZeroComapₗᵢ`: equivariance of subtype restriction and
-  extension by zero under subgroup left translations.
-* `MeasureTheory.Lp.restrictComapCLM_rightTranslation`,
-  `MeasureTheory.Lp.rightTranslation_extendByZeroComapₗᵢ`: equivariance of subtype restriction and
-  extension by zero under open-subgroup right translations.
+* {forward}`MeasureTheory.Lp.restrictComapCLM_leftTranslation`,
+  {forward}`MeasureTheory.Lp.leftTranslation_extendByZeroComapₗᵢ`: equivariance of subtype
+  restriction and extension by zero under subgroup left translations.
+* {forward}`MeasureTheory.Lp.restrictComapCLM_rightTranslation`,
+  {forward}`MeasureTheory.Lp.rightTranslation_extendByZeroComapₗᵢ`: equivariance of subtype
+  restriction and extension by zero under open-subgroup right translations.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §§2.4–2.5.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §§2.4–2.5.
 -/
 
 public section
@@ -54,9 +59,10 @@ variable {G S E 𝕜 : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] {�
   [NormedAddCommGroup E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- Restricting any `f ∈ Lᵖ(G, μ)` to a measurable subgroup `H` commutes with left translation by
-elements `u : H`. The `IsMulLeftInvariant` instance on `μ.comap (↑)` is
-`Measure.isMulLeftInvariant_comap_subtype`. -/
+/-- Restricting any $`f \in L^p(G, \mu)` to a measurable subgroup {lean}`H` commutes with left
+translation by elements $`u : H`. The
+{name (full := MeasureTheory.Measure.IsMulLeftInvariant)}`IsMulLeftInvariant` instance on
+{lean}`μ.comap ((↑) : H → G)` is {name}`Measure.isMulLeftInvariant_comap_subtype`. -/
 theorem restrictComapCLM_leftTranslation (hH : MeasurableSet (H : Set G)) (u : H)
     (f : Lp E p μ) :
     restrictComapCLM 𝕜 μ p hH (leftTranslation μ p 𝕜 (u : G) f) =
@@ -73,8 +79,8 @@ theorem restrictComapCLM_leftTranslation (hH : MeasurableSet (H : Set G)) (u : H
   simp only [Function.comp_apply] at hv1 hv4
   rw [hv1, hv2, hv3, hv4, MulMemClass.coe_mul, InvMemClass.coe_inv]
 
-/-- Extending `f₀ ∈ Lᵖ(H, μ.comap (↑))` by zero to `G` commutes with left translation by elements
-`u : H`. -/
+/-- Extending $`f_0 \in L^p(H, \operatorname{comap}((\uparrow), \mu))` by zero to {lean}`G` commutes
+with left translation by elements $`u : H`. -/
 theorem leftTranslation_extendByZeroComapₗᵢ (hH : MeasurableSet (H : Set G)) (u : H)
     (f₀ : Lp E p (μ.comap ((↑) : H → G))) :
     leftTranslation μ p 𝕜 (u : G) (extendByZeroComapₗᵢ 𝕜 μ hH f₀) =
@@ -101,8 +107,8 @@ variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   {p : ℝ≥0∞} [Fact (1 ≤ p)] [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
   [SMulCommClass ℝ 𝕜 E]
 
-/-- Restricting any `f ∈ Lᵖ(G, μ)` to an open subgroup `H` commutes with right translation by
-elements `u : H`. -/
+/-- Restricting any $`f \in L^p(G, \mu)` to an open subgroup {lean}`H` commutes with right
+translation by elements $`u : H`. -/
 theorem restrictComapCLM_rightTranslation (H : OpenSubgroup G) (u : H) (f : Lp E p μ) :
     restrictComapCLM 𝕜 μ p H.isOpen.measurableSet (rightTranslation μ p 𝕜 (u : G) f) =
       rightTranslation (μ.comap ((↑) : H → G)) p 𝕜 u
@@ -122,8 +128,8 @@ theorem restrictComapCLM_rightTranslation (H : OpenSubgroup G) (u : H) (f : Lp E
   simp only [Function.comp_apply] at hv1 hv4
   rw [hv1, hv2, hv3, hv4, hmod, MulMemClass.coe_mul]
 
-/-- Extending `f₀ ∈ Lᵖ(H, μ.comap (↑))` by zero from an open subgroup `H` to `G` commutes with right
-translation by elements `u : H`. -/
+/-- Extending $`f_0 \in L^p(H, \operatorname{comap}((\uparrow), \mu))` by zero from an open subgroup
+{lean}`H` to {lean}`G` commutes with right translation by elements $`u : H`. -/
 theorem rightTranslation_extendByZeroComapₗᵢ (H : OpenSubgroup G) (u : H)
     (f₀ : Lp E p (μ.comap ((↑) : H → G))) :
     rightTranslation μ p 𝕜 (u : G) (extendByZeroComapₗᵢ 𝕜 μ H.isOpen.measurableSet f₀) =

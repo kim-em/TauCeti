@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Constructions.Polish.Basic -- Measurable.tsum
 
+set_option doc.verso true
+
 /-!
 # Lifting an orbit measure through a discrete stabilizer
 
@@ -22,7 +24,7 @@ both directions through this construction.
 ## References
 
 G. A. Margulis and G. M. Tomanov,
-*Invariant measures for actions of unipotent groups over local fields on homogeneous spaces*,
+_Invariant measures for actions of unipotent groups over local fields on homogeneous spaces_,
 Invent. Math. 116 (1994), Lemmas 10.1–10.2 and the proof in §10, pp. 386–387.
 -/
 

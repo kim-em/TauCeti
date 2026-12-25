@@ -12,75 +12,93 @@ import TauCeti.Analysis.Convex.Star
 import TauCeti.Basic.NNReal.Pointwise
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.Topology.MetricSpace.DiscreteAddSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive minima of an arbitrary set with respect to a submodule
 
-For a `ℤ`-submodule `L` of a real normed space `E`, an arbitrary set `s ⊆ E` and `i : ℕ`, the
-`i`-th successive minimum `MeasureTheory.successiveMin L s i` is the infimum of the `r : ℝ≥0`
-satisfying `i < Set.finrank ℝ (r • s ∩ L)`, i.e., such that the vectors of `L` in the dilate
-`r • s` span a finite-dimensional real subspace of dimension greater than `i` (infinite-dimensional
-spans have `Set.finrank` equal to `0`). No geometric hypothesis is imposed on `s` or `L`; when
-`span ℝ L` is finite-dimensional, indices at or beyond `Set.finrank ℝ (L : Set E)`, the
-dimension of the real span, take the junk value `sInf ∅ = 0`.
+For a $`\mathbb{Z}`-submodule $`L` of a real normed space $`E`, an arbitrary set $`s \subseteq E`
+and $`i : \mathbb{N}`, the $`i`-th successive minimum
+{forward_lean (ns := MeasureTheory)}`successiveMin L s i` is the infimum of the
+$`r : \mathbb{R}\ge0` satisfying $`i < \operatorname{finrank}(\mathbb{R}, r \cdot s \cap L)`, i.e.,
+such that the vectors of $`L` in the dilate $`r \cdot s` span a finite-dimensional real subspace
+of dimension greater than $`i` (infinite-dimensional spans have {name}`Set.finrank` equal to
+$`0`). No geometric hypothesis is imposed on $`s` or $`L`; when
+$`\operatorname{span}(\mathbb{R}, L)` is finite-dimensional, indices at or beyond
+{forward_lean (ns := MeasureTheory)}`Set.finrank ℝ (L : Set E)`, the dimension of the real span,
+take the junk value {lean}`sInf ∅ = 0`.
 
-On a convex body with `0` in its interior these are the body minima `ZLattice.successiveMin`
-(`MeasureTheory.coe_successiveMin`), which carry the geometric theory: attainment, positivity and
-Minkowski's second theorem.
+On a convex body with $`0` in its interior these are the body minima
+{name (scope := "TauCeti.Algebra.Module.ZLattice.SuccessiveMinima")}`ZLattice.successiveMin`
+({name (scope := "TauCeti.Algebra.Module.ZLattice.SuccessiveMinima")}`MeasureTheory.coe_successiveMin`),
+which carry the geometric theory: attainment, positivity and Minkowski's second theorem.
 
 ## Main definitions
 
-* `MeasureTheory.successiveMin L s i`: the `i`-th successive minimum of `s` with respect to `L`.
+* {forward_lean (ns := MeasureTheory)}`successiveMin L s i`: the $`i`-th successive minimum of $`s`
+  with respect to $`L`.
 
 ## Main results
 
-* `MeasureTheory.successiveMin_smul`: dilating the set by a positive scalar divides each
+* {forward}`MeasureTheory.successiveMin_smul`: dilating the set by a positive scalar divides each
   successive minimum by that scalar; for the zero scalar both sides are zero.
-* `MeasureTheory.successiveMin_of_finrank_le`, `MeasureTheory.successiveMin_of_setFinrank_le` and
-  `MeasureTheory.successiveMin_of_finrank_int_le`: the minima vanish at indices beyond the
-  dimension of `E` (when `E` is finite-dimensional), beyond the real rank of `L` (when `span ℝ L`
-  is finite-dimensional), and, for discrete `L` with finite-dimensional real span, beyond its
-  integer rank.
-* `MeasureTheory.exists_lt_setFinrank_smul_inter` and
-  `MeasureTheory.exists_lt_setFinrank_smul_inter_zLattice`: for discrete `L` and absorbent `s`, the
-  infimum defining `successiveMin L s i` is over a nonempty set when `i < finrank ℤ L` (excluding
-  infinite rank of `L`, not necessarily of `E`) or, for a full lattice, when `i < finrank ℝ E`
-  (excluding infinite dimension of `E`, since `finrank` is `0` for infinite-rank modules).
-* `MeasureTheory.successiveMin_mono`: for discrete `L`, absorbent `s`, `i ≤ j`, and
-  `j < finrank ℤ L` (excluding infinite rank of `L`, not necessarily of `E`), the minima are
-  nondecreasing.
-* `MeasureTheory.successiveMin_le_of_lt_setFinrank` and
-  `MeasureTheory.lt_setFinrank_smul_inter_of_successiveMin_lt`: a dilate `r • s` satisfying
-  `i < Set.finrank ℝ (r • s ∩ L)` (so `r • s ∩ L` spans a finite-dimensional real subspace of
-  dimension greater than `i`) bounds the `i`-th minimum from above, and conversely, for discrete
-  `L`, `i < finrank ℤ L` and an absorbent set star-convex about `0`, every dilate by a factor
-  strictly above the minimum satisfies `i < Set.finrank ℝ (r • s ∩ L)`.
-* `MeasureTheory.exists_linearIndependent_of_successiveMin_lt`: for discrete `L`,
-  `i < finrank ℤ L` and a convex neighbourhood of `0`, every dilate by a factor strictly above the
-  `i`-th minimum contains `i + 1` `ℤ`-linearly independent vectors of `L`.
-* `MeasureTheory.lt_setFinrank_successiveMin_smul`: for discrete `L`, `i < finrank ℤ L` and a
-  compact convex neighbourhood of `0`, the infimum is attained: the dilate by the `i`-th minimum
-  itself contains vectors of `L` spanning a real subspace of dimension greater than `i`.
-* `MeasureTheory.setOf_lt_setFinrank_smul_inter_eq_Ici` and
-  `MeasureTheory.isClosed_setOf_lt_setFinrank_smul_inter`: in that setting the factors defining
-  the `i`-th minimum form the closed half-line above it.
-* `MeasureTheory.exists_directional_set'`, `MeasureTheory.exists_directional_set` and
-  `MeasureTheory.exists_directional_basis`: for discrete `L` and a compact convex neighbourhood
-  `s` of `0`, some `finrank ℤ L` vectors of `L` (`ℝ`-linearly independent in
-  `exists_directional_set'`, `ℤ`-linearly independent in `exists_directional_set`) have their
-  `j`-th member in the dilate of `s` by the `j`-th minimum; for a full lattice they form a real
-  basis of `E`. They need not form a basis of `L` over `ℤ`.
+* {forward}`MeasureTheory.successiveMin_of_finrank_le`,
+  {forward}`MeasureTheory.successiveMin_of_setFinrank_le` and
+  {forward}`MeasureTheory.successiveMin_of_finrank_int_le`: the minima vanish at indices beyond the
+  dimension of $`E` (when $`E` is finite-dimensional), beyond the real rank of $`L` (when
+  $`\operatorname{span}(\mathbb{R}, L)` is finite-dimensional), and, for discrete $`L` with
+  finite-dimensional real span, beyond its integer rank.
+* {forward}`MeasureTheory.exists_lt_setFinrank_smul_inter` and
+  {forward}`MeasureTheory.exists_lt_setFinrank_smul_inter_zLattice`: for discrete $`L` and absorbent
+  $`s`, the infimum defining {forward_lean (ns := MeasureTheory)}`successiveMin L s i` is over a
+  nonempty set when $`i < \operatorname{finrank}(\mathbb{Z}, L)` (excluding infinite rank of $`L`,
+  not necessarily of $`E`) or, for a full lattice, when $`i < \operatorname{finrank}(\mathbb{R}, E)`
+  (excluding infinite dimension of $`E`, since {name}`Module.finrank` is $`0` for infinite-rank
+  modules).
+* {forward}`MeasureTheory.successiveMin_mono`: for discrete $`L`, absorbent $`s`, $`i \le j`, and
+  $`j < \operatorname{finrank}(\mathbb{Z}, L)` (excluding infinite rank of $`L`, not necessarily of
+  $`E`), the minima are nondecreasing.
+* {forward}`MeasureTheory.successiveMin_le_of_lt_setFinrank` and
+  {forward}`MeasureTheory.lt_setFinrank_smul_inter_of_successiveMin_lt`: a dilate $`r \cdot s`
+  satisfying $`i < \operatorname{finrank}(\mathbb{R}, r \cdot s \cap L)` (so $`r \cdot s \cap L`
+  spans a finite-dimensional real subspace of dimension greater than $`i`) bounds the $`i`-th
+  minimum from above, and conversely, for discrete $`L`,
+  $`i < \operatorname{finrank}(\mathbb{Z}, L)` and an absorbent set star-convex about $`0`, every
+  dilate by a factor strictly above the minimum satisfies
+  $`i < \operatorname{finrank}(\mathbb{R}, r \cdot s \cap L)`.
+* {forward}`MeasureTheory.exists_linearIndependent_of_successiveMin_lt`: for discrete $`L`,
+  $`i < \operatorname{finrank}(\mathbb{Z}, L)` and a convex neighbourhood of $`0`, every dilate by a
+  factor strictly above the $`i`-th minimum contains $`i + 1` $`\mathbb{Z}`-linearly independent
+  vectors of $`L`.
+* {forward}`MeasureTheory.lt_setFinrank_successiveMin_smul`: for discrete $`L`,
+  $`i < \operatorname{finrank}(\mathbb{Z}, L)` and a compact convex neighbourhood of $`0`, the
+  infimum is attained: the dilate by the $`i`-th minimum itself contains vectors of $`L` spanning a
+  real subspace of dimension greater than $`i`.
+* {forward}`MeasureTheory.setOf_lt_setFinrank_smul_inter_eq_Ici` and
+  {forward}`MeasureTheory.isClosed_setOf_lt_setFinrank_smul_inter`: in that setting the factors
+  defining the $`i`-th minimum form the closed half-line above it.
+* {forward}`MeasureTheory.exists_directional_set'`, {forward}`MeasureTheory.exists_directional_set`
+  and {forward}`MeasureTheory.exists_directional_basis`: for discrete $`L` and a compact convex
+  neighbourhood $`s` of $`0`, some $`\operatorname{finrank}(\mathbb{Z}, L)` vectors of $`L`
+  ($`\mathbb{R}`-linearly independent in
+  {forward (full := MeasureTheory.exists_directional_set')}`exists_directional_set'`,
+  $`\mathbb{Z}`-linearly independent in
+  {forward (full := MeasureTheory.exists_directional_set)}`exists_directional_set`) have their
+  $`j`-th member in the dilate of $`s` by the $`j`-th minimum; for a full lattice they form a real
+  basis of $`E`. They need not form a basis of $`L` over $`\mathbb{Z}`.
 
 ## References
 
-The definition, its name and the statements of the lemmas follow the successive-minima
-proposal for Mathlib by Kevin H. Wilson, `Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean` at
-<https://github.com/khwilson/mathlib4/blob/8423d1c878e50d8504a230ffd9b6ec76ce6a08eb/Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean>
+The definition, its name and the statements of the lemmas follow the successive-minima proposal for
+Mathlib by Kevin H. Wilson, {module -checked}`Mathlib.MeasureTheory.Group.GeometryOfNumbers` at
+{url}`https://github.com/khwilson/mathlib4/blob/8423d1c878e50d8504a230ffd9b6ec76ce6a08eb/Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean`
 (Apache 2.0, by Alex J. Best, Yaël Dillies and Kevin H. Wilson).
 
-`MeasureTheory.successiveMin_smul` extends the scaling law in J.-H. Evertse,
-*Diophantine approximation, Chapter 2: Geometry of numbers*, lecture notes, Leiden University,
-2023, §2.3, Lemma 2.8: <https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf>.
+{forward}`MeasureTheory.successiveMin_smul` extends the scaling law in J.-H. Evertse,
+_Diophantine approximation, Chapter 2: Geometry of numbers_, lecture notes, Leiden University,
+2023, §2.3, Lemma 2.8: {url}`https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf`.
 -/
 
 public section
@@ -94,12 +112,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L : Submodule �
   {i : ℕ}
 
 variable (L s i) in
-/-- The `i`-th successive minimum of a set `s` around the origin with respect to a submodule `L`:
-the infimum of the `r : ℝ≥0` satisfying `i < Set.finrank ℝ (r • s ∩ L)`, i.e., such that
-`r • s ∩ L` spans a finite-dimensional real subspace of dimension greater than `i`
-(infinite-dimensional spans have `Set.finrank` equal to `0`). The index is zero-based, so
-`successiveMin L s 0` is the first minimum. At indices for which no such `r` exists, for instance
-beyond the dimension of a finite-dimensional `E`, its value is the junk value `0`. -/
+/-- The {lean}`i`-th successive minimum of a set {lean}`s` around the origin with respect to a
+submodule {lean}`L`: the infimum of the $`r : \mathbb{R}\ge0` satisfying
+$`i < \operatorname{finrank}(\mathbb{R}, r \cdot s \cap L)`, i.e., such that $`r \cdot s \cap L`
+spans a finite-dimensional real subspace of dimension greater than {lean}`i` (infinite-dimensional
+spans have {name}`Set.finrank` equal to $`0`). The index is zero-based, so
+{lean}`successiveMin L s 0` is the first minimum. At indices for which no such $`r` exists, for
+instance beyond the dimension of a finite-dimensional {lean}`E`, its value is the junk value
+$`0`. -/
 noncomputable def successiveMin : ℝ≥0 :=
   sInf {r : ℝ≥0 | i < Set.finrank ℝ (r • s ∩ L)}
 
@@ -107,17 +127,17 @@ variable (L s i) in
 theorem successiveMin_def :
     successiveMin L s i = sInf {r : ℝ≥0 | i < Set.finrank ℝ (r • s ∩ L)} := (rfl)
 
-/-- A dilate `r • s` satisfying `i < Set.finrank ℝ (r • s ∩ L)` (i.e., whose vectors of `L` span a
-finite-dimensional real subspace of dimension greater than `i`) bounds the `i`-th successive
-minimum from above. -/
+/-- A dilate $`r \cdot s` satisfying {lean}`i < Set.finrank ℝ (r • s ∩ L)` (i.e., whose vectors of
+{lean}`L` span a finite-dimensional real subspace of dimension greater than {lean}`i`) bounds the
+{lean}`i`-th successive minimum from above. -/
 theorem successiveMin_le_of_lt_setFinrank {r : ℝ≥0} (hr : i < Set.finrank ℝ (r • s ∩ L)) :
     successiveMin L s i ≤ r := by
   rw [successiveMin_def]
   exact csInf_le' hr
 
-/-- Dilating `s` by `c : ℝ≥0` divides its successive minima by `c`. For `c = 0`, both sides
-are zero. This is the arbitrary-set version of the scaling law in Evertse (2023), §2.3,
-Lemma 2.8. -/
+/-- Dilating {lean}`s` by $`c : \mathbb{R}\ge0` divides its successive minima by {lean}`c`. For
+$`c = 0`, both sides are zero. This is the arbitrary-set version of the scaling law in Evertse
+(2023), §2.3, Lemma 2.8. -/
 theorem successiveMin_smul {c : ℝ≥0} : successiveMin L (c • s) i = successiveMin L s i / c := by
   rcases eq_zero_or_pos c with rfl | hc
   · have hspan (r : ℝ≥0) : span ℝ (r • ((0 : ℝ≥0) • s) ∩ L) = ⊥ := by
@@ -143,26 +163,26 @@ theorem successiveMin_of_finrank_le [FiniteDimensional ℝ E] (hi : finrank ℝ 
     successiveMin L s i = 0 := by
   simp [successiveMin_def, Set.finrank, ((finrank_le _).trans hi).not_gt]
 
-/-- The successive minima vanish at every index at least the real rank of `L`, when `span ℝ L` is
-finite-dimensional. -/
+/-- The successive minima vanish at every index at least the real rank of {lean}`L`, when
+$`\operatorname{span}(\mathbb{R}, L)` is finite-dimensional. -/
 @[simp]
 theorem successiveMin_of_setFinrank_le [FiniteDimensional ℝ (span ℝ (L : Set E))]
     (hi : Set.finrank ℝ (L : Set E) ≤ i) : successiveMin L s i = 0 := by
   simp [successiveMin_def, Set.finrank, fun r : ℝ≥0 ↦
     ((finrank_mono (span_mono (Set.inter_subset_right (s := r • s)))).trans hi).not_gt]
 
-/-- For a discrete `L` with finite-dimensional real span, the successive minima vanish at every
-index at least the integer rank of `L`. -/
+/-- For a discrete {lean}`L` with finite-dimensional real span, the successive minima vanish at
+every index at least the integer rank of {lean}`L`. -/
 theorem successiveMin_of_finrank_int_le [DiscreteTopology L]
     [FiniteDimensional ℝ (span ℝ (L : Set E))] (hi : finrank ℤ L ≤ i) :
     successiveMin L s i = 0 := by
   simp [hi]
 
-/-- For a discrete `L`, an absorbent set `s`, and `i < finrank ℤ L`, some dilate of `s` contains
-vectors of `L` spanning a real subspace of dimension greater than `i`: the infimum defining
-`successiveMin L s i` is taken over a nonempty set. Because `finrank ℤ L` is `0` when `L` has
-infinite rank, the bound `i < finrank ℤ L` excludes infinite rank of `L`, though not necessarily of
-the ambient space `E`. -/
+/-- For a discrete {lean}`L`, an absorbent set {lean}`s`, and {lean}`i < finrank ℤ L`, some dilate
+of {lean}`s` contains vectors of {lean}`L` spanning a real subspace of dimension greater than
+{lean}`i`: the infimum defining {lean}`successiveMin L s i` is taken over a nonempty set. Because
+{lean}`finrank ℤ L` is $`0` when {lean}`L` has infinite rank, the bound {lean}`i < finrank ℤ L`
+excludes infinite rank of {lean}`L`, though not necessarily of the ambient space {lean}`E`. -/
 theorem exists_lt_setFinrank_smul_inter [DiscreteTopology L] (hs : Absorbent ℝ s)
     (hi : i < finrank ℤ L) : ∃ r : ℝ≥0, i < Set.finrank ℝ (r • s ∩ L) := by
   have := L.finiteDimensional_span_of_rank_lt_aleph0 ℝ
@@ -182,30 +202,32 @@ theorem exists_lt_setFinrank_smul_inter [DiscreteTopology L] (hs : Absorbent ℝ
     _ = Set.finrank ℝ (Set.range f) := by rw [Set.finrank, Set.finrank, hspan]
     _ ≤ Set.finrank ℝ ((⟨r, hr.le⟩ : ℝ≥0) • s ∩ L) := finrank_mono (span_mono hf)
 
-/-- For a full lattice `L`, an absorbent set `s`, and `i < finrank ℝ E`, the infimum defining
-`successiveMin L s i` is taken over a nonempty set. Because `finrank ℝ E` is `0` when `E` is
-infinite-dimensional, the bound `i < finrank ℝ E` excludes infinite dimension of the ambient space
-`E`. -/
+/-- For a full lattice {lean}`L`, an absorbent set {lean}`s`, and {lean}`i < finrank ℝ E`, the
+infimum defining {lean}`successiveMin L s i` is taken over a nonempty set. Because
+{lean}`finrank ℝ E` is $`0` when {lean}`E` is infinite-dimensional, the bound
+{lean}`i < finrank ℝ E` excludes infinite dimension of the ambient space {lean}`E`. -/
 theorem exists_lt_setFinrank_smul_inter_zLattice [DiscreteTopology L] [IsZLattice ℝ L]
     (hs : Absorbent ℝ s) (hi : i < finrank ℝ E) : ∃ r : ℝ≥0, i < Set.finrank ℝ (r • s ∩ L) := by
   have := Module.finite_of_finrank_pos ((Nat.zero_le i).trans_lt hi)
   exact exists_lt_setFinrank_smul_inter hs (hi.trans_eq (ZLattice.rank ℝ L).symm)
 
-/-- **Monotonicity in the index.** For a discrete `L`, an absorbent set `s`, `i ≤ j`, and
-`j < finrank ℤ L`, the successive minima are nondecreasing (`successiveMin L s i ≤
-successiveMin L s j`). Because `finrank ℤ L` is `0` when `L` has infinite rank, the bound
-`j < finrank ℤ L` excludes infinite rank of `L`, though not necessarily of the ambient space `E`.
-When `span ℝ L` is finite-dimensional, beyond the rank they take the junk value `0`. -/
+/-- *Monotonicity in the index.* For a discrete {lean}`L`, an absorbent set {lean}`s`, $`i \le j`,
+and {lean}`j < finrank ℤ L`, the successive minima are nondecreasing
+({lean}`successiveMin L s i ≤ successiveMin L s j`). Because {lean}`finrank ℤ L` is $`0` when
+{lean}`L` has infinite rank, the bound {lean}`j < finrank ℤ L` excludes infinite rank of {lean}`L`,
+though not necessarily of the ambient space {lean}`E`. When $`\operatorname{span}(\mathbb{R}, L)` is
+finite-dimensional, beyond the rank they take the junk value $`0`. -/
 @[gcongr]
 theorem successiveMin_mono [DiscreteTopology L] {j : ℕ} (hs : Absorbent ℝ s) (hij : i ≤ j)
     (hj : j < finrank ℤ L) : successiveMin L s i ≤ successiveMin L s j :=
   csInf_le_csInf' (exists_lt_setFinrank_smul_inter hs hj) fun _ ↦ hij.trans_lt
 
-/-- For a discrete `L`, `i < finrank ℤ L`, and an absorbent set `s` star-convex about `0`, every
-dilate of `s` by a factor strictly greater than the `i`-th successive minimum contains vectors of
-`L` spanning a real subspace of dimension greater than `i`. Because `finrank ℤ L` is `0` when `L`
-has infinite rank, the bound `i < finrank ℤ L` excludes infinite rank of `L`, though not
-necessarily of the ambient space `E`. -/
+/-- For a discrete {lean}`L`, {lean}`i < finrank ℤ L`, and an absorbent set {lean}`s` star-convex
+about $`0`, every dilate of {lean}`s` by a factor strictly greater than the {lean}`i`-th successive
+minimum contains vectors of {lean}`L` spanning a real subspace of dimension greater than {lean}`i`.
+Because {lean}`finrank ℤ L` is $`0` when {lean}`L` has infinite rank, the bound
+{lean}`i < finrank ℤ L` excludes infinite rank of {lean}`L`, though not necessarily of the ambient
+space {lean}`E`. -/
 theorem lt_setFinrank_smul_inter_of_successiveMin_lt [DiscreteTopology L] {r : ℝ≥0}
     (hsc : StarConvex ℝ 0 s) (hs : Absorbent ℝ s) (hi : i < finrank ℤ L)
     (hr : successiveMin L s i < r) : i < Set.finrank ℝ (r • s ∩ L) := by
@@ -223,11 +245,11 @@ theorem lt_setFinrank_smul_inter_of_successiveMin_lt [DiscreteTopology L] {r : �
   obtain ⟨y, hy, hyx⟩ := hsc.smul_mono r'.val_nonneg hr'r.le ⟨x, hx, rfl⟩
   exact ⟨y, hy, by simpa [NNReal.smul_def] using hyx⟩
 
-/-- For a discrete `L`, `i < finrank ℤ L`, and a convex neighbourhood `s` of `0`, every dilate of
-`s` by a factor strictly greater than the `i`-th successive minimum contains `i + 1` `ℤ`-linearly
-independent vectors of `L`. Because `finrank ℤ L` is `0` when `L` has infinite rank, the bound
-`i < finrank ℤ L` excludes infinite rank of `L`, though not necessarily of the ambient space
-`E`. -/
+/-- For a discrete {lean}`L`, {lean}`i < finrank ℤ L`, and a convex neighbourhood {lean}`s` of $`0`,
+every dilate of {lean}`s` by a factor strictly greater than the {lean}`i`-th successive minimum
+contains $`i + 1` $`\mathbb{Z}`-linearly independent vectors of {lean}`L`. Because
+{lean}`finrank ℤ L` is $`0` when {lean}`L` has infinite rank, the bound {lean}`i < finrank ℤ L`
+excludes infinite rank of {lean}`L`, though not necessarily of the ambient space {lean}`E`. -/
 theorem exists_linearIndependent_of_successiveMin_lt [DiscreteTopology L] {r : ℝ≥0}
     (hsc : Convex ℝ s) (hs₀ : s ∈ 𝓝 0) (hi : i < finrank ℤ L) (hr : successiveMin L s i < r) :
     ∃ v : Fin (i + 1) → L, (∀ j, (v j : E) ∈ r • s ∩ L) ∧ LinearIndependent ℤ v := by
@@ -241,10 +263,11 @@ theorem exists_linearIndependent_of_successiveMin_lt [DiscreteTopology L] {r : �
   rw [← L.subtype.linearIndependent_iff (ker_subtype L)]
   exact hfli.restrict_scalars' ℤ
 
-/-- **Attainment of the successive minima.** Below the integer rank of a discrete `L`, the dilate
-of a compact convex neighbourhood `s` of `0` by its `i`-th successive minimum itself contains
-vectors of `L` spanning a real subspace of dimension greater than `i`: the infimum defining
-`successiveMin L s i` is a minimum. The set `s` need not be symmetric. -/
+/-- *Attainment of the successive minima.* Below the integer rank of a discrete {lean}`L`, the
+dilate of a compact convex neighbourhood {lean}`s` of $`0` by its {lean}`i`-th successive minimum
+itself contains vectors of {lean}`L` spanning a real subspace of dimension greater than {lean}`i`:
+the infimum defining {lean}`successiveMin L s i` is a minimum. The set {lean}`s` need not be
+symmetric. -/
 theorem lt_setFinrank_successiveMin_smul [DiscreteTopology L] (hsc : Convex ℝ s)
     (hs : IsCompact s) (hs₀ : s ∈ 𝓝 0) (hi : i < finrank ℤ L) :
     i < Set.finrank ℝ (successiveMin L s i • s ∩ L) := by
@@ -283,10 +306,10 @@ theorem lt_setFinrank_successiveMin_smul [DiscreteTopology L] (hsc : Convex ℝ 
   have hxG : x ∈ G := ⟨⟨hsc.smul_mono_of_zero_mem h₀ r.val_nonneg hr1.le hxr, hxL⟩, hxm⟩
   exact (hrG x hxG).not_ge (gauge_le_of_mem r.val_nonneg hxr)
 
-/-- **The threshold set is a closed half-line.** Below the integer rank of a discrete `L`, the
-factors `r` for which the vectors of `L` in the dilate `r • s` of a compact convex neighbourhood
-`s` of `0` span a real subspace of dimension greater than `i` are exactly those at least the
-`i`-th successive minimum. -/
+/-- *The threshold set is a closed half-line.* Below the integer rank of a discrete {lean}`L`, the
+factors $`r` for which the vectors of {lean}`L` in the dilate $`r \cdot s` of a compact convex
+neighbourhood {lean}`s` of $`0` span a real subspace of dimension greater than {lean}`i` are exactly
+those at least the {lean}`i`-th successive minimum. -/
 theorem setOf_lt_setFinrank_smul_inter_eq_Ici [DiscreteTopology L] (hsc : Convex ℝ s)
     (hs : IsCompact s) (hs₀ : s ∈ 𝓝 0) (hi : i < finrank ℤ L) :
     {r : ℝ≥0 | i < Set.finrank ℝ (r • s ∩ L)} = Set.Ici (successiveMin L s i) := by
@@ -298,9 +321,9 @@ theorem setOf_lt_setFinrank_smul_inter_eq_Ici [DiscreteTopology L] (hsc : Convex
   · exact lt_setFinrank_smul_inter_of_successiveMin_lt (hsc.starConvex (mem_of_mem_nhds hs₀))
       (absorbent_nhds_zero hs₀) hi hr
 
-/-- Below the integer rank of a discrete `L`, the set of factors `r` for which the vectors of `L`
-in the dilate `r • s` of a compact convex neighbourhood `s` of `0` span a real subspace of
-dimension greater than `i` is closed. -/
+/-- Below the integer rank of a discrete {lean}`L`, the set of factors $`r` for which the vectors of
+{lean}`L` in the dilate $`r \cdot s` of a compact convex neighbourhood {lean}`s` of $`0` span a real
+subspace of dimension greater than {lean}`i` is closed. -/
 theorem isClosed_setOf_lt_setFinrank_smul_inter [DiscreteTopology L] (hsc : Convex ℝ s)
     (hs : IsCompact s) (hs₀ : s ∈ 𝓝 0) (hi : i < finrank ℤ L) :
     IsClosed {r : ℝ≥0 | i < Set.finrank ℝ (r • s ∩ L)} := by
@@ -308,11 +331,11 @@ theorem isClosed_setOf_lt_setFinrank_smul_inter [DiscreteTopology L] (hsc : Conv
   exact isClosed_Ici
 
 variable (L) in
-/-- **A directional family.** For a discrete `L` and a compact convex neighbourhood `s` of `0`,
-there are `finrank ℤ L` `ℝ`-linearly independent vectors of `L` whose `j`-th member lies in the
-dilate of `s` by the `j`-th successive minimum. They need not span `L` over `ℤ`;
-`exists_directional_set` restates them as a `ℤ`-linearly independent family in `L`. The set `s`
-need not be symmetric. -/
+/-- *A directional family.* For a discrete {lean}`L` and a compact convex neighbourhood {lean}`s` of
+$`0`, there are {lean}`finrank ℤ L` $`\mathbb{R}`-linearly independent vectors of {lean}`L` whose
+$`j`-th member lies in the dilate of {lean}`s` by the $`j`-th successive minimum. They need not span
+{lean}`L` over $`\mathbb{Z}`; {forward}`exists_directional_set` restates them as a
+$`\mathbb{Z}`-linearly independent family in {lean}`L`. The set {lean}`s` need not be symmetric. -/
 theorem exists_directional_set' [DiscreteTopology L] (hsc : Convex ℝ s) (hs : IsCompact s)
     (hs₀ : s ∈ 𝓝 0) :
     ∃ v : Fin (finrank ℤ L) → E,
@@ -338,9 +361,10 @@ theorem exists_directional_set' [DiscreteTopology L] (hsc : Convex ℝ s) (hs : 
     | cast j => simpa using hv j
 
 variable (L) in
-/-- **A directional family in `L`.** For a discrete `L` and a compact convex neighbourhood `s` of
-`0`, there are `finrank ℤ L` `ℤ`-linearly independent vectors of `L` whose `j`-th member lies in the
-dilate of `s` by the `j`-th successive minimum. They need not form a `ℤ`-basis of `L`. -/
+/-- *A directional family in {lean}`L`.* For a discrete {lean}`L` and a compact convex neighbourhood
+{lean}`s` of $`0`, there are {lean}`finrank ℤ L` $`\mathbb{Z}`-linearly independent vectors of
+{lean}`L` whose $`j`-th member lies in the dilate of {lean}`s` by the $`j`-th successive minimum.
+They need not form a $`\mathbb{Z}`-basis of {lean}`L`. -/
 theorem exists_directional_set [DiscreteTopology L] (hsc : Convex ℝ s) (hs : IsCompact s)
     (hs₀ : s ∈ 𝓝 0) :
     ∃ v : Fin (finrank ℤ L) → L,
@@ -351,9 +375,10 @@ theorem exists_directional_set [DiscreteTopology L] (hsc : Convex ℝ s) (hs : I
   exact hvli.restrict_scalars' ℤ
 
 variable (L) in
-/-- **A directional basis.** For a full lattice `L` and a compact convex neighbourhood `s` of `0`,
-some real basis of `E` consists of vectors of `L` whose `j`-th member lies in the dilate of `s` by
-the `j`-th successive minimum. It need not be a basis of `L` over `ℤ`. -/
+/-- *A directional basis.* For a full lattice {lean}`L` and a compact convex neighbourhood {lean}`s`
+of $`0`, some real basis of {lean}`E` consists of vectors of {lean}`L` whose $`j`-th member lies in
+the dilate of {lean}`s` by the $`j`-th successive minimum. It need not be a basis of {lean}`L` over
+$`\mathbb{Z}`. -/
 theorem exists_directional_basis [DiscreteTopology L] [IsZLattice ℝ L] (hsc : Convex ℝ s)
     (hs : IsCompact s) (hs₀ : s ∈ 𝓝 0) :
     ∃ b : Basis (Fin (finrank ℝ E)) ℝ E,

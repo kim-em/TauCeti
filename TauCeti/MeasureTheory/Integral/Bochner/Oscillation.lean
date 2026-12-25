@@ -8,26 +8,31 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oscillation control from small integrals
 
-Let `f : ℝ → E` be a function into a pseudometric space, `S` a subset of an interval `(a, b)`,
-and `G` an integrable function on `(a, b)`. Suppose that on every subinterval `(α, β)` some point
-`s'` of `S ∩ (α, β)` has `dist (f s) (f s') ^ 2 ≤ ∫_{(α, β)} G` for all `s ∈ S ∩ (α, β)`. Since
-the integral of `G` over a short interval is small, `S` is dense in `[a, b]` and the oscillation
-of `f` on `S` near every point of `[a, b]` tends to zero. Consequently, when `E` is complete, `f`
-has a limit along `S` at each point of `[a, b]`, and extends continuously from `S` to `[a, b]`.
-The file proves the density and the vanishing oscillation, which hold in any pseudometric space.
-This is the step that produces a continuous representative of a function known only almost
-everywhere, for example for the time-continuity of functions in a Gelfand triple.
+Let $`f : \mathbb{R} \to E` be a function into a pseudometric space, $`S` a subset of an interval
+$`(a, b)`, and $`G` an integrable function on $`(a, b)`. Suppose that on every subinterval
+$`(\alpha, \beta)` some point $`s'` of $`S \cap (\alpha, \beta)` has
+$`\operatorname{dist}(f(s), f(s'))^2 \le \int_{(\alpha, \beta)} G` for all
+$`s \in S \cap (\alpha, \beta)`. Since the integral of $`G` over a short interval is small, $`S` is
+dense in $`[a, b]` and the oscillation of $`f` on $`S` near every point of $`[a, b]` tends to zero.
+Consequently, when $`E` is complete, $`f` has a limit along $`S` at each point of $`[a, b]`, and
+extends continuously from $`S` to $`[a, b]`. The file proves the density and the vanishing
+oscillation, which hold in any pseudometric space. This is the step that produces a continuous
+representative of a function known only almost everywhere, for example for the time-continuity of
+functions in a Gelfand triple.
 
 ## Main results
 
-* `TauCeti.exists_pos_setIntegral_Ioo_lt`: the integral of an integrable function over a short
-  interval is arbitrarily small.
-* `TauCeti.dense_and_dist_lt_of_oscillation`: the density of `S` and the vanishing oscillation of
-  `f` on `S`.
+* {forward}`TauCeti.exists_pos_setIntegral_Ioo_lt`: the integral of an integrable function over a
+  short interval is arbitrarily small.
+* {forward}`TauCeti.dense_and_dist_lt_of_oscillation`: the density of $`S` and the vanishing
+  oscillation of $`f` on $`S`.
 -/
 
 public section
@@ -37,8 +42,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The integral of a function integrable on `(a, b)` over `(a, b) ∩ (x - δ, x + δ)` is smaller than
-any given positive bound once `δ` is small enough. -/
+/-- The integral of a function integrable on $`(a, b)` over $`(a, b) \cap (x - \delta, x + \delta)`
+is smaller than any given positive bound once $`\delta` is small enough. -/
 theorem exists_pos_setIntegral_Ioo_lt {a b : ℝ} {g : ℝ → ℝ} (hg : IntegrableOn g (Ioo a b)) (x : ℝ)
     {η : ℝ} (hη : 0 < η) : ∃ δ > 0, ∫ r in Ioo ((x - δ) ⊔ a) ((x + δ) ⊓ b), g r < η := by
   have hT : Tendsto (fun δ ↦ ∫ r in Ioo (x - δ) (x + δ), g r ∂volume.restrict (Ioo a b)) (𝓝 0)
@@ -59,11 +64,13 @@ theorem exists_pos_setIntegral_Ioo_lt {a b : ℝ} {g : ℝ → ℝ} (hg : Integr
   rw [Real.dist_eq, sub_zero, Measure.restrict_restrict measurableSet_Ioo, Ioo_inter_Ioo] at h
   exact (le_abs_self _).trans_lt h
 
-/-- **Oscillation control along a set.** Let `a < b`, let `S ⊆ (a, b)`, and suppose that on every
-subinterval `(α, β)` with `a ≤ α < β ≤ b` some `s' ∈ S ∩ (α, β)` satisfies
-`dist (f s) (f s') ^ 2 ≤ ∫_{(α, β)} G` for all `s ∈ S ∩ (α, β)`, where `G` is integrable on
-`(a, b)`. Then `S` is dense in `[a, b]`, and for every `x ∈ [a, b]` the oscillation of `f` on `S`
-near `x` tends to zero. -/
+/-- *Oscillation control along a set.* Let $`a < b`, let $`S \subseteq (a, b)`, and suppose that on
+every subinterval $`(\alpha, \beta)` with $`a \le \alpha < \beta \le b` some
+$`s' \in S \cap (\alpha, \beta)` satisfies
+$`\operatorname{dist}(f(s), f(s'))^2 \le \int_{(\alpha, \beta)} G` for all
+$`s \in S \cap (\alpha, \beta)`, where {lean}`G` is integrable on $`(a, b)`. Then {lean}`S` is dense
+in $`[a, b]`, and for every $`x \in [a, b]` the oscillation of {lean}`f` on {lean}`S` near $`x`
+tends to zero. -/
 theorem dense_and_dist_lt_of_oscillation {E : Type*} [PseudoMetricSpace E] {a b : ℝ} {f : ℝ → E}
     {S : Set ℝ} {G : ℝ → ℝ} (hab : a < b) (hS : S ⊆ Ioo a b) (hG : IntegrableOn G (Ioo a b))
     (hosc : ∀ α β : ℝ, a ≤ α → α < β → β ≤ b → ∃ s' ∈ S ∩ Ioo α β,

@@ -17,62 +17,70 @@ import TauCeti.Algebra.Order.Floor.Digits
 import TauCeti.MeasureTheory.Function.LpSeminorm.Indicator
 import TauCeti.MeasureTheory.Integral.Lebesgue.Cumulative
 import TauCeti.MeasureTheory.Integral.Lebesgue.OrdConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Christ–Kiselev lemma
 
-Let `β : ℝ × ℝ → G` be integrable on the region `{(s, t) | s < t}`, and think of `β (s, t)` as
-the pairing of an operator kernel `K(t, s)` applied to `f(s)` with `g(t)`, for instance
-`⟪S(t - s) F(s), G(t)⟫` for a propagator `S`. Suppose that integrating `β` over a rectangle
-`I × J` of intervals with `I` to the left of `J` costs at most
+Let $`\beta : \mathbb{R} \times \mathbb{R} \to G` be integrable on the region
+$`\{(s, t) \mid s < t\}`, and think of $`\beta (s, t)` as the pairing of an operator kernel
+$`K(t, s)` applied to $`f(s)` with $`g(t)`, for instance $`\langle S(t - s) F(s), G(t) \rangle` for
+a propagator $`S`. Suppose that integrating $`\beta` over a rectangle $`I \times J` of intervals
+with $`I` to the left of $`J` costs at most
 
-`‖∫_{I × J} β‖ ≤ A ‖1_I f‖_p ‖1_J g‖_r`,
+$`\|\int_{I \times J} \beta\| \le A \|1_I f\|_p \|1_J g\|_r`,
 
-which holds whenever the untruncated operator `f ↦ ∫ K(·, s) f(s) ds` is bounded from `Lᵖ` to
-`L^{r'}`, by testing it on `1_I f` against `1_J g`. The **Christ–Kiselev lemma** says that if
-`1 ≤ r` and `1 / p + 1 / r > 1`, that is `p < r'`, then the truncation to `s < t` is bounded too:
+which holds whenever the untruncated operator $`f \mapsto \int K(\cdot, s) f(s) ds` is bounded from
+$`L^p` to $`L^{r'}`, by testing it on $`1_I f` against $`1_J g`. The *Christ–Kiselev lemma* says
+that if $`1 \le r` and $`1 / p + 1 / r > 1`, that is $`p < r'`, then the truncation to $`s < t` is
+bounded too:
 
-`‖∫_{s < t} β‖ ≤ (1 - 2^{-δ})⁻¹ A ‖f‖_p ‖g‖_r`, where `δ = 1 / p + 1 / r - 1`
-(`TauCeti.eNorm_setIntegral_fst_lt_snd_le`).
+$`\|\int_{s < t} \beta\| \le (1 - 2^{-\delta})^{-1} A \|f\|_p \|g\|_r`, where
+$`\delta = 1 / p + 1 / r - 1` ({forward}`TauCeti.eNorm_setIntegral_fst_lt_snd_le`).
 
-This is how retarded (Duhamel) estimates `‖∫_{s < t} K(t, s) F(s) ds‖_{L^q_t} ≲ ‖F‖_{L^{p}_t}` are
-deduced from bounds on the corresponding untruncated operators, for instance the inhomogeneous
-Strichartz estimates with two different admissible pairs from the homogeneous ones. The functions
-`f` and `g` take values in any type with an extended norm, such as a normed group or `ℝ≥0∞`, so
-mixed norms `L^p_t L^a_x` are covered by taking `f : ℝ → Lᵃ` or `f(s) = ‖F(s)‖_{L^a}`. The
-hypothesis `p < r'` cannot be dropped: the Hilbert transform, with kernel `1 / (π (t - s))`, is
-bounded on `L²(ℝ)`, while its truncation `∫_{s < t} f(s) / (π (t - s)) ds` diverges at every
-`t ∈ (0, 1)` for `f = 1_{[0, 1]}`.
+This is how retarded (Duhamel) estimates
+$`\|\int_{s < t} K(t, s) F(s) ds\|_{L^q_t} \lesssim \|F\|_{L^{p}_t}` are deduced from bounds on the
+corresponding untruncated operators, for instance the inhomogeneous Strichartz estimates with two
+different admissible pairs from the homogeneous ones. The functions $`f` and $`g` take values in any
+type with an extended norm, such as a normed group or $`\mathbb{R}\ge0\infty`, so mixed norms
+$`L^p_t L^a_x` are covered by taking $`f : \mathbb{R} \to L^a` or $`f(s) = \|F(s)\|_{L^a}`. The
+hypothesis $`p < r'` cannot be dropped: the Hilbert transform, with kernel $`1 / (\pi (t - s))`, is
+bounded on $`L^2(\mathbb{R})`, while its truncation $`\int_{s < t} f(s) / (\pi (t - s)) ds` diverges
+at every $`t \in (0, 1)` for $`f = 1_{[0, 1]}`.
 
 ## The argument
 
-The cumulative mass `s ↦ ∫_{-∞}^s ‖f‖^p`, made strictly increasing by adding `ε σ(s)` for the
-logistic sigmoid `σ` and divided by `M = ‖f‖_p^p + ε`, is a strictly increasing map
-`φ : ℝ → [0, 1)`. Pulling back the dyadic intervals of `[0, 1)` along `φ` cuts `ℝ` into
-intervals `I_{m, j} = {s | ⌊2^m φ(s)⌋ = j}` with `∫_{I_{m, j}} ‖f‖^p ≤ M 2^{-m}`. The region
-`s < t` is the disjoint union of the dyadic Whitney rectangles
-`I_{n + 1, 2k} × I_{n + 1, 2k + 1}`, `n ≥ 0`, `k < 2ⁿ`: for `φ(s) < φ(t)`, the level `n + 1` is
-the first one at which their binary expansions differ. The hypothesis bounds the integral over
-each rectangle at level `n` by `A (M 2^{-(n + 1)})^{1/p} ‖1_{J_k} g‖_r`, and Hölder's inequality
-for the `2ⁿ` disjoint pieces `J_k` gives `∑_k ‖1_{J_k} g‖_r ≤ 2^{n (1 - 1/r)} ‖g‖_r`. The level
-`n` therefore contributes at most `A M^{1/p} ‖g‖_r 2^{-n δ}`, a geometric series, and letting
-`ε → 0` gives the claim.
+The cumulative mass $`s \mapsto \int_{-\infty}^s \|f\|^p`, made strictly increasing by adding
+$`\varepsilon \sigma(s)` for the logistic sigmoid $`\sigma` and divided by
+$`M = \|f\|_p^p + \varepsilon`, is a strictly increasing map $`\varphi : \mathbb{R} \to [0, 1)`.
+Pulling back the dyadic intervals of $`[0, 1)` along $`\varphi` cuts $`\mathbb{R}` into intervals
+$`I_{m, j} = \{s \mid \lfloor 2^m \varphi(s) \rfloor = j\}` with
+$`\int_{I_{m, j}} \|f\|^p \le M 2^{-m}`. The region $`s < t` is the disjoint union of the dyadic
+Whitney rectangles $`I_{n + 1, 2k} \times I_{n + 1, 2k + 1}`, $`n \ge 0`, $`k < 2^n`: for
+$`\varphi(s) < \varphi(t)`, the level $`n + 1` is the first one at which their binary expansions
+differ. The hypothesis bounds the integral over each rectangle at level $`n` by
+$`A (M 2^{-(n + 1)})^{1/p} \|1_{J_k} g\|_r`, and Hölder's inequality for the $`2^n` disjoint pieces
+$`J_k` gives $`\sum_k \|1_{J_k} g\|_r \le 2^{n (1 - 1/r)} \|g\|_r`. The level $`n` therefore
+contributes at most $`A M^{1/p} \|g\|_r 2^{-n \delta}`, a geometric series, and letting
+$`\varepsilon \to 0` gives the claim.
 
 ## Main declarations
 
-* `TauCeti.eNorm_setIntegral_fst_lt_snd_le`: the Christ–Kiselev lemma, in bilinear form.
-* `TauCeti.inv_one_sub_two_rpow_neg_ne_top`: the constant `(1 - 2^{-δ})⁻¹` of the lemma is
-  finite.
-* `TauCeti.inv_one_sub_two_rpow_neg_toReal_inv_ne_top`: its case `r = 1`, the constant
-  `(1 - 2^{-1/p})⁻¹`.
+* {forward}`TauCeti.eNorm_setIntegral_fst_lt_snd_le`: the Christ–Kiselev lemma, in bilinear form.
+* {forward}`TauCeti.inv_one_sub_two_rpow_neg_ne_top`: the constant $`(1 - 2^{-\delta})^{-1}` of the
+  lemma is finite.
+* {forward}`TauCeti.inv_one_sub_two_rpow_neg_toReal_inv_ne_top`: its case $`r = 1`, the constant
+  $`(1 - 2^{-1/p})^{-1}`.
 
 ## References
 
-* M. Christ and A. Kiselev, *Maximal functions associated to filtrations*, J. Funct. Anal. **179**
+* M. Christ and A. Kiselev, _Maximal functions associated to filtrations_, J. Funct. Anal. *179*
   (2001), 409–425.
 * H. F. Smith and C. D. Sogge, *Global Strichartz estimates for nontrapping perturbations of the
-  Laplacian*, Comm. Partial Differential Equations **25** (2000), 2171–2183.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+  Laplacian*, Comm. Partial Differential Equations *25* (2000), 2171–2183.
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Lemma 2.4.
 -/
 
@@ -83,13 +91,14 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-! ### The dyadic Whitney decomposition of `{s < t}` -/
+/-! ### The dyadic Whitney decomposition of $`\{s < t\}` -/
 
-/-- The points whose image under `φ` lies in the `j`-th dyadic interval of length `2^{-m}`. -/
+/-- The points whose image under {lean}`φ` lies in the {lean}`j`-th dyadic interval of length
+$`2^{-m}`. -/
 private def level (φ : ℝ → ℝ) (m j : ℕ) : Set ℝ := {s | ⌊2 ^ m * φ s⌋₊ = j}
 
-/-- The Whitney rectangle with index `(n, k)`: the left and right children, at level `n + 1`, of
-the `k`-th dyadic interval at level `n`. -/
+/-- The Whitney rectangle with index $`(n, k)`: the left and right children, at level $`n + 1`, of
+the $`k`-th dyadic interval at level $`n`. -/
 private def box (φ : ℝ → ℝ) (i : ℕ × ℕ) : Set (ℝ × ℝ) :=
   level φ (i.1 + 1) (2 * i.2) ×ˢ level φ (i.1 + 1) (2 * i.2 + 1)
 
@@ -138,7 +147,7 @@ private theorem pairwise_disjoint_box : Pairwise (Function.onFun Disjoint (box �
   obtain ⟨rfl, rfl⟩ := eq_of_floor_two_pow_mul_eq h.1 h.2 h'.1 h'.2
   rfl
 
-/-- The integral over `{s < t}` is the sum of the integrals over the Whitney rectangles. -/
+/-- The integral over $`\{s < t\}` is the sum of the integrals over the Whitney rectangles. -/
 private theorem hasSum_setIntegral_box {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (hφ : StrictMono φ) (h0 : ∀ s, 0 ≤ φ s) (h1 : ∀ s, φ s < 1) {β : ℝ × ℝ → G}
     (hβ : IntegrableOn β {z : ℝ × ℝ | z.1 < z.2}) :
@@ -148,8 +157,8 @@ private theorem hasSum_setIntegral_box {G : Type*} [NormedAddCommGroup G] [Norme
   · exact (measurableSet_level hφ.monotone _ _).prod (measurableSet_level hφ.monotone _ _)
   · rwa [iUnion_box hφ h0 h1]
 
-/-- **The Whitney bound.** The rectangle bounds of the Christ–Kiselev lemma, summed over the
-Whitney rectangles of a strictly increasing `φ : ℝ → [0, 1)`. -/
+/-- *The Whitney bound.* The rectangle bounds of the Christ–Kiselev lemma, summed over the
+Whitney rectangles of a strictly increasing $`\varphi : \mathbb{R} \to [0, 1)`. -/
 private theorem eNorm_setIntegral_fst_lt_snd_le_tsum {E F G : Type*} [TopologicalSpace E]
     [ESeminormedAddMonoid E] [TopologicalSpace F] [ESeminormedAddMonoid F] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {p r : ℝ≥0∞}
@@ -176,8 +185,8 @@ private theorem eNorm_setIntegral_fst_lt_snd_le_tsum {E F G : Type*} [Topologica
 
 /-! ### Measure bounds -/
 
-/-- The geometric decay of the level-`n` contribution: `(X 2^{-(n + 1)})^a 2^{n(1 - b)}` is at most
-`X^a (2^{1 - a - b})ⁿ`. -/
+/-- The geometric decay of the level-{lean}`n` contribution: $`(X 2^{-(n + 1)})^a 2^{n(1 - b)}` is
+at most $`X^a (2^{1 - a - b})^n`. -/
 private theorem rpow_div_two_pow_mul_le {a b : ℝ} (ha : 0 ≤ a) (X : ℝ≥0∞) (n : ℕ) :
     (X / 2 ^ (n + 1)) ^ a * ((2 ^ n : ℕ) : ℝ≥0∞) ^ (1 - b) ≤
       X ^ a * ((2 : ℝ≥0∞) ^ (1 - a - b)) ^ n := by
@@ -197,8 +206,8 @@ private theorem rpow_div_two_pow_mul_le {a b : ℝ} (ha : 0 ≤ a) (X : ℝ≥0�
           ← ENNReal.rpow_add _ _ two_ne_zero ENNReal.ofNat_ne_top]
         ring_nf
 
-/-- The dyadic pieces of `φ` carry little mass when `φ` grows at least as fast as the cumulative
-integral of `h` divided by `M`. -/
+/-- The dyadic pieces of {lean}`φ` carry little mass when {lean}`φ` grows at least as fast as the
+cumulative integral of {lean}`h` divided by {lean}`M`. -/
 private theorem setLIntegral_level_le {h : ℝ → ℝ≥0∞} (hm : ∫⁻ x, h x ≠ ∞) (hφ : Monotone φ)
     {M : ℝ} (hM : 0 < M) (hinc : ∀ s t, s ≤ t →
       (∫⁻ x in Iic t, h x).toReal - (∫⁻ x in Iic s, h x).toReal ≤ M * (φ t - φ s))
@@ -222,9 +231,9 @@ private theorem setLIntegral_level_le {h : ℝ → ℝ≥0∞} (hm : ∫⁻ x, h
   have hwidth : 2 ^ n * φ t - 2 ^ n * φ s < 1 := by linarith [hs.1, ht.2]
   nlinarith [mul_le_mul_of_nonneg_right (hinc s t hst) h2.le, mul_lt_mul_of_pos_left hwidth hM]
 
-/-- **The normalized mass function.** If `h` has finite integral `m`, then for every `ε > 0` there
-is a strictly increasing `φ : ℝ → [0, 1)` whose dyadic pieces `I_{n, j}` each carry at most
-`(m + ε) 2^{-n}` of the integral of `h`. -/
+/-- *The normalized mass function.* If {lean}`h` has finite integral $`m`, then for every
+$`\varepsilon > 0` there is a strictly increasing $`\varphi : \mathbb{R} \to [0, 1)` whose dyadic
+pieces $`I_{n, j}` each carry at most $`(m + \varepsilon) 2^{-n}` of the integral of {lean}`h`. -/
 private theorem exists_strictMono_setLIntegral_level_le {h : ℝ → ℝ≥0∞} (hm : ∫⁻ x, h x ≠ ∞)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ φ : ℝ → ℝ, StrictMono φ ∧ (∀ s, 0 ≤ φ s) ∧ (∀ s, φ s < 1) ∧
@@ -252,8 +261,9 @@ private theorem exists_strictMono_setLIntegral_level_le {h : ℝ → ℝ≥0∞}
   rw [mul_sub, mul_div_cancel₀ _ hM.ne', mul_div_cancel₀ _ hM.ne']
   nlinarith
 
-/-- **The level-`n` bound.** If the dyadic pieces of `φ` carry at most `X 2^{-n}` of `‖f‖^p`, the
-Whitney rectangles at level `n` contribute at most `A X^{1/p} ‖g‖_r (2^{1 - 1/p - 1/r})ⁿ`. -/
+/-- *The level-{lean}`n` bound.* If the dyadic pieces of {lean}`φ` carry at most $`X 2^{-n}` of
+$`\|f\|^p`, the Whitney rectangles at level {lean}`n` contribute at most
+$`A X^{1/p} \|g\|_r (2^{1 - 1/p - 1/r})^n`. -/
 private theorem sum_mul_eLpNorm_level_le {E F : Type*} [TopologicalSpace E]
     [ESeminormedAddMonoid E] [TopologicalSpace F] [ESeminormedAddMonoid F]
     {p r : ℝ≥0∞} (hp : p ≠ 0) (hp_top : p ≠ ∞) (hr : 1 ≤ r) (hφ : Monotone φ) {f : ℝ → E}
@@ -291,8 +301,8 @@ private theorem sum_mul_eLpNorm_level_le {E F : Type*} [TopologicalSpace E]
 
 /-! ### The Christ–Kiselev lemma -/
 
-/-- The Christ–Kiselev bound with `‖f‖_p^p` replaced by `‖f‖_p^p + ε`, from the Whitney
-decomposition along the cumulative mass of `f`. -/
+/-- The Christ–Kiselev bound with $`\|f\|_p^p` replaced by $`\|f\|_p^p + \varepsilon`, from the
+Whitney decomposition along the cumulative mass of {lean}`f`. -/
 private theorem eNorm_setIntegral_fst_lt_snd_le_add {E F G : Type*} [TopologicalSpace E]
     [ESeminormedAddMonoid E] [TopologicalSpace F] [ESeminormedAddMonoid F] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {p r : ℝ≥0∞}
@@ -312,8 +322,8 @@ private theorem eNorm_setIntegral_fst_lt_snd_le_add {E F G : Type*} [Topological
   rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
   ring
 
-/-- The exponent bookkeeping of the Christ–Kiselev lemma: for `1 / p + 1 / r > 1` with `p ≠ 0`
-and `1 ≤ r`, the exponent `p` is finite and `δ = 1 / p + 1 / r - 1` is positive. -/
+/-- The exponent bookkeeping of the Christ–Kiselev lemma: for $`1 / p + 1 / r > 1` with $`p \ne 0`
+and $`1 \le r`, the exponent {lean}`p` is finite and $`\delta = 1 / p + 1 / r - 1` is positive. -/
 private theorem ne_top_and_toReal_inv_add_inv_sub_one {p r : ℝ≥0∞} (hp : p ≠ 0) (hr : 1 ≤ r)
     (hpr : 1 < p⁻¹ + r⁻¹) :
     p ≠ ∞ ∧ -(p⁻¹ + r⁻¹ - 1).toReal = 1 - p.toReal⁻¹ - r.toReal⁻¹ ∧
@@ -332,16 +342,16 @@ private theorem ne_top_and_toReal_inv_add_inv_sub_one {p r : ℝ≥0∞} (hp : p
   · rw [← hδ]
     exact neg_neg_of_pos (ENNReal.toReal_pos (tsub_pos_of_lt hpr).ne' (ENNReal.sub_ne_top hsum_ne))
 
-/-- The constant `(1 - 2^{-δ})⁻¹` of the Christ–Kiselev lemma is finite: for `p ≠ 0`, `1 ≤ r` and
-`1 / p + 1 / r > 1`, the exponent `δ = 1 / p + 1 / r - 1` is positive. -/
+/-- The constant $`(1 - 2^{-\delta})^{-1}` of the Christ–Kiselev lemma is finite: for $`p \ne 0`,
+$`1 \le r` and $`1 / p + 1 / r > 1`, the exponent $`\delta = 1 / p + 1 / r - 1` is positive. -/
 theorem inv_one_sub_two_rpow_neg_ne_top {p r : ℝ≥0∞} (hp : p ≠ 0) (hr : 1 ≤ r)
     (hpr : 1 < p⁻¹ + r⁻¹) : (1 - 2 ^ (-(p⁻¹ + r⁻¹ - 1).toReal))⁻¹ ≠ ∞ := by
   obtain ⟨-, hδ, hδ0⟩ := ne_top_and_toReal_inv_add_inv_sub_one hp hr hpr
   exact ENNReal.inv_ne_top.2 (tsub_pos_of_lt
     (ENNReal.rpow_lt_one_of_one_lt_of_neg (by norm_num) (hδ ▸ hδ0))).ne'
 
-/-- The constant `(1 - 2^{-1/p})⁻¹` of the Christ–Kiselev lemma for the time exponents `p` and
-`r = 1` is finite for `0 < p < ∞`. -/
+/-- The constant $`(1 - 2^{-1/p})^{-1}` of the Christ–Kiselev lemma for the time exponents {lean}`p`
+and $`r = 1` is finite for $`0 < p < \infty`. -/
 theorem inv_one_sub_two_rpow_neg_toReal_inv_ne_top {p : ℝ≥0∞} (hp : p ≠ 0) (hp_top : p ≠ ∞) :
     (1 - 2 ^ (-p⁻¹.toReal))⁻¹ ≠ ∞ := by
   have hp1 : 1 < p⁻¹ + 1⁻¹ := by
@@ -350,7 +360,7 @@ theorem inv_one_sub_two_rpow_neg_toReal_inv_ne_top {p : ℝ≥0∞} (hp : p ≠ 
   simpa only [inv_one, ENNReal.add_sub_cancel_right ENNReal.one_ne_top] using
     inv_one_sub_two_rpow_neg_ne_top hp le_rfl hp1
 
-/-- If the bound of the Christ–Kiselev lemma vanishes, so does the integral over `{s < t}`: the
+/-- If the bound of the Christ–Kiselev lemma vanishes, so does the integral over $`\{s < t\}`: the
 integral over every Whitney rectangle vanishes. -/
 private theorem eNorm_setIntegral_fst_lt_snd_eq_zero {E F G : Type*} [TopologicalSpace E]
     [ESeminormedAddMonoid E] [TopologicalSpace F] [ESeminormedAddMonoid F] [NormedAddCommGroup G]
@@ -373,17 +383,18 @@ private theorem eNorm_setIntegral_fst_lt_snd_eq_zero {E F G : Type*} [Topologica
   exact tsum_eq_zero_iff.2 fun n => Finset.sum_eq_zero fun k _ =>
     hterm _ _ (measurableSet_level hσ.monotone _ _) (measurableSet_level hσ.monotone _ _)
 
-/-- **The Christ–Kiselev lemma**, in bilinear form. Let `1 / p + 1 / r > 1` with `1 ≤ r`, and let
-`β : ℝ × ℝ → G` be integrable on `{(s, t) | s < t}`. Suppose that for intervals `I` and `J` with
-`I` to the left of `J`,
+/-- *The Christ–Kiselev lemma*, in bilinear form. Let $`1 / p + 1 / r > 1` with $`1 \le r`, and let
+$`\beta : \mathbb{R} \times \mathbb{R} \to G` be integrable on $`\{(s, t) \mid s < t\}`. Suppose
+that for intervals $`I` and $`J` with $`I` to the left of $`J`,
 
-`‖∫_{I × J} β‖ ≤ A ‖1_I f‖_p ‖1_J g‖_r`.
+$`\|\int_{I \times J} \beta\| \le A \|1_I f\|_p \|1_J g\|_r`.
 
-Then `‖∫_{s < t} β‖ ≤ (1 - 2^{-δ})⁻¹ A ‖f‖_p ‖g‖_r`, where `δ = 1 / p + 1 / r - 1 > 0`.
+Then $`\|\int_{s < t} \beta\| \le (1 - 2^{-\delta})^{-1} A \|f\|_p \|g\|_r`, where
+$`\delta = 1 / p + 1 / r - 1 > 0`.
 
-For `β (s, t) = ⟪K(t, s) f(s), g(t)⟫`, the hypothesis follows from boundedness of the operator
-`f ↦ ∫ K(·, s) f(s) ds` from `Lᵖ` to `L^{r'}`, and the conclusion is the boundedness of its
-truncation `f ↦ ∫_{s < ·} K(·, s) f(s) ds` in weak form. -/
+For $`\beta (s, t) = \langle K(t, s) f(s), g(t) \rangle`, the hypothesis follows from boundedness of
+the operator $`f \mapsto \int K(\cdot, s) f(s) ds` from $`L^p` to $`L^{r'}`, and the conclusion is
+the boundedness of its truncation $`f \mapsto \int_{s < \cdot} K(\cdot, s) f(s) ds` in weak form. -/
 theorem eNorm_setIntegral_fst_lt_snd_le {E F G : Type*} [TopologicalSpace E]
     [ESeminormedAddMonoid E] [TopologicalSpace F] [ESeminormedAddMonoid F] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {p r : ℝ≥0∞}

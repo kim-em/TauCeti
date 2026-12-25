@@ -10,16 +10,19 @@ public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy on a finite state space
 
-On a finite state space with measurable singletons, entropy is continuous in the observable
-for a finite reference measure. Squaring and taking entropy preserves the limit of strictly
-positive approximations to a nonnegative test function. For a probability measure, the
-square of every real observable has nonnegative entropy, and some square has nonzero entropy
-unless the measure is a point mass. On `Bool`, `MeasureTheory.Measure.entropy_bool` writes the
-entropy out in terms of the two masses.
+On a finite state space with measurable singletons, entropy is continuous in the observable for a
+finite reference measure. Squaring and taking entropy preserves the limit of strictly positive
+approximations to a nonnegative test function. For a probability measure, the square of every real
+observable has nonnegative entropy, and some square has nonzero entropy unless the measure is a
+point mass. On {name}`Bool`, {forward}`MeasureTheory.Measure.entropy_bool` writes the entropy out in
+terms of the two masses.
 -/
 
 public section
@@ -51,8 +54,8 @@ theorem entropy_sq_nonneg_finite (μ : Measure S) [IsProbabilityMeasure μ] (f :
     Integrable.of_finite Integrable.of_finite
 
 /-- On a finite probability space with measurable singletons and no atom of full mass, the
-square of some observable has nonzero entropy: the indicator of a state of mass `p ∈ (0, 1)`
-has squared entropy `-p log p`. -/
+square of some observable has nonzero entropy: the indicator of a state of mass $`p \in (0, 1)`
+has squared entropy $`-p \log p`. -/
 theorem exists_entropy_sq_ne_zero_of_forall_measureReal_singleton_lt_one (μ : Measure S)
     [IsProbabilityMeasure μ] (h : ∀ x, μ.real {x} < 1) :
     ∃ f : S → ℝ, μ.entropy (fun x => f x ^ 2) ≠ 0 := by
@@ -72,9 +75,10 @@ theorem exists_entropy_sq_ne_zero_of_forall_measureReal_singleton_lt_one (μ : M
     zero_sub, neg_ne_zero]
   exact mul_ne_zero hx (Real.log_ne_zero_of_pos_of_ne_one hp (h x).ne)
 
-/-- The entropy of a function `g` on `Bool` is
-`π₀ g₀ log g₀ + π₁ g₁ log g₁ - m log m`, where `π₀ = π {false}`, `π₁ = π {true}`, `g₀ = g false`,
-`g₁ = g true` and `m = π₀ g₀ + π₁ g₁`. -/
+/-- The entropy of a function {lean}`g` on {name}`Bool` is
+$`\pi_0 g_0 \log g_0 + \pi_1 g_1 \log g_1 - m \log m`, where $`\pi_0 = \pi(\{\mathrm{false}\})`,
+$`\pi_1 = \pi(\{\mathrm{true}\})`, $`g_0 = g(\mathrm{false})`, $`g_1 = g(\mathrm{true})` and
+$`m = \pi_0 g_0 + \pi_1 g_1`. -/
 theorem entropy_bool (π : Measure Bool) [IsFiniteMeasure π] (g : Bool → ℝ) :
     π.entropy g = π.real {false} * (g false * Real.log (g false)) +
       π.real {true} * (g true * Real.log (g true)) -

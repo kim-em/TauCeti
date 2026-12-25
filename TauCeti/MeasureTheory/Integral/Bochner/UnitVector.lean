@@ -8,14 +8,17 @@ module
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The expected unit vector at a uniformly distributed index
 
-If `U` takes each value in `Fin N` with mass `N⁻¹`, then the integral of
-the unit vector `e_U` of `ℓ¹` is the uniform distribution `N⁻¹ ∑_{i < N} eᵢ` on the first `N`
-coordinates (`Measurable.integral_lp_single_of_measure_preimage_singleton`), a special case of
-`MeasureTheory.integral_comp_eq_sum_measureReal_preimage_singleton`.
+If $`U` takes each value in {forward_lean}`Fin N` with mass $`N^{-1}`, then the integral of the unit
+vector $`e_U` of $`\mathcal{l}^1` is the uniform distribution $`N^{-1} \sum_{i < N} e_i` on the
+first $`N` coordinates ({forward}`Measurable.integral_lp_single_of_measure_preimage_singleton`), a
+special case of {name}`MeasureTheory.integral_comp_eq_sum_measureReal_preimage_singleton`.
 -/
 
 public section
@@ -25,9 +28,9 @@ open scoped ENNReal
 
 namespace Measurable
 
-/-- The expectation of the unit vector at a uniformly distributed label is the uniform
-distribution on the first `N` coordinates. The law of `U` makes the measure finite, so this is
-not a hypothesis. -/
+/-- The expectation of the unit vector at a uniformly distributed label is the uniform distribution
+on the first {lean}`N` coordinates. The law of {lean}`U` makes the measure finite, so this is not a
+hypothesis. -/
 theorem integral_lp_single_of_measure_preimage_singleton {Ω : Type*} {m₀ : MeasurableSpace Ω}
     {μ : Measure Ω} {N : ℕ} {U : Ω → Fin N} (hU : Measurable U)
     (hlaw : ∀ k, μ (U ⁻¹' {k}) = (N : ℝ≥0∞)⁻¹) :

@@ -10,18 +10,23 @@ import TauCeti.Analysis.Normed.Group.Real
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted mean minimizes the weighted squared deviation
 
-For an integrable weight `w ≥ 0`, the center `c = (∫ X w) / (∫ w)` minimizes the weighted squared
-deviation `∫⁻ (c - X)² w`. This is the best-constant property of the average applied to the
-weighted measure `μ.withDensity (ofReal ∘ w)`.
+For an integrable weight $`w \ge 0`, the center $`c = \left(\int X w\right) / \left(\int w\right)`
+minimizes the weighted squared deviation $`\int^{-} (c - X)^2 w`. This is the best-constant property
+of the average applied to the weighted measure $`\mu` with density $`\operatorname{ofReal} \circ w`
+(see {name}`MeasureTheory.Measure.withDensity`).
 
 ## Main results
 
-* `TauCeti.lintegral_ofReal_sub_sq_mul_le`: for an integrable weight `w ≥ 0`, `(∫ X w) / (∫ w)`
-  (the weighted mean if `X w` is integrable, else all deviations are `∞`) minimizes `∫⁻ (c - X)² w`.
+* {forward}`TauCeti.lintegral_ofReal_sub_sq_mul_le`: for an integrable weight $`w \ge 0`,
+  $`\left(\int X w\right) / \left(\int w\right)` (the weighted mean if $`X w` is integrable, else
+  all deviations are $`\infty`) minimizes $`\int^{-} (c - X)^2 w`.
 -/
 
 public section
@@ -32,18 +37,23 @@ open _root_.MeasureTheory
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X w : Ω → ℝ}
 
-/-- **The weighted mean minimizes the weighted squared deviation.** For an integrable a.e.
-nonnegative weight `w` and an `X` that is a.e. strongly measurable for the weighted measure
-`μ.withDensity (ofReal ∘ w)`, the weighted squared deviation `∫⁻ ω, ofReal ((c - X ω)² w ω) ∂μ`,
-which may be infinite, is smallest at `c = (∫ X w ∂μ) / (∫ w ∂μ)`, the weighted mean when `X w` is
-integrable. No first moment is assumed: otherwise `X` is not square integrable for the weighted
-measure, every center has infinite deviation, and Lean's totalized formula satisfies the inequality
-too. When `w` has zero mass, it vanishes a.e. and every center has zero deviation.
+/-- *The weighted mean minimizes the weighted squared deviation.* For an integrable a.e. nonnegative
+weight {lean}`w` and an {lean}`X` that is a.e. strongly measurable for the weighted measure $`\mu`
+with density $`\operatorname{ofReal} \circ w` (see {name}`MeasureTheory.Measure.withDensity`), the
+weighted squared deviation
+$`\int^{-} \operatorname{ofReal}\left((c - X(\omega))^2 w(\omega)\right) \, d\mu(\omega)`, which may
+be infinite, is smallest at {lean}`c = (∫ ω, X ω * w ω ∂μ) / (∫ ω, w ω ∂μ)`, the weighted mean when
+$`X w` is integrable. No first moment is assumed: otherwise {lean}`X` is not square integrable for
+the weighted measure, every center has infinite deviation, and Lean's totalized formula satisfies
+the inequality too. When {lean}`w` has zero mass, it vanishes a.e. and every center has zero
+deviation.
 
-The proof applies `TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sub_sq` to the
-weighted measure `μ.withDensity (ofReal ∘ w)`. The statement is adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Inference/Families.lean`
-(`lintegral_ofReal_sq_sub_mul_le`, for `X = id` on `ℝ`). -/
+The proof applies {name}`TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sub_sq` to
+the weighted measure $`\mu` with density $`\operatorname{ofReal} \circ w` (see
+{name}`MeasureTheory.Measure.withDensity`). The statement is adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/Families.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Inference/Families.lean)
+(the source's corresponding lemma, for $`X = \operatorname{id}` on $`\mathbb{R}`). -/
 theorem lintegral_ofReal_sub_sq_mul_le
     (hX : AEStronglyMeasurable X (μ.withDensity fun ω ↦ ENNReal.ofReal (w ω)))
     (hw0 : 0 ≤ᵐ[μ] w) (hwi : Integrable w μ) (c : ℝ) :

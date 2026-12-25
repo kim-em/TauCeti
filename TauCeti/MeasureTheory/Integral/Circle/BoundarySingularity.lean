@@ -17,24 +17,30 @@ import Mathlib.MeasureTheory.Integral.CircleAverage
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Analysis.SpecialFunctions.Integrability.Rpow
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentric circles approaching integrable singularities on an outer circle
 
-Let `f` be continuous on the closed annulus `ρ ≤ |z - c| ≤ r` (`0 < ρ`) except at finitely many
-points `w` of the outer circle, near each of which `f(z) = O(|z - w| ^ (σ - 1))` inside the disc,
-for some `σ > 0`. Then the restrictions `θ ↦ f(c + s e^{iθ})` of `f` to the circles of radius
-`s ∈ [ρ, r)` about `c` have a common integrable bound on `[0, 2π]`
-(`TauCeti.exists_intervalIntegrable_bound_norm_circleMap`). Away from the exceptional points `f` is
-bounded on the annulus. Near an exceptional point `w`, the distance from `c + s e^{iθ}` to `w` is at
-least `ρ |sin ((θ - arg (w - c)) / 2)|` (`TauCeti.norm_circleMap_sub_rpow_le`), and
-`|sin| ^ (σ - 1)` is integrable for `σ > 0` (`TauCeti.intervalIntegrable_abs_sin_rpow`).
+Let $`f` be continuous on the closed annulus $`\rho \le |z - c| \le r` ($`0 < \rho`) except at
+finitely many points $`w` of the outer circle, near each of which $`f(z) = O(|z - w|^{\sigma - 1})`
+inside the disc, for some $`\sigma > 0`. Then the restrictions
+$`\theta \mapsto f(c + s e^{i\theta})` of $`f` to the circles of radius $`s \in [\rho, r)` about
+$`c` have a common integrable bound on $`[0, 2\pi]`
+({forward}`TauCeti.exists_intervalIntegrable_bound_norm_circleMap`). Away from the exceptional
+points $`f` is bounded on the annulus. Near an exceptional point $`w`, the distance from
+$`c + s e^{i\theta}` to $`w` is at least $`\rho |\sin ((\theta - \arg (w - c)) / 2)|`
+({name}`TauCeti.norm_circleMap_sub_rpow_le`), and $`|\sin|^{\sigma - 1}` is integrable for
+$`\sigma > 0` ({name}`TauCeti.intervalIntegrable_abs_sin_rpow`).
 
-By dominated convergence, the Fourier coefficients on `[0, 2π]` of these restrictions tend to those
-of the restriction of `f` to the outer circle as `s → r⁻`
-(`TauCeti.tendsto_fourierCoeffOn_circleMap`), although `f` need not be continuous, nor even
-bounded, there. This is how Laurent coefficients are extracted on a circle that carries integrable
-singularities, in Darboux's method (`TauCeti.Analysis.Complex.Laurent.Darboux`).
+By dominated convergence, the Fourier coefficients on $`[0, 2\pi]` of these restrictions tend to
+those of the restriction of $`f` to the outer circle as $`s \to r^-`
+({forward}`TauCeti.tendsto_fourierCoeffOn_circleMap`), although $`f` need not be continuous, nor
+even bounded, there. This is how Laurent coefficients are extracted on a circle that carries
+integrable singularities, in Darboux's method
+({module -checked}`TauCeti.Analysis.Complex.Laurent.Darboux`).
 -/
 
 public section
@@ -46,10 +52,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The restrictions of `f` to the circles of radius `s ∈ [ρ, r)` about `c` admit a common
-integrable bound, when `f` is continuous on the closed annulus `ρ ≤ |z - c| ≤ r` except at finitely
-many points `w` of the outer circle, near each of which `f = O(‖z - w‖ ^ (σ - 1))` inside the disc
-for some `σ > 0`. -/
+/-- The restrictions of {lean}`f` to the circles of radius $`s \in [\rho, r)` about {lean}`c` admit
+a common integrable bound, when {lean}`f` is continuous on the closed annulus
+$`\rho \le |z - c| \le r` except at finitely many points $`w` of the outer circle, near each of
+which $`f = O(\|z - w\|^{\sigma - 1})` inside the disc for some $`\sigma > 0`. -/
 theorem exists_intervalIntegrable_bound_norm_circleMap {f : ℂ → E} {c : ℂ} {ρ r : ℝ}
     (hρ : 0 < ρ) {S : Set ℂ} (hSfin : S.Finite) (hS : S ⊆ sphere c r)
     (hc : ContinuousOn f ((closedBall c r \ ball c ρ) \ S))
@@ -107,9 +113,10 @@ theorem exists_intervalIntegrable_bound_norm_circleMap {f : ℂ → E} {c : ℂ}
       (le_max_left _ _)) (Finset.sum_nonneg fun w hw ↦ hφ w hw θ)
     simpa only [mem_iUnion₂, exists_prop] using h
 
-/-- Under the hypotheses of `exists_intervalIntegrable_bound_norm_circleMap`, with `ρ < r`, the
-Fourier coefficients on `[0, 2π]` of the restrictions of `f` to the circles of radius `s` about `c`
-tend to those of its restriction to the outer circle as `s → r⁻`. -/
+/-- Under the hypotheses of {name}`exists_intervalIntegrable_bound_norm_circleMap`, with
+$`\rho < r`, the Fourier coefficients on $`[0, 2\pi]` of the restrictions of {lean}`f` to the
+circles of radius $`s` about {lean}`c` tend to those of its restriction to the outer circle as
+$`s \to r^-`. -/
 theorem tendsto_fourierCoeffOn_circleMap [NormedSpace ℂ E] {f : ℂ → E} {c : ℂ} {ρ r : ℝ}
     (hρ : 0 < ρ) (hρr : ρ < r) {S : Set ℂ} (hSfin : S.Finite) (hS : S ⊆ sphere c r)
     (hc : ContinuousOn f ((closedBall c r \ ball c ρ) \ S))

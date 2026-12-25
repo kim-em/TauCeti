@@ -12,53 +12,64 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.Dynamics.Ergodic.RadonNikodym
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodic group actions and extreme invariant measures
 
-For an action of `G` on `X` with measurable scalar maps, an invariant measure of finite total
+For an action of $`G` on $`X` with measurable scalar maps, an invariant measure of finite total
 mass is ergodic exactly when it is an extreme point of the invariant measures of that total mass.
 For probabilities, this characterizes ergodicity by extremality among invariant probabilities.
 This is the action form of Mathlib's
-`Ergodic.iff_mem_extremePoints`, which concerns a single measure-preserving map.
+{name}`Ergodic.iff_mem_extremePoints`, which concerns a single measure-preserving map.
 
 Two general facts about an ergodic action carry the characterisation and are useful on their
 own: an almost invariant function is almost everywhere constant
-(`ErgodicSMul.ae_eq_const_of_forall_ae_eq_comp_smul₀`), and an invariant measure absolutely
+({forward}`ErgodicSMul.ae_eq_const_of_forall_ae_eq_comp_smul₀`), and an invariant measure absolutely
 continuous with respect to an ergodic one is a multiple of it
-(`ErgodicSMul.eq_smul_of_absolutelyContinuous`). The reverse direction conditions on a
+({forward}`ErgodicSMul.eq_smul_of_absolutelyContinuous`). The reverse direction conditions on a
 measurable almost invariant event and its complement. These conditional probabilities are
 invariant under every scalar map.
 
 Extremality also has an integral form: an ergodic probability measure written as a mixture
-`κ ∘ₘ π` of almost surely invariant probability measures has almost every component equal to
-itself (`ErgodicSMul.ae_eq_of_comp_eq`). This is what removes a global randomization parameter
-from a functional representation of an ergodic law.
+$`\kappa \circ_m \pi` of almost surely invariant probability measures has almost every component
+equal to itself ({forward}`ErgodicSMul.ae_eq_of_comp_eq`). This is what removes a global
+randomization parameter from a functional representation of an ergodic law.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.invariantMeasuresOfMeasureUnivEq`, with its membership and convexity
-  lemmas; the invariant probability measures are the case of total mass one
-* `ErgodicSMul.ae_eq_const_of_forall_ae_eq_comp_smul₀`
-* `ErgodicSMul.eq_smul_of_absolutelyContinuous`,
-  `ErgodicSMul.eq_of_absolutelyContinuous_measure_univ_eq`, `ErgodicSMul.eq_of_absolutelyContinuous`
-* `ErgodicSMul.iff_mem_extremePoints_measure_univ_eq`, `ErgodicSMul.iff_mem_extremePoints`
-* `TauCeti.MeasureTheory.smulInvariantMeasure_comp`, `ErgodicSMul.ae_eq_of_comp_eq`: a mixture of
-  invariant measures is invariant, and an ergodic probability measure written as such a mixture
-  has almost every component equal to itself
-* `IsExtreme.cond_mem`: a face of the invariant probability measures is closed under conditioning
-  on almost invariant events of positive mass
+* {forward}`TauCeti.MeasureTheory.invariantMeasuresOfMeasureUnivEq`, with its membership and
+  convexity lemmas; the invariant probability measures are the case of total mass one
+* {forward}`ErgodicSMul.ae_eq_const_of_forall_ae_eq_comp_smul₀`
+* {forward}`ErgodicSMul.eq_smul_of_absolutelyContinuous`,
+  {forward}`ErgodicSMul.eq_of_absolutelyContinuous_measure_univ_eq`,
+  {forward}`ErgodicSMul.eq_of_absolutelyContinuous`
+* {forward}`ErgodicSMul.iff_mem_extremePoints_measure_univ_eq`,
+  {forward}`ErgodicSMul.iff_mem_extremePoints`
+* {forward}`TauCeti.MeasureTheory.smulInvariantMeasure_comp`,
+  {forward}`ErgodicSMul.ae_eq_of_comp_eq`: a mixture of invariant measures is invariant, and an
+  ergodic probability measure written as such a mixture has almost every component equal to itself
+* {forward}`IsExtreme.cond_mem`: a face of the invariant probability measures is closed under
+  conditioning on almost invariant events of positive mass
 
 ## References
 
-The proofs of `eq_smul_of_absolutelyContinuous`, `eq_of_absolutelyContinuous_measure_univ_eq`,
-`mem_extremePoints_measure_univ_eq` and `of_mem_extremePoints_measure_univ_eq` are adapted from
-Mathlib's `Mathlib/Dynamics/Ergodic/Extreme.lean` by Yury Kudryashov, transposed from a single
-measure-preserving map to an action; `ae_eq_const_of_forall_ae_eq_comp_smul₀` follows
-`PreErgodic.ae_eq_const_of_ae_eq_comp` in `Mathlib/Dynamics/Ergodic/Function.lean`. The same
-argument for the sortwise relabelling action on relational structures appears in
-`Graphon/RelErgodicExtreme.lean` of `cameronfreer/graphon` (Apache 2.0) at commit
-`18d47ebb4155d32031090ec3412eb71583a94f69`.
+The proofs of
+{forward (full := ErgodicSMul.eq_smul_of_absolutelyContinuous)}`eq_smul_of_absolutelyContinuous`,
+{forward (full := ErgodicSMul.eq_of_absolutelyContinuous_measure_univ_eq)}`eq_of_absolutelyContinuous_measure_univ_eq`,
+{forward (full := ErgodicSMul.mem_extremePoints_measure_univ_eq)}`mem_extremePoints_measure_univ_eq`
+and
+{forward (full := ErgodicSMul.of_mem_extremePoints_measure_univ_eq)}`of_mem_extremePoints_measure_univ_eq`
+are adapted from Mathlib's {module}`Mathlib.Dynamics.Ergodic.Extreme` by Yury Kudryashov, transposed
+from a single measure-preserving map to an action;
+{forward (full := ErgodicSMul.ae_eq_const_of_forall_ae_eq_comp_smul₀)}`ae_eq_const_of_forall_ae_eq_comp_smul₀`
+follows {name}`PreErgodic.ae_eq_const_of_ae_eq_comp` in {module}`Mathlib.Dynamics.Ergodic.Function`.
+The same argument for the sortwise relabelling action on relational structures appears in
+[Graphon/RelErgodicExtreme.lean](https://github.com/cameronfreer/graphon/blob/18d47ebb4155d32031090ec3412eb71583a94f69/Graphon/RelErgodicExtreme.lean)
+of [cameronfreer/graphon](https://github.com/cameronfreer/graphon) (Apache 2.0) at commit
+18d47ebb4155d32031090ec3412eb71583a94f69.
 -/
 
 public section
@@ -72,12 +83,13 @@ namespace TauCeti.MeasureTheory
 
 variable {G X : Type*} [SMul G X] {m : MeasurableSpace X} {ν : Measure X}
 
-/-- The `G`-invariant measures on `X` of total mass `c`, a convex set of measures. -/
+/-- The {lean}`G`-invariant measures on {lean}`X` of total mass {lean}`c`, a convex set of measures.
+-/
 def invariantMeasuresOfMeasureUnivEq (G X : Type*) [SMul G X] [MeasurableSpace X] (c : ℝ≥0∞) :
     Set (Measure X) :=
   {ν | SMulInvariantMeasure G X ν ∧ ν univ = c}
 
-/-- Membership in the invariant measures of total mass `c`. -/
+/-- Membership in the invariant measures of total mass {lean}`c`. -/
 @[simp]
 theorem mem_invariantMeasuresOfMeasureUnivEq_iff {c : ℝ≥0∞} :
     ν ∈ invariantMeasuresOfMeasureUnivEq G X c ↔ SMulInvariantMeasure G X ν ∧ ν univ = c :=
@@ -90,9 +102,9 @@ theorem convex_invariantMeasuresOfMeasureUnivEq {c : ℝ≥0∞} :
   refine ⟨inferInstance, ?_⟩
   simp [_root_.add_apply, _root_.smul_apply, hν₁u, hν₂u, ← add_mul, hab]
 
-/-- **A mixture of invariant measures is invariant**: if almost every measure of the kernel `κ` is
-`G`-invariant, then so is its mixture `κ ∘ₘ π`. The integral counterpart of the convexity of
-`invariantMeasuresOfMeasureUnivEq`. -/
+/-- *A mixture of invariant measures is invariant*: if almost every measure of the kernel {lean}`κ`
+is {lean}`G`-invariant, then so is its mixture {lean}`κ ∘ₘ π`. The integral counterpart of the
+convexity of {name}`invariantMeasuresOfMeasureUnivEq`. -/
 theorem smulInvariantMeasure_comp [MeasurableConstSMul G X] {Z : Type*} {mZ : MeasurableSpace Z}
     {π : Measure Z} {κ : Kernel Z X} (hκ : ∀ᵐ z ∂π, SMulInvariantMeasure G X (κ z)) :
     SMulInvariantMeasure G X (κ ∘ₘ π) :=
@@ -101,9 +113,9 @@ theorem smulInvariantMeasure_comp [MeasurableConstSMul G X] {Z : Type*} {mZ : Me
       Measure.bind_apply (measurable_const_smul c hs) κ.aemeasurable]
     exact lintegral_congr_ae (hκ.mono fun z hz => hz.measure_preimage_smul c hs)⟩
 
-/-- **Conditioning on an invariant event stays in a face.** If `S` is a face of the invariant
-probability measures, then a measure of `S` conditioned on a null measurable, almost invariant
-event of positive mass is again in `S`. -/
+/-- *Conditioning on an invariant event stays in a face.* If {lean}`S` is a face of the invariant
+probability measures, then a measure of {lean}`S` conditioned on a null measurable, almost invariant
+event of positive mass is again in {lean}`S`. -/
 theorem _root_.IsExtreme.cond_mem [MeasurableConstSMul G X] {S : Set (Measure X)}
     (hS : IsExtreme ℝ≥0∞ (invariantMeasuresOfMeasureUnivEq G X 1) S) (hν : ν ∈ S) {t : Set X}
     (ht : NullMeasurableSet t ν) (htg : ∀ g : G, (fun x => g • x) ⁻¹' t =ᵐ[ν] t)
@@ -148,11 +160,11 @@ section SMul
 
 variable {X : Type*} {m : MeasurableSpace X} {μ ν : Measure X}
 
-/-- **An almost invariant function under an ergodic action is almost everywhere constant.** The
+/-- *An almost invariant function under an ergodic action is almost everywhere constant.* The
 target may be any nonempty countably separated measurable space; the action-level analogue of
-`Ergodic.ae_eq_const_of_ae_eq_comp₀`. -/
-@[to_additive ae_eq_const_of_forall_ae_eq_comp_vadd₀ /-- **An almost invariant function under an
-ergodic additive action is almost everywhere constant.** The target may be any nonempty countably
+{name}`Ergodic.ae_eq_const_of_ae_eq_comp₀`. -/
+@[to_additive ae_eq_const_of_forall_ae_eq_comp_vadd₀ /-- *An almost invariant function under an
+ergodic additive action is almost everywhere constant.* The target may be any nonempty countably
 separated measurable space. -/]
 theorem ae_eq_const_of_forall_ae_eq_comp_smul₀ (G : Type*) [SMul G X]
     {β : Type*} [Nonempty β] [MeasurableSpace β] [MeasurableSpace.CountablySeparated β]
@@ -164,8 +176,8 @@ theorem ae_eq_const_of_forall_ae_eq_comp_smul₀ (G : Type*) [SMul G X]
       fun c => by rw [← preimage_comp]; exact (hg c).preimage U
     exact eventuallyEmptyOrUniv_iff.mp h
 
-/-- **An invariant finite measure absolutely continuous with respect to an ergodic one is a
-multiple of it.** The action-level analogue of `Ergodic.eq_smul_of_absolutelyContinuous`. -/
+/-- *An invariant finite measure absolutely continuous with respect to an ergodic one is a
+multiple of it.* The action-level analogue of {name}`Ergodic.eq_smul_of_absolutelyContinuous`. -/
 theorem eq_smul_of_absolutelyContinuous (G : Type*) [SMul G X] [MeasurableConstSMul G X]
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] [ErgodicSMul G X μ] [SMulInvariantMeasure G X ν]
     (hνμ : ν ≪ μ) : ∃ c : ℝ≥0∞, ν = c • μ := by
@@ -179,9 +191,9 @@ theorem eq_smul_of_absolutelyContinuous (G : Type*) [SMul G X] [MeasurableConstS
     _ = ∫⁻ _ in s, c ∂μ := lintegral_congr_ae <| hc.filter_mono <| ae_mono restrict_le_self
     _ = (c • μ) s := by simp
 
-/-- **An invariant finite measure absolutely continuous with respect to an ergodic one, of the
-same total mass, equals it.** The action-level analogue of
-`Ergodic.eq_of_absolutelyContinuous_measure_univ_eq`. -/
+/-- *An invariant finite measure absolutely continuous with respect to an ergodic one, of the
+same total mass, equals it.* The action-level analogue of
+{name}`Ergodic.eq_of_absolutelyContinuous_measure_univ_eq`. -/
 theorem eq_of_absolutelyContinuous_measure_univ_eq (G : Type*) [SMul G X]
     [MeasurableConstSMul G X] [IsFiniteMeasure μ] [ErgodicSMul G X μ]
     [SMulInvariantMeasure G X ν] (hνμ : ν ≪ μ) (huniv : ν univ = μ univ) : ν = μ := by
@@ -194,14 +206,14 @@ theorem eq_of_absolutelyContinuous_measure_univ_eq (G : Type*) [SMul G X]
       exact (ENNReal.mul_eq_right (measure_univ_ne_zero.mpr hμ0) (measure_ne_top μ _)).mp huniv
     rw [hc, one_smul]
 
-/-- **An invariant probability measure absolutely continuous with respect to an ergodic one equals
-it.** -/
+/-- *An invariant probability measure absolutely continuous with respect to an ergodic one equals
+it.* -/
 theorem eq_of_absolutelyContinuous (G : Type*) [SMul G X] [MeasurableConstSMul G X]
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [ErgodicSMul G X μ]
     [SMulInvariantMeasure G X ν] (hνμ : ν ≪ μ) : ν = μ :=
   eq_of_absolutelyContinuous_measure_univ_eq G hνμ (by simp)
 
-/-- **An ergodic finite measure is an extreme point** of the invariant measures of its total
+/-- *An ergodic finite measure is an extreme point* of the invariant measures of its total
 mass. -/
 theorem mem_extremePoints_measure_univ_eq {G : Type*} [SMul G X] [MeasurableConstSMul G X]
     [IsFiniteMeasure μ] [ErgodicSMul G X μ] :
@@ -213,7 +225,7 @@ theorem mem_extremePoints_measure_univ_eq {G : Type*} [SMul G X] [MeasurableCons
   have hac : ν₁ ≪ μ := hμ ▸ (absolutelyContinuous_smul ha.ne').add_right _
   exact eq_of_absolutelyContinuous_measure_univ_eq G hac hν₁u
 
-/-- **An ergodic probability measure is an extreme point** of the invariant measures of total
+/-- *An ergodic probability measure is an extreme point* of the invariant measures of total
 mass one, the invariant probability measures. -/
 theorem mem_extremePoints {G : Type*} [SMul G X] [MeasurableConstSMul G X]
     [IsProbabilityMeasure μ] [ErgodicSMul G X μ] :
@@ -228,7 +240,7 @@ section Action
 
 variable {G X : Type*} [SMul G X] {m : MeasurableSpace X} {μ : Measure X}
 
-/-- **An extreme invariant measure of finite total mass is ergodic.** -/
+/-- *An extreme invariant measure of finite total mass is ergodic.* -/
 theorem of_mem_extremePoints_measure_univ_eq {c : ℝ≥0∞} (hc : c ≠ ∞)
     (h : μ ∈ extremePoints ℝ≥0∞ (invariantMeasuresOfMeasureUnivEq G X c)) : ErgodicSMul G X μ := by
   have hinv : SMulInvariantMeasure G X μ := h.1.1
@@ -260,7 +272,7 @@ theorem of_mem_extremePoints_measure_univ_eq {c : ℝ≥0∞} (hc : c ≠ ∞)
   rw [← hcond] at hs'
   simp [ProbabilityTheory.cond_apply, htm] at hs'
 
-/-- **An extreme invariant probability measure is ergodic**: an extreme point of the invariant
+/-- *An extreme invariant probability measure is ergodic*: an extreme point of the invariant
 measures of total mass one is ergodic. -/
 theorem of_mem_extremePoints
     (h : μ ∈ extremePoints ℝ≥0∞ (invariantMeasuresOfMeasureUnivEq G X 1)) : ErgodicSMul G X μ :=
@@ -268,14 +280,14 @@ theorem of_mem_extremePoints
 
 variable [MeasurableConstSMul G X]
 
-/-- **Ergodicity is extremality** for an action with measurable scalar maps, among
+/-- *Ergodicity is extremality* for an action with measurable scalar maps, among
 invariant measures of the same finite total mass. -/
 theorem iff_mem_extremePoints_measure_univ_eq [IsFiniteMeasure μ] :
     ErgodicSMul G X μ ↔ μ ∈ extremePoints ℝ≥0∞ (invariantMeasuresOfMeasureUnivEq G X (μ univ)) :=
   ⟨fun _ => mem_extremePoints_measure_univ_eq,
     of_mem_extremePoints_measure_univ_eq (measure_ne_top μ _)⟩
 
-/-- **Ergodicity is extremality** for an action with measurable scalar maps, among
+/-- *Ergodicity is extremality* for an action with measurable scalar maps, among
 invariant probability measures. -/
 theorem iff_mem_extremePoints [IsProbabilityMeasure μ] :
     ErgodicSMul G X μ ↔ μ ∈ extremePoints ℝ≥0∞ (invariantMeasuresOfMeasureUnivEq G X 1) :=
@@ -290,11 +302,11 @@ section Mixture
 variable {G X Z : Type*} [SMul G X] {m : MeasurableSpace X} [MeasurableConstSMul G X]
   {mZ : MeasurableSpace Z} {μ : Measure X} {π : Measure Z} {κ : Kernel Z X}
 
-/-- **An ergodic probability measure is not a nontrivial mixture of invariant measures.** If `μ`
-is the mixture `κ ∘ₘ π` of a Markov kernel whose measures are almost all invariant, then almost
-every `κ z` equals `μ`. This is the integral form of `mem_extremePoints`: an extreme point of a
-convex set is not a proper finite convex combination, and an ergodic measure is not even a
-proper integral one. -/
+/-- *An ergodic probability measure is not a nontrivial mixture of invariant measures.* If {lean}`μ`
+is the mixture {lean}`κ ∘ₘ π` of a Markov kernel whose measures are almost all invariant, then
+almost every $`\kappa z` equals {lean}`μ`. This is the integral form of {name}`mem_extremePoints`:
+an extreme point of a convex set is not a proper finite convex combination, and an ergodic measure
+is not even a proper integral one. -/
 theorem ae_eq_of_comp_eq [MeasurableSpace.CountablyGenerated X] [IsProbabilityMeasure μ]
     [ErgodicSMul G X μ] [IsMarkovKernel κ] (hκ : ∀ᵐ z ∂π, SMulInvariantMeasure G X (κ z))
     (hμ : κ ∘ₘ π = μ) : ∀ᵐ z ∂π, κ z = μ := by

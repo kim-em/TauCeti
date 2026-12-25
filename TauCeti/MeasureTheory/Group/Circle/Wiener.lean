@@ -19,17 +19,18 @@ set_option doc.verso true
 /-!
 # Wiener's lemma on the circle
 
-For a finite measure $`\sigma` on the unit circle with moments $`\hat{\sigma}(n) = \int z^n \, d\sigma(z)`,
-$`n : \mathbb{N}`, the Cesàro means of $`|\hat{\sigma}(n)|^2` converge to the sum of the squared masses of the
-atoms of $`\sigma` ({forward}`MeasureTheory.Measure.tendsto_average_norm_integral_pow_sq`, *Wiener's
-lemma*):
+For a finite measure $`\sigma` on the unit circle with moments
+$`\hat{\sigma}(n) = \int z^n \, d\sigma(z)`, $`n : \mathbb{N}`, the Cesàro means of
+$`|\hat{\sigma}(n)|^2` converge to the sum of the squared masses of the atoms of $`\sigma`
+({forward}`MeasureTheory.Measure.tendsto_average_norm_integral_pow_sq`, *Wiener's lemma*):
 
 $`N^{-1} \sum_{n < N} |\hat{\sigma}(n)|^2 \to \sum_z \sigma(\{z\})^2` as $`N \to \infty`.
 
 More generally, for two finite measures $`\mu` and $`\nu` the Cesàro means of
 $`\hat{\mu}(n) \cdot \operatorname{conj}(\hat{\nu}(n))` converge to the common-atom sum
-$`\sum_z \mu(\{z\}) \nu(\{z\})` ({forward}`MeasureTheory.Measure.tendsto_average_integral_pow_mul_conj`). In
-particular $`\sigma` has no atoms exactly when the Cesàro means of $`|\hat{\sigma}(n)|^2` tend to $`0`
+$`\sum_z \mu(\{z\}) \nu(\{z\})`
+({forward}`MeasureTheory.Measure.tendsto_average_integral_pow_mul_conj`). In particular $`\sigma`
+has no atoms exactly when the Cesàro means of $`|\hat{\sigma}(n)|^2` tend to $`0`
 ({forward}`MeasureTheory.Measure.tendsto_average_norm_integral_pow_sq_zero_iff`). This is the
 criterion through which weak mixing of a measure-preserving map is read off the spectral measures of
 its Koopman operator.
@@ -38,9 +39,10 @@ Two ingredients are of independent use.
 
 * The twisted Cesàro means of the moments recover the atoms
   ({forward}`MeasureTheory.Measure.tendsto_average_conj_pow_mul_integral_pow`): for every $`a` on
-  the circle, $`N^{-1} \sum_{n < N} \operatorname{conj}(a)^n \hat{\sigma}(n) \to \sigma(\{a\})`. The mean is the integral against $`\sigma` of
-  the kernel $`N^{-1} \sum_{n < N} (\operatorname{conj}(a) z)^n`, which is bounded by $`1` and tends to the indicator of
-  $`\{a\}`.
+  the circle, $`N^{-1} \sum_{n < N} \operatorname{conj}(a)^n \hat{\sigma}(n) \to \sigma(\{a\})`. The
+  mean is the integral against $`\sigma` of the kernel
+  $`N^{-1} \sum_{n < N} (\operatorname{conj}(a) z)^n`, which is bounded by $`1` and tends to the
+  indicator of $`\{a\}`.
 * The product $`\hat{\mu}(n) \cdot \operatorname{conj}(\hat{\nu}(n))` is the $`n`-th moment of the
   law of $`z / w` under $`\mu \otimes \nu`
   ({forward}`MeasureTheory.Measure.integral_pow_map_div_prod`), whose mass at $`1` is the mass
@@ -66,8 +68,9 @@ namespace MeasureTheory.Measure
 variable (σ : Measure Circle) [IsFiniteMeasure σ]
 
 /-- *Atoms from twisted Cesàro means of the moments.* For a finite measure {lean}`σ` on the circle
-and a point {lean}`a` of the circle, the means $`N^{-1} \sum_{n < N} \operatorname{conj}(a)^n \int z^n \, d\sigma(z)` converge to the
-mass {lean}`σ {a}` as $`N \to \infty`. -/
+and a point {lean}`a` of the circle, the means
+$`N^{-1} \sum_{n < N} \operatorname{conj}(a)^n \int z^n \, d\sigma(z)` converge to the mass
+{lean}`σ {a}` as $`N \to \infty`. -/
 theorem tendsto_average_conj_pow_mul_integral_pow (a : Circle) :
     Tendsto (fun N : ℕ ↦
         (N : ℂ)⁻¹ * ∑ n ∈ range N, conj (a : ℂ) ^ n * ∫ z : Circle, (z : ℂ) ^ n ∂σ)
@@ -124,8 +127,9 @@ theorem integral_pow_map_div_prod (μ ν : Measure Circle) [SFinite μ] [SFinite
     div_eq_mul_inv]
 
 /-- *Bilinear Wiener lemma* on the circle: for finite measures {lean}`μ` and {lean}`ν` on the
-circle, the Cesàro means $`N^{-1} \sum_{n < N} \hat{\mu}(n) \cdot \operatorname{conj}(\hat{\nu}(n))` of the products of their moments
-converge, as $`N \to \infty`, to the common-atom sum $`\sum_z \mu(\{z\}) \nu(\{z\})`. -/
+circle, the Cesàro means $`N^{-1} \sum_{n < N} \hat{\mu}(n) \cdot \operatorname{conj}(\hat{\nu}(n))`
+of the products of their moments converge, as $`N \to \infty`, to the common-atom sum
+$`\sum_z \mu(\{z\}) \nu(\{z\})`. -/
 theorem tendsto_average_integral_pow_mul_conj (μ ν : Measure Circle) [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] :
     Tendsto (fun N : ℕ ↦ (N : ℂ)⁻¹ *
@@ -144,9 +148,10 @@ theorem tendsto_average_integral_pow_mul_conj (μ ν : Measure Circle) [IsFinite
   simp_rw [ρ, Circle.coe_one, map_one, one_pow, one_mul, integral_pow_map_div_prod]
 
 /-- *Wiener's lemma* on the circle: for a finite measure {lean}`σ` on the circle, the Cesàro means
-$`N^{-1} \sum_{n < N} |\hat{\sigma}(n)|^2` of the squared moduli of its moments $`\hat{\sigma}(n) = \int z^n \, d\sigma(z)` converge, as
-$`N \to \infty`, to the sum $`\sum_z \sigma(\{z\})^2` of the squared masses of its atoms. All but countably
-many terms of the sum vanish. -/
+$`N^{-1} \sum_{n < N} |\hat{\sigma}(n)|^2` of the squared moduli of its moments
+$`\hat{\sigma}(n) = \int z^n \, d\sigma(z)` converge, as $`N \to \infty`, to the sum
+$`\sum_z \sigma(\{z\})^2` of the squared masses of its atoms. All but countably many terms of the
+sum vanish. -/
 theorem tendsto_average_norm_integral_pow_sq :
     Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ * ∑ n ∈ range N, ‖∫ z : Circle, (z : ℂ) ^ n ∂σ‖ ^ 2)
       atTop (𝓝 (∑' z : Circle, σ.real {z} ^ 2)) := by
@@ -155,8 +160,9 @@ theorem tendsto_average_norm_integral_pow_sq :
   refine h.congr fun N ↦ ?_
   simp [mul_conj', ← ofReal_pow]
 
-/-- For a finite measure {lean}`σ` on the circle, the Cesàro means $`N^{-1} \sum_{n < N} |\hat{\sigma}(n)|^2` tend to
-$`0` as $`N \to \infty` if and only if {lean}`σ` has no atoms. -/
+/-- For a finite measure {lean}`σ` on the circle, the Cesàro means
+$`N^{-1} \sum_{n < N} |\hat{\sigma}(n)|^2` tend to $`0` as $`N \to \infty` if and only if {lean}`σ`
+has no atoms. -/
 theorem tendsto_average_norm_integral_pow_sq_zero_iff :
     Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ * ∑ n ∈ range N, ‖∫ z : Circle, (z : ℂ) ^ n ∂σ‖ ^ 2)
       atTop (𝓝 0) ↔ ∀ z : Circle, σ {z} = 0 := by

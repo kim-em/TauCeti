@@ -10,26 +10,30 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy of a function with respect to a measure
 
-Defines the entropy `Ent_μ(g) = ∫ g log g dμ - (∫ g dμ) log (∫ g dμ)`.
+Defines the entropy
+$`\operatorname{Ent}_\mu(g) = \int g \log g \, d\mu - \left(\int g \, d\mu\right) \log \left(\int g \, d\mu\right)`.
 Entropy is nonnegative for an a.e. nonnegative function under a probability measure, assuming
-integrability of the function and its `x log x` transform. By strict convexity of `x log x`, it
+integrability of the function and its $`x \log x` transform. By strict convexity of $`x \log x`, it
 vanishes exactly when the function equals its mean almost everywhere. The file also gives formulas
 for constants, Dirac measures, and scaling the measure, and proves entropy invariance under
-measure-preserving maps. Entropy is continuous under dominated pointwise convergence of
-nonnegative functions when the bound and its `x log x` transform are integrable.
+measure-preserving maps. Entropy is continuous under dominated pointwise convergence of nonnegative
+functions when the bound and its $`x \log x` transform are integrable.
 
 ## Main results
 
-* `MeasureTheory.Measure.entropy_eq_zero_iff`: entropy vanishes exactly for functions equal
+* {forward}`MeasureTheory.Measure.entropy_eq_zero_iff`: entropy vanishes exactly for functions equal
   almost everywhere to their mean under a probability measure.
-* `MeasureTheory.MeasurePreserving.entropy_comp`: entropy is invariant under transport by a
+* {forward}`MeasureTheory.MeasurePreserving.entropy_comp`: entropy is invariant under transport by a
   measure-preserving map.
-* `MeasureTheory.Measure.tendsto_entropy_of_dominated`: dominated convergence for entropy.
-* `MeasureTheory.Measure.exists_entropy_sq_neg_of_singletons`: an infinite atom can force
+* {forward}`MeasureTheory.Measure.tendsto_entropy_of_dominated`: dominated convergence for entropy.
+* {forward}`MeasureTheory.Measure.exists_entropy_sq_neg_of_singletons`: an infinite atom can force
   negative entropy under the totalized Bochner integral.
 -/
 
@@ -40,9 +44,11 @@ open Set
 
 namespace MeasureTheory.Measure
 
-/-- The **entropy** `Ent_μ(g) = ∫ g log g dμ - (∫ g dμ) log (∫ g dμ)` of a function `g`.
-This is real-valued even for nonintegrable inputs: each nonintegrable Bochner integral is zero.
-It uses `0 log 0 = 0` and, for signed inputs, `Real.log x = Real.log |x|`. -/
+/-- The *entropy*
+$`\operatorname{Ent}_\mu(g) = \int g \log g \, d\mu - \left(\int g \, d\mu\right) \log \left(\int g \, d\mu\right)`
+of a function {lean}`g`. This is real-valued even for nonintegrable inputs: each nonintegrable
+Bochner integral is zero. It uses $`0 \log 0 = 0` and, for signed inputs,
+{forward_lean}`Real.log x = Real.log |x|`. -/
 noncomputable def entropy {α : Type*} {_ : MeasurableSpace α} (μ : Measure α) (g : α → ℝ) : ℝ :=
   ∫ x, g x * Real.log (g x) ∂μ - (∫ x, g x ∂μ) * Real.log (∫ x, g x ∂μ)
 
@@ -102,7 +108,7 @@ theorem entropy_zero_measure {α : Type*} {mα : MeasurableSpace α} (g : α →
   simp [entropy]
 
 /-- The entropy of a constant under an arbitrary measure. For infinite total mass,
-`μ.real univ` and the entropy are zero. -/
+{lean}`μ.real univ` and the entropy are zero. -/
 theorem entropy_const {α : Type*} [MeasurableSpace α] (μ : Measure α) (c : ℝ) :
     entropy μ (fun _ ↦ c) =
       μ.real univ * (c * Real.log c) -
@@ -129,8 +135,9 @@ theorem entropy_dirac {α : Type*} [MeasurableSpace α] [MeasurableSingletonClas
     (a : α) (g : α → ℝ) : entropy (dirac a) g = 0 := by
   simp [entropy_def]
 
-/-- Scaling a measure by `c` scales entropy by `c.toReal` and subtracts the scaled integral of
-`g` times `Real.log c.toReal`. For `c = ∞`, the real projection and the entropy are zero. -/
+/-- Scaling a measure by {lean}`c` scales entropy by {lean}`c.toReal` and subtracts the scaled
+integral of {lean}`g` times {lean}`Real.log c.toReal`. For $`c = \infty`, the real projection and
+the entropy are zero. -/
 theorem entropy_smul_measure {α : Type*} [MeasurableSpace α] (μ : Measure α)
     (c : ℝ≥0∞) (g : α → ℝ) :
     entropy (c • μ) g =
@@ -140,7 +147,7 @@ theorem entropy_smul_measure {α : Type*} [MeasurableSpace α] (μ : Measure α)
   ring
 
 /-- Scaling a function scales its entropy by the same factor, when the function and its
-`x log x` transform are integrable. -/
+$`x \log x` transform are integrable. -/
 theorem entropy_const_mul {α : Type*} [MeasurableSpace α] (μ : Measure α) (c : ℝ)
     (g : α → ℝ) (hg : Integrable g μ)
     (hlog : Integrable (fun x ↦ g x * Real.log (g x)) μ) :
@@ -161,7 +168,7 @@ theorem entropy_const_mul {α : Type*} [MeasurableSpace α] (μ : Measure α) (c
   linear_combination -h
 
 /-- On a finite measure space, an a.e. strongly measurable real function is integrable if its
-`x log x` transform is integrable. -/
+$`x \log x` transform is integrable. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.integrable_of_integrable_mul_log {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P] {f : Ω → ℝ}
     (hf : AEStronglyMeasurable f P)
@@ -176,7 +183,7 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.integrable_of_integrable_mul_l
     mul_le_mul_of_nonneg_left (le_abs_self (Real.log (f x))) (abs_nonneg (f x))]
 
 /-- Functional entropy is nonnegative under a probability measure for an a.e. nonnegative
-function, when the function and its `x log x` transform are integrable. -/
+function, when the function and its $`x \log x` transform are integrable. -/
 theorem entropy_nonneg {α : Type*} [MeasurableSpace α] (μ : Measure α)
     [IsProbabilityMeasure μ] {g : α → ℝ} (hg : 0 ≤ᵐ[μ] g)
     (hgi : Integrable g μ) (hlog : Integrable (fun x ↦ g x * Real.log (g x)) μ) :
@@ -189,7 +196,7 @@ theorem entropy_nonneg {α : Type*} [MeasurableSpace α] (μ : Measure α)
 /-- A measure with a finite positive singleton mass and an infinite singleton mass admits a
 squared observable of negative entropy under the totalized Bochner integral. The infinite atom
 makes the squared observable nonintegrable, so its integral is zero by convention. The atom
-also contributes zero to the integral of the `x log x` transform. -/
+also contributes zero to the integral of the $`x \log x` transform. -/
 theorem exists_entropy_sq_neg_of_singletons {α : Type*} [MeasurableSpace α]
     [MeasurableSingletonClass α] (μ : Measure α) {x y : α}
     (hx : 0 < μ.real {x}) (hy : μ {y} = ⊤) :
@@ -217,9 +224,9 @@ theorem exists_entropy_sq_neg_of_singletons {α : Type*} [MeasurableSpace α]
   simpa only [integral_indicator_const _ (measurableSet_singleton x), smul_eq_mul, zero_mul,
     sub_zero] using mul_neg_of_pos_of_neg hx hneg
 
-/-- **Equality case of entropy nonnegativity.** Under a probability measure, the entropy of an
-a.e. nonnegative function `g` with `g` and `g log g` integrable vanishes exactly when `g` is
-almost everywhere equal to its mean. -/
+/-- *Equality case of entropy nonnegativity.* Under a probability measure, the entropy of an a.e.
+nonnegative function {lean}`g` with {lean}`g` and {lean}`fun x ↦ g x * Real.log (g x)` integrable
+vanishes exactly when {lean}`g` is almost everywhere equal to its mean. -/
 theorem entropy_eq_zero_iff {α : Type*} [MeasurableSpace α] (μ : Measure α)
     [IsProbabilityMeasure μ] {g : α → ℝ} (hg : 0 ≤ᵐ[μ] g)
     (hgi : Integrable g μ) (hlog : Integrable (fun x ↦ g x * Real.log (g x)) μ) :

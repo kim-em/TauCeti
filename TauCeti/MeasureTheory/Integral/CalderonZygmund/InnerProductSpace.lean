@@ -18,99 +18,109 @@ import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Integral.CalderonZygmund.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calderón–Zygmund operators on a finite-dimensional inner product space
 
 The Calderón–Zygmund theorems
-(`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`,
-`TauCeti.exists_eLpNorm_le_of_setLIntegral_compl_closedBall_le`) are stated on
-`ℝⁿ = ι → ℝ` with the sup distance, because the Calderón–Zygmund decomposition runs on dyadic
-cubes. The singular integral kernels of analysis, such as the second derivatives `D²Gₙ (x - y)` of
-the Newtonian kernel, are instead estimated in the Euclidean distance. This file states the
-theorems on a finite-dimensional real inner product space `V` of dimension `n`, with its
-Lebesgue measure `volume`.
+({name}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`,
+{name}`TauCeti.exists_eLpNorm_le_of_setLIntegral_compl_closedBall_le`) are stated on
+$`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance, because the Calderón–Zygmund
+decomposition runs on dyadic cubes. The singular integral kernels of analysis, such as the second
+derivatives $`D^2G_n (x - y)` of the Newtonian kernel, are instead estimated in the Euclidean
+distance. This file states the theorems on a finite-dimensional real inner product space $`V` of
+dimension $`n`, with its Lebesgue measure {name}`MeasureTheory.MeasureSpace.volume`.
 
-Let `T` be a bounded linear operator on `L²(V)` given off the support of its argument by a kernel
-`K`: if `b ∈ L²` vanishes off a compact set `s`, then `T b x = ∫ K x y (b y) dy` for almost every
-`x ∉ s`. Let `K` be a **standard kernel**: for some `δ > 0` it satisfies the size estimate and the
-smoothness estimate
+Let $`T` be a bounded linear operator on $`L^2(V)` given off the support of its argument by a kernel
+$`K`: if $`b \in L^2` vanishes off a compact set $`s`, then $`T b(x) = \int K(x, y)(b(y))\,dy` for
+almost every $`x \notin s`. Let $`K` be a *standard kernel*: for some $`\delta > 0` it satisfies the
+size estimate and the smoothness estimate
 
-`‖K x y‖ ≤ C₀ ‖x - y‖ ^ (-n)` for `x ≠ y`, and
-`‖K x y - K x y'‖ ≤ C ‖y - y'‖ ^ δ ‖x - y'‖ ^ (-(n + δ))` whenever `‖x - y'‖ > 2 ‖y - y'‖`.
+$`\|K x y\| \le C_0 \|x - y\|^{-n}` for $`x \ne y`, and
+$`\|K x y - K x y'\| \le C \|y - y'\|^{\delta} \|x - y'\|^{-(n + \delta)}` whenever
+$`\|x - y'\| > 2 \|y - y'\|`.
 
-Then `T` is of weak type `(1, 1)`
-(`ContinuousLinearMap.exists_mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`). If moreover the
-adjoint `T†` has a standard kernel, then for every `1 < p < ∞` there is a constant `C` with
-`‖T f‖_p ≤ C ‖f‖_p` for every `f ∈ L²`
-(`ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`).
+Then $`T` is of weak type $`(1, 1)`
+({forward}`ContinuousLinearMap.exists_mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`). If moreover
+the adjoint $`T^\dagger` has a standard kernel, then for every $`1 < p < \infty` there is a constant
+$`C` with $`\|T f\|_p \le C \|f\|_p` for every $`f \in L^2`
+({forward}`ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`).
 
-An orthonormal basis `b` identifies `ι → ℝ` with `V` through `x ↦ ∑ xᵢ bᵢ`, preserving Lebesgue
-measure, and precomposition with it conjugates `T` to an operator on `L²(ι → ℝ)` whose kernel is
-`K` in coordinates. Since `‖x‖_∞ ≤ ‖∑ xᵢ bᵢ‖ ≤ √n ‖x‖_∞`, the coordinate kernel satisfies the
-smoothness estimate for the sup distance only when `dist x y' > 2 √n dist y y'`, and the size
-estimate extends it to `dist x y' > 2 dist y y'`
-(`TauCeti.norm_sub_le_mul_rpow_of_norm_le_mul_rpow`). The kernel representation is assumed off
-compact sets, rather than off balls of `V`, because a sup-distance ball of `ι → ℝ` is a cube of `V`.
+An orthonormal basis $`b` identifies $`\iota \to \mathbb{R}` with $`V` through
+$`x \mapsto \sum x_i b_i`, preserving Lebesgue measure, and precomposition with it conjugates $`T`
+to an operator on $`L^2(\iota \to \mathbb{R})` whose kernel is $`K` in coordinates. Since
+$`\|x\|_\infty \le \|\sum x_i b_i\| \le \sqrt{n} \|x\|_\infty`, the coordinate kernel satisfies the
+smoothness estimate for the sup distance only when
+$`\operatorname{dist} x y' > 2 \sqrt{n} \operatorname{dist} y y'`, and the size estimate extends it
+to $`\operatorname{dist} x y' > 2 \operatorname{dist} y y'`
+({name}`TauCeti.norm_sub_le_mul_rpow_of_norm_le_mul_rpow`). The kernel representation is assumed off
+compact sets, rather than off balls of $`V`, because a sup-distance ball of $`\iota \to \mathbb{R}`
+is a cube of $`V`.
 
 Kernels that are not standard, such as the kernels of the Fourier multipliers of the
-Mihlin–Hörmander theorem, often satisfy only **Hörmander's condition**
+Mihlin–Hörmander theorem, often satisfy only *Hörmander's condition*
 
-`∫_{‖x - y'‖ > 2 ‖y - y'‖} ‖K x y - K x y'‖ dx ≤ B` for all `y`, `y'`.
+$`\int_{\|x - y'\| > 2 \|y - y'\|} \|K x y - K x y'\| dx \le B` for all $`y`, $`y'`.
 
-Without a size estimate, the region `‖x - y'‖ > 2 ‖y - y'‖` cannot be enlarged, so this is used
-with the cancellation condition in coordinates for the dilation factor `2 √n`: the complement of
-the sup-distance ball of radius `2 √n r` around the centre of a cube of `V` lies in the region of
-Hörmander's condition for every point of the cube. The resulting weak type `(1, 1)` and strong
-type `(p, p)` bounds (`TauCeti.exists_mul_volume_lt_enorm_le_of_hormander`,
-`TauCeti.exists_eLpNorm_le_of_hormander`) have constants depending only on `n`, `p`,
-`B` and a bound for `‖T‖`, so they hold uniformly over families of operators.
+Without a size estimate, the region $`\|x - y'\| > 2 \|y - y'\|` cannot be enlarged, so this is used
+with the cancellation condition in coordinates for the dilation factor $`2 \sqrt{n}`: the complement
+of the sup-distance ball of radius $`2 \sqrt{n} r` around the centre of a cube of $`V` lies in the
+region of Hörmander's condition for every point of the cube. The resulting weak type $`(1, 1)` and
+strong type $`(p, p)` bounds ({forward}`TauCeti.exists_mul_volume_lt_enorm_le_of_hormander`,
+{forward}`TauCeti.exists_eLpNorm_le_of_hormander`) have constants depending only on $`n`, $`p`, $`B`
+and a bound for $`\|T\|`, so they hold uniformly over families of operators.
 
-The same change of coordinates carries the **Coifman–Rochberg–Weiss theorem**
-(`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`) to `V`. Let `T` be given by a kernel
-`K` on every ball on which its argument vanishes, let `K` satisfy the size estimate and the
-smoothness estimate in its first variable, and let `T` be bounded in the `Lˢ` and `Lᵖ` norms for
-some `1 ≤ s < p`. For `b : V → ℝ` with `‖b‖_{BMO} ≤ M`, the BMO seminorm being taken over Euclidean
-balls, the commutator `[b, T] f = b T f - T (b f)` then satisfies `‖[b, T] f‖_p ≤ C M ‖f‖_p`
-(`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`), extends to a bounded operator on `Lᵖ` of
-norm at most `C M` (`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_le_mul_rpow`),
-and on a ball `B(x₀, r)` it is controlled by the VMO modulus of `b` at the scale `r`
-(`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_norm_le_mul_rpow_of_vmoModulus_le`). The
-constant `C` depends only on `n`, `s`, `p`, `δ` and the constants of the hypotheses, so these bounds
-hold uniformly over families of operators. In coordinates the multiplier becomes `b ∘ e`, whose BMO
-seminorm and VMO modulus over cubes are at most `2 √nⁿ` times those of `b` over Euclidean balls of
-`√n` times the radius (`LipschitzWith.bmoSeminorm_comp_le_of_map_le`), and a cube of `V` on which
-the argument of `T` vanishes is a countable union of Euclidean balls, on each of which `K`
-represents `T`.
+The same change of coordinates carries the *Coifman–Rochberg–Weiss theorem*
+({name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`) to $`V`. Let $`T` be given by a
+kernel $`K` on every ball on which its argument vanishes, let $`K` satisfy the size estimate and the
+smoothness estimate in its first variable, and let $`T` be bounded in the $`L^s` and $`L^p` norms
+for some $`1 \le s < p`. For $`b : V \to \mathbb{R}` with $`\|b\|_{BMO} \le M`, the BMO seminorm
+being taken over Euclidean balls, the commutator $`[b, T] f = b T f - T (b f)` then satisfies
+$`\|[b, T] f\|_p \le C M \|f\|_p`
+({forward}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`), extends to a bounded operator
+on $`L^p` of norm at most $`C M`
+({forward}`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_le_mul_rpow`), and on a
+ball $`B(x_0, r)` it is controlled by the VMO modulus of $`b` at the scale $`r`
+({forward}`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_norm_le_mul_rpow_of_vmoModulus_le`).
+The constant $`C` depends only on $`n`, $`s`, $`p`, $`\delta` and the constants of the hypotheses,
+so these bounds hold uniformly over families of operators. In coordinates the multiplier becomes
+$`b \circ e`, whose BMO seminorm and VMO modulus over cubes are at most $`2 \sqrt{n}^n` times those
+of $`b` over Euclidean balls of $`\sqrt{n}` times the radius
+({name}`LipschitzWith.bmoSeminorm_comp_le_of_map_le`), and a cube of $`V` on which the argument of
+$`T` vanishes is a countable union of Euclidean balls, on each of which $`K` represents $`T`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`: an operator on
-  `L²(V)` with a standard kernel is of weak type `(1, 1)`.
-* `ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`: an operator on `L²(V)` such that
-  both it and its adjoint have standard kernels is bounded in the `Lᵖ` norm for `1 < p < ∞`.
-* `TauCeti.exists_mul_volume_lt_enorm_le_of_hormander`: operators on `L²(V)` with
-  kernels satisfying Hörmander's condition are of weak type `(1, 1)`, uniformly.
-* `TauCeti.exists_eLpNorm_le_of_hormander`: operators on `L²(V)` such that both they
-  and their adjoints have kernels satisfying Hörmander's condition are bounded in the `Lᵖ` norm
-  for `1 < p < ∞`, uniformly.
-* `TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le`: a kernel dominated by the differences of a
-  translation-invariant kernel `K (x - y)` inherits Hörmander's condition from `K`.
-* `TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`: the
-  Coifman–Rochberg–Weiss theorem `‖[b, T] f‖_p ≤ C ‖b‖_{BMO} ‖f‖_p` on `V`, uniformly.
-* `TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_le_mul_rpow`:
-  `[b, T]` extends uniquely to a bounded operator on `Lᵖ(V)` of norm `O(‖b‖_{BMO})`.
-* `TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_norm_le_mul_rpow_of_vmoModulus_le`: the
-  small-radius commutator estimate on `V`.
+* {forward}`ContinuousLinearMap.exists_mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`: an operator
+  on $`L^2(V)` with a standard kernel is of weak type $`(1, 1)`.
+* {forward}`ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`: an operator on $`L^2(V)`
+  such that both it and its adjoint have standard kernels is bounded in the $`L^p` norm for
+  $`1 < p < \infty`.
+* {forward}`TauCeti.exists_mul_volume_lt_enorm_le_of_hormander`: operators on $`L^2(V)` with
+  kernels satisfying Hörmander's condition are of weak type $`(1, 1)`, uniformly.
+* {forward}`TauCeti.exists_eLpNorm_le_of_hormander`: operators on $`L^2(V)` such that both they
+  and their adjoints have kernels satisfying Hörmander's condition are bounded in the $`L^p` norm
+  for $`1 < p < \infty`, uniformly.
+* {forward}`TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le`: a kernel dominated by the differences
+  of a translation-invariant kernel $`K(x - y)` inherits Hörmander's condition from $`K`.
+* {forward}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`: the
+  Coifman–Rochberg–Weiss theorem $`\|[b, T] f\|_p \le C \|b\|_{BMO} \|f\|_p` on $`V`, uniformly.
+* {forward}`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_le_mul_rpow`:
+  $`[b, T]` extends uniquely to a bounded operator on $`L^p(V)` of norm $`O(\|b\|_{BMO})`.
+* {forward}`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_norm_le_mul_rpow_of_vmoModulus_le`:
+  the small-radius commutator estimate on $`V`.
 
 ## References
 
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II, §2.
-* L. Grafakos, *Classical Fourier Analysis*, Sections 5.3 and 5.4.
-* L. Hörmander, *Estimates for translation invariant operators in Lᵖ spaces*, Acta Math. **104**
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II, §2.
+* L. Grafakos, _Classical Fourier Analysis_, Sections 5.3 and 5.4.
+* L. Hörmander, _Estimates for translation invariant operators in Lᵖ spaces_, Acta Math. *104*
   (1960), 93–140.
 * R. R. Coifman, R. Rochberg, G. Weiss, *Factorization theorems for Hardy spaces in several
-  variables*, Ann. of Math. **103** (1976), 611–635.
+  variables*, Ann. of Math. *103* (1976), 611–635.
 -/
 
 public section
@@ -127,7 +137,8 @@ section Coordinates
 
 variable {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
 
-/-- The coordinate map `x ↦ ∑ xᵢ bᵢ` of an orthonormal basis, as a measurable equivalence. -/
+/-- The coordinate map $`x \mapsto \sum x_i b_i` of an orthonormal basis, as a measurable
+equivalence. -/
 private noncomputable def coord : (ι → ℝ) ≃ᵐ V :=
   (MeasurableEquiv.toLp 2 (ι → ℝ)).trans b.measurableEquiv.symm
 
@@ -136,12 +147,13 @@ private theorem coord_apply (x : ι → ℝ) : coord b x = b.repr.symm (toLp 2 x
 private theorem continuous_coord : Continuous (coord b) :=
   b.repr.symm.continuous.comp (PiLp.continuous_toLp 2 _)
 
-/-- The coordinate map does not decrease distances, measured in the sup distance on `ι → ℝ`. -/
+/-- The coordinate map does not decrease distances, measured in the sup distance on
+$`\iota \to \mathbb{R}`. -/
 private theorem dist_le_dist_coord (x x' : ι → ℝ) : dist x x' ≤ dist (coord b x) (coord b x') := by
   rw [coord_apply, coord_apply, LinearIsometryEquiv.dist_map]
   simpa using (PiLp.lipschitzWith_ofLp 2 (fun _ : ι => ℝ)).dist_le_mul (toLp 2 x) (toLp 2 x')
 
-/-- The coordinate map increases distances by at most the factor `√n`. -/
+/-- The coordinate map increases distances by at most the factor $`\sqrt{n}`. -/
 private theorem dist_coord_le (x x' : ι → ℝ) :
     dist (coord b x) (coord b x') ≤ NNReal.sqrt (Fintype.card ι) * dist x x' := by
   rw [coord_apply, coord_apply, LinearIsometryEquiv.dist_map]
@@ -149,13 +161,14 @@ private theorem dist_coord_le (x x' : ι → ℝ) :
   rw [ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat] at h
   rwa [NNReal.sqrt_eq_rpow]
 
-/-- The square root `√n` of the dimension of a nonzero coordinate space is at least `1`. -/
+/-- The square root $`\sqrt{n}` of the dimension of a nonzero coordinate space is at least $`1`. -/
 private theorem one_le_sqrt_card [Nonempty ι] : 1 ≤ NNReal.sqrt (Fintype.card ι) :=
   NNReal.one_le_sqrt.2 (by exact_mod_cast Fintype.card_pos)
 
-/-- **A standard kernel in coordinates.** If `k` satisfies the size and smoothness estimates on
-`V`, then `k` in coordinates satisfies the smoothness estimate for the sup distance on `ι → ℝ`,
-with the constant `C √n ^ δ + 2 C₀ (2 √n) ^ (n + δ)`. -/
+/-- *A standard kernel in coordinates.* If {lean}`k` satisfies the size and smoothness estimates on
+{lean}`V`, then {lean}`k` in coordinates satisfies the smoothness estimate for the sup distance on
+$`\iota \to \mathbb{R}`, with the constant $`C \sqrt{n}^{\delta} + 2 C_0 (2 \sqrt{n})^{n + \delta}`.
+-/
 private theorem norm_coord_sub_le [Nonempty ι] {G : Type*} [SeminormedAddGroup G]
     {k : V → V → G} {C₀ C : ℝ≥0} {δ : ℝ} (hδ : 0 ≤ δ)
     (hsize : ∀ x y, x ≠ y → ‖k x y‖ ≤ C₀ * dist x y ^ (-(Fintype.card ι : ℝ)))
@@ -198,10 +211,10 @@ private theorem norm_coord_sub_le [Nonempty ι] {G : Type*} [SeminormedAddGroup 
   exact norm_sub_le_mul_rpow_of_norm_le_mul_rpow (K := fun x y => k (e x) (e y))
     (by positivity) (by positivity) (le_mul_of_one_le_right zero_le_two hL) hsize' hsmooth h
 
-/-- **The smoothness estimate in the first variable, in coordinates.** If `k` satisfies the size
-estimate and the smoothness estimate in its first variable on `V`, then `k` in coordinates
-satisfies the smoothness estimate in its first variable for the sup distance on `ι → ℝ`, with the
-constant of `norm_coord_sub_le`. -/
+/-- *The smoothness estimate in the first variable, in coordinates.* If {lean}`k` satisfies the size
+estimate and the smoothness estimate in its first variable on {lean}`V`, then {lean}`k` in
+coordinates satisfies the smoothness estimate in its first variable for the sup distance on
+$`\iota \to \mathbb{R}`, with the constant of {name}`norm_coord_sub_le`. -/
 private theorem norm_coord_sub_coord_le [Nonempty ι] {G : Type*} [SeminormedAddGroup G]
     {k : V → V → G} {C₀ C : ℝ≥0} {δ : ℝ} (hδ : 0 ≤ δ)
     (hsize : ∀ x y, x ≠ y → ‖k x y‖ ≤ C₀ * dist x y ^ (-(Fintype.card ι : ℝ)))
@@ -220,8 +233,8 @@ private theorem lipschitzWith_coord :
     LipschitzWith (NNReal.sqrt (Fintype.card ι)) (coord b) :=
   LipschitzWith.of_dist_le_mul (dist_coord_le b)
 
-/-- The coordinate map carries the sup-distance ball `B(e⁻¹ x₀, r)` onto a set containing the
-Euclidean ball `B(x₀, r)`. -/
+/-- The coordinate map carries the sup-distance ball $`B(e^{-1} x_0, r)` onto a set containing the
+Euclidean ball $`B(x_0, r)`. -/
 private theorem preimage_ball_subset_ball_coord_symm (x₀ : V) (r : ℝ) :
     coord b ⁻¹' ball x₀ r ⊆ ball ((coord b).symm x₀) r := fun z hz => by
   have h := dist_le_dist_coord b z ((coord b).symm x₀)
@@ -233,7 +246,7 @@ variable [FiniteDimensional ℝ V]
 private theorem measurePreserving_coord : MeasurePreserving (coord b) :=
   b.measurePreserving_measurableEquiv.symm.comp (PiLp.volume_preserving_toLp ι)
 
-/-- Precomposition with the coordinate map, as an isometric equivalence of `L²` spaces. -/
+/-- Precomposition with the coordinate map, as an isometric equivalence of $`L^2` spaces. -/
 private noncomputable def lpCoord (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     Lp E 2 (volume : Measure V) ≃ₗᵢ[ℝ] Lp E 2 (volume : Measure (ι → ℝ)) :=
   Lp.compMeasurePreservingₗᵢEquiv ℝ (measurePreserving_coord b)
@@ -254,9 +267,9 @@ private theorem eLpNorm_lpCoord {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   (eLpNorm_congr_ae (coeFn_lpCoord b f)).trans
     (eLpNorm_comp_measurePreserving (Lp.aestronglyMeasurable f) (measurePreserving_coord b))
 
-/-- The Euclidean ball `B(e c, √n s)` has measure at most `√nⁿ` times that of the sup-distance
-ball `B(c, s)`, since its preimage under the coordinate map lies in the sup-distance ball
-`B(c, √n s)`. -/
+/-- The Euclidean ball $`B(e c, \sqrt{n} s)` has measure at most $`\sqrt{n}^n` times that of the
+sup-distance ball $`B(c, s)`, since its preimage under the coordinate map lies in the sup-distance
+ball $`B(c, \sqrt{n} s)`. -/
 private theorem volume_ball_coord_le [Nonempty ι] (c : ι → ℝ) (s : ℝ) :
     volume (ball (coord b c) (NNReal.sqrt (Fintype.card ι) * s)) ≤
       ((NNReal.sqrt (Fintype.card ι) ^ Fintype.card ι : ℝ≥0) : ℝ≥0∞) * volume (ball c s) := by
@@ -271,7 +284,7 @@ private theorem volume_ball_coord_le [Nonempty ι] (c : ι → ℝ) (s : ℝ) :
           Module.finrank_fintype_fun_eq_card, ENNReal.ofReal_pow NNReal.zero_le_coe,
           ENNReal.ofReal_coe_nnreal, ENNReal.coe_pow]
 
-/-- Mean oscillation in coordinates: `η_{f ∘ e}(r) ≤ 2 √nⁿ η_f(√n r)`. -/
+/-- Mean oscillation in coordinates: $`\eta_{f \circ e}(r) \le 2 \sqrt{n}^n \eta_f(\sqrt{n} r)`. -/
 private theorem vmoModulus_comp_coord_le [Nonempty ι] {f : V → ℝ}
     (hf : AEStronglyMeasurable f volume) (r : ℝ) :
     vmoModulus (f ∘ coord b) volume r ≤
@@ -282,7 +295,7 @@ private theorem vmoModulus_comp_coord_le [Nonempty ι] {f : V → ℝ}
     (by rw [(measurePreserving_coord b).map_eq, one_smul])
     (fun c s _ => volume_ball_coord_le b c s) hf r
 
-/-- The BMO seminorm in coordinates: `‖f ∘ e‖_{BMO} ≤ 2 √nⁿ ‖f‖_{BMO}`. -/
+/-- The BMO seminorm in coordinates: $`\|f \circ e\|_{BMO} \le 2 \sqrt{n}^n \|f\|_{BMO}`. -/
 private theorem bmoSeminorm_comp_coord_le [Nonempty ι] {f : V → ℝ}
     (hf : AEStronglyMeasurable f volume) :
     bmoSeminorm (f ∘ coord b) volume ≤
@@ -296,7 +309,7 @@ private theorem bmoSeminorm_comp_coord_le [Nonempty ι] {f : V → ℝ}
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- An operator on `L²(V)` in coordinates, as an operator on `L²(ι → ℝ)`. -/
+/-- An operator on $`L^2(V)` in coordinates, as an operator on $`L^2(\iota \to \mathbb{R})`. -/
 private noncomputable def coordConj
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) :
     Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)) :=
@@ -321,9 +334,9 @@ private theorem adjoint_coordConj {H K : Type*} [NormedAddCommGroup H] [InnerPro
   simp only [coordConj, adjoint_comp, LinearIsometryEquiv.adjoint_eq_symm,
     LinearIsometryEquiv.symm_symm, comp_assoc]
 
-/-- **The kernel representation on a set in coordinates.** If `T` is given by the kernel `k`
-almost everywhere on `W` for the argument `f ∘ e⁻¹`, then `T` in coordinates is given by `k` in
-coordinates almost everywhere on `e⁻¹ W`. -/
+/-- *The kernel representation on a set in coordinates.* If {lean}`T` is given by the kernel
+{lean}`k` almost everywhere on {lean}`W` for the argument $`f \circ e^{-1}`, then {lean}`T` in
+coordinates is given by {lean}`k` in coordinates almost everywhere on $`e^{-1} W`. -/
 private theorem coordConj_ae_eq_integral_of_mem
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {k : V → V → E →L[ℝ] F}
     (f : Lp E 2 (volume : Measure (ι → ℝ))) {W : Set V}
@@ -340,8 +353,9 @@ private theorem coordConj_ae_eq_integral_of_mem
     ← he.integral_comp' (fun z => k (e x) z (g z))]
   exact integral_congr_ae (hge.mono fun z hz => congrArg (k (e x) (e z)) hz)
 
-/-- **The kernel representation in coordinates.** If `T` is given by the kernel `k` off compact
-sets, then `T` in coordinates is given by `k` in coordinates off sup-distance balls. -/
+/-- *The kernel representation in coordinates.* If {lean}`T` is given by the kernel {lean}`k` off
+compact sets, then {lean}`T` in coordinates is given by {lean}`k` in coordinates off sup-distance
+balls. -/
 private theorem coordConj_ae_eq_integral
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {k : V → V → E →L[ℝ] F}
     (hrep : ∀ (f : Lp E 2 (volume : Measure V)) (s : Set V), IsCompact s →
@@ -370,8 +384,8 @@ private theorem enorm_coordConj
   simp only [coordConj, eNorm_eq_nnNorm, opNNNorm_linearIsometryEquiv_comp]
   exact congrArg _ (opNNNorm_comp_linearIsometryEquiv T (lpCoord b E).symm)
 
-/-- A weak type `(1, 1)` bound for `T` in coordinates is a weak type `(1, 1)` bound for `T`, with
-the same constant. -/
+/-- A weak type $`(1, 1)` bound for {lean}`T` in coordinates is a weak type $`(1, 1)` bound for
+{lean}`T`, with the same constant. -/
 private theorem mul_volume_lt_enorm_le_of_coordConj
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {A : ℝ≥0∞}
     (hA : ∀ (f : Lp E 2 (volume : Measure (ι → ℝ))) (t : ℝ≥0∞),
@@ -394,10 +408,10 @@ private theorem mul_volume_lt_enorm_le_of_coordConj
       ← eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable _), eLpNorm_lpCoord]
   rwa [hlevel, hnorm] at h
 
-/-- **The kernel representation on balls in coordinates.** If `T` is given by the kernel `k` on
-every ball on which its argument vanishes, then `T` in coordinates is given by `k` in coordinates
-on every sup-distance ball on which its argument vanishes. The image `U` of such a ball is the
-union of the Euclidean balls contained in it. -/
+/-- *The kernel representation on balls in coordinates.* If {lean}`T` is given by the kernel
+{lean}`k` on every ball on which its argument vanishes, then {lean}`T` in coordinates is given by
+{lean}`k` in coordinates on every sup-distance ball on which its argument vanishes. The image $`U`
+of such a ball is the union of the Euclidean balls contained in it. -/
 private theorem coordConj_ae_eq_integral_of_ball
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {k : V → V → E →L[ℝ] F}
     (hrep : ∀ (f : Lp E 2 (volume : Measure V)) (y : V) (ρ : ℝ),
@@ -433,8 +447,8 @@ private theorem coordConj_ae_eq_integral_of_ball
   filter_upwards [coordConj_ae_eq_integral_of_mem b T f hTU] with x hx hxr
   exact hx (mem_preimage.2 (by simpa only [e, MeasurableEquiv.symm_apply_apply] using hxr))
 
-/-- A bound `‖T h‖_q ≤ B ‖h‖_q` for `T` on `L²(V)` holds for `T` in coordinates, with the same
-constant. -/
+/-- A bound $`\|T h\|_q \le B \|h\|_q` for {lean}`T` on $`L^2(V)` holds for {lean}`T` in
+coordinates, with the same constant. -/
 private theorem eLpNorm_coordConj_le
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {q B : ℝ≥0∞}
     (hT : ∀ h : Lp E 2 (volume : Measure V), eLpNorm (T h) q volume ≤ B * eLpNorm h q volume)
@@ -444,11 +458,12 @@ private theorem eLpNorm_coordConj_le
   rwa [← eLpNorm_lpCoord b (T _), ← eLpNorm_lpCoord b ((lpCoord b E).symm h),
     LinearIsometryEquiv.apply_symm_apply] at this
 
-/-- **The hypotheses of the commutator theorems in coordinates.** Let `T` be given on balls by a
-kernel `k` with the size estimate and the smoothness estimate in its first variable, and bounded in
-the `Lˢ` and `Lᵖ` norms. Then `T` in coordinates is given on sup-distance balls by `k` in
-coordinates, which is measurable in its second variable and satisfies the smoothness estimate in its
-first variable for the sup distance, and `T` in coordinates has the same `Lˢ` and `Lᵖ` bounds. -/
+/-- *The hypotheses of the commutator theorems in coordinates.* Let {lean}`T` be given on balls by a
+kernel {lean}`k` with the size estimate and the smoothness estimate in its first variable, and
+bounded in the $`L^s` and $`L^p` norms. Then {lean}`T` in coordinates is given on sup-distance balls
+by {lean}`k` in coordinates, which is measurable in its second variable and satisfies the smoothness
+estimate in its first variable for the sup distance, and {lean}`T` in coordinates has the same
+$`L^s` and $`L^p` bounds. -/
 private theorem coordConj_commutator_hyps [Nonempty ι]
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {k : V → V → E →L[ℝ] F}
     (hkm : ∀ x, AEStronglyMeasurable (k x) volume) {C₀ C : ℝ≥0} {δ : ℝ} (hδ : 0 ≤ δ)
@@ -477,7 +492,7 @@ private theorem coordConj_commutator_hyps [Nonempty ι]
     coordConj_ae_eq_integral_of_ball b T hrep, eLpNorm_coordConj_le b T hTs,
     eLpNorm_coordConj_le b T hTp⟩
 
-/-- If `g = β f` on `V`, then `g = (β ∘ e) f` in coordinates. -/
+/-- If $`g = \beta f` on {lean}`V`, then $`g = (\beta \circ e) f` in coordinates. -/
 private theorem coeFn_lpCoord_ae_eq_smul {β : V → ℝ} {f g : Lp E 2 (volume : Measure V)}
     (hg : g =ᵐ[volume] fun y => β y • f y) :
     lpCoord b E g =ᵐ[volume] fun y => (β ∘ coord b) y • lpCoord b E f y := by
@@ -486,7 +501,8 @@ private theorem coeFn_lpCoord_ae_eq_smul {β : V → ℝ} {f g : Lp E 2 (volume 
   rw [h₁, h₂]
   exact h₃
 
-/-- The commutator `[β, T]` in coordinates is the commutator on `V` read in coordinates. -/
+/-- The commutator $`[\beta, T]` in coordinates is the commutator on {lean}`V` read in coordinates.
+-/
 private theorem smul_coordConj_sub_ae_eq
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) (β : V → ℝ)
     (f g : Lp E 2 (volume : Measure V)) :
@@ -496,8 +512,8 @@ private theorem smul_coordConj_sub_ae_eq
   filter_upwards [coeFn_lpCoord b (T f), coeFn_lpCoord b (T g)] with y h₁ h₂
   simp only [coordConj_lpCoord, h₁, h₂, Function.comp_apply]
 
-/-- A function vanishing off the ball `B(x₀, r)` vanishes in coordinates off the sup-distance ball
-`B(e⁻¹ x₀, r)`. -/
+/-- A function vanishing off the ball $`B(x_0, r)` vanishes in coordinates off the sup-distance ball
+$`B(e^{-1} x_0, r)`. -/
 private theorem lpCoord_ae_eq_zero_of_ball {f : Lp E 2 (volume : Measure V)} {x₀ : V} {r : ℝ}
     (hf : ∀ᵐ y, y ∉ ball x₀ r → f y = 0) :
     ∀ᵐ y, y ∉ ball ((coord b).symm x₀) r → lpCoord b E f y = 0 := by
@@ -506,8 +522,8 @@ private theorem lpCoord_ae_eq_zero_of_ball {f : Lp E 2 (volume : Measure V)} {x�
   rw [h₁]
   exact h₂ fun hmem => hy (preimage_ball_subset_ball_coord_symm b x₀ r hmem)
 
-/-- The `Lᵖ` norm of the commutator `[β, T] f` on the ball `B(x₀, r)` is at most that of the
-commutator in coordinates on the sup-distance ball `B(e⁻¹ x₀, r)`. -/
+/-- The $`L^p` norm of the commutator $`[\beta, T] f` on the ball $`B(x_0, r)` is at most that of
+the commutator in coordinates on the sup-distance ball $`B(e^{-1} x_0, r)`. -/
 private theorem eLpNorm_restrict_ball_smul_sub_le_coordConj
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {β : V → ℝ}
     (hβ : AEStronglyMeasurable β volume) (f g : Lp E 2 (volume : Measure V)) (x₀ : V) (r : ℝ)
@@ -525,9 +541,9 @@ private theorem eLpNorm_restrict_ball_smul_sub_le_coordConj
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **The cancellation condition in coordinates.** If `T` has a standard kernel on `V`, the
-operator `T` in coordinates satisfies the cancellation condition of the Calderón–Zygmund theorem
-on `ι → ℝ` with a finite constant. -/
+/-- *The cancellation condition in coordinates.* If {lean}`T` has a standard kernel on {lean}`V`,
+the operator {lean}`T` in coordinates satisfies the cancellation condition of the Calderón–Zygmund
+theorem on $`\iota \to \mathbb{R}` with a finite constant. -/
 private theorem exists_cancellation
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V))
     {k : V → V → E →L[ℝ] F} (hkm : StronglyMeasurable (Function.uncurry k)) {C₀ C : ℝ≥0}
@@ -563,12 +579,13 @@ private theorem exists_cancellation
     (coordConj_ae_eq_integral b T hrep)⟩
   exact ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top
 
-/-- **Hörmander's condition in coordinates.** If `T` is given off compact sets by a kernel `k`
-satisfying Hörmander's condition for the distance of `V`, then `T` in coordinates satisfies the
-cancellation condition of the Calderón–Zygmund theorem on `ι → ℝ` with dilation factor `2 √n` and
-the same constant. A sup-distance ball of radius `r` lies in the Euclidean ball of radius `√n r`
-with the same centre, and the complement of the sup-distance ball of radius `2 √n r` lies in the
-complement of the Euclidean ball of radius `2 √n r`, where Hörmander's condition applies. -/
+/-- *Hörmander's condition in coordinates.* If {lean}`T` is given off compact sets by a kernel
+{lean}`k` satisfying Hörmander's condition for the distance of {lean}`V`, then {lean}`T` in
+coordinates satisfies the cancellation condition of the Calderón–Zygmund theorem on
+$`\iota \to \mathbb{R}` with dilation factor $`2 \sqrt{n}` and the same constant. A sup-distance
+ball of radius {lean}`r` lies in the Euclidean ball of radius $`\sqrt{n} r` with the same centre,
+and the complement of the sup-distance ball of radius $`2 \sqrt{n} r` lies in the complement of the
+Euclidean ball of radius $`2 \sqrt{n} r`, where Hörmander's condition applies. -/
 private theorem setLIntegral_compl_closedBall_enorm_coordConj_le_of_hormander
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V))
     {k : V → V → E →L[ℝ] F} (hkm : StronglyMeasurable (Function.uncurry k)) {B : ℝ≥0∞}
@@ -629,16 +646,18 @@ variable [FiniteDimensional ℝ V]
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The Calderón–Zygmund theorem on an inner product space**, weak type `(1, 1)`. Let `V` be a
-finite-dimensional real inner product space of dimension `n`, and let `T` be a bounded linear
-operator on `L²(V)` such that `T f x = ∫ K x y (f y) dy` for almost every `x` off any compact set
-outside which `f` vanishes, where for some `δ > 0` the kernel `K` satisfies the size and smoothness
-estimates
+/-- *The Calderón–Zygmund theorem on an inner product space*, weak type $`(1, 1)`. Let {lean}`V` be
+a finite-dimensional real inner product space of dimension $`n`, and let {lean}`T` be a bounded
+linear operator on $`L^2(V)` such that $`T f(x) = \int K(x, y)(f(y))\,dy` for almost every $`x` off
+any compact set outside which $`f` vanishes, where for some $`\delta > 0` the kernel $`K` satisfies
+the size and smoothness estimates
 
-`‖K x y‖ ≤ C₀ ‖x - y‖ ^ (-n)` for `x ≠ y`, and
-`‖K x y - K x y'‖ ≤ C ‖y - y'‖ ^ δ ‖x - y'‖ ^ (-(n + δ))` whenever `‖x - y'‖ > 2 ‖y - y'‖`.
+$`\|K x y\| \le C_0 \|x - y\|^{-n}` for $`x \ne y`, and
+$`\|K x y - K x y'\| \le C \|y - y'\|^{\delta} \|x - y'\|^{-(n + \delta)}` whenever
+$`\|x - y'\| > 2 \|y - y'\|`.
 
-Then there is a constant `A` with `t · |{‖T f‖ > t}| ≤ A ‖f‖₁` for every `f ∈ L²` and every `t`. -/
+Then there is a constant $`A` with $`t \cdot |\{\|T f\| > t\}| \le A \|f\|_1` for every $`f \in L^2`
+and every $`t`. -/
 theorem exists_mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V))
     {k : V → V → E →L[ℝ] F} (hkm : StronglyMeasurable (Function.uncurry k)) {C₀ C : ℝ≥0}
@@ -658,17 +677,17 @@ theorem exists_mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow
   exact mul_volume_lt_enorm_le_of_coordConj b T
     (mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le (coordConj b T) hT)
 
-/-- **The Calderón–Zygmund theorem on an inner product space under Hörmander's condition**, weak
-type `(1, 1)`, with a constant depending only on the data. Let `V` be a finite-dimensional real
-inner product space of dimension `n`, and let `M` and `B` be finite. There is a constant `A`
-with the following property. Let `T` be a bounded linear operator on `L²(V)` with `‖T‖ ≤ M`, such
-that `T f x = ∫ k x y (f y) dy` for almost every `x` off any compact set outside which `f` vanishes,
-where the kernel `k` satisfies **Hörmander's condition**
+/-- *The Calderón–Zygmund theorem on an inner product space under Hörmander's condition*, weak type
+$`(1, 1)`, with a constant depending only on the data. Let {lean}`V` be a finite-dimensional real
+inner product space of dimension $`n`, and let {lean}`M` and {lean}`B` be finite. There is a
+constant $`A` with the following property. Let $`T` be a bounded linear operator on $`L^2(V)` with
+$`\|T\| \le M`, such that $`T f(x) = \int k(x, y)(f(y))\,dy` for almost every $`x` off any compact
+set outside which $`f` vanishes, where the kernel $`k` satisfies *Hörmander's condition*
 
-`∫_{‖x - y'‖ > 2 ‖y - y'‖} ‖k x y - k x y'‖ dx ≤ B` for all `y`, `y'`.
+$`\int_{\|x - y'\| > 2 \|y - y'\|} \|k x y - k x y'\| dx \le B` for all $`y`, $`y'`.
 
-Then `t · |{‖T f‖ > t}| ≤ A ‖f‖₁` for every `f ∈ L²` and every `t`. One can take
-`A = 4 · 2ⁿ M² + (2 √n)ⁿ + 4 B`. -/
+Then $`t \cdot |\{\|T f\| > t\}| \le A \|f\|_1` for every $`f \in L^2` and every $`t`. One can take
+$`A = 4 \cdot 2^n M^2 + (2 \sqrt{n})^n + 4 B`. -/
 theorem _root_.TauCeti.exists_mul_volume_lt_enorm_le_of_hormander {M B : ℝ≥0∞}
     (hM : M ≠ ∞) (hB : B ≠ ∞) :
     ∃ A : ℝ≥0, ∀ (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V))
@@ -693,21 +712,24 @@ theorem _root_.TauCeti.exists_mul_volume_lt_enorm_le_of_hormander {M B : ℝ≥0
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace K] {p : ℝ≥0∞}
 
-/-- **The Calderón–Zygmund theorem on an inner product space**, strong type `(p, p)` for
-`1 < p < ∞`. Let `V` be a finite-dimensional real inner product space of dimension `n`,
-and let `T` be a bounded linear operator on `L²(V)` of Hilbert space valued functions. Suppose
-that `T` and its adjoint `T†` are given off the support of their argument by kernels `k` and `k'`:
-for every compact set `s` and every `f` vanishing off `s`, `T f x = ∫ k x y (f y) dy` (respectively
-`T† f x = ∫ k' x y (f y) dy`) for almost every `x ∉ s`. Suppose that, for some `δ > 0`, the
-kernel `k` satisfies the size and smoothness estimates
+/-- *The Calderón–Zygmund theorem on an inner product space*, strong type $`(p, p)` for
+$`1 < p < \infty`. Let {lean}`V` be a finite-dimensional real inner product space of dimension $`n`,
+and let {lean}`T` be a bounded linear operator on $`L^2(V)` of Hilbert space valued functions.
+Suppose that {lean}`T` and its adjoint $`T^\dagger` are given off the support of their argument by
+kernels {lean}`k` and {lean}`k'`: for every compact set $`s` and every $`f` vanishing off $`s`,
+$`T f(x) = \int k(x, y)(f(y))\,dy` (respectively $`T^\dagger f(x) = \int k'(x, y)(f(y))\,dy`) for
+almost every $`x \notin s`. Suppose that, for some $`\delta > 0`, the kernel {lean}`k` satisfies the
+size and smoothness estimates
 
-`‖k x y‖ ≤ C₀ ‖x - y‖ ^ (-n)` for `x ≠ y`, and
-`‖k x y - k x y'‖ ≤ C ‖y - y'‖ ^ δ ‖x - y'‖ ^ (-(n + δ))` whenever `‖x - y'‖ > 2 ‖y - y'‖`,
+$`\|k x y\| \le C_0 \|x - y\|^{-n}` for $`x \ne y`, and
+$`\|k x y - k x y'\| \le C \|y - y'\|^{\delta} \|x - y'\|^{-(n + \delta)}` whenever
+$`\|x - y'\| > 2 \|y - y'\|`,
 
-and that `k'` satisfies the same estimates with its own constants `C₀'`, `C'` and exponent
-`δ' > 0`.
+and that {lean}`k'` satisfies the same estimates with its own constants {lean}`C₀'`, {lean}`C'` and
+exponent $`\delta' > 0`.
 
-Then for every `1 < p < ∞` there is a constant `C` with `‖T f‖_p ≤ C ‖f‖_p` for every `f ∈ L²`. -/
+Then for every $`1 < p < \infty` there is a constant {lean}`C` with $`\|T f\|_p \le C \|f\|_p` for
+every $`f \in L^2`. -/
 theorem exists_eLpNorm_le_of_norm_sub_le_mul_rpow
     (T : Lp H 2 (volume : Measure V) →L[ℝ] Lp K 2 (volume : Measure V))
     {k : V → V → H →L[ℝ] K} (hkm : StronglyMeasurable (Function.uncurry k))
@@ -738,21 +760,22 @@ theorem exists_eLpNorm_le_of_norm_sub_le_mul_rpow
     hA (coordConj b T) le_rfl hT hT' (lpCoord b H f)
 
 
-/-- **The Calderón–Zygmund theorem on an inner product space under Hörmander's condition**, strong
-type `(p, p)` for `1 < p < ∞`, with a constant depending only on the data. Let `V` be a
-finite-dimensional real inner product space of dimension `n`, let `M`, `B` and `B'` be finite,
-and let `1 < p < ∞`. There is a constant `C` with the following property. Let `T` be a bounded
-linear operator on `L²(V)` of Hilbert space valued functions with `‖T‖ ≤ M`. Suppose that `T` and
-its adjoint `T†` are given off the support of their argument by kernels `k` and `k'`: for every
-compact set `s` and every `f` vanishing off `s`, `T f x = ∫ k x y (f y) dy` (respectively
-`T† f x = ∫ k' x y (f y) dy`) for almost every `x ∉ s`. Suppose that both kernels satisfy
-**Hörmander's condition**
+/-- *The Calderón–Zygmund theorem on an inner product space under Hörmander's condition*, strong
+type $`(p, p)` for $`1 < p < \infty`, with a constant depending only on the data. Let {lean}`V` be a
+finite-dimensional real inner product space of dimension $`n`, let {lean}`M`, {lean}`B` and
+{lean}`B'` be finite, and let $`1 < p < \infty`. There is a constant $`C` with the following
+property. Let $`T` be a bounded linear operator on $`L^2(V)` of Hilbert space valued functions with
+$`\|T\| \le M`. Suppose that $`T` and its adjoint $`T^\dagger` are given off the support of their
+argument by kernels $`k` and $`k'`: for every compact set $`s` and every $`f` vanishing off $`s`,
+$`T f(x) = \int k(x, y)(f(y))\,dy` (respectively $`T^\dagger f(x) = \int k'(x, y)(f(y))\,dy`) for
+almost every $`x \notin s`. Suppose that both kernels satisfy *Hörmander's condition*
 
-`∫_{‖x - y'‖ > 2 ‖y - y'‖} ‖k x y - k x y'‖ dx ≤ B` and
-`∫_{‖x - y'‖ > 2 ‖y - y'‖} ‖k' x y - k' x y'‖ dx ≤ B'` for all `y`, `y'`.
+$`\int_{\|x - y'\| > 2 \|y - y'\|} \|k x y - k x y'\| dx \le B` and
+$`\int_{\|x - y'\| > 2 \|y - y'\|} \|k' x y - k' x y'\| dx \le B'` for all $`y`, $`y'`.
 
-Then `‖T f‖_p ≤ C ‖f‖_p` for every `f ∈ L²`. Since `C` does not depend on `T`, the theorem applies
-uniformly to families of operators, such as the truncations of a Fourier multiplier. -/
+Then $`\|T f\|_p \le C \|f\|_p` for every $`f \in L^2`. Since $`C` does not depend on $`T`, the
+theorem applies uniformly to families of operators, such as the truncations of a Fourier multiplier.
+-/
 theorem _root_.TauCeti.exists_eLpNorm_le_of_hormander {M B B' : ℝ≥0∞}
     (hM : M ≠ ∞) (hB : B ≠ ∞) (hB' : B' ≠ ∞) (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (T : Lp H 2 (volume : Measure V) →L[ℝ] Lp K 2 (volume : Measure V))
@@ -778,11 +801,12 @@ theorem _root_.TauCeti.exists_eLpNorm_le_of_hormander {M B B' : ℝ≥0∞}
       (setLIntegral_compl_closedBall_enorm_coordConj_le_of_hormander b T hkm hk hrep) hT'
       (lpCoord b H f)
 
-/-- **Hörmander's condition for a translation-invariant kernel.** Let `k` be a kernel dominated by
-the differences of an integrable function `K`, `‖k x y - k x y'‖ ≤ ‖K (x - y) - K (x - y')‖`. If
-`K` satisfies Hörmander's condition in the translation-invariant form
-`∫_{‖x‖ > 2 ‖h‖} ‖K (x - h) - K x‖ dx ≤ B`, then `k` satisfies it in the two-variable form
-`∫_{‖x - y'‖ > 2 ‖y - y'‖} ‖k x y - k x y'‖ dx ≤ B` of the Calderón–Zygmund theorems. -/
+/-- *Hörmander's condition for a translation-invariant kernel.* Let {lean}`k` be a kernel dominated
+by the differences of an integrable function {lean}`K`,
+$`\|k x y - k x y'\| \le \|K (x - y) - K (x - y')\|`. If {lean}`K` satisfies Hörmander's condition
+in the translation-invariant form $`\int_{\|x\| > 2 \|h\|} \|K (x - h) - K x\| dx \le B`, then
+{lean}`k` satisfies it in the two-variable form
+$`\int_{\|x - y'\| > 2 \|y - y'\|} \|k x y - k x y'\| dx \le B` of the Calderón–Zygmund theorems. -/
 theorem _root_.TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le {G G' : Type*}
     [NormedAddCommGroup G] [NormedAddCommGroup G'] {K : V → G'} (hK : Integrable K)
     {k : V → V → G} (hk : ∀ x y y', ‖k x y - k x y'‖ ≤ ‖K (x - y) - K (x - y')‖) {B : ℝ}
@@ -813,13 +837,14 @@ end ContinuousLinearMap
 
 /-! ### The Coifman–Rochberg–Weiss theorem on an inner product space
 
-The commutator theorem `TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow` is stated on
-`ι → ℝ` with the sup distance, where the sharp maximal function and the John–Nirenberg inequality
-run on cubes. In coordinates, the size estimate of the kernel extends its smoothness estimate in the
-first variable to the region the sup distance needs, the image of a cube is a countable union of
-Euclidean balls on which the kernel represents `T`, and the BMO seminorm and the VMO modulus over
-cubes are controlled by those over Euclidean balls. As on cubes, the constants depend only on the
-dimension, the exponents and the constants of the hypotheses, not on the operator. -/
+The commutator theorem {name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow` is stated
+on $`\iota \to \mathbb{R}` with the sup distance, where the sharp maximal function and the
+John–Nirenberg inequality run on cubes. In coordinates, the size estimate of the kernel extends its
+smoothness estimate in the first variable to the region the sup distance needs, the image of a cube
+is a countable union of Euclidean balls on which the kernel represents $`T`, and the BMO seminorm
+and the VMO modulus over cubes are controlled by those over Euclidean balls. As on cubes, the
+constants depend only on the dimension, the exponents and the constants of the hypotheses, not on
+the operator. -/
 
 namespace TauCeti
 
@@ -830,7 +855,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Measurabl
   [BorelSpace V] [FiniteDimensional ℝ V] {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- On a space of dimension zero, the commutator of `T` with any multiplier vanishes. -/
+/-- On a space of dimension zero, the commutator of {lean}`T` with any multiplier vanishes. -/
 private theorem smul_sub_ae_eq_zero_of_subsingleton [Subsingleton V]
     (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V)) {b : V → ℝ}
     {f g : Lp E 2 (volume : Measure V)} (hg : g =ᵐ[volume] fun y => b y • f y) :
@@ -844,23 +869,25 @@ private theorem smul_sub_ae_eq_zero_of_subsingleton [Subsingleton V]
 
 variable [CompleteSpace F]
 
-/-- **The Coifman–Rochberg–Weiss theorem on an inner product space.** Let `V` be a
-finite-dimensional real inner product space of dimension `n`, let `1 ≤ s < p`, `δ > 0`, and let
-`A`, `Aₚ`, `C₀`, `C` be constants. There is a constant `C'`, depending only on these and `n`, with
-the following property.
+/-- *The Coifman–Rochberg–Weiss theorem on an inner product space.* Let {lean}`V` be a
+finite-dimensional real inner product space of dimension $`n`, let $`1 \le s < p`, $`\delta > 0`,
+and let {lean}`A`, {lean}`Aₚ`, {lean}`C₀`, {lean}`C` be constants. There is a constant $`C'`,
+depending only on these and $`n`, with the following property.
 
-Let `T` be a bounded linear operator on `L²(V)` such that `T h x = ∫ k x z (h z) dz` for almost
-every `x` in any ball on which `h` vanishes, where the kernel `k` satisfies the size estimate and
-the smoothness estimate in its first variable,
+Let $`T` be a bounded linear operator on $`L^2(V)` such that $`T h(x) = \int k(x, z)(h(z))\,dz` for
+almost every $`x` in any ball on which $`h` vanishes, where the kernel $`k` satisfies the size
+estimate and the smoothness estimate in its first variable,
 
-`‖k x y‖ ≤ C₀ ‖x - y‖ ^ (-n)` for `x ≠ y`, and
-`‖k x y - k x' y‖ ≤ C ‖x - x'‖ ^ δ ‖y - x'‖ ^ (-(n + δ))` whenever `‖y - x'‖ > 2 ‖x - x'‖`,
+$`\|k x y\| \le C_0 \|x - y\|^{-n}` for $`x \ne y`, and
+$`\|k x y - k x' y\| \le C \|x - x'\|^{\delta} \|y - x'\|^{-(n + \delta)}` whenever
+$`\|y - x'\| > 2 \|x - x'\|`,
 
-and such that `‖T h‖_s ≤ A ‖h‖_s` and `‖T h‖_p ≤ Aₚ ‖h‖_p` for `h ∈ L²`. Let `b : V → ℝ` be almost
-everywhere strongly measurable with `‖b‖_{BMO} ≤ M`, the BMO seminorm being taken over Euclidean
-balls, and let `f, g ∈ L²` with `g = b f`. Then the commutator `[b, T] f = b T f - T g` satisfies
+and such that $`\|T h\|_s \le A \|h\|_s` and $`\|T h\|_p \le A_p \|h\|_p` for $`h \in L^2`. Let
+$`b : V \to \mathbb{R}` be almost everywhere strongly measurable with $`\|b\|_{BMO} \le M`, the BMO
+seminorm being taken over Euclidean balls, and let $`f, g \in L^2` with $`g = b f`. Then the
+commutator $`[b, T] f = b T f - T g` satisfies
 
-`‖[b, T] f‖_p ≤ C' M ‖f‖_p`. -/
+$`\|[b, T] f\|_p \le C' M \|f\|_p`. -/
 theorem exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow {s p : ℝ}
     (hs : 1 ≤ s) (hsp : s < p) (A Aₚ C₀ C : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C' : ℝ≥0, ∀ (T : Lp E 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V))
@@ -910,17 +937,17 @@ theorem exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow {s p : ℝ}
   push_cast
   ring
 
-/-- **The small-radius commutator estimate on an inner product space.** Let `V` be a
-finite-dimensional real inner product space of dimension `n`, let `1 ≤ s < p`, `δ > 0`, and let `A`,
-`Aₚ`, `C₀`, `C` be constants. There is a constant `C'`, depending only on these and `n`, with the
-following property. Let `T` be an operator as in
-`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow` with these constants. Then for every
-locally integrable `b : V → ℝ`, every ball `B = B(x₀, r)` and all `f, g ∈ L²` with `f` vanishing off
-`B` and `g = b f`,
+/-- *The small-radius commutator estimate on an inner product space.* Let {lean}`V` be a
+finite-dimensional real inner product space of dimension $`n`, let $`1 \le s < p`, $`\delta > 0`,
+and let {lean}`A`, {lean}`Aₚ`, {lean}`C₀`, {lean}`C` be constants. There is a constant $`C'`,
+depending only on these and $`n`, with the following property. Let $`T` be an operator as in
+{name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow` with these constants. Then for every
+locally integrable $`b : V \to \mathbb{R}`, every ball $`B = B(x_0, r)` and all $`f, g \in L^2` with
+$`f` vanishing off $`B` and $`g = b f`,
 
-`‖[b, T] f‖_{Lᵖ(B)} = ‖b T f - T g‖_{Lᵖ(B)} ≤ C' η_b(r) ‖f‖_p`,
+$`\|[b, T] f\|_{L^p(B)} = \|b T f - T g\|_{L^p(B)} \le C' \eta_b(r) \|f\|_p`,
 
-where `η_b` is the VMO modulus of `b` over Euclidean balls, bounded here by `M`. For `b` of
+where $`\eta_b` is the VMO modulus of $`b` over Euclidean balls, bounded here by $`M`. For $`b` of
 vanishing mean oscillation the commutator is therefore small on small balls, uniformly in their
 centre. -/
 theorem exists_eLpNorm_restrict_ball_smul_sub_le_of_norm_le_mul_rpow_of_vmoModulus_le {s p : ℝ}
@@ -978,19 +1005,21 @@ theorem exists_eLpNorm_restrict_ball_smul_sub_le_of_norm_le_mul_rpow_of_vmoModul
   push_cast
   ring
 
-/-- **The Coifman–Rochberg–Weiss theorem on `Lᵖ` of an inner product space.** Let `V` be a
-finite-dimensional real inner product space of dimension `n`, let `1 ≤ s`, let `1 ≤ p < ∞` with
-`s < p`, and let `δ > 0` and `A`, `Aₚ`, `C₀`, `C` be constants. There is a constant `C'`, depending
-only on these and `n`, with the following property. Let `T` be an operator as in
-`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow` with these constants, with
-`‖T h‖_s ≤ A ‖h‖_s` and `‖T h‖_p ≤ Aₚ ‖h‖_p` for `h ∈ L²`. Let `b : V → ℝ` be almost everywhere
-strongly measurable with `‖b‖_{BMO} ≤ M`. Then the commutator `[b, T] f = b T f - T (b f)` extends
-to a bounded operator `S` on `Lᵖ` with
+/-- *The Coifman–Rochberg–Weiss theorem on $`L^p` of an inner product space.* Let {lean}`V` be a
+finite-dimensional real inner product space of dimension $`n`, let $`1 \le s`, let
+$`1 \le p < \infty` with $`s < p`, and let $`\delta > 0` and {lean}`A`, {lean}`Aₚ`, {lean}`C₀`,
+{lean}`C` be constants. There is a constant $`C'`, depending only on these and $`n`, with the
+following property. Let $`T` be an operator as in
+{name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow` with these constants, with
+$`\|T h\|_s \le A \|h\|_s` and $`\|T h\|_p \le A_p \|h\|_p` for $`h \in L^2`. Let
+$`b : V \to \mathbb{R}` be almost everywhere strongly measurable with $`\|b\|_{BMO} \le M`. Then the
+commutator $`[b, T] f = b T f - T (b f)` extends to a bounded operator $`S` on $`L^p` with
 
-`‖S‖ ≤ C' M`,
+$`\|S\| \le C' M`,
 
-in the sense that `S f = b T f - T g` for all `f, g ∈ L²` with `f ∈ Lᵖ` and `g = b f`. These `f`
-are dense in `Lᵖ`, so `S` is the only bounded operator on `Lᵖ` with this property. -/
+in the sense that $`S f = b T f - T g` for all $`f, g \in L^2` with $`f \in L^p` and $`g = b f`.
+These $`f` are dense in $`L^p`, so $`S` is the only bounded operator on $`L^p` with this property.
+-/
 theorem exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_le_mul_rpow {s : ℝ} (hs : 1 ≤ s)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hsp : ENNReal.ofReal s < p)
     (A Aₚ C₀ C : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :

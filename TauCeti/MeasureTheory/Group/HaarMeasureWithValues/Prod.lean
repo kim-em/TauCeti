@@ -8,40 +8,48 @@ module
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Basic
 public import TauCeti.Topology.Sets.CompactOpens
 public import TauCeti.Topology.Sets.Compacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Haar measures with values in a ring
 
-Let `G` and `H` be Hausdorff topological groups and `μ`, `ν` Haar measures on them with values in
-a semiring `A`. This file constructs the product Haar measure `μ.prod ν` on `G × H`, the unique
-`A`-valued Haar measure on `G × H` with `(μ.prod ν) (U ×ˢ V) = μ U * ν V` for all compact open
-`U ⊆ G` and `V ⊆ H`.
+Let $`G` and $`H` be Hausdorff topological groups and $`\mu`, $`\nu` Haar measures on them with
+values in a semiring $`A`. This file constructs the product Haar measure
+$`\operatorname{prod}(\mu, \nu)` on $`G \times H`, the unique $`A`-valued Haar measure on
+$`G \times H` with $`\operatorname{prod}(\mu, \nu)(U \times V) = \mu(U) \cdot \nu(V)` for all
+compact open $`U \subseteq G` and $`V \subseteq H`.
 
-A compact open set `K ⊆ G × H` has compact open slices `K_g = {h | (g, h) ∈ K}`
-(`TopologicalSpace.CompactOpens.slice`), and `g ↦ K_g` is locally constant. So the finitely many
-nonempty slices `T` cut `G` into the compact open sets `{g | K_g = T}`, and `K` is the disjoint
-union of the rectangles `{g | K_g = T} ×ˢ T`. The volume of `K` is `∑ T, μ {g | K_g = T} * ν T`.
-Any presentation of `K` as a union of rectangles `W i ×ˢ S i` with pairwise disjoint `W i` gives
-the same sum `∑ i, μ (W i) * ν (S i)`, which proves additivity and invariance.
+A compact open set $`K \subseteq G \times H` has compact open slices
+$`K_g = \{h \mid (g, h) \in K\}` ({name}`TopologicalSpace.CompactOpens.slice`), and $`g \mapsto K_g`
+is locally constant. So the finitely many nonempty slices $`T` cut $`G` into the compact open sets
+$`\{g \mid K_g = T\}`, and $`K` is the disjoint union of the rectangles
+$`\{g \mid K_g = T\} \times T`. The volume of $`K` is
+$`\sum_T \mu(\{g \mid K_g = T\}) \cdot \nu(T)`. Any presentation of $`K` as a union of rectangles
+$`W(i) \times S(i)` with pairwise disjoint $`W(i)` gives the same sum
+$`\sum_i \mu(W(i)) \cdot \nu(S(i))`, which proves additivity and invariance.
 
 ## Main definitions
 
-* `TauCeti.HaarMeasureWithValues.prod`: the product of two `A`-valued Haar measures.
+* {forward}`TauCeti.HaarMeasureWithValues.prod`: the product of two $`A`-valued Haar measures.
 
 ## Main results
 
-* `TauCeti.HaarMeasureWithValues.prod_apply_prod`: `(μ.prod ν) (U ×ˢ V) = μ U * ν V`.
-* `TauCeti.HaarMeasureWithValues.prod_apply_eq_sum_slices`,
-  `TauCeti.HaarMeasureWithValues.prod_apply_eq_sum`: the volume of a general compact open set, as a
-  sum over its slices or over any presentation by rectangles with pairwise disjoint bases.
-* `TauCeti.HaarMeasureWithValues.eq_prod_of_apply_prod`: an `A`-valued Haar measure on `G × H`
-  with these volumes on rectangles is `μ.prod ν`.
-* `TauCeti.HaarMeasureWithValues.prod_apply_swap`: for a commutative `A`, exchanging the factors
-  carries `ν.prod μ` to `μ.prod ν`, `(ν.prod μ) (K.swap) = (μ.prod ν) K`.
+* {forward}`TauCeti.HaarMeasureWithValues.prod_apply_prod`:
+  $`\operatorname{prod}(\mu, \nu)(U \times V) = \mu(U) \cdot \nu(V)`.
+* {forward}`TauCeti.HaarMeasureWithValues.prod_apply_eq_sum_slices`,
+  {forward}`TauCeti.HaarMeasureWithValues.prod_apply_eq_sum`: the volume of a general compact open
+  set, as a sum over its slices or over any presentation by rectangles with pairwise disjoint bases.
+* {forward}`TauCeti.HaarMeasureWithValues.eq_prod_of_apply_prod`: an $`A`-valued Haar measure on
+  $`G \times H` with these volumes on rectangles is $`\operatorname{prod}(\mu, \nu)`.
+* {forward}`TauCeti.HaarMeasureWithValues.prod_apply_swap`: for a commutative $`A`, exchanging the
+  factors carries $`\operatorname{prod}(\nu, \mu)` to $`\operatorname{prod}(\mu, \nu)`,
+  $`\operatorname{prod}(\nu, \mu)(\operatorname{swap}(K)) = \operatorname{prod}(\mu, \nu)(K)`.
 
 ## References
 
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, §3.2, pp. 28–29, for
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, §3.2, pp. 28–29, for
   products of Haar measures on locally profinite groups; the ring-valued version here follows the
   same decomposition of compact open sets into finitely many rectangles.
 -/
@@ -61,7 +69,7 @@ variable {A G H : Type*} [TopologicalSpace G] [TopologicalSpace H] [Group G] [Co
   [Group H] [ContinuousMul H] [NonUnitalNonAssocSemiring A]
   (μ : HaarMeasureWithValues A G) (ν : HaarMeasureWithValues A H)
 
-/-- Refining a presentation of `K` by a second one leaves the sum of volumes of its rectangles
+/-- Refining a presentation of {lean}`K` by a second one leaves the sum of volumes of its rectangles
 unchanged. -/
 private theorem sum_eq_sum_sum_inf [T2Space G] {K : CompactOpens (G × H)} {ι κ : Type*}
     {s : Finset ι}
@@ -85,7 +93,7 @@ private theorem sum_eq_sum_sum_inf [T2Space G] {K : CompactOpens (G × H)} {ι �
     exact ⟨j, hj, hg, hgj⟩
   rw [← Finset.sum_mul, ← μ.apply_finsetSup (hW'.mono fun j ↦ inter_subset_right), ← hWi]
 
-/-- **Independence of the presentation.** Any two presentations of `K` as a union of rectangles
+/-- *Independence of the presentation.* Any two presentations of {lean}`K` as a union of rectangles
 with pairwise disjoint bases give the same sum of products of volumes. -/
 private theorem sum_eq_sum [T2Space G] {K : CompactOpens (G × H)} {ι κ : Type*} {s : Finset ι}
     {W : ι → CompactOpens G} {S : ι → CompactOpens H}
@@ -114,13 +122,13 @@ variable {A G H : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [T2Spa
   [Group H] [TopologicalSpace H] [ContinuousMul H] [T2Space H] [NonUnitalNonAssocSemiring A]
   (μ : HaarMeasureWithValues A G) (ν : HaarMeasureWithValues A H)
 
-/-- The product volume of a compact open set `K ⊆ G × H`: the sum over the nonempty slices `T` of
-`K` of the volume of `{g | K_g = T}` times that of `T`. -/
+/-- The product volume of a compact open set $`K \subseteq G \times H`: the sum over the nonempty
+slices $`T` of {lean}`K` of the volume of $`\{g \mid K_g = T\}` times that of $`T`. -/
 private noncomputable def prodVolume (K : CompactOpens (G × H)) : A :=
   ∑ T ∈ K.slices, μ (K.sliceFiber T) * ν T
 
-/-- The product volume of `K` is the sum of products of volumes over any presentation of `K` as a
-union of rectangles with pairwise disjoint bases. -/
+/-- The product volume of {lean}`K` is the sum of products of volumes over any presentation of
+{lean}`K` as a union of rectangles with pairwise disjoint bases. -/
 private theorem prodVolume_eq_sum {K : CompactOpens (G × H)} {ι : Type*} {s : Finset ι}
     {W : ι → CompactOpens G} {S : ι → CompactOpens H}
     (hW : (s : Set ι).PairwiseDisjoint fun i ↦ (W i : Set G))
@@ -173,10 +181,11 @@ private theorem prodVolume_smul (x : G × H) (K : CompactOpens (G × H)) :
   simp only [CompactOpens.mem_smul_iff_inv_smul_mem, Prod.inv_mk, smul_eq_mul, Prod.mk_mul_mk,
     K.mem_iff_exists_sliceFiber]
 
-/-- The **product** of an `A`-valued Haar measure `μ` on `G` and an `A`-valued Haar measure `ν` on
-`H`: the `A`-valued Haar measure on `G × H` giving a compact open rectangle `U ×ˢ V` volume
-`μ U * ν V` (`TauCeti.HaarMeasureWithValues.prod_apply_prod`), and determined by these volumes
-(`TauCeti.HaarMeasureWithValues.eq_prod_of_apply_prod`). -/
+/-- The *product* of an {lean}`A`-valued Haar measure {lean}`μ` on {lean}`G` and an {lean}`A`-valued
+Haar measure {lean}`ν` on {lean}`H`: the {lean}`A`-valued Haar measure on $`G \times H` giving a
+compact open rectangle {forward_lean}`U ×ˢ V` volume $`\mu(U) \cdot \nu(V)`
+({forward}`TauCeti.HaarMeasureWithValues.prod_apply_prod`), and determined by these volumes
+({forward}`TauCeti.HaarMeasureWithValues.eq_prod_of_apply_prod`). -/
 noncomputable def prod : HaarMeasureWithValues A (G × H) where
   toFun := prodVolume μ ν
   map_bot' := by
@@ -190,14 +199,14 @@ noncomputable def prod : HaarMeasureWithValues A (G × H) where
 private theorem prod_apply (K : CompactOpens (G × H)) : μ.prod ν K = prodVolume μ ν K := by
   rw [prod, CompactOpensAddContent.coe_mk]
 
-/-- The product measure of a compact open set `K ⊆ G × H` is the sum over the slices `T` of `K` of
-the volume of `{g | K_g = T}` times that of `T`. -/
+/-- The product measure of a compact open set $`K \subseteq G \times H` is the sum over the slices
+$`T` of {lean}`K` of the volume of $`\{g \mid K_g = T\}` times that of $`T`. -/
 theorem prod_apply_eq_sum_slices (K : CompactOpens (G × H)) :
     μ.prod ν K = ∑ T ∈ K.slices, μ (K.sliceFiber T) * ν T := by
   rw [prod_apply, prodVolume]
 
-/-- The product measure of a compact open set `K ⊆ G × H` is the sum of products of volumes over
-any presentation of `K` as a union of rectangles with pairwise disjoint bases. -/
+/-- The product measure of a compact open set $`K \subseteq G \times H` is the sum of products of
+volumes over any presentation of {lean}`K` as a union of rectangles with pairwise disjoint bases. -/
 theorem prod_apply_eq_sum {K : CompactOpens (G × H)} {ι : Type*} {s : Finset ι}
     {W : ι → CompactOpens G} {S : ι → CompactOpens H}
     (hW : (s : Set ι).PairwiseDisjoint fun i ↦ (W i : Set G))
@@ -205,7 +214,7 @@ theorem prod_apply_eq_sum {K : CompactOpens (G × H)} {ι : Type*} {s : Finset �
     μ.prod ν K = ∑ i ∈ s, μ (W i) * ν (S i) := by
   rw [prod_apply, prodVolume_eq_sum μ ν hW hK]
 
-/-- The product measure gives a compact open rectangle `U ×ˢ V` volume `μ U * ν V`. -/
+/-- The product measure gives a compact open rectangle {lean}`U ×ˢ V` volume {lean}`μ U * ν V`. -/
 @[simp]
 theorem prod_apply_prod (U : CompactOpens G) (V : CompactOpens H) :
     μ.prod ν (U ×ˢ V) = μ U * ν V := by
@@ -215,8 +224,9 @@ theorem prod_apply_prod (U : CompactOpens G) (V : CompactOpens H) :
       simp]
   simp
 
-/-- **Uniqueness of the product measure.** An `A`-valued Haar measure on `G × H` that gives every
-compact open rectangle `U ×ˢ V` volume `μ U * ν V` is the product measure `μ.prod ν`. -/
+/-- *Uniqueness of the product measure.* An {lean}`A`-valued Haar measure on $`G \times H` that
+gives every compact open rectangle {forward_lean}`U ×ˢ V` volume $`\mu(U) \cdot \nu(V)` is the
+product measure {lean}`μ.prod ν`. -/
 theorem eq_prod_of_apply_prod (ρ : HaarMeasureWithValues A (G × H))
     (hρ : ∀ U V, ρ (U ×ˢ V) = μ U * ν V) : ρ = μ.prod ν := by
   refine ext fun K ↦ ?_
@@ -244,7 +254,8 @@ section Swap
 variable {A G H : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [T2Space G]
   [Group H] [TopologicalSpace H] [ContinuousMul H] [T2Space H] [NonUnitalNonAssocCommSemiring A]
 
-/-- The volume `K ↦ (ν.prod μ)(K.swap)` on `G × H`, an `A`-valued Haar measure. -/
+/-- The volume {lean}`fun K : CompactOpens (G × H) ↦ (ν.prod μ) K.swap` on $`G \times H`, an
+{lean}`A`-valued Haar measure. -/
 private noncomputable def swapProd (μ : HaarMeasureWithValues A G)
     (ν : HaarMeasureWithValues A H) : HaarMeasureWithValues A (G × H) where
   toFun K := ν.prod μ K.swap
@@ -257,9 +268,9 @@ private theorem swapProd_apply (μ : HaarMeasureWithValues A G) (ν : HaarMeasur
     (K : CompactOpens (G × H)) : swapProd μ ν K = ν.prod μ K.swap := by
   rw [swapProd, CompactOpensAddContent.coe_mk]
 
-/-- **Exchanging the factors of a product measure.** For a commutative `A`, the volume under
-`ν.prod μ` of the image `K.swap` of `K ⊆ G × H` under `(g, h) ↦ (h, g)` is the volume of `K` under
-`μ.prod ν`. -/
+/-- *Exchanging the factors of a product measure.* For a commutative {lean}`A`, the volume under
+{lean}`ν.prod μ` of the image {lean}`K.swap` of $`K \subseteq G \times H` under
+$`(g, h) \mapsto (h, g)` is the volume of {lean}`K` under {lean}`μ.prod ν`. -/
 theorem prod_apply_swap (μ : HaarMeasureWithValues A G) (ν : HaarMeasureWithValues A H)
     (K : CompactOpens (G × H)) : ν.prod μ K.swap = μ.prod ν K := by
   -- `K ↦ (ν.prod μ)(K.swap)` is a Haar measure on `G × H` with the volumes of `μ.prod ν` on

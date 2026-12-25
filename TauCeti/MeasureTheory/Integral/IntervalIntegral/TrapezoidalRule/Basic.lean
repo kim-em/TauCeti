@@ -7,15 +7,20 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.TrapezoidalRule
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-value trapezoidal error
 
-For a `C²` function on `[a, b]` and `0 < N`, `exists_trapezoidal_error_eq` gives
-the signed composite trapezoidal error as `(b - a) * ((b - a) / N) ^ 2 / 12`
-times the second derivative within `[a, b]` at some point of that interval.
-The bound `abs_trapezoidal_error_sub_quadratic_le` extends Mathlib’s
-`trapezoidal_error_le_of_c2` to a second derivative bounded around a constant.
+For a $`C^2` function on $`[a, b]` and $`0 < N`,
+{forward (full := TauCeti.exists_trapezoidal_error_eq)}`exists_trapezoidal_error_eq` gives the
+signed composite trapezoidal error as $`(b - a) \cdot ((b - a) / N)^2 / 12` times the second
+derivative within $`[a, b]` at some point of that interval. The bound
+{forward (full := TauCeti.abs_trapezoidal_error_sub_quadratic_le)}`abs_trapezoidal_error_sub_quadratic_le`
+extends Mathlib’s {name}`trapezoidal_error_le_of_c2` to a second derivative bounded around a
+constant.
 -/
 
 public section
@@ -25,7 +30,7 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- The signed `trapezoidal_error` of a difference of interval-integrable functions
+/-- The signed {name}`trapezoidal_error` of a difference of interval-integrable functions
 is the difference of their errors. -/
 theorem trapezoidal_error_sub {f g : ℝ → ℝ} {a b : ℝ} (N : ℕ)
     (hf : IntervalIntegrable f volume a b) (hg : IntervalIntegrable g volume a b) :
@@ -34,8 +39,8 @@ theorem trapezoidal_error_sub {f g : ℝ → ℝ} {a b : ℝ} (N : ℕ)
     Pi.sub_apply, Finset.sum_sub_distrib]
   ring
 
-/-- For the quadratic `x ↦ (c / 2) * x ^ 2`, the signed `trapezoidal_error` is
-the constant second derivative `c` times `(b - a) * ((b - a) / N) ^ 2 / 12`, for `0 < N`. -/
+/-- For the quadratic $`x \mapsto (c / 2) \cdot x^2`, the signed {name}`trapezoidal_error` is the
+constant second derivative {lean}`c` times $`(b - a) \cdot ((b - a) / N)^2 / 12`, for $`0 < N`. -/
 theorem trapezoidal_error_quadratic (c a b : ℝ) {N : ℕ} (hN : 0 < N) :
     trapezoidal_error (fun x => (c / 2) * x ^ 2) N a b =
       (b - a) * ((b - a) / N) ^ 2 / 12 * c := by
@@ -60,10 +65,10 @@ theorem trapezoidal_error_quadratic (c a b : ℝ) {N : ℕ} (hN : 0 < N) :
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
       linear_combination h ^ 2 / 12 * c * hend
 
-/-- For `0 < N`, if the second derivative taken within `[[a, b]]` of a `C²` function
-differs from `c` by at most `r` on `[[a, b]]`, its signed `trapezoidal_error`
-differs from the error for `x ↦ (c / 2) * x ^ 2` by at most
-`|b - a| * ((b - a) / N) ^ 2 / 12 * r`. -/
+/-- For $`0 < N`, if the second derivative taken within $`[[a, b]]` of a $`C^2` function
+differs from {lean}`c` by at most {lean}`r` on $`[[a, b]]`, its signed {name}`trapezoidal_error`
+differs from the error for $`x \mapsto (c / 2) \cdot x^2` by at most
+$`|b - a| \cdot ((b - a) / N)^2 / 12 \cdot r`. -/
 theorem abs_trapezoidal_error_sub_quadratic_le {f : ℝ → ℝ} {a b : ℝ}
     (hf : ContDiffOn ℝ 2 f [[a, b]]) {c r : ℝ}
     (hbound : ∀ x ∈ [[a, b]], |iteratedDerivWithin 2 f [[a, b]] x - c| ≤ r)
@@ -96,9 +101,9 @@ theorem abs_trapezoidal_error_sub_quadratic_le {f : ℝ → ℝ} {a b : ℝ}
   rw [div_pow, ← sq_abs (b - a)]
   ring
 
-/-- For a `C²` function on `[a, b]`, the signed composite trapezoidal error is
-`(b - a) * h ^ 2 / 12` times the second derivative at some point in `[a, b]`,
-where the mesh width `h` is `(b - a) / N` and `0 < N`.
+/-- For a $`C^2` function on $`[a, b]`, the signed composite trapezoidal error is
+$`(b - a) \cdot h^2 / 12` times the second derivative at some point in $`[a, b]`,
+where the mesh width $`h` is $`(b - a) / N` and $`0 < N`.
 See Abramowitz–Stegun, formulas 25.4.1–25.4.2 (with the opposite error sign). -/
 theorem exists_trapezoidal_error_eq {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hf : ContDiffOn ℝ 2 f (Icc a b)) {N : ℕ} (hN : 0 < N) :

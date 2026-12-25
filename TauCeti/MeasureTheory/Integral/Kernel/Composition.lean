@@ -9,35 +9,41 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.MetricSpace.Contracting
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of continuous integral kernels
 
-Let `X` be a compact space with a finite measure `μ`. A continuous kernel `a : C(X × X, 𝕜)`,
-`𝕜 = ℝ` or `ℂ`, acts on functions by `u ↦ ∫ a(x, y) u(y) dμ(y)`. The composition of two such
-integral operators is the integral operator of the composed kernel
+Let $`X` be a compact space with a finite measure $`\mu`. A continuous kernel
+$`a : C(X \times X, \mathbb{k})`, $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, acts on functions by
+$`u \mapsto \int a(x, y) u(y) \, d\mu(y)`. The composition of two such integral operators is the
+integral operator of the composed kernel
 
-`(a ⋆ b)(x, y) = ∫ a(x, z) b(z, y) dμ(z)`
+$`(a \star b)(x, y) = \int a(x, z) b(z, y) \, d\mu(z)`
 
-(`TauCeti.kernelComp`), which is again continuous. The integral operator of `a ⋆ b` is the
-composite of those of `a` and `b` (`TauCeti.integral_mul_integral_eq_integral_kernelComp`, by
-Fubini's theorem). This composition is bilinear and associative (`TauCeti.kernelComp_assoc`), and
-`‖a ⋆ b‖ ≤ ‖a‖ ‖b‖ μ(X)` for the sup norm (`TauCeti.norm_kernelComp_le`).
+({forward}`TauCeti.kernelComp`), which is again continuous. The integral operator of $`a \star b` is
+the composite of those of $`a` and $`b`
+({forward}`TauCeti.integral_mul_integral_eq_integral_kernelComp`, by Fubini's theorem). This
+composition is bilinear and associative ({forward}`TauCeti.kernelComp_assoc`), and
+$`\|a \star b\| \le \|a\| \|b\| \mu(X)` for the sup norm ({forward}`TauCeti.norm_kernelComp_le`).
 
-**Neumann series of a small kernel.** If `‖k‖ μ(X) < 1`, then `t ↦ k + k ⋆ t` is a contraction of
-the complete space `C(X × X, 𝕜)`, so the integral equation `s = k + k ⋆ s` has a continuous
-solution `s`, the resolvent kernel of `k`. The same `s` solves `s = k + s ⋆ k`, since `k + s ⋆ k`
-is again a fixed point, by associativity (`TauCeti.exists_eq_add_kernelComp`).
+*Neumann series of a small kernel.* If $`\|k\| \mu(X) < 1`, then $`t \mapsto k + k \star t` is a
+contraction of the complete space $`C(X \times X, \mathbb{k})`, so the integral equation
+$`s = k + k \star s` has a continuous solution $`s`, the resolvent kernel of $`k`. The same $`s`
+solves $`s = k + s \star k`, since $`k + s \star k` is again a fixed point, by associativity
+({forward}`TauCeti.exists_eq_add_kernelComp`).
 
-**Matrices of kernels.** A `κ × κ` matrix of kernels on `X`, for a finite discrete `κ`, is a single
-kernel on `X × κ`. For the product of `μ` and the counting measure on `κ`, composing such kernels
-is multiplying the matrices, with entries composed by `⋆` over `X`
-(`TauCeti.kernelComp_prod_count_apply`). So the Neumann series of a small kernel also solves the
-matrix integral equations.
+*Matrices of kernels.* A $`\kappa \times \kappa` matrix of kernels on $`X`, for a finite discrete
+$`\kappa`, is a single kernel on $`X \times \kappa`. For the product of $`\mu` and the counting
+measure on $`\kappa`, composing such kernels is multiplying the matrices, with entries composed by
+$`\star` over $`X` ({forward}`TauCeti.kernelComp_prod_count_apply`). So the Neumann series of a
+small kernel also solves the matrix integral equations.
 
 ## References
 
-* F. Riesz and B. Sz.-Nagy, *Functional Analysis*, Ungar, 1955, §§66–67 (Neumann series of
+* F. Riesz and B. Sz.-Nagy, _Functional Analysis_, Ungar, 1955, §§66–67 (Neumann series of
   integral equations with small kernels).
 -/
 
@@ -52,14 +58,15 @@ namespace TauCeti
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The composition `(a ⋆ b)(x, y) = ∫ a(x, z) b(z, y) dμ(z)` of two continuous kernels. -/
+/-- The composition $`(a \star b)(x, y) = \int a(x, z) b(z, y) \, d\mu(z)` of two continuous
+kernels. -/
 def kernelComp (a b : C(X × X, 𝕜)) : C(X × X, 𝕜) where
   toFun p := ∫ z, a (p.1, z) * b (z, p.2) ∂μ
   continuous_toFun := continuous_integral_continuousMap.comp
     (ContinuousMap.curry ⟨fun q : (X × X) × X ↦ a (q.1.1, q.2) * b (q.2, q.1.2),
       by fun_prop⟩).continuous
 
-/-- The value of a composed kernel at `(x, y)` is `∫ a(x, z) b(z, y) dμ(z)`. -/
+/-- The value of a composed kernel at $`(x, y)` is $`\int a(x, z) b(z, y) \, d\mu(z)`. -/
 @[simp]
 theorem kernelComp_apply (a b : C(X × X, 𝕜)) (p : X × X) :
     kernelComp μ a b p = ∫ z, a (p.1, z) * b (z, p.2) ∂μ :=
@@ -151,7 +158,7 @@ theorem kernelComp_sum_right {ι : Type*} (a : C(X × X, 𝕜)) (t : Finset ι) 
   simp only [kernelComp_apply, sum_apply, Finset.mul_sum]
   exact integral_finsetSum _ fun i _ ↦ Continuous.integrable_of_compactSpace (by fun_prop)
 
-/-- The sup norm of a composed kernel is at most `‖a‖ ‖b‖ μ(X)`. -/
+/-- The sup norm of a composed kernel is at most $`\|a\| \|b\| \mu(X)`. -/
 theorem norm_kernelComp_le (a b : C(X × X, 𝕜)) :
     ‖kernelComp μ a b‖ ≤ ‖a‖ * ‖b‖ * μ.real univ :=
   (ContinuousMap.norm_le _ (by positivity)).2 fun _ ↦ norm_integral_le_of_norm_le_const
@@ -160,8 +167,9 @@ theorem norm_kernelComp_le (a b : C(X × X, 𝕜)) :
       exact mul_le_mul (a.norm_coe_le_norm _) (b.norm_coe_le_norm _) (norm_nonneg _)
         (norm_nonneg _))
 
-/-- **Fubini's theorem for a continuous kernel.** For continuous `v`, `b` and `u`,
-`∫ v(x) (∫ b(x, y) u(y) dμ(y)) dμ(x) = ∫ (∫ v(x) b(x, y) dμ(x)) u(y) dμ(y)`. -/
+/-- *Fubini's theorem for a continuous kernel.* For continuous {lean}`v`, {lean}`b` and {lean}`u`,
+$`\int v(x) \left(\int b(x, y) u(y) \, d\mu(y)\right) d\mu(x) = \int \left(\int v(x) b(x, y) \, d\mu(x)\right) u(y) \, d\mu(y)`.
+-/
 theorem integral_mul_integral_mul_eq_integral_integral_mul_mul {v u : X → 𝕜} {b : X × X → 𝕜}
     (hv : Continuous v) (hb : Continuous b) (hu : Continuous u) :
     ∫ x, v x * ∫ y, b (x, y) * u y ∂μ ∂μ = ∫ y, (∫ x, v x * b (x, y) ∂μ) * u y ∂μ := by
@@ -170,8 +178,8 @@ theorem integral_mul_integral_mul_eq_integral_integral_mul_mul {v u : X → 𝕜
     (f := fun x y ↦ v x * (b (x, y) * u y)) (by fun_prop) (.of_compactSpace _)]
   simp only [mul_assoc]
 
-/-- Applying the integral operator of `b` and then that of `a` to a continuous function `u` is
-applying the integral operator of `a ⋆ b`. -/
+/-- Applying the integral operator of {lean}`b` and then that of {lean}`a` to a continuous function
+{lean}`u` is applying the integral operator of $`a \star b`. -/
 theorem integral_mul_integral_eq_integral_kernelComp (a b : C(X × X, 𝕜)) {u : X → 𝕜}
     (hu : Continuous u) (x : X) :
     ∫ z, a (x, z) * ∫ y, b (z, y) * u y ∂μ ∂μ = ∫ y, kernelComp μ a b (x, y) * u y ∂μ := by
@@ -188,8 +196,8 @@ theorem kernelComp_assoc (a b c : C(X × X, 𝕜)) :
   simp only [kernelComp_apply] at h ⊢
   exact h.symm
 
-/-- **Neumann series of a small kernel.** If `‖k‖ μ(X) < 1`, the integral equations
-`s = k + k ⋆ s` and `s = k + s ⋆ k` have a common continuous solution `s`. -/
+/-- *Neumann series of a small kernel.* If $`\|k\| \mu(X) < 1`, the integral equations
+$`s = k + k \star s` and $`s = k + s \star k` have a common continuous solution $`s`. -/
 theorem exists_eq_add_kernelComp (k : C(X × X, 𝕜)) (hk : ‖k‖ * μ.real univ < 1) :
     ∃ s : C(X × X, 𝕜), s = k + kernelComp μ k s ∧ s = k + kernelComp μ s k := by
   set Φ : C(X × X, 𝕜) → C(X × X, 𝕜) := fun t ↦ k + kernelComp μ k t
@@ -208,10 +216,10 @@ theorem exists_eq_add_kernelComp (k : C(X × X, 𝕜)) (hk : ‖k‖ * μ.real u
   simp only [IsFixedPt, Φ, kernelComp_add_right, ← kernelComp_assoc, hks, kernelComp_sub_left]
   abel
 
-/-- **Composition of matrices of kernels.** On `X × κ`, for a finite discrete `κ` with the product
-of `μ` and the counting measure, the composition of two kernels is the product of the matrices of
-kernels on `X` they define, with entries composed over `X`:
-`(a ⋆ b)((x, i), (y, j)) = ∑_c ∫ a((x, i), (z, c)) b((z, c), (y, j)) dμ(z)`. -/
+/-- *Composition of matrices of kernels.* On $`X \times \kappa`, for a finite discrete {lean}`κ`
+with the product of {lean}`μ` and the counting measure, the composition of two kernels is the
+product of the matrices of kernels on {lean}`X` they define, with entries composed over {lean}`X`:
+$`(a \star b)((x, i), (y, j)) = \sum_c \int a((x, i), (z, c)) b((z, c), (y, j)) \, d\mu(z)`. -/
 theorem kernelComp_prod_count_apply {κ : Type*} [Fintype κ] [TopologicalSpace κ]
     [DiscreteTopology κ] [MeasurableSpace κ] [MeasurableSingletonClass κ]
     (a b : C((X × κ) × (X × κ), 𝕜)) (p q : X × κ) :
@@ -222,12 +230,14 @@ theorem kernelComp_prod_count_apply {κ : Type*} [Fintype κ] [TopologicalSpace 
   refine integral_congr_ae (.of_forall fun z ↦ ?_)
   simp [integral_fintype]
 
-/-- **Neumann series of a small matrix of kernels.** Let `a` be a `κ × κ` matrix of continuous
-kernels, `κ` finite, with `‖a k l‖ ≤ c` and `c · #κ · μ(X) < 1`. The matrix integral equations
-`s = a + a ⋆ s` and `s = a + s ⋆ a`, with entries `s k l = a k l + ∑ⱼ a k j ⋆ s j l` and
-`s k l = a k l + ∑ⱼ s k j ⋆ a j l`, have a common continuous solution. It is the Neumann series
-of the single kernel on `X × κ` defined by `a`, for the product of `μ` and the counting measure
-(`TauCeti.exists_eq_add_kernelComp`, `TauCeti.kernelComp_prod_count_apply`). -/
+/-- *Neumann series of a small matrix of kernels.* Let {lean}`a` be a $`\kappa \times \kappa` matrix
+of continuous kernels, {lean}`κ` finite, with $`\|a k l\| \le c` and
+$`c \cdot \#\kappa \cdot \mu(X) < 1`. The matrix integral equations $`s = a + a \star s` and
+$`s = a + s \star a`, with entries $`s(k, l) = a(k, l) + \sum_j a(k, j) \star s(j, l)` and
+$`s(k, l) = a(k, l) + \sum_j s(k, j) \star a(j, l)`, have a common continuous solution. It is the
+Neumann series of the single kernel on $`X \times \kappa` defined by {lean}`a`, for the product of
+{lean}`μ` and the counting measure ({name}`TauCeti.exists_eq_add_kernelComp`,
+{name}`TauCeti.kernelComp_prod_count_apply`). -/
 theorem exists_eq_add_sum_kernelComp {κ : Type*} [Fintype κ] (a : κ → κ → C(X × X, 𝕜)) {c : ℝ}
     (hac : ∀ k l, ‖a k l‖ ≤ c) (hc : c * Fintype.card κ * μ.real univ < 1) :
     ∃ s : κ → κ → C(X × X, 𝕜), (∀ k l, s k l = a k l + ∑ j, kernelComp μ (a k j) (s j l)) ∧

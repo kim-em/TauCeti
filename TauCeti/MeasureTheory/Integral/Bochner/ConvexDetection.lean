@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Convex.Integral
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.WeakIntegralConvex
 
+set_option doc.verso true
+
 /-!
 # Detecting convex constraints by set averages
 
@@ -19,12 +21,14 @@ zero: an integrable function vanishes outside a sigma-finite support, but averag
 detect values on a purely infinite part of the measure.
 
 Both statements are special cases of the convex detection theorems for weak set averages,
-`TauCeti.ae_mem_of_weak_set_averages` and `TauCeti.ae_mem_of_weak_set_averages_of_zero_mem` in
-`TauCeti.MeasureTheory.Integral.WeakIntegralConvex`: a Bochner set average is a weak set average.
+{name}`TauCeti.ae_mem_of_weak_set_averages` and
+{name}`TauCeti.ae_mem_of_weak_set_averages_of_zero_mem` in
+{module}`TauCeti.MeasureTheory.Integral.WeakIntegralConvex`: a Bochner set average is a weak set
+average.
 
 ## References
 
-* Hytönen, van Neerven, Veraar and Weis, *Analysis in Banach Spaces*, Volume I,
+* Hytönen, van Neerven, Veraar and Weis, _Analysis in Banach Spaces_, Volume I,
   Propositions 1.2.13–1.2.14.
 -/
 

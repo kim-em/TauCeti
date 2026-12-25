@@ -21,6 +21,9 @@ import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Lebesgue.Subsequence
 -- Proof-only: the pointwise comparison of `tᵖ` with the dyadic indicator series.
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Layer-cake formulas for products, distances, and moments
@@ -29,143 +32,145 @@ For two nonnegative measurable functions, their product integral is the double i
 measures of intersections of their strict superlevel sets. This is the two-function form of the
 layer-cake formula and is useful for comparing pairings through level-set geometry.
 
-This file expresses the `L¹` distance between two almost everywhere measurable real functions as
+This file expresses the $`L^1` distance between two almost everywhere measurable real functions as
 the integral, over all levels, of the measure of the symmetric difference of their sublevel sets.
-Consequently, along a subsequence of an `L¹`-convergent sequence the superlevel sets converge in
+Consequently, along a subsequence of an $`L^1`-convergent sequence the superlevel sets converge in
 measure at almost every level. Averaging the same identity over the levels shows that, if finitely
-many functions are close in `L¹` to a nonnegative function `p`, then some superlevel set of `p` has
-small total boundary relative to its measure; for counting measure this produces Følner sets from
-almost invariant finitely supported functions.
-Thresholding a real function at a level `t` with `δ ≤ t ≤ 1 - δ`, where `δ > 0`,
-approximates a set in measure with error at most its `L¹` distance from the set's indicator
-divided by `δ`.
-It also expresses the integral of the positive part `(g - f)⁺` as the integral, over all levels
-`s`, of the measure of the set where `f ≤ s < g`: the one-sided form, which sees which of the two
-functions lies above the level. Its extended version expresses the integral of the truncated
-difference `f - g` of two `ℝ≥0∞`-valued functions through the differences of their strict
-superlevel sets.
+many functions are close in $`L^1` to a nonnegative function $`p`, then some superlevel set of $`p`
+has small total boundary relative to its measure; for counting measure this produces Følner sets
+from almost invariant finitely supported functions. Thresholding a real function at a level $`t`
+with $`\delta \le t \le 1 - \delta`, where $`\delta > 0`, approximates a set in measure with error
+at most its $`L^1` distance from the set's indicator divided by $`\delta`. It also expresses the
+integral of the positive part $`(g - f)^+` as the integral, over all levels $`s`, of the measure of
+the set where $`f \le s < g`: the one-sided form, which sees which of the two functions lies above
+the level. Its extended version expresses the integral of the truncated difference $`f - g` of two
+$`\mathbb{R}\ge0\infty`-valued functions through the differences of their strict superlevel sets.
 
-For `1 < p` it writes the power `|x - y| ^ p` as a mixture of *hinges*: it is the
-integral over the thresholds `r > 0`, with weight `p (p - 1) r ^ (p - 2)`, of
-`(y - x - r)⁺ + (x - y - r)⁺`. Integrated against a measure, this turns the `p`-th moment of a
+For $`1 < p` it writes the power $`|x - y|^p` as a mixture of _hinges_: it is the
+integral over the thresholds $`r > 0`, with weight $`p (p - 1) r^{p - 2}`, of
+$`(y - x - r)^+ + (x - y - r)^+`. Integrated against a measure, this turns the $`p`-th moment of a
 difference into a mixture of one-sided integrals of the form above. The same mixture represents
-`d ^ p` for every `d : ℝ≥0∞`, with truncated subtraction.
+$`d^p` for every $`d : \mathbb{R}\ge0\infty`, with truncated subtraction.
 
 Finally, it records the signed layer-cake representation of a real number,
-`a = ∫ (1_{t < a} - 1_{t < 0}) dt`, which applied pointwise to a real function `u` writes it as
-the integral over all levels `t` of the indicators of its superlevel sets `{u > t}`, corrected by
-`1_{t < 0}` so that the integrand is integrable.
+`a = ∫ (1_{t < a} - 1_{t < 0}) dt`, which applied pointwise to a real function $`u` writes it as
+the integral over all levels $`t` of the indicators of its superlevel sets `{u > t}`, corrected by
+$`1_{t < 0}` so that the integrand is integrable.
 
 The truncated power formula `∫ min(f, k) ^ p = p ∫_0^k m {f > t} t ^ (p - 1) dt` is recorded
 together with the measurability of the distribution function `t ↦ m {f > t}`. The truncation lets
 a layer-cake argument work with finite quantities; monotone convergence removes it again, and the
-truncated integrals `∫ g ^ q min(g, k) ^ δ` increase to `∫ g ^ (q + δ)` as `k → ∞`.
+truncated integrals `∫ g ^ q min(g, k) ^ δ` increase to `∫ g ^ (q + δ)` as $`k \to \infty`.
 
 A dyadic discretization of the layer-cake formula bounds `∫ ((f - m)⁺) ^ s` by
 `∑_{k ∈ ℤ} 4 ^ s 2 ^ {k s} ν {f ≥ m + 2 ^ {k + 1}}`, the form in which Maz'ya's truncation method
 sums weak-type estimates over dyadic heights. A discretization at the integer heights bounds
-`∫ exp (-f)` for `f ≥ 0` by `exp (-N) ν(univ) + ∑_{j < N} exp (-j) ν {f < j + 1}`, which turns
-measure bounds for the sublevel sets of `f` into bounds for exponential integrals. In the other
-direction, an exponential tail `ν {t < g} ≤ a exp (-c t)` of `g ≥ 0` bounds the exponential
-moments `∫ exp (σ g) ≤ ν(univ) + a σ / (c - σ)` for `0 ≤ σ < c`, as in the John–Nirenberg
+`∫ exp (-f)` for $`f \ge 0` by `exp (-N) ν(univ) + ∑_{j < N} exp (-j) ν {f < j + 1}`, which turns
+measure bounds for the sublevel sets of $`f` into bounds for exponential integrals. In the other
+direction, an exponential tail `ν {t < g} ≤ a exp (-c t)` of $`g \ge 0` bounds the exponential
+moments `∫ exp (σ g) ≤ ν(univ) + a σ / (c - σ)` for $`0 \le \sigma < c`, as in the John–Nirenberg
 inequality.
-For `ℝ≥0∞`-valued functions, `N > 1` and `p > 0`, the dyadic layer-cake bounds
+For $`\mathbb{R}\ge0\infty`-valued functions, $`N > 1` and $`p > 0`, the dyadic layer-cake bounds
 `∫_S fᵖ ≤ μ S + Nᵖ ∑ₖ N^{kp} μ(S ∩ {Nᵏ < f})` and
 `∑ₖ N^{kp} μ(S ∩ {Nᵏ < g}) ≤ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ` compare the weighted sums of the measures of the
-level sets at the heights `Nᵏ` with the `p`-th power integrals, as in the `W^{2,p}` theory of
-Caffarelli and Cabré (*Fully Nonlinear Elliptic Equations*, Lemma 7.3).
+level sets at the heights $`N^k` with the $`p`-th power integrals, as in the $`W^{2,p}` theory of
+Caffarelli and Cabré (_Fully Nonlinear Elliptic Equations_, Lemma 7.3).
 
 For positive real powers on a finite measure space, it also characterizes integrability by the
-weighted strict tail `μ.real {x | t < f x} * t ^ (p - 1)`, either on `(0, ∞)` or at infinity.
-The weighted tail is measurable without any measurability assumption on `f`, and its contribution
-from bounded thresholds is integrable. For measures on the nonnegative half-line, the integral
-of the shifted tail is the extended integral of a truncated difference. A finite first moment
-therefore makes every shifted tail integrable. For measures on `ℝ`, the stop-loss transform
-`∫ (x - t)⁺` equals the integral of the shifted tail; integrability of the positive part
-also gives integrability of that tail, without requiring the measure to be finite. For a finite
-measure, the increments of the reflected transform `z ↦ ∫ (-x - z)⁺` are bounded below and above by
-the measures of left half-lines.
+weighted strict tail `μ.real {x | t < f x} * t ^ (p - 1)`, either on $`(0, \infty)` or at infinity.
+The weighted tail is measurable without any measurability assumption on $`f`, and its contribution
+from bounded thresholds is integrable. For measures on the nonnegative half-line, the integral of
+the shifted tail is the extended integral of a truncated difference. A finite first moment therefore
+makes every shifted tail integrable. For measures on $`\mathbb{R}`, the stop-loss transform
+`∫ (x - t)⁺` equals the integral of the shifted tail; integrability of the positive part also gives
+integrability of that tail, without requiring the measure to be finite. For a finite measure, the
+increments of the reflected transform `z ↦ ∫ (-x - z)⁺` are bounded below and above by the measures
+of left half-lines.
 
-Finally, an affine domination `μ s ≤ c * ν s + δ` of measures on all measurable sets extends to
-the integrals of functions with values in `[0, 1]`, with the constant `δ` paid once. This follows
-the first stage of the proof of `CKSD.isDifferentiallyPrivate_compProd` in lean-CKSD
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Learning/Privacy/Basic.lean`.
+Finally, an affine domination $`\mu(s) \le c \cdot \nu(s) + \delta` of measures on all measurable
+sets extends to the integrals of functions with values in $`[0, 1]`, with the constant $`\delta`
+paid once. This follows the first stage of the proof of `CKSD.isDifferentiallyPrivate_compProd` in
+lean-CKSD ({url}`https://github.com/bjbraams/lean-CKSD`), file `CKSD/Learning/Privacy/Basic.lean`.
 
-A good-`λ` inequality `μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for all `t > 0`, with `0 ≤ p`,
-`0 < θ < ∞` and `η θ ^ p < 1`, integrates against `p t ^ (p - 1) dt` to the bound
+A good-`λ` inequality `μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for all $`t > 0`, with $`0 \le p`,
+$`0 < \theta < \infty` and $`\eta \theta^p < 1`, integrates against $`p t^{p - 1} dt` to the bound
 `∫ M ^ p ≤ (1 - η θ ^ p)⁻¹ (θ / δ) ^ p ∫ B ^ p` whenever `∫ M ^ p` is finite. This is the
 step of the good-`λ` method of Burkholder and Gundy that turns distributional estimates for
-maximal operators, such as maximal martingale transforms, into `Lᵖ` bounds.
+maximal operators, such as maximal martingale transforms, into $`L^p` bounds.
 
 ## Main statements
 
-* `TauCeti.lintegral_mul_eq_lintegral_setLIntegral_ofReal_le` — the integral of a function
+* {forward}`TauCeti.lintegral_mul_eq_lintegral_setLIntegral_ofReal_le` — the integral of a function
   against a weight, as the integral over the levels of its integrals over the superlevel sets of
   the weight;
-* `TauCeti.lintegral_mul_eq_lintegral_lintegral_measure_inter` — the integral of a product of
-  nonnegative functions, as a double integral of intersections of superlevel sets;
-* `TauCeti.lintegral_enorm_sub_eq_lintegral_measure_symmDiff` — the `L¹` distance of two real
-  functions, level by level;
-* `MeasureTheory.Measure.lintegral_enorm_sub_eq_lintegral_measure_symmDiff_setOf_lt` — the same
-  identity with strict superlevel sets;
-* `MeasureTheory.Measure.measure_symmDiff_setOf_lt_indicator_le` — a uniform bound on the
-  measure error of thresholding at levels separated from `0` and `1`, in terms of the `L¹`
+* {forward}`TauCeti.lintegral_mul_eq_lintegral_lintegral_measure_inter` — the integral of a product
+  of nonnegative functions, as a double integral of intersections of superlevel sets;
+* {forward}`TauCeti.lintegral_enorm_sub_eq_lintegral_measure_symmDiff` — the $`L^1` distance of two
+  real functions, level by level;
+* {forward}`MeasureTheory.Measure.lintegral_enorm_sub_eq_lintegral_measure_symmDiff_setOf_lt` — the
+  same identity with strict superlevel sets;
+* {forward}`MeasureTheory.Measure.measure_symmDiff_setOf_lt_indicator_le` — a uniform bound on the
+  measure error of thresholding at levels separated from $`0` and $`1`, in terms of the $`L^1`
   distance from a set's indicator;
-* `MeasureTheory.Measure.exists_pos_sum_measure_symmDiff_lt_mul_measure` — a superlevel set of
-  `p` whose total boundary relative to finitely many `L¹`-close functions is small compared with
-  its measure;
-* `MeasureTheory.Measure.exists_strictMono_ae_tendsto_measure_symmDiff_setOf_lt` — along a
-  subsequence of an `L¹`-convergent sequence, the superlevel sets converge in measure at almost
+* {forward}`MeasureTheory.Measure.exists_pos_sum_measure_symmDiff_lt_mul_measure` — a superlevel set
+  of $`p` whose total boundary relative to finitely many $`L^1`-close functions is small compared
+  with its measure;
+* {forward}`MeasureTheory.Measure.exists_strictMono_ae_tendsto_measure_symmDiff_setOf_lt` — along a
+  subsequence of an $`L^1`-convergent sequence, the superlevel sets converge in measure at almost
   every level;
-* `MeasureTheory.Measure.antitone_measure_ofReal_lt`,
-  `MeasureTheory.Measure.measurable_measure_ofReal_lt` — the distribution function
+* {forward}`MeasureTheory.Measure.antitone_measure_ofReal_lt`,
+  {forward}`MeasureTheory.Measure.measurable_measure_ofReal_lt` — the distribution function
   `t ↦ m {f > t}` is antitone, hence measurable;
-* `MeasureTheory.Measure.lintegral_min_rpow_eq` — the integral of a truncated power
-  `min f k ^ p`, level by level up to the cap `k`;
-* `MeasureTheory.Measure.tendsto_lintegral_mul_min_rpow` — the truncated integrals
-  `∫ g ^ q min(g, k) ^ δ` increase to `∫ g ^ (q + δ)` as `k → ∞`;
-* `TauCeti.lintegral_ofReal_sub_eq_lintegral_measure` — the integral of a positive part
-  `(g - f)⁺`, level by level;
-* `TauCeti.lintegral_sub_eq_lintegral_measure_sdiff` — the integral of a truncated difference
-  `f - g` of extended functions, level by level;
-* `TauCeti.ofReal_rpow_eq_lintegral_mul_ofReal_sub`, `TauCeti.rpow_eq_lintegral_mul_sub` and
-  `TauCeti.edist_rpow_eq_lintegral` — a real or extended power `d ^ p`, and the power
-  `|x - y| ^ p` of a distance, as mixtures of hinges.
-* `TauCeti.lintegral_ofReal_sub_sub_eq` and `TauCeti.lintegral_edist_rpow_eq` — their integrated
-  forms for a measure on pairs of real variables;
-* `TauCeti.setLIntegral_ofReal_max_sub_rpow_le_tsum` — a dyadic layer-cake bound for a power of
-  a positive part, through its superlevel sets at the heights `m + 2^{k+1}`, `k ∈ ℤ`;
-* `TauCeti.setLIntegral_rpow_le_add_mul_tsum` and
-  `TauCeti.tsum_mul_measure_inter_le_setLIntegral_rpow` — the dyadic layer-cake bounds of
-  `∫_S fᵖ` from above and from below through the level sets at the heights `Nᵏ`, `k ∈ ℕ`;
-* `TauCeti.tsum_mul_measure_inter_eq_setLIntegral` — the weighted sum of the measures of the
-  level sets `S ∩ {Nᵏ < f}` as the integral over `S` of the weighted indicator series of `f`;
-* `Filter.EventuallyLE.integral_exp_neg_le_add_sum_measureReal_setOf_lt` — a layer-cake bound for
-  `∫ exp (-f)` through the sublevel sets of `f` at the integer heights `j + 1`, `j < N`;
-* `Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le` — exponential moments of a
+* {forward}`MeasureTheory.Measure.lintegral_min_rpow_eq` — the integral of a truncated power
+  $`\min f k^p`, level by level up to the cap $`k`;
+* {forward}`MeasureTheory.Measure.tendsto_lintegral_mul_min_rpow` — the truncated integrals
+  `∫ g ^ q min(g, k) ^ δ` increase to `∫ g ^ (q + δ)` as $`k \to \infty`;
+* {forward}`TauCeti.lintegral_ofReal_sub_eq_lintegral_measure` — the integral of a positive part
+  $`(g - f)^+`, level by level;
+* {forward}`TauCeti.lintegral_sub_eq_lintegral_measure_sdiff` — the integral of a truncated
+  difference $`f - g` of extended functions, level by level;
+* {forward}`TauCeti.ofReal_rpow_eq_lintegral_mul_ofReal_sub`,
+  {forward}`TauCeti.rpow_eq_lintegral_mul_sub` and {forward}`TauCeti.edist_rpow_eq_lintegral` — a
+  real or extended power $`d^p`, and the power $`|x - y|^p` of a distance, as mixtures of hinges.
+* {forward}`TauCeti.lintegral_ofReal_sub_sub_eq` and {forward}`TauCeti.lintegral_edist_rpow_eq` —
+  their integrated forms for a measure on pairs of real variables;
+* {forward}`TauCeti.setLIntegral_ofReal_max_sub_rpow_le_tsum` — a dyadic layer-cake bound for a
+  power of a positive part, through its superlevel sets at the heights $`m + 2^{k+1}`,
+  $`k \in \mathbb{Z}`;
+* {forward}`TauCeti.setLIntegral_rpow_le_add_mul_tsum` and
+  {forward}`TauCeti.tsum_mul_measure_inter_le_setLIntegral_rpow` — the dyadic layer-cake bounds of
+  $`\int_S f^p` from above and from below through the level sets at the heights $`N^k`,
+  $`k \in \mathbb{N}`;
+* {forward}`TauCeti.tsum_mul_measure_inter_eq_setLIntegral` — the weighted sum of the measures of
+  the level sets `S ∩ {Nᵏ < f}` as the integral over $`S` of the weighted indicator series of $`f`;
+* {forward}`Filter.EventuallyLE.integral_exp_neg_le_add_sum_measureReal_setOf_lt` — a layer-cake
+  bound for `∫ exp (-f)` through the sublevel sets of $`f` at the integer heights $`j + 1`,
+  $`j < N`;
+* {forward}`Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le` — exponential moments of a
   nonnegative function with exponentially decaying tails;
-* `TauCeti.integral_indicator_Iio_sub_indicator_Iio_zero` — the signed layer-cake representation
-  `a = ∫ (1_{t < a} - 1_{t < 0}) dt` of a real number, with
-  `TauCeti.integral_abs_indicator_Iio_sub_indicator_Iio_zero` computing the `L¹` norm `|a|` of
-  its integrand;
-* `TauCeti.integrable_rpow_iff_integrableOn_weighted_tail` and
-  `TauCeti.integrable_rpow_iff_integrableAtFilter_weighted_tail` — the weighted-tail
+* {forward}`TauCeti.integral_indicator_Iio_sub_indicator_Iio_zero` — the signed layer-cake
+  representation `a = ∫ (1_{t < a} - 1_{t < 0}) dt` of a real number, with
+  {forward}`TauCeti.integral_abs_indicator_Iio_sub_indicator_Iio_zero` computing the $`L^1` norm
+  $`|a|` of its integrand;
+* {forward}`TauCeti.integrable_rpow_iff_integrableOn_weighted_tail` and
+  {forward}`TauCeti.integrable_rpow_iff_integrableAtFilter_weighted_tail` — the weighted-tail
   integrability criteria for positive real-power moments.
-* `MeasureTheory.Integrable.integral_max_sub_zero_eq_integral_measureReal_Ioi` — the stop-loss
-  formula `∫ (x - t)⁺ dρ = ∫ s in Ioi 0, ρ.real (Ioi (t + s))` when `(x - t)⁺` is integrable;
-* `MeasureTheory.integrable_max_neg_sub_iff`,
-  `MeasureTheory.Integrable.mul_measureReal_Iic_le_integral_max_neg_sub_sub` and
-  `MeasureTheory.Integrable.integral_max_neg_sub_sub_le_mul_measureReal_Iio` — for a finite
+* {forward}`MeasureTheory.Integrable.integral_max_sub_zero_eq_integral_measureReal_Ioi` — the
+  stop-loss formula `∫ (x - t)⁺ dρ = ∫ s in Ioi 0, ρ.real (Ioi (t + s))` when $`(x - t)^+` is
+  integrable;
+* {forward}`MeasureTheory.integrable_max_neg_sub_iff`,
+  {forward}`MeasureTheory.Integrable.mul_measureReal_Iic_le_integral_max_neg_sub_sub` and
+  {forward}`MeasureTheory.Integrable.integral_max_neg_sub_sub_le_mul_measureReal_Iio` — for a finite
   measure with integrable negative part, `∫ (-x - z')⁺ dμ - ∫ (-x - z)⁺ dμ` lies between
-  `(z - z') μ (-∞, -z]` and `(z - z') μ (-∞, -z')`;
-* `TauCeti.lintegral_le_mul_lintegral_add_of_forall_measure_le` — affine domination of measures
-  extends from sets to functions with values at most `1`;
-* `TauCeti.lintegral_div_rpow_le_of_measure_lt_le` — a distributional domination
+  $`(z - z') \mu (-\infty, -z]` and $`(z - z') \mu (-\infty, -z')`;
+* {forward}`TauCeti.lintegral_le_mul_lintegral_add_of_forall_measure_le` — affine domination of
+  measures extends from sets to functions with values at most $`1`;
+* {forward}`TauCeti.lintegral_div_rpow_le_of_measure_lt_le` — a distributional domination
   `μ {M > θ t} ≤ η μ {M > t} + μ {B > δ t}` integrates to
   `∫ (M / θ) ^ p ≤ η ∫ M ^ p + ∫ (B / δ) ^ p`;
-* `TauCeti.lintegral_rpow_le_of_goodLambda` and `TauCeti.eLpNorm_le_of_goodLambda` — a good-`λ`
-  inequality `μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` with `0 < θ < ∞` and `η θ ^ p < 1` bounds
-  `‖M‖_p` by a multiple of `‖B‖_p` whenever `‖M‖_p` is finite.
+* {forward}`TauCeti.lintegral_rpow_le_of_goodLambda` and {forward}`TauCeti.eLpNorm_le_of_goodLambda`
+  — a good-`λ` inequality `μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` with $`0 < \theta < \infty` and
+  $`\eta \theta^p < 1` bounds $`\|M\|_p` by a multiple of $`\|B\|_p` whenever $`\|M\|_p` is finite.
 -/
 
 public section
@@ -179,12 +184,12 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **Weighted layer cake.** The integral of `h` against a weight `Φ` is the integral, over the
-levels `t > 0`, of the integrals of `h` over the superlevel sets of `Φ`:
+/-- *Weighted layer cake.* The integral of {lean}`h` against a weight {lean}`Φ` is the integral,
+over the levels $`t > 0`, of the integrals of {lean}`h` over the superlevel sets of {lean}`Φ`:
 
 `∫⁻ x, Φ x * h x ∂m = ∫⁻ t > 0, ∫⁻ x in {x | ofReal t ≤ Φ x}, h x ∂m`.
 
-This is the layer-cake formula for `Φ` against the measure with density `h`. -/
+This is the layer-cake formula for {lean}`Φ` against the measure with density {lean}`h`. -/
 theorem lintegral_mul_eq_lintegral_setLIntegral_ofReal_le (m : Measure α)
     {Φ h : α → ℝ≥0∞} (hΦ : AEMeasurable Φ m) (hh : AEMeasurable h m) :
     ∫⁻ x, Φ x * h x ∂m = ∫⁻ t in Ioi 0, ∫⁻ x in {x | ENNReal.ofReal t ≤ Φ x}, h x ∂m := by
@@ -198,7 +203,7 @@ theorem lintegral_mul_eq_lintegral_setLIntegral_ofReal_le (m : Measure α)
         setLIntegral_congr_fun measurableSet_Ioi fun t _ =>
           withDensity_apply₀ h (nullMeasurableSet_le aemeasurable_const hΦ)
 
-/-- **Two-function layer cake.** The integral of the product of two nonnegative functions is the
+/-- *Two-function layer cake.* The integral of the product of two nonnegative functions is the
 double integral of the measures of the intersections of their strict superlevel sets:
 
 `∫⁻ x, f x * g x ∂m = ∫⁻ t > 0, ∫⁻ s > 0, m ({ofReal t < f} ∩ {ofReal s < g})`.
@@ -314,9 +319,9 @@ private theorem lintegral_enorm_sub_eq_lintegral_measure_symmDiff_of_measurable
           (measurable_const.indicator hF).aemeasurable
     _ = ∫⁻ s, m ({a | f a ≤ s} ∆ {a | g a ≤ s}) := by simp_rw [hsection]
 
-/-- **The area between two graphs.** The `L¹` distance of two almost everywhere measurable real
-functions is the integral, over the levels `s`, of the measure of the set where exactly one of the
-two functions is at most `s`. -/
+/-- *The area between two graphs.* The $`L^1` distance of two almost everywhere measurable real
+functions is the integral, over the levels $`s`, of the measure of the set where exactly one of the
+two functions is at most $`s`. -/
 theorem lintegral_enorm_sub_eq_lintegral_measure_symmDiff (m : Measure α) [SFinite m]
     {f g : α → ℝ} (hf : AEMeasurable f m) (hg : AEMeasurable g m) :
     ∫⁻ a, ‖f a - g a‖ₑ ∂m = ∫⁻ s, m ({a | f a ≤ s} ∆ {a | g a ≤ s}) := by
@@ -342,8 +347,9 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **The layer cake formula for a truncation.** For `p > 0` and a cap `k`, the integral of
-`min f k ^ p` is `p` times the integral of `m {t < f} t ^ (p - 1)` over the heights `0 < t < k`. -/
+/-- *The layer cake formula for a truncation.* For $`p > 0` and a cap {lean}`k`, the integral of
+$`\min f k^p` is {lean}`p` times the integral of `m {t < f} t ^ (p - 1)` over the heights
+$`0 < t < k`. -/
 theorem lintegral_min_rpow_eq (m : Measure α) {f : α → ℝ≥0∞} (hf : AEMeasurable f m) (k : ℝ≥0)
     {p : ℝ} (hp : 0 < p) :
     ∫⁻ x, min (f x) k ^ p ∂m = ENNReal.ofReal p *
@@ -378,8 +384,8 @@ theorem measurable_measure_ofReal_lt (m : Measure α) (f : α → ℝ≥0∞) :
   (antitone_measure_ofReal_lt m f).measurable
 
 open Filter Topology in
-/-- **Removing a truncation.** As `k → ∞`, the integrals of `g ^ q min(g, k) ^ δ` increase to the
-integral of `g ^ (q + δ)`. -/
+/-- *Removing a truncation.* As $`k \to \infty`, the integrals of $`g^q \min(g, k)^{\delta}`
+increase to the integral of $`g^{q + \delta}`. -/
 theorem tendsto_lintegral_mul_min_rpow (m : Measure α) {g : α → ℝ≥0∞} (hg : Measurable g)
     {q δ : ℝ} (hq : 0 ≤ q) (hδ : 0 < δ) :
     Tendsto (fun k : ℕ => ∫⁻ x, g x ^ q * min (g x) (k : ℝ≥0) ^ δ ∂m) atTop
@@ -400,9 +406,9 @@ theorem tendsto_lintegral_mul_min_rpow (m : Measure α) {g : α → ℝ≥0∞} 
     · right
       exact ENNReal.rpow_ne_top_of_nonneg hq hgx
 
-/-- Thresholding a real function at a level separated from `0` and `1` by `δ > 0`
-approximates a set in measure, with error at most its `L¹` distance from the indicator
-divided by `δ`. The function need not take values in `[0, 1]`. -/
+/-- Thresholding a real function at a level separated from $`0` and $`1` by $`\delta > 0`
+approximates a set in measure, with error at most its $`L^1` distance from the indicator
+divided by {lean}`δ`. The function need not take values in $`[0, 1]`. -/
 theorem measure_symmDiff_setOf_lt_indicator_le (m : Measure α) {u : α → ℝ} {s : Set α}
     (hu : AEStronglyMeasurable u m) (hs : NullMeasurableSet s m) {δ t : ℝ}
     (hδ : 0 < δ) (hδt : δ ≤ t) (htδ : t ≤ 1 - δ) :
@@ -423,9 +429,9 @@ theorem measure_symmDiff_setOf_lt_indicator_le (m : Measure α) {u : α → ℝ}
     have h : δ ≤ 1 - u x := by linarith
     exact h.trans (by simpa only [neg_sub] using neg_le_abs (u x - 1))
 
-/-- **The area between two graphs, through superlevel sets.** The `L¹` distance of two almost
-everywhere measurable real functions is the integral, over the levels `s`, of the measure of the
-set where exactly one of the two functions exceeds `s`. -/
+/-- *The area between two graphs, through superlevel sets.* The $`L^1` distance of two almost
+everywhere measurable real functions is the integral, over the levels $`s`, of the measure of the
+set where exactly one of the two functions exceeds $`s`. -/
 theorem lintegral_enorm_sub_eq_lintegral_measure_symmDiff_setOf_lt (m : Measure α) [SFinite m]
     {f g : α → ℝ} (hf : AEMeasurable f m) (hg : AEMeasurable g m) :
     ∫⁻ a, ‖f a - g a‖ₑ ∂m = ∫⁻ s, m ({a | s < f a} ∆ {a | s < g a}) := by
@@ -434,7 +440,7 @@ theorem lintegral_enorm_sub_eq_lintegral_measure_symmDiff_setOf_lt (m : Measure 
   simp only [← compl_symmDiff_compl (a := {a | s < f a}), compl_ofPred, not_lt]
 
 /-- The measure of the set where exactly one of two almost everywhere measurable real functions
-exceeds the level `s` is a measurable function of `s`. -/
+exceeds the level $`s` is a measurable function of $`s`. -/
 theorem measurable_measure_symmDiff_setOf_lt (m : Measure α) [SFinite m] {f g : α → ℝ}
     (hf : AEMeasurable f m) (hg : AEMeasurable g m) :
     Measurable fun s ↦ m ({a | s < f a} ∆ {a | s < g a}) := by
@@ -449,11 +455,11 @@ theorem measurable_measure_symmDiff_setOf_lt (m : Measure α) [SFinite m] {f g :
     (hf.measurable_mk.comp measurable_fst)).symmDiff
     (measurableSet_lt measurable_snd (hg.measurable_mk.comp measurable_fst)))
 
-/-- **A superlevel set with small boundary.** Let `p` be an almost everywhere measurable real
-function and let `q i`, for `i ∈ K`, be finitely many functions whose total `L¹` distance to `p`
-is less than `ε` times the extended nonnegative integral of the positive part of `p`. Then at some
-level `t > 0` the superlevel set `{p > t}` has total boundary `∑ i ∈ K, m ({q i > t} ∆ {p > t})`
-less than `ε` times its measure. -/
+/-- *A superlevel set with small boundary.* Let {lean}`p` be an almost everywhere measurable real
+function and let `q i`, for $`i \in K`, be finitely many functions whose total $`L^1` distance to
+{lean}`p` is less than {lean}`ε` times the extended nonnegative integral of the positive part of
+{lean}`p`. Then at some level $`t > 0` the superlevel set `{p > t}` has total boundary
+`∑ i ∈ K, m ({q i > t} ∆ {p > t})` less than {lean}`ε` times its measure. -/
 theorem exists_pos_sum_measure_symmDiff_lt_mul_measure (m : Measure α) [SFinite m] {ι : Type*}
     (K : Finset ι) {p : α → ℝ} {q : ι → α → ℝ} (hp : AEMeasurable p m)
     (hq : ∀ i ∈ K, AEMeasurable (q i) m) {ε : ℝ≥0∞}
@@ -486,9 +492,9 @@ theorem exists_pos_sum_measure_symmDiff_lt_mul_measure (m : Measure α) [SFinite
           (lintegral_enorm_sub_eq_lintegral_measure_symmDiff_setOf_lt m (hq i hi) hp).symm
 
 open Filter Topology in
-/-- **Superlevel sets along an `L¹`-convergent sequence.** If `f n → g` in `L¹(m)`, then along a
-subsequence the strict superlevel sets `{f n > s}` converge in measure to `{g > s}` at almost every
-level `s`: `m ({f (ns j) > s} ∆ {g > s}) → 0`. -/
+/-- *Superlevel sets along an $`L^1`-convergent sequence.* If $`f n \to g` in $`L^1(m)`, then along
+a subsequence the strict superlevel sets `{f n > s}` converge in measure to `{g > s}` at almost
+every level $`s`: `m ({f (ns j) > s} ∆ {g > s}) → 0`. -/
 theorem exists_strictMono_ae_tendsto_measure_symmDiff_setOf_lt (m : Measure α) [SFinite m]
     {f : ℕ → α → ℝ} {g : α → ℝ} (hf : ∀ n, AEMeasurable (f n) m) (hg : AEMeasurable g m)
     (h : Tendsto (fun n ↦ ∫⁻ a, ‖f n a - g a‖ₑ ∂m) atTop (𝓝 0)) :
@@ -521,9 +527,9 @@ private theorem lintegral_ofReal_sub_eq_lintegral_measure_of_measurable (m : Mea
     _ = m.prod volume F := (Measure.prod_apply hF).symm
     _ = ∫⁻ s, m {a | f a ≤ s ∧ s < g a} := Measure.prod_apply_symm hF
 
-/-- **The positive part of a difference, level by level.** For two almost everywhere measurable
-real functions `f` and `g`, the integral of the positive part of `g - f` is the integral, over the
-levels `s`, of the measure of the set where `f ≤ s < g`. -/
+/-- *The positive part of a difference, level by level.* For two almost everywhere measurable real
+functions {lean}`f` and {lean}`g`, the integral of the positive part of $`g - f` is the integral,
+over the levels $`s`, of the measure of the set where $`f \le s < g`. -/
 theorem lintegral_ofReal_sub_eq_lintegral_measure (m : Measure α) [SFinite m] {f g : α → ℝ}
     (hf : AEMeasurable f m) (hg : AEMeasurable g m) :
     ∫⁻ a, ENNReal.ofReal (g a - f a) ∂m = ∫⁻ s, m {a | f a ≤ s ∧ s < g a} := by
@@ -542,8 +548,8 @@ theorem lintegral_ofReal_sub_eq_lintegral_measure (m : Measure α) [SFinite m] {
       filter_upwards [hf.ae_eq_mk, hg.ae_eq_mk] with a hfa hga
       rw [hfa, hga]
 
-/-- Against Lebesgue measure on `(0, ∞)`, the set of levels `s` with `ofReal s < a` has measure
-`a`. -/
+/-- Against Lebesgue measure on $`(0, \infty)`, the set of levels $`s` with `ofReal s < a` has
+measure {lean}`a`. -/
 private theorem volume_restrict_Ioi_setOf_ofReal_lt (a : ℝ≥0∞) :
     volume.restrict (Ioi (0 : ℝ)) {s : ℝ | ENNReal.ofReal s < a} = a := by
   rw [Measure.restrict_apply (measurableSet_lt ENNReal.measurable_ofReal measurable_const)]
@@ -559,8 +565,8 @@ private theorem volume_restrict_Ioi_setOf_ofReal_lt (a : ℝ≥0∞) :
         exact ⟨(ENNReal.ofReal_lt_iff_lt_toReal h0.le ha).2 hs, h0⟩
     rw [hset, Real.volume_Ioo, sub_zero, ENNReal.ofReal_toReal ha]
 
-/-- Against Lebesgue measure on `(0, ∞)`, the set of levels `s` with `b ≤ ofReal s < a` has
-measure `a - b`. -/
+/-- Against Lebesgue measure on $`(0, \infty)`, the set of levels $`s` with `b ≤ ofReal s < a` has
+measure $`a - b`. -/
 private theorem volume_restrict_Ioi_setOf_ofReal_lt_sdiff (a b : ℝ≥0∞) :
     volume.restrict (Ioi (0 : ℝ))
       ({s : ℝ | ENNReal.ofReal s < a} \ {s | ENNReal.ofReal s < b}) = a - b := by
@@ -594,10 +600,10 @@ private theorem lintegral_sub_eq_lintegral_measure_sdiff_of_measurable (m : Meas
           m ({x | ENNReal.ofReal s < f x} \ {x | ENNReal.ofReal s < g x}) :=
         Measure.prod_apply_symm hF
 
-/-- **Truncated difference, level by level.** For two almost everywhere measurable functions
-`f g : α → ℝ≥0∞`, the integral of the truncated difference `f - g` is the integral, over the
-levels `s > 0`, of the measure of the set where `g ≤ ofReal s < f`. Infinite values are allowed;
-in particular `∞ - ∞ = 0` is matched by the empty level sets. -/
+/-- *Truncated difference, level by level.* For two almost everywhere measurable functions
+$`f g : \alpha \to \mathbb{R}\ge0\infty`, the integral of the truncated difference $`f - g` is the
+integral, over the levels $`s > 0`, of the measure of the set where `g ≤ ofReal s < f`. Infinite
+values are allowed; in particular $`\infty - \infty = 0` is matched by the empty level sets. -/
 theorem lintegral_sub_eq_lintegral_measure_sdiff (m : Measure α) [SFinite m] {f g : α → ℝ≥0∞}
     (hf : AEMeasurable f m) (hg : AEMeasurable g m) :
     ∫⁻ x, (f x - g x) ∂m =
@@ -617,7 +623,7 @@ theorem lintegral_sub_eq_lintegral_measure_sdiff (m : Measure α) [SFinite m] {f
       simp only [mem_sdiff, mem_ofPred_eq]
       rw [hfx, hgx]
 
-/-- The expected hinge cost `(y - x - r)⁺` is the integral, over the levels `a`, of the mass
+/-- The expected hinge cost $`(y - x - r)^+` is the integral, over the levels $`a`, of the mass
 given to the quadrant `Iic a ×ˢ Ioi (a + r)`. -/
 theorem lintegral_ofReal_sub_sub_eq (m : Measure (ℝ × ℝ)) [SFinite m] (r : ℝ) :
     ∫⁻ z, ENNReal.ofReal (z.2 - z.1 - r) ∂m = ∫⁻ a, m (Iic a ×ˢ Ioi (a + r)) := by
@@ -628,8 +634,9 @@ theorem lintegral_ofReal_sub_sub_eq (m : Measure (ℝ × ℝ)) [SFinite m] (r : 
   ext z
   simp [lt_sub_iff_add_lt]
 
-/-- For a nonnegative threshold `r`, the two hinges of a pair of reals add up to the single hinge
-`(|x - y| - r)⁺` of their distance, since at most one of `y - x - r` and `x - y - r` is positive. -/
+/-- For a nonnegative threshold {lean}`r`, the two hinges of a pair of reals add up to the single
+hinge $`(|x - y| - r)^+` of their distance, since at most one of $`y - x - r` and $`x - y - r` is
+positive. -/
 theorem ofReal_sub_sub_add_ofReal_sub_sub {r : ℝ} (hr : 0 ≤ r) (x y : ℝ) :
     ENNReal.ofReal (y - x - r) + ENNReal.ofReal (x - y - r) = ENNReal.ofReal (|x - y| - r) := by
   rcases le_total x y with h | h
@@ -638,8 +645,8 @@ theorem ofReal_sub_sub_add_ofReal_sub_sub {r : ℝ} (hr : 0 ≤ r) (x y : ℝ) :
   · rw [ENNReal.ofReal_of_nonpos (by linarith : y - x - r ≤ 0), zero_add,
       abs_of_nonneg (sub_nonneg.2 h)]
 
-/-- **Powers are mixtures of hinges.** For `1 < p` and `d ≥ 0`,
-`d ^ p = ∫_{r > 0} p (p - 1) r ^ (p - 2) (d - r)⁺ dr`. -/
+/-- *Powers are mixtures of hinges.* For $`1 < p` and $`d \ge 0`,
+$`d^p = \int_{r > 0} p (p - 1) r^{p - 2} (d - r)^+ dr`. -/
 theorem ofReal_rpow_eq_lintegral_mul_ofReal_sub {p d : ℝ} (hp : 1 < p) (hd : 0 ≤ d) :
     ENNReal.ofReal (d ^ p)
       = ∫⁻ r in Ioi 0, ENNReal.ofReal (p * (p - 1) * r ^ (p - 2)) * ENNReal.ofReal (d - r) := by
@@ -667,8 +674,8 @@ theorem ofReal_rpow_eq_lintegral_mul_ofReal_sub {p d : ℝ} (hp : 1 < p) (hd : 0
           ENNReal.ofReal_mul (by nlinarith : 0 ≤ p * (p - 1)), show p - 1 - 1 = p - 2 by ring]
         ring
 
-/-- **Extended powers are mixtures of hinges.** For `1 < p` and `d : ℝ≥0∞`,
-`d ^ p = ∫_{r > 0} p (p - 1) r ^ (p - 2) (d - r) dr`, with truncated subtraction. -/
+/-- *Extended powers are mixtures of hinges.* For $`1 < p` and $`d : \mathbb{R}\ge0\infty`,
+$`d^p = \int_{r > 0} p (p - 1) r^{p - 2} (d - r) dr`, with truncated subtraction. -/
 theorem rpow_eq_lintegral_mul_sub {p : ℝ} (hp : 1 < p) (d : ℝ≥0∞) :
     d ^ p = ∫⁻ r in Ioi 0, ENNReal.ofReal (p * (p - 1) * r ^ (p - 2)) * (d - ENNReal.ofReal r) := by
   rcases eq_or_ne d ∞ with rfl | hd
@@ -688,9 +695,9 @@ theorem rpow_eq_lintegral_mul_sub {p : ℝ} (hp : 1 < p) (d : ℝ≥0∞) :
     refine setLIntegral_congr_fun measurableSet_Ioi fun r (hr : 0 < r) ↦ ?_
     rw [ENNReal.ofReal_sub _ hr.le]
 
-/-- **The power of a distance as a mixture of hinges.** For `1 < p`, the power `|x - y| ^ p` is
-the integral, over the thresholds `r > 0` with weight `p (p - 1) r ^ (p - 2)`, of the two hinges
-`(y - x - r)⁺ + (x - y - r)⁺`. -/
+/-- *The power of a distance as a mixture of hinges.* For $`1 < p`, the power $`|x - y|^p` is
+the integral, over the thresholds $`r > 0` with weight $`p (p - 1) r^{p - 2}`, of the two hinges
+$`(y - x - r)^+ + (x - y - r)^+`. -/
 theorem edist_rpow_eq_lintegral {p : ℝ} (hp : 1 < p) (x y : ℝ) :
     edist x y ^ p = ∫⁻ r in Ioi 0, ENNReal.ofReal (p * (p - 1) * r ^ (p - 2))
       * (ENNReal.ofReal (y - x - r) + ENNReal.ofReal (x - y - r)) := by
@@ -699,7 +706,7 @@ theorem edist_rpow_eq_lintegral {p : ℝ} (hp : 1 < p) (x y : ℝ) :
   exact setLIntegral_congr_fun measurableSet_Ioi fun r (hr : 0 < r) ↦ by
     rw [ofReal_sub_sub_add_ofReal_sub_sub hr.le]
 
-/-- The `p`-th moment of the distance between pairs of real variables, for `1 < p`, is the
+/-- The {lean}`p`-th moment of the distance between pairs of real variables, for $`1 < p`, is the
 corresponding mixture of their two expected hinge costs. -/
 theorem lintegral_edist_rpow_eq {p : ℝ} (hp : 1 < p) (m : Measure (ℝ × ℝ)) [SFinite m] :
     ∫⁻ z, edist z.1 z.2 ^ p ∂m = ∫⁻ r in Ioi 0, ENNReal.ofReal (p * (p - 1) * r ^ (p - 2))
@@ -711,10 +718,10 @@ theorem lintegral_edist_rpow_eq {p : ℝ} (hp : 1 < p) (m : Measure (ℝ × ℝ)
 
 /-! ### Dyadic layer-cake bounds -/
 
-/-- **Dyadic domination of a positive part.** For `s > 0`, the integral of `((f - m)⁺)^s` over `Ω`
-is at most `∑_{k ∈ ℤ} 4^s 2^{ks} ν(Ω ∩ {f ≥ m + 2^{k+1}})`: a point with `f > m` lies in the
-superlevel set of height `2^{k+1}` for which `f - m ≤ 4 · 2^k`. This is the discrete layer-cake
-bound behind Maz'ya's truncation method. -/
+/-- *Dyadic domination of a positive part.* For $`s > 0`, the integral of $`((f - m)^+)^s` over
+{lean}`Ω` is at most `∑_{k ∈ ℤ} 4^s 2^{ks} ν(Ω ∩ {f ≥ m + 2^{k+1}})`: a point with $`f > m` lies in
+the superlevel set of height $`2^{k+1}` for which $`f - m \le 4 \cdot 2^k`. This is the discrete
+layer-cake bound behind Maz'ya's truncation method. -/
 theorem setLIntegral_ofReal_max_sub_rpow_le_tsum {ν : Measure α} {Ω : Set α} {f : α → ℝ}
     (hΩ : MeasurableSet Ω) (hf : Measurable f) (m : ℝ) {s : ℝ} (hs0 : 0 < s) :
     ∫⁻ x in Ω, ENNReal.ofReal (max (f x - m) 0) ^ s ∂ν ≤
@@ -759,7 +766,8 @@ section DyadicPowers
 
 variable {μ : Measure α} {S : Set α} {N : ℝ≥0∞} {p : ℝ}
 
-/-- The weighted sum of the measures of the level sets `S ∩ {Nᵏ < f}` as an integral over `S`. -/
+/-- The weighted sum of the measures of the level sets `S ∩ {Nᵏ < f}` as an integral over {lean}`S`.
+-/
 theorem tsum_mul_measure_inter_eq_setLIntegral {f : α → ℝ≥0∞}
     (hf : AEMeasurable f (μ.restrict S)) (M : ℝ≥0∞) :
     ∑' k : ℕ, M ^ k * μ (S ∩ {x | N ^ k < f x}) =
@@ -773,7 +781,7 @@ theorem tsum_mul_measure_inter_eq_setLIntegral {f : α → ℝ≥0∞}
   refine tsum_congr fun k => ?_
   rw [hind, lintegral_indicator_const₀ (hmeas k), Measure.restrict_apply₀ (hmeas k), inter_comm]
 
-/-- **The dyadic layer-cake bound from above.** For `N > 1` and `p > 0`,
+/-- *The dyadic layer-cake bound from above.* For $`N > 1` and $`p > 0`,
 
 `∫_S fᵖ ≤ μ S + Nᵖ ∑ₖ Nᵏᵖ μ(S ∩ {Nᵏ < f})`. -/
 theorem setLIntegral_rpow_le_add_mul_tsum {f : α → ℝ≥0∞} (hf : AEMeasurable f (μ.restrict S))
@@ -787,7 +795,7 @@ theorem setLIntegral_rpow_le_add_mul_tsum {f : α → ℝ≥0∞} (hf : AEMeasur
     ← setLIntegral_const, ← lintegral_add_left measurable_const]
   exact lintegral_mono fun x => ENNReal.rpow_le_one_add_mul_tsum_indicator hp hN (f x)
 
-/-- **The dyadic layer-cake bound from below.** For `N > 1` and `p > 0`,
+/-- *The dyadic layer-cake bound from below.* For $`N > 1` and $`p > 0`,
 
 `∑ₖ Nᵏᵖ μ(S ∩ {Nᵏ < g}) ≤ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ`. -/
 theorem tsum_mul_measure_inter_le_setLIntegral_rpow {g : α → ℝ≥0∞}
@@ -801,8 +809,8 @@ theorem tsum_mul_measure_inter_le_setLIntegral_rpow {g : α → ℝ≥0∞}
 
 end DyadicPowers
 
-/-- **A discrete layer-cake bound for `exp (-f)`.** For a finite measure `ν`, a function `f`
-with `0 ≤ f` almost everywhere and `N : ℕ`,
+/-- *A discrete layer-cake bound for $`\exp (-f)`.* For a finite measure {lean}`ν`, a function
+{lean}`f` with $`0 \le f` almost everywhere and $`N : \mathbb{N}`,
 `∫ x, exp (-f x) ∂ν ≤ exp (-N) ν(univ) + ∑_{j < N} exp (-j) ν {x | f x < j + 1}`. -/
 theorem _root_.Filter.EventuallyLE.integral_exp_neg_le_add_sum_measureReal_setOf_lt
     {ν : Measure α} [IsFiniteMeasure ν] {f : α → ℝ} (hf0 : 0 ≤ᵐ[ν] f) (N : ℕ) :
@@ -859,12 +867,12 @@ theorem _root_.Filter.EventuallyLE.integral_exp_neg_le_add_sum_measureReal_setOf
       exact Finset.sum_congr rfl fun j _ => by
         rw [integral_indicator_const _ (hS j), smul_eq_mul, mul_comm]
 
-/-- **Exponential moments from exponential tails.** Let `g ≥ 0` almost everywhere, with tails
-`ν {t < g} ≤ a exp (-c t)` for all `t > 0`. Then for every `σ < c`,
+/-- *Exponential moments from exponential tails.* Let $`g \ge 0` almost everywhere, with tails
+`ν {t < g} ≤ a exp (-c t)` for all $`t > 0`. Then for every $`\sigma < c`,
 
 `∫ exp (σ g) dν ≤ ν(univ) + a σ / (c - σ)`,
 
-where the last term is `0` when `σ ≤ 0`. -/
+where the last term is $`0` when $`\sigma \le 0`. -/
 theorem _root_.Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le {ν : Measure α}
     {g : α → ℝ} (hg : 0 ≤ᵐ[ν] g) (hgm : AEMeasurable g ν) {a : ℝ≥0∞} {c σ : ℝ} (hσc : σ < c)
     (htail : ∀ t, 0 < t → ν {x | t < g x} ≤ a * ENNReal.ofReal (Real.exp (-(c * t)))) :
@@ -920,8 +928,8 @@ theorem _root_.Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le {ν : M
 
 /-! ### The signed layer-cake representation of a real number -/
 
-/-- `1_{t < a} - 1_{t < 0}`, as a function of `t`, is the signed indicator of the interval
-between `0` and `a`. -/
+/-- $`1_{t < a} - 1_{t < 0}`, as a function of $`t`, is the signed indicator of the interval
+between $`0` and {lean}`a`. -/
 theorem indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
     (fun t => (Iio a).indicator (1 : ℝ → ℝ) t - (Iio 0).indicator 1 t) =
       (Ico 0 a).indicator 1 - (Ico a 0).indicator 1 := by
@@ -929,13 +937,13 @@ theorem indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
   simp only [Pi.sub_apply, indicator_apply, mem_Iio, mem_Ico, Pi.one_apply]
   split_ifs <;> grind
 
-/-- The signed indicator `t ↦ 1_{t < a} - 1_{t < 0}` is Lebesgue integrable. -/
+/-- The signed indicator $`t \mapsto 1_{t < a} - 1_{t < 0}` is Lebesgue integrable. -/
 theorem integrable_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
     Integrable (fun t => (Iio a).indicator (1 : ℝ → ℝ) t - (Iio 0).indicator 1 t) := by
   rw [indicator_Iio_sub_indicator_Iio_zero]
   exact (integrable_indicator_Ico_one _ _).sub (integrable_indicator_Ico_one _ _)
 
-/-- **The signed layer-cake representation of a real number:**
+/-- *The signed layer-cake representation of a real number:*
 `∫ (1_{t < a} - 1_{t < 0}) dt = a`. -/
 @[simp]
 theorem integral_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
@@ -944,9 +952,9 @@ theorem integral_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
     (integrable_indicator_Ico_one _ _)]
   simp [integral_indicator_one measurableSet_Ico]
 
-/-- The `L¹` norm of the signed indicator `t ↦ 1_{t < a} - 1_{t < 0}` is `|a|`:
+/-- The $`L^1` norm of the signed indicator $`t \mapsto 1_{t < a} - 1_{t < 0}` is $`|a|`:
 `∫ |1_{t < a} - 1_{t < 0}| dt = |a|`. This is stated with `|·|`, the simp-normal form of the norm
-on `ℝ`, so that `simp` also evaluates the `‖·‖` form of the integral. -/
+on $`\mathbb{R}`, so that {tactic}`simp` also evaluates the `‖·‖` form of the integral. -/
 @[simp]
 theorem integral_abs_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
     ∫ t, |(Iio a).indicator (1 : ℝ → ℝ) t - (Iio 0).indicator 1 t| = |a| := by
@@ -1063,7 +1071,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ
 
 omit [IsFiniteMeasure μ] in
 /-- The real-valued strict tail weighted by a real power is measurable in the threshold.
-No measurability of `f` or finiteness of `μ` is required. -/
+No measurability of {lean}`f` or finiteness of {lean}`μ` is required. -/
 theorem measurable_weighted_tail (f : Ω → ℝ) (p : ℝ) :
     Measurable fun t : ℝ ↦ μ.real {x | t < f x} * t ^ (p - 1) := by
   have hm : Measurable fun t : ℝ ↦ μ {x | t < f x} :=
@@ -1100,8 +1108,8 @@ theorem integrable_rpow_iff_integrableOn_weighted_tail
   rw [hz]
   exact ENNReal.zero_lt_top
 
-/-- On a finite measure space, the tail weighted by `t ^ (p - 1)` is integrable over every
-bounded interval `(0, b]` when `0 < p`, without any measurability assumption on `f`. -/
+/-- On a finite measure space, the tail weighted by $`t^{p - 1}` is integrable over every
+bounded interval $`(0, b]` when $`0 < p`, without any measurability assumption on {lean}`f`. -/
 theorem integrableOn_weighted_tail_Ioc (f : Ω → ℝ) (hp : 0 < p) {b : ℝ} :
     IntegrableOn (fun t : ℝ ↦ μ.real {x | t < f x} * t ^ (p - 1)) (Ioc 0 b) := by
   have hpow : IntegrableOn (fun t : ℝ ↦ t ^ (p - 1)) (Ioc 0 b) :=
@@ -1138,12 +1146,12 @@ end WeightedTail
 
 section AffineDomination
 
-/-- **Affine domination extends from sets to functions.** If `μ s ≤ c * ν s + δ` for every
-measurable set `s`, then `∫⁻ f ∂μ ≤ c * ∫⁻ f ∂ν + δ` for every function `f` with values at
-most `1`: the additive constant `δ` is not multiplied.
+/-- *Affine domination extends from sets to functions.* If $`\mu(s) \le c \cdot \nu(s) + \delta` for
+every measurable set $`s`, then `∫⁻ f ∂μ ≤ c * ∫⁻ f ∂ν + δ` for every function {lean}`f` with values
+at most $`1`: the additive constant {lean}`δ` is not multiplied.
 
 Adapted from the first stage of the proof of `CKSD.isDifferentiallyPrivate_compProd` in lean-CKSD
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Learning/Privacy/Basic.lean`. -/
+({url}`https://github.com/bjbraams/lean-CKSD`), file `CKSD/Learning/Privacy/Basic.lean`. -/
 theorem lintegral_le_mul_lintegral_add_of_forall_measure_le {μ ν : Measure α} {c δ : ℝ≥0∞}
     (h : ∀ s, MeasurableSet s → μ s ≤ c * ν s + δ) {f : α → ℝ≥0∞} (hf : ∀ x, f x ≤ 1) :
     ∫⁻ x, f x ∂μ ≤ c * ∫⁻ x, f x ∂ν + δ := by
@@ -1184,13 +1192,13 @@ section GoodLambda
 
 variable {μ : Measure α}
 
-/-- **Distributional domination integrates.** Let `M` and `B` be almost everywhere measurable
-`ℝ≥0∞`-valued functions. If for every `t > 0`
+/-- *Distributional domination integrates.* Let {lean}`M` and {lean}`B` be almost everywhere
+measurable $`\mathbb{R}\ge0\infty`-valued functions. If for every $`t > 0`
 
 `μ {M > θ t} ≤ η μ {M > t} + μ {B > δ t}`,
 
-then `∫ (M / θ) ^ p ≤ η ∫ M ^ p + ∫ (B / δ) ^ p` for every `0 ≤ p`. No condition is placed on
-`θ`, `δ` or `η`. -/
+then `∫ (M / θ) ^ p ≤ η ∫ M ^ p + ∫ (B / δ) ^ p` for every $`0 \le p`. No condition is placed on
+{lean}`θ`, {lean}`δ` or {lean}`η`. -/
 theorem lintegral_div_rpow_le_of_measure_lt_le {M B : α → ℝ≥0∞} (hM : AEMeasurable M μ)
     (hB : AEMeasurable B μ) {p : ℝ} (hp : 0 ≤ p) {θ δ η : ℝ≥0∞}
     (h : ∀ t : ℝ≥0, 0 < t → μ {x | θ * t < M x} ≤
@@ -1229,24 +1237,26 @@ theorem lintegral_div_rpow_le_of_measure_lt_le {M B : α → ℝ≥0∞} (hM : A
         rw [lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul μ hM hp,
           lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul μ (hB.div_const δ) hp]
 
-/-- **Good-`λ` inequalities integrate to `Lᵖ` bounds.** Let `M` and `B` be almost everywhere
-measurable `ℝ≥0∞`-valued functions, `0 ≤ p` and `0 < θ < ∞`. Suppose that `M` rarely exceeds
-`θ t` where `B` is at most `δ t`, compared with the size of `{M > t}`:
+/-- *Good-`λ` inequalities integrate to $`L^p` bounds.* Let {lean}`M` and {lean}`B` be almost
+everywhere measurable $`\mathbb{R}\ge0\infty`-valued functions, $`0 \le p` and
+$`0 < \theta < \infty`. Suppose that {lean}`M` rarely exceeds $`\theta t` where {lean}`B` is at most
+$`\delta t`, compared with the size of `{M > t}`:
 
-`μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for every `t > 0`.
+`μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for every $`t > 0`.
 
-If `η θ ^ p < 1` and `∫ M ^ p < ∞`, then
+If $`\eta \theta^p < 1` and `∫ M ^ p < ∞`, then
 
 `∫ M ^ p ≤ (1 - η θ ^ p)⁻¹ (θ / δ) ^ p ∫ B ^ p`.
 
-No condition is placed on `δ`. For `0 < p`, if `δ = 0` the right side is infinite unless `B = 0`
-almost everywhere, and if `δ = ∞` it vanishes. For `0 < p` the finiteness of `∫ M ^ p` cannot be
-dropped: for `θ > 1`, `0 < η < θ⁻ᵖ` and `B = 0`, the constant function `M = 1` on a space of
-infinite measure satisfies the hypothesis but not the conclusion. (For `p = 0` both integrals
-equal `μ univ`, so the conclusion holds trivially.)
+No condition is placed on {lean}`δ`. For $`0 < p`, if $`\delta = 0` the right side is infinite
+unless $`B = 0` almost everywhere, and if $`\delta = \infty` it vanishes. For $`0 < p` the
+finiteness of `∫ M ^ p` cannot be dropped: for $`\theta > 1`, $`0 < \eta < \theta^{-p}` and
+$`B = 0`, the constant function $`M = 1` on a space of infinite measure satisfies the hypothesis but
+not the conclusion. (For $`p = 0` both integrals equal {lean}`μ univ`, so the conclusion holds
+trivially.)
 
 This is the integration step of the good-`λ` method of Burkholder and Gundy (D. L. Burkholder and
-R. F. Gundy, *Extrapolation and interpolation of quasi-linear operators on martingales*, Acta Math.
+R. F. Gundy, _Extrapolation and interpolation of quasi-linear operators on martingales_, Acta Math.
 124 (1970), 249–304); see also T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in
 Banach Spaces I*, Springer, 2016, §3.5. -/
 theorem lintegral_rpow_le_of_goodLambda {M B : α → ℝ≥0∞} (hM : AEMeasurable M μ)
@@ -1286,14 +1296,15 @@ theorem lintegral_rpow_le_of_goodLambda {M B : α → ℝ≥0∞} (hM : AEMeasur
     (ENNReal.sub_ne_top ENNReal.one_ne_top), ENNReal.sub_mul fun _ _ ↦ hMp, one_mul]
   exact tsub_le_iff_right.2 (habs.trans_eq (add_comm _ _))
 
-/-- **Good-`λ` inequalities integrate to `Lᵖ` bounds**, in terms of `eLpNorm`: for
-`0 < p < ∞`, `0 < θ < ∞`, `η θ ^ p < 1` and `‖M‖_p < ∞`, the hypothesis
+/-- *Good-`λ` inequalities integrate to $`L^p` bounds*, in terms of {name}`eLpNorm`: for
+$`0 < p < \infty`, $`0 < \theta < \infty`, $`\eta \theta^p < 1` and $`\|M\|_p < \infty`, the
+hypothesis
 
-`μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for every `t > 0`
+`μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for every $`t > 0`
 
-gives `‖M‖_p ≤ (1 - η θ ^ p) ^ (-1 / p) (θ / δ) ‖B‖_p`. When `η θ ^ p ≤ 1 / 2` this constant is at
-most `2 ^ (1 / p) θ / δ`. This is `TauCeti.lintegral_rpow_le_of_goodLambda` raised to the power
-`1 / p`. -/
+gives $`\|M\|_p \le (1 - \eta \theta^p)^{-1 / p} (\theta / \delta) \|B\|_p`. When
+$`\eta \theta^p \le 1 / 2` this constant is at most $`2^{1 / p} \theta / \delta`. This is
+{name}`TauCeti.lintegral_rpow_le_of_goodLambda` raised to the power $`1 / p`. -/
 theorem eLpNorm_le_of_goodLambda {M B : α → ℝ≥0∞} (hM : AEMeasurable M μ)
     (hB : AEMeasurable B μ) {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞) {θ δ η : ℝ≥0∞}
     (hθ₀ : θ ≠ 0) (hθ : θ ≠ ∞)
@@ -1357,7 +1368,7 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- For `s ≥ 0`, the superlevel set `{x | s < (x - t)⁺}` is `Ioi (t + s)`. -/
+/-- For $`s \ge 0`, the superlevel set {lean}`{x | s < (x - t)⁺}` is {lean}`Ioi (t + s)`. -/
 theorem setOf_lt_max_sub_zero {s : ℝ} (hs : 0 ≤ s) (t : ℝ) :
     {x : ℝ | s < max (x - t) 0} = Ioi (t + s) := by
   ext x
@@ -1369,8 +1380,9 @@ end TauCeti
 
 namespace MeasureTheory.Integrable
 
-/-- The positive part `(x - t)⁺` is integrable for a measure on `ℝ` under which `id` is integrable
-and `Ioi t` has finite measure: it vanishes off `Ioi t` and is at most `|x| + |t|` on it. -/
+/-- The positive part $`(x - t)^+` is integrable for a measure on $`\mathbb{R}` under which
+{name}`id` is integrable and {lean}`Ioi t` has finite measure: it vanishes off {lean}`Ioi t` and is
+at most $`|x| + |t|` on it. -/
 theorem max_sub_zero {ρ : Measure ℝ} (hρ : Integrable id ρ) {t : ℝ}
     (ht : ρ (Ioi t) ≠ ∞) : Integrable (fun x ↦ max (x - t) 0) ρ := by
   have hb : Integrable ((Ioi t).indicator fun x ↦ |x| + |t|) ρ :=
@@ -1383,7 +1395,7 @@ theorem max_sub_zero {ρ : Measure ℝ} (hρ : Integrable id ρ) {t : ℝ}
     linarith [le_abs_self x, neg_abs_le t]
   · rw [indicator_of_notMem hx, max_eq_right (sub_nonpos.2 (not_lt.1 hx)), norm_zero]
 
-/-- **Layer-cake formula for the stop-loss transform.** If `(x - t)⁺` is integrable, then
+/-- *Layer-cake formula for the stop-loss transform.* If $`(x - t)^+` is integrable, then
 `∫ (x - t)⁺ dρ = ∫ s in Ioi 0, ρ.real (Ioi (t + s))`. -/
 theorem integral_max_sub_zero_eq_integral_measureReal_Ioi {ρ : Measure ℝ} {t : ℝ}
     (hf : Integrable (fun x ↦ max (x - t) 0) ρ) :
@@ -1392,7 +1404,7 @@ theorem integral_max_sub_zero_eq_integral_measureReal_Ioi {ρ : Measure ℝ} {t 
   exact setIntegral_congr_fun measurableSet_Ioi fun s (hs : 0 < s) ↦ by
     simp only [TauCeti.setOf_lt_max_sub_zero hs.le]
 
-/-- If the positive part `(x - t)⁺` is integrable, the shifted real-valued tail is
+/-- If the positive part $`(x - t)^+` is integrable, the shifted real-valued tail is
 integrable over the positive half-line. No finiteness of the measure is required. -/
 theorem integrableOn_measureReal_Ioi_add {ρ : Measure ℝ} {t : ℝ}
     (hf : Integrable (fun x ↦ max (x - t) 0) ρ) :
@@ -1411,8 +1423,8 @@ end MeasureTheory.Integrable
 
 namespace MeasureTheory
 
-/-- For a finite measure on `ℝ`, the function `x ↦ (-x - z)⁺` is integrable exactly when the
-negative part `x ↦ (-x)⁺` is: the two differ by at most `|z|`. -/
+/-- For a finite measure on $`\mathbb{R}`, the function $`x \mapsto (-x - z)^+` is integrable
+exactly when the negative part $`x \mapsto (-x)^+` is: the two differ by at most $`|z|`. -/
 theorem integrable_max_neg_sub_iff {μ : Measure ℝ} [IsFiniteMeasure μ] (z : ℝ) :
     Integrable (fun x ↦ max (-x - z) 0) μ ↔ Integrable (fun x ↦ max (-x) 0) μ := by
   -- moving the threshold from `a` to `b` changes the positive part by at most `|a - b|`
@@ -1429,9 +1441,9 @@ namespace Integrable
 
 variable {μ : Measure ℝ} [IsFiniteMeasure μ]
 
-/-- **Lower bound for an increment of `z ↦ ∫ (-x - z)⁺ dμ`.** For a finite measure on `ℝ` with
-integrable negative part and all `z`, `z'`, the integral at `z'` exceeds the integral at `z` by at
-least `(z - z') μ (-∞, -z]`. -/
+/-- *Lower bound for an increment of `z ↦ ∫ (-x - z)⁺ dμ`.* For a finite measure on $`\mathbb{R}`
+with integrable negative part and all {lean}`z`, {lean}`z'`, the integral at {lean}`z'` exceeds the
+integral at {lean}`z` by at least $`(z - z') \mu (-\infty, -z]`. -/
 theorem mul_measureReal_Iic_le_integral_max_neg_sub_sub
     (hμ : Integrable (fun x : ℝ ↦ max (-x) 0) μ) (z z' : ℝ) :
     (z - z') * μ.real (Iic (-z)) ≤
@@ -1448,9 +1460,9 @@ theorem mul_measureReal_Iic_le_integral_max_neg_sub_sub
   · rw [max_eq_right (by linarith : -x - z ≤ 0), sub_zero]
     exact le_max_right _ _
 
-/-- **Upper bound for an increment of `z ↦ ∫ (-x - z)⁺ dμ`.** For a finite measure on `ℝ` with
-integrable negative part and all `z`, `z'`, the integral at `z'` exceeds the integral at `z` by at
-most `(z - z') μ (-∞, -z')`. -/
+/-- *Upper bound for an increment of `z ↦ ∫ (-x - z)⁺ dμ`.* For a finite measure on $`\mathbb{R}`
+with integrable negative part and all {lean}`z`, {lean}`z'`, the integral at {lean}`z'` exceeds the
+integral at {lean}`z` by at most $`(z - z') \mu (-\infty, -z')`. -/
 theorem integral_max_neg_sub_sub_le_mul_measureReal_Iio
     (hμ : Integrable (fun x : ℝ ↦ max (-x) 0) μ) (z z' : ℝ) :
     ∫ x, max (-x - z') 0 ∂μ - ∫ x, max (-x - z) 0 ∂μ ≤ (z - z') * μ.real (Iio (-z')) := by

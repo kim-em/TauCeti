@@ -8,57 +8,72 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.GroupConvolution
 public import TauCeti.MeasureTheory.Group.Convolution.UCB
 public import TauCeti.MeasureTheory.Group.OpenSubgroup.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open-subgroup and coset reduction for group convolutions
 
-On a locally compact group `G` that is not assumed σ-finite, any `L¹` convolution kernel `h` (or any
-countable family of `Lᵖ` functions for `p < ∞`) vanishes almost everywhere outside a single
-σ-compact open subgroup `H : OpenSubgroup G`
-(`MeasureTheory.Lp.exists_openSubgroup_isSigmaCompact_mem_range_extendByZeroComapₗᵢ`). On `H`, the
-pullback Haar measure `μ.comap ((↑) : H → G)` *is* σ-finite and inner regular
-(`IsSigmaCompact.sigmaFinite_comap`, `OpenSubgroup.innerRegular_comap_of_isSigmaCompact`), so
-σ-finite tools such as Tonelli/Fubini apply on `H`.
+On a locally compact group $`G` that is not assumed σ-finite, any $`L^1` convolution kernel $`h` (or
+any countable family of $`L^p` functions for $`p < \infty`) vanishes almost everywhere outside a
+single σ-compact open subgroup $`H` of type {name}`OpenSubgroup` $`G`
+({name}`MeasureTheory.Lp.exists_openSubgroup_isSigmaCompact_mem_range_extendByZeroComapₗᵢ`). On
+$`H`, the pullback Haar measure $`\operatorname{comap}_{\uparrow}(\mu)` (along the coercion
+$`H \to G`) _is_ σ-finite and inner regular ({name}`IsSigmaCompact.sigmaFinite_comap`,
+{name}`OpenSubgroup.innerRegular_comap_of_isSigmaCompact`), so σ-finite tools such as Tonelli/Fubini
+apply on $`H`.
 
-This file reduces pointwise and operator convolutions on `(G, μ)` to `(H, μ.comap (↑))`, both on `H`
-itself and on arbitrary right cosets `H * g`, and proves that the resulting calculations agree with
-ambient convolutions and do not depend on the open subgroup chosen:
+This file reduces pointwise and operator convolutions on $`(G, \mu)` to
+$`(H, \operatorname{comap}_{\uparrow}(\mu))`, both on $`H` itself and on arbitrary right cosets
+$`H \cdot g`, and proves that the resulting calculations agree with ambient convolutions and do not
+depend on the open subgroup chosen:
 
-* **Pointwise convolution integrals:** When `h =ᵐ[μ.restrict Hᶜ] 0` on a measurable subgroup `H`,
-  the ambient convolution integral `∫ y, h y • f (y⁻¹ * x) ∂μ` equals the subgroup integral over
-  `(H, μ.comap (↑))`, reduces on each right coset `x = u * g` (`u : H`) to subgroup convolution with
-  `v ↦ f (v * g)`, and is independent of the subgroup `H` containing the support of `h`.
-* **Operator convolution `Lp.convolutionL`:** When the kernel comes from `H` via
-  `Lp.extendByZeroComapₗᵢ`, restricting `h ⋆_G f` to `H` gives `h₀ ⋆_H (f|_H)` for any
-  `f ∈ Lᵖ(G, μ)` (and on any right coset `H * g` via `Lp.rightTranslation_convolutionL`); when `f`
-  also comes from `H`, zero extension commutes with `Lp.convolutionL`, and the result is independent
-  of `H`.
-* **`L¹`–`L∞` smoothing `Lp.convolutionUCB`:** Combining `Lp.convolutionUCB_rightTranslation_apply`
-  with open-subgroup restriction, for a kernel `h₀ ∈ L¹(H, μ.comap (↑))` extended by zero to `G`,
-  `(h ⋆_G φ) ((u : G) * g)` equals the subgroup `UCB H` convolution `(h₀ ⋆_H (R_g φ)|_H) u` at every
-  `u : H` and `g : G`, agreeing with the ambient convolution and independent of the open subgroup
-  containing the support of `h`.
+* *Pointwise convolution integrals:* When $`h =_{\text{a.e.}[\mu|_{H^c}]} 0` on a measurable
+  subgroup $`H`, the ambient convolution integral $`\int h(y) \cdot f(y^{-1} x) \, d\mu(y)` equals
+  the subgroup integral over $`(H, \operatorname{comap}_{\uparrow}(\mu))`, reduces on each right
+  coset $`x = u \cdot g` ($`u : H`) to subgroup convolution with $`v \mapsto f(v g)`, and is
+  independent of the subgroup $`H` containing the support of $`h`.
+* *Operator convolution {name (full := MeasureTheory.Lp.convolutionL)}`Lp.convolutionL`:* When the
+  kernel comes from $`H` via
+  {name (full := MeasureTheory.Lp.extendByZeroComapₗᵢ)}`Lp.extendByZeroComapₗᵢ`, restricting
+  $`h \star_G f` to $`H` gives $`h_0 \star_H (f|_H)` for any $`f \in L^p(G, \mu)` (and on any right
+  coset $`H \cdot g` via
+  {name (full := MeasureTheory.Lp.rightTranslation_convolutionL)}`Lp.rightTranslation_convolutionL`);
+  when $`f` also comes from $`H`, zero extension commutes with
+  {name (full := MeasureTheory.Lp.convolutionL)}`Lp.convolutionL`, and the result is independent of
+  $`H`.
+* *$`L^1`–$`L^\infty` smoothing
+  {name (full := MeasureTheory.Lp.convolutionUCB)}`Lp.convolutionUCB`:* Combining
+  {name (full := MeasureTheory.Lp.convolutionUCB_rightTranslation_apply)}`Lp.convolutionUCB_rightTranslation_apply`
+  with open-subgroup restriction, for a kernel
+  $`h_0 \in L^1(H, \operatorname{comap}_{\uparrow}(\mu))` extended by zero to $`G`,
+  $`(h \star_G \varphi)((u : G) \cdot g)` equals the subgroup $`\operatorname{UCB}(H)` convolution
+  $`(h_0 \star_H (R_g \varphi)|_H)(u)` at every $`u : H` and $`g : G`, agreeing with the ambient
+  convolution and independent of the open subgroup containing the support of $`h`.
 
 ## Main statements
 
-* `MeasureTheory.integral_convolution_eq_comap_of_ae_restrict_compl_eq_zero`,
-  `MeasureTheory.integral_convolution_mul_right_eq_comap_of_ae_restrict_compl_eq_zero`,
-  `MeasureTheory.integral_convolution_comap_eq_of_ae_restrict_compl_eq_zero`: ambient agreement,
-  right-coset reduction, and subgroup independence for pointwise convolution integrals.
-* `MeasureTheory.Lp.restrictComapCLM_convolutionL_extendByZeroComapₗᵢ`,
-  `MeasureTheory.Lp.extendByZeroComapₗᵢ_convolutionL`,
-  `MeasureTheory.Lp.convolutionL_restrictComapCLM_eq_of_ae_restrict_compl_eq_zero`,
-  `MeasureTheory.Lp.restrictComapCLM_rightTranslation_convolutionL_extendByZeroComapₗᵢ`:
-  open-subgroup and right-coset reduction and subgroup independence for `Lp.convolutionL`.
-* `MeasureTheory.Lp.convolutionUCB_extendByZeroComapₗᵢ_coe`,
-  `MeasureTheory.Lp.convolutionUCB_extendByZeroComapₗᵢ_mul_right`,
-  `MeasureTheory.Lp.convolutionUCB_restrictComapCLM_eq_of_ae_restrict_compl_eq_zero`: open-subgroup
-  and right-coset reduction and subgroup independence for `Lp.convolutionUCB`.
+* {forward}`MeasureTheory.integral_convolution_eq_comap_of_ae_restrict_compl_eq_zero`,
+  {forward}`MeasureTheory.integral_convolution_mul_right_eq_comap_of_ae_restrict_compl_eq_zero`,
+  {forward}`MeasureTheory.integral_convolution_comap_eq_of_ae_restrict_compl_eq_zero`: ambient
+  agreement, right-coset reduction, and subgroup independence for pointwise convolution integrals.
+* {forward}`MeasureTheory.Lp.restrictComapCLM_convolutionL_extendByZeroComapₗᵢ`,
+  {forward}`MeasureTheory.Lp.extendByZeroComapₗᵢ_convolutionL`,
+  {forward}`MeasureTheory.Lp.convolutionL_restrictComapCLM_eq_of_ae_restrict_compl_eq_zero`,
+  {forward}`MeasureTheory.Lp.restrictComapCLM_rightTranslation_convolutionL_extendByZeroComapₗᵢ`:
+  open-subgroup and right-coset reduction and subgroup independence for
+  {name (full := MeasureTheory.Lp.convolutionL)}`Lp.convolutionL`.
+* {forward}`MeasureTheory.Lp.convolutionUCB_extendByZeroComapₗᵢ_coe`,
+  {forward}`MeasureTheory.Lp.convolutionUCB_extendByZeroComapₗᵢ_mul_right`,
+  {forward}`MeasureTheory.Lp.convolutionUCB_restrictComapCLM_eq_of_ae_restrict_compl_eq_zero`:
+  open-subgroup and right-coset reduction and subgroup independence for
+  {name (full := MeasureTheory.Lp.convolutionUCB)}`Lp.convolutionUCB`.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §§2.4–2.5.
-* B. Bekka, P. de la Harpe, and A. Valette, *Kazhdan's Property (T)*, Cambridge University Press
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §§2.4–2.5.
+* B. Bekka, P. de la Harpe, and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press
   (2008), proof of Theorem G.3.1.
 -/
 
@@ -78,9 +93,10 @@ section PointwiseConvolution
 variable {G 𝕜 E : Type*} [Group G] [MeasurableSpace G] {μ : Measure G}
   [Zero 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [SMulWithZero 𝕜 E]
 
-/-- **Ambient agreement for pointwise convolution integrals.** If `h` vanishes almost everywhere
-outside a measurable set or subgroup `H`, the convolution integral `∫ y, h y • f (y⁻¹ * x) ∂μ`
-equals the integral over `(H, μ.comap (↑))`. -/
+/-- *Ambient agreement for pointwise convolution integrals.* If {lean}`h` vanishes almost everywhere
+outside a measurable set or subgroup {lean}`H`, the convolution integral
+{lean}`∫ y, h y • f (y⁻¹ * x) ∂μ` equals the integral over
+$`(H, \operatorname{comap}_{\uparrow}(\mu))`. -/
 theorem integral_convolution_eq_comap_of_ae_restrict_compl_eq_zero {S : Type*} [SetLike S G]
     {H : S} (hH : MeasurableSet (H : Set G)) {h : G → 𝕜} (hh : h =ᵐ[μ.restrict (H : Set G)ᶜ] 0)
     (f : G → E) (x : G) :
@@ -90,9 +106,10 @@ theorem integral_convolution_eq_comap_of_ae_restrict_compl_eq_zero {S : Type*} [
   filter_upwards [hh] with y hy
   simp [hy]
 
-/-- **Right-coset reduction for pointwise convolution integrals.** When `h` vanishes almost
-everywhere outside a measurable subgroup `H`, evaluating `∫ y, h y • f (y⁻¹ * x) ∂μ` on a right
-coset `x = u * g` (`u : H`) reduces to subgroup convolution on `H` against `v ↦ f (v * g)`. -/
+/-- *Right-coset reduction for pointwise convolution integrals.* When {lean}`h` vanishes almost
+everywhere outside a measurable subgroup {lean}`H`, evaluating
+$`\int h(y) \cdot f(y^{-1} x) \, d\mu(y)` on a right coset $`x = u \cdot g` ($`u : H`) reduces to
+subgroup convolution on {lean}`H` against $`v \mapsto f(v g)`. -/
 theorem integral_convolution_mul_right_eq_comap_of_ae_restrict_compl_eq_zero {S : Type*}
     [SetLike S G] [SubgroupClass S G] {H : S} (hH : MeasurableSet (H : Set G)) {h : G → 𝕜}
     (hh : h =ᵐ[μ.restrict (H : Set G)ᶜ] 0) (f : G → E) (u : H) (g : G) :
@@ -102,9 +119,9 @@ theorem integral_convolution_mul_right_eq_comap_of_ae_restrict_compl_eq_zero {S 
   congr 1 with y
   simp [MulMemClass.coe_mul, mul_assoc]
 
-/-- **Subgroup independence for pointwise convolution integrals.** If `h` vanishes almost everywhere
-outside each of `H₁` and `H₂`, the subtype convolution integrals over `H₁` and over `H₂` agree at
-every `x : G`. -/
+/-- *Subgroup independence for pointwise convolution integrals.* If {lean}`h` vanishes almost
+everywhere outside each of {lean}`H₁` and {lean}`H₂`, the subtype convolution integrals over
+{lean}`H₁` and over {lean}`H₂` agree at every $`x : G`. -/
 theorem integral_convolution_comap_eq_of_ae_restrict_compl_eq_zero {S₁ S₂ : Type*}
     [SetLike S₁ G] [SetLike S₂ G] {H₁ : S₁} {H₂ : S₂}
     (hH₁ : MeasurableSet (H₁ : Set G)) (hH₂ : MeasurableSet (H₂ : Set G)) {h : G → 𝕜}
@@ -119,7 +136,8 @@ end PointwiseConvolution
 
 end MeasureTheory
 
-/-! ### Open-subgroup and coset reduction for `Lp.convolutionL` -/
+/-! ### Open-subgroup and coset reduction for
+{name (full := MeasureTheory.Lp.convolutionL)}`Lp.convolutionL` -/
 
 namespace MeasureTheory.Lp
 
@@ -131,9 +149,10 @@ variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {hp : p ≠ ∞}
   [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- **Open-subgroup reduction of `Lp.convolutionL` for arbitrary `f ∈ Lᵖ(G, μ)`.** When the `L¹`
-kernel comes from an open subgroup `H` via `extendByZeroComapₗᵢ`, restricting `h ⋆_G f` to `H`
-agrees with convolving `h₀` with `f|_H` on `(H, μ.comap (↑))`. -/
+/-- *Open-subgroup reduction of {name}`Lp.convolutionL` for arbitrary $`f \in L^p(G, \mu)`.* When
+the $`L^1` kernel comes from an open subgroup {lean}`H` via {name}`extendByZeroComapₗᵢ`, restricting
+$`h \star_G f` to {lean}`H` agrees with convolving {lean}`h₀` with $`f|_H` on
+$`(H, \operatorname{comap}_{\uparrow}(\mu))`. -/
 theorem restrictComapCLM_convolutionL_extendByZeroComapₗᵢ [CompleteSpace E] (H : OpenSubgroup G)
     (h₀ : Lp 𝕜 1 (μ.comap ((↑) : H → G))) (f : Lp E p μ) :
     restrictComapCLM 𝕜 μ p H.isOpen.measurableSet
@@ -158,7 +177,7 @@ theorem restrictComapCLM_convolutionL_extendByZeroComapₗᵢ [CompleteSpace E] 
   simp only [Function.comp_apply] at hu
   rw [map_smul, hu, restrictComapCLM_leftTranslation]
 
-/-- **Extension by zero commutes with `Lp.convolutionL` on an open subgroup.** -/
+/-- *Extension by zero commutes with {name}`Lp.convolutionL` on an open subgroup.* -/
 theorem extendByZeroComapₗᵢ_convolutionL [CompleteSpace E] (H : OpenSubgroup G)
     (h₀ : Lp 𝕜 1 (μ.comap ((↑) : H → G))) (f₀ : Lp E p (μ.comap ((↑) : H → G))) :
     extendByZeroComapₗᵢ 𝕜 μ H.isOpen.measurableSet
@@ -185,9 +204,10 @@ theorem extendByZeroComapₗᵢ_convolutionL [CompleteSpace E] (H : OpenSubgroup
   simp only [Function.comp_apply] at hu
   rw [map_smul, hu, leftTranslation_extendByZeroComapₗᵢ]
 
-/-- **Subgroup independence of `Lp.convolutionL`.** If `h ∈ L¹(G, μ)` and `f ∈ Lᵖ(G, μ)` vanish
-almost everywhere outside each of two open subgroups `H₁` and `H₂`, the zero extensions of their
-subgroup convolutions on `H₁` and on `H₂` agree (and both equal `h ⋆_G f`). -/
+/-- *Subgroup independence of {name}`Lp.convolutionL`.* If $`h \in L^1(G, \mu)` and
+$`f \in L^p(G, \mu)` vanish almost everywhere outside each of two open subgroups {lean}`H₁` and
+{lean}`H₂`, the zero extensions of their subgroup convolutions on {lean}`H₁` and on {lean}`H₂` agree
+(and both equal $`h \star_G f`). -/
 theorem convolutionL_restrictComapCLM_eq_of_ae_restrict_compl_eq_zero [CompleteSpace E]
     {H₁ H₂ : OpenSubgroup G} {h : Lp 𝕜 1 μ} {f : Lp E p μ}
     (hh₁ : (h : G → 𝕜) =ᵐ[μ.restrict (H₁ : Set G)ᶜ] 0)
@@ -218,9 +238,9 @@ variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {hp : p ≠ ∞}
   [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- **Right-coset reduction of `Lp.convolutionL`.** For a kernel supported in an open subgroup `H`
-and any `f ∈ Lᵖ(G, μ)` and `g : G`, restricting `R_g (h ⋆_G f)` to `H` equals
-`h₀ ⋆_H ((R_g f)|_H)`. -/
+/-- *Right-coset reduction of {name}`Lp.convolutionL`.* For a kernel supported in an open subgroup
+{lean}`H` and any $`f \in L^p(G, \mu)` and $`g : G`, restricting $`R_g(h \star_G f)` to {lean}`H`
+equals $`h_0 \star_H ((R_g f)|_H)`. -/
 theorem restrictComapCLM_rightTranslation_convolutionL_extendByZeroComapₗᵢ [CompleteSpace E]
     (H : OpenSubgroup G) (g : G) (h₀ : Lp 𝕜 1 (μ.comap ((↑) : H → G))) (f : Lp E p μ) :
     restrictComapCLM 𝕜 μ p H.isOpen.measurableSet
@@ -232,7 +252,7 @@ theorem restrictComapCLM_rightTranslation_convolutionL_extendByZeroComapₗᵢ [
 
 end RightTranslationConvolutionL
 
-/-! ### Open-subgroup and coset reduction for `Lp.convolutionUCB` -/
+/-! ### Open-subgroup and coset reduction for {name}`Lp.convolutionUCB` -/
 
 section ConvolutionUCB
 
@@ -240,9 +260,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G] {μ : Measure G}
   [μ.IsHaarMeasure] [μ.Regular]
 
-/-- **Open-subgroup reduction of `Lp.convolutionUCB` on `H`.** When `h₀ ∈ L¹(H, μ.comap (↑))` is
-extended by zero to `G`, evaluating `h ⋆_G φ` at `(u : G)` for `u : H` equals evaluating the
-subgroup `UCB H` convolution `h₀ ⋆_H (φ|_H)` at `u`. -/
+/-- *Open-subgroup reduction of {name}`Lp.convolutionUCB` on {lean}`H`.* When
+$`h_0 \in L^1(H, \operatorname{comap}_{\uparrow}(\mu))` is extended by zero to {lean}`G`, evaluating
+$`h \star_G \varphi` at $`(u : G)` for $`u : H` equals evaluating the subgroup
+$`\operatorname{UCB}(H)` convolution $`h_0 \star_H (\varphi|_H)` at {lean}`u`. -/
 theorem convolutionUCB_extendByZeroComapₗᵢ_coe (H : OpenSubgroup G)
     (h₀ : Lp ℝ 1 (μ.comap ((↑) : H → G))) (φ : Lp ℝ ∞ μ) (u : H) :
     (convolutionUCB (extendByZeroComapₗᵢ ℝ μ H.isOpen.measurableSet h₀) φ : G →ᵇ ℝ) (u : G) =
@@ -259,10 +280,11 @@ theorem convolutionUCB_extendByZeroComapₗᵢ_coe (H : OpenSubgroup G)
   simp only [Function.comp_apply] at hy hφy
   rw [hy, hφy, MulMemClass.coe_mul, InvMemClass.coe_inv]
 
-/-- **Right-coset reduction of `Lp.convolutionUCB`.** For `h₀ ∈ L¹(H, μ.comap (↑))` extended by
-zero to `G`, any `φ ∈ L∞(G, μ)`, `u : H`, and `g : G`, evaluating `h ⋆_G φ` on the right coset
-`H * g` at `(u : G) * g` equals evaluating the subgroup `UCB H` convolution
-`h₀ ⋆_H ((R_g φ)|_H)` at `u`. -/
+/-- *Right-coset reduction of {name}`Lp.convolutionUCB`.* For
+$`h_0 \in L^1(H, \operatorname{comap}_{\uparrow}(\mu))` extended by zero to {lean}`G`, any
+$`\varphi \in L^\infty(G, \mu)`, $`u : H`, and $`g : G`, evaluating $`h \star_G \varphi` on the
+right coset $`H \cdot g` at $`(u : G) \cdot g` equals evaluating the subgroup
+$`\operatorname{UCB}(H)` convolution $`h_0 \star_H ((R_g \varphi)|_H)` at {lean}`u`. -/
 theorem convolutionUCB_extendByZeroComapₗᵢ_mul_right (H : OpenSubgroup G)
     (h₀ : Lp ℝ 1 (μ.comap ((↑) : H → G))) (φ : Lp ℝ ∞ μ) (u : H) (g : G) :
     (convolutionUCB (extendByZeroComapₗᵢ ℝ μ H.isOpen.measurableSet h₀) φ : G →ᵇ ℝ)
@@ -272,9 +294,10 @@ theorem convolutionUCB_extendByZeroComapₗᵢ_mul_right (H : OpenSubgroup G)
         H →ᵇ ℝ) u := by
   rw [← convolutionUCB_rightTranslation_apply, convolutionUCB_extendByZeroComapₗᵢ_coe]
 
-/-- **Ambient agreement for `Lp.convolutionUCB` via subgroup right-coset slices.** If `h ∈ L¹(G, μ)`
-vanishes almost everywhere outside an open subgroup `H`, then at every `x : G` the ambient
-convolution `(h ⋆_G φ) x` equals `(h|_H ⋆_H (R_x φ)|_H) 1`. -/
+/-- *Ambient agreement for {name}`Lp.convolutionUCB` via subgroup right-coset slices.* If
+$`h \in L^1(G, \mu)` vanishes almost everywhere outside an open subgroup {lean}`H`, then at every
+$`x : G` the ambient convolution $`(h \star_G \varphi)(x)` equals
+$`(h|_H \star_H (R_x \varphi)|_H)(1)`. -/
 theorem convolutionUCB_restrictComapCLM_one_eq_of_ae_restrict_compl_eq_zero
     {H : OpenSubgroup G} {h : Lp ℝ 1 μ} (hh : (h : G → ℝ) =ᵐ[μ.restrict (H : Set G)ᶜ] 0)
     (φ : Lp ℝ ∞ μ) (x : G) :
@@ -289,9 +312,9 @@ theorem convolutionUCB_restrictComapCLM_one_eq_of_ae_restrict_compl_eq_zero
     OneMemClass.coe_one, one_mul] at h1
   exact h1.symm
 
-/-- **Subgroup independence for `Lp.convolutionUCB`.** If `h ∈ L¹(G, μ)` vanishes almost everywhere
-outside each of two open subgroups `H₁` and `H₂`, the subgroup right-coset formulas on `H₁` and on
-`H₂` agree at every `x : G`. -/
+/-- *Subgroup independence for {name}`Lp.convolutionUCB`.* If $`h \in L^1(G, \mu)` vanishes almost
+everywhere outside each of two open subgroups {lean}`H₁` and {lean}`H₂`, the subgroup right-coset
+formulas on {lean}`H₁` and on {lean}`H₂` agree at every $`x : G`. -/
 theorem convolutionUCB_restrictComapCLM_eq_of_ae_restrict_compl_eq_zero
     {H₁ H₂ : OpenSubgroup G} {h : Lp ℝ 1 μ}
     (hh₁ : (h : G → ℝ) =ᵐ[μ.restrict (H₁ : Set G)ᶜ] 0)

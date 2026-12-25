@@ -10,47 +10,53 @@ public import TauCeti.MeasureTheory.Integral.JohnNirenberg
 import TauCeti.MeasureTheory.Integral.LayerCake
 -- Proof-only: closed and open balls agree up to a null set for an additive Haar measure.
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential averages of functions of bounded mean oscillation on cubes
 
-On `ℝⁿ = ι → ℝ` with the sup distance, balls are cubes. For a locally integrable `f` with
-`‖f‖_{BMO} ≤ M`, the John–Nirenberg inequality on closed cubes
-(`TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`) gives the tail bound
+On $`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance, balls are cubes. For a locally
+integrable $`f` with $`\|f\|_{BMO} \le M`, the John–Nirenberg inequality on closed cubes
+({name}`TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`) gives the tail bound
 
-`μ {x ∈ Q : ‖f x - f_Q‖ > s} ≤ 2 exp (-c s) μ Q`, `c = log 2 / (2ⁿ⁺¹ M)`,
+$`\mu\{x \in Q : \|f(x) - f_Q\| > s\} \le 2 \exp(-c s) \mu(Q)`, $`c = \log 2 / (2^{n+1} M)`,
 
-on every open cube `Q`, since open and closed cubes differ by a null set
-(`TauCeti.measure_lt_norm_sub_setAverage_ball_le_of_bmoSeminorm_le`). Integrating this tail bound
-by the layer-cake formula (`Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le`) gives
-`⨍_Q exp (ε ‖f - f_Q‖) ≤ 1 + 2ε / (c - ε)` for `0 ≤ ε < c`, so that
+on every open cube $`Q`, since open and closed cubes differ by a null set
+({forward}`TauCeti.measure_lt_norm_sub_setAverage_ball_le_of_bmoSeminorm_le`). Integrating this tail
+bound by the layer-cake formula ({name}`Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le`)
+gives $`⨍_Q \exp(\varepsilon \|f - f_Q\|) \le 1 + 2\varepsilon / (c - \varepsilon)` for
+$`0 \le \varepsilon < c`, so that
 
-`⨍_Q exp (ε ‖f - f_Q‖) ≤ 2` whenever `3 · 2ⁿ⁺¹ ε M ≤ log 2`
+$`⨍_Q \exp(\varepsilon \|f - f_Q\|) \le 2` whenever $`3 \cdot 2^{n+1} \varepsilon M \le \log 2`
 
-(`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_bmoSeminorm_le`). In particular the
-average is at most `2` when `48 · 6ⁿ · e · ε M ≤ 1`, the constant of Hytönen, van Neerven, Veraar
-and Weis (`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_mul_le_one`). If the BMO
-seminorm vanishes, every exponential average over a ball of positive finite measure equals `1`
-(`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_eq_one_of_bmoSeminorm_eq_zero`, in
-`TauCeti.MeasureTheory.Function.BoundedMeanOscillation`).
+({forward}`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_bmoSeminorm_le`). In
+particular the average is at most $`2` when $`48 \cdot 6^n \cdot e \cdot \varepsilon M \le 1`, the
+constant of Hytönen, van Neerven, Veraar and Weis
+({forward}`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_mul_le_one`). If the BMO
+seminorm vanishes, every exponential average over a ball of positive finite measure equals $`1`
+({name}`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_eq_one_of_bmoSeminorm_eq_zero`, in
+{module}`TauCeti.MeasureTheory.Function.BoundedMeanOscillation`).
 
-For `ε > 0`, the normalization `⨍_Q exp (ε ‖f - f_Q‖) ≤ 2` says that on every cube `f - f_Q` has
-Luxemburg norm at most `ε⁻¹` in the exponential Orlicz space with Young function `exp t - 1`, with
-respect to the normalized measure, uniformly in `Q`.
+For $`\varepsilon > 0`, the normalization $`⨍_Q \exp(\varepsilon \|f - f_Q\|) \le 2` says that on
+every cube $`f - f_Q` has Luxemburg norm at most $`\varepsilon^{-1}` in the exponential Orlicz space
+with Young function $`\exp t - 1`, with respect to the normalized measure, uniformly in $`Q`.
 
 ## Main results
 
-* `TauCeti.measure_lt_norm_sub_setAverage_ball_le_of_bmoSeminorm_le`: the John–Nirenberg tail
-  bound on open cubes for a function with `‖f‖_{BMO} ≤ M`.
-* `TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_bmoSeminorm_le`: the exponential
-  average on every cube is at most `2` when `3 · 2ⁿ⁺¹ ε M ≤ log 2`.
-* `TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_mul_le_one`: the same under
-  `48 · 6ⁿ · e · ε M ≤ 1`.
+* {forward}`TauCeti.measure_lt_norm_sub_setAverage_ball_le_of_bmoSeminorm_le`: the John–Nirenberg
+  tail bound on open cubes for a function with $`\|f\|_{BMO} \le M`.
+* {forward}`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_bmoSeminorm_le`: the
+  exponential average on every cube is at most $`2` when
+  $`3 \cdot 2^{n+1} \varepsilon M \le \log 2`.
+* {forward}`TauCeti.setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_mul_le_one`: the same
+  under $`48 \cdot 6^n \cdot e \cdot \varepsilon M \le 1`.
 
 ## References
 
-* F. John and L. Nirenberg, *On functions of bounded mean oscillation*, Comm. Pure Appl. Math.
-  **14** (1961), 415–426.
+* F. John and L. Nirenberg, _On functions of bounded mean oscillation_, Comm. Pure Appl. Math.
+  *14* (1961), 415–426.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I: Martingales
   and Littlewood–Paley Theory*, Springer, 2016, Section 3.2, pp. 196–199.
 -/
@@ -65,11 +71,12 @@ open scoped ENNReal NNReal
 variable {ι : Type*} [Fintype ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure] {f : (ι → ℝ) → E}
 
-/-- **The John–Nirenberg inequality for functions of bounded mean oscillation on cubes.** On
-`ℝⁿ = ι → ℝ` with the sup distance and an additive Haar measure `μ`, let `f` be locally
-integrable with `‖f‖_{BMO} ≤ M`. Then on every cube `Q` (open ball) and for every `s`,
+/-- *The John–Nirenberg inequality for functions of bounded mean oscillation on cubes.* On
+$`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance and an additive Haar measure {lean}`μ`,
+let {lean}`f` be locally integrable with $`\|f\|_{BMO} \le M`. Then on every cube $`Q` (open ball)
+and for every {lean}`s`,
 
-`μ {x ∈ Q : ‖f x - f_Q‖ > s} ≤ 2 exp (-(log 2) s / (2ⁿ⁺¹ M)) μ Q`. -/
+$`\mu\{x \in Q : \|f(x) - f_Q\| > s\} \le 2 \exp(-(\log 2) s / (2^{n+1} M)) \mu(Q)`. -/
 theorem measure_lt_norm_sub_setAverage_ball_le_of_bmoSeminorm_le
     (hf : LocallyIntegrable f μ) {M : ℝ≥0} (hM : bmoSeminorm f μ ≤ M) (c : ι → ℝ) (r s : ℝ) :
     μ {x ∈ ball c r | s < ‖f x - ⨍ y in ball c r, f y ∂μ‖} ≤
@@ -85,11 +92,12 @@ theorem measure_lt_norm_sub_setAverage_ball_le_of_bmoSeminorm_le
   refine (measure_mono fun x hx => ?_).trans hJN
   exact ⟨ball_subset_closedBall hx.1, hx.2⟩
 
-/-- **Exponential integrability of functions of bounded mean oscillation, normalized.** On
-`ℝⁿ = ι → ℝ` with the sup distance and an additive Haar measure `μ`, let `f` be locally integrable
-with `‖f‖_{BMO} ≤ M`. If `3 · 2ⁿ⁺¹ ε M ≤ log 2`, then on every cube `Q` (open ball),
+/-- *Exponential integrability of functions of bounded mean oscillation, normalized.* On
+$`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance and an additive Haar measure {lean}`μ`,
+let {lean}`f` be locally integrable with $`\|f\|_{BMO} \le M`. If
+$`3 \cdot 2^{n+1} \varepsilon M \le \log 2`, then on every cube $`Q` (open ball),
 
-`⨍_Q exp (ε ‖f - f_Q‖) ≤ 2`. -/
+$`⨍_Q \exp(\varepsilon \|f - f_Q\|) \le 2`. -/
 theorem setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_bmoSeminorm_le
     (hf : LocallyIntegrable f μ) {M : ℝ≥0} (hM : bmoSeminorm f μ ≤ M) {ε : ℝ}
     (hε : 3 * 2 ^ (Fintype.card ι + 1) * ε * M ≤ Real.log 2) (c : ι → ℝ) (r : ℝ) :
@@ -135,12 +143,13 @@ theorem setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_bmoSeminorm_le
       ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul]
   exact hexp.trans_eq (by rw [Measure.restrict_apply_univ, hhalf', two_mul])
 
-/-- **Exponential integrability of functions of bounded mean oscillation**, with the constant of
-Hytönen, van Neerven, Veraar and Weis. On `ℝⁿ = ι → ℝ` with the sup distance and an additive Haar
-measure `μ`, let `f` be locally integrable with `‖f‖_{BMO} ≤ M`. If `48 · 6ⁿ · e · ε M ≤ 1`, then
-on every cube `Q` (open ball),
+/-- *Exponential integrability of functions of bounded mean oscillation*, with the constant of
+Hytönen, van Neerven, Veraar and Weis. On $`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup
+distance and an additive Haar measure {lean}`μ`, let {lean}`f` be locally integrable with
+$`\|f\|_{BMO} \le M`. If $`48 \cdot 6^n \cdot e \cdot \varepsilon M \le 1`, then on every cube $`Q`
+(open ball),
 
-`⨍_Q exp (ε ‖f - f_Q‖) ≤ 2`. -/
+$`⨍_Q \exp(\varepsilon \|f - f_Q\|) \le 2`. -/
 theorem setLAverage_exp_mul_norm_sub_setAverage_ball_le_two_of_mul_le_one
     (hf : LocallyIntegrable f μ) {M : ℝ≥0} (hM : bmoSeminorm f μ ≤ M) {ε : ℝ}
     (hε : 48 * 6 ^ Fintype.card ι * Real.exp 1 * ε * M ≤ 1) (c : ι → ℝ) (r : ℝ) :

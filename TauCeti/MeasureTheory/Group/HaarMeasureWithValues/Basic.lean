@@ -12,78 +12,91 @@ public import TauCeti.Topology.Algebra.Group.Profinite.UnitProOrder
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import TauCeti.GroupTheory.Coset.Card
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measures with values in a ring
 
-Let `G` be a topological group and `A` an additive commutative monoid. An `A`-valued (left) Haar
-measure on `G` (`TauCeti.HaarMeasureWithValues A G`) assigns a volume `μ K : A` to each compact
-open subset `K` of `G`, vanishing on `∅`, additive on disjoint unions and invariant under left
-translation. On a locally profinite group these volumes are what integrates locally constant
-compactly supported functions and so defines the Hecke algebra over an arbitrary coefficient ring,
-including rings such as `ℤ[1/p]` and `𝔽_ℓ` that carry no topology.
+Let $`G` be a topological group and $`A` an additive commutative monoid. An $`A`-valued (left) Haar
+measure on $`G` ({forward}`TauCeti.HaarMeasureWithValues` $`A` $`G`) assigns a volume $`\mu K : A`
+to each compact open subset $`K` of $`G`, vanishing on $`\emptyset`, additive on disjoint unions and
+invariant under left translation. On a locally profinite group these volumes are what integrates
+locally constant compactly supported functions and so defines the Hecke algebra over an arbitrary
+coefficient ring, including rings such as $`\mathbb{Z}[1/p]` and $`\mathbb{F}_{\mathcal{l}}` that
+carry no topology.
 
-When `G` has a compact open subgroup `U₀` whose pro-order is invertible in a semiring `A`
-(`TauCeti.HasUnitProOrder A U₀`), a compact open set `K` is a finite disjoint union of left cosets
-of a small enough open subgroup `W ≤ U₀`, and `U₀` is a disjoint union of `[U₀ : W]` of them. This
-forces `μ K = (#(K / W) : A) * [U₀ : W]⁻¹ * μ U₀`, so a Haar measure is determined by its value on
-`U₀`, and conversely the formula with `μ U₀ = 1` defines a Haar measure, the normalised measure
-`TauCeti.HaarMeasureWithValues.normalized A U₀ hU₀ h`. Every Haar measure is the normalised one
-multiplied by its volume of `U₀`.
+When $`G` has a compact open subgroup $`U_0` whose pro-order is invertible in a semiring $`A`
+({name}`TauCeti.HasUnitProOrder` $`A` $`U_0`), a compact open set $`K` is a finite disjoint union of
+left cosets of a small enough open subgroup $`W \le U_0`, and $`U_0` is a disjoint union of
+$`[U_0 : W]` of them. This forces $`\mu K = (\#(K / W) : A) \cdot [U_0 : W]^{-1} \cdot \mu U_0`,
+so a Haar measure is determined by its value on $`U_0`, and conversely the formula with
+$`\mu U_0 = 1` defines a Haar measure, the normalised measure
+{forward}`TauCeti.HaarMeasureWithValues.normalized` $`A` $`U_0`. Every Haar measure is the
+normalised one multiplied by its volume of $`U_0`.
 
 ## Main definitions
 
-* `TauCeti.HaarMeasureWithValues A G`: finitely additive, left-invariant `A`-valued functions on
-  the compact open subsets of `G`.
-* `TauCeti.HaarMeasureWithValues.toCompactOpensAddContent`: the underlying finitely additive
-  function on compact open sets (`TauCeti.CompactOpensAddContent A G`). A Haar measure is applied to
-  compact open sets through it, so finite additivity and integration come from that API.
-* `TauCeti.HaarMeasureWithValues.map`: pushing the values forward along an additive map.
-* `TauCeti.HaarMeasureWithValues.instSMul`: the rescaled Haar measure `c • μ : K ↦ c • μ(K)`.
-* `TauCeti.HaarMeasureWithValues.instModule`: the `A`-module structure of the Haar measures,
-  adding and rescaling volume by volume.
-* `TauCeti.HaarMeasureWithValues.normalized`: the Haar measure normalised by `μ U₀ = 1` on a
-  compact open subgroup `U₀` of invertible pro-order.
+* {forward}`TauCeti.HaarMeasureWithValues` $`A` $`G`: finitely additive, left-invariant $`A`-valued
+  functions on the compact open subsets of $`G`.
+* {forward}`TauCeti.HaarMeasureWithValues.toCompactOpensAddContent`: the underlying finitely
+  additive function on compact open sets ({name}`TauCeti.CompactOpensAddContent` $`A` $`G`). A Haar
+  measure is applied to compact open sets through it, so finite additivity and integration come from
+  that API.
+* {forward}`TauCeti.HaarMeasureWithValues.map`: pushing the values forward along an additive map.
+* {forward}`TauCeti.HaarMeasureWithValues.instSMul`: the rescaled Haar measure
+  $`c \cdot \mu : K \mapsto c \cdot \mu(K)`.
+* {forward}`TauCeti.HaarMeasureWithValues.instModule`: the $`A`-module structure of the Haar
+  measures, adding and rescaling volume by volume.
+* {forward}`TauCeti.HaarMeasureWithValues.normalized`: the Haar measure normalised by $`\mu U_0 = 1`
+  on a compact open subgroup $`U_0` of invertible pro-order.
 
 ## Main results
 
-* `TauCeti.HaarMeasureWithValues.apply_eq_ncard_smul`: if `K` is a union of left cosets of a
-  compact open subgroup `W`, then `μ K` is the number of those cosets times `μ W`.
-* `TauCeti.HaarMeasureWithValues.apply_toCompactOpens_eq_relIndex_smul`: `μ U = [U : W] • μ W` for
-  compact open subgroups `W ≤ U`.
-* `TauCeti.HaarMeasureWithValues.apply_toCompactOpens_eq_inverse_mul`: `μ W = [U₀ : W]⁻¹ * μ U₀`
-  for an open subgroup `W ≤ U₀` when `U₀` has invertible pro-order.
-* `TauCeti.HaarMeasureWithValues.hasUnitProOrder_of_isUnit`: a compact open subgroup whose volume
-  is a unit has invertible pro-order. In particular no `𝔽_p`-valued Haar measure gives volume `1`
-  to a compact open subgroup having a finite continuous quotient of order divisible by `p`.
-* `TauCeti.HaarMeasureWithValues.apply_eq_normalized_mul`,
-  `TauCeti.HaarMeasureWithValues.ext_of_apply_toCompactOpens_eq`: uniqueness; a Haar measure is
-  determined by its value on `U₀`.
-* `TauCeti.HaarMeasureWithValues.normalized_apply_toCompactOpens`: the normalised volume of a
-  compact open subgroup `U` is `[U : U ∩ U₀] * [U₀ : U ∩ U₀]⁻¹`, and
-  `TauCeti.HaarMeasureWithValues.isUnit_normalized_apply_toCompactOpens_iff` says that it is a unit
-  exactly when `U` has invertible pro-order. Hence if some Haar measure gives `U₀` a unit volume,
-  it gives every compact open subgroup of invertible pro-order a unit volume
-  (`TauCeti.HaarMeasureWithValues.isUnit_apply_toCompactOpens_of_hasUnitProOrder`).
-* `TauCeti.HaarMeasureWithValues.map_normalized`: the normalised measure is compatible with change
-  of coefficients along a ring homomorphism.
-* `TauCeti.HaarMeasureWithValues.apply_toCompactOpens_ne_zero`: a nonzero Haar measure gives
-  every compact open subgroup of invertible pro-order nonzero volume.
+* {forward}`TauCeti.HaarMeasureWithValues.apply_eq_ncard_smul`: if $`K` is a union of left cosets of
+  a compact open subgroup $`W`, then $`\mu K` is the number of those cosets times $`\mu W`.
+* {forward}`TauCeti.HaarMeasureWithValues.apply_toCompactOpens_eq_relIndex_smul`:
+  $`\mu U = [U : W] \cdot \mu W` for compact open subgroups $`W \le U`.
+* {forward}`TauCeti.HaarMeasureWithValues.apply_toCompactOpens_eq_inverse_mul`:
+  $`\mu W = [U_0 : W]^{-1} \cdot \mu U_0` for an open subgroup $`W \le U_0` when $`U_0` has
+  invertible pro-order.
+* {forward}`TauCeti.HaarMeasureWithValues.hasUnitProOrder_of_isUnit`: a compact open subgroup whose
+  volume is a unit has invertible pro-order. In particular no $`\mathbb{F}_p`-valued Haar measure
+  gives volume $`1` to a compact open subgroup having a finite continuous quotient of order
+  divisible by $`p`.
+* {forward}`TauCeti.HaarMeasureWithValues.apply_eq_normalized_mul`,
+  {forward}`TauCeti.HaarMeasureWithValues.ext_of_apply_toCompactOpens_eq`: uniqueness; a Haar
+  measure is determined by its value on $`U_0`.
+* {forward}`TauCeti.HaarMeasureWithValues.normalized_apply_toCompactOpens`: the normalised volume of
+  a compact open subgroup $`U` is $`[U : U \cap U_0] \cdot [U_0 : U \cap U_0]^{-1}`, and
+  {forward}`TauCeti.HaarMeasureWithValues.isUnit_normalized_apply_toCompactOpens_iff` says that it
+  is a unit exactly when $`U` has invertible pro-order. Hence if some Haar measure gives $`U_0` a
+  unit volume, it gives every compact open subgroup of invertible pro-order a unit volume
+  ({forward}`TauCeti.HaarMeasureWithValues.isUnit_apply_toCompactOpens_of_hasUnitProOrder`).
+* {forward}`TauCeti.HaarMeasureWithValues.map_normalized`: the normalised measure is compatible with
+  change of coefficients along a ring homomorphism.
+* {forward}`TauCeti.HaarMeasureWithValues.apply_toCompactOpens_ne_zero`: a nonzero Haar measure
+  gives every compact open subgroup of invertible pro-order nonzero volume.
 
 ## Implementation notes
 
-The volume is a function on `TopologicalSpace.CompactOpens G` rather than Mathlib's
-`MeasureTheory.AddContent A C` for the set ring `C` of compact open sets. An `AddContent` is a
-function on all of `Set G` whose values off `C` are unconstrained, so two `AddContent`s with the
-same volumes on compact open sets can differ; on `CompactOpens G` a Haar measure is determined by
-its volumes (`TauCeti.HaarMeasureWithValues.ext`). Additivity is asked of compact open sets that
-are disjoint as sets.
+The volume is a function on {name}`TopologicalSpace.CompactOpens` $`G` rather than Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Measure.AddContent")}`MeasureTheory.AddContent` $`A` $`C` for
+the set ring $`C` of compact open sets. An
+{name (scope := "Mathlib.MeasureTheory.Measure.AddContent")}`MeasureTheory.AddContent` is a function
+on all of {forward_lean}`Set G` whose values off $`C` are unconstrained, so two
+{name (scope := "Mathlib.MeasureTheory.Measure.AddContent")}`MeasureTheory.AddContent`s with the
+same volumes on compact open sets can differ; on {name}`TopologicalSpace.CompactOpens` $`G` a
+Haar measure is determined by its volumes
+({forward}`TauCeti.HaarMeasureWithValues.ext`). Additivity is asked of compact open sets that are
+disjoint as sets.
 
 ## References
 
-* X. He, *Cocenters of p-adic groups I*, Forum Math. Pi 6 (2018), §1.2, pp. 6–7, for Haar
-  measures with values in `ℤ[1/p]`.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, §3.1, for Haar
+* X. He, _Cocenters of p-adic groups I_, Forum Math. Pi 6 (2018), §1.2, pp. 6–7, for Haar
+  measures with values in $`\mathbb{Z}[1/p]`.
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, §3.1, for Haar
   measures on locally profinite groups and the coset decomposition of compact open sets.
 -/
 
@@ -96,10 +109,10 @@ namespace TauCeti
 
 variable (A : Type*) (G : Type*) [Group G] [TopologicalSpace G]
 
-/-- An **`A`-valued (left) Haar measure** on a topological group `G`: a function `μ` from the
-compact open subsets of `G` to `A` with `μ ∅ = 0`, `μ (K ∪ L) = μ K + μ L` for disjoint `K` and `L`,
-and `μ (g • K) = μ K` for every `g : G`. No normalisation is imposed; for instance the zero function
-is a Haar measure. -/
+/-- An *{lean}`A`-valued (left) Haar measure* on a topological group {lean}`G`: a function $`\mu`
+from the compact open subsets of {lean}`G` to {lean}`A` with $`\mu \emptyset = 0`,
+$`\mu (K \cup L) = \mu K + \mu L` for disjoint $`K` and $`L`, and $`\mu (g \cdot K) = \mu K` for
+every $`g : G`. No normalisation is imposed; for instance the zero function is a Haar measure. -/
 structure HaarMeasureWithValues [AddCommMonoid A] [ContinuousConstSMul G G] extends
     CompactOpensAddContent A G where
   map_smul' (g : G) (K : CompactOpens G) : toFun (g • K) = toFun K
@@ -113,13 +126,13 @@ section AddCommMonoid
 variable [ContinuousConstSMul G G] [AddCommMonoid A]
 
 /-- A Haar measure is applied to a compact open set through its underlying finitely additive
-function, so the `TauCeti.CompactOpensAddContent` API applies to it. -/
+function, so the {name}`TauCeti.CompactOpensAddContent` API applies to it. -/
 instance : CoeFun (HaarMeasureWithValues A G) fun _ ↦ CompactOpens G → A :=
   ⟨fun μ ↦ μ.toCompactOpensAddContent⟩
 
 variable (μ : HaarMeasureWithValues A G)
 
-/-- Haar measures with values in `A` are equal when they give every compact open set the same
+/-- Haar measures with values in {lean}`A` are equal when they give every compact open set the same
 volume. -/
 @[ext]
 theorem ext {μ ν : HaarMeasureWithValues A G} (h : ∀ K, μ K = ν K) : μ = ν := by
@@ -150,8 +163,8 @@ theorem toCompactOpensAddContent_injective :
 instance : Inhabited (HaarMeasureWithValues A G) :=
   ⟨0⟩
 
-/-- The Haar measure `f ∘ μ` obtained by pushing the volumes of `μ` forward along an additive map
-`f : A →+ B`, for instance a change of coefficients. -/
+/-- The Haar measure $`f \circ \mu` obtained by pushing the volumes of {lean}`μ` forward along an
+additive map {lean}`f : A →+ B`, for instance a change of coefficients. -/
 def map {B : Type*} [AddCommMonoid B] (f : A →+ B) : HaarMeasureWithValues B G where
   toCompactOpensAddContent := μ.toCompactOpensAddContent.map f
   map_smul' g K := by simp
@@ -165,7 +178,8 @@ section SMul
 
 variable {R : Type*}
 
-/-- The rescaled Haar measure `c • μ : K ↦ c • μ(K)`, the pushforward of `μ` along `a ↦ c • a`. -/
+/-- The rescaled Haar measure $`c \cdot \mu : K \mapsto c \cdot \mu(K)`, the pushforward of $`\mu`
+along $`a \mapsto c \cdot a`. -/
 instance instSMul [DistribSMul R A] : SMul R (HaarMeasureWithValues A G) :=
   ⟨fun c μ ↦ μ.map (DistribSMul.toAddMonoidHom A c)⟩
 
@@ -188,14 +202,14 @@ instance [Semiring R] [Module R A] : MulActionWithZero R (HaarMeasureWithValues 
 
 end SMul
 
-/-- Pushing `μ` forward along the identity gives `μ` back. -/
+/-- Pushing {lean}`μ` forward along the identity gives {lean}`μ` back. -/
 @[simp]
 theorem map_id : μ.map (AddMonoidHom.id A) = μ :=
   ext fun _ ↦ by simp
 
-/-! ### The module structure -/
+/-! # The module structure -/
 
-/-- The sum of two Haar measures, `(μ + ν)(K) = μ(K) + ν(K)`. -/
+/-- The sum of two Haar measures, $`(\mu + \nu)(K) = \mu(K) + \nu(K)`. -/
 instance : Add (HaarMeasureWithValues A G) :=
   ⟨fun μ ν ↦
     { toCompactOpensAddContent := μ.toCompactOpensAddContent + ν.toCompactOpensAddContent
@@ -210,7 +224,7 @@ instance : AddCommMonoid (HaarMeasureWithValues A G) :=
   toCompactOpensAddContent_injective.addCommMonoid _ toCompactOpensAddContent_zero
     toCompactOpensAddContent_add fun μ _ ↦ toCompactOpensAddContent_smul μ _
 
-/-- The **module of `A`-valued Haar measures**: Haar measures are added and rescaled volume by
+/-- The *module of {lean}`A`-valued Haar measures*: Haar measures are added and rescaled volume by
 volume. -/
 instance instModule {R : Type*} [Semiring R] [Module R A] :
     Module R (HaarMeasureWithValues A G) :=
@@ -225,7 +239,7 @@ section AddCommGroup
 
 variable [ContinuousConstSMul G G] [AddCommGroup A]
 
-/-- The negative of a Haar measure, `(-μ)(K) = -μ(K)`. -/
+/-- The negative of a Haar measure, $`(-\mu)(K) = -\mu(K)`. -/
 instance : Neg (HaarMeasureWithValues A G) :=
   ⟨fun μ ↦
     { toCompactOpensAddContent := -μ.toCompactOpensAddContent
@@ -236,7 +250,7 @@ theorem toCompactOpensAddContent_neg (μ : HaarMeasureWithValues A G) :
     (-μ).toCompactOpensAddContent = -μ.toCompactOpensAddContent :=
   (rfl)
 
-/-- The difference of two Haar measures, `(μ - ν)(K) = μ(K) - ν(K)`. -/
+/-- The difference of two Haar measures, $`(\mu - \nu)(K) = \mu(K) - \nu(K)`. -/
 instance : Sub (HaarMeasureWithValues A G) :=
   ⟨fun μ ν ↦
     { toCompactOpensAddContent := μ.toCompactOpensAddContent - ν.toCompactOpensAddContent
@@ -254,7 +268,7 @@ instance : AddCommGroup (HaarMeasureWithValues A G) :=
 
 end AddCommGroup
 
-/-! ### Compact open sets as unions of cosets -/
+/-! # Compact open sets as unions of cosets -/
 
 section Cosets
 
@@ -262,8 +276,9 @@ variable [IsTopologicalGroup G]
 
 variable [AddCommMonoid A] (μ : HaarMeasureWithValues A G)
 
-/-- **Coset decomposition of volumes.** If a compact open set `K` is a union of left cosets of a
-compact open subgroup `W`, then its volume is the number of these cosets times the volume of `W`. -/
+/-- *Coset decomposition of volumes.* If a compact open set {lean}`K` is a union of left cosets of a
+compact open subgroup {lean}`W`, then its volume is the number of these cosets times the volume of
+{lean}`W`. -/
 theorem apply_eq_ncard_smul (K : CompactOpens G) (W : OpenSubgroup G) (hW : IsCompact (W : Set G))
     (hKW : ∀ k ∈ K, ∀ w ∈ W, k * w ∈ K) :
     μ K = (((↑) : G → G ⧸ (W : Subgroup G)) '' K).ncard • μ (W.toCompactOpens hW) := by
@@ -280,8 +295,8 @@ theorem apply_eq_ncard_smul (K : CompactOpens G) (W : OpenSubgroup G) (hW : IsCo
     Finset.sum_congr rfl fun q _ ↦ μ.apply_smul _ _, Finset.sum_const,
     ← Set.ncard_eq_toFinset_card _ hT]
 
-/-- **Index formula.** For compact open subgroups `W ≤ U`, the volume of `U` is `[U : W]` times
-the volume of `W`. -/
+/-- *Index formula.* For compact open subgroups $`W \le U`, the volume of {lean}`U` is $`[U : W]`
+times the volume of {lean}`W`. -/
 theorem apply_toCompactOpens_eq_relIndex_smul {U W : OpenSubgroup G} (hU : IsCompact (U : Set G))
     (hW : IsCompact (W : Set G)) (h : W ≤ U) :
     μ (U.toCompactOpens hU) = (W : Subgroup G).relIndex U • μ (W.toCompactOpens hW) := by
@@ -290,15 +305,15 @@ theorem apply_toCompactOpens_eq_relIndex_smul {U W : OpenSubgroup G} (hU : IsCom
 
 end Cosets
 
-/-! ### Uniqueness and the unit criterion -/
+/-! # Uniqueness and the unit criterion -/
 
 section Semiring
 
 variable [IsTopologicalGroup G] [Semiring A] (μ : HaarMeasureWithValues A G)
 
-/-- A compact open subgroup whose volume is a unit of `A` has invertible pro-order in `A`. In
-particular no Haar measure with values in `𝔽_p` gives volume `1` to a compact open subgroup having a
-finite continuous quotient of order divisible by `p`. -/
+/-- A compact open subgroup whose volume is a unit of {lean}`A` has invertible pro-order in
+{lean}`A`. In particular no Haar measure with values in $`\mathbb{F}_p` gives volume $`1` to a
+compact open subgroup having a finite continuous quotient of order divisible by $`p`. -/
 theorem hasUnitProOrder_of_isUnit (U : OpenSubgroup G) (hU : IsCompact (U : Set G))
     (h : IsUnit (μ (U.toCompactOpens hU))) : HasUnitProOrder A U := by
   have : CompactSpace U := isCompact_iff_compactSpace.mp hU
@@ -321,8 +336,8 @@ theorem hasUnitProOrder_of_isUnit (U : OpenSubgroup G) (hU : IsCompact (U : Set 
 
 variable {U₀ : OpenSubgroup G} (hU₀ : IsCompact (U₀ : Set G))
 
-/-- The volume of a compact open subgroup `W ≤ U₀` is `[U₀ : W]⁻¹` times the volume of `U₀`, when
-`U₀` has invertible pro-order. -/
+/-- The volume of a compact open subgroup $`W \le U_0` is $`[U_0 : W]^{-1}` times the volume of
+{lean}`U₀`, when {lean}`U₀` has invertible pro-order. -/
 theorem apply_toCompactOpens_eq_inverse_mul (h : HasUnitProOrder A U₀)
     {W : OpenSubgroup G} (hW : W ≤ U₀) :
     μ (W.toCompactOpens (hU₀.of_isClosed_subset W.isClosed hW)) =
@@ -335,20 +350,20 @@ theorem apply_toCompactOpens_eq_inverse_mul (h : HasUnitProOrder A U₀)
 
 end Semiring
 
-/-! ### The normalised measure -/
+/-! # The normalised measure -/
 
 section Normalized
 
 variable [IsTopologicalGroup G] [Semiring A] {U₀ : OpenSubgroup G}
 
-/-- The volume of `K` computed at the level of an open subgroup `W ≤ U₀`: the number of left cosets
-of `W` that `K` meets, times `[U₀ : W]⁻¹`. -/
+/-- The volume of {lean}`K` computed at the level of an open subgroup $`W \le U_0`: the number of
+left cosets of {lean}`W` that {lean}`K` meets, times $`[U_0 : W]^{-1}`. -/
 private noncomputable def levelVolume (A : Type*) [Semiring A] (U₀ : OpenSubgroup G)
     (K : Set G) (W : Subgroup G) : A :=
   ((((↑) : G → G ⧸ W) '' K).ncard : A) * Ring.inverse (W.relIndex U₀ : A)
 
-/-- The level volume does not depend on the level, among open subgroups `W ≤ U₀` of which `K` is a
-union of left cosets. -/
+/-- The level volume does not depend on the level, among open subgroups $`W \le U_0` of which
+{lean}`K` is a union of left cosets. -/
 private theorem levelVolume_eq (hU₀ : IsCompact (U₀ : Set G)) (h : HasUnitProOrder A U₀)
     {K : Set G} {W W' : OpenSubgroup G} (hW : W ≤ U₀) (hW' : W' ≤ U₀)
     (hKW : ∀ k ∈ K, ∀ w ∈ W, k * w ∈ K) (hKW' : ∀ k ∈ K, ∀ w ∈ W', k * w ∈ K) :
@@ -391,7 +406,7 @@ private theorem levelVolume_union {K L : Set G} (hK : IsCompact K) (hL : IsCompa
     ← levelVolume, ← levelVolume]
 
 /-- The normalised volume of a compact open set: its level volume at a chosen open subgroup
-`W ≤ U₀` of which it is a union of left cosets. -/
+$`W \le U_0` of which it is a union of left cosets. -/
 private noncomputable def volume (A : Type*) [Semiring A] (U₀ : OpenSubgroup G)
     (K : CompactOpens G) : A :=
   levelVolume A U₀ K (K.exists_openSubgroup_le_forall_mul_mem U₀).choose
@@ -402,10 +417,10 @@ private theorem volume_eq (hU₀ : IsCompact (U₀ : Set G)) (h : HasUnitProOrde
   have hK := (K.exists_openSubgroup_le_forall_mul_mem U₀).choose_spec
   levelVolume_eq hU₀ h hK.1 hW hK.2 hKW
 
-/-- The **normalised `A`-valued Haar measure** with volume `1` on a compact open subgroup `U₀` of
-invertible pro-order in `A`: the volume of a compact open set `K` is `#(K / W) * [U₀ : W]⁻¹` for any
-open subgroup `W ≤ U₀` such that `K` is a union of left cosets of `W`
-(`TauCeti.HaarMeasureWithValues.normalized_apply`). -/
+/-- The *normalised {lean}`A`-valued Haar measure* with volume $`1` on a compact open subgroup
+{lean}`U₀` of invertible pro-order in {lean}`A`: the volume of a compact open set $`K` is
+$`\#(K / W) \cdot [U_0 : W]^{-1}` for any open subgroup $`W \le U_0` such that $`K` is a union of
+left cosets of $`W` ({forward}`TauCeti.HaarMeasureWithValues.normalized_apply`). -/
 noncomputable def normalized (A : Type*) [Semiring A] (U₀ : OpenSubgroup G)
     (hU₀ : IsCompact (U₀ : Set G)) (h : HasUnitProOrder A U₀) : HaarMeasureWithValues A G where
   toFun := volume A U₀
@@ -429,23 +444,23 @@ noncomputable def normalized (A : Type*) [Semiring A] (U₀ : OpenSubgroup G)
 
 variable (hU₀ : IsCompact (U₀ : Set G)) (h : HasUnitProOrder A U₀)
 
-/-- The normalised volume of a compact open set `K`, computed at any level `W ≤ U₀` of which `K` is
-a union of left cosets: `#(K / W) * [U₀ : W]⁻¹`. -/
+/-- The normalised volume of a compact open set {lean}`K`, computed at any level $`W \le U_0` of
+which {lean}`K` is a union of left cosets: $`\#(K / W) \cdot [U_0 : W]^{-1}`. -/
 theorem normalized_apply (K : CompactOpens G) {W : OpenSubgroup G} (hW : W ≤ U₀)
     (hKW : ∀ k ∈ K, ∀ w ∈ W, k * w ∈ K) :
     normalized A U₀ hU₀ h K = ((((↑) : G → G ⧸ (W : Subgroup G)) '' K).ncard : A) *
       Ring.inverse ((W : Subgroup G).relIndex U₀ : A) :=
   volume_eq hU₀ h K hW hKW
 
-/-- The normalised measure gives `U₀` volume `1`. -/
+/-- The normalised measure gives {lean}`U₀` volume $`1`. -/
 @[simp]
 theorem normalized_apply_self : normalized A U₀ hU₀ h (U₀.toCompactOpens hU₀) = 1 := by
   rw [normalized_apply hU₀ h _ le_rfl (OpenSubgroup.forall_mul_mem_toCompactOpens hU₀ le_rfl),
     OpenSubgroup.ncard_image_mk_toCompactOpens hU₀ le_rfl, Subgroup.relIndex_self, Nat.cast_one,
     Ring.inverse_one, mul_one]
 
-/-- **Uniqueness of `A`-valued Haar measures.** Every `A`-valued Haar measure is the normalised
-measure multiplied on the right by its volume of `U₀`. -/
+/-- *Uniqueness of {lean}`A`-valued Haar measures.* Every {lean}`A`-valued Haar measure is the
+normalised measure multiplied on the right by its volume of {lean}`U₀`. -/
 theorem apply_eq_normalized_mul (μ : HaarMeasureWithValues A G) (K : CompactOpens G) :
     μ K = normalized A U₀ hU₀ h K * μ (U₀.toCompactOpens hU₀) := by
   obtain ⟨W, hW, hKW⟩ := K.exists_openSubgroup_le_forall_mul_mem U₀
@@ -454,28 +469,29 @@ theorem apply_eq_normalized_mul (μ : HaarMeasureWithValues A G) (K : CompactOpe
     mul_assoc]
 
 include h in
-/-- Two `A`-valued Haar measures that agree on a compact open subgroup `U₀` of invertible pro-order
-in `A` are equal. -/
+/-- Two {lean}`A`-valued Haar measures that agree on a compact open subgroup {lean}`U₀` of
+invertible pro-order in {lean}`A` are equal. -/
 theorem ext_of_apply_toCompactOpens_eq {μ ν : HaarMeasureWithValues A G}
     (hμν : μ (U₀.toCompactOpens hU₀) = ν (U₀.toCompactOpens hU₀)) : μ = ν :=
   ext fun K ↦ by rw [μ.apply_eq_normalized_mul hU₀ h, ν.apply_eq_normalized_mul hU₀ h, hμν]
 
-/-- An `A`-valued Haar measure is the normalised one exactly when it gives `U₀` volume `1`. -/
+/-- An {lean}`A`-valued Haar measure is the normalised one exactly when it gives {lean}`U₀` volume
+$`1`. -/
 theorem eq_normalized_iff {μ : HaarMeasureWithValues A G} :
     μ = normalized A U₀ hU₀ h ↔ μ (U₀.toCompactOpens hU₀) = 1 :=
   ⟨fun hμ ↦ hμ ▸ normalized_apply_self hU₀ h,
     fun hμ ↦ ext_of_apply_toCompactOpens_eq hU₀ h (by rw [hμ, normalized_apply_self])⟩
 
-/-- The normalised volume of the left coset `g • W` of an open subgroup `W ≤ U₀` is
-`[U₀ : W]⁻¹`. -/
+/-- The normalised volume of the left coset $`g \cdot W` of an open subgroup $`W \le U_0` is
+$`[U_0 : W]^{-1}`. -/
 theorem normalized_apply_smul_toCompactOpens (g : G) {W : OpenSubgroup G} (hW : W ≤ U₀) :
     normalized A U₀ hU₀ h (g • W.toCompactOpens (hU₀.of_isClosed_subset W.isClosed hW)) =
       Ring.inverse ((W : Subgroup G).relIndex U₀ : A) := by
   rw [apply_smul, (normalized A U₀ hU₀ h).apply_toCompactOpens_eq_inverse_mul hU₀ h hW,
     normalized_apply_self, mul_one]
 
-/-- **Volume of a compact open subgroup.** Under the measure normalised on `U₀`, a compact open
-subgroup `U` has volume `[U : U ∩ U₀] * [U₀ : U ∩ U₀]⁻¹`. -/
+/-- *Volume of a compact open subgroup.* Under the measure normalised on {lean}`U₀`, a compact open
+subgroup {lean}`U` has volume $`[U : U \cap U_0] \cdot [U_0 : U \cap U_0]^{-1}`. -/
 theorem normalized_apply_toCompactOpens (U : OpenSubgroup G) (hU : IsCompact (U : Set G)) :
     normalized A U₀ hU₀ h (U.toCompactOpens hU) =
       ((U₀ : Subgroup G).relIndex U : A) * Ring.inverse ((U : Subgroup G).relIndex U₀ : A) := by
@@ -484,8 +500,8 @@ theorem normalized_apply_toCompactOpens (U : OpenSubgroup G) (hU : IsCompact (U 
     OpenSubgroup.ncard_image_mk_toCompactOpens hU inf_le_left]
   simp [Subgroup.inf_relIndex_left, Subgroup.inf_relIndex_right]
 
-/-- **Unit criterion.** Under the measure normalised on `U₀`, a compact open subgroup `U` has unit
-volume exactly when it has invertible pro-order in `A`. -/
+/-- *Unit criterion.* Under the measure normalised on {lean}`U₀`, a compact open subgroup {lean}`U`
+has unit volume exactly when it has invertible pro-order in {lean}`A`. -/
 theorem isUnit_normalized_apply_toCompactOpens_iff (U : OpenSubgroup G)
     (hU : IsCompact (U : Set G)) :
     IsUnit (normalized A U₀ hU₀ h (U.toCompactOpens hU)) ↔ HasUnitProOrder A U := by
@@ -494,8 +510,8 @@ theorem isUnit_normalized_apply_toCompactOpens_iff (U : OpenSubgroup G)
   rw [normalized_apply_toCompactOpens]
   exact (hUA.isUnit_relIndex_openSubgroup hU U₀).mul hunit₀.ringInverse
 
-/-- If an `A`-valued Haar measure gives the compact open subgroup `U₀` a unit volume, then every
-compact open subgroup of invertible pro-order in `A` has unit volume. -/
+/-- If an {lean}`A`-valued Haar measure gives the compact open subgroup {lean}`U₀` a unit volume,
+then every compact open subgroup of invertible pro-order in {lean}`A` has unit volume. -/
 theorem isUnit_apply_toCompactOpens_of_hasUnitProOrder (μ : HaarMeasureWithValues A G)
     (h₀ : IsUnit (μ (U₀.toCompactOpens hU₀))) {U : OpenSubgroup G} (hU : IsCompact (U : Set G))
     (hUA : HasUnitProOrder A U) : IsUnit (μ (U.toCompactOpens hU)) := by
@@ -504,14 +520,14 @@ theorem isUnit_apply_toCompactOpens_of_hasUnitProOrder (μ : HaarMeasureWithValu
   exact ((isUnit_normalized_apply_toCompactOpens_iff hU₀ hU₀A U hU).2 hUA).mul h₀
 
 include h in
-/-- **Nonzero Haar measures give compact open subgroups nonzero volume.** A Haar measure vanishing
-on a compact open subgroup `U₀` of invertible pro-order in `A` is zero by uniqueness. -/
+/-- *Nonzero Haar measures give compact open subgroups nonzero volume.* A Haar measure vanishing
+on a compact open subgroup {lean}`U₀` of invertible pro-order in {lean}`A` is zero by uniqueness. -/
 theorem apply_toCompactOpens_ne_zero {μ : HaarMeasureWithValues A G} (hμ : μ ≠ 0) :
     μ (U₀.toCompactOpens hU₀) ≠ 0 := fun h0 ↦
   hμ <| ext_of_apply_toCompactOpens_eq hU₀ h (by simp [h0])
 
-/-- **Change of coefficients.** The image of the normalised `A`-valued Haar measure under a ring
-homomorphism `f : A →+* B` is the normalised `B`-valued Haar measure. -/
+/-- *Change of coefficients.* The image of the normalised {lean}`A`-valued Haar measure under a ring
+homomorphism {lean}`f : A →+* B` is the normalised {lean}`B`-valued Haar measure. -/
 theorem map_normalized {B : Type*} [Semiring B] (f : A →+* B) :
     (normalized A U₀ hU₀ h).map (f : A →+ B) = normalized B U₀ hU₀ (h.map f) :=
   (eq_normalized_iff hU₀ (h.map f)).2 (by simp)

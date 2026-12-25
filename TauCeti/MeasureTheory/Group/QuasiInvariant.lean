@@ -9,66 +9,75 @@ public import Mathlib.MeasureTheory.Group.Action
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-invariant measures and the Radon–Nikodym cocycle
 
-Let a group `G` act measurably on a measurable space `X`. A measure `μ` on `X` is
-**quasi-invariant with density** `ρ : G → X → ℝ≥0∞` when every translate of `μ` has density
-`ρ g` with respect to `μ`:
+Let a group $`G` act measurably on a measurable space $`X`. A measure $`\mu` on $`X` is
+*quasi-invariant with density* $`\rho : G \to X \to \mathbb{R}\ge0\infty` when every translate of
+$`\mu` has density $`\rho g` with respect to $`\mu`:
 
-`Measure.map (g • ·) μ = μ.withDensity (ρ g)`.
+the image of $`\mu` under $`x \mapsto g \cdot x` is $`\mu` with density $`\rho(g)`.
 
-This is the setting of multiplier representations `(T(g) f)(x) = α(g, x) f(g⁻¹ • x)` on
-`L²(X, μ)`: the change of variables `x = g • y` turns their unitarity into the condition
-`|α(g, x)|² = ρ(g, x)`. The densities of a quasi-invariant measure are not arbitrary. For
-σ-finite `μ` they form a cocycle almost everywhere,
+This is the setting of multiplier representations $`(T(g) f)(x) = \alpha(g, x) f(g^{-1} \cdot x)` on
+$`L^2(X, \mu)`: the change of variables $`x = g \cdot y` turns their unitarity into the condition
+$`|\alpha(g, x)|^2 = \rho(g, x)`. The densities of a quasi-invariant measure are not arbitrary. For
+σ-finite $`\mu` they form a cocycle almost everywhere,
 
-`ρ(gh, x) = ρ(g, x) ρ(h, g⁻¹ • x)` for `μ`-almost every `x`
+$`\rho(gh, x) = \rho(g, x) \rho(h, g^{-1} \cdot x)` for $`\mu`-almost every $`x`
 
 (Wawrzyńczyk, Proposition 1.7.2), the same identity as for multiplier cocycles. Consequently
-`ρ(1, ·) = 1` and `0 < ρ(g, ·) < ∞` almost everywhere, and `μ` and its translates are mutually
-absolutely continuous. Conversely, a σ-finite measure whose translates are all absolutely
-continuous with respect to it is quasi-invariant, with the Radon–Nikodym derivatives as
-densities, and these densities are unique almost everywhere.
+$`\rho(1, \cdot) = 1` and $`0 < \rho(g, \cdot) < \infty` almost everywhere, and $`\mu` and its
+translates are mutually absolutely continuous. Conversely, a σ-finite measure whose translates are
+all absolutely continuous with respect to it is quasi-invariant, with the Radon–Nikodym derivatives
+as densities, and these densities are unique almost everywhere.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.IsQuasiInvariantWith μ ρ`: `Measure.map (g • ·) μ = μ.withDensity (ρ g)`
-  for every `g`.
+* {forward_lean}`MeasureTheory.Measure.IsQuasiInvariantWith μ ρ`: the image of $`\mu` under
+  $`x \mapsto g \cdot x` is $`\mu` with density $`\rho(g)` for every $`g`.
 
 ## Main results
 
-* `MeasureTheory.Measure.IsQuasiInvariantWith.cocycle`: the **Radon–Nikodym cocycle** identity
-  `ρ(gh, x) = ρ(g, x) ρ(h, g⁻¹ • x)` almost everywhere.
-* `MeasureTheory.Measure.IsQuasiInvariantWith.ae_eq_one`, `.ae_pos`, `.ae_lt_top`: `ρ(1, ·) = 1`
-  and `0 < ρ(g, ·) < ∞` almost everywhere.
-* `MeasureTheory.Measure.IsQuasiInvariantWith.quasiMeasurePreserving_smul`,
-  `.absolutelyContinuous_map_smul`: `μ` and `Measure.map (g • ·) μ` are mutually absolutely
-  continuous.
-* `MeasureTheory.Measure.IsQuasiInvariantWith.lintegral_comp_smul`: the change of variables
-  `∫⁻ f(g • x) dμ(x) = ∫⁻ ρ(g, x) f(x) dμ(x)`.
-* `MeasureTheory.Measure.IsQuasiInvariantWith.integral_comp_smul`: the analogous change of
+* {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.cocycle`: the *Radon–Nikodym cocycle*
+  identity $`\rho(gh, x) = \rho(g, x) \rho(h, g^{-1} \cdot x)` almost everywhere.
+* {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.ae_eq_one`,
+  {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.ae_pos`,
+  {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.ae_lt_top`: $`\rho(1, \cdot) = 1` and
+  $`0 < \rho(g, \cdot) < \infty` almost everywhere.
+* {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.quasiMeasurePreserving_smul`,
+  {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.absolutelyContinuous_map_smul`: $`\mu` and
+  $`\operatorname{map}(g \cdot \cdot, \mu)` are mutually absolutely continuous.
+* {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.lintegral_comp_smul`: the change of variables
+  $`\int^{-} f(g \cdot x)\, d\mu(x) = \int^{-} \rho(g, x) f(x)\, d\mu(x)`.
+* {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.integral_comp_smul`: the analogous change of
   variables for the Bochner integral.
-* `MeasureTheory.Measure.IsQuasiInvariantWith.ae_eq_rnDeriv`: the density `ρ g` is the
-  Radon–Nikodym derivative of `Measure.map (g • ·) μ` with respect to `μ`.
-* `MeasureTheory.Measure.exists_isQuasiInvariantWith_iff`: a σ-finite measure is quasi-invariant
-  with measurable densities exactly when every `g • ·` is quasi-measure-preserving.
-* `MeasureTheory.Measure.isQuasiInvariantWith_one_iff`: the density `1` describes exactly the
-  invariant measures; for instance a left Haar measure of `G` acting on itself.
-* `MeasureTheory.Measure.isQuasiInvariantWith_withDensity`: an invariant measure weighted by an
-  almost everywhere positive and finite `w` is quasi-invariant with density `w(g⁻¹ • x) / w(x)`.
+* {forward}`MeasureTheory.Measure.IsQuasiInvariantWith.ae_eq_rnDeriv`: the density $`\rho g` is the
+  Radon–Nikodym derivative of $`\operatorname{map}(g \cdot \cdot, \mu)` with respect to $`\mu`.
+* {forward}`MeasureTheory.Measure.exists_isQuasiInvariantWith_iff`: a σ-finite measure is
+  quasi-invariant with measurable densities exactly when every $`g \cdot \cdot` is
+  quasi-measure-preserving.
+* {forward}`MeasureTheory.Measure.isQuasiInvariantWith_one_iff`: the density $`1` describes exactly
+  the invariant measures; for instance a left Haar measure of $`G` acting on itself.
+* {forward}`MeasureTheory.Measure.isQuasiInvariantWith_withDensity`: an invariant measure weighted
+  by an almost everywhere positive and finite $`w` is quasi-invariant with density
+  $`w(g^{-1} \cdot x) / w(x)`.
 
 ## References
 
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, §1.7,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, §1.7,
   (1.7.1)–(1.7.3) and Propositions 1.7.1–1.7.2, pp. 85–86.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §1.2.6, pp. 62–64.
 
-The predicate `IsQuasiInvariantWith` and the statement of its cocycle identity follow the names
-and statements of lean-SFVK (<https://github.com/bjbraams/lean-SFVK>, Apache-2.0),
-`SFVKMathlib/MeasureTheory/Group/Multiplier.lean`; the proofs here are written independently.
+The predicate {forward (full := MeasureTheory.Measure.IsQuasiInvariantWith)}`IsQuasiInvariantWith`
+and the statement of its cocycle identity follow the names and statements of lean-SFVK
+({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0),
+[SFVKMathlib/MeasureTheory/Group/Multiplier.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVKMathlib/MeasureTheory/Group/Multiplier.lean);
+the proofs here are written independently.
 -/
 
 public section
@@ -83,18 +92,20 @@ section SMul
 
 variable [SMul G X] {μ : Measure X} {ρ ρ' : G → X → ℝ≥0∞}
 
-/-- The measure `μ` is **quasi-invariant with density** `ρ`: every translate
-`Measure.map (g • ·) μ` of `μ` has density `ρ g` with respect to `μ`. -/
+/-- The measure {lean}`μ` is *quasi-invariant with density* {lean}`ρ`: every translate
+$`\operatorname{map}(g \cdot \cdot, \mu)` of {lean}`μ` has density $`\rho g` with respect to
+{lean}`μ`. -/
 def IsQuasiInvariantWith (μ : Measure X) (ρ : G → X → ℝ≥0∞) : Prop :=
   ∀ g : G, μ.map (g • ·) = μ.withDensity (ρ g)
 
-/-- Quasi-invariance with density `ρ`, unfolded: each translate `Measure.map (g • ·) μ` is
-`μ.withDensity (ρ g)`. -/
+/-- Quasi-invariance with density {lean}`ρ`, unfolded: each translate
+$`\operatorname{map}(g \cdot \cdot, \mu)` is {name}`MeasureTheory.Measure.withDensity` applied to
+{lean}`μ` and {lean}`ρ` at $`g`. -/
 theorem isQuasiInvariantWith_iff :
     μ.IsQuasiInvariantWith ρ ↔ ∀ g : G, μ.map (g • ·) = μ.withDensity (ρ g) :=
   Iff.rfl
 
-/-- The translate of a quasi-invariant measure by `g` has density `ρ g`. -/
+/-- The translate of a quasi-invariant measure by {lean}`g` has density {lean}`ρ g`. -/
 theorem IsQuasiInvariantWith.map_smul (hρ : μ.IsQuasiInvariantWith ρ) (g : G) :
     μ.map (g • ·) = μ.withDensity (ρ g) :=
   isQuasiInvariantWith_iff.1 hρ g
@@ -110,8 +121,8 @@ theorem IsQuasiInvariantWith.ae_eq [SigmaFinite μ] (hρ : μ.IsQuasiInvariantWi
     (hρm' : AEMeasurable (ρ' g) μ) : ρ g =ᵐ[μ] ρ' g :=
   (withDensity_eq_iff_of_sigmaFinite hρm hρm').1 ((hρ.map_smul g).symm.trans (hρ'.map_smul g))
 
-/-- The density `ρ g` is the Radon–Nikodym derivative of the translate `Measure.map (g • ·) μ`
-with respect to `μ`. -/
+/-- The density {lean}`ρ g` is the Radon–Nikodym derivative of the translate
+{lean}`Measure.map (g • ·) μ` with respect to {lean}`μ`. -/
 theorem IsQuasiInvariantWith.ae_eq_rnDeriv [SigmaFinite μ] (hρ : μ.IsQuasiInvariantWith ρ)
     {g : G} (hρm : AEMeasurable (ρ g) μ) : ρ g =ᵐ[μ] (μ.map (g • ·)).rnDeriv μ := by
   rw [hρ.map_smul g]
@@ -123,13 +134,13 @@ theorem IsQuasiInvariantWith.map_smul_absolutelyContinuous (hρ : μ.IsQuasiInva
   rw [hρ.map_smul g]
   exact withDensity_absolutelyContinuous μ (ρ g)
 
-/-- For a quasi-invariant measure every translation `g • ·` is quasi-measure-preserving. -/
+/-- For a quasi-invariant measure every translation $`g \cdot \cdot` is quasi-measure-preserving. -/
 theorem IsQuasiInvariantWith.quasiMeasurePreserving_smul [MeasurableConstSMul G X]
     (hρ : μ.IsQuasiInvariantWith ρ) (g : G) : QuasiMeasurePreserving (g • ·) μ μ :=
   ⟨(measurable_const_smul g).aemeasurable, hρ.map_smul_absolutelyContinuous g⟩
 
-/-- The measure of the preimage of a measurable set `s` under `g • ·` is the integral of the
-density `ρ g` over `s`. -/
+/-- The measure of the preimage of a measurable set {lean}`s` under $`g \cdot \cdot` is the integral
+of the density {lean}`ρ g` over {lean}`s`. -/
 theorem IsQuasiInvariantWith.measure_preimage_smul [MeasurableConstSMul G X]
     (hρ : μ.IsQuasiInvariantWith ρ) (g : G) {s : Set X} (hs : MeasurableSet s) :
     μ ((g • ·) ⁻¹' s) = ∫⁻ x in s, ρ g x ∂μ := by
@@ -142,14 +153,15 @@ section Group
 variable [Group G] [MulAction G X] [MeasurableConstSMul G X] {μ : Measure X}
   {ρ : G → X → ℝ≥0∞}
 
-/-- Translating the measure weighted by `ρ g` back by `g⁻¹` recovers the original measure. -/
+/-- Translating the measure weighted by {lean}`ρ g` back by $`g^{-1}` recovers the original measure.
+-/
 theorem IsQuasiInvariantWith.map_withDensity_smul_inv (hρ : μ.IsQuasiInvariantWith ρ) (g : G) :
     (μ.withDensity (ρ g)).map (MeasurableEquiv.smul g⁻¹) = μ := by
   rw [← hρ.map_smul g, ← MeasurableEquiv.smul_apply, ← MeasurableEquiv.symm_smul,
     MeasurableEquiv.map_symm_map]
 
-/-- **Change of variables** for a quasi-invariant measure:
-`∫⁻ f(g • x) dμ(x) = ∫⁻ ρ(g, x) f(x) dμ(x)`. -/
+/-- *Change of variables* for a quasi-invariant measure:
+$`\int^{-} f(g \cdot x)\, d\mu(x) = \int^{-} \rho(g, x) f(x)\, d\mu(x)`. -/
 theorem IsQuasiInvariantWith.lintegral_comp_smul (hρ : μ.IsQuasiInvariantWith ρ) {g : G}
     (hρm : AEMeasurable (ρ g) μ) {f : X → ℝ≥0∞} (hf : AEMeasurable f μ) :
     ∫⁻ x, f (g • x) ∂μ = ∫⁻ x, ρ g x * f x ∂μ := by
@@ -159,8 +171,8 @@ theorem IsQuasiInvariantWith.lintegral_comp_smul (hρ : μ.IsQuasiInvariantWith 
     _ = ∫⁻ x, f x ∂μ.withDensity (ρ g) := by rw [MeasurableEquiv.smul_apply, hρ.map_smul g]
     _ = ∫⁻ x, ρ g x * f x ∂μ := lintegral_withDensity_eq_lintegral_mul₀ hρm hf
 
-/-- **Change of variables** for the Bochner integral under a quasi-invariant measure:
-`∫ f(g • x) dμ(x) = ∫ ρ(g, x).toReal • f(x) dμ(x)`. -/
+/-- *Change of variables* for the Bochner integral under a quasi-invariant measure:
+$`\int f(g \cdot x)\, d\mu(x) = \int \operatorname{toReal}(\rho(g, x)) \cdot f(x)\, d\mu(x)`. -/
 theorem IsQuasiInvariantWith.integral_comp_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hρ : μ.IsQuasiInvariantWith ρ) {g : G}
     (hρm : AEMeasurable (ρ g) μ) (hρ_top : ∀ᵐ x ∂μ, ρ g x < ∞) (f : X → E) :
@@ -169,8 +181,8 @@ theorem IsQuasiInvariantWith.integral_comp_smul {E : Type*} [NormedAddCommGroup 
   simp only [MeasurableEquiv.smul_apply] at hmap
   rw [← hmap, hρ.map_smul g, integral_withDensity_eq_integral_toReal_smul₀ hρm hρ_top]
 
-/-- **Radon–Nikodym cocycle.** The densities of a quasi-invariant σ-finite measure satisfy
-`ρ(gh, x) = ρ(g, x) ρ(h, g⁻¹ • x)` for `μ`-almost every `x`. -/
+/-- *Radon–Nikodym cocycle.* The densities of a quasi-invariant σ-finite measure satisfy
+$`\rho(gh, x) = \rho(g, x) \rho(h, g^{-1} \cdot x)` for {lean}`μ`-almost every $`x`. -/
 theorem IsQuasiInvariantWith.cocycle [SigmaFinite μ] (hρ : μ.IsQuasiInvariantWith ρ)
     (hρm : ∀ g, AEMeasurable (ρ g) μ) (g h : G) :
     ∀ᵐ x ∂μ, ρ (g * h) x = ρ g x * ρ h (g⁻¹ • x) := by
@@ -192,15 +204,15 @@ theorem IsQuasiInvariantWith.cocycle [SigmaFinite μ] (hρ : μ.IsQuasiInvariant
     _ = μ.withDensity fun x ↦ ρ g x * ρ h (g⁻¹ • x) := (withDensity_mul₀ (hρm g) hm).symm
 
 omit [MeasurableConstSMul G X] in
-/-- The density of the identity is `1` almost everywhere. -/
+/-- The density of the identity is $`1` almost everywhere. -/
 theorem IsQuasiInvariantWith.ae_eq_one [SigmaFinite μ] (hρ : μ.IsQuasiInvariantWith ρ)
     (hρm : AEMeasurable (ρ 1) μ) : ρ 1 =ᵐ[μ] 1 := by
   refine (withDensity_eq_iff_of_sigmaFinite hρm measurable_one.aemeasurable).1 ?_
   rw [← hρ.map_smul, withDensity_one]
   simp
 
-/-- The densities of `g` and `g⁻¹` are reciprocal: `ρ(g, x) ρ(g⁻¹, g⁻¹ • x) = 1` almost
-everywhere. -/
+/-- The densities of {lean}`g` and $`g^{-1}` are reciprocal:
+$`\rho(g, x) \rho(g^{-1}, g^{-1} \cdot x) = 1` almost everywhere. -/
 theorem IsQuasiInvariantWith.ae_mul_inv_smul_eq_one [SigmaFinite μ]
     (hρ : μ.IsQuasiInvariantWith ρ) (hρm : ∀ g, AEMeasurable (ρ g) μ) (g : G) :
     ∀ᵐ x ∂μ, ρ g x * ρ g⁻¹ (g⁻¹ • x) = 1 := by
@@ -222,8 +234,9 @@ theorem IsQuasiInvariantWith.ae_lt_top [SigmaFinite μ] (hρ : μ.IsQuasiInvaria
   exact ENNReal.top_ne_one hx
 
 /-- A quasi-invariant σ-finite measure is absolutely continuous with respect to each of its
-translates; with `map_smul_absolutelyContinuous`, `μ` and `Measure.map (g • ·) μ` are mutually
-absolutely continuous. -/
+translates; with
+{name (full := MeasureTheory.Measure.IsQuasiInvariantWith.map_smul_absolutelyContinuous)}`map_smul_absolutelyContinuous`,
+{lean}`μ` and {lean}`Measure.map (g • ·) μ` are mutually absolutely continuous. -/
 theorem IsQuasiInvariantWith.absolutelyContinuous_map_smul [SigmaFinite μ]
     (hρ : μ.IsQuasiInvariantWith ρ) (hρm : ∀ g, AEMeasurable (ρ g) μ) (g : G) :
     μ ≪ μ.map (g • ·) := by
@@ -239,28 +252,28 @@ theorem isQuasiInvariantWith_rnDeriv [SigmaFinite μ] (h : ∀ g : G, μ.map (g 
     exact (withDensity_rnDeriv_eq _ _ (h g)).symm
 
 /-- A σ-finite measure is quasi-invariant with measurable densities exactly when every
-translation `g • ·` is quasi-measure-preserving. -/
+translation $`g \cdot \cdot` is quasi-measure-preserving. -/
 theorem exists_isQuasiInvariantWith_iff [SigmaFinite μ] :
     (∃ ρ : G → X → ℝ≥0∞, (∀ g, Measurable (ρ g)) ∧ μ.IsQuasiInvariantWith ρ) ↔
       ∀ g : G, QuasiMeasurePreserving (g • ·) μ μ :=
   ⟨fun ⟨_, _, hρ⟩ ↦ hρ.quasiMeasurePreserving_smul, fun h ↦ ⟨_, fun _ ↦ measurable_rnDeriv _ _,
     isQuasiInvariantWith_rnDeriv fun g ↦ (h g).absolutelyContinuous⟩⟩
 
-/-- The constant density `1` describes exactly the invariant measures. -/
+/-- The constant density $`1` describes exactly the invariant measures. -/
 theorem isQuasiInvariantWith_one_iff :
     μ.IsQuasiInvariantWith (1 : G → X → ℝ≥0∞) ↔ SMulInvariantMeasure G X μ := by
   simp only [isQuasiInvariantWith_iff, Pi.one_apply, withDensity_one]
   exact ((smulInvariantMeasure_tfae G μ).out 1 6).symm
 
-/-- An invariant measure is quasi-invariant with density `1`. This applies to a left Haar measure
+/-- An invariant measure is quasi-invariant with density $`1`. This applies to a left Haar measure
 of a group acting on itself by left multiplication. -/
 theorem isQuasiInvariantWith_one [SMulInvariantMeasure G X μ] :
     μ.IsQuasiInvariantWith (1 : G → X → ℝ≥0∞) :=
   isQuasiInvariantWith_one_iff.2 ‹_›
 
-/-- **A reweighted invariant measure is quasi-invariant.** If `ν` is invariant and the weight `w`
-is almost everywhere positive and finite, then `ν.withDensity w` is quasi-invariant with density
-`ρ(g, x) = w(g⁻¹ • x) / w(x)`. -/
+/-- *A reweighted invariant measure is quasi-invariant.* If {lean}`ν` is invariant and the weight
+{lean}`w` is almost everywhere positive and finite, then {lean}`ν.withDensity w` is quasi-invariant
+with density $`\rho(g, x) = w(g^{-1} \cdot x) / w(x)`. -/
 theorem isQuasiInvariantWith_withDensity {ν : Measure X} [SMulInvariantMeasure G X ν]
     {w : X → ℝ≥0∞} (hw : AEMeasurable w ν) (hw₀ : ∀ᵐ x ∂ν, w x ≠ 0)
     (hw_top : ∀ᵐ x ∂ν, w x ≠ ∞) :

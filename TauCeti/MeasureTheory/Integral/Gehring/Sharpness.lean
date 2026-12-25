@@ -9,53 +9,60 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power weights and the sharpness of Gehring's lemma
 
-Let `E` be a real normed space of finite dimension `d ≥ 1` with an additive Haar measure `μ`.
-Gehring's lemma (`TauCeti.exists_setLAverage_rpow_add_le`) says that a function satisfying the
-reverse Hölder inequality
+Let $`E` be a real normed space of finite dimension $`d \ge 1` with an additive Haar measure $`\mu`.
+Gehring's lemma
+({name (scope := "TauCeti.MeasureTheory.Integral.Gehring")}`TauCeti.exists_setLAverage_rpow_add_le`)
+says that a function satisfying the reverse Hölder inequality
 
-`⨍_{B(y, ρ)} g ^ q ≤ b (⨍_{B(y, 2ρ)} g) ^ q`
+$`⨍_{B(y, \rho)} g^q \le b \left(⨍_{B(y, 2\rho)} g\right)^q`
 
-on all balls is integrable to a higher power `q + δ`, for every `δ` up to the explicit gain
-`TauCeti.gehringGain d q b > 0`. This file shows that no gain can be chosen independently of the
-constant `b`: every admissible gain tends to zero as `b` grows.
+on all balls is integrable to a higher power $`q + \delta`, for every $`\delta` up to the explicit
+gain {name (scope := "TauCeti.MeasureTheory.Integral.Gehring")}`TauCeti.gehringGain`
+$`(d, q, b) > 0`. This file shows that no gain can be chosen independently of the constant $`b`:
+every admissible gain tends to zero as $`b` grows.
 
-The witnesses are the power weights `g(x) = ‖x‖ ^ (-a)` with `0 ≤ a q < d`. Such a weight
-satisfies the reverse Hölder inequality on every ball, with the constant `d 4ᵈ / (d - a q)`
-(`TauCeti.setLAverage_ball_enorm_rpow_neg_rpow_le`), which blows up as `a q ↑ d`. But `g ^ p` is
-integrable near the origin exactly when `a p < d`
-(`TauCeti.integrableOn_norm_rpow_ball_iff`), so Gehring's conclusion fails at every gain `δ`
-with `a (q + δ) ≥ d`. The weight with `a (q + δ) = d` has the constant `4ᵈ (q + δ) / δ`, so
-this bounds every admissible gain: if Gehring's conclusion holds with the constant `b > 4ᵈ` and
-the gain `δ`, then
+The witnesses are the power weights $`g(x) = \|x\|^{-a}` with $`0 \le a q < d`. Such a weight
+satisfies the reverse Hölder inequality on every ball, with the constant $`d 4^d / (d - a q)`
+({forward}`TauCeti.setLAverage_ball_enorm_rpow_neg_rpow_le`), which blows up as $`a q \uparrow d`.
+But $`g^p` is integrable near the origin exactly when $`a p < d`
+({name}`TauCeti.integrableOn_norm_rpow_ball_iff`), so Gehring's conclusion fails at every gain
+$`\delta` with $`a (q + \delta) \ge d`. The weight with $`a (q + \delta) = d` has the constant
+$`4^d (q + \delta) / \delta`, so this bounds every admissible gain: if Gehring's conclusion holds
+with the constant $`b > 4^d` and the gain $`\delta`, then
 
-`δ < q 4ᵈ / (b - 4ᵈ)`
+$`\delta < q 4^d / (b - 4^d)`
 
-(`TauCeti.lt_div_sub_of_forall_setLAverage_rpow_add_le`). In particular no single `δ > 0` serves
-every `b` (`TauCeti.not_exists_forall_exists_setLAverage_rpow_add_le`). For `q = 2` and
-`g = |x| ^ (-a)` on `ℝⁿ`, the reverse Hölder inequality holds for every `a < n / 2`, with a
-constant that blows up as `a ↑ n / 2`, while `g ∈ L^{2 + ε}` near the origin exactly when
-`(2 + ε) a < n`.
+({forward}`TauCeti.lt_div_sub_of_forall_setLAverage_rpow_add_le`). In particular no single
+$`\delta > 0` serves every $`b`
+({forward}`TauCeti.not_exists_forall_exists_setLAverage_rpow_add_le`). For $`q = 2` and
+$`g = |x|^{-a}` on $`\mathbb{R}^n`, the reverse Hölder inequality holds for every $`a < n / 2`, with
+a constant that blows up as $`a \uparrow n / 2`, while $`g \in L^{2 + \varepsilon}` near the origin
+exactly when $`(2 + \varepsilon) a < n`.
 
 ## The reverse Hölder inequality for a power weight
 
-Fix a ball `B(y, ρ)` and put `L = ‖y‖ + 2ρ`. On `B(y, 2ρ)` the weight is at least `L ^ (-a)`, so the
-right-hand side is at least `b L ^ (-a q)`. For the left-hand side there are two cases.
+Fix a ball $`B(y, \rho)` and put $`L = \|y\| + 2\rho`. On $`B(y, 2\rho)` the weight is at least
+$`L^{-a}`, so the right-hand side is at least $`b L^{-a q}`. For the left-hand side there are two
+cases.
 
-* If `‖y‖ ≥ 2ρ`, the ball `B(y, ρ)` stays at distance at least `L / 4` from the origin, so the
-  weight is at most `4 ^ a L ^ (-a)` there.
-* If `‖y‖ < 2ρ`, then `B(y, ρ)` lies in the closed ball of radius `3ρ` about the origin, and the
-  exact integral of `‖x‖ ^ (-a q)` over that closed ball
-  (`TauCeti.setLIntegral_closedBall_enorm_sub_rpow`), divided by the measure of
-  `B(y, ρ)`, is `d 3 ^ (d - a q) ρ ^ (-a q) / (d - a q)`, while `L ≤ 4ρ`.
+* If $`\|y\| \ge 2\rho`, the ball $`B(y, \rho)` stays at distance at least $`L / 4` from the origin,
+  so the weight is at most $`4^a L^{-a}` there.
+* If $`\|y\| < 2\rho`, then $`B(y, \rho)` lies in the closed ball of radius $`3\rho` about the
+  origin, and the exact integral of $`\|x\|^{-a q}` over that closed ball
+  ({name}`TauCeti.setLIntegral_closedBall_enorm_sub_rpow`), divided by the measure of $`B(y, \rho)`,
+  is $`d 3^{d - a q} \rho^{-a q} / (d - a q)`, while $`L \le 4\rho`.
 
 ## References
 
-* F. W. Gehring, *The `Lᵖ`-integrability of the partial derivatives of a quasiconformal mapping*,
-  Acta Math. **130** (1973), 265–277.
+* F. W. Gehring, _The $`L^p`-integrability of the partial derivatives of a quasiconformal mapping_,
+  Acta Math. *130* (1973), 265–277.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 6.4.
 -/
@@ -71,8 +78,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- The upper half of the reverse Hölder inequality for `‖x‖ ^ (-s)` on a ball `B(y, ρ)` with
-`‖y‖ ≥ 2ρ`, which stays away from the origin. -/
+/-- The upper half of the reverse Hölder inequality for $`\|x\|^{-s}` on a ball $`B(y, \rho)` with
+$`\|y\| \ge 2\rho`, which stays away from the origin. -/
 private theorem setLAverage_ball_enorm_rpow_neg_le_of_le_norm {s : ℝ} (hs : 0 ≤ s)
     (hsd : s < finrank ℝ E) {y : E} {ρ : ℝ} (hρ : 0 < ρ) (hy : 2 * ρ ≤ ‖y‖) :
     ⨍⁻ x in ball y ρ, ‖x‖ₑ ^ (-s) ∂μ ≤
@@ -99,9 +106,9 @@ private theorem setLAverage_ball_enorm_rpow_neg_le_of_le_norm {s : ℝ} (hs : 0 
       rw [le_div_iff₀ ht]
       nlinarith [pow_pos (by norm_num : (0 : ℝ) < 4) d]
 
-/-- The real inequality closing the case `‖y‖ < 2ρ` of the reverse Hölder inequality for a power
-weight: for `0 ≤ s < d` and `0 < L ≤ 4ρ`,
-`d / (d - s) · (3ρ) ^ (d - s) / ρ ^ d ≤ d 4ᵈ / (d - s) · L ^ (-s)`. -/
+/-- The real inequality closing the case $`\|y\| < 2\rho` of the reverse Hölder inequality for a
+power weight: for $`0 \le s < d` and $`0 < L \le 4\rho`,
+$`d / (d - s) \cdot (3\rho)^{d - s} / \rho^d \le d 4^d / (d - s) \cdot L^{-s}`. -/
 private theorem div_mul_rpow_three_mul_div_le {s ρ L : ℝ} {d : ℕ} (hs : 0 ≤ s)
     (ht : 0 < (d : ℝ) - s) (hρ : 0 < ρ) (hL : 0 < L) (hL4 : L ≤ 4 * ρ) :
     (d : ℝ) / (d - s) * ((3 * ρ) ^ ((d : ℝ) - s) / ρ ^ d) ≤
@@ -127,8 +134,8 @@ private theorem div_mul_rpow_three_mul_div_le {s ρ L : ℝ} {d : ℕ} (hs : 0 �
         mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hL hL4 (by linarith))
           (div_nonneg (by positivity) ht.le)
 
-/-- The upper half of the reverse Hölder inequality for `‖x‖ ^ (-s)` on a ball `B(y, ρ)` with
-`‖y‖ < 2ρ`, which lies in `closedBall 0 (3ρ)`. -/
+/-- The upper half of the reverse Hölder inequality for $`\|x\|^{-s}` on a ball $`B(y, \rho)` with
+$`\|y\| < 2\rho`, which lies in $`\operatorname{closedBall}(0, 3\rho)`. -/
 private theorem setLAverage_ball_enorm_rpow_neg_le_of_norm_lt {s : ℝ} (hs : 0 ≤ s)
     (hsd : s < finrank ℝ E) {y : E} {ρ : ℝ} (hρ : 0 < ρ) (hy : ‖y‖ < 2 * ρ) :
     ⨍⁻ x in ball y ρ, ‖x‖ₑ ^ (-s) ∂μ ≤
@@ -168,8 +175,8 @@ private theorem setLAverage_ball_enorm_rpow_neg_le_of_norm_lt {s : ℝ} (hs : 0 
   rw [hlhs]
   exact div_mul_rpow_three_mul_div_le hs ht hρ hL (by linarith)
 
-/-- The upper half of the reverse Hölder inequality for `‖x‖ ^ (-s)`: its average over `B(y, ρ)`
-is at most `d 4ᵈ / (d - s)` times `(‖y‖ + 2ρ) ^ (-s)`. -/
+/-- The upper half of the reverse Hölder inequality for $`\|x\|^{-s}`: its average over
+$`B(y, \rho)` is at most $`d 4^d / (d - s)` times $`(\|y\| + 2\rho)^{-s}`. -/
 private theorem setLAverage_ball_enorm_rpow_neg_le {s : ℝ} (hs : 0 ≤ s)
     (hsd : s < finrank ℝ E) (y : E) {ρ : ℝ} (hρ : 0 < ρ) :
     ⨍⁻ x in ball y ρ, ‖x‖ₑ ^ (-s) ∂μ ≤
@@ -179,13 +186,13 @@ private theorem setLAverage_ball_enorm_rpow_neg_le {s : ℝ} (hs : 0 ≤ s)
   · exact setLAverage_ball_enorm_rpow_neg_le_of_le_norm hs hsd hρ hy
   · exact setLAverage_ball_enorm_rpow_neg_le_of_norm_lt hs hsd hρ hy
 
-/-- **The reverse Hölder inequality for a power weight.** Let `E` have dimension `d`, let `a ≥ 0`
-and `q ≥ 0` with `a q < d`. On every ball, the weight `g(x) = ‖x‖ ^ (-a)` satisfies
+/-- *The reverse Hölder inequality for a power weight.* Let {lean}`E` have dimension $`d`, let
+$`a \ge 0` and $`q \ge 0` with $`a q < d`. On every ball, the weight $`g(x) = \|x\|^{-a}` satisfies
 
-`⨍_{B(y, ρ)} g ^ q ≤ d 4ᵈ / (d - a q) · (⨍_{B(y, 2ρ)} g) ^ q`.
+$`⨍_{B(y, \rho)} g^q \le \frac{d 4^d}{d - a q} \cdot \left(⨍_{B(y, 2\rho)} g\right)^q`.
 
-The constant blows up as `a q ↑ d`; at `a q = d` the left side is infinite for balls around the
-origin. -/
+The constant blows up as $`a q \uparrow d`; at $`a q = d` the left side is infinite for balls around
+the origin. -/
 theorem setLAverage_ball_enorm_rpow_neg_rpow_le {a q : ℝ} (ha : 0 ≤ a) (hq : 0 ≤ q)
     (haq : a * q < finrank ℝ E) (y : E) {ρ : ℝ} (hρ : 0 < ρ) :
     ⨍⁻ x in ball y ρ, (‖x‖ₑ ^ (-a)) ^ q ∂μ ≤
@@ -219,16 +226,18 @@ theorem setLAverage_ball_enorm_rpow_neg_rpow_le {a q : ℝ} (ha : 0 ≤ a) (hq :
     _ ≤ _ := by
         gcongr
 
-/-- **The gain in Gehring's lemma degenerates as the constant grows.** Let `E` be nontrivial of
-dimension `d`, let `q > 0`, and let `b > 4ᵈ`. Suppose that for some gain `δ > 0` and some constant
-`C` the conclusion of Gehring's lemma (`TauCeti.exists_setLAverage_rpow_add_le`) holds: every `g`
-satisfying the reverse Hölder inequality with constant `b` and error term `h` on the balls of
-`B(x₀, R)` satisfies
+/-- *The gain in Gehring's lemma degenerates as the constant grows.* Let {lean}`E` be nontrivial of
+dimension $`d`, let $`q > 0`, and let $`b > 4^d`. Suppose that for some gain $`\delta > 0` and some
+constant {lean}`C` the conclusion of Gehring's lemma
+({name (scope := "TauCeti.MeasureTheory.Integral.Gehring")}`TauCeti.exists_setLAverage_rpow_add_le`)
+holds: every $`g` satisfying the reverse Hölder inequality with constant {lean}`b` and error term
+$`h` on the balls of $`B(x_0, R)` satisfies
 
-`⨍_{B(x₀, R/2)} g ^ (q + δ) ≤ C ((⨍_{B(x₀, R)} g ^ q) ^ ((q + δ) / q) + ⨍_{B(x₀, R)} h ^ (q + δ))`.
+$`⨍_{B(x_0, R/2)} g^{q + \delta} \le C \left(\left(⨍_{B(x_0, R)} g^q\right)^{(q + \delta) / q} + ⨍_{B(x_0, R)} h^{q + \delta}\right)`.
 
-Then `δ < q 4ᵈ / (b - 4ᵈ)`. Otherwise the power weight `‖x‖ ^ (-a)` with `a (q + δ) = d`, whose
-reverse Hölder constant `d 4ᵈ / (d - a q) = 4ᵈ (q + δ) / δ` is at most `b`, would violate it. -/
+Then $`\delta < q 4^d / (b - 4^d)`. Otherwise the power weight $`\|x\|^{-a}` with
+$`a (q + \delta) = d`, whose reverse Hölder constant
+$`d 4^d / (d - a q) = 4^d (q + \delta) / \delta` is at most {lean}`b`, would violate it. -/
 theorem lt_div_sub_of_forall_setLAverage_rpow_add_le [Nontrivial E] {q δ : ℝ} (hq : 0 < q)
     (hδ : 0 < δ) {b C : ℝ≥0} (hb : (4 : ℝ) ^ finrank ℝ E < b)
     (hC : ∀ {g h : E → ℝ≥0∞} {x₀ : E} {R : ℝ},
@@ -283,9 +292,11 @@ theorem lt_div_sub_of_forall_setLAverage_rpow_add_le [Nontrivial E] {q δ : ℝ}
   refine ENNReal.mul_lt_top ENNReal.coe_lt_top (ENNReal.rpow_lt_top_of_nonneg ?_ hfin.ne)
   positivity
 
-/-- **Gehring's lemma has no gain independent of the constant.** On a nontrivial space and for
-`q > 0`, there is no `δ > 0` such that for every constant `b` the conclusion of Gehring's lemma
-(`TauCeti.exists_setLAverage_rpow_add_le`) holds with the gain `δ` and some constant `C`. -/
+/-- *Gehring's lemma has no gain independent of the constant.* On a nontrivial space and for
+$`q > 0`, there is no $`\delta > 0` such that for every constant $`b` the conclusion of Gehring's
+lemma
+({name (scope := "TauCeti.MeasureTheory.Integral.Gehring")}`TauCeti.exists_setLAverage_rpow_add_le`)
+holds with the gain $`\delta` and some constant $`C`. -/
 theorem not_exists_forall_exists_setLAverage_rpow_add_le [Nontrivial E] {q : ℝ} (hq : 0 < q) :
     ¬ ∃ δ : ℝ, 0 < δ ∧ ∀ b : ℝ≥0, ∃ C : ℝ≥0, ∀ {g h : E → ℝ≥0∞} {x₀ : E} {R : ℝ},
       AEMeasurable g (μ.restrict (ball x₀ R)) →

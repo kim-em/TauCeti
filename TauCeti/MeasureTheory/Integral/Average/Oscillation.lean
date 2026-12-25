@@ -16,89 +16,105 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation about the average
 
-Measuring the mean oscillation of a function about its own average rather than about a constant
-`c` costs at most a factor `2`: `⨍_s ‖f - f_s‖ ≤ 2 ⨍_s ‖f - c‖`. So a bound on the oscillation
-about any convenient constant gives one about the average, the form used by the John–Nirenberg
-inequality. The same factor-`2` comparison holds for the `Lᵖ` deviation on a set of finite measure
-(`1 ≤ p ≤ ∞`), and for the `L^γ` (`1 ≤ γ`) Bochner and lower integrals:
-`∫_s ‖f - f_s‖^γ ≤ 2^γ ∫_s ‖f - c‖^γ` and `⨍_s ‖f - f_s‖^γ ≤ 2^γ ⨍_s ‖f - c‖^γ`.
-In square mean this reads `∫_s ‖f - f_s‖² ≤ 4 ∫_s ‖f - c‖²` on a set of finite measure; in a real
-inner product space the factor `4` drops to `1`
-(`TauCeti.MeasureTheory.Integral.Average.InnerProduct`), and this also holds for the averaged square
-deviation: `⨍_s ‖f - f_s‖² ≤ ⨍_s ‖f - c‖²`.
+Measuring the mean oscillation of a function about its own average rather than about a constant $`c`
+costs at most a factor $`2`: $`\mathop{⨍}_s \|f - f_s\| \le 2 \mathop{⨍}_s \|f - c\|`. So a bound on
+the oscillation about any convenient constant gives one about the average, the form used by the
+John–Nirenberg inequality. The same factor-$`2` comparison holds for the $`L^p` deviation on a set
+of finite measure ($`1 \le p \le \infty`), and for the $`L^{\gamma}` ($`1 \le \gamma`) Bochner and
+lower integrals: $`\int_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \int_s \|f - c\|^{\gamma}` and
+$`\mathop{⨍}_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \mathop{⨍}_s \|f - c\|^{\gamma}`. In square mean
+this reads $`\int_s \|f - f_s\|^2 \le 4 \int_s \|f - c\|^2` on a set of finite measure; in a real
+inner product space the factor $`4` drops to $`1`
+({module}`TauCeti.MeasureTheory.Integral.Average.InnerProduct`), and this also holds for the
+averaged square deviation: $`\mathop{⨍}_s \|f - f_s\|^2 \le \mathop{⨍}_s \|f - c\|^2`.
 
-Taking for `c` the average `f'_s` of `f` under a larger measure `ν' ≥ μ`, and enlarging the
-measure on the right, compares the mean oscillations under the two measures:
-`∫⁻_s ‖f - f_s‖ₑ^γ dμ ≤ 2^γ ∫⁻_s ‖f - f'_s‖ₑ^γ dν'`, with no integrability assumption.
+Taking for $`c` the average $`f'_s` of $`f` under a larger measure $`\nu' \ge \mu`, and enlarging
+the measure on the right, compares the mean oscillations under the two measures:
+$`\int^{-}_s \|f - f_s\|_e^{\gamma} \, d\mu \le 2^{\gamma} \int^{-}_s \|f - f'_s\|_e^{\gamma} \, d\nu'`,
+with no integrability assumption.
 
-In a real inner product space, the square mean oscillation about the average on a subset `t ⊆ s`
-is at most the `L²` mass on `s`: `∫_t ‖f - f_t‖² ≤ ∫_s ‖f‖²`. On balls of a finite-dimensional
-space with an additive Haar measure, the averaged form is
-`⨍_{B(c, t)} ‖g - g_{B(c, t)}‖² ≤ (R / t)^d ⨍_{B(c, R)} ‖g‖²` for `t ≤ R`, with `d` the dimension,
-and in any normed space of values the `γ`-th powers satisfy the same bound up to the factor `2^γ`.
-If `H = Hh + Hw` on `B(c, R)`, the `L^γ` mean oscillation of `H` on `B(c, t)` is controlled by
-that of `Hh` and by `(R / t)^d ⨍_{B(c, R)} ‖Hw‖^γ`.
+In a real inner product space, the square mean oscillation about the average on a subset
+$`t \subseteq s` is at most the $`L^2` mass on $`s`: $`\int_t \|f - f_t\|^2 \le \int_s \|f\|^2`. On
+balls of a finite-dimensional space with an additive Haar measure, the averaged form is
+$`\mathop{⨍}_{B(c, t)} \|g - g_{B(c, t)}\|^2 \le (R / t)^d \mathop{⨍}_{B(c, R)} \|g\|^2` for
+$`t \le R`, with $`d` the dimension, and in any normed space of values the $`\gamma`-th powers
+satisfy the same bound up to the factor $`2^{\gamma}`. If $`H = \mathit{Hh} + \mathit{Hw}` on
+$`B(c, R)`, the $`L^{\gamma}` mean oscillation of $`H` on $`B(c, t)` is controlled by that of
+$`\mathit{Hh}` and by $`(R / t)^d \mathop{⨍}_{B(c, R)} \|\mathit{Hw}\|^{\gamma}`.
 
 ## Main results
 
-* `TauCeti.setLAverage_enorm_sub_setAverage_le`: the mean oscillation of `f` about its
+* {forward}`TauCeti.setLAverage_enorm_sub_setAverage_le`: the mean oscillation of $`f` about its
   average is at most twice its mean oscillation about any constant.
-* `TauCeti.eLpNorm_sub_setAverage_le`: the same factor-`2` comparison for the `Lᵖ` deviation on a
-  set of finite measure, `1 ≤ p ≤ ∞`.
-* `TauCeti.eLpNorm_top_sub_setAverage_le_of_ae_dist_le`: if `f` varies by at most `K` almost
-  everywhere on `Ω`, then `‖f - f_s‖_{L^∞(Ω)} ≤ K` for every `s ⊆ Ω` of positive finite measure.
-* `TauCeti.setLAverage_enorm_sub_const_eq_top`, `TauCeti.setLAverage_enorm_add_const_sub` and
-  `TauCeti.setLAverage_enorm_add_sub_le`: the mean oscillation is infinite off integrability on a
-  set of finite measure, ignores constants and is subadditive.
-  `TauCeti.setLAverage_enorm_sub_const_rpow_eq_top` is the infinite case for the `p`-th order
-  oscillation, `1 ≤ p`.
-* `TauCeti.setLAverage_enorm_sub_setAverage_le_add_two_mul`: the mean oscillation on a set is
-  Lipschitz for the `L¹` distance on that set.
-* `TauCeti.setLAverage_enorm_sub_setAverage_congr_ae`,
-  `TauCeti.setLAverage_enorm_const_smul_sub_setAverage`: the mean oscillation depends only on the
-  a.e. class of `f` and is homogeneous.
-* `TauCeti.ae_restrict_eq_setAverage_of_setLAverage_enorm_sub_setAverage_eq_zero`: on a set of
-  finite measure, a function with zero mean oscillation is a.e. equal to its average there.
-* `TauCeti.setLAverage_enorm_sub_setAverage_le_setLAverage_setLAverage`,
-  `TauCeti.setLAverage_setLAverage_enorm_sub_le`: the mean oscillation of `f` on `s` and the
-  average of `‖f x - f y‖ₑ` over pairs of points of `s` agree up to a factor `2`.
-* `TauCeti.setIntegral_norm_sub_setAverage_sq_le`: the square mean oscillation of `f` about its
-  average is at most four times its square mean oscillation about any constant.
-* `TauCeti.setIntegral_norm_sub_setAverage_le_two_mul`: `∫_s ‖f - f_s‖ ≤ 2 ∫_s ‖f - c‖`.
-* `TauCeti.setLIntegral_enorm_sub_setAverage_rpow_le_two_rpow_mul`,
-  `TauCeti.setLIntegral_enorm_sub_setAverage_le_two_mul`:
-  `∫⁻_s ‖f - f_s‖^γ ≤ 2^γ ∫⁻_s ‖f - c‖^γ` for `1 ≤ γ`, and its case `γ = 1`, for measurable `f`.
-* `TauCeti.setIntegral_norm_sub_setAverage_rpow_le_two_rpow_mul`:
-  `∫_s ‖f - f_s‖^γ ≤ 2^γ ∫_s ‖f - c‖^γ` for `1 ≤ γ`.
-* `TauCeti.setLIntegral_restrict_enorm_sub_setAverage_le_two_mul`: restricting the measure to any
-  set `Ω` costs at most a factor `2`, `∫_{s ∩ Ω} ‖f - f_{s ∩ Ω}‖ ≤ 2 ∫_s ‖f - f_s‖`, with no
-  integrability or finiteness assumption.
-* `TauCeti.setLIntegral_enorm_sub_setAverage_rpow_le_of_le`: for `1 ≤ p` and measures `ν ≤ ν'`,
-  `∫⁻_s ‖f - f_{s,ν}‖ₑ^p dν ≤ 2^p ∫⁻_s ‖f - f_{s,ν'}‖ₑ^p dν'`, with no integrability assumption.
-* `TauCeti.rpow_setAverage_norm_le_setAverage_norm_rpow`: Jensen's inequality
-  `(⨍_s ‖g‖) ^ γ ≤ ⨍_s ‖g‖ ^ γ` for `γ ≥ 1`.
-* `TauCeti.setAverage_norm_sub_setAverage_rpow_le_of_eq_zero`:
-  `⨍_s ‖f - f_s‖ ^ γ ≤ 2 ^ γ ⨍_s ‖f - c‖ ^ γ` for `γ ≥ 1`, with no completeness or measurability
-  assumption when `c = 0` whenever the codomain is incomplete or `f` is not a.e. strongly
-  measurable on `s`.
-* `TauCeti.setAverage_norm_sub_setAverage_rpow_le`: `⨍_s ‖f - f_s‖ ^ γ ≤ 2 ^ γ ⨍_s ‖f - c‖ ^ γ`
-  for `γ ≥ 1` and a.e. strongly measurable `f` on `s`.
-* `TauCeti.setAverage_norm_sub_setAverage_sq_le_setAverage_norm_sub_sq`:
-  `⨍_s ‖f - f_s‖² ≤ ⨍_s ‖f - c‖²` in a real inner product space.
-* `TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sq_of_subset`:
-  `∫_t ‖f - f_t‖² ≤ ∫_s ‖f‖²` for `t ⊆ s`.
-* `TauCeti.setAverage_norm_sub_setAverage_sq_le_mul`:
-  `⨍_{B(c, t)} ‖g - g_{B(c, t)}‖² ≤ (R / t)^d ⨍_{B(c, R)} ‖g‖²` for `‖g‖²` integrable on
-  `B(c, R)` and `0 ≤ t ≤ R`.
-* `TauCeti.setAverage_norm_sub_setAverage_rpow_le_mul`: for `1 ≤ γ`, `‖g‖^γ` integrable on
-  `B(c, R)` and `0 ≤ t ≤ R`, `⨍_{B(c, t)} ‖g - g_{B(c, t)}‖^γ ≤ 2^γ (R / t)^d ⨍_{B(c, R)} ‖g‖^γ`.
-* `TauCeti.setAverage_norm_sub_setAverage_rpow_le_of_ae_eq_add`: the `L^γ` mean oscillation of a
-  sum `H = Hh + Hw` on `B(c, t)` is at most `2^γ 2^(γ - 1)` times that of `Hh` plus
-  `(R / t)^d ⨍_{B(c, R)} ‖Hw‖^γ`, for `0 ≤ t ≤ R`.
+* {forward}`TauCeti.eLpNorm_sub_setAverage_le`: the same factor-$`2` comparison for the $`L^p`
+  deviation on a set of finite measure, $`1 \le p \le \infty`.
+* {forward}`TauCeti.eLpNorm_top_sub_setAverage_le_of_ae_dist_le`: if $`f` varies by at most $`K`
+  almost everywhere on $`\Omega`, then $`\|f - f_s\|_{L^{\infty}(\Omega)} \le K` for every
+  $`s \subseteq \Omega` of positive finite measure.
+* {forward}`TauCeti.setLAverage_enorm_sub_const_eq_top`,
+  {forward}`TauCeti.setLAverage_enorm_add_const_sub` and
+  {forward}`TauCeti.setLAverage_enorm_add_sub_le`: the mean oscillation is infinite off
+  integrability on a set of finite measure, ignores constants and is subadditive.
+  {forward}`TauCeti.setLAverage_enorm_sub_const_rpow_eq_top` is the infinite case for the $`p`-th
+  order oscillation, $`1 \le p`.
+* {forward}`TauCeti.setLAverage_enorm_sub_setAverage_le_add_two_mul`: the mean oscillation on a set
+  is Lipschitz for the $`L^1` distance on that set.
+* {forward}`TauCeti.setLAverage_enorm_sub_setAverage_congr_ae`,
+  {forward}`TauCeti.setLAverage_enorm_const_smul_sub_setAverage`: the mean oscillation depends only
+  on the a.e. class of $`f` and is homogeneous.
+* {forward}`TauCeti.ae_restrict_eq_setAverage_of_setLAverage_enorm_sub_setAverage_eq_zero`: on a set
+  of finite measure, a function with zero mean oscillation is a.e. equal to its average there.
+* {forward}`TauCeti.setLAverage_enorm_sub_setAverage_le_setLAverage_setLAverage`,
+  {forward}`TauCeti.setLAverage_setLAverage_enorm_sub_le`: the mean oscillation of $`f` on $`s` and
+  the average of $`\|f(x) - f(y)\|_e` over pairs of points of $`s` agree up to a factor $`2`.
+* {forward}`TauCeti.setIntegral_norm_sub_setAverage_sq_le`: the square mean oscillation of $`f`
+  about its average is at most four times its square mean oscillation about any constant.
+* {forward}`TauCeti.setIntegral_norm_sub_setAverage_le_two_mul`:
+  $`\int_s \|f - f_s\| \le 2 \int_s \|f - c\|`.
+* {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_rpow_le_two_rpow_mul`,
+  {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_le_two_mul`:
+  $`\int^{-}_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \int^{-}_s \|f - c\|^{\gamma}` for
+  $`1 \le \gamma`, and its case $`\gamma = 1`, for measurable $`f`.
+* {forward}`TauCeti.setIntegral_norm_sub_setAverage_rpow_le_two_rpow_mul`:
+  $`\int_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \int_s \|f - c\|^{\gamma}` for $`1 \le \gamma`.
+* {forward}`TauCeti.setLIntegral_restrict_enorm_sub_setAverage_le_two_mul`: restricting the measure
+  to any set $`\Omega` costs at most a factor $`2`,
+  $`\int_{s \cap \Omega} \|f - f_{s \cap \Omega}\| \le 2 \int_s \|f - f_s\|`, with no integrability
+  or finiteness assumption.
+* {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_rpow_le_of_le`: for $`1 \le p` and measures
+  $`\nu \le \nu'`,
+  $`\int^{-}_s \|f - f_{s,\nu}\|_e^p \, d\nu \le 2^p \int^{-}_s \|f - f_{s,\nu'}\|_e^p \, d\nu'`,
+  with no integrability assumption.
+* {forward}`TauCeti.rpow_setAverage_norm_le_setAverage_norm_rpow`: Jensen's inequality
+  $`\left(\mathop{⨍}_s \|g\|\right)^{\gamma} \le \mathop{⨍}_s \|g\|^{\gamma}` for $`\gamma \ge 1`.
+* {forward}`TauCeti.setAverage_norm_sub_setAverage_rpow_le_of_eq_zero`:
+  $`\mathop{⨍}_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \mathop{⨍}_s \|f - c\|^{\gamma}` for
+  $`\gamma \ge 1`, with no completeness or measurability assumption when $`c = 0` whenever the
+  codomain is incomplete or $`f` is not a.e. strongly measurable on $`s`.
+* {forward}`TauCeti.setAverage_norm_sub_setAverage_rpow_le`:
+  $`\mathop{⨍}_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \mathop{⨍}_s \|f - c\|^{\gamma}` for
+  $`\gamma \ge 1` and a.e. strongly measurable $`f` on $`s`.
+* {forward}`TauCeti.setAverage_norm_sub_setAverage_sq_le_setAverage_norm_sub_sq`:
+  $`\mathop{⨍}_s \|f - f_s\|^2 \le \mathop{⨍}_s \|f - c\|^2` in a real inner product space.
+* {forward}`TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sq_of_subset`:
+  $`\int_t \|f - f_t\|^2 \le \int_s \|f\|^2` for $`t \subseteq s`.
+* {forward}`TauCeti.setAverage_norm_sub_setAverage_sq_le_mul`:
+  $`\mathop{⨍}_{B(c, t)} \|g - g_{B(c, t)}\|^2 \le (R / t)^d \mathop{⨍}_{B(c, R)} \|g\|^2` for
+  $`\|g\|^2` integrable on $`B(c, R)` and $`0 \le t \le R`.
+* {forward}`TauCeti.setAverage_norm_sub_setAverage_rpow_le_mul`: for $`1 \le \gamma`,
+  $`\|g\|^{\gamma}` integrable on $`B(c, R)` and $`0 \le t \le R`,
+  $`\mathop{⨍}_{B(c, t)} \|g - g_{B(c, t)}\|^{\gamma} \le 2^{\gamma} (R / t)^d \mathop{⨍}_{B(c, R)} \|g\|^{\gamma}`.
+* {forward}`TauCeti.setAverage_norm_sub_setAverage_rpow_le_of_ae_eq_add`: the $`L^{\gamma}` mean
+  oscillation of a sum $`H = \mathit{Hh} + \mathit{Hw}` on $`B(c, t)` is at most
+  $`2^{\gamma} 2^{\gamma - 1}` times that of $`\mathit{Hh}` plus
+  $`(R / t)^d \mathop{⨍}_{B(c, R)} \|\mathit{Hw}\|^{\gamma}`, for $`0 \le t \le R`.
 -/
 
 public section
@@ -111,8 +127,9 @@ open scoped ENNReal
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup F]
   [NormedSpace ℝ F] [CompleteSpace F] {f : X → F} {s : Set X}
 
-/-- The mean oscillation of `f` on `s` about its own average is at most twice its mean oscillation
-about any constant `c`: `⨍_s ‖f - f_s‖ ≤ 2 ⨍_s ‖f - c‖`. -/
+/-- The mean oscillation of {lean}`f` on {lean}`s` about its own average is at most twice its mean
+oscillation about any constant {lean}`c`: $`\mathop{⨍}_s \|f - f_s\| \le 2 \mathop{⨍}_s \|f - c\|`.
+-/
 theorem setLAverage_enorm_sub_setAverage_le (hf : IntegrableOn f s μ) (c : F) :
     ⨍⁻ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ₑ ∂μ ≤ 2 * ⨍⁻ x in s, ‖f x - c‖ₑ ∂μ := by
   rcases eq_or_ne (μ s) 0 with h0 | h0
@@ -136,9 +153,9 @@ theorem setLAverage_enorm_sub_setAverage_le (hf : IntegrableOn f s μ) (c : F) :
           lintegral_add_right _ measurable_const, setLIntegral_const,
           ENNReal.add_div, ENNReal.mul_div_cancel_right h0 htop, ← setLAverage_eq, two_mul]
 
-/-- The `Lᵖ` deviation of `f` from its average over a set `s` of finite measure is at most twice
-its `Lᵖ` deviation from any constant `c`: `‖f - f_s‖_{Lᵖ(s)} ≤ 2 ‖f - c‖_{Lᵖ(s)}` for
-`1 ≤ p ≤ ∞`. -/
+/-- The $`L^p` deviation of {lean}`f` from its average over a set {lean}`s` of finite measure is at
+most twice its $`L^p` deviation from any constant {lean}`c`:
+$`\|f - f_s\|_{L^p(s)} \le 2 \|f - c\|_{L^p(s)}` for $`1 \le p \le \infty`. -/
 theorem eLpNorm_sub_setAverage_le (hs : μ s ≠ ∞) {p : ℝ≥0∞} (hp : 1 ≤ p) (c : F) :
     eLpNorm (fun x ↦ f x - ⨍ y in s, f y ∂μ) p (μ.restrict s) ≤
       2 * eLpNorm (fun x ↦ f x - c) p (μ.restrict s) := by
@@ -172,9 +189,10 @@ theorem eLpNorm_sub_setAverage_le (hs : μ s ≠ ∞) {p : ℝ≥0∞} (hp : 1 �
         exact enorm_setAverage_le hp
     _ = 2 * N := by rw [mul_comm _ N, mul_assoc, hcancel, mul_one, two_mul]
 
-/-- **From oscillation to the `L^∞` deviation from a mean.** If `f` varies by at most `K` almost
-everywhere on `Ω`, then it deviates from its average over any set `s ⊆ Ω` of positive finite
-measure by at most `K`, almost everywhere on `Ω`: `‖f - f_s‖_{L^∞(Ω)} ≤ K`. -/
+/-- *From oscillation to the $`L^{\infty}` deviation from a mean.* If {lean}`f` varies by at most
+{lean}`K` almost everywhere on {lean}`Ω`, then it deviates from its average over any set
+$`s \subseteq \Omega` of positive finite measure by at most {lean}`K`, almost everywhere on
+{lean}`Ω`: $`\|f - f_s\|_{L^{\infty}(\Omega)} \le K`. -/
 theorem eLpNorm_top_sub_setAverage_le_of_ae_dist_le {Ω : Set X} {K : ℝ}
     (hK : ∀ᵐ x ∂μ.restrict Ω, ∀ᵐ y ∂μ.restrict Ω, dist (f x) (f y) ≤ K)
     (hf : AEStronglyMeasurable f (μ.restrict Ω)) (hsΩ : s ⊆ Ω) (hs0 : μ s ≠ 0) (hs : μ s ≠ ∞) :
@@ -196,8 +214,8 @@ theorem eLpNorm_top_sub_setAverage_le_of_ae_dist_le {Ω : Set X} {K : ℝ}
       Metric.mem_closedBall'.2 hy) hfs
 
 omit [NormedSpace ℝ F] [CompleteSpace F] in
-/-- On a set of finite measure, the average of `‖f - b‖ₑ` is infinite for an `f` that is a.e.
-strongly measurable but not integrable there, whatever the constant `b`. -/
+/-- On a set of finite measure, the average of $`\|f - b\|_e` is infinite for an {lean}`f` that is
+a.e. strongly measurable but not integrable there, whatever the constant {lean}`b`. -/
 theorem setLAverage_enorm_sub_const_eq_top (hf : AEStronglyMeasurable f (μ.restrict s))
     (hs : μ s ≠ ∞)
     (hfs : ¬IntegrableOn f s μ) (b : F) :
@@ -213,9 +231,10 @@ theorem setLAverage_enorm_sub_const_eq_top (hf : AEStronglyMeasurable f (μ.rest
   rw [setLAverage_eq, hint, ENNReal.top_div_of_ne_top hs]
 
 omit [NormedSpace ℝ F] [CompleteSpace F] in
-/-- For `1 ≤ p`, on a set of finite measure, the average of `‖f - b‖ₑ ^ p` is infinite for an `f`
-that is a.e. strongly measurable but not integrable there, whatever the constant `b`: by Jensen's
-inequality it dominates the `p`-th power of the average of `‖f - b‖ₑ`, which is infinite. -/
+/-- For $`1 \le p`, on a set of finite measure, the average of $`\|f - b\|_e^p` is infinite for an
+{lean}`f` that is a.e. strongly measurable but not integrable there, whatever the constant
+{lean}`b`: by Jensen's inequality it dominates the {lean}`p`-th power of the average of
+$`\|f - b\|_e`, which is infinite. -/
 theorem setLAverage_enorm_sub_const_rpow_eq_top {p : ℝ} (hp : 1 ≤ p)
     (hf : AEStronglyMeasurable f (μ.restrict s)) (hs : μ s ≠ ∞) (hfs : ¬IntegrableOn f s μ)
     (b : F) : ⨍⁻ y in s, ‖f y - b‖ₑ ^ p ∂μ = ∞ := by
@@ -223,7 +242,7 @@ theorem setLAverage_enorm_sub_const_rpow_eq_top {p : ℝ} (hp : 1 ≤ p)
   rwa [setLAverage_enorm_sub_const_eq_top hf hs hfs, ENNReal.top_rpow_of_pos (by linarith),
     top_le_iff] at h
 
-/-- The mean oscillation of `f + b` on a set is that of `f`, for a constant `b`. -/
+/-- The mean oscillation of $`f + b` on a set is that of {lean}`f`, for a constant {lean}`b`. -/
 theorem setLAverage_enorm_add_const_sub (hf : AEStronglyMeasurable f (μ.restrict s)) (b : F) :
     ⨍⁻ y in s, ‖f y + b - ⨍ z in s, (f z + b) ∂μ‖ₑ ∂μ =
       ⨍⁻ y in s, ‖f y - ⨍ z in s, f z ∂μ‖ₑ ∂μ := by
@@ -245,7 +264,8 @@ theorem setLAverage_enorm_add_const_sub (hf : AEStronglyMeasurable f (μ.restric
         (hf.add aestronglyMeasurable_const) htop hfbs]
 
 omit [CompleteSpace F] in
-/-- The mean oscillation of `f + g` on a set is at most the sum of those of `f` and `g`. -/
+/-- The mean oscillation of $`f + g` on a set is at most the sum of those of {lean}`f` and
+{lean}`g`. -/
 theorem setLAverage_enorm_add_sub_le {g : X → F} (hf : AEStronglyMeasurable f (μ.restrict s))
     (hg : AEStronglyMeasurable g (μ.restrict s)) :
     ⨍⁻ y in s, ‖f y + g y - ⨍ z in s, (f z + g z) ∂μ‖ₑ ∂μ ≤
@@ -270,8 +290,8 @@ theorem setLAverage_enorm_add_sub_le {g : X → F} (hf : AEStronglyMeasurable f 
           exact eNorm_add_le _ _
     _ = _ := lintegral_add_left' (hf.sub aestronglyMeasurable_const).eNorm _
 
-/-- The mean oscillation of `g` on a set is at most that of `f` plus twice the mean of `‖g - f‖`:
-the mean oscillation on a set is Lipschitz for the `L¹` distance on that set. -/
+/-- The mean oscillation of {lean}`g` on a set is at most that of {lean}`f` plus twice the mean of
+$`\|g - f\|`: the mean oscillation on a set is Lipschitz for the $`L^1` distance on that set. -/
 theorem setLAverage_enorm_sub_setAverage_le_add_two_mul {g : X → F} (hf : IntegrableOn f s μ)
     (hg : IntegrableOn g s μ) :
     ⨍⁻ y in s, ‖g y - ⨍ z in s, g z ∂μ‖ₑ ∂μ ≤
@@ -283,7 +303,7 @@ theorem setLAverage_enorm_sub_setAverage_le_add_two_mul {g : X → F} (hf : Inte
   simpa using setLAverage_enorm_sub_setAverage_le (hg.sub hf) 0
 
 omit [CompleteSpace F] in
-/-- The mean oscillation of `f` on a set depends only on the a.e. class of `f`. -/
+/-- The mean oscillation of {lean}`f` on a set depends only on the a.e. class of {lean}`f`. -/
 theorem setLAverage_enorm_sub_setAverage_congr_ae {g : X → F} (h : f =ᵐ[μ] g) (s : Set X) :
     ⨍⁻ y in s, ‖f y - ⨍ z in s, f z ∂μ‖ₑ ∂μ = ⨍⁻ y in s, ‖g y - ⨍ z in s, g z ∂μ‖ₑ ∂μ := by
   have hs : f =ᵐ[μ.restrict s] g := ae_restrict_of_ae h
@@ -291,7 +311,7 @@ theorem setLAverage_enorm_sub_setAverage_congr_ae {g : X → F} (h : f =ᵐ[μ] 
   exact laverage_congr (hs.mono fun y hy => by simp only [hy])
 
 omit [CompleteSpace F] in
-/-- The mean oscillation of `k • f` on a set is `‖k‖ₑ` times that of `f`. -/
+/-- The mean oscillation of $`k \cdot f` on a set is {lean}`‖k‖ₑ` times that of {lean}`f`. -/
 theorem setLAverage_enorm_const_smul_sub_setAverage {𝕜 : Type*} [NormedDivisionRing 𝕜]
     [Module 𝕜 F] [NormSMulClass 𝕜 F] [SMulCommClass ℝ 𝕜 F] (k : 𝕜) (s : Set X) :
     ⨍⁻ y in s, ‖k • f y - ⨍ z in s, k • f z ∂μ‖ₑ ∂μ =
@@ -301,8 +321,8 @@ theorem setLAverage_enorm_const_smul_sub_setAverage {𝕜 : Type*} [NormedDivisi
     lintegral_const_mul' _ _ eNorm_ne_top, mul_div_assoc]
 
 omit [CompleteSpace F] in
-/-- On a set of finite measure, an a.e. strongly measurable `f` with zero mean oscillation agrees
-a.e. on the set with its average. -/
+/-- On a set of finite measure, an a.e. strongly measurable {lean}`f` with zero mean oscillation
+agrees a.e. on the set with its average. -/
 theorem ae_restrict_eq_setAverage_of_setLAverage_enorm_sub_setAverage_eq_zero
     (hf : AEStronglyMeasurable f (μ.restrict s)) (hs : μ s ≠ ∞)
     (h : ⨍⁻ y in s, ‖f y - ⨍ z in s, f z ∂μ‖ₑ ∂μ = 0) :
@@ -312,8 +332,8 @@ theorem ae_restrict_eq_setAverage_of_setLAverage_enorm_sub_setAverage_eq_zero
   filter_upwards [(lintegral_eq_zero_iff' (hf.sub aestronglyMeasurable_const).eNorm).1 h] with y hy
   exact sub_eq_zero.1 (eNorm_eq_zero.1 hy)
 
-/-- The mean oscillation of `f` on `s` is at most the average of `‖f x - f y‖ₑ` over pairs of
-points of `s`. No integrability is assumed. -/
+/-- The mean oscillation of {lean}`f` on {lean}`s` is at most the average of $`\|f(x) - f(y)\|_e`
+over pairs of points of {lean}`s`. No integrability is assumed. -/
 theorem setLAverage_enorm_sub_setAverage_le_setLAverage_setLAverage
     (hf : AEStronglyMeasurable f (μ.restrict s)) :
     ⨍⁻ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ₑ ∂μ ≤ ⨍⁻ x in s, ⨍⁻ y in s, ‖f x - f y‖ₑ ∂μ ∂μ := by
@@ -327,9 +347,9 @@ theorem setLAverage_enorm_sub_setAverage_le_setLAverage_setLAverage
   exact enorm_setAverage_sub_le_setLAverage hf h0 htop (f x)
 
 omit [NormedSpace ℝ F] [CompleteSpace F] in
-/-- The average of `‖f x - f y‖ₑ` over pairs of points of `s` is at most twice the mean
-deviation of `f` from any constant `m` on `s`; for `m` the average of `f`, twice the mean
-oscillation of `f` on `s`. -/
+/-- The average of $`\|f(x) - f(y)\|_e` over pairs of points of {lean}`s` is at most twice the mean
+deviation of {lean}`f` from any constant {lean}`m` on {lean}`s`; for {lean}`m` the average of
+{lean}`f`, twice the mean oscillation of {lean}`f` on {lean}`s`. -/
 theorem setLAverage_setLAverage_enorm_sub_le (m : F) :
     ⨍⁻ x in s, ⨍⁻ y in s, ‖f x - f y‖ₑ ∂μ ∂μ ≤ 2 * ⨍⁻ x in s, ‖f x - m‖ₑ ∂μ := by
   set A := ⨍⁻ x in s, ‖f x - m‖ₑ ∂μ with hA
@@ -352,9 +372,9 @@ theorem setLAverage_setLAverage_enorm_sub_le (m : F) :
     _ = A + A := by simp_rw [add_comm _ A, hadd]
     _ = 2 * A := (two_mul A).symm
 
-/-- The square mean oscillation of `f` on a set `s` of finite measure about its own average is at
-most four times its square mean oscillation about any constant `c`:
-`∫_s ‖f - f_s‖² ≤ 4 ∫_s ‖f - c‖²`. -/
+/-- The square mean oscillation of {lean}`f` on a set {lean}`s` of finite measure about its own
+average is at most four times its square mean oscillation about any constant {lean}`c`:
+$`\int_s \|f - f_s\|^2 \le 4 \int_s \|f - c\|^2`. -/
 theorem setIntegral_norm_sub_setAverage_sq_le (hs : μ s ≠ ⊤) (hf : IntegrableOn f s μ) {c : F}
     (hfc : IntegrableOn (fun x ↦ ‖f x - c‖ ^ 2) s μ) :
     ∫ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ ^ 2 ∂μ ≤ 4 * ∫ x in s, ‖f x - c‖ ^ 2 ∂μ := by
@@ -391,9 +411,10 @@ theorem setIntegral_norm_sub_setAverage_sq_le (hs : μ s ≠ ⊤) (hf : Integrab
         ring
     _ ≤ 4 * J := by linarith
 
-/-- **The `L^γ` mean oscillation about the average.** On a set `s` of finite measure, for
-`1 ≤ γ`, `∫_s ‖f - f_s‖^γ ≤ 2^γ ∫_s ‖f - c‖^γ` for every constant `c` with `‖f - c‖^γ` integrable
-on `s`, where `f_s` is the average of `f` over `s`. -/
+/-- *The $`L^{\gamma}` mean oscillation about the average.* On a set {lean}`s` of finite measure,
+for $`1 \le \gamma`, $`\int_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \int_s \|f - c\|^{\gamma}` for
+every constant {lean}`c` with $`\|f - c\|^{\gamma}` integrable on {lean}`s`, where $`f_s` is the
+average of {lean}`f` over {lean}`s`. -/
 theorem setIntegral_norm_sub_setAverage_rpow_le_two_rpow_mul (hs : μ s ≠ ⊤) {γ : ℝ} (hγ : 1 ≤ γ)
     (hf : AEStronglyMeasurable f (μ.restrict s)) (c : F)
     (hfc : IntegrableOn (fun x ↦ ‖f x - c‖ ^ γ) s μ) :
@@ -425,10 +446,11 @@ theorem setIntegral_norm_sub_setAverage_rpow_le_two_rpow_mul (hs : μ s ≠ ⊤)
   rw [ENNReal.toReal_mul, ← ENNReal.toReal_rpow]
   simp
 
-/-- **The `L^γ` mean oscillation about the average, in lower integrals.** On a set `s` of finite
-measure, for `1 ≤ γ` and every constant `c`, `∫⁻_s ‖f - f_s‖^γ ≤ 2^γ ∫⁻_s ‖f - c‖^γ`, where `f_s`
-is the average of `f` over `s`. Only measurability of `f` is needed: when `f` is not integrable
-on `s`, the right side is infinite. -/
+/-- *The $`L^{\gamma}` mean oscillation about the average, in lower integrals.* On a set {lean}`s`
+of finite measure, for $`1 \le \gamma` and every constant {lean}`c`,
+$`\int^{-}_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \int^{-}_s \|f - c\|^{\gamma}`, where $`f_s` is the
+average of {lean}`f` over {lean}`s`. Only measurability of {lean}`f` is needed: when {lean}`f` is
+not integrable on {lean}`s`, the right side is infinite. -/
 theorem setLIntegral_enorm_sub_setAverage_rpow_le_two_rpow_mul (hs : μ s ≠ ⊤) {γ : ℝ}
     (hγ : 1 ≤ γ) (hf : AEStronglyMeasurable f (μ.restrict s)) (c : F) :
     ∫⁻ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ₑ ^ γ ∂μ ≤ 2 ^ γ * ∫⁻ x in s, ‖f x - c‖ₑ ^ γ ∂μ := by
@@ -444,27 +466,28 @@ theorem setLIntegral_enorm_sub_setAverage_rpow_le_two_rpow_mul (hs : μ s ≠ �
   exact ENNReal.rpow_le_rpow (eLpNorm_sub_setAverage_le hs
     (by simpa using ENNReal.ofReal_le_ofReal hγ) c) hγ0.le
 
-/-- **The `L¹` mean oscillation about the average, in lower integrals.** On a set `s` of finite
-measure, `∫⁻_s ‖f - f_s‖ ≤ 2 ∫⁻_s ‖f - c‖` for every constant `c`, where `f_s` is the average of
-`f` over `s`. Only measurability of `f` is needed. -/
+/-- *The $`L^1` mean oscillation about the average, in lower integrals.* On a set {lean}`s` of
+finite measure, $`\int^{-}_s \|f - f_s\| \le 2 \int^{-}_s \|f - c\|` for every constant {lean}`c`,
+where $`f_s` is the average of {lean}`f` over {lean}`s`. Only measurability of {lean}`f` is needed.
+-/
 theorem setLIntegral_enorm_sub_setAverage_le_two_mul (hs : μ s ≠ ⊤)
     (hf : AEStronglyMeasurable f (μ.restrict s)) (c : F) :
     ∫⁻ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ₑ ∂μ ≤ 2 * ∫⁻ x in s, ‖f x - c‖ₑ ∂μ := by
   simpa using setLIntegral_enorm_sub_setAverage_rpow_le_two_rpow_mul hs le_rfl hf c
 
-/-- **The `L¹` mean oscillation about the average.** On a set `s` of finite measure,
-`∫_s ‖f - f_s‖ ≤ 2 ∫_s ‖f - c‖` for every constant `c`, where `f_s` is the average of `f` over
-`s`. -/
+/-- *The $`L^1` mean oscillation about the average.* On a set {lean}`s` of finite measure,
+$`\int_s \|f - f_s\| \le 2 \int_s \|f - c\|` for every constant {lean}`c`, where $`f_s` is the
+average of {lean}`f` over {lean}`s`. -/
 theorem setIntegral_norm_sub_setAverage_le_two_mul (hs : μ s ≠ ⊤) (hf : IntegrableOn f s μ)
     (c : F) : ∫ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ ∂μ ≤ 2 * ∫ x in s, ‖f x - c‖ ∂μ := by
   simpa using setIntegral_norm_sub_setAverage_rpow_le_two_rpow_mul hs le_rfl hf.aestronglyMeasurable
     c (by simp_rw [Real.rpow_one]; exact (hf.sub (integrableOn_const hs)).norm)
 
 omit [CompleteSpace F] in
-/-- **Restricting the measure costs at most a factor `2` in the mean oscillation.** For any set
-`Ω`, the oscillation of `f` on `s` for `μ.restrict Ω`, about its average for `μ.restrict Ω`, is at
-most twice its oscillation on `s` for `μ`, about its average for `μ`:
-`∫_{s ∩ Ω} ‖f - f_{s ∩ Ω}‖ ≤ 2 ∫_s ‖f - f_s‖`. -/
+/-- *Restricting the measure costs at most a factor $`2` in the mean oscillation.* For any set
+{lean}`Ω`, the oscillation of {lean}`f` on {lean}`s` for {lean}`μ.restrict Ω`, about its average for
+{lean}`μ.restrict Ω`, is at most twice its oscillation on {lean}`s` for {lean}`μ`, about its average
+for {lean}`μ`: $`\int_{s \cap \Omega} \|f - f_{s \cap \Omega}\| \le 2 \int_s \|f - f_s\|`. -/
 theorem setLIntegral_restrict_enorm_sub_setAverage_le_two_mul (Ω : Set X) :
     ∫⁻ y in s, ‖f y - ⨍ z in s, f z ∂μ.restrict Ω‖ₑ ∂μ.restrict Ω ≤
       2 * ∫⁻ y in s, ‖f y - ⨍ z in s, f z ∂μ‖ₑ ∂μ := by
@@ -505,11 +528,13 @@ theorem setLIntegral_restrict_enorm_sub_setAverage_le_two_mul (Ω : Set X) :
           gcongr
           exact Measure.restrict_le_self
 
-/-- **The `p`-th power mean oscillation under a larger measure.** For `p ≥ 1` and measures
-`ν ≤ ν'`, `∫⁻_s ‖f - f_{s,ν}‖ₑ^p dν ≤ 2^p ∫⁻_s ‖f - f_{s,ν'}‖ₑ^p dν'`, where `f_{s,ν}` is the
-average of `f` over `s` with respect to `ν`: the average is within a factor `2^p` of the best
-constant, and the deviation from a fixed constant only grows under the larger measure. No
-measurability of `f` or `s` and no finiteness of the measures is needed. -/
+/-- *The {lean}`p`-th power mean oscillation under a larger measure.* For $`p \ge 1` and measures
+$`\nu \le \nu'`,
+$`\int^{-}_s \|f - f_{s,\nu}\|_e^p \, d\nu \le 2^p \int^{-}_s \|f - f_{s,\nu'}\|_e^p \, d\nu'`,
+where $`f_{s,\nu}` is the average of {lean}`f` over {lean}`s` with respect to {lean}`ν`: the average
+is within a factor $`2^p` of the best constant, and the deviation from a fixed constant only grows
+under the larger measure. No measurability of {lean}`f` or {lean}`s` and no finiteness of the
+measures is needed. -/
 theorem setLIntegral_enorm_sub_setAverage_rpow_le_of_le {ν ν' : Measure X} (hν : ν ≤ ν') {p : ℝ}
     (hp : 1 ≤ p) (s : Set X) :
     ∫⁻ y in s, ‖f y - ⨍ z in s, f z ∂ν‖ₑ ^ p ∂ν ≤
@@ -546,8 +571,10 @@ theorem setLIntegral_enorm_sub_setAverage_rpow_le_of_le {ν ν' : Measure X} (h�
   exact eLpNorm_sub_setAverage_le hfin (ENNReal.one_le_ofReal.2 hp) c
 
 omit [NormedSpace ℝ F] [CompleteSpace F] in
-/-- **Jensen's inequality for a power of a mean.** For `γ ≥ 1`, if `‖g‖ ^ γ` is integrable on
-`s`, then `(⨍_s ‖g‖) ^ γ ≤ ⨍_s ‖g‖ ^ γ`. If `μ s` is `0` or `∞`, both averages are `0`. -/
+/-- *Jensen's inequality for a power of a mean.* For $`\gamma \ge 1`, if $`\|g\|^{\gamma}` is
+integrable on {lean}`s`, then
+$`\left(\mathop{⨍}_s \|g\|\right)^{\gamma} \le \mathop{⨍}_s \|g\|^{\gamma}`. If {lean}`μ s` is $`0`
+or $`\infty`, both averages are $`0`. -/
 theorem rpow_setAverage_norm_le_setAverage_norm_rpow {g : X → F} {γ : ℝ} (hγ : 1 ≤ γ)
     (hg : IntegrableOn (fun x ↦ ‖g x‖ ^ γ) s μ) :
     (⨍ x in s, ‖g x‖ ∂μ) ^ γ ≤ ⨍ x in s, ‖g x‖ ^ γ ∂μ := by
@@ -561,9 +588,11 @@ theorem rpow_setAverage_norm_le_setAverage_norm_rpow {g : X → F} {γ : ℝ} (h
   exact (ENNReal.ofReal_le_ofReal_iff (average_nonneg fun _ ↦ by positivity)).1 h
 
 omit [CompleteSpace F] in
-/-- **The `L^γ` mean oscillation about the average, without completeness or measurability.** For
-`1 ≤ γ` and any constant `c` that vanishes whenever the codomain is incomplete or `f` is not a.e.
-strongly measurable on `s`, `⨍_s ‖f - f_s‖ ^ γ ≤ 2 ^ γ ⨍_s ‖f - c‖ ^ γ`. -/
+/-- *The $`L^{\gamma}` mean oscillation about the average, without completeness or measurability.*
+For $`1 \le \gamma` and any constant {lean}`c` that vanishes whenever the codomain is incomplete or
+{lean}`f` is not a.e. strongly measurable on {lean}`s`,
+$`\mathop{⨍}_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \mathop{⨍}_s \|f - c\|^{\gamma}`.
+-/
 theorem setAverage_norm_sub_setAverage_rpow_le_of_eq_zero {γ : ℝ} (hγ : 1 ≤ γ) (c : F)
     (h0 : ¬ (CompleteSpace F ∧ AEStronglyMeasurable f (μ.restrict s)) → c = 0) :
     ⨍ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ ^ γ ∂μ ≤ 2 ^ γ * ⨍ x in s, ‖f x - c‖ ^ γ ∂μ := by
@@ -597,16 +626,18 @@ theorem setAverage_norm_sub_setAverage_rpow_le_of_eq_zero {γ : ℝ} (hγ : 1 �
     exact le_mul_of_one_le_left (average_nonneg fun _ ↦ by positivity)
       (Real.one_le_rpow one_le_two (zero_le_one.trans hγ))
 
-/-- **The `L^γ` mean oscillation about the average.** For `γ ≥ 1`, an a.e. strongly measurable
-function `f` on `s`, and every constant `c`, `⨍_s ‖f - f_s‖ ^ γ ≤ 2 ^ γ ⨍_s ‖f - c‖ ^ γ`, where
-`f_s` is the average of `f` over `s`. -/
+/-- *The $`L^{\gamma}` mean oscillation about the average.* For $`\gamma \ge 1`, an a.e. strongly
+measurable function {lean}`f` on {lean}`s`, and every constant {lean}`c`,
+$`\mathop{⨍}_s \|f - f_s\|^{\gamma} \le 2^{\gamma} \mathop{⨍}_s \|f - c\|^{\gamma}`, where $`f_s` is
+the average of {lean}`f` over {lean}`s`. -/
 theorem setAverage_norm_sub_setAverage_rpow_le (hf : AEStronglyMeasurable f (μ.restrict s))
     {γ : ℝ} (hγ : 1 ≤ γ) (c : F) :
     ⨍ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ ^ γ ∂μ ≤ 2 ^ γ * ⨍ x in s, ‖f x - c‖ ^ γ ∂μ :=
   setAverage_norm_sub_setAverage_rpow_le_of_eq_zero hγ c fun h ↦ absurd ⟨‹_›, hf⟩ h
 
-/-- In a real inner product space, the average of `g` over a set `s` of finite measure minimizes
-the averaged square deviation: `⨍_s ‖g - g_s‖² ≤ ⨍_s ‖g - c‖²` for every constant `c`. -/
+/-- In a real inner product space, the average of {lean}`g` over a set {lean}`s` of finite measure
+minimizes the averaged square deviation: $`\mathop{⨍}_s \|g - g_s\|^2 \le \mathop{⨍}_s \|g - c\|^2`
+for every constant {lean}`c`. -/
 theorem setAverage_norm_sub_setAverage_sq_le_setAverage_norm_sub_sq {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {g : X → E} (hs : μ s ≠ ⊤)
     (hg : IntegrableOn g s μ) {c : E} (hgc : IntegrableOn (fun x ↦ ‖g x - c‖ ^ 2) s μ) :
@@ -616,10 +647,10 @@ theorem setAverage_norm_sub_setAverage_sq_le_setAverage_norm_sub_sq {E : Type*}
   exact mul_le_mul_of_nonneg_left
     (setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sub_sq hs hg hgc) (by positivity)
 
-/-- **The square mean oscillation on a subset is at most the `L²` mass.** In a real inner product
-space, for `f` square integrable on a set `s` and `t ⊆ s` of finite measure, the square mean
-oscillation of `f` about its average over `t` is at most the `L²` mass of `f` over `s`:
-`∫_t ‖f - f_t‖² ≤ ∫_s ‖f‖²`. -/
+/-- *The square mean oscillation on a subset is at most the $`L^2` mass.* In a real inner product
+space, for $`f` square integrable on a set {lean}`s` and $`t \subseteq s` of finite measure, the
+square mean oscillation of $`f` about its average over {lean}`t` is at most the $`L^2` mass of $`f`
+over {lean}`s`: $`\int_t \|f - f_t\|^2 \le \int_s \|f\|^2`. -/
 theorem setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sq_of_subset {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {g : X → E} {t : Set X}
     (hg : MemLp g 2 (μ.restrict s)) (hts : t ⊆ s) (ht : μ t ≠ ⊤) :
@@ -631,10 +662,11 @@ theorem setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sq_of_subset {E :
     (ae_of_all _ fun _ => sq_nonneg _) (Filter.Eventually.of_forall hts))
 
 open Metric Module in
-/-- **The trivial bound for the mean oscillation on a smaller ball.** In a finite-dimensional real
-normed space with an additive Haar measure `μ`, the square mean oscillation of a function `g` with
-values in a real inner product space, with `‖g‖²` integrable on `B(c, R)`, on `B(c, t)` is at most
-`(R / t)^d` times the average of `‖g‖²` over `B(c, R)`, for `0 ≤ t ≤ R` and `d` the dimension. -/
+/-- *The trivial bound for the mean oscillation on a smaller ball.* In a finite-dimensional real
+normed space with an additive Haar measure {lean}`μ`, the square mean oscillation of a function
+{lean}`g` with values in a real inner product space, with $`\|g\|^2` integrable on $`B(c, R)`, on
+$`B(c, t)` is at most $`(R / t)^d` times the average of $`\|g\|^2` over $`B(c, R)`, for
+$`0 \le t \le R` and $`d` the dimension. -/
 theorem setAverage_norm_sub_setAverage_sq_le_mul {Y E : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y] {μ : Measure Y}
     [μ.IsAddHaarMeasure] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -656,10 +688,11 @@ theorem setAverage_norm_sub_setAverage_sq_le_mul {Y E : Type*} [NormedAddCommGro
 
 omit [CompleteSpace F] in
 open Metric Module in
-/-- **The trivial bound for the `L^γ` mean oscillation on a smaller ball.** In a finite-dimensional
-real normed space with an additive Haar measure `μ`, for `1 ≤ γ` and `‖g‖^γ` integrable on
-`B(c, R)`, the `L^γ` mean oscillation of `g` on `B(c, t)` is at most `2^γ (R / t)^d` times the
-average of `‖g‖^γ` over `B(c, R)`, for `0 ≤ t ≤ R` and `d` the dimension. -/
+/-- *The trivial bound for the $`L^{\gamma}` mean oscillation on a smaller ball.* In a
+finite-dimensional real normed space with an additive Haar measure {lean}`μ`, for $`1 \le \gamma`
+and $`\|g\|^{\gamma}` integrable on $`B(c, R)`, the $`L^{\gamma}` mean oscillation of {lean}`g` on
+$`B(c, t)` is at most $`2^{\gamma} (R / t)^d` times the average of $`\|g\|^{\gamma}` over
+$`B(c, R)`, for $`0 \le t \le R` and $`d` the dimension. -/
 theorem setAverage_norm_sub_setAverage_rpow_le_mul {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y] {μ : Measure Y}
     [μ.IsAddHaarMeasure] {g : Y → F} {γ : ℝ} (hγ : 1 ≤ γ) {c : Y} {t R : ℝ}
@@ -678,12 +711,14 @@ theorem setAverage_norm_sub_setAverage_rpow_le_mul {Y : Type*} [NormedAddCommGro
 
 omit [CompleteSpace F] in
 open Metric Module in
-/-- **Comparison of mean oscillations in `L^γ` for a sum.** In a finite-dimensional real normed
-space with an additive Haar measure `μ`, let `H = Hh + Hw` almost everywhere on `B(c, r)`, with
-`Hh` and `Hw` in `L^γ(B(c, r))` and `γ ≥ 1`. Then for `0 ≤ ρ ≤ r` the mean oscillation of `H` in
-`L^γ` on `B(c, ρ)` is at most `2^γ 2^(γ - 1)` times the sum of that of `Hh` and of
-`(r / ρ)^d ⨍_{B(c, r)} ‖Hw‖^γ`, with `d` the dimension, and
-`⨍_{B(c, r)} ‖Hh‖^γ ≤ 2^(γ - 1) (⨍_{B(c, r)} ‖H‖^γ + ⨍_{B(c, r)} ‖Hw‖^γ)`. -/
+/-- *Comparison of mean oscillations in $`L^{\gamma}` for a sum.* In a finite-dimensional real
+normed space with an additive Haar measure {lean}`μ`, let {lean}`H = Hh + Hw` almost everywhere on
+$`B(c, r)`, with {lean}`Hh` and {lean}`Hw` in $`L^{\gamma}(B(c, r))` and $`\gamma \ge 1`. Then for
+$`0 \le \rho \le r` the mean oscillation of {lean}`H` in $`L^{\gamma}` on $`B(c, \rho)` is at most
+$`2^{\gamma} 2^{\gamma - 1}` times the sum of that of {lean}`Hh` and of
+$`(r / \rho)^d \mathop{⨍}_{B(c, r)} \|\mathit{Hw}\|^{\gamma}`, with $`d` the dimension, and
+$`\mathop{⨍}_{B(c, r)} \|\mathit{Hh}\|^{\gamma} \le 2^{\gamma - 1} \left(\mathop{⨍}_{B(c, r)} \|H\|^{\gamma} + \mathop{⨍}_{B(c, r)} \|\mathit{Hw}\|^{\gamma}\right)`.
+-/
 theorem setAverage_norm_sub_setAverage_rpow_le_of_ae_eq_add {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y] {μ : Measure Y}
     [μ.IsAddHaarMeasure] {γ : ℝ} (hγ : 1 ≤ γ) {c : Y} {ρ r : ℝ} (hρ : 0 ≤ ρ) (hρr : ρ ≤ r)

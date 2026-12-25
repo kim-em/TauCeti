@@ -6,19 +6,24 @@ Authors: Codex
 module
 
 public import TauCeti.MeasureTheory.Group.Convolution.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations of convolution laws
 
-Translating two summands by `a` and `b` translates their convolution by `a + b`.
-Consequently, translating each of `n` summands by `a` translates the convolution power by
-`n • a`. These identities hold for measures on measurable commutative additive monoids,
-including measures of arbitrary total mass and the zeroth convolution power.
-For measurable distributive scalar multiplication, `Measure.convolutionPower_map_smul_add`
+Translating two summands by $`a` and $`b` translates their convolution by $`a + b`. Consequently,
+translating each of $`n` summands by $`a` translates the convolution power by $`n \cdot a`. These
+identities hold for measures on measurable commutative additive monoids, including measures of
+arbitrary total mass and the zeroth convolution power. For measurable distributive scalar
+multiplication,
+{forward (full := MeasureTheory.Measure.convolutionPower_map_smul_add)}`Measure.convolutionPower_map_smul_add`
 also transports a common scaling of the summands.
 
-Adding an independent `ν`-distributed summand to `f y`, with `y` drawn from `μ`, gives the
-convolution of the law of `f` with `ν`: `Measure.bind_map_add_eq_conv`.
+Adding an independent $`\nu`-distributed summand to $`f(y)`, with $`y` drawn from $`\mu`, gives the
+convolution of the law of $`f` with $`\nu`:
+{forward (full := MeasureTheory.Measure.bind_map_add_eq_conv)}`Measure.bind_map_add_eq_conv`.
 -/
 
 public section
@@ -40,8 +45,8 @@ theorem conv_map_add (μ ν : Measure α) [SFinite ν] (a b : α) :
   funext x
   simp [add_left_comm, add_comm]
 
-/-- Translating each summand translates an `n`-fold convolution by `n` times the offset.
-At `n = 0` both sides are the point mass at zero. -/
+/-- Translating each summand translates an {lean}`n`-fold convolution by {lean}`n` times the offset.
+At $`n = 0` both sides are the point mass at zero. -/
 theorem convolutionPower_map_add (μ : Measure α) [SFinite μ] (a : α) (n : ℕ) :
     (μ.map (a + ·)).convolutionPower n = (μ.convolutionPower n).map (n • a + ·) := by
   induction n with
@@ -67,8 +72,8 @@ section AddMonoid
 
 variable {M : Type*} [MeasurableSpace M] [AddMonoid M] [MeasurableAdd₂ M]
 
-/-- Drawing `y` from `μ` and then translating `ν` by `f y` gives the convolution of the
-pushforward `μ.map f` with `ν`. -/
+/-- Drawing $`y` from {lean}`μ` and then translating {lean}`ν` by $`f(y)` gives the convolution of
+the pushforward {lean}`μ.map f` with {lean}`ν`. -/
 theorem bind_map_add_eq_conv {β : Type*} [MeasurableSpace β] (μ : Measure β) (ν : Measure M)
     [SFinite ν] {f : β → M} (hf : Measurable f) :
     μ.bind (fun y ↦ ν.map (f y + ·)) = μ.map f ∗ ν := by

@@ -9,20 +9,25 @@ public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 import TauCeti.InformationTheory.KullbackLeibler.Basic
 import TauCeti.InformationTheory.KullbackLeibler.KLFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functional entropy as a relative entropy
 
-Under a probability measure `μ`, the entropy `Ent_μ(g) = ∫ g log g dμ - m log m`, `m = ∫ g dμ`,
-of an a.e. nonnegative function `g` with `g` and `g log g` integrable is `m` times the relative
-entropy of the probability measure `ν = (g / m) μ` with respect to `μ`. This is how statements
-about the entropy functional, such as its subadditivity on product spaces, become statements
-about relative entropies of marginals.
+Under a probability measure $`\mu`, the entropy
+$`\operatorname{Ent}_\mu(g) = \int g \log g \, d\mu - m \log m`, $`m = \int g \, d\mu`, of an a.e.
+nonnegative function $`g` with $`g` and $`g \log g` integrable is $`m` times the relative entropy of
+the probability measure $`\nu = (g / m) \mu` with respect to $`\mu`. This is how statements about
+the entropy functional, such as its subadditivity on product spaces, become statements about
+relative entropies of marginals.
 
 ## Main results
 
-* `MeasureTheory.Measure.entropy_eq_mul_toReal_klDiv`: `Ent_μ(g) = m · D(ν ‖ μ)` with
-  `ν = (g / m) μ`. For `m = 0` both sides are `0`.
+* {forward}`MeasureTheory.Measure.entropy_eq_mul_toReal_klDiv`:
+  $`\operatorname{Ent}_\mu(g) = m \cdot D(\nu \| \mu)` with $`\nu = (g / m) \mu`. For $`m = 0` both
+  sides are $`0`.
 
 ## References
 
@@ -36,10 +41,10 @@ open MeasureTheory InformationTheory Real
 
 namespace MeasureTheory.Measure
 
-/-- **Entropy is a relative entropy.** Under a probability measure `μ`, the entropy of an a.e.
-nonnegative function `g` with `g` and `g log g` integrable is `m · D(ν ‖ μ)`, where `m = ∫ g dμ`
-and `ν` is the measure with density `g / m` with respect to `μ`. For `m = 0` both sides are
-`0`. -/
+/-- *Entropy is a relative entropy.* Under a probability measure {lean}`μ`, the entropy of an a.e.
+nonnegative function {lean}`g` with {lean}`g` and $`g \log g` integrable is
+$`m \cdot D(\nu \| \mu)`, where $`m = \int g \, d\mu` and $`\nu` is the measure with density
+$`g / m` with respect to {lean}`μ`. For $`m = 0` both sides are $`0`. -/
 theorem entropy_eq_mul_toReal_klDiv {α : Type*} [MeasurableSpace α] (μ : Measure α)
     [IsProbabilityMeasure μ] {g : α → ℝ} (hg : 0 ≤ᵐ[μ] g) (hgi : Integrable g μ)
     (hlog : Integrable (fun x ↦ g x * log (g x)) μ) :

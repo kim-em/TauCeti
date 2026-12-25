@@ -13,10 +13,12 @@ import TauCeti.MeasureTheory.Integral.Bochner.Fintype
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Comparing entropy under finite probability measures
 
-The variational bound `MeasureTheory.Measure.entropy_le_integral_mul_log_sub` only requires
+The variational bound {name}`MeasureTheory.Measure.entropy_le_integral_mul_log_sub` only requires
 a nonnegative mean and a positive reference value. For almost everywhere nonnegative observables
 its integrand
 is nonnegative. Comparing those integrals bounds entropy under two probability measures by

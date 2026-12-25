@@ -13,52 +13,58 @@ import TauCeti.MeasureTheory.Covering.Vitali
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.MeasureTheory.Measure.Haar.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gehring's lemma
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, let `q > 1`
-and `b ≥ 0`. **Gehring's lemma** says that the reverse Hölder inequality
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, let
+$`q > 1` and $`b \ge 0`. *Gehring's lemma* says that the reverse Hölder inequality
 
-`⨍_{B(y, ρ)} g ^ q ≤ b (⨍_{B(y, 2ρ)} g) ^ q + ⨍_{B(y, 2ρ)} h ^ q`,
+$`-\!\!\!\!\!\!\int_{B(y, \rho)} g^q \le b \left(-\!\!\!\!\!\!\int_{B(y, 2\rho)} g\right)^q + -\!\!\!\!\!\!\int_{B(y, 2\rho)} h^q`,
 
-assumed on every ball with `B(y, 2ρ) ⊆ B(x₀, R)`, improves itself: for
-`0 < δ ≤ δ₀ = gehringGain d q b`, with `d` the dimension of `E`,
+assumed on every ball with $`B(y, 2\rho) \subseteq B(x_0, R)`, improves itself: for
+$`0 < \delta \le \delta_0 = \operatorname{gehringGain}(d, q, b)`, with $`d` the dimension of $`E`,
 
-`⨍_{B(x₀, R/2)} g ^ (q + δ) ≤ C ((⨍_{B(x₀, R)} g ^ q) ^ ((q + δ) / q) + ⨍_{B(x₀, R)} h ^ (q + δ))`
+$`-\!\!\!\!\!\!\int_{B(x_0, R/2)} g^{q + \delta} \le C \left(\left(-\!\!\!\!\!\!\int_{B(x_0, R)} g^q\right)^{(q + \delta) / q} + -\!\!\!\!\!\!\int_{B(x_0, R)} h^{q + \delta}\right)`
 
-(`TauCeti.exists_setLAverage_rpow_add_le`). The gain is explicit,
+({forward}`TauCeti.exists_setLAverage_rpow_add_le`). The gain is explicit,
 
-`gehringGain d q b = min 1 ((q - 1) (4 (b + 1))^(-q) / (4 · 4ᵈ (b + 1)))`
+$`\operatorname{gehringGain}(d, q, b) = \min\left(1, (q - 1) (4 (b + 1))^{-q} / (4 \cdot 4^d (b + 1))\right)`
 
-(`TauCeti.gehringGain`), and decreases as `b` grows. The gain `δ₀` and the constant `C` do not
-depend on `g`, `h`, the centre `x₀` or the radius `R`. No integrability of `g` or `h` is assumed,
-and the averages are extended-valued: when `g ^ q` and `h ^ (q + δ)` have finite integrals over
-`B(x₀, R)`, the right-hand side is finite, so `g` lies in `L^{q + δ}` of the half ball.
+({forward}`TauCeti.gehringGain`), and decreases as $`b` grows. The gain $`\delta_0` and the constant
+$`C` do not depend on $`g`, $`h`, the centre $`x_0` or the radius $`R`. No integrability of $`g` or
+$`h` is assumed, and the averages are extended-valued: when $`g^q` and $`h^{q + \delta}` have finite
+integrals over $`B(x_0, R)`, the right-hand side is finite, so $`g` lies in $`L^{q + \delta}` of the
+half ball.
 
 The lemma is the source of higher integrability in elliptic regularity. For a weak solution of a
 divergence-form equation with bounded measurable coefficients, Caccioppoli's inequality combined
-with the Sobolev–Poincaré inequality is a reverse Hölder inequality for a power of `‖∇u‖`, and
-Gehring's lemma then gives Meyers' estimate `∇u ∈ L^{2 + ε}_loc`.
+with the Sobolev–Poincaré inequality is a reverse Hölder inequality for a power of $`\|\nabla u\|`,
+and Gehring's lemma then gives Meyers' estimate $`\nabla u \in L^{2 + \varepsilon}_{\mathrm{loc}}`.
 
-The same conclusion for a reverse Hölder inequality between two exponents `s < p`, the form in
+The same conclusion for a reverse Hölder inequality between two exponents $`s < p`, the form in
 which it arises for gradients of weak solutions, is
-`TauCeti.exists_setLAverage_rpow_add_le_of_rpow`.
+{forward}`TauCeti.exists_setLAverage_rpow_add_le_of_rpow`.
 
 ## The argument
 
-* `setLIntegral_indicator_rpow_le`: the level-set estimate. For every height `t` above a threshold,
-  the part of `g ^ q` above `t` on `B(x₀, r)` is bounded by `t ^ (q - 1)` times the part of `g`
-  above `ε t` on `B(x₀, s)`, plus the part of `h ^ q` above `ε t`. Almost every point where
-  `g > t` is the centre of a stopping ball on which the average of `g ^ q` crosses `t ^ q`; the
-  reverse Hölder inequality on such a ball and a disjoint Vitali subfamily give the bound.
-* `setLIntegral_mul_min_rpow_le`: integrating the level-set estimate against `δ t ^ (δ - 1)` with
-  the layer-cake formula bounds `∫_{B(x₀, r)} g ^ q min(g, k) ^ δ` by a small multiple of the
-  same quantity on `B(x₀, s)`, plus terms that blow up only like a power of `(s - r)⁻¹`. The
-  truncated layer-cake bounds for the three terms of the level-set estimate are proved first.
-* The absorption lemma over the radii `R / 2 ≤ r < s ≤ R`
-  (`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`) removes the small multiple; the truncation
-  at `k` keeps every quantity finite, and monotone convergence lets `k → ∞`.
+* {forward}`TauCeti.setLIntegral_indicator_rpow_le`: the level-set estimate. For every height $`t`
+  above a threshold, the part of $`g^q` above $`t` on $`B(x_0, r)` is bounded by $`t^{q - 1}` times
+  the part of $`g` above $`\varepsilon t` on $`B(x_0, s)`, plus the part of $`h^q` above
+  $`\varepsilon t`. Almost every point where $`g > t` is the centre of a stopping ball on which the
+  average of $`g^q` crosses $`t^q`; the reverse Hölder inequality on such a ball and a disjoint
+  Vitali subfamily give the bound.
+* {forward}`TauCeti.setLIntegral_mul_min_rpow_le`: integrating the level-set estimate against
+  $`\delta t^{\delta - 1}` with the layer-cake formula bounds
+  $`\int_{B(x_0, r)} g^q \min(g, k)^{\delta}` by a small multiple of the same quantity on
+  $`B(x_0, s)`, plus terms that blow up only like a power of $`(s - r)^{-1}`. The truncated
+  layer-cake bounds for the three terms of the level-set estimate are proved first.
+* The absorption lemma over the radii $`R / 2 \le r < s \le R`
+  ({name}`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`) removes the small multiple; the
+  truncation at $`k` keeps every quantity finite, and monotone convergence lets $`k \to \infty`.
 
 This is the classical scheme of Gehring and of Giaquinta–Modica: a level-set estimate integrated
 against a power of the height, followed by absorption. Stopping balls and the Vitali covering
@@ -66,10 +72,10 @@ lemma replace the Calderón–Zygmund cubes of the textbook proofs.
 
 ## References
 
-* F. W. Gehring, *The `Lᵖ`-integrability of the partial derivatives of a quasiconformal mapping*,
-  Acta Math. **130** (1973), 265–277, Lemma 3.
+* F. W. Gehring, _The $`L^p`-integrability of the partial derivatives of a quasiconformal mapping_,
+  Acta Math. *130* (1973), 265–277, Lemma 3.
 * M. Giaquinta, G. Modica, *Regularity results for some classes of higher order nonlinear elliptic
-  systems*, J. Reine Angew. Math. **311/312** (1979), 145–169.
+  systems*, J. Reine Angew. Math. *311/312* (1979), 145–169.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 6.4, Theorem 6.38.
 -/
@@ -83,8 +89,8 @@ open scoped ENNReal NNReal Topology
 
 namespace ENNReal
 
-/-- Truncating `a / ε` at `k` costs at most the factor `ε⁻¹` compared with truncating `a`, when
-`ε ≤ 1`. -/
+/-- Truncating $`a / \varepsilon` at {lean}`k` costs at most the factor $`\varepsilon^{-1}` compared
+with truncating {lean}`a`, when $`\varepsilon \le 1`. -/
 private theorem min_mul_inv_rpow_le (a k : ℝ≥0∞) {ε : ℝ≥0∞} (hε1 : ε ≤ 1) {p : ℝ} (hp : 0 ≤ p) :
     min (a * ε⁻¹) k ^ p ≤ ε⁻¹ ^ p * min a k ^ p := by
   rw [← ENNReal.mul_rpow_of_nonneg _ _ hp]
@@ -96,7 +102,8 @@ private theorem min_mul_inv_rpow_le (a k : ℝ≥0∞) {ε : ℝ≥0∞} (hε1 :
   · rw [min_eq_right hak]
     exact (min_le_right _ _).trans (le_mul_of_one_le_left zero_le h1)
 
-/-- For `q ≥ 1` and `δ ≥ 0`, `a · min(a, k) ^ (q + δ - 1) ≤ a ^ q · min(a, k) ^ δ`. -/
+/-- For $`q \ge 1` and $`\delta \ge 0`,
+$`a \cdot \min(a, k)^{q + \delta - 1} \le a^q \cdot \min(a, k)^{\delta}`. -/
 private theorem mul_min_rpow_le (a k : ℝ≥0∞) {q δ : ℝ} (hq : 1 ≤ q) (hδ : 0 ≤ δ) :
     a * min a k ^ (q + δ - 1) ≤ a ^ q * min a k ^ δ := by
   have hq1 : 0 ≤ q - 1 := by linarith
@@ -118,8 +125,9 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The layer cake formula for a constant height `t₀`, truncated at `k`: integrating
-`δ t ^ (δ - 1)` over `0 < t < min(t₀, k)` gives at most `t₀ ^ δ` times the total mass `m univ`. -/
+/-- The layer cake formula for a constant height {lean}`t₀`, truncated at {lean}`k`: integrating
+$`\delta t^{\delta - 1}` over $`0 < t < \min(t_0, k)` gives at most $`t_0^{\delta}` times the total
+mass {lean}`m univ`. -/
 private theorem ofReal_mul_setLIntegral_measure_lt_const_le (m : Measure α) {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
     (k : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     ENNReal.ofReal δ * ∫⁻ t in Ioo 0 (k : ℝ),
@@ -130,9 +138,10 @@ private theorem ofReal_mul_setLIntegral_measure_lt_const_le (m : Measure α) {t�
   rw [← ENNReal.ofReal_rpow_of_nonneg ht₀ hδ.le]
   exact ENNReal.rpow_le_rpow (min_le_left _ _) hδ.le
 
-/-- The layer cake formula for `g / ε` with respect to the weight `g`, truncated at `k`:
-integrating `δ t ^ (q + δ - 2)` against the distribution function of `g / ε` gives at most
-`δ / (q + δ - 1) · ε ^ (1 - q - δ)` times `∫ g ^ q min(g, k) ^ δ`. -/
+/-- The layer cake formula for $`g / \varepsilon` with respect to the weight {lean}`g`, truncated at
+{lean}`k`: integrating $`\delta t^{q + \delta - 2}` against the distribution function of
+$`g / \varepsilon` gives at most $`\delta / (q + \delta - 1) \cdot \varepsilon^{1 - q - \delta}`
+times $`\int g^q \min(g, k)^{\delta}`. -/
 private theorem ofReal_mul_setLIntegral_withDensity_lt_le (m : Measure α) {g : α → ℝ≥0∞}
     (hg : Measurable g) {ε : ℝ≥0∞} (hε0 : ε ≠ 0) (hε1 : ε ≤ 1) (k : ℝ≥0) {q δ : ℝ}
     (hq : 1 ≤ q) (hδ : 0 < δ) :
@@ -179,9 +188,9 @@ private theorem ofReal_mul_setLIntegral_withDensity_lt_le (m : Measure α) {g : 
           _ ≤ _ := mul_le_mul_right (ENNReal.mul_min_rpow_le _ _ hq hδ.le) _
     _ = _ := by ring
 
-/-- The layer cake formula for `h / ε` with respect to the weight `h ^ q`, truncated at `k`:
-integrating `δ t ^ (δ - 1)` against its distribution function gives at most
-`ε ^ (-δ) ∫ h ^ (q + δ)`. -/
+/-- The layer cake formula for $`h / \varepsilon` with respect to the weight $`h^q`, truncated at
+{lean}`k`: integrating $`\delta t^{\delta - 1}` against its distribution function gives at most
+$`\varepsilon^{-\delta} \int h^{q + \delta}`. -/
 private theorem ofReal_mul_setLIntegral_withDensity_rpow_lt_le (m : Measure α) {h : α → ℝ≥0∞}
     (hh : Measurable h) {ε : ℝ≥0∞} (hε0 : ε ≠ 0) (k : ℝ≥0) {q δ : ℝ} (hq : 0 ≤ q) (hδ : 0 < δ) :
     ENNReal.ofReal δ * ∫⁻ t in Ioo 0 (k : ℝ), m.withDensity (fun x => h x ^ q)
@@ -208,31 +217,33 @@ namespace TauCeti
 
 /-! ### The gain -/
 
-/-- **The gain in Gehring's lemma**, explicit in the dimension `d`, the exponent `q` and the
-reverse Hölder constant `b`:
+/-- *The gain in Gehring's lemma*, explicit in the dimension {lean}`d`, the exponent {lean}`q` and
+the reverse Hölder constant {lean}`b`:
 
-`gehringGain d q b = min 1 ((q - 1) (4 (b + 1))^(-q) / (4 · 4ᵈ (b + 1)))`.
+$`\operatorname{gehringGain}(d, q, b) = \min\left(1, (q - 1) (4 (b + 1))^{-q} / (4 \cdot 4^d (b + 1))\right)`.
 
-For `q > 1` and `b ≥ 0`, Gehring's lemma (`TauCeti.exists_setLAverage_rpow_add_le`) improves the
-reverse Hölder inequality with constant `b` in a space of dimension `d` from `L^q` to `L^{q + δ}`
-for every `0 < δ ≤ gehringGain d q b`. The gain is positive (`TauCeti.gehringGain_pos`) and
-decreases as `b` grows (`TauCeti.gehringGain_antitoneOn`). It is a lower bound for the optimal
-gain, which is itself at most `q 4ᵈ / (b - 4ᵈ)` for `b > 4ᵈ`
-(`TauCeti.lt_div_sub_of_forall_setLAverage_rpow_add_le`). -/
+For $`q > 1` and $`b \ge 0`, Gehring's lemma ({forward}`TauCeti.exists_setLAverage_rpow_add_le`)
+improves the reverse Hölder inequality with constant {lean}`b` in a space of dimension {lean}`d`
+from $`L^q` to $`L^{q + \delta}` for every $`0 < \delta \le \operatorname{gehringGain}(d, q, b)`.
+The gain is positive ({forward}`TauCeti.gehringGain_pos`) and decreases as {lean}`b` grows
+({forward}`TauCeti.gehringGain_antitoneOn`). It is a lower bound for the optimal gain, which is
+itself at most $`q 4^d / (b - 4^d)` for $`b > 4^d`
+({name (scope := "TauCeti.MeasureTheory.Integral.Gehring.Sharpness")}`TauCeti.lt_div_sub_of_forall_setLAverage_rpow_add_le`).
+-/
 noncomputable def gehringGain (d : ℕ) (q b : ℝ) : ℝ :=
   min 1 ((q - 1) * (4 * (b + 1))⁻¹ ^ q / (4 * 4 ^ d * (b + 1)))
 
-/-- The defining formula of `TauCeti.gehringGain`. -/
+/-- The defining formula of {name}`TauCeti.gehringGain`. -/
 theorem gehringGain_def (d : ℕ) (q b : ℝ) :
     gehringGain d q b = min 1 ((q - 1) * (4 * (b + 1))⁻¹ ^ q / (4 * 4 ^ d * (b + 1))) :=
   (rfl)
 
-/-- The gain in Gehring's lemma is at most `1`. -/
+/-- The gain in Gehring's lemma is at most $`1`. -/
 theorem gehringGain_le_one (d : ℕ) (q b : ℝ) : gehringGain d q b ≤ 1 := by
   rw [gehringGain_def]
   exact min_le_left _ _
 
-/-- The gain in Gehring's lemma is positive for `q > 1` and `b > -1`. -/
+/-- The gain in Gehring's lemma is positive for $`q > 1` and $`b > -1`. -/
 theorem gehringGain_pos (d : ℕ) {q b : ℝ} (hq : 1 < q) (hb : -1 < b) : 0 < gehringGain d q b := by
   have : 0 < b + 1 := by linarith
   have : 0 < q - 1 := sub_pos.2 hq
@@ -254,8 +265,9 @@ section General
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- Splitting an integral at a height: if `F ≤ c'` wherever `f ≤ c`, the integral of `F` over `B`
-is at most the part of `F` where `f > c`, plus `c'` times the measure of `B`. -/
+/-- Splitting an integral at a height: if $`F \le c'` wherever $`f \le c`, the integral of {lean}`F`
+over {lean}`B` is at most the part of {lean}`F` where $`f > c`, plus {lean}`c'` times the measure of
+{lean}`B`. -/
 private theorem setLIntegral_le_indicator_add {μ : Measure α} (B : Set α) {f F : α → ℝ≥0∞}
     {c c' : ℝ≥0∞} (hF : ∀ x, f x ≤ c → F x ≤ c') :
     ∫⁻ x in B, F x ∂μ ≤ ∫⁻ x in B, {x | c < f x}.indicator F x ∂μ + c' * μ B := by
@@ -267,10 +279,11 @@ private theorem setLIntegral_le_indicator_add {μ : Measure α} (B : Set α) {f 
   · rw [indicator_of_notMem hx, zero_add]
     exact hF x (not_lt.1 hx)
 
-/-- **The estimate on a stopping set.** Let `q > 1` and let `B'` have finite measure. Suppose the
-average of `g ^ q` over a set `B` is at least `t ^ q`, its average over `B'` is at most `t ^ q`,
-and the reverse Hölder inequality holds from `B` to `B'`. If `b ε + ε ^ q ≤ 1 / 2`, the measure of
-`B'` is controlled by the parts of `g` and `h ^ q` on `B'` above the height `ε t`. -/
+/-- *The estimate on a stopping set.* Let $`q > 1` and let {lean}`B'` have finite measure. Suppose
+the average of $`g^q` over a set {lean}`B` is at least $`t^q`, its average over {lean}`B'` is at
+most $`t^q`, and the reverse Hölder inequality holds from {lean}`B` to {lean}`B'`. If
+$`b \varepsilon + \varepsilon^q \le 1 / 2`, the measure of {lean}`B'` is controlled by the parts of
+{lean}`g` and $`h^q` on {lean}`B'` above the height $`\varepsilon t`. -/
 private theorem measure_mul_rpow_le_of_le_setLAverage {μ : Measure α} {q : ℝ} (hq : 1 < q)
     {b ε : ℝ≥0∞} (hε : b * ε + ε ^ q ≤ 2⁻¹) {g h : α → ℝ≥0∞} {B B' : Set α}
     (hB' : μ B' ≠ ∞) {t : ℝ≥0∞} (ht : t ≠ ∞)
@@ -328,11 +341,12 @@ private theorem measure_mul_rpow_le_of_le_setLAverage {μ : Measure α} {q : ℝ
           ENNReal.ofNat_ne_top, one_mul]
     _ ≤ 2 * (b * t ^ (q - 1) * G + H) := by gcongr
 
-/-- The arithmetic of the thresholds in Gehring's lemma. For `q > 1`, `b ≥ 0` and a dimension `d`
-there is a height ratio `ε ∈ (0, 1]` with `b ε + ε ^ q ≤ 1 / 2` such that for
-`0 < δ ≤ gehringGain d q b` the absorption coefficient
-`2 · 4 ^ d · b · δ / (q + δ - 1) · ε ^ (1 - q - δ)` is at most `1 / 2`. The height ratio is
-`ε = (4 (b + 1))⁻¹`. -/
+/-- The arithmetic of the thresholds in Gehring's lemma. For $`q > 1`, $`b \ge 0` and a dimension
+{lean}`d` there is a height ratio $`\varepsilon \in (0, 1]` with
+$`b \varepsilon + \varepsilon^q \le 1 / 2` such that for
+$`0 < \delta \le \operatorname{gehringGain}(d, q, b)` the absorption coefficient
+$`2 \cdot 4^d \cdot b \cdot \delta / (q + \delta - 1) \cdot \varepsilon^{1 - q - \delta}` is at most
+$`1 / 2`. The height ratio is $`\varepsilon = (4 (b + 1))^{-1}`. -/
 private theorem exists_gehring_constants {q : ℝ} (hq : 1 < q) (b : ℝ≥0) (d : ℕ) :
     ∃ ε : ℝ≥0∞, ε ≠ 0 ∧ ε ≤ 1 ∧ (b : ℝ≥0∞) * ε + ε ^ q ≤ 2⁻¹ ∧
       ∀ δ, 0 < δ → δ ≤ gehringGain d q b →
@@ -387,8 +401,8 @@ private theorem exists_gehring_constants {q : ℝ} (hq : 1 < q) (b : ℝ≥0) (d
     ← ENNReal.ofReal_rpow_of_pos, ENNReal.ofReal_inv_of_pos, ENNReal.ofReal_ofNat] at h
   simpa only [mul_assoc] using h
 
-/-- `t₀ ^ δ` for the threshold `t₀ = ((16 R / u) ^ d a) ^ (1 / q)` of Gehring's lemma, written as a
-power of the gap `u`. -/
+/-- $`t_0^{\delta}` for the threshold $`t_0 = ((16 R / u)^d a)^{1 / q}` of Gehring's lemma, written
+as a power of the gap {lean}`u`. -/
 private theorem rpow_inv_rpow_eq {d : ℕ} {q δ R a u : ℝ} (hR : 0 ≤ R) (ha : 0 ≤ a) (hu : 0 < u) :
     (((16 * R / u) ^ d * a) ^ q⁻¹) ^ δ =
       (16 * R) ^ (d * δ / q) * a ^ (δ / q) * u ^ (-(d * δ / q)) := by
@@ -397,9 +411,10 @@ private theorem rpow_inv_rpow_eq {d : ℕ} {q δ R a u : ℝ} (hR : 0 ≤ R) (ha
     ← Real.rpow_mul h16, Real.div_rpow (by positivity) hu.le, Real.rpow_neg hu.le]
   field_simp
 
-/-- **Choosing a stopping radius.** Suppose `c < A ρ` for some `0 < ρ ≤ ρm`, while `A ρ ≤ c` for
-every `ρm < ρ ≤ ρM`. Then some `0 < ρ ≤ ρm` with `c < A ρ` has `A ρ' ≤ c` for every
-`2 ρ ≤ ρ' ≤ ρM`: take `ρ` above half the supremum of the radii with `c < A ρ`. -/
+/-- *Choosing a stopping radius.* Suppose $`c < A \rho` for some $`0 < \rho \le \rho_m`, while
+$`A \rho \le c` for every $`\rho_m < \rho \le \rho_M`. Then some $`0 < \rho \le \rho_m` with
+$`c < A \rho` has $`A \rho' \le c` for every $`2 \rho \le \rho' \le \rho_M`: take $`\rho` above half
+the supremum of the radii with $`c < A \rho`. -/
 private theorem exists_stopping_radius {γ : Type*} [LinearOrder γ] {A : ℝ → γ} {c : γ}
     {ρm ρM : ℝ} (hne : ∃ ρ, 0 < ρ ∧ ρ ≤ ρm ∧ c < A ρ)
     (hlarge : ∀ ρ, ρm < ρ → ρ ≤ ρM → A ρ ≤ c) :
@@ -416,8 +431,8 @@ private theorem exists_stopping_radius {γ : Type*} [LinearOrder γ] {A : ℝ �
     exact (not_lt.2 h1) (hmax ρ' ⟨by linarith [hρS.1], h3, not_le.1 hcon⟩)
   · exact hlarge ρ' h3 h2
 
-/-- Truncating at `k` bounds `∫_A g ^ q min(g, k) ^ δ` by `k ^ δ ∫_B g ^ q` for `A ⊆ B`; in
-particular the truncated integrals are finite when `∫_B g ^ q` is. -/
+/-- Truncating at {lean}`k` bounds $`\int_A g^q \min(g, k)^{\delta}` by $`k^{\delta} \int_B g^q` for
+$`A \subseteq B`; in particular the truncated integrals are finite when $`\int_B g^q` is. -/
 private theorem setLIntegral_mul_min_rpow_le_of_subset {μ : Measure α} {g : α → ℝ≥0∞} {q δ : ℝ}
     (hδ : 0 ≤ δ) (k : ℝ≥0) {A B : Set α} (hAB : A ⊆ B) :
     ∫⁻ x in A, g x ^ q * min (g x) k ^ δ ∂μ ≤ (k : ℝ≥0∞) ^ δ * ∫⁻ x in B, g x ^ q ∂μ := by
@@ -436,11 +451,11 @@ section Euclidean
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The level-set estimate behind Gehring's lemma.** Let `r < s ≤ R` and let `g` satisfy
-the reverse Hölder inequality on every ball `B(y, ρ)` with `B(y, 2ρ) ⊆ B(x₀, R)`. At every height
-`t` whose `q`-th power dominates `(16 R / (s - r)) ^ dim E` times the average of `g ^ q` over
-`B(x₀, R)`, the part of `g ^ q` on `B(x₀, r)` above `t` is controlled on `B(x₀, s)` by the parts
-of `g` and `h ^ q` above `ε t`. -/
+/-- *The level-set estimate behind Gehring's lemma.* Let $`r < s \le R` and let {lean}`g` satisfy
+the reverse Hölder inequality on every ball $`B(y, \rho)` with $`B(y, 2\rho) \subseteq B(x_0, R)`.
+At every height {lean}`t` whose {lean}`q`-th power dominates $`(16 R / (s - r))^{\dim E}` times the
+average of $`g^q` over $`B(x_0, R)`, the part of $`g^q` on $`B(x_0, r)` above {lean}`t` is
+controlled on $`B(x_0, s)` by the parts of {lean}`g` and $`h^q` above $`\varepsilon t`. -/
 private theorem setLIntegral_indicator_rpow_le {q : ℝ} (hq : 1 < q) {b ε : ℝ≥0∞}
     (hε : b * ε + ε ^ q ≤ 2⁻¹) {g h : E → ℝ≥0∞} (hg : Measurable g) {x₀ : E} {R r s : ℝ}
     (hrs : r < s) (hsR : s ≤ R) (hfin : ∫⁻ x in ball x₀ R, g x ^ q ∂μ ≠ ∞)
@@ -558,9 +573,10 @@ private theorem setLIntegral_indicator_rpow_le {q : ℝ} (hq : 1 < q) {b ε : �
     _ ≤ ∫⁻ x, U.indicator G x ∂μ := setLIntegral_le_lintegral _ _
     _ = ∫⁻ x in U, G x ∂μ := lintegral_indicator hUm _
 
-/-- **The integrated level-set estimate.** Integrating `setLIntegral_indicator_rpow_le` against
-`δ t ^ (δ - 1)` over the heights `0 < t < k` bounds the truncated integral
-`Φ(r) = ∫_{B(x₀, r)} g ^ q min(g, k) ^ δ` by a small multiple of `Φ(s)`, for `δ` small. -/
+/-- *The integrated level-set estimate.* Integrating {name}`setLIntegral_indicator_rpow_le` against
+$`\delta t^{\delta - 1}` over the heights $`0 < t < k` bounds the truncated integral
+$`\Phi(r) = \int_{B(x_0, r)} g^q \min(g, k)^{\delta}` by a small multiple of $`\Phi(s)`, for
+{lean}`δ` small. -/
 private theorem setLIntegral_mul_min_rpow_le {q : ℝ} (hq : 1 < q) {b ε : ℝ≥0∞}
     (hε : b * ε + ε ^ q ≤ 2⁻¹) (hε0 : ε ≠ 0) (hε1 : ε ≤ 1) {g h : E → ℝ≥0∞} (hg : Measurable g)
     (hh : Measurable h) {x₀ : E} {R r s : ℝ} (hrs : r < s) (hsR : s ≤ R)
@@ -666,15 +682,15 @@ private theorem setLIntegral_mul_min_rpow_le {q : ℝ} (hq : 1 < q) {b ε : ℝ�
     _ ≤ _ := add_le_add hIA (mul_le_mul_right (add_le_add
         ((mul_le_mul_right hIB b).trans_eq (by ring)) hIC) _)
 
-/-- **The step inequality in real form.** For `r < s ≤ R`, the truncated integrals
-`Φ(ρ) = ∫_{B(x₀, ρ)} g ^ q min(g, k) ^ δ` satisfy
+/-- *The step inequality in real form.* For $`r < s \le R`, the truncated integrals
+$`\Phi(\rho) = \int_{B(x_0, \rho)} g^q \min(g, k)^{\delta}` satisfy
 
-`Φ(r) ≤ θ Φ(s) + (16 R) ^ β a ^ (δ / q) (∫_{B(x₀, R)} g ^ q) (s - r) ^ (-β) + K ε⁻¹ ^ δ I`,
+$`\Phi(r) \le \theta \Phi(s) + (16 R)^{\beta} a^{\delta / q} (\int_{B(x_0, R)} g^q) (s - r)^{-\beta} + K {\varepsilon^{-1}}^{\delta} I`,
 
-with `I = ∫_{B(x₀, R)} h ^ (q + δ)`, where `θ` is the coefficient of
-`setLIntegral_mul_min_rpow_le`, `K = 2 · 4 ^ dim E`, `a` is the average of `g ^ q` over
-`B(x₀, R)` and `β = dim E · δ / q`. This is the hypothesis of the absorption lemma
-`exists_le_mul_mul_rpow_add_of_le_mul_add`. -/
+with $`I = \int_{B(x_0, R)} h^{q + \delta}`, where $`\theta` is the coefficient of
+{name}`setLIntegral_mul_min_rpow_le`, $`K = 2 \cdot 4^{\dim E}`, $`a` is the average of $`g^q` over
+$`B(x_0, R)` and $`\beta = \dim E \cdot \delta / q`. This is the hypothesis of the absorption lemma
+{name}`exists_le_mul_mul_rpow_add_of_le_mul_add`. -/
 private theorem toReal_setLIntegral_mul_min_rpow_le {q : ℝ} (hq : 1 < q) {b ε : ℝ≥0∞}
     (hb : b ≠ ∞) (hε : b * ε + ε ^ q ≤ 2⁻¹) (hε0 : ε ≠ 0) (hε1 : ε ≤ 1) {g h : E → ℝ≥0∞}
     (hg : Measurable g) (hh : Measurable h) {x₀ : E} {R r s : ℝ} (hR : 0 < R) (hrs : r < s)
@@ -738,12 +754,13 @@ private theorem toReal_setLIntegral_mul_min_rpow_le {q : ℝ} (hq : 1 < q) {b ε
   rw [rpow_inv_rpow_eq hR.le ENNReal.toReal_nonneg hu] at this
   linarith
 
-/-- **From the absorbed estimate to averages.** Suppose the integral of `g ^ (q + δ)` over
-`B(x₀, R / 2)` is at most the output
-`C₀ ((16 R) ^ β a ^ (δ / q) ∫_{B(x₀, R)} g ^ q · (R / 2) ^ (-β) + K ∫_{B(x₀, R)} h ^ (q + δ))`
-of the absorption lemma, where `a` is the average of `g ^ q` over `B(x₀, R)` and
-`β = dim E · δ / q`. Dividing by the measure of the half ball, which is `2 ^ (-dim E)` times that
-of `B(x₀, R)`, gives Gehring's estimate with the constant `C₀ 2 ^ dim E (32 ^ β + K)`. -/
+/-- *From the absorbed estimate to averages.* Suppose the integral of $`g^{q + \delta}` over
+$`B(x_0, R / 2)` is at most the output
+$`C_0 ((16 R)^{\beta} a^{\delta / q} \int_{B(x_0, R)} g^q \cdot (R / 2)^{-\beta} + K \int_{B(x_0, R)} h^{q + \delta})`
+of the absorption lemma, where $`a` is the average of $`g^q` over $`B(x_0, R)` and
+$`\beta = \dim E \cdot \delta / q`. Dividing by the measure of the half ball, which is
+$`2^{-\dim E}` times that of $`B(x_0, R)`, gives Gehring's estimate with the constant
+$`C_0 2^{\dim E} (32^{\beta} + K)`. -/
 private theorem setLAverage_rpow_add_le_of_setLIntegral_le {q δ : ℝ} (hq : 0 < q) (hδ : 0 < δ)
     {C₀ K : ℝ} (hC₀ : 0 ≤ C₀) (hK : 0 ≤ K) {g h : E → ℝ≥0∞} {x₀ : E} {R : ℝ} (hR : 0 < R)
     (hIg : ∫⁻ x in ball x₀ R, g x ^ q ∂μ ≠ ∞) (hIh : ∫⁻ x in ball x₀ R, h x ^ (q + δ) ∂μ ≠ ∞)
@@ -814,7 +831,7 @@ private theorem setLAverage_rpow_add_le_of_setLIntegral_le {q δ : ℝ} (hq : 0 
         have : 0 ≤ 2 ^ d * K * mr * P + 32 ^ β * Ihr := by positivity
         linarith
 
-/-- Gehring's lemma for measurable functions; see `exists_setLAverage_rpow_add_le`. -/
+/-- Gehring's lemma for measurable functions; see {forward}`exists_setLAverage_rpow_add_le`. -/
 private theorem exists_setLAverage_rpow_add_le_of_measurable {q δ : ℝ} (hq : 1 < q) (b : ℝ≥0)
     (hδ : 0 < δ) (hδb : δ ≤ gehringGain (finrank ℝ E) q b) :
     ∃ C : ℝ≥0, ∀ {g h : E → ℝ≥0∞} {x₀ : E} {R : ℝ},
@@ -882,20 +899,21 @@ private theorem exists_setLAverage_rpow_add_le_of_measurable {q δ : ℝ} (hq : 
   exact setLAverage_rpow_add_le_of_setLIntegral_le hq0 hδ hC₀pos.le hKh hR hIg hIh
     (le_of_tendsto' hlim hk)
 
-/-- **Gehring's lemma.** Let `q > 1` and `b ≥ 0`. For every `0 < δ ≤ gehringGain d q b`, where `d`
-is the dimension of `E`, there is a constant `C`, independent of the functions, the centre and the
-radius, with the following property. Let `g` and `h` be nonnegative and a.e. measurable on a ball
-`B(x₀, R)`, and suppose that `g` satisfies the reverse Hölder inequality
+/-- *Gehring's lemma.* Let $`q > 1` and $`b \ge 0`. For every
+$`0 < \delta \le \operatorname{gehringGain}(d, q, b)`, where $`d` is the dimension of {lean}`E`,
+there is a constant $`C`, independent of the functions, the centre and the radius, with the
+following property. Let $`g` and $`h` be nonnegative and a.e. measurable on a ball $`B(x_0, R)`, and
+suppose that $`g` satisfies the reverse Hölder inequality
 
-`⨍_{B(y, ρ)} g ^ q ≤ b (⨍_{B(y, 2ρ)} g) ^ q + ⨍_{B(y, 2ρ)} h ^ q`
+$`-\!\!\!\!\!\!\int_{B(y, \rho)} g^q \le b \left(-\!\!\!\!\!\!\int_{B(y, 2\rho)} g\right)^q + -\!\!\!\!\!\!\int_{B(y, 2\rho)} h^q`
 
-on every ball with `B(y, 2ρ) ⊆ B(x₀, R)`. Then
+on every ball with $`B(y, 2\rho) \subseteq B(x_0, R)`. Then
 
-`⨍_{B(x₀, R/2)} g ^ (q + δ) ≤ C ((⨍_{B(x₀, R)} g ^ q) ^ ((q + δ) / q) + ⨍_{B(x₀, R)} h ^ (q + δ))`.
+$`-\!\!\!\!\!\!\int_{B(x_0, R/2)} g^{q + \delta} \le C \left(\left(-\!\!\!\!\!\!\int_{B(x_0, R)} g^q\right)^{(q + \delta) / q} + -\!\!\!\!\!\!\int_{B(x_0, R)} h^{q + \delta}\right)`.
 
-No integrability is assumed and the averages are extended-valued. If the integrals of `g ^ q` and
-`h ^ (q + δ)` over `B(x₀, R)` are finite, the right-hand side is finite, so `g` is integrable to the
-higher power `q + δ` on the half ball; otherwise the right-hand side is infinite. -/
+No integrability is assumed and the averages are extended-valued. If the integrals of $`g^q` and
+$`h^{q + \delta}` over $`B(x_0, R)` are finite, the right-hand side is finite, so $`g` is integrable
+to the higher power $`q + \delta` on the half ball; otherwise the right-hand side is infinite. -/
 theorem exists_setLAverage_rpow_add_le {q δ : ℝ} (hq : 1 < q) (b : ℝ≥0) (hδ : 0 < δ)
     (hδb : δ ≤ gehringGain (finrank ℝ E) q b) :
     ∃ C : ℝ≥0, ∀ {g h : E → ℝ≥0∞} {x₀ : E} {R : ℝ},
@@ -927,19 +945,19 @@ theorem exists_setLAverage_rpow_add_le {q δ : ℝ} (hq : 1 < q) (b : ℝ≥0) (
   rwa [← hav (ball_subset_ball (by linarith)) (hgp (q + δ)), ← hav subset_rfl (hgp q),
     ← hav subset_rfl (hhp (q + δ))] at key
 
-/-- **Gehring's lemma for a reverse Hölder inequality between two exponents.** Let `0 < s < p`
-and `b ≥ 0`. For every `0 < ε ≤ s · gehringGain d (p / s) b`, where `d` is the dimension of `E`,
-there is a constant `C`, independent of the functions, the centre and the radius, with the
-following property. Let `f`
-and `φ` be nonnegative and a.e. measurable on `B(x₀, R)`, and suppose that
+/-- *Gehring's lemma for a reverse Hölder inequality between two exponents.* Let $`0 < s < p` and
+$`b \ge 0`. For every $`0 < \varepsilon \le s \cdot \operatorname{gehringGain}(d, p / s, b)`, where
+$`d` is the dimension of {lean}`E`, there is a constant $`C`, independent of the functions, the
+centre and the radius, with the following property. Let $`f` and $`\varphi` be nonnegative and a.e.
+measurable on $`B(x_0, R)`, and suppose that
 
-`⨍_{B(y, ρ)} f ^ p ≤ b (⨍_{B(y, 2ρ)} f ^ s) ^ (p/s) + b ⨍_{B(y, 2ρ)} φ ^ p`
+$`-\!\!\!\!\!\!\int_{B(y, \rho)} f^p \le b \left(-\!\!\!\!\!\!\int_{B(y, 2\rho)} f^s\right)^{p/s} + b -\!\!\!\!\!\!\int_{B(y, 2\rho)} \varphi^p`
 
-on every ball with `B(y, 2ρ) ⊆ B(x₀, R)`. Then
+on every ball with $`B(y, 2\rho) \subseteq B(x_0, R)`. Then
 
-`⨍_{B(x₀, R/2)} f ^ (p + ε) ≤ C ((⨍_{B(x₀, R)} f ^ p) ^ ((p + ε)/p) + ⨍_{B(x₀, R)} φ ^ (p + ε))`.
+$`-\!\!\!\!\!\!\int_{B(x_0, R/2)} f^{p + \varepsilon} \le C \left(\left(-\!\!\!\!\!\!\int_{B(x_0, R)} f^p\right)^{(p + \varepsilon)/p} + -\!\!\!\!\!\!\int_{B(x_0, R)} \varphi^{p + \varepsilon}\right)`.
 
-This is `TauCeti.exists_setLAverage_rpow_add_le` for `f ^ s` at the exponent `p/s > 1`. -/
+This is {name}`TauCeti.exists_setLAverage_rpow_add_le` for $`f^s` at the exponent $`p/s > 1`. -/
 theorem exists_setLAverage_rpow_add_le_of_rpow {s p ε : ℝ} (hs : 0 < s) (hsp : s < p) (b : ℝ≥0)
     (hε : 0 < ε) (hεb : ε ≤ s * gehringGain (finrank ℝ E) (p / s) b) :
     ∃ C : ℝ≥0, ∀ {f φ : E → ℝ≥0∞} {x₀ : E} {R : ℝ},

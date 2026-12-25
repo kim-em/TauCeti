@@ -16,96 +16,111 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of improper tail integrals
 
-For an integrable function `f` on `(a, ∞)`, its tail integral `t ↦ ∫ s in Ioi t, f s`
-has strict derivative `-f t` at each `t > a` where `f` is continuous. If `f` is continuous on
-the whole ray, the derivative identity also gives a formula for every higher iterated
-derivative. These results apply to Banach-space-valued integrands and support differential
-closure arguments for improper integrals.
+For an integrable function $`f` on $`(a, \infty)`, its tail integral
+$`t \mapsto \int_{(t, \infty)} f(s)\, ds` has strict derivative $`-f(t)` at each $`t > a` where $`f`
+is continuous. If $`f` is continuous on the whole ray, the derivative identity also gives a formula
+for every higher iterated derivative. These results apply to Banach-space-valued integrands and
+support differential closure arguments for improper integrals.
 
-For a real function `g` integrable on `(x, ∞)`, with tail integral
-`Ψ v = ∫ u in Ioi v, g u`, and `F` differentiable with continuous derivative `f`, the product
-`g * f ∘ Ψ` is integrable on `(x, ∞)` (`MeasureTheory.IntegrableOn.mul_comp_integral_Ioi`) with
-integral `F (Ψ x) - F 0` (`MeasureTheory.IntegrableOn.integral_Ioi_mul_comp_integral_Ioi`). For
-integrability it suffices that `f` be continuous on `[-A, A]` for `A = ∫ u in Ioi x, ‖g u‖`, since
-`Ψ` takes values there on `[x, ∞)` (`MeasureTheory.IntegrableOn.integral_Ioi_mem_Icc`). In
-particular the integral of `g * Ψ ^ k` is `Ψ x ^ (k + 1) / (k + 1)`
-(`MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`) and that of `g * exp Ψ` is
-`exp (Ψ x) - 1` (`MeasureTheory.IntegrableOn.integral_Ioi_mul_exp_integral_Ioi`).
-If `f` is only integrable on each `(y, ∞)` with `y > a` and continuous on `(a, ∞)`, the tail
-integral still has derivative `-f x` at every `x > a`
-(`MeasureTheory.hasDerivAt_integral_Ioi_of_continuousOn`).
-The tail integral of a function nonnegative on `(a, ∞)` is antitone there
-(`MeasureTheory.antitoneOn_integral_Ioi`). If `f` is continuous from the right at `a` and `f`
-and its derivative `f'` on `(a, ∞)` are both integrable on `(a, ∞)`, then
-`∫ x in Ioi a, f' x = -f a`
-(`MeasureTheory.integral_Ioi_of_hasDerivAt_of_integrableOn`).
+For a real function $`g` integrable on $`(x, \infty)`, with tail integral
+$`\Psi(v) = \int_{(v, \infty)} g(u)\, du`, and $`F` differentiable with continuous derivative $`f`,
+the product $`g \cdot f \circ \Psi` is integrable on $`(x, \infty)`
+({forward}`MeasureTheory.IntegrableOn.mul_comp_integral_Ioi`) with integral $`F(\Psi(x)) - F(0)`
+({forward}`MeasureTheory.IntegrableOn.integral_Ioi_mul_comp_integral_Ioi`). For integrability it
+suffices that $`f` be continuous on $`[-A, A]` for $`A = \int_{(x, \infty)} \|g(u)\|\, du`, since
+$`\Psi` takes values there on $`[x, \infty)`
+({forward}`MeasureTheory.IntegrableOn.integral_Ioi_mem_Icc`). In particular the integral of
+$`g \cdot \Psi^k` is $`\Psi x^{k + 1} / (k + 1)`
+({forward}`MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`) and that of
+$`g \cdot \exp \Psi` is $`\exp(\Psi(x)) - 1`
+({forward}`MeasureTheory.IntegrableOn.integral_Ioi_mul_exp_integral_Ioi`). If $`f` is only
+integrable on each $`(y, \infty)` with $`y > a` and continuous on $`(a, \infty)`, the tail integral
+still has derivative $`-f(x)` at every $`x > a`
+({forward}`MeasureTheory.hasDerivAt_integral_Ioi_of_continuousOn`). The tail integral of a function
+nonnegative on $`(a, \infty)` is antitone there ({forward}`MeasureTheory.antitoneOn_integral_Ioi`).
+If $`f` is continuous from the right at $`a` and $`f` and its derivative $`f'` on $`(a, \infty)` are
+both integrable on $`(a, \infty)`, then $`\int_{(a, \infty)} f'(x)\, dx = -f(a)`
+({forward}`MeasureTheory.integral_Ioi_of_hasDerivAt_of_integrableOn`).
 
-For a compactly supported `C¹` map `u` on a real normed space, integrating its derivative along a
-ray from `w` recovers `-u w` (`HasCompactSupport.integral_Ioi_fderiv_apply_ray`). For a compactly
-supported `C¹` function `ψ` on `ℝ`, the function `x ↦ x ψ' x` is integrable
-(`HasCompactSupport.integrable_id_mul_deriv`) and integration by parts gives `∫ x ψ' x = -∫ ψ`
-(`HasCompactSupport.integral_id_mul_deriv_eq_neg_integral`). Such a `ψ`, with values in a normed
-space, satisfies `2 ‖ψ x‖ ≤ ∫ ‖ψ'‖` (`HasCompactSupport.two_mul_eNorm_le_lintegral_eNorm_deriv`),
-by Mathlib's bound `‖ψ x‖ ≤ ∫_{(-∞, x]} ‖ψ'‖` applied to `ψ` and to `t ↦ ψ (-t)`. With values in
-a real inner product space, applying this to `‖ψ‖²` gives `‖ψ x‖² ≤ ∫ ‖ψ‖ ‖ψ'‖`
-(`HasCompactSupport.eNorm_sq_le_lintegral_eNorm_mul_eNorm_deriv`). For general
-Banach-space-valued integrands, `TauCeti.integral_comp_add_mul_left_Ioi'` records the affine
-change of variables `y = c + b * x` (`0 < b`) on `Ioi a`, and
-`TauCeti.integral_comp_add_right_Ioi` and `TauCeti.integrableOn_Ioi_comp_add_right_iff` move
-the integral and integrability on `Ioi a` under a translation `t ↦ t + c`. Splitting `(c, ∞)` at
-two points bounds the norm of an integral over it by the integrals of majorants of its integrand
-on the three pieces (`TauCeti.norm_integral_Ioi_le_of_three_pieces`).
+For a compactly supported $`C^1` map $`u` on a real normed space, integrating its derivative along a
+ray from $`w` recovers $`-u(w)` ({forward}`HasCompactSupport.integral_Ioi_fderiv_apply_ray`). For a
+compactly supported $`C^1` function $`\psi` on $`\mathbb{R}`, the function $`x \mapsto x \psi' x` is
+integrable ({forward}`HasCompactSupport.integrable_id_mul_deriv`) and integration by parts gives
+$`\int x \psi'(x)\, dx = -\int \psi`
+({forward}`HasCompactSupport.integral_id_mul_deriv_eq_neg_integral`). Such a $`\psi`, with values in
+a normed space, satisfies $`2 \|\psi(x)\| \le \int \|\psi'\|`
+({forward}`HasCompactSupport.two_mul_eNorm_le_lintegral_eNorm_deriv`), by Mathlib's bound
+$`\|\psi x\| \le \int_{(-\infty, x]} \|\psi'\|` applied to $`\psi` and to $`t \mapsto \psi (-t)`.
+With values in a real inner product space, applying this to $`\|\psi\|^2` gives
+$`\|\psi(x)\|^2 \le \int \|\psi\| \|\psi'\|`
+({forward}`HasCompactSupport.eNorm_sq_le_lintegral_eNorm_mul_eNorm_deriv`). For general
+Banach-space-valued integrands, {forward}`TauCeti.integral_comp_add_mul_left_Ioi'` records the
+affine change of variables $`y = c + b \cdot x` ($`0 < b`) on {forward_lean}`Set.Ioi (a : ℝ)`, and
+{forward}`TauCeti.integral_comp_add_right_Ioi` and
+{forward}`TauCeti.integrableOn_Ioi_comp_add_right_iff` move the integral and integrability on
+{forward_lean}`Set.Ioi (a : ℝ)` under a translation $`t \mapsto t + c`. Splitting $`(c, \infty)` at
+two points bounds the norm of an integral over it by the integrals of majorants of its integrand on
+the three pieces ({forward}`TauCeti.norm_integral_Ioi_le_of_three_pieces`).
 
-The integrals of a function integrable on a strip `ℝ × T` over the rectangles `[a i, b i] × T`
-converge to its integral over the strip as `a i → -∞` and `b i → ∞`
-(`TauCeti.tendsto_setIntegral_Icc_prod`). Likewise the rectangles `[a, b i] × T` exhaust the
-half-strip `[a, ∞) × T` as `b i → ∞` (`TauCeti.tendsto_setIntegral_Icc_prod_setIntegral_Ici_prod`).
+The integrals of a function integrable on a strip $`\mathbb{R} \times T` over the rectangles
+$`[a i, b i] \times T` converge to its integral over the strip as $`a i \to -\infty` and
+$`b i \to \infty` ({forward}`TauCeti.tendsto_setIntegral_Icc_prod`). Likewise the rectangles
+$`[a, b i] \times T` exhaust the half-strip $`[a, \infty) \times T` as $`b i \to \infty`
+({forward}`TauCeti.tendsto_setIntegral_Icc_prod_setIntegral_Ici_prod`).
 
-If nonnegative functions `f` and `g` satisfy `∫_{φ i} f ≤ ∫_{φ i} g + e i` along an exhaustion `φ`
-with errors `e i → 0`, and `g` is integrable, then `f` is integrable with `∫ f ≤ ∫ g`
-(`MeasureTheory.AECover.integrable_and_integral_le_of_setIntegral_le_add`). For the truncations
-`[-n, n] × T` of a strip `ℝ × T` this is
-`TauCeti.integrableOn_univ_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le_add`; a nonnegative
-function whose integrals over the truncations are eventually bounded is integrable on the strip
-(`TauCeti.integrableOn_univ_prod_of_setIntegral_Icc_prod_le`), and one whose integrals over the
-truncations `[a, n] × T` of a half-strip `[a, ∞) × T` are eventually at most `C` is integrable on
-the half-strip with integral at most `C`
-(`TauCeti.integrableOn_Ici_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le`).
+If nonnegative functions $`f` and $`g` satisfy $`\int_{\varphi i} f \le \int_{\varphi i} g + e i`
+along an exhaustion $`\varphi` with errors $`e i \to 0`, and $`g` is integrable, then $`f` is
+integrable with $`\int f \le \int g`
+({forward}`MeasureTheory.AECover.integrable_and_integral_le_of_setIntegral_le_add`). For the
+truncations $`[-n, n] \times T` of a strip $`\mathbb{R} \times T` this is
+{forward}`TauCeti.integrableOn_univ_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le_add`; a
+nonnegative function whose integrals over the truncations are eventually bounded is integrable on
+the strip ({forward}`TauCeti.integrableOn_univ_prod_of_setIntegral_Icc_prod_le`), and one whose
+integrals over the truncations $`[a, n] \times T` of a half-strip $`[a, \infty) \times T` are
+eventually at most $`C` is integrable on the half-strip with integral at most $`C`
+({forward}`TauCeti.integrableOn_Ici_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le`).
 
-The preimages of the balls `closedBall x₀ (r i)` under a continuous map exhaust the space as the
-radii `r i` tend to infinity (`TauCeti.aecover_preimage_closedBall`), so the integrals of an
-integrable function over them converge to its integral. A nonnegative function whose integrals over
-these preimages converge as the radii `r i` tend to infinity has the limit as its integral
-over the whole space (`TauCeti.lintegral_ofReal_eq_of_tendsto_setIntegral_closedBall`). For
-example, the plane `ℝ × ℝ` is exhausted by the Euclidean discs `{‖w‖ ≤ r}` of `ℂ`.
+The preimages of the balls $`\operatorname{closedBall}(x_0, r(i))` under a continuous map exhaust
+the space as the radii $`r(i)` tend to infinity ({forward}`TauCeti.aecover_preimage_closedBall`), so
+the integrals of an integrable function over them converge to its integral. A nonnegative function
+whose integrals over these preimages converge as the radii $`r(i)` tend to infinity has the limit as
+its integral over the whole space
+({forward}`TauCeti.lintegral_ofReal_eq_of_tendsto_setIntegral_closedBall`). For example, the plane
+$`\mathbb{R} \times \mathbb{R}` is exhausted by the Euclidean discs $`\{\|w\| \le r\}` of
+$`\mathbb{C}`.
 
-For an order-connected set `s ⊆ ℝ` (an interval) and a function integrable on each tail
-`(x, ∞) ∩ s` with `x ∈ s`, the tail integrals tend to `0` as `x` tends to the right end of `s`
-within `s`, that is along the image `map (↑) atTop` of the filter `atTop` on the subtype `s`
-(`TauCeti.tendsto_setIntegral_Ioi_inter_map_val_atTop`); dually, the integrals over
-`(-∞, x) ∩ s` tend to `0` along `map (↑) atBot`
-(`TauCeti.tendsto_setIntegral_Iio_inter_map_val_atBot`).
+For an order-connected set $`s \subseteq \mathbb{R}` (an interval) and a function integrable on each
+tail $`(x, \infty) \cap s` with $`x \in s`, the tail integrals tend to $`0` as $`x` tends to the
+right end of $`s` within $`s`, that is along the image
+$`\operatorname{map}(\uparrow, \operatorname{atTop})` of the filter {name}`Filter.atTop` on the
+subtype $`s` ({forward}`TauCeti.tendsto_setIntegral_Ioi_inter_map_val_atTop`); dually, the integrals
+over $`(-\infty, x) \cap s` tend to $`0` along {name}`Filter.map` of the coercion applied to
+{name}`Filter.atBot` ({forward}`TauCeti.tendsto_setIntegral_Iio_inter_map_val_atBot`).
 
-For a function integrable on a set `Δ`, excising a shrinking closed ball around a point `ξ` that
-is null for `μ.restrict Δ` recovers `∫ z in Δ, h z ∂μ` as `ε → 0⁺`
-(`MeasureTheory.IntegrableOn.tendsto_integral_sdiff_closedBall_nhdsGT`).
+For a function integrable on a set $`\Delta`, excising a shrinking closed ball around a point $`\xi`
+that is null for {name}`MeasureTheory.Measure.restrict` of μ to Δ recovers
+$`\int_{\Delta} h(z)\, d\mu(z)` as $`\varepsilon \to 0^+`
+({forward}`MeasureTheory.IntegrableOn.tendsto_integral_sdiff_closedBall_nhdsGT`).
 
-For improper interval integrals on a ray `[a, ∞)`,
-`MeasureTheory.LocallyIntegrableOn.tendsto_intervalIntegral_sub` shifts the lower endpoint between
-any two points of `[a, ∞)`, while
-`TauCeti.tendsto_intervalIntegral_zero_of_not_locallyIntegrableOn_Ici` records the
-`intervalIntegral.integral_undef` collapse when local integrability fails.
+For improper interval integrals on a ray $`[a, \infty)`,
+{forward}`MeasureTheory.LocallyIntegrableOn.tendsto_intervalIntegral_sub` shifts the lower endpoint
+between any two points of $`[a, \infty)`, while
+{forward}`TauCeti.tendsto_intervalIntegral_zero_of_not_locallyIntegrableOn_Ici` records the
+{name}`intervalIntegral.integral_undef` collapse when local integrability fails.
 
 ## References
 
-* Mathlib's `intervalIntegral.integral_Ioi_sub_Ioi'`,
-  `intervalIntegral.integral_hasStrictDerivAt_right`,
-  `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub` and
-  `HasCompactSupport.integral_Ioi_deriv_eq`.
+* Mathlib's {name}`intervalIntegral.integral_Ioi_sub_Ioi'`,
+  {name}`intervalIntegral.integral_hasStrictDerivAt_right`,
+  {name}`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub` and
+  {name}`HasCompactSupport.integral_Ioi_deriv_eq`.
 -/
 
 public section
@@ -165,8 +180,8 @@ theorem deriv_integral_Ioi (hint : IntegrableOn f (Ioi a)) (hcont : ContinuousAt
     (ht : a < t) : deriv (fun u ↦ ∫ s in Ioi u, f s) t = -f t :=
   (hint.hasDerivAt_integral_Ioi hcont ht).deriv
 
-/-- For a continuous integrand on an integrable ray, the derivative of order `n + 1` of its
-tail integral is the negated derivative of order `n` of the integrand at each interior point.
+/-- For a continuous integrand on an integrable ray, the derivative of order $`n + 1` of its
+tail integral is the negated derivative of order {lean}`n` of the integrand at each interior point.
 The identity concerns total iterated derivatives and does not assume higher smoothness. -/
 theorem iteratedDeriv_integral_Ioi (hint : IntegrableOn f (Ioi a))
     (hcont : ContinuousOn f (Ioi a)) (n : ℕ) (ht : a < t) :
@@ -180,16 +195,17 @@ section Real
 
 variable {g : ℝ → ℝ} {x : ℝ}
 
-/-- For `g` integrable on `(x, ∞)` and `v ≥ x`, the tail integral `∫ u in Ioi v, g u` lies in
-`[-A, A]` for `A = ∫ u in Ioi x, ‖g u‖`. -/
+/-- For {lean}`g` integrable on $`(x, \infty)` and $`v \ge x`, the tail integral
+{lean}`∫ u in Ioi v, g u` lies in $`[-A, A]` for $`A = \int_{(x, \infty)} \|g(u)\|\, du`. -/
 theorem integral_Ioi_mem_Icc (hint : IntegrableOn g (Ioi x)) {v : ℝ} (hv : x ≤ v) :
     ∫ u in Ioi v, g u ∈ Icc (-∫ u in Ioi x, ‖g u‖) (∫ u in Ioi x, ‖g u‖) :=
   abs_le.1 ((norm_integral_le_integral_norm _).trans (setIntegral_mono_set hint.norm
     (ae_of_all _ fun _ ↦ norm_nonneg _) (Ioi_subset_Ioi hv).eventuallySubset))
 
-/-- If `g` is integrable on `(x, ∞)`, with tail integral `Ψ v = ∫ u in Ioi v, g u`, and `f` is
-continuous on `[-A, A]` for `A = ∫ u in Ioi x, ‖g u‖`, an interval containing the values of `Ψ`
-on `(x, ∞)`, then `v ↦ g v * f (Ψ v)` is integrable on `(x, ∞)`. -/
+/-- If {lean}`g` is integrable on $`(x, \infty)`, with tail integral
+$`\Psi(v) = \int_{(v, \infty)} g(u)\, du`, and {lean}`f` is continuous on $`[-A, A]` for
+$`A = \int_{(x, \infty)} \|g(u)\|\, du`, an interval containing the values of $`\Psi` on
+$`(x, \infty)`, then $`v \mapsto g(v) \cdot f(\Psi(v))` is integrable on $`(x, \infty)`. -/
 theorem mul_comp_integral_Ioi (hint : IntegrableOn g (Ioi x)) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc (-∫ u in Ioi x, ‖g u‖) (∫ u in Ioi x, ‖g u‖))) :
     IntegrableOn (fun v ↦ g v * f (∫ u in Ioi v, g u)) (Ioi x) := by
@@ -204,10 +220,11 @@ theorem mul_comp_integral_Ioi (hint : IntegrableOn g (Ioi x)) {f : ℝ → ℝ}
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left (hM _ (hmaps hv)) (norm_nonneg _)
 
-/-- For `g` integrable on `(x, ∞)`, with tail integral `Ψ v = ∫ u in Ioi v, g u`, and `F`
-differentiable with continuous derivative `f`, the integral of `g * f ∘ Ψ` over `(x, ∞)` is
-`F (Ψ x) - F 0`: on bounded intervals `-g * f ∘ Ψ` is the derivative of the absolutely continuous
-function `F ∘ Ψ`, and `Ψ` tends to `0` at infinity. -/
+/-- For {lean}`g` integrable on $`(x, \infty)`, with tail integral
+$`\Psi(v) = \int_{(v, \infty)} g(u)\, du`, and {lean}`F` differentiable with continuous derivative
+{lean}`f`, the integral of $`g \cdot f \circ \Psi` over $`(x, \infty)` is $`F(\Psi(x)) - F(0)`: on
+bounded intervals $`-g \cdot f \circ \Psi` is the derivative of the absolutely continuous function
+$`F \circ \Psi`, and $`\Psi` tends to $`0` at infinity. -/
 theorem integral_Ioi_mul_comp_integral_Ioi (hint : IntegrableOn g (Ioi x)) {F f : ℝ → ℝ}
     (hF : ∀ t, HasDerivAt F (f t) t) (hf : Continuous f) :
     ∫ v in Ioi x, g v * f (∫ u in Ioi v, g u) = F (∫ u in Ioi x, g u) - F 0 := by
@@ -254,9 +271,11 @@ theorem integral_Ioi_mul_comp_integral_Ioi (hint : IntegrableOn g (Ioi x)) {F f 
   exact (((hFC.continuous.tendsto 0).comp htend).const_sub (F (Ψ x))).congr'
     ((eventually_ge_atTop x).mono fun y hy ↦ (hfin hy).symm)
 
-/-- For `g` integrable on `(x, ∞)`, with tail integral `Ψ v = ∫ u in Ioi v, g u`, the integral
-of `g * Ψ ^ k` over `(x, ∞)` is `Ψ x ^ (k + 1) / (k + 1)`. This identity is behind the factorial
-decay of the Picard increments of Volterra integral equations on a half-line. -/
+/-- For {lean}`g` integrable on $`(x, \infty)`, with tail integral
+$`\Psi(v) = \int_{(v, \infty)} g(u)\, du`, the integral of $`g \cdot \Psi^k` over $`(x, \infty)` is
+$`\Psi x^{k + 1} / (k + 1)`. This identity is behind the factorial decay of the Picard increments of
+Volterra integral equations on a half-line.
+-/
 theorem integral_Ioi_mul_pow_integral_Ioi (hint : IntegrableOn g (Ioi x)) (k : ℕ) :
     ∫ v in Ioi x, g v * (∫ u in Ioi v, g u) ^ k = (∫ u in Ioi x, g u) ^ (k + 1) / (k + 1) := by
   have hF (t : ℝ) : HasDerivAt (fun t : ℝ ↦ t ^ (k + 1) / (k + 1)) (t ^ k) t := by
@@ -266,9 +285,10 @@ theorem integral_Ioi_mul_pow_integral_Ioi (hint : IntegrableOn g (Ioi x)) (k : �
     field_simp
   exact (hint.integral_Ioi_mul_comp_integral_Ioi hF (continuous_pow k)).trans (by simp)
 
-/-- For `g` integrable on `(x, ∞)`, with tail integral `Ψ v = ∫ u in Ioi v, g u`, the integral
-of `g * exp Ψ` over `(x, ∞)` is `exp (Ψ x) - 1`. This gives the derivative bounds for solutions
-of Volterra integral equations on a half-line. -/
+/-- For {lean}`g` integrable on $`(x, \infty)`, with tail integral
+$`\Psi(v) = \int_{(v, \infty)} g(u)\, du`, the integral of $`g \cdot \exp \Psi` over $`(x, \infty)`
+is $`\exp(\Psi(x)) - 1`. This gives the derivative bounds for solutions of Volterra integral
+equations on a half-line. -/
 theorem integral_Ioi_mul_exp_integral_Ioi (hint : IntegrableOn g (Ioi x)) :
     ∫ v in Ioi x, g v * Real.exp (∫ u in Ioi v, g u) = Real.exp (∫ u in Ioi x, g u) - 1 := by
   rw [hint.integral_Ioi_mul_comp_integral_Ioi Real.hasDerivAt_exp Real.continuous_exp,
@@ -280,9 +300,10 @@ end MeasureTheory.IntegrableOn
 
 namespace MeasureTheory
 
-/-- If `f` is continuous on `(a, ∞)` and integrable on `(y, ∞)` for every `y > a`, then its tail
-integral has derivative `-f x` at every `x > a`. Unlike `IntegrableOn.hasDerivAt_integral_Ioi`,
-`f` need not be integrable on `(a, ∞)` itself. -/
+/-- If {lean}`f` is continuous on $`(a, \infty)` and integrable on $`(y, \infty)` for every
+$`y > a`, then its tail integral has derivative {lean}`-f x` at every $`x > a`. Unlike
+{name}`IntegrableOn.hasDerivAt_integral_Ioi`, {lean}`f` need not be integrable on $`(a, \infty)`
+itself. -/
 theorem hasDerivAt_integral_Ioi_of_continuousOn {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E} {a x : ℝ}
     (hint : ∀ y ∈ Ioi a, IntegrableOn f (Ioi y)) (hcont : ContinuousOn f (Ioi a))
@@ -290,17 +311,18 @@ theorem hasDerivAt_integral_Ioi_of_continuousOn {E : Type*} [NormedAddCommGroup 
   obtain ⟨y, hay, hyx⟩ := exists_between (mem_Ioi.1 hx)
   exact (hint y hay).hasDerivAt_integral_Ioi (hcont.continuousAt (isOpen_Ioi.mem_nhds hx)) hyx
 
-/-- If `f` is nonnegative on `(a, ∞)` and integrable on `(x, ∞)` for every `x > a`, then its tail
-integral `x ↦ ∫ v in Ioi x, f v` is antitone on `(a, ∞)`. -/
+/-- If {lean}`f` is nonnegative on $`(a, \infty)` and integrable on $`(x, \infty)` for every
+$`x > a`, then its tail integral {lean}`fun x ↦ ∫ v in Ioi x, f v` is antitone on $`(a, \infty)`. -/
 theorem antitoneOn_integral_Ioi {f : ℝ → ℝ} {a : ℝ} (hf : ∀ v ∈ Ioi a, 0 ≤ f v)
     (hint : ∀ x ∈ Ioi a, IntegrableOn f (Ioi x)) :
     AntitoneOn (fun x ↦ ∫ v in Ioi x, f v) (Ioi a) := fun x (hx : a < x) _ _ hxy ↦
   setIntegral_mono_set (hint x hx) ((ae_restrict_iff' measurableSet_Ioi).2
     (ae_of_all _ fun v hv ↦ hf v (hx.trans hv))) (Ioi_subset_Ioi hxy).eventuallySubset
 
-/-- **Fundamental theorem of calculus on a half-line, with integrable primitive.** If `f` is
-continuous from the right at `a`, has derivative `f'` on `(a, ∞)`, and both `f` and `f'` are
-integrable on `(a, ∞)`, then `∫ x in Ioi a, f' x = -f a`. -/
+/-- *Fundamental theorem of calculus on a half-line, with integrable primitive.* If {lean}`f` is
+continuous from the right at {lean}`a`, has derivative {lean}`f'` on $`(a, \infty)`, and both
+{lean}`f` and {lean}`f'` are integrable on $`(a, \infty)`, then {lean}`∫ x in Ioi a, f' x = -f a`.
+-/
 theorem integral_Ioi_of_hasDerivAt_of_integrableOn {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {f f' : ℝ → E} {a : ℝ}
     (hcont : ContinuousWithinAt f (Ici a) a) (hderiv : ∀ x ∈ Ioi a, HasDerivAt f (f' x) x)
@@ -316,10 +338,10 @@ section Ray
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- Integrating the derivative of a compactly supported `C¹` map `u` along the ray from `w` in a
-nonzero direction `e` recovers `-u w`. This is the directional form of
-`HasCompactSupport.integral_Ioi_deriv_eq`, for the restriction `r ↦ u (w + r • e)` of `u` to the
-line through `w` in direction `e`. -/
+/-- Integrating the derivative of a compactly supported $`C^1` map {lean}`u` along the ray from
+{lean}`w` in a nonzero direction {lean}`e` recovers {lean}`-u w`. This is the directional form of
+{name}`HasCompactSupport.integral_Ioi_deriv_eq`, for the restriction $`r \mapsto u (w + r \cdot e)`
+of {lean}`u` to the line through {lean}`w` in direction {lean}`e`. -/
 theorem HasCompactSupport.integral_Ioi_fderiv_apply_ray {u : E → F}
     (hc : HasCompactSupport u) (hu : ContDiff ℝ 1 u) (w : E) {e : E} (he : e ≠ 0) :
     ∫ r in Ioi (0 : ℝ), fderiv ℝ u (w + r • e) e = -u w := by
@@ -342,14 +364,15 @@ open MeasureTheory
 
 variable {ψ : ℝ → ℝ}
 
-/-- For a compactly supported `C¹` function `ψ` on `ℝ`, the function `x ↦ x ψ' x` is integrable. -/
+/-- For a compactly supported $`C^1` function {lean}`ψ` on $`\mathbb{R}`, the function
+$`x \mapsto x \psi' x` is integrable. -/
 theorem HasCompactSupport.integrable_id_mul_deriv (hψc : HasCompactSupport ψ)
     (hψ : ContDiff ℝ 1 ψ) : Integrable fun x ↦ x * deriv ψ x :=
   (continuous_id.mul (hψ.continuous_deriv le_rfl)).integrable_of_hasCompactSupport
     (hψc.deriv.mul_left (f := fun x : ℝ ↦ x))
 
-/-- **Integration by parts against the identity.** For a compactly supported `C¹` function `ψ`
-on `ℝ`, `∫ x ψ' x = -∫ ψ`. -/
+/-- *Integration by parts against the identity.* For a compactly supported $`C^1` function {lean}`ψ`
+on $`\mathbb{R}`, $`\int x \psi'(x)\, dx = -\int \psi`. -/
 theorem HasCompactSupport.integral_id_mul_deriv_eq_neg_integral (hψc : HasCompactSupport ψ)
     (hψ : ContDiff ℝ 1 ψ) : ∫ x, x * deriv ψ x = -∫ x, ψ x := by
   have h := integral_mul_deriv_eq_deriv_mul_of_integrable (u := fun x : ℝ ↦ x)
@@ -369,8 +392,8 @@ open MeasureTheory
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A compactly supported `C¹` function on `ℝ` is bounded by half the integral of the norm of
-its derivative: `2 ‖f x‖ ≤ ∫ ‖f'‖`. -/
+/-- A compactly supported $`C^1` function on $`\mathbb{R}` is bounded by half the integral of the
+norm of its derivative: $`2 \|f(x)\| \le \int \|f'\|`. -/
 theorem HasCompactSupport.two_mul_eNorm_le_lintegral_eNorm_deriv {f : ℝ → F}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (x : ℝ) :
     2 * ‖f x‖ₑ ≤ ∫⁻ y, ‖deriv f y‖ₑ := by
@@ -393,8 +416,8 @@ theorem HasCompactSupport.two_mul_eNorm_le_lintegral_eNorm_deriv {f : ℝ → F}
     _ = ∫⁻ y, ‖deriv f y‖ₑ := by
       rw [← compl_Ici, add_comm, lintegral_add_compl _ measurableSet_Ici]
 
-/-- A compactly supported `C¹` function `v : ℝ → F` with values in a real inner product space
-satisfies `‖v s‖² ≤ ∫ ‖v‖ ‖v'‖` at every point. -/
+/-- A compactly supported $`C^1` function $`v : \mathbb{R} \to F` with values in a real inner
+product space satisfies $`\|v(s)\|^2 \le \int \|v\| \|v'\|` at every point. -/
 theorem HasCompactSupport.eNorm_sq_le_lintegral_eNorm_mul_eNorm_deriv {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] {v : ℝ → F}
     (hc : HasCompactSupport v) (hv : ContDiff ℝ 1 v) (s : ℝ) :
@@ -424,10 +447,11 @@ namespace MeasureTheory.AECover
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {l : Filter ι} [l.NeBot]
   [l.IsCountablyGenerated] {φ : ι → Set α}
 
-/-- **Integral bounds from an exhaustion.** Let `φ` cover `μ`-almost everything along `l`, and
-let `f` and `g` be almost everywhere nonnegative, with `g` integrable and `f` integrable on each
-`φ i`. If eventually `∫_{φ i} f ≤ ∫_{φ i} g + e i` with errors `e i → 0`, then `f` is integrable
-and `∫ f ≤ ∫ g`. -/
+/-- *Integral bounds from an exhaustion.* Let {lean}`φ` cover {lean}`μ`-almost everything along
+{lean}`l`, and let {lean}`f` and {lean}`g` be almost everywhere nonnegative, with {lean}`g`
+integrable and {lean}`f` integrable on each $`\varphi i`. If eventually
+$`\int_{\varphi i} f \le \int_{\varphi i} g + e i` with errors $`e i \to 0`, then {lean}`f` is
+integrable and $`\int f \le \int g`. -/
 theorem integrable_and_integral_le_of_setIntegral_le_add (hφ : AECover μ l φ) {f g : α → ℝ}
     {e : ι → ℝ} (hf : 0 ≤ᵐ[μ] f) (hg : 0 ≤ᵐ[μ] g) (hfi : ∀ i, IntegrableOn f (φ i) μ)
     (hgi : Integrable g μ) (he : Tendsto e l (𝓝 0))
@@ -446,10 +470,10 @@ namespace TauCeti
 
 open MeasureTheory
 
-/-- **Integrals over a strip are limits over its truncations.** Let `T` be measurable and `f`
-integrable on the strip `ℝ × T`. If `a i → -∞` and `b i → ∞` along a countably generated filter,
-the integrals of `f` over the rectangles `[a i, b i] × T` converge to its integral over the
-strip. -/
+/-- *Integrals over a strip are limits over its truncations.* Let {lean}`T` be measurable and
+{lean}`f` integrable on the strip $`\mathbb{R} \times T`. If $`a i \to -\infty` and
+$`b i \to \infty` along a countably generated filter, the integrals of {lean}`f` over the rectangles
+$`[a i, b i] \times T` converge to its integral over the strip. -/
 theorem tendsto_setIntegral_Icc_prod {ι β F : Type*} [MeasurableSpace β] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {μ : Measure (ℝ × β)} {l : Filter ι} [l.IsCountablyGenerated]
     {a b : ι → ℝ} (ha : Tendsto a l atBot) (hb : Tendsto b l atTop) {T : Set β}
@@ -463,9 +487,10 @@ theorem tendsto_setIntegral_Icc_prod {ι β F : Type*} [MeasurableSpace β] [Nor
   rw [Measure.restrict_restrict (measurableSet_Icc.prod hT),
     inter_eq_left.2 (prod_mono (subset_univ _) subset_rfl)]
 
-/-- **Integrals over a half-strip are limits over its truncations.** Let `T` be measurable and
-`f` integrable on the half-strip `[a, ∞) × T`. If `b i → ∞` along a countably generated filter, the
-integrals of `f` over the rectangles `[a, b i] × T` converge to its integral over the half-strip. -/
+/-- *Integrals over a half-strip are limits over its truncations.* Let {lean}`T` be measurable and
+{lean}`f` integrable on the half-strip $`[a, \infty) \times T`. If $`b i \to \infty` along a
+countably generated filter, the integrals of {lean}`f` over the rectangles $`[a, b i] \times T`
+converge to its integral over the half-strip. -/
 theorem tendsto_setIntegral_Icc_prod_setIntegral_Ici_prod {ι β F : Type*} [MeasurableSpace β]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure (ℝ × β)} {l : Filter ι}
     [l.IsCountablyGenerated] {a : ℝ} {b : ι → ℝ} (hb : Tendsto b l atTop) {T : Set β}
@@ -479,9 +504,10 @@ theorem tendsto_setIntegral_Icc_prod_setIntegral_Ici_prod {ι β F : Type*} [Mea
   rw [Measure.restrict_restrict (measurableSet_Icc.prod hT),
     inter_eq_left.2 (prod_mono Icc_subset_Ici_self subset_rfl)]
 
-/-- **Integrability over a strip from bounded truncations.** Let `T ⊆ ℝ` be measurable and `f`
-nonnegative on the strip `ℝ × T` and integrable on each truncation `[-n, n] × T`. If the integrals
-of `f` over the truncations are eventually at most `C`, then `f` is integrable on the strip. -/
+/-- *Integrability over a strip from bounded truncations.* Let $`T \subseteq \mathbb{R}` be
+measurable and {lean}`f` nonnegative on the strip $`\mathbb{R} \times T` and integrable on each
+truncation $`[-n, n] \times T`. If the integrals of {lean}`f` over the truncations are eventually at
+most {lean}`C`, then {lean}`f` is integrable on the strip. -/
 theorem integrableOn_univ_prod_of_setIntegral_Icc_prod_le {T : Set ℝ} (hT : MeasurableSet T)
     {f : ℝ × ℝ → ℝ} {C : ℝ} (hf : ∀ z ∈ univ ×ˢ T, 0 ≤ f z)
     (hfi : ∀ n : ℕ, IntegrableOn f (Icc (-(n : ℝ)) n ×ˢ T))
@@ -503,10 +529,11 @@ theorem integrableOn_univ_prod_of_setIntegral_Icc_prod_le {T : Set ℝ} (hT : Me
     exact hfi n
   · simpa only [hres] using hle
 
-/-- **Integrability over a half-strip from bounded truncations.** Let `T ⊆ ℝ` be measurable and
-`f` nonnegative on the half-strip `[a, ∞) × T` and integrable on each truncation `[a, n] × T`. If
-the integrals of `f` over the truncations are eventually at most `C`, then `f` is integrable on the
-half-strip, with integral at most `C`. -/
+/-- *Integrability over a half-strip from bounded truncations.* Let $`T \subseteq \mathbb{R}` be
+measurable and {lean}`f` nonnegative on the half-strip $`[a, \infty) \times T` and integrable on
+each truncation $`[a, n] \times T`. If the integrals of {lean}`f` over the truncations are
+eventually at most {lean}`C`, then {lean}`f` is integrable on the half-strip, with integral at most
+{lean}`C`. -/
 theorem integrableOn_Ici_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le {a : ℝ} {T : Set ℝ}
     (hT : MeasurableSet T) {f : ℝ × ℝ → ℝ} {C : ℝ} (hf : ∀ z ∈ Ici a ×ˢ T, 0 ≤ f z)
     (hfi : ∀ n : ℕ, IntegrableOn f (Icc a n ×ˢ T))
@@ -529,10 +556,12 @@ theorem integrableOn_Ici_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le {a :
   exact ⟨hfint, le_of_tendsto
     (tendsto_setIntegral_Icc_prod_setIntegral_Ici_prod tendsto_natCast_atTop_atTop hT hfint) hle⟩
 
-/-- **Integral bounds over a strip from its truncations.** Let `T ⊆ ℝ` be measurable, and let `f`
-and `g` be nonnegative on the strip `ℝ × T`, with `g` integrable there and `f` integrable on each
-truncation `[-n, n] × T`. If `∫_{[-n, n] × T} f ≤ ∫_{[-n, n] × T} g + e n` with errors `e n → 0`,
-then `f` is integrable on the strip and `∫_{ℝ × T} f ≤ ∫_{ℝ × T} g`. -/
+/-- *Integral bounds over a strip from its truncations.* Let $`T \subseteq \mathbb{R}` be
+measurable, and let {lean}`f` and {lean}`g` be nonnegative on the strip $`\mathbb{R} \times T`, with
+{lean}`g` integrable there and {lean}`f` integrable on each truncation $`[-n, n] \times T`. If
+$`\int_{[-n, n] \times T} f \le \int_{[-n, n] \times T} g + e n` with errors $`e n \to 0`, then
+{lean}`f` is integrable on the strip and
+$`\int_{\mathbb{R} \times T} f \le \int_{\mathbb{R} \times T} g`. -/
 theorem integrableOn_univ_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le_add {T : Set ℝ}
     (hT : MeasurableSet T) {f g : ℝ × ℝ → ℝ} {e : ℕ → ℝ} (hf : ∀ z ∈ univ ×ˢ T, 0 ≤ f z)
     (hg : ∀ z ∈ univ ×ˢ T, 0 ≤ g z) (hfi : ∀ n : ℕ, IntegrableOn f (Icc (-(n : ℝ)) n ×ˢ T))
@@ -555,9 +584,10 @@ theorem integrableOn_univ_prod_and_setIntegral_le_of_setIntegral_Icc_prod_le_add
     (Eventually.of_forall hle)⟩
   simpa using (tendsto_setIntegral_Icc_prod hn tendsto_natCast_atTop_atTop hT hgi).add he
 
-/-- **The preimages of growing balls exhaust the space.** If the radii `r i` tend to infinity along
-`l`, the preimages of the balls `closedBall x₀ (r i)` under a continuous map `g` form an
-`AECover`: every point eventually lies in them. -/
+/-- *The preimages of growing balls exhaust the space.* If the radii $`r(i)` tend to infinity along
+{lean}`l`, the preimages of the balls $`\operatorname{closedBall}(x_0, r(i))` under a continuous map
+{lean}`g` form an {name (full := MeasureTheory.AECover)}`AECover`: every point eventually lies in
+them. -/
 theorem aecover_preimage_closedBall {α X ι : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] [PseudoMetricSpace X] {μ : Measure α} {l : Filter ι} {g : α → X}
     {x₀ : X} (hg : Continuous g) {r : ι → ℝ} (hr : Tendsto r l atTop) :
@@ -565,9 +595,10 @@ theorem aecover_preimage_closedBall {α X ι : Type*} [TopologicalSpace α] [Mea
   ⟨ae_of_all _ fun z ↦ hr.eventually_ge_atTop (dist (g z) x₀),
     fun _ ↦ (Metric.isClosed_closedBall.preimage hg).measurableSet⟩
 
-/-- **Exhausting a space by balls.** If a nonnegative function is integrable on the preimages of
-the balls `closedBall x₀ (r i)` under a continuous map `g`, and its integrals over them converge
-to `c` as the radii `r i` tend to infinity, then its integral over the whole space is `c`. -/
+/-- *Exhausting a space by balls.* If a nonnegative function is integrable on the preimages of the
+balls $`\operatorname{closedBall}(x_0, r(i))` under a continuous map {lean}`g`, and its integrals
+over them converge to {lean}`c` as the radii $`r(i)` tend to infinity, then its integral over the
+whole space is {lean}`c`. -/
 theorem lintegral_ofReal_eq_of_tendsto_setIntegral_closedBall {α X ι : Type*}
     [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α] [PseudoMetricSpace X]
     {μ : Measure α} {l : Filter ι} [l.NeBot] [l.IsCountablyGenerated] {g : α → X} {x₀ : X}
@@ -581,7 +612,7 @@ theorem lintegral_ofReal_eq_of_tendsto_setIntegral_closedBall {α X ι : Type*}
     (hφ.integrable_of_integral_tendsto_of_nonneg_ae c hfi hf hc) hf,
     hφ.integral_eq_of_tendsto_of_nonneg_ae c hf hfi hc]
 
-/-- Affine substitution `y = c + b * x` (`0 < b`) in a Bochner integral over `Ioi a`. -/
+/-- Affine substitution $`y = c + b \cdot x` ($`0 < b`) in a Bochner integral over {lean}`Ioi a`. -/
 theorem integral_comp_add_mul_left_Ioi' {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (g : ℝ → E) (a c : ℝ) {b : ℝ} (hb : 0 < b) :
     b • ∫ x in Ioi a, g (c + b * x) = ∫ y in Ioi (c + b * a), g y := by
@@ -590,25 +621,25 @@ theorem integral_comp_add_mul_left_Ioi' {E : Type*} [NormedAddCommGroup E] [Norm
       g (Ioi (c + b * a)),
     preimage_const_add_Ioi, add_sub_cancel_left]
 
-/-- Translating by `c` moves an integral over a ray:
-`∫_{(a, ∞)} f (t + c) dt = ∫_{(a + c, ∞)} f`. -/
+/-- Translating by {lean}`c` moves an integral over a ray:
+$`\int_{(a, \infty)} f (t + c) dt = \int_{(a + c, \infty)} f`. -/
 theorem integral_comp_add_right_Ioi {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℝ → E) (a c : ℝ) : ∫ t in Ioi a, f (t + c) = ∫ t in Ioi (a + c), f t := by
   rw [← (measurePreserving_add_right volume c).setIntegral_preimage_emb
       (measurableEmbedding_addRight c) f (Ioi (a + c)), preimage_add_const_Ioi,
     add_sub_cancel_right]
 
-/-- Translating by `c` moves integrability on a ray: `t ↦ f (t + c)` is integrable on `(a, ∞)`
-exactly when `f` is integrable on `(a + c, ∞)`. -/
+/-- Translating by {lean}`c` moves integrability on a ray: $`t \mapsto f (t + c)` is integrable on
+$`(a, \infty)` exactly when {lean}`f` is integrable on $`(a + c, \infty)`. -/
 theorem integrableOn_Ioi_comp_add_right_iff {E : Type*} [NormedAddCommGroup E] {f : ℝ → E}
     {a c : ℝ} : IntegrableOn (fun t ↦ f (t + c)) (Ioi a) ↔ IntegrableOn f (Ioi (a + c)) := by
   simpa [preimage_add_const_Ioi, Function.comp_def] using
     (measurePreserving_add_right volume c).integrableOn_comp_preimage
       (measurableEmbedding_addRight c) (f := f) (s := Ioi (a + c))
 
-/-- If `g` fails `LocallyIntegrableOn g (Ici x) μ` for a measure without point masses, then
-`∫ t in x..R, g t ∂μ = 0` for all sufficiently large `R` by `intervalIntegral.integral_undef`,
-so `fun R ↦ ∫ t in x..R, g t ∂μ` tends to `0`. -/
+/-- If {lean}`g` fails {lean}`MeasureTheory.LocallyIntegrableOn g (Set.Ici x) μ` for a measure
+without point masses, then $`\int_x^R g(t)\, d\mu(t) = 0` for all sufficiently large $`R` by
+{name}`intervalIntegral.integral_undef`, so {lean}`fun R ↦ ∫ t in x..R, g t ∂μ` tends to $`0`. -/
 theorem tendsto_intervalIntegral_zero_of_not_locallyIntegrableOn_Ici {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℝ → E} {μ : Measure ℝ} [NullSingletonClass μ]
     {x : ℝ} (hnot : ¬ LocallyIntegrableOn g (Ici x) μ) :
@@ -624,9 +655,11 @@ theorem tendsto_intervalIntegral_zero_of_not_locallyIntegrableOn_Ici {E : Type*}
     (((intervalIntegrable_iff_integrableOn_Icc_of_le (by linarith [mem_Ici.mp hy])
       eNorm_ne_top).mp hInt).mono_set (Icc_subset_Icc_right hR))).symm
 
-/-- **Bounding an integral over `(c, ∞)` piece by piece.** Split `(c, ∞)` at `c ≤ a ≤ δ`: if `‖φ‖`
-is dominated by integrable `g₁`, `g₂`, `g₃` on `(c, a]`, `(a, δ]` and `(δ, ∞)`, then
-`‖∫_c^∞ φ‖ ≤ ∫_c^a g₁ + ∫_a^δ g₂ + ∫_δ^∞ g₃`. -/
+/-- *Bounding an integral over $`(c, \infty)` piece by piece.* Split $`(c, \infty)` at
+$`c \le a \le \delta`: if $`\|\varphi\|` is dominated by integrable {lean}`g₁`, {lean}`g₂`,
+{lean}`g₃` on $`(c, a]`, $`(a, \delta]` and $`(\delta, \infty)`, then
+$`\|\int_c^{\infty} \varphi\| \le \int_c^a g_1 + \int_a^{\delta} g_2 + \int_{\delta}^{\infty} g_3`.
+-/
 theorem norm_integral_Ioi_le_of_three_pieces {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {φ : ℝ → E} {g₁ g₂ g₃ : ℝ → ℝ} {c a δ : ℝ} (hca : c ≤ a) (haδ : a ≤ δ)
     (hφ : AEStronglyMeasurable φ (volume.restrict (Ioi c)))
@@ -656,9 +689,10 @@ section Tails
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure ℝ} {g : ℝ → E}
   {s : Set ℝ}
 
-/-- **Right tails of an integral vanish.** Let `s` be order-connected (an interval). If `g` is
-integrable on each tail `(x, ∞) ∩ s` with `x ∈ s`, then `∫_{(x, ∞) ∩ s} g → 0` as `x` tends to
-the right end of `s` within `s`. -/
+/-- *Right tails of an integral vanish.* Let {lean}`s` be order-connected (an interval). If
+{lean}`g` is integrable on each tail $`(x, \infty) \cap s` with $`x \in s`, then
+$`\int_{(x, \infty) \cap s} g \to 0` as $`x` tends to the right end of {lean}`s` within {lean}`s`.
+-/
 theorem tendsto_setIntegral_Ioi_inter_map_val_atTop (hs : s.OrdConnected)
     (hg : ∀ x ∈ s, IntegrableOn g (Ioi x ∩ s) μ) :
     Tendsto (fun x ↦ ∫ v in Ioi x ∩ s, g v ∂μ) (map ((↑) : s → ℝ) atTop) (𝓝 0) := by
@@ -675,9 +709,10 @@ theorem tendsto_setIntegral_Ioi_inter_map_val_atTop (hs : s.OrdConnected)
   rw [h0, setIntegral_empty] at h
   exact tendsto_map'_iff.2 h
 
-/-- **Left tails of an integral vanish.** Let `s` be order-connected (an interval). If `g` is
-integrable on each tail `(-∞, x) ∩ s` with `x ∈ s`, then `∫_{(-∞, x) ∩ s} g → 0` as `x` tends
-to the left end of `s` within `s`. -/
+/-- *Left tails of an integral vanish.* Let {lean}`s` be order-connected (an interval). If {lean}`g`
+is integrable on each tail $`(-\infty, x) \cap s` with $`x \in s`, then
+$`\int_{(-\infty, x) \cap s} g \to 0` as $`x` tends to the left end of {lean}`s` within {lean}`s`.
+-/
 theorem tendsto_setIntegral_Iio_inter_map_val_atBot (hs : s.OrdConnected)
     (hg : ∀ x ∈ s, IntegrableOn g (Iio x ∩ s) μ) :
     Tendsto (fun x ↦ ∫ v in Iio x ∩ s, g v ∂μ) (map ((↑) : s → ℝ) atBot) (𝓝 0) := by
@@ -703,9 +738,10 @@ end Tails
 
 end TauCeti
 
-/-- **Basepoint shifting for improper interval integrals on `[a, ∞)`.** If `g` is locally
-integrable on `[a, ∞)` and its improper integral from `b ≥ a` converges to `L`, then for every
-`x ≥ a` its improper integral from `x` converges to `L - ∫ t in b..x, g t ∂μ`. -/
+/-- *Basepoint shifting for improper interval integrals on $`[a, \infty)`.* If {lean}`g` is locally
+integrable on $`[a, \infty)` and its improper integral from $`b \ge a` converges to {lean}`L`, then
+for every $`x \ge a` its improper integral from {lean}`x` converges to
+{lean}`L - ∫ t in b..x, g t ∂μ`. -/
 theorem MeasureTheory.LocallyIntegrableOn.tendsto_intervalIntegral_sub {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℝ → E} {μ : Measure ℝ} {a b x : ℝ} {L : E}
     (hg : LocallyIntegrableOn g (Ici a) μ) (hb : a ≤ b) (hx : a ≤ x)
@@ -719,8 +755,8 @@ theorem MeasureTheory.LocallyIntegrableOn.tendsto_intervalIntegral_sub {E : Type
     add_sub_cancel_left]
 
 open Filter MeasureTheory Topology Set Metric in
-/-- Excising a shrinking closed ball around a point `ξ` with `(μ.restrict Δ) {ξ} = 0` recovers the
-set integral over `Δ` as the radius tends to `0⁺`. -/
+/-- Excising a shrinking closed ball around a point {lean}`ξ` with {lean}`(μ.restrict Δ) {ξ} = 0`
+recovers the set integral over {lean}`Δ` as the radius tends to $`0^+`. -/
 theorem MeasureTheory.IntegrableOn.tendsto_integral_sdiff_closedBall_nhdsGT {X E : Type*}
     [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure X} {Δ : Set X} {h : X → E}

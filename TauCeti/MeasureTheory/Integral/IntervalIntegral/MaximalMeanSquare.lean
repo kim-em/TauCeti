@@ -10,15 +10,17 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+
 /-!
 # A maximal estimate from mean squares on an interval
 
-A mean-square bound at the initial point and a decaying mean-square bound for the
-integrands control how many primitives can exceed a power threshold anywhere on the
-interval. The points where individual primitives exceed the threshold need not agree.
-The estimate applies to families of truncated prime sums with piecewise constant integrands.
-We normalize by the threshold before integration and use the norm of a finite `ℓ²` space,
-so the bound is uniform in the right endpoint without a partition into dyadic intervals.
+A mean-square bound at the initial point and a decaying mean-square bound for the integrands control
+how many primitives can exceed a power threshold anywhere on the interval. The points where
+individual primitives exceed the threshold need not agree. The estimate applies to families of
+truncated prime sums with piecewise constant integrands. We normalize by the threshold before
+integration and use the norm of a finite $`\mathcal{l}^2` space, so the bound is uniform in the
+right endpoint without a partition into dyadic intervals.
 -/
 
 public section
@@ -202,10 +204,10 @@ theorem sum_norm_sq_mul_rpow_neg_le_of_mean_square {ι E : Type*} [Fintype ι]
       dsimp [p] at hinit ⊢
       linarith
 
-/-- A maximal mean-square estimate. If the initial values on `P` and the integrands have the
+/-- A maximal mean-square estimate. If the initial values on {lean}`P` and the integrands have the
 indicated mean-square bounds, the number of indices whose primitive exceeds
-`y^(1/2 + τ) / 2` anywhere in `[Y, X]` is at most
-`8 * (1 / τ + (1 / τ) / (τ / 2)^2) * M * Y^(-τ) * #P`. -/
+$`y^{1/2 + \tau} / 2` anywhere in $`[Y, X]` is at most
+{lean}`8 * (1 / τ + (1 / τ) / (τ / 2) ^ 2) * M * Y ^ (-τ) * (P.card : ℝ)`. -/
 theorem card_exists_norm_gt_rpow_of_mean_square {ι E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (P : Finset ι)
     {Y X τ M : ℝ} (hY : 0 < Y) (hτ : 0 < τ) (hM : 0 ≤ M) {f g : ι → ℝ → E}

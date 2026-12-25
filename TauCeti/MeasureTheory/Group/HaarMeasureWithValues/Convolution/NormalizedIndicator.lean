@@ -7,27 +7,30 @@ module
 
 public import Mathlib.RingTheory.Idempotents
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized compact open Hecke idempotents
 
 For a compact open subgroup whose volume is invertible in the coefficient semiring,
-`TauCeti.HeckeAlgebra.normalizedIndicator` is its indicator scaled by the inverse volume.
+{forward}`TauCeti.HeckeAlgebra.normalizedIndicator` is its indicator scaled by the inverse volume.
 Left and right multiplication by this idempotent characterize
 left and right subgroup invariance, respectively. For nested subgroups the larger subgroup's
 idempotent absorbs the smaller one on either side.
 
-`TauCeti.HeckeAlgebra.normalizedIndicator_eq_smul` expresses the idempotent as a scalar
-multiple of `LocallyConstant.compactOpenIndicator`, and
-`TauCeti.HeckeAlgebra.integral_normalizedIndicator` says that it has integral one. The product
-in `TauCeti.HeckeAlgebra` is `TauCeti.HaarMeasureWithValues.convolution`.
-`TauCeti.HeckeAlgebra.mem_corner_normalizedIndicator_iff` characterizes membership in
-`Subsemigroup.corner` for this idempotent. The corner `e_U * H * e_U` consists of the
-`U`-bi-invariant functions, which form the finite-level Hecke algebra at `U`.
+{forward}`TauCeti.HeckeAlgebra.normalizedIndicator_eq_smul` expresses the idempotent as a scalar
+multiple of {name}`LocallyConstant.compactOpenIndicator`, and
+{forward}`TauCeti.HeckeAlgebra.integral_normalizedIndicator` says that it has integral one. The
+product in {name}`TauCeti.HeckeAlgebra` is {name}`TauCeti.HaarMeasureWithValues.convolution`.
+{forward}`TauCeti.HeckeAlgebra.mem_corner_normalizedIndicator_iff` characterizes membership in
+{name}`Subsemigroup.corner` for this idempotent. The corner $`e_U \cdot H \cdot e_U` consists of the
+$`U`-bi-invariant functions, which form the finite-level Hecke algebra at $`U`.
 
 ## References
 
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, §4.1,
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, §4.1,
   Proposition (1)–(3).
 -/
 
@@ -203,7 +206,7 @@ theorem mul_normalizedIndicator_eq_iff (f : HeckeAlgebra μ) :
     rw [hSlice, CompactOpensAddContent.integral_compactOpenIndicator, μ.apply_smul, smul_eq_mul]
     exact (congrArg (· * _) h.unit_spec.symm).trans (Units.mul_inv_cancel_left h.unit _)
 
-/-- For `W ≤ U`, the normalized indicators satisfy `e_U * e_W = e_U`. -/
+/-- For $`W \le U`, the normalized indicators satisfy $`e_U \cdot e_W = e_U`. -/
 @[simp]
 theorem normalizedIndicator_mul_normalizedIndicator_of_ge {W : OpenSubgroup G}
     {hW : IsCompact (W : Set G)} (h' : IsUnit (μ (W.toCompactOpens hW))) (hWU : W ≤ U) :
@@ -213,7 +216,7 @@ theorem normalizedIndicator_mul_normalizedIndicator_of_ge {W : OpenSubgroup G}
   intro g hg x
   exact normalizedIndicator_apply_mul_right h (hWU hg) x
 
-/-- For `W ≤ U`, the normalized indicators satisfy `e_W * e_U = e_U`. -/
+/-- For $`W \le U`, the normalized indicators satisfy $`e_W \cdot e_U = e_U`. -/
 @[simp]
 theorem normalizedIndicator_mul_normalizedIndicator_of_le {W : OpenSubgroup G}
     {hW : IsCompact (W : Set G)} (h' : IsUnit (μ (W.toCompactOpens hW))) (hWU : W ≤ U) :

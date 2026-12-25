@@ -8,37 +8,41 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative compactness of the set integrals of an integrable function
 
-For an integrable function `h : S → E` into a real normed space, the set of its set integrals
-`{∫ s in A, h s ∂μ | A : Set S}` is totally bounded, and hence relatively compact. The
-consequences for the range of the vector measure `μ.withDensityᵥ h` are in
-`TauCeti.MeasureTheory.VectorMeasure.WithDensity`.
+For an integrable function $`h : S \to E` into a real normed space, the set of its set integrals
+$`\{\int_{A} h(s)\,d\mu \mid A \subseteq S\}` is totally bounded, and hence relatively compact. The
+consequences for the range of the vector measure $`\operatorname{withDensity}_v(\mu, h)` are in
+{module -checked}`TauCeti.MeasureTheory.VectorMeasure.WithDensity`.
 
-Let `g` be an integrable simple function, and let `F` be the finite set of nonzero values in its
-range. Each fiber `g ⁻¹' {y}` with `y ∈ F` has finite measure. The set integrals of `g` lie in the
-compact image of the box `∏_{y ∈ F} [0, μ.real (g ⁻¹' {y})]` under `t ↦ ∑_{y ∈ F} t_y • y`.
-A general integrable function is approximated in `L¹` by such simple functions, and the set
-integrals move by at most the `L¹` distance, by `MeasureTheory.edist_setIntegral_le_eLpNorm_sub`
-from `TauCeti.MeasureTheory.Integral.Bochner.Set`.
+Let $`g` be an integrable simple function, and let $`F` be the finite set of nonzero values in its
+range. Each fiber {forward_lean}`g ⁻¹' {y}` with $`y \in F` has finite measure. The set integrals of
+$`g` lie in the compact image of the box $`\prod_{y \in F} [0, \mu(g^{-1}(\{y\}))]` under
+$`t \mapsto \sum_{y \in F} t_y \cdot y`. A general integrable function is approximated in $`L^1` by
+such simple functions, and the set integrals move by at most the $`L^1` distance, by
+{name}`MeasureTheory.edist_setIntegral_le_eLpNorm_sub` from
+{module}`TauCeti.MeasureTheory.Integral.Bochner.Set`.
 
-Completeness of `E` is not assumed: without it every Bochner integral vanishes, and all
+Completeness of $`E` is not assumed: without it every Bochner integral vanishes, and all
 statements hold trivially.
 
 ## Main declarations
 
-* `MeasureTheory.SimpleFunc.exists_isCompact_forall_setIntegral_mem`: the set integrals of an
-  integrable simple function lie in a common compact set.
-* `MeasureTheory.Integrable.totallyBounded_range_setIntegral`: the set integrals of an integrable
-  function form a totally bounded set.
-* `MeasureTheory.Integrable.isCompact_closure_range_setIntegral`: they form a relatively compact
-  set.
+* {forward}`MeasureTheory.SimpleFunc.exists_isCompact_forall_setIntegral_mem`: the set integrals of
+  an integrable simple function lie in a common compact set.
+* {forward}`MeasureTheory.Integrable.totallyBounded_range_setIntegral`: the set integrals of an
+  integrable function form a totally bounded set.
+* {forward}`MeasureTheory.Integrable.isCompact_closure_range_setIntegral`: they form a relatively
+  compact set.
 
 ## References
 
-* J. Diestel and J. J. Uhl, *Vector Measures*, Chapter II, §2, and Chapter III, §1.
+* J. Diestel and J. J. Uhl, _Vector Measures_, Chapter II, §2, and Chapter III, §1.
 -/
 
 public section
@@ -51,9 +55,9 @@ namespace MeasureTheory
 variable {S E : Type*} [MeasurableSpace S] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ : Measure S} {h : S → E}
 
-/-- The set integrals of an integrable simple function lie in a common compact set. Writing `F`
-for the finite set of nonzero values in the range of `g`, this is the image of the box
-`∏_{y ∈ F} [0, μ.real (g ⁻¹' {y})]` under `t ↦ ∑_{y ∈ F} t_y • y`. -/
+/-- The set integrals of an integrable simple function lie in a common compact set. Writing $`F`
+for the finite set of nonzero values in the range of {lean}`g`, this is the image of the box
+$`\prod_{y \in F} [0, \mu(g^{-1}(\{y\}))]` under $`t \mapsto \sum_{y \in F} t_y \cdot y`. -/
 theorem SimpleFunc.exists_isCompact_forall_setIntegral_mem (g : SimpleFunc S E)
     (hg : Integrable g μ) : ∃ K : Set E, IsCompact K ∧ ∀ A : Set S, ∫ s in A, g s ∂μ ∈ K := by
   classical
@@ -71,8 +75,8 @@ theorem SimpleFunc.exists_isCompact_forall_setIntegral_mem (g : SimpleFunc S E)
   · rw [← SimpleFunc.integral_eq_integral g hg.restrict, SimpleFunc.integral_eq_sum_filter]
     exact Finset.sum_coe_sort F fun y ↦ (μ.restrict A).real (g ⁻¹' {y}) • y
 
-/-- The set integrals `∫ s in A, h s ∂μ` of an integrable function `h`, over all sets `A`, form a
-totally bounded set. -/
+/-- The set integrals $`\int_{A} h(s)\,d\mu` of an integrable function {lean}`h`, over all sets
+$`A`, form a totally bounded set. -/
 theorem Integrable.totallyBounded_range_setIntegral (hh : Integrable h μ) :
     TotallyBounded (range fun A : Set S ↦ ∫ s in A, h s ∂μ) := by
   refine EMetric.totallyBounded_iff.2 fun ε hε ↦ ?_
@@ -92,8 +96,8 @@ theorem Integrable.totallyBounded_range_setIntegral (hh : Integrable h μ) :
         ((edist_setIntegral_le_eLpNorm_sub hh hg A).trans_lt hhg) (Metric.mem_eball.mp hy)
     _ = ε := ENNReal.add_halves ε
 
-/-- The set integrals `∫ s in A, h s ∂μ` of an integrable function `h`, over all sets `A`, form a
-relatively compact set. -/
+/-- The set integrals $`\int_{A} h(s)\,d\mu` of an integrable function {lean}`h`, over all sets
+$`A`, form a relatively compact set. -/
 theorem Integrable.isCompact_closure_range_setIntegral (hh : Integrable h μ) :
     IsCompact (closure (range fun A : Set S ↦ ∫ s in A, h s ∂μ)) := by
   by_cases hE : CompleteSpace E

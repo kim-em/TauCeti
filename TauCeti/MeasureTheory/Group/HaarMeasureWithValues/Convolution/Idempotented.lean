@@ -8,23 +8,28 @@ module
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution.NormalizedIndicator
 public import TauCeti.RingTheory.Idempotented.Basic
 public import TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke algebra is idempotented
 
-Let `G` be a Hausdorff topological group and `A` a commutative semiring such that `G` has a
-cofinal family of compact open subgroups of pro-order invertible in `A`
-(`TauCeti.HasCofinalUnitProOrder A G`), and let `μ` be an `A`-valued Haar measure giving one
-compact open subgroup a unit volume. Then the Hecke algebra `H(G, A)` is idempotented
-(`TauCeti.HeckeAlgebra.isIdempotented`): every test function is bi-invariant under a small compact
-open subgroup, and the normalized indicator `e_K = μ(K)⁻¹ 1_K` of a small enough compact open
-subgroup `K` of invertible pro-order is a two-sided local unit for any finite set of them.
+Let $`G` be a Hausdorff topological group and $`A` a commutative semiring such that $`G` has a
+cofinal family of compact open subgroups of pro-order invertible in $`A`
+({name}`TauCeti.HasCofinalUnitProOrder` for $`A` and $`G`), and let $`\mu` be an $`A`-valued
+Haar measure giving one compact open subgroup a unit volume. Then the Hecke algebra
+$`H(G, A)` is idempotented
+({forward}`TauCeti.HeckeAlgebra.isIdempotented`): every test function is bi-invariant under a small
+compact open subgroup, and the normalized indicator $`e_K = \mu(K)^{-1} 1_K` of a small enough
+compact open subgroup $`K` of invertible pro-order is a two-sided local unit for any finite set of
+them.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §2.1, p. 12.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §4.2, Proposition 1, p. 35.
 -/
 
@@ -35,9 +40,9 @@ namespace TauCeti.HeckeAlgebra
 variable {A G : Type*} [CommSemiring A] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [T2Space G] {μ : HaarMeasureWithValues A G}
 
-/-- **The Hecke algebra is idempotented.** If `G` has a cofinal family of compact open subgroups
-of invertible pro-order in `A` and `μ` gives a compact open subgroup a unit volume, then every
-finite subset of `H(G, A)` has an idempotent two-sided local unit. -/
+/-- *The Hecke algebra is idempotented.* If {lean}`G` has a cofinal family of compact open subgroups
+of invertible pro-order in {lean}`A` and {lean}`μ` gives a compact open subgroup a unit volume, then
+every finite subset of $`H(G, A)` has an idempotent two-sided local unit. -/
 theorem isIdempotented (hG : HasCofinalUnitProOrder A G) {U₀ : OpenSubgroup G}
     (hU₀ : IsCompact (U₀ : Set G)) (h₀ : IsUnit (μ (U₀.toCompactOpens hU₀))) :
     IsIdempotented (HeckeAlgebra μ) := by

@@ -9,31 +9,35 @@ public import TauCeti.MeasureTheory.Integral.JohnNirenberg
 public import TauCeti.MeasureTheory.Integral.MaximalFunction
 import Mathlib.Probability.Moments.IntegrableExpMul
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher mean oscillations of functions of bounded mean oscillation
 
-On `ℝⁿ = ι → ℝ` with the sup distance, balls are cubes, and the John–Nirenberg inequality
-(`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_closedBall_le`) bounds every power of the
-oscillation of a function of bounded mean oscillation by the same power of its BMO seminorm.
-Combined with Hölder's inequality and the maximal function, this controls products of a BMO
-function with an `Lᵠ` function on a cube.
+On $`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance, balls are cubes, and the
+John–Nirenberg inequality ({name}`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_closedBall_le`)
+bounds every power of the oscillation of a function of bounded mean oscillation by the same power of
+its BMO seminorm. Combined with Hölder's inequality and the maximal function, this controls products
+of a BMO function with an $`L^q` function on a cube.
 
 ## Main results
 
-* `TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le`: every power of the
+* {forward}`TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le`: every power of the
   oscillation of a function of bounded mean oscillation on a cube has average bounded by the
   corresponding power of its BMO seminorm.
-* `TauCeti.setLIntegral_enorm_sub_mul_enorm_rpow_le`, `TauCeti.setLIntegral_enorm_sub_mul_enorm_le`:
-  on a cube containing `x`, the `Lᵗ` norm of `|b - a| ‖f‖` for a function `b` of bounded mean
-  oscillation is controlled by `‖b‖_{BMO}` and the maximal function of `‖f‖^q` at `x`, `t < q`,
-  with the constant `TauCeti.bmoHolderConst`.
+* {forward}`TauCeti.setLIntegral_enorm_sub_mul_enorm_rpow_le`,
+  {forward}`TauCeti.setLIntegral_enorm_sub_mul_enorm_le`: on a cube containing $`x`, the $`L^t` norm
+  of $`|b - a| \|f\|` for a function $`b` of bounded mean oscillation is controlled by
+  $`\|b\|_{BMO}` and the maximal function of $`\|f\|^q` at $`x`, $`t < q`, with the constant
+  {forward}`TauCeti.bmoHolderConst`.
 
 ## References
 
-* F. John and L. Nirenberg, *On functions of bounded mean oscillation*, Comm. Pure Appl. Math.
-  **14** (1961), 415–426.
-* L. Grafakos, *Modern Fourier Analysis*, Theorem 3.1.6 and the corollary following it.
+* F. John and L. Nirenberg, _On functions of bounded mean oscillation_, Comm. Pure Appl. Math.
+  *14* (1961), 415–426.
+* L. Grafakos, _Modern Fourier Analysis_, Theorem 3.1.6 and the corollary following it.
 -/
 
 public section
@@ -49,15 +53,16 @@ section HigherOscillation
 
 /-! ### Higher mean oscillations
 
-On `ℝⁿ = ι → ℝ` with the sup distance, balls are cubes, and a function with `‖f‖_{BMO} ≤ M`
-satisfies the hypothesis of the John–Nirenberg inequality on every cube. The resulting exponential
-integrability bounds every power of the oscillation: `⨍_B ‖f - f_B‖^q ≤ C(n, q) M^q`. -/
+On $`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance, balls are cubes, and a function
+with $`\|f\|_{BMO} \le M` satisfies the hypothesis of the John–Nirenberg inequality on every cube.
+The resulting exponential integrability bounds every power of the oscillation:
+$`⨍_B \|f - f_B\|^q \le C(n, q) M^q`. -/
 
 open Filter Metric Topology
 
 variable [Nonempty ι] [CompleteSpace E] {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure]
 
-/-- The bound on higher mean oscillations for a positive bound `M` on the BMO seminorm and a
+/-- The bound on higher mean oscillations for a positive bound {lean}`M` on the BMO seminorm and a
 ball of positive radius. -/
 private theorem setLAverage_enorm_sub_setAverage_rpow_le_of_pos {f : (ι → ℝ) → E}
     (hf : LocallyIntegrable f μ) {M : ℝ≥0} (hM0 : 0 < M) (hM : bmoSeminorm f μ ≤ M) {q : ℝ}
@@ -106,14 +111,16 @@ private theorem setLAverage_enorm_sub_setAverage_rpow_le_of_pos {f : (ι → ℝ
           ← ENNReal.ofReal_rpow_of_nonneg M.coe_nonneg hq.le, ENNReal.ofReal_coe_nnreal]
         ring
 
-/-- **Higher mean oscillations of a function of bounded mean oscillation.** On `ℝⁿ = ι → ℝ`,
-`n ≥ 1`, with the sup distance and an additive Haar measure `μ`, let `f` be locally integrable
-with `‖f‖_{BMO} ≤ M`. Then for every `0 < q` and every ball `B`,
+/-- *Higher mean oscillations of a function of bounded mean oscillation.* On
+$`\mathbb{R}^n = \iota \to \mathbb{R}`, $`n \ge 1`, with the sup distance and an additive Haar
+measure {lean}`μ`, let {lean}`f` be locally integrable with $`\|f\|_{BMO} \le M`. Then for every
+$`0 < q` and every ball $`B`,
 
-`⨍_B ‖f - f_B‖^q ≤ 7 (2ⁿ⁺¹ q / log (3 / 2))^q M^q`.
+$`⨍_B \|f - f_B\|^q \le 7 (2^{n+1} q / \log (3 / 2))^q M^q`.
 
-So every `Lᵠ` mean oscillation of `f`, not only the `L¹` one, is controlled by its BMO seminorm;
-this is a consequence of the exponential integrability given by the John–Nirenberg inequality. -/
+So every $`L^q` mean oscillation of {lean}`f`, not only the $`L^1` one, is controlled by its BMO
+seminorm; this is a consequence of the exponential integrability given by the John–Nirenberg
+inequality. -/
 theorem setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le {f : (ι → ℝ) → E}
     (hf : LocallyIntegrable f μ) {M : ℝ≥0} (hM : bmoSeminorm f μ ≤ M) {q : ℝ} (hq : 0 < q)
     (c : ι → ℝ) (r : ℝ) :
@@ -143,34 +150,36 @@ section Product
 /-! ### Products with functions of bounded mean oscillation
 
 Hölder's inequality combines the higher mean oscillation bound with the maximal function: on a
-ball `S` containing `x`, the `Lᵗ` norm of `|b - a| ‖f‖` is controlled by `‖b‖_{BMO}` and
-`(M(‖f‖^q) x)^{1/q}` for `t < q`. -/
+ball $`S` containing $`x`, the $`L^t` norm of $`|b - a| \|f\|` is controlled by $`\|b\|_{BMO}` and
+$`(M(\|f\|^q) x)^{1/q}` for $`t < q`. -/
 
 open Metric
 
 variable [Nonempty ι] [CompleteSpace E] {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure]
   {G : Type*} [NormedAddCommGroup G]
 
-/-- The constant `C_p^{1/p}`, `p = t q / (q - t)`, of the Hölder estimate
-`TauCeti.setLIntegral_enorm_sub_mul_enorm_rpow_le`, where `C_p = 7 (2ⁿ⁺¹ p / log (3 / 2))^p` is the
-constant of `TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le` in dimension
-`n`. -/
+/-- The constant $`C_p^{1/p}`, $`p = t q / (q - t)`, of the Hölder estimate
+{forward}`TauCeti.setLIntegral_enorm_sub_mul_enorm_rpow_le`, where
+$`C_p = 7 (2^{n+1} p / \log (3 / 2))^p` is the constant of
+{name}`TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le` in dimension {lean}`n`.
+-/
 noncomputable def bmoHolderConst (n : ℕ) (t q : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (7 * (2 ^ (n + 1) * (t * (q / (q - t))) / Real.log (3 / 2)) ^
     (t * (q / (q - t)))) ^ (t * (q / (q - t)))⁻¹
 
-/-- The constant `TauCeti.bmoHolderConst n t q` is finite. -/
+/-- The constant {lean}`TauCeti.bmoHolderConst n t q` is finite. -/
 theorem bmoHolderConst_ne_top (n : ℕ) {t q : ℝ} (ht : 0 < t) (htq : t < q) :
     bmoHolderConst n t q ≠ ∞ :=
   ENNReal.rpow_ne_top_of_nonneg (inv_nonneg.2 (mul_pos ht (div_pos (ht.trans htq)
     (sub_pos.2 htq))).le) ENNReal.ofReal_ne_top
 
-/-- **Products of a BMO function with an `L^q` function on a ball.** Let `‖b‖_{BMO} ≤ M`, let
-`S = B(c, ρ)` contain `x`, and let `‖b_S - a‖ ≤ κ M`. For `1 ≤ t < q`, Hölder's inequality with the
-exponents `q / (q - t)` and `q / t`, the John–Nirenberg inequality at the exponent
-`p = t q / (q - t)` and the maximal function at `x` give
+/-- *Products of a BMO function with an $`L^q` function on a ball.* Let $`\|b\|_{BMO} \le M`, let
+$`S = B(c, \rho)` contain {lean}`x`, and let $`\|b_S - a\| \le \kappa M`. For $`1 \le t < q`,
+Hölder's inequality with the exponents $`q / (q - t)` and $`q / t`, the John–Nirenberg inequality at
+the exponent $`p = t q / (q - t)` and the maximal function at {lean}`x` give
 
-`∫_S (|b - a| ‖f‖)^t ≤ ((C_p^{1/p} + κ) M)^t 2^{n t / q} |S| (M(‖f‖^q) x)^{t / q}`. -/
+$`\int_S (|b - a| \|f\|)^t \le ((C_p^{1/p} + \kappa) M)^t 2^{n t / q} |S| (M(\|f\|^q) x)^{t / q}`.
+-/
 theorem setLIntegral_enorm_sub_mul_enorm_rpow_le {b : (ι → ℝ) → E} (hb : LocallyIntegrable b μ)
     {M : ℝ≥0} (hM : bmoSeminorm b μ ≤ M) {f : (ι → ℝ) → G} (hf : AEStronglyMeasurable f μ)
     {t q : ℝ} (ht : 1 ≤ t) (htq : t < q) {c x : ι → ℝ} {ρ : ℝ} (hx : x ∈ ball c ρ) {a : E}
@@ -268,7 +277,7 @@ theorem setLIntegral_enorm_sub_mul_enorm_rpow_le {b : (ι → ℝ) → E} (hb : 
     _ = ((J ^ p⁻¹ + κ) * M) ^ t * (2 ^ n : ℝ≥0∞) ^ (t / q) * μ S * Mf ^ (t / q) := by
         rw [← ENNReal.rpow_add _ _ hS0 hStop, hsum, ENNReal.rpow_one]
 
-/-- The case `t = 1` of `TauCeti.setLIntegral_enorm_sub_mul_enorm_rpow_le`. -/
+/-- The case $`t = 1` of {name}`TauCeti.setLIntegral_enorm_sub_mul_enorm_rpow_le`. -/
 theorem setLIntegral_enorm_sub_mul_enorm_le {b : (ι → ℝ) → E} (hb : LocallyIntegrable b μ)
     {M : ℝ≥0} (hM : bmoSeminorm b μ ≤ M) {f : (ι → ℝ) → G} (hf : AEStronglyMeasurable f μ)
     {q : ℝ} (hq : 1 < q) {c x : ι → ℝ} {ρ : ℝ} (hx : x ∈ ball c ρ) {a : E} {κ : ℝ≥0∞}

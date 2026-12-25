@@ -7,34 +7,45 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.GroupConvolution
 public import TauCeti.MeasureTheory.Function.Lp.SMulMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise `star`, modular involution, and measure rescaling for `L¹`–`Lᵖ` group convolution
+# Pointwise {name}`star`, modular involution, and measure rescaling for $`L^1`–$`L^p` group
+convolution
 
-This file records how the operator group convolution `MeasureTheory.Lp.convolutionL` interacts with
-two operations on `Lᵖ(G, μ)`:
+This file records how the operator group convolution {name}`MeasureTheory.Lp.convolutionL` interacts
+with two operations on $`L^p(G, \mu)`:
 
-1. **Pointwise `star` and the modular involution:** Because pointwise `star` on `Lp E p μ` is a
-   continuous ℝ-linear involution (`starL' ℝ`) commuting with left translation
-   (`MeasureTheory.Lp.leftTranslation_star`), pushing it through the `Lᵖ`-valued Bochner integral
-   defining `Lp.convolutionL` gives `star (h ⋆ f) = star h ⋆ star f`
-   (`MeasureTheory.Lp.star_convolutionL`) without any Fubini or σ-finiteness assumption. Combining
-   this with `MeasureTheory.Lp.modularInversion_convolutionL` shows immediately that the modular
-   involution `f ↦ J (star f)` (`x ↦ c(x) • star (f x⁻¹)`) reverses `L¹` convolution
-   (`MeasureTheory.Lp.modularInversion_star_convolutionL`).
-2. **Scaling the measure and changing regular Haar normalization:** For `1 ≤ p < ∞`, both
-   `MeasureTheory.Lp.smulMeasureₗᵢ` (`c • μ` to `μ` for `c : ℝ≥0`, `c ≠ 0`) and
-   `MeasureTheory.Lp.haarMeasureCongrₗᵢ` (between any two regular left Haar measures `μ` and `ν`)
-   intertwine `MeasureTheory.Lp.convolutionL` equivariantly.
+1. *Pointwise {name}`star` and the modular involution:* Because pointwise {name}`star` on
+   $`\operatorname{Lp}(E, p, \mu)` is a continuous ℝ-linear involution
+   ($`\operatorname{starL'}(\mathbb{R})`) commuting with left translation
+   ({name}`MeasureTheory.Lp.leftTranslation_star`), pushing it through the $`L^p`-valued Bochner
+   integral defining {name (full := MeasureTheory.Lp.convolutionL)}`Lp.convolutionL` gives
+   $`\operatorname{star}(h \star f) = \operatorname{star}(h) \star \operatorname{star}(f)`
+   ({forward}`MeasureTheory.Lp.star_convolutionL`) without any Fubini or σ-finiteness assumption.
+   Combining this with {name}`MeasureTheory.Lp.modularInversion_convolutionL` shows immediately that
+   the modular involution $`f \mapsto J(\operatorname{star}(f))`
+   ($`x \mapsto c(x) \cdot \operatorname{star}(f(x^{-1}))`) reverses $`L^1` convolution
+   ({forward}`MeasureTheory.Lp.modularInversion_star_convolutionL`).
+2. *Scaling the measure and changing regular Haar normalization:* For $`1 \le p < \infty`, both
+   {name}`MeasureTheory.Lp.smulMeasureₗᵢ` ($`c \cdot \mu` to $`\mu` for $`c : \mathbb{R}\ge0`,
+   $`c \ne 0`) and {name}`MeasureTheory.Lp.haarMeasureCongrₗᵢ` (between any two regular left Haar
+   measures $`\mu` and $`\nu`) intertwine {name}`MeasureTheory.Lp.convolutionL` equivariantly.
 
 ## Main results
 
-* `MeasureTheory.Lp.star_convolutionL`: `star (h ⋆ f) = star h ⋆ star f`.
-* `MeasureTheory.Lp.modularInversion_star_convolutionL`: the modular involution `J ∘ star` reverses
-  `L¹` convolution, `J (star (h ⋆ k)) = J (star k) ⋆ J (star h)`.
-* `MeasureTheory.Lp.smulMeasureₗᵢ_convolutionL`, `MeasureTheory.Lp.castLpₗᵢ_convolutionL`,
-  `MeasureTheory.Lp.haarMeasureCongrₗᵢ_convolutionL`: measure rescaling, measure-equality transport,
-  and Haar normalization comparison commute with `Lp.convolutionL`.
+* {forward}`MeasureTheory.Lp.star_convolutionL`:
+  $`\operatorname{star}(h \star f) = \operatorname{star}(h) \star \operatorname{star}(f)`.
+* {forward}`MeasureTheory.Lp.modularInversion_star_convolutionL`: the modular involution
+  $`J \circ \operatorname{star}` reverses $`L^1` convolution,
+  $`J(\operatorname{star}(h \star k)) = J(\operatorname{star}(k)) \star J(\operatorname{star}(h))`.
+* {forward}`MeasureTheory.Lp.smulMeasureₗᵢ_convolutionL`,
+  {forward}`MeasureTheory.Lp.castLpₗᵢ_convolutionL`,
+  {forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ_convolutionL`: measure rescaling, measure-equality
+  transport, and Haar normalization comparison commute with
+  {name (full := MeasureTheory.Lp.convolutionL)}`Lp.convolutionL`.
 -/
 
 public section
@@ -46,15 +57,16 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.Lp
 
-/-! ### Pointwise `star` and the modular involution on `Lp.convolutionL` -/
+/-! ### Pointwise {name}`star` and the modular involution on {name}`Lp.convolutionL` -/
 
 section StarConvolution
 
 variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [MeasurableSpace G] [BorelSpace G] {μ : Measure G}
 
-/-- **Pointwise `star` distributes over group convolution**: `star (h ⋆ f) = star h ⋆ star f`
-for `h ∈ L¹(G, μ; 𝕜)` and `f ∈ Lᵖ(G, μ; E)` (`1 ≤ p < ∞`). -/
+/-- *Pointwise {name}`star` distributes over group convolution*:
+$`\operatorname{star}(h \star f) = \operatorname{star}(h) \star \operatorname{star}(f)` for
+$`h \in L^1(G, \mu; \Bbbk)` and $`f \in L^p(G, \mu; E)` ($`1 \le p < \infty`). -/
 theorem star_convolutionL [μ.IsMulLeftInvariant] [IsLocallyFiniteMeasure μ]
     [μ.InnerRegularCompactLTTop] {p : ℝ≥0∞} [Fact (1 ≤ p)] {hp : p ≠ ∞}
     [NontriviallyNormedField 𝕜] [StarAddMonoid 𝕜] [NormedStarGroup 𝕜]
@@ -69,9 +81,10 @@ theorem star_convolutionL [μ.IsMulLeftInvariant] [IsLocallyFiniteMeasure μ]
   filter_upwards [coeFn_star h] with y hy
   rw [starL'_apply, star_smul, ← leftTranslation_star, hy, Pi.star_apply]
 
-/-- **The modular involution reverses `L¹` convolution**:
-`J (star (h ⋆ k)) = J (star k) ⋆ J (star h)` for `h, k ∈ L¹(G, μ; 𝕜)` over an `RCLike` field `𝕜`,
-where `(J (star f))(x) = c(x) • star (f x⁻¹)`. -/
+/-- *The modular involution reverses $`L^1` convolution*:
+$`J(\operatorname{star}(h \star k)) = J(\operatorname{star}(k)) \star J(\operatorname{star}(h))` for
+$`h, k \in L^1(G, \mu; \Bbbk)` over an {name}`RCLike` field {lean}`𝕜`, where
+$`(J(\operatorname{star}(f)))(x) = c(x) \cdot \operatorname{star}(f(x^{-1}))`. -/
 theorem modularInversion_star_convolutionL [LocallyCompactSpace G] [μ.IsHaarMeasure] [μ.Regular]
     [RCLike 𝕜] (h k : Lp 𝕜 1 μ) :
     modularInversion μ 1 𝕜 (star (convolutionL μ 1 ENNReal.one_ne_top h k)) =
@@ -92,9 +105,10 @@ variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E]
   [SMulCommClass ℝ 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {hp : p ≠ ∞}
 
-/-- **Measure rescaling commutes with `Lp.convolutionL`.** Rescaling the measure from `c • μ` to
-`μ` (`c ≠ 0`) intertwines `convolutionL (c • μ) p hp` with `convolutionL μ p hp` across all
-exponents `1 ≤ p < ∞`. -/
+/-- *Measure rescaling commutes with {name}`Lp.convolutionL`.* Rescaling the measure from
+$`c \cdot \mu` to {lean}`μ` ($`c \ne 0`) intertwines
+$`\operatorname{convolutionL}(c \cdot \mu, p, hp)` with $`\operatorname{convolutionL}(\mu, p, hp)`
+across all exponents $`1 \le p < \infty`. -/
 theorem smulMeasureₗᵢ_convolutionL {c : ℝ≥0} (hc : c ≠ 0)
     (h : Lp 𝕜 1 (c • μ)) (f : Lp E p (c • μ)) :
     smulMeasureₗᵢ μ p 𝕜 hc (convolutionL (c • μ) p hp h f) =
@@ -124,7 +138,7 @@ variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   [SMulCommClass ℝ 𝕜 E] {hp : p ≠ ∞}
 
 omit [LocallyCompactSpace G] [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 E] in
-/-- Transporting along an equality of measures commutes with `Lp.convolutionL`. -/
+/-- Transporting along an equality of measures commutes with {name}`Lp.convolutionL`. -/
 theorem castLpₗᵢ_convolutionL {μ' ν' : Measure G} [μ'.IsMulLeftInvariant]
     [IsLocallyFiniteMeasure μ'] [μ'.InnerRegularCompactLTTop] [ν'.IsMulLeftInvariant]
     [IsLocallyFiniteMeasure ν'] [ν'.InnerRegularCompactLTTop] (heq : μ' = ν')
@@ -134,9 +148,10 @@ theorem castLpₗᵢ_convolutionL {μ' ν' : Measure G} [μ'.IsMulLeftInvariant]
   subst heq
   simp
 
-/-- **Changing regular left Haar normalization commutes with `Lp.convolutionL`.** For any two
-regular left Haar measures `μ` and `ν` on `G` and `1 ≤ p < ∞`, `Lp.haarMeasureCongrₗᵢ` intertwines
-`convolutionL μ p hp` with `convolutionL ν p hp`. -/
+/-- *Changing regular left Haar normalization commutes with {name}`Lp.convolutionL`.* For any two
+regular left Haar measures {lean}`μ` and {lean}`ν` on {lean}`G` and $`1 \le p < \infty`,
+{name}`Lp.haarMeasureCongrₗᵢ` intertwines $`\operatorname{convolutionL}(\mu, p, hp)` with
+$`\operatorname{convolutionL}(\nu, p, hp)`. -/
 theorem haarMeasureCongrₗᵢ_convolutionL (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     haarMeasureCongrₗᵢ μ ν p 𝕜 (convolutionL μ p hp h f) =
       convolutionL ν p hp (haarMeasureCongrₗᵢ μ ν 1 𝕜 h) (haarMeasureCongrₗᵢ μ ν p 𝕜 f) := by

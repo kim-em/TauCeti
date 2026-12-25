@@ -16,51 +16,56 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on a ball and on a spherical shell
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` with an additive Haar
-measure `μ`, and let `V : E → E` be a vector field which is `C¹` near the closed shell
-`r ≤ ‖x - c‖ ≤ R`, `0 ≤ r ≤ R`. This file proves the **divergence theorem on the shell**:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` with an additive Haar
+measure $`\mu`, and let $`V : E \to E` be a vector field which is $`C^1` near the closed shell
+$`r \le \|x - c\| \le R`, $`0 \le r \le R`. This file proves the *divergence theorem on the shell*:
 
-`∫_{ball c R \ closedBall c r} tr (DV) dμ = Φ R - Φ r`,
+$`\int_{\operatorname{ball}(c, R) \setminus \operatorname{closedBall}(c, r)} \operatorname{tr}(DV) \, d\mu = \Phi(R) - \Phi(r)`,
 
-with the flux `Φ s = s ^ (n - 1) ∫_{θ ∈ S} ⟪V (c + s θ), θ⟫ dμ.toSphere`, where `S` is the unit
-sphere with Mathlib's polar-coordinate surface measure `μ.toSphere`, so that
-`s ^ (n - 1) dμ.toSphere` is the surface measure of the sphere of radius `s`, and `θ` is the outward
-unit normal at `c + s θ` (`TauCeti.setIntegral_ball_sdiff_closedBall_trace_fderiv`). For `r = 0`
-the shell is the ball up to its null centre and `Φ 0 = 0`, which is the **divergence theorem on the
-ball** (`TauCeti.setIntegral_ball_trace_fderiv`).
+with the flux
+$`\Phi(s) = s^{n - 1} \int_{\theta \in S} \langle V(c + s \theta), \theta \rangle \, d\operatorname{toSphere}(\mu)`,
+where $`S` is the unit sphere with Mathlib's polar-coordinate surface measure
+$`\operatorname{toSphere}(\mu)`, so that $`s^{n - 1} \, d\operatorname{toSphere}(\mu)` is the
+surface measure of the sphere of radius $`s`, and $`\theta` is the outward unit normal at
+$`c + s \theta` ({forward}`TauCeti.setIntegral_ball_sdiff_closedBall_trace_fderiv`). For $`r = 0`
+the shell is the ball up to its null centre and $`\Phi 0 = 0`, which is the *divergence theorem on
+the ball* ({forward}`TauCeti.setIntegral_ball_trace_fderiv`).
 
-Take `c = 0` and write `g s = s ^ (n - 1) ∫ tr (DV (s θ))`, so that in polar coordinates the
-integral of `tr (DV)` over the shell is `∫_r^R g`
-(`TauCeti.setIntegral_ball_sdiff_closedBall_zero_eq_integral_Ioo`). The proof shows that `Φ` has
-the distributional derivative `g` on `(r, R)`, without any tangential calculus on the sphere. For
-a test function `ψ` on `(r, R)`, the radial function `χ x = ψ ‖x‖` is a test function on the open
-shell with gradient `ψ' (‖x‖) x / ‖x‖`. The classical derivative of `V` is a weak one, so
-`∫ ⟪∇χ, V⟫ = -∫ χ tr (DV)`
-(`TauCeti.HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace`), which in polar
-coordinates reads `∫ ψ' Φ = -∫ ψ g`: `g` is the weak derivative of `Φ`. So
-`Φ R - Φ r = ∫_r^R g` by the fundamental theorem of calculus for weak derivatives
-(`TauCeti.HasWeakLineDerivOn.integral_eq_sub`, which rests on the du Bois-Reymond lemma). For the
-ball, `Φ 0 = 0` because the surface measure has barycenter zero
-(`MeasureTheory.Measure.integral_inner_coe_toSphere`). This is the radial test-function argument
-of the mean-value property for harmonic functions
-(`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq`), applied to the flux instead of the
-sphere average.
+Take $`c = 0` and write $`g(s) = s^{n - 1} \int \operatorname{tr}(DV(s \theta))`, so that in polar
+coordinates the integral of $`\operatorname{tr}(DV)` over the shell is $`\int_r^R g`
+({name}`TauCeti.setIntegral_ball_sdiff_closedBall_zero_eq_integral_Ioo`). The proof shows that
+$`\Phi` has the distributional derivative $`g` on $`(r, R)`, without any tangential calculus on the
+sphere. For a test function $`\psi` on $`(r, R)`, the radial function $`\chi x = \psi \|x\|` is a
+test function on the open shell with gradient $`\psi' (\|x\|) x / \|x\|`. The classical derivative
+of $`V` is a weak one, so $`\int \langle \nabla \chi, V \rangle = -\int \chi \operatorname{tr}(DV)`
+({name}`TauCeti.HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace`), which in polar
+coordinates reads $`\int \psi' \Phi = -\int \psi g`: $`g` is the weak derivative of $`\Phi`. So
+$`\Phi R - \Phi r = \int_r^R g` by the fundamental theorem of calculus for weak derivatives
+({name}`TauCeti.HasWeakLineDerivOn.integral_eq_sub`, which rests on the du Bois-Reymond lemma). For
+the ball, $`\Phi 0 = 0` because the surface measure has barycenter zero
+({name}`MeasureTheory.Measure.integral_inner_coe_toSphere`). This is the radial test-function
+argument of the mean-value property for harmonic functions
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic")}`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq`),
+applied to the flux instead of the sphere average.
 
 ## Main results
 
-* `TauCeti.setIntegral_ball_sdiff_closedBall_trace_fderiv`: the divergence theorem on a spherical
-  shell.
-* `TauCeti.flux_sphere_eq_of_trace_fderiv_eq_zero`: a divergence-free field on a punctured ball
-  has the same flux through all spheres about the centre.
-* `TauCeti.setIntegral_ball_trace_fderiv`: the divergence theorem on a ball.
+* {forward}`TauCeti.setIntegral_ball_sdiff_closedBall_trace_fderiv`: the divergence theorem on a
+  spherical shell.
+* {forward}`TauCeti.flux_sphere_eq_of_trace_fderiv_eq_zero`: a divergence-free field on a punctured
+  ball has the same flux through all spheres about the centre.
+* {forward}`TauCeti.setIntegral_ball_trace_fderiv`: the divergence theorem on a ball.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Appendix C.2 (the Gauss–Green theorem).
+* L. C. Evans, _Partial Differential Equations_, Appendix C.2 (the Gauss–Green theorem).
 -/
 
 public section
@@ -78,23 +83,23 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-! ### The distributional derivative of the flux -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For a function `ψ` supported in `(r, R)`, the radial function `x ↦ ψ ‖x‖` has compact
-support. This specializes `HasCompactSupport.comp_norm`. -/
+/-- For a function {lean}`ψ` supported in $`(r, R)`, the radial function $`x \mapsto \psi \|x\|` has
+compact support. This specializes {name}`HasCompactSupport.comp_norm`. -/
 private lemma hasCompactSupport_comp_norm {r R : ℝ} {ψ : ℝ → ℝ} (hψs : tsupport ψ ⊆ Ioo r R) :
     HasCompactSupport (fun x : E ↦ ψ ‖x‖) :=
   HasCompactSupport.comp_norm <|
     isCompact_Icc.of_isClosed_subset (isClosed_tsupport ψ) (hψs.trans Ioo_subset_Icc_self)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `0 ≤ r` and a smooth function `ψ` supported in `(r, R)`, the radial function
-`x ↦ ψ ‖x‖` is smooth. -/
+/-- For $`0 \le r` and a smooth function {lean}`ψ` supported in $`(r, R)`, the radial function
+$`x \mapsto \psi \|x\|` is smooth. -/
 private lemma contDiff_comp_norm {r R : ℝ} (hr : 0 ≤ r) {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψs : tsupport ψ ⊆ Ioo r R) : ContDiff ℝ ∞ (fun x : E ↦ ψ ‖x‖) :=
   hψ.comp_norm fun h ↦ hr.not_gt (hψs h).1
 
-/-- For `0 ≤ r`, a field `V` that is `C¹` on the open shell `ball 0 R \ closedBall 0 r`, and a
-test function `ψ` on `(r, R)`, the derivative of the radial test function `χ x = ψ ‖x‖` applied
-to `V` is integrable. -/
+/-- For $`0 \le r`, a field {lean}`V` that is $`C^1` on the open shell
+{lean}`ball 0 R \ closedBall 0 r`, and a test function {lean}`ψ` on $`(r, R)`, the derivative of the
+radial test function $`\chi x = \psi \|x\|` applied to {lean}`V` is integrable. -/
 private lemma integrable_fderiv_comp_norm_apply {r R : ℝ} (hr : 0 ≤ r) {V : E → E}
     (hV : ∀ x ∈ ball (0 : E) R \ closedBall 0 r, ContDiffAt ℝ 1 V x) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψs : tsupport ψ ⊆ Ioo r R) :
@@ -107,9 +112,9 @@ private lemma integrable_fderiv_comp_norm_apply {r R : ℝ} (hr : 0 ≤ r) {V : 
     aestronglyMeasurable_id ((integrable_indicator_iff (isClosed_tsupport _).measurableSet).mpr
       (hVc.integrableOn_compact hχc))
 
-/-- For `0 ≤ r`, a field `V` that is `C¹` on the open shell `ball 0 R \ closedBall 0 r`, and a
-test function `ψ` on `(r, R)`, the product of the radial test function `χ x = ψ ‖x‖` with
-`tr (DV)` is integrable. -/
+/-- For $`0 \le r`, a field {lean}`V` that is $`C^1` on the open shell
+{lean}`ball 0 R \ closedBall 0 r`, and a test function {lean}`ψ` on $`(r, R)`, the product of the
+radial test function $`\chi x = \psi \|x\|` with $`\operatorname{tr}(DV)` is integrable. -/
 private lemma integrable_comp_norm_mul_trace_fderiv {r R : ℝ} (hr : 0 ≤ r) {V : E → E}
     (hV : ∀ x ∈ ball (0 : E) R \ closedBall 0 r, ContDiffAt ℝ 1 V x) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψs : tsupport ψ ⊆ Ioo r R) :
@@ -118,9 +123,10 @@ private lemma integrable_comp_norm_mul_trace_fderiv {r R : ℝ} (hr : 0 ≤ r) {
     (contDiff_comp_norm hr hψ hψs).continuous (hasCompactSupport_comp_norm hψs)
     (tsupport_comp_norm_subset hψs) hV
 
-/-- **The weak divergence identity against a radial test function.** For `0 ≤ r`, a field `V`
-that is `C¹` on the open shell `ball 0 R \ closedBall 0 r`, and a test function `ψ` on `(r, R)`,
-the radial test function `χ x = ψ ‖x‖` satisfies `∫ Dχ (V) = -∫ χ tr (DV)`. -/
+/-- *The weak divergence identity against a radial test function.* For $`0 \le r`, a field {lean}`V`
+that is $`C^1` on the open shell {lean}`ball 0 R \ closedBall 0 r`, and a test function {lean}`ψ` on
+$`(r, R)`, the radial test function $`\chi x = \psi \|x\|` satisfies
+$`\int D\chi(V) = -\int \chi \operatorname{tr}(DV)`. -/
 private lemma integral_fderiv_comp_norm_apply_eq_neg {r R : ℝ} (hr : 0 ≤ r) {V : E → E}
     (hV : ∀ x ∈ ball (0 : E) R \ closedBall 0 r, ContDiffAt ℝ 1 V x) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψs : tsupport ψ ⊆ Ioo r R) :
@@ -133,11 +139,12 @@ private lemma integral_fderiv_comp_norm_apply_eq_neg {r R : ℝ} (hr : 0 ≤ r) 
         tsupport_comp_norm_subset hψs⟩
   simpa only [TestFunction.coe_mk, inner_gradient_left, smul_eq_mul] using hparts
 
-/-- **The flux has distributional derivative `g`.** For `0 ≤ r`, a field `V` that is `C¹` on the
-open shell `ball 0 R \ closedBall 0 r`, and a test function `ψ` on `(r, R)`,
-`∫ ψ' (s) s ^ (n - 1) ∫ ⟪V (s θ), θ⟫ = -∫ ψ (s) s ^ (n - 1) ∫ tr (DV (s θ))`. This is the weak
-divergence identity `∫ ⟪∇χ, V⟫ = -∫ χ tr (DV)` for the radial test function `χ x = ψ ‖x‖`, in
-polar coordinates. -/
+/-- *The flux has distributional derivative $`g`.* For $`0 \le r`, a field {lean}`V` that is $`C^1`
+on the open shell {lean}`ball 0 R \ closedBall 0 r`, and a test function {lean}`ψ` on $`(r, R)`,
+$`\int \psi'(s) s^{n - 1} \int \langle V(s \theta), \theta \rangle = -\int \psi(s) s^{n - 1} \int \operatorname{tr}(DV(s \theta))`.
+This is the weak divergence identity
+$`\int \langle \nabla \chi, V \rangle = -\int \chi \operatorname{tr}(DV)` for the radial test
+function $`\chi x = \psi \|x\|`, in polar coordinates. -/
 private lemma integral_deriv_mul_flux_eq_neg [Nontrivial E] {r R : ℝ} (hr : 0 ≤ r) {V : E → E}
     (hV : ∀ x ∈ ball (0 : E) R \ closedBall 0 r, ContDiffAt ℝ 1 V x) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψs : tsupport ψ ⊆ Ioo r R) :
@@ -227,15 +234,17 @@ private lemma setIntegral_ball_sdiff_closedBall_zero_trace_fderiv [Nontrivial E]
     ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hrR, h]
   simp only [hΦ, smul_eq_mul]
 
-/-- **The divergence theorem on a spherical shell.** Let `V : E → E` be `C¹` near the closed shell
-`r ≤ ‖x - c‖ ≤ R`, where `0 ≤ r ≤ R`. The integral of its divergence `tr (DV)` over the open shell
-`ball c R \ closedBall c r` is the flux of `V` through the outer sphere minus its flux through the
-inner sphere: with the unit sphere `S` and its surface measure `μ.toSphere`,
+/-- *The divergence theorem on a spherical shell.* Let $`V : E \to E` be $`C^1` near the closed
+shell $`r \le \|x - c\| \le R`, where $`0 \le r \le R`. The integral of its divergence
+$`\operatorname{tr}(DV)` over the open shell {lean}`ball c R \ closedBall c r` is the flux of
+{lean}`V` through the outer sphere minus its flux through the inner sphere: with the unit sphere
+$`S` and its surface measure {lean}`μ.toSphere`,
 
-`∫_{ball c R \ closedBall c r} tr (DV) dμ = Φ R - Φ r`, where
-`Φ s = s ^ (n - 1) ∫_{θ ∈ S} ⟪V (c + s θ), θ⟫ dμ.toSphere`
+$`\int_{\operatorname{ball}(c, R) \setminus \operatorname{closedBall}(c, r)} \operatorname{tr}(DV) \, d\mu = \Phi(R) - \Phi(r)`,
+where
+$`\Phi(s) = s^{n - 1} \int_{\theta \in S} \langle V(c + s \theta), \theta \rangle \, d\operatorname{toSphere}(\mu)`
 
-where `n` is the dimension of `E`. -/
+where $`n` is the dimension of {lean}`E`. -/
 theorem setIntegral_ball_sdiff_closedBall_trace_fderiv (c : E) {r R : ℝ} (hr : 0 ≤ r)
     (hrR : r ≤ R) {V : E → E} (hV : ∀ x ∈ closedBall c R \ ball c r, ContDiffAt ℝ 1 V x) :
     ∫ x in ball c R \ closedBall c r, LinearMap.trace ℝ E (fderiv ℝ V x : E →ₗ[ℝ] E) ∂μ =
@@ -255,9 +264,10 @@ theorem setIntegral_ball_sdiff_closedBall_trace_fderiv (c : E) {r R : ℝ} (hr :
     (measurableEmbedding_addRight c), hpre, h]
   simp [add_comm]
 
-/-- **Flux conservation on a punctured ball.** A vector field `V` that is `C¹` and divergence free
-on `ball c R \ {c}` has the same flux `s ^ (n - 1) ∫_{θ ∈ S} ⟪V (c + s θ), θ⟫ dμ.toSphere`
-through every sphere `‖x - c‖ = s`, `0 < s < R`, where `n` is the dimension of `E`. -/
+/-- *Flux conservation on a punctured ball.* A vector field {lean}`V` that is $`C^1` and divergence
+free on {lean}`ball c R \ {c}` has the same flux
+$`s^{n - 1} \int_{\theta \in S} \langle V(c + s \theta), \theta \rangle \, d\operatorname{toSphere}(\mu)`
+through every sphere $`\|x - c\| = s`, $`0 < s < R`, where $`n` is the dimension of {lean}`E`. -/
 theorem flux_sphere_eq_of_trace_fderiv_eq_zero (c : E) {R : ℝ} {V : E → E}
     (hV : ∀ x ∈ ball c R \ {c}, ContDiffAt ℝ 1 V x)
     (hdiv : ∀ x ∈ ball c R \ {c}, LinearMap.trace ℝ E (fderiv ℝ V x : E →ₗ[ℝ] E) = 0)
@@ -274,13 +284,14 @@ theorem flux_sphere_eq_of_trace_fderiv_eq_zero (c : E) {R : ℝ} {V : E → E}
     (hsub (not_le.1 hx.2).le ((mem_ball.1 hx.1).trans ht.2))] at h
   linarith
 
-/-- **The divergence theorem on a ball.** Let `V : E → E` be `C¹` near the closed ball of radius
-`R ≥ 0` about `c`. The integral of its divergence `tr (DV)` over the open ball is the flux of `V`
-through the boundary sphere: with the unit sphere `S` and its surface measure `μ.toSphere`,
+/-- *The divergence theorem on a ball.* Let $`V : E \to E` be $`C^1` near the closed ball of radius
+$`R \ge 0` about {lean}`c`. The integral of its divergence $`\operatorname{tr}(DV)` over the open
+ball is the flux of {lean}`V` through the boundary sphere: with the unit sphere $`S` and its surface
+measure {lean}`μ.toSphere`,
 
-`∫_{ball c R} tr (DV) dμ = R ^ (n - 1) ∫_{θ ∈ S} ⟪V (c + R θ), θ⟫ dμ.toSphere`,
+$`\int_{\operatorname{ball}(c, R)} \operatorname{tr}(DV) \, d\mu = R^{n - 1} \int_{\theta \in S} \langle V(c + R \theta), \theta \rangle \, d\operatorname{toSphere}(\mu)`,
 
-where `n` is the dimension of `E`. -/
+where $`n` is the dimension of {lean}`E`. -/
 theorem setIntegral_ball_trace_fderiv (c : E) {R : ℝ} (hR : 0 ≤ R) {V : E → E}
     (hV : ∀ x ∈ closedBall c R, ContDiffAt ℝ 1 V x) :
     ∫ x in ball c R, LinearMap.trace ℝ E (fderiv ℝ V x : E →ₗ[ℝ] E) ∂μ =

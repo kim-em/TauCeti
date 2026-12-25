@@ -10,37 +10,46 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality in the integral Hölder and Minkowski inequalities
 
-For conjugate real exponents `p, q` and measurable `f, g : α → ℝ≥0∞` with `∫ f ^ p` and `∫ g ^ q`
-finite and nonzero, equality holds in Hölder's inequality
-`∫ f g ≤ (∫ f ^ p) ^ (1 / p) (∫ g ^ q) ^ (1 / q)` exactly when `f ^ p` and `g ^ q` are proportional
-almost everywhere. For `1 < p` and `∫ f ^ p`, `∫ g ^ p` finite and nonzero, equality holds in
-Minkowski's inequality `‖f + g‖_p ≤ ‖f‖_p + ‖g‖_p` exactly when `f` and `g` are proportional almost
-everywhere. For real functions, Hölder's inequality `|∫ f g| ≤ ‖f‖_p ‖g‖_q` is an equality exactly
-when moreover `f g` has constant sign almost everywhere.
+For conjugate real exponents $`p, q` and measurable $`f, g : \alpha \to \mathbb{R}\ge0\infty` with
+$`\int f^p` and $`\int g^q` finite and nonzero, equality holds in Hölder's inequality
+$`\int f g \le \left(\int f^p\right)^{1/p} \left(\int g^q\right)^{1/q}` exactly when $`f^p` and
+$`g^q` are proportional almost everywhere. For $`1 < p` and $`\int f^p`, $`\int g^p` finite and
+nonzero, equality holds in Minkowski's inequality $`\|f + g\|_p \le \|f\|_p + \|g\|_p` exactly when
+$`f` and $`g` are proportional almost everywhere. For real functions, Hölder's inequality
+$`\left|\int f g\right| \le \|f\|_p \|g\|_q` is an equality exactly when moreover $`f g` has
+constant sign almost everywhere.
 
-The integrals have to be nonzero: if `∫ g ^ q = 0`, both sides of either inequality agree for every
-`f`, while `f` is a positive multiple of `g` only if it vanishes almost everywhere. For `p = 1`
-Minkowski's inequality is always an equality.
+The integrals have to be nonzero: if $`\int g^q = 0`, both sides of either inequality agree for
+every $`f`, while $`f` is a positive multiple of $`g` only if it vanishes almost everywhere. For
+$`p = 1` Minkowski's inequality is always an equality.
 
-The Hölder case restates Mathlib's `ENNReal.lintegral_mul_eq_Lp_mul_Lq_iff_of_ne_zero_of_ne_top`,
-where the two normalised functions agree. The Minkowski case follows from it as in the usual proof
-of the inequality: `∫ (f + g) ^ p` is the sum of the integrals of `f (f + g) ^ (p - 1)` and
-`g (f + g) ^ (p - 1)`, and Hölder's inequality has to be an equality for both. For functions with
-values in a strictly convex space see `MeasureTheory.eLpNorm_add_eq_add_iff`.
+The Hölder case restates Mathlib's
+{name}`ENNReal.lintegral_mul_eq_Lp_mul_Lq_iff_of_ne_zero_of_ne_top`, where the two normalised
+functions agree. The Minkowski case follows from it as in the usual proof of the inequality:
+$`\int (f + g)^p` is the sum of the integrals of $`f (f + g)^{p - 1}` and $`g (f + g)^{p - 1}`, and
+Hölder's inequality has to be an equality for both. For functions with values in a strictly convex
+space see
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.StrictConvex")}`MeasureTheory.eLpNorm_add_eq_add_iff`.
 
 ## Main results
 
-* `TauCeti.lintegral_mul_eq_iff`: the equality case of Hölder's inequality in `ℝ≥0∞`.
-* `TauCeti.lintegral_Lp_add_eq_iff`: the equality case of Minkowski's inequality in `ℝ≥0∞`.
-* `TauCeti.eNorm_integral_mul_eq_iff`: the equality case of Hölder's inequality for real functions.
+* {forward}`TauCeti.lintegral_mul_eq_iff`: the equality case of Hölder's inequality in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.lintegral_Lp_add_eq_iff`: the equality case of Minkowski's inequality in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.eNorm_integral_mul_eq_iff`: the equality case of Hölder's inequality for real
+  functions.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 2nd edition, Cambridge University
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, 2nd edition, Cambridge University
   Press, 1952, Theorem 189, p. 140, and Theorem 198, p. 146.
 -/
 
@@ -53,9 +62,10 @@ namespace TauCeti
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α}
 
-/-- **Equality in Hölder's inequality**: for conjugate exponents `p` and `q` and
-`∫ f ^ p`, `∫ g ^ q` finite and nonzero, `∫ f g = (∫ f ^ p) ^ (1 / p) (∫ g ^ q) ^ (1 / q)` exactly
-when `f ^ p = c g ^ q` almost everywhere for some `c > 0`. -/
+/-- *Equality in Hölder's inequality*: for conjugate exponents {lean}`p` and {lean}`q` and
+$`\int f^p`, $`\int g^q` finite and nonzero,
+$`\int f g = \left(\int f^p\right)^{1/p} \left(\int g^q\right)^{1/q}` exactly when $`f^p = c g^q`
+almost everywhere for some $`c > 0`. -/
 theorem lintegral_mul_eq_iff {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     {p q : ℝ} (hpq : p.HolderConjugate q)
     (hf0 : ∫⁻ a, f a ^ p ∂μ ≠ 0) (hftop : ∫⁻ a, f a ^ p ∂μ ≠ ∞)
@@ -83,8 +93,8 @@ theorem lintegral_mul_eq_iff {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) 
     rw [ENNReal.mul_inv (.inl hc0) (.inl ENNReal.coe_ne_top), mul_mul_mul_comm,
       ENNReal.inv_mul_cancel hc0 ENNReal.coe_ne_top, one_mul]
 
-/-- If Minkowski's inequality is an equality for `f` and `g`, then `f ^ p` is a positive multiple of
-`(f + g) ^ p` almost everywhere. -/
+/-- If Minkowski's inequality is an equality for {lean}`f` and {lean}`g`, then $`f^p` is a positive
+multiple of $`(f + g)^p` almost everywhere. -/
 private theorem exists_rpow_eq_mul_add_rpow {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ)
     (hg : AEMeasurable g μ) {p : ℝ} (hp : 1 < p)
     (hf0 : ∫⁻ a, f a ^ p ∂μ ≠ 0) (hftop : ∫⁻ a, f a ^ p ∂μ ≠ ∞) (hgtop : ∫⁻ a, g a ^ p ∂μ ≠ ∞)
@@ -129,9 +139,10 @@ private theorem exists_rpow_eq_mul_add_rpow {f g : α → ℝ≥0∞} (hf : AEMe
   obtain ⟨c, hc, hcf⟩ := (lintegral_mul_eq_iff hf hw hpq hf0 hftop (hwN ▸ hN0) (hwN ▸ hNtop)).1 heq
   exact ⟨c, hc, by simpa only [hwq] using hcf⟩
 
-/-- **Equality in Minkowski's inequality**: for `1 < p` and `∫ f ^ p`, `∫ g ^ p` finite and nonzero,
-`(∫ (f + g) ^ p) ^ (1 / p) = (∫ f ^ p) ^ (1 / p) + (∫ g ^ p) ^ (1 / p)` exactly when `f = c g`
-almost everywhere for some `c > 0`. -/
+/-- *Equality in Minkowski's inequality*: for $`1 < p` and $`\int f^p`, $`\int g^p` finite and
+nonzero,
+$`\left(\int (f + g)^p\right)^{1/p} = \left(\int f^p\right)^{1/p} + \left(\int g^p\right)^{1/p}`
+exactly when $`f = c g` almost everywhere for some $`c > 0`. -/
 theorem lintegral_Lp_add_eq_iff {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     {p : ℝ} (hp : 1 < p) (hf0 : ∫⁻ a, f a ^ p ∂μ ≠ 0) (hftop : ∫⁻ a, f a ^ p ∂μ ≠ ∞)
     (hg0 : ∫⁻ a, g a ^ p ∂μ ≠ 0) (hgtop : ∫⁻ a, g a ^ p ∂μ ≠ ∞) :
@@ -166,8 +177,8 @@ theorem lintegral_Lp_add_eq_iff {f g : α → ℝ≥0∞} (hf : AEMeasurable f �
       lintegral_congr_ae (h.mono fun a ha ↦ by simp only [ha])
     rw [hadd, hfc, hmul _ (by finiteness), hmul _ ENNReal.coe_ne_top, add_mul, one_mul]
 
-/-- For `0 < p` and a function `f ∈ L^p` which does not vanish almost everywhere, `‖f‖_p` is the
-`p`-th root of the integral of `|f| ^ p`, which is finite and nonzero. -/
+/-- For $`0 < p` and a function $`f \in L^p` which does not vanish almost everywhere, $`\|f\|_p` is
+the {lean}`p`-th root of the integral of $`|f|^p`, which is finite and nonzero. -/
 private theorem eLpNorm_ofReal_eq_and_lintegral_ne {f : α → ℝ} {p : ℝ} (hp : 0 < p)
     (hf : MemLp f (.ofReal p) μ) (hf0 : ¬ f =ᵐ[μ] 0) :
     eLpNorm f (.ofReal p) μ = (∫⁻ a, ‖f a‖ₑ ^ p ∂μ) ^ (1 / p) ∧
@@ -180,8 +191,8 @@ private theorem eLpNorm_ofReal_eq_and_lintegral_ne {f : α → ℝ} {p : ℝ} (h
   · rw [h, h0, ENNReal.zero_rpow_of_pos (one_div_pos.2 hp)]
   · rw [h, htop, ENNReal.top_rpow_of_pos (one_div_pos.2 hp)]
 
-/-- If `g ∈ L^q`, `|f| ^ p = c |g| ^ q` and `f g ≥ 0` almost everywhere, then `f ∈ L^p`: such an `f`
-is `c ^ (1 / p) |g| ^ (q / p)` times the sign of `g`. -/
+/-- If $`g \in L^q`, $`|f|^p = c |g|^q` and $`f g \ge 0` almost everywhere, then $`f \in L^p`: such
+an {lean}`f` is $`c^{1 / p} |g|^{q / p}` times the sign of {lean}`g`. -/
 private theorem memLp_of_abs_rpow_eq_of_mul_nonneg {f g : α → ℝ} {p q c : ℝ} (hp : 0 < p)
     (hq : 0 < q) (hc : 0 < c) (hg : MemLp g (.ofReal q) μ)
     (h : (fun a ↦ |f a| ^ p) =ᵐ[μ] fun a ↦ c * |g a| ^ q) (hfg : 0 ≤ᵐ[μ] fun a ↦ f a * g a) :
@@ -212,7 +223,7 @@ private theorem memLp_of_abs_rpow_eq_of_mul_nonneg {f g : α → ℝ} {p q c : �
   refine hpow.of_le_mul (c := c ^ p⁻¹) hfm (habs.mono fun a ha ↦ ?_)
   rw [Real.norm_eq_abs, ha, Real.norm_of_nonneg (by positivity), Real.norm_eq_abs]
 
-/-- The equality case of Hölder's inequality for real `f ∈ L^p` and `g ∈ L^q`. -/
+/-- The equality case of Hölder's inequality for real $`f \in L^p` and $`g \in L^q`. -/
 private theorem eNorm_integral_mul_eq_iff_of_memLp {f g : α → ℝ} {p q : ℝ}
     (hpq : p.HolderConjugate q) (hf : MemLp f (.ofReal p) μ) (hg : MemLp g (.ofReal q) μ)
     (hf0 : ¬ f =ᵐ[μ] 0) (hg0 : ¬ g =ᵐ[μ] 0) :
@@ -258,10 +269,11 @@ private theorem eNorm_integral_mul_eq_iff_of_memLp {f g : α → ℝ} {p q : ℝ
   · rw [habs, hnorm, ENNReal.ofReal_eq_ofReal_iff (abs_nonneg _)
       (integral_nonneg fun a ↦ abs_nonneg _), MeasureTheory.abs_integral_eq_integral_abs_iff hint]
 
-/-- **Equality in Hölder's inequality for real functions**: for conjugate exponents `p` and `q`,
-`g ∈ L^q` and `f`, neither of them zero almost everywhere, `|∫ f g| = ‖f‖_p ‖g‖_q` exactly when
-`|f| ^ p = c |g| ^ q` almost everywhere for some `c > 0` and `f g` has constant sign almost
-everywhere. If `f ∉ L^p`, then neither side holds. -/
+/-- *Equality in Hölder's inequality for real functions*: for conjugate exponents {lean}`p` and
+{lean}`q`, $`g \in L^q` and {lean}`f`, neither of them zero almost everywhere,
+$`\left|\int f g\right| = \|f\|_p \|g\|_q` exactly when $`|f|^p = c |g|^q` almost everywhere for
+some $`c > 0` and $`f g` has constant sign almost everywhere. If $`f \notin L^p`, then neither side
+holds. -/
 theorem eNorm_integral_mul_eq_iff {f g : α → ℝ} {p q : ℝ} (hpq : p.HolderConjugate q)
     (hg : MemLp g (.ofReal q) μ) (hf0 : ¬ f =ᵐ[μ] 0) (hg0 : ¬ g =ᵐ[μ] 0) :
     ‖∫ a, f a * g a ∂μ‖ₑ = eLpNorm f (.ofReal p) μ * eLpNorm g (.ofReal q) μ ↔

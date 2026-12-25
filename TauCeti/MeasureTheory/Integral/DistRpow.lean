@@ -11,62 +11,73 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of negative powers of the distance against growth-bounded weights
 
-In a pseudometric measure space whose balls of radius `r > R` satisfy the growth bound
-`μ (ball y r) ≤ A rⁿ` (with `A : ℝ≥0∞`), the tail integral of `x ↦ dist x y ^ (-s)` obeys,
-for `n < s` and `R > 0`, the extended-valued bound
+In a pseudometric measure space whose balls of radius $`r > R` satisfy the growth bound
+$`\mu(\operatorname{ball}(y, r)) \le A(r^n)` (with $`A : \mathbb{R}\ge0\infty`), the tail integral
+of $`x \mapsto \operatorname{dist} x y^{-s}` obeys, for $`n < s` and $`R > 0`, the extended-valued
+bound
 
-`∫_{dist x y > R} dist x y ^ (-s) dx ≤ A 2ⁿ R ^ (n - s) / (1 - 2 ^ (n - s))`
+$`\int_{\operatorname{dist} x y > R} \operatorname{dist} x y^{-s} dx \le A 2^n R^{n - s} / (1 - 2^{n - s})`
 
-(`TauCeti.setLIntegral_ofReal_dist_rpow_neg_le`). When `A < ∞` the right-hand side is finite, so
-`dist x y ^ (-s)` is integrable on `{x | R < dist x y}`. The exponent `n` need not be an integer.
-For an additive Haar measure on a finite-dimensional real normed space the growth bound holds with
-`n` the dimension and `A` the measure of the unit ball
-(`MeasureTheory.Measure.setLIntegral_ofReal_norm_rpow_neg_le`).
+({forward}`TauCeti.setLIntegral_ofReal_dist_rpow_neg_le`). When $`A < \infty` the right-hand side is
+finite, so $`\operatorname{dist} x y^{-s}` is integrable on
+$`\{x \mid R < \operatorname{dist} x y\}`. The exponent $`n` need not be an integer. For an additive
+Haar measure on a finite-dimensional real normed space the growth bound holds with $`n` the
+dimension and $`A` the measure of the unit ball
+({forward}`MeasureTheory.Measure.setLIntegral_ofReal_norm_rpow_neg_le`).
 
-More generally, the measure may be replaced by a weight `g ≥ 0` whose mass on balls grows like a
-power of the radius, `∫_{B(y, r)} g ≤ M r^λ`. Away from the pole, for `0 ≤ s` and `λ < s`,
+More generally, the measure may be replaced by a weight $`g \ge 0` whose mass on balls grows like a
+power of the radius, $`\int_{B(y, r)} g \le M r^{\lambda}`. Away from the pole, for $`0 \le s` and
+$`\lambda < s`,
 
-`∫_{dist x y ≥ R} dist x y ^ (-s) g(x) dx ≤ M 2^λ R ^ (λ - s) / (1 - 2 ^ (λ - s))`
+$`\int_{\operatorname{dist} x y \ge R} \operatorname{dist} x y^{-s} g(x)\,dx \le M 2^{\lambda} R^{\lambda - s} / (1 - 2^{\lambda - s})`
 
-(`TauCeti.setLIntegral_ofReal_dist_rpow_neg_mul_le`), and near the pole, for `0 ≤ s < λ`,
+({forward}`TauCeti.setLIntegral_ofReal_dist_rpow_neg_mul_le`), and near the pole, for
+$`0 \le s < \lambda`,
 
-`∫_{B(y, ρ)} dist x y ^ (-s) g(x) dx ≤ M 2^s ρ ^ (λ - s) / (1 - 2 ^ (s - λ))`
+$`\int_{B(y, \rho)} \operatorname{dist} x y^{-s} g(x)\,dx \le M 2^{s} \rho^{\lambda - s} / (1 - 2^{s - \lambda})`
 
-(`TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`). These are the two halves of the
-estimates for potentials of functions in Morrey spaces, where `g = |f|`.
+({forward}`TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`). These are the two halves of the
+estimates for potentials of functions in Morrey spaces, where $`g = |f|`.
 
-For `0 ≤ s` the proofs split the region into dyadic annuli: `2ᵏ R ≤ dist x y < 2ᵏ⁺¹ R` away from
-the pole and `2⁻ᵏ⁻¹ ρ < dist x y ≤ 2⁻ᵏ ρ` near it. On each annulus `dist x y ^ (-s)` is at most
-its value on the inner sphere, and the annulus lies in a ball of mass at most `M` times a power of
-its radius, so the annuli contribute a convergent geometric series. The unweighted bound is the
-case `g = 1`. For `s < 0` the dyadic bound on an annulus fails and the unweighted statement is
-degenerate: if `A < ∞` the growth bound forces `μ = 0`, and if `A = ∞` the right-hand side is
-`∞`.
+For $`0 \le s` the proofs split the region into dyadic annuli:
+$`2^k R \le \operatorname{dist} x y < 2^{k+1} R` away from the pole and
+$`2^{-k-1} \rho < \operatorname{dist} x y \le 2^{-k} \rho` near it. On each annulus
+$`\operatorname{dist} x y^{-s}` is at most its value on the inner sphere, and the annulus lies in a
+ball of mass at most $`M` times a power of its radius, so the annuli contribute a convergent
+geometric series. The unweighted bound is the case $`g = 1`. For $`s < 0` the dyadic bound on an
+annulus fails and the unweighted statement is degenerate: if $`A < \infty` the growth bound forces
+$`\mu = 0`, and if $`A = \infty` the right-hand side is $`\infty`.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_ofReal_dist_rpow_neg_le`: the tail bound for `dist x y ^ (-s)`.
-* `TauCeti.setLIntegral_ofReal_dist_rpow_neg_mul_le`,
-  `TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`: the bounds against a weight, away from
-  and near the pole.
-* `TauCeti.ofReal_dist_rpow_neg_le_tsum`: off the ball `B(c, 2 r)`, `dist z c ^ (-s)` is dominated
-  by a sum over the dyadic balls `B(c, 2^(k+2) r)` of the value `(2^(k+1) r) ^ (-s)` it bounds on
-  the `k`-th annulus.
-* `TauCeti.measure_closedBall_le_of_forall_mem`: a growth bound on the balls centred in a set
-  carrying the measure holds, with constant `2ᵅ C`, on all balls of at most half the radius.
-* `TauCeti.setLIntegral_ball_ofReal_dist_rpow_sub_le`: under the growth bound
-  `μ (closedBall y r) ≤ C r^d` the integral of `dist x y ^ (α - d)`, `α > 0`, over `B(y, ρ)` is at
-  most a constant times `C ρ^α`.
-* `TauCeti.measure_singleton_eq_zero_of_measure_closedBall_le`: a growth bound with a positive
-  exponent excludes atoms.
-* `TauCeti.exists_measure_closedBall_le_of_forall_mem`: for a finite measure, a growth bound on
-  the small balls centred in a carrier holds, with another constant, on all balls.
-* `MeasureTheory.Measure.setLIntegral_ofReal_norm_rpow_neg_le`: the tail bound for `‖x‖ ^ (-s)`
-  under an additive Haar measure, for `s` above the dimension.
+* {forward}`TauCeti.setLIntegral_ofReal_dist_rpow_neg_le`: the tail bound for
+  $`\operatorname{dist} x y^{-s}`.
+* {forward}`TauCeti.setLIntegral_ofReal_dist_rpow_neg_mul_le`,
+  {forward}`TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`: the bounds against a weight,
+  away from and near the pole.
+* {forward}`TauCeti.ofReal_dist_rpow_neg_le_tsum`: off the ball $`B(c, 2 r)`,
+  $`\operatorname{dist} z c^{-s}` is dominated by a sum over the dyadic balls $`B(c, 2^{k+2} r)` of
+  the value $`(2^{k+1} r)^{-s}` it bounds on the $`k`-th annulus.
+* {forward}`TauCeti.measure_closedBall_le_of_forall_mem`: a growth bound on the balls centred in a
+  set carrying the measure holds, with constant $`2^{\alpha} C`, on all balls of at most half the
+  radius.
+* {forward}`TauCeti.setLIntegral_ball_ofReal_dist_rpow_sub_le`: under the growth bound
+  $`\mu(\operatorname{closedBall}(y, r)) \le C(r)^d` the integral of
+  $`\operatorname{dist} x y^{\alpha - d}`, $`\alpha > 0`, over $`B(y, \rho)` is at most a constant
+  times $`C \rho^{\alpha}`.
+* {forward}`TauCeti.measure_singleton_eq_zero_of_measure_closedBall_le`: a growth bound with a
+  positive exponent excludes atoms.
+* {forward}`TauCeti.exists_measure_closedBall_le_of_forall_mem`: for a finite measure, a growth
+  bound on the small balls centred in a carrier holds, with another constant, on all balls.
+* {forward}`MeasureTheory.Measure.setLIntegral_ofReal_norm_rpow_neg_le`: the tail bound for
+  $`\|x\|^{-s}` under an additive Haar measure, for $`s` above the dimension.
 -/
 
 public section
@@ -83,11 +94,12 @@ section Weighted
 variable [OpensMeasurableSpace X]
 
 
-/-- **A power of the distance against a weight, away from the pole.** If a weight `g` has mass
-`∫_{B(y, r)} g ≤ M r^λ` on the balls about `y` of radius `r > R`, then for `λ < s`, `0 ≤ s` and
-`R > 0`,
+/-- *A power of the distance against a weight, away from the pole.* If a weight {lean}`g` has mass
+$`\int_{B(y, r)} g \le M r^{\lambda}` on the balls about {lean}`y` of radius $`r > R`, then for
+$`\lambda < s`, $`0 \le s` and $`R > 0`,
 
-`∫_{dist x y ≥ R} dist x y ^ (-s) g(x) dx ≤ M 2^λ R^(λ - s) / (1 - 2^(λ - s))`. -/
+$`\int_{\operatorname{dist} x y \ge R} \operatorname{dist} x y^{-s} g(x)\,dx \le M 2^{\lambda} R^{\lambda - s} / (1 - 2^{\lambda - s})`.
+-/
 theorem setLIntegral_ofReal_dist_rpow_neg_mul_le {y : X} {g : X → ℝ≥0∞} {M : ℝ≥0∞}
     {s lam R : ℝ} (hg : ∀ r, R < r → ∫⁻ x in ball y r, g x ∂μ ≤ M * ENNReal.ofReal (r ^ lam))
     (hs : 0 ≤ s) (hlams : lam < s) (hR : 0 < R) :
@@ -140,10 +152,11 @@ theorem setLIntegral_ofReal_dist_rpow_neg_mul_le {y : X} {g : X → ℝ≥0∞} 
         congr 2
         ring
 
-/-- **The tail of a power of the distance.** If the balls about `y` of radius `r > R` satisfy the
-growth bound `μ (ball y r) ≤ A rⁿ`, then for `n < s` and `R > 0`,
+/-- *The tail of a power of the distance.* If the balls about {lean}`y` of radius $`r > R` satisfy
+the growth bound $`\mu(\operatorname{ball}(y, r)) \le A(r^n)`, then for $`n < s` and $`R > 0`,
 
-`∫_{dist x y > R} dist x y ^ (-s) dx ≤ A 2ⁿ R ^ (n - s) / (1 - 2 ^ (n - s))`. -/
+$`\int_{\operatorname{dist} x y > R} \operatorname{dist} x y^{-s} dx \le A 2^n R^{n - s} / (1 - 2^{n - s})`.
+-/
 theorem setLIntegral_ofReal_dist_rpow_neg_le {y : X} {A : ℝ≥0∞} {n s R : ℝ}
     (hμ : ∀ r, R < r → μ (ball y r) ≤ A * ENNReal.ofReal (r ^ n))
     (hns : n < s) (hR : 0 < R) :
@@ -182,9 +195,10 @@ theorem setLIntegral_ofReal_dist_rpow_neg_le {y : X} {A : ℝ≥0∞} {n s R : �
     _ ≤ _ := setLIntegral_ofReal_dist_rpow_neg_mul_le (g := 1)
         (fun r hr => by simpa using hμ r hr) hs hns hR
 
-/-- On the annulus `ρ / 2^(k+1) < dist x y ≤ ρ / 2^k`, the kernel `dist x y ^ (-s)`, `s ≥ 0`, is at
-most its value `(ρ / 2^(k+1)) ^ (-s)` on the inner sphere, and the annulus lies in the closed ball
-of radius `ρ / 2^k`, of mass at most `M (ρ / 2^k)^λ`. -/
+/-- On the annulus $`\rho / 2^{k+1} < \operatorname{dist} x y \le \rho / 2^k`, the kernel
+$`\operatorname{dist} x y^{-s}`, $`s \ge 0`, is at most its value $`(\rho / 2^{k+1})^{-s}` on the
+inner sphere, and the annulus lies in the closed ball of radius $`\rho / 2^k`, of mass at most
+$`M (\rho / 2^k)^{\lambda}`. -/
 private theorem setLIntegral_annulus_ofReal_dist_rpow_neg_mul_le {y : X} {g : X → ℝ≥0∞}
     {M : ℝ≥0∞} {s lam ρ : ℝ}
     (hg : ∀ r, 0 < r → r ≤ ρ → ∫⁻ x in closedBall y r, g x ∂μ ≤ M * ENNReal.ofReal (r ^ lam))
@@ -220,11 +234,12 @@ private theorem setLIntegral_annulus_ofReal_dist_rpow_neg_mul_le {y : X} {g : X 
     _ = M * ENNReal.ofReal (2 ^ s * ρ ^ (lam - s) * (2 ^ (s - lam)) ^ k) := by
         rw [mul_left_comm, ← ENNReal.ofReal_mul (by positivity), hpow]
 
-/-- **A power of the distance against a weight, near the pole.** If a weight `g` has mass
-`∫_{B(y, r)} g ≤ M r^λ` on the closed balls about `y` of radius `0 < r ≤ ρ`, then for
-`0 ≤ s < λ`,
+/-- *A power of the distance against a weight, near the pole.* If a weight {lean}`g` has mass
+$`\int_{B(y, r)} g \le M r^{\lambda}` on the closed balls about {lean}`y` of radius
+$`0 < r \le \rho`, then for $`0 \le s < \lambda`,
 
-`∫_{B(y, ρ)} dist x y ^ (-s) g(x) dx ≤ M 2^s ρ^(λ - s) / (1 - 2^(s - λ))`. -/
+$`\int_{B(y, \rho)} \operatorname{dist} x y^{-s} g(x)\,dx \le M 2^{s} \rho^{\lambda - s} / (1 - 2^{s - \lambda})`.
+-/
 theorem setLIntegral_ball_ofReal_dist_rpow_neg_mul_le {y : X} {g : X → ℝ≥0∞} {M : ℝ≥0∞}
     {s lam ρ : ℝ}
     (hg : ∀ r, 0 < r → r ≤ ρ → ∫⁻ x in closedBall y r, g x ∂μ ≤ M * ENNReal.ofReal (r ^ lam))
@@ -282,13 +297,14 @@ theorem setLIntegral_ball_ofReal_dist_rpow_neg_mul_le {y : X} {g : X → ℝ≥0
         congr 2
         ring
 
-/-- **A weakly singular power of the distance near the pole.** If the closed balls about `y` of
-radius `0 < r ≤ ρ` satisfy `μ (closedBall y r) ≤ C r^d`, then for every `α > 0`
+/-- *A weakly singular power of the distance near the pole.* If the closed balls about {lean}`y` of
+radius $`0 < r \le \rho` satisfy $`\mu(\operatorname{closedBall}(y, r)) \le C(r)^d`, then for every
+$`\alpha > 0`
 
-`∫_{B(y, ρ)} dist x y ^ (α - d) dx ≤ C max 1 (2^(d - α) / (1 - 2^(-α))) ρ^α`.
+$`\int_{B(y, \rho)} \operatorname{dist} x y^{\alpha - d} dx \le C \max 1 (2^{d - \alpha} / (1 - 2^{-\alpha})) \rho^{\alpha}`.
 
-For `α ≤ d` this is the weighted bound near the pole for the weight `1`; for `α > d` the integrand
-is at most `ρ^(α - d)` on the ball. -/
+For $`\alpha \le d` this is the weighted bound near the pole for the weight $`1`; for $`\alpha > d`
+the integrand is at most $`\rho^{\alpha - d}` on the ball. -/
 theorem setLIntegral_ball_ofReal_dist_rpow_sub_le {y : X} {C : ℝ≥0∞} {α d ρ : ℝ}
     (hμ : ∀ r, 0 < r → r ≤ ρ → μ (closedBall y r) ≤ C * ENNReal.ofReal (r ^ d))
     (hα : 0 < α) :
@@ -322,8 +338,8 @@ theorem setLIntegral_ball_ofReal_dist_rpow_sub_le {y : X} {C : ℝ≥0∞} {α d
 end Weighted
 
 omit [MeasurableSpace X] in
-/-- **Dyadic annuli.** Off the ball `B(c, 2 r)`, the power `dist z c ^ (-s)`, `s ≥ 0`, is
-dominated by the sum over `k` of `(2^(k+1) r) ^ (-s)` times the indicator of `B(c, 2^(k+2) r)`. -/
+/-- *Dyadic annuli.* Off the ball $`B(c, 2 r)`, the power {lean}`dist z c ^ (-s)`, $`s \ge 0`, is
+dominated by the sum over $`k` of $`(2^{k+1} r)^{-s}` times the indicator of $`B(c, 2^{k+2} r)`. -/
 theorem ofReal_dist_rpow_neg_le_tsum {c z : X} {r s : ℝ} (hr : 0 < r) (hs : 0 ≤ s)
     (hz : 2 * r ≤ dist z c) :
     ENNReal.ofReal (dist z c ^ (-s)) ≤ ∑' k : ℕ,
@@ -339,10 +355,12 @@ theorem ofReal_dist_rpow_neg_le_tsum {c z : X} {r s : ℝ} (hr : 0 < r) (hs : 0 
   exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_nonpos (by positivity)
     ((le_of_eq (by ring)).trans hk1) (by linarith))
 
-/-- **Growth bounds centred on a carrier.** If `μ` is carried by `s` and the closed balls centred
-in `s` of radius `0 < r ≤ R` satisfy `μ (closedBall x r) ≤ C rᵅ`, then every closed ball of
-radius `0 < r ≤ R / 2`, wherever it is centred, satisfies `μ (closedBall x r) ≤ 2ᵅ C rᵅ`: a ball
-meeting `s` lies in the ball of twice the radius about a point of `s`. -/
+/-- *Growth bounds centred on a carrier.* If {lean}`μ` is carried by {lean}`s` and the closed balls
+centred in {lean}`s` of radius $`0 < r \le R` satisfy
+$`\mu(\operatorname{closedBall}(x, r)) \le C r^{\alpha}`, then every closed ball of radius
+$`0 < r \le R / 2`, wherever it is centred, satisfies
+$`\mu(\operatorname{closedBall}(x, r)) \le 2^{\alpha} C r^{\alpha}`: a ball meeting {lean}`s` lies
+in the ball of twice the radius about a point of {lean}`s`. -/
 theorem measure_closedBall_le_of_forall_mem {s : Set X} (hμ : μ sᶜ = 0) {C : ℝ≥0∞} {α R : ℝ}
     (hball : ∀ x ∈ s, ∀ r, 0 < r → r ≤ R → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ α))
     (x : X) {r : ℝ} (hr : 0 < r) (hrR : r ≤ R / 2) :
@@ -359,8 +377,9 @@ theorem measure_closedBall_le_of_forall_mem {s : Set X} (hμ : μ sᶜ = 0) {C :
       _ = 0 := hμ
       _ ≤ _ := bot_le
 
-/-- **No atoms under a growth bound.** If the closed balls about `x` of radius `0 < r ≤ R`
-satisfy `μ (closedBall x r) ≤ C r^d` with `C < ∞` and `d > 0`, then `μ {x} = 0`. -/
+/-- *No atoms under a growth bound.* If the closed balls about {lean}`x` of radius $`0 < r \le R`
+satisfy $`\mu(\operatorname{closedBall}(x, r)) \le C(r)^d` with $`C < \infty` and $`d > 0`, then
+{lean}`μ {x} = 0`. -/
 theorem measure_singleton_eq_zero_of_measure_closedBall_le {x : X} {C : ℝ≥0∞} (hC : C ≠ ∞)
     {d R : ℝ} (hd : 0 < d) (hR : 0 < R)
     (hμ : ∀ r, 0 < r → r ≤ R → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ d)) :
@@ -376,10 +395,11 @@ theorem measure_singleton_eq_zero_of_measure_closedBall_le {x : X} {C : ℝ≥0�
   exact (measure_mono (singleton_subset_iff.2 (mem_closedBall_self hr.1.le))).trans
     (hμ r hr.1 hr.2)
 
-/-- **Growth bounds at every scale.** If a finite measure `μ` is carried by `s` and the closed
-balls centred in `s` of radius `0 < r ≤ R` satisfy `μ (closedBall x r) ≤ C r^d`, with `C < ∞`
-and `d ≥ 0`, then for some constant `C'` every closed ball, wherever it is centred and whatever
-its radius `r > 0`, satisfies `μ (closedBall x r) ≤ C' r^d`. -/
+/-- *Growth bounds at every scale.* If a finite measure {lean}`μ` is carried by {lean}`s` and the
+closed balls centred in {lean}`s` of radius $`0 < r \le R` satisfy
+$`\mu(\operatorname{closedBall}(x, r)) \le C(r)^d`, with $`C < \infty` and $`d \ge 0`, then for some
+constant $`C'` every closed ball, wherever it is centred and whatever its radius $`r > 0`, satisfies
+$`\mu(\operatorname{closedBall}(x, r)) \le C'(r)^d`. -/
 theorem exists_measure_closedBall_le_of_forall_mem [IsFiniteMeasure μ] {s : Set X}
     (hμ : μ sᶜ = 0) {C : ℝ≥0∞} (hC : C ≠ ∞) {d R : ℝ} (hd : 0 ≤ d) (hR : 0 < R)
     (hball : ∀ x ∈ s, ∀ r, 0 < r → r ≤ R → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ d)) :
@@ -410,10 +430,10 @@ namespace MeasureTheory.Measure
 
 open Metric
 
-/-- **The tail of a negative power of the norm.** For an additive Haar measure `μ` on a
-finite-dimensional real normed space of dimension `n`, `n < s` and `R > 0`,
+/-- *The tail of a negative power of the norm.* For an additive Haar measure {lean}`μ` on a
+finite-dimensional real normed space of dimension $`n`, $`n < s` and $`R > 0`,
 
-`∫_{‖x‖ > R} ‖x‖ ^ (-s) dx ≤ μ (B(0, 1)) 2ⁿ R ^ (n - s) / (1 - 2 ^ (n - s))`. -/
+$`\int_{\|x\| > R} \|x\|^{-s} dx \le \mu (B(0, 1)) 2^n R^{n - s} / (1 - 2^{n - s})`. -/
 theorem setLIntegral_ofReal_norm_rpow_neg_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] {s : ℝ} (hs : Module.finrank ℝ E < s) {R : ℝ}

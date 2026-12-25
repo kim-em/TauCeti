@@ -8,20 +8,24 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 public import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini's theorem for circle averages
 
-Let `F : ℂ → ℂ → E` be a function whose pullback
-`(θ, φ) ↦ F (circleMap c R θ) (circleMap c' R' φ)` along the two angle parametrizations is
-integrable on `(0, 2π] × (0, 2π]`. Then the inner circle average
-`z ↦ circleAverage (F z) c' R'` is circle integrable, and the two iterated circle averages agree:
+Let $`F : \mathbb{C} \to \mathbb{C} \to E` be a function whose pullback
+$`(\theta, \varphi) \mapsto F(\operatorname{circleMap}(c, R, \theta), \operatorname{circleMap}(c', R', \varphi))`
+along the two angle parametrizations is integrable on $`(0, 2\pi] \times (0, 2\pi]`. Then the inner
+circle average $`z \mapsto \operatorname{circleAverage}(F(z), c', R')` is circle integrable, and the
+two iterated circle averages agree:
 
-`circleAverage (fun z ↦ circleAverage (F z) c' R') c R =`
-`circleAverage (fun w ↦ circleAverage (fun z ↦ F z w) c R) c' R'`.
+{forward_lean (ns := Real)}`circleAverage (fun z ↦ circleAverage (F z) c' R') c R` =
+$`\operatorname{circleAverage}(w \mapsto \operatorname{circleAverage}(z \mapsto F(z, w), c, R), c', R')`.
 
-The integrability hypothesis holds in particular when `F` is jointly continuous on the product of
-circles `sphere c |R| ×ˢ sphere c' |R'|`.
+The integrability hypothesis holds in particular when $`F` is jointly continuous on the product of
+circles $`\operatorname{sphere}(c, |R|) \times \operatorname{sphere}(c', |R'|)`.
 
 Iterated circle averages of this kind arise when a kernel representation over one circle is
 averaged over a second circle, as in Cartan's formula for the proximity function and in the
@@ -29,16 +33,18 @@ estimate of the proximity function of a logarithmic derivative.
 
 ## Main results
 
-* `MeasureTheory.IntegrableOn.circleIntegrable_circleAverage`: the inner circle average is circle
-  integrable.
-* `TauCeti.circleAverage_circleAverage_swap`: the order of two circle averages can be exchanged.
-* `ContinuousOn.integrableOn_uncurry_circleMap`: joint continuity on a product of circles gives the
-  integrability hypothesis of both results.
+* {forward}`MeasureTheory.IntegrableOn.circleIntegrable_circleAverage`: the inner circle average is
+  circle integrable.
+* {forward}`TauCeti.circleAverage_circleAverage_swap`: the order of two circle averages can be
+  exchanged.
+* {forward}`ContinuousOn.integrableOn_uncurry_circleMap`: joint continuity on a product of circles
+  gives the integrability hypothesis of both results.
 
 ## Implementation notes
 
-The statements reduce to the marginal integrability `MeasureTheory.Integrable.integral_prod_left`
-and Fubini's theorem for interval integrals, `MeasureTheory.intervalIntegral_intervalIntegral_swap`.
+The statements reduce to the marginal integrability
+{name}`MeasureTheory.Integrable.integral_prod_left` and Fubini's theorem for interval integrals,
+{name}`MeasureTheory.intervalIntegral_intervalIntegral_swap`.
 -/
 
 public section
@@ -50,9 +56,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : ℂ → ℂ
 
 namespace MeasureTheory.IntegrableOn
 
-/-- If the pullback of `F` along the two angle parametrizations is integrable on
-`(0, 2π] × (0, 2π]`, then the inner circle average `z ↦ circleAverage (F z) c' R'` is circle
-integrable over `sphere c |R|`. -/
+/-- If the pullback of {lean}`F` along the two angle parametrizations is integrable on
+$`(0, 2\pi] \times (0, 2\pi]`, then the inner circle average
+$`z \mapsto \operatorname{circleAverage}(F(z), c', R')` is circle integrable over
+{lean}`sphere c |R|`. -/
 theorem circleIntegrable_circleAverage
     (hF : IntegrableOn (Function.uncurry fun θ φ ↦ F (circleMap c R θ) (circleMap c' R' φ))
       (uIoc 0 (2 * π) ×ˢ uIoc 0 (2 * π))) :
@@ -72,9 +79,9 @@ end MeasureTheory.IntegrableOn
 
 namespace TauCeti
 
-/-- **Fubini's theorem for circle averages.** If the pullback of `F` along the two angle
-parametrizations is integrable on `(0, 2π] × (0, 2π]`, then the two iterated circle averages of
-`F` agree. -/
+/-- *Fubini's theorem for circle averages.* If the pullback of {lean}`F` along the two angle
+parametrizations is integrable on $`(0, 2\pi] \times (0, 2\pi]`, then the two iterated circle
+averages of {lean}`F` agree. -/
 theorem circleAverage_circleAverage_swap
     (hF : IntegrableOn (Function.uncurry fun θ φ ↦ F (circleMap c R θ) (circleMap c' R' φ))
       (uIoc 0 (2 * π) ×ˢ uIoc 0 (2 * π))) :
@@ -88,8 +95,8 @@ end TauCeti
 namespace ContinuousOn
 
 omit [NormedSpace ℝ E] in
-/-- If `F` is jointly continuous on `sphere c |R| ×ˢ sphere c' |R'|`, then its pullback along the
-two angle parametrizations is integrable on `(0, 2π] × (0, 2π]`. -/
+/-- If {lean}`F` is jointly continuous on {lean}`sphere c |R| ×ˢ sphere c' |R'|`, then its pullback
+along the two angle parametrizations is integrable on $`(0, 2\pi] \times (0, 2\pi]`. -/
 theorem integrableOn_uncurry_circleMap
     (hF : ContinuousOn (Function.uncurry F) (sphere c |R| ×ˢ sphere c' |R'|)) :
     IntegrableOn (Function.uncurry fun θ φ ↦ F (circleMap c R θ) (circleMap c' R' φ))

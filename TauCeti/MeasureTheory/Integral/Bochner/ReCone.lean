@@ -7,37 +7,47 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures of level sets of functions in a cone around the positive reals
 
-Let `𝕜` be an `RCLike` field (`ℝ` or `ℂ`), let `f : α → 𝕜` and `G : α → ℝ` be integrable, and
-suppose that `f` lies in the cone `‖f s‖ ≤ k Re (f s) + c G s` for a constant `k ≥ 0`, up to the
-error `c G`. Integrating gives `∫ ‖f‖ ≤ k ‖∫ f‖ + c ∫ G`, and Markov's inequality bounds the
-measure of a set `A` on which `a ≤ ‖f‖` by `a ν(A) ≤ ∫ ‖f‖`. So the modulus of the integral of
-`f` controls, up to the error, the measure of any set on which `f` is bounded away from `0`.
+Let $`\mathbb{k}` be an {name}`RCLike` field ($`\mathbb{R}` or $`\mathbb{C}`), let
+$`f : \alpha \to \mathbb{k}` and $`G : \alpha \to \mathbb{R}` be integrable, and suppose that $`f`
+lies in the cone $`\|f s\| \le k \operatorname{Re} (f s) + c G s` for a constant $`k \ge 0`, up to
+the error $`c G`. Integrating gives $`\int \|f\| \le k \|\int f\| + c \int G`, and Markov's
+inequality bounds the measure of a set $`A` on which $`a \le \|f\|` by $`a \nu(A) \le \int \|f\|`.
+So the modulus of the integral of $`f` controls, up to the error, the measure of any set on which
+$`f` is bounded away from $`0`.
 
 ## Main results
 
-* `MeasureTheory.mul_measureReal_le_mul_norm_integral_add`: if `0 ≤ k`, `‖f‖ ≤ k Re f + c G`
-  and `a ≤ ‖f‖` on `A`, then `a ν(A) ≤ k ‖∫ f‖ + c ∫ G`.
+* {forward}`MeasureTheory.mul_measureReal_le_mul_norm_integral_add`: if $`0 \le k`,
+  $`\|f\| \le k \operatorname{Re} f + c G` and $`a \le \|f\|` on $`A`, then
+  $`a \nu(A) \le k \|\int f\| + c \int G`.
 
 ## Provenance
 
-Adapted from `New.DiscreteSeries.measureReal_div_four_le` in
-`src/New/Appendix/DiscreteSeries/Periods.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0;
-descended from https://github.com/lsernau/grh-lean), which takes `k = 2`, `a = 1 / 4` and a
-specific error term.
+Adapted from the source's lemma on the measure of a set where the modulus is at least $`1 / 4` in
+[src/New/Appendix/DiscreteSeries/Periods.lean][Periods] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0; descended from
+https://github.com/lsernau/grh-lean), which takes $`k = 2`, $`a = 1 / 4` and a specific error term.
+
+[Periods]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Appendix/DiscreteSeries/Periods.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
 
 namespace MeasureTheory
 
-/-- Let `f : α → 𝕜` (for an `RCLike` field `𝕜`) and `G : α → ℝ` be integrable with
-`‖f s‖ ≤ k Re (f s) + c G s` everywhere for some `k ≥ 0`, and let `a ≤ ‖f s‖` for `s ∈ A`. Then
-`a ν(A) ≤ k ‖∫ f‖ + c ∫ G`. -/
+/-- Let $`f : \alpha \to \mathbb{k}` (for an {name}`RCLike` field {lean}`𝕜`) and
+$`G : \alpha \to \mathbb{R}` be integrable with $`\|f s\| \le k \operatorname{Re} (f s) + c G s`
+everywhere for some $`k \ge 0`, and let $`a \le \|f s\|` for $`s \in A`. Then
+$`a \nu(A) \le k \|\int f\| + c \int G`. -/
 theorem mul_measureReal_le_mul_norm_integral_add {α 𝕜 : Type*} [MeasurableSpace α] [RCLike 𝕜]
     {ν : Measure α} {f : α → 𝕜} {G : α → ℝ} {a c k : ℝ} {A : Set α} (hf : Integrable f ν)
     (hG : Integrable G ν) (hk : 0 ≤ k) (h_le : ∀ s, ‖f s‖ ≤ k * RCLike.re (f s) + c * G s)

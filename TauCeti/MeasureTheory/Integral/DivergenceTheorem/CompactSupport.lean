@@ -9,13 +9,15 @@ public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Analysis.Calculus.FDeriv.Integral
 
+set_option doc.verso true
+
 /-!
 # Compactly supported divergence on a vector space
 
-The divergence of a globally `C¹`, compactly supported vector field is integrable and has zero
+The divergence of a globally $`C^1`, compactly supported vector field is integrable and has zero
 integral over the whole space: each summand is a directional derivative of a compactly supported
 component, so it integrates to zero by
-`TauCeti.integral_apply_eq_zero_of_hasFDerivAt_off_countable`.
+{name}`TauCeti.integral_apply_eq_zero_of_hasFDerivAt_off_countable`.
 
 It also localizes the divergence integral over a set of unique differentiability to a box
 containing the part of the support inside that set, which the half-space and quadrant divergence
@@ -30,9 +32,9 @@ open Set
 
 namespace MeasureTheory
 
-/-- Let `f` be `C¹` on a measurable set `s` of unique differentiability, and let the part of its
-support inside `s` lie in a box `Icc a b ⊆ s`. Then its divergence within `s` is integrable on the
-box and on `s`, and its integrals over both agree. -/
+/-- Let {lean}`f` be $`C^1` on a measurable set {lean}`s` of unique differentiability, and let the
+part of its support inside {lean}`s` lie in a box {lean}`Icc a b ⊆ s`. Then its divergence within
+{lean}`s` is integrable on the box and on {lean}`s`, and its integrals over both agree. -/
 theorem _root_.ContDiffOn.integrableOn_divergence_and_setIntegral_eq_Icc {n : ℕ}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : (Fin (n + 1) → ℝ) → (Fin (n + 1) → F)} {s : Set (Fin (n + 1) → ℝ)}
@@ -58,8 +60,9 @@ theorem _root_.ContDiffOn.integrableOn_divergence_and_setIntegral_eq_Icc {n : �
   exact ⟨hDi, hDi.of_forall_sdiff_eq_zero hsm fun x hx ↦ hDzero hx.1 hx.2,
     setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hsm hab fun x hx ↦ hDzero hx.1 hx.2⟩
 
-/-- The divergence of a globally `C¹`, compactly supported coordinate vector field, with
-components in a real normed space `F`, is integrable and has zero integral on the whole space. -/
+/-- The divergence of a globally $`C^1`, compactly supported coordinate vector field, with
+components in a real normed space {lean}`F`, is integrable and has zero integral on the whole space.
+-/
 theorem integral_divergence_eq_zero {n : ℕ}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : (Fin (n + 1) → ℝ) → (Fin (n + 1) → F)}

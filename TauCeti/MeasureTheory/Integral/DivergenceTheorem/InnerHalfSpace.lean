@@ -14,39 +14,45 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Trace
 import TauCeti.Analysis.Sobolev.Trace.IntegrationByParts
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import Mathlib.Analysis.InnerProductSpace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on a half-space of an inner product space
 
-Let `F` be a finite-dimensional real inner product space of dimension `n`, let `ν` be a unit
-vector and `c` a real number. This file proves the divergence theorem on the open half-space
-`H = {x | ⟪x, ν⟫ < c}`, whose outward unit normal is `ν` and whose boundary is the hyperplane
-`{x | ⟪x, ν⟫ = c}` carrying the normalized `(n - 1)`-dimensional Hausdorff measure `μHE[n - 1]`.
-For a compactly supported `C¹` vector field `φ`,
+Let $`F` be a finite-dimensional real inner product space of dimension $`n`, let $`\nu` be a unit
+vector and $`c` a real number. This file proves the divergence theorem on the open half-space
+$`H = \{x \mid \langle x, \nu \rangle < c\}`, whose outward unit normal is $`\nu` and whose boundary
+is the hyperplane $`\{x \mid \langle x, \nu \rangle = c\}` carrying the normalized
+$`(n - 1)`-dimensional Hausdorff measure $`\mu\mathrm{HE}[n - 1]`. For a compactly supported $`C^1`
+vector field $`\varphi`,
 
-`∫_H tr (Dφ) = ∫_{⟪x, ν⟫ = c} ⟪φ x, ν⟫ dμHE[n - 1]`.
+$`\int_H \operatorname{tr}(D\varphi) = \int_{\langle x, \nu \rangle = c} \langle \varphi(x), \nu \rangle \, d\mu\mathrm{HE}[n - 1]`.
 
-The hyperplane is the image of the orthogonal complement `(ℝ ∙ ν)ᗮ` under the isometry
-`y ↦ c • ν + y`, so its Hausdorff measure is the image of the Lebesgue measure of that
-`(n - 1)`-dimensional inner product space
-(`TauCeti.euclideanHausdorffMeasure_restrict_setOf_inner_eq`, in
-`TauCeti.Geometry.Euclidean.Volume.Measure`). The divergence theorem is transported
-by a linear isometry `F ≃ ℝ × (ℝ ∙ ν)ᗮ` from its form on the coordinate half-space of the `ℓ²`
-product, `TauCeti.setIntegral_normalHalfSpace_fderiv_apply`.
+The hyperplane is the image of the orthogonal complement $`(\mathbb{R} \cdot \nu)^\perp` under the
+isometry $`y \mapsto c \cdot \nu + y`, so its Hausdorff measure is the image of the Lebesgue measure
+of that $`(n - 1)`-dimensional inner product space
+({name}`TauCeti.euclideanHausdorffMeasure_restrict_setOf_inner_eq`, in
+{module}`TauCeti.Geometry.Euclidean.Volume.Measure`). The divergence theorem is transported by a
+linear isometry $`F \simeq \mathbb{R} \times (\mathbb{R} \cdot \nu)^\perp` from its form on the
+coordinate half-space of the $`\mathcal{l}^2` product,
+{name}`TauCeti.setIntegral_normalHalfSpace_fderiv_apply`.
 
 ## Main results
 
-* `TauCeti.setIntegral_setOf_inner_lt_fderiv_apply`: for a compactly supported `C¹` function `g`
-  and a direction `v`, `∫_H ∂_v g = ⟪v, ν⟫ ∫_{⟪x, ν⟫ = c} g dμHE[n - 1]`.
-* `TauCeti.setIntegral_setOf_inner_lt_trace_fderiv`: the divergence theorem on `H` for compactly
-  supported `C¹` vector fields.
-* `TauCeti.setIntegral_setOf_inner_lt_laplacian`: Green's identity on `H`, the divergence theorem
-  for the gradient of a compactly supported `C²` function `ψ`:
-  `∫_H Δψ = ∫_{⟪x, ν⟫ = c} ∂_ν ψ dμHE[n - 1]`.
+* {forward}`TauCeti.setIntegral_setOf_inner_lt_fderiv_apply`: for a compactly supported $`C^1`
+  function $`g` and a direction $`v`,
+  $`\int_H \partial_v g = \langle v, \nu \rangle \int_{\langle x, \nu \rangle = c} g \, d\mu\mathrm{HE}[n - 1]`.
+* {forward}`TauCeti.setIntegral_setOf_inner_lt_trace_fderiv`: the divergence theorem on $`H` for
+  compactly supported $`C^1` vector fields.
+* {forward}`TauCeti.setIntegral_setOf_inner_lt_laplacian`: Green's identity on $`H`, the divergence
+  theorem for the gradient of a compactly supported $`C^2` function $`\psi`:
+  $`\int_H \Delta\psi = \int_{\langle x, \nu \rangle = c} \partial_\nu \psi \, d\mu\mathrm{HE}[n - 1]`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Appendix C.2 (the Gauss–Green theorem).
+* L. C. Evans, _Partial Differential Equations_, Appendix C.2 (the Gauss–Green theorem).
 -/
 
 public section
@@ -62,10 +68,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {ν : F}
 
 variable [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- **The divergence theorem on a half-space, directional form.** For a unit vector `ν`, a
-compactly supported `C¹` function `g` and a direction `v`, the integral of `∂_v g` over the
-half-space `{x | ⟪x, ν⟫ < c}` is the integral of `g` over the boundary hyperplane against
-`(n - 1)`-dimensional Hausdorff measure, weighted by the normal component `⟪v, ν⟫` of `v`. -/
+/-- *The divergence theorem on a half-space, directional form.* For a unit vector {lean}`ν`, a
+compactly supported $`C^1` function {lean}`g` and a direction {lean}`v`, the integral of
+$`\partial_v g` over the half-space {lean}`{x | ⟪x, ν⟫ < c}` is the integral of {lean}`g` over the
+boundary hyperplane against $`(n - 1)`-dimensional Hausdorff measure, weighted by the normal
+component {lean}`⟪v, ν⟫` of {lean}`v`. -/
 theorem setIntegral_setOf_inner_lt_fderiv_apply (hν : ‖ν‖ = 1) (c : ℝ) {g : F → ℝ}
     (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g) (v : F) :
     ∫ x in {x | ⟪x, ν⟫ < c}, fderiv ℝ g x v =
@@ -103,10 +110,11 @@ theorem setIntegral_setOf_inner_lt_fderiv_apply (hν : ‖ν‖ = 1) (c : ℝ) {
   rw [hH, hcov, hmodel, setIntegral_setOf_inner_eq hν, hfst]
   simp only [Function.comp_apply, he, neg_neg, neg_mul]
 
-/-- **The divergence theorem on a half-space.** For a unit vector `ν` and a compactly supported
-`C¹` vector field `φ`, the integral of the divergence `tr (Dφ)` over the half-space
-`{x | ⟪x, ν⟫ < c}` is the flux `∫ ⟪φ, ν⟫` of `φ` through the boundary hyperplane
-`{x | ⟪x, ν⟫ = c}` against `(n - 1)`-dimensional Hausdorff measure. -/
+/-- *The divergence theorem on a half-space.* For a unit vector {lean}`ν` and a compactly supported
+$`C^1` vector field {lean}`φ`, the integral of the divergence $`\operatorname{tr}(D\varphi)` over
+the half-space {lean}`{x | ⟪x, ν⟫ < c}` is the flux $`\int \langle \varphi, \nu \rangle` of
+{lean}`φ` through the boundary hyperplane {lean}`{x | ⟪x, ν⟫ = c}` against $`(n - 1)`-dimensional
+Hausdorff measure. -/
 theorem setIntegral_setOf_inner_lt_trace_fderiv (hν : ‖ν‖ = 1) (c : ℝ) {φ : F → F}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) :
     ∫ x in {x | ⟪x, ν⟫ < c}, LinearMap.trace ℝ F (fderiv ℝ φ x : F →ₗ[ℝ] F) =
@@ -135,10 +143,11 @@ theorem setIntegral_setOf_inner_lt_trace_fderiv (hν : ‖ν‖ = 1) (c : ℝ) {
   rw [← real_inner_comm, ← b.sum_inner_mul_inner]
   exact Finset.sum_congr rfl fun i _ => by rw [real_inner_comm ν]
 
-/-- **Green's identity on a half-space.** For a unit vector `ν` and a compactly supported `C²`
-function `ψ`, the integral of the Laplacian `Δψ` over the half-space `{x | ⟪x, ν⟫ < c}` is the
-integral of the outward normal derivative `∂_ν ψ` over the boundary hyperplane `{x | ⟪x, ν⟫ = c}`
-against `(n - 1)`-dimensional Hausdorff measure. -/
+/-- *Green's identity on a half-space.* For a unit vector {lean}`ν` and a compactly supported $`C^2`
+function {lean}`ψ`, the integral of the Laplacian $`\Delta\psi` over the half-space
+{lean}`{x | ⟪x, ν⟫ < c}` is the integral of the outward normal derivative $`\partial_\nu \psi` over
+the boundary hyperplane {lean}`{x | ⟪x, ν⟫ = c}` against $`(n - 1)`-dimensional Hausdorff measure.
+-/
 theorem setIntegral_setOf_inner_lt_laplacian (hν : ‖ν‖ = 1) (c : ℝ) {ψ : F → ℝ}
     (hψ : ContDiff ℝ 2 ψ) (hψc : HasCompactSupport ψ) :
     ∫ x in {x | ⟪x, ν⟫ < c}, Δ ψ x =

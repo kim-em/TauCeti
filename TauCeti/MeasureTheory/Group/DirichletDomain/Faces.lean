@@ -8,13 +8,15 @@ module
 public import TauCeti.MeasureTheory.Group.DirichletDomain.Basic
 import Mathlib.Topology.LocallyFinite
 
+set_option doc.verso true
+
 /-!
 # Faces and identifications of a Dirichlet domain
 
-The equality face indexed by `g` consists of points in the Dirichlet domain of `p` at equal
-distance from `p` and `g • p`. For an isometric group action this is exactly the intersection
-with the `g`-translate of the domain. The transformation `g⁻¹` carries this face onto the face
-indexed by `g⁻¹`, describing all orbit identifications between points of the domain.
+The equality face indexed by $`g` consists of points in the Dirichlet domain of $`p` at equal
+distance from $`p` and $`g \cdot p`. For an isometric group action this is exactly the intersection
+with the $`g`-translate of the domain. The transformation $`g^{-1}` carries this face onto the face
+indexed by $`g^{-1}`, describing all orbit identifications between points of the domain.
 
 For a properly discontinuous action on a proper space the equality faces form a locally finite
 family. Every boundary point belongs to a face indexed by an element not fixing the centre.
@@ -25,9 +27,9 @@ domain as their equality face, and are excluded from the boundary-covering state
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §3.2.
 -/
 
@@ -44,8 +46,8 @@ section SMul
 
 variable [SMul G X]
 
-/-- The equality face of the Dirichlet domain of `p` indexed by `g`. It can be empty or of
-lower dimension than a side. If `g` fixes `p`, it is the whole Dirichlet domain. -/
+/-- The equality face of the Dirichlet domain of {lean}`p` indexed by {lean}`g`. It can be empty or
+of lower dimension than a side. If {lean}`g` fixes {lean}`p`, it is the whole Dirichlet domain. -/
 def dirichletFace (p : X) (g : G) : Set X :=
   dirichletDomain G p ∩ {x | dist x p = dist x (g • p)}
 
@@ -123,8 +125,8 @@ theorem dirichletFace_eq_inter_smul (p : X) (g : G) :
   simp only [mem_dirichletFace, mem_inter_iff]
   exact and_congr_right fun hx ↦ (mem_dirichletDomain_smul_iff hx g).symm
 
-/-- The side-identification transformation `g⁻¹` pairs the equality face indexed by `g` with
-that indexed by `g⁻¹`. In particular inversion preserves the indices of nonempty faces. -/
+/-- The side-identification transformation $`g^{-1}` pairs the equality face indexed by {lean}`g`
+with that indexed by $`g^{-1}`. In particular inversion preserves the indices of nonempty faces. -/
 @[simp]
 theorem inv_smul_dirichletFace (p : X) (g : G) :
     g⁻¹ • dirichletFace p g = dirichletFace p g⁻¹ := by
@@ -132,16 +134,17 @@ theorem inv_smul_dirichletFace (p : X) (g : G) :
     one_smul]
   exact inter_comm _ _
 
-/-- Two points of the Dirichlet domain related by `g⁻¹` are related along the face indexed by
-`g`; conversely every point of that face has its `g⁻¹`-translate in the domain. -/
+/-- Two points of the Dirichlet domain related by $`g^{-1}` are related along the face indexed by
+{lean}`g`; conversely every point of that face has its $`g^{-1}`-translate in the domain. -/
 theorem inv_smul_mem_dirichletDomain_iff {p x : X} (hx : x ∈ dirichletDomain G p) (g : G) :
     g⁻¹ • x ∈ dirichletDomain G p ↔ x ∈ dirichletFace p g := by
   rw [dirichletFace_eq_inter_smul, mem_inter_iff, mem_smul_set_iff_inv_smul_mem]
   exact (and_iff_right hx).symm
 
-/-- If every orbit point other than `p` and `g • p` is strictly farther from `x` than `p`,
-the two corresponding Dirichlet domains cover a neighbourhood of `x`. In particular this
-describes the local tiling at a point incident to exactly two distinct orbit centres. -/
+/-- If every orbit point other than {lean}`p` and $`g \cdot p` is strictly farther from {lean}`x`
+than {lean}`p`, the two corresponding Dirichlet domains cover a neighbourhood of {lean}`x`. In
+particular this describes the local tiling at a point incident to exactly two distinct orbit
+centres. -/
 theorem mem_interior_union_smul_dirichletDomain [ProperSpace X]
     [ProperlyDiscontinuousSMul G X] {p x : X} (g : G)
     (hx : ∀ h : G, h • p ≠ p → h • p ≠ g • p → dist x p < dist x (h • p)) :

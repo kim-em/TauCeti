@@ -10,29 +10,34 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.LinearAlgebra.Matrix.Pfaffian.Permutation
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Bruijn's integration formula for paired columns
 
-Let `φ i`, `ψ i`, for `i < 2 N`, be functions on a sigma-finite measure space. For points
-`x 0, …, x (N - 1)`, consider the determinant of size `2 N` whose row `i` is
+Let $`\varphi i`, $`\psi i`, for $`i < 2 N`, be functions on a sigma-finite measure space. For
+points $`x 0, \ldots, x (N - 1)`, consider the determinant of size $`2 N` whose row $`i` is
 
-`φ i (x 0), ψ i (x 0), φ i (x 1), ψ i (x 1), …, φ i (x (N - 1)), ψ i (x (N - 1))`.
+$`\varphi i (x 0), \psi i (x 0), \varphi i (x 1), \psi i (x 1), \ldots, \varphi i (x (N - 1)), \psi i (x (N - 1))`.
 
-Its integral over all `N` points is `N!` times the Pfaffian of the `2 N × 2 N` alternating matrix of
-the integrals `∫ x, φ i x * ψ k x - φ k x * ψ i x ∂μ`. Only the integrability of these skew
-products is needed, not that of the single products `φ i * ψ k`. With `ψ i` the derivative of `φ i`
-this is the integral that turns the partition function of a symplectic random matrix ensemble into
-a Pfaffian, as Andréief's identity turns that of a unitary ensemble into a determinant.
+Its integral over all $`N` points is $`N!` times the Pfaffian of the $`2 N \times 2 N` alternating
+matrix of the integrals
+$`\int (\varphi(i)(x) \cdot \psi(k)(x) - \varphi(k)(x) \cdot \psi(i)(x)) \, d\mu(x)`. Only the
+integrability of these skew products is needed, not that of the single products
+$`\varphi(i) \cdot \psi(k)`. With $`\psi i` the derivative of $`\varphi i` this is the integral that
+turns the partition function of a symplectic random matrix ensemble into a Pfaffian, as Andréief's
+identity turns that of a unitary ensemble into a determinant.
 
 ## Main results
 
-* `MeasureTheory.integrable_det_fromCols_interleave`: the determinant is integrable.
-* `MeasureTheory.integral_det_fromCols_interleave`: de Bruijn's formula.
+* {forward}`MeasureTheory.integrable_det_fromCols_interleave`: the determinant is integrable.
+* {forward}`MeasureTheory.integral_det_fromCols_interleave`: de Bruijn's formula.
 
 ## References
 
-* N. G. de Bruijn, *On some multiple integrals involving determinants*, J. Indian Math. Soc. 19
+* N. G. de Bruijn, _On some multiple integrals involving determinants_, J. Indian Math. Soc. 19
   (1955), 133–151.
 -/
 
@@ -44,8 +49,8 @@ namespace MeasureTheory
 
 variable {N : ℕ} {E 𝕜 : Type*} [RCLike 𝕜] {φ ψ : Fin (2 * N) → E → 𝕜}
 
-/-- The determinant with columns `φ (x j), ψ (x j)` is, up to the factor `2 ^ N`, a signed sum of
-products of functions of one variable. -/
+/-- The determinant with columns $`\varphi(x(j)), \psi(x(j))` is, up to the factor $`2^N`, a signed
+sum of products of functions of one variable. -/
 private theorem det_eq_inv_two_pow_mul_sum (x : Fin N → E) :
     ((fromCols (of fun i j ↦ φ i (x j)) (of fun i j ↦ ψ i (x j))).submatrix id
         (finSumFinInterleaveEquiv N).symm).det =
@@ -60,9 +65,10 @@ private theorem det_eq_inv_two_pow_mul_sum (x : Fin N → E) :
 
 variable [MeasurableSpace E] {μ : Measure E} [SigmaFinite μ]
 
-/-- If the skew products `φ i * ψ k - φ k * ψ i` are integrable, then the determinant of size `2 N`
-with columns `φ · (x 0), ψ · (x 0), …, φ · (x (N - 1)), ψ · (x (N - 1))` is integrable in
-`x : Fin N → E`. -/
+/-- If the skew products $`\varphi(i) \cdot \psi(k) - \varphi(k) \cdot \psi(i)` are integrable, then
+the determinant of size $`2 N` with columns
+$`\varphi \cdot (x 0), \psi \cdot (x 0), \ldots, \varphi \cdot (x (N - 1)), \psi \cdot (x (N - 1))`
+is integrable in $`x` of type {lean}`Fin N → E`. -/
 theorem integrable_det_fromCols_interleave
     (h : ∀ i k, Integrable (fun x ↦ φ i x * ψ k x - φ k x * ψ i x) μ) :
     Integrable (fun x : Fin N → E ↦
@@ -73,10 +79,13 @@ theorem integrable_det_fromCols_interleave
     (Integrable.fintype_prod fun j ↦ h (σ (finSumFinInterleaveEquiv N (.inl j)))
       (σ (finSumFinInterleaveEquiv N (.inr j)))).const_mul _).const_mul _
 
-/-- **De Bruijn's formula.** If the skew products `φ i * ψ k - φ k * ψ i` are integrable, then the
-integral over `x : Fin N → E` of the determinant of size `2 N` with columns
-`φ · (x 0), ψ · (x 0), …, φ · (x (N - 1)), ψ · (x (N - 1))` is `N!` times the Pfaffian of the matrix
-of the integrals `∫ x, φ i x * ψ k x - φ k x * ψ i x ∂μ`. -/
+/-- *De Bruijn's formula.* If the skew products
+$`\varphi(i) \cdot \psi(k) - \varphi(k) \cdot \psi(i)` are integrable, then the integral over
+$`x \colon \operatorname{Fin}(N) \to E` of the determinant of size $`2 N` with columns
+$`\varphi \cdot (x 0), \psi \cdot (x 0), \ldots, \varphi \cdot (x (N - 1)), \psi \cdot (x (N - 1))`
+is $`N!` times the Pfaffian of the matrix of the integrals
+$`\int (\varphi(i)(x) \cdot \psi(k)(x) - \varphi(k)(x) \cdot \psi(i)(x)) \, d\mu(x)`.
+-/
 theorem integral_det_fromCols_interleave
     (h : ∀ i k, Integrable (fun x ↦ φ i x * ψ k x - φ k x * ψ i x) μ) :
     ∫ x : Fin N → E, ((fromCols (of fun i j ↦ φ i (x j)) (of fun i j ↦ ψ i (x j))).submatrix id

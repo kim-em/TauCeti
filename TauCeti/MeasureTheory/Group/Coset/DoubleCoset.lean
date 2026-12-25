@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.DoubleCoset
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Integration over finitely many double cosets
 
@@ -25,10 +27,10 @@ namespace MeasureTheory.Measure
 
 open DoubleCoset
 
-/-- A function invariant under `H` on the left and `J` on the right, and vanishing off the
-double cosets indexed by `T`, integrates to the sum of its values at the chosen representatives
-weighted by their double-coset masses. Only cosets with a nonzero value must be null measurable
-and have finite mass. -/
+/-- A function invariant under {lean}`H` on the left and {lean}`J` on the right, and vanishing off
+the double cosets indexed by {lean}`T`, integrates to the sum of its values at the chosen
+representatives weighted by their double-coset masses. Only cosets with a nonzero value must be null
+measurable and have finite mass. -/
 theorem integral_eq_sum_doubleCosets {G E : Type*} [Group G] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace G] (σ : Measure G) (H J : Subgroup G)
     (T : Finset (DoubleCoset.Quotient (H : Set G) J)) (r : DoubleCoset.Quotient (H : Set G) J → G)

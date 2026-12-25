@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of integrals over balls in the radius and the centre
 
-If the spheres of a pseudo-metric space are null and `g` is integrable on `s`, the integral
-`∫_{B_r(x) ∩ s} g` is a jointly continuous function of the radius `r` and the centre `x`
-(`TauCeti.continuous_setIntegral_ball_inter`): off the sphere `S_r(x)`, which is null, the
-indicator of `B_r(x)` is locally constant in `(r, x)`. This applies, for instance, to an additive
+If the spheres of a pseudo-metric space are null and $`g` is integrable on $`s`, the integral
+$`\int_{B_r(x) \cap s} g` is a jointly continuous function of the radius $`r` and the centre $`x`
+({forward}`TauCeti.continuous_setIntegral_ball_inter`): off the sphere $`S_r(x)`, which is null, the
+indicator of $`B_r(x)` is locally constant in $`(r, x)`. This applies, for instance, to an additive
 Haar measure on a nontrivial finite-dimensional normed space
-(`MeasureTheory.Measure.addHaar_sphere`). It is the integral counterpart, with a moving centre, of
-the continuity of the measure of a ball in its radius
-(`MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`).
+({name (scope := "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar")}`MeasureTheory.Measure.addHaar_sphere`).
+It is the integral counterpart, with a moving centre, of the continuity of the measure of a ball in
+its radius
+({name (scope := "TauCeti.MeasureTheory.Measure.BallRadius")}`MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`).
 
 ## Main statements
 
-* `TauCeti.continuous_setIntegral_ball_inter`: for null spheres and `g` integrable on `s`,
-  `∫_{B_r(x) ∩ s} g` is continuous in `(r, x)`.
+* {forward}`TauCeti.continuous_setIntegral_ball_inter`: for null spheres and $`g` integrable on
+  $`s`, $`\int_{B_r(x) \cap s} g` is continuous in $`(r, x)`.
 -/
 
 public section
@@ -34,10 +38,11 @@ namespace TauCeti
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {μ : Measure X}
 
-/-- **Integrals over moving balls.** If the spheres of `X` are `μ`-null, as the spheres of an
-additive Haar measure on a nontrivial finite-dimensional normed space are
-(`MeasureTheory.Measure.addHaar_sphere`), and `g` is integrable on `s`, then the integral
-`∫_{B_r(x) ∩ s} g` is a jointly continuous function of the radius `r` and the centre `x`. -/
+/-- *Integrals over moving balls.* If the spheres of {lean}`X` are {lean}`μ`-null, as the spheres of
+an additive Haar measure on a nontrivial finite-dimensional normed space are
+({name (scope := "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar")}`MeasureTheory.Measure.addHaar_sphere`),
+and {lean}`g` is integrable on {lean}`s`, then the integral $`\int_{B_r(x) \cap s} g` is a jointly
+continuous function of the radius $`r` and the centre $`x`. -/
 theorem continuous_setIntegral_ball_inter {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (hμ : ∀ x r, μ (sphere x r) = 0) {g : X → G} {s : Set X} (hg : IntegrableOn g s μ) :
     Continuous fun p : ℝ × X ↦ ∫ y in ball p.2 p.1 ∩ s, g y ∂μ := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Group.Convolution.Power
 public import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Topological support of measure convolution
 
@@ -93,8 +95,8 @@ theorem support_mconv (hμ : μ.support ∈ ae μ) (hν : ν.support ∈ ae ν) 
 
 variable [TopologicalSpace A] [ContinuousAdd A] [OpensMeasurableSpace A]
 
-/-- A finite sum of support points of `μ` belongs to the support of
-`μ.convolutionPower l.length`; the empty list gives the zeroth power (`dirac 0`). -/
+/-- A finite sum of support points of {lean}`μ` belongs to the support of
+{lean}`μ.convolutionPower l.length`; the empty list gives the zeroth power ({lean}`dirac 0`). -/
 theorem list_sum_mem_support_convolutionPower (μ : Measure A) [SFinite μ] (l : List A) :
     (∀ x ∈ l, x ∈ μ.support) → l.sum ∈ (μ.convolutionPower l.length).support := by
   induction l with

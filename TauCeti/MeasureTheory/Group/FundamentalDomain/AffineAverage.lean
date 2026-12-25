@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Averaging affine lattice translates
 
@@ -19,8 +21,9 @@ of variables contributes the inverse absolute determinant, and a constant shift 
 the integral. For an orbit covered by finitely many affine lattice cosets, the average of its
 weights is bounded by charging each coset and a uniform allowance for each fibre.
 
-The application is the lattice averaging step of `New.Filling.tsum_schurIntegral_le` in
-`grh/src/New/Spanning/RemainingTerms/SchurOrbit.lean` of lsernau/grh-lean (revision `72fead1`).
+The application is the lattice averaging step of the source's Schur-integral summation lemma in
+[grh/src/New/Spanning/RemainingTerms/SchurOrbit.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/RemainingTerms/SchurOrbit.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -59,10 +62,10 @@ theorem lintegral_sum_tsum_affine (hD : IsAddFundamentalDomain L D μ) {A : E �
         rw [lintegral_comp_linearMap μ hA (fun x ↦ f (x + a i)), lintegral_add_right_eq_self]
   simp only [hcoset, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-/-- Bound the average of nonnegative orbit weights assigned to finitely many affine lattice
-cosets with representatives `a`. Label each term by a coset and a lattice vector using `c`.
-It suffices to dominate the sum on each fibre of `c` by the corresponding shifted kernel
-value times `C`; the individual weights need not be measurable. -/
+/-- Bound the average of nonnegative orbit weights assigned to finitely many affine lattice cosets
+with representatives {lean}`a`. Label each term by a coset and a lattice vector using {lean}`c`. It
+suffices to dominate the sum on each fibre of {lean}`c` by the corresponding shifted kernel value
+times {lean}`C`; the individual weights need not be measurable. -/
 theorem laverage_tsum_affine_le (hD : IsAddFundamentalDomain L D μ) {A : E →ₗ[ℝ] E}
     (hA : LinearMap.det A ≠ 0) {ι T : Type*} [Fintype ι] (a : ι → E) (c : T → ι × L)
     {f : E → ℝ≥0∞} (hf : AEMeasurable f μ) (w : T → E → ℝ≥0∞) (C : ℝ≥0∞)

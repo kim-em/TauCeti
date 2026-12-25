@@ -10,28 +10,30 @@ public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import TauCeti.MeasureTheory.Integral.PeakFunction
 
+set_option doc.verso true
+
 /-!
 # A shrinking net of continuous convolution kernels
 
-For a locally compact group with a regular left Haar measure `μ`,
-`μ.approximateIdentity U` is a nonnegative compactly supported continuous function of integral
-one with support closure inside the open identity neighborhood `U`. The index type is Mathlib's
-`TopologicalSpace.OpenNhdsOf 1`, ordered by inclusion, and the net runs along `atBot`.
-This filter is nontrivial: intersections refine any two open identity neighborhoods.
-No countability or σ-finiteness assumption is needed.
+For a locally compact group with a regular left Haar measure $`\mu`,
+$`\mu.\operatorname{approximateIdentity}(U)` is a nonnegative compactly supported continuous
+function of integral one with support closure inside the open identity neighborhood $`U`. The index
+type is Mathlib's {lean}`TopologicalSpace.OpenNhdsOf 1`, ordered by inclusion, and the net runs
+along {name}`Filter.atBot`. This filter is nontrivial: intersections refine any two open identity
+neighborhoods. No countability or σ-finiteness assumption is needed.
 
-The associated `L¹` classes `μ.approximateIdentityLp U` have norm one and form a two-sided
-approximate identity on real `L¹`, and a left approximate identity on Banach-valued `Lᵖ`
-for `1 ≤ p < ∞`.
+The associated $`L^1` classes $`\mu.\operatorname{approximateIdentityLp}(U)` have norm one and form
+a two-sided approximate identity on real $`L^1`, and a left approximate identity on Banach-valued
+$`L^p` for $`1 \le p < \infty`.
 The same net works simultaneously for every function and every such exponent. The construction
 uses continuous peak functions, while convergence uses the strong continuity of translations
-through `MeasureTheory.Lp.tendsto_convolutionL_left` and
-`MeasureTheory.Lp.tendsto_convolutionL_right`.
+through {name}`MeasureTheory.Lp.tendsto_convolutionL_left` and
+{name}`MeasureTheory.Lp.tendsto_convolutionL_right`.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., §2.5.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, proof of Theorem G.3.1.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., §2.5.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, proof of Theorem G.3.1.
 -/
 
 public section
@@ -73,7 +75,7 @@ theorem integral_approximateIdentity (U : OpenNhdsOf (1 : G)) :
   (TauCeti.exists_nonneg_tsupport_subset_integral_eq_one μ
     (U.isOpen.mem_nhds U.mem)).choose_spec.2.2
 
-/-- The support closures shrink to the identity, in the `Filter.smallSets` sense. -/
+/-- The support closures shrink to the identity, in the {name}`Filter.smallSets` sense. -/
 theorem tendsto_tsupport_approximateIdentity :
     Tendsto (fun U => tsupport (μ.approximateIdentity U)) atBot (𝓝 (1 : G)).smallSets := by
   apply tendsto_smallSets_iff.2
@@ -82,17 +84,17 @@ theorem tendsto_tsupport_approximateIdentity :
   filter_upwards [eventually_le_atBot V] with U hU
   exact (μ.tsupport_approximateIdentity_subset U).trans fun _ hx => hV (hU hx)
 
-/-- The `L¹` class of the continuous kernel. -/
+/-- The $`L^1` class of the continuous kernel. -/
 def approximateIdentityLp (U : OpenNhdsOf (1 : G)) : Lp ℝ 1 μ :=
   (μ.approximateIdentity U).continuous.integrable_of_hasCompactSupport
     (μ.approximateIdentity U).hasCompactSupport |>.toL1 _
 
-/-- The `L¹` representative agrees almost everywhere with the continuous kernel. -/
+/-- The $`L^1` representative agrees almost everywhere with the continuous kernel. -/
 theorem coeFn_approximateIdentityLp (U : OpenNhdsOf (1 : G)) :
     μ.approximateIdentityLp U =ᵐ[μ] μ.approximateIdentity U :=
   Integrable.coeFn_toL1 _
 
-/-- The `L¹` kernels are nonnegative. -/
+/-- The $`L^1` kernels are nonnegative. -/
 theorem approximateIdentityLp_nonneg (U : OpenNhdsOf (1 : G)) :
     0 ≤ μ.approximateIdentityLp U := by
   apply (Lp.coeFn_nonneg _).1
@@ -100,20 +102,20 @@ theorem approximateIdentityLp_nonneg (U : OpenNhdsOf (1 : G)) :
   rw [hx]
   exact CompactlySupportedContinuousMap.le_def.1 (μ.approximateIdentity_nonneg U) x
 
-/-- Each `L¹` kernel has integral one. -/
+/-- Each $`L^1` kernel has integral one. -/
 @[simp]
 theorem integral_approximateIdentityLp (U : OpenNhdsOf (1 : G)) :
     ∫ x, μ.approximateIdentityLp U x ∂μ = 1 := by
   rw [integral_congr_ae (μ.coeFn_approximateIdentityLp U), μ.integral_approximateIdentity]
 
-/-- Each `L¹` kernel has norm one. -/
+/-- Each $`L^1` kernel has norm one. -/
 @[simp]
 theorem norm_approximateIdentityLp (U : OpenNhdsOf (1 : G)) :
     ‖μ.approximateIdentityLp U‖ = 1 := by
   rw [L1.norm_eq_integral_of_nonneg (μ.approximateIdentityLp_nonneg U),
     μ.integral_approximateIdentityLp]
 
-/-- Each `L¹` kernel vanishes almost everywhere outside its indexing neighborhood. -/
+/-- Each $`L^1` kernel vanishes almost everywhere outside its indexing neighborhood. -/
 theorem approximateIdentityLp_ae_eq_zero (U : OpenNhdsOf (1 : G)) :
     ∀ᵐ x ∂μ, x ∉ U → μ.approximateIdentityLp U x = 0 := by
   filter_upwards [μ.coeFn_approximateIdentityLp U] with x hx hxU
@@ -131,20 +133,20 @@ theorem eventually_approximateIdentityLp_ae_eq_zero {S : Set G} (hS : S ∈ 𝓝
   filter_upwards [μ.approximateIdentityLp_ae_eq_zero U] with x hx hxS
   exact hx fun hxU => hxS (hV (hU hxU))
 
-/-- Each continuous kernel `μ.approximateIdentity U` belongs to `Lᵖ(G, μ; ℝ)` for every
-`p : ℝ≥0∞` (in particular to `L¹ ∩ L²`). -/
+/-- Each continuous kernel {lean}`μ.approximateIdentity U` belongs to $`L^p(G, \mu; \mathbb{R})` for
+every $`p : \mathbb{R}\ge0\infty` (in particular to $`L^1 \cap L^2`). -/
 theorem memLp_approximateIdentity (U : OpenNhdsOf (1 : G)) (p : ℝ≥0∞) :
     MemLp (μ.approximateIdentity U) p μ :=
   (μ.approximateIdentity U).continuous.memLp_of_hasCompactSupport
     (μ.approximateIdentity U).hasCompactSupport
 
-/-- Coerced to an `RCLike` scalar field `𝕜`, `μ.approximateIdentity U` belongs to `Lᵖ(G, μ; 𝕜)`
-for every `p : ℝ≥0∞` (in particular to `L¹ ∩ L²`). -/
+/-- Coerced to an {name}`RCLike` scalar field {lean}`𝕜`, {lean}`μ.approximateIdentity U` belongs to
+$`L^p(G, \mu; \Bbbk)` for every $`p : \mathbb{R}\ge0\infty` (in particular to $`L^1 \cap L^2`). -/
 theorem memLp_ofReal_approximateIdentity {𝕜 : Type*} [RCLike 𝕜] (U : OpenNhdsOf (1 : G))
     (p : ℝ≥0∞) : MemLp (fun x => (μ.approximateIdentity U x : 𝕜)) p μ :=
   (RCLike.ofRealCLM : ℝ →L[ℝ] 𝕜).comp_memLp' (μ.memLp_approximateIdentity U p)
 
-/-- Coerced to an `RCLike` scalar field `𝕜`, each `L¹` kernel has integral one. -/
+/-- Coerced to an {name}`RCLike` scalar field {lean}`𝕜`, each $`L^1` kernel has integral one. -/
 @[simp]
 theorem integral_ofRealCLM_compLp_approximateIdentityLp {𝕜 : Type*} [RCLike 𝕜]
     (U : OpenNhdsOf (1 : G)) :
@@ -154,16 +156,16 @@ theorem integral_ofRealCLM_compLp_approximateIdentityLp {𝕜 : Type*} [RCLike �
   refine (integral_congr_ae ((RCLike.ofRealCLM : ℝ →L[ℝ] 𝕜).coeFn_compLp _)).trans ?_
   rw [hcomm, μ.integral_approximateIdentityLp, RCLike.ofRealCLM_apply, RCLike.ofReal_one]
 
-/-- Integrating the inverted kernel `z ↦ μ.approximateIdentity U z⁻¹` equals integrating
-`μ.approximateIdentity U` against the modular character. -/
+/-- Integrating the inverted kernel {lean}`fun z => μ.approximateIdentity U z⁻¹` equals integrating
+{lean}`μ.approximateIdentity U` against the modular character. -/
 theorem integral_approximateIdentity_inv (U : OpenNhdsOf (1 : G)) :
     ∫ z, μ.approximateIdentity U z⁻¹ ∂μ =
       ∫ z, (modularCharacter z : ℝ) * μ.approximateIdentity U z ∂μ := by
   simpa only [smul_eq_mul] using TauCeti.integral_inv_eq_integral_modularCharacter_smul (μ := μ)
     (map_continuous (μ.approximateIdentity U)) (μ.approximateIdentity U).hasCompactSupport
 
-/-- Integrating the modular character against the shrinking kernels `μ.approximateIdentity U`
-tends to `1` along `atBot`. -/
+/-- Integrating the modular character against the shrinking kernels
+$`\mu.\operatorname{approximateIdentity}(U)` tends to $`1` along {name}`atBot`. -/
 theorem tendsto_integral_modularCharacter_mul_approximateIdentity :
     Tendsto (fun U => ∫ z, (modularCharacter z : ℝ) * μ.approximateIdentity U z ∂μ)
       atBot (𝓝 1) := by
@@ -192,15 +194,15 @@ theorem tendsto_integral_modularCharacter_mul_approximateIdentity :
   filter_upwards [μ.coeFn_approximateIdentityLp U] with z hz
   rw [hz, smul_eq_mul, mul_comm]
 
-/-- On non-unimodular groups, `∫ z, μ.approximateIdentity U z⁻¹ ∂μ` need not equal `1` at finite
-stage, but converges to `1` along `atBot`. -/
+/-- On non-unimodular groups, $`\int \operatorname{approximateIdentity}_\mu(U)(z^{-1})\,d\mu(z)`
+need not equal $`1` at finite stage, but converges to $`1` along {name}`atBot`. -/
 theorem tendsto_integral_approximateIdentity_inv :
     Tendsto (fun U => ∫ z, μ.approximateIdentity U z⁻¹ ∂μ) atBot (𝓝 1) := by
   simp_rw [μ.integral_approximateIdentity_inv]
   exact μ.tendsto_integral_modularCharacter_mul_approximateIdentity
 
-/-- The shrinking continuous kernels form a left approximate identity on Banach-valued `Lᵖ`
-for every `1 ≤ p < ∞`. -/
+/-- The shrinking continuous kernels form a left approximate identity on Banach-valued $`L^p`
+for every $`1 \le p < \infty`. -/
 theorem tendsto_approximateIdentityLp_convolutionL [μ.InnerRegularCompactLTTop]
     {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
@@ -213,8 +215,8 @@ theorem tendsto_approximateIdentityLp_convolutionL [μ.InnerRegularCompactLTTop]
 
 variable [μ.Regular]
 
-/-- The same shrinking kernels form a right approximate identity on `L¹(G, μ; 𝕜)` over any
-`RCLike` scalar field `𝕜`. -/
+/-- The same shrinking kernels form a right approximate identity on $`L^1(G, \mu; \Bbbk)` over any
+{name}`RCLike` scalar field {lean}`𝕜`. -/
 theorem tendsto_convolutionL_ofRealCLM_compLp_approximateIdentityLp {𝕜 : Type*} [RCLike 𝕜]
     (f : Lp 𝕜 1 μ) :
     Tendsto (fun U =>
@@ -225,7 +227,7 @@ theorem tendsto_convolutionL_ofRealCLM_compLp_approximateIdentityLp {𝕜 : Type
     (μ.integral_approximateIdentityLp)
     (fun _ hS => μ.eventually_approximateIdentityLp_ae_eq_zero hS) f
 
-/-- The same shrinking kernels form a right approximate identity on real `L¹`. -/
+/-- The same shrinking kernels form a right approximate identity on real $`L^1`. -/
 theorem tendsto_convolutionL_approximateIdentityLp (f : Lp ℝ 1 μ) :
     Tendsto (fun U => Lp.convolutionL μ 1 ENNReal.one_ne_top f (μ.approximateIdentityLp U))
       atBot (𝓝 f) :=

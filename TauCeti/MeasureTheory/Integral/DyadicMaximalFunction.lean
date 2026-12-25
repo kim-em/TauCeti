@@ -7,54 +7,59 @@ module
 
 public import TauCeti.MeasureTheory.Integral.CalderonZygmund.Decomposition
 public import TauCeti.MeasureTheory.Integral.MaximalFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dyadic maximal function
 
-The **dyadic maximal function** of `f : ℝⁿ → F` is
+The *dyadic maximal function* of $`f : \mathbb{R}^n \to F` is
 
-`M_d f x = sup_{Q ∋ x} ⨍_Q ‖f‖`,
+$`M_d f(x) = \sup_{Q \ni x} {\textstyle -\!\!\!\!\!\int_Q} \|f\|`,
 
-the supremum of the averages of `‖f‖` over the dyadic cubes containing `x`, one of each level
-(`TauCeti.dyadicMaximalFunction`). Its superlevel sets are the unions of the Calderón–Zygmund
-cubes: for `f` with finite `L¹` norm and `t ≠ 0`, `{M_d f > t}` is the disjoint union of the
-maximal dyadic cubes on which `‖f‖` has average above `t`
-(`TauCeti.setOf_lt_dyadicMaximalFunction_eq`). This makes `M_d` the operator behind the
-stopping-time arguments of harmonic analysis, and gives its weak type `(1, 1)` bound with
-constant `1` (`TauCeti.mul_volume_lt_dyadicMaximalFunction_le`).
+the supremum of the averages of $`\|f\|` over the dyadic cubes containing $`x`, one of each level
+({forward}`TauCeti.dyadicMaximalFunction`). Its superlevel sets are the unions of the
+Calderón–Zygmund cubes: for $`f` with finite $`L^1` norm and $`t \ne 0`, $`\{M_d f > t\}` is the
+disjoint union of the maximal dyadic cubes on which $`\|f\|` has average above $`t`
+({forward}`TauCeti.setOf_lt_dyadicMaximalFunction_eq`). This makes $`M_d` the operator behind the
+stopping-time arguments of harmonic analysis, and gives its weak type $`(1, 1)` bound with constant
+$`1` ({forward}`TauCeti.mul_volume_lt_dyadicMaximalFunction_le`).
 
-On `ℝⁿ` with the sup norm, the dyadic and the centred maximal function `TauCeti.maximalFunction`
-are comparable with dimensional constants:
+On $`\mathbb{R}^n` with the sup norm, the dyadic and the centred maximal function
+{name}`TauCeti.maximalFunction` are comparable with dimensional constants:
 
-* pointwise, `M_d f ≤ 2ⁿ M f`, since a dyadic cube of side `2ᵏ` containing `x` lies in the ball
-  of radius `2ᵏ` about `x` (`TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction`);
-* in measure, `|{M f > 3ⁿ t}| ≤ 3ⁿ |{M_d f > t}|`, since `{M f > 3ⁿ t}` lies in the union of the
-  threefold enlargements of the Calderón–Zygmund cubes at height `t`
-  (`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction`).
+* pointwise, $`M_d f \le 2^n M f`, since a dyadic cube of side $`2^k` containing $`x` lies in the
+  ball of radius $`2^k` about $`x`
+  ({forward}`TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction`);
+* in measure, $`|\{M f > 3^n t\}| \le 3^n |\{M_d f > t\}|`, since $`\{M f > 3^n t\}` lies in the
+  union of the threefold enlargements of the Calderón–Zygmund cubes at height $`t`
+  ({forward}`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction`).
 
 The second comparison cannot be made pointwise: the dyadic cubes containing a point only exhaust
-its closed orthant, so `M_d f` vanishes on any orthant disjoint from the support of `f`, while
-`M f` is positive everywhere unless `f = 0` almost everywhere.
+its closed orthant, so $`M_d f` vanishes on any orthant disjoint from the support of $`f`, while
+$`M f` is positive everywhere unless $`f = 0` almost everywhere.
 
 ## Main declarations
 
-* `TauCeti.dyadicMaximalFunction`: the dyadic maximal function, with
-  `TauCeti.setLAverage_le_dyadicMaximalFunction`, `TauCeti.dyadicMaximalFunction_le` and
-  `TauCeti.lt_dyadicMaximalFunction_iff` as its interface.
-* `TauCeti.measurable_dyadicMaximalFunction`: `M_d f` is Borel measurable.
-* `TauCeti.ae_enorm_le_dyadicMaximalFunction`: `‖f‖ₑ ≤ M_d f` almost everywhere, by Lebesgue's
-  differentiation theorem along dyadic cubes.
-* `TauCeti.setOf_lt_dyadicMaximalFunction_eq`: its superlevel sets are the unions of the
+* {forward}`TauCeti.dyadicMaximalFunction`: the dyadic maximal function, with
+  {forward}`TauCeti.setLAverage_le_dyadicMaximalFunction`,
+  {forward}`TauCeti.dyadicMaximalFunction_le` and {forward}`TauCeti.lt_dyadicMaximalFunction_iff` as
+  its interface.
+* {forward}`TauCeti.measurable_dyadicMaximalFunction`: $`M_d f` is Borel measurable.
+* {forward}`TauCeti.ae_enorm_le_dyadicMaximalFunction`: $`\|f\|_e \le M_d f` almost everywhere, by
+  Lebesgue's differentiation theorem along dyadic cubes.
+* {forward}`TauCeti.setOf_lt_dyadicMaximalFunction_eq`: its superlevel sets are the unions of the
   Calderón–Zygmund cubes.
-* `TauCeti.mul_volume_lt_dyadicMaximalFunction_le`: the weak type `(1, 1)` bound.
-* `TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction`,
-  `TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction`: the comparison with
-  the centred maximal function.
+* {forward}`TauCeti.mul_volume_lt_dyadicMaximalFunction_le`: the weak type $`(1, 1)` bound.
+* {forward}`TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction`,
+  {forward}`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction`: the
+  comparison with the centred maximal function.
 
 ## References
 
-* E. Stein, *Harmonic Analysis*, Chapter I.
-* L. Grafakos, *Classical Fourier Analysis*, Section 2.1.
+* E. Stein, _Harmonic Analysis_, Chapter I.
+* L. Grafakos, _Classical Fourier Analysis_, Section 2.1.
 -/
 
 public section
@@ -67,8 +72,8 @@ open scoped ENNReal
 variable {ι : Type*} [Fintype ι] {F : Type*} [ENorm F] {f : (ι → ℝ) → F} {x : ι → ℝ}
   {k : ℤ} {m : ι → ℤ} {a t : ℝ≥0∞}
 
-/-- The **dyadic maximal function** of `f`: the supremum of the averages of `‖f‖` over the dyadic
-cubes containing `x`, one of each level. -/
+/-- The *dyadic maximal function* of {lean}`f`: the supremum of the averages of $`\|f\|` over the
+dyadic cubes containing {lean}`x`, one of each level. -/
 noncomputable def dyadicMaximalFunction (f : (ι → ℝ) → F) (x : ι → ℝ) : ℝ≥0∞ :=
   ⨆ k : ℤ, ⨍⁻ y in dyadicCube k (dyadicIndex k x), ‖f y‖ₑ ∂volume
 
@@ -76,22 +81,22 @@ theorem dyadicMaximalFunction_def (f : (ι → ℝ) → F) (x : ι → ℝ) :
     dyadicMaximalFunction f x = ⨆ k : ℤ, ⨍⁻ y in dyadicCube k (dyadicIndex k x), ‖f y‖ₑ ∂volume :=
   (rfl)
 
-/-- The average of `‖f‖` over a dyadic cube containing `x` is at most the dyadic maximal function
-at `x`. -/
+/-- The average of $`\|f\|` over a dyadic cube containing {lean}`x` is at most the dyadic maximal
+function at {lean}`x`. -/
 theorem setLAverage_le_dyadicMaximalFunction (f : (ι → ℝ) → F) (hx : x ∈ dyadicCube k m) :
     ⨍⁻ y in dyadicCube k m, ‖f y‖ₑ ∂volume ≤ dyadicMaximalFunction f x := by
   rw [← mem_dyadicCube.1 hx]
   exact le_iSup (fun k => ⨍⁻ y in dyadicCube k (dyadicIndex k x), ‖f y‖ₑ ∂volume) k
 
-/-- The dyadic maximal function at `x` is at most any bound for the averages of `‖f‖` over the
-dyadic cubes containing `x`. -/
+/-- The dyadic maximal function at {lean}`x` is at most any bound for the averages of $`\|f\|` over
+the dyadic cubes containing {lean}`x`. -/
 theorem dyadicMaximalFunction_le
     (h : ∀ k m, x ∈ dyadicCube k m → ⨍⁻ y in dyadicCube k m, ‖f y‖ₑ ∂volume ≤ a) :
     dyadicMaximalFunction f x ≤ a :=
   iSup_le fun k => h k _ (mem_dyadicCube_dyadicIndex k x)
 
-/-- The dyadic maximal function exceeds `t` at `x` exactly when the average of `‖f‖` over some
-dyadic cube containing `x` does. -/
+/-- The dyadic maximal function exceeds {lean}`t` at {lean}`x` exactly when the average of $`\|f\|`
+over some dyadic cube containing {lean}`x` does. -/
 theorem lt_dyadicMaximalFunction_iff :
     t < dyadicMaximalFunction f x ↔
       ∃ k m, x ∈ dyadicCube k m ∧ t < ⨍⁻ y in dyadicCube k m, ‖f y‖ₑ ∂volume := by
@@ -100,8 +105,8 @@ theorem lt_dyadicMaximalFunction_iff :
   obtain ⟨k, hk⟩ := lt_iSup_iff.1 h
   exact ⟨k, _, mem_dyadicCube_dyadicIndex k x, hk⟩
 
-/-- The dyadic maximal function is Borel measurable: at each level it depends on `x` only through
-the dyadic index, and it is a countable supremum over the levels. No hypothesis on `f` is
+/-- The dyadic maximal function is Borel measurable: at each level it depends on $`x` only through
+the dyadic index, and it is a countable supremum over the levels. No hypothesis on {lean}`f` is
 needed. -/
 @[fun_prop]
 theorem measurable_dyadicMaximalFunction (f : (ι → ℝ) → F) :
@@ -112,10 +117,10 @@ theorem measurable_dyadicMaximalFunction (f : (ι → ℝ) → F) :
   rw [show dyadicIndex k ⁻¹' {m} = dyadicCube k m from Set.ext fun _ => mem_dyadicCube.symm]
   exact measurableSet_dyadicCube k m
 
-/-- **The dyadic maximal function dominates the function**: `‖f x‖ₑ ≤ M_d f x` for almost every
-`x`. By Lebesgue's differentiation theorem along dyadic cubes, at almost every `x` the averages of
-`‖f‖ₑ` over the dyadic cubes containing `x` tend to `‖f x‖ₑ` as the cubes shrink, and each of them
-is at most `M_d f x`. No integrability of `f` is needed. -/
+/-- *The dyadic maximal function dominates the function*: $`\|f(x)\|_e \le M_d f(x)` for almost
+every $`x`. By Lebesgue's differentiation theorem along dyadic cubes, at almost every $`x` the
+averages of $`\|f\|_e` over the dyadic cubes containing $`x` tend to $`\|f(x)\|_e` as the cubes
+shrink, and each of them is at most $`M_d f x`. No integrability of {lean}`f` is needed. -/
 theorem ae_enorm_le_dyadicMaximalFunction (hf : AEMeasurable fun x => ‖f x‖ₑ) :
     ∀ᵐ x, ‖f x‖ₑ ≤ dyadicMaximalFunction f x := by
   -- Lebesgue's differentiation theorem needs local integrability, so it is applied to the
@@ -135,9 +140,9 @@ theorem ae_enorm_le_dyadicMaximalFunction (hf : AEMeasurable fun x => ‖f x‖�
   obtain ⟨k, hk⟩ := ENNReal.exists_nat_gt hlt.ne_top
   exact (lt_min hlt hk).not_ge (hx k)
 
-/-- **The dyadic maximal function is controlled by the centred one**: `M_d f ≤ 2ⁿ M f`, for the
-sup norm on `ℝⁿ`. A dyadic cube of side `2ᵏ` containing `x` lies in the ball of radius `2ᵏ`
-about `x`, whose volume is `2ⁿ` times that of the cube. -/
+/-- *The dyadic maximal function is controlled by the centred one*: $`M_d f \le 2^n M f`, for the
+sup norm on $`\mathbb{R}^n`. A dyadic cube of side $`2^k` containing {lean}`x` lies in the ball of
+radius $`2^k` about {lean}`x`, whose volume is $`2^n` times that of the cube. -/
 theorem dyadicMaximalFunction_le_two_pow_mul_maximalFunction (f : (ι → ℝ) → F) (x : ι → ℝ) :
     dyadicMaximalFunction f x ≤ 2 ^ Fintype.card ι * maximalFunction volume f x := by
   refine dyadicMaximalFunction_le fun k m hx => ?_
@@ -158,8 +163,8 @@ theorem dyadicMaximalFunction_le_two_pow_mul_maximalFunction (f : (ι → ℝ) �
         exact setLAverage_le_maximalFunction volume f x hk
 
 /-- In positive dimension, the superlevel set of the dyadic maximal function of a function with
-finite `L¹` norm at a height `t ≠ 0` is the union of the Calderón–Zygmund cubes of `‖f‖` at
-height `t`. -/
+finite $`L^1` norm at a height $`t \ne 0` is the union of the Calderón–Zygmund cubes of $`\|f\|` at
+height {lean}`t`. -/
 theorem setOf_lt_dyadicMaximalFunction_eq [Nonempty ι] (hf : ∫⁻ y, ‖f y‖ₑ ≠ ∞) (ht : t ≠ 0) :
     {x | t < dyadicMaximalFunction f x} =
       ⋃ q ∈ calderonZygmundCubes (fun y => ‖f y‖ₑ) t, dyadicCube q.1 q.2 := by
@@ -173,8 +178,8 @@ theorem setOf_lt_dyadicMaximalFunction_eq [Nonempty ι] (hf : ∫⁻ y, ‖f y�
   · rintro ⟨q, hq, hx⟩
     exact ⟨q.1, q.2, hx, lt_setLAverage_of_mem_calderonZygmundCubes hq⟩
 
-/-- **The weak type `(1, 1)` bound for the dyadic maximal function**, with constant `1`:
-`t |{M_d f > t}| ≤ ‖f‖₁`. -/
+/-- *The weak type $`(1, 1)` bound for the dyadic maximal function*, with constant $`1`:
+$`t |\{M_d f > t\}| \le \|f\|_1`. -/
 theorem mul_volume_lt_dyadicMaximalFunction_le (f : (ι → ℝ) → F) (t : ℝ≥0∞) :
     t * volume {x | t < dyadicMaximalFunction f x} ≤ ∫⁻ y, ‖f y‖ₑ := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -197,9 +202,10 @@ theorem mul_volume_lt_dyadicMaximalFunction_le (f : (ι → ℝ) → F) (t : ℝ
   rw [setOf_lt_dyadicMaximalFunction_eq hf ht]
   exact mul_volume_biUnion_calderonZygmundCubes_le.trans (setLIntegral_le_lintegral _ _)
 
-/-- **A ball average from the dyadic averages at a comparable scale.** If `r ≤ 2ᵏ < 2r` and the
-average of `‖f‖` is at most `t` on every dyadic cube of level `k` meeting the ball `B(x, r)`,
-then it is at most `3ⁿ t` on `B(x, r)`: those cubes cover the ball and lie in `B(x, 3r)`. -/
+/-- *A ball average from the dyadic averages at a comparable scale.* If $`r \le 2^k < 2r` and the
+average of $`\|f\|` is at most {lean}`t` on every dyadic cube of level {lean}`k` meeting the ball
+$`B(x, r)`, then it is at most $`3^n t` on $`B(x, r)`: those cubes cover the ball and lie in
+$`B(x, 3r)`. -/
 private theorem setLAverage_ball_le_of_forall_dyadicCube {r : ℝ} (hr : 0 < r)
     (hk : (2 : ℝ) ^ k < 2 * r) (h : ∀ m, (dyadicCube k m ∩ ball x r).Nonempty →
       ⨍⁻ y in dyadicCube k m, ‖f y‖ₑ ∂volume ≤ t) :
@@ -236,21 +242,22 @@ private theorem setLAverage_ball_le_of_forall_dyadicCube {r : ℝ} (hr : 0 < r)
   rw [setLAverage_eq]
   exact ENNReal.div_le_of_le_mul hint
 
-/-- **The centred maximal function is controlled by the dyadic one in measure**: in positive
-dimension, for `f` with finite `L¹` norm and `t ≠ 0`,
+/-- *The centred maximal function is controlled by the dyadic one in measure*: in positive
+dimension, for {lean}`f` with finite $`L^1` norm and $`t \ne 0`,
 
-`|{M f > 3ⁿ t}| ≤ 3ⁿ |{M_d f > t}|`,
+$`|\{M f > 3^n t\}| \le 3^n |\{M_d f > t\}|`,
 
-for the sup norm on `ℝⁿ`. The superlevel set `{M_d f > t}` is the union of the Calderón–Zygmund
-cubes `Q` of `‖f‖` at height `t`, and `{M f > 3ⁿ t}` lies in the union of the concentric cubes
-`3Q` of three times the side: a ball `B(x, r)` with `r ≤ 2ᵏ < 2r` and `x` outside every `3Q`
-meets only dyadic cubes of level `k` on which `‖f‖` has average at most `t`.
+for the sup norm on $`\mathbb{R}^n`. The superlevel set $`\{M_d f > t\}` is the union of the
+Calderón–Zygmund cubes $`Q` of $`\|f\|` at height {lean}`t`, and $`\{M f > 3^n t\}` lies in the
+union of the concentric cubes $`3Q` of three times the side: a ball $`B(x, r)` with
+$`r \le 2^k < 2r` and $`x` outside every $`3Q` meets only dyadic cubes of level $`k` on which
+$`\|f\|` has average at most {lean}`t`.
 
-Together with the pointwise bound `M_d f ≤ 2ⁿ M f`
-(`TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction`), this makes the two maximal
+Together with the pointwise bound $`M_d f \le 2^n M f`
+({name}`TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction`), this makes the two maximal
 functions comparable in distribution. They are not comparable pointwise: the dyadic cubes
-containing `x` only exhaust the closed orthant of `x`, so `M_d f` vanishes on an orthant
-disjoint from the support of `f`, where `M f` does not. -/
+containing $`x` only exhaust the closed orthant of $`x`, so $`M_d f` vanishes on an orthant
+disjoint from the support of {lean}`f`, where $`M f` does not. -/
 theorem volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction [Nonempty ι]
     (hf : ∫⁻ y, ‖f y‖ₑ ≠ ∞) (ht : t ≠ 0) :
     volume {x | 3 ^ Fintype.card ι * t < maximalFunction volume f x} ≤

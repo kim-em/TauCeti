@@ -7,20 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of curve integrals
 
-The derivative within the unit interval in `curveIntegralFun` agrees almost everywhere with
-the ordinary derivative of `Path.extend`. Consequently curve integrability can be checked
+The derivative within the unit interval in {name}`curveIntegralFun` agrees almost everywhere with
+the ordinary derivative of {name}`Path.extend`. Consequently curve integrability can be checked
 using this ordinary derivative, just as the value of the curve integral can be computed with it.
-The curve integral only depends on the values of the `1`-form on the range of the path
-(`TauCeti.curveIntegral_congr`).
+The curve integral only depends on the values of the $`1`-form on the range of the path
+({forward}`TauCeti.curveIntegral_congr`).
 
-The integral of a `1`-form along the image of a path under a map is the integral of the pullback of
-the form along the path (`TauCeti.curveIntegral_map`). The integral of an exact `1`-form `dg` along
-a differentiable path is the difference of the values of `g` at its endpoints
-(`TauCeti.curveIntegral_eq_sub_of_hasFDerivAt`).
+The integral of a $`1`-form along the image of a path under a map is the integral of the pullback of
+the form along the path ({forward}`TauCeti.curveIntegral_map`). The integral of an exact $`1`-form
+$`dg` along a differentiable path is the difference of the values of $`g` at its endpoints
+({forward}`TauCeti.curveIntegral_eq_sub_of_hasFDerivAt`).
 -/
 
 public section
@@ -42,7 +45,7 @@ theorem curveIntegrable_iff_intervalIntegrable_deriv {𝕜 E F : Type*} [RCLike 
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
   rw [curveIntegralFun_def, derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
 
-/-- The curve integral of a `1`-form along a path only depends on the values of the form on the
+/-- The curve integral of a $`1`-form along a path only depends on the values of the form on the
 range of the path. -/
 theorem curveIntegral_congr {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {p q : E} {ω ω' : E → E →L[𝕜] F} {γ : Path p q}
@@ -57,8 +60,9 @@ section Real
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {p q : E} {γ : Path p q}
 
-/-- **Change of variables for curve integrals.** The integral of a `1`-form along the image of a
-differentiable path `γ` under a map `f` is the integral along `γ` of the pullback of the form. -/
+/-- *Change of variables for curve integrals.* The integral of a $`1`-form along the image of a
+differentiable path {lean}`γ` under a map {lean}`f` is the integral along {lean}`γ` of the pullback
+of the form. -/
 theorem curveIntegral_map {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : E → G}
     {f' : E → E →L[ℝ] G} (hf : Continuous f) (hf' : ∀ z ∈ range γ, HasFDerivAt f (f' z) z)
     (hγ : DifferentiableOn ℝ γ.extend unitInterval) (ω : G → G →L[ℝ] F) :
@@ -74,9 +78,9 @@ theorem curveIntegral_map {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   simp only [curveIntegralFun_def, hext, hd.derivWithin (uniqueDiffOn_Icc_zero_one t ht),
     Function.comp_apply, ContinuousLinearMap.comp_apply]
 
-/-- **The fundamental theorem of calculus along a path.** If the curve-integrable `1`-form `ω` is
-the derivative of `g` at every point of a differentiable path from `p` to `q`, then its integral
-along the path is `g q - g p`. -/
+/-- *The fundamental theorem of calculus along a path.* If the curve-integrable $`1`-form {lean}`ω`
+is the derivative of {lean}`g` at every point of a differentiable path from {lean}`p` to {lean}`q`,
+then its integral along the path is {lean}`g q - g p`. -/
 theorem curveIntegral_eq_sub_of_hasFDerivAt [CompleteSpace F] {ω : E → E →L[ℝ] F} {g : E → F}
     (hg : ∀ z ∈ range γ, HasFDerivAt g (ω z) z) (hγ : DifferentiableOn ℝ γ.extend unitInterval)
     (hω : CurveIntegrable ω γ) : ∫ᶜ z in γ, ω z = g q - g p := by

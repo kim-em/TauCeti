@@ -9,25 +9,29 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating series in powers of a continuous real function
 
-`IntervalIntegrable.hasSum_integral_pow_mul` integrates a complex series in powers of a
+{forward}`IntervalIntegrable.hasSum_integral_pow_mul` integrates a complex series in powers of a
 continuous real function against an integrable weight, provided the series converges
 unconditionally at every point of the interval.
 
-Adapted from `hasSum_integral_sinPow` in
-`DLMF/Struve/AngerWeber/IntegralAndSeries.lean` of B. Braams' lean-DLMF (Apache-2.0).
+Adapted from the source's lemma on termwise integration of powers of sine in
+[DLMF/Struve/AngerWeber/IntegralAndSeries.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/AngerWeber/IntegralAndSeries.lean)
+of B. Braams' lean-DLMF (Apache-2.0).
 -/
 
 public section
 
 open MeasureTheory Set
 
-/-- Termwise integration of `f(t) = ∑ₖ cₖ φ(t)^{pₖ}` against an integrable weight `g` on
-`[a, b]`, for a real function `φ` continuous on that interval and a series converging
-unconditionally at every point of the interval. -/
+/-- Termwise integration of $`f(t) = \sum_k c_k \varphi(t)^{p_k}` against an integrable weight
+{lean}`g` on $`[a, b]`, for a real function {lean}`φ` continuous on that interval and a series
+converging unconditionally at every point of the interval. -/
 theorem IntervalIntegrable.hasSum_integral_pow_mul {g : ℝ → ℂ} {a b : ℝ}
     (hg : IntervalIntegrable g volume a b) {φ : ℝ → ℝ} (hφ : ContinuousOn φ (uIcc a b))
     {c : ℕ → ℂ} (p : ℕ → ℕ) {f : ℝ → ℂ}

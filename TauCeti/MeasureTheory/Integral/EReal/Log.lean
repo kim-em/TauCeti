@@ -10,20 +10,25 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import TauCeti.MeasureTheory.Integral.EReal.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extended-real integral of the logarithmic kernel
 
 On a nontrivial finite-dimensional real normed space with an additive Haar measure, the kernel
-`z ↦ log ‖z - a‖`, written `z ↦ ENNReal.log ‖z - a‖ₑ` so that it takes the value `-∞` at its pole
-`a`, has a finite extended-real integral `MeasureTheory.erealIntegral` over every compact set,
-equal to the Bochner integral of `log ‖z - a‖`: the value `-∞` is taken only on the null set
-`{a}`, and `log ‖z - a‖` is locally integrable (`TauCeti.locallyIntegrable_log_norm_sub`).
+$`z \mapsto \log \|z - a\|`, written with {name}`ENNReal.log` of the extended norm as
+$`z \mapsto \operatorname{ENNReal.log} \|z - a\|_e` so that it takes the value $`-\infty` at its
+pole $`a`, has a finite extended-real integral {name}`MeasureTheory.erealIntegral`
+over every compact set, equal to the Bochner integral of $`\log \|z - a\|`: the value $`-\infty` is
+taken only on the null set $`\{a\}`, and $`\log \|z - a\|` is locally integrable
+({name}`TauCeti.locallyIntegrable_log_norm_sub`).
 
 ## Main declarations
 
-* `TauCeti.erealIntegral_restrict_log_enorm_sub`: the integral of the kernel over a compact set is
-  the Bochner integral of `log ‖z - a‖`.
+* {forward}`TauCeti.erealIntegral_restrict_log_enorm_sub`: the integral of the kernel over a compact
+  set is the Bochner integral of $`\log \|z - a\|`.
 -/
 
 public section
@@ -32,11 +37,12 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- **The extended-real integral of the logarithmic kernel over a compact set.** On a nontrivial
+/-- *The extended-real integral of the logarithmic kernel over a compact set.* On a nontrivial
 finite-dimensional space with an additive Haar measure, the extended-real integral of
-`z ↦ log ‖z - a‖`, with the value `-∞` at `a`, over a compact set `K` equals the Bochner integral
-`∫ z in K, log ‖z - a‖ ∂μ`. The proof uses that the value `-∞` is taken only on a null set and that
-`log ‖z - a‖` is locally integrable (`TauCeti.locallyIntegrable_log_norm_sub`). -/
+$`z \mapsto \log \|z - a\|`, with the value $`-\infty` at {lean}`a`, over a compact set {lean}`K`
+equals the Bochner integral {lean}`∫ z in K, Real.log ‖z - a‖ ∂μ`. The proof uses that the value
+$`-\infty` is taken only on a null set and that $`\log \|z - a\|` is locally integrable
+({name}`TauCeti.locallyIntegrable_log_norm_sub`). -/
 theorem erealIntegral_restrict_log_enorm_sub {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] (a : E) {K : Set E} (hK : IsCompact K) :

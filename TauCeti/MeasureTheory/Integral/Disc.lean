@@ -12,30 +12,35 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Topology.MetricSpace.Annulus
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial differentiation of disc integrals
 
 For an integrable density on a disc, continuous away from its centre, the derivative of
 its integral with respect to the radius is the boundary integral, parametrized by
-`circleMap`. The density may have an integrable singularity at the centre. In particular,
+{name}`circleMap`. The density may have an integrable singularity at the centre. In particular,
 this formula applies to finite energy on a punctured disc before an extension is known.
 
-The same holds for the half-disc `{z | z₀.im ≤ z.im} ∩ ball z₀ r` about a point `z₀`, with the
-boundary integral taken over the half-circle `θ ∈ [0, π]`
-(`MeasureTheory.IntegrableOn.hasDerivAt_integral_inter_ball`). This is the radial energy
+The same holds for the half-disc
+{forward_lean}`{z : ℂ | z₀.im ≤ z.im} ∩ Metric.ball (z₀ : ℂ) (r : ℝ)` about a point $`z_0`, with the
+boundary integral taken over the half-circle $`\theta \in [0, \pi]`
+({forward}`MeasureTheory.IntegrableOn.hasDerivAt_integral_inter_ball`). This is the radial energy
 calculation at a boundary puncture, where the domain of a holomorphic curve is a half-disc about a
 point of the real axis.
 
-The annular polar formulas are `TauCeti.integral_annulus_eq_integral_circleMap` and
-`TauCeti.integral_upperHalfAnnulus_eq_integral_circleMap`; the derivative uses the fundamental
-theorem of calculus (`ContinuousOn.hasDerivAt_of_eq_add_integral`) on a compact annulus or
+The annular polar formulas are {name}`TauCeti.integral_annulus_eq_integral_circleMap` and
+{name}`TauCeti.integral_upperHalfAnnulus_eq_integral_circleMap`; the derivative uses the fundamental
+theorem of calculus ({name}`ContinuousOn.hasDerivAt_of_eq_add_integral`) on a compact annulus or
 half-annulus around the radius, where the arc density integrals depend continuously on the radius
-(`ContinuousOn.smul_integral_comp_circleMap_of_isCompact`). The target may be any real Banach space.
+({forward}`ContinuousOn.smul_integral_comp_circleMap_of_isCompact`). The target may be any real
+Banach space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (the radial energy calculation).
 -/
 
@@ -46,9 +51,11 @@ open scoped Real Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Arc density integrals of a density continuous on a compact set `A` depend continuously on the
-radius, as long as the arcs `θ ↦ circleMap z₀ r θ`, `θ ∈ [α, β]`, of radii `r ∈ [a, b]` lie in
-`A`. Continuity at the centre is not required when `A` avoids it. -/
+/-- Arc density integrals of a density continuous on a compact set {lean}`A` depend continuously on
+the radius, as long as the arcs $`\theta \mapsto \operatorname{circleMap}(z_0, r, \theta)`,
+$`\theta \in [\alpha, \beta]`, of radii $`r \in [a, b]` lie in {lean}`A`. Continuity at the centre
+is not required when {lean}`A` avoids it.
+-/
 theorem ContinuousOn.smul_integral_comp_circleMap_of_isCompact [CompleteSpace F]
     {f : ℂ → F} {z₀ : ℂ} {a b α β : ℝ} {A : Set ℂ} (hf : ContinuousOn f A) (hA : IsCompact A)
     (ha : 0 ≤ a) (hαβ : α ≤ β) (hmem : ∀ r ∈ Icc a b, ∀ θ ∈ Icc α β, circleMap z₀ r θ ∈ A) :
@@ -133,9 +140,10 @@ theorem hasDerivAt_integral_ball {f : ℂ → F} {z₀ : ℂ} {R r : ℝ}
   abel
 
 /-- The radial derivative of a half-disc integral is its boundary density integral over the
-half-circle. Here the half-disc of radius `t` about `z₀` is `{z | z₀.im ≤ z.im} ∩ ball z₀ t`. The
-density need only be continuous on the punctured half-disc and integrable on the whole half-disc,
-so the formula does not assume a removable singularity at the centre. -/
+half-circle. Here the half-disc of radius $`t` about {lean}`z₀` is
+$`\{z \mid \operatorname{Im}(z_0) \le \operatorname{Im}(z)\} \cap \operatorname{ball}(z_0, t)`. The
+density need only be continuous on the punctured half-disc and integrable on the whole half-disc, so
+the formula does not assume a removable singularity at the centre. -/
 theorem hasDerivAt_integral_inter_ball {f : ℂ → F} {z₀ : ℂ} {R r : ℝ}
     (hint : IntegrableOn f ({z | z₀.im ≤ z.im} ∩ ball z₀ R))
     (hf : ContinuousOn f ({z | z₀.im ≤ z.im} ∩ (ball z₀ R \ {z₀}))) (hr : r ∈ Ioo 0 R) :

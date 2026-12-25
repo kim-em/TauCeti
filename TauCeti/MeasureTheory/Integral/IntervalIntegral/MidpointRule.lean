@@ -12,18 +12,20 @@ import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 
+set_option doc.verso true
+
 /-!
 # The composite midpoint rule
 
-The composite midpoint rule on `[a, b]` with `n` subintervals samples the function at the
+The composite midpoint rule on $`[a, b]` with $`n` subintervals samples the function at the
 midpoint of each subinterval. Its error, integral minus rule, is
-`(b - a) * ((b - a) / n) ^ 2 / 24` times the second derivative within `[a, b]`
-at some point of that interval, for a `C²` function and `0 < n`.
+$`(b - a) \cdot ((b - a) / n)^2 / 24` times the second derivative within $`[a, b]`
+at some point of that interval, for a $`C^2` function and $`0 < n`.
 
 The one-panel Peano kernel is nonnegative. Applying its mean value formula on each panel
-using `TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign`,
+using {name}`TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign`,
 and using the intermediate value property of the second derivative gives the composite formula.
-The constant `1 / 24` is sharp, as witnessed by quadratic functions.
+The constant $`1 / 24` is sharp, as witnessed by quadratic functions.
 -/
 
 public section
@@ -32,8 +34,8 @@ open MeasureTheory Set Polynomial intervalIntegral
 
 namespace TauCeti
 
-/-- The composite midpoint rule with `n` equal subintervals of `[a, b]`.
-For `n = 0` its value is zero. -/
+/-- The composite midpoint rule with {lean}`n` equal subintervals of $`[a, b]`.
+For $`n = 0` its value is zero. -/
 noncomputable def midpointRule (f : ℝ → ℝ) (n : ℕ) (a b : ℝ) : ℝ :=
   (b - a) / n * ∑ j ∈ Finset.range n, f (a + ((j : ℝ) + 1 / 2) * ((b - a) / n))
 
@@ -92,7 +94,7 @@ theorem integral_eq_midpointRule_one_of_natDegree_le_one {p : ℝ[X]} (hp : p.na
     intervalIntegral.integral_const_mul, integral_id, intervalIntegral.integral_const, smul_eq_mul]
   ring
 
-/-- On `[a, b]`, the order-one Peano kernel of a single midpoint panel is nonnegative. -/
+/-- On $`[a, b]`, the order-one Peano kernel of a single midpoint panel is nonnegative. -/
 private theorem peanoKernel_midpoint_nonneg {a b t : ℝ} (ht : t ∈ Icc a b) :
     0 ≤ peanoKernel a b (fun _ : Fin 1 => b - a) (fun _ => (a + b) / 2) 1 t := by
   rw [peanoKernel_of_mem_Icc _ _ _ ht]
@@ -102,8 +104,8 @@ private theorem peanoKernel_midpoint_nonneg {a b t : ℝ} (ht : t ∈ Icc a b) :
   · nlinarith [sq_nonneg (t - a)]
   · nlinarith [sq_nonneg (b - t)]
 
-/-- The error of one midpoint panel on a `C²` function is `(b - a) ^ 3 / 24` times its
-second derivative at some point of `[a, b]`, with derivatives taken within that interval. -/
+/-- The error of one midpoint panel on a $`C^2` function is $`(b - a)^3 / 24` times its
+second derivative at some point of $`[a, b]`, with derivatives taken within that interval. -/
 theorem exists_integral_sub_midpointRule_one_eq {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hf : ContDiffOn ℝ 2 f (Icc a b)) :
     ∃ ξ ∈ Icc a b, (∫ y in a..b, f y) - midpointRule f 1 a b =
@@ -191,9 +193,9 @@ private theorem exists_midpoint_error_eq_sum {f : ℝ → ℝ} {a b : ℝ} (hab 
   rw [hw] at he
   simpa only [u, Nat.cast_add, Nat.cast_one] using he
 
-/-- **Composite midpoint error, mean value form.** For a `C²` function on `[a, b]` and `n > 0`,
-the integral minus the midpoint rule is `(b - a) * ((b - a) / n) ^ 2 / 24` times the second
-derivative within `[a, b]` at some point of that interval. -/
+/-- *Composite midpoint error, mean value form.* For a $`C^2` function on $`[a, b]` and $`n > 0`,
+the integral minus the midpoint rule is $`(b - a) \cdot ((b - a) / n)^2 / 24` times the second
+derivative within $`[a, b]` at some point of that interval. -/
 theorem exists_integral_sub_midpointRule_eq {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hf : ContDiffOn ℝ 2 f (Icc a b)) {n : ℕ} (hn : 0 < n) :
     ∃ ξ ∈ Icc a b, (∫ y in a..b, f y) - midpointRule f n a b =
@@ -221,7 +223,8 @@ theorem exists_integral_sub_midpointRule_eq {f : ℝ → ℝ} {a b : ℝ} (hab :
   dsimp [d]
   field_simp
 
-/-- On `x ↦ x²`, the midpoint error attains the coefficient in the composite mean value formula. -/
+/-- On $`x \mapsto x^2`, the midpoint error attains the coefficient in the composite mean value
+formula. -/
 theorem integral_sub_midpointRule_sq (a b : ℝ) {n : ℕ} (hn : 0 < n) :
     (∫ y in a..b, y ^ 2) - midpointRule (fun y => y ^ 2) n a b =
       (b - a) * ((b - a) / n) ^ 2 / 12 := by

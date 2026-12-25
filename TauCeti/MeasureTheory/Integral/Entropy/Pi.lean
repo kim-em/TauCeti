@@ -10,37 +10,39 @@ public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 import TauCeti.MeasureTheory.Integral.Entropy.Product
 import TauCeti.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # Functional entropy on finite product spaces
 
 On a finite product of probability spaces, an a.e. nonnegative, a.e. strongly measurable
-function with integrable `x log x` transform has entropy at most the sum of the mean entropies
-of its coordinate sections. Each section fixes the other coordinates using `Function.update`.
+function with integrable $`x \log x` transform has entropy at most the sum of the mean entropies
+of its coordinate sections. Each section fixes the other coordinates using {name}`Function.update`.
 In the entropy method for product concentration, this reduces a bound on the entropy of an
-exponential moment's integrand `exp (t * f)` to bounds on its one-coordinate sections.
+exponential moment's integrand $`\exp(t f)` to bounds on its one-coordinate sections.
 
 ## Main results
 
-* `TauCeti.entropyAlong`: entropy of the section in one coordinate.
-* `TauCeti.integrable_entropyAlong`: integrability of the section entropies.
-* `TauCeti.ae_entropyAlong_nonneg`: almost-everywhere nonnegativity of the section entropies
-  under the product measure.
-* `TauCeti.integrable_marginal_mul_log_pi`: integrability of the coordinate marginal's
-  `x log x` transform.
-* `TauCeti.integral_entropyAlong`: the mean section entropy as a difference of joint and
-  marginal `x log x` integrals, as used in Han's inequality.
-* `TauCeti.entropy_pi_le_sum_integral` and `TauCeti.entropy_pi_le`:
+* {forward}`TauCeti.entropyAlong`: entropy of the section in one coordinate.
+* {forward}`TauCeti.integrable_entropyAlong`: integrability of the section entropies.
+* {forward}`TauCeti.ae_entropyAlong_nonneg`: almost-everywhere nonnegativity of the section
+  entropies under the product measure.
+* {forward}`TauCeti.integrable_marginal_mul_log_pi`: integrability of the coordinate marginal's
+  $`x \log x` transform.
+* {forward}`TauCeti.integral_entropyAlong`: the mean section entropy as a difference of joint and
+  marginal $`x \log x` integrals, as used in Han's inequality.
+* {forward}`TauCeti.entropy_pi_le_sum_integral` and {forward}`TauCeti.entropy_pi_le`:
   finite-product subadditivity, in real and extended nonnegative form.
 
 The finite uniform binary decomposition used in logarithmic Sobolev tensorization appears in
 Colin Defant, [CycleCutoff `InvFamily.ent_sq_le_prod`][cyclecutoff] (Apache-2.0). It is a proof
 reference for the binary step. Here we use Tau Ceti's entropy inequality for two arbitrary
 probability spaces. The splitting and reindexing follow
-`TauCeti.Probability.Concentration.EfronStein`.
+{module -checked}`TauCeti.Probability.Concentration.EfronStein`.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press
   (2013), Theorem 4.22.
 
 [cyclecutoff]: https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/LsiTensorization.lean#L126-L186
@@ -59,7 +61,8 @@ universe u
 
 variable {ι : Type*} [DecidableEq ι] {α : ι → Type u} [∀ i, MeasurableSpace (α i)]
 
-/-- The entropy of `f` as a function of its `i`-th coordinate at the assignment `x`. -/
+/-- The entropy of {lean}`f` as a function of its {lean}`i`-th coordinate at the assignment
+{lean}`x`. -/
 def entropyAlong (μ : ∀ i, Measure (α i)) (f : (∀ i, α i) → ℝ) (i : ι) (x : ∀ i, α i) : ℝ :=
   entropy (μ i) (fun y ↦ f (Function.update x i y))
 
@@ -90,9 +93,9 @@ theorem entropyAlong_congr_ae (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (
   filter_upwards [ae_ae_pi_update μ i h] with x hx
   simp only [entropyAlong_def, entropy_congr_ae (μ i) hx]
 
-/-- If every factor measure is finite and `f` is a.e. strongly measurable with integrable
-`x log x` transform under the product measure, integrating out coordinate `i` gives a marginal
-whose `x log x` transform is integrable under the same product measure. -/
+/-- If every factor measure is finite and {lean}`f` is a.e. strongly measurable with integrable
+$`x \log x` transform under the product measure, integrating out coordinate {lean}`i` gives a
+marginal whose $`x \log x` transform is integrable under the same product measure. -/
 theorem integrable_marginal_mul_log_pi (μ : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasure (μ i)]
     {f : (∀ i, α i) → ℝ} (hf : AEStronglyMeasurable f (Measure.pi μ))
     (hlog : Integrable (fun x ↦ f x * Real.log (f x)) (Measure.pi μ)) (i : ι) :
@@ -103,7 +106,7 @@ theorem integrable_marginal_mul_log_pi (μ : ∀ i, Measure (α i)) [∀ i, IsFi
     (integrable_comp_update_prod μ i hlog)
 
 /-- If every factor measure is finite and a possibly signed function is a.e. strongly measurable
-with integrable `x log x` transform under the product measure, its coordinate section entropy
+with integrable $`x \log x` transform under the product measure, its coordinate section entropy
 is integrable under that measure. -/
 theorem integrable_entropyAlong (μ : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasure (μ i)]
     {f : (∀ i, α i) → ℝ} (hf : AEStronglyMeasurable f (Measure.pi μ))
@@ -113,9 +116,9 @@ theorem integrable_entropyAlong (μ : ∀ i, Measure (α i)) [∀ i, IsFiniteMea
   exact integrable_entropy_prod_left _ _ _ (integrable_comp_update_prod μ i hlog)
     (integrable_marginal_mul_log_pi μ hf hlog i)
 
-/-- The mean entropy of sections along a probability factor equals the integral of `f log f`
+/-- The mean entropy of sections along a probability factor equals the integral of $`f \log f`
 minus the integral of the same transform of the marginal obtained by averaging over that factor.
-Each factor measure is finite, and `f` is a.e. strongly measurable with integrable `x log x`
+Each factor measure is finite, and {lean}`f` is a.e. strongly measurable with integrable $`x \log x`
 transform under the product measure. Both integrals are under the product measure. -/
 theorem integral_entropyAlong (μ : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasure (μ i)]
     (i : ι) [IsProbabilityMeasure (μ i)] {f : (∀ i, α i) → ℝ}
@@ -131,8 +134,8 @@ theorem integral_entropyAlong (μ : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasu
     integral_prod _ hgl, integral_integral_update_pi μ i hlog]
 
 /-- When every factor measure is σ-finite, the section entropy along a probability factor is
-nonnegative almost everywhere under the product measure if `f` is nonnegative and strongly
-measurable almost everywhere and its `x log x` transform is integrable under that measure. -/
+nonnegative almost everywhere under the product measure if {lean}`f` is nonnegative and strongly
+measurable almost everywhere and its $`x \log x` transform is integrable under that measure. -/
 theorem ae_entropyAlong_nonneg (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)]
     (i : ι) [IsProbabilityMeasure (μ i)] {f : (∀ i, α i) → ℝ}
     (hnonneg : 0 ≤ᵐ[Measure.pi μ] f) (hf : AEStronglyMeasurable f (Measure.pi μ))
@@ -162,7 +165,7 @@ private theorem integral_entropyAlong_piFinSuccAbove_zero {n : ℕ} {β : Fin (n
   simp_rw [hsection]
   rw [integral_fun_snd (fun w ↦ entropy (ν 0) (fun a ↦ f (e.symm (a, w)))), probReal_univ, one_smul]
 
-/-- Iteration of binary entropy subadditivity over dependent `Fin`-indexed products. -/
+/-- Iteration of binary entropy subadditivity over dependent {name}`Fin`-indexed products. -/
 private theorem entropy_pi_fin_le : ∀ {n : ℕ} {β : Fin n → Type u} [∀ j, MeasurableSpace (β j)]
     (ν : ∀ j, Measure (β j)) [∀ j, IsProbabilityMeasure (ν j)] {f : (∀ j, β j) → ℝ},
     0 ≤ᵐ[Measure.pi ν] f → AEStronglyMeasurable f (Measure.pi ν) →
@@ -215,8 +218,8 @@ private theorem entropy_pi_fin_le : ∀ {n : ℕ} {β : Fin n → Type u} [∀ j
       _ ≤ _ := add_le_add htail (integral_entropyAlong_piFinSuccAbove_zero ν f).le
       _ = _ := by rw [Fin.sum_univ_succAbove _ 0, add_comm]
 
-/-- **Subadditivity of functional entropy.** On a finite product of probability spaces, an
-a.e. nonnegative, a.e. strongly measurable function with integrable `x log x` transform has
+/-- *Subadditivity of functional entropy.* On a finite product of probability spaces, an
+a.e. nonnegative, a.e. strongly measurable function with integrable $`x \log x` transform has
 entropy at most the sum of the mean entropies of its coordinate sections. -/
 theorem entropy_pi_le_sum_integral (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
     {f : (∀ i, α i) → ℝ} (hnonneg : 0 ≤ᵐ[Measure.pi μ] f)
@@ -244,7 +247,7 @@ theorem entropy_pi_le_sum_integral (μ : ∀ i, Measure (α i)) [∀ i, IsProbab
     _ = _ := Equiv.sum_comp e (fun i ↦ ∫ x, entropyAlong μ f i x ∂Measure.pi μ)
 
 /-- Finite-product entropy subadditivity in extended nonnegative reals for a.e. nonnegative,
-a.e. strongly measurable functions with integrable `x log x` transform. Each summand is the
+a.e. strongly measurable functions with integrable $`x \log x` transform. Each summand is the
 lower integral of the nonnegative part of the coordinate section entropy. -/
 theorem entropy_pi_le (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
     {f : (∀ i, α i) → ℝ} (hnonneg : 0 ≤ᵐ[Measure.pi μ] f)

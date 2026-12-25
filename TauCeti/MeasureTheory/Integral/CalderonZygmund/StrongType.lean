@@ -9,64 +9,70 @@ public import TauCeti.MeasureTheory.Function.Lp.Adjoint
 public import TauCeti.MeasureTheory.Integral.CalderonZygmund.WeakType
 public import TauCeti.MeasureTheory.Integral.Marcinkiewicz.General
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Singular integral operators of strong type `(p, p)` for `1 < p < ∞`
+# Singular integral operators of strong type $`(p, p)` for $`1 < p < \infty`
 
-Let `T` be a bounded linear operator on `L²(ℝⁿ)` satisfying the Calderón–Zygmund cancellation
-condition, for instance one given by a kernel satisfying Hörmander's condition. The weak type
-`(1, 1)` half of the **Calderón–Zygmund theorem** is
-`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`. Marcinkiewicz
-interpolation between that bound and the `L²` bound
-(`ContinuousLinearMap.eLpNorm_le_of_rpow_mul_meas_lt_le`) gives the strong type `(p, p)` bound
+Let $`T` be a bounded linear operator on $`L^2(\mathbb{R}^n)` satisfying the Calderón–Zygmund
+cancellation condition, for instance one given by a kernel satisfying Hörmander's condition. The
+weak type $`(1, 1)` half of the *Calderón–Zygmund theorem* is
+{name}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`.
+Marcinkiewicz interpolation between that bound and the $`L^2` bound
+({name}`ContinuousLinearMap.eLpNorm_le_of_rpow_mul_meas_lt_le`) gives the strong type $`(p, p)`
+bound
 
-`‖T f‖_p ≤ (p / (p - 1) · 2 C + p / (2 - p) · 4 ‖T‖²) ^ (1 / p) ‖f‖_p`
+$`\|T f\|_p \le \left(\frac{p}{p - 1} \cdot 2 C + \frac{p}{2 - p} \cdot 4 \|T\|^2\right)^{1 / p} \|f\|_p`
 
-for every `1 < p < 2` and every `f ∈ L²`, where `C = 2ⁿ (4 ‖T‖² + 1) + 4 B` is the weak type
-`(1, 1)` constant, or `C = 4 · 2ⁿ ‖T‖² + cⁿ + 4 B` for the cancellation condition with dilation
-factor `c` in place of `2`. This constant blows up as `p → 1`, and also as `p → 2` when
-`‖T‖ > 0`. That is a limitation of the interpolation argument, not of every operator satisfying
-the hypotheses (the zero operator satisfies them), although classical singular integrals such as
-the Hilbert transform are indeed not bounded on `L¹`.
+for every $`1 < p < 2` and every $`f \in L^2`, where $`C = 2^n (4 \|T\|^2 + 1) + 4 B` is the weak
+type $`(1, 1)` constant, or $`C = 4 \cdot 2^n \|T\|^2 + c^n + 4 B` for the cancellation condition
+with dilation factor $`c` in place of $`2`. This constant blows up as $`p \to 1`, and also as
+$`p \to 2` when $`\|T\| > 0`. That is a limitation of the interpolation argument, not of every
+operator satisfying the hypotheses (the zero operator satisfies them), although classical singular
+integrals such as the Hilbert transform are indeed not bounded on $`L^1`.
 
-For Hilbert space valued functions, the range `2 < p < ∞` follows by duality
-(`ContinuousLinearMap.eLpNorm_le_of_eLpNorm_adjoint_le`): if the adjoint `T†` satisfies the
-cancellation condition, the bound for `T†` at the conjugate exponent `p / (p - 1) ∈ (1, 2)` gives
+For Hilbert space valued functions, the range $`2 < p < \infty` follows by duality
+({name}`ContinuousLinearMap.eLpNorm_le_of_eLpNorm_adjoint_le`): if the adjoint $`T^\dagger`
+satisfies the cancellation condition, the bound for $`T^\dagger` at the conjugate exponent
+$`p / (p - 1) \in (1, 2)` gives
 
-`‖T f‖_p ≤ (p · 2 C + p / (p - 2) · 4 ‖T‖²) ^ (1 - 1 / p) ‖f‖_p`
+$`\|T f\|_p \le \left(p \cdot 2 C + \frac{p}{p - 2} \cdot 4 \|T\|^2\right)^{1 - 1 / p} \|f\|_p`
 
-for every `f ∈ L²`, with `C = 2ⁿ (4 ‖T‖² + 1) + 4 B` and `B` the cancellation constant of `T†`.
-When `T` and `T†` both satisfy the cancellation condition, `T` is therefore bounded in the `Lᵖ`
-norm for every `1 < p < ∞`, with a constant depending only on `n`, `p`, the dilation factor, a
-bound for `‖T‖` and the cancellation constants.
+for every $`f \in L^2`, with $`C = 2^n (4 \|T\|^2 + 1) + 4 B` and $`B` the cancellation constant of
+$`T^\dagger`. When $`T` and $`T^\dagger` both satisfy the cancellation condition, $`T` is therefore
+bounded in the $`L^p` norm for every $`1 < p < \infty`, with a constant depending only on $`n`,
+$`p`, the dilation factor, a bound for $`\|T\|` and the cancellation constants.
 
-Since `T` is only given on `L²`, the estimates are stated for `f ∈ L²`, and they are informative
-for `f ∈ L² ∩ Lᵖ`. Extending `T` to a bounded operator on all of `Lᵖ` is a separate density
-argument, not carried out here.
+Since $`T` is only given on $`L^2`, the estimates are stated for $`f \in L^2`, and they are
+informative for $`f \in L^2 \cap L^p`. Extending $`T` to a bounded operator on all of $`L^p` is a
+separate density argument, not carried out here.
 
-Points of `ℝⁿ` are functions `ι → ℝ`, so distances and balls are taken in the sup norm.
+Points of $`\mathbb{R}^n` are functions $`\iota \to \mathbb{R}`, so distances and balls are taken in
+the sup norm.
 
 ## Main declarations
 
-* `ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_le`: an `L²`-bounded operator
-  satisfying the cancellation condition is of strong type `(p, p)` for `1 < p < 2`.
-* `ContinuousLinearMap.eLpNorm_le_of_hormander`: an `L²`-bounded operator with a kernel satisfying
-  Hörmander's condition is of strong type `(p, p)` for `1 < p < 2`.
-* `ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_adjoint_le`: an `L²`-bounded
-  operator whose adjoint satisfies the cancellation condition is of strong type `(p, p)` for
-  `2 < p < ∞`.
-* `ContinuousLinearMap.eLpNorm_le_of_hormander_adjoint`: the same when the adjoint is given by a
-  kernel satisfying Hörmander's condition.
-* `TauCeti.exists_eLpNorm_le_of_setLIntegral_compl_closedBall_le`: if an operator and
-  its adjoint both satisfy the cancellation condition, the operator is of strong type `(p, p)` for
-  every `1 < p < ∞`, uniformly over operators with the same bounds.
+* {forward}`ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_le`: an $`L^2`-bounded
+  operator satisfying the cancellation condition is of strong type $`(p, p)` for $`1 < p < 2`.
+* {forward}`ContinuousLinearMap.eLpNorm_le_of_hormander`: an $`L^2`-bounded operator with a kernel
+  satisfying Hörmander's condition is of strong type $`(p, p)` for $`1 < p < 2`.
+* {forward}`ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_adjoint_le`: an
+  $`L^2`-bounded operator whose adjoint satisfies the cancellation condition is of strong type
+  $`(p, p)` for $`2 < p < \infty`.
+* {forward}`ContinuousLinearMap.eLpNorm_le_of_hormander_adjoint`: the same when the adjoint is given
+  by a kernel satisfying Hörmander's condition.
+* {forward}`TauCeti.exists_eLpNorm_le_of_setLIntegral_compl_closedBall_le`: if an operator and
+  its adjoint both satisfy the cancellation condition, the operator is of strong type $`(p, p)` for
+  every $`1 < p < \infty`, uniformly over operators with the same bounds.
 
 ## References
 
-* A. P. Calderón and A. Zygmund, *On the existence of certain singular integrals*, Acta Math.
-  **88** (1952), 85–139.
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II, §2.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.3.
+* A. P. Calderón and A. Zygmund, _On the existence of certain singular integrals_, Acta Math.
+  *88* (1952), 85–139.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II, §2.
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.3.
 -/
 
 public section
@@ -80,16 +86,18 @@ variable {ι : Type*} [Fintype ι] {E F : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞}
 
 omit [CompleteSpace E] in
-/-- **The Calderón–Zygmund theorem**, strong type `(p, p)` for `1 < p < 2`. Let `T` be a bounded
-linear operator on `L²(ℝⁿ)` satisfying the cancellation condition with dilation factor `c`: for
-every `b ∈ L²` vanishing off a closed ball `closedBall y r` with integral zero,
-`∫_{ℝⁿ \ closedBall y (c r)} ‖T b‖ ≤ B ‖b‖₁`. Then for every `1 < p < 2` and every `f ∈ L²`,
+/-- *The Calderón–Zygmund theorem*, strong type $`(p, p)` for $`1 < p < 2`. Let {lean}`T` be a
+bounded linear operator on $`L^2(\mathbb{R}^n)` satisfying the cancellation condition with dilation
+factor {lean}`c`: for every $`b \in L^2` vanishing off a closed ball
+$`\operatorname{closedBall}(y, r)` with integral zero,
+$`\int_{\mathbb{R}^n \setminus \operatorname{closedBall}(y, c r)} \|T b\| \le B \|b\|_1`. Then for
+every $`1 < p < 2` and every $`f \in L^2`,
 
-`‖T f‖_p ≤ (p / (p - 1) · 2 C + p / (2 - p) · 4 ‖T‖²) ^ (1 / p) ‖f‖_p`,
+$`\|T f\|_p \le \left(\frac{p}{p - 1} \cdot 2 C + \frac{p}{2 - p} \cdot 4 \|T\|^2\right)^{1 / p} \|f\|_p`,
 
-where `C = 4 · 2ⁿ ‖T‖² + cⁿ + 4 B` is the weak type `(1, 1)` constant of
-`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`. The bound is
-vacuous unless `f` also lies in `Lᵖ`. -/
+where $`C = 4 \cdot 2^n \|T\|^2 + c^n + 4 B` is the weak type $`(1, 1)` constant of
+{name}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`. The bound is
+vacuous unless {lean}`f` also lies in $`L^p`. -/
 theorem eLpNorm_le_of_setLIntegral_compl_closedBall_le
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ))) {B : ℝ≥0∞}
     {c : ℝ}
@@ -108,13 +116,15 @@ theorem eLpNorm_le_of_setLIntegral_compl_closedBall_le
       simpa using mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le T hT g s) f
   convert h using 6 <;> norm_num
 
-/-- **The Calderón–Zygmund theorem** for an operator given by a kernel, strong type `(p, p)` for
-`1 < p < 2`. Let `T` be a bounded linear operator on `L²(ℝⁿ)` such that `T b x = ∫ K x y (b y) dy`
-for almost every `x` off any closed ball outside which `b` vanishes, where the kernel `K` satisfies
-Hörmander's condition `∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ B` for all `y`, `y'`.
-Then for every `1 < p < 2` and every `f ∈ L²`,
+/-- *The Calderón–Zygmund theorem* for an operator given by a kernel, strong type $`(p, p)` for
+$`1 < p < 2`. Let {lean}`T` be a bounded linear operator on $`L^2(\mathbb{R}^n)` such that
+$`(T b)(x) = \int K(x, y)(b(y)) \, dy` for almost every $`x` off any closed ball outside which $`b`
+vanishes, where the kernel {lean}`K` satisfies Hörmander's condition
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le B` for all
+$`y`, $`y'`. Then for every $`1 < p < 2` and every $`f \in L^2`,
 
-`‖T f‖_p ≤ (p / (p - 1) · 2 (2ⁿ (4 ‖T‖² + 1) + 4 B) + p / (2 - p) · 4 ‖T‖²) ^ (1 / p) ‖f‖_p`. -/
+$`\|T f\|_p \le \left(\frac{p}{p - 1} \cdot 2 (2^n (4 \|T\|^2 + 1) + 4 B) + \frac{p}{2 - p} \cdot 4 \|T\|^2\right)^{1 / p} \|f\|_p`.
+-/
 theorem eLpNorm_le_of_hormander [CompleteSpace F]
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {K : (ι → ℝ) → (ι → ℝ) → E →L[ℝ] F} (hK : StronglyMeasurable (Function.uncurry K))
@@ -135,17 +145,18 @@ theorem eLpNorm_le_of_hormander [CompleteSpace F]
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace K]
 
-/-- **The Calderón–Zygmund theorem**, strong type `(p, p)` for `2 < p < ∞`. Let `T` be a bounded
-linear operator on `L²(ℝⁿ)` of Hilbert space valued functions whose adjoint `T†` satisfies the
-cancellation condition with dilation factor `c`: for every `b ∈ L²` vanishing off a closed ball
-`closedBall y r` with integral zero, `∫_{ℝⁿ \ closedBall y (c r)} ‖T† b‖ ≤ B ‖b‖₁`. Then for every
-`2 < p < ∞` and every `f ∈ L²`,
+/-- *The Calderón–Zygmund theorem*, strong type $`(p, p)` for $`2 < p < \infty`. Let {lean}`T` be a
+bounded linear operator on $`L^2(\mathbb{R}^n)` of Hilbert space valued functions whose adjoint
+$`T^\dagger` satisfies the cancellation condition with dilation factor {lean}`c`: for every
+$`b \in L^2` vanishing off a closed ball $`\operatorname{closedBall}(y, r)` with integral zero,
+$`\int_{\mathbb{R}^n \setminus \operatorname{closedBall}(y, c r)} \|T^\dagger b\| \le B \|b\|_1`.
+Then for every $`2 < p < \infty` and every $`f \in L^2`,
 
-`‖T f‖_p ≤ (p · 2 C + p / (p - 2) · 4 ‖T‖²) ^ (1 - 1 / p) ‖f‖_p`,
+$`\|T f\|_p \le \left(p \cdot 2 C + \frac{p}{p - 2} \cdot 4 \|T\|^2\right)^{1 - 1 / p} \|f\|_p`,
 
-where `C = 4 · 2ⁿ ‖T‖² + cⁿ + 4 B`. This is the bound of
-`ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_le` for `T†` at the conjugate
-exponent `p / (p - 1) ∈ (1, 2)`, transferred to `T` by duality. -/
+where $`C = 4 \cdot 2^n \|T\|^2 + c^n + 4 B`. This is the bound of
+{name}`ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_le` for $`T^\dagger` at the
+conjugate exponent $`p / (p - 1) \in (1, 2)`, transferred to {lean}`T` by duality. -/
 theorem eLpNorm_le_of_setLIntegral_compl_closedBall_adjoint_le
     (T : Lp H 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp K 2 (volume : Measure (ι → ℝ))) {B : ℝ≥0∞}
     {c : ℝ}
@@ -184,17 +195,19 @@ theorem eLpNorm_le_of_setLIntegral_compl_closedBall_adjoint_le
     field_simp
   rwa [LinearIsometryEquiv.eNorm_map, ENNReal.toReal_ofReal (by positivity), h₁, h₂, h₃] at h
 
-/-- **The Calderón–Zygmund theorem** for an operator whose adjoint is given by a kernel, strong
-type `(p, p)` for `2 < p < ∞`. Let `T` be a bounded linear operator on `L²(ℝⁿ)` of Hilbert space
-valued functions such that `T† b x = ∫ k x y (b y) dy` for almost every `x` off any closed ball
-outside which `b` vanishes, where `k` satisfies Hörmander's condition
-`∫_{dist x y' > 2 dist y y'} ‖k x y - k x y'‖ dx ≤ B` for all `y`, `y'`. Then for every
-`2 < p < ∞` and every `f ∈ L²`,
+/-- *The Calderón–Zygmund theorem* for an operator whose adjoint is given by a kernel, strong type
+$`(p, p)` for $`2 < p < \infty`. Let {lean}`T` be a bounded linear operator on $`L^2(\mathbb{R}^n)`
+of Hilbert space valued functions such that $`(T^\dagger b)(x) = \int k(x, y)(b(y)) \, dy` for
+almost every $`x` off any closed ball outside which $`b` vanishes, where {lean}`k` satisfies
+Hörmander's condition
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|k x y - k x y'\| dx \le B` for all
+$`y`, $`y'`. Then for every $`2 < p < \infty` and every $`f \in L^2`,
 
-`‖T f‖_p ≤ (p · 2 (2ⁿ (4 ‖T‖² + 1) + 4 B) + p / (p - 2) · 4 ‖T‖²) ^ (1 - 1 / p) ‖f‖_p`.
+$`\|T f\|_p \le \left(p \cdot 2 (2^n (4 \|T\|^2 + 1) + 4 B) + \frac{p}{p - 2} \cdot 4 \|T\|^2\right)^{1 - 1 / p} \|f\|_p`.
 
-Formally, if `T` has kernel `K`, then `T†` has kernel `k x y = (K y x)†`, and the hypothesis is
-Hörmander's condition for `K` with the roles of its two variables exchanged. -/
+Formally, if {lean}`T` has kernel {lean}`K`, then $`T^\dagger` has kernel
+$`k(x, y) = K(y, x)^\dagger`, and the hypothesis is Hörmander's condition for {lean}`K` with the
+roles of its two variables exchanged. -/
 theorem eLpNorm_le_of_hormander_adjoint
     (T : Lp H 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp K 2 (volume : Measure (ι → ℝ)))
     {k : (ι → ℝ) → (ι → ℝ) → K →L[ℝ] H} (hk : StronglyMeasurable (Function.uncurry k))
@@ -223,16 +236,18 @@ variable {ι : Type*} [Fintype ι] {H K : Type*} [NormedAddCommGroup H]
   [InnerProductSpace ℝ H] [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℝ K]
   [CompleteSpace K] {p : ℝ≥0∞}
 
-/-- **The Calderón–Zygmund theorem** on `Lᵖ`, `1 < p < ∞`, with a constant depending only on the
-data. Let `c` be a dilation factor, `M` a bound on operator norms and `B`, `B'` cancellation
-constants, all finite. Then for every `1 < p < ∞` there is a constant `C` with the following
-property. Let `T` be a bounded linear operator on `L²(ℝⁿ)` of Hilbert space valued functions with
-`‖T‖ ≤ M`, such that `T` and its adjoint satisfy the cancellation condition with dilation factor
-`c` and constants `B` and `B'`. Then `‖T f‖_p ≤ C ‖f‖_p` for every `f ∈ L²`.
+/-- *The Calderón–Zygmund theorem* on $`L^p`, $`1 < p < \infty`, with a constant depending only on
+the data. Let {lean}`c` be a dilation factor, {lean}`M` a bound on operator norms and {lean}`B`,
+{lean}`B'` cancellation constants, all finite. Then for every $`1 < p < \infty` there is a constant
+$`C` with the following property. Let $`T` be a bounded linear operator on $`L^2(\mathbb{R}^n)` of
+Hilbert space valued functions with $`\|T\| \le M`, such that $`T` and its adjoint satisfy the
+cancellation condition with dilation factor {lean}`c` and constants {lean}`B` and {lean}`B'`. Then
+$`\|T f\|_p \le C \|f\|_p` for every $`f \in L^2`.
 
-Explicit constants are given by `ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_le`
-for `p < 2` and by `ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_adjoint_le` for
-`p > 2`. That `C` does not depend on `T` is what makes the theorem apply uniformly to families of
+Explicit constants are given by
+{name}`ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_le` for $`p < 2` and by
+{name}`ContinuousLinearMap.eLpNorm_le_of_setLIntegral_compl_closedBall_adjoint_le` for $`p > 2`.
+That $`C` does not depend on $`T` is what makes the theorem apply uniformly to families of
 operators, such as the truncations of a singular integral. -/
 theorem exists_eLpNorm_le_of_setLIntegral_compl_closedBall_le (c : ℝ) {M B B' : ℝ≥0∞}
     (hM : M ≠ ∞) (hB : B ≠ ∞) (hB' : B' ≠ ∞) (hp : 1 < p) (hp_top : p ≠ ∞) :

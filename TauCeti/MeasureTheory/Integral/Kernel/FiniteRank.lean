@@ -13,46 +13,48 @@ import TauCeti.Analysis.Matrix.PosSemidef.Basic
 import TauCeti.LinearAlgebra.Matrix.CornerMinor
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 
+set_option doc.verso true
+
 /-!
 # Finite rank projection kernels
 
-A finite family of functions with values in a ring with an involution defines its Gram
-kernel by summing their outer products. The kernel is Hermitian, its evaluation matrices
-factor through the evaluation matrix of the family (so its kernel determinants at more points
-than there are functions vanish) and are positive semidefinite over a star ordered ring, and its
-sections inherit any `Lᵖ` bound of the family in a normed star ring.
-For real or complex functions the diagonal is nonnegative, Cauchy–Schwarz bounds the kernel by
-the diagonal, `‖K x y‖² ≤ K x x K y y`, and the two-point kernel determinant is the difference
-`K x x K y y - ‖K x y‖²`.
+A finite family of functions with values in a ring with an involution defines its Gram kernel by
+summing their outer products. The kernel is Hermitian, its evaluation matrices factor through the
+evaluation matrix of the family (so its kernel determinants at more points than there are functions
+vanish) and are positive semidefinite over a star ordered ring, and its sections inherit any $`L^p`
+bound of the family in a normed star ring. For real or complex functions the diagonal is
+nonnegative, Cauchy–Schwarz bounds the kernel by the diagonal, $`\|K(x, y)\|^2 \le K(x, x) K(y, y)`,
+and the two-point kernel determinant is the difference $`K(x, x) K(y, y) - \|K(x, y)\|^2`.
 
 For an orthonormal family of real or complex functions, integration against this kernel is a
 projection: it fixes the generating functions and reproduces the kernel itself. Its integrated
-diagonal is the size of the family. Gaudin's lemma follows: integrating the last of `k + 1`
-points out of a kernel determinant of a family of size `n` gives `n - k` times the kernel
-determinant of the other `k` points.
+diagonal is the size of the family. Gaudin's lemma follows: integrating the last of $`k + 1`
+points out of a kernel determinant of a family of size $`n` gives $`n - k` times the kernel
+determinant of the other $`k` points.
 
 The real part of a kernel determinant is nonnegative, so it can serve as a density. The iterated
-forms are stated for the `ℝ≥0∞`-valued integral of `ENNReal.ofReal` of this real part against the
-product `Measure.pi` of copies of a σ-finite measure. Integrating `m` points out of the kernel
-determinant of `k + m` points multiplies by the falling factorial `(n - k).descFactorial m`, where
-`n - k` is truncated subtraction on `ℕ`; in particular the kernel determinant of `m` points
-integrates to `n.descFactorial m = n (n - 1) ⋯ (n - m + 1)`. Only square integrability of the
-generating functions is assumed: the a.e. measurability it provides is enough for the iterated
-integrals.
+forms are stated for the $`\mathbb{R}\ge0\infty`-valued integral of {name}`ENNReal.ofReal` of this
+real part against the product {name (full := MeasureTheory.Measure.pi)}`Measure.pi` of copies of a
+σ-finite measure. Integrating $`m` points out of the kernel determinant of $`k + m` points
+multiplies by the falling factorial {name}`Nat.descFactorial` of $`n - k` and $`m`, where $`n - k`
+is truncated subtraction on $`\mathbb{N}`; in particular the kernel determinant of $`m` points
+integrates to {forward_lean}`Nat.descFactorial n m`, that is $`n (n - 1) \cdots (n - m + 1)`.
+Only square integrability of the generating functions is assumed: the a.e. measurability it
+provides is enough for the iterated integrals.
 
-For a family `φ` with an arbitrary index type and a finite set `J` of indices,
-`TauCeti.projectionKernel φ J` is the Gram kernel of the functions `φ k`, `k ∈ J`. For an
-orthonormal family (`TauCeti.IsOrthonormalOn φ J μ`) it is the kernel of the orthogonal projection
-onto their span, and its integrated diagonal is `J.card`.
+For a family $`\varphi` with an arbitrary index type and a finite set $`J` of indices,
+{forward_lean}`TauCeti.projectionKernel φ J` is the Gram kernel of the functions $`\varphi k`,
+$`k \in J`. For an orthonormal family ({forward_lean}`TauCeti.IsOrthonormalOn φ J μ`) it is the
+kernel of the orthogonal projection onto their span, and its integrated diagonal is {name}`Finset.card` of $`J`.
 
 These identities apply in particular to orthogonal polynomial ensembles, where the
 functions are orthonormal polynomials multiplied by the square root of the weight.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §3.2.
-* M. L. Mehta, *Random Matrices*, 3rd ed., Pure and Applied Mathematics 142, Elsevier (2004),
+* M. L. Mehta, _Random Matrices_, 3rd ed., Pure and Applied Mathematics 142, Elsevier (2004),
   §5.1 (Gaudin's lemma).
 -/
 
@@ -96,16 +98,17 @@ theorem continuous_finiteRankKernel [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
   unfold finiteRankKernel
   fun_prop
 
-/-- The finite-rank kernel `∑_{k ∈ J} φₖ(x) conj φₖ(y)` of the family `φ k`, `k ∈ J`. When the
-`φ k`, `k ∈ J`, are orthonormal it is the kernel of the orthogonal projection onto their span. -/
+/-- The finite-rank kernel $`\sum_{k \in J} \varphi_k(x) \operatorname{conj}(\varphi_k(y))` of the
+family $`\varphi k`, $`k \in J`. When the $`\varphi k`, $`k \in J`, are orthonormal it is the kernel
+of the orthogonal projection onto their span. -/
 def projectionKernel {κ : Type*} (φ : κ → E → 𝕜) (J : Finset κ) : E → E → 𝕜 :=
   finiteRankKernel fun k : J ↦ φ k
 
-/-- The projection kernel is the finite-rank kernel of the family `φ k`, `k ∈ J`. -/
+/-- The projection kernel is the finite-rank kernel of the family $`\varphi k`, $`k \in J`. -/
 theorem projectionKernel_eq_finiteRankKernel {κ : Type*} (φ : κ → E → 𝕜) (J : Finset κ) :
     projectionKernel φ J = finiteRankKernel fun k : J ↦ φ k := (rfl)
 
-/-- The projection kernel is `∑_{k ∈ J} φₖ(x) conj φₖ(y)`. -/
+/-- The projection kernel is $`\sum_{k \in J} \varphi_k(x) \operatorname{conj}(\varphi_k(y))`. -/
 theorem projectionKernel_apply {κ : Type*} (φ : κ → E → 𝕜) (J : Finset κ) (x y : E) :
     projectionKernel φ J x y = ∑ k ∈ J, φ k x * star (φ k y) := by
   rw [projectionKernel_eq_finiteRankKernel, finiteRankKernel_def]
@@ -147,7 +150,7 @@ theorem re_finiteRankKernel_self (φ : ι → E → 𝕜) (x : E) :
     RCLike.re (finiteRankKernel φ x x) = ∑ i, ‖φ i x‖ ^ 2 := by
   simp [finiteRankKernel, RCLike.mul_conj]
 
-/-- The real diagonal of the projection kernel is `∑_{k ∈ J} ‖φₖ(x)‖²`. -/
+/-- The real diagonal of the projection kernel is $`\sum_{k \in J} \|\varphi_k(x)\|^2`. -/
 theorem re_projectionKernel_self {κ : Type*} (φ : κ → E → 𝕜) (J : Finset κ) (x : E) :
     RCLike.re (projectionKernel φ J x x) = ∑ k ∈ J, ‖φ k x‖ ^ 2 := by
   rw [projectionKernel_eq_finiteRankKernel, re_finiteRankKernel_self]
@@ -166,7 +169,7 @@ theorem re_finiteRankKernel_self_nonneg (φ : ι → E → 𝕜) (x : E) :
   positivity
 
 open scoped ComplexOrder in
-/-- **Cauchy–Schwarz for a Gram kernel**: `‖K x y‖² ≤ K x x K y y`. -/
+/-- *Cauchy–Schwarz for a Gram kernel*: $`\|K(x, y)\|^2 \le K(x, x) K(y, y)`. -/
 theorem norm_finiteRankKernel_sq_le (φ : ι → E → 𝕜) (x y : E) :
     ‖finiteRankKernel φ x y‖ ^ 2 ≤
       RCLike.re (finiteRankKernel φ x x) * RCLike.re (finiteRankKernel φ y y) := by
@@ -174,8 +177,8 @@ theorem norm_finiteRankKernel_sq_le (φ : ι → E → 𝕜) (x y : E) :
     (posSemidef_finiteRankKernel φ fun z : E ↦ z).normSq_le x y
 
 open scoped ComplexOrder in
-/-- **The two-point kernel determinant** of a Gram kernel:
-`det [K (yᵢ, yⱼ)]_{i, j < 2} = K y₀ y₀ K y₁ y₁ - ‖K y₀ y₁‖²`. -/
+/-- *The two-point kernel determinant* of a Gram kernel:
+$`\det [K(y_i, y_j)]_{i, j < 2} = K(y_0, y_0) K(y_1, y_1) - \|K(y_0, y_1)\|^2`. -/
 theorem re_det_submatrix_finiteRankKernel_fin_two (φ : ι → E → 𝕜) (y : Fin 2 → E) :
     RCLike.re ((Matrix.of (finiteRankKernel φ)).submatrix y y).det =
       RCLike.re (finiteRankKernel φ (y 0) (y 0)) * RCLike.re (finiteRankKernel φ (y 1) (y 1)) -
@@ -234,7 +237,8 @@ theorem integrable_finiteRankKernel_self (hφ : ∀ i, MemLp (φ i) 2 μ) :
 
 omit [StarRing 𝕜] [NormedStarGroup 𝕜] in
 /-- The integrated diagonal of a kernel with unit-norm generators is the size of the family. No
-integrability is assumed: the unit norms force `φ i * star (φ i)` to be integrable. -/
+integrability is assumed: the unit norms force $`\varphi(i) \cdot \operatorname{star}(\varphi(i))`
+to be integrable. -/
 theorem integral_finiteRankKernel_self [Star 𝕜] [NormedSpace ℝ 𝕜]
     (hnorm : ∀ i, ∫ x, φ i x * star (φ i x) ∂μ = 1) :
     ∫ x, finiteRankKernel φ x x ∂μ = Fintype.card ι := by
@@ -246,7 +250,7 @@ theorem integral_finiteRankKernel_self [Star 𝕜] [NormedSpace ℝ 𝕜]
   simp_rw [hnorm]
   simp
 
-/-- Every section of a finite rank kernel belongs to `Lᵖ` when its generators do. -/
+/-- Every section of a finite rank kernel belongs to $`L^p` when its generators do. -/
 theorem memLp_finiteRankKernel {p : ℝ≥0∞} (hφ : ∀ i, MemLp (φ i) p μ) (x : E) :
     MemLp (finiteRankKernel φ x) p μ := by
   exact memLp_finsetSum _ fun i _ ↦ (hφ i).star.const_mul (φ i x)
@@ -281,8 +285,8 @@ theorem integral_finiteRankKernel_mul_generator [DecidableEq ι]
   simp_rw [integral_const_mul, horth]
   simp
 
-/-- The `ℝ≥0∞`-valued integrated real diagonal of a kernel with unit-norm generators is the size
-of the family. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued integrated real diagonal of a kernel with unit-norm
+generators is the size of the family. -/
 theorem lintegral_ofReal_re_finiteRankKernel_self
     (hnorm : ∀ i, ∫ x, φ i x * star (φ i x) ∂μ = 1) :
     ∫⁻ x, ENNReal.ofReal (RCLike.re (finiteRankKernel φ x x)) ∂μ = Fintype.card ι := by
@@ -293,7 +297,8 @@ theorem lintegral_ofReal_re_finiteRankKernel_self
     integral_re hi, integral_finiteRankKernel_self hnorm]
   simp
 
-/-- For an orthonormal family, `∫ K(x, x) dμ = card J` for the projection kernel `K`. -/
+/-- For an orthonormal family, $`\int K(x, x) \, d\mu = \operatorname{card} J` for the projection
+kernel $`K`. -/
 theorem lintegral_ofReal_re_projectionKernel_self {κ : Type*} [DecidableEq κ] {φ : κ → E → 𝕜}
     {J : Finset κ} (hφ : IsOrthonormalOn φ J μ) :
     ∫⁻ x, ENNReal.ofReal (RCLike.re (projectionKernel φ J x x)) ∂μ = J.card := by
@@ -301,7 +306,7 @@ theorem lintegral_ofReal_re_projectionKernel_self {κ : Type*} [DecidableEq κ] 
       fun k : J ↦ hφ.integral_mul_star_self k.property,
     Fintype.card_coe]
 
-/-- **The reproducing identity** for a finite orthonormal kernel. -/
+/-- *The reproducing identity* for a finite orthonormal kernel. -/
 theorem integral_finiteRankKernel_mul_finiteRankKernel [DecidableEq ι]
     (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
@@ -325,7 +330,7 @@ section KernelDeterminant
 variable [NormedCommRing 𝕜] [StarRing 𝕜] [NormedStarGroup 𝕜]
   [MeasurableSpace E] {μ : Measure E} {φ : ι → E → 𝕜}
 
-/-- The kernel determinant of `k + 1` points is integrable in the last point when the generating
+/-- The kernel determinant of $`k + 1` points is integrable in the last point when the generating
 functions are square integrable. -/
 theorem integrable_det_submatrix_finiteRankKernel_snoc (hφ : ∀ i, MemLp (φ i) 2 μ) {k : ℕ}
     (x : Fin k → E) :
@@ -342,9 +347,9 @@ section Gaudin
 
 variable [RCLike 𝕜] [MeasurableSpace E] {μ : Measure E} {φ : ι → E → 𝕜}
 
-/-- **Gaudin's integration lemma.** For an orthonormal family of `n` functions, integrating the
-last of `k + 1` points out of the kernel determinant gives `n - k` times the kernel determinant of
-the first `k` points. -/
+/-- *Gaudin's integration lemma.* For an orthonormal family of $`n` functions, integrating the
+last of $`k + 1` points out of the kernel determinant gives $`n - k` times the kernel determinant of
+the first {lean}`k` points. -/
 theorem integral_det_submatrix_finiteRankKernel_snoc [DecidableEq ι]
     (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
@@ -373,9 +378,9 @@ theorem integral_det_submatrix_finiteRankKernel_snoc [DecidableEq ι]
   ring
 
 open scoped ComplexOrder in
-/-- **Gaudin's integration lemma**, for the nonnegative kernel determinants as `ℝ≥0∞`-valued
-densities: integrating out the last of `k + 1` points multiplies by the truncated difference
-`n - k`, which vanishes when `k ≥ n`. -/
+/-- *Gaudin's integration lemma*, for the nonnegative kernel determinants as
+$`\mathbb{R}\ge0\infty`-valued densities: integrating out the last of $`k + 1` points multiplies by
+the truncated difference $`n - k`, which vanishes when $`k \ge n`. -/
 theorem lintegral_ofReal_re_det_submatrix_finiteRankKernel_snoc [DecidableEq ι]
     (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
@@ -405,8 +410,9 @@ theorem lintegral_ofReal_re_det_submatrix_finiteRankKernel_snoc [DecidableEq ι]
   rw [hre, ENNReal.ofReal_mul' (hpsd x).re_det_nonneg, ENNReal.ofReal_sub _ (Nat.cast_nonneg _)]
   simp only [ENNReal.ofReal_natCast, ENNReal.natCast_sub]
 
-/-- For a.e. strongly measurable generators, the kernel determinant of `k + N` points, the first
-`k` of them fixed, is an a.e. measurable function of the other `N` for the product measure. -/
+/-- For a.e. strongly measurable generators, the kernel determinant of $`k + N` points, the first
+{lean}`k` of them fixed, is an a.e. measurable function of the other {lean}`N` for the product
+measure. -/
 theorem aemeasurable_ofReal_re_det_submatrix_finiteRankKernel_append [SigmaFinite μ]
     (hφ : ∀ i, AEStronglyMeasurable (φ i) μ) {k : ℕ} (x : Fin k → E) (N : ℕ) :
     AEMeasurable (fun y : Fin N → E ↦ ENNReal.ofReal (RCLike.re
@@ -423,12 +429,14 @@ theorem aemeasurable_ofReal_re_det_submatrix_finiteRankKernel_append [SigmaFinit
     exact (hφ i).aemeasurable.comp_quasiMeasurePreserving
       (Measure.quasiMeasurePreserving_eval _ j)
 
-/-- **Iterated Gaudin lemma.** For an orthonormal family of `n` functions and a σ-finite measure
-`μ`, consider the `ℝ≥0∞`-valued integral, against the product `Measure.pi` of `m` copies of `μ`,
-of the (nonnegative) real part of the kernel determinant of `k + m` points, as a function of the
-last `m` of them. It equals the falling factorial
-`(n - k).descFactorial m = (n - k) (n - k - 1) ⋯ (n - k - m + 1)` times the kernel determinant of
-the first `k` points, where `n - k` is truncated subtraction on `ℕ`. -/
+/-- *Iterated Gaudin lemma.* For an orthonormal family of $`n` functions and a σ-finite measure
+{lean}`μ`, consider the $`\mathbb{R}\ge0\infty`-valued integral, against the product
+{name}`Measure.pi` of {lean}`m` copies of {lean}`μ`, of the (nonnegative) real part of the kernel
+determinant of $`k + m` points, as a function of the last {lean}`m` of them. It equals the falling
+factorial {name}`Nat.descFactorial` of $`n - k` and $`m`, equal to
+$`(n - k) (n - k - 1) \cdots (n - k - m + 1)` times the kernel determinant of the first {lean}`k`
+points, where $`n - k` is truncated subtraction on $`\mathbb{N}`.
+-/
 theorem lintegral_ofReal_re_det_submatrix_finiteRankKernel_append [DecidableEq ι] [SigmaFinite μ]
     (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
@@ -456,11 +464,12 @@ theorem lintegral_ofReal_re_det_submatrix_finiteRankKernel_append [DecidableEq �
         (fun i ↦ (hφ i).aestronglyMeasurable) x (m + 1)).comp_quasiMeasurePreserving
         (measurePreserving_piFinSuccAbove (fun _ ↦ μ) (Fin.last m)).symm.quasiMeasurePreserving
 
-/-- For an orthonormal family of `n` functions and a σ-finite measure `μ`, the `ℝ≥0∞`-valued
-integral, against the product `Measure.pi` of `κ`-indexed copies of `μ`, of the (nonnegative)
-real part of the kernel determinant of a `κ`-indexed tuple of points is the falling factorial
-`n.descFactorial m = n (n - 1) ⋯ (n - m + 1)`, where `m` is the cardinality of `κ`: it is `n!`
-for `m = n` and vanishes for `m > n`. -/
+/-- For an orthonormal family of $`n` functions and a σ-finite measure {lean}`μ`, the
+$`\mathbb{R}\ge0\infty`-valued integral, against the product {name}`Measure.pi` of {lean}`κ`-indexed
+copies of {lean}`μ`, of the (nonnegative) real part of the kernel determinant of a {lean}`κ`-indexed
+tuple of points is the falling factorial {name}`Nat.descFactorial` of $`n` and $`m`, equal to
+$`n (n - 1) \cdots (n - m + 1)`, where $`m` is the cardinality of {lean}`κ`: it is $`n!` for
+$`m = n` and vanishes for $`m > n`. -/
 theorem lintegral_ofReal_re_det_submatrix_finiteRankKernel [DecidableEq ι] [SigmaFinite μ]
     {κ : Type*} [Fintype κ] [DecidableEq κ] (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) :

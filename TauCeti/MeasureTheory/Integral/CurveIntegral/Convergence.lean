@@ -9,15 +9,18 @@ public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import TauCeti.MeasureTheory.Integral.Bochner.OperatorField
 import Mathlib.MeasureTheory.Function.Holder
 
+set_option doc.verso true
+
 /-!
 # Convergence of integrals of bounded 1-forms
 
-A 1-form continuous on the trace of an absolutely continuous curve is integrable along it.
-Bounded continuous 1-forms preserve convergence of actual integrals along absolutely
-continuous curves under uniform convergence of curves and `L¹` convergence of derivatives.
-The statements use the raw-curve integral `∫ t in a..b, ω (γ t) (deriv γ t)`.
-For a `Path`, Mathlib's `curveIntegral_eq_intervalIntegral_deriv` gives this representation.
-No uniform bound on the approximating velocities is assumed.
+A 1-form continuous on the trace of an absolutely continuous curve is integrable along it. Bounded
+continuous 1-forms preserve convergence of actual integrals along absolutely continuous curves under
+uniform convergence of curves and $`L^1` convergence of derivatives. The statements use the
+raw-curve integral $`\int_{a}^{b} \omega(\gamma(t))(\operatorname{deriv}(\gamma)(t))\,dt`. For a
+{name}`Path`, Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.CurveIntegral.Basic")}`curveIntegral_eq_intervalIntegral_deriv`
+gives this representation. No uniform bound on the approximating velocities is assumed.
 -/
 
 public section
@@ -45,8 +48,8 @@ theorem intervalIntegrable_oneForm_of_continuousOn
       (Eventually.of_forall fun t ht ↦ hC t (uIoc_subset_uIcc ht)))
     hγ.intervalIntegrable_deriv_of_finiteDimensional.def'
 
-/-- Uniform convergence of AC curves and `L¹` convergence of their derivatives imply
-convergence of the raw integrals `∫ t in a..b, ω (γ t) (deriv γ t)`
+/-- Uniform convergence of AC curves and $`L^1` convergence of their derivatives imply
+convergence of the raw integrals {lean}`∫ t in a..b, ω (γ t) (deriv γ t)`
 of any bounded continuous 1-form. -/
 theorem tendsto_integral_oneForm_of_tendstoUniformlyOn {γn : ℕ → ℝ → E}
     (hγ : AbsolutelyContinuousOnInterval γ a b)

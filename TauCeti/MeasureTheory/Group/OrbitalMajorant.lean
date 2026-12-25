@@ -11,19 +11,23 @@ public import Mathlib.MeasureTheory.Measure.Prod
 public import TauCeti.MeasureTheory.Group.DecayMajorant
 import Mathlib.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Energy normalization of orbital majorants
 
 An orbital integral of a nonnegative kernel can bound a weighted vector-valued function.
 When orbit multiplication unfolds to the ambient measure, the integral of the majorant is
 just the ambient integral of the kernel. A uniform orbital bound proportional to the squared
-`L²` norm then pays for normalization to a prescribed energy.
+$`L^2` norm then pays for normalization to a prescribed energy.
 
-This is the normalization argument of `New.exists_isDecayMajorant_besselAverage` in
-[lsernau/grh-lean][short-proof], `New/Spanning/Bessel/CutTailBound.lean`, separated from the
-particular unitary kernel and its norm-ball estimate.
+This is the normalization argument of the source's Bessel-average decay-majorant lemma in
+[lsernau/grh-lean][short-proof], [New/Spanning/Bessel/CutTailBound.lean][CutTailBound], separated
+from the particular unitary kernel and its norm-ball estimate.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+
+[CutTailBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
 -/
 
 public section
@@ -33,12 +37,13 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.MeasurePreserving
 
-/-- Suppose orbit multiplication unfolds `μq × ν` to `μ`, and a weighted field `W` is bounded
-by orbital integrals of a nonnegative kernel `φ`. If every orbit integral is at most `B` times
-the finite nonzero energy of `W`, then one can rescale `W` to any finite energy `N`, with an
-invariant majorant `A ≤ a < ∞` satisfying `a * ∫⁻ A ≤ B * N * ∫⁻ φ`, that is, a decay majorant
-(`TauCeti.IsDecayMajorant`) of the rescaled field. No invariance of `W` or
-of the weight is needed for this estimate. -/
+/-- Suppose orbit multiplication unfolds {lean}`μq.prod ν` to {lean}`μ`, and a weighted field
+{lean}`W` is bounded by orbital integrals of a nonnegative kernel {lean}`φ`. If every orbit integral
+is at most {lean}`B` times the finite nonzero energy of {lean}`W`, then one can rescale {lean}`W` to
+any finite energy {lean}`N`, with an invariant majorant $`A \le a < \infty` satisfying
+$`a \cdot \int^{-} A \le B \cdot N \cdot \int^{-} \varphi`, that is, a decay majorant
+({name}`TauCeti.IsDecayMajorant`) of the rescaled field. No invariance of {lean}`W` or of the weight
+is needed for this estimate. -/
 theorem exists_smul_lintegral_orbital_majorant {G S E : Type*} [Monoid G] [Group S]
     [MeasurableSpace G] [MeasurableSpace S] [MeasurableMul S]
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {μq μ : Measure G} {ν : Measure S}

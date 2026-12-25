@@ -15,52 +15,68 @@ public import TauCeti.MeasureTheory.Measure.Count.Topology
 public import TauCeti.MeasureTheory.Measure.Haar.Unimodular
 public import TauCeti.Topology.Algebra.Group.DiscreteSubgroup
 import TauCeti.MeasureTheory.Group.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit cutoffs of proper actions and of discrete subgroups
 
-A proper action of a group `H` on a σ-compact Hausdorff space has an orbit cutoff for every nonzero
-right invariant measure on `H` that is finite on compact sets
-(`MeasureTheory.hasOrbitCutoff_of_properSMul`). This applies to a closed subgroup of a σ-compact,
-second countable Hausdorff topological group acting by left multiplication
-(`MeasureTheory.Subgroup.hasOrbitCutoff_of_isClosed`). In particular a discrete subgroup `Γ` of a
-σ-compact Hausdorff topological group `G`, with counting measure, acting on `G` by left
-multiplication has one, and `Γ.cutoffMeasure μ` computes integrals over `Γ \ G` for a left Haar
-measure `μ`: `∫_{Γ\G} ∑_{γ ∈ Γ} f (γ g) dg = ∫_G f dμ` (`Subgroup.integral_cutoffMeasure_tsum`),
-with right-translation invariance for bi-invariant `μ`
-(`Subgroup.integrable_cutoffMeasure_mul_right_iff` and `Subgroup.integral_cutoffMeasure_mul_right`).
+A proper action of a group $`H` on a σ-compact Hausdorff space has an orbit cutoff for every nonzero
+right invariant measure on $`H` that is finite on compact sets
+({forward}`MeasureTheory.hasOrbitCutoff_of_properSMul`). This applies to a closed subgroup of a
+σ-compact, second countable Hausdorff topological group acting by left multiplication
+({forward}`MeasureTheory.Subgroup.hasOrbitCutoff_of_isClosed`). In particular a discrete subgroup
+$`\Gamma` of a σ-compact Hausdorff topological group $`G`, with counting measure, acting on $`G` by
+left multiplication has one, and $`\operatorname{cutoffMeasure}(\Gamma, \mu)` computes integrals
+over $`\Gamma \backslash G` for a left Haar measure $`\mu`:
+$`\int_{\Gamma\backslash G} \sum_{\gamma \in \Gamma} f(\gamma g)\, dg = \int_G f\, d\mu`
+({forward (full := MeasureTheory.Subgroup.integral_cutoffMeasure_tsum)}`Subgroup.integral_cutoffMeasure_tsum`),
+with right-translation invariance for bi-invariant $`\mu`
+({forward (full := MeasureTheory.Subgroup.integrable_cutoffMeasure_mul_right_iff)}`Subgroup.integrable_cutoffMeasure_mul_right_iff`
+and
+{forward (full := MeasureTheory.Subgroup.integral_cutoffMeasure_mul_right)}`Subgroup.integral_cutoffMeasure_mul_right`).
 
-The total mass of `Γ.cutoffMeasure μ` is the covolume `vol(Γ \ G)`: for any fundamental domain `s`
-of the action of `Γ`, the integral over `Γ \ G` of an invariant function is its integral over `s`
-(`MeasureTheory.IsOrbitCutoff.lintegral_withDensity_eq_setLIntegral`), so the cutoff measure has the
-mass `MeasureTheory.covolume Γ G μ` (`MeasureTheory.cutoffMeasure_univ_eq_covolume`). If the
-covolume is finite, `μ` is also right invariant
-(`Subgroup.isMulRightInvariant_of_isFiniteMeasure_cutoffMeasure`), and the covolume is finite when
-some compact set meets every orbit (`Subgroup.isFiniteMeasure_cutoffMeasure_of_isCompact`); then
-continuous left `Γ`-invariant functions are integrable over `Γ \ G`
-(`Subgroup.integrable_cutoffMeasure_of_isCompact`), and closed subgroups containing `Γ`
-are unimodular (`Subgroup.isMulRightInvariant_of_le_of_isCompact`).
+The total mass of $`\operatorname{cutoffMeasure}(\Gamma, \mu)` is the covolume
+$`\operatorname{vol}(\Gamma \backslash G)`: for any fundamental domain $`s` of the action of
+$`\Gamma`, the integral over $`\Gamma \backslash G` of an invariant function is its integral over
+$`s` ({forward}`MeasureTheory.IsOrbitCutoff.lintegral_withDensity_eq_setLIntegral`), so the cutoff
+measure has the mass {name}`MeasureTheory.covolume` of Γ, G and μ
+({forward}`MeasureTheory.cutoffMeasure_univ_eq_covolume`). If the covolume is finite, $`\mu` is also
+right invariant
+({forward (full := MeasureTheory.Subgroup.isMulRightInvariant_of_isFiniteMeasure_cutoffMeasure)}`Subgroup.isMulRightInvariant_of_isFiniteMeasure_cutoffMeasure`),
+and the covolume is finite when some compact set meets every orbit
+({forward (full := MeasureTheory.Subgroup.isFiniteMeasure_cutoffMeasure_of_isCompact)}`Subgroup.isFiniteMeasure_cutoffMeasure_of_isCompact`);
+then continuous left $`\Gamma`-invariant functions are integrable over $`\Gamma \backslash G`
+({forward (full := MeasureTheory.Subgroup.integrable_cutoffMeasure_of_isCompact)}`Subgroup.integrable_cutoffMeasure_of_isCompact`),
+and closed subgroups containing $`\Gamma` are unimodular
+({forward (full := MeasureTheory.Subgroup.isMulRightInvariant_of_le_of_isCompact)}`Subgroup.isMulRightInvariant_of_le_of_isCompact`).
 
 Finally, the integral over a quotient by a countable group acting diagonally on a product of a
-subgroup `R ⊂ G` and `G` may be taken over either factor
-(`MeasureTheory.integral_cutoff_swap`), and unfolding a `tsum` over a discrete subgroup `Γ` of a
-σ-compact Hausdorff topological group `G` against a measure-preserving map `ψ : G → Z` with an
-s-finite parameter space `(Y, m)` integrates to `∫ q, f q ∂(m.prod ζ)`
-(`MeasureTheory.Subgroup.integral_cutoffMeasure_tsum_param`).
+subgroup $`R \subset G` and $`G` may be taken over either factor
+({forward}`MeasureTheory.integral_cutoff_swap`), and unfolding a {name}`tsum` over a discrete
+subgroup $`\Gamma` of a σ-compact Hausdorff topological group $`G` against a measure-preserving map
+$`\psi : G \to Z` with an s-finite parameter space $`(Y, m)` integrates to
+$`\int f(q)\, d(m \times \zeta)(q)`
+({forward}`MeasureTheory.Subgroup.integral_cutoffMeasure_tsum_param`).
 
 ## References
 
-* N. Bourbaki, *Intégration*, chapitre VII, Hermann, 1963.
+* N. Bourbaki, _Intégration_, chapitre VII, Hermann, 1963.
 
 The statements and proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache
-2.0, Copyright 2026 Anthropic PBC), `src/Lib/Adelic/QuotientMeasure/Basic.lean`
-(`New.hasCutoff_of_proper`, `New.integral_quotMeasure_tsum`,
-`New.isMulRightInvariant_of_finite_covolume`, `New.isFiniteMeasure_quotMeasure_of_cocompact`),
-`src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean` (`New.integral_cutoff_swap`), and
-`src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean` (`New.Exchange.integral_ideleClass_tsum`,
-generalized here to arbitrary σ-compact Hausdorff topological groups `G`, arbitrary
-measure-preserving maps `ψ : G → Z`, arbitrary s-finite parameter spaces `(Y, m)`, and arbitrary
-integrable `f : Y × Z → E`). The comparison with fundamental domains is new.
+2.0, Copyright 2026 Anthropic PBC),
+[src/Lib/Adelic/QuotientMeasure/Basic.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/QuotientMeasure/Basic.lean)
+(the source's lemma that proper actions have cutoffs, the source's unfolding formula for the
+quotient measure, the source's lemma that finite covolume implies right invariance, the source's
+lemma that the quotient measure is finite for cocompact subgroups),
+[src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean)
+(the source's lemma swapping the cutoff integrals), and
+[src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean)
+(the source's unfolding of a sum over the idele class group, generalized here to arbitrary σ-compact
+Hausdorff topological groups $`G`, arbitrary measure-preserving maps $`\psi : G \to Z`, arbitrary
+s-finite parameter spaces $`(Y, m)`, and arbitrary integrable $`f : Y \times Z \to E`). The
+comparison with fundamental domains is new.
 -/
 
 public section
@@ -78,8 +94,8 @@ section Proper
 variable {H X : Type*} [MeasurableSpace H] [MeasurableSpace X] [Group H] [MulAction H X]
   [MeasurableMul H] [MeasurableSMul₂ H X] [TopologicalSpace H] [TopologicalSpace X]
 
-/-- A proper action of `H` on a σ-compact Hausdorff space has an orbit cutoff for every nonzero
-s-finite right invariant measure `ν` on `H` that is finite on compact sets. -/
+/-- A proper action of {lean}`H` on a σ-compact Hausdorff space has an orbit cutoff for every
+nonzero s-finite right invariant measure {lean}`ν` on {lean}`H` that is finite on compact sets. -/
 instance hasOrbitCutoff_of_properSMul {ν : Measure H} [SFinite ν] [ν.IsMulRightInvariant]
     [IsFiniteMeasureOnCompacts ν] [NeZero ν] [SigmaCompactSpace X] [T2Space X]
     [OpensMeasurableSpace X] [ProperSMul H X] : HasOrbitCutoff ν X := by
@@ -130,8 +146,8 @@ variable {H X : Type*} [MeasurableSpace H] [MeasurableSpace X] [Group H] [MulAct
   [Countable H] [MeasurableSingletonClass H] [MeasurableConstSMul H X] {μ : Measure X}
   [SMulInvariantMeasure H X μ] {β : X → ℝ≥0∞} {s : Set X}
 
-/-- For a countable group with counting measure, the integral over `H \ X` of an invariant
-function `F ≥ 0` against an orbit cutoff is its integral over any fundamental domain. -/
+/-- For a countable group with counting measure, the integral over $`H \backslash X` of an invariant
+function $`F \ge 0` against an orbit cutoff is its integral over any fundamental domain. -/
 theorem IsOrbitCutoff.lintegral_withDensity_eq_setLIntegral
     (hβ : IsOrbitCutoff (count : Measure H) β) (hs : IsFundamentalDomain H s μ) {F : X → ℝ≥0∞}
     (hF : Measurable F) (hF_inv : ∀ (h : H) (x : X), F (h • x) = F x) :
@@ -144,8 +160,8 @@ theorem IsOrbitCutoff.lintegral_withDensity_eq_setLIntegral
   refine lintegral_congr fun x ↦ ?_
   simp only [Pi.mul_apply, hF_inv, ENNReal.tsum_mul_right, h_sum, one_mul]
 
-/-- The total mass of the measure computing integrals over `H \ X`, for a countable group with
-counting measure, is the covolume of the action. -/
+/-- The total mass of the measure computing integrals over $`H \backslash X`, for a countable group
+with counting measure, is the covolume of the action. -/
 theorem cutoffMeasure_univ_eq_covolume [HasOrbitCutoff (count : Measure H) X]
     [HasFundamentalDomain H X μ] :
     (count : Measure H).cutoffMeasure μ univ = covolume H X μ := by
@@ -159,11 +175,12 @@ end FundamentalDomain
 
 namespace Subgroup
 
-/-- **Closed subgroups act with orbit cutoffs.** Let `H` be a closed subgroup of a σ-compact,
-second countable Hausdorff topological group `G` and `ν` a nonzero s-finite right invariant
-measure on `H`, finite on compact sets. Then the action of `H` on `G` by left multiplication has
-an orbit cutoff for `ν`: a measurable `β : G → ℝ≥0∞` with `∫⁻ h, β (h • g) ∂ν = 1` for every `g`.
-The action is proper, as `H` is closed. -/
+/-- *Closed subgroups act with orbit cutoffs.* Let {lean}`H` be a closed subgroup of a σ-compact,
+second countable Hausdorff topological group {lean}`G` and {lean}`ν` a nonzero s-finite right
+invariant measure on {lean}`H`, finite on compact sets. Then the action of {lean}`H` on {lean}`G` by
+left multiplication has an orbit cutoff for {lean}`ν`: a measurable
+$`\beta : G \to \mathbb{R}\ge0\infty` with $`\int^{-} \beta(h \cdot g)\, d\nu(h) = 1` for every
+$`g`. The action is proper, as {lean}`H` is closed. -/
 theorem hasOrbitCutoff_of_isClosed {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [T2Space G] [SigmaCompactSpace G] [SecondCountableTopology G]
     [MeasurableSpace G] [OpensMeasurableSpace G] {H : Subgroup G} [IsClosed (H : Set G)]
@@ -188,8 +205,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Loca
   (Γ : Subgroup G) [DiscreteTopology Γ] {μ : Measure G} [μ.IsHaarMeasure]
 
 omit [LocallyCompactSpace G] [SecondCountableTopology G] in
-/-- **Unfolding over a discrete subgroup** (Weil's formula): for `f` integrable for a left Haar
-measure `μ`, `g ↦ ∑ γ, f (γ g)` is integrable over `Γ \ G` and its integral is `∫ f dμ`. -/
+/-- *Unfolding over a discrete subgroup* (Weil's formula): for {lean}`f` integrable for a left Haar
+measure {lean}`μ`, {lean}`fun g ↦ ∑' γ : Γ, f (γ * g)` is integrable over $`\Gamma \backslash G` and
+its integral is $`\int f\, d\mu`. -/
 theorem integral_cutoffMeasure_tsum [SigmaCompactSpace G]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {f : G → E} (hf : Integrable f μ) :
@@ -200,11 +218,12 @@ theorem integral_cutoffMeasure_tsum [SigmaCompactSpace G]
   exact (measurePreserving_cutoffMeasure (ν := (count : Measure Γ))).integral_tsum hf
 
 omit [LocallyCompactSpace G] [SecondCountableTopology G] in
-/-- **Parameterized unfolding over a discrete subgroup.** For a discrete subgroup `Γ` of a
-σ-compact Hausdorff topological group `G`, a left Haar measure `μ` on `G`, a measure-preserving
-map `ψ : G → Z` into a measure `ζ`, an s-finite parameter space `(Y, m)`, and an integrable
-function `f : Y × Z → E`, the `Γ`-sum `(g, y) ↦ ∑' γ : Γ, f (y, ψ (γ * g))` is integrable on
-`(G × Y, (Γ.cutoffMeasure μ).prod m)` and integrates to `∫ q, f q ∂(m.prod ζ)`. -/
+/-- *Parameterized unfolding over a discrete subgroup.* For a discrete subgroup {lean}`Γ` of a
+σ-compact Hausdorff topological group {lean}`G`, a left Haar measure {lean}`μ` on {lean}`G`, a
+measure-preserving map $`\psi : G \to Z` into a measure {lean}`ζ`, an s-finite parameter space
+$`(Y, m)`, and an integrable function $`f : Y \times Z \to E`, the {lean}`Γ`-sum
+{lean}`fun ((g, y) : G × Y) ↦ ∑' γ : Γ, f (y, ψ (γ * g))` is integrable on
+{lean}`(G × Y, (Γ.cutoffMeasure μ).prod m)` and integrates to {lean}`∫ q, f q ∂(m.prod ζ)`. -/
 theorem integral_cutoffMeasure_tsum_param [SigmaCompactSpace G]
     {Y Z E : Type*} [MeasurableSpace Y] [MeasurableSpace Z]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -219,10 +238,10 @@ theorem integral_cutoffMeasure_tsum_param [SigmaCompactSpace G]
     (measurePreserving_cutoffMeasure (ν := (count : Measure Γ)))).integral_tsum_param m hf
 
 omit [LocallyCompactSpace G] [SecondCountableTopology G] [μ.IsHaarMeasure] in
-/-- **Right-translation invariance of integrability over `Γ \ G`.** For a discrete subgroup `Γ` of
-a σ-compact Hausdorff topological group `G` and a bi-invariant s-finite measure `μ`, right
-translation by `c : G` preserves integrability of a measurable left `Γ`-invariant function against
-`Γ.cutoffMeasure μ`. -/
+/-- *Right-translation invariance of integrability over $`\Gamma \backslash G`.* For a discrete
+subgroup {lean}`Γ` of a σ-compact Hausdorff topological group {lean}`G` and a bi-invariant s-finite
+measure {lean}`μ`, right translation by $`c : G` preserves integrability of a measurable left
+{lean}`Γ`-invariant function against {lean}`Γ.cutoffMeasure μ`. -/
 theorem integrable_cutoffMeasure_mul_right_iff [SigmaCompactSpace G]
     [SFinite μ] [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
     {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
@@ -234,10 +253,10 @@ theorem integrable_cutoffMeasure_mul_right_iff [SigmaCompactSpace G]
     hF_inv).integrable_iff
 
 omit [LocallyCompactSpace G] [SecondCountableTopology G] [μ.IsHaarMeasure] in
-/-- **Right-translation invariance of integrals over `Γ \ G`.** For a discrete subgroup `Γ` of a
-σ-compact Hausdorff topological group `G` and a bi-invariant s-finite measure `μ`, right translation
-by `c : G` preserves the integral of a measurable left `Γ`-invariant function against
-`Γ.cutoffMeasure μ`. -/
+/-- *Right-translation invariance of integrals over $`\Gamma \backslash G`.* For a discrete subgroup
+{lean}`Γ` of a σ-compact Hausdorff topological group {lean}`G` and a bi-invariant s-finite measure
+{lean}`μ`, right translation by $`c : G` preserves the integral of a measurable left
+{lean}`Γ`-invariant function against {lean}`Γ.cutoffMeasure μ`. -/
 theorem integral_cutoffMeasure_mul_right [SigmaCompactSpace G]
     [SFinite μ] [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -248,7 +267,7 @@ theorem integral_cutoffMeasure_mul_right [SigmaCompactSpace G]
   exact (identDistrib_cutoffMeasure_mul_right (ν := (count : Measure Γ)) (μ := μ) c hF
     hF_inv).integral_eq
 
-/-- The measure computing integrals over `Γ \ G` is not zero. -/
+/-- The measure computing integrals over $`\Gamma \backslash G` is not zero. -/
 instance : NeZero (Γ.cutoffMeasure μ) :=
   ⟨fun h_zero ↦ by
     have h_map : ((Γ.cutoffMeasure μ).prod count).map (fun p : G × Γ ↦ p.2 • p.1) = μ :=
@@ -256,8 +275,8 @@ instance : NeZero (Γ.cutoffMeasure μ) :=
     simp only [h_zero, zero_prod, Measure.map_zero] at h_map
     exact NeZero.ne μ h_map.symm⟩
 
-/-- **A group with a lattice is unimodular**: if `Γ` is discrete and `Γ \ G` has finite volume for
-the left Haar measure `μ`, then `μ` is also right invariant. -/
+/-- *A group with a lattice is unimodular*: if {lean}`Γ` is discrete and $`\Gamma \backslash G` has
+finite volume for the left Haar measure {lean}`μ`, then {lean}`μ` is also right invariant. -/
 theorem isMulRightInvariant_of_isFiniteMeasure_cutoffMeasure
     [IsFiniteMeasure (Γ.cutoffMeasure μ)] : μ.IsMulRightInvariant := by
   -- Right translation by `g` scales `μ` by the modular character and commutes with the action of
@@ -281,8 +300,8 @@ theorem isMulRightInvariant_of_isFiniteMeasure_cutoffMeasure
       h_scale
   rw [h_mod, h_one, one_smul]
 
-/-- **A cocompact discrete subgroup has finite covolume**: if `Γ C = G` for a compact set `C`, the
-measure computing integrals over `Γ \ G` is finite. -/
+/-- *A cocompact discrete subgroup has finite covolume*: if $`\Gamma C = G` for a compact set
+{lean}`C`, the measure computing integrals over $`\Gamma \backslash G` is finite. -/
 theorem isFiniteMeasure_cutoffMeasure_of_isCompact {C : Set G} (hC : IsCompact C)
     (hΓC : (Γ : Set G) * C = univ) : IsFiniteMeasure (Γ.cutoffMeasure μ) := by
   -- The number of `γ` with `γ x ∈ C` is at least one; by unfolding its integral over `Γ \ G` is
@@ -301,8 +320,9 @@ theorem isFiniteMeasure_cutoffMeasure_of_isCompact {C : Set G} (hC : IsCompact C
     _ ≤ μ C := measurePreserving_cutoffMeasure.measure_preimage_le C
     _ < ∞ := hC.measure_lt_top
 
-/-- **Continuous invariant functions are integrable over a cocompact quotient**: if `Γ C = G` for a
-compact set `C`, every continuous left `Γ`-invariant function `f` is integrable over `Γ \ G`. -/
+/-- *Continuous invariant functions are integrable over a cocompact quotient*: if $`\Gamma C = G`
+for a compact set {lean}`C`, every continuous left {lean}`Γ`-invariant function {lean}`f` is
+integrable over $`\Gamma \backslash G`. -/
 theorem integrable_cutoffMeasure_of_isCompact {F : Type*} [NormedAddCommGroup F] {C : Set G}
     (hC : IsCompact C) (hΓC : (Γ : Set G) * C = univ) {f : G → F} (hf : Continuous f)
     (hinv : ∀ γ ∈ Γ, ∀ x, f (γ * x) = f x) : Integrable f (Γ.cutoffMeasure μ) := by
@@ -316,8 +336,9 @@ theorem integrable_cutoffMeasure_of_isCompact {F : Type*} [NormedAddCommGroup F]
 
 omit [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] [DiscreteTopology Γ] in
-/-- **Cocompactness passes to closed subgroups**: if `Γ C = G` for a compact set `C` and `H ⊇ Γ`
-is a closed subgroup, then `(Γ ∩ H) C' = H` for a compact set `C' ⊆ H`. -/
+/-- *Cocompactness passes to closed subgroups*: if $`\Gamma C = G` for a compact set {lean}`C` and
+$`H \supseteq \Gamma` is a closed subgroup, then $`(\Gamma \cap H) C' = H` for a compact set
+$`C' \subseteq H`. -/
 theorem exists_isCompact_subgroupOf_mul_eq_univ {H : Subgroup G} (hH : IsClosed (H : Set G))
     (hΓH : Γ ≤ H) {C : Set G} (hC : IsCompact C) (hΓC : (Γ : Set G) * C = univ) :
     ∃ C' : Set H, IsCompact C' ∧ (Γ.subgroupOf H : Set H) * C' = univ := by
@@ -331,9 +352,9 @@ theorem exists_isCompact_subgroupOf_mul_eq_univ {H : Subgroup G} (hH : IsClosed 
     exact H.mul_mem (H.inv_mem (hΓH hγ)) h.property
   exact ⟨⟨γ, hΓH hγ⟩, hγ, ⟨c, hc'⟩, hc, Subtype.ext hγc⟩
 
-/-- **Closed subgroups containing a cocompact discrete subgroup are unimodular**: if `Γ C = G` for
-a compact set `C` and `H ⊇ Γ` is a closed subgroup, every left Haar measure on `H` is right
-invariant. -/
+/-- *Closed subgroups containing a cocompact discrete subgroup are unimodular*: if $`\Gamma C = G`
+for a compact set {lean}`C` and $`H \supseteq \Gamma` is a closed subgroup, every left Haar measure
+on {lean}`H` is right invariant. -/
 theorem isMulRightInvariant_of_le_of_isCompact {H : Subgroup G} (hH : IsClosed (H : Set G))
     (hΓH : Γ ≤ H) {C : Set G} (hC : IsCompact C) (hΓC : (Γ : Set G) * C = univ) (ν : Measure H)
     [ν.IsHaarMeasure] : ν.IsMulRightInvariant := by
@@ -347,12 +368,14 @@ end Subgroup
 
 /-! ### Moving the quotient from one factor to the other -/
 
-/-- **Moving the quotient.** Let `R` be a subgroup of `G` with left invariant measures `ν` on `R`
-and `μ` on `G`, and let `i` be a homomorphism from a countable group `Λ` to `R`. Let `β` be a
-measurable weight on `G` whose `Λ`-translates sum to one. If `F` from `R × G` to a real normed
-space is measurable, invariant under the diagonal action of `Λ`, and `β(s) F(s, x)` is
-`ν × μ`-integrable, then
-`∫_G β(x) ∫_R F(s, x) dν(s) dμ(x) = ∫_R β(s) ∫_G F(s, x) dμ(x) dν(s)`. -/
+/-- *Moving the quotient.* Let {lean}`R` be a subgroup of {lean}`G` with left invariant measures
+{lean}`ν` on {lean}`R` and {lean}`μ` on {lean}`G`, and let {lean}`i` be a homomorphism from a
+countable group {lean}`Λ` to {lean}`R`. Let {lean}`β` be a measurable weight on {lean}`G` whose
+{lean}`Λ`-translates sum to one. If {lean}`F` from $`R \times G` to a real normed space is
+measurable, invariant under the diagonal action of {lean}`Λ`, and $`\beta(s) F(s, x)` is
+$`\nu \times \mu`-integrable, then
+$`\int_G \beta(x) \int_R F(s, x)\, d\nu(s)\, d\mu(x) = \int_R \beta(s) \int_G F(s, x)\, d\mu(x)\, d\nu(s)`.
+-/
 theorem integral_cutoff_swap {G Λ E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [Group Λ]
     [Countable Λ] {R : Subgroup G} [MeasurableMul R] (μ : Measure G) [SFinite μ]

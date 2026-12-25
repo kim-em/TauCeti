@@ -11,27 +11,31 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Integral.Lebesgue.BiUnion
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over sets of bounded overlap
 
-If at most `K` members of a finite indexed family of measurable sets contain any given
-point, summing the integrals of a nonnegative function over the sets costs at most `K`
+If at most $`K` members of a finite indexed family of measurable sets contain any given
+point, summing the integrals of a nonnegative function over the sets costs at most $`K`
 times its integral. For sets of uniformly bounded measure, this also controls the sum of
-powers of local `L¹` masses by a single global moment. In particular, one can count the
+powers of local $`L^1` masses by a single global moment. In particular, one can count the
 sets on which the integral of a product is large but one of its factors is bounded.
 In particular, the right intervals at separated points have overlap at most one, so the sum of
 their integrals is bounded by the integral over the enclosing interval
-(`Finset.sum_integral_Ioc_add_le_of_nonneg`).
+({forward}`Finset.sum_integral_Ioc_add_le_of_nonneg`).
 
-Conversely, the integral of a nonnegative function over a set covered by finitely many sets is
-at most the sum of its integrals over them
-(`MeasureTheory.setIntegral_le_sum_setIntegral_of_subset_biUnion`), without any disjointness or
-measurability, and its average is at most the sum of its averages over them weighted by the ratios
-of the measures (`MeasureTheory.setAverage_le_sum_div_mul_setAverage_of_subset_biUnion`). This is
-how local estimates on the balls of a finite cover give a global one. For an additive Haar measure
-and a ball covered by balls of a common radius, it bounds a power mean over the ball by the power
-means over the cover (`MeasureTheory.setAverage_rpow_rpow_inv_le_of_subset_biUnion`).
+Conversely, the integral of a nonnegative function over a set covered by finitely many sets is at
+most the sum of its integrals over them
+({forward}`MeasureTheory.setIntegral_le_sum_setIntegral_of_subset_biUnion`), without any
+disjointness or measurability, and its average is at most the sum of its averages over them weighted
+by the ratios of the measures
+({forward}`MeasureTheory.setAverage_le_sum_div_mul_setAverage_of_subset_biUnion`). This is how local
+estimates on the balls of a finite cover give a global one. For an additive Haar measure and a ball
+covered by balls of a common radius, it bounds a power mean over the ball by the power means over
+the cover ({forward}`MeasureTheory.setAverage_rpow_rpow_inv_le_of_subset_biUnion`).
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace Finset
 open MeasureTheory
 
 /-- The real integrals of a nonnegative integrable function over the right intervals at separated
-points in `[a, b]` sum to at most its integral over `[a, b + δ]`. Nonnegativity and
+points in $`[a, b]` sum to at most its integral over $`[a, b + \delta]`. Nonnegativity and
 integrability are only required on the latter interval. -/
 theorem sum_integral_Ioc_add_le_of_nonneg {ι : Type*} (s : Finset ι) (x : ι → ℝ)
     {a b δ : ℝ} (hx : ∀ i ∈ s, x i ∈ Set.Icc a b)
@@ -66,8 +70,8 @@ end Finset
 namespace MeasureTheory
 
 open Classical in
-/-- The sum of the integrals over a finite indexed family of sets of multiplicity at most `K`
-is bounded by `K` times the full integral. The multiplicity bound need only hold almost
+/-- The sum of the integrals over a finite indexed family of sets of multiplicity at most {lean}`K`
+is bounded by {lean}`K` times the full integral. The multiplicity bound need only hold almost
 everywhere, and distinct indices may specify the same set. -/
 theorem sum_setIntegral_le_of_card_filter_le {α ι : Type*} [MeasurableSpace α]
     {μ : Measure α} {f : α → ℝ} (hf : Integrable f μ) (hf₀ : 0 ≤ᵐ[μ] f)
@@ -88,9 +92,9 @@ theorem sum_setIntegral_le_of_card_filter_le {α ι : Type*} [MeasurableSpace α
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast hx) hx₀
     _ = _ := integral_const_mul _ _
 
-/-- **Integrals over a finite cover.** If a set `s` is covered by finitely many sets `t i`, `f` is
-integrable on each `t i` and nonnegative almost everywhere on their union, then
-`∫_s f ≤ ∑ᵢ ∫_{t i} f`. The sets need not be disjoint or measurable. -/
+/-- *Integrals over a finite cover.* If a set {lean}`s` is covered by finitely many sets $`t_i`,
+{lean}`f` is integrable on each $`t_i` and nonnegative almost everywhere on their union, then
+$`\int_s f \le \sum_i \int_{t_i} f`. The sets need not be disjoint or measurable. -/
 theorem setIntegral_le_sum_setIntegral_of_subset_biUnion {α ι : Type*} [MeasurableSpace α]
     {μ : Measure α} {f : α → ℝ} {s : Set α} {I : Finset ι} {t : ι → Set α}
     (hst : s ⊆ ⋃ i ∈ I, t i) (hf : ∀ i ∈ I, IntegrableOn f (t i) μ)
@@ -111,9 +115,9 @@ theorem setIntegral_le_sum_setIntegral_of_subset_biUnion {α ι : Type*} [Measur
         exact Finset.sum_congr rfl fun i hi =>
           (integral_eq_lintegral_of_nonneg_ae (hf₀' i hi) (hf i hi).aestronglyMeasurable).symm
 
-/-- **Averages over a finite cover.** If a set `s` is covered by finitely many sets `t i` of
-finite measure, `f` is integrable on each `t i` and nonnegative almost everywhere on their union,
-then `⨍_s f ≤ ∑ᵢ (μ (t i) / μ s) ⨍_{t i} f`. -/
+/-- *Averages over a finite cover.* If a set {lean}`s` is covered by finitely many sets $`t_i` of
+finite measure, {lean}`f` is integrable on each $`t_i` and nonnegative almost everywhere on their
+union, then $`⨍_s f \le \sum_i (\mu(t_i) / \mu(s)) ⨍_{t_i} f`. -/
 theorem setAverage_le_sum_div_mul_setAverage_of_subset_biUnion {α ι : Type*}
     [MeasurableSpace α] {μ : Measure α} {f : α → ℝ} {s : Set α} {I : Finset ι} {t : ι → Set α}
     (hst : s ⊆ ⋃ i ∈ I, t i) (ht : ∀ i ∈ I, μ (t i) ≠ ∞) (hf : ∀ i ∈ I, IntegrableOn f (t i) μ)
@@ -137,10 +141,11 @@ open Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Power means over a finite cover of a ball.** If a ball `B(x₀, R)` is covered by the balls
-`B(z, ρ)`, `z ∈ Z`, on which `v ≥ 0` almost everywhere, `v^s` is integrable and
-`(⨍_{B(z, ρ)} v^s)^{1/s} ≤ T`, then `(⨍_{B(x₀, R)} v^s)^{1/s} ≤ (#Z (ρ / R)ⁿ)^{1/s} T` for an
-additive Haar measure in dimension `n`. -/
+/-- *Power means over a finite cover of a ball.* If a ball $`B(x_0, R)` is covered by the balls
+$`B(z, \rho)`, $`z \in Z`, on which $`v \ge 0` almost everywhere, $`v^s` is integrable and
+$`\left(⨍_{B(z, \rho)} v^s\right)^{1/s} \le T`, then
+$`\left(⨍_{B(x_0, R)} v^s\right)^{1/s} \le \left(\#Z \, (\rho / R)^n\right)^{1/s} T` for an additive
+Haar measure in dimension $`n`. -/
 theorem setAverage_rpow_rpow_inv_le_of_subset_biUnion {v : E → ℝ} {x₀ : E} {R ρ s T : ℝ}
     {Z : Finset E} (hs : 0 < s) (hR : 0 < R) (hρ : 0 < ρ) (hT : 0 ≤ T)
     (hcov : ball x₀ R ⊆ ⋃ z ∈ Z, ball z ρ) (hv0 : ∀ z ∈ Z, ∀ᵐ y ∂μ.restrict (ball z ρ), 0 ≤ v y)
@@ -171,8 +176,8 @@ theorem setAverage_rpow_rpow_inv_le_of_subset_biUnion {v : E → ℝ} {x₀ : E}
 
 end Haar
 
-/-- The power-mean inequality on a finite-measure set: the `(n + 1)`-st power of the local
-`L¹` mass is bounded by the `n`-th power of the measure times the local `(n + 1)`-st moment. -/
+/-- The power-mean inequality on a finite-measure set: the $`(n + 1)`-st power of the local $`L^1`
+mass is bounded by the {lean}`n`-th power of the measure times the local $`(n + 1)`-st moment. -/
 theorem pow_setIntegral_norm_le_measureReal_pow_mul {α E : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] {μ : Measure α} {f : α → E} {n : ℕ} {W : Set α}
     (hf : IntegrableOn (fun x ↦ ‖f x‖ ^ (n + 1)) W μ) (hfin : μ W < ∞) :
@@ -193,8 +198,9 @@ theorem pow_setIntegral_norm_le_measureReal_pow_mul {α E : Type*} [MeasurableSp
     _ = _ := by rw [pow_succ (μ.real W)]; ring
 
 open Classical in
-/-- A finite family of measurable sets of measure at most `B` and multiplicity at most `K`
-has sum of local `L¹` masses to the power `n + 1` bounded by `B^n K` times the global moment. -/
+/-- A finite family of measurable sets of measure at most {lean}`B` and multiplicity at most
+{lean}`K` has sum of local $`L^1` masses to the power $`n + 1` bounded by $`B^n K` times the global
+moment. -/
 theorem sum_pow_setIntegral_norm_le_of_card_filter_le {α ι E : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] {μ : Measure α} {f : α → E} {n : ℕ}
     (hf : MemLp f (↑(n + 1) : ℝ≥0∞) μ) (s : Finset ι) (W : ι → Set α)
@@ -218,9 +224,9 @@ theorem sum_pow_setIntegral_norm_le_of_card_filter_le {α ι E : Type*} [Measura
     _ = _ := by ring
 
 open Classical in
-/-- Count the sets of a bounded-overlap family on which the product `f * g` has `L¹` mass at
-least `c`, but `g` has norm at most `A`. The count is controlled by the global `(n + 1)`-st
-moment of `f`, the measure bound `B` and the overlap bound `K`. -/
+/-- Count the sets of a bounded-overlap family on which the product $`f \cdot g` has $`L^1` mass at
+least {lean}`c`, but {lean}`g` has norm at most {lean}`A`. The count is controlled by the global
+$`(n + 1)`-st moment of {lean}`f`, the measure bound {lean}`B` and the overlap bound {lean}`K`. -/
 theorem card_mul_pow_le_of_setIntegral_norm_mul_ge {α ι E : Type*} [MeasurableSpace α]
     [NonUnitalNormedRing E] {μ : Measure α} {f g : α → E} {n : ℕ}
     (hf : MemLp f (↑(n + 1) : ℝ≥0∞) μ) (s : Finset ι) (W : ι → Set α)

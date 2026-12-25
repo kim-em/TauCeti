@@ -22,40 +22,46 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over the standard simplex
 
-Let `Δᵖ⁺¹ = {x ∈ ℝᵖ⁺¹ | 0 ≤ xᵢ, ∑ xᵢ ≤ 1}` be the full-dimensional standard simplex. Slicing it
-along its `j`-th coordinate writes an integral over `Δᵖ⁺¹` as an iterated integral over
-`0 ≤ x_j ≤ 1 - ∑_{i ≠ j} xᵢ` and then over the remaining coordinates in `Δᵖ`. Combined with the
-fundamental theorem of calculus on each slice, this computes the integral over `Δᵖ⁺¹` of a partial
-derivative of a `C¹` function as the difference of its integrals over the face `∑ xᵢ = 1` and the
-face `x_j = 0`. The face `∑ xᵢ = 1` read through the coordinates other than the `j`-th one, and
-read through the face map `simplexMapAmbient (Fin.succAbove 0)`, differ by an affine symmetry of
-`Δᵖ` permuting its vertices, so integrals over the two readings agree.
+Let $`\Delta^{p+1} = \{x \in \mathbb{R}^{p+1} \mid 0 \le x_i, \sum x_i \le 1\}` be the
+full-dimensional standard simplex. Slicing it along its $`j`-th coordinate writes an integral over
+$`\Delta^{p+1}` as an iterated integral over $`0 \le x_j \le 1 - \sum_{i \ne j} x_i` and then over
+the remaining coordinates in $`\Delta^p`. Combined with the fundamental theorem of calculus on each
+slice, this computes the integral over $`\Delta^{p+1}` of a partial derivative of a $`C^1` function
+as the difference of its integrals over the face $`\sum x_i = 1` and the face $`x_j = 0`. The face
+$`\sum x_i = 1` read through the coordinates other than the $`j`-th one, and read through the face
+map {forward_lean (ns := TauCeti)}`simplexMapAmbient (Fin.succAbove 0)`, differ by an affine
+symmetry of $`\Delta^p` permuting its vertices, so integrals over the two readings agree.
 
 These are the scalar computations behind Stokes' theorem on the standard simplex.
 
 ## Main results
 
-* `TauCeti.volume_real_fullSimplex_zero`: `Δ⁰` has real volume `1`.
-* `TauCeti.volume_fullSimplex_diff_interior`: the points of `Δᵖ` outside its interior form a null
-  set.
-* `TauCeti.setIntegral_fullSimplex_eq_iterated`: the integral over `Δᵖ⁺¹` of a function integrable
-  on it, as an iterated integral along the `j`-th coordinate and then over `Δᵖ`.
-* `ContDiffOn.integral_fderivWithin_fullSimplex`: the integral over `Δᵖ⁺¹` of the `j`-th partial
-  derivative of a `C¹` function is the difference of its integrals over the face `∑ xᵢ = 1` and
-  the face `xⱼ = 0`, both read through the coordinates other than the `j`-th one.
-* `TauCeti.setIntegral_toLp_insertNth_eq`: the two readings of the face `∑ xᵢ = 1` give the same
-  integral.
-* `TauCeti.setIntegral_fullSimplex_add_setIntegral_fullSimplex`: the unit square is the union of
-  its lower and upper halves (`TauCeti.squareLowerHalf_union_squareUpperHalf`), which meet in a
-  null set (`TauCeti.aedisjoint_squareLowerHalf_squareUpperHalf`) and are the two shear images of
-  `Δ²` (`TauCeti.setIntegral_fullSimplex_comp_shear_fst`,
-  `TauCeti.setIntegral_fullSimplex_comp_shear_snd`), so an integral over the square is the sum of
-  two integrals over `Δ²`. The upper half is also the image of `Δ²` under `y ↦ (y₁, y₀ + y₁)`
-  (`TauCeti.setIntegral_fullSimplex_comp_swap_shear_snd`).
+* {forward}`TauCeti.volume_real_fullSimplex_zero`: $`\Delta^0` has real volume $`1`.
+* {forward}`TauCeti.volume_fullSimplex_diff_interior`: the points of $`\Delta^p` outside its
+  interior form a null set.
+* {forward}`TauCeti.setIntegral_fullSimplex_eq_iterated`: the integral over $`\Delta^{p+1}` of a
+  function integrable on it, as an iterated integral along the $`j`-th coordinate and then over
+  $`\Delta^p`.
+* {forward}`ContDiffOn.integral_fderivWithin_fullSimplex`: the integral over $`\Delta^{p+1}` of the
+  $`j`-th partial derivative of a $`C^1` function is the difference of its integrals over the face
+  $`\sum x_i = 1` and the face $`x_j = 0`, both read through the coordinates other than the $`j`-th
+  one.
+* {forward}`TauCeti.setIntegral_toLp_insertNth_eq`: the two readings of the face $`\sum x_i = 1`
+  give the same integral.
+* {forward}`TauCeti.setIntegral_fullSimplex_add_setIntegral_fullSimplex`: the unit square is the
+  union of its lower and upper halves ({forward}`TauCeti.squareLowerHalf_union_squareUpperHalf`),
+  which meet in a null set ({forward}`TauCeti.aedisjoint_squareLowerHalf_squareUpperHalf`) and are
+  the two shear images of $`\Delta^2` ({forward}`TauCeti.setIntegral_fullSimplex_comp_shear_fst`,
+  {forward}`TauCeti.setIntegral_fullSimplex_comp_shear_snd`), so an integral over the square is the
+  sum of two integrals over $`\Delta^2`. The upper half is also the image of $`\Delta^2` under
+  $`y \mapsto (y_1, y_0 + y_1)` ({forward}`TauCeti.setIntegral_fullSimplex_comp_swap_shear_snd`).
 -/
 
 public section
@@ -64,7 +70,7 @@ open MeasureTheory Set WithLp
 
 namespace TauCeti
 
-/-- The `0`-dimensional standard simplex is a single point of real volume `1`. -/
+/-- The $`0`-dimensional standard simplex is a single point of real volume $`1`. -/
 @[simp]
 theorem volume_real_fullSimplex_zero : volume.real (fullSimplex 0) = 1 := by
   rw [fullSimplex_zero_eq_univ, volume_euclideanSpace_eq_dirac]
@@ -79,9 +85,10 @@ theorem volume_fullSimplex_diff_interior (p : ℕ) :
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- **Slicing the standard simplex along a coordinate.** The integral over `Δᵖ⁺¹` of a function
-integrable on it is the iterated integral that first integrates along the `j`-th coordinate, over
-`0 ≤ t ≤ 1 - ∑ k, y k`, and then over the remaining coordinates `y` in the coordinate simplex. -/
+/-- *Slicing the standard simplex along a coordinate.* The integral over $`\Delta^{p+1}` of a
+function integrable on it is the iterated integral that first integrates along the {lean}`j`-th
+coordinate, over $`0 \le t \le 1 - \sum_k y_k`, and then over the remaining coordinates $`y` in the
+coordinate simplex. -/
 theorem setIntegral_fullSimplex_eq_iterated {p : ℕ}
     {D : EuclideanSpace ℝ (Fin (p + 1)) → F} (hD : IntegrableOn D (fullSimplex (p + 1)))
     (j : Fin (p + 1)) :
@@ -124,10 +131,11 @@ theorem setIntegral_fullSimplex_eq_iterated {p : ℕ}
         simp_rw [hslice]
         exact integral_indicator (isClosed_coordinateSimplex _).measurableSet
 
-/-- **The fundamental theorem of calculus along a coordinate of the standard simplex.** For a
-function `g` that is `C¹` on `Δᵖ⁺¹`, the integral over `Δᵖ⁺¹` of its partial derivative in the
-direction `e_j` is the integral over `Δᵖ` of the difference of its values at the points of the faces
-`∑ xᵢ = 1` and `x_j = 0` whose other coordinates are given by `y ∈ Δᵖ`. -/
+/-- *The fundamental theorem of calculus along a coordinate of the standard simplex.* For a function
+{lean}`g` that is $`C^1` on $`\Delta^{p+1}`, the integral over $`\Delta^{p+1}` of its partial
+derivative in the direction $`e_j` is the integral over $`\Delta^p` of the difference of its values
+at the points of the faces $`\sum x_i = 1` and $`x_j = 0` whose other coordinates are given by
+$`y \in \Delta^p`. -/
 theorem _root_.ContDiffOn.integral_fderivWithin_fullSimplex {p : ℕ}
     {g : EuclideanSpace ℝ (Fin (p + 1)) → F} (hg : ContDiffOn ℝ 1 g (fullSimplex (p + 1)))
     (j : Fin (p + 1)) :
@@ -176,8 +184,8 @@ theorem _root_.ContDiffOn.integral_fderivWithin_fullSimplex {p : ℕ}
       (MeasurableEquiv.toLp 2 (Fin p → ℝ)).symm.measurableEmbedding, hΔp]
 
 omit [CompleteSpace F] in
-/-- Reading the face of `Δᵖ⁺¹` opposite the origin through the coordinates other than the `j`-th
-one, or through the last `p` coordinates, gives the same integral. -/
+/-- Reading the face of $`\Delta^{p+1}` opposite the origin through the coordinates other than the
+{lean}`j`-th one, or through the last {lean}`p` coordinates, gives the same integral. -/
 theorem setIntegral_toLp_insertNth_eq {p : ℕ} (j : Fin (p + 1))
     (G : EuclideanSpace ℝ (Fin (p + 1)) → F) :
     ∫ y in fullSimplex p, G (toLp 2 (j.insertNth (1 - ∑ k, y k) y.ofLp)) =
@@ -189,19 +197,19 @@ theorem setIntegral_toLp_insertNth_eq {p : ℕ} (j : Fin (p + 1))
 
 /-! ### The unit square as the union of two simplices -/
 
-/-- The lower half `{(s, t) | 0 ≤ t ≤ s ≤ 1}` of the unit square. -/
+/-- The lower half $`\{(s, t) \mid 0 \le t \le s \le 1\}` of the unit square. -/
 def squareLowerHalf : Set (ℝ × ℝ) := {z | 0 ≤ z.2 ∧ z.2 ≤ z.1 ∧ z.1 ≤ 1}
 
-/-- The upper half `{(s, t) | 0 ≤ s ≤ t ≤ 1}` of the unit square. -/
+/-- The upper half $`\{(s, t) \mid 0 \le s \le t \le 1\}` of the unit square. -/
 def squareUpperHalf : Set (ℝ × ℝ) := {z | 0 ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ 1}
 
-/-- A point `(s, t)` lies in the lower half of the unit square when `0 ≤ t ≤ s ≤ 1`. -/
+/-- A point $`(s, t)` lies in the lower half of the unit square when $`0 \le t \le s \le 1`. -/
 @[simp]
 theorem mem_squareLowerHalf_iff {z : ℝ × ℝ} :
     z ∈ squareLowerHalf ↔ 0 ≤ z.2 ∧ z.2 ≤ z.1 ∧ z.1 ≤ 1 :=
   Iff.rfl
 
-/-- A point `(s, t)` lies in the upper half of the unit square when `0 ≤ s ≤ t ≤ 1`. -/
+/-- A point $`(s, t)` lies in the upper half of the unit square when $`0 \le s \le t \le 1`. -/
 @[simp]
 theorem mem_squareUpperHalf_iff {z : ℝ × ℝ} :
     z ∈ squareUpperHalf ↔ 0 ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ 1 :=
@@ -248,8 +256,9 @@ theorem aedisjoint_squareLowerHalf_squareUpperHalf :
     simp at h10
 
 omit [CompleteSpace F] in
-/-- A volume-preserving measurable embedding `g` of the plane carrying `Δ²`, read in the coordinates
-`(y₀, y₁)`, onto a set `S` transports integrals over `Δ²` to integrals over `S`. -/
+/-- A volume-preserving measurable embedding {lean}`g` of the plane carrying $`\Delta^2`, read in
+the coordinates $`(y_0, y_1)`, onto a set {lean}`S` transports integrals over $`\Delta^2` to
+integrals over {lean}`S`. -/
 private theorem setIntegral_fullSimplex_comp_of_mem_iff {g : ℝ × ℝ → ℝ × ℝ}
     (hg : MeasurePreserving g) (hge : MeasurableEmbedding g) {S : Set (ℝ × ℝ)}
     (hS : ∀ y : EuclideanSpace ℝ (Fin 2), g (y 0, y 1) ∈ S ↔ y ∈ fullSimplex 2) (f : ℝ × ℝ → F) :
@@ -263,8 +272,8 @@ private theorem setIntegral_fullSimplex_comp_of_mem_iff {g : ℝ × ℝ → ℝ 
   simpa only [Function.comp_apply, euclideanPlaneEquivProd_apply] using h
 
 omit [CompleteSpace F] in
-/-- The shear `y ↦ (y₀ + y₁, y₁)` carries `Δ²` onto the lower half of the unit square, preserving
-volume. -/
+/-- The shear $`y \mapsto (y_0 + y_1, y_1)` carries $`\Delta^2` onto the lower half of the unit
+square, preserving volume. -/
 theorem setIntegral_fullSimplex_comp_shear_fst (f : ℝ × ℝ → F) :
     ∫ y in fullSimplex 2, f (y 0 + y 1, y 1) = ∫ z in squareLowerHalf, f z :=
   setIntegral_fullSimplex_comp_of_mem_iff (measurePreserving_add_prod volume volume)
@@ -283,8 +292,8 @@ theorem setIntegral_fullSimplex_comp_shear_fst (f : ℝ × ℝ → F) :
       · rintro ⟨⟨h₀, h₁⟩, h₂⟩; exact ⟨h₁, by linarith, h₂⟩) f
 
 omit [CompleteSpace F] in
-/-- The shear `y ↦ (y₀, y₀ + y₁)` carries `Δ²` onto the upper half of the unit square, preserving
-volume. -/
+/-- The shear $`y \mapsto (y_0, y_0 + y_1)` carries $`\Delta^2` onto the upper half of the unit
+square, preserving volume. -/
 theorem setIntegral_fullSimplex_comp_shear_snd (f : ℝ × ℝ → F) :
     ∫ y in fullSimplex 2, f (y 0, y 0 + y 1) = ∫ z in squareUpperHalf, f z :=
   setIntegral_fullSimplex_comp_of_mem_iff (measurePreserving_prod_add volume volume)
@@ -297,8 +306,9 @@ theorem setIntegral_fullSimplex_comp_shear_snd (f : ℝ × ℝ → F) :
       · rintro ⟨⟨h₀, h₁⟩, h₂⟩; exact ⟨h₀, by linarith, h₂⟩) f
 
 omit [CompleteSpace F] in
-/-- The map `y ↦ (y₁, y₀ + y₁)`, the shear `y ↦ (y₀, y₀ + y₁)` after exchanging the two coordinates,
-carries `Δ²` onto the upper half of the unit square, preserving volume. -/
+/-- The map $`y \mapsto (y_1, y_0 + y_1)`, the shear $`y \mapsto (y_0, y_0 + y_1)` after exchanging
+the two coordinates, carries $`\Delta^2` onto the upper half of the unit square, preserving volume.
+-/
 theorem setIntegral_fullSimplex_comp_swap_shear_snd (f : ℝ × ℝ → F) :
     ∫ y in fullSimplex 2, f (y 1, y 0 + y 1) = ∫ z in squareUpperHalf, f z :=
   setIntegral_fullSimplex_comp_of_mem_iff (g := fun z ↦ (z.2, z.1 + z.2))
@@ -318,10 +328,10 @@ theorem setIntegral_fullSimplex_comp_swap_shear_snd (f : ℝ × ℝ → F) :
       · rintro ⟨⟨h₀, h₁⟩, h₂⟩; exact ⟨h₁, by linarith, h₂⟩) f
 
 omit [CompleteSpace F] in
-/-- **The unit square is the union of two simplices.** For a function `f` integrable on the unit
-square, the integrals of `f` over its lower and upper halves, each parametrized by the
-full-dimensional simplex `Δ²` through a shear of determinant one, add up to its integral over the
-square. -/
+/-- *The unit square is the union of two simplices.* For a function {lean}`f` integrable on the unit
+square, the integrals of {lean}`f` over its lower and upper halves, each parametrized by the
+full-dimensional simplex $`\Delta^2` through a shear of determinant one, add up to its integral over
+the square. -/
 theorem setIntegral_fullSimplex_add_setIntegral_fullSimplex {f : ℝ × ℝ → F}
     (hf : IntegrableOn f (Icc (0, 0) (1, 1))) :
     (∫ y in fullSimplex 2, f (y 0 + y 1, y 1)) + ∫ y in fullSimplex 2, f (y 0, y 0 + y 1) =

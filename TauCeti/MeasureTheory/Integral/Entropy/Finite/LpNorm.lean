@@ -12,28 +12,32 @@ public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differentiating an `Lᵖ` norm along a path of functions and exponents
+# Differentiating an $`L^p` norm along a path of functions and exponents
 
-On a finite state space with measurable singletons and a finite measure `μ`, let `g s` be a family
-of positive functions and `q s` a family of positive exponents, both differentiable in the real
-parameter `s`. The norm `N(s) = ‖g s‖_{q s} = (∑ x, μ {x} (g s x) ^ (q s)) ^ (1 / q s)` is then
+On a finite state space with measurable singletons and a finite measure $`\mu`, let $`g(s)` be a
+family of positive functions and $`q(s)` a family of positive exponents, both differentiable in the
+real parameter $`s`. The norm
+$`N(s) = \|g(s)\|_{q(s)} = \left(\sum_x \mu\{x\}\, g(s, x)^{q(s)}\right)^{1 / q(s)}` is then
 differentiable, with
-`N′ = N ^ (1 - q) (q′ / q² · Ent_μ(g ^ q) + ∑ x, μ {x} g x ^ (q - 1) g′ x)`
-(`MeasureTheory.hasDerivAt_lpNorm_ofReal`). Varying the exponent produces the entropy of `g ^ q`,
-and varying the function produces the pairing of its derivative with `g ^ (q - 1)`.
+$`N' = N^{1 - q}\left(\frac{q'}{q^2} \cdot \operatorname{Ent}_\mu(g^q) + \sum_x \mu\{x\}\, g(x)^{q - 1} g'(x)\right)`
+({forward}`MeasureTheory.hasDerivAt_lpNorm_ofReal`). Varying the exponent produces the entropy of
+$`g^q`, and varying the function produces the pairing of its derivative with $`g^{q - 1}`.
 
-This is the computation behind Gross's proof that a logarithmic Sobolev inequality is equivalent
-to hypercontractivity of the associated semigroup: along `s ↦ H_s f` with `q (s) = 1 + e ^ (4 c s)`
-the two terms are compared with each other.
+This is the computation behind Gross's proof that a logarithmic Sobolev inequality is equivalent to
+hypercontractivity of the associated semigroup: along $`s \mapsto H_s f` with
+$`q (s) = 1 + e^{4 c s}` the two terms are compared with each other.
 
 ## References
 
-* L. Gross, *Logarithmic Sobolev inequalities*, American Journal of Mathematics 97 (1975),
+* L. Gross, _Logarithmic Sobolev inequalities_, American Journal of Mathematics 97 (1975),
   1061–1083.
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 8,
-  Section 4, proof of Theorem 24 (the derivative of `F(t) = ‖H_t f‖_{q(t)}`).
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 8,
+  Section 4, proof of Theorem 24 (the derivative of $`F(t) = \|H_t f\|_{q(t)}`).
 -/
 
 public section
@@ -46,11 +50,12 @@ namespace MeasureTheory
 variable {S : Type*} [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S]
   {μ : Measure S} [IsFiniteMeasure μ]
 
-/-- **The derivative of an `Lᵖ` norm along a path.** On a finite space with a finite measure, let
-`g s` be functions and `q s` exponents, differentiable in `s` at `t` with derivatives `g′` and
-`q′`, with `g t` positive and `q t > 0`. Then `N(s) = ‖g s‖_{q s}` has derivative
-`N(t) ^ (1 - q) (q′ / q² · Ent_μ(g ^ q) + ∑ x, μ {x} g x ^ (q - 1) g′ x)` at `t`, where
-`g = g t` and `q = q t`. -/
+/-- *The derivative of an $`L^p` norm along a path.* On a finite space with a finite measure, let
+$`g(s)` be functions and $`q(s)` exponents, differentiable in $`s` at {lean}`t` with derivatives
+$`g'` and $`q'`, with {lean}`g t` positive and {lean}`q t > 0`. Then $`N(s) = \|g s\|_{q s}` has
+derivative
+$`N(t)^{1 - q}\left(\frac{q'}{q^2} \cdot \operatorname{Ent}_\mu(g^q) + \sum_x \mu\{x\}\, g(x)^{q - 1} g'(x)\right)`
+at {lean}`t`, where $`g = g(t)` and $`q = q(t)`. -/
 theorem hasDerivAt_lpNorm_ofReal {g : ℝ → S → ℝ} {g' : S → ℝ} {q : ℝ → ℝ} {q' t : ℝ}
     (hg : ∀ x, HasDerivAt (fun s => g s x) (g' x) t) (hq : HasDerivAt q q' t)
     (hgpos : ∀ x, 0 < g t x) (hqpos : 0 < q t) :

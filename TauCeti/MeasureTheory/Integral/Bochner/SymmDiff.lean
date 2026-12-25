@@ -9,14 +9,16 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Analysis.Normed.Group.Indicator
 
+set_option doc.verso true
+
 /-!
 # Set integrals over sets with a small symmetric difference
 
-The integrals of a function over two measurable sets differ by at most the integral of its norm
-over their symmetric difference. Thus `A ↦ ∫_A f dμ` is Lipschitz for the pseudo-distance
-`(A, B) ↦ ∫⁻_{A ∆ B} ‖f‖ₑ dμ`, which is how setwise limits of integrals are controlled by
-approximating measurable sets. Bounding `‖f‖ₑ` by a density `g` turns this pseudo-distance into
-the measure with density `g` of the symmetric difference.
+The integrals of a function over two measurable sets differ by at most the integral of its norm over
+their symmetric difference. Thus $`A \mapsto \int_A f \, d\mu` is Lipschitz for the pseudo-distance
+$`(A, B) \mapsto \int^{-}_{A \Delta B} \|f\|_e \, d\mu`, which is how setwise limits of integrals
+are controlled by approximating measurable sets. Bounding $`\|f\|_e` by a density $`g` turns this
+pseudo-distance into the measure with density $`g` of the symmetric difference.
 -/
 
 public section
@@ -29,8 +31,8 @@ namespace TauCeti
 variable {α E : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- The integrals of `f` over two measurable sets differ by at most the integral of `‖f‖ₑ` over
-their symmetric difference. -/
+/-- The integrals of {lean}`f` over two measurable sets differ by at most the integral of $`\|f\|_e`
+over their symmetric difference. -/
 theorem edist_setIntegral_le_setLIntegral_symmDiff {f : α → E} {s t : Set α}
     (hs : MeasurableSet s) (ht : MeasurableSet t) (hfs : IntegrableOn f s μ)
     (hft : IntegrableOn f t μ) :
@@ -41,8 +43,8 @@ theorem edist_setIntegral_le_setLIntegral_symmDiff {f : α → E} {s t : Set α}
   refine (eNorm_integral_le_lintegral_eNorm _).trans_eq (lintegral_congr fun x => ?_)
   rw [← apply_indicator_symmDiff eNorm_neg, eNorm_indicator_eq_indicator_eNorm]
 
-/-- If `‖f‖ₑ ≤ g` almost everywhere, then the integrals of `f` over two measurable sets differ by
-at most the measure with density `g` of their symmetric difference. -/
+/-- If $`\|f\|_e \le g` almost everywhere, then the integrals of {lean}`f` over two measurable sets
+differ by at most the measure with density {lean}`g` of their symmetric difference. -/
 theorem edist_setIntegral_le_withDensity_symmDiff {f : α → E} {g : α → ℝ≥0∞} {s t : Set α}
     (hs : MeasurableSet s) (ht : MeasurableSet t) (hfs : IntegrableOn f s μ)
     (hft : IntegrableOn f t μ) (hfg : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ g x) :

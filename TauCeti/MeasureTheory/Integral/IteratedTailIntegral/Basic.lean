@@ -11,48 +11,60 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.LimUnder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated improper tail integrals
 
-For a normed-space-valued function `f : ℝ → E`, its sequence of repeated improper tail integrals
-`TauCeti.iteratedTailIntegral` is defined recursively as a totalized limit by `I_0 = f` and
-`I_{n + 1} x = lim_{R → ∞} ∫ t in x..R, I_n t` (via `Filter.limUnder` and `intervalIntegral`),
-taking fallback values when convergence or local integrability fails or when `E` is incomplete.
-Whereas `TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Oscillatory` treats real-valued
-oscillatory functions `f : ℝ → ℝ` (for which completeness of `ℝ` is automatic) that admit genuine
-repeated conditional integration even when their amplitudes decay too slowly for absolute
-integrability, this file develops the general calculus of `TauCeti.iteratedTailIntegral` for
-normed-space-valued functions `f : ℝ → E` (requiring `[CompleteSpace E]` for differentiation):
+For a normed-space-valued function $`f : \mathbb{R} \to E`, its sequence of repeated improper tail
+integrals {forward}`TauCeti.iteratedTailIntegral` is defined recursively as a totalized limit by
+$`I_0 = f` and $`I_{n + 1}(x) = \lim_{R \to \infty} \int_x^R I_n(t)\,dt` (via
+{name}`Filter.limUnder` and {name}`intervalIntegral`), taking fallback values when convergence or
+local integrability fails or when $`E` is incomplete. Whereas
+{module -checked}`TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Oscillatory` treats
+real-valued oscillatory functions $`f : \mathbb{R} \to \mathbb{R}` (for which completeness of
+$`\mathbb{R}` is automatic) that admit genuine repeated conditional integration even when their
+amplitudes decay too slowly for absolute integrability, this file develops the general calculus of
+{forward}`TauCeti.iteratedTailIntegral` for normed-space-valued functions $`f : \mathbb{R} \to E`
+(requiring {name}`CompleteSpace` on $`E` for differentiation):
 
-* Congruence on rays (`Ici a`, `Ioi a`, and `atTop`), vanishing on `0`, and right translation
-  invariance.
-* Basepoint splitting on `[a, ∞)`, vanishing at `+∞`, continuity on `[a, ∞)`, and local
-  integrability of all higher iterates.
-* Agreement with Bochner tail integrals on `(x, ∞)` when absolutely integrable.
-* One- and two-sided differentiation (`I_{n + 1}' = -I_n`) and higher `iteratedDeriv` formulas.
-* Linearity (`const_smul`, `neg`, `add`, `sub`).
+* Congruence on rays ({forward_lean (ns := TauCeti)}`Set.Ici (a : ℝ)`,
+  {forward_lean (ns := TauCeti)}`Set.Ioi (a : ℝ)`, and {name}`Filter.atTop`), vanishing on $`0`, and
+  right translation invariance.
+* Basepoint splitting on $`[a, \infty)`, vanishing at $`+\infty`, continuity on $`[a, \infty)`, and
+  local integrability of all higher iterates.
+* Agreement with Bochner tail integrals on $`(x, \infty)` when absolutely integrable.
+* One- and two-sided differentiation ($`I_{n + 1}' = -I_n`) and higher {name}`iteratedDeriv`
+  formulas.
+* Linearity ({forward}`TauCeti.iteratedTailIntegral_const_smul`,
+  {forward}`TauCeti.iteratedTailIntegral_neg`,
+  {forward}`TauCeti.iteratedTailIntegral_add`,
+  {forward}`TauCeti.iteratedTailIntegral_sub`).
 
 Single-integral Cauchy representations and exponential evaluations live in
-`TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Evaluation`.
+{module -checked}`TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Evaluation`.
 
 ## Main declarations
 
-* `TauCeti.iteratedTailIntegral`: repeated improper tail integrals `I_n` of `f : ℝ → E`.
-* `TauCeti.iteratedTailIntegral_congr_Ici`, `TauCeti.iteratedTailIntegral_succ_congr_ae`,
-  `TauCeti.iteratedTailIntegral_succ_congr_Ioi`,
-  `TauCeti.iteratedTailIntegral_congr_atTop`: unconditional ray congruence lemmas.
-* `TauCeti.continuousOn_iteratedTailIntegral_succ`,
-  `TauCeti.locallyIntegrableOn_iteratedTailIntegral`,
-  `TauCeti.tendsto_iteratedTailIntegral_succ_atTop`: continuity on `[a, ∞)`, local integrability of
-  higher iterates, and vanishing at `+∞`.
-* `TauCeti.hasStrictDerivAt_iteratedTailIntegral_succ`,
-  `TauCeti.hasDerivWithinAt_iteratedTailIntegral_succ`,
-  `TauCeti.iteratedDeriv_iteratedTailIntegral`: differentiation of iterated tail integrals.
+* {forward}`TauCeti.iteratedTailIntegral`: repeated improper tail integrals $`I_n` of
+  $`f : \mathbb{R} \to E`.
+* {forward}`TauCeti.iteratedTailIntegral_congr_Ici`,
+  {forward}`TauCeti.iteratedTailIntegral_succ_congr_ae`,
+  {forward}`TauCeti.iteratedTailIntegral_succ_congr_Ioi`,
+  {forward}`TauCeti.iteratedTailIntegral_congr_atTop`: unconditional ray congruence lemmas.
+* {forward}`TauCeti.continuousOn_iteratedTailIntegral_succ`,
+  {forward}`TauCeti.locallyIntegrableOn_iteratedTailIntegral`,
+  {forward}`TauCeti.tendsto_iteratedTailIntegral_succ_atTop`: continuity on $`[a, \infty)`, local
+  integrability of higher iterates, and vanishing at $`+\infty`.
+* {forward}`TauCeti.hasStrictDerivAt_iteratedTailIntegral_succ`,
+  {forward}`TauCeti.hasDerivWithinAt_iteratedTailIntegral_succ`,
+  {forward}`TauCeti.iteratedDeriv_iteratedTailIntegral`: differentiation of iterated tail integrals.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974.
 * NIST Digital Library of Mathematical Functions, §9.10(v).
 -/
 
@@ -67,22 +79,27 @@ section Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Iterated improper tail integrals** of `f : ℝ → E`: `iteratedTailIntegral f 0 = f`, and
-`iteratedTailIntegral f (n + 1) x` is the totalized improper integral
-`lim_{R → ∞} ∫ t in x..R, iteratedTailIntegral f n t` defined via `Filter.limUnder atTop`.
+/-- *Iterated improper tail integrals* of $`f : \mathbb{R} \to E`:
+{lean}`iteratedTailIntegral f 0 = f`, and $`\operatorname{iteratedTailIntegral}(f, n + 1, x)` is the
+totalized improper integral
+$`\lim_{R \to \infty} \int_x^R \operatorname{iteratedTailIntegral}(f, n, t)\,dt` defined via
+{lean}`(Filter.limUnder Filter.atTop : (ℝ → E) → E)`.
 
-Because both `Filter.limUnder` and `intervalIntegral` are totalized in Lean, three fallback
-conventions apply when convergence, local integrability, or completeness fails:
-1. If `R ↦ ∫ t in x..R, iteratedTailIntegral f n t` does not converge as `R → ∞`,
-   `Filter.limUnder` returns the junk value `Classical.arbitrary E`
-   (`TauCeti.iteratedTailIntegral_succ_of_not_tendsto`).
-2. If `iteratedTailIntegral f n` is not locally integrable on `[x, ∞)`, Mathlib's
-   `intervalIntegral.integral_undef` returns `0` for all sufficiently large `R`, so the truncated
-   integrals collapse to `0` and `iteratedTailIntegral f (n + 1) x = 0`
-   (`TauCeti.iteratedTailIntegral_succ_of_not_locallyIntegrableOn_Ici`).
-3. If `E` is not complete (`¬ CompleteSpace E`), every Bochner integral collapses to `0`
-   (`integral_of_not_completeSpace`), so `iteratedTailIntegral f (n + 1) x = 0`
-   (`TauCeti.iteratedTailIntegral_succ_of_not_completeSpace`). -/
+Because both {name}`Filter.limUnder` and {name}`intervalIntegral` are totalized in Lean, three
+fallback conventions apply when convergence, local integrability, or completeness fails:
+1. If $`R \mapsto \int_x^R \operatorname{iteratedTailIntegral}(f, n, t)\,dt` does not converge as
+   $`R \to \infty`, {name}`Filter.limUnder` returns the junk value {lean}`Classical.arbitrary E`
+   ({forward}`TauCeti.iteratedTailIntegral_succ_of_not_tendsto`).
+2. If $`\operatorname{iteratedTailIntegral}(f, n)` is not locally integrable on $`[x, \infty)`,
+   Mathlib's {name}`intervalIntegral.integral_undef` returns $`0` for all sufficiently large $`R`,
+   so the truncated integrals collapse to $`0` and
+   $`\operatorname{iteratedTailIntegral}(f, n + 1, x) = 0`
+   ({forward}`TauCeti.iteratedTailIntegral_succ_of_not_locallyIntegrableOn_Ici`).
+3. If {lean}`E` is not complete ({lean}`¬ CompleteSpace E`), every Bochner integral collapses to
+   $`0`
+   ({name (full := MeasureTheory.integral_of_not_completeSpace)}`integral_of_not_completeSpace`), so
+   $`\operatorname{iteratedTailIntegral}(f, n + 1, x) = 0`
+   ({forward}`TauCeti.iteratedTailIntegral_succ_of_not_completeSpace`). -/
 noncomputable def iteratedTailIntegral (f : ℝ → E) : ℕ → ℝ → E
   | 0, x => f x
   | n + 1, x => limUnder atTop fun R : ℝ ↦ ∫ t in x..R, iteratedTailIntegral f n t
@@ -97,36 +114,36 @@ theorem iteratedTailIntegral_succ_apply (f : ℝ → E) (n : ℕ) (x : ℝ) :
 theorem iteratedTailIntegral_one_apply (f : ℝ → E) (x : ℝ) :
     iteratedTailIntegral f 1 x = limUnder atTop fun R : ℝ ↦ ∫ t in x..R, f t := by rfl
 
-/-- Semigroup law for `iteratedTailIntegral`: taking `m + n` repeated tail integrals is taking `m`
-repeated tail integrals of `iteratedTailIntegral f n`. -/
+/-- Semigroup law for {name}`iteratedTailIntegral`: taking $`m + n` repeated tail integrals is
+taking {lean}`m` repeated tail integrals of {lean}`iteratedTailIntegral f n`. -/
 theorem iteratedTailIntegral_add_right (f : ℝ → E) (m n : ℕ) :
     iteratedTailIntegral f (m + n) = iteratedTailIntegral (iteratedTailIntegral f n) m := by
   induction m with
   | zero => simp
   | succ m ih => ext x; simp [Nat.succ_add, iteratedTailIntegral_succ_apply, ih]
 
-/-- Taking `n + 1` repeated tail integrals is taking one tail integral of
-`iteratedTailIntegral f n`. -/
+/-- Taking $`n + 1` repeated tail integrals is taking one tail integral of
+{lean}`iteratedTailIntegral f n`. -/
 theorem iteratedTailIntegral_succ (f : ℝ → E) (n : ℕ) :
     iteratedTailIntegral f (n + 1) = iteratedTailIntegral (iteratedTailIntegral f n) 1 := by
   simpa [Nat.add_comm] using iteratedTailIntegral_add_right f 1 n
 
-/-- Taking `n + 1` repeated tail integrals is taking `n` repeated tail integrals of the first tail
-integral `iteratedTailIntegral f 1`. -/
+/-- Taking $`n + 1` repeated tail integrals is taking {lean}`n` repeated tail integrals of the first
+tail integral {lean}`iteratedTailIntegral f 1`. -/
 theorem iteratedTailIntegral_succ' (f : ℝ → E) (n : ℕ) :
     iteratedTailIntegral f (n + 1) = iteratedTailIntegral (iteratedTailIntegral f 1) n :=
   iteratedTailIntegral_add_right f n 1
 
-/-- If the truncated integrals `∫ t in x..R, iteratedTailIntegral f n t` tend to `L` as `R → ∞`,
-then `iteratedTailIntegral f (n + 1) x = L`. -/
+/-- If the truncated integrals $`\int_x^R \operatorname{iteratedTailIntegral}(f, n, t)\,dt` tend to
+{lean}`L` as $`R \to \infty`, then {lean}`iteratedTailIntegral f (n + 1) x = L`. -/
 theorem iteratedTailIntegral_succ_eq_of_tendsto {f : ℝ → E} {n : ℕ} {x : ℝ} {L : E}
     (h : Tendsto (fun R : ℝ ↦ ∫ t in x..R, iteratedTailIntegral f n t) atTop (𝓝 L)) :
     iteratedTailIntegral f (n + 1) x = L := by
   rw [iteratedTailIntegral_succ_apply]
   exact h.limUnder_eq
 
-/-- If the truncated integrals `∫ t in x..R, f t` tend to `L` as `R → ∞`, then
-`iteratedTailIntegral f 1 x = L`. -/
+/-- If the truncated integrals $`\int_x^R f(t)\,dt` tend to {lean}`L` as $`R \to \infty`, then
+{lean}`iteratedTailIntegral f 1 x = L`. -/
 theorem iteratedTailIntegral_one_eq_of_tendsto {f : ℝ → E} {x : ℝ} {L : E}
     (h : Tendsto (fun R : ℝ ↦ ∫ t in x..R, f t) atTop (𝓝 L)) :
     iteratedTailIntegral f 1 x = L :=
@@ -141,18 +158,19 @@ theorem iteratedTailIntegral_zero_fun (n : ℕ) : iteratedTailIntegral (0 : ℝ 
     ext x
     exact iteratedTailIntegral_succ_eq_of_tendsto (by simp [ih])
 
-/-- If the truncated integrals `R ↦ ∫ t in x..R, iteratedTailIntegral f n t` do not converge as
-`R → ∞`, then `iteratedTailIntegral f (n + 1) x` takes the `Filter.limUnder` fallback value
-`Classical.arbitrary E`. -/
+/-- If the truncated integrals
+$`R \mapsto \int_x^R \operatorname{iteratedTailIntegral}(f, n, t)\,dt` do not converge as
+$`R \to \infty`, then {lean}`iteratedTailIntegral f (n + 1) x` takes the {name}`Filter.limUnder`
+fallback value {lean}`Classical.arbitrary E`. -/
 theorem iteratedTailIntegral_succ_of_not_tendsto {f : ℝ → E} {n : ℕ} {x : ℝ}
     (h : ¬ ∃ L : E, Tendsto (fun R : ℝ ↦ ∫ t in x..R, iteratedTailIntegral f n t) atTop (𝓝 L)) :
     iteratedTailIntegral f (n + 1) x = Classical.arbitrary E := by
   rw [iteratedTailIntegral_succ_apply]
   exact limUnder_of_not_tendsto h
 
-/-- If `iteratedTailIntegral f n` is not locally integrable on `[x, ∞)`, then the truncated
-integrals collapse to `0` for large `R` by `intervalIntegral.integral_undef`, so
-`iteratedTailIntegral f (n + 1) x = 0`. -/
+/-- If {lean}`iteratedTailIntegral f n` is not locally integrable on $`[x, \infty)`, then the
+truncated integrals collapse to $`0` for large $`R` by {name}`intervalIntegral.integral_undef`, so
+{lean}`iteratedTailIntegral f (n + 1) x = 0`. -/
 theorem iteratedTailIntegral_succ_of_not_locallyIntegrableOn_Ici {f : ℝ → E} {n : ℕ} {x : ℝ}
     (hnot : ¬ LocallyIntegrableOn (iteratedTailIntegral f n) (Ici x)) :
     iteratedTailIntegral f (n + 1) x = 0 :=
@@ -160,14 +178,15 @@ theorem iteratedTailIntegral_succ_of_not_locallyIntegrableOn_Ici {f : ℝ → E}
     (tendsto_intervalIntegral_zero_of_not_locallyIntegrableOn_Ici hnot)
 
 /-- In an incomplete normed space, every Bochner integral vanishes, so every positive-order
-`iteratedTailIntegral` is identically `0`. -/
+{name}`iteratedTailIntegral` is identically $`0`. -/
 theorem iteratedTailIntegral_succ_of_not_completeSpace (hE : ¬ CompleteSpace E) (f : ℝ → E)
     (n : ℕ) (x : ℝ) : iteratedTailIntegral f (n + 1) x = 0 := by
   refine iteratedTailIntegral_succ_eq_of_tendsto ?_
   simp_rw [intervalIntegral, integral_of_not_completeSpace hE, sub_zero]
   exact tendsto_const_nhds
 
-/-- Translating the argument of `f` by `c` translates every `iteratedTailIntegral` by `c`. -/
+/-- Translating the argument of {lean}`f` by {lean}`c` translates every {name}`iteratedTailIntegral`
+by {lean}`c`. -/
 @[simp]
 theorem iteratedTailIntegral_comp_add_right (f : ℝ → E) (c : ℝ) (n : ℕ) (x : ℝ) :
     iteratedTailIntegral (fun t ↦ f (t + c)) n x = iteratedTailIntegral f n (x + c) := by
@@ -178,7 +197,8 @@ theorem iteratedTailIntegral_comp_add_right (f : ℝ → E) (c : ℝ) (n : ℕ) 
     rw [← Function.comp_def (fun R ↦ ∫ t in x + c..R, iteratedTailIntegral f n t) (· + c),
       limUnder_comp, Filter.map_add_atTop_eq]
 
-/-- Two functions agreeing on `[a, ∞)` have identical `iteratedTailIntegral` on `[a, ∞)`. -/
+/-- Two functions agreeing on $`[a, \infty)` have identical {name}`iteratedTailIntegral` on
+$`[a, \infty)`. -/
 theorem iteratedTailIntegral_congr_Ici {f g : ℝ → E} {a : ℝ} (h : EqOn f g (Ici a)) (n : ℕ) :
     EqOn (iteratedTailIntegral f n) (iteratedTailIntegral g n) (Ici a) := by
   induction n with
@@ -191,8 +211,8 @@ theorem iteratedTailIntegral_congr_Ici {f g : ℝ → E} {a : ℝ} (h : EqOn f g
     exact intervalIntegral.integral_congr fun _ ht ↦
       ih (ordConnected_Ici.uIcc_subset hx (hx.trans hR) ht)
 
-/-- Two functions agreeing almost everywhere on `(a, ∞)` have identical positive-order
-`iteratedTailIntegral` on `[a, ∞)` (including at the endpoint `a`). -/
+/-- Two functions agreeing almost everywhere on $`(a, \infty)` have identical positive-order
+{name}`iteratedTailIntegral` on $`[a, \infty)` (including at the endpoint {lean}`a`). -/
 theorem iteratedTailIntegral_succ_congr_ae {f g : ℝ → E} {a : ℝ}
     (h : f =ᵐ[volume.restrict (Ioi a)] g) (n : ℕ) :
     EqOn (iteratedTailIntegral f (n + 1)) (iteratedTailIntegral g (n + 1)) (Ici a) := by
@@ -207,32 +227,34 @@ theorem iteratedTailIntegral_succ_congr_ae {f g : ℝ → E} {a : ℝ}
   rw [iteratedTailIntegral_succ' f, iteratedTailIntegral_succ' g]
   exact iteratedTailIntegral_congr_Ici h1 n
 
-/-- Two functions agreeing on `(a, ∞)` have identical positive-order `iteratedTailIntegral` on
-`[a, ∞)` (including at the endpoint `a`). -/
+/-- Two functions agreeing on $`(a, \infty)` have identical positive-order
+{name}`iteratedTailIntegral` on $`[a, \infty)` (including at the endpoint {lean}`a`). -/
 theorem iteratedTailIntegral_succ_congr_Ioi {f g : ℝ → E} {a : ℝ} (h : EqOn f g (Ioi a)) (n : ℕ) :
     EqOn (iteratedTailIntegral f (n + 1)) (iteratedTailIntegral g (n + 1)) (Ici a) :=
   iteratedTailIntegral_succ_congr_ae (ae_restrict_of_forall_mem measurableSet_Ioi h) n
 
-/-- Two functions agreeing eventually at `+∞` have eventually equal `iteratedTailIntegral` at `+∞`.
+/-- Two functions agreeing eventually at $`+\infty` have eventually equal
+{name}`iteratedTailIntegral` at $`+\infty`.
 -/
 theorem iteratedTailIntegral_congr_atTop {f g : ℝ → E} (h : f =ᶠ[atTop] g) (n : ℕ) :
     iteratedTailIntegral f n =ᶠ[atTop] iteratedTailIntegral g n := by
   obtain ⟨a, ha⟩ := eventually_atTop.mp h
   exact eventually_atTop.mpr ⟨a, iteratedTailIntegral_congr_Ici ha n⟩
 
-/-- If `iteratedTailIntegral f n` is locally integrable on `[a, ∞)` and its improper integral from
-a basepoint `b ≥ a` converges to `L`, then `iteratedTailIntegral f (n + 1) x` for `x ≥ a` is
-obtained from `L` by subtracting the finite integral over `b..x`. -/
+/-- If {lean}`iteratedTailIntegral f n` is locally integrable on $`[a, \infty)` and its improper
+integral from a basepoint $`b \ge a` converges to {lean}`L`, then
+{lean}`iteratedTailIntegral f (n + 1) x` for $`x \ge a` is obtained from {lean}`L` by subtracting
+the finite integral over $`[b, x]`. -/
 theorem iteratedTailIntegral_succ_eq_sub_intervalIntegral {f : ℝ → E} {n : ℕ} {a b x : ℝ} {L : E}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a)) (hb : a ≤ b) (hx : a ≤ x)
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in b..R, iteratedTailIntegral f n t) atTop (𝓝 L)) :
     iteratedTailIntegral f (n + 1) x = L - ∫ t in b..x, iteratedTailIntegral f n t :=
   iteratedTailIntegral_succ_eq_of_tendsto (hloc.tendsto_intervalIntegral_sub hb hx hconv)
 
-/-- If `iteratedTailIntegral f n` is locally integrable on `[a, ∞)` and its improper integral from
-a basepoint `b ≥ a` converges to `L`, then subtracting `iteratedTailIntegral f (n + 1) y` from
-`iteratedTailIntegral f (n + 1) x` recovers `∫ t in x..y, iteratedTailIntegral f n t` for any
-`x, y ≥ a`. -/
+/-- If {lean}`iteratedTailIntegral f n` is locally integrable on $`[a, \infty)` and its improper
+integral from a basepoint $`b \ge a` converges to {lean}`L`, then subtracting
+{lean}`iteratedTailIntegral f (n + 1) y` from {lean}`iteratedTailIntegral f (n + 1) x` recovers
+{lean}`∫ t in x..y, iteratedTailIntegral f n t` for any $`x, y \ge a`. -/
 theorem iteratedTailIntegral_succ_sub_eq_intervalIntegral {f : ℝ → E} {n : ℕ} {a b x y : ℝ} {L : E}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a)) (hb : a ≤ b) (hx : a ≤ x)
     (hy : a ≤ y)
@@ -247,9 +269,9 @@ theorem iteratedTailIntegral_succ_sub_eq_intervalIntegral {f : ℝ → E} {n : �
       (hloc.intervalIntegrable (ordConnected_Ici.uIcc_subset hx hy)),
     add_sub_cancel_left]
 
-/-- If `f` is locally integrable on `[a, ∞)` and its improper integral from a basepoint `b ≥ a`
-converges to `L`, then subtracting `iteratedTailIntegral f 1 y` from `iteratedTailIntegral f 1 x`
-recovers `∫ t in x..y, f t` for any `x, y ≥ a`. -/
+/-- If {lean}`f` is locally integrable on $`[a, \infty)` and its improper integral from a basepoint
+$`b \ge a` converges to {lean}`L`, then subtracting {lean}`iteratedTailIntegral f 1 y` from
+{lean}`iteratedTailIntegral f 1 x` recovers {lean}`∫ t in x..y, f t` for any $`x, y \ge a`. -/
 theorem iteratedTailIntegral_one_sub_eq_intervalIntegral {f : ℝ → E} {a b x y : ℝ} {L : E}
     (hloc : LocallyIntegrableOn f (Ici a)) (hb : a ≤ b) (hx : a ≤ x) (hy : a ≤ y)
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in b..R, f t) atTop (𝓝 L)) :
@@ -259,9 +281,9 @@ theorem iteratedTailIntegral_one_sub_eq_intervalIntegral {f : ℝ → E} {a b x 
       (by simpa only [iteratedTailIntegral_zero] using hloc) hb hx hy
       (by simpa only [iteratedTailIntegral_zero] using hconv)
 
-/-- If `iteratedTailIntegral f n` is locally integrable on `[a, ∞)` and its truncated integrals
-`R ↦ ∫ t in a..R, iteratedTailIntegral f n t` converge as `R → ∞`, then
-`iteratedTailIntegral f (n + 1)` vanishes at `+∞`. -/
+/-- If {lean}`iteratedTailIntegral f n` is locally integrable on $`[a, \infty)` and its truncated
+integrals {lean}`fun R : ℝ ↦ ∫ t in a..R, iteratedTailIntegral f n t` converge as $`R \to \infty`,
+then {lean}`iteratedTailIntegral f (n + 1)` vanishes at $`+\infty`. -/
 theorem tendsto_iteratedTailIntegral_succ_atTop {f : ℝ → E} {n : ℕ} {a : ℝ} {L : E}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a))
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L)) :
@@ -272,9 +294,9 @@ theorem tendsto_iteratedTailIntegral_succ_atTop {f : ℝ → E} {n : ℕ} {a : �
   filter_upwards [eventually_ge_atTop a] with x hx using
     (iteratedTailIntegral_succ_eq_sub_intervalIntegral hloc le_rfl hx hconv).symm
 
-/-- If `f` is locally integrable on `[a, ∞)` and its truncated integrals `R ↦ ∫ t in a..R, f t`
-converge as `R → ∞`, then the first improper tail integral `iteratedTailIntegral f 1` vanishes at
-`+∞`. -/
+/-- If {lean}`f` is locally integrable on $`[a, \infty)` and its truncated integrals
+{lean}`fun R : ℝ ↦ ∫ t in a..R, f t` converge as $`R \to \infty`, then the first improper tail
+integral {lean}`iteratedTailIntegral f 1` vanishes at $`+\infty`. -/
 theorem tendsto_iteratedTailIntegral_one_atTop {f : ℝ → E} {a : ℝ} {L : E}
     (hloc : LocallyIntegrableOn f (Ici a))
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in a..R, f t) atTop (𝓝 L)) :
@@ -283,9 +305,10 @@ theorem tendsto_iteratedTailIntegral_one_atTop {f : ℝ → E} {a : ℝ} {L : E}
     (by simpa only [iteratedTailIntegral_zero] using hloc)
     (by simpa only [iteratedTailIntegral_zero] using hconv)
 
-/-- If `iteratedTailIntegral f n` is locally integrable on `[a, ∞)`, then
-`iteratedTailIntegral f (n + 1)` is continuous on `[a, ∞)`. (If the improper integral diverges,
-`iteratedTailIntegral f (n + 1)` is constant on `[a, ∞)` by `Filter.limUnder_of_not_tendsto`.) -/
+/-- If {lean}`iteratedTailIntegral f n` is locally integrable on $`[a, \infty)`, then
+{lean}`iteratedTailIntegral f (n + 1)` is continuous on $`[a, \infty)`. (If the improper integral
+diverges, {lean}`iteratedTailIntegral f (n + 1)` is constant on $`[a, \infty)` by
+{name (scope := "Mathlib.Topology.Basic")}`Filter.limUnder_of_not_tendsto`.) -/
 theorem continuousOn_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a : ℝ}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a)) :
     ContinuousOn (iteratedTailIntegral f (n + 1)) (Ici a) := by
@@ -305,16 +328,16 @@ theorem continuousOn_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a : �
       hconv ⟨L - ∫ t in x..a, iteratedTailIntegral f n t,
         hloc.tendsto_intervalIntegral_sub hx le_rfl hL⟩
 
-/-- If `f` is locally integrable on `[a, ∞)`, then `iteratedTailIntegral f 1` is continuous on
-`[a, ∞)`. -/
+/-- If {lean}`f` is locally integrable on $`[a, \infty)`, then {lean}`iteratedTailIntegral f 1` is
+continuous on $`[a, \infty)`. -/
 theorem continuousOn_iteratedTailIntegral_one {f : ℝ → E} {a : ℝ}
     (hloc : LocallyIntegrableOn f (Ici a)) :
     ContinuousOn (iteratedTailIntegral f 1) (Ici a) :=
   continuousOn_iteratedTailIntegral_succ (n := 0)
     (by simpa only [iteratedTailIntegral_zero] using hloc)
 
-/-- If `f` is locally integrable on `[a, ∞)`, then every `iteratedTailIntegral f n` is locally
-integrable on `[a, ∞)`. -/
+/-- If {lean}`f` is locally integrable on $`[a, \infty)`, then every
+{lean}`iteratedTailIntegral f n` is locally integrable on $`[a, \infty)`. -/
 theorem locallyIntegrableOn_iteratedTailIntegral {f : ℝ → E} {a : ℝ}
     (hloc : LocallyIntegrableOn f (Ici a)) (n : ℕ) :
     LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a) := by
@@ -323,16 +346,16 @@ theorem locallyIntegrableOn_iteratedTailIntegral {f : ℝ → E} {a : ℝ}
   | succ n ih =>
     exact (continuousOn_iteratedTailIntegral_succ ih).locallyIntegrableOn measurableSet_Ici
 
-/-- When `iteratedTailIntegral f n` is Bochner integrable on `(x, ∞)`, its improper integral from
-`x` converges to `∫ t in Ioi x, iteratedTailIntegral f n t`, so `iteratedTailIntegral f (n + 1) x`
-agrees with the Bochner tail integral. -/
+/-- When {lean}`iteratedTailIntegral f n` is Bochner integrable on $`(x, \infty)`, its improper
+integral from {lean}`x` converges to {lean}`∫ t in Ioi x, iteratedTailIntegral f n t`, so
+{lean}`iteratedTailIntegral f (n + 1) x` agrees with the Bochner tail integral. -/
 theorem iteratedTailIntegral_succ_eq_integral_Ioi {f : ℝ → E} {n : ℕ} {x : ℝ}
     (hint : IntegrableOn (iteratedTailIntegral f n) (Ioi x)) :
     iteratedTailIntegral f (n + 1) x = ∫ t in Ioi x, iteratedTailIntegral f n t :=
   iteratedTailIntegral_succ_eq_of_tendsto (intervalIntegral_tendsto_integral_Ioi x hint tendsto_id)
 
-/-- When `f` is Bochner integrable on `(x, ∞)`, `iteratedTailIntegral f 1 x` equals the Bochner
-tail integral `∫ t in Ioi x, f t`. -/
+/-- When {lean}`f` is Bochner integrable on $`(x, \infty)`, {lean}`iteratedTailIntegral f 1 x`
+equals the Bochner tail integral {lean}`∫ t in Ioi x, f t`. -/
 theorem iteratedTailIntegral_one_eq_integral_Ioi {f : ℝ → E} {x : ℝ}
     (hint : IntegrableOn f (Ioi x)) :
     iteratedTailIntegral f 1 x = ∫ t in Ioi x, f t := by
@@ -344,11 +367,12 @@ section Complete
 
 variable [CompleteSpace E]
 
-/-- In a real Banach space `E` (`[CompleteSpace E]`), when `iteratedTailIntegral f n` is locally
-integrable on `[a, ∞)`, its improper integral from `a` converges
-(`Tendsto (fun R ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L)`), and
-`iteratedTailIntegral f n` is continuous at an interior point `x > a`, the next tail integral
-`iteratedTailIntegral f (n + 1)` has strict derivative `-iteratedTailIntegral f n x` at `x`. -/
+/-- In a real Banach space {lean}`E` ({lean}`[CompleteSpace E]`), when
+{lean}`iteratedTailIntegral f n` is locally integrable on $`[a, \infty)`, its improper integral from
+{lean}`a` converges ({lean}`Tendsto (fun R ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L)`),
+and {lean}`iteratedTailIntegral f n` is continuous at an interior point $`x > a`, the next tail
+integral {lean}`iteratedTailIntegral f (n + 1)` has strict derivative
+{lean}`-iteratedTailIntegral f n x` at {lean}`x`. -/
 theorem hasStrictDerivAt_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a x : ℝ} {L : E}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a))
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L))
@@ -362,10 +386,11 @@ theorem hasStrictDerivAt_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a 
   filter_upwards [Ioi_mem_nhds hx] with _ hu using
     (iteratedTailIntegral_succ_eq_sub_intervalIntegral hloc le_rfl hu.le hconv).symm
 
-/-- In a real Banach space `E` (`[CompleteSpace E]`), under the same local integrability on `[a, ∞)`
-and convergence from `a` hypotheses as `hasStrictDerivAt_iteratedTailIntegral_succ`, at an interior
-point `x > a` where `iteratedTailIntegral f n` is continuous, the next tail integral
-`iteratedTailIntegral f (n + 1)` has derivative `-iteratedTailIntegral f n x`. -/
+/-- In a real Banach space {lean}`E` ({lean}`[CompleteSpace E]`), under the same local integrability
+on $`[a, \infty)` and convergence from {lean}`a` hypotheses as
+{name}`hasStrictDerivAt_iteratedTailIntegral_succ`, at an interior point $`x > a` where
+{lean}`iteratedTailIntegral f n` is continuous, the next tail integral
+{lean}`iteratedTailIntegral f (n + 1)` has derivative {lean}`-iteratedTailIntegral f n x`. -/
 theorem hasDerivAt_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a x : ℝ} {L : E}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a))
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L))
@@ -373,10 +398,11 @@ theorem hasDerivAt_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a x : �
     HasDerivAt (iteratedTailIntegral f (n + 1)) (-iteratedTailIntegral f n x) x :=
   (hasStrictDerivAt_iteratedTailIntegral_succ hloc hconv hcont hx).hasDerivAt
 
-/-- In a real Banach space `E` (`[CompleteSpace E]`), under the same local integrability on `[a, ∞)`
-and convergence from `a` hypotheses as `hasStrictDerivAt_iteratedTailIntegral_succ`,
-`deriv (iteratedTailIntegral f (n + 1)) x = -iteratedTailIntegral f n x` at an interior continuity
-point `x > a`. -/
+/-- In a real Banach space {lean}`E` ({lean}`[CompleteSpace E]`), under the same local integrability
+on $`[a, \infty)` and convergence from {lean}`a` hypotheses as
+{name}`hasStrictDerivAt_iteratedTailIntegral_succ`,
+{lean}`deriv (iteratedTailIntegral f (n + 1)) x = -iteratedTailIntegral f n x` at an interior
+continuity point $`x > a`. -/
 theorem deriv_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a x : ℝ} {L : E}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a))
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L))
@@ -384,12 +410,12 @@ theorem deriv_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a x : ℝ} {L
     deriv (iteratedTailIntegral f (n + 1)) x = -iteratedTailIntegral f n x :=
   (hasDerivAt_iteratedTailIntegral_succ hloc hconv hcont hx).deriv
 
-/-- In a real Banach space `E` (`[CompleteSpace E]`), when `iteratedTailIntegral f n` is locally
-integrable on `[a, ∞)`, its improper integral from `a` converges
-(`Tendsto (fun R ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L)`), and
-`iteratedTailIntegral f n` is continuous within `[a, ∞)` at `x ≥ a` (including at the endpoint
-`x = a`), `iteratedTailIntegral f (n + 1)` has derivative within `[a, ∞)` equal to
-`-iteratedTailIntegral f n x`. -/
+/-- In a real Banach space {lean}`E` ({lean}`[CompleteSpace E]`), when
+{lean}`iteratedTailIntegral f n` is locally integrable on $`[a, \infty)`, its improper integral from
+{lean}`a` converges ({lean}`Tendsto (fun R ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L)`),
+and {lean}`iteratedTailIntegral f n` is continuous within $`[a, \infty)` at $`x \ge a` (including at
+the endpoint $`x = a`), {lean}`iteratedTailIntegral f (n + 1)` has derivative within $`[a, \infty)`
+equal to {lean}`-iteratedTailIntegral f n x`. -/
 theorem hasDerivWithinAt_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a x : ℝ} {L : E}
     (hloc : LocallyIntegrableOn (iteratedTailIntegral f n) (Ici a))
     (hconv : Tendsto (fun R : ℝ ↦ ∫ t in a..R, iteratedTailIntegral f n t) atTop (𝓝 L))
@@ -407,12 +433,13 @@ theorem hasDerivWithinAt_iteratedTailIntegral_succ {f : ℝ → E} {n : ℕ} {a 
   · exact (hasDerivAt_iteratedTailIntegral_succ hloc hconv
       (hcont.continuousAt (Ici_mem_nhds hlt)) hlt).hasDerivWithinAt
 
-/-- Higher iterated derivatives of `iteratedTailIntegral f n` at an interior point `x > a` in a
-real Banach space `E` (`[CompleteSpace E]`): when `f` is locally integrable on `[a, ∞)`, continuous
-at `x` if `k = n ≠ 0`, and the truncated integrals of `iteratedTailIntegral f m` converge at `a`
-for `n - k ≤ m < n` (equivalently, the improper tail integrals of orders `m + 1` converge at `a`),
-`iteratedDeriv k (iteratedTailIntegral f n) x = (-1) ^ k • iteratedTailIntegral f (n - k) x` for
-`k ≤ n`. -/
+/-- Higher iterated derivatives of {lean}`iteratedTailIntegral f n` at an interior point $`x > a` in
+a real Banach space {lean}`E` ({lean}`[CompleteSpace E]`): when {lean}`f` is locally integrable on
+$`[a, \infty)`, continuous at {lean}`x` if $`k = n \ne 0`, and the truncated integrals of
+$`\operatorname{iteratedTailIntegral}(f, m)` converge at {lean}`a` for $`n - k \le m < n`
+(equivalently, the improper tail integrals of orders $`m + 1` converge at {lean}`a`),
+{lean}`iteratedDeriv k (iteratedTailIntegral f n) x = (-1) ^ k • iteratedTailIntegral f (n - k) x`
+for $`k \le n`. -/
 theorem iteratedDeriv_iteratedTailIntegral {f : ℝ → E} {n k : ℕ} {a x : ℝ}
     (hf_loc : LocallyIntegrableOn f (Ici a))
     (hcont : k = n → k ≠ 0 → ContinuousAt f x)
@@ -452,9 +479,10 @@ theorem iteratedDeriv_iteratedTailIntegral {f : ℝ → E} {n k : ℕ} {a x : �
 
 end Complete
 
-/-- Scalar multiplication commutes with `iteratedTailIntegral` on `[a, ∞)` when `f` is locally
-integrable on `[a, ∞)` (for `n > 0`) and the truncated integrals of `iteratedTailIntegral f m`
-for `m < n` (equivalently, the tail integrals of orders `1 ≤ m + 1 ≤ n`) converge at `a`. -/
+/-- Scalar multiplication commutes with {name}`iteratedTailIntegral` on $`[a, \infty)` when
+{lean}`f` is locally integrable on $`[a, \infty)` (for $`n > 0`) and the truncated integrals of
+$`\operatorname{iteratedTailIntegral}(f, m)` for $`m < n` (equivalently, the tail integrals of
+orders $`1 \le m + 1 \le n`) converge at {lean}`a`. -/
 theorem iteratedTailIntegral_const_smul {R : Type*} [NormedRing R] [Module R E] [IsBoundedSMul R E]
     [SMulCommClass ℝ R E] {f : ℝ → E} {n : ℕ} {a x : ℝ} (c : R)
     (hloc : 0 < n → LocallyIntegrableOn f (Ici a))
@@ -480,9 +508,9 @@ theorem iteratedTailIntegral_const_smul {R : Type*} [NormedRing R] [Module R E] 
     rw [iteratedTailIntegral_succ_eq_of_tendsto ((htend.const_smul c).congr' hcongr.symm),
       iteratedTailIntegral_succ_eq_of_tendsto htend]
 
-/-- Negation commutes with `iteratedTailIntegral` on `[a, ∞)` when `f` is locally integrable on
-`[a, ∞)` (for `n > 0`) and the truncated integrals of `iteratedTailIntegral f m` for `m < n`
-converge at `a`. -/
+/-- Negation commutes with {name}`iteratedTailIntegral` on $`[a, \infty)` when {lean}`f` is locally
+integrable on $`[a, \infty)` (for $`n > 0`) and the truncated integrals of
+$`\operatorname{iteratedTailIntegral}(f, m)` for $`m < n` converge at {lean}`a`. -/
 theorem iteratedTailIntegral_neg {f : ℝ → E} {n : ℕ} {a x : ℝ}
     (hloc : 0 < n → LocallyIntegrableOn f (Ici a))
     (hconv : ∀ m < n, ∃ L,
@@ -492,9 +520,10 @@ theorem iteratedTailIntegral_neg {f : ℝ → E} {n : ℕ} {a x : ℝ}
   have hneg : (-f) = fun t ↦ (-1 : ℝ) • f t := by ext; simp
   rw [hneg, iteratedTailIntegral_const_smul (-1 : ℝ) hloc hconv hx, neg_one_smul]
 
-/-- Addition commutes with `iteratedTailIntegral` on `[a, ∞)` when `f` and `g` are locally
-integrable on `[a, ∞)` (for `n > 0`) and the truncated integrals of `iteratedTailIntegral f m`
-and `iteratedTailIntegral g m` for `m < n` converge at `a`. -/
+/-- Addition commutes with {name}`iteratedTailIntegral` on $`[a, \infty)` when {lean}`f` and
+{lean}`g` are locally integrable on $`[a, \infty)` (for $`n > 0`) and the truncated integrals of
+$`\operatorname{iteratedTailIntegral}(f, m)` and $`\operatorname{iteratedTailIntegral}(g, m)` for
+$`m < n` converge at {lean}`a`. -/
 theorem iteratedTailIntegral_add {f g : ℝ → E} {n : ℕ} {a x : ℝ}
     (hloc_f : 0 < n → LocallyIntegrableOn f (Ici a))
     (hconv_f : ∀ m < n, ∃ L,
@@ -530,9 +559,10 @@ theorem iteratedTailIntegral_add {f g : ℝ → E} {n : ℕ} {a x : ℝ}
     rw [iteratedTailIntegral_succ_eq_of_tendsto ((htf.add htg).congr' hcongr.symm),
       iteratedTailIntegral_succ_eq_of_tendsto htf, iteratedTailIntegral_succ_eq_of_tendsto htg]
 
-/-- Subtraction commutes with `iteratedTailIntegral` on `[a, ∞)` when `f` and `g` are locally
-integrable on `[a, ∞)` (for `n > 0`) and the truncated integrals of `iteratedTailIntegral f m`
-and `iteratedTailIntegral g m` for `m < n` converge at `a`. -/
+/-- Subtraction commutes with {name}`iteratedTailIntegral` on $`[a, \infty)` when {lean}`f` and
+{lean}`g` are locally integrable on $`[a, \infty)` (for $`n > 0`) and the truncated integrals of
+$`\operatorname{iteratedTailIntegral}(f, m)` and $`\operatorname{iteratedTailIntegral}(g, m)` for
+$`m < n` converge at {lean}`a`. -/
 theorem iteratedTailIntegral_sub {f g : ℝ → E} {n : ℕ} {a x : ℝ}
     (hloc_f : 0 < n → LocallyIntegrableOn f (Ici a))
     (hconv_f : ∀ m < n, ∃ L,

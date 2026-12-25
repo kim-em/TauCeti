@@ -13,107 +13,115 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The John–Nirenberg inequality
 
-Let `Q₀` be a dyadic cube in `ℝⁿ = ι → ℝ` for a finite type `ι`, and let `f : ℝⁿ → E` be
-integrable on `Q₀` for an additive Haar measure `μ`, with **dyadic mean oscillation** at most `M`
-on `Q₀`: for every dyadic cube
-`Q ⊆ Q₀`,
+Let $`Q_0` be a dyadic cube in $`\mathbb{R}^n = \iota \to \mathbb{R}` for a finite type $`\iota`,
+and let $`f : \mathbb{R}^n \to E` be integrable on $`Q_0` for an additive Haar measure $`\mu`, with
+*dyadic mean oscillation* at most $`M` on $`Q_0`: for every dyadic cube $`Q \subseteq Q_0`,
 
-`⨍_Q ‖f - f_Q‖ ≤ M`, where `f_Q = ⨍_Q f`.
+$`\frac{1}{|Q|} \int_Q \|f - f_Q\| \le M`, where $`f_Q = \frac{1}{|Q|} \int_Q f`.
 
-The **John–Nirenberg inequality** says that `f` then deviates from its average exponentially
+The *John–Nirenberg inequality* says that $`f` then deviates from its average exponentially
 rarely:
 
-`|{x ∈ Q₀ : ‖f x - f_{Q₀}‖ > s}| ≤ 2 exp (-(log 2) s / (2ⁿ⁺¹ M)) |Q₀|`
+$`|\{x \in Q_0 : \|f(x) - f_{Q_0}\| > s\}| \le 2 \exp(-(\log 2) s / (2^{n+1} M)) |Q_0|`
 
-for every `s` (`TauCeti.measure_lt_norm_sub_setAverage_le`). Consequently `exp (σ ‖f - f_{Q₀}‖)`
-is integrable on `Q₀`, with average bounded in terms of `σ M` and `n` alone, whenever
-`exp (2ⁿ⁺¹ σ M) < 2` (`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_le`). So a function of
-bounded mean oscillation is exponentially integrable, far beyond the `L¹` control its definition
-provides. This is what lets Moser's proof of the Harnack inequality cross from bounds on negative
-powers of a positive supersolution to bounds on positive powers: the logarithm of such a
-supersolution has bounded mean oscillation.
+for every $`s` ({forward}`TauCeti.measure_lt_norm_sub_setAverage_le`). Consequently
+$`\exp (\sigma \|f - f_{Q_0}\|)` is integrable on $`Q_0`, with average bounded in terms of
+$`\sigma M` and $`n` alone, whenever $`\exp(2^{n+1} \sigma M) < 2`
+({forward}`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_le`). So a function of bounded mean
+oscillation is exponentially integrable, far beyond the $`L^1` control its definition provides. This
+is what lets Moser's proof of the Harnack inequality cross from bounds on negative powers of a
+positive supersolution to bounds on positive powers: the logarithm of such a supersolution has
+bounded mean oscillation.
 
-Both statements hold on every cube, not only on dyadic ones. In the sup norm of `ι → ℝ`, for
-`r ≥ 0` the cube `∏ᵢ [cᵢ - r, cᵢ + r]` is the closed ball `closedBall c r`. If `f` has mean
-oscillation at most `M` on every closed ball inside it, then the same two bounds hold for any
-additive Haar measure on `closedBall c r`
-(`TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`,
-`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_closedBall_le`). For `0 < r` this follows from
-the dyadic case by the affine change of variables carrying the unit dyadic cube onto
-`closedBall c r`, which rescales Lebesgue measure by a constant and so preserves averages.
-In positive dimension, `r ≤ 0` makes the closed ball null. In dimension zero every function is
-constant, so the inequalities also hold, including on the singleton closed ball of radius zero.
+Both statements hold on every cube, not only on dyadic ones. In the sup norm of
+$`\iota \to \mathbb{R}`, for $`r \ge 0` the cube $`\prod_i [c_i - r, c_i + r]` is the closed ball
+$`\operatorname{closedBall}(c, r)`. If $`f` has mean oscillation at most $`M` on every closed ball
+inside it, then the same two bounds hold for any additive Haar measure on
+$`\operatorname{closedBall}(c, r)` ({forward}`TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`,
+{forward}`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_closedBall_le`). For $`0 < r` this
+follows from the dyadic case by the affine change of variables carrying the unit dyadic cube onto
+$`\operatorname{closedBall}(c, r)`, which rescales Lebesgue measure by a constant and so preserves
+averages. In positive dimension, $`r \le 0` makes the closed ball null. In dimension zero every
+function is constant, so the inequalities also hold, including on the singleton closed ball of
+radius zero.
 
-In `ℝⁿ = EuclideanSpace ℝ ι`, with any additive Haar measure, the inequality holds on Euclidean
-balls up to a loss in the radius: if `f` has mean oscillation at most `M` on every Euclidean ball
-inside `B(x₀, R)`, then `∫_{B'} exp (σ ‖f - f_{B'}‖) ≤ C |B'|` on `B' = B(x₀, R / (2√n))` whenever
-`σ M ≤ A`, for constants `A > 0` and `C` depending only on `n`
-(`TauCeti.exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le`). This follows from the cube
-case, since a cube of half-side `ρ` and the Euclidean ball of radius `2√n ρ` about its centre have
-comparable measures. For real `f` it gives Moser's crossover estimate
-`(∫_{B'} exp (σ f)) (∫_{B'} exp (-σ f)) ≤ C |B'|²`
-(`TauCeti.exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le`). By Markov's
-inequality it also gives the distribution form on Euclidean balls: for constants `C₁` and
-`C₂ > 0` depending only on `n`, `|{x ∈ B' : ‖f x - f_{B'}‖ > t}| ≤ C₁ exp (-C₂ t / M) |B'|`
-(`TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le`). In particular, for a locally
-integrable `f` and every ball `B`,
-`|{x ∈ B : ‖f x - f_B‖ > t}| ≤ C₁ exp (-C₂ t / ‖f‖_{BMO}) |B|`
-(`TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le_exp_bmoSeminorm`).
+In $`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`, with any additive Haar measure, the
+inequality holds on Euclidean balls up to a loss in the radius: if $`f` has mean oscillation at most
+$`M` on every Euclidean ball inside $`B(x_0, R)`, then
+$`\int_{B'} \exp (\sigma \|f - f_{B'}\|) \le C |B'|` on $`B' = B(x_0, R / (2\sqrt{n}))` whenever
+$`\sigma M \le A`, for constants $`A > 0` and $`C` depending only on $`n`
+({forward}`TauCeti.exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le`). This follows from the
+cube case, since a cube of half-side $`\rho` and the Euclidean ball of radius $`2\sqrt{n} \rho`
+about its centre have comparable measures. For real $`f` it gives Moser's crossover estimate
+$`\left(\int_{B'} \exp(\sigma f)\right) \left(\int_{B'} \exp(-\sigma f)\right) \le C |B'|^2`
+({forward}`TauCeti.exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le`). By Markov's
+inequality it also gives the distribution form on Euclidean balls: for constants $`C_1` and
+$`C_2 > 0` depending only on $`n`,
+$`|\{x \in B' : \|f(x) - f_{B'}\| > t\}| \le C_1 \exp(-C_2 t / M) |B'|`
+({forward}`TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le`). In particular, for a locally
+integrable $`f` and every ball $`B`,
+$`|\{x \in B : \|f(x) - f_B\| > t\}| \le C_1 \exp(-C_2 t / \|f\|_{\mathrm{BMO}}) |B|`
+({forward}`TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le_exp_bmoSeminorm`).
 
-Exponential integrability controls every power: for each `0 < p` there is `C`, depending only on
-`n` and `p`, with `⨍_B ‖f - f_B‖ ^ p ≤ C ‖f‖_{BMO} ^ p` on every ball `B`
-(`TauCeti.exists_setLAverage_enorm_sub_setAverage_rpow_le_mul_bmoSeminorm_rpow`). This `Lᵖ` form of
-the John–Nirenberg inequality is how a function of bounded mean oscillation enters Hölder's
-inequality, as in the commutator estimates for singular integrals; in particular such a function
-lies in `Lᵖ` of every ball for every finite `p` (`TauCeti.MemBMO.memLp_restrict_ball`).
+Exponential integrability controls every power: for each $`0 < p` there is $`C`, depending only on
+$`n` and $`p`, with $`\frac{1}{|B|} \int_B \|f - f_B\|^p \le C \|f\|_{\mathrm{BMO}}^p` on every ball
+$`B` ({forward}`TauCeti.exists_setLAverage_enorm_sub_setAverage_rpow_le_mul_bmoSeminorm_rpow`). This
+$`L^p` form of the John–Nirenberg inequality is how a function of bounded mean oscillation enters
+Hölder's inequality, as in the commutator estimates for singular integrals; in particular such a
+function lies in $`L^p` of every ball for every finite $`p`
+({forward}`TauCeti.MemBMO.memLp_restrict_ball`).
 
-The proof iterates the Calderón–Zygmund decomposition. At height `2M`, the Calderón–Zygmund
-cubes of `‖f - f_{Q₀}‖` restricted to `Q₀` lie inside `Q₀`, cover at most half of it, and carry
-averages within `2ⁿ⁺¹ M` of `f_{Q₀}`, while `‖f - f_{Q₀}‖ ≤ 2M` almost everywhere off them. Each
-step of size `2ⁿ⁺¹ M` in the level therefore halves the measure of the superlevel set
-(`TauCeti.measure_lt_enorm_sub_setAverage_le_inv_two_pow`). The decomposition argument is proved
-for Lebesgue measure and transferred to any additive Haar normalization using invariance of
+The proof iterates the Calderón–Zygmund decomposition. At height $`2M`, the Calderón–Zygmund cubes
+of $`\|f - f_{Q_0}\|` restricted to $`Q_0` lie inside $`Q_0`, cover at most half of it, and carry
+averages within $`2^{n+1} M` of $`f_{Q_0}`, while $`\|f - f_{Q_0}\| \le 2M` almost everywhere off
+them. Each step of size $`2^{n+1} M` in the level therefore halves the measure of the superlevel set
+({forward}`TauCeti.measure_lt_enorm_sub_setAverage_le_inv_two_pow`). The decomposition argument is
+proved for Lebesgue measure and transferred to any additive Haar normalization using invariance of
 averages under positive finite scaling.
 
 ## Main declarations
 
-* `TauCeti.measure_lt_enorm_sub_setAverage_le_inv_two_pow`: the set where `‖f - f_{Q₀}‖` exceeds
-  `2ⁿ⁺¹ N M` has measure at most `2⁻ᴺ |Q₀|`.
-* `TauCeti.measure_lt_norm_sub_setAverage_le`: the **John–Nirenberg inequality**, exponential
-  decay of the distribution function of `‖f - f_{Q₀}‖`.
-* `TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_le`: exponential integrability.
-* `TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`,
-  `TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_closedBall_le`: the same two statements on an
-  arbitrary cube `closedBall c r`.
-* `TauCeti.exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le`: exponential integrability
-  on Euclidean balls.
-* `TauCeti.exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le_of_bmoSeminorm_le`: the same
-  on every ball for a locally integrable function with bounded BMO seminorm.
-* `TauCeti.exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le`: Moser's crossover
-  estimate for real functions of bounded mean oscillation on Euclidean balls.
-* `TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le`: the John–Nirenberg inequality in
+* {forward}`TauCeti.measure_lt_enorm_sub_setAverage_le_inv_two_pow`: the set where
+  $`\|f - f_{Q_0}\|` exceeds $`2^{n+1} N M` has measure at most $`2^{-N} |Q_0|`.
+* {forward}`TauCeti.measure_lt_norm_sub_setAverage_le`: the *John–Nirenberg inequality*, exponential
+  decay of the distribution function of $`\|f - f_{Q_0}\|`.
+* {forward}`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_le`: exponential integrability.
+* {forward}`TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`,
+  {forward}`TauCeti.setLIntegral_exp_mul_norm_sub_setAverage_closedBall_le`: the same two statements
+  on an arbitrary cube $`\operatorname{closedBall}(c, r)`.
+* {forward}`TauCeti.exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le`: exponential
+  integrability on Euclidean balls.
+* {forward}`TauCeti.exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le_of_bmoSeminorm_le`: the
+  same on every ball for a locally integrable function with bounded BMO seminorm.
+* {forward}`TauCeti.exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le`: Moser's
+  crossover estimate for real functions of bounded mean oscillation on Euclidean balls.
+* {forward}`TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le`: the John–Nirenberg inequality in
   distribution form on Euclidean balls.
-* `TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le_exp_bmoSeminorm`: the same on every ball,
-  `|{x ∈ B : ‖f x - f_B‖ > t}| ≤ C₁ exp (-C₂ t / ‖f‖_{BMO}) |B|`.
-* `TauCeti.exists_setLAverage_enorm_sub_setAverage_rpow_le_mul_bmoSeminorm_rpow`: the `Lᵖ` form
-  of the John–Nirenberg inequality, `⨍_B ‖f - f_B‖ ^ p ≤ C ‖f‖_{BMO} ^ p`.
-* `TauCeti.MemBMO.memLp_restrict_ball`: functions of bounded mean oscillation are locally in
-  every `Lᵖ`, `p < ∞`.
+* {forward}`TauCeti.exists_measure_lt_norm_sub_setAverage_ball_le_exp_bmoSeminorm`: the same on
+  every ball, $`|\{x \in B : \|f(x) - f_B\| > t\}| \le C_1 \exp(-C_2 t / \|f\|_{\mathrm{BMO}}) |B|`.
+* {forward}`TauCeti.exists_setLAverage_enorm_sub_setAverage_rpow_le_mul_bmoSeminorm_rpow`: the
+  $`L^p` form of the John–Nirenberg inequality,
+  $`\frac{1}{|B|} \int_B \|f - f_B\|^p \le C \|f\|_{\mathrm{BMO}}^p`.
+* {forward}`TauCeti.MemBMO.memLp_restrict_ball`: functions of bounded mean oscillation are locally
+  in every $`L^p`, $`p < \infty`.
 
 ## References
 
-* F. John and L. Nirenberg, *On functions of bounded mean oscillation*, Comm. Pure Appl. Math.
-  **14** (1961), 415–426.
-* L. Grafakos, *Modern Fourier Analysis*, Theorem 3.1.6 and the corollary following it (the `Lᵖ`
+* F. John and L. Nirenberg, _On functions of bounded mean oscillation_, Comm. Pure Appl. Math.
+  *14* (1961), 415–426.
+* L. Grafakos, _Modern Fourier Analysis_, Theorem 3.1.6 and the corollary following it (the $`L^p`
   form).
-* E. Stein, *Harmonic Analysis*, Chapter IV, §1.3.
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* E. Stein, _Harmonic Analysis_, Chapter IV, §1.3.
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 8.6 (the crossover estimate in the proof of the weak Harnack inequality).
 -/
 
@@ -127,11 +135,12 @@ open scoped ENNReal NNReal
 variable {ι : Type*} [Fintype ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : (ι → ℝ) → E} {q₀ : ℤ × (ι → ℤ)} {M : ℝ≥0}
 
-/-- **One Calderón–Zygmund step.** Let `f` be integrable on the dyadic cube `Q₀`, with
-`⨍_{Q₀} ‖f - f_{Q₀}‖ ≤ M` for some `M ≠ 0`. Then there are dyadic cubes `Q ⊆ Q₀` of total measure
-at most `|Q₀| / 2` such that the measure of the set where `‖f - f_{Q₀}‖ > 2ⁿ⁺¹ (N + 1) M` is at most
-the sum over these cubes `Q` of the measures of the sets where `‖f - f_Q‖ > 2ⁿ⁺¹ N M` on `Q`.
-The cubes are the Calderón–Zygmund cubes of `‖f - f_{Q₀}‖` on `Q₀` at height `2M`. -/
+/-- *One Calderón–Zygmund step.* Let {lean}`f` be integrable on the dyadic cube $`Q_0`, with
+$`\frac{1}{|Q_0|} \int_{Q_0} \|f - f_{Q_0}\| \le M` for some $`M \ne 0`. Then there are dyadic cubes
+$`Q \subseteq Q_0` of total measure at most $`|Q_0| / 2` such that the measure of the set where
+$`\|f - f_{Q_0}\| > 2^{n+1} (N + 1) M` is at most the sum over these cubes $`Q` of the measures of
+the sets where $`\|f - f_Q\| > 2^{n+1} N M` on $`Q`. The cubes are the Calderón–Zygmund cubes of
+$`\|f - f_{Q_0}\|` on $`Q_0` at height $`2M`. -/
 private theorem exists_volume_lt_enorm_sub_setAverage_le_tsum [Nonempty ι] [CompleteSpace E]
     (hM0 : M ≠ 0) (hf : IntegrableOn f (dyadicCube q₀.1 q₀.2))
     (hMQ : ⨍⁻ x in dyadicCube q₀.1 q₀.2, ‖f x - ⨍ y in dyadicCube q₀.1 q₀.2, f y ∂volume‖ₑ
@@ -223,10 +232,10 @@ private theorem exists_volume_lt_enorm_sub_setAverage_le_tsum [Nonempty ι] [Com
           ‖f x - ⨍ y in dyadicCube q.val.1 q.val.2, f y ∂volume‖ₑ} :=
         measure_biUnion_le _ C.to_countable _
 
-/-- **The John–Nirenberg inequality, dyadic form.** Let `f` be integrable on the dyadic cube
-`Q₀ ⊆ ℝⁿ`, with mean oscillation `⨍_Q ‖f - f_Q‖ ≤ M` on every dyadic cube `Q ⊆ Q₀`.
-Then the set of points of `Q₀` where `‖f - f_{Q₀}‖` exceeds `2ⁿ⁺¹ N M` has measure at most
-`2⁻ᴺ |Q₀|`. -/
+/-- *The John–Nirenberg inequality, dyadic form.* Let {lean}`f` be integrable on the dyadic cube
+$`Q_0 \subseteq \mathbb{R}^n`, with mean oscillation $`\frac{1}{|Q|} \int_Q \|f - f_Q\| \le M` on
+every dyadic cube $`Q \subseteq Q_0`. Then the set of points of $`Q_0` where $`\|f - f_{Q_0}\|`
+exceeds $`2^{n+1} N M` has measure at most $`2^{-N} |Q_0|`. -/
 private theorem volume_lt_enorm_sub_setAverage_le_inv_two_pow [CompleteSpace E]
     (hf : IntegrableOn f (dyadicCube q₀.1 q₀.2))
     (hM : ∀ q : ℤ × (ι → ℤ), dyadicCube q.1 q.2 ⊆ dyadicCube q₀.1 q₀.2 →
@@ -270,8 +279,9 @@ private theorem volume_lt_enorm_sub_setAverage_le_inv_two_pow [CompleteSpace E]
       _ ≤ 2⁻¹ ^ N * (2⁻¹ * volume (dyadicCube q₀.1 q₀.2)) := by gcongr
       _ = 2⁻¹ ^ (N + 1) * volume (dyadicCube q₀.1 q₀.2) := by rw [pow_succ, mul_assoc]
 
-/-- The cast of the level `N 2ⁿ⁺¹ M` of `TauCeti.measure_lt_enorm_sub_setAverage_le_inv_two_pow`
-from `ℝ≥0∞` to `ℝ`. -/
+/-- The cast of the level $`N 2^{n+1} M` of
+{forward}`TauCeti.measure_lt_enorm_sub_setAverage_le_inv_two_pow` from $`\mathbb{R}\ge0\infty` to
+$`\mathbb{R}`. -/
 private theorem two_pow_mul_natCast_mul_coe_eq_ofReal (n N : ℕ) (M : ℝ≥0) :
     2 ^ n * (N : ℝ≥0∞) * M = ENNReal.ofReal (N * (2 ^ n * M)) := by
   rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
@@ -279,12 +289,13 @@ private theorem two_pow_mul_natCast_mul_coe_eq_ofReal (n N : ℕ) (M : ℝ≥0) 
     ENNReal.ofReal_coe_nnreal]
   ring
 
-/-- **The John–Nirenberg inequality.** Let `f` be integrable on the dyadic cube `Q₀ ⊆ ℝⁿ`,
-with mean oscillation `⨍_Q ‖f - f_Q‖ ≤ M` on every dyadic cube `Q ⊆ Q₀`. Then for every `s`,
+/-- *The John–Nirenberg inequality.* Let {lean}`f` be integrable on the dyadic cube
+$`Q_0 \subseteq \mathbb{R}^n`, with mean oscillation $`\frac{1}{|Q|} \int_Q \|f - f_Q\| \le M` on
+every dyadic cube $`Q \subseteq Q_0`. Then for every {lean}`s`,
 
-`|{x ∈ Q₀ : ‖f x - f_{Q₀}‖ > s}| ≤ 2 exp (-(log 2) s / (2ⁿ⁺¹ M)) |Q₀|`.
+$`|\{x \in Q_0 : \|f(x) - f_{Q_0}\| > s\}| \le 2 \exp(-(\log 2) s / (2^{n+1} M)) |Q_0|`.
 
-For `M = 0` the right-hand side is `2 |Q₀|`, by the convention `s / 0 = 0`, and the bound is
+For $`M = 0` the right-hand side is $`2 |Q_0|`, by the convention $`s / 0 = 0`, and the bound is
 trivial. -/
 private theorem volume_lt_norm_sub_setAverage_le [CompleteSpace E]
     (hf : IntegrableOn f (dyadicCube q₀.1 q₀.2))
@@ -333,8 +344,8 @@ private theorem volume_lt_norm_sub_setAverage_le [CompleteSpace E]
     _ = 2 * Real.exp (-(Real.log 2 * s / a)) := by rw [Real.exp_add, Real.exp_log two_pos]
 
 omit [NormedSpace ℝ E] in
-/-- Pointwise, `exp (σ ‖v‖) ≤ 1 + ∑_N ρ^(N + 1)`, the sum running over the `N` with
-`N 2ⁿ M < ‖v‖`, where `ρ = exp (2ⁿ σ M)`. -/
+/-- Pointwise, $`\exp (\sigma \|v\|) \le 1 + \sum_N \rho^{N + 1}`, the sum running over the $`N`
+with $`N 2^n M < \|v\|`, where $`\rho = \exp(2^n \sigma M)`. -/
 private theorem ofReal_exp_mul_norm_le_one_add_tsum (σ : ℝ) (n : ℕ) (M : ℝ≥0) (v : E) :
     ENNReal.ofReal (Real.exp (σ * ‖v‖)) ≤ 1 + ∑' N : ℕ,
       if 2 ^ n * (N : ℝ≥0∞) * M < ‖v‖ₑ then ENNReal.ofReal (Real.exp (σ * (2 ^ n * M))) ^ (N + 1)
@@ -370,11 +381,12 @@ private theorem ofReal_exp_mul_norm_le_one_add_tsum (σ : ℝ) (n : ℕ) (M : �
   exact mul_le_mul_of_nonneg_left ((div_le_iff₀ ha).1 (Nat.le_ceil _)) hσ.le |>.trans_eq
     (by ring)
 
-/-- **Exponential integrability of functions of bounded mean oscillation.** Let `f` be
-integrable on the dyadic cube `Q₀ ⊆ ℝⁿ`, with mean oscillation `⨍_Q ‖f - f_Q‖ ≤ M` on
-every dyadic cube `Q ⊆ Q₀`. If `ρ = exp (2ⁿ⁺¹ σ M) < 2`, then
+/-- *Exponential integrability of functions of bounded mean oscillation.* Let {lean}`f` be
+integrable on the dyadic cube $`Q_0 \subseteq \mathbb{R}^n`, with mean oscillation
+$`\frac{1}{|Q|} \int_Q \|f - f_Q\| \le M` on every dyadic cube $`Q \subseteq Q_0`. If
+$`\rho = \exp(2^{n+1} \sigma M) < 2`, then
 
-`∫_{Q₀} exp (σ ‖f - f_{Q₀}‖) ≤ (1 + 2ρ / (2 - ρ)) |Q₀|`. -/
+$`\int_{Q_0} \exp (\sigma \|f - f_{Q_0}\|) \le (1 + 2\rho / (2 - \rho)) |Q_0|`. -/
 private theorem setLIntegral_exp_mul_norm_sub_setAverage_volume_le [CompleteSpace E]
     (hf : IntegrableOn f (dyadicCube q₀.1 q₀.2))
     (hM : ∀ q : ℤ × (ι → ℤ), dyadicCube q.1 q.2 ⊆ dyadicCube q₀.1 q₀.2 →
@@ -450,8 +462,8 @@ private theorem exists_eq_smul_volume_and_setLAverage_le
   · simpa only [hμ, setAverage_smul_measure ha ENNReal.coe_ne_top,
       setLAverage_smul_measure ha ENNReal.coe_ne_top] using hM
 
-/-- **The dyadic John–Nirenberg inequality** for any additive Haar measure: the superlevel
-set at `2ⁿ⁺¹ N M` has measure at most `2⁻ᴺ` times the cube measure. -/
+/-- *The dyadic John–Nirenberg inequality* for any additive Haar measure: the superlevel
+set at $`2^{n+1} N M` has measure at most $`2^{-N}` times the cube measure. -/
 theorem measure_lt_enorm_sub_setAverage_le_inv_two_pow [CompleteSpace E]
     {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure]
     (hf : IntegrableOn f (dyadicCube q₀.1 q₀.2) μ)
@@ -468,9 +480,9 @@ theorem measure_lt_enorm_sub_setAverage_le_inv_two_pow [CompleteSpace E]
     mul_left_comm]
   exact mul_le_mul_right (volume_lt_enorm_sub_setAverage_le_inv_two_pow hfv hMv N) a
 
-/-- **The John–Nirenberg inequality** on a dyadic cube, for any additive Haar measure. If the
-mean oscillation on each dyadic subcube is at most `M`, then its superlevel sets have the
-exponential measure bound `2 exp (-(log 2) s / (2ⁿ⁺¹ M)) μ Q₀`. -/
+/-- *The John–Nirenberg inequality* on a dyadic cube, for any additive Haar measure. If the
+mean oscillation on each dyadic subcube is at most {lean}`M`, then its superlevel sets have the
+exponential measure bound $`2 \exp (-(\log 2) s / (2^{n+1} M)) \mu Q_0`. -/
 theorem measure_lt_norm_sub_setAverage_le [CompleteSpace E]
     {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure]
     (hf : IntegrableOn f (dyadicCube q₀.1 q₀.2) μ)
@@ -486,9 +498,9 @@ theorem measure_lt_norm_sub_setAverage_le [CompleteSpace E]
     mul_left_comm]
   exact mul_le_mul_right (volume_lt_norm_sub_setAverage_le hfv hMv s) a
 
-/-- **Exponential integrability** on a dyadic cube, for any additive Haar measure. If the mean
-oscillation on each dyadic subcube is at most `M` and `ρ = exp (2ⁿ⁺¹ σ M) < 2`, the exponential
-integral is at most `(1 + 2ρ / (2 - ρ)) μ Q₀`. -/
+/-- *Exponential integrability* on a dyadic cube, for any additive Haar measure. If the mean
+oscillation on each dyadic subcube is at most {lean}`M` and $`\rho = \exp(2^{n+1} \sigma M) < 2`,
+the exponential integral is at most $`(1 + 2\rho / (2 - \rho)) \mu Q_0`. -/
 theorem setLIntegral_exp_mul_norm_sub_setAverage_le [CompleteSpace E]
     {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure]
     (hf : IntegrableOn f (dyadicCube q₀.1 q₀.2) μ)
@@ -509,20 +521,21 @@ section ClosedBall
 
 /-! ### Arbitrary cubes
 
-For `r ≥ 0`, in the sup norm of `ι → ℝ` the closed ball `closedBall c r` is the closed cube
-`∏ᵢ [cᵢ - r, cᵢ + r]`. For `0 < r`, the affine bijection `y ↦ 2r y + (c - r)` carries the unit
-dyadic cube `[0, 1)ⁿ` onto this cube up to a null set and its dyadic subcubes onto closed balls
-inside `closedBall c r` up to null sets, and it rescales Lebesgue measure by the constant `(2r)ⁿ`.
-Averages are invariant under it, so the dyadic John–Nirenberg inequality for `f` composed with
-this map gives the inequality on every cube of positive radius. In positive dimension the closed
-ball is null for `r ≤ 0`, so both bounds hold trivially; in dimension zero every nonempty closed
-ball is the singleton space and agrees with every dyadic cube. -/
+For $`r \ge 0`, in the sup norm of $`\iota \to \mathbb{R}` the closed ball
+$`\operatorname{closedBall}(c, r)` is the closed cube $`\prod_i [c_i - r, c_i + r]`. For $`0 < r`,
+the affine bijection $`y \mapsto 2r y + (c - r)` carries the unit dyadic cube $`[0, 1)^n` onto this
+cube up to a null set and its dyadic subcubes onto closed balls inside
+$`\operatorname{closedBall}(c, r)` up to null sets, and it rescales Lebesgue measure by the constant
+$`(2r)^n`. Averages are invariant under it, so the dyadic John–Nirenberg inequality for $`f`
+composed with this map gives the inequality on every cube of positive radius. In positive dimension
+the closed ball is null for $`r \le 0`, so both bounds hold trivially; in dimension zero every
+nonempty closed ball is the singleton space and agrees with every dyadic cube. -/
 
 open Metric
 
 variable {c : ι → ℝ} {r : ℝ}
 
-/-- The affine bijection `y ↦ 2r y + (c - r)` of `ι → ℝ`. -/
+/-- The affine bijection $`y \mapsto 2r y + (c - r)` of $`\iota \to \mathbb{R}`. -/
 private noncomputable def cubeEquiv (c : ι → ℝ) (hr : 0 < r) : (ι → ℝ) ≃ᵐ (ι → ℝ) :=
   ((Homeomorph.smulOfNeZero (2 * r) (by positivity)).trans
     (Homeomorph.addRight (c - fun _ => r))).toMeasurableEquiv
@@ -531,7 +544,7 @@ private theorem cubeEquiv_apply (hr : 0 < r) (y : ι → ℝ) :
     cubeEquiv c hr y = (2 * r) • y + (c - fun _ => r) :=
   rfl
 
-/-- The affine bijection rescales Lebesgue measure by `(2r)⁻ⁿ`. -/
+/-- The affine bijection rescales Lebesgue measure by $`(2r)^{-n}`. -/
 private theorem map_cubeEquiv (hr : 0 < r) :
     (volume : Measure (ι → ℝ)).map (cubeEquiv c hr) =
       ENNReal.ofReal ((2 * r) ^ Fintype.card ι)⁻¹ • volume := by
@@ -542,7 +555,7 @@ private theorem map_cubeEquiv (hr : 0 < r) :
     Module.finrank_fintype_fun_eq_card, abs_of_pos (by positivity)]
   exact (measurable_add_const _).aemeasurable
 
-/-- The affine bijection multiplies sup distances by `2r`. -/
+/-- The affine bijection multiplies sup distances by $`2r`. -/
 private theorem preimage_cubeEquiv_closedBall (hr : 0 < r) (z : ι → ℝ) (ρ : ℝ) :
     cubeEquiv c hr ⁻¹' closedBall (cubeEquiv c hr z) (2 * r * ρ) = closedBall z ρ := by
   ext y
@@ -550,7 +563,7 @@ private theorem preimage_cubeEquiv_closedBall (hr : 0 < r) (z : ι → ℝ) (ρ 
     ← smul_sub, norm_smul, Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * r)]
   exact mul_le_mul_iff_right₀ (by positivity)
 
-/-- The affine bijection carries the closure of the unit dyadic cube onto `closedBall c r`. -/
+/-- The affine bijection carries the closure of the unit dyadic cube onto {lean}`closedBall c r`. -/
 private theorem preimage_cubeEquiv_closedBall_self (hr : 0 < r) :
     cubeEquiv c hr ⁻¹' closedBall c r = closure (dyadicCube 0 (0 : ι → ℤ)) := by
   have hz : cubeEquiv c hr (fun i => (((0 : ι → ℤ) i : ℝ) + 2⁻¹) * 2 ^ (0 : ℤ)) = c := by
@@ -571,8 +584,8 @@ private theorem ofReal_inv_two_mul_pow_ne_zero (hr : 0 < r) :
   (ENNReal.ofReal_pos.2 (by positivity)).ne'
 
 omit [NormedSpace ℝ E] in
-/-- An integrable function on `closedBall c r` pulls back to an integrable function on the unit
-dyadic cube. -/
+/-- An integrable function on {lean}`closedBall c r` pulls back to an integrable function on the
+unit dyadic cube. -/
 private theorem integrableOn_comp_cubeEquiv (hr : 0 < r) (hf : IntegrableOn f (closedBall c r)) :
     IntegrableOn (f ∘ cubeEquiv c hr) (dyadicCube 0 0) := by
   have h : IntegrableOn f (closedBall c r) ((volume : Measure (ι → ℝ)).map (cubeEquiv c hr)) := by
@@ -581,8 +594,8 @@ private theorem integrableOn_comp_cubeEquiv (hr : 0 < r) (hf : IntegrableOn f (c
   rw [integrableOn_map_equiv, preimage_cubeEquiv_closedBall_self hr] at h
   exact h.mono_set subset_closure
 
-/-- Mean oscillation at most `M` on the closed balls inside `closedBall c r` pulls back to dyadic
-mean oscillation at most `M` on the unit dyadic cube. -/
+/-- Mean oscillation at most {lean}`M` on the closed balls inside {lean}`closedBall c r` pulls back
+to dyadic mean oscillation at most {lean}`M` on the unit dyadic cube. -/
 private theorem setLAverage_comp_cubeEquiv_le (hr : 0 < r)
     (hM : ∀ y ρ, closedBall y ρ ⊆ closedBall c r →
       ⨍⁻ x in closedBall y ρ, ‖f x - ⨍ z in closedBall y ρ, f z ∂volume‖ₑ ∂volume ≤ M)
@@ -606,12 +619,14 @@ private theorem setLAverage_comp_cubeEquiv_le (hr : 0 < r)
   rw [← e.surjective.preimage_subset_preimage_iff, hpre, preimage_cubeEquiv_closedBall_self hr]
   exact closure_mono hq
 
-/-- **The John–Nirenberg inequality** on a cube. Let `f` be integrable on the closed sup-norm ball
-`closedBall c r ⊆ ℝⁿ` (the cube `∏ᵢ [cᵢ - r, cᵢ + r]` when `r ≥ 0`), with mean oscillation
-`⨍_B ‖f - f_B‖ ≤ M` on every closed ball `B ⊆ closedBall c r`. Then for every `s`,
+/-- *The John–Nirenberg inequality* on a cube. Let {lean}`f` be integrable on the closed sup-norm
+ball $`\operatorname{closedBall}(c, r) \subseteq \mathbb{R}^n` (the cube
+$`\prod_i [c_i - r, c_i + r]` when $`r \ge 0`), with mean oscillation
+$`\frac{1}{|B|} \int_B \|f - f_B\| \le M` on every closed ball
+$`B \subseteq \operatorname{closedBall}(c, r)`. Then for every {lean}`s`,
 
-`|{x ∈ closedBall c r : ‖f x - f_{closedBall c r}‖ > s}| ≤
-  2 exp (-(log 2) s / (2ⁿ⁺¹ M)) |closedBall c r|`. -/
+$`|\{x \in \operatorname{closedBall}(c, r) : \|f(x) - f_{\operatorname{closedBall}(c, r)}\| > s\}| \le 2 \exp(-(\log 2) s / (2^{n+1} M)) |\operatorname{closedBall}(c, r)|`.
+-/
 private theorem volume_lt_norm_sub_setAverage_closedBall_le [CompleteSpace E]
     (hf : IntegrableOn f (closedBall c r))
     (hM : ∀ y ρ, closedBall y ρ ⊆ closedBall c r →
@@ -657,11 +672,13 @@ private theorem volume_lt_norm_sub_setAverage_closedBall_le [CompleteSpace E]
     _ ≤ _ := hJN
     _ = _ := by rw [measure_congr hB]
 
-/-- **Exponential integrability of functions of bounded mean oscillation** on a cube. Let `f` be
-integrable on the closed sup-norm ball `closedBall c r ⊆ ℝⁿ`, with mean oscillation
-`⨍_B ‖f - f_B‖ ≤ M` on every closed ball `B ⊆ closedBall c r`. If `ρ = exp (2ⁿ⁺¹ σ M) < 2`, then
+/-- *Exponential integrability of functions of bounded mean oscillation* on a cube. Let {lean}`f` be
+integrable on the closed sup-norm ball $`\operatorname{closedBall}(c, r) \subseteq \mathbb{R}^n`,
+with mean oscillation $`\frac{1}{|B|} \int_B \|f - f_B\| \le M` on every closed ball
+$`B \subseteq \operatorname{closedBall}(c, r)`. If $`\rho = \exp(2^{n+1} \sigma M) < 2`, then
 
-`∫_{closedBall c r} exp (σ ‖f - f_{closedBall c r}‖) ≤ (1 + 2ρ / (2 - ρ)) |closedBall c r|`. -/
+$`\int_{\operatorname{closedBall}(c, r)} \exp(\sigma \|f - f_{\operatorname{closedBall}(c, r)}\|) \le (1 + 2\rho / (2 - \rho)) |\operatorname{closedBall}(c, r)|`.
+-/
 private theorem setLIntegral_exp_mul_norm_sub_setAverage_closedBall_volume_le [CompleteSpace E]
     (hf : IntegrableOn f (closedBall c r))
     (hM : ∀ y ρ, closedBall y ρ ⊆ closedBall c r →
@@ -708,12 +725,13 @@ private theorem setLIntegral_exp_mul_norm_sub_setAverage_closedBall_volume_le [C
     _ ≤ _ := hJN
     _ = _ := by rw [measure_congr hB]
 
-/-- **The John–Nirenberg inequality** on a cube, for any additive Haar measure. Let `f` be
-integrable on the closed sup-norm ball `closedBall c r ⊆ ℝⁿ`, with mean oscillation
-`⨍_B ‖f - f_B‖ ≤ M` on every closed ball `B ⊆ closedBall c r`. Then for every `s`,
+/-- *The John–Nirenberg inequality* on a cube, for any additive Haar measure. Let {lean}`f` be
+integrable on the closed sup-norm ball $`\operatorname{closedBall}(c, r) \subseteq \mathbb{R}^n`,
+with mean oscillation $`\frac{1}{|B|} \int_B \|f - f_B\| \le M` on every closed ball
+$`B \subseteq \operatorname{closedBall}(c, r)`. Then for every {lean}`s`,
 
-`μ {x ∈ closedBall c r : ‖f x - f_{closedBall c r}‖ > s} ≤
-  2 exp (-(log 2) s / (2ⁿ⁺¹ M)) μ (closedBall c r)`. -/
+$`\mu(\{x \in \operatorname{closedBall}(c, r) : \|f(x) - f_{\operatorname{closedBall}(c, r)}\| > s\}) \le 2 \exp(-(\log 2) s / (2^{n+1} M)) \mu(\operatorname{closedBall}(c, r))`.
+-/
 theorem measure_lt_norm_sub_setAverage_closedBall_le [CompleteSpace E]
     {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure]
     (hf : IntegrableOn f (closedBall c r) μ)
@@ -730,13 +748,14 @@ theorem measure_lt_norm_sub_setAverage_closedBall_le [CompleteSpace E]
   exact mul_le_mul_right
     (volume_lt_norm_sub_setAverage_closedBall_le hfv (fun y ρ => hMv (y, ρ)) s) a
 
-/-- **Exponential integrability of functions of bounded mean oscillation** on a cube, for any
-additive Haar measure. Let `f` be integrable on the closed sup-norm ball `closedBall c r ⊆ ℝⁿ`,
-with mean oscillation `⨍_B ‖f - f_B‖ ≤ M` on every closed ball `B ⊆ closedBall c r`.
-If `ρ = exp (2ⁿ⁺¹ σ M) < 2`, then
+/-- *Exponential integrability of functions of bounded mean oscillation* on a cube, for any additive
+Haar measure. Let {lean}`f` be integrable on the closed sup-norm ball
+$`\operatorname{closedBall}(c, r) \subseteq \mathbb{R}^n`, with mean oscillation
+$`\frac{1}{|B|} \int_B \|f - f_B\| \le M` on every closed ball
+$`B \subseteq \operatorname{closedBall}(c, r)`. If $`\rho = \exp(2^{n+1} \sigma M) < 2`, then
 
-`∫_{closedBall c r} exp (σ ‖f - f_{closedBall c r}‖) ∂μ ≤
-  (1 + 2ρ / (2 - ρ)) μ (closedBall c r)`. -/
+$`\int_{\operatorname{closedBall}(c, r)} \exp(\sigma \|f - f_{\operatorname{closedBall}(c, r)}\|) \, d\mu \le (1 + 2\rho / (2 - \rho)) \mu(\operatorname{closedBall}(c, r))`.
+-/
 theorem setLIntegral_exp_mul_norm_sub_setAverage_closedBall_le [CompleteSpace E]
     {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure]
     (hf : IntegrableOn f (closedBall c r) μ)
@@ -761,27 +780,29 @@ section EuclideanBall
 
 /-! ### Euclidean balls
 
-In `ℝⁿ = EuclideanSpace ℝ ι`, with any additive Haar measure `μ`, suppose `f` has mean
-oscillation at most `M` on every Euclidean ball inside `B(x₀, R)`. Let `s = √n` and let `Q₀` be
-the cube of half-side `r₀ = R / (2s)` centred at `x₀`. For a cube `Q ⊆ Q₀` of half-side `ρ`,
-its centre is at sup distance at most `r₀ - ρ` from `x₀`, hence at Euclidean distance at most
-`s(r₀ - ρ)`. Thus the Euclidean ball `B` of radius `2sρ` about that centre contains `Q` and lies
-in `B(x₀, R)`, since `2sρ + s(r₀ - ρ) ≤ 2sr₀ = R`. Since `B` lies in the cube of half-side
-`2sρ` about the same centre,
-`μ B ≤ (2s)ⁿ μ Q`, and comparing mean oscillations on `Q ⊆ B` shows that `f` has mean oscillation
-at most `2 (2s)ⁿ M` on every cube inside `Q₀`. The John–Nirenberg inequality on `Q₀`, read through
-the measurable equivalence `ofLp` between `EuclideanSpace ℝ ι` and `ι → ℝ` (which pushes `μ`
-forward to a positive finite multiple of `volume`, and therefore preserves averages), then gives
-exponential integrability on `Q₀`, and hence on the Euclidean ball `B(x₀, r₀) ⊆ Q₀`. This ball
-contains the cube of half-side `r₀ / s`, so `μ Q₀ ≤ sⁿ μ B(x₀, r₀)`, and the averages of `f` over
-`Q₀` and over `B(x₀, r₀)` differ by at most `sⁿ` times the mean oscillation on `Q₀`. -/
+In $`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`, with any additive Haar measure $`\mu`,
+suppose $`f` has mean oscillation at most $`M` on every Euclidean ball inside $`B(x_0, R)`. Let
+$`s = \sqrt{n}` and let $`Q_0` be the cube of half-side $`r_0 = R / (2s)` centred at $`x_0`. For a
+cube $`Q \subseteq Q_0` of half-side $`\rho`, its centre is at sup distance at most $`r_0 - \rho`
+from $`x_0`, hence at Euclidean distance at most $`s(r_0 - \rho)`. Thus the Euclidean ball $`B` of
+radius $`2s\rho` about that centre contains $`Q` and lies in $`B(x_0, R)`, since
+$`2s\rho + s(r_0 - \rho) \le 2sr_0 = R`. Since $`B` lies in the cube of half-side $`2s\rho` about
+the same centre, $`\mu B \le (2s)^n \mu Q`, and comparing mean oscillations on $`Q \subseteq B`
+shows that $`f` has mean oscillation at most $`2 (2s)^n M` on every cube inside $`Q_0`. The
+John–Nirenberg inequality on $`Q_0`, read through the measurable equivalence {name}`WithLp.ofLp`
+between {forward_lean}`EuclideanSpace ℝ ι` and $`\iota \to \mathbb{R}` (which pushes $`\mu` forward
+to a positive finite multiple of {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, and
+therefore preserves averages), then gives exponential integrability on $`Q_0`, and hence on the
+Euclidean ball $`B(x_0, r_0) \subseteq Q_0`. This ball contains the cube of half-side $`r_0 / s`, so
+$`\mu Q_0 \le s^n \mu B(x_0, r_0)`, and the averages of $`f` over $`Q_0` and over $`B(x_0, r_0)`
+differ by at most $`s^n` times the mean oscillation on $`Q_0`. -/
 
 open Metric WithLp EuclideanSpace
 
-/-- **Mean oscillation on cubes from mean oscillation on Euclidean balls.** Let `f` have mean
-oscillation at most `M` on every Euclidean ball inside `B(x₀, R)`. Then on every cube `Q` of
-positive half-side inside the cube of half-side `R / (2√n)` centred at `x₀`, the mean oscillation
-of `f` is at most `2 (2√n)ⁿ M`. -/
+/-- *Mean oscillation on cubes from mean oscillation on Euclidean balls.* Let {lean}`f` have mean
+oscillation at most {lean}`M` on every Euclidean ball inside $`B(x_0, R)`. Then on every cube $`Q`
+of positive half-side inside the cube of half-side $`R / (2\sqrt{n})` centred at {lean}`x₀`, the
+mean oscillation of {lean}`f` is at most $`2 (2\sqrt{n})^n M`. -/
 private theorem setLAverage_preimage_closedBall_le [Nonempty ι] [CompleteSpace E]
     {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure] {a : ℝ≥0∞}
     (he : μ.map (MeasurableEquiv.toLp 2 (ι → ℝ)).symm = a • volume)
@@ -834,8 +855,9 @@ private theorem setLAverage_preimage_closedBall_le [Nonempty ι] [CompleteSpace 
         exact hM _ _ hBR
     _ = _ := (mul_assoc _ _ _).symm
 
-/-- The John–Nirenberg inequality on the cube `Q₀` of half-side `R / (2√n)` centred at `x₀`, for
-a function of mean oscillation at most `M` on the Euclidean balls inside `B(x₀, R)`. -/
+/-- The John–Nirenberg inequality on the cube $`Q_0` of half-side $`R / (2\sqrt{n})` centred at
+{lean}`x₀`, for a function of mean oscillation at most {lean}`M` on the Euclidean balls inside
+$`B(x_0, R)`. -/
 private theorem setLIntegral_exp_preimage_closedBall_le [Nonempty ι] [CompleteSpace E]
     {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure] {a : ℝ≥0∞} (ha : a ≠ 0)
     (ha' : a ≠ ⊤) (he : μ.map (MeasurableEquiv.toLp 2 (ι → ℝ)).symm = a • volume)
@@ -903,7 +925,7 @@ private theorem setLIntegral_exp_preimage_closedBall_le [Nonempty ι] [CompleteS
           volume (closedBall (ofLp x₀) r₀)) := by gcongr
     _ = _ := by rw [mul_left_comm, ← measure_preimage_ofLp he]
 
-/-- The ball `B(x₀, R / (2√n))` lies in `B(x₀, R)`. -/
+/-- The ball $`B(x_0, R / (2\sqrt{n}))` lies in $`B(x_0, R)`. -/
 private theorem ball_div_two_mul_sqrt_card_subset (x₀ : EuclideanSpace ℝ ι) (R : ℝ) :
     ball x₀ (R / (2 * √(Fintype.card ι))) ⊆ ball x₀ R := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -914,9 +936,9 @@ private theorem ball_div_two_mul_sqrt_card_subset (x₀ : EuclideanSpace ℝ ι)
   refine ball_subset_ball (div_le_self hR.le ?_)
   nlinarith [Real.one_le_sqrt.2 (show (1 : ℝ) ≤ Fintype.card ι by exact_mod_cast Fintype.card_pos)]
 
-/-- The averages of `f` over the cube `Q` of half-side `r₀ = R / (2√n)` centred at `x₀` and over
-the Euclidean ball `B(x₀, r₀) ⊆ Q` differ by at most `√nⁿ M'`, where `M'` bounds the mean
-oscillation of `f` on cubes inside `Q`. -/
+/-- The averages of {lean}`f` over the cube $`Q` of half-side $`r_0 = R / (2\sqrt{n})` centred at
+{lean}`x₀` and over the Euclidean ball $`B(x_0, r_0) \subseteq Q` differ by at most
+$`\sqrt{n}^n M'`, where {lean}`M'` bounds the mean oscillation of {lean}`f` on cubes inside $`Q`. -/
 private theorem norm_setAverage_preimage_closedBall_sub_setAverage_ball_le [Nonempty ι]
     [CompleteSpace E] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure] {a : ℝ≥0∞}
     (he : μ.map (MeasurableEquiv.toLp 2 (ι → ℝ)).symm = a • volume)
@@ -953,8 +975,9 @@ private theorem norm_setAverage_preimage_closedBall_sub_setAverage_ball_le [None
   rw [norm_sub_rev]
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h
 
-/-- The John–Nirenberg inequality on the Euclidean ball `B(x₀, R / (2√n))`, with explicit constants,
-for a function of mean oscillation at most `M` on the Euclidean balls inside `B(x₀, R)`. -/
+/-- The John–Nirenberg inequality on the Euclidean ball $`B(x_0, R / (2\sqrt{n}))`, with explicit
+constants, for a function of mean oscillation at most {lean}`M` on the Euclidean balls inside
+$`B(x_0, R)`. -/
 private theorem setLIntegral_exp_mul_norm_sub_setAverage_ball_le_of_nonneg [Nonempty ι]
     [CompleteSpace E] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
     {f : EuclideanSpace ℝ ι → E} {x₀ : EuclideanSpace ℝ ι} {R : ℝ}
@@ -1011,10 +1034,11 @@ private theorem setLIntegral_exp_mul_norm_sub_setAverage_ball_le_of_nonneg [None
         rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity)]
         ring
 
-/-- The constants of the John–Nirenberg inequality on Euclidean balls. Let `s ≥ 0`, `K > 0`, and
-`A = log (3 / 2) / (2ⁿ⁺² K)`. If `σ M ≤ A`, then the ratio `ρ = exp (σ 2ⁿ⁺¹ M')`, with
-`M' = 2 K M`, is at most `3 / 2`, so `1 + 2ρ / (2 - ρ) ≤ 7`; and the constant
-`sⁿ exp (σ sⁿ M') (1 + 2ρ / (2 - ρ))` is at most `sⁿ exp (2 sⁿ K A) · 7`. -/
+/-- The constants of the John–Nirenberg inequality on Euclidean balls. Let $`s \ge 0`, $`K > 0`, and
+$`A = \log (3 / 2) / (2^{n+2} K)`. If $`\sigma M \le A`, then the ratio
+$`\rho = \exp(\sigma(2^{n+1}, M'))`, with $`M' = 2 K M`, is at most $`3 / 2`, so
+$`1 + 2\rho / (2 - \rho) \le 7`; and the constant
+$`s^n \exp(\sigma s^n M') (1 + 2\rho / (2 - \rho))` is at most $`s^n \exp(2 s^n K A) \cdot 7`. -/
 private theorem exp_mul_le_and_const_le {n : ℕ} {s K M σ : ℝ} (hs : 0 ≤ s) (hK : 0 < K)
     (hσM : σ * M ≤ Real.log (3 / 2) / (2 ^ (n + 2) * K)) :
     Real.exp (σ * (2 ^ (n + 1) * (2 * K * M))) ≤ 3 / 2 ∧
@@ -1042,13 +1066,14 @@ private theorem exp_mul_le_and_const_le {n : ℕ} {s K M σ : ℝ} (hs : 0 ≤ s
   have : 0 < 2 - ρ := by linarith
   exact ⟨hρ, by gcongr⟩
 
-/-- **The John–Nirenberg inequality on Euclidean balls.** There are constants `A > 0` and `C`,
-depending only on the dimension `n`, such that the following holds for every additive Haar
-measure `μ` on `ℝⁿ = EuclideanSpace ℝ ι`. Let `f : ℝⁿ → E` be integrable on the ball `B(x₀, R)`,
-with mean oscillation `⨍_B ‖f - f_B‖ ≤ M` on every ball `B ⊆ B(x₀, R)`. If `σ M ≤ A`, then on the
-concentric ball `B' = B(x₀, R / (2√n))`,
+/-- *The John–Nirenberg inequality on Euclidean balls.* There are constants $`A > 0` and $`C`,
+depending only on the dimension $`n`, such that the following holds for every additive Haar measure
+$`\mu` on $`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`. Let $`f : \mathbb{R}^n \to E` be
+integrable on the ball $`B(x_0, R)`, with mean oscillation $`\frac{1}{|B|} \int_B \|f - f_B\| \le M`
+on every ball $`B \subseteq B(x_0, R)`. If $`\sigma M \le A`, then on the concentric ball
+$`B' = B(x_0, R / (2\sqrt{n}))`,
 
-`∫_{B'} exp (σ ‖f - f_{B'}‖) ≤ C |B'|`. -/
+$`\int_{B'} \exp (\sigma \|f - f_{B'}\|) \le C |B'|`. -/
 theorem exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le :
     ∃ A : ℝ, 0 < A ∧ ∃ C : ℝ≥0, ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [CompleteSpace E] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
@@ -1102,12 +1127,13 @@ theorem exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le :
   gcongr
   exact hfinal.trans_eq hCK.symm
 
-/-- **The John–Nirenberg inequality for functions of bounded mean oscillation.** There are
-constants `A > 0` and `C`, depending only on the dimension `n`, such that the following holds
-for every additive Haar measure `μ` on `ℝⁿ = EuclideanSpace ℝ ι`. If `f : ℝⁿ → E` is locally
-integrable with `‖f‖_{BMO} ≤ M` and `σ M ≤ A`, then on every ball `B`,
+/-- *The John–Nirenberg inequality for functions of bounded mean oscillation.* There are constants
+$`A > 0` and $`C`, depending only on the dimension $`n`, such that the following holds for every
+additive Haar measure $`\mu` on $`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`. If
+$`f : \mathbb{R}^n \to E` is locally integrable with $`\|f\|_{\mathrm{BMO}} \le M` and
+$`\sigma M \le A`, then on every ball $`B`,
 
-`∫_B exp (σ ‖f - f_B‖) ≤ C |B|`. -/
+$`\int_B \exp (\sigma \|f - f_B\|) \le C |B|`. -/
 theorem exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le_of_bmoSeminorm_le :
     ∃ A : ℝ, 0 < A ∧ ∃ C : ℝ≥0, ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [CompleteSpace E] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
@@ -1136,17 +1162,18 @@ theorem exists_setLIntegral_exp_mul_norm_sub_setAverage_ball_le_of_bmoSeminorm_l
     (fun y s _ => (setLAverage_enorm_sub_setAverage_le_bmoSeminorm f μ y s).trans hM) hσ
   rwa [hR] at this
 
-/-- **Moser's crossover estimate.** There are constants `A > 0` and `C`, depending only on the
-dimension `n`, such that the following holds for every additive Haar measure `μ` on
-`ℝⁿ = EuclideanSpace ℝ ι`. Let `f : ℝⁿ → ℝ` be integrable on the ball `B(x₀, R)`, with mean
-oscillation `⨍_B |f - f_B| ≤ M` on every ball `B ⊆ B(x₀, R)`. If `|σ| M ≤ A`, then on the
-concentric ball `B' = B(x₀, R / (2√n))`,
+/-- *Moser's crossover estimate.* There are constants $`A > 0` and $`C`, depending only on the
+dimension $`n`, such that the following holds for every additive Haar measure $`\mu` on
+$`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`. Let $`f : \mathbb{R}^n \to \mathbb{R}` be
+integrable on the ball $`B(x_0, R)`, with mean oscillation $`\frac{1}{|B|} \int_B |f - f_B| \le M`
+on every ball $`B \subseteq B(x_0, R)`. If $`|\sigma| M \le A`, then on the concentric ball
+$`B' = B(x_0, R / (2\sqrt{n}))`,
 
-`(∫_{B'} exp (σ f)) (∫_{B'} exp (-σ f)) ≤ C |B'|²`.
+$`\left(\int_{B'} \exp(\sigma f)\right) \left(\int_{B'} \exp(-\sigma f)\right) \le C |B'|^2`.
 
-For `f = log u`, with `u` positive, this compares the averages of `u^σ` and of `u^(-σ)` over `B'`:
-it is the step of Moser's proof of the Harnack inequality that links the bounds for positive
-powers of a supersolution to those for its negative powers. -/
+For $`f = \log u`, with $`u` positive, this compares the averages of $`u^{\sigma}` and of
+$`u^{-\sigma}` over $`B'`: it is the step of Moser's proof of the Harnack inequality that links the
+bounds for positive powers of a supersolution to those for its negative powers. -/
 theorem exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le :
     ∃ A : ℝ, 0 < A ∧ ∃ C : ℝ≥0, ∀ {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
       {f : EuclideanSpace ℝ ι → ℝ} {x₀ : EuclideanSpace ℝ ι} {R : ℝ} {M : ℝ≥0} {σ : ℝ},
@@ -1193,14 +1220,15 @@ theorem exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le :
 
 /-! ### The distribution form
 
-Markov's inequality for `exp (σ ‖f - f_B‖)` turns exponential integrability into exponential
-decay of the distribution function: at the rate `σ = A / M`,
-`|{x ∈ B : ‖f x - f_B‖ > t}| ≤ exp (-σ t) ∫_B exp (σ ‖f - f_B‖) ≤ C exp (-A t / M) |B|`. -/
+Markov's inequality for $`\exp (\sigma \|f - f_B\|)` turns exponential integrability into
+exponential decay of the distribution function: at the rate $`\sigma = A / M`,
+$`|\{x \in B : \|f(x) - f_B\| > t\}| \le \exp(-\sigma t) \int_B \exp(\sigma \|f - f_B\|) \le C \exp(-A t / M) |B|`.
+-/
 
 omit [NormedSpace ℝ E] in
-/-- **Markov's inequality for `exp (σ ‖f - c‖)`.** If `σ ≥ 0` and
-`∫_B exp (σ ‖f - c‖) ≤ C |B|`, then `|{x ∈ B : ‖f x - c‖ > t}| ≤ C exp (-σ t) |B|` for every
-`t`. -/
+/-- *Markov's inequality for $`\exp (\sigma \|f - c\|)`.* If $`\sigma \ge 0` and
+$`\int_B \exp (\sigma \|f - c\|) \le C |B|`, then
+$`|\{x \in B : \|f(x) - c\| > t\}| \le C \exp(-\sigma t) |B|` for every {lean}`t`. -/
 private theorem measure_lt_norm_sub_le_of_setLIntegral_exp_le {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {B : Set X} {f : X → E} (hf : AEStronglyMeasurable f (μ.restrict B)) (c : E)
     {σ : ℝ} (hσ : 0 ≤ σ) {C : ℝ≥0}
@@ -1225,22 +1253,23 @@ private theorem measure_lt_norm_sub_le_of_setLIntegral_exp_le {X : Type*} [Measu
         rw [div_eq_mul_inv, hinv, ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal]
         ring
 
-/-- The rate `σ = A / M` satisfies `σ M ≤ A`, including when `M = 0`. -/
+/-- The rate $`\sigma = A / M` satisfies $`\sigma M \le A`, including when $`M = 0`. -/
 private theorem div_mul_le_of_nonneg {A : ℝ} (hA : 0 ≤ A) (M : ℝ) : A / M * M ≤ A := by
   rcases eq_or_ne M 0 with h0 | h0
   · simp [h0, hA]
   · exact (div_mul_cancel₀ A h0).le
 
-/-- **The John–Nirenberg inequality on Euclidean balls, distribution form.** There are constants
-`C₁` and `C₂ > 0`, depending only on the dimension `n`, such that the following holds for every
-additive Haar measure `μ` on `ℝⁿ = EuclideanSpace ℝ ι`. Let `f : ℝⁿ → E` be integrable on the
-ball `B(x₀, R)`, with mean oscillation `⨍_B ‖f - f_B‖ ≤ M` on every ball `B ⊆ B(x₀, R)`. Then on
-the concentric ball `B' = B(x₀, R / (2√n))`, for every `t`,
+/-- *The John–Nirenberg inequality on Euclidean balls, distribution form.* There are constants
+$`C_1` and $`C_2 > 0`, depending only on the dimension $`n`, such that the following holds for every
+additive Haar measure $`\mu` on $`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`. Let
+$`f : \mathbb{R}^n \to E` be integrable on the ball $`B(x_0, R)`, with mean oscillation
+$`\frac{1}{|B|} \int_B \|f - f_B\| \le M` on every ball $`B \subseteq B(x_0, R)`. Then on the
+concentric ball $`B' = B(x_0, R / (2\sqrt{n}))`, for every $`t`,
 
-`|{x ∈ B' : ‖f x - f_{B'}‖ > t}| ≤ C₁ exp (-C₂ t / M) |B'|`.
+$`|\{x \in B' : \|f(x) - f_{B'}\| > t\}| \le C_1 \exp(-C_2 t / M) |B'|`.
 
-When `M = 0`, Lean's convention `t / 0 = 0` makes the exponent `0`, and the bound reads
-`C₁ |B'|`. -/
+When $`M = 0`, Lean's convention $`t / 0 = 0` makes the exponent $`0`, and the bound reads
+$`C_1 |B'|`. -/
 theorem exists_measure_lt_norm_sub_setAverage_ball_le :
     ∃ C₁ : ℝ≥0, ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [CompleteSpace E] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
@@ -1260,15 +1289,16 @@ theorem exists_measure_lt_norm_sub_setAverage_ball_le :
     (div_nonneg hA.le M.coe_nonneg) (hJN hf hM (div_mul_le_of_nonneg hA.le M)) t
   rwa [div_mul_eq_mul_div] at h
 
-/-- **The John–Nirenberg inequality for functions of bounded mean oscillation.** There are
-constants `C₁` and `C₂ > 0`, depending only on the dimension `n`, such that the following holds for
-every additive Haar measure `μ` on `ℝⁿ = EuclideanSpace ℝ ι`. If `f : ℝⁿ → E` is locally
-integrable, then on every ball `B` and for every `t`,
+/-- *The John–Nirenberg inequality for functions of bounded mean oscillation.* There are constants
+$`C_1` and $`C_2 > 0`, depending only on the dimension $`n`, such that the following holds for every
+additive Haar measure $`\mu` on $`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`. If
+$`f : \mathbb{R}^n \to E` is locally integrable, then on every ball $`B` and for every $`t`,
 
-`|{x ∈ B : ‖f x - f_B‖ > t}| ≤ C₁ exp (-C₂ t / ‖f‖_{BMO}) |B|`.
+$`|\{x \in B : \|f(x) - f_B\| > t\}| \le C_1 \exp(-C_2 t / \|f\|_{\mathrm{BMO}}) |B|`.
 
-When `‖f‖_{BMO}` is `0` or `∞`, the real number `(bmoSeminorm f μ).toReal` in the exponent is
-`0`, so Lean's convention `t / 0 = 0` makes the exponent `0`, and the bound reads `C₁ |B|`. -/
+When $`\|f\|_{\mathrm{BMO}}` is $`0` or $`\infty`, the real number
+$`\operatorname{toReal}(\operatorname{bmoSeminorm}(f, \mu))` in the exponent is $`0`, so Lean's
+convention $`t / 0 = 0` makes the exponent $`0`, and the bound reads $`C_1 |B|`. -/
 theorem exists_measure_lt_norm_sub_setAverage_ball_le_exp_bmoSeminorm :
     ∃ C₁ : ℝ≥0, ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [CompleteSpace E] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
@@ -1294,17 +1324,17 @@ theorem exists_measure_lt_norm_sub_setAverage_ball_le_exp_bmoSeminorm :
       (by gcongr; exact le_max_left _ _)) t
   rwa [div_mul_eq_mul_div, ENNReal.coe_toNNReal_eq_toReal] at h
 
-/-! ### The `Lᵖ` form
+/-! ### The $`L^p` form
 
-Since `t ^ p ≤ (p / σ) ^ p exp (σ t)` for `t ≥ 0` and `σ > 0`, exponential integrability of
-`σ ‖f - f_B‖` at the rate `σ = A / ‖f‖_{BMO}` controls every power `‖f - f_B‖ ^ p`, with a
-constant of order `‖f‖_{BMO} ^ p`. -/
+Since $`t^p \le (p / \sigma)^p \exp (\sigma t)` for $`t \ge 0` and $`\sigma > 0`, exponential
+integrability of $`\sigma \|f - f_B\|` at the rate $`\sigma = A / \|f\|_{\mathrm{BMO}}` controls
+every power $`\|f - f_B\|^p`, with a constant of order $`\|f\|_{\mathrm{BMO}}^p`. -/
 
 section Lp
 
 open Filter Topology
 
-/-- The `Lᵖ` form of the John–Nirenberg inequality for a fixed positive bound `M` on the BMO
+/-- The $`L^p` form of the John–Nirenberg inequality for a fixed positive bound $`M` on the BMO
 seminorm. -/
 private theorem exists_setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le
     {p : ℝ} (hp : 0 < p) :
@@ -1353,12 +1383,12 @@ private theorem exists_setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_l
           ENNReal.ofReal_coe_nnreal, ENNReal.coe_mul, ENNReal.ofNNReal_toNNReal]
         ring
 
-/-- **The John–Nirenberg inequality in `Lᵖ` form.** For every exponent `0 < p` there is a
-constant `C`, depending only on the dimension `n ≥ 1` and on `p`, such that the following holds
-for every additive Haar measure `μ` on `ℝⁿ = EuclideanSpace ℝ ι`. If `f : ℝⁿ → E` is locally
-integrable, then on every ball `B`
+/-- *The John–Nirenberg inequality in $`L^p` form.* For every exponent $`0 < p` there is a constant
+$`C`, depending only on the dimension $`n \ge 1` and on {lean}`p`, such that the following holds for
+every additive Haar measure $`\mu` on $`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`. If
+$`f : \mathbb{R}^n \to E` is locally integrable, then on every ball $`B`
 
-`⨍_B ‖f - f_B‖ ^ p ≤ C ‖f‖_{BMO} ^ p`. -/
+$`\frac{1}{|B|} \int_B \|f - f_B\|^p \le C \|f\|_{\mathrm{BMO}}^p`. -/
 theorem exists_setLAverage_enorm_sub_setAverage_rpow_le_mul_bmoSeminorm_rpow {p : ℝ}
     (hp : 0 < p) :
     ∃ C : ℝ≥0, ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -1389,9 +1419,10 @@ theorem exists_setLAverage_enorm_sub_setAverage_rpow_le_mul_bmoSeminorm_rpow {p 
   rw [hm]
   exact_mod_cast le_self_add
 
-/-- **Functions of bounded mean oscillation are locally in every `Lᵖ`, `p < ∞`.** On
-`ℝⁿ = EuclideanSpace ℝ ι`, `n ≥ 1`, with an additive Haar measure, a function of bounded mean
-oscillation lies in `Lᵖ` of every ball for every finite exponent `p`. -/
+/-- *Functions of bounded mean oscillation are locally in every $`L^p`, $`p < \infty`.* On
+$`\mathbb{R}^n` = {forward_lean}`EuclideanSpace ℝ ι`, $`n \ge 1`, with an additive Haar measure, a
+function of bounded mean oscillation lies in $`L^p` of every ball for every finite exponent
+{lean}`p`. -/
 theorem MemBMO.memLp_restrict_ball [CompleteSpace E]
     {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure] {f : EuclideanSpace ℝ ι → E}
     (hf : MemBMO f μ) {p : ℝ≥0∞} (hp : p ≠ ∞) (x₀ : EuclideanSpace ℝ ι) (r : ℝ) :

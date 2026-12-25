@@ -11,12 +11,14 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import TauCeti.Analysis.Calculus.TangentCone.Basic
 public import Mathlib.Analysis.Normed.Group.Bounded
 
+set_option doc.verso true
+
 /-!
 # Divergence on a coordinate half-space
 
 Compact support eliminates every face of a sufficiently large bounding box except the face at
 coordinate zero. This specializes Mathlib's
-`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable` to a bounding box containing
+{name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable` to a bounding box containing
 the support. Only regularity on the closed half-space is required.
 -/
 
@@ -49,8 +51,8 @@ private lemma integrable_and_setIntegral_trace_halfSpace {n : ℕ}
     setIntegral_eq_integral_of_forall_compl_eq_zero fun _ hy ↦ hbzero _ hy⟩
 
 
-/-- Compactly supported `C¹` fields on the closed coordinate half-space satisfy the divergence
-theorem with the outward normal `-e₀`. Both actual integrability statements are included. -/
+/-- Compactly supported $`C^1` fields on the closed coordinate half-space satisfy the divergence
+theorem with the outward normal $`-e_0`. Both actual integrability statements are included. -/
 theorem _root_.ContDiffOn.integral_divergence_coordinate_halfSpace {n : ℕ}
     {f : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ)}
     (hf : ContDiffOn ℝ 1 f {x | 0 ≤ x 0}) (hc : HasCompactSupport f) :

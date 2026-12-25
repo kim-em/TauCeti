@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Group.DirichletDomain.Basic
 import TauCeti.Topology.Compactness.LocallyCompact
 
+set_option doc.verso true
+
 /-!
 # Compact Dirichlet domains
 
@@ -20,10 +22,10 @@ to a finite family when the orbit quotient is compact.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 
-Compact representatives are supplied by `IsOpenMap.exists_isCompact_subset_image`.
+Compact representatives are supplied by {name}`IsOpenMap.exists_isCompact_subset_image`.
 -/
 
 public section

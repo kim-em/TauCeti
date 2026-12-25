@@ -8,39 +8,45 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated integrals of extended-real functions
 
-For a function `K : γ → EReal`, a probability measure `μ` and a real level `a`, the integral of the
-lower truncation `max K a` is written `↑(∫⁻ z, (K z - a).toENNReal ∂μ) + a`: the lower integral of
-the part of `K` above `a`, plus `a`. This needs no integrability. It is monotone in `a`, it does not
-depend on `a` below an almost sure lower bound of `K`, and when `K` is almost everywhere an
-integrable real function `k`, its infimum over all levels is `∫ z, k z ∂μ`.
+For a function $`K : \gamma \to \operatorname{EReal}`, a probability measure $`\mu` and a real level
+$`a`, the integral of the lower truncation $`\max(K, a)` is written
+$`\uparrow\left(\int^{-} \operatorname{toENNReal}(K(z) - a) \, d\mu(z)\right) + a`: the lower
+integral of the part of $`K` above $`a`, plus $`a`. This needs no integrability. It is monotone in
+$`a`, it does not depend on $`a` below an almost sure lower bound of $`K`, and when $`K` is almost
+everywhere an integrable real function $`k`, its infimum over all levels is $`\int k(z) \, d\mu(z)`.
 
 ## Main statements
 
-* `MeasureTheory.monotone_coe_lintegral_toENNReal_sub_add`: the truncated integral is monotone in
-  the level.
-* `MeasureTheory.coe_lintegral_toENNReal_sub_add_eq_of_ae_le`: below an almost sure lower bound,
-  the truncated integral does not depend on the level.
-* `MeasureTheory.iInf_coe_lintegral_toENNReal_sub_add_eq_of_ae_le`: the infimum over levels
-  collapses to any level below an almost sure lower bound of `K`.
-* `MeasureTheory.le_iInf_coe_lintegral_toENNReal_sub_add_of_ae_le`: an almost sure lower bound of
-  `K` bounds the infimum of the truncated integrals from below.
-* `MeasureTheory.iInf_coe_lintegral_toENNReal_sub_add_eq_top_of_atom`: an atom where `K = ⊤`
-  forces the infimum to be `⊤`.
-* `MeasureTheory.coe_lintegral_toENNReal_sub_add_eq_integral_max`: for an integrable real
-  function, the truncated integral at a level `a` is the integral of `max k a`.
-* `MeasureTheory.iInf_coe_lintegral_toENNReal_sub_add_eq_integral`: for an integrable real
+* {forward}`MeasureTheory.monotone_coe_lintegral_toENNReal_sub_add`: the truncated integral is
+  monotone in the level.
+* {forward}`MeasureTheory.coe_lintegral_toENNReal_sub_add_eq_of_ae_le`: below an almost sure lower
+  bound, the truncated integral does not depend on the level.
+* {forward}`MeasureTheory.iInf_coe_lintegral_toENNReal_sub_add_eq_of_ae_le`: the infimum over levels
+  collapses to any level below an almost sure lower bound of $`K`.
+* {forward}`MeasureTheory.le_iInf_coe_lintegral_toENNReal_sub_add_of_ae_le`: an almost sure lower
+  bound of $`K` bounds the infimum of the truncated integrals from below.
+* {forward}`MeasureTheory.iInf_coe_lintegral_toENNReal_sub_add_eq_top_of_atom`: an atom where
+  $`K = \top` forces the infimum to be {lean}`(⊤ : EReal)`.
+* {forward}`MeasureTheory.coe_lintegral_toENNReal_sub_add_eq_integral_max`: for an integrable real
+  function, the truncated integral at a level $`a` is the integral of $`\max(k, a)`.
+* {forward}`MeasureTheory.iInf_coe_lintegral_toENNReal_sub_add_eq_integral`: for an integrable real
   function, the infimum over the levels is the integral.
 
 ## Implementation notes
 
 These truncated integrals define both the weighted logarithmic energy
-`TauCeti.Probability.logarithmicEnergy` of a confining potential on the real line, whose kernel is
-bounded below, and the unweighted logarithmic energy
-`MeasureTheory.ProbabilityMeasure.logarithmicEnergy`, whose kernel is not.
+{name (scope := "TauCeti.Probability.Distributions.BetaGas.LogarithmicEnergy")}`TauCeti.Probability.logarithmicEnergy`
+of a confining potential on the real line, whose kernel is bounded below, and the unweighted
+logarithmic energy
+{name (scope := "TauCeti.MeasureTheory.Measure.LogarithmicPotential.Capacity")}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy`,
+whose kernel is not.
 -/
 
 public section
@@ -52,7 +58,8 @@ namespace MeasureTheory
 
 variable {γ : Type*} [MeasurableSpace γ] {μ : Measure γ}
 
-/-- An atom `z₀` where `K z₀ = ⊤` forces the infimum of the truncated integrals to be `⊤`. -/
+/-- An atom {lean}`z₀` where {lean}`K z₀ = ⊤` forces the infimum of the truncated integrals to be
+{lean}`(⊤ : EReal)`. -/
 theorem iInf_coe_lintegral_toENNReal_sub_add_eq_top_of_atom [MeasurableSingletonClass γ]
     {K : γ → EReal} {z₀ : γ} (hz₀ : μ {z₀} ≠ 0) (hK : K z₀ = ⊤) :
     ⨅ a : ℝ, ((∫⁻ z, (K z - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + a = ⊤ := by
@@ -69,7 +76,10 @@ theorem iInf_coe_lintegral_toENNReal_sub_add_eq_top_of_atom [MeasurableSingleton
 variable [IsProbabilityMeasure μ]
 
 variable (μ) in
-/-- The truncated integral `↑(∫⁻ z, (K z - a).toENNReal ∂μ) + a` is monotone in the level `a`. -/
+/-- The truncated integral
+$`\uparrow\left(\int^{-} \operatorname{toENNReal}(K(z) - a) \, d\mu(z)\right) + a` is monotone in
+the level {lean}`a`.
+-/
 theorem monotone_coe_lintegral_toENNReal_sub_add (K : γ → EReal) :
     Monotone fun a : ℝ ↦ ((∫⁻ z, (K z - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + a := by
   intro a b hab
@@ -87,8 +97,9 @@ theorem monotone_coe_lintegral_toENNReal_sub_add (K : γ → EReal) :
       exact_mod_cast hint
     _ = _ := EReal.coe_ennreal_add_ofReal_sub_add _ hab
 
-/-- Below an almost sure lower bound `b` of `K`, the truncated integral
-`↑(∫⁻ z, (K z - a).toENNReal ∂μ) + a` does not depend on the level `a`. -/
+/-- Below an almost sure lower bound {lean}`b` of {lean}`K`, the truncated integral
+$`\uparrow\left(\int^{-} \operatorname{toENNReal}(K(z) - a) \, d\mu(z)\right) + a` does not depend
+on the level {lean}`a`. -/
 theorem coe_lintegral_toENNReal_sub_add_eq_of_ae_le {K : γ → EReal} {a b : ℝ} (hab : a ≤ b)
     (hb : ∀ᵐ z ∂μ, (b : EReal) ≤ K z) :
     ((∫⁻ z, (K z - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + a =
@@ -101,8 +112,9 @@ theorem coe_lintegral_toENNReal_sub_add_eq_of_ae_le {K : γ → EReal} {a b : �
   rw [lintegral_congr_ae hsub, lintegral_add_right _ measurable_const, lintegral_const,
     measure_univ, mul_one, EReal.coe_ennreal_add_ofReal_sub_add _ hab]
 
-/-- When `K` is almost surely at least `a`, the infimum over all levels of the truncated integrals
-`↑(∫⁻ z, (K z - b).toENNReal ∂μ) + b` collapses to the single level `a`. -/
+/-- When {lean}`K` is almost surely at least {lean}`a`, the infimum over all levels of the truncated
+integrals $`\uparrow\left(\int^{-} \operatorname{toENNReal}(K(z) - b) \, d\mu(z)\right) + b`
+collapses to the single level {lean}`a`. -/
 theorem iInf_coe_lintegral_toENNReal_sub_add_eq_of_ae_le {K : γ → EReal} {a : ℝ}
     (ha : ∀ᵐ z ∂μ, (a : EReal) ≤ K z) :
     ⨅ b : ℝ, ((∫⁻ z, (K z - b).toENNReal ∂μ : ℝ≥0∞) : EReal) + b =
@@ -112,7 +124,8 @@ theorem iInf_coe_lintegral_toENNReal_sub_add_eq_of_ae_le {K : γ → EReal} {a :
   · exact (coe_lintegral_toENNReal_sub_add_eq_of_ae_le hba ha).ge
   · exact monotone_coe_lintegral_toENNReal_sub_add _ _ hab
 
-/-- An almost sure lower bound of `K` bounds the infimum of the truncated integrals from below. -/
+/-- An almost sure lower bound of {lean}`K` bounds the infimum of the truncated integrals from
+below. -/
 theorem le_iInf_coe_lintegral_toENNReal_sub_add_of_ae_le {K : γ → EReal} {c : EReal}
     (hc : ∀ᵐ z ∂μ, c ≤ K z) :
     c ≤ ⨅ a : ℝ, ((∫⁻ z, (K z - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + a := by
@@ -132,8 +145,8 @@ theorem le_iInf_coe_lintegral_toENNReal_sub_add_of_ae_le {K : γ → EReal} {c :
         gcongr
         exact_mod_cast hint
 
-/-- When `K` is almost everywhere an integrable real function `k`, the truncated integral at the
-level `a` is the integral of `max k a`. -/
+/-- When {lean}`K` is almost everywhere an integrable real function {lean}`k`, the truncated
+integral at the level {lean}`a` is the integral of $`\max(k, a)`. -/
 theorem coe_lintegral_toENNReal_sub_add_eq_integral_max {K : γ → EReal} {k : γ → ℝ}
     (hk : Integrable k μ) (hK : ∀ᵐ z ∂μ, K z = k z) (a : ℝ) :
     ((∫⁻ z, (K z - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + a = ((∫ z, max (k z) a ∂μ : ℝ) : EReal) := by
@@ -153,8 +166,11 @@ theorem coe_lintegral_toENNReal_sub_add_eq_integral_max {K : γ → EReal} {k : 
     max_eq_left hnn, ← EReal.coe_add, integral_sub hmax (integrable_const a), integral_const,
     probReal_univ, one_smul, sub_add_cancel]
 
-/-- When `K` is almost everywhere an integrable real function `k`, the infimum over all levels
-`a` of the truncated integrals `↑(∫⁻ z, (K z - a).toENNReal ∂μ) + a` is `∫ z, k z ∂μ`. -/
+/-- When {lean}`K` is almost everywhere an integrable real function {lean}`k`, the infimum over all
+levels $`a` of the truncated integrals
+$`\uparrow\left(\int^{-} \operatorname{toENNReal}(K(z) - a) \, d\mu(z)\right) + a` is
+{lean}`∫ z, k z ∂μ`.
+-/
 theorem iInf_coe_lintegral_toENNReal_sub_add_eq_integral {K : γ → EReal} {k : γ → ℝ}
     (hk : Integrable k μ) (hK : ∀ᵐ z ∂μ, K z = k z) :
     ⨅ a : ℝ, ((∫⁻ z, (K z - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + a = ((∫ z, k z ∂μ : ℝ) : EReal) := by

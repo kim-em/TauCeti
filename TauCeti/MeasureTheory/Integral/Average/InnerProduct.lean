@@ -11,40 +11,46 @@ public import Mathlib.MeasureTheory.Integral.Average
 import Mathlib.Analysis.InnerProductSpace.OfNorm
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Best constants for square mean oscillation in inner product spaces
 
-In a real inner product space, the square mean oscillation of a function `f` on a set `s` of
-finite measure about any constant `c` splits orthogonally about the average `f_s`:
-`∫_s ‖f - c‖² = ∫_s ‖f - f_s‖² + μ s ‖f_s - c‖²`. Thus the average minimizes the integrated squared
-error with no loss. Consequently, on nested sets `s ⊆ t`, the square mean oscillation of `f`
-inherits any decay from `t` to `s` of the square mean oscillation of a comparison function `H`, up
-to the distance `∫_t ‖f - H‖²`; this is the comparison step of Campanato's method.
+In a real inner product space, the square mean oscillation of a function $`f` on a set $`s` of
+finite measure about any constant $`c` splits orthogonally about the average $`f_s`:
+$`\int_s \|f - c\|^2 = \int_s \|f - f_s\|^2 + \mu(s) \|f_s - c\|^2`. Thus the average minimizes the
+integrated squared error with no loss. Consequently, on nested sets $`s \subseteq t`, the square
+mean oscillation of $`f` inherits any decay from $`t` to $`s` of the square mean oscillation of a
+comparison function $`H`, up to the distance $`\int_t \|f - H\|^2`; this is the comparison step of
+Campanato's method.
 
-Restricted to constants in a subspace `K` admitting an orthogonal projection (in particular, a
-real line `ℝ ∙ ν`), the projection of `f_s` onto `K` is the best constant in `K`. For a function
-with values in the Euclidean product `ℝ × E`, the same splitting in the first coordinate shows that
-among the constants `(c, 0)` the best one is the first coordinate of the average.
+Restricted to constants in a subspace $`K` admitting an orthogonal projection (in particular, a real
+line $`\mathbb{R} \cdot \nu`), the projection of $`f_s` onto $`K` is the best constant in $`K`. For
+a function with values in the Euclidean product $`\mathbb{R} \times E`, the same splitting in the
+first coordinate shows that among the constants $`(c, 0)` the best one is the first coordinate of
+the average.
 
 ## Main results
 
-* `TauCeti.setIntegral_norm_sub_sq_eq_setIntegral_norm_sub_setAverage_sq_add` and
-  `TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sub_sq`: in an inner product
-  space the square mean oscillation about a constant splits orthogonally, so the average is the
-  best constant, with no loss.
-* `TauCeti.setIntegral_norm_sub_setAverage_sq_le_add_of_subset`: the decay of the square mean
-  oscillation from `t` to `s ⊆ t` passes from a comparison function `H` to `f`.
-* `TauCeti.setIntegral_norm_sub_starProjection_setAverage_sq_le`: for `f` almost everywhere
-  strongly measurable on a set `s` of finite measure and a subspace `K` over `ℝ` or `ℂ` that admits
-  an orthogonal projection, the projection of the average onto `K` is the best constant in `K`.
-* `TauCeti.setIntegral_norm_sub_starProjection_setAverage_sq_le_of_subset`,
-  `TauCeti.setIntegral_norm_sub_inner_setAverage_div_smul_sq_le_of_subset`: for `s ⊆ t` with
-  `μ t < ∞` and `f` square integrable on `t`, among the constants in `K`, or the real multiples of
-  `ν`, the integrated squared error on `s` of the projection of the average of `f` over `s` is at
-  most the integrated squared error on `t` of any of them.
-* `TauCeti.setIntegral_norm_sub_toLp_fst_setAverage_sq_le`: for a function with values in the
-  Euclidean product `ℝ × E`, the best constant of the form `(c, 0)`.
+* {forward}`TauCeti.setIntegral_norm_sub_sq_eq_setIntegral_norm_sub_setAverage_sq_add` and
+  {forward}`TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sub_sq`: in an inner
+  product space the square mean oscillation about a constant splits orthogonally, so the average is
+  the best constant, with no loss.
+* {forward}`TauCeti.setIntegral_norm_sub_setAverage_sq_le_add_of_subset`: the decay of the square
+  mean oscillation from $`t` to $`s \subseteq t` passes from a comparison function $`H` to $`f`.
+* {forward}`TauCeti.setIntegral_norm_sub_starProjection_setAverage_sq_le`: for $`f` almost
+  everywhere strongly measurable on a set $`s` of finite measure and a subspace $`K` over
+  $`\mathbb{R}` or $`\mathbb{C}` that admits an orthogonal projection, the projection of the average
+  onto $`K` is the best constant in $`K`.
+* {forward}`TauCeti.setIntegral_norm_sub_starProjection_setAverage_sq_le_of_subset`,
+  {forward}`TauCeti.setIntegral_norm_sub_inner_setAverage_div_smul_sq_le_of_subset`: for
+  $`s \subseteq t` with $`\mu t < \infty` and $`f` square integrable on $`t`, among the constants in
+  $`K`, or the real multiples of $`\nu`, the integrated squared error on $`s` of the projection of
+  the average of $`f` over $`s` is at most the integrated squared error on $`t` of any of them.
+* {forward}`TauCeti.setIntegral_norm_sub_toLp_fst_setAverage_sq_le`: for a function with values in
+  the Euclidean product $`\mathbb{R} \times E`, the best constant of the form $`(c, 0)`.
 -/
 
 public section
@@ -59,9 +65,9 @@ section InnerProduct
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup F]
   [InnerProductSpace ℝ F] [CompleteSpace F] {s : Set X} {f : X → F}
 
-/-- In a real inner product space, the square mean oscillation of `f` on a set `s` of finite
-measure about a constant `c` splits orthogonally:
-`∫_s ‖f - c‖² = ∫_s ‖f - f_s‖² + μ s ‖f_s - c‖²`. -/
+/-- In a real inner product space, the square mean oscillation of {lean}`f` on a set {lean}`s` of
+finite measure about a constant {lean}`c` splits orthogonally:
+$`\int_s \|f - c\|^2 = \int_s \|f - f_s\|^2 + \mu(s) \|f_s - c\|^2`. -/
 theorem setIntegral_norm_sub_sq_eq_setIntegral_norm_sub_setAverage_sq_add (hs : μ s ≠ ⊤)
     (hf : IntegrableOn f s μ) {c : F} (hfc : IntegrableOn (fun x ↦ ‖f x - c‖ ^ 2) s μ) :
     ∫ x in s, ‖f x - c‖ ^ 2 ∂μ =
@@ -87,20 +93,23 @@ theorem setIntegral_norm_sub_sq_eq_setIntegral_norm_sub_setAverage_sq_add (hs : 
     integral_const_mul, hcross, setIntegral_const, smul_eq_mul]
   ring
 
-/-- In a real inner product space, the average of `f` over a set `s` of finite measure minimizes
-the square mean oscillation: `∫_s ‖f - f_s‖² ≤ ∫_s ‖f - c‖²` for every constant `c`. -/
+/-- In a real inner product space, the average of {lean}`f` over a set {lean}`s` of finite measure
+minimizes the square mean oscillation: $`\int_s \|f - f_s\|^2 \le \int_s \|f - c\|^2` for every
+constant {lean}`c`.
+-/
 theorem setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sub_sq (hs : μ s ≠ ⊤)
     (hf : IntegrableOn f s μ) {c : F} (hfc : IntegrableOn (fun x ↦ ‖f x - c‖ ^ 2) s μ) :
     ∫ x in s, ‖f x - ⨍ y in s, f y ∂μ‖ ^ 2 ∂μ ≤ ∫ x in s, ‖f x - c‖ ^ 2 ∂μ := by
   rw [setIntegral_norm_sub_sq_eq_setIntegral_norm_sub_setAverage_sq_add hs hf hfc]
   exact le_add_of_nonneg_right (by positivity)
 
-/-- **Comparison of square mean oscillations on nested sets.** Let `s ⊆ t` with `μ t < ∞`, let `f`
-and `H` be square integrable on `t`, and suppose the square mean oscillation of `H` decays from
-`t` to `s` with factor `K ≥ 0`, measured about the average of `f` on `t`:
-`∫_s ‖H - H_s‖² ≤ K ∫_t ‖H - f_t‖²`. Then the square mean oscillation of `f` decays with the same
-factor, up to the distance between `f` and `H`:
-`∫_s ‖f - f_s‖² ≤ 4K ∫_t ‖f - f_t‖² + (4K + 2) ∫_t ‖f - H‖²`. -/
+/-- *Comparison of square mean oscillations on nested sets.* Let $`s \subseteq t` with
+{lean}`μ t < ∞`, let {lean}`f` and {lean}`H` be square integrable on {lean}`t`, and suppose the
+square mean oscillation of {lean}`H` decays from {lean}`t` to {lean}`s` with factor $`K \ge 0`,
+measured about the average of {lean}`f` on {lean}`t`:
+$`\int_s \|H - H_s\|^2 \le K \int_t \|H - f_t\|^2`. Then the square mean oscillation of {lean}`f`
+decays with the same factor, up to the distance between {lean}`f` and {lean}`H`:
+$`\int_s \|f - f_s\|^2 \le 4K \int_t \|f - f_t\|^2 + (4K + 2) \int_t \|f - H\|^2`. -/
 theorem setIntegral_norm_sub_setAverage_sq_le_add_of_subset {t : Set X} {f H : X → F}
     (hst : s ⊆ t) (ht : μ t ≠ ⊤) (hf : MemLp f 2 (μ.restrict t)) (hH : MemLp H 2 (μ.restrict t))
     {K : ℝ} (hK : 0 ≤ K)
@@ -142,11 +151,12 @@ section Subspace
 variable {X 𝕜 F : Type*} [MeasurableSpace X] {μ : Measure X} [RCLike 𝕜] [NormedAddCommGroup F]
   [InnerProductSpace 𝕜 F] [NormedSpace ℝ F] [CompleteSpace F] {s : Set X} {f : X → F}
 
-/-- **The best constant in a subspace.** Let `f` be almost everywhere strongly measurable on a set
-`s` of finite measure. Among the constants `c` in a `𝕜`-subspace `K` that admits an orthogonal
-projection, the projection `K.starProjection f_s` of the average `f_s` of `f` over `s` minimizes
-the integrated squared error `∫_s ‖f - c‖²`. If such an `f` is not square integrable on `s`, both
-sides are `0`. -/
+/-- *The best constant in a subspace.* Let {lean}`f` be almost everywhere strongly measurable on a
+set {lean}`s` of finite measure. Among the constants {lean}`c` in a {lean}`𝕜`-subspace {lean}`K`
+that admits an orthogonal projection, the projection $`\operatorname{starProjection}_K(f_s)` of the
+average $`f_s` of {lean}`f` over {lean}`s` minimizes the integrated squared error
+$`\int_s \|f - c\|^2`. If such an {lean}`f` is not square integrable on {lean}`s`, both sides are
+$`0`. -/
 theorem setIntegral_norm_sub_starProjection_setAverage_sq_le (hs : μ s ≠ ⊤)
     (hfm : AEStronglyMeasurable f (μ.restrict s)) (K : Submodule 𝕜 F) [K.HasOrthogonalProjection]
     {c : F} (hc : c ∈ K) :
@@ -175,10 +185,12 @@ theorem setIntegral_norm_sub_starProjection_setAverage_sq_le (hs : μ s ≠ ⊤)
   rw [dist_eq_norm, dist_eq_norm] at h
   exact pow_le_pow_left₀ (norm_nonneg _) h 2
 
-/-- **The best constant in a subspace, on nested sets.** Let `s ⊆ t` with `μ t < ∞`, let `f` be
-square integrable on `t`, and let `K` be a `𝕜`-subspace that admits an orthogonal projection. The
-integrated squared error `∫_s ‖f - K.starProjection f_s‖²` on `s` of the projection of the average
-`f_s` is at most the integrated squared error `∫_t ‖f - c‖²` on `t` of any constant `c ∈ K`. -/
+/-- *The best constant in a subspace, on nested sets.* Let $`s \subseteq t` with {lean}`μ t < ∞`,
+let {lean}`f` be square integrable on {lean}`t`, and let {lean}`K` be a {lean}`𝕜`-subspace that
+admits an orthogonal projection. The integrated squared error
+$`\int_s \|f - \operatorname{starProjection}_K(f_s)\|^2` on {lean}`s` of the projection of the
+average $`f_s` is at most the integrated squared error $`\int_t \|f - c\|^2` on {lean}`t` of any
+constant $`c \in K`. -/
 theorem setIntegral_norm_sub_starProjection_setAverage_sq_le_of_subset {t : Set X} (hst : s ⊆ t)
     (ht : μ t ≠ ⊤) (hf : MemLp f 2 (μ.restrict t)) (K : Submodule 𝕜 F) [K.HasOrthogonalProjection]
     {c : F} (hc : c ∈ K) :
@@ -196,11 +208,12 @@ section Line
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup F]
   [InnerProductSpace ℝ F] [CompleteSpace F] {s : Set X} {f : X → F}
 
-/-- **The best constant on a line, on nested sets.** Let `s ⊆ t` with `μ t < ∞` and let `f` be
-square integrable on `t`. The integrated squared error on `s` of the projection
-`(⟪f_s, ν⟫ / ‖ν‖²) ν` of the average `f_s` is at most the integrated squared error on `t` of any
-multiple `c ν`. This is `setIntegral_norm_sub_starProjection_setAverage_sq_le_of_subset` for the
-real line `ℝ ∙ ν`, with the projection written out. -/
+/-- *The best constant on a line, on nested sets.* Let $`s \subseteq t` with {lean}`μ t < ∞` and let
+{lean}`f` be square integrable on {lean}`t`. The integrated squared error on {lean}`s` of the
+projection $`(\langle f_s, \nu \rangle / \|\nu\|^2)\, \nu` of the average $`f_s` is at most the
+integrated squared error on {lean}`t` of any multiple $`c \nu`. This is
+{name}`setIntegral_norm_sub_starProjection_setAverage_sq_le_of_subset` for the real line
+$`\mathbb{R} \cdot \nu`, with the projection written out. -/
 theorem setIntegral_norm_sub_inner_setAverage_div_smul_sq_le_of_subset {t : Set X} (hst : s ⊆ t)
     (ht : μ t ≠ ⊤) (hf : MemLp f 2 (μ.restrict t)) (ν : F) (c : ℝ) :
     ∫ x in s, ‖f x - (⟪⨍ y in s, f y ∂μ, ν⟫_ℝ / ‖ν‖ ^ 2) • ν‖ ^ 2 ∂μ ≤
@@ -216,9 +229,11 @@ section NormalConstant
 variable {X E : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] {s : Set X}
 
-/-- **The best normal constant.** Among the vectors `(c, 0)` of the Euclidean product `ℝ × E`, the
-first coordinate `((f_s).fst, 0)` of the average `f_s` of `f` over a set `s` of finite measure
-minimizes the square mean distance to `f` on `s`. -/
+/-- *The best normal constant.* Among the vectors $`(c, 0)` of the Euclidean product
+$`\mathbb{R} \times E`, the first coordinate $`(\operatorname{fst}(f_s), 0)` of the average $`f_s`
+of {lean}`f` over a set {lean}`s` of finite measure minimizes the square mean distance to {lean}`f`
+on {lean}`s`.
+-/
 theorem setIntegral_norm_sub_toLp_fst_setAverage_sq_le (hs : μ s ≠ ⊤)
     {f : X → WithLp 2 (ℝ × E)} (hf : MemLp f 2 (μ.restrict s)) (c : ℝ) :
     ∫ x in s, ‖f x - WithLp.toLp 2 ((⨍ y in s, f y ∂μ).fst, 0)‖ ^ 2 ∂μ ≤

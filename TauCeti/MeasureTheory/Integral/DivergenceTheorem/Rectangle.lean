@@ -12,23 +12,27 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on a rectangle of the Euclidean plane
 
 Mathlib's divergence theorem on a rectangle,
-`MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le` and its variants, is stated on
-`ℝ × ℝ`, whose norm is the sup norm. Functions on the Euclidean plane, the inner product space
-`WithLp 2 (ℝ × ℝ)`, have gradients and Sobolev derivatives, and are the setting of the Laplacian
-on planar domains. This file transports the rectangle theorem to them along the
-measure-preserving map `WithLp.toLp 2 : ℝ × ℝ → WithLp 2 (ℝ × ℝ)`.
+{name}`MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le` and its variants, is stated
+on $`\mathbb{R} \times \mathbb{R}`, whose norm is the sup norm. Functions on the Euclidean plane,
+the inner product space {lean}`WithLp 2 (ℝ × ℝ)`, have gradients and Sobolev derivatives, and are
+the setting of the Laplacian on planar domains. This file transports the rectangle theorem to them
+along the measure-preserving map {lean}`WithLp.toLp 2 : ℝ × ℝ → WithLp 2 (ℝ × ℝ)`.
 
 ## Main declarations
 
-* `TauCeti.setIntegral_divergence_withLp_prod_Ioo`: for fields `Φ₁`, `Φ₂` on the Euclidean plane,
-  continuous on the closed rectangle and differentiable on the open rectangle
-  `R = (a₁, b₁) × (a₂, b₂)` with integrable divergence, the integral over `R` of the divergence
-  `∂₁Φ₁ + ∂₂Φ₂` is the sum of the four boundary integrals of the flux.
+* {forward}`TauCeti.setIntegral_divergence_withLp_prod_Ioo`: for fields $`\Phi_1`, $`\Phi_2` on the
+  Euclidean plane, continuous on the closed rectangle and differentiable on the open rectangle
+  $`R = (a_1, b_1) \times (a_2, b_2)` with integrable divergence, the integral over $`R` of the
+  divergence $`\partial_1 \Phi_1 + \partial_2 \Phi_2` is the sum of the four boundary integrals of
+  the flux.
 -/
 
 public section
@@ -39,17 +43,18 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The divergence theorem on a rectangle of the Euclidean plane.** Let `a ≤ b` in `ℝ × ℝ`, let
-`e₁ = (1, 0)` and `e₂ = (0, 1)`, and let `Φ₁`, `Φ₂` be continuous on the closed rectangle
-`[a₁, b₁] × [a₂, b₂]`, with derivatives `Φ₁'`, `Φ₂'` on the open rectangle
-`R = (a₁, b₁) × (a₂, b₂)` such that the divergence `Φ₁' x e₁ + Φ₂' x e₂` is integrable on `R`.
-Then
+/-- *The divergence theorem on a rectangle of the Euclidean plane.* Let $`a \le b` in
+$`\mathbb{R} \times \mathbb{R}`, let $`e_1 = (1, 0)` and $`e_2 = (0, 1)`, and let {lean}`Φ₁`,
+{lean}`Φ₂` be continuous on the closed rectangle $`[a_1, b_1] \times [a_2, b_2]`, with derivatives
+{lean}`Φ₁'`, {lean}`Φ₂'` on the open rectangle $`R = (a_1, b_1) \times (a_2, b_2)` such that the
+divergence $`\Phi_1' x e_1 + \Phi_2' x e_2` is integrable on $`R`. Then
 
-`∫_R (∂₁Φ₁ + ∂₂Φ₂) = ∫_{a₁}^{b₁} (Φ₂(t, b₂) - Φ₂(t, a₂)) dt`
-  `+ ∫_{a₂}^{b₂} (Φ₁(b₁, s) - Φ₁(a₁, s)) ds`.
+$`\int_R (\partial_1 \Phi_1 + \partial_2 \Phi_2) = \int_{a_1}^{b_1} (\Phi_2(t, b_2) - \Phi_2(t, a_2)) dt`
+$`+ \int_{a_2}^{b_2} (\Phi_1(b_1, s) - \Phi_1(a_1, s)) ds`.
 
-This is `MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le` on `ℝ × ℝ`, transported
-along the measure-preserving map `WithLp.toLp 2`. -/
+This is {name}`MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le` on
+$`\mathbb{R} \times \mathbb{R}`, transported along the measure-preserving map {lean}`WithLp.toLp 2`.
+-/
 theorem setIntegral_divergence_withLp_prod_Ioo {Φ₁ Φ₂ : WithLp 2 (ℝ × ℝ) → E}
     {Φ₁' Φ₂' : WithLp 2 (ℝ × ℝ) → WithLp 2 (ℝ × ℝ) →L[ℝ] E} {a b : ℝ × ℝ} (hab : a ≤ b)
     (hc₁ : ContinuousOn Φ₁ {x | x.fst ∈ Icc a.1 b.1 ∧ x.snd ∈ Icc a.2 b.2})

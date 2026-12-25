@@ -11,19 +11,23 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Asymptotics
 import TauCeti.Analysis.Asymptotics.Integration
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail asymptotics of iterated improper tail integrals
 
-This file records asymptotic integrability and decay bounds for `TauCeti.iteratedTailIntegral`
+This file records asymptotic integrability and decay bounds for {name}`TauCeti.iteratedTailIntegral`
 that do not depend on oscillatory cancellation.
 
 ## Main results
 
-* `TauCeti.integrableOn_Ioi_and_isBigO_iteratedTailIntegral_one_of_isBigO_rpow`: a function
-  `g : ℝ → E` locally integrable on `[a, ∞)` with `g =O[atTop] fun t ↦ t ^ (-M)` (`1 < M`) is
-  Bochner integrable on `(a, ∞)`, and its first tail integral satisfies
-  `iteratedTailIntegral g 1 =O[atTop] fun x ↦ x ^ (-B)` for every `B ≤ M - 1`.
+* {forward}`TauCeti.integrableOn_Ioi_and_isBigO_iteratedTailIntegral_one_of_isBigO_rpow`: a function
+  $`g : \mathbb{R} \to E` locally integrable on $`[a, \infty)` with $`g(t) = O(t^{-M})` as
+  $`t \to \infty` ($`1 < M`) is Bochner integrable on $`(a, \infty)`, and its first tail integral
+  satisfies $`\operatorname{iteratedTailIntegral}(g, 1)(x) = O(x^{-B})` as $`x \to \infty` for every
+  $`B \le M - 1`.
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace TauCeti
 
 open Asymptotics Filter MeasureTheory Set
 
-/-- Integrability and tail `O(x ^ (-B))` bound for a locally integrable function `g = O(t ^ (-M))`
-with `1 < M` and `B ≤ M - 1`. -/
+/-- Integrability and tail $`O(x^{-B})` bound for a locally integrable function $`g = O(t^{-M})`
+with $`1 < M` and $`B \le M - 1`. -/
 theorem integrableOn_Ioi_and_isBigO_iteratedTailIntegral_one_of_isBigO_rpow
     {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {g : ℝ → E} {a B M : ℝ} (hg_loc : LocallyIntegrableOn g (Ici a))

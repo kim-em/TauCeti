@@ -10,6 +10,8 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Errors of sums of integrated kernels
 
@@ -17,8 +19,9 @@ For almost everywhere strongly measurable kernels, the sum of the nonnegative in
 the termwise errors controls the change in a block of summed Bochner integrals.
 A uniform row budget then bounds the sum of squared normalized block distances.
 
-This generalizes the per-block comparison in `New.Filling.sum_norm_amplitudeSum_sub_cut_le`
-from [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Size.lean#L125).
+This generalizes the per-block comparison in the source's lemma on the sum of norms of amplitude
+sums minus their cut from
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Size.lean#L125).
 -/
 
 public section
@@ -55,9 +58,9 @@ theorem edist_tsum_integral_le_tsum_lintegral_edist {α V I : Type*} [Measurable
       simpa only [sub_add_cancel] using he.add hl
     simp [tsum_eq_zero_of_not_summable hk, tsum_eq_zero_of_not_summable hl]
 
-/-- If the sum of the integrated pointwise errors in each row `(c, s)` is at most `ε`,
-then the sum of squared distances between the summed integrals, each divided by `ν` before
-squaring, is at most `C.card * S.card * (ε / ν)^2`. No bound on the number of blocks in a row
+/-- If the sum of the integrated pointwise errors in each row $`(c, s)` is at most {lean}`ε`,
+then the sum of squared distances between the summed integrals, each divided by {lean}`ν` before
+squaring, is at most {lean}`C.card * S.card * (ε / ν)^2`. No bound on the number of blocks in a row
 is needed. -/
 theorem sum_sq_dist_tsum_integral_div_le_card_mul {X A B J V : Type*} [MeasurableSpace X]
     [NormedAddCommGroup V] [NormedSpace ℝ V]

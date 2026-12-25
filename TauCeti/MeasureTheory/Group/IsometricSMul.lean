@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Tactic.TypeStar
 
+set_option doc.verso true
+
 /-!
 # Agreement of isometric actions outside null sets
 
@@ -17,8 +19,10 @@ zero mass to the perpendicular bisector of any two distinct points. Distinct gro
 then agree only on a null set. Consequently, if an element agrees with a countable family of
 elements on a set of positive measure, it belongs to that family.
 
-The countable-family argument adapts the idea of `countable_pgl_agreement_with_family` in
-`LowDimensionalTopology/Geometry/GeodesicRigidity/Chapter03/ProjectiveLineAgreement.lean` from
+The countable-family argument adapts the idea of the source's lemma on agreement of a projective
+linear map with a countable family in
+[ProjectiveLineAgreement.lean](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/HEAD/LowDimensionalTopology/Geometry/GeodesicRigidity/Chapter03/ProjectiveLineAgreement.lean)
+from
 [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology)
 (Apache 2.0). Here null agreement sets replace finite agreement sets on the projective line.
 -/

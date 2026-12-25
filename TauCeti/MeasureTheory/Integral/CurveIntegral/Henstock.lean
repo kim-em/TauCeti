@@ -10,13 +10,16 @@ import TauCeti.Analysis.BoxIntegral.Oriented.Calculus
 import TauCeti.Topology.Path.Extend.Basic
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Agreement of Henstock and Bochner curve integrals
 
-Mathlib's `CurveIntegrable` supplies genuine Bochner integrability of `curveIntegralFun`.
-Its Henstock integral therefore has the same value as Mathlib's `curveIntegral`, by the
-oriented interval compatibility theorem. The comparison retains the integrability hypothesis.
-Constant-projection paths have zero Henstock coordinate integral without regularity assumptions.
+Mathlib's {name}`CurveIntegrable` supplies genuine Bochner integrability of
+{name}`curveIntegralFun`. Its Henstock integral therefore has the same value as Mathlib's
+{name}`curveIntegral`, by the oriented interval compatibility theorem. The comparison retains the
+integrability hypothesis. Constant-projection paths have zero Henstock coordinate integral without
+regularity assumptions.
 -/
 
 public section

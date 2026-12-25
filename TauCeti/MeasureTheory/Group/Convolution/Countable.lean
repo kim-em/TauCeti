@@ -6,39 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Group.Convolution.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of measures on a countable group
 
-On a countable group `G` with measurable singletons a measure is determined by its masses at
-points, and every measure is s-finite. The convolution `μ ∗ₘ ν`, the image of `μ ⊗ ν` under
-multiplication, then has the familiar discrete formula
+On a countable group $`G` with measurable singletons a measure is determined by its masses at
+points, and every measure is s-finite. The convolution $`\mu \ast_m \nu`, the image of
+$`\mu \otimes \nu` under multiplication, then has the familiar discrete formula
 
-`(μ ∗ₘ ν) {g} = ∑' x, μ {x} * ν {x⁻¹ * g}`
+$`(\mu \ast_m \nu)(\{g\}) = \sum_x \mu(\{x\}) \nu(\{x^{-1} g\})`
 
-(`MeasureTheory.Measure.mconv_apply_singleton`), with the finite-sum form for the real masses of
-finite measures on a finite group (`MeasureTheory.Measure.measureReal_mconv_singleton`).
+({forward}`MeasureTheory.Measure.mconv_apply_singleton`), with the finite-sum form for the real
+masses of finite measures on a finite group
+({forward}`MeasureTheory.Measure.measureReal_mconv_singleton`).
 
 As a consequence, masses constant on conjugacy classes are preserved by convolution
-(`MeasureTheory.Measure.mconv_apply_singleton_conj`) and hence by convolution powers
-(`MeasureTheory.Measure.mconvolutionPower_apply_singleton_conj`). Such measures are the central
-elements of the convolution algebra; the law of a random walk on a finite group driven by a measure
-constant on conjugacy classes is analysed through the characters of the group for this reason.
+({forward}`MeasureTheory.Measure.mconv_apply_singleton_conj`) and hence by convolution powers
+({forward}`MeasureTheory.Measure.mconvolutionPower_apply_singleton_conj`). Such measures are the
+central elements of the convolution algebra; the law of a random walk on a finite group driven by a
+measure constant on conjugacy classes is analysed through the characters of the group for this
+reason.
 
 ## References
 
-* L. Saloff-Coste, *Random walks on finite groups*, in H. Kesten (ed.), *Probability on discrete
+* L. Saloff-Coste, _Random walks on finite groups_, in H. Kesten (ed.), *Probability on discrete
   structures*, Encyclopaedia Math. Sci. 110, Springer, 2004, pp. 263–346: the convolution of
   probabilities on p. 266 and central measures on p. 325.
 
 ## Attribution
 
-The names, statements and file path of `mconv_apply_singleton` and `measureReal_mconv_singleton`
+The names, statements and file path of
+{forward (full := MeasureTheory.Measure.mconv_apply_singleton)}`mconv_apply_singleton` and
+{forward (full := MeasureTheory.Measure.measureReal_mconv_singleton)}`measureReal_mconv_singleton`
 follow the countable-group convolution formulas of the unmerged Tau Ceti pull request
 https://github.com/TauCetiProject/TauCeti/pull/49467 (feat: add finite-group random walks and
-convergence to the uniform law) by chrisflav. The proof of `measureReal_mconv_singleton` is adapted
-from it; the proof of `mconv_apply_singleton` and the conjugation-invariance results were written
-independently.
+convergence to the uniform law) by chrisflav. The proof of
+{forward (full := MeasureTheory.Measure.measureReal_mconv_singleton)}`measureReal_mconv_singleton`
+is adapted from it; the proof of
+{forward (full := MeasureTheory.Measure.mconv_apply_singleton)}`mconv_apply_singleton` and the
+conjugation-invariance results were written independently.
 -/
 
 public section
@@ -49,10 +58,10 @@ namespace MeasureTheory.Measure
 
 variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableSingletonClass G] [Countable G]
 
-/-- On a countable group with measurable singletons, the mass of `{g}` under `μ ∗ₘ ν` is
-`∑' x, μ {x} * ν {x⁻¹ * g}`. -/
-@[to_additive /-- On a countable additive group with measurable singletons, the mass of `{g}` under
-`μ ∗ ν` is `∑' x, μ {x} * ν {-x + g}`. -/]
+/-- On a countable group with measurable singletons, the mass of {lean}`({g} : Set G)` under
+{lean}`μ ∗ₘ ν` is {lean}`∑' x, μ {x} * ν {x⁻¹ * g}`. -/
+@[to_additive /-- On a countable additive group with measurable singletons, the mass of
+{lean}`({g} : Set G)` under $`\mu * \nu` is {lean}`∑' x, μ {x} * ν {-x + g}`. -/]
 theorem mconv_apply_singleton (μ ν : Measure G) (g : G) :
     (μ ∗ₘ ν) {g} = ∑' x, μ {x} * ν {x⁻¹ * g} := by
   rw [mconv, map_apply (by fun_prop) (measurableSet_singleton g),
@@ -63,10 +72,10 @@ theorem mconv_apply_singleton (μ ν : Measure G) (g : G) :
   ext y
   simp [eq_inv_mul_iff_mul_eq]
 
-/-- If the masses of `μ` and `ν` at points are constant on conjugacy classes, so are those of
-`μ ∗ₘ ν`. -/
-@[to_additive /-- If the masses of `μ` and `ν` at points are invariant under conjugation
-`g ↦ h + g + -h`, so are those of `μ ∗ ν`. -/]
+/-- If the masses of {lean}`μ` and {lean}`ν` at points are constant on conjugacy classes, so are
+those of {lean}`μ ∗ₘ ν`. -/
+@[to_additive /-- If the masses of {lean}`μ` and {lean}`ν` at points are invariant under conjugation
+$`g \mapsto h + g + -h`, so are those of $`\mu * \nu`. -/]
 theorem mconv_apply_singleton_conj {μ ν : Measure G} (hμ : ∀ g h, μ {h * g * h⁻¹} = μ {g})
     (hν : ∀ g h, ν {h * g * h⁻¹} = ν {g}) (g h : G) :
     (μ ∗ₘ ν) {h * g * h⁻¹} = (μ ∗ₘ ν) {g} := by
@@ -77,10 +86,11 @@ theorem mconv_apply_singleton_conj {μ ν : Measure G} (hμ : ∀ g h, μ {h * g
   congr 3
   group
 
-/-- If the masses of `μ` at points are constant on conjugacy classes, so are those of every
-convolution power of `μ`. -/
-@[to_additive convolutionPower_apply_singleton_addConj /-- If the masses of `μ` at points are
-invariant under conjugation `g ↦ h + g + -h`, so are those of every convolution power of `μ`. -/]
+/-- If the masses of {lean}`μ` at points are constant on conjugacy classes, so are those of every
+convolution power of {lean}`μ`. -/
+@[to_additive convolutionPower_apply_singleton_addConj /-- If the masses of {lean}`μ` at points are
+invariant under conjugation $`g \mapsto h + g + -h`, so are those of every convolution power of
+{lean}`μ`. -/]
 theorem mconvolutionPower_apply_singleton_conj {μ : Measure G}
     (hμ : ∀ g h, μ {h * g * h⁻¹} = μ {g}) (n : ℕ) (g h : G) :
     μ.mconvolutionPower n {h * g * h⁻¹} = μ.mconvolutionPower n {g} := by
@@ -93,10 +103,11 @@ theorem mconvolutionPower_apply_singleton_conj {μ : Measure G}
 
 variable [Fintype G]
 
-/-- On a finite group with measurable singletons, the real mass of `{g}` under the convolution of
-two finite measures is `∑_x μ(x) ν(x⁻¹ g)`. -/
-@[to_additive /-- On a finite additive group with measurable singletons, the real mass of `{g}`
-under the convolution of two finite measures is `∑_x μ(x) ν(-x + g)`. -/]
+/-- On a finite group with measurable singletons, the real mass of {lean}`({g} : Set G)` under the
+convolution of two finite measures is $`\sum_x \mu(x) \nu(x^{-1} g)`. -/
+@[to_additive /-- On a finite additive group with measurable singletons, the real mass of
+{lean}`({g} : Set G)` under the convolution of two finite measures is $`\sum_x \mu(x) \nu(-x + g)`.
+-/]
 theorem measureReal_mconv_singleton (μ ν : Measure G) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (g : G) : (μ ∗ₘ ν).real {g} = ∑ x, μ.real {x} * ν.real {x⁻¹ * g} := by
   rw [measureReal_def, mconv_apply_singleton, tsum_fintype,

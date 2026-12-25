@@ -8,20 +8,24 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Set integral bounds from closed subsets
 
-On a pseudometrizable space, a bound `‖∫ x in F, f x ∂μ‖ₑ ≤ ∫⁻ x in F, k x ∂μ` on every closed
-subset `F` of a measurable set `B` on which `f` is integrable extends to `B` itself. The proof
-approximates `B` from inside by a closed set, for the finite and hence weakly regular measure with
-density `‖f‖ₑ` on `B`. When `B` lies in a compact set, its closed subsets are compact, so bounds on
-compact sets extend to measurable subsets of compact sets.
+On a pseudometrizable space, a bound
+$`\left\|\int_{x \in F} f(x)\,\partial\mu\right\|_e \le \int^{-}_{x \in F} k(x)\,\partial\mu` on
+every closed subset $`F` of a measurable set $`B` on which $`f` is integrable extends to $`B`
+itself. The proof approximates $`B` from inside by a closed set, for the finite and hence weakly
+regular measure with density $`\|f\|_e` on $`B`. When $`B` lies in a compact set, its closed subsets
+are compact, so bounds on compact sets extend to measurable subsets of compact sets.
 
 ## Main statements
 
-* `TauCeti.enorm_setIntegral_le_of_forall_isClosed_subset`: the bound on closed subsets of `B`
-  gives the bound on `B`.
+* {forward}`TauCeti.enorm_setIntegral_le_of_forall_isClosed_subset`: the bound on closed subsets of
+  $`B` gives the bound on $`B`.
 -/
 
 public section
@@ -31,9 +35,10 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Inner regularity of set integral bounds.** On a pseudometrizable space, if
-`‖∫ x in F, f x ∂μ‖ₑ ≤ ∫⁻ x in F, k x ∂μ` for every closed subset `F` of a measurable set `B`
-on which `f` is integrable, then the same bound holds on `B`. -/
+/-- *Inner regularity of set integral bounds.* On a pseudometrizable space, if
+$`\left\|\int_{x \in F} f(x)\,\partial\mu\right\|_e \le \int^{-}_{x \in F} k(x)\,\partial\mu` for
+every closed subset $`F` of a measurable set {lean}`B` on which {lean}`f` is integrable, then the
+same bound holds on {lean}`B`. -/
 theorem enorm_setIntegral_le_of_forall_isClosed_subset {X G : Type*} [TopologicalSpace X]
     [PseudoMetrizableSpace X] [MeasurableSpace X] [BorelSpace X] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {μ : Measure X} {f : X → G} {k : X → ℝ≥0∞} {B : Set X}

@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.Majorization
 public import TauCeti.MeasureTheory.Function.L1Space.Integrable
 
+set_option doc.verso true
+
 /-!
 # Integrability of the radial Burkholder function
 
-The radial Burkholder function evaluated at the norms of two `Lᵖ` functions is integrable
-for every real `p ≥ 1`. The measure is arbitrary, and the fibres need only be seminormed
+The radial Burkholder function evaluated at the norms of two $`L^p` functions is integrable
+for every real $`p \ge 1`. The measure is arbitrary, and the fibres need only be seminormed
 additive groups. In particular, neither Hilbert structure nor completeness or separability
 is needed for this integrability step.
 
@@ -22,9 +24,9 @@ on the exponent, independently of the functions and the underlying measure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 344–353.
-* D. L. Burkholder, *Sharp inequalities for martingales and stochastic integrals*,
+* D. L. Burkholder, _Sharp inequalities for martingales and stochastic integrals_,
   Astérisque 157–158 (1988), pp. 75–94.
 -/
 
@@ -39,7 +41,7 @@ variable {Ω E F : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
   {f : Ω → E} {g : Ω → F} {p : ℝ}
 
-/-- The radial Burkholder function of two `Lᵖ` variables is integrable for every `p ≥ 1`,
+/-- The radial Burkholder function of two $`L^p` variables is integrable for every $`p \ge 1`,
 even for an infinite measure and different seminormed fibres. -/
 theorem integrable_burkholderU (hf : MemLp f (.ofReal p) μ)
     (hg : MemLp g (.ofReal p) μ) (hp : 1 ≤ p) :

@@ -10,52 +10,55 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wirtinger's inequality with one vanishing endpoint
 
-An absolutely continuous function `f` on `[a, b]` with square-integrable derivative and vanishing
+An absolutely continuous function $`f` on $`[a, b]` with square-integrable derivative and vanishing
 at one endpoint satisfies
 
-`(π / (2 (b - a)))² ∫_a^b f² ≤ ∫_a^b f'²`,
+$`(\pi / (2 (b - a)))^2 \int_a^b f^2 \le \int_a^b f'^2`,
 
-with equality for `sin (π (t - a) / (2 (b - a)))` when `f(a) = 0` and for
-`cos (π (t - a) / (2 (b - a)))` when `f(b) = 0`. This is the one-dimensional sharp
-Poincaré–Friedrichs inequality: in Sobolev form it says that the first eigenvalue of `-u''` on
-`(a, b)` with a Dirichlet condition at one endpoint and a Neumann condition at the other is
-`(π / (2 (b - a)))²`.
+with equality for $`\sin (\pi (t - a) / (2 (b - a)))` when $`f(a) = 0` and for
+$`\cos (\pi (t - a) / (2 (b - a)))` when $`f(b) = 0`. This is the one-dimensional sharp
+Poincaré–Friedrichs inequality: in Sobolev form it says that the first eigenvalue of $`-u''` on
+$`(a, b)` with a Dirichlet condition at one endpoint and a Neumann condition at the other is
+$`(\pi / (2 (b - a)))^2`.
 
 ## The argument
 
 The proof is a Riccati identity, with no eigenfunction expansion
-(`AbsolutelyContinuousOnInterval.sq_mul_integral_sq_le_integral_deriv_sq_of_hasDerivAt`). If `c`
-is absolutely continuous on `[a, b]` with `c' = -(k² + c²)`, then almost everywhere
+({forward}`AbsolutelyContinuousOnInterval.sq_mul_integral_sq_le_integral_deriv_sq_of_hasDerivAt`).
+If $`c` is absolutely continuous on $`[a, b]` with $`c' = -(k^2 + c^2)`, then almost everywhere
 
-`f'² - k² f² = (f' - c f)² + (c f²)'`,
+$`f'^2 - k^2 f^2 = (f' - c f)^2 + (c f^2)'`,
 
-so `k² ∫ f² ≤ ∫ f'²` as soon as the boundary term `[c f²]_a^b` vanishes. The functions
-`c(t) = k cot (k (t - p))` solve the Riccati equation. When `f(a) = 0`, take
-`k = π / (2 (b - a + δ))` with `δ > 0` and `p = a - δ`: then `c` is smooth on `[a, b]` and
-vanishes at `b`, and letting `δ → 0` gives the constant `π / (2 (b - a))`. The shift `δ` keeps the
-pole of the cotangent outside `[a, b]`. When `f(b) = 0`, take `p = b + δ` instead, so that `c`
-vanishes at `a`.
+so $`k^2 \int f^2 \le \int f'^2` as soon as the boundary term $`[c f^2]_a^b` vanishes. The functions
+$`c(t) = k \cot(k (t - p))` solve the Riccati equation. When $`f(a) = 0`, take
+$`k = \pi / (2 (b - a + \delta))` with $`\delta > 0` and $`p = a - \delta`: then $`c` is smooth on
+$`[a, b]` and vanishes at $`b`, and letting $`\delta \to 0` gives the constant $`\pi / (2 (b - a))`.
+The shift $`\delta` keeps the pole of the cotangent outside $`[a, b]`. When $`f(b) = 0`, take
+$`p = b + \delta` instead, so that $`c` vanishes at $`a`.
 
 ## Main declarations
 
-* `AbsolutelyContinuousOnInterval.sq_mul_integral_sq_le_integral_deriv_sq_of_hasDerivAt`: the
-  inequality `k² ∫ f² ≤ ∫ f'²` from a solution of the Riccati equation `c' = -(k² + c²)` with
-  vanishing boundary term.
-* `AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left` and
-  `AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_right`:
-  Wirtinger's inequality for a function vanishing at `a`, respectively at `b`.
-* `TauCeti.setLIntegral_Ioo_mul_sq_le_deriv_sq_of_eq_zero_left`: the inequality for a `C¹`
-  function vanishing at `a`, stated with lower integrals over `(a, b)`.
+* {forward}`AbsolutelyContinuousOnInterval.sq_mul_integral_sq_le_integral_deriv_sq_of_hasDerivAt`:
+  the inequality $`k^2 \int f^2 \le \int f'^2` from a solution of the Riccati equation
+  $`c' = -(k^2 + c^2)` with vanishing boundary term.
+* {forward}`AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left` and
+  {forward}`AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_right`:
+  Wirtinger's inequality for a function vanishing at $`a`, respectively at $`b`.
+* {forward}`TauCeti.setLIntegral_Ioo_mul_sq_le_deriv_sq_of_eq_zero_left`: the inequality for a
+  $`C^1` function vanishing at $`a`, stated with lower integrals over $`(a, b)`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 2nd ed., Cambridge University Press,
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, 2nd ed., Cambridge University Press,
   1952, Chapter VII (Wirtinger's inequality, and its proof through the identity
-  `y'² - y² = (y' - y cot x)² + (y² cot x)'`).
+  $`y'^2 - y^2 = (y' - y \cot x)^2 + (y^2 \cot x)'`).
 -/
 
 public section
@@ -69,9 +72,10 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {a b : ℝ} {f : ℝ → ℝ}
 
-/-- **The Riccati inequality.** Let `f` be absolutely continuous on `[a, b]` with `f'²`
-integrable, and let `c` be absolutely continuous on `[a, b]`, with `c' = -(k² + c²)` on `(a, b)`
-and with `c f²` taking the same value at both endpoints. Then `k² ∫_a^b f² ≤ ∫_a^b f'²`. -/
+/-- *The Riccati inequality.* Let {lean}`f` be absolutely continuous on $`[a, b]` with $`f'^2`
+integrable, and let {lean}`c` be absolutely continuous on $`[a, b]`, with $`c' = -(k^2 + c^2)` on
+$`(a, b)` and with $`c f^2` taking the same value at both endpoints. Then
+$`k^2 \int_a^b f^2 \le \int_a^b f'^2`. -/
 theorem sq_mul_integral_sq_le_integral_deriv_sq_of_hasDerivAt
     (hf : AbsolutelyContinuousOnInterval f a b) (hab : a ≤ b)
     (hdf : IntervalIntegrable (fun t ↦ deriv f t ^ 2) volume a b) {c : ℝ → ℝ} {k : ℝ}
@@ -103,8 +107,8 @@ theorem sq_mul_integral_sq_le_integral_deriv_sq_of_hasDerivAt
   simp only [Pi.pow_apply] at hmono
   linarith
 
-/-- The Riccati inequality for the solution `c(t) = k cot (k (t - p))` of `c' = -(k² + c²)`, when
-its pole stays off `[a, b]` and the boundary term `c f²` vanishes at both endpoints. -/
+/-- The Riccati inequality for the solution $`c(t) = k \cot(k (t - p))` of $`c' = -(k^2 + c^2)`,
+when its pole stays off $`[a, b]` and the boundary term $`c f^2` vanishes at both endpoints. -/
 private theorem sq_mul_integral_sq_le_integral_deriv_sq_of_sin_ne_zero
     (hf : AbsolutelyContinuousOnInterval f a b) (hab : a ≤ b)
     (hdf : IntervalIntegrable (fun t ↦ deriv f t ^ 2) volume a b) {k p : ℝ}
@@ -127,9 +131,9 @@ private theorem sq_mul_integral_sq_le_integral_deriv_sq_of_sin_ne_zero
         k / Real.sin (k * (x - p)) * (Real.cos (k * (x - p)) * f x) * f x := by ring
     simp only [key, ha, hb, mul_zero, zero_mul]
 
-/-- The inequality with the constant `π / (2 (b - a + δ))`, `δ > 0`, for `f` vanishing at `a`,
-from the Riccati solution `k cot (k (t - a + δ))`, which is smooth on `[a, b]` and vanishes at
-`b`. -/
+/-- The inequality with the constant $`\pi / (2 (b - a + \delta))`, $`\delta > 0`, for {lean}`f`
+vanishing at {lean}`a`, from the Riccati solution $`k \cot(k (t - a + \delta))`, which is smooth on
+$`[a, b]` and vanishes at {lean}`b`. -/
 private theorem mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left_of_pos
     (hf : AbsolutelyContinuousOnInterval f a b) (hab : a < b) (hfa : f a = 0)
     (hdf : IntervalIntegrable (fun t ↦ deriv f t ^ 2) volume a b) {δ : ℝ} (hδ : 0 < δ) :
@@ -144,9 +148,9 @@ private theorem mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left_of_pos
   refine (Real.sin_pos_of_pos_of_lt_pi (mul_pos hk0 (by linarith [ht.1])) ?_).ne'
   nlinarith [ht.2, Real.pi_pos]
 
-/-- The inequality with the constant `π / (2 (b - a + δ))`, `δ > 0`, for `f` vanishing at `b`,
-from the Riccati solution `k cot (k (t - b - δ))`, which is smooth on `[a, b]` and vanishes at
-`a`. -/
+/-- The inequality with the constant $`\pi / (2 (b - a + \delta))`, $`\delta > 0`, for {lean}`f`
+vanishing at {lean}`b`, from the Riccati solution $`k \cot(k (t - b - \delta))`, which is smooth on
+$`[a, b]` and vanishes at {lean}`a`. -/
 private theorem mul_integral_sq_le_integral_deriv_sq_of_eq_zero_right_of_pos
     (hf : AbsolutelyContinuousOnInterval f a b) (hab : a < b) (hfb : f b = 0)
     (hdf : IntervalIntegrable (fun t ↦ deriv f t ^ 2) volume a b) {δ : ℝ} (hδ : 0 < δ) :
@@ -161,7 +165,8 @@ private theorem mul_integral_sq_le_integral_deriv_sq_of_eq_zero_right_of_pos
   refine (Real.sin_neg_of_neg_of_neg_pi_lt (mul_neg_of_pos_of_neg hk0 (by linarith [ht.2])) ?_).ne
   nlinarith [ht.1, Real.pi_pos]
 
-/-- Passing to the limit `δ → 0` in an inequality with the constant `π / (2 (b - a + δ))`. -/
+/-- Passing to the limit $`\delta \to 0` in an inequality with the constant
+$`\pi / (2 (b - a + \delta))`. -/
 private theorem mul_integral_sq_le_of_forall_pos {g h : ℝ → ℝ} (hab : a < b)
     (H : ∀ δ : ℝ, 0 < δ →
       (π / (2 * (b - a + δ))) ^ 2 * ∫ t in a..b, g t ≤ ∫ t in a..b, h t) :
@@ -173,10 +178,10 @@ private theorem mul_integral_sq_le_of_forall_pos {g h : ℝ → ℝ} (hab : a < 
   refine le_of_tendsto (x := 𝓝[>] (0 : ℝ)) ?_ (eventually_nhdsWithin_of_forall H)
   simpa using hcont.tendsto.mono_left nhdsWithin_le_nhds
 
-/-- **Wirtinger's inequality with one Dirichlet endpoint, at `a`.** An absolutely continuous
-function on `[a, b]` vanishing at `a`, with square-integrable derivative, satisfies
-`(π / (2 (b - a)))² ∫_a^b f² ≤ ∫_a^b f'²`. The constant is attained by
-`sin (π (t - a) / (2 (b - a)))`. -/
+/-- *Wirtinger's inequality with one Dirichlet endpoint, at {lean}`a`.* An absolutely continuous
+function on $`[a, b]` vanishing at {lean}`a`, with square-integrable derivative, satisfies
+$`(\pi / (2 (b - a)))^2 \int_a^b f^2 \le \int_a^b f'^2`. The constant is attained by
+$`\sin (\pi (t - a) / (2 (b - a)))`. -/
 theorem mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left
     (hf : AbsolutelyContinuousOnInterval f a b) (hab : a < b) (hfa : f a = 0)
     (hdf : IntervalIntegrable (fun t ↦ deriv f t ^ 2) volume a b) :
@@ -184,10 +189,10 @@ theorem mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left
   mul_integral_sq_le_of_forall_pos hab fun _ hδ ↦
     mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left_of_pos hf hab hfa hdf hδ
 
-/-- **Wirtinger's inequality with one Dirichlet endpoint, at `b`.** An absolutely continuous
-function on `[a, b]` vanishing at `b`, with square-integrable derivative, satisfies
-`(π / (2 (b - a)))² ∫_a^b f² ≤ ∫_a^b f'²`. The constant is attained by
-`cos (π (t - a) / (2 (b - a)))`. -/
+/-- *Wirtinger's inequality with one Dirichlet endpoint, at {lean}`b`.* An absolutely continuous
+function on $`[a, b]` vanishing at {lean}`b`, with square-integrable derivative, satisfies
+$`(\pi / (2 (b - a)))^2 \int_a^b f^2 \le \int_a^b f'^2`. The constant is attained by
+$`\cos (\pi (t - a) / (2 (b - a)))`. -/
 theorem mul_integral_sq_le_integral_deriv_sq_of_eq_zero_right
     (hf : AbsolutelyContinuousOnInterval f a b) (hab : a < b) (hfb : f b = 0)
     (hdf : IntervalIntegrable (fun t ↦ deriv f t ^ 2) volume a b) :
@@ -199,9 +204,9 @@ end AbsolutelyContinuousOnInterval
 
 namespace TauCeti
 
-/-- **Wirtinger's inequality with one Dirichlet endpoint, for lower integrals.** A `C¹` function
-`f` vanishing at `a < b` satisfies `∫⁻_{(a, b)} k² f² ≤ ∫⁻_{(a, b)} f'²` with
-`k = π / (2 (b - a))`. -/
+/-- *Wirtinger's inequality with one Dirichlet endpoint, for lower integrals.* A $`C^1` function
+{lean}`f` vanishing at $`a < b` satisfies $`\int^-_{(a, b)} k^2 f^2 \le \int^-_{(a, b)} f'^2` with
+$`k = \pi / (2 (b - a))`. -/
 theorem setLIntegral_Ioo_mul_sq_le_deriv_sq_of_eq_zero_left (hab : a < b)
     (hf : ContDiff ℝ 1 f) (hfa : f a = 0) :
     ∫⁻ t in Ioo a b, ENNReal.ofReal ((π / (2 * (b - a))) ^ 2 * f t ^ 2) ≤

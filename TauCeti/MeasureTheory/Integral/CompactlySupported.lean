@@ -11,6 +11,9 @@ public import TauCeti.Topology.ContinuousMap.CompactlySupported
 public import TauCeti.Topology.PartitionOfUnity.Approximation
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.Topology.Metrizable.Urysohn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of compactly supported functions: cutoffs and finite-rank approximation
@@ -23,45 +26,45 @@ sets is needed. In particular, no global finiteness or countability assumption i
 This is the partition-of-unity approximation used to lift convolution coefficients through
 dense coefficient maps. We use Mathlib's compactly supported partitions of unity.
 
-The integral of the extension by zero of `f` along an open embedding `e` against a measure `μ` is
-the integral of `f` against the pullback `μ.comap e`
-(`CompactlySupportedContinuousMap.integral_extendZero`). This compares integrals of test
-functions on an open subspace with integrals on the ambient space. In particular the uniqueness
-part of the Riesz–Markov–Kakutani theorem localizes to an open set `s` of a second countable
-locally compact Hausdorff space: two measures that vanish off `s` and are finite on its compact
-subsets are equal as soon as they give the same integral to the compactly supported continuous
-functions supported in `s`
-(`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_of_isOpen`). Such measures need
-not be finite on compact subsets of the whole space, as a density blowing up at the boundary of `s`
-shows, so Mathlib's `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported` does not apply
-to them directly.
+The integral of the extension by zero of $`f` along an open embedding $`e` against a measure $`\mu`
+is the integral of $`f` against the pullback $`\operatorname{comap}(e, \mu)`
+({forward}`CompactlySupportedContinuousMap.integral_extendZero`). This compares integrals of test
+functions on an open subspace with integrals on the ambient space. In particular the uniqueness part
+of the Riesz–Markov–Kakutani theorem localizes to an open set $`s` of a second countable locally
+compact Hausdorff space: two measures that vanish off $`s` and are finite on its compact subsets are
+equal as soon as they give the same integral to the compactly supported continuous functions
+supported in $`s`
+({forward}`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_of_isOpen`). Such measures
+need not be finite on compact subsets of the whole space, as a density blowing up at the boundary of
+$`s` shows, so Mathlib's {name}`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported` does
+not apply to them directly.
 
-On a locally compact `R1Space` with measurable open sets, a compact set `K` inside an open set
-`U` has a compactly supported Urysohn cutoff whose integral against every measure is at most the
-mass of `U`, and at least the mass of `K` for measures finite on compact sets. Conversely, on a
-locally compact `R1Space`, a measure against which every nonnegative compactly supported
+On a locally compact {name}`R1Space` with measurable open sets, a compact set $`K` inside an open
+set $`U` has a compactly supported Urysohn cutoff whose integral against every measure is at most
+the mass of $`U`, and at least the mass of $`K` for measures finite on compact sets. Conversely, on
+a locally compact {name}`R1Space`, a measure against which every nonnegative compactly supported
 continuous function has finite lower integral is finite on compact sets.
 
 ## Main declarations
 
-* `CompactlySupportedContinuousMap.exists_integral_norm_sub_sum_smul_lt`: finite-rank
+* {forward}`CompactlySupportedContinuousMap.exists_integral_norm_sub_sum_smul_lt`: finite-rank
   approximation in integral norm.
-* `IsCompact.exists_compactlySupported_measure_le_integral_le`: a compactly supported cutoff
-  whose integral lies between the masses of a compact set and of an open neighbourhood of it.
-* `TauCeti.isFiniteMeasureOnCompacts_of_lintegral_lt_top`: a measure against which every
+* {forward}`IsCompact.exists_compactlySupported_measure_le_integral_le`: a compactly supported
+  cutoff whose integral lies between the masses of a compact set and of an open neighbourhood of it.
+* {forward}`TauCeti.isFiniteMeasureOnCompacts_of_lintegral_lt_top`: a measure against which every
   nonnegative compactly supported continuous function has finite lower integral is finite on
   compact sets.
-* `CompactlySupportedContinuousMap.integral_extendZero`: integrals of extensions by zero along
-  open embeddings are integrals against pullback measures.
-* `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_of_isOpen`: measures carried by
-  an open set and finite on its compact subsets are determined by the integrals of the compactly
-  supported continuous functions supported in it.
-* `TauCeti.integrable_smul_of_eqOn_compact`: `p • a` is integrable when `a` is continuous and
-  vanishes off a compact set `K` on which `p` agrees with a continuous function; `p` itself need
-  not be measurable.
-* `TauCeti.tsupport_slice_subset`, `TauCeti.integrable_slice`: the slices `y ↦ a (x, y)` of a
-  continuous map on a product with support in a closed ball about zero have support in the ball of
-  the same radius, and so are integrable.
+* {forward}`CompactlySupportedContinuousMap.integral_extendZero`: integrals of extensions by zero
+  along open embeddings are integrals against pullback measures.
+* {forward}`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_of_isOpen`: measures
+  carried by an open set and finite on its compact subsets are determined by the integrals of the
+  compactly supported continuous functions supported in it.
+* {forward}`TauCeti.integrable_smul_of_eqOn_compact`: $`p \cdot a` is integrable when $`a` is
+  continuous and vanishes off a compact set $`K` on which $`p` agrees with a continuous function;
+  $`p` itself need not be measurable.
+* {forward}`TauCeti.tsupport_slice_subset`, {forward}`TauCeti.integrable_slice`: the slices
+  $`y \mapsto a (x, y)` of a continuous map on a product with support in a closed ball about zero
+  have support in the ball of the same radius, and so are integrable.
 -/
 
 public section
@@ -79,8 +82,8 @@ variable {X Y E : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [BorelSpace Y]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Integrating the extension by zero of `f` along an open embedding `e` against `μ` is
-integrating `f` against the pullback of `μ` along `e`. -/
+/-- Integrating the extension by zero of {lean}`f` along an open embedding {lean}`e` against
+{lean}`μ` is integrating {lean}`f` against the pullback of {lean}`μ` along {lean}`e`. -/
 theorem integral_extendZero {e : X → Y} (he : IsOpenEmbedding e) (f : C_c(X, E))
     (μ : Measure Y) : ∫ y, f.extendZero he y ∂μ = ∫ x, f x ∂μ.comap e := by
   have hme := he.measurableEmbedding
@@ -88,9 +91,10 @@ theorem integral_extendZero {e : X → Y} (he : IsOpenEmbedding e) (f : C_c(X, E
     f.extendZero_apply_of_notMem_range he hy, ← hme.map_comap, hme.integral_map]
   simp
 
-/-- **Riesz uniqueness on an open set.** On a second countable locally compact Hausdorff space,
-two measures that vanish off an open set `s`, are finite on the compact subsets of `s` and give
-the same integral to every compactly supported continuous function supported in `s` are equal. -/
+/-- *Riesz uniqueness on an open set.* On a second countable locally compact Hausdorff space, two
+measures that vanish off an open set {lean}`s`, are finite on the compact subsets of {lean}`s` and
+give the same integral to every compactly supported continuous function supported in {lean}`s` are
+equal. -/
 theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_of_isOpen
     {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X] {s : Set X} (hs : IsOpen s)
@@ -170,9 +174,9 @@ section Cutoff
 variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [R1Space X] [LocallyCompactSpace X]
   [OpensMeasurableSpace X]
 
-/-- A compactly supported continuous function whose integral against every measure lies between
-the mass of a compact set `K` and the mass of an open neighbourhood `U` of `K`; the lower bound
-needs the measure to be finite on compact sets. -/
+/-- A compactly supported continuous function whose integral against every measure lies between the
+mass of a compact set {lean}`K` and the mass of an open neighbourhood {lean}`U` of {lean}`K`; the
+lower bound needs the measure to be finite on compact sets. -/
 theorem IsCompact.exists_compactlySupported_measure_le_integral_le {K U : Set X}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ f : C_c(X, ℝ), (∀ (ρ : Measure X) [IsFiniteMeasureOnCompacts ρ],
@@ -191,7 +195,7 @@ namespace TauCeti
 
 open scoped NNReal
 
-/-- A measure on a locally compact `R1Space` whose lower integrals of nonnegative compactly
+/-- A measure on a locally compact {name}`R1Space` whose lower integrals of nonnegative compactly
 supported continuous functions are all finite is finite on compact sets: by Urysohn's lemma, the
 indicator of a compact set lies below such a function. -/
 theorem isFiniteMeasureOnCompacts_of_lintegral_lt_top {X : Type*} [TopologicalSpace X]
@@ -212,9 +216,10 @@ theorem isFiniteMeasureOnCompacts_of_lintegral_lt_top {X : Type*} [TopologicalSp
     _ ≤ ∫⁻ x, g x ∂μ := setLIntegral_le_lintegral K _
     _ < ∞ := h g
 
-/-- **Integrability against a function that is continuous on the support.** If `a` is continuous
-and vanishes off a compact set `K`, and `p` agrees on `K` with a continuous function `p'`, then
-`x ↦ p x • a x` is integrable for every measure finite on compact sets. -/
+/-- *Integrability against a function that is continuous on the support.* If {lean}`a` is continuous
+and vanishes off a compact set {lean}`K`, and {lean}`p` agrees on {lean}`K` with a continuous
+function {lean}`p'`, then $`x \mapsto p x \cdot a x` is integrable for every measure finite on
+compact sets. -/
 theorem integrable_smul_of_eqOn_compact {E V : Type*}
     [TopologicalSpace E] [R1Space E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [IsFiniteMeasureOnCompacts μ]
@@ -232,9 +237,9 @@ theorem integrable_smul_of_eqOn_compact {E V : Type*}
   intro x hx
   exact by_contra fun h ↦ hx (by simp [has x h])
 
-/-- A slice `y ↦ a (x, y)` of a map on a product whose topological support lies in
-`closedBall 0 R` has topological support in `closedBall 0 R`, since the product norm is the
-maximum of the coordinate norms. -/
+/-- A slice $`y \mapsto a (x, y)` of a map on a product whose topological support lies in
+{lean}`closedBall 0 R` has topological support in {lean}`closedBall 0 R`, since the product norm is
+the maximum of the coordinate norms. -/
 theorem tsupport_slice_subset {E F V : Type*} [SeminormedAddCommGroup E]
     [SeminormedAddCommGroup F] [Zero V] {a : E × F → V} {R : ℝ}
     (ha : tsupport a ⊆ closedBall 0 R) (x : E) :
@@ -245,8 +250,8 @@ theorem tsupport_slice_subset {E F V : Type*} [SeminormedAddCommGroup E]
   rw [mem_closedBall, dist_zero_right, Prod.norm_def] at h
   exact mem_closedBall.mpr (by simpa using (le_max_right ‖x‖ ‖y‖).trans h)
 
-/-- The slices `y ↦ a (x, y)` of a continuous map on a product whose topological support lies in a
-closed ball about zero are integrable, for every measure finite on compact sets of a proper
+/-- The slices $`y \mapsto a (x, y)` of a continuous map on a product whose topological support lies
+in a closed ball about zero are integrable, for every measure finite on compact sets of a proper
 second factor. -/
 theorem integrable_slice {E F V : Type*} [SeminormedAddCommGroup E] [NormedAddCommGroup F]
     [ProperSpace F] [MeasurableSpace F] [OpensMeasurableSpace F] {μ : Measure F}

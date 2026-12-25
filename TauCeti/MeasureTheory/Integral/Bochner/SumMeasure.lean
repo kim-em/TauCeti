@@ -10,44 +10,53 @@ public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Count
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner integrals with respect to counting measure
 
-Mathlib's `Mathlib.MeasureTheory.Integral.Bochner.SumMeasure` evaluates Bochner integrals against
-`Measure.count` only on finite types (`MeasureTheory.integral_count`) and against general measures
-only on countable spaces with measurable singletons (`MeasureTheory.integral_countable`).
+Mathlib's {module}`Mathlib.MeasureTheory.Integral.Bochner.SumMeasure` evaluates Bochner integrals
+against {name (full := MeasureTheory.Measure.count)}`Measure.count` only on finite types
+({name}`MeasureTheory.integral_count`) and against general measures only on countable spaces with
+measurable singletons ({name}`MeasureTheory.integral_countable`).
 
-This file provides `MeasureTheory.hasSum_integral_count` and `MeasureTheory.integral_count_eq_tsum`
-for any `Measure.count`-integrable Banach-space-valued function on an arbitrary measurable space,
-with no countability or `MeasurableSingletonClass` assumption (used for counting-measure `L²`
-Parseval identities and uncountable discrete group von Neumann algebras). A function vanishing off
-a point integrates to its value there (`MeasureTheory.integral_count_eq_single`), as needed for
-convolution by point masses on uncountable discrete groups, and a function vanishing off a finite
-set integrates to its sum over that set (`MeasureTheory.integral_count_eq_sum`). On a finite
-space, set integrals are finite sums of indicators (`MeasureTheory.setIntegral_count_eq_sum`).
+This file provides {forward}`MeasureTheory.hasSum_integral_count` and
+{forward}`MeasureTheory.integral_count_eq_tsum` for any
+{name (full := MeasureTheory.Measure.count)}`Measure.count`-integrable Banach-space-valued function
+on an arbitrary measurable space, with no countability or {name}`MeasurableSingletonClass`
+assumption (used for counting-measure $`L^2` Parseval identities and uncountable discrete group von
+Neumann algebras). A function vanishing off a point integrates to its value there
+({forward}`MeasureTheory.integral_count_eq_single`), as needed for convolution by point masses on
+uncountable discrete groups, and a function vanishing off a finite set integrates to its sum over
+that set ({forward}`MeasureTheory.integral_count_eq_sum`). On a finite space, set integrals are
+finite sums of indicators ({forward}`MeasureTheory.setIntegral_count_eq_sum`).
 
-For a function `(x, z) ↦ k z x` integrable for `m × count`, the inner integral over `z` is the sum
-`∑' z, k z x` for almost every `x` (`MeasureTheory.integral_count_ae_eq_tsum_of_integrable_prod`),
-so the sum is integrable (`MeasureTheory.integrable_tsum_of_integrable_prod_count`) and the
-integral over the product is the integral of the sum
-(`MeasureTheory.integral_prod_count_eq_integral_tsum`). Combining this with a measure-preserving
-map `φ : X × Γ → Z` yields the general unfolding identity
-`MeasureTheory.MeasurePreserving.integral_tsum`, its parameterized extension
-`MeasureTheory.MeasurePreserving.integral_tsum_param` for an s-finite parameter space `(Y, m)`, and
-its product-splitting scalar-multiplication corollary
-`MeasureTheory.MeasurePreserving.integral_tsum_smul_of_prod`.
+For a function $`(x, z) \mapsto k z x` integrable for $`m \times \operatorname{count}`, the inner
+integral over $`z` is the sum $`\sum'_{z} k(z, x)` for almost every $`x`
+({forward}`MeasureTheory.integral_count_ae_eq_tsum_of_integrable_prod`), so the sum is integrable
+({forward}`MeasureTheory.integrable_tsum_of_integrable_prod_count`) and the integral over the
+product is the integral of the sum ({forward}`MeasureTheory.integral_prod_count_eq_integral_tsum`).
+Combining this with a measure-preserving map $`\varphi : X \times \Gamma \to Z` yields the general
+unfolding identity {forward}`MeasureTheory.MeasurePreserving.integral_tsum`, its parameterized
+extension {forward}`MeasureTheory.MeasurePreserving.integral_tsum_param` for an s-finite parameter
+space $`(Y, m)`, and its product-splitting scalar-multiplication corollary
+{forward}`MeasureTheory.MeasurePreserving.integral_tsum_smul_of_prod`.
 
 ## Provenance
 
-`MeasureTheory.MeasurePreserving.integral_tsum`,
-`MeasureTheory.MeasurePreserving.integral_tsum_param`, and
-`MeasureTheory.MeasurePreserving.integral_tsum_smul_of_prod` are adapted from
-`New.Exchange.integral_ideleClass_tsum` in `src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean` of
-grh-lean (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic PBC),
-generalized here to arbitrary measure-preserving maps `φ : X × Γ → Z`, arbitrary integrands
-`f : Y × Z → E`, arbitrary s-finite parameter spaces `(Y, m)`, and `[RCLike 𝕜]`-scaled Banach
-spaces.
+{forward}`MeasureTheory.MeasurePreserving.integral_tsum`,
+{forward}`MeasureTheory.MeasurePreserving.integral_tsum_param`, and
+{forward}`MeasureTheory.MeasurePreserving.integral_tsum_smul_of_prod` are adapted from the source's
+idele-class unfolding lemma in
+[src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean)
+of grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026 Anthropic
+PBC), generalized here to arbitrary measure-preserving maps $`\varphi : X \times \Gamma \to Z`,
+arbitrary integrands $`f : Y \times Z \to E`, arbitrary s-finite parameter spaces $`(Y, m)`, and
+{forward_lean}`[RCLike 𝕜]`-scaled Banach spaces.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -57,9 +66,9 @@ namespace MeasureTheory
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {f : α → E}
 
-/-- If `f` is integrable with respect to `Measure.count`, then `f` is unconditionally summable with
-sum `∫ a, f a ∂Measure.count`. No countability or `MeasurableSingletonClass` assumption on `α` is
-required. -/
+/-- If {lean}`f` is integrable with respect to {name}`Measure.count`, then {lean}`f` is
+unconditionally summable with sum {lean}`∫ a, f a ∂Measure.count`. No countability or
+{name}`MeasurableSingletonClass` assumption on {lean}`α` is required. -/
 theorem hasSum_integral_count (hf : Integrable f (Measure.count : Measure α)) :
     HasSum f (∫ a, f a ∂(Measure.count : Measure α)) := by
   have hmk : f = hf.aestronglyMeasurable.mk f :=
@@ -70,21 +79,23 @@ theorem hasSum_integral_count (hf : Integrable f (Measure.count : Measure α)) :
   rw [Measure.count] at hf ⊢
   exact (hasSum_integral_measure hf).congr_fun fun a => (integral_dirac' _ a hsm).symm
 
-/-- The Bochner integral of a `Measure.count`-integrable function equals its `tsum`, with no
-countability or `MeasurableSingletonClass` assumption on `α`. -/
+/-- The Bochner integral of a {name}`Measure.count`-integrable function equals its {name}`tsum`,
+with no countability or {name}`MeasurableSingletonClass` assumption on {lean}`α`. -/
 theorem integral_count_eq_tsum (hf : Integrable f (Measure.count : Measure α)) :
     ∫ a, f a ∂(Measure.count : Measure α) = ∑' a, f a :=
   (hasSum_integral_count hf).tsum_eq.symm
 
-/-- An integral against counting measure of a function vanishing off a point `a` is its value at
-`a`, as for `tsum_eq_single`. No integrability or countability assumption is needed. -/
+/-- An integral against counting measure of a function vanishing off a point {lean}`a` is its value
+at {lean}`a`, as for {name}`tsum_eq_single`. No integrability or countability assumption is needed.
+-/
 theorem integral_count_eq_single [MeasurableSingletonClass α] (a : α)
     (hf : ∀ b, b ≠ a → f b = 0) : ∫ b, f b ∂(Measure.count : Measure α) = f a := by
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := {a}) hf, integral_singleton]
   simp
 
-/-- An integral against counting measure of a function vanishing off a finite set `s` is its sum
-over `s`, as for `tsum_eq_sum`. No integrability or countability assumption is needed. -/
+/-- An integral against counting measure of a function vanishing off a finite set {lean}`s` is its
+sum over {lean}`s`, as for {name}`tsum_eq_sum`. No integrability or countability assumption is
+needed. -/
 theorem integral_count_eq_sum [MeasurableSingletonClass α] {s : Finset α}
     (hf : ∀ b ∉ s, f b = 0) : ∫ b, f b ∂(Measure.count : Measure α) = ∑ b ∈ s, f b := by
   have hs : IntegrableOn f s Measure.count := (integrable_count_iff.2
@@ -103,33 +114,35 @@ section Prod
 variable {X Z : Type*} [MeasurableSpace X] [MeasurableSpace Z] {m : Measure X}
   [SFinite (Measure.count : Measure Z)] {k : Z → X → E}
 
-/-- For `(x, z) ↦ k z x` integrable for `m × count`, the integral of `z ↦ k z x` for counting
-measure is the sum `∑' z, k z x` for `m`-almost every `x`. -/
+/-- For $`(x, z) \mapsto k z x` integrable for $`m \times \operatorname{count}`, the integral of
+$`z \mapsto k z x` for counting measure is the sum $`\sum'_{z} k(z, x)` for {lean}`m`-almost every
+$`x`. -/
 theorem integral_count_ae_eq_tsum_of_integrable_prod
     (h_int : Integrable (fun p : X × Z ↦ k p.2 p.1) (m.prod Measure.count)) :
     (fun x ↦ ∫ z, k z x ∂Measure.count) =ᵐ[m] fun x ↦ ∑' z, k z x := by
   filter_upwards [((integrable_prod_iff h_int.aestronglyMeasurable).mp h_int).1] with x hx
     using integral_count_eq_tsum hx
 
-/-- For `(x, z) ↦ k z x` integrable for `m × count`, the sum `x ↦ ∑' z, k z x` is
-`m`-integrable. -/
+/-- For $`(x, z) \mapsto k z x` integrable for $`m \times \operatorname{count}`, the sum
+{lean}`fun x ↦ ∑' z, k z x` is {lean}`m`-integrable. -/
 theorem integrable_tsum_of_integrable_prod_count
     (h_int : Integrable (fun p : X × Z ↦ k p.2 p.1) (m.prod Measure.count)) :
     Integrable (fun x ↦ ∑' z, k z x) m :=
   h_int.integral_prod_left.congr (integral_count_ae_eq_tsum_of_integrable_prod h_int)
 
-/-- For `(x, z) ↦ k z x` integrable for `m × count`, its integral is the integral of
-`x ↦ ∑' z, k z x`. -/
+/-- For $`(x, z) \mapsto k z x` integrable for $`m \times \operatorname{count}`, its integral is the
+integral of {lean}`fun x ↦ ∑' z, k z x`. -/
 theorem integral_prod_count_eq_integral_tsum [SFinite m]
     (h_int : Integrable (fun p : X × Z ↦ k p.2 p.1) (m.prod Measure.count)) :
     ∫ p : X × Z, k p.2 p.1 ∂m.prod Measure.count = ∫ x, ∑' z, k z x ∂m := by
   rw [integral_prod _ h_int]
   exact integral_congr_ae (integral_count_ae_eq_tsum_of_integrable_prod h_int)
 
-/-- **Unfolding a `tsum` along a measure-preserving map.** If `φ : X × Γ → Z` preserves
-`μ.prod count` into `ζ` for a measurable space `Γ` with s-finite counting measure, then for any
-integrable `f : Z → E`, the series `x ↦ ∑' γ : Γ, f (φ (x, γ))` is integrable on `(X, μ)` and
-integrates to `∫ z, f z ∂ζ`. -/
+/-- *Unfolding a {name}`tsum` along a measure-preserving map.* If $`\varphi : X \times \Gamma \to Z`
+preserves $`\mu \times \operatorname{count}` into {lean}`ζ` for a measurable space {lean}`Γ` with
+s-finite counting measure, then for any integrable $`f : Z \to E`, the series
+{lean}`fun x ↦ ∑' γ : Γ, f (φ (x, γ))` is integrable on $`(X, \mu)` and integrates to
+{lean}`∫ z, f z ∂ζ`. -/
 theorem MeasurePreserving.integral_tsum
     {X Γ Z E : Type*} [MeasurableSpace X] [MeasurableSpace Γ] [MeasurableSpace Z]
     [SFinite (Measure.count : Measure Γ)]
@@ -148,10 +161,11 @@ theorem MeasurePreserving.integral_tsum
     ← hφ.map_eq,
     integral_map hφ.measurable.aemeasurable (hφ.map_eq.symm ▸ hf.aestronglyMeasurable)]
 
-/-- **Parameterized `tsum` unfolding.** If `φ : X × Γ → Z` preserves `μ.prod count` into `ζ` for a
-measurable space `Γ` with s-finite counting measure, and `(Y, m)` is an s-finite parameter space,
-then for any integrable `f : Y × Z → E`, the series `(x, y) ↦ ∑' γ : Γ, f (y, φ (x, γ))` is
-integrable on `(X × Y, μ.prod m)` and integrates to `∫ q, f q ∂(m.prod ζ)`. -/
+/-- *Parameterized {name}`tsum` unfolding.* If $`\varphi : X \times \Gamma \to Z` preserves
+$`\mu \times \operatorname{count}` into {lean}`ζ` for a measurable space {lean}`Γ` with s-finite
+counting measure, and $`(Y, m)` is an s-finite parameter space, then for any integrable
+$`f : Y \times Z \to E`, the series {lean}`fun ((x, y) : X × Y) ↦ ∑' γ : Γ, f (y, φ (x, γ))` is
+integrable on {lean}`(X × Y, μ.prod m)` and integrates to {lean}`∫ q, f q ∂(m.prod ζ)`. -/
 theorem MeasurePreserving.integral_tsum_param
     {X Y Γ Z E : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Γ]
     [MeasurableSpace Z] [SFinite (Measure.count : Measure Γ)]
@@ -163,11 +177,13 @@ theorem MeasurePreserving.integral_tsum_param
       ∫ p : X × Y, ∑' γ : Γ, f (p.2, φ (p.1, γ)) ∂(μ.prod m) = ∫ q : Y × Z, f q ∂(m.prod ζ) :=
   (hφ.prod_param m).integral_tsum hf
 
-/-- **Parameterized `tsum` unfolding along a product splitting.** Corollary of
-`MeasureTheory.MeasurePreserving.integral_tsum_param` for `ζ = ζ₁.prod ζ₂` and a factored integrand
-`(y, (z₁, z₂)) ↦ H z₂ • F (y, z₁)` with integrable `F : Y × Z₁ → E` and `H : Z₂ → 𝕜`: the unfolded
-series `(x, y) ↦ ∑' γ : Γ, H (φ (x, γ)).2 • F (y, (φ (x, γ)).1)` is integrable on
-`(X × Y, μ.prod m)` and integrates to `(∫ z : Z₂, H z ∂ζ₂) • ∫ q : Y × Z₁, F q ∂(m.prod ζ₁)`. -/
+/-- *Parameterized {name}`tsum` unfolding along a product splitting.* Corollary of
+{name}`MeasureTheory.MeasurePreserving.integral_tsum_param` for $`\zeta =` {lean}`ζ₁.prod ζ₂` and a
+factored integrand $`(y, (z_1, z_2)) \mapsto H z_2 \cdot F (y, z_1)` with integrable
+$`F : Y \times Z_1 \to E` and $`H : Z_2 \to \mathbb{k}`: the unfolded series
+{lean}`fun ((x, y) : X × Y) ↦ ∑' γ : Γ, H (φ (x, γ)).2 • F (y, (φ (x, γ)).1)` is integrable on
+{lean}`(X × Y, μ.prod m)` and integrates to
+{lean}`(∫ z : Z₂, H z ∂ζ₂) • ∫ q : Y × Z₁, F q ∂(m.prod ζ₁)`. -/
 theorem MeasurePreserving.integral_tsum_smul_of_prod
     {X Y Γ Z₁ Z₂ 𝕜 E : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Γ]
     [MeasurableSpace Z₁] [MeasurableSpace Z₂] [SFinite (Measure.count : Measure Γ)]

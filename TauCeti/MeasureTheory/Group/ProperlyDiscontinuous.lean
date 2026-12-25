@@ -9,32 +9,36 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Bases
 public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental domains of properly discontinuous actions
 
-Let a countable group `G` act properly discontinuously on a second countable, locally compact
-Hausdorff space `X`. Every point with trivial stabilizer has a neighbourhood disjoint from all
-of its nontrivial translates. Enumerating the basic open sets with this property as
-`V₀, V₁, …` and keeping, from each `Vₙ`, the points whose orbit misses `V₀, …, Vₙ₋₁`, gives a
-Borel set `s` that meets every orbit of a free point exactly once, and meets no orbit twice.
+Let a countable group $`G` act properly discontinuously on a second countable, locally compact
+Hausdorff space $`X`. Every point with trivial stabilizer has a neighbourhood disjoint from all of
+its nontrivial translates. Enumerating the basic open sets with this property as $`V_0, V_1, \ldots`
+and keeping, from each $`V_n`, the points whose orbit misses $`V_0, \ldots, V_{n-1}`, gives a Borel
+set $`s` that meets every orbit of a free point exactly once, and meets no orbit twice.
 
-Consequently, for any measure `μ` on `X` for which the non-free points form a null set, `s` is
-a measurable fundamental domain for `G` in the sense of `MeasureTheory.IsFundamentalDomain`
-(`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`). Its translates
-are not merely almost everywhere disjoint but genuinely disjoint. Together with
-`MeasureTheory.IsFundamentalDomain.measure_eq` this makes the covolume
-`MeasureTheory.covolume G X μ` the measure of any measurable fundamental domain.
+Consequently, for any measure $`\mu` on $`X` for which the non-free points form a null set, $`s` is
+a measurable fundamental domain for $`G` in the sense of {name}`MeasureTheory.IsFundamentalDomain`
+({forward}`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`). Its
+translates are not merely almost everywhere disjoint but genuinely disjoint. Together with
+{name}`MeasureTheory.IsFundamentalDomain.measure_eq` this makes the covolume
+$`\operatorname{covolume}(G, X, \mu)` the measure of any measurable fundamental domain.
 
-A discrete subgroup `Γ` of a second countable, locally compact Hausdorff group acts properly
-discontinuously and freely on the right, so this gives a measurable fundamental domain for the
-right action of `Γ` (`Subgroup.exists_isFundamentalDomain_op`, `Subgroup.hasFundamentalDomain_op`).
+A discrete subgroup $`\Gamma` of a second countable, locally compact Hausdorff group acts properly
+discontinuously and freely on the right, so this gives a measurable fundamental domain for the right
+action of $`\Gamma` ({forward}`Subgroup.exists_isFundamentalDomain_op`,
+{forward}`Subgroup.hasFundamentalDomain_op`).
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §9.1.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §3.1.
 -/
 
@@ -49,8 +53,8 @@ namespace TauCeti
 variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace X]
 
 /-- The measurable set underlying
-`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`:
-from each set `V n` keep the points whose orbit misses every earlier `V k`. -/
+{forward}`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`:
+from each set $`V(n)` keep the points whose orbit misses every earlier $`V(k)`. -/
 private def firstHitSet (V : ℕ → Set X) : Set X :=
   ⋃ n, V n \ ⋃ k < n, ⋃ g : G, g • V k
 
@@ -98,7 +102,7 @@ variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace X]
   [ContinuousConstSMul G X] [ProperlyDiscontinuousSMul G X]
   [Countable G] [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- **Existence of a measurable fundamental domain.** A countable group acting properly
+/-- *Existence of a measurable fundamental domain.* A countable group acting properly
 discontinuously on a second countable, locally compact Hausdorff space has a measurable
 fundamental domain with respect to every measure for which the points with nontrivial stabilizer
 form a null set. The translates of the domain by distinct elements are disjoint. -/
@@ -151,8 +155,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Meas
   [OpensMeasurableSpace G] [T2Space G] [LocallyCompactSpace G] [SecondCountableTopology G]
   (Γ : Subgroup G) [DiscreteTopology Γ]
 
-/-- A discrete subgroup `Γ` of a second countable, locally compact Hausdorff group `G` has a
-measurable fundamental domain for its right action on `G`, for every measure. -/
+/-- A discrete subgroup {lean}`Γ` of a second countable, locally compact Hausdorff group {lean}`G`
+has a measurable fundamental domain for its right action on {lean}`G`, for every measure. -/
 theorem exists_isFundamentalDomain_op (μ : Measure G) :
     ∃ s : Set G, MeasurableSet s ∧ IsFundamentalDomain Γ.op s μ := by
   have : Countable Γ := countable_of_Lindelof_of_discrete

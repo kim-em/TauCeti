@@ -15,38 +15,41 @@ import TauCeti.MeasureTheory.Group.Arithmetic
 import TauCeti.MeasureTheory.Integral.SchurTest
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L¹` continuity of kernel potentials
+# $`L^1` continuity of kernel potentials
 
 An integrable kernel translated by a measurable family of shifts can be integrated against
-integrable weights. Almost everywhere convergence of the shifts and `L¹` convergence of the
-weights imply `L¹` convergence of these potentials. A quantitative estimate
+integrable weights. Almost everywhere convergence of the shifts and $`L^1` convergence of the
+weights imply $`L^1` convergence of these potentials. A quantitative estimate
 separates the weight error from the kernel translation error. The convergence results hold along
 any filter with a countable basis; the quantitative estimates need no topology on the shift group.
 
-A kernel `G x y` on a bounded set `s` that is dominated by a translation kernel, `|G x y| ≤
-|K (x - y)| + C` with `K` only locally integrable, has row integrals `∫_s |G(x, y)| dx` bounded
-uniformly in `y ∈ s` (`MeasureTheory.setLIntegral_enorm_le_of_abs_le`), so it
-still integrates against integrable weights: `(x, y) ↦ G x y * g y` is integrable on `s × s`
-(`MeasureTheory.LocallyIntegrable.integrable_uncurry_mul_of_abs_le`), and the integral operator
-`g ↦ ∫_s G(·, y) g(y) dy` is bounded on `L¹(s)`
-(`MeasureTheory.LocallyIntegrable.exists_eLpNorm_setIntegral_mul_le_of_abs_le`). Green kernels
-of bounded domains are dominated in this way by the fundamental solution, which is locally
+A kernel $`G(x, y)` on a bounded set $`s` that is dominated by a translation kernel,
+$`|G(x, y)| \le |K(x - y)| + C` with $`K` only locally integrable, has row integrals
+$`\int_s |G(x, y)| dx` bounded uniformly in $`y \in s`
+({forward}`MeasureTheory.setLIntegral_enorm_le_of_abs_le`), so it still integrates against
+integrable weights: $`(x, y) \mapsto G(x, y) g(y)` is integrable on $`s \times s`
+({forward}`MeasureTheory.LocallyIntegrable.integrable_uncurry_mul_of_abs_le`), and the integral
+operator $`g \mapsto \int_s G(\cdot, y) g(y) dy` is bounded on $`L^1(s)`
+({forward}`MeasureTheory.LocallyIntegrable.exists_eLpNorm_setIntegral_mul_le_of_abs_le`). Green
+kernels of bounded domains are dominated in this way by the fundamental solution, which is locally
 integrable but not integrable. If such a kernel is also continuous in its second variable off the
-diagonal, its potentials `y ↦ ∫_s G x y g(x) dx` of bounded weights `g` are continuous
-(`MeasureTheory.LocallyIntegrable.continuousOn_setIntegral_mul_of_abs_le`): they are uniform
-limits of the potentials of the kernels clamped to `[-N, N]`. This is how a Green potential of a
-bounded density is continuous up to the boundary.
+diagonal, its potentials $`y \mapsto \int_s G x y g(x) dx` of bounded weights $`g` are continuous
+({forward}`MeasureTheory.LocallyIntegrable.continuousOn_setIntegral_mul_of_abs_le`): they are
+uniform limits of the potentials of the kernels clamped to $`[-N, N]`. This is how a Green potential
+of a bounded density is continuous up to the boundary.
 
-For a symmetric kernel `G`, Fubini's theorem moves `G` from a bounded weight `ψ` supported in `s`
-onto `f`:
-`∫_s f(x) ∫ G(x, y) ψ(y) dy dx = ∫_s ψ(y) ∫_s G(y, x) f(x) dx dy`
-(`MeasureTheory.Integrable.setIntegral_mul_integral_mul_comm`).
+For a symmetric kernel $`G`, Fubini's theorem moves $`G` from a bounded weight $`\psi` supported in
+$`s` onto $`f`: $`\int_s f(x) \int G(x, y) \psi(y) dy dx = \int_s \psi(y) \int_s G(y, x) f(x) dx dy`
+({forward}`MeasureTheory.Integrable.setIntegral_mul_integral_mul_comm`).
 
-A kernel `k` continuous off the origin, against an integrable weight and a measure carried by a
-compact set `K`, gives an integrable integrand `y ↦ k (x - y) g(y)` at every point `x` off `K`
-(`MeasureTheory.Integrable.integrable_comp_sub_mul_of_continuousAt`).
+A kernel $`k` continuous off the origin, against an integrable weight and a measure carried by a
+compact set $`K`, gives an integrable integrand $`y \mapsto k (x - y) g(y)` at every point $`x` off
+$`K` ({forward}`MeasureTheory.Integrable.integrable_comp_sub_mul_of_continuousAt`).
 -/
 
 public section
@@ -65,7 +68,7 @@ variable [MeasurableAdd G]
 section Translation
 variable {K : Type*}
 
-/-- The `L¹` distance between two translates is at most twice the kernel's `L¹` norm. -/
+/-- The $`L^1` distance between two translates is at most twice the kernel's $`L^1` norm. -/
 theorem integral_norm_kernel_translation_sub_le [NormedAddCommGroup K] {k : G → K}
     (hk : Integrable k ν) (a b : G) :
     (∫ z : G, ‖k (z - a) - k (z - b)‖ ∂ν) ≤ 2 * ∫ z : G, ‖k z‖ ∂ν := by
@@ -90,7 +93,7 @@ private theorem norm_weighted_kernel_translation_sub_le [NormedAddCommGroup K] {
     (norm_nonneg _)
 
 /-- For fixed shifts and weights, split the product difference into a weight error and a
-translation error, retaining the exact `L¹` constants. -/
+translation error, retaining the exact $`L^1` constants. -/
 theorem integral_norm_translated_kernel_mul_sub_le [NormedRing K] {k : G → K}
     (hk : Integrable k ν) (a b : G) (u v : K) :
     (∫ z : G, ‖k (z - a) * u - k (z - b) * v‖ ∂ν) ≤
@@ -125,7 +128,7 @@ variable [MeasurableSub₂ G] [SFinite ν]
 variable {K : Type*} {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 /-- An integrable kernel with integrable weights and a.e.-measurable shifts gives a jointly
-integrable function `(t, z) ↦ k (z - c t) * v t` for the product measure. -/
+integrable function $`(t, z) \mapsto k(z - c(t)) v(t)` for the product measure. -/
 theorem integrable_prod_comp_sub_mul [NormedRing K] {k : G → K}
     (hk : Integrable k ν)
     {c : α → G} {v : α → K} (hc : AEMeasurable c μ)
@@ -220,7 +223,7 @@ variable [TopologicalSpace G] [IsTopologicalAddGroup G] [BorelSpace G] [Measurab
 variable {K : Type*} {α : Type*} [MeasurableSpace α] {μ : Measure α}
 variable {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
 
-/-- Almost everywhere convergence of shifts gives weighted `L¹` translation convergence. -/
+/-- Almost everywhere convergence of shifts gives weighted $`L^1` translation convergence. -/
 theorem tendsto_integral_weighted_kernel_translation_sub [NormedAddCommGroup K] {V : Type*}
     [NormedAddCommGroup V] {k : G → K} (hk : Integrable k ν)
     {cn : ι → α → G} {c : α → G} {v : α → V} (hcn : ∀ n, AEMeasurable (cn n) μ)
@@ -242,7 +245,7 @@ theorem tendsto_integral_weighted_kernel_translation_sub [NormedAddCommGroup K] 
     (hv.norm.const_mul _) hpointwise
   simpa using h
 
-/-- Almost everywhere convergence of shifts and `L¹` convergence of weights give `L¹`
+/-- Almost everywhere convergence of shifts and $`L^1` convergence of weights give $`L^1`
 convergence of the corresponding kernel potentials. -/
 theorem tendsto_integral_norm_kernel_potential_sub [NormedRing K] [NormedSpace ℝ K]
     [SFinite μ] {k : G → K}
@@ -265,7 +268,7 @@ end Convergence
 
 end Integrable
 
-/-! ### Kernels dominated by a locally integrable translation kernel -/
+/-! ## Kernels dominated by a locally integrable translation kernel -/
 
 section DominatedKernel
 
@@ -275,10 +278,10 @@ variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [
   {μ : Measure E} [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ] [NullSingletonClass μ]
 
 omit [ProperSpace E] [IsFiniteMeasureOnCompacts μ] in
-/-- The row integrals over a set `s ⊆ closedBall 0 R` of a kernel dominated by `|K (x - y)| + C`
-off the diagonal are bounded, uniformly in `y ∈ s`, by
-`∫⁻ w in closedBall 0 (2 * R), ‖K w‖ₑ ∂μ + ‖C‖ₑ * μ s`. This bound is finite when `K` is locally
-integrable, `μ` is finite on compact sets and `μ s < ∞`. -/
+/-- The row integrals over a set {lean}`s ⊆ closedBall 0 R` of a kernel dominated by
+$`|K(x - y)| + C` off the diagonal are bounded, uniformly in $`y \in s`, by
+{lean}`∫⁻ w in closedBall 0 (2 * R), ‖K w‖ₑ ∂μ + ‖C‖ₑ * μ s`. This bound is finite when {lean}`K` is
+locally integrable, {lean}`μ` is finite on compact sets and $`\mu s < \infty`. -/
 theorem setLIntegral_enorm_le_of_abs_le {K : E → ℝ} {s : Set E} (hs : MeasurableSet s)
     {R C : ℝ} (hsR : s ⊆ closedBall 0 R) {G : E → E → ℝ}
     (hG : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → |G x y| ≤ |K (x - y)| + C) {y : E} (hy : y ∈ s) :
@@ -309,10 +312,12 @@ theorem setLIntegral_enorm_le_of_abs_le {K : E → ℝ} {s : Set E} (hs : Measur
 
 namespace LocallyIntegrable
 
-/-- **Integral operators with a locally integrable singularity on a bounded set.** Let `s` be a
-bounded measurable set and let the kernel `G` satisfy `|G x y| ≤ |K (x - y)| + C` at distinct
-points `x, y` of `s`, where `K` is locally integrable. Then `(x, y) ↦ G x y * g y` is integrable
-on `s × s` for every `g` integrable on `s`. -/
+/-- *Integral operators with a locally integrable singularity on a bounded set.* Let {lean}`s` be a
+bounded measurable set and let the kernel {lean}`G` satisfy $`|G x y| \le |K (x - y)| + C` at
+distinct points $`x, y` of {lean}`s`, where {lean}`K` is locally integrable. Then
+$`(x, y) \mapsto G(x, y) g(y)` is integrable on $`s \times s` for every {lean}`g` integrable on
+{lean}`s`.
+-/
 theorem integrable_uncurry_mul_of_abs_le {K : E → ℝ} (hK : LocallyIntegrable K μ) {s : Set E}
     (hs : MeasurableSet s) (hsb : Bornology.IsBounded s) {C : ℝ} {G : E → E → ℝ}
     (hGm : AEStronglyMeasurable (Function.uncurry G) ((μ.restrict s).prod (μ.restrict s)))
@@ -343,11 +348,11 @@ theorem integrable_uncurry_mul_of_abs_le {K : E → ℝ} (hK : LocallyIntegrable
         rw [lintegral_const_mul' _ _ hM.ne]
         exact ENNReal.mul_lt_top hM hg.2
 
-/-- **Integral operators with a locally integrable singularity are bounded on `L¹`.** Let `s` be a
-bounded measurable set and let the kernel `G` satisfy `|G x y| ≤ |K (x - y)| + C` at distinct
-points `x, y` of `s`, where `K` is locally integrable. Then there is a finite `M` with
-`‖x ↦ ∫_s G x y g y dy‖_{L¹(s)} ≤ M ‖g‖_{L¹(s)}` for every `g` that is a.e.-strongly measurable on
-`s`. -/
+/-- *Integral operators with a locally integrable singularity are bounded on $`L^1`.* Let {lean}`s`
+be a bounded measurable set and let the kernel {lean}`G` satisfy $`|G x y| \le |K (x - y)| + C` at
+distinct points $`x, y` of {lean}`s`, where {lean}`K` is locally integrable. Then there is a finite
+$`M` with $`\|x \mapsto \int_s G x y g y dy\|_{L^1(s)} \le M \|g\|_{L^1(s)}` for every $`g` that is
+a.e.-strongly measurable on {lean}`s`. -/
 theorem exists_eLpNorm_setIntegral_mul_le_of_abs_le {K : E → ℝ} (hK : LocallyIntegrable K μ)
     {s : Set E} (hs : MeasurableSet s) (hsb : Bornology.IsBounded s) {C : ℝ} {G : E → E → ℝ}
     (hGm : AEStronglyMeasurable (Function.uncurry G) ((μ.restrict s).prod (μ.restrict s)))
@@ -381,8 +386,8 @@ theorem exists_eLpNorm_setIntegral_mul_le_of_abs_le {K : E → ℝ} (hK : Locall
 
 omit [NormedAddCommGroup E] [BorelSpace E] [ProperSpace E] [μ.IsAddRightInvariant]
   [IsFiniteMeasureOnCompacts μ] [NullSingletonClass μ] in
-/-- The clamped kernel `max (min (G x y) N) (-N)` against a weight bounded by `B` on `s` is
-a.e.-strongly measurable on `s` and bounded there by `N * B`. -/
+/-- The clamped kernel $`\max(\min(G(x, y), N), -N)` against a weight bounded by {lean}`B` on
+{lean}`s` is a.e.-strongly measurable on {lean}`s` and bounded there by $`N \cdot B`. -/
 private theorem aestronglyMeasurable_max_min_mul_and_norm_le {s : Set E} (hs : MeasurableSet s)
     {B : ℝ} {G : E → E → ℝ} {y : E} (hGm : AEStronglyMeasurable (fun x ↦ G x y) (μ.restrict s))
     {g : E → ℝ} (hgm : AEStronglyMeasurable g (μ.restrict s)) (hgB : ∀ x ∈ s, ‖g x‖ ≤ B)
@@ -397,8 +402,9 @@ private theorem aestronglyMeasurable_max_min_mul_and_norm_le {s : Set E} (hs : M
     (hgB x hx) (norm_nonneg _) hN
 
 omit [BorelSpace E] [ProperSpace E] [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ] in
-/-- The clamped kernels `max (min (G x y) N) (-N)` against a bounded weight give potentials that are
-continuous on `t`: the clamped kernel is bounded by `N`, and continuous in `y` away from `y = x`. -/
+/-- The clamped kernels $`\max(\min(G(x, y), N), -N)` against a bounded weight give potentials that
+are continuous on {lean}`t`: the clamped kernel is bounded by {lean}`N`, and continuous in $`y` away
+from $`y = x`. -/
 private theorem continuousOn_setIntegral_max_min_mul {s t : Set E} (hs : MeasurableSet s)
     [IsFiniteMeasure (μ.restrict s)] {B : ℝ} {G : E → E → ℝ}
     (hGm : ∀ y ∈ t, AEStronglyMeasurable (fun x ↦ G x y) (μ.restrict s))
@@ -418,8 +424,9 @@ private theorem continuousOn_setIntegral_max_min_mul {s t : Set E} (hs : Measura
     continuousWithinAt_const).mul continuousWithinAt_const
 
 omit [ProperSpace E] [IsFiniteMeasureOnCompacts μ] [NullSingletonClass μ] in
-/-- Clamping the kernel to `[-N, N]` changes its potential against a weight bounded by `B` by at
-most `B ∫ max (F - N) 0`, when `|G x y| ≤ F (x - y)` almost everywhere on `s`. -/
+/-- Clamping the kernel to $`[-N, N]` changes its potential against a weight bounded by {lean}`B` by
+at most {lean}`B * ∫ z, max (F z - N) 0 ∂μ`, when $`|G x y| \le F (x - y)` almost everywhere on
+{lean}`s`. -/
 private theorem dist_setIntegral_mul_setIntegral_max_min_mul_le {s : Set E}
     (hs : MeasurableSet s) [IsFiniteMeasure (μ.restrict s)] {B : ℝ} (hB : 0 ≤ B)
     {G : E → E → ℝ} {F : E → ℝ} (hF : Integrable F μ) {N : ℕ}
@@ -462,14 +469,16 @@ private theorem dist_setIntegral_mul_setIntegral_max_min_mul_le {s : Set E}
     _ = B * ∫ z, max (F z - N) 0 ∂μ := by
         rw [integral_const_mul, integral_sub_right_eq_self (fun z ↦ max (F z - N) 0) y]
 
-/-- **Potentials of a dominated kernel against bounded weights are continuous.** Let `s` be a
-bounded measurable set and `t` a bounded set. Let the kernel `G` satisfy
-`|G x y| ≤ |K (x - y)| + C` at points `x ∈ s`, `y ∈ t` with `x ≠ y`, where `K` is locally
-integrable, and let `G x` be continuous on `t` at every `y ≠ x`. Then for every bounded measurable
-weight `g` on `s` the potential `y ↦ ∫_s G x y g(x) dx` is continuous on `t`.
+/-- *Potentials of a dominated kernel against bounded weights are continuous.* Let {lean}`s` be a
+bounded measurable set and {lean}`t` a bounded set. Let the kernel {lean}`G` satisfy
+$`|G x y| \le |K (x - y)| + C` at points $`x \in s`, $`y \in t` with $`x \ne y`, where {lean}`K` is
+locally integrable, and let {lean}`G x` be continuous on {lean}`t` at every $`y \ne x`. Then for
+every bounded measurable weight {lean}`g` on {lean}`s` the potential
+$`y \mapsto \int_s G x y g(x) dx` is continuous on {lean}`t`.
 
-The kernel need not be bounded, so the potential is the uniform limit on `t` of the potentials of
-the clamped kernels `max (min G N) (-N)`, which are continuous by dominated convergence. -/
+The kernel need not be bounded, so the potential is the uniform limit on {lean}`t` of the potentials
+of the clamped kernels {forward_lean}`max (min G N) (-N)`, which are continuous by dominated
+convergence. -/
 theorem continuousOn_setIntegral_mul_of_abs_le {K : E → ℝ} (hK : LocallyIntegrable K μ)
     {s t : Set E} (hs : MeasurableSet s) (hsb : Bornology.IsBounded s)
     (htb : Bornology.IsBounded t) {C B : ℝ} {G : E → E → ℝ}
@@ -528,9 +537,10 @@ namespace Integrable
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} [SFinite μ]
 
-/-- **Fubini's theorem for a symmetric kernel.** Let `G` be symmetric and let
-`(x, y) ↦ G x y * f y` be integrable on `s × s`. For a bounded measurable `ψ` supported in `s`,
-`∫_s f(x) ∫ G(x, y) ψ(y) dy dx = ∫_s ψ(y) ∫_s G(y, x) f(x) dx dy`. -/
+/-- *Fubini's theorem for a symmetric kernel.* Let {lean}`G` be symmetric and let
+{lean}`fun x y ↦ G x y * f y` be integrable on $`s \times s`. For a bounded measurable {lean}`ψ`
+supported in {lean}`s`,
+$`\int_s f(x) \int G(x, y) \psi(y) dy dx = \int_s \psi(y) \int_s G(y, x) f(x) dx dy`. -/
 theorem setIntegral_mul_integral_mul_comm {s : Set α} {G : α → α → ℝ} {f ψ : α → ℝ}
     (hGf : Integrable (Function.uncurry fun x y ↦ G x y * f y)
       ((μ.restrict s).prod (μ.restrict s)))
@@ -563,9 +573,9 @@ end Integrable
 
 namespace Integrable
 
-/-- A kernel `k (x - y)` with `k` continuous off the origin, against an integrable weight `g` and a
-measure `σ` carried by a compact set `K`, is integrable at every point `x` off `K`: there
-`k (x - ·)` is continuous on `K`. -/
+/-- A kernel $`k(x - y)` with {lean}`k` continuous off the origin, against an integrable weight
+{lean}`g` and a measure {lean}`σ` carried by a compact set {lean}`K`, is integrable at every point
+{lean}`x` off {lean}`K`: there $`k (x - \cdot)` is continuous on {lean}`K`. -/
 theorem integrable_comp_sub_mul_of_continuousAt {E : Type*} [NormedAddCommGroup E]
     [MeasurableSpace E] [BorelSpace E] {σ : Measure E} {K : Set E} {k g : E → ℝ}
     (hg : Integrable g σ) (hk : ∀ z ≠ 0, ContinuousAt k z) (hK : IsCompact K) (hσ : σ Kᶜ = 0)

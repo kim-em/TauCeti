@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Group.OrbitCutoff.Basic
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.MeasureTheory.Function.L2Space
 
+set_option doc.verso true
+
 /-!
 # Unfolding inner products over orbit spaces
 
@@ -17,10 +19,14 @@ if the average times the conjugate kernel is integrable on the ambient space. Th
 integral of that squared norm unfolds to an inner product against the ambient integral.
 
 This generalizes the unfolding in
-`New.DiscreteSeries.formalDegree_mul_integral_norm_sq_besselAverage` in
-`New/Spanning/Bessel/LargeFunction.lean` of [lsernau/grh-lean][short-proof].
+[`New.DiscreteSeries.formalDegree_mul_integral_norm_sq_besselAverage`][LargeFunction-685] in
+[New/Spanning/Bessel/LargeFunction.lean][LargeFunction] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+
+[LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+
+[LargeFunction-685]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L685
 -/
 
 public section
@@ -36,10 +42,10 @@ variable {H X V : Type*} [Group H] [MeasurableSpace H] [MeasurableInv H]
   {ν : Measure H} [SFinite ν] [ν.IsInvInvariant] {μ : Measure X} [SFinite μ]
   [SMulInvariantMeasure H X μ] [HasOrbitCutoff ν X]
 
-/-- For an equivariant orbital average `W`, unfold the square of its norm on the orbit space
-against the conjugate of the original scalar kernel `k`. Orbital integrability is not needed
+/-- For an equivariant orbital average {lean}`W`, unfold the square of its norm on the orbit space
+against the conjugate of the original scalar kernel {lean}`k`. Orbital integrability is not needed
 as a separate hypothesis: with the Bochner convention, an undefined orbital integral gives
-`W = 0` on that orbit and contributes zero to both sides. -/
+$`W = 0` on that orbit and contributes zero to both sides. -/
 theorem integrable_norm_sq_and_integral_cutoffMeasure_eq_inner_of_orbital_average
     (ρ : H → V ≃ₗᵢ[ℂ] V) (v : V) {k : X → ℂ} {W : X → V}
     (hW : ∀ y, W y = ∫ h, k (h • y) • (ρ h).symm v ∂ν)

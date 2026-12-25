@@ -17,19 +17,22 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.CauchySchwarz
 import TauCeti.Topology.ContinuousMap.Ascoli
 
+set_option doc.verso true
+
 /-!
 # Weak limits of square-integrable interval primitives
 
 Testing weak velocity convergence against interval indicators identifies the primitive
 of its limit, provided the positions converge pointwise. On a compact target constraint,
-if the restricted `L²` velocity space is reflexive, a square-integrable velocity bound gives
+if the restricted $`L^2` velocity space is reflexive, a square-integrable velocity bound gives
 a common subsequence with uniform convergence of positions and weak convergence of velocities.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, proof of Lemma 7.2.
-* The reduced-action developments in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, proof of Lemma 7.2.
+* The reduced-action developments in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -41,7 +44,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- If the primitives of weakly convergent `L²` velocities converge pointwise, the limit is
+/-- If the primitives of weakly convergent $`L^2` velocities converge pointwise, the limit is
 the primitive of the weak limit, based at the limiting left endpoint. -/
 theorem eq_add_intervalIntegral_of_weak_velocity_limit
     {a b : ℝ} {u : ℕ → ℝ → E} {g : ℝ → E}

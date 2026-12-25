@@ -8,12 +8,14 @@ module
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import TauCeti.GroupTheory.Coset.Conjugacy.Orbit
 
+set_option doc.verso true
+
 /-!
 # Measurability of the conjugacy orbit map
 
-For a subgroup `H` centralizing `γ`, the map `H x ↦ x⁻¹ γ x` is measurable for the quotient
-σ-algebra on right cosets. This allows a measure on the cosets to be pushed forward to the
-conjugacy class.
+For a subgroup $`H` centralizing $`\gamma`, the map $`H x \mapsto x^{-1} \gamma x` is measurable for
+the quotient σ-algebra on right cosets. This allows a measure on the cosets to be pushed forward to
+the conjugacy class.
 -/
 
 public section

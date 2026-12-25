@@ -11,19 +11,25 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals involving the hyperbolic cosine
 
-An integrand dominated by `C * cosh (k * t)` has a primitive bounded by
-`C * cosh (k * t) / |k|` for `k ≠ 0`, in either time direction. This estimate controls
-Picard iteration in a weighted space of bounded continuous functions on the whole real line.
+An integrand dominated by $`C \cdot \operatorname{cosh}(k \cdot t)` has a primitive bounded by
+$`C \cdot \operatorname{cosh}(k \cdot t) / |k|` for $`k \ne 0`, in either time direction. This
+estimate controls Picard iteration in a weighted space of bounded continuous functions on the whole
+real line.
 
-In the other direction, `1 / cosh x ^ 2`, the derivative of `Real.tanh`, is integrable on the line
-with integral `2`: `TauCeti.integrable_one_div_cosh_sq` and `TauCeti.integral_one_div_cosh_sq`.
-So `(cosh x)⁻¹` is square integrable (`TauCeti.memLp_inv_cosh`), which makes it the decaying
-solution of `v' = -tanh(s) v`. This scalar equation describes both the kernel of `d/ds + tanh` and
-the cokernel (the kernel of the formal adjoint) of `d/ds - tanh`.
+In the other direction, $`1 / \operatorname{cosh}(x)^2`, the derivative of {name}`Real.tanh`, is
+integrable on the line with integral $`2`: {forward}`TauCeti.integrable_one_div_cosh_sq` and
+{forward}`TauCeti.integral_one_div_cosh_sq`. So {lean}`fun x : ℝ => (Real.cosh x)⁻¹` is square
+integrable ({forward}`TauCeti.memLp_inv_cosh`), which makes it the decaying solution of
+$`v' = -\operatorname{tanh}(s) v`. This scalar equation describes both the kernel of
+$`d/ds + \operatorname{tanh}` and the cokernel (the kernel of the formal adjoint) of
+$`d/ds - \operatorname{tanh}`.
 -/
 
 public section
@@ -35,7 +41,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A hyperbolic-cosine bound on an integrand gives a hyperbolic-cosine bound on its interval
-integral from zero, for either sign of the endpoint and of the rate `k ≠ 0`. Only an
+integral from zero, for either sign of the endpoint and of the rate $`k \ne 0`. Only an
 almost-everywhere bound on the interval of integration is required. -/
 theorem norm_intervalIntegral_le_cosh {k C : ℝ} (hk : k ≠ 0) (hC : 0 ≤ C)
     {F : ℝ → E} (t : ℝ)
@@ -58,7 +64,8 @@ theorem norm_intervalIntegral_le_cosh {k C : ℝ} (hk : k ≠ 0) (hC : 0 ≤ C)
         rw [Real.abs_sinh, ← Real.cosh_abs (k * t)]
         exact (Real.sinh_lt_cosh _).le
 
-/-- `1 / cosh x ^ 2` is integrable on the line: it is bounded by `4 * exp (-(2 * |x|))`. -/
+/-- $`1 / \operatorname{cosh}(x)^2` is integrable on the line: it is bounded by
+$`4 \cdot \exp (-(2 \cdot |x|))`. -/
 theorem integrable_one_div_cosh_sq : Integrable fun x : ℝ ↦ 1 / Real.cosh x ^ 2 := by
   refine ((integrable_exp_neg_mul_abs two_pos).const_mul 4).mono'
     (continuous_const.div (by fun_prop) fun x ↦
@@ -67,14 +74,15 @@ theorem integrable_one_div_cosh_sq : Integrable fun x : ℝ ↦ 1 / Real.cosh x 
   rw [Real.norm_of_nonneg (by positivity), ← Real.one_sub_tanh_sq]
   exact Real.one_sub_tanh_sq_le x
 
-/-- `∫ x, 1 / cosh x ^ 2 = 2`: the integrand is the derivative of `Real.tanh`, which increases
-from `-1` to `1`. -/
+/-- {lean}`∫ x : ℝ, 1 / Real.cosh x ^ 2 = 2`: the integrand is the derivative of {name}`Real.tanh`,
+which increases from $`-1` to $`1`. -/
 theorem integral_one_div_cosh_sq : ∫ x : ℝ, 1 / Real.cosh x ^ 2 = 2 := by
   rw [integral_of_hasDerivAt_of_tendsto Real.hasDerivAt_tanh integrable_one_div_cosh_sq
     Real.tendsto_tanh_atBot Real.tendsto_tanh_atTop]
   norm_num
 
-/-- `(cosh x)⁻¹` is square integrable on the line: its square `1 / cosh x ^ 2` is integrable. -/
+/-- {lean}`fun x : ℝ => (Real.cosh x)⁻¹` is square integrable on the line: its square
+$`1 / \operatorname{cosh}(x)^2` is integrable. -/
 theorem memLp_inv_cosh : MemLp (fun x : ℝ ↦ (Real.cosh x)⁻¹) 2 :=
   (memLp_two_iff_integrable_sq (by fun_prop)).2 <| by
     simpa [inv_pow, one_div] using integrable_one_div_cosh_sq

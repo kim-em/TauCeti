@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clipped finite sums and their slopes
 
-For a finite set `S` of indices and coefficients `f : ℕ → E`, the clipped sum
-`TauCeti.clippedSum S f x = ∑ n ∈ S, min(1, x/n) • f n` is piecewise linear in `x`, changing
-slope at each `x = n`. Its slope is the step function
-`TauCeti.clippedSlope S f x = ∑ n ∈ S, 1_{x < n} n⁻¹ • f n`.
+For a finite set $`S` of indices and coefficients $`f : \mathbb{N} \to E`, the clipped sum
+{forward}`TauCeti.clippedSum`,
+$`\operatorname{clippedSum}(S, f, x) = \sum_{n \in S} \min(1, x/n) \cdot f(n)`, is piecewise
+linear in $`x`, changing slope at each $`x = n`. Its slope is the step function
+{forward}`TauCeti.clippedSlope`,
+$`\operatorname{clippedSlope}(S, f, x) = \sum_{n \in S} 1_{x < n} \, n^{-1} \cdot f(n)`.
 
 ## Main results
 
-* `TauCeti.clippedSum_sub_eq_integral`: the clipped sum is a primitive of its slope, across all
-  knots and for either orientation of the interval.
-* `TauCeti.smul_clippedSlope_eq`: multiplying the slope by `x` gives the clipped sum with the
-  coefficients at indices `n ≤ x` set to zero. A pointwise estimate for clipped sums that is
+* {forward}`TauCeti.clippedSum_sub_eq_integral`: the clipped sum is a primitive of its slope, across
+  all knots and for either orientation of the interval.
+* {forward}`TauCeti.smul_clippedSlope_eq`: multiplying the slope by $`x` gives the clipped sum with
+  the coefficients at indices $`n \le x` set to zero. A pointwise estimate for clipped sums that is
   uniform in the coefficients therefore also bounds the slope.
 -/
 
@@ -32,20 +37,21 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The clipped sum `∑ n ∈ S, min(1, x/n) • f n`. -/
+/-- The clipped sum $`\sum_{n \in S} \min(1, x/n) \cdot f(n)`. -/
 noncomputable def clippedSum (S : Finset ℕ) (f : ℕ → E) (x : ℝ) : E :=
   ∑ n ∈ S, min 1 (x / n) • f n
 
-/-- The finite sum defining `clippedSum`. -/
+/-- The finite sum defining {name}`clippedSum`. -/
 theorem clippedSum_def (S : Finset ℕ) (f : ℕ → E) (x : ℝ) :
     clippedSum S f x = ∑ n ∈ S, min 1 (x / n) • f n :=
   (rfl)
 
-/-- The slope of `clippedSum S f`: the step function `∑ n ∈ S, 1_{x < n} n⁻¹ • f n`. -/
+/-- The slope of {lean}`clippedSum S f`: the step function
+$`\sum_{n \in S} 1_{x < n} \, n^{-1} \cdot f(n)`. -/
 noncomputable def clippedSlope (S : Finset ℕ) (f : ℕ → E) (x : ℝ) : E :=
   ∑ n ∈ S, (Iio (n : ℝ)).indicator (fun _ ↦ (n : ℝ)⁻¹ • f n) x
 
-/-- The finite sum defining `clippedSlope`. -/
+/-- The finite sum defining {name}`clippedSlope`. -/
 theorem clippedSlope_def (S : Finset ℕ) (f : ℕ → E) (x : ℝ) :
     clippedSlope S f x = ∑ n ∈ S, (Iio (n : ℝ)).indicator (fun _ ↦ (n : ℝ)⁻¹ • f n) x :=
   (rfl)
@@ -76,8 +82,8 @@ theorem clippedSum_sub_eq_integral [CompleteSpace E] (S : Finset ℕ) (f : ℕ �
     rw [hclip, hclip, ← sub_mul]
   · exact fun n _ ↦ intervalIntegrable_indicator_const measurableSet_Iio.nullMeasurableSet _ a b
 
-/-- Multiplying the slope by the scale `x` gives the clipped sum with the coefficients at indices
-`n ≤ x` set to zero. -/
+/-- Multiplying the slope by the scale {lean}`x` gives the clipped sum with the coefficients at
+indices $`n \le x` set to zero. -/
 theorem smul_clippedSlope_eq (S : Finset ℕ) (f : ℕ → E) (x : ℝ) :
     x • clippedSlope S f x = clippedSum S (fun n ↦ if x < (n : ℝ) then f n else 0) x := by
   rw [clippedSlope_def, clippedSum_def, Finset.smul_sum]

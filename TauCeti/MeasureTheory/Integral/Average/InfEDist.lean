@@ -8,44 +8,49 @@ module
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted averages of a function with values in a set lie near the set
 
-Let `u` take values in a set `K` almost everywhere on a set `s` of finite positive measure. An
-average of `u` need not lie in `K`, but its distance to `K` is controlled by the mean oscillation
-of `u` on `s`. Every point `m` lies within the mean distance `⨍_s ‖m - u‖` of `K`
-(`TauCeti.infEDist_le_setLAverage_enorm_sub`), since `u(y) ∈ K` for almost every `y ∈ s`. For a
-weighted average `m = ∫ ρ u` whose weight `ρ` has integral one, vanishes off `s` and is bounded by
-`c / μ(s)` on `s`,
+Let $`u` take values in a set $`K` almost everywhere on a set $`s` of finite positive measure. An
+average of $`u` need not lie in $`K`, but its distance to $`K` is controlled by the mean oscillation
+of $`u` on $`s`. Every point $`m` lies within the mean distance $`⨍_s \|m - u\|` of $`K`
+({forward}`TauCeti.infEDist_le_setLAverage_enorm_sub`), since $`u(y) \in K` for almost every
+$`y \in s`. For a weighted average $`m = \int \rho u` whose weight $`\rho` has integral one,
+vanishes off $`s` and is bounded by $`c / \mu(s)` on $`s`,
 
-`infEDist m K ≤ (1 + c) ⨍_s ‖u - u_s‖`,
+$`\operatorname{infEDist}(m, K) \le (1 + c) ⨍_s \|u - u_s\|`,
 
-where `u_s` is the average of `u` over `s` (`TauCeti.infEDist_integral_smul_le`): the weighted
-average lies within `c ⨍_s ‖u - u_s‖` of `u_s` (`TauCeti.enorm_integral_smul_sub_setAverage_le`),
-and `u_s` within `⨍_s ‖u - u_s‖` of `K`. The weight need not be nonnegative, and its conditions
-force `0 < μ(s) < ∞`.
+where $`u_s` is the average of $`u` over $`s` ({forward}`TauCeti.infEDist_integral_smul_le`): the
+weighted average lies within $`c ⨍_s \|u - u_s\|` of $`u_s`
+({forward}`TauCeti.enorm_integral_smul_sub_setAverage_le`), and $`u_s` within $`⨍_s \|u - u_s\|` of
+$`K`. The weight need not be nonnegative, and its conditions force $`0 < \mu(s) < \infty`.
 
-The weights in view are mollifiers at scale `r` centred at a point `x`, `ρ(y) = r⁻ᵈ ζ((x - y) / r)`,
-which are bounded by `‖ζ‖_∞ μ(B(0, 1)) / μ(B(x, r))` and vanish off `B(x, r)` when `ζ` vanishes
-off the unit ball. When `u` has values in a compact submanifold `K` and small mean oscillation on
-small balls, as maps of critical Sobolev regularity do, the mollifications of `u` thus lie in a
-tubular neighbourhood of `K`, where the nearest-point retraction onto `K` is defined. This is the
+The weights in view are mollifiers at scale $`r` centred at a point $`x`,
+$`\rho(y) = r^{-d} \zeta((x - y) / r)`, which are bounded by
+$`\|\zeta\|_{\infty} \mu(B(0, 1)) / \mu(B(x, r))` and vanish off $`B(x, r)` when $`\zeta` vanishes
+off the unit ball. When $`u` has values in a compact submanifold $`K` and small mean oscillation on
+small balls, as maps of critical Sobolev regularity do, the mollifications of $`u` thus lie in a
+tubular neighbourhood of $`K`, where the nearest-point retraction onto $`K` is defined. This is the
 first step of the Schoen–Uhlenbeck approximation of Sobolev maps into manifolds by smooth maps.
 
 ## Main declarations
 
-* `TauCeti.measure_ne_zero_and_ne_top_of_integral_eq_one`: the weight conditions force
-  `0 < μ(s) < ∞`.
-* `TauCeti.infEDist_le_setLAverage_enorm_sub`: the distance to `K` is at most the mean distance
-  to the values of `u`.
-* `TauCeti.enorm_integral_smul_sub_setAverage_le`: a weighted average is close to the average.
-* `TauCeti.infEDist_integral_smul_le`: the distance of a weighted average to `K` is controlled by
-  the mean oscillation.
+* {forward}`TauCeti.measure_ne_zero_and_ne_top_of_integral_eq_one`: the weight conditions force
+  $`0 < \mu(s) < \infty`.
+* {forward}`TauCeti.infEDist_le_setLAverage_enorm_sub`: the distance to $`K` is at most the mean
+  distance to the values of $`u`.
+* {forward}`TauCeti.enorm_integral_smul_sub_setAverage_le`: a weighted average is close to the
+  average.
+* {forward}`TauCeti.infEDist_integral_smul_le`: the distance of a weighted average to $`K` is
+  controlled by the mean oscillation.
 
 ## References
 
-* R. Schoen and K. Uhlenbeck, *Boundary regularity and the Dirichlet problem for harmonic maps*,
+* R. Schoen and K. Uhlenbeck, _Boundary regularity and the Dirichlet problem for harmonic maps_,
   J. Differential Geom. 18 (1983), 253–268, §4.
 -/
 
@@ -61,9 +66,9 @@ namespace TauCeti
 variable {α F : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup F]
   {u : α → F} {K : Set F} {s : Set α}
 
-/-- **Distance to a set containing the values.** If `u` takes values in `K` almost everywhere on a
-set `s` of finite positive measure, then every point `m` lies within the mean distance
-`⨍_s ‖m - u‖` of `K`. -/
+/-- *Distance to a set containing the values.* If {lean}`u` takes values in {lean}`K` almost
+everywhere on a set {lean}`s` of finite positive measure, then every point {lean}`m` lies within the
+mean distance $`⨍_s \|m - u\|` of {lean}`K`. -/
 theorem infEDist_le_setLAverage_enorm_sub (hs₀ : μ s ≠ 0) (hs : μ s ≠ ∞)
     (huK : ∀ᵐ y ∂μ.restrict s, u y ∈ K) (m : F) :
     infEDist m K ≤ ⨍⁻ y in s, ‖m - u y‖ₑ ∂μ :=
@@ -73,9 +78,9 @@ theorem infEDist_le_setLAverage_enorm_sub (hs₀ : μ s ≠ 0) (hs : μ s ≠ �
 
 variable [NormedSpace ℝ F] {ρ : α → ℝ} {c : ℝ≥0}
 
-/-- **Normalized weights live on sets of finite positive measure.** A real weight `ρ` with integral
-`1` that vanishes off `s` and is bounded by `c / μ(s)` on `s` forces `0 < μ(s) < ∞`. No
-measurability or integrability is assumed. -/
+/-- *Normalized weights live on sets of finite positive measure.* A real weight {lean}`ρ` with
+integral $`1` that vanishes off {lean}`s` and is bounded by $`c / \mu(s)` on {lean}`s` forces
+$`0 < \mu(s) < \infty`. No measurability or integrability is assumed. -/
 theorem measure_ne_zero_and_ne_top_of_integral_eq_one (hρs : ∀ y ∉ s, ρ y = 0)
     (hρc : ∀ y ∈ s, ‖ρ y‖ ≤ c / μ.real s) (hρ1 : ∫ y, ρ y ∂μ = 1) : μ s ≠ 0 ∧ μ s ≠ ∞ := by
   have hρs' : ∫ y in s, ρ y ∂μ = 1 := by
@@ -87,9 +92,10 @@ theorem measure_ne_zero_and_ne_top_of_integral_eq_one (hρs : ∀ y ∉ s, ρ y 
       norm_le_zero_iff.1 (by simpa [Measure.real, h] using hρc y hy)
     simp [setIntegral_eq_zero_of_forall_eq_zero h0] at hρs'
 
-/-- **A weighted average is close to the average.** Let the weight `ρ` have integral `1`, vanish
-off a measurable set `s`, and satisfy `|ρ| ≤ c / μ(s)` on `s`. Then the weighted average `∫ ρ u`
-lies within `c` times the mean oscillation `⨍_s ‖u - u_s‖` of `u` on `s` from the average `u_s`. -/
+/-- *A weighted average is close to the average.* Let the weight {lean}`ρ` have integral $`1`,
+vanish off a measurable set {lean}`s`, and satisfy $`|\rho| \le c / \mu(s)` on {lean}`s`. Then the
+weighted average $`\int \rho u` lies within {lean}`c` times the mean oscillation $`⨍_s \|u - u_s\|`
+of {lean}`u` on {lean}`s` from the average $`u_s`. -/
 theorem enorm_integral_smul_sub_setAverage_le (hs : MeasurableSet s) (hρs : ∀ y ∉ s, ρ y = 0)
     (hρc : ∀ y ∈ s, ‖ρ y‖ ≤ c / μ.real s) (hρ1 : ∫ y, ρ y ∂μ = 1) :
     ‖∫ y, ρ y • u y ∂μ - ⨍ z in s, u z ∂μ‖ₑ ≤
@@ -130,10 +136,11 @@ theorem enorm_integral_smul_sub_setAverage_le (hs : MeasurableSet s) (hρs : ∀
           ENNReal.div_eq_inv_mul, ENNReal.div_eq_inv_mul]
         ring
 
-/-- **Distance of a weighted average to a set containing the values.** Let `u` take values in `K`
-almost everywhere on a measurable set `s`. Let the weight `ρ` have integral `1`, vanish off `s`,
-and satisfy `|ρ| ≤ c / μ(s)` on `s`. Then the weighted average `∫ ρ u` lies within `(1 + c)` times
-the mean oscillation `⨍_s ‖u - u_s‖` of `u` on `s` from `K`. -/
+/-- *Distance of a weighted average to a set containing the values.* Let {lean}`u` take values in
+{lean}`K` almost everywhere on a measurable set {lean}`s`. Let the weight {lean}`ρ` have integral
+$`1`, vanish off {lean}`s`, and satisfy $`|\rho| \le c / \mu(s)` on {lean}`s`. Then the weighted
+average $`\int \rho u` lies within $`(1 + c)` times the mean oscillation $`⨍_s \|u - u_s\|` of
+{lean}`u` on {lean}`s` from {lean}`K`. -/
 theorem infEDist_integral_smul_le (hs : MeasurableSet s) (huK : ∀ᵐ y ∂μ.restrict s, u y ∈ K)
     (hρs : ∀ y ∉ s, ρ y = 0) (hρc : ∀ y ∈ s, ‖ρ y‖ ≤ c / μ.real s) (hρ1 : ∫ y, ρ y ∂μ = 1) :
     infEDist (∫ y, ρ y • u y ∂μ) K ≤

@@ -20,127 +20,139 @@ import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.MetricSpace.SeparatedBalls
 import TauCeti.Topology.Sequences
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many energy concentration points
 
-Let `e k ≥ 0` be a sequence of densities on a set `Ω` of a metric space, with total energy
-`∫_Ω e k ≤ E`. A point `z` is an *energy concentration point* of threshold `δ > 0` along the
-sequence when every ball about `z` eventually carries energy at least `δ`:
-for every `ε > 0`, eventually `δ ≤ ∫_{B_ε(z) ∩ Ω} e k`. Distinct points of a Hausdorff space have
-disjoint neighbourhoods, so for measures `μ k` of mass at most `E` on an open set `W`, a finite
-set `T ⊆ W` of points every neighbourhood of which eventually has `μ k`-measure at least `δ`
-satisfies `#T * δ ≤ E` (`TauCeti.card_mul_le_of_forall_eventually_le_measure`). The measures with
-densities `e k` on `Ω` concentrate mass `δ` at every energy concentration point
-(`TauCeti.eventually_ofReal_le_withDensity_of_forall_eventually_le_setIntegral_ball`), so a finite
-set `Z` of energy concentration points satisfies `#Z * δ ≤ E`
-(`TauCeti.card_mul_le_of_forall_eventually_le_setIntegral_ball`), and for `δ > 0` every set of
-energy concentration points is finite (`TauCeti.finite_of_forall_eventually_le_setIntegral_ball`).
-If instead the densities `1 + e k` concentrate energy `δ` at a null point `z`, then the `e k`
-concentrate energy `δ'` there for every `δ' < δ`, since small balls about `z` have small measure
-(`TauCeti.eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball`). A pointwise
-bound `g ≤ A e + B` with `A, B ≥ 0` bounds the energy of `g` on `S` by a multiple of
-`μ(S) + ∫_S e` (`TauCeti.setIntegral_le_mul_measureReal_add_setIntegral_of_le`), which brings
-concentration of `g` into this form.
+Let $`e k \ge 0` be a sequence of densities on a set $`\Omega` of a metric space, with total energy
+$`\int_{\Omega} e k \le E`. A point $`z` is an _energy concentration point_ of threshold
+$`\delta > 0` along the sequence when every ball about $`z` eventually carries energy at least
+$`\delta`: for every $`\varepsilon > 0`, eventually
+$`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e k`. Distinct points of a Hausdorff space have
+disjoint neighbourhoods, so for measures $`\mu k` of mass at most $`E` on an open set $`W`, a finite
+set $`T \subseteq W` of points every neighbourhood of which eventually has $`\mu k`-measure at least
+$`\delta` satisfies $`\#T \cdot \delta \le E`
+({forward}`TauCeti.card_mul_le_of_forall_eventually_le_measure`). The measures with densities $`e k`
+on $`\Omega` concentrate mass $`\delta` at every energy concentration point
+({forward}`TauCeti.eventually_ofReal_le_withDensity_of_forall_eventually_le_setIntegral_ball`), so a
+finite set $`Z` of energy concentration points satisfies $`\#Z \cdot \delta \le E`
+({forward}`TauCeti.card_mul_le_of_forall_eventually_le_setIntegral_ball`), and for $`\delta > 0`
+every set of energy concentration points is finite
+({forward}`TauCeti.finite_of_forall_eventually_le_setIntegral_ball`). If instead the densities
+$`1 + e k` concentrate energy $`\delta` at a null point $`z`, then the $`e k` concentrate energy
+$`\delta'` there for every $`\delta' < \delta`, since small balls about $`z` have small measure
+({forward}`TauCeti.eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball`). A
+pointwise bound $`g \le A e + B` with $`A, B \ge 0` bounds the energy of $`g` on $`S` by a multiple
+of $`\mu(S) + \int_S e` ({forward}`TauCeti.setIntegral_le_mul_measureReal_add_setIntegral_of_le`),
+which brings concentration of $`g` into this form.
 
-Now let `g k` be continuous functions on `Ω`, for instance the norms of the differentials of
-maps `u k` whose energy densities are `e k`. Suppose that energy concentrates wherever the `g k`
-blow up: whenever `g (φ n) (z n) → ∞` along a subsequence `φ` at points `z n → z₀ ∈ Ω`, the
-point `z₀` is an energy concentration point of threshold `δ` along `φ`. Then, after passing to a
-subsequence, the `g k` are uniformly bounded on every compact subset of `Ω` off a finite set `Z`
-of energy concentration points, so `#Z * δ ≤ E`
-(`TauCeti.exists_strictMono_finset_forall_le_of_concentration`).
+Now let $`g k` be continuous functions on $`\Omega`, for instance the norms of the differentials of
+maps $`u k` whose energy densities are $`e k`. Suppose that energy concentrates wherever the $`g k`
+blow up: whenever $`g(\varphi(n))(z(n)) \to \infty` along a subsequence $`\varphi` at points
+$`z n \to z_0 \in \Omega`, the point $`z_0` is an energy concentration point of threshold $`\delta`
+along $`\varphi`. Then, after passing to a subsequence, the $`g k` are uniformly bounded on every
+compact subset of $`\Omega` off a finite set $`Z` of energy concentration points, so
+$`\#Z \cdot \delta \le E` ({forward}`TauCeti.exists_strictMono_finset_forall_le_of_concentration`).
 
-The proof adds blow-up points one at a time. If the `g k` are not bounded on a compact set `C`
-off the current set `Z`, then, since each single `g k` is bounded on `C`, they blow up along a
-subsequence at points of `C` converging to a point of `C`
-(`IsCompact.exists_strictMono_tendsto_atTop`), which is a new concentration point. Every step
-raises `#Z` by one, and `#Z * δ ≤ E` stops the process.
+The proof adds blow-up points one at a time. If the $`g k` are not bounded on a compact set $`C`
+off the current set $`Z`, then, since each single $`g k` is bounded on $`C`, they blow up along a
+subsequence at points of $`C` converging to a point of $`C`
+({name}`IsCompact.exists_strictMono_tendsto_atTop`), which is a new concentration point. Every step
+raises $`\#Z` by one, and $`\#Z \cdot \delta \le E` stops the process.
 
-This is the counting step of the bubbling analysis in Gromov compactness: for `J`-holomorphic
+This is the counting step of the bubbling analysis in Gromov compactness: for $`J`-holomorphic
 curves, the mean-value inequality supplies the energy concentration hypothesis, and the points of
-`Z` are the concentration points at which further bubbling analysis is required.
+$`Z` are the concentration points at which further bubbling analysis is required.
 
-Conversely, energy concentration forces blow-up, with no equation involved. A ball of measure
-below `δ / c` carrying energy at least `δ` contains a point where the density exceeds `c`
-(`TauCeti.exists_lt_of_measure_lt_of_le_setIntegral`), so if energy `δ > 0` concentrates at a
-null point `z`, then along a subsequence there are points `y k → z` at which the densities tend
-to infinity
-(`TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`). The same
-holds for functions `g k` controlling the densities, such as the norms `‖du_k‖` of the
-differentials of maps with energy densities `‖∂ₛu_k‖²`. These blow-up sequences are the input
-of the rescaling that produces a bubble at `z`. Consequently, when the `g k` are bounded on
-compact sets off a finite set `Z` of concentration points, `Z` is exactly the set of points near
-which the `g k` are unbounded (`TauCeti.coe_eq_setOf_forall_exists_lt_of_concentration`).
+Conversely, energy concentration forces blow-up, with no equation involved. A ball of measure below
+$`\delta / c` carrying energy at least $`\delta` contains a point where the density exceeds $`c`
+({name}`TauCeti.exists_lt_of_measure_lt_of_le_setIntegral`), so if energy $`\delta > 0` concentrates
+at a null point $`z`, then along a subsequence there are points $`y k \to z` at which the densities
+tend to infinity
+({forward}`TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`). The
+same holds for functions $`g k` controlling the densities, such as the norms $`\|du_k\|` of the
+differentials of maps with energy densities $`\|\partial_s u_k\|^2`. These blow-up sequences are the
+input of the rescaling that produces a bubble at $`z`. Consequently, when the $`g k` are bounded on
+compact sets off a finite set $`Z` of concentration points, $`Z` is exactly the set of points near
+which the $`g k` are unbounded ({forward}`TauCeti.coe_eq_setOf_forall_exists_lt_of_concentration`).
 
-Once the densities converge locally uniformly off a finite set `Z ⊆ Ω` to a limit `f`, the energy
-that does not reach `f` is concentrated at the points of `Z`. Along a subsequence each `z ∈ Z`
-carries a *mass* `m z`: for small `ε > 0`, `∫_{B_ε(z)} e k → m z + ∫_{B_ε(z) \ {z}} f`, and
-`∫_{Ω \ Z} f + ∑_{z ∈ Z} m z ≤ E`
-(`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`). The masses are
-found by extracting a convergent subsequence of the energies of a fixed small ball about each point
-of `Z`, whose annuli about `z` lie in compact subsets of `Ω \ Z`; the bound is Fatou's lemma off
-those balls. A point at which energy at least `δ` concentrates carries mass at least `δ`
-(`TauCeti.le_of_tendsto_setIntegral_ball`), since the energy of `f` on small punctured balls tends
-to zero; when energy `δ` concentrates at every point of `Z`, both steps together give
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`.
+Once the densities converge locally uniformly off a finite set $`Z \subseteq \Omega` to a limit
+$`f`, the energy that does not reach $`f` is concentrated at the points of $`Z`. Along a subsequence
+each $`z \in Z` carries a _mass_ $`m(z)`: for small $`\varepsilon > 0`,
+$`\int_{B_{\varepsilon}(z)} e k \to m(z) + \int_{B_{\varepsilon}(z) \setminus \{z\}} f`, and
+$`\int_{\Omega \setminus Z} f + \sum_{z \in Z} m(z) \le E`
+({forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`). The
+masses are found by extracting a convergent subsequence of the energies of a fixed small ball about
+each point of $`Z`, whose annuli about $`z` lie in compact subsets of $`\Omega \setminus Z`; the
+bound is Fatou's lemma off those balls. A point at which energy at least $`\delta` concentrates
+carries mass at least $`\delta` ({forward}`TauCeti.le_of_tendsto_setIntegral_ball`), since the
+energy of $`f` on small punctured balls tends to zero; when energy $`\delta` concentrates at every
+point of $`Z`, both steps together give
+{forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`.
 
-The same accounting holds for finitely many sequences of densities `e i` on open sets `W i`
-whose energies together are at most `E`: along one subsequence each point of each `Z i` carries a
-mass, and the energies of all the limits off the `Z i` and all the masses together are at most
-`E` (`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`).
-Where energy `δ` concentrates, each mass is at least `δ`, by its variant
-`exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration`.
-For a sequence of maps breaking into several pieces read in different moving coordinates, this
-says that no energy is created by the pieces together.
+The same accounting holds for finitely many sequences of densities $`e i` on open sets $`W i` whose
+energies together are at most $`E`: along one subsequence each point of each $`Z i` carries a mass,
+and the energies of all the limits off the $`Z i` and all the masses together are at most $`E`
+({forward}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`).
+Where energy $`\delta` concentrates, each mass is at least $`\delta`, by its variant
+{forward (full := TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration)}`exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration`.
+For a sequence of maps breaking into several pieces read in different moving coordinates, this says
+that no energy is created by the pieces together.
 
 ## Main results
 
-* `TauCeti.card_mul_le_of_forall_eventually_le_measure`: a finite set of points at which measures
-  of mass at most `E` concentrate mass `δ` has at most `E / δ` elements.
-* `TauCeti.eventually_ofReal_le_withDensity_of_forall_eventually_le_setIntegral_ball`: at an
-  energy concentration point, every neighbourhood eventually carries mass `δ` of the energy
+* {forward}`TauCeti.card_mul_le_of_forall_eventually_le_measure`: a finite set of points at which
+  measures of mass at most $`E` concentrate mass $`\delta` has at most $`E / \delta` elements.
+* {forward}`TauCeti.eventually_ofReal_le_withDensity_of_forall_eventually_le_setIntegral_ball`: at
+  an energy concentration point, every neighbourhood eventually carries mass $`\delta` of the energy
   measures.
-* `TauCeti.card_mul_le_of_forall_eventually_le_setIntegral_ball`: a finite set of energy
-  concentration points of threshold `δ` has at most `E / δ` elements.
-* `TauCeti.finite_of_forall_eventually_le_setIntegral_ball`: a set of energy concentration points
-  of threshold `δ > 0` is finite.
-* `TauCeti.eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball`: removing the
-  measure of small balls from concentrating energy loses arbitrarily little of it.
-* `TauCeti.exists_strictMono_finset_forall_le_of_concentration`: when energy concentrates at
-  blow-up points, a subsequence is bounded on compact sets off finitely many concentration points.
-* `TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`: energy
-  concentration at a null point gives a subsequence blowing up at points converging to it.
-* `TauCeti.not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn`: no energy
+* {forward}`TauCeti.card_mul_le_of_forall_eventually_le_setIntegral_ball`: a finite set of energy
+  concentration points of threshold $`\delta` has at most $`E / \delta` elements.
+* {forward}`TauCeti.finite_of_forall_eventually_le_setIntegral_ball`: a set of energy concentration
+  points of threshold $`\delta > 0` is finite.
+* {forward}`TauCeti.eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball`: removing
+  the measure of small balls from concentrating energy loses arbitrarily little of it.
+* {forward}`TauCeti.exists_strictMono_finset_forall_le_of_concentration`: when energy concentrates
+  at blow-up points, a subsequence is bounded on compact sets off finitely many concentration
+  points.
+* {forward}`TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`:
+  energy concentration at a null point gives a subsequence blowing up at points converging to it.
+* {forward}`TauCeti.not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn`: no energy
   concentrates at a point near which the densities eventually agree with bounded functions.
-* `TauCeti.coe_eq_setOf_forall_exists_lt_of_concentration`: a finite set of concentration
+* {forward}`TauCeti.coe_eq_setOf_forall_exists_lt_of_concentration`: a finite set of concentration
   points off which the sequence is locally bounded is its set of blow-up points.
-* `TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`: for densities
-  converging locally uniformly off a finite set `Z`, along a subsequence the energies of small
-  balls centred at the points of `Z` converge to the energy of the limit there plus masses, with
-  no energy created.
-* `TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`: the integral of an integrable
-  density over small punctured balls tends to zero.
-* `TauCeti.le_of_tendsto_setIntegral_ball`: the mass at a concentration point of threshold `δ` is
-  at least `δ`.
-* `TauCeti.le_ofReal_of_tendsto_setIntegral_ball`: a lower bound of the lower limits of the
+* {forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`: for
+  densities converging locally uniformly off a finite set $`Z`, along a subsequence the energies of
+  small balls centred at the points of $`Z` converge to the energy of the limit there plus masses,
+  with no energy created.
+* {forward}`TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`: the integral of an
+  integrable density over small punctured balls tends to zero.
+* {forward}`TauCeti.le_of_tendsto_setIntegral_ball`: the mass at a concentration point of threshold
+  $`\delta` is at least $`\delta`.
+* {forward}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`: a lower bound of the lower limits of the
   energies of all balls about a point is at most the mass there.
-* `TauCeti.le_ofReal_of_tendsto_setIntegral_ball_of_integrableOn_sdiff`: the same bound for a
-  limit density integrable off a finite set.
-* `TauCeti.forall_eventually_le_setIntegral_ball_inter_of_subset`: energy concentrating at a point
-  relative to a set concentrates there relative to every open subset containing the point.
-* `TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`:
-  the masses along a subsequence, each at least `δ` at points where energy `δ` concentrates.
-* `TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`:
+* {forward}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball_of_integrableOn_sdiff`: the same bound for
+  a limit density integrable off a finite set.
+* {forward}`TauCeti.forall_eventually_le_setIntegral_ball_inter_of_subset`: energy concentrating at
+  a point relative to a set concentrates there relative to every open subset containing the point.
+* {forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`:
+  the masses along a subsequence, each at least $`\delta` at points where energy $`\delta`
+  concentrates.
+* {forward}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`:
   the masses of finitely many sequences along one subsequence, with a joint energy bound, and its
-  `_of_concentration` variant, each mass at least `δ` at points where energy `δ` concentrates.
-* `TauCeti.eventually_tendsto_setIntegral_ball_congr`: the mass at a point only depends on the
-  densities near it.
+  variant
+  {forward}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration`,
+  each mass at least $`\delta` at points where energy $`\delta` concentrates.
+* {forward}`TauCeti.eventually_tendsto_setIntegral_ball_congr`: the mass at a point only depends on
+  the densities near it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 (the finite set of points at which the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 (the finite set of points at which the
   derivatives of a sequence of curves with bounded energy blow up, and Theorem 4.6.1, the
   convergence of the energy densities to the energy density of the limit plus point masses).
 -/
@@ -152,10 +164,10 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Counting concentration points of measures.** Let `μ i` be measures with mass at most `E` on
-an open set `W` of a Hausdorff space, and let `T ⊆ W` be a finite set of points at which mass at
-least `δ` concentrates: every neighbourhood of a point of `T` eventually has `μ i`-measure at
-least `δ`. Then `#T * δ ≤ E`. -/
+/-- *Counting concentration points of measures.* Let $`\mu i` be measures with mass at most
+{lean}`E` on an open set {lean}`W` of a Hausdorff space, and let $`T \subseteq W` be a finite set of
+points at which mass at least {lean}`δ` concentrates: every neighbourhood of a point of {lean}`T`
+eventually has $`\mu i`-measure at least {lean}`δ`. Then $`\#T \cdot \delta \le E`. -/
 theorem card_mul_le_of_forall_eventually_le_measure {X ι : Type*} [TopologicalSpace X]
     [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X] {l : Filter ι} [l.NeBot]
     {μ : ι → Measure X} {W : Set X} (hW : IsOpen W) {δ E : ℝ≥0∞} (hμ : ∀ i, μ i W ≤ E)
@@ -178,8 +190,8 @@ section Comparison
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {f g : α → ℝ} {S : Set α} {A B : ℝ}
 
-/-- A function `g ≥ 0` bounded by `A f + B` on a measurable set `S` of finite measure, for an
-integrable density `f`, is integrable on `S`. -/
+/-- A function $`g \ge 0` bounded by {lean}`fun z => A * f z + B` on a measurable set {lean}`S` of
+finite measure, for an integrable density {lean}`f`, is integrable on {lean}`S`. -/
 theorem integrableOn_of_le_mul_add (hS : MeasurableSet S) (hSfin : μ S ≠ ⊤)
     (hg : AEStronglyMeasurable g (μ.restrict S)) (hf : IntegrableOn f S μ)
     (hg0 : ∀ z ∈ S, 0 ≤ g z) (hle : ∀ z ∈ S, g z ≤ A * f z + B) : IntegrableOn g S μ :=
@@ -188,9 +200,10 @@ theorem integrableOn_of_le_mul_add (hS : MeasurableSet S) (hSfin : μ S ≠ ⊤)
       rw [Real.norm_of_nonneg (hg0 z hz)]
       exact hle z hz)
 
-/-- **Energy bounds from a pointwise bound.** If `g ≤ A f + B` on a measurable set `S` of finite
-measure, with `A, B ≥ 0` and `f ≥ 0`, then `∫_S g ≤ (A + B + 1)(μ(S) + ∫_S f)`. This is the shape
-of hypothesis in `TauCeti.eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball`. -/
+/-- *Energy bounds from a pointwise bound.* If $`g \le A f + B` on a measurable set {lean}`S` of
+finite measure, with $`A, B \ge 0` and $`f \ge 0`, then
+$`\int_S g \le (A + B + 1)(\mu(S) + \int_S f)`. This is the shape of hypothesis in
+{forward}`TauCeti.eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball`. -/
 theorem setIntegral_le_mul_measureReal_add_setIntegral_of_le (hS : MeasurableSet S)
     (hSfin : μ S ≠ ⊤) (hA0 : 0 ≤ A) (hB0 : 0 ≤ B) (hg : IntegrableOn g S μ)
     (hf : IntegrableOn f S μ) (hf0 : ∀ z ∈ S, 0 ≤ f z) (hle : ∀ z ∈ S, g z ≤ A * f z + B) :
@@ -212,11 +225,12 @@ end Comparison
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {μ : Measure X} {Ω : Set X} {δ E : ℝ}
 
-/-- **Energy concentration points are concentration points of the energy measures.** If energy at
-least `δ` of the densities `e i` on a measurable set `Ω ⊆ S` concentrates at `z`, that is, for every
-`ε > 0` eventually `δ ≤ ∫_{B_ε(z) ∩ Ω} e i`, then every neighbourhood of `z` eventually has measure
-at least `δ` for the measures of densities `e i` on `S`. No integrability or sign assumption on
-the `e i` is needed. -/
+/-- *Energy concentration points are concentration points of the energy measures.* If energy at
+least {lean}`δ` of the densities $`e i` on a measurable set $`\Omega \subseteq S` concentrates at
+{lean}`z`, that is, for every $`\varepsilon > 0` eventually
+$`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e i`, then every neighbourhood of {lean}`z`
+eventually has measure at least {lean}`δ` for the measures of densities $`e i` on {lean}`S`. No
+integrability or sign assumption on the $`e i` is needed. -/
 theorem eventually_ofReal_le_withDensity_of_forall_eventually_le_setIntegral_ball {ι : Type*}
     {l : Filter ι} {e : ι → X → ℝ} {S : Set X} {z : X} (hΩ : MeasurableSet Ω) (hΩS : Ω ⊆ S)
     (hconc : ∀ ε > 0, ∀ᶠ i in l, δ ≤ ∫ y in ball z ε ∩ Ω, e i y ∂μ) :
@@ -228,10 +242,10 @@ theorem eventually_ofReal_le_withDensity_of_forall_eventually_le_setIntegral_bal
   exact TauCeti.MeasureTheory.ofReal_le_withDensity_of_le_setIntegral
     (measurableSet_ball.inter hΩ) (inter_subset_right.trans hΩS) (inter_subset_left.trans hεN) hi
 
-/-- **Counting energy concentration points.** Let `e i ≥ 0` be densities on a measurable set `Ω`
-with `∫_Ω e i ≤ E`, and let `Z` be a finite set of points at which energy at least `δ`
-concentrates: for every `z ∈ Z` and `ε > 0`, eventually `δ ≤ ∫_{B_ε(z) ∩ Ω} e i`. Then
-`#Z * δ ≤ E`. -/
+/-- *Counting energy concentration points.* Let $`e i \ge 0` be densities on a measurable set
+{lean}`Ω` with $`\int_{\Omega} e i \le E`, and let {lean}`Z` be a finite set of points at which
+energy at least {lean}`δ` concentrates: for every $`z \in Z` and $`\varepsilon > 0`, eventually
+$`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e i`. Then $`\#Z \cdot \delta \le E`. -/
 theorem card_mul_le_of_forall_eventually_le_setIntegral_ball {ι : Type*} {l : Filter ι}
     [l.NeBot] {e : ι → X → ℝ} (hΩ : MeasurableSet Ω) (he : ∀ i, ∀ y ∈ Ω, 0 ≤ e i y)
     (hint : ∀ i, IntegrableOn (e i) Ω μ) (hE : ∀ i, ∫ y in Ω, e i y ∂μ ≤ E) {Z : Finset X}
@@ -251,10 +265,11 @@ theorem card_mul_le_of_forall_eventually_le_setIntegral_ball {ι : Type*} {l : F
   exact (ENNReal.natCast_mul_ofReal_le_ofReal_iff
     ((setIntegral_nonneg hΩ (he i)).trans (hE i))).1 hcard
 
-/-- **Finitely many energy concentration points.** Let `e i ≥ 0` be densities on a measurable set
-`Ω` with `∫_Ω e i ≤ E`. For `δ > 0`, a set `T` of points at which energy at least `δ` concentrates,
-for every `z ∈ T` and `ε > 0` eventually `δ ≤ ∫_{B_ε(z) ∩ Ω} e i`, is finite: its finite subsets
-have at most `E / δ` elements (`TauCeti.card_mul_le_of_forall_eventually_le_setIntegral_ball`). -/
+/-- *Finitely many energy concentration points.* Let $`e i \ge 0` be densities on a measurable set
+{lean}`Ω` with $`\int_{\Omega} e i \le E`. For $`\delta > 0`, a set {lean}`T` of points at which
+energy at least {lean}`δ` concentrates, for every $`z \in T` and $`\varepsilon > 0` eventually
+$`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e i`, is finite: its finite subsets have at most
+$`E / \delta` elements ({name}`TauCeti.card_mul_le_of_forall_eventually_le_setIntegral_ball`). -/
 theorem finite_of_forall_eventually_le_setIntegral_ball {ι : Type*} {l : Filter ι} [l.NeBot]
     {e : ι → X → ℝ} (hδ : 0 < δ) (hΩ : MeasurableSet Ω) (he : ∀ i, ∀ y ∈ Ω, 0 ≤ e i y)
     (hint : ∀ i, IntegrableOn (e i) Ω μ) (hE : ∀ i, ∫ y in Ω, e i y ∂μ ≤ E) {T : Set X}
@@ -265,11 +280,13 @@ theorem finite_of_forall_eventually_le_setIntegral_ball {ι : Type*} {l : Filter
       exact ENNReal.ofReal_le_ofReal (card_mul_le_of_forall_eventually_le_setIntegral_ball hΩ he
         hint hE fun z hz ↦ hT z (hF hz))
 
-/-- **Concentration without the area term.** Let `e i ≥ 0` be integrable densities on a measurable
-set `Ω`, and let `z` be a point of measure zero about which some ball has finite measure. If for
-every `ρ > 0` eventually `δ ≤ μ(B_ρ(z) ∩ Ω) + ∫_{B_ρ(z) ∩ Ω} e i`, then for every `δ' < δ` and
-`ε > 0` eventually `δ' ≤ ∫_{B_ε(z) ∩ Ω} e i`: the balls about `z` shrink to a null set, so a small
-one has measure below `δ - δ'`. -/
+/-- *Concentration without the area term.* Let $`e i \ge 0` be integrable densities on a measurable
+set {lean}`Ω`, and let {lean}`z` be a point of measure zero about which some ball has finite
+measure. If for every $`\rho > 0` eventually
+$`\delta \le \mu(B_{\rho}(z) \cap \Omega) + \int_{B_{\rho}(z) \cap \Omega} e i`, then for every
+$`\delta' < \delta` and $`\varepsilon > 0` eventually
+$`\delta' \le \int_{B_{\varepsilon}(z) \cap \Omega} e i`: the balls about {lean}`z` shrink to a null
+set, so a small one has measure below $`\delta - \delta'`. -/
 theorem eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball {ι : Type*}
     {l : Filter ι} {e : ι → X → ℝ} {z : X} {δ' ε : ℝ} (hΩ : MeasurableSet Ω) (hz : μ {z} = 0)
     (hfin : ∃ R > 0, μ (ball z R) ≠ ⊤) (he : ∀ i, ∀ y ∈ Ω, 0 ≤ e i y)
@@ -290,13 +307,16 @@ theorem eventually_le_setIntegral_ball_of_le_measureReal_add_setIntegral_ball {�
         (ae_restrict_of_forall_mem (measurableSet_ball.inter hΩ) fun y hy ↦ he i y hy.2)
         (inter_subset_inter_left _ (ball_subset_ball hρ.2.le)).eventuallySubset
 
-/-- **Finitely many blow-up points.** Let `g k` be functions continuous on a measurable set `Ω`,
-and let `e k ≥ 0` be densities on `Ω` with `∫_Ω e k ≤ E`. Suppose that energy at least `δ > 0`
-concentrates wherever the `g k` blow up: whenever `g (φ n) (z n) → ∞` along a subsequence `φ` at
-points `z n ∈ Ω` converging to `z₀ ∈ Ω`, eventually `δ ≤ ∫_{B_ε(z₀) ∩ Ω} e (φ n)` for every
-`ε > 0`. Then there are a subsequence `φ` and a finite set `Z ⊆ Ω` with `#Z * δ ≤ E` such that
-energy at least `δ` concentrates along `φ` at every point of `Z`, and the `g (φ n)` are uniformly
-bounded above on every compact subset of `Ω \ Z`. -/
+/-- *Finitely many blow-up points.* Let $`g k` be functions continuous on a measurable set
+{lean}`Ω`, and let $`e k \ge 0` be densities on {lean}`Ω` with $`\int_{\Omega} e k \le E`. Suppose
+that energy at least $`\delta > 0` concentrates wherever the $`g k` blow up: whenever
+$`g(\varphi(n))(z(n)) \to \infty` along a subsequence $`\varphi` at points $`z n \in \Omega`
+converging to $`z_0 \in \Omega`, eventually
+$`\delta \le \int_{B_{\varepsilon}(z_0) \cap \Omega} e(\varphi(n))` for every $`\varepsilon > 0`.
+Then there are a subsequence $`\varphi` and a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E` such that energy at least {lean}`δ` concentrates along $`\varphi` at every
+point of $`Z`, and the $`g(\varphi(n))` are uniformly bounded above on every compact subset of
+$`\Omega \setminus Z`. -/
 theorem exists_strictMono_finset_forall_le_of_concentration {g e : ℕ → X → ℝ}
     (hΩ : MeasurableSet Ω) (hδ : 0 < δ) (hg : ∀ k, ContinuousOn (g k) Ω)
     (he : ∀ k, ∀ y ∈ Ω, 0 ≤ e k y) (hint : ∀ k, IntegrableOn (e k) Ω μ)
@@ -349,16 +369,19 @@ theorem exists_strictMono_finset_forall_le_of_concentration {g e : ℕ → X →
   rw [div_lt_iff₀ hδ] at hN
   linarith
 
-/-- **Energy concentration forces blow-up.** Let `z` be a point of measure zero about which some
-ball has finite measure, and suppose that energy at least `δ > 0` of the densities `e n`
-concentrates at `z`: for every `ε > 0`, eventually `δ ≤ ∫_{B_ε(z) ∩ Ω} e n`. Let `g n` be functions
-on `Ω` that control the densities, in the sense that `e n` is bounded above wherever `g n` is,
-uniformly in `n`. Then the `g n` blow up at `z`: along a subsequence `φ` there are points
-`y k ∈ Ω` with `y k → z` and `g (φ k) (y k) → ∞`. For `g = e` the control hypothesis holds
-trivially, and for the energy densities `e n = ‖∂ₛuₙ‖²` of maps `uₙ` it holds with `g n = ‖duₙ‖`.
+/-- *Energy concentration forces blow-up.* Let {lean}`z` be a point of measure zero about which some
+ball has finite measure, and suppose that energy at least $`\delta > 0` of the densities $`e n`
+concentrates at {lean}`z`: for every $`\varepsilon > 0`, eventually
+$`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e n`. Let $`g n` be functions on {lean}`Ω` that
+control the densities, in the sense that $`e n` is bounded above wherever $`g n` is, uniformly in
+$`n`. Then the $`g n` blow up at {lean}`z`: along a subsequence $`\varphi` there are points
+$`y k \in \Omega` with $`y k \to z` and $`g(\varphi(k))(y(k)) \to \infty`. For $`g = e` the control
+hypothesis holds trivially, and for the energy densities $`e n = \|\partial_s u_n\|^2` of maps
+$`u_n` it holds with $`g n = \|du_n\|`.
 
 No integrability, nonnegativity or continuity is assumed: a small ball carrying energy at least
-`δ` must contain a point where the density is at least `δ` divided by the measure of the ball. -/
+{lean}`δ` must contain a point where the density is at least {lean}`δ` divided by the measure of the
+ball. -/
 theorem exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball
     {g e : ℕ → X → ℝ} {z : X} (hδ : 0 < δ) (hz : μ {z} = 0) (hfin : ∃ R > 0, μ (ball z R) ≠ ⊤)
     (hge : ∀ M, ∃ M', ∀ n, ∀ y ∈ Ω, g n y ≤ M → e n y ≤ M')
@@ -389,14 +412,15 @@ theorem exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball
   exact squeeze_zero (fun _ ↦ dist_nonneg) (fun k ↦ ((mem_ball.1 (hy k).1).trans (hε k).2).le)
     tendsto_one_div_add_atTop_nhds_zero_nat
 
-/-- **No energy concentrates where the densities are eventually bounded.** Let `z` be a point of
-measure zero about which some ball has finite measure, and let `N` be a neighbourhood of `z` on
-which the densities `e n` eventually agree with functions `g n` that are eventually bounded above
-on `N`, uniformly in `n`. Then energy does not concentrate at `z`: for no `δ > 0` is
-`δ ≤ ∫_{B_ε(z) ∩ Ω} e n` eventually, for every `ε > 0`. This is the contrapositive of
-`TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`, for densities
-that, like those of a family of Floer data near a point where the data have stopped moving, are
-only known to agree with bounded ones near `z` for large `n`. -/
+/-- *No energy concentrates where the densities are eventually bounded.* Let {lean}`z` be a point of
+measure zero about which some ball has finite measure, and let {lean}`N` be a neighbourhood of
+{lean}`z` on which the densities $`e n` eventually agree with functions $`g n` that are eventually
+bounded above on {lean}`N`, uniformly in $`n`. Then energy does not concentrate at {lean}`z`: for no
+$`\delta > 0` is $`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e n` eventually, for every
+$`\varepsilon > 0`. This is the contrapositive of
+{name}`TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`, for
+densities that, like those of a family of Floer data near a point where the data have stopped
+moving, are only known to agree with bounded ones near {lean}`z` for large $`n`. -/
 theorem not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn {g e : ℕ → X → ℝ} {z : X}
     (hδ : 0 < δ) (hz : μ {z} = 0) (hfin : ∃ R > 0, μ (ball z R) ≠ ⊤) {N : Set X} (hN : N ∈ 𝓝 z)
     (heq : ∀ᶠ n in atTop, EqOn (e n) (g n) N) {A : ℝ}
@@ -413,15 +437,15 @@ theorem not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn {g e : ℕ 
   rw [hn.1 hyn] at hen
   exact (hn.2 _ hyn).not_gt hen
 
-/-- **Concentration points are exactly the blow-up points.** Let `Ω` be a set and `Z ⊆ Ω` a
-finite set of points of measure zero, each with a ball of finite measure. Let the densities `e n`
-concentrate energy at least `δ > 0` at every point of `Z`, and let the `g n` be uniformly bounded
-above on every compact subset of `Ω \ Z` and control the `e n`, in the sense that `e n` is bounded
-above wherever `g n` is, uniformly in `n`. Then `Z` is exactly the set of points of `Ω` near which
-the `g n` are not uniformly bounded above. So when the functions of
-`TauCeti.exists_strictMono_finset_forall_le_of_concentration` control its densities and its points
-have measure zero with balls of finite measure, the finite set it produces is determined by the
-subsequence it comes with. -/
+/-- *Concentration points are exactly the blow-up points.* Let {lean}`Ω` be a set and
+$`Z \subseteq \Omega` a finite set of points of measure zero, each with a ball of finite measure.
+Let the densities $`e n` concentrate energy at least $`\delta > 0` at every point of {lean}`Z`, and
+let the $`g n` be uniformly bounded above on every compact subset of {lean}`Ω \ Z` and control the
+$`e n`, in the sense that $`e n` is bounded above wherever $`g n` is, uniformly in $`n`. Then
+{lean}`Z` is exactly the set of points of {lean}`Ω` near which the $`g n` are not uniformly bounded
+above. So when the functions of {name}`TauCeti.exists_strictMono_finset_forall_le_of_concentration`
+control its densities and its points have measure zero with balls of finite measure, the finite set
+it produces is determined by the subsequence it comes with. -/
 theorem coe_eq_setOf_forall_exists_lt_of_concentration
     {g e : ℕ → X → ℝ} {Z : Finset X} (hδ : 0 < δ) (hZΩ : ↑Z ⊆ Ω)
     (hz : ∀ z ∈ Z, μ {z} = 0) (hfin : ∀ z ∈ Z, ∃ R > 0, μ (ball z R) ≠ ⊤)
@@ -457,9 +481,9 @@ theorem coe_eq_setOf_forall_exists_lt_of_concentration
     exact ((hM (n k) (y k) (Set.mem_insert_of_mem _ (Set.mem_range_self k))).trans_lt hk).not_gt
       (hgy k)
 
-/-- **Energy of punctured balls of an integrable density.** If `f` is integrable on a punctured
-ball `B_r(z) \ {z}` with `r > 0`, then its integral over the punctured balls `B_ε(z) \ {z}` tends
-to zero as `ε → 0⁺`. -/
+/-- *Energy of punctured balls of an integrable density.* If {lean}`f` is integrable on a punctured
+ball $`B_r(z) \setminus \{z\}` with $`r > 0`, then its integral over the punctured balls
+$`B_{\varepsilon}(z) \setminus \{z\}` tends to zero as $`\varepsilon \to 0^+`. -/
 theorem tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero {f : X → ℝ} {z : X} {r : ℝ}
     (hr : 0 < r) (hf : IntegrableOn f (ball z r \ {z}) μ) :
     Tendsto (fun ε ↦ ∫ y in ball z ε \ {z}, f y ∂μ) (𝓝[>] 0) (𝓝 0) := by
@@ -482,12 +506,14 @@ theorem tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero {f : X → ℝ} {z 
     exact ⟨fun h ↦ ⟨h.2, h.1.2⟩, fun h ↦ ⟨⟨ball_subset_ball hε.2 h.1, h.2⟩, h.1⟩⟩
   rw [setIntegral_indicator measurableSet_ball, hset]
 
-/-- **Masses of energy concentration points.** Suppose that the energy of the balls about `z ∈ Ω`
-converges to a mass `m` plus the energy of a density `f` on the punctured ball, as in
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`. If energy at
-least `δ` concentrates at `z`, that is, for every `ε > 0` eventually `δ ≤ ∫_{B_ε(z) ∩ Ω} e n`, then
-`δ ≤ m`: the energy of `f` on the punctured balls tends to zero
-(`TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`). -/
+/-- *Masses of energy concentration points.* Suppose that the energy of the balls about
+$`z \in \Omega` converges to a mass {lean}`m` plus the energy of a density {lean}`f` on the
+punctured ball, as in
+{forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`. If energy
+at least {lean}`δ` concentrates at {lean}`z`, that is, for every $`\varepsilon > 0` eventually
+$`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e n`, then $`\delta \le m`: the energy of
+{lean}`f` on the punctured balls tends to zero
+({name}`TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`). -/
 theorem le_of_tendsto_setIntegral_ball {e : ℕ → X → ℝ} {f : X → ℝ} {z : X} {m r : ℝ}
     (hΩ : IsOpen Ω) (hz : z ∈ Ω) (hr : 0 < r) (hf : IntegrableOn f (ball z r \ {z}) μ)
     (hm : ∀ᶠ ε in 𝓝[>] 0, Tendsto (fun n ↦ ∫ y in ball z ε, e n y ∂μ) atTop
@@ -501,14 +527,15 @@ theorem le_of_tendsto_setIntegral_ball {e : ℕ → X → ℝ} {f : X → ℝ} {
   simpa using ge_of_tendsto (tendsto_const_nhds.add
     (tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero hr hf)) hev
 
-/-- **Bounds by the mass at a point.** Let `e n ≥ 0` be densities integrable on an open set `Ω`,
-and suppose that the energy of the balls about `z ∈ Ω` converges to a mass `m` plus the energy of a
-density `f` on the punctured ball, as in
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`, with `f`
-integrable on some punctured ball about `z`. If `a` is at most the lower limit of the energies
-`∫_{B_ε(z)} e n` for every `ε > 0`, then `a ≤ m`: the energy of `f` on the punctured balls tends to
-zero (`TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`). This bounds what is found at
-`z` after rescaling, such as the area of a bubble, by the mass lost there. -/
+/-- *Bounds by the mass at a point.* Let $`e n \ge 0` be densities integrable on an open set
+{lean}`Ω`, and suppose that the energy of the balls about $`z \in \Omega` converges to a mass
+{lean}`m` plus the energy of a density {lean}`f` on the punctured ball, as in
+{forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`, with
+{lean}`f` integrable on some punctured ball about {lean}`z`. If {lean}`a` is at most the lower limit
+of the energies $`\int_{B_{\varepsilon}(z)} e n` for every $`\varepsilon > 0`, then $`a \le m`: the
+energy of {lean}`f` on the punctured balls tends to zero
+({name}`TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`). This bounds what is found at
+{lean}`z` after rescaling, such as the area of a bubble, by the mass lost there. -/
 theorem le_ofReal_of_tendsto_setIntegral_ball {e : ℕ → X → ℝ} {f : X → ℝ} {z : X} {m r : ℝ}
     {a : ℝ≥0∞} (hΩ : IsOpen Ω) (hz : z ∈ Ω) (hr : 0 < r)
     (hf : IntegrableOn f (ball z r \ {z}) μ) (he : ∀ n, IntegrableOn (e n) Ω μ)
@@ -534,11 +561,11 @@ theorem le_ofReal_of_tendsto_setIntegral_ball {e : ℕ → X → ℝ} {f : X →
   refine ge_of_tendsto ((ENNReal.continuous_ofReal.tendsto _).comp ?_) hle
   simpa using tendsto_const_nhds.add (tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero hr hf)
 
-/-- **Bounds by the mass at a point, for a limit integrable off a finite set.** The bound
-`TauCeti.le_ofReal_of_tendsto_setIntegral_ball` when the density `f` is integrable on `Ω` off a
-finite set `Z`, as the limit densities of
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le` are: small balls
-about `z`, punctured at `z`, avoid `Z`. -/
+/-- *Bounds by the mass at a point, for a limit integrable off a finite set.* The bound
+{name}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball` when the density {lean}`f` is integrable on
+{lean}`Ω` off a finite set {lean}`Z`, as the limit densities of
+{forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le` are: small
+balls about {lean}`z`, punctured at {lean}`z`, avoid {lean}`Z`. -/
 theorem le_ofReal_of_tendsto_setIntegral_ball_of_integrableOn_sdiff {e : ℕ → X → ℝ} {f : X → ℝ}
     {Z : Set X} {z : X} {m : ℝ} {a : ℝ≥0∞} (hΩ : IsOpen Ω) (hZ : Z.Finite) (hz : z ∈ Ω)
     (hf : IntegrableOn f (Ω \ Z) μ) (he : ∀ n, IntegrableOn (e n) Ω μ)
@@ -550,10 +577,11 @@ theorem le_ofReal_of_tendsto_setIntegral_ball_of_integrableOn_sdiff {e : ℕ →
   obtain ⟨r, hr, -, hrZ⟩ := exists_pos_ball_subset_and_ball_sdiff_singleton_subset_sdiff hΩ hZ hz
   exact le_ofReal_of_tendsto_setIntegral_ball hΩ hz hr (hf.mono_set hrZ) he he0 hm ha
 
-/-- **Concentration in a smaller open set.** If energy at least `δ` of densities `e i ≥ 0`,
-integrable on `Ω`, concentrates at `z` relative to `Ω`, that is, for every `ε > 0` eventually
-`δ ≤ ∫_{B_ε(z) ∩ Ω} e i`, then it concentrates at `z` relative to every open set `Ω' ⊆ Ω`
-containing `z`, since the small balls about `z` lie in `Ω'`. -/
+/-- *Concentration in a smaller open set.* If energy at least {lean}`δ` of densities $`e i \ge 0`,
+integrable on {lean}`Ω`, concentrates at {lean}`z` relative to {lean}`Ω`, that is, for every
+$`\varepsilon > 0` eventually $`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e i`, then it
+concentrates at {lean}`z` relative to every open set $`\Omega' \subseteq \Omega` containing
+{lean}`z`, since the small balls about {lean}`z` lie in {lean}`Ω'`. -/
 theorem forall_eventually_le_setIntegral_ball_inter_of_subset {ι : Type*} {l : Filter ι}
     {e : ι → X → ℝ} {Ω' : Set X} {z : X} (hΩ' : IsOpen Ω') (hz : z ∈ Ω') (hΩ'Ω : Ω' ⊆ Ω)
     (he : ∀ i, IntegrableOn (e i) Ω μ) (he0 : ∀ i, ∀ y ∈ Ω, 0 ≤ e i y)
@@ -569,10 +597,11 @@ theorem forall_eventually_le_setIntegral_ball_inter_of_subset {ι : Type*} {l : 
     (ae_restrict_of_forall_mem (measurableSet_ball.inter hΩ'.measurableSet)
       fun y hy ↦ he0 i y (hΩ'Ω hy.2)) (Eventually.of_forall hsub))
 
-/-- **Energy masses only see the densities near the point.** If the energy of the balls about
-`z ∈ Ω` along `e'` converges to `m` plus the energy of `f'` on the punctured balls, the same holds
-for densities `e n` agreeing with `e' n` on `Ω` and a density `f` agreeing with `f'` on `Ω \ Z`, for
-a finite set `Z`: small balls about `z` lie in `Ω` and meet `Z` at most in `z`. -/
+/-- *Energy masses only see the densities near the point.* If the energy of the balls about
+$`z \in \Omega` along {lean}`e'` converges to {lean}`m` plus the energy of {lean}`f'` on the
+punctured balls, the same holds for densities $`e n` agreeing with $`e' n` on {lean}`Ω` and a
+density {lean}`f` agreeing with {lean}`f'` on {lean}`Ω \ Z`, for a finite set {lean}`Z`: small balls
+about {lean}`z` lie in {lean}`Ω` and meet {lean}`Z` at most in {lean}`z`. -/
 theorem eventually_tendsto_setIntegral_ball_congr {e e' : ℕ → X → ℝ} {f f' : X → ℝ}
     {Z : Finset X} {z : X} {m : ℝ} (hΩ : IsOpen Ω) (hz : z ∈ Ω) (he : ∀ n, EqOn (e n) (e' n) Ω)
     (hf : EqOn f f' (Ω \ ↑Z))
@@ -589,11 +618,12 @@ theorem eventually_tendsto_setIntegral_ball_congr {e e' : ℕ → X → ℝ} {f 
   exact hlim.congr fun n ↦ (setIntegral_congr_fun measurableSet_ball ((he n).mono hεΩ)).symm
 
 /-- The energy accounting behind
-`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`. Let
-the balls `B_r(z)` about the points of a finite set `Z` lie in `Ω` and be far apart. If along `ψ`
-the energies of these balls converge to `A z`, then the energy of the limit `f` off `Z` plus the
-masses `A z - ∫_{B_r(z) \ {z}} f` is at most `E`: split `Ω` into the balls and the rest `V`, and
-`Ω \ Z` into the punctured balls and the same `V`, and apply Fatou's lemma on `V`. -/
+{forward}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`.
+Let the balls $`B_r(z)` about the points of a finite set {lean}`Z` lie in {lean}`Ω` and be far
+apart. If along {lean}`ψ` the energies of these balls converge to $`A(z)`, then the energy of the
+limit {lean}`f` off {lean}`Z` plus the masses $`A(z) - \int_{B_r(z) \setminus \{z\}} f` is at most
+{lean}`E`: split {lean}`Ω` into the balls and the rest $`V`, and {lean}`Ω \ Z` into the punctured
+balls and the same $`V`, and apply Fatou's lemma on $`V`. -/
 private theorem setIntegral_add_sum_le_of_tendsto_setIntegral_ball {e : ℕ → X → ℝ} {f : X → ℝ}
     {Z : Finset X} {r : ℝ} {ψ : ℕ → ℕ} {A : Z → ℝ} (hΩ : IsOpen Ω) (hr : 0 < r)
     (hballΩ : ∀ z ∈ Z, ball z r ⊆ Ω) (hsep : ∀ z ∈ Z, ∀ w ∈ Z, z ≠ w → 2 * r < dist z w)
@@ -650,11 +680,12 @@ section Mass
 variable [ProperSpace X] [IsFiniteMeasureOnCompacts μ]
 
 /-- The ball step behind
-`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`. Let
-the closed ball `closedBall z r ⊆ Ω` meet the finite set `Z` only in `z`, and let the energies of
-`B_r(z)` converge to `A` along `ψ`. For `0 < ε ≤ r` the annulus `B_r(z) \ B_ε(z)` lies in a compact
-subset of `Ω \ Z`, where the densities converge uniformly, so the energies of `B_ε(z)` converge to
-`A - ∫_{B_r(z) \ {z}} f + ∫_{B_ε(z) \ {z}} f`. -/
+{forward}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`.
+Let the closed ball {lean}`closedBall z r ⊆ Ω` meet the finite set {lean}`Z` only in {lean}`z`, and
+let the energies of $`B_r(z)` converge to {lean}`A` along {lean}`ψ`. For $`0 < \varepsilon \le r`
+the annulus $`B_r(z) \setminus B_{\varepsilon}(z)` lies in a compact subset of {lean}`Ω \ Z`, where
+the densities converge uniformly, so the energies of $`B_{\varepsilon}(z)` converge to
+$`A - \int_{B_r(z) \setminus \{z\}} f + \int_{B_{\varepsilon}(z) \setminus \{z\}} f`. -/
 private theorem tendsto_setIntegral_ball_of_tendsto_setIntegral_ball {e : ℕ → X → ℝ}
     {f : X → ℝ} {Z : Finset X} {z : X} {r ε A : ℝ} {ψ : ℕ → ℕ} (hS : IsOpen (Ω \ ↑Z))
     (hrΩ : closedBall z r ⊆ Ω) (hZr : ∀ w ∈ Z, w ∈ closedBall z r → w = z) (hε : ε ∈ Ioc 0 r)
@@ -701,17 +732,19 @@ private theorem tendsto_setIntegral_ball_of_tendsto_setIntegral_ball {e : ℕ �
   rw [hfeq]
   ring
 
-/-- **Energy masses of finitely many sequences of densities with a joint energy bound.** For each
-`i` of a finite type `ι`, let `e i n ≥ 0` be densities on an open set `W i`, converging locally
-uniformly on `W i \ Z i` to a density `f i`, for a finite set `Z i ⊆ W i`, and suppose that the
-energies over the sets `W i` together are at most `E`: `∑ i, ∫_{W i} e i n ≤ E` for every `n`.
-Then each `f i` is integrable on `W i \ Z i`, and along one subsequence `ψ` every point `z ∈ Z i`
-carries a mass `m i z`: for small `ε > 0`,
+/-- *Energy masses of finitely many sequences of densities with a joint energy bound.* For each $`i`
+of a finite type {lean}`ι`, let $`e i n \ge 0` be densities on an open set $`W i`, converging
+locally uniformly on $`W i \setminus Z i` to a density $`f i`, for a finite set
+$`Z i \subseteq W i`, and suppose that the energies over the sets $`W i` together are at most
+{lean}`E`: $`\sum_i \int_{W i} e i n \le E` for every $`n`. Then each $`f i` is integrable on
+$`W i \setminus Z i`, and along one subsequence $`\psi` every point $`z \in Z i` carries a mass
+$`m i z`: for small $`\varepsilon > 0`,
 
-`∫_{B_ε(z)} e i (ψ n) → m i z + ∫_{B_ε(z) \ {z}} f i`,
+$`\int_{B_{\varepsilon}(z)} e i (\psi(n)) \to m i z + \int_{B_{\varepsilon}(z) \setminus \{z\}} f i`,
 
-and the energies of the limits off the finite sets and all the masses together are at most `E`.
-This is `TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le` for
+and the energies of the limits off the finite sets and all the masses together are at most
+{lean}`E`. This is
+{forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le` for
 sequences living on different pieces, such as the pieces of a domain read in different moving
 coordinates. -/
 theorem exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le
@@ -797,16 +830,17 @@ theorem exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_ad
     exact (Finset.sum_le_sum fun i _ ↦ hle i).trans
       (le_of_tendsto' (tendsto_finsetSum _ fun i _ ↦ hBi i) fun n ↦ hE _)
 
-/-- **Energy masses at the points of a finite set.** Let `e n ≥ 0` be densities on an open set `Ω`
-with `∫_Ω e n ≤ E`, converging locally uniformly on `Ω \ Z` to a density `f`, for a finite set
-`Z ⊆ Ω`. Then `f` is integrable on `Ω \ Z`, by Fatou's lemma, and along a subsequence `ψ` each point
-`z ∈ Z` carries a mass `m z`: for every small `ε > 0`, the energy of the ball about `z` converges to
-the mass plus the energy of the limit on the punctured ball,
+/-- *Energy masses at the points of a finite set.* Let $`e n \ge 0` be densities on an open set
+{lean}`Ω` with $`\int_{\Omega} e n \le E`, converging locally uniformly on {lean}`Ω \ Z` to a
+density {lean}`f`, for a finite set $`Z \subseteq \Omega`. Then {lean}`f` is integrable on
+{lean}`Ω \ Z`, by Fatou's lemma, and along a subsequence $`\psi` each point $`z \in Z` carries a
+mass $`m(z)`: for every small $`\varepsilon > 0`, the energy of the ball about $`z` converges to the
+mass plus the energy of the limit on the punctured ball,
 
-`∫_{B_ε(z)} e (ψ n) → m z + ∫_{B_ε(z) \ {z}} f`,
+$`\int_{B_{\varepsilon}(z)} e(\psi(n)) \to m(z) + \int_{B_{\varepsilon}(z) \setminus \{z\}} f`,
 
-and the energy of the limit off `Z` and the masses together are at most `E`, so no energy is
-created in the limit. -/
+and the energy of the limit off {lean}`Z` and the masses together are at most {lean}`E`, so no
+energy is created in the limit. -/
 theorem exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le
     {e : ℕ → X → ℝ} {f : X → ℝ} {Z : Finset X} (hΩ : IsOpen Ω) (hZΩ : ↑Z ⊆ Ω)
     (he : ∀ n, ∀ y ∈ Ω, 0 ≤ e n y) (hint : ∀ n, IntegrableOn (e n) Ω μ)
@@ -822,11 +856,12 @@ theorem exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le
       (fun n ↦ (Fintype.sum_unique _).trans_le (hE n)) fun _ ↦ hlim
   exact ⟨ψ, m (), hψ, hf (), hm (), (Fintype.sum_unique _).symm.trans_le hmE⟩
 
-/-- **Energy masses of finitely many sequences at energy concentration points.** In
-`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`, suppose
-moreover that energy at least `δ` concentrates at every point of each `Z i`: for every `ε > 0`,
-eventually `δ ≤ ∫_{B_ε(z) ∩ W i} e i n`. Then the concentration persists along the subsequence `ψ`,
-and every point of `Z i` carries a mass `m i z ≥ δ` (`TauCeti.le_of_tendsto_setIntegral_ball`). -/
+/-- *Energy masses of finitely many sequences at energy concentration points.* In
+{name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`,
+suppose moreover that energy at least {lean}`δ` concentrates at every point of each $`Z i`: for
+every $`\varepsilon > 0`, eventually $`\delta \le \int_{B_{\varepsilon}(z) \cap W i} e i n`. Then
+the concentration persists along the subsequence $`\psi`, and every point of $`Z i` carries a mass
+$`m i z \ge \delta` ({name}`TauCeti.le_of_tendsto_setIntegral_ball`). -/
 theorem
 exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration
     {ι : Type*} [Fintype ι] {W : ι → Set X} {e : ι → ℕ → X → ℝ} {f : ι → X → ℝ}
@@ -855,11 +890,12 @@ exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le
   exact le_of_tendsto_setIntegral_ball (hW i) (hZW i hz) hr ((hf i).mono_set hrS) (hm i z hz)
     (hconcψ i z hz)
 
-/-- **Energy masses at energy concentration points.** In
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`, suppose moreover
-that energy at least `δ` concentrates at every point of `Z`: for every `ε > 0`, eventually
-`δ ≤ ∫_{B_ε(z) ∩ Ω} e n`. Then the concentration persists along the subsequence `ψ`, and every
-point of `Z` carries a mass `m z ≥ δ` (`TauCeti.le_of_tendsto_setIntegral_ball`). -/
+/-- *Energy masses at energy concentration points.* In
+{name}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le`, suppose
+moreover that energy at least {lean}`δ` concentrates at every point of {lean}`Z`: for every
+$`\varepsilon > 0`, eventually $`\delta \le \int_{B_{\varepsilon}(z) \cap \Omega} e n`. Then the
+concentration persists along the subsequence $`\psi`, and every point of {lean}`Z` carries a mass
+$`m z \ge \delta` ({name}`TauCeti.le_of_tendsto_setIntegral_ball`). -/
 theorem exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration
     {e : ℕ → X → ℝ} {f : X → ℝ} {Z : Finset X} (hΩ : IsOpen Ω) (hZΩ : ↑Z ⊆ Ω)
     (he : ∀ n, ∀ y ∈ Ω, 0 ≤ e n y) (hint : ∀ n, IntegrableOn (e n) Ω μ)

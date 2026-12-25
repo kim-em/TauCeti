@@ -11,33 +11,36 @@ public import TauCeti.MeasureTheory.GroupExtension.FactorSet
 public import TauCeti.MeasureTheory.Group.TypeTags
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.LinearEquiv
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product Haar measure and symplectic invariance for Heisenberg groups
 
-`LinearMap.BilinMap.measurable_bilinearFactorSet` transports joint measurability to the
+{forward}`LinearMap.BilinMap.measurable_bilinearFactorSet` transports joint measurability to the
 multiplicative type tags. With the trivial coefficient action, the factor-set results
-`TauCeti.FactorSet.isHaarMeasure_prodMeasure` and
-`TauCeti.FactorSet.isMulRightInvariant_prodMeasure` give Haar measure and right invariance for
+{name}`TauCeti.FactorSet.isHaarMeasure_prodMeasure` and
+{name}`TauCeti.FactorSet.isMulRightInvariant_prodMeasure` give Haar measure and right invariance for
 bilinear Heisenberg extensions, in
-`LinearMap.BilinMap.isHaarMeasure_bilinearFactorSet_prodMeasure` and
-`LinearMap.BilinMap.isMulRightInvariant_bilinearFactorSet_prodMeasure`.
+{forward}`LinearMap.BilinMap.isHaarMeasure_bilinearFactorSet_prodMeasure` and
+{forward}`LinearMap.BilinMap.isMulRightInvariant_bilinearFactorSet_prodMeasure`.
 
-`LinearMap.BilinForm.IsometryEquiv.measurePreserving_extensionCongr` transports Heisenberg
+{forward}`LinearMap.BilinForm.IsometryEquiv.measurePreserving_extensionCongr` transports Heisenberg
 product measures along a measure-preserving isometry with measurable inverse. It uses
-`MeasureTheory.MeasurePreserving.prodMap_of_sfinite_imp` and
-`TauCeti.FactorSet.measurePreserving_prodMeasure`.
+{name}`MeasureTheory.MeasurePreserving.prodMap_of_sfinite_imp` and
+{name}`TauCeti.FactorSet.measurePreserving_prodMeasure`.
 
-`LinearMap.BilinForm.measurePreserving_isometryGroupToMulAut` applies this to the isometry
+{forward}`LinearMap.BilinForm.measurePreserving_isometryGroupToMulAut` applies this to the isometry
 action of a left-separating bilinear form on a finite-dimensional vector space over a locally
 compact second countable field, with the module topology and its Borel measurable structure.
 The action fixes the central coordinate and preserves additive Haar measure on the vector
-factor by `LinearMap.BilinForm.measurePreserving_isometryGroup`. This includes the symplectic
+factor by {name}`LinearMap.BilinForm.measurePreserving_isometryGroup`. This includes the symplectic
 action for a nondegenerate alternating form.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I, §§2–4.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I, §§2–4.
 -/
 
 public section
@@ -54,7 +57,7 @@ variable {R C W : Type*} [CommSemiring R]
   [AddCommGroup W] [Module R W] [MeasurableSpace W]
   (B : LinearMap.BilinMap R W C)
 
-/-- A jointly measurable bilinear map `B` defines a measurable cocycle on the multiplicative
+/-- A jointly measurable bilinear map {lean}`B` defines a measurable cocycle on the multiplicative
 type tags. -/
 theorem measurable_bilinearFactorSet (hB : Measurable fun p : W × W ↦ B p.1 p.2) :
     Measurable ⇑B.bilinearFactorSet := by
@@ -64,7 +67,7 @@ theorem measurable_bilinearFactorSet (hB : Measurable fun p : W × W ↦ B p.1 p
   exact measurable_ofAdd.comp (hB.comp
     ((measurable_toAdd.comp measurable_fst).prodMk (measurable_toAdd.comp measurable_snd)))
 
-/-- For jointly measurable `B`, the product of s-finite additive Haar measures is Haar after
+/-- For jointly measurable {lean}`B`, the product of s-finite additive Haar measures is Haar after
 transport to the Heisenberg extension, provided the coordinate product has its Borel
 measurable structure. -/
 theorem isHaarMeasure_bilinearFactorSet_prodMeasure [TopologicalSpace C] [TopologicalSpace W]
@@ -81,7 +84,7 @@ theorem isHaarMeasure_bilinearFactorSet_prodMeasure [TopologicalSpace C] [Topolo
   simp only [trivialMulDistribMulAction_smul]
   exact MeasurePreserving.id (α := Multiplicative C) μ
 
-/-- For jointly measurable `B`, the transported product of additive left-invariant measures is
+/-- For jointly measurable {lean}`B`, the transported product of additive left-invariant measures is
 right invariant on the Heisenberg extension if the central measure is s-finite. -/
 theorem isMulRightInvariant_bilinearFactorSet_prodMeasure [MeasurableAdd₂ C] [MeasurableAdd W]
     (hB : Measurable fun p : W × W ↦ B p.1 p.2)
@@ -151,7 +154,7 @@ variable {K W : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K]
 compact second countable field, with the module topology and its Borel measurable structure,
 the isometry action preserves the product of any central measure and an additive Haar measure.
 In particular this holds for symplectic automorphisms and self-dual Haar measures.
-See Weil, *Sur certains groupes d'opérateurs unitaires*, I, §§2–4. -/
+See Weil, _Sur certains groupes d'opérateurs unitaires_, I, §§2–4. -/
 theorem measurePreserving_isometryGroupToMulAut (B : BilinForm K W)
     (g : LinearMap.isometryGroup B) (hB : B.SeparatingLeft)
     (μ : Measure (Multiplicative K)) (ν : Measure W) [ν.IsAddHaarMeasure] :

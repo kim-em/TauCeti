@@ -8,25 +8,29 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.AEMeasurable
 import TauCeti.MeasureTheory.Function.L1Space.HasFiniteIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals for a multiple of a measure
 
-For `c ∈ (0, ∞]`, an integral formula for `c • q` gives one for `q`: there is a real `a ≠ 0`
-such that `∫ F ∂(c • q) = V • I` implies `∫ F ∂q = a • I`, together with integrability for `q`
-(`MeasureTheory.exists_integral_eq_mul_of_smul_measure`). The constant `a` depends only on `c`
-and `V`. For `c = ∞` the function vanishes almost everywhere, by
-`TauCeti.MeasureTheory.ae_eq_zero_of_hasFiniteIntegral_top_smul`.
+For $`c \in (0, \infty]`, an integral formula for $`c \cdot q` gives one for $`q`: there is a real
+$`a \ne 0` such that $`\int F \, d(c \cdot q) = V \cdot I` implies $`\int F \, dq = a \cdot I`,
+together with integrability for $`q`
+({forward}`MeasureTheory.exists_integral_eq_mul_of_smul_measure`). The constant $`a` depends only on
+$`c` and $`V`. For $`c = \infty` the function vanishes almost everywhere, by
+{name}`TauCeti.MeasureTheory.ae_eq_zero_of_hasFiniteIntegral_top_smul`.
 
 A finite constant pushforward density transfers integrability and the integral of a weight
 to the preimage of any measurable subset of the density domain.
 
 ## References
 
-The statement and proof of `MeasureTheory.exists_integral_eq_mul_of_smul_measure` are adapted
-from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-`src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean`
-(`New.exists_integral_eq_mul_of_smul_measure`).
+The statement and proof of {forward}`MeasureTheory.exists_integral_eq_mul_of_smul_measure` are
+adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
+PBC), the file src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean
+(the source's lemma of the same name in the namespace New).
 -/
 
 public section
@@ -37,10 +41,11 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- **Dividing an integral formula by a factor of the measure.** For `c ∈ (0, ∞]` and finite
-nonzero `V` there is a real `a ≠ 0` such that whenever `F` is integrable for `c • q` with
-`∫ F ∂(c • q) = V • I`, then `F` is integrable for `q` with `∫ F ∂q = a • I`. For `c = ∞` this
-uses that a function integrable for `∞ • q` vanishes `q`-almost everywhere. -/
+/-- *Dividing an integral formula by a factor of the measure.* For $`c \in (0, \infty]` and finite
+nonzero {lean}`V` there is a real $`a \ne 0` such that whenever $`F` is integrable for $`c \cdot q`
+with $`\int F \, d(c \cdot q) = V \cdot I`, then $`F` is integrable for {lean}`q` with
+$`\int F \, dq = a \cdot I`. For $`c = \infty` this uses that a function integrable for
+$`\infty \cdot q` vanishes {lean}`q`-almost everywhere. -/
 theorem exists_integral_eq_mul_of_smul_measure {X E : Type*} [MeasurableSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (q : Measure X) {c V : ℝ≥0∞} (hc : c ≠ 0)
     (hV_zero : V ≠ 0) (hV_top : V ≠ ∞) :
@@ -65,8 +70,8 @@ theorem exists_integral_eq_mul_of_smul_measure {X E : Type*} [MeasurableSpace X]
 
 namespace Measure
 
-/-- Under a finite constant pushforward density on `t`, a weight integrable on a measurable
-subset `s ⊆ t` pulls back to an integrable weight with the stated scaled integral. -/
+/-- Under a finite constant pushforward density on {lean}`t`, a weight integrable on a measurable
+subset $`s \subseteq t` pulls back to an integrable weight with the stated scaled integral. -/
 theorem integrableOn_preimage_and_setIntegral_eq_smul_of_restrict_map_eq
     {α β G : Type*} [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup G]
     [NormedSpace ℝ G] (μ : Measure α) {ν : Measure β} {f : α → β} (hf : AEMeasurable f μ)

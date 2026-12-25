@@ -8,40 +8,49 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder-type bounds for Bochner integrals
 
-For `r ≥ 1`, Hölder's inequality against the constant function `1` bounds the `r`-th power of the
-extended norm of a Bochner integral: `‖∫ f‖ₑ ^ r ≤ μ univ ^ (r - 1) * ∫⁻ ‖f‖ₑ ^ r`. Under a measure
-of mass at most one this is Jensen's inequality `‖∫ f‖ₑ ^ r ≤ ∫⁻ ‖f‖ₑ ^ r`.
+For $`r \ge 1`, Hölder's inequality against the constant function $`1` bounds the $`r`-th power of
+the extended norm of a Bochner integral:
+$`\|\int f\|_e^r \le \mu(\operatorname{univ})^{r - 1} \cdot \int^- \|f\|_e^r`. Under a measure of
+mass at most one this is Jensen's inequality $`\|\int f\|_e^r \le \int^- \|f\|_e^r`.
 
-Let `w` vanish almost everywhere off a set `A` of finite measure. For exponents `r, s > 0` with
-`1/r + 1/s ≤ 1`, Hölder's inequality with the three exponents `r`, `s` and
-`(1 - 1/r - 1/s)⁻¹`, the last applied to the indicator of `A`, gives
+Let $`w` vanish almost everywhere off a set $`A` of finite measure. For exponents $`r, s > 0` with
+$`1/r + 1/s \le 1`, Hölder's inequality with the three exponents $`r`, $`s` and
+$`(1 - 1/r - 1/s)^{-1}`, the last applied to the indicator of $`A`, gives
 
-`‖∫ f • w‖ ≤ ‖f‖_{Lʳ} ‖w‖_{Lˢ} μ(A) ^ (1 - 1/r - 1/s)`.
+$`\|\int f \cdot w\| \le \|f\|_{L^r} \|w\|_{L^s} \mu(A)^{1 - 1/r - 1/s}`.
 
-The factor `μ(A) ^ (1 - 1/r - 1/s)` is what makes the inequality useful when `A` is small. In
-Stampacchia's and De Giorgi's methods, `w` is a truncation `(u - k)⁺`, `A` is the superlevel set
-`{u > k}`, and the power of its measure is the source of the superlinear gain that drives the
+The factor $`\mu(A)^{1 - 1/r - 1/s}` is what makes the inequality useful when $`A` is small. In
+Stampacchia's and De Giorgi's methods, $`w` is a truncation $`(u - k)^+`, $`A` is the superlevel set
+$`\{u > k\}`, and the power of its measure is the source of the superlinear gain that drives the
 iteration.
 
 ## Main declarations
 
-* `TauCeti.enorm_integral_rpow_le_measure_univ_rpow_mul`: the bound on `‖∫ f‖ₑ ^ r`.
-* `TauCeti.MeasureTheory.norm_integral_smul_le_eLpNorm_mul_eLpNorm_mul_measureReal_rpow`: the
-  inequality for a function vanishing off a set.
-* `TauCeti.MeasureTheory.eNorm_integral_sq_le_of_ae_compl_eq_zero`: Cauchy–Schwarz on the
-  support; if `g` vanishes almost everywhere off `S`, then `‖∫ g dμ‖² ≤ μ S · ∫_S ‖g‖² dμ`.
+* {forward}`TauCeti.enorm_integral_rpow_le_measure_univ_rpow_mul`: the bound on $`\|\int f\|_e^r`.
+* {forward}`TauCeti.MeasureTheory.norm_integral_smul_le_eLpNorm_mul_eLpNorm_mul_measureReal_rpow`:
+  the inequality for a function vanishing off a set.
+* {forward}`TauCeti.MeasureTheory.eNorm_integral_sq_le_of_ae_compl_eq_zero`: Cauchy–Schwarz on the
+  support; if $`g` vanishes almost everywhere off $`S`, then
+  $`\|\int g \, d\mu\|^2 \le \mu(S) \cdot \int_S \|g\|^2 \, d\mu`.
 
 ## References
 
-* `TauCeti.MeasureTheory.eNorm_integral_sq_le_of_ae_compl_eq_zero` is adapted from grh-lean
-  (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), folder `grh`, file
-  `src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean` (`New.Floors.enorm_integral_sq_le`), for
-  functions with values in any real normed space, with `g` vanishing almost everywhere off `S`.
+* {forward}`TauCeti.MeasureTheory.eNorm_integral_sq_le_of_ae_compl_eq_zero` is adapted from grh-lean
+  (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache
+  2.0, Copyright 2026 Anthropic, PBC), folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh), file
+  [src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean][FourierKernels] (the source's lemma on the
+  squared norm of an integral), for functions with values in any real normed space, with $`g`
+  vanishing almost everywhere off $`S`.
+
+[FourierKernels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean
 -/
 
 public section
@@ -54,10 +63,11 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- **Jensen's inequality for the norm of a Bochner integral**: for `r ≥ 1`, the `r`-th power of
-the extended norm of `∫ f ∂μ` is at most `μ univ ^ (r - 1) * ∫⁻ ‖f‖ₑ ^ r ∂μ`. In particular it is
-at most `∫⁻ ‖f‖ₑ ^ r ∂μ` when `μ` has mass at most one. No integrability or finiteness is
-assumed: a non-integrable `f`, or a codomain that is not complete, has integral `0`. -/
+/-- *Jensen's inequality for the norm of a Bochner integral*: for $`r \ge 1`, the {lean}`r`-th power
+of the extended norm of {lean}`∫ x, f x ∂μ` is at most
+{lean}`μ univ ^ (r - 1) * ∫⁻ x, ‖f x‖ₑ ^ r ∂μ`. In particular it is at most
+{lean}`∫⁻ x, ‖f x‖ₑ ^ r ∂μ` when {lean}`μ` has mass at most one. No integrability or finiteness is
+assumed: a non-integrable {lean}`f`, or a codomain that is not complete, has integral $`0`. -/
 theorem enorm_integral_rpow_le_measure_univ_rpow_mul {α E : Type*} [MeasurableSpace α]
     {μ : Measure α} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : α → E) {r : ℝ} (hr : 1 ≤ r) :
     ‖∫ x, f x ∂μ‖ₑ ^ r ≤ μ Set.univ ^ (r - 1) * ∫⁻ x, ‖f x‖ₑ ^ r ∂μ :=
@@ -69,11 +79,11 @@ namespace MeasureTheory
 variable {Ω 𝕜 E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [NormedRing 𝕜]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [MulActionWithZero 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- **Hölder's inequality for a function vanishing off a set.** Let `0 < r`, `0 < s` with
-`1/r + 1/s ≤ 1`, let `f ∈ Lʳ` and `w ∈ Lˢ`, and suppose that `w` vanishes almost everywhere off a
-set `A` of finite measure. Then
+/-- *Hölder's inequality for a function vanishing off a set.* Let $`0 < r`, $`0 < s` with
+$`1/r + 1/s \le 1`, let $`f \in L^r` and $`w \in L^s`, and suppose that {lean}`w` vanishes almost
+everywhere off a set {lean}`A` of finite measure. Then
 
-`‖∫ f • w‖ ≤ ‖f‖_{Lʳ} ‖w‖_{Lˢ} μ(A) ^ (1 - 1/r - 1/s)`. -/
+$`\|\int f \cdot w\| \le \|f\|_{L^r} \|w\|_{L^s} \mu(A)^{1 - 1/r - 1/s}`. -/
 theorem norm_integral_smul_le_eLpNorm_mul_eLpNorm_mul_measureReal_rpow {f : Ω → 𝕜} {w : Ω → E}
     {r s : ℝ≥0} (hr : 0 < r) (hs : 0 < s) (hrs : (r : ℝ)⁻¹ + (s : ℝ)⁻¹ ≤ 1)
     (hf : MemLp f r μ) (hw : MemLp w s μ) {A : Set Ω} (hAfin : μ A ≠ ∞)
@@ -112,8 +122,9 @@ theorem norm_integral_smul_le_eLpNorm_mul_eLpNorm_mul_measureReal_rpow {f : Ω �
   simpa [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ← measureReal_def] using
     ENNReal.toReal_mono hfin key
 
-/-- **Cauchy–Schwarz on the support.** If `g` vanishes almost everywhere off `S`, then the square
-of the norm of its integral is at most `μ S` times the integral of `‖g‖²` over `S`. -/
+/-- *Cauchy–Schwarz on the support.* If {lean}`g` vanishes almost everywhere off {lean}`S`, then the
+square of the norm of its integral is at most {lean}`μ S` times the integral of $`\|g\|^2` over
+{lean}`S`. -/
 theorem eNorm_integral_sq_le_of_ae_compl_eq_zero {g : Ω → E} {S : Set Ω}
     (hS : ∀ᵐ x ∂μ, x ∉ S → g x = 0) :
     ‖∫ x, g x ∂μ‖ₑ ^ 2 ≤ μ S * ∫⁻ x in S, ‖g x‖ₑ ^ 2 ∂μ := by

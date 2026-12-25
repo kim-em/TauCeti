@@ -12,14 +12,18 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on a half-space of a Euclidean product
 
-For a compactly supported `C¹` function `g` on `ℝ × E` (with the Euclidean norm), the derivative
-in the normal direction `e₁` integrates over `Ioi a ×ˢ E` to minus the boundary integral over
-`{a} × E` (`TauCeti.integral_prod_fderiv_normal`), and the derivative in a tangential direction
-`(0, w)` integrates to zero (`TauCeti.integral_prod_fderiv_tangent`).
+For a compactly supported $`C^1` function $`g` on $`\mathbb{R} \times E` (with the Euclidean norm),
+the derivative in the normal direction $`e_1` integrates over $`\operatorname{Ioi}(a) \times E` to
+minus the boundary integral over $`\{a\} \times E` ({forward}`TauCeti.integral_prod_fderiv_normal`),
+and the derivative in a tangential direction $`(0, w)` integrates to zero
+({forward}`TauCeti.integral_prod_fderiv_tangent`).
 -/
 
 public section
@@ -32,9 +36,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The normal part of the divergence theorem on a half-space: for a compactly supported `C¹`
-function `g` on `ℝ × E`, the integral of `∂_{e₁} g` over `Ioi a ×ˢ E` is minus the integral of `g`
-over the boundary slice `{a} × E`, by the fundamental theorem of calculus on each normal line. -/
+/-- The normal part of the divergence theorem on a half-space: for a compactly supported $`C^1`
+function {lean}`g` on $`\mathbb{R} \times E`, the integral of $`\partial_{e_1} g` over
+$`\operatorname{Ioi}(a) \times E` is minus the integral of {lean}`g` over the boundary slice
+$`\{a\} \times E`, by the fundamental theorem of calculus on each normal line. -/
 theorem integral_prod_fderiv_normal {g : WithLp 2 (ℝ × E) → ℝ} (hg : ContDiff ℝ 1 g)
     (hgc : HasCompactSupport g) (a : ℝ) :
     ∫ z, fderiv ℝ g (WithLp.toLp 2 z) (WithLp.toLp 2 (1, (0 : E)))
@@ -52,9 +57,10 @@ theorem integral_prod_fderiv_normal {g : WithLp 2 (ℝ × E) → ℝ} (hg : Cont
   exact integral_congr_ae (Eventually.of_forall fun t ↦
     ((hasDerivAt_comp_toLp_fst (hgd _)).deriv).symm)
 
-/-- The tangential part of the divergence theorem on a half-space: the integral over `Ioi a ×ˢ E`
-of a derivative of a compactly supported `C¹` function `g` along a direction `(0, w)` tangent to
-the slices vanishes, since it integrates to zero on each slice `{t} × E`. -/
+/-- The tangential part of the divergence theorem on a half-space: the integral over
+$`\operatorname{Ioi}(a) \times E` of a derivative of a compactly supported $`C^1` function {lean}`g`
+along a direction $`(0, w)` tangent to the slices vanishes, since it integrates to zero on each
+slice $`\{t\} \times E`. -/
 theorem integral_prod_fderiv_tangent {g : WithLp 2 (ℝ × E) → ℝ} (hg : ContDiff ℝ 1 g)
     (hgc : HasCompactSupport g) (a : ℝ) (w : E) :
     ∫ z, fderiv ℝ g (WithLp.toLp 2 z) (WithLp.toLp 2 (0, w))

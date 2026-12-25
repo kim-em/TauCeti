@@ -13,40 +13,51 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Decay
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability, interval and half-line integrals with a complex exponential kernel
 
 This file collects general integrability, interval-integral and half-line-integral identities for
-functions weighted by the complex exponential kernel `t ↦ Complex.exp (-s * t)`.
+functions weighted by the complex exponential kernel $`t \mapsto \exp(-s t)`.
 
 ## Main results
 
-* `LipschitzOnWith.integrableOn_cexp_smul`: a Lipschitz function on `(0, ∞)` becomes integrable
-  after damping at a rate of positive real part.
-* `TauCeti.integrable_cexp_neg_mul_smul_of_re_le`: for a measure supported on `[0, ∞)`,
-  integrability of `t ↦ exp (-s₀ * t) • f t` implies integrability of `t ↦ exp (-s * t) • f t`
-  whenever `s₀.re ≤ s.re`.
-* `TauCeti.norm_cexp_neg_mul_smul_le_mul_exp`: a pointwise exponential bound on the integrand.
-* `TauCeti.integrable_cexp_neg_mul_smul_of_norm_le_mul_exp`: the integrand is integrable on
-  `(c, ∞)` when `f` is a.e. strongly measurable there, `‖f(t)‖ ≤ M e^{σt}` a.e. there, and
-  `σ < Re s`.
-* `TauCeti.norm_integral_cexp_neg_mul_smul_le_of_norm_le_mul_exp`: the exponential bound and
-  `σ < Re s` give the bound `M e^{-(Re s - σ)c} / (Re s - σ)` on the integral over `(c, ∞)`.
-* `TauCeti.intervalIntegrable_cexp_neg_mul_smul_iff`: multiplying by `t ↦ exp (-s * t)` preserves
-  `IntervalIntegrable` for vector-valued functions and arbitrary measures.
-* `TauCeti.intervalIntegrable_of_integrableOn_cexp_neg_mul_smul_Ioi`: integrability of
-  `t ↦ exp (-s * t) • g t` on `(a, ∞)` implies `IntervalIntegrable g μ a b` for all `b ≥ a`.
-* `TauCeti.intervalIntegral_const_mul_cexp_neg_mul`:
-  `∫ r in a..b, s * exp (-s * r) = exp (-s * a) - exp (-s * b)` for all `s : ℂ`, including `s = 0`.
-* `TauCeti.intervalIntegral_ofReal_cpow_neg_sub_one`: substitution `x = exp t` identifying
-  `∫ x in u..v, x ^ (-z - 1)` with `∫ t in log u..log v, exp (-z * t)` for `0 < u, v`.
-* `TauCeti.inv_ofReal_sub_ofReal_mul_I_eq_integral`:
-  `1 / (x - iε) = 2πi ∫_{ξ < 0} e^{2π (ε + i x) ξ} dξ` for `ε > 0` and real `x`.
+* {forward}`LipschitzOnWith.integrableOn_cexp_smul`: a Lipschitz function on $`(0, \infty)` becomes
+  integrable after damping at a rate of positive real part.
+* {forward}`TauCeti.integrable_cexp_neg_mul_smul_of_re_le`: for a measure supported on
+  $`[0, \infty)`, integrability of $`t \mapsto \exp(-s_0 t) \cdot f(t)` implies integrability of
+  $`t \mapsto \exp(-s t) \cdot f(t)` whenever $`\operatorname{Re} s_0 \le \operatorname{Re} s`.
+* {forward}`TauCeti.norm_cexp_neg_mul_smul_le_mul_exp`: a pointwise exponential bound on the
+  integrand.
+* {forward}`TauCeti.integrable_cexp_neg_mul_smul_of_norm_le_mul_exp`: the integrand is integrable on
+  $`(c, \infty)` when $`f` is a.e. strongly measurable there, $`\|f(t)\| \le M e^{\sigma t}` a.e.
+  there, and $`\sigma < \operatorname{Re} s`.
+* {forward}`TauCeti.norm_integral_cexp_neg_mul_smul_le_of_norm_le_mul_exp`: the exponential bound
+  and $`\sigma < \operatorname{Re} s` give the bound
+  $`M e^{-(\operatorname{Re} s - \sigma)c} / (\operatorname{Re} s - \sigma)` on the integral over
+  $`(c, \infty)`.
+* {forward}`TauCeti.intervalIntegrable_cexp_neg_mul_smul_iff`: multiplying by
+  $`t \mapsto \exp (-s \cdot t)` preserves {name}`IntervalIntegrable` for vector-valued functions
+  and arbitrary measures.
+* {forward}`TauCeti.intervalIntegrable_of_integrableOn_cexp_neg_mul_smul_Ioi`: integrability of
+  $`t \mapsto \exp(-s t) \cdot g(t)` on $`(a, \infty)` implies interval integrability
+  ({name}`IntervalIntegrable`) of $`g` on $`[a, b]` with respect to $`\mu` for all $`b \ge a`.
+* {forward}`TauCeti.intervalIntegral_const_mul_cexp_neg_mul`:
+  $`\int_a^b s \exp(-s r)\, dr = \exp(-s a) - \exp(-s b)` for all $`s : \mathbb{C}`, including
+  $`s = 0`.
+* {forward}`TauCeti.intervalIntegral_ofReal_cpow_neg_sub_one`: substitution $`x = \exp t`
+  identifying $`\int_u^v x^{-z - 1}\, dx` with $`\int_{\log u}^{\log v} \exp(-z t)\, dt` for
+  $`0 < u, v`.
+* {forward}`TauCeti.inv_ofReal_sub_ofReal_mul_I_eq_integral`:
+  $`1 / (x - i\varepsilon) = 2\pi i \int_{\xi < 0} e^{2\pi (\varepsilon + i x) \xi}\, d\xi` for
+  $`\varepsilon > 0` and real $`x`.
 
 The exponential-growth bounds are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/AlgebraicAnalytic/Transforms/Laplace.lean`
-(`norm_laplaceTransform_le`).
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/AlgebraicAnalytic/Transforms/Laplace.lean
+(the source's bound on the norm of the Laplace transform).
 -/
 
 public section
@@ -81,9 +92,10 @@ theorem LipschitzOnWith.integrableOn_cexp_smul {E : Type*} [NormedAddCommGroup E
 
 namespace TauCeti
 
-/-- If `t ↦ exp (-s₀ * t) • f t` is integrable with respect to a measure `μ` supported on
-`[0, ∞)` (i.e. `0 ≤ t` `μ`-a.e.), then `t ↦ exp (-s * t) • f t` is also `μ`-integrable for
-every `s` with `s₀.re ≤ s.re`. -/
+/-- If $`t \mapsto \exp(-s_0 t) \cdot f(t)` is integrable with respect to a measure {lean}`μ`
+supported on $`[0, \infty)` (i.e. $`0 \le t` {lean}`μ`-a.e.), then
+$`t \mapsto \exp(-s t) \cdot f(t)` is also {lean}`μ`-integrable for every {lean}`s` with
+{lean}`s₀.re ≤ s.re`. -/
 theorem integrable_cexp_neg_mul_smul_of_re_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {s₀ s : ℂ} {μ : Measure ℝ}
     (hf : Integrable (fun t : ℝ ↦ Complex.exp (-s₀ * t) • f t) μ)
@@ -105,8 +117,8 @@ section ExponentialGrowth
 
 open Complex
 
-/-- At a point `t` with `‖f(t)‖ ≤ M e^{σt}`, the Laplace integrand has
-`‖e^{-st} f(t)‖ ≤ M e^{-(Re s - σ)t}`. -/
+/-- At a point {lean}`t` with $`\|f(t)\| \le M e^{\sigma t}`, the Laplace integrand has
+$`\|e^{-st} f(t)\| \le M e^{-(\operatorname{Re} s - \sigma)t}`. -/
 theorem norm_cexp_neg_mul_smul_le_mul_exp {E : Type*} [Norm E] [SMul ℂ E]
     [NormSMulClass ℂ E] {f : ℝ → E} {s : ℂ} {σ M t : ℝ}
     (h : ‖f t‖ ≤ M * Real.exp (σ * t)) :
@@ -121,8 +133,9 @@ theorem norm_cexp_neg_mul_smul_le_mul_exp {E : Type*} [Norm E] [SMul ℂ E]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- If `f` is a.e. strongly measurable on `(c, ∞)` with `‖f(t)‖ ≤ M e^{σt}` for almost every
-`t > c` and `σ < Re s`, then the Laplace integrand `t ↦ e^{-st} f(t)` is integrable on `(c, ∞)`. -/
+/-- If {lean}`f` is a.e. strongly measurable on $`(c, \infty)` with $`\|f(t)\| \le M e^{\sigma t}`
+for almost every $`t > c` and $`\sigma < \operatorname{Re} s`, then the Laplace integrand
+$`t \mapsto e^{-st} f(t)` is integrable on $`(c, \infty)`. -/
 theorem integrable_cexp_neg_mul_smul_of_norm_le_mul_exp {f : ℝ → E} {s : ℂ} {σ M c : ℝ}
     (hf : AEStronglyMeasurable f (volume.restrict (Ioi c)))
     (hb : ∀ᵐ t ∂volume.restrict (Ioi c), ‖f t‖ ≤ M * Real.exp (σ * t)) (hs : σ < s.re) :
@@ -131,8 +144,9 @@ theorem integrable_cexp_neg_mul_smul_of_norm_le_mul_exp {f : ℝ → E} {s : ℂ
     ((by fun_prop : Continuous fun t : ℝ => cexp (-s * t)).aestronglyMeasurable.smul hf)
     (hb.mono fun _ ht => norm_cexp_neg_mul_smul_le_mul_exp ht)
 
-/-- If `‖f(t)‖ ≤ M e^{σt}` for almost every `t > c` and `σ < Re s`, then the Laplace integral of
-`f` over `(c, ∞)` at `s` has norm at most `M e^{-(Re s - σ)c} / (Re s - σ)`. -/
+/-- If $`\|f(t)\| \le M e^{\sigma t}` for almost every $`t > c` and $`\sigma < \operatorname{Re} s`,
+then the Laplace integral of {lean}`f` over $`(c, \infty)` at {lean}`s` has norm at most
+$`M e^{-(\operatorname{Re} s - \sigma)c} / (\operatorname{Re} s - \sigma)`. -/
 theorem norm_integral_cexp_neg_mul_smul_le_of_norm_le_mul_exp {f : ℝ → E} {s : ℂ} {σ M c : ℝ}
     (hb : ∀ᵐ t ∂volume.restrict (Ioi c), ‖f t‖ ≤ M * Real.exp (σ * t)) (hs : σ < s.re) :
     ‖∫ t in Ioi c, cexp (-s * t) • f t‖ ≤ M * Real.exp (-(s.re - σ) * c) / (s.re - σ) := by
@@ -143,8 +157,8 @@ theorem norm_integral_cexp_neg_mul_smul_le_of_norm_le_mul_exp {f : ℝ → E} {s
 
 end ExponentialGrowth
 
-/-- Multiplying by the scalar exponential `t ↦ exp (-s * t)` preserves `IntervalIntegrable` for
-vector-valued functions with respect to any measure `μ`. -/
+/-- Multiplying by the scalar exponential $`t \mapsto \exp (-s \cdot t)` preserves
+{name}`IntervalIntegrable` for vector-valued functions with respect to any measure {lean}`μ`. -/
 theorem intervalIntegrable_cexp_neg_mul_smul_iff {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {g : ℝ → E} {a b : ℝ} {μ : Measure ℝ} (s : ℂ) :
     IntervalIntegrable (fun t : ℝ ↦ Complex.exp (-s * t) • g t) μ a b ↔
@@ -154,8 +168,8 @@ theorem intervalIntegrable_cexp_neg_mul_smul_iff {E : Type*} [NormedAddCommGroup
   simpa only [smul_smul, ← Complex.exp_add, neg_mul, add_neg_cancel, Complex.exp_zero, one_smul]
     using h'
 
-/-- If `t ↦ exp (-s * t) • g t` is integrable on `(a, ∞)` with respect to `μ`, then `g` is
-interval-integrable on `[a, b]` for every `b ≥ a`. -/
+/-- If $`t \mapsto \exp(-s t) \cdot g(t)` is integrable on $`(a, \infty)` with respect to {lean}`μ`,
+then {lean}`g` is interval-integrable on $`[a, b]` for every $`b \ge a`. -/
 theorem intervalIntegrable_of_integrableOn_cexp_neg_mul_smul_Ioi {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] {g : ℝ → E} {s : ℂ} {a b : ℝ} {μ : Measure ℝ}
     (hg : IntegrableOn (fun t : ℝ ↦ Complex.exp (-s * t) • g t) (Ioi a) μ) (hab : a ≤ b) :
@@ -163,8 +177,8 @@ theorem intervalIntegrable_of_integrableOn_cexp_neg_mul_smul_Ioi {E : Type*}
   (intervalIntegrable_cexp_neg_mul_smul_iff s).mp
     ((intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mpr (hg.mono_set Ioc_subset_Ioi_self))
 
-/-- For every `s : ℂ` and `a b : ℝ`,
-`∫ r in a..b, s * exp (-s * r) = exp (-s * a) - exp (-s * b)`. -/
+/-- For every $`s : \mathbb{C}` and $`a b : \mathbb{R}`,
+$`\int_a^b s \exp(-s r)\, dr = \exp(-s a) - \exp(-s b)`. -/
 theorem intervalIntegral_const_mul_cexp_neg_mul (s : ℂ) (a b : ℝ) :
     ∫ r in a..b, s * Complex.exp (-s * r) =
       Complex.exp (-s * a) - Complex.exp (-s * b) := by
@@ -174,9 +188,9 @@ theorem intervalIntegral_const_mul_cexp_neg_mul (s : ℂ) (a b : ℝ) :
     field_simp [hs]
     ring
 
-/-- **Substitution `x = exp t`.** For `0 < u` and `0 < v`, the integral of `x ^ (-z - 1)` over
-`[u, v]` is the truncated Laplace transform `∫ t in log u..log v, exp (-z t)` of the constant
-function `1`. -/
+/-- *Substitution $`x = \exp t`.* For $`0 < u` and $`0 < v`, the integral of $`x^{-z - 1}` over
+$`[u, v]` is the truncated Laplace transform
+{lean}`∫ t in Real.log u..Real.log v, Complex.exp (-z * t)` of the constant function $`1`. -/
 theorem intervalIntegral_ofReal_cpow_neg_sub_one {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (z : ℂ) :
     ∫ x in u..v, (x : ℂ) ^ (-z - 1) =
       ∫ t in Real.log u..Real.log v, Complex.exp (-z * t) := by
@@ -200,8 +214,9 @@ section HalfLine
 open Complex
 open scoped Real
 
-/-- **`1 / (x - iε)` as a half-line exponential integral.** For `ε > 0` and real `x`,
-`1 / (x - iε) = 2πi ∫_{ξ < 0} e^{2π (ε + i x) ξ} dξ`. -/
+/-- *$`1 / (x - i\varepsilon)` as a half-line exponential integral.* For $`\varepsilon > 0` and real
+{lean}`x`,
+$`1 / (x - i\varepsilon) = 2\pi i \int_{\xi < 0} e^{2\pi (\varepsilon + i x) \xi}\, d\xi`. -/
 theorem inv_ofReal_sub_ofReal_mul_I_eq_integral {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
     ((x : ℂ) - ε * I)⁻¹ = 2 * π * I * ∫ ξ in Iio (0 : ℝ), cexp (2 * π * (ε + x * I) * ξ) := by
   have hre : 0 < (2 * π * (ε + x * I) : ℂ).re := by

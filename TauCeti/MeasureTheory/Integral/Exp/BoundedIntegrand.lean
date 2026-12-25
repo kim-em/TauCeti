@@ -9,22 +9,26 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.RealParameter
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex exponentials of bounded integrands supported in a set of finite measure
 
-Let `g : X → ℝ` be bounded by `c` and vanish outside a set `S` of finite measure. Then
-`exp (z ∫ g dμ)` is bounded in modulus by `exp (‖z‖ c μ(S))`, and the integrals
-`∫ (exp (z g) - 1) dμ` depend continuously on `g` under bounded almost-everywhere convergence.
-These are the estimates behind the exponential formulas for integrals against Poisson random
-measures.
+Let $`g : X \to \mathbb{R}` be bounded by $`c` and vanish outside a set $`S` of finite measure. Then
+$`\exp(z \int g \, d\mu)` is bounded in modulus by $`\exp (\|z\| c \mu(S))`, and the integrals
+$`\int (\exp(z g) - 1) \, d\mu` depend continuously on $`g` under bounded almost-everywhere
+convergence. These are the estimates behind the exponential formulas for integrals against Poisson
+random measures.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.norm_cexp_mul_integral_le`: `‖exp (z ∫ g dμ)‖ ≤ exp (‖z‖ c μ(S))`.
-* `TauCeti.MeasureTheory.tendsto_integral_cexp_mul_sub_one`:
-  `∫ (exp (z gₖ) - 1) dμ → ∫ (exp (z g) - 1) dμ` for such real `gₖ` converging almost everywhere
-  to `g`.
+* {forward}`TauCeti.MeasureTheory.norm_cexp_mul_integral_le`:
+  $`\|\exp(z \int g \, d\mu)\| \le \exp(\|z\| c \mu(S))`.
+* {forward}`TauCeti.MeasureTheory.tendsto_integral_cexp_mul_sub_one`:
+  $`\int (\exp(z g_k) - 1) \, d\mu \to \int (\exp(z g) - 1) \, d\mu` for such real $`g_k` converging
+  almost everywhere to $`g`.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace TauCeti.MeasureTheory
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {S : Set X} {c : ℝ}
 
-/-- The modulus of `exp (z ∫ g dμ)` for `g` bounded by `c` and vanishing outside a set `S` of
-finite measure is at most `exp (‖z‖ c μ(S))`. -/
+/-- The modulus of $`\exp(z \int g \, d\mu)` for {lean}`g` bounded by {lean}`c` and vanishing
+outside a set {lean}`S` of finite measure is at most $`\exp (\|z\| c \mu(S))`. -/
 theorem norm_cexp_mul_integral_le {g : X → ℝ} (hμS : μ S < ∞) (hg : ∀ x, |g x| ≤ c)
     (hgS : support g ⊆ S) (z : ℂ) :
     ‖cexp (z * ∫ x, g x ∂μ)‖ ≤ Real.exp (‖z‖ * c * μ.real S) := by
@@ -47,9 +51,9 @@ theorem norm_cexp_mul_integral_le {g : X → ℝ} (hμS : μ S < ∞) (hg : ∀ 
     notMem_support.mp fun h ↦ hx (hgS h), ← Real.norm_eq_abs]
   exact norm_setIntegral_le_of_norm_le_const hμS fun x _ ↦ (Real.norm_eq_abs _).trans_le (hg x)
 
-/-- If real functions `s i`, uniformly bounded and vanishing outside a set `S` of finite measure,
-converge almost everywhere to `f`, then `∫ (exp (z s i) - 1) dμ` converges to
-`∫ (exp (z f) - 1) dμ`. -/
+/-- If real functions $`s(i)`, uniformly bounded and vanishing outside a set {lean}`S` of finite
+measure, converge almost everywhere to {lean}`f`, then $`\int (\exp(z \, s(i)) - 1) \, d\mu`
+converges to $`\int (\exp(z f) - 1) \, d\mu`. -/
 theorem tendsto_integral_cexp_mul_sub_one {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {f : X → ℝ} {s : ι → X → ℝ} (hs : ∀ i, AEStronglyMeasurable (s i) μ) (hμS : μ S < ∞)
     (hsc : ∀ i x, |s i x| ≤ c) (hsS : ∀ i, support (s i) ⊆ S)

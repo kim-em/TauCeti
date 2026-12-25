@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
+set_option doc.verso true
+
 /-!
 # Inner-product tests for interval integrals
 

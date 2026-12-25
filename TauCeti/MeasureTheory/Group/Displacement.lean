@@ -8,12 +8,15 @@ module
 public import TauCeti.MeasureTheory.Measure.Prod.Pairs
 public import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of orbit parameters with bounded relative displacement
 
-The theorem `exists_displacement_pairs` gives two parameters outside the
-exceptional sets with relative displacement in a fixed compact set.
+The theorem {forward (full := MeasureTheory.exists_displacement_pairs)}`exists_displacement_pairs`
+gives two parameters outside the exceptional sets with relative displacement in a fixed compact set.
 This is the pair selection step in the shearing argument.
 
 A compact set in the ambient group bounds the volume of the reverse
@@ -39,8 +42,8 @@ namespace Measure
 variable {G : Type*} [Group G] {U : Subgroup G} [MeasurableSpace U] [MeasurableMul U]
   (m : Measure U) [m.IsMulRightInvariant]
 
-/-- If `g * v⁻¹ ∈ W` and `B * {v} ⊆ T`, the set of `z ∈ T` with
-`g * z⁻¹ ∈ W * (Subtype.val '' B)⁻¹` has measure at least `m B`. -/
+/-- If $`g \cdot v^{-1} \in W` and {lean}`B * {v} ⊆ T`, the set of $`z \in T` with
+$`g \cdot z^{-1} \in W \cdot B^{-1}` (with $`B` viewed in $`G`) has measure at least {lean}`m B`. -/
 theorem le_measure_mul_inv_mem_mul {W : Set G} {B T : Set U} {g : G} {v : U}
     (hv : g * v.val⁻¹ ∈ W) (ht : ∀ w ∈ B, w * v ∈ T) :
     m B ≤ m {z : U | z ∈ T ∧ g * z.val⁻¹ ∈ W * (Subtype.val '' B)⁻¹} := by
@@ -53,10 +56,10 @@ theorem le_measure_mul_inv_mem_mul {W : Set G} {B T : Set U} {g : G} {v : U}
 
 end Measure
 
-/-- For finite `a, b, L` with `a ≠ 0` there is a positive tolerance `r`.
-If `s` is positive and finite, `t ≤ L * s` and both `x` and `y` are at most
-`r * t`, then `a * x + b * y < a * s`. This supplies the strict bound in
-`exists_pair_of_fiber_bounds`. -/
+/-- For finite $`a, b, L` with $`a \ne 0` there is a positive tolerance $`r`.
+If $`s` is positive and finite, $`t \le L \cdot s` and both $`x` and $`y` are at most
+$`r \cdot t`, then $`a \cdot x + b \cdot y < a \cdot s`. This supplies the strict bound in
+{name}`exists_pair_of_fiber_bounds`. -/
 private theorem exists_pos_forall_mul_add_mul_lt_mul {a b L : ℝ≥0∞} (ha : a ≠ 0) (ha' : a ≠ ∞)
     (hb : b ≠ ∞) (hL : L ≠ ∞) :
     ∃ r : ℝ≥0∞, 0 < r ∧ ∀ {s t x y : ℝ≥0∞}, s ≠ 0 → s ≠ ∞ → t ≤ L * s →
@@ -80,13 +83,13 @@ variable [MeasurableSpace U] [BorelSpace U] (m : Measure U)
 
 variable [SecondCountableTopology U]
 
-/-- Fix a compact set `W` and a compact identity neighborhood `B` in `U`.
-There is a compact set `K` for these data. For each finite `L` there is
-one positive tolerance `r` for all `g, S, T, A, A'`. Suppose `T` is measurable,
-`m S` is positive and finite, `m T ≤ L * m S` and `m A, m A' ≤ r * m T`.
-For each `u ∈ S` suppose that some `v` satisfies `u * g * v⁻¹ ∈ W` and
-`B * {v} ⊆ T`. Then some `u ∈ S` and `v ∈ T` avoid `A` and `A'` respectively
-and satisfy `u * g * v⁻¹ ∈ K`. -/
+/-- Fix a compact set {lean}`W` and a compact identity neighborhood {lean}`B` in {lean}`U`.
+There is a compact set $`K` for these data. For each finite $`L` there is
+one positive tolerance $`r` for all $`g, S, T, A, A'`. Suppose $`T` is measurable,
+$`m(S)` is positive and finite, $`m(T) \le L \cdot m(S)` and $`m(A), m(A') \le r \cdot m(T)`.
+For each $`u \in S` suppose that some $`v` satisfies $`u \cdot g \cdot v^{-1} \in W` and
+$`B \cdot \{v\} \subseteq T`. Then some $`u \in S` and $`v \in T` avoid $`A` and $`A'` respectively
+and satisfy $`u \cdot g \cdot v^{-1} \in K`. -/
 theorem exists_displacement_pairs
     {W : Set G} (hw : IsCompact W) {B : Set U} (hb : IsCompact B) (hB : B ∈ 𝓝 1) :
     ∃ K : Set G, IsCompact K ∧ ∀ L : ℝ≥0∞, L ≠ ∞ → ∃ r : ℝ≥0∞, 0 < r ∧

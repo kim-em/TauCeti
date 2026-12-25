@@ -8,37 +8,43 @@ module
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution
 public import TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke algebra has an identity element exactly when the group is discrete
 
-Let `G` be a locally profinite group (a Hausdorff, weakly locally compact, nonarchimedean
-topological group), `A` a nonzero commutative semiring and `μ` an `A`-valued Haar measure on `G`.
+Let $`G` be a locally profinite group (a Hausdorff, weakly locally compact, nonarchimedean
+topological group), $`A` a nonzero commutative semiring and $`\mu` an $`A`-valued Haar measure on
+$`G`.
 
-* If some `e ∈ C_c^∞(G, A)` is a left identity for convolution, `e ⋆ f = f` for every `f`, then
-  `G` is discrete (`TauCeti.HaarMeasureWithValues.discreteTopology_of_forall_convolution_eq_left`),
-  and likewise for a right identity
-  (`TauCeti.HaarMeasureWithValues.discreteTopology_of_forall_convolution_eq_right`). Indeed `e` is
-  left invariant under some compact open subgroup `U`, so `e ⋆ f` and hence every `f` is; testing
-  on the indicators of compact open subgroups puts `U` inside all of them, so `U = {1}`.
-* On a discrete group, a multiple `c • 1_{{1}}` of the point mass at `1` convolves as
-  `(c μ({1})) •` on both sides
-  (`TauCeti.HaarMeasureWithValues.convolution_compactOpenIndicator_singleton_one_left`,
-  `TauCeti.HaarMeasureWithValues.convolution_compactOpenIndicator_singleton_one_right`), so
-  `μ({1})⁻¹ • 1_{{1}}` is the identity when `μ({1})` is invertible. This holds when `μ` gives some
-  compact open subgroup `U₀` an invertible volume `μ(U₀)`, since `U₀` is then finite with
-  `μ(U₀) = |U₀| μ({1})`.
+* If some $`e \in C_c^{\infty}(G, A)` is a left identity for convolution, $`e \star f = f` for every
+  $`f`, then $`G` is discrete
+  ({forward}`TauCeti.HaarMeasureWithValues.discreteTopology_of_forall_convolution_eq_left`), and
+  likewise for a right identity
+  ({forward}`TauCeti.HaarMeasureWithValues.discreteTopology_of_forall_convolution_eq_right`). Indeed
+  $`e` is left invariant under some compact open subgroup $`U`, so $`e \star f` and hence every $`f`
+  is; testing on the indicators of compact open subgroups puts $`U` inside all of them, so
+  $`U = \{1\}`.
+* On a discrete group, a multiple $`c \cdot 1_{\{1\}}` of the point mass at $`1` convolves as
+  $`(c\,\mu(\{1\})) \cdot` on both sides
+  ({forward}`TauCeti.HaarMeasureWithValues.convolution_compactOpenIndicator_singleton_one_left`,
+  {forward}`TauCeti.HaarMeasureWithValues.convolution_compactOpenIndicator_singleton_one_right`), so
+  $`\mu(\{1\})^{-1} \cdot 1_{\{1\}}` is the identity when $`\mu(\{1\})` is invertible. This holds
+  when $`\mu` gives some compact open subgroup $`U_0` an invertible volume $`\mu(U_0)`, since $`U_0`
+  is then finite with $`\mu(U_0) = |U_0|\,\mu(\{1\})`.
 
-Together: when `μ` gives some compact open subgroup an invertible volume (for instance when `μ` is
-normalised on a compact open subgroup), the Hecke algebra `H(G, A)` has a two-sided identity
-element if and only if `G` is discrete
-(`TauCeti.HeckeAlgebra.exists_forall_mul_eq_iff_discreteTopology`).
+Together: when $`\mu` gives some compact open subgroup an invertible volume (for instance when
+$`\mu` is normalised on a compact open subgroup), the Hecke algebra $`H(G, A)` has a two-sided
+identity element if and only if $`G` is discrete
+({forward}`TauCeti.HeckeAlgebra.exists_forall_mul_eq_iff_discreteTopology`).
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §2.1, pp. 11–12.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §4.1, pp. 33–34.
 -/
 
@@ -58,8 +64,8 @@ section Discrete
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G] [T2Space G] [Nontrivial A]
   (μ : HaarMeasureWithValues A G)
 
-/-- **A left identity forces discreteness.** If `e ⋆ f = f` for every test function `f` on a
-locally profinite group and `A` is nonzero, the group is discrete. -/
+/-- *A left identity forces discreteness.* If $`e \star f = f` for every test function $`f` on a
+locally profinite group and {lean}`A` is nonzero, the group is discrete. -/
 theorem discreteTopology_of_forall_convolution_eq_left {e : compactlySupported A G A}
     (he : ∀ f, μ.convolution e f = f) : DiscreteTopology G := by
   classical
@@ -81,8 +87,8 @@ theorem discreteTopology_of_forall_convolution_eq_left {e : compactlySupported A
       compactOpenIndicator_mem_compactlySupported _ 1⟩)
   simp [Set.mem_smul_set_iff_inv_smul_mem, OpenSubgroup.mem_toCompactOpens, huV] at this
 
-/-- **A right identity forces discreteness.** If `f ⋆ e = f` for every test function `f` on a
-locally profinite group and `A` is nonzero, the group is discrete. -/
+/-- *A right identity forces discreteness.* If $`f \star e = f` for every test function $`f` on a
+locally profinite group and {lean}`A` is nonzero, the group is discrete. -/
 theorem discreteTopology_of_forall_convolution_eq_right {e : compactlySupported A G A}
     (he : ∀ f, μ.convolution f e = f) : DiscreteTopology G := by
   classical
@@ -111,8 +117,8 @@ section PointMass
 
 variable [DiscreteTopology G] (μ : HaarMeasureWithValues A G)
 
-/-- On a discrete group, convolving on the left with the multiple `c • 1_{{1}}` of the point mass
-at `1` multiplies by `c μ({1})`. -/
+/-- On a discrete group, convolving on the left with the multiple $`c \cdot 1_{\{1\}}` of the point
+mass at $`1` multiplies by $`c\,\mu(\{1\})`. -/
 theorem convolution_compactOpenIndicator_singleton_one_left (c : A)
     (f : compactlySupported A G A) :
     μ.convolution ⟨compactOpenIndicator ⟨⟨{1}, isCompact_singleton⟩, isOpen_discrete _⟩ c,
@@ -136,8 +142,8 @@ theorem convolution_compactOpenIndicator_singleton_one_left (c : A)
   simp only [smul_eq_mul, Submodule.coe_smul, FunLike.coe_smul, Pi.smul_apply]
   ring
 
-/-- On a discrete group, convolving on the right with the multiple `c • 1_{{1}}` of the point mass
-at `1` multiplies by `c μ({1})`. -/
+/-- On a discrete group, convolving on the right with the multiple $`c \cdot 1_{\{1\}}` of the point
+mass at $`1` multiplies by $`c\,\mu(\{1\})`. -/
 theorem convolution_compactOpenIndicator_singleton_one_right (c : A)
     (f : compactlySupported A G A) :
     μ.convolution f ⟨compactOpenIndicator ⟨⟨{1}, isCompact_singleton⟩, isOpen_discrete _⟩ c,
@@ -171,11 +177,11 @@ namespace HeckeAlgebra
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G] [T2Space G] [Nontrivial A]
   (μ : HaarMeasureWithValues A G)
 
-/-- **The Hecke algebra has an identity element exactly when the group is discrete.** For a
-locally profinite group `G`, a nonzero coefficient semiring `A` and an `A`-valued Haar measure `μ`
-giving some compact open subgroup `U₀` an invertible volume `μ(U₀)`, `H(G, A)` has a two-sided
-identity element if and only if `G` is discrete. On a discrete group the identity is
-`μ({1})⁻¹ • 1_{{1}}`. -/
+/-- *The Hecke algebra has an identity element exactly when the group is discrete.* For a locally
+profinite group {lean}`G`, a nonzero coefficient semiring {lean}`A` and an {lean}`A`-valued Haar
+measure {lean}`μ` giving some compact open subgroup {lean}`U₀` an invertible volume $`\mu(U_0)`,
+$`H(G, A)` has a two-sided identity element if and only if {lean}`G` is discrete. On a discrete
+group the identity is $`\mu(\{1\})^{-1} \cdot 1_{\{1\}}`. -/
 theorem exists_forall_mul_eq_iff_discreteTopology {U₀ : OpenSubgroup G}
     (hU₀ : IsCompact (U₀ : Set G)) (hμ : IsUnit (μ (U₀.toCompactOpens hU₀))) :
     (∃ e : HeckeAlgebra μ, ∀ f, e * f = f ∧ f * e = f) ↔ DiscreteTopology G := by

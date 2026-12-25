@@ -12,21 +12,25 @@ public import TauCeti.Topology.VectorBundle.CompactlySupportedSection
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of fibre inner products of sections
 
-For a family of real inner product spaces `E x` over a measure space `B` and sections
-`η X : ∀ x, E x`, this file bounds the integral of the fibre inner product `x ↦ ⟪η x, X x⟫`.
-Against a section `η` of norm at most one almost everywhere, the inner product with a section `X`
-of norm at most one is at most one in absolute value almost everywhere
-(`TauCeti.ae_abs_inner_le_one`). When `X` is moreover supported in a set `W`, the integral is an
-integral over `W` (`TauCeti.setIntegral_inner_eq_integral_of_tsupport_norm_subset`) and is bounded
-by the measure of `W` (`TauCeti.eNorm_integral_inner_le_measure`).
+For a family of real inner product spaces $`E(x)` over a measure space $`B` and sections
+$`\eta, X : \forall x, E(x)`, this file bounds the integral of the fibre inner product
+$`x \mapsto \langle \eta(x), X(x) \rangle`. Against a section $`\eta` of norm at most one almost
+everywhere, the inner product with a section $`X` of norm at most one is at most one in absolute
+value almost everywhere ({forward}`TauCeti.ae_abs_inner_le_one`). When $`X` is moreover supported in
+a set $`W`, the integral is an integral over $`W`
+({forward}`TauCeti.setIntegral_inner_eq_integral_of_tsupport_norm_subset`) and is bounded by the
+measure of $`W` ({forward}`TauCeti.eNorm_integral_inner_le_measure`).
 
 For a vector bundle with continuous fibre norm, against a measure finite on compact sets and an
 a.e.-strongly measurable section of bounded norm, the fibre inner product with a compactly supported
-continuous section is integrable (`TauCeti.integrable_inner_compactlySupportedSections`).
+continuous section is integrable ({forward}`TauCeti.integrable_inner_compactlySupportedSections`).
 -/
 
 public section
@@ -48,16 +52,16 @@ theorem ae_abs_inner_le_one (hη : ∀ᵐ x ∂μ, ‖η x‖ ≤ 1) (hX : ∀ x
 
 variable [TopologicalSpace B]
 
-/-- The integral of the fibre inner product with a section supported in `S` is the integral over
-`S`. -/
+/-- The integral of the fibre inner product with a section supported in {lean}`S` is the integral
+over {lean}`S`. -/
 theorem setIntegral_inner_eq_integral_of_tsupport_norm_subset {S : Set B}
     (hX : tsupport (fun x ↦ ‖X x‖) ⊆ S) :
     ∫ x in S, ⟪η x, X x⟫ ∂μ = ∫ x, ⟪η x, X x⟫ ∂μ :=
   setIntegral_eq_integral_of_ae_compl_eq_zero (ae_of_all _ fun x hx ↦ by
     rw [eq_zero_of_notMem_tsupport_norm fun h ↦ hx (hX h), inner_zero_right])
 
-/-- Against a section of norm at most one almost everywhere, the integral of the fibre inner
-product with a section of norm at most one supported in `W` is at most the measure of `W`. -/
+/-- Against a section of norm at most one almost everywhere, the integral of the fibre inner product
+with a section of norm at most one supported in {lean}`W` is at most the measure of {lean}`W`. -/
 theorem eNorm_integral_inner_le_measure (hη : ∀ᵐ x ∂μ, ‖η x‖ ≤ 1) (hX : ∀ x, ‖X x‖ ≤ 1)
     {W : Set B} (hXW : tsupport (fun x ↦ ‖X x‖) ⊆ W) :
     ‖∫ x, ⟪η x, X x⟫ ∂μ‖ₑ ≤ μ W := by
@@ -67,8 +71,8 @@ theorem eNorm_integral_inner_le_measure (hη : ∀ᵐ x ∂μ, ‖η x‖ ≤ 1)
   rwa [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_le_one]
 
 /-- Against a measure finite on compact sets and an a.e.-strongly measurable section of norm at most
-`C` almost everywhere, the fibre inner product with a compactly supported continuous section is
-integrable, when the fibre norm is continuous on the total space. -/
+{lean}`C` almost everywhere, the fibre inner product with a compactly supported continuous section
+is integrable, when the fibre norm is continuous on the total space. -/
 theorem integrable_inner_compactlySupportedSections {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
     [VectorBundle ℝ F E] [ContinuousFiberNorm F E] [OpensMeasurableSpace B]

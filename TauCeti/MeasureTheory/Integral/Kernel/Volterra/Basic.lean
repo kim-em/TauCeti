@@ -13,79 +13,88 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.ODE.Gronwall.Integrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Triangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent kernel of a Volterra equation of the second kind
 
-For a real kernel `K` continuous on the triangle `D = {(t, s) | 0 ≤ s ≤ t ≤ T}`, the Volterra
-equation of the second kind
+For a real kernel $`K` continuous on the triangle $`D = \{(t, s) \mid 0 \le s \le t \le T\}`, the
+Volterra equation of the second kind
 
-`y(t) = g(t) + ∫₀ᵗ K(t, s) y(s) ds`, `t ∈ [0, T]`,
+$`y(t) = g(t) + \int_0^t K(t, s)\, y(s)\, ds`, $`t \in [0, T]`,
 
-has exactly one continuous solution for every continuous `g`, and it is
-`y(t) = g(t) + ∫₀ᵗ R(t, s) g(s) ds`. Here `R` is the resolvent kernel of `K`, the unique
-continuous solution on `D` of the first resolvent equation
+has exactly one continuous solution for every continuous $`g`, and it is
+$`y(t) = g(t) + \int_0^t R(t, s)\, g(s)\, ds`. Here $`R` is the resolvent kernel of $`K`, the unique
+continuous solution on $`D` of the first resolvent equation
 
-`R(t, s) = K(t, s) + ∫ₛᵗ K(t, v) R(v, s) dv`.
+$`R(t, s) = K(t, s) + \int_s^t K(t, v)\, R(v, s)\, dv`.
 
-It also satisfies the second resolvent equation `R(t, s) = K(t, s) + ∫ₛᵗ R(t, v) K(v, s) dv`.
+It also satisfies the second resolvent equation
+$`R(t, s) = K(t, s) + \int_s^t R(t, v)\, K(v, s)\, dv`.
 
-The resolvent kernel is constructed as the sum `R = ∑ Kₙ` of the iterated kernels `K₁ = K`,
-`Kₙ₊₁(t, s) = ∫ₛᵗ K(t, v) Kₙ(v, s) dv`. They satisfy `|Kₙ(t, s)| ≤ Mⁿ (t - s)ⁿ⁻¹ / (n - 1)!`
-for a bound `M` of `K`, so the series converges uniformly on `D` whatever the size of `K` and
-`T`: no smallness condition is needed, unlike for Fredholm equations. Uniqueness, for the
-resolvent kernel and for the solution, is Grönwall's inequality for the difference. The second
-resolvent equation follows from the first one, associativity of the product
-`(F ⋆ G)(t, s) = ∫ₛᵗ F(t, v) G(v, s) dv` (Fubini's theorem on a triangle), and uniqueness.
+The resolvent kernel is constructed as the sum $`R = \sum K_n` of the iterated kernels $`K_1 = K`,
+$`K_{n+1}(t, s) = \int_s^t K(t, v)\, K_n(v, s)\, dv`. They satisfy
+$`|K_n(t, s)| \le M^n (t - s)^{n-1} / (n - 1)!` for a bound $`M` of $`K`, so the series converges
+uniformly on $`D` whatever the size of $`K` and $`T`: no smallness condition is needed, unlike for
+Fredholm equations. Uniqueness, for the resolvent kernel and for the solution, is Grönwall's
+inequality for the difference. The second resolvent equation follows from the first one,
+associativity of the product $`(F \star G)(t, s) = \int_s^t F(t, v)\, G(v, s)\, dv` (Fubini's
+theorem on a triangle), and uniqueness.
 
-In the proofs a kernel on `D` is extended to a continuous kernel on the plane through a
-retraction of the plane onto `D`. The integrals only involve values on `D`.
+In the proofs a kernel on $`D` is extended to a continuous kernel on the plane through a
+retraction of the plane onto $`D`. The integrals only involve values on $`D`.
 
-If `K` is `Cᵐ` on `D` and `g` is `Cᵐ` on `[0, T]`, the continuous solution is also `Cᵐ` there.
-For positive orders, differentiation of the integral gives a diagonal term and the integral
-of the first partial derivative of the kernel. For continuous `K` and `y`, the primitive
-formula only requires differentiation in the first variable for `0 < s < v < T`, with
-a continuous extension of this derivative to the triangle.
+If $`K` is $`C^m` on $`D` and $`g` is $`C^m` on $`[0, T]`, the continuous solution is also $`C^m`
+there. For positive orders, differentiation of the integral gives a diagonal term and the integral
+of the first partial derivative of the kernel. For continuous $`K` and $`y`, the primitive formula
+only requires differentiation in the first variable for $`0 < s < v < T`, with a continuous
+extension of this derivative to the triangle.
 
 ## Main definitions
 
-* `TauCeti.volterraTriangle T`: the closed triangle `{(t, s) | 0 ≤ s ≤ t ≤ T}`.
+* {forward_lean}`TauCeti.volterraTriangle T`: the closed triangle
+  $`\{(t, s) \mid 0 \le s \le t \le T\}`.
 
 ## Main results
 
-* `TauCeti.exists_volterra_resolvent`: existence of the continuous resolvent kernel, with both
-  resolvent equations and uniqueness.
-* `TauCeti.eqOn_volterraTriangle_of_resolvent_eq`: two continuous solutions of the first
+* {forward}`TauCeti.exists_volterra_resolvent`: existence of the continuous resolvent kernel, with
+  both resolvent equations and uniqueness.
+* {forward}`TauCeti.eqOn_volterraTriangle_of_resolvent_eq`: two continuous solutions of the first
   resolvent equation agree on the triangle.
-* `TauCeti.volterra_resolvent_eq_integral_mul`: a continuous solution of the first resolvent
-  equation satisfies the second.
-* `TauCeti.volterra_resolvent_solution`: the function `g + ∫₀ R(·, s) g(s) ds` is continuous and
-  solves the Volterra equation.
-* `TauCeti.volterra_existsUnique_solution`: unique solvability of the Volterra equation, with
-  the solution given by the resolvent kernel.
-* `TauCeti.eqOn_zero_of_eq_integral_volterra`: a continuous solution on `[a, T]` of the
-  homogeneous equation `e(t) = ∫ₐᵗ K(t, v) e(v) dv` vanishes.
-* `TauCeti.convex_volterraTriangle`: convexity of `D` for every `T`.
-* `ContinuousOn.intervalIntegrable_volterra_mul`: for continuous `K` on `D` and continuous
-  `y` on `[0, T]`, the product `K(t, s) y(s)` is integrable over `[0, t]` for each `t ∈ [0, T]`.
-* `TauCeti.uniqueDiffOn_volterraTriangle`: uniqueness of derivatives on `D` for `T ≠ 0`.
-* `TauCeti.integral_volterra_eq_primitive`: the primitive formula for a moving upper limit.
-* `ContDiffOn.integral_volterra_mul`: integration against a `Cᵐ` kernel gains one derivative
-  up to order `m`.
-* `ContDiffOn.of_volterra_eq`: a continuous solution inherits the smoothness of the data.
+* {forward}`TauCeti.volterra_resolvent_eq_integral_mul`: a continuous solution of the first
+  resolvent equation satisfies the second.
+* {forward}`TauCeti.volterra_resolvent_solution`: the function $`g + \int_0 R(\cdot, s)\, g(s)\, ds`
+  is continuous and solves the Volterra equation.
+* {forward}`TauCeti.volterra_existsUnique_solution`: unique solvability of the Volterra equation,
+  with the solution given by the resolvent kernel.
+* {forward}`TauCeti.eqOn_zero_of_eq_integral_volterra`: a continuous solution on $`[a, T]` of the
+  homogeneous equation $`e(t) = \int_a^t K(t, v)\, e(v)\, dv` vanishes.
+* {forward}`TauCeti.convex_volterraTriangle`: convexity of $`D` for every $`T`.
+* {forward}`ContinuousOn.intervalIntegrable_volterra_mul`: for continuous $`K` on $`D` and
+  continuous $`y` on $`[0, T]`, the product $`K(t, s)\, y(s)` is integrable over $`[0, t]` for each
+  $`t \in [0, T]`.
+* {forward}`TauCeti.uniqueDiffOn_volterraTriangle`: uniqueness of derivatives on $`D` for
+  $`T \ne 0`.
+* {forward}`TauCeti.integral_volterra_eq_primitive`: the primitive formula for a moving upper limit.
+* {forward}`ContDiffOn.integral_volterra_mul`: integration against a $`C^m` kernel gains one
+  derivative up to order $`m`.
+* {forward}`ContDiffOn.of_volterra_eq`: a continuous solution inherits the smoothness of the data.
 
 ## References
 
 * H. Brunner, *Collocation Methods for Volterra Integral and Related Functional Differential
   Equations*, Cambridge University Press, 2004, Definition 2.1.1 and Theorem 2.1.2, p. 56, with
   the resolvent equations (2.1.9), p. 55.
-* R. Kress, *Linear Integral Equations*, 3rd ed., Applied Mathematical Sciences 82, Springer,
+* R. Kress, _Linear Integral Equations_, 3rd ed., Applied Mathematical Sciences 82, Springer,
   2014, Theorem 3.10, p. 41.
 
 The construction of the resolvent kernel by iterated kernels, with the extension of the kernel
-through a retraction and the factorial bound, is adapted from
-`NASC/IntegralEquations/Volterra.lean` of B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>).
+through a retraction and the factorial bound, is adapted from the file
+NASC/IntegralEquations/Volterra.lean of B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`).
 -/
 
 public section
@@ -94,7 +103,7 @@ open Set MeasureTheory
 
 namespace TauCeti
 
-/-- The closed triangle `{(t, s) : 0 ≤ s ≤ t ≤ T}` on which a Volterra kernel lives. -/
+/-- The closed triangle $`\{(t, s) : 0 \le s \le t \le T\}` on which a Volterra kernel lives. -/
 def volterraTriangle (T : ℝ) : Set (ℝ × ℝ) := {p | 0 ≤ p.2 ∧ p.2 ≤ p.1 ∧ p.1 ≤ T}
 
 @[simp]
@@ -123,8 +132,8 @@ theorem convex_volterraTriangle (T : ℝ) : Convex ℝ (volterraTriangle T) := b
     add_le_add (smul_le_smul_of_nonneg_left hx.2.1 ha) (smul_le_smul_of_nonneg_left hy.2.1 hb),
     convex_Iic T hx.2.2 hy.2.2 ha hb hab⟩
 
-/-- A weakly singular Volterra kernel times a function continuous on `[x, y]` is integrable
-on that interval whenever `0 ≤ x ≤ y ≤ τ ≤ T`, even when `y = τ`. -/
+/-- A weakly singular Volterra kernel times a function continuous on $`[x, y]` is integrable
+on that interval whenever $`0 \le x \le y \le \tau \le T`, even when $`y = \tau`. -/
 theorem intervalIntegrable_sub_rpow_mul_volterra_mul {T α : ℝ} (hα1 : α < 1)
     {K : ℝ → ℝ → ℝ} (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T))
     {τ x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ τ) (hτ : τ ≤ T)
@@ -138,8 +147,8 @@ theorem intervalIntegrable_sub_rpow_mul_volterra_mul {T α : ℝ} (hα1 : α < 1
   exact hK.comp (continuousOn_const.prodMk continuousOn_id) fun s hs ↦
     mem_volterraTriangle.2 ⟨hx.trans hs.1, hs.2.trans hy, hτ⟩
 
-/-- For a continuous kernel on the Volterra triangle and a continuous function `y` on
-`[0, T]`, the product `K(t, s) y(s)` is integrable in `s` from zero to each `t ∈ [0, T]`. -/
+/-- For a continuous kernel on the Volterra triangle and a continuous function {lean}`y` on
+$`[0, T]`, the product $`K(t, s)\, y(s)` is integrable in $`s` from zero to each $`t \in [0, T]`. -/
 theorem _root_.ContinuousOn.intervalIntegrable_volterra_mul {T : ℝ} {K : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T)) {y : ℝ → ℝ}
     (hy : ContinuousOn y (Icc 0 T)) {t : ℝ} (ht : t ∈ Icc 0 T) :
@@ -150,7 +159,7 @@ theorem _root_.ContinuousOn.intervalIntegrable_volterra_mul {T : ℝ} {K : ℝ �
 
 /-! ### Continuous extension of a kernel from the triangle to the plane -/
 
-/-- The retraction of the plane onto the triangle `0 ≤ s ≤ t ≤ T`. -/
+/-- The retraction of the plane onto the triangle $`0 \le s \le t \le T`. -/
 private def volterraClamp (T : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (max 0 (min T p.1), max 0 (min (max 0 (min T p.1)) p.2))
 
@@ -196,7 +205,7 @@ private theorem exists_volterraExtend_bound {T : ℝ} (hT : 0 ≤ T) {K : ℝ �
 
 /-! ### The Volterra product of two kernels -/
 
-/-- The Volterra product `(F ⋆ G)(t, s) = ∫ₛᵗ F(t, v) G(v, s) dv` of two kernels. -/
+/-- The Volterra product $`(F \star G)(t, s) = \int_s^t F(t, v)\, G(v, s)\, dv` of two kernels. -/
 private noncomputable def volterraProd (F G : ℝ → ℝ → ℝ) (t s : ℝ) : ℝ :=
   ∫ v in s..t, F t v * G v s
 
@@ -216,7 +225,7 @@ private theorem continuous_volterraProd {F G : ℝ → ℝ → ℝ} (hF : Contin
     (hs.intervalIntegrable _ _)
 
 /-- The Volterra product of continuous kernels is associative: Fubini's theorem on the triangle
-`s ≤ w ≤ v ≤ t`. -/
+$`s \le w \le v \le t`. -/
 private theorem volterraProd_assoc {F G H : ℝ → ℝ → ℝ} (hF : Continuous (Function.uncurry F))
     (hG : Continuous (Function.uncurry G)) (hH : Continuous (Function.uncurry H)) (t s : ℝ) :
     volterraProd F (volterraProd G H) t s = volterraProd (volterraProd F G) H t s := by
@@ -254,7 +263,8 @@ private theorem volterraExtend_eq_add_volterraProd {T : ℝ} {K R : ℝ → ℝ 
 
 /-! ### Iterated kernels and their sum -/
 
-/-- The iterated kernels `K₁ = H`, `Kₙ₊₁ = H ⋆ Kₙ` of a kernel `H`, indexed from `0`. -/
+/-- The iterated kernels $`K_1 = H`, $`K_{n+1} = H \star K_n` of a kernel {lean}`H`, indexed from
+$`0`. -/
 private noncomputable def volterraIterate (H : ℝ → ℝ → ℝ) : ℕ → ℝ → ℝ → ℝ
   | 0 => H
   | n + 1 => volterraProd H (volterraIterate H n)
@@ -264,8 +274,8 @@ private theorem continuous_volterraIterate {H : ℝ → ℝ → ℝ} (hH : Conti
   | 0 => hH
   | n + 1 => continuous_volterraProd hH (continuous_volterraIterate hH n)
 
-/-- The iterated kernels of a continuous kernel bounded by `M` satisfy
-`|Kₙ₊₁(t, s)| ≤ Mⁿ⁺¹ (t - s)ⁿ / n!` for `s ≤ t`. -/
+/-- The iterated kernels of a continuous kernel bounded by {lean}`M` satisfy
+$`|K_{n+1}(t, s)| \le M^{n+1} (t - s)^n / n!` for $`s \le t`. -/
 private theorem norm_volterraIterate_le {H : ℝ → ℝ → ℝ} {M : ℝ}
     (hH : Continuous (Function.uncurry H)) (hM0 : 0 ≤ M) (hbound : ∀ t s, ‖H t s‖ ≤ M) :
     ∀ (n : ℕ) (t s : ℝ), s ≤ t →
@@ -290,7 +300,7 @@ private theorem norm_volterraIterate_le {H : ℝ → ℝ → ℝ} {M : ℝ}
       rw [h, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add_one]
       field_simp
 
-/-- The sum of the iterated kernels: the resolvent kernel of `H`. -/
+/-- The sum of the iterated kernels: the resolvent kernel of {lean}`H`. -/
 private noncomputable def volterraSeries (H : ℝ → ℝ → ℝ) (t s : ℝ) : ℝ :=
   ∑' n, volterraIterate H n t s
 
@@ -337,8 +347,8 @@ private theorem summable_integral_norm_volterraIterate {H : ℝ → ℝ → ℝ}
   · rw [intervalIntegral.integral_const, smul_eq_mul, mul_pow]
     ring
 
-/-- **The first resolvent equation for the sum of the iterated kernels**: `R = H + H ⋆ R` at
-every pair `s ≤ t`, for a bounded continuous kernel `H`. -/
+/-- *The first resolvent equation for the sum of the iterated kernels*: $`R = H + H \star R` at
+every pair $`s \le t`, for a bounded continuous kernel {lean}`H`. -/
 private theorem volterraSeries_eq {H : ℝ → ℝ → ℝ} {M : ℝ}
     (hH : Continuous (Function.uncurry H)) (hM0 : 0 ≤ M) (hbound : ∀ t s, ‖H t s‖ ≤ M)
     {t s : ℝ} (hst : s ≤ t) :
@@ -354,8 +364,8 @@ private theorem volterraSeries_eq {H : ℝ → ℝ → ℝ} {M : ℝ}
 
 /-! ### Uniqueness for the homogeneous equation -/
 
-/-- For `0 ≤ a` and `K` continuous on `volterraTriangle T`, a continuous solution on `[a, T]`
-of the homogeneous Volterra equation `e(t) = ∫ₐᵗ K(t, v) e(v) dv` vanishes. -/
+/-- For $`0 \le a` and {lean}`K` continuous on {lean}`volterraTriangle T`, a continuous solution on
+$`[a, T]` of the homogeneous Volterra equation $`e(t) = \int_a^t K(t, v)\, e(v)\, dv` vanishes. -/
 theorem eqOn_zero_of_eq_integral_volterra {T a : ℝ} (ha : 0 ≤ a) {K : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T)) {e : ℝ → ℝ}
     (he : ContinuousOn e (Icc a T)) (heq : ∀ t ∈ Icc a T, e t = ∫ v in a..t, K t v * e v) :
@@ -393,8 +403,8 @@ private theorem intervalIntegrable_volterra_mul {T : ℝ} {K Q : ℝ → ℝ →
     (hQ.comp (by fun_prop : ContinuousOn (fun v : ℝ ↦ (v, s)) (Icc s t))
       fun v hv ↦ ⟨hp.1, hv.1, hv.2.trans hp.2.2⟩)
 
-/-- **Uniqueness of the resolvent kernel.** Two kernels continuous on the triangle that satisfy
-the first resolvent equation `R(t, s) = K(t, s) + ∫ₛᵗ K(t, v) R(v, s) dv` there agree on the
+/-- *Uniqueness of the resolvent kernel.* Two kernels continuous on the triangle that satisfy the
+first resolvent equation $`R(t, s) = K(t, s) + \int_s^t K(t, v)\, R(v, s)\, dv` there agree on the
 triangle. -/
 theorem eqOn_volterraTriangle_of_resolvent_eq {T : ℝ} {K R R' : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T))
@@ -415,7 +425,8 @@ theorem eqOn_volterraTriangle_of_resolvent_eq {T : ℝ} {K R R' : ℝ → ℝ �
       simp only [mul_sub]
   exact sub_eq_zero.1 (h0 ⟨hp.2.1, hp.2.2⟩)
 
-/-- If `R = H + H ⋆ R` on the triangle, then `Q = H + R ⋆ H` satisfies `H ⋆ Q = R ⋆ H` there. -/
+/-- If $`R = H + H \star R` on the triangle, then $`Q = H + R \star H` satisfies
+$`H \star Q = R \star H` there. -/
 private theorem volterraProd_add_volterraProd {T : ℝ} {H R : ℝ → ℝ → ℝ}
     (hH : Continuous (Function.uncurry H)) (hR : Continuous (Function.uncurry R))
     (hRH : ∀ p ∈ volterraTriangle T, R p.1 p.2 = H p.1 p.2 + volterraProd H R p.1 p.2)
@@ -440,9 +451,9 @@ private theorem volterraProd_add_volterraProd {T : ℝ} {H R : ℝ → ℝ → �
         rw [uIcc_of_le hp.2.1] at hv
         simp only [← hRH (t, v) ⟨hp.1.trans hv.1, hv.2, hp.2.2⟩]
 
-/-- **The second resolvent equation.** A kernel `R` continuous on the triangle that satisfies the
-first resolvent equation `R(t, s) = K(t, s) + ∫ₛᵗ K(t, v) R(v, s) dv` also satisfies
-`R(t, s) = K(t, s) + ∫ₛᵗ R(t, v) K(v, s) dv`. -/
+/-- *The second resolvent equation.* A kernel {lean}`R` continuous on the triangle that satisfies
+the first resolvent equation $`R(t, s) = K(t, s) + \int_s^t K(t, v)\, R(v, s)\, dv` also satisfies
+$`R(t, s) = K(t, s) + \int_s^t R(t, v)\, K(v, s)\, dv`. -/
 theorem volterra_resolvent_eq_integral_mul {T : ℝ} {K R : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T))
     (hR : ContinuousOn (Function.uncurry R) (volterraTriangle T))
@@ -475,10 +486,10 @@ theorem volterra_resolvent_eq_integral_mul {T : ℝ} {K R : ℝ → ℝ → ℝ}
   rw [← hQR, hQapp, hHK p hp]
   exact congrArg (K p.1 p.2 + ·) (volterraProd_congr hRR hHK hp)
 
-/-- **The resolvent kernel.** A kernel `K` continuous on the triangle `0 ≤ s ≤ t ≤ T` has a
-continuous resolvent kernel `R` with `R(t, s) = K(t, s) + ∫ₛᵗ K(t, v) R(v, s) dv` on the
-triangle. It also satisfies `R(t, s) = K(t, s) + ∫ₛᵗ R(t, v) K(v, s) dv`, and every continuous
-solution of the first equation agrees with it on the triangle. -/
+/-- *The resolvent kernel.* A kernel {lean}`K` continuous on the triangle $`0 \le s \le t \le T` has
+a continuous resolvent kernel $`R` with $`R(t, s) = K(t, s) + \int_s^t K(t, v)\, R(v, s)\, dv` on
+the triangle. It also satisfies $`R(t, s) = K(t, s) + \int_s^t R(t, v)\, K(v, s)\, dv`, and every
+continuous solution of the first equation agrees with it on the triangle. -/
 theorem exists_volterra_resolvent {T : ℝ} {K : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T)) :
     ∃ R : ℝ → ℝ → ℝ, ContinuousOn (Function.uncurry R) (volterraTriangle T) ∧
@@ -505,9 +516,10 @@ theorem exists_volterra_resolvent {T : ℝ} {K : ℝ → ℝ → ℝ}
 
 /-! ### Solution of the Volterra equation by the resolvent -/
 
-/-- For continuous kernels with `R = H + H ⋆ R` on the triangle and continuous `g`, the function
-`y = g + ∫₀ R(·, s) g(s) ds` satisfies `∫₀ᵗ H(t, s) y(s) ds = ∫₀ᵗ R(t, s) g(s) ds`: Fubini's
-theorem on the triangle `0 ≤ w ≤ s ≤ t`. -/
+/-- For continuous kernels with $`R = H + H \star R` on the triangle and continuous {lean}`g`, the
+function $`y = g + \int_0 R(\cdot, s)\, g(s)\, ds` satisfies
+$`\int_0^t H(t, s)\, y(s)\, ds = \int_0^t R(t, s)\, g(s)\, ds`: Fubini's theorem on the triangle
+$`0 \le w \le s \le t`. -/
 private theorem integral_mul_add_integral_eq {T : ℝ} {H R : ℝ → ℝ → ℝ} {g : ℝ → ℝ}
     (hH : Continuous (Function.uncurry H)) (hR : Continuous (Function.uncurry R))
     (hg : Continuous g)
@@ -569,10 +581,10 @@ private theorem continuousOn_integral_volterra_mul {T : ℝ} {K : ℝ → ℝ �
     (μ := volume) (a₀ := 0) (continuous_volterraExtend (nonempty_Icc.mp hne) hF)
     continuous_id).continuousOn.congr fun t ht ↦ (integral_volterraExtend_eq (K := F) ht).symm
 
-/-- **The solution formula.** Let `K` and `R` be continuous on the triangle, with `R` satisfying
-the first resolvent equation, and let `g` be continuous on `[0, T]`. Then
-`y(t) = g(t) + ∫₀ᵗ R(t, s) g(s) ds` is continuous on `[0, T]` and solves the Volterra equation
-`y(t) = g(t) + ∫₀ᵗ K(t, s) y(s) ds` there. -/
+/-- *The solution formula.* Let {lean}`K` and {lean}`R` be continuous on the triangle, with
+{lean}`R` satisfying the first resolvent equation, and let {lean}`g` be continuous on $`[0, T]`.
+Then $`y(t) = g(t) + \int_0^t R(t, s)\, g(s)\, ds` is continuous on $`[0, T]` and solves the
+Volterra equation $`y(t) = g(t) + \int_0^t K(t, s)\, y(s)\, ds` there. -/
 theorem volterra_resolvent_solution {T : ℝ} {K R : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T))
     (hR : ContinuousOn (Function.uncurry R) (volterraTriangle T))
@@ -606,10 +618,10 @@ theorem volterra_resolvent_solution {T : ℝ} {K R : ℝ → ℝ → ℝ}
   simp only [volterraExtend_eq (⟨hs.1, hs.2, ht.2⟩ : (t, s) ∈ volterraTriangle T), hgeq s hsT,
     hI s hsT]
 
-/-- **Unique solvability by the resolvent.** Let `K` and `R` be continuous on the triangle, with
-`R` satisfying the first resolvent equation. For every `g` continuous on `[0, T]` the Volterra
-equation `y(t) = g(t) + ∫₀ᵗ K(t, s) y(s) ds` has exactly one continuous solution on `[0, T]`,
-and it is `y(t) = g(t) + ∫₀ᵗ R(t, s) g(s) ds`. -/
+/-- *Unique solvability by the resolvent.* Let {lean}`K` and {lean}`R` be continuous on the
+triangle, with {lean}`R` satisfying the first resolvent equation. For every {lean}`g` continuous on
+$`[0, T]` the Volterra equation $`y(t) = g(t) + \int_0^t K(t, s)\, y(s)\, ds` has exactly one
+continuous solution on $`[0, T]`, and it is $`y(t) = g(t) + \int_0^t R(t, s)\, g(s)\, ds`. -/
 theorem volterra_existsUnique_solution {T : ℝ} {K R : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T))
     (hR : ContinuousOn (Function.uncurry R) (volterraTriangle T))
@@ -657,9 +669,9 @@ private theorem mapsTo_volterraTriangle_diag (T : ℝ) :
     MapsTo (fun v ↦ (v, v)) (Icc 0 T) (volterraTriangle T) :=
   fun _ hv ↦ mem_volterraTriangle.mpr ⟨hv.1, le_rfl, hv.2⟩
 
-/-- Let `K` and `d` be continuous on the triangle and `y` continuous on `[0, T]`. If
-`v ↦ K v s` has derivative `d (v, s)` for `0 < s < v < T`, then the Volterra integral on
-`[0, T]` is the primitive vanishing at zero of `K(v, v) y(v) + ∫₀ᵛ d(v, s) y(s) ds`. -/
+/-- Let {lean}`K` and {lean}`d` be continuous on the triangle and {lean}`y` continuous on $`[0, T]`.
+If $`v \mapsto K v s` has derivative $`d(v, s)` for $`0 < s < v < T`, then the Volterra integral on
+$`[0, T]` is the primitive vanishing at zero of $`K(v, v)\, y(v) + \int_0^v d(v, s)\, y(s)\, ds`. -/
 theorem integral_volterra_eq_primitive
     {d : ℝ × ℝ → ℝ}
     (hD : ∀ s > 0, ∀ v ∈ Ioo s T, HasDerivAt (fun r ↦ K r s) (d (v, s)) v)
@@ -698,8 +710,8 @@ theorem integral_volterra_eq_primitive
   rw [volterraExtend_eq (hm (Ioo_subset_Icc_self hv))]
   exact (hD s hs.1 v ⟨hv.1, hv.2.trans_le ht.2⟩).mul_const _
 
-/-- Integration against a kernel of class `Cᵐ` on the triangle takes `Cᵐ⁻¹` functions on
-`[0, T]` to `Cᵐ` functions there. At order zero both assumptions mean continuity. -/
+/-- Integration against a kernel of class $`C^m` on the triangle takes $`C^{m-1}` functions on
+$`[0, T]` to $`C^m` functions there. At order zero both assumptions mean continuity. -/
 theorem _root_.ContDiffOn.integral_volterra_mul {m : ℕ}
     (hK : ContDiffOn ℝ m (Function.uncurry K) (volterraTriangle T))
     (hy : ContDiffOn ℝ (m - 1 : ℕ) y (Icc 0 T)) :
@@ -744,7 +756,7 @@ theorem _root_.ContDiffOn.integral_volterra_mul {m : ℕ}
   · intro t ht
     exact contDiffWithinAt_singleton.mono fun s hs ↦ mem_singleton_iff.mpr (by grind)
 
-/-- A continuous solution of a second-kind Volterra equation with `Cᵐ` data is `Cᵐ` on
+/-- A continuous solution of a second-kind Volterra equation with $`C^m` data is $`C^m` on
 the whole closed interval. -/
 theorem _root_.ContDiffOn.of_volterra_eq {m : ℕ} {g : ℝ → ℝ}
     (hK : ContDiffOn ℝ m (Function.uncurry K) (volterraTriangle T))

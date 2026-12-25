@@ -9,51 +9,55 @@ public import TauCeti.MeasureTheory.Integral.CalderonZygmund.Operator
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Local
 import TauCeti.MeasureTheory.Function.Lp.Multiplication.Commutant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # What the kernel of a Calderón–Zygmund operator determines
 
-A Calderón–Zygmund operator `T` on `L²(V, F)` with standard kernel `K`
-(`TauCeti.HasStandardKernel`) is given by `T f x = ∫ K x y • f y dy` only for `x` off the support
-of `f`. This file shows that the kernel and the operator determine each other exactly up to what
-this description cannot see.
+A Calderón–Zygmund operator $`T` on $`L^2(V, F)` with standard kernel $`K`
+({name}`TauCeti.HasStandardKernel`) is given by $`(Tf)(x) = \int K(x, y) \cdot f(y) \, dy` only for
+$`x` off the support of $`f`. This file shows that the kernel and the operator determine each other
+exactly up to what this description cannot see.
 
-* **The operator determines the kernel off the diagonal.** If `T` has the standard kernels `K`
-  and `K'`, then `K x y = K' x y` whenever `x ≠ y`, for nonzero complete `F`
-  (`TauCeti.HasStandardKernel.unique`). Testing `T` on `1_{B(y, r)} e` for a vector `e ≠ 0` gives
-  equal averages of `K x ·` and `K' x ·` over `B(y, r)` at almost every `x` near a point `x₀ ≠ y`,
-  and both kernels are continuous off the diagonal
-  (`TauCeti.HasStandardKernel.continuousOn_uncurry`).
-* **The kernel determines the operator up to a bounded multiplication operator.** An operator
-  that agrees with `T` off the support of its argument has the same standard kernel
-  (`TauCeti.HasStandardKernel.of_forall_ae_eq`); in particular so does `T + M_a` for the
-  multiplication operator `M_a` of any `a ∈ L^∞(V)`
-  (`TauCeti.HasStandardKernel.add_multiplicationOperator`). Conversely, when `F` is
+* *The operator determines the kernel off the diagonal.* If $`T` has the standard kernels $`K` and
+  $`K'`, then $`K(x, y) = K'(x, y)` whenever $`x \ne y`, for nonzero complete $`F`
+  ({forward}`TauCeti.HasStandardKernel.unique`). Testing $`T` on $`1_{B(y, r)} e` for a vector
+  $`e \ne 0` gives equal averages of $`K x \cdot` and $`K' x \cdot` over $`B(y, r)` at almost every
+  $`x` near a point $`x_0 \ne y`, and both kernels are continuous off the diagonal
+  ({name}`TauCeti.HasStandardKernel.continuousOn_uncurry`).
+* *The kernel determines the operator up to a bounded multiplication operator.* An operator that
+  agrees with $`T` off the support of its argument has the same standard kernel
+  ({forward}`TauCeti.HasStandardKernel.of_forall_ae_eq`); in particular so does $`T + M_a` for the
+  multiplication operator $`M_a` of any $`a \in L^{\infty}(V)`
+  ({forward}`TauCeti.HasStandardKernel.add_multiplicationOperator`). Conversely, when $`F` is
   finite-dimensional, two operators with the same kernel differ by multiplication by a strongly
-  measurable field `m : V → (F →L[ℂ] F)` of essential supremum at most the norm of their
-  difference (`TauCeti.HasStandardKernel.hasStandardKernel_iff_exists_ae_eq_add`), by the general
+  measurable field $`m` from $`V` to the continuous $`\mathbb{C}`-linear maps from $`F` to $`F` of
+  essential supremum at most the norm of their difference
+  ({forward}`TauCeti.HasStandardKernel.hasStandardKernel_iff_exists_ae_eq_add`), by the general
   statement for operators given by a common kernel
-  (`ContinuousLinearMap.exists_forall_ae_eq_add_of_ae_eq_integral`). For
-  scalar functions, `F = ℂ`, the operators with the standard kernel `K` are exactly the
-  `T + M_a`, `a ∈ L^∞(V)`
-  (`TauCeti.HasStandardKernel.hasStandardKernel_iff_exists_eq_add_multiplicationOperator`), and
-  two scalar operators with the same kernel, for possibly different constants, differ by such an
-  `M_a` (`TauCeti.HasStandardKernel.exists_sub_eq_multiplicationOperator`), since their difference
-  does not enlarge compact supports
-  (`MeasureTheory.Lp.exists_eq_multiplicationOperator_of_isCompact`).
+  ({name}`ContinuousLinearMap.exists_forall_ae_eq_add_of_ae_eq_integral`). For scalar functions,
+  $`F = \mathbb{C}`, the operators with the standard kernel $`K` are exactly the $`T + M_a`,
+  $`a \in L^{\infty}(V)`
+  ({forward}`TauCeti.HasStandardKernel.hasStandardKernel_iff_exists_eq_add_multiplicationOperator`),
+  and two scalar operators with the same kernel, for possibly different constants, differ by such an
+  $`M_a` ({forward}`TauCeti.HasStandardKernel.exists_sub_eq_multiplicationOperator`), since their
+  difference does not enlarge compact supports
+  ({name}`MeasureTheory.Lp.exists_eq_multiplicationOperator_of_isCompact`).
 
 So the operator, not the kernel, is the primitive datum of a Calderón–Zygmund operator: for
-instance, the identity has the kernel `0` (`TauCeti.hasStandardKernel_id`), and hence so has
-`1 + M_a` for every `a ∈ L^∞(V)`. For infinite-dimensional `F` a local operator need not be
-multiplication by a strongly measurable field (see
-`TauCeti.MeasureTheory.Function.Lp.Operator.Local`), so there only the direction from
+instance, the identity has the kernel $`0` ({name}`TauCeti.hasStandardKernel_id`), and hence so has
+$`1 + M_a` for every $`a \in L^{\infty}(V)`. For infinite-dimensional $`F` a local operator need not
+be multiplication by a strongly measurable field (see
+{module}`TauCeti.MeasureTheory.Function.Lp.Operator.Local`), so there only the direction from
 multiplication operators to kernels is stated.
 
 ## References
 
-* E. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals*,
+* E. Stein, _Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals_,
   Chapter VII, §3.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.3.
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.3.
 -/
 
 public section
@@ -73,14 +77,14 @@ namespace HasStandardKernel
 variable {T T' : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V)}
   {K K' : V → V → ℂ} {C C' : ℝ≥0} {δ δ' : ℝ}
 
-/-- On a set of points `y` at which `x` is off the diagonal, `y ↦ K x y` is integrable when the set
-lies in a compact set avoiding `x`. -/
+/-- On a set of points $`y` at which {lean}`x` is off the diagonal, $`y \mapsto K x y` is integrable
+when the set lies in a compact set avoiding {lean}`x`. -/
 private theorem integrableOn_of_isCompact (h : HasStandardKernel T K C δ) {x : V} {s t : Set V}
     (ht : IsCompact t) (hst : s ⊆ t) (hxt : x ∉ t) : IntegrableOn (K x) s :=
   ((h.continuousOn_of_notMem hxt).integrableOn_compact ht).mono_set hst
 
-/-- Away from a ball `B(y₀, r)` carrying the test function `1_{B(y₀, r)} e`, the operator acts by
-integrating the kernel over the ball. -/
+/-- Away from a ball $`B(y_0, r)` carrying the test function $`1_{B(y_0, r)} e`, the operator acts
+by integrating the kernel over the ball. -/
 private theorem ae_apply_indicatorConstLp_eq [CompleteSpace F] (h : HasStandardKernel T K C δ)
     (y₀ : V) (r : ℝ) (e : F) :
     ∀ᵐ x, x ∉ closedBall y₀ r → T (indicatorConstLp 2 (measurableSet_ball (x := y₀) (ε := r))
@@ -100,9 +104,9 @@ private theorem ae_apply_indicatorConstLp_eq [CompleteSpace F] (h : HasStandardK
   rw [hy]
   by_cases hyb : y ∈ ball y₀ r <;> simp [hyb]
 
-/-- Testing an operator with two standard kernels `K` and `K'` on `1_{B(y₀, r)} e` for a vector
-`e ≠ 0`: if `3 r ≤ dist x₀ y₀`, then at some `x ∈ B(x₀, r)` the difference `K x · - K' x ·` is
-integrable on `B(y₀, r)` with integral `0`. -/
+/-- Testing an operator with two standard kernels {lean}`K` and {lean}`K'` on $`1_{B(y_0, r)} e` for
+a vector $`e \ne 0`: if $`3 r \le \operatorname{dist} x_0 y_0`, then at some $`x \in B(x_0, r)` the
+difference $`K x \cdot - K' x \cdot` is integrable on $`B(y_0, r)` with integral $`0`. -/
 private theorem exists_integral_sub_eq_zero [Nontrivial F] [CompleteSpace F]
     (h : HasStandardKernel T K C δ) (h' : HasStandardKernel T K' C' δ') (x₀ y₀ : V) {r : ℝ}
     (hr : 0 < r) (hrd : 3 * r ≤ dist x₀ y₀) :
@@ -127,10 +131,10 @@ private theorem exists_integral_sub_eq_zero [Nontrivial F] [CompleteSpace F]
   refine ⟨x, hx, hK.sub hK', ?_⟩
   rw [integral_sub hK hK', smul_left_injective ℂ he (hxe hxr), sub_self]
 
-/-- **The operator determines its kernel off the diagonal.** If a Calderón–Zygmund operator `T` on
-`L²(V, F)`, `F` nonzero and complete, has the standard kernels `K` and `K'`, then `K x y = K' x y`
-for all `x ≠ y`. Nothing is claimed on the diagonal, where the definition asks nothing of the
-kernel. -/
+/-- *The operator determines its kernel off the diagonal.* If a Calderón–Zygmund operator {lean}`T`
+on $`L^2(V, F)`, {lean}`F` nonzero and complete, has the standard kernels {lean}`K` and {lean}`K'`,
+then $`K(x, y) = K'(x, y)` for all $`x \ne y`. Nothing is claimed on the diagonal, where the
+definition asks nothing of the kernel. -/
 theorem unique [Nontrivial F] [CompleteSpace F] (h : HasStandardKernel T K C δ)
     (h' : HasStandardKernel T K' C' δ') {x₀ y₀ : V} (hxy : x₀ ≠ y₀) : K x₀ y₀ = K' x₀ y₀ := by
   set D : V → V → ℂ := fun x y ↦ K x y - K' x y
@@ -162,10 +166,10 @@ theorem unique [Nontrivial F] [CompleteSpace F] (h : HasStandardKernel T K C δ)
   rw [zero_add]
   exact le_of_mul_le_mul_left (key.trans_eq (mul_comm _ _)) hvol
 
-/-- **Agreement off supports preserves the kernel.** An operator `T'` that agrees with a
-Calderón–Zygmund operator `T` off the compact support of its argument (whenever `f` vanishes almost
-everywhere off a compact set `s`, `T' f x = T f x` for almost every `x ∉ s`) has the same standard
-kernel, with the same constants. -/
+/-- *Agreement off supports preserves the kernel.* An operator {lean}`T'` that agrees with a
+Calderón–Zygmund operator {lean}`T` off the compact support of its argument (whenever $`f` vanishes
+almost everywhere off a compact set $`s`, $`(T'f)(x) = (Tf)(x)` for almost every $`x \notin s`) has
+the same standard kernel, with the same constants. -/
 theorem of_forall_ae_eq (h : HasStandardKernel T K C δ)
     (hT' : ∀ (f : Lp F 2 (volume : Measure V)) (s : Set V), IsCompact s →
       (∀ᵐ x, x ∉ s → f x = 0) → ∀ᵐ x, x ∉ s → T' f x = T f x) :
@@ -177,9 +181,9 @@ theorem of_forall_ae_eq (h : HasStandardKernel T K C δ)
     filter_upwards [hT' f s hs hf, h.ae_apply_eq_integral f s hs hf] with x h₁ h₂ hx
     rw [h₁ hx, h₂ hx]
 
-/-- **Adding a multiplication operator preserves the kernel.** If `T` is a Calderón–Zygmund
-operator with standard kernel `K`, then so is `T + M_a` for multiplication `M_a` by any
-`a ∈ L^∞(V)`, with the same constants: `M_a f` vanishes wherever `f` does. -/
+/-- *Adding a multiplication operator preserves the kernel.* If {lean}`T` is a Calderón–Zygmund
+operator with standard kernel {lean}`K`, then so is $`T + M_a` for multiplication $`M_a` by any
+$`a \in L^{\infty}(V)`, with the same constants: $`M_a f` vanishes wherever $`f` does. -/
 theorem add_multiplicationOperator (h : HasStandardKernel T K C δ)
     (a : Lp ℂ ∞ (volume : Measure V)) :
     HasStandardKernel (T + Lp.multiplicationOperator a) K C δ :=
@@ -189,9 +193,9 @@ theorem add_multiplicationOperator (h : HasStandardKernel T K C δ)
     rw [add_apply, h₁, Pi.add_apply, h₂, h₃ hx]
     simp
 
-/-- **Two scalar Calderón–Zygmund operators with the same kernel differ by a multiplication
-operator** `M_a`, `a ∈ L^∞(V)`, even when their constants differ; the norm of `a` is then
-`‖T₁ - T₂‖` (`MeasureTheory.Lp.norm_multiplicationOperator`). -/
+/-- *Two scalar Calderón–Zygmund operators with the same kernel differ by a multiplication
+operator* $`M_a`, $`a \in L^{\infty}(V)`, even when their constants differ; the norm of $`a` is then
+$`\|T_1 - T_2\|` ({name}`MeasureTheory.Lp.norm_multiplicationOperator`). -/
 theorem exists_sub_eq_multiplicationOperator
     {T₁ T₂ : Lp ℂ 2 (volume : Measure V) →L[ℂ] Lp ℂ 2 (volume : Measure V)}
     (h₁ : HasStandardKernel T₁ K C δ) (h₂ : HasStandardKernel T₂ K C' δ') :
@@ -201,11 +205,12 @@ theorem exists_sub_eq_multiplicationOperator
       Lp.coeFn_sub (T₁ f) (T₂ f)] with x h₁x h₂x hsub hxs
     rw [sub_apply, hsub, Pi.sub_apply, h₁x hxs, h₂x hxs, sub_self]
 
-/-- **Operators with the same kernel differ by a multiplication operator.** Let `T` be a
-Calderón–Zygmund operator with standard kernel `K` on `L²(V, F)` for finite-dimensional `F`.
-Another operator `T'` on `L²(V, F)` has the standard kernel `K`, with the same constants, if and
-only if `T' = T + m` for multiplication by a strongly measurable field `m : V → (F →L[ℂ] F)`,
-which can be taken of essential supremum at most `‖T' - T‖`. -/
+/-- *Operators with the same kernel differ by a multiplication operator.* Let {lean}`T` be a
+Calderón–Zygmund operator with standard kernel {lean}`K` on $`L^2(V, F)` for finite-dimensional
+{lean}`F`. Another operator {lean}`T'` on $`L^2(V, F)` has the standard kernel {lean}`K`, with the
+same constants, if and only if $`T' = T + m` for multiplication by a strongly measurable field $`m`
+from $`V` to the continuous $`\mathbb{C}`-linear maps from $`F` to $`F`, which can be taken of
+essential supremum at most $`\|T' - T\|`. -/
 theorem hasStandardKernel_iff_exists_ae_eq_add [FiniteDimensional ℂ F]
     (h : HasStandardKernel T K C δ) :
     HasStandardKernel T' K C δ ↔ ∃ m : V → F →L[ℂ] F, StronglyMeasurable m ∧
@@ -217,10 +222,10 @@ theorem hasStandardKernel_iff_exists_ae_eq_add [FiniteDimensional ℂ F]
   filter_upwards [hm f, hf] with x h₁ h₂ hx
   rw [h₁, h₂ hx, map_zero, add_zero]
 
-/-- **The scalar Calderón–Zygmund operators with a given kernel.** Let `T` be a Calderón–Zygmund
-operator on `L²(V)` with standard kernel `K`. An operator `T'` on `L²(V)` has the standard kernel
-`K`, with the same constants, if and only if `T' = T + M_a` for the multiplication operator `M_a`
-of some `a ∈ L^∞(V)`. -/
+/-- *The scalar Calderón–Zygmund operators with a given kernel.* Let {lean}`T` be a Calderón–Zygmund
+operator on $`L^2(V)` with standard kernel {lean}`K`. An operator {lean}`T'` on $`L^2(V)` has the
+standard kernel {lean}`K`, with the same constants, if and only if $`T' = T + M_a` for the
+multiplication operator $`M_a` of some $`a \in L^{\infty}(V)`. -/
 theorem hasStandardKernel_iff_exists_eq_add_multiplicationOperator
     {T T' : Lp ℂ 2 (volume : Measure V) →L[ℂ] Lp ℂ 2 (volume : Measure V)}
     (h : HasStandardKernel T K C δ) :

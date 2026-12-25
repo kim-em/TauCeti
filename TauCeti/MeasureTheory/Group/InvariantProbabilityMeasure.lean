@@ -11,71 +11,84 @@ public import Mathlib.MeasureTheory.Group.Prod
 public import TauCeti.MeasureTheory.Measure.Haar.Unimodular
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant probability measures on measurable groups
 
 On a measurable group, a finite left-invariant measure is determined by its total mass, so a
-left-invariant probability measure `μ` is unique: Mathlib's uniqueness of left-invariant σ-finite
-measures up to a scalar (`MeasureTheory.measure_eq_div_smul`) leaves no room for a scalar once both
-measures have the same finite mass. A finite group with its uniform measure, and a
-compact second-countable group with its Haar probability measure, are the main examples. This
-file draws the consequences that averaging arguments over such a group use.
+left-invariant probability measure $`\mu` is unique: Mathlib's uniqueness of left-invariant σ-finite
+measures up to a scalar ({name}`MeasureTheory.measure_eq_div_smul`) leaves no room for a scalar once
+both measures have the same finite mass. A finite group with its uniform measure, and a compact
+second-countable group with its Haar probability measure, are the main examples. This file draws the
+consequences that averaging arguments over such a group use.
 
-* `μ`, and more generally every finite left-invariant measure, is also right-invariant, since its
+* $`\mu`, and more generally every finite left-invariant measure, is also right-invariant, since its
   right translates are again left-invariant with the same mass, and hence inversion-invariant.
   These are instances.
-* Convolving `μ` with any probability measure, on either side, gives back `μ`.
+* Convolving $`\mu` with any probability measure, on either side, gives back $`\mu`.
 * A measurable surjective homomorphism onto a measurable group carries a left-invariant
   probability measure on its source to the left-invariant probability measure on its target.
 * On a compact group there is exactly one right-invariant probability measure, so a measurable
   surjective homomorphism onto a compact group carries every right-invariant probability measure
   on its source to it, and means over the target can be computed on the source. This computes
   means over compact quotients in stages or along a change of variables.
-* For a probability space `(Ω, P)` and a measurable `g : Ω → G`, the map `(x, ω) ↦ x * g ω` carries
-  `μ ⊗ P` to `μ`, and even `(x, ω) ↦ (x * g ω, ω)` preserves `μ ⊗ P`. Averages of
-  `F (x * g ω)` over `x` and `ω` therefore reduce to the average of `F` over `μ`, whatever `g` is.
-* If `y⁰` and `y¹` are independent samples of product measures `Measure.pi ν₀` and
-  `Measure.pi ν₁` on `ι → G`, the coordinatewise quotient `y¹ / y⁰` has the product law
-  `Measure.pi fun i ↦ ν₁ i ∗ₘ (ν₀ i).inv`, and `(x, y⁰, y¹) ↦ (x * g y⁰, y¹ / y⁰)` carries
-  `μ ⊗ (Measure.pi ν₀ ⊗ Measure.pi ν₁)` to `μ ⊗ Measure.pi fun i ↦ ν₁ i ∗ₘ (ν₀ i).inv`. In additive
-  notation, with `g` the sum of the coordinates, this is the change of variables
-  `(x, y⁰, y¹) ↦ (x + ∑ i, y⁰ i, y¹ - y⁰)` that rewrites an average over the cubes spanned by two
-  independent points as an average over a base point and the differences `y¹ i - y⁰ i`, as for the
-  box norms of Green and Tao (*Linear equations in primes*, Appendix B) and Kravitz, Kuca and Leng
-  (*Quantitative concatenation for polynomial box norms*, §3.3).
+* For a probability space $`(\Omega, P)` and a measurable $`g : \Omega \to G`, the map
+  $`(x, \omega) \mapsto x \cdot g(\omega)` carries $`\mu \otimes P` to $`\mu`, and even
+  $`(x, \omega) \mapsto (x \cdot g(\omega), \omega)` preserves $`\mu \otimes P`. Averages of
+  $`F(x \cdot g(\omega))` over $`x` and $`\omega` therefore reduce to the average of $`F` over
+  $`\mu`, whatever $`g` is.
+* If $`y^0` and $`y^1` are independent samples of product measures $`\bigotimes_i \nu_0(i)` and
+  $`\bigotimes_i \nu_1(i)` on $`\iota \to G`, the coordinatewise quotient $`y^1 / y^0` has the
+  product law $`\bigotimes_i (\nu_1(i) \ast \nu_0(i)^{-1})`, and
+  $`(x, y^0, y^1) \mapsto (x \cdot g(y^0), y^1 / y^0)` carries
+  $`\mu \otimes \left(\bigotimes_i \nu_0(i) \otimes \bigotimes_i \nu_1(i)\right)` to
+  $`\mu \otimes \bigotimes_i (\nu_1(i) \ast \nu_0(i)^{-1})`. In additive notation, with $`g` the sum
+  of the coordinates, this is the change of variables
+  $`(x, y^0, y^1) \mapsto (x + \sum_i y^0(i), y^1 - y^0)` that rewrites an average over the cubes
+  spanned by two independent points as an average over a base point and the differences
+  $`y^1 i - y^0 i`, as for the box norms of Green and Tao (_Linear equations in primes_, Appendix B)
+  and Kravitz, Kuca and Leng (_Quantitative concatenation for polynomial box norms_, §3.3).
 
 ## Main results
 
-* `MeasureTheory.Measure.isMulLeftInvariant_eq_of_isFiniteMeasure`: two left-invariant measures
-  on a measurable group with the same finite total mass are equal.
-* `MeasureTheory.Measure.isMulLeftInvariant_eq_of_isProbabilityMeasure`: two left-invariant
+* {forward}`MeasureTheory.Measure.isMulLeftInvariant_eq_of_isFiniteMeasure`: two left-invariant
+  measures on a measurable group with the same finite total mass are equal.
+* {forward}`MeasureTheory.Measure.isMulLeftInvariant_eq_of_isProbabilityMeasure`: two left-invariant
   probability measures on a measurable group are equal.
-* `MeasureTheory.Measure.IsMulLeftInvariant.isMulRightInvariant_of_isFiniteMeasure`,
-  `MeasureTheory.Measure.IsMulLeftInvariant.isInvInvariant_of_isFiniteMeasure`: instances.
-* `MeasureTheory.Measure.mconv_eq_right_of_isMulLeftInvariant`,
-  `MeasureTheory.Measure.mconv_eq_left_of_isMulRightInvariant`: `ν ∗ₘ μ = μ` and `μ ∗ₘ ν = μ`.
-* `MonoidHom.measurePreserving_of_isProbabilityMeasure`: surjective measurable homomorphisms are
-  measure-preserving.
-* `MeasureTheory.Measure.map_eq_of_isMulRightInvariant`,
-  `MeasureTheory.Measure.integral_comp_eq_of_isMulRightInvariant`: a measurable surjective
-  homomorphism `f` onto a compact group carries a right-invariant probability measure `μ` to the
-  right-invariant probability measure `ν` of the target, and `∫ F (f x) dμ(x) = ∫ F dν`.
-* `MeasureTheory.measurePreserving_mul_comp`, `MeasureTheory.measurePreserving_mul_comp_prod`:
-  translating by a measurable function of an independent variable.
-* `MeasureTheory.Measure.pi_mconv_inv_eq_map_div`: the law of the coordinatewise quotient of two
-  independent product samples.
-* `MeasureTheory.measurePreserving_mul_comp_prod_div`: the change of variables to a base point
-  and coordinatewise quotients.
+* {forward}`MeasureTheory.Measure.IsMulLeftInvariant.isMulRightInvariant_of_isFiniteMeasure`,
+  {forward}`MeasureTheory.Measure.IsMulLeftInvariant.isInvInvariant_of_isFiniteMeasure`: instances.
+* {forward}`MeasureTheory.Measure.mconv_eq_right_of_isMulLeftInvariant`,
+  {forward}`MeasureTheory.Measure.mconv_eq_left_of_isMulRightInvariant`: $`\nu \ast \mu = \mu` and
+  $`\mu \ast \nu = \mu`.
+* {forward}`MonoidHom.measurePreserving_of_isProbabilityMeasure`: surjective measurable
+  homomorphisms are measure-preserving.
+* {forward}`MeasureTheory.Measure.map_eq_of_isMulRightInvariant`,
+  {forward}`MeasureTheory.Measure.integral_comp_eq_of_isMulRightInvariant`: a measurable surjective
+  homomorphism $`f` onto a compact group carries a right-invariant probability measure $`\mu` to the
+  right-invariant probability measure $`\nu` of the target, and
+  $`\int F(f(x)) \, d\mu(x) = \int F \, d\nu`.
+* {forward}`MeasureTheory.measurePreserving_mul_comp`,
+  {forward}`MeasureTheory.measurePreserving_mul_comp_prod`: translating by a measurable function of
+  an independent variable.
+* {forward}`MeasureTheory.Measure.pi_mconv_inv_eq_map_div`: the law of the coordinatewise quotient
+  of two independent product samples.
+* {forward}`MeasureTheory.measurePreserving_mul_comp_prod_div`: the change of variables to a base
+  point and coordinatewise quotients.
 
 ## Provenance
 
-`MeasureTheory.Measure.map_eq_of_isMulRightInvariant` and
-`MeasureTheory.Measure.integral_comp_eq_of_isMulRightInvariant` generalise the stage and transport
-lemmas `New.quotMean_quotMean` and `New.quotMean_comp` for means over quotients of the adeles in the
-community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+{forward}`MeasureTheory.Measure.map_eq_of_isMulRightInvariant` and
+{forward}`MeasureTheory.Measure.integral_comp_eq_of_isMulRightInvariant` generalise the stage and
+transport lemmas the source's mean-in-stages lemma and the source's mean-transport lemma for means
+over quotients of the adeles in the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -112,11 +125,11 @@ section Monoid
 
 variable {M Ω : Type*} [Monoid M] [MeasurableSpace M] [MeasurableMul₂ M] [MeasurableSpace Ω]
 
-/-- **Translating by a function of an independent variable.** For a right-invariant measure `μ`
-and a measurable `g : Ω → M`, the map `(x, ω) ↦ (x * g ω, ω)` preserves `μ.prod P`: for each
-`ω` it is a right translation in the first coordinate. -/
+/-- *Translating by a function of an independent variable.* For a right-invariant measure {lean}`μ`
+and a measurable $`g : \Omega \to M`, the map $`(x, \omega) \mapsto (x \cdot g(\omega), \omega)`
+preserves {lean}`μ.prod P`: for each $`\omega` it is a right translation in the first coordinate. -/
 @[to_additive measurePreserving_add_comp_prod
-/-- **Translating by a function of an independent variable.** For a right-invariant
+/-- *Translating by a function of an independent variable.* For a right-invariant
 measure `μ` and a measurable `g : Ω → M`, the map `(x, ω) ↦ (x + g ω, ω)` preserves `μ.prod P`:
 for each `ω` it is a right translation in the first coordinate. -/]
 theorem measurePreserving_mul_comp_prod (μ : Measure M) [SFinite μ] [μ.IsMulRightInvariant]
@@ -126,10 +139,12 @@ theorem measurePreserving_mul_comp_prod (μ : Measure M) [SFinite μ] [μ.IsMulR
     (g := fun ω x ↦ x * g ω) (by fun_prop)
     (.of_forall fun ω ↦ map_mul_right_eq_self μ (g ω)))).comp Measure.measurePreserving_swap
 
-/-- For a right-invariant measure `μ`, a probability measure `P` and a measurable `g : Ω → M`,
-the map `(x, ω) ↦ x * g ω` carries `μ.prod P` to `μ`. -/
-@[to_additive /-- For a right-invariant measure `μ`, a probability measure `P` and a measurable
-`g : Ω → M`, the map `(x, ω) ↦ x + g ω` carries `μ.prod P` to `μ`. -/]
+/-- For a right-invariant measure {lean}`μ`, a probability measure {lean}`P` and a measurable
+$`g : \Omega \to M`, the map $`(x, \omega) \mapsto x \cdot g(\omega)` carries {lean}`μ.prod P` to
+{lean}`μ`. -/
+@[to_additive /-- For a right-invariant measure {lean}`μ`, a probability measure {lean}`P` and a
+measurable $`g : \Omega \to M`, the map $`(x, \omega) \mapsto x + g \omega` carries {lean}`μ.prod P`
+to {lean}`μ`. -/]
 theorem measurePreserving_mul_comp (μ : Measure M) [SFinite μ] [μ.IsMulRightInvariant]
     (P : Measure Ω) [IsProbabilityMeasure P] {g : Ω → M} (hg : Measurable g) :
     MeasurePreserving (fun z : M × Ω ↦ z.1 * g z.2) (μ.prod P) μ :=
@@ -151,9 +166,9 @@ section Group
 
 variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]
 
-/-- **Uniqueness of finite invariant measures.** Two left-invariant measures on a measurable group
+/-- *Uniqueness of finite invariant measures.* Two left-invariant measures on a measurable group
 with the same finite total mass are equal. -/
-@[to_additive /-- **Uniqueness of finite invariant measures.** Two left-invariant measures on an
+@[to_additive /-- *Uniqueness of finite invariant measures.* Two left-invariant measures on an
 additive measurable group with the same finite total mass are equal. -/]
 theorem isMulLeftInvariant_eq_of_isFiniteMeasure (μ' μ : Measure G) [IsFiniteMeasure μ]
     [μ'.IsMulLeftInvariant] [μ.IsMulLeftInvariant] (h : μ' univ = μ univ) : μ' = μ := by
@@ -163,9 +178,9 @@ theorem isMulLeftInvariant_eq_of_isFiniteMeasure (μ' μ : Measure G) [IsFiniteM
   rw [measure_eq_div_smul μ' μ h0 (measure_ne_top μ univ), h, ENNReal.div_self h0
     (measure_ne_top μ univ), one_smul]
 
-/-- **Uniqueness of invariant probability measures.** Two left-invariant probability measures on
+/-- *Uniqueness of invariant probability measures.* Two left-invariant probability measures on
 a measurable group are equal. -/
-@[to_additive /-- **Uniqueness of invariant probability measures.** Two left-invariant probability
+@[to_additive /-- *Uniqueness of invariant probability measures.* Two left-invariant probability
 measures on an additive measurable group are equal. -/]
 theorem isMulLeftInvariant_eq_of_isProbabilityMeasure (μ' μ : Measure G) [IsProbabilityMeasure μ']
     [IsProbabilityMeasure μ] [μ'.IsMulLeftInvariant] [μ.IsMulLeftInvariant] : μ' = μ :=
@@ -190,16 +205,16 @@ end Group
 
 end Measure
 
-/-- **Homomorphisms preserve invariant probability measures.** A measurable surjective
-homomorphism from a monoid with a left-invariant probability measure `μ` onto a measurable group
-with a left-invariant probability measure `ν` carries `μ` to `ν`. Examples are quotient maps onto
-finite groups with their uniform measures, and automorphisms such as `x ↦ x ^ k` of a finite
-commutative group whose order is coprime to `k`. -/
-@[to_additive /-- **Homomorphisms preserve invariant probability measures.** A measurable
-surjective homomorphism from an additive monoid with a left-invariant probability measure `μ` onto
-an additive measurable group with a left-invariant probability measure `ν` carries `μ` to `ν`.
-Examples are quotient maps onto finite groups with their uniform measures, and automorphisms such
-as multiplication by a unit of `ZMod N`. -/]
+/-- *Homomorphisms preserve invariant probability measures.* A measurable surjective homomorphism
+from a monoid with a left-invariant probability measure {lean}`μ` onto a measurable group with a
+left-invariant probability measure {lean}`ν` carries {lean}`μ` to {lean}`ν`. Examples are quotient
+maps onto finite groups with their uniform measures, and automorphisms such as $`x \mapsto x^k` of a
+finite commutative group whose order is coprime to $`k`. -/
+@[to_additive /-- *Homomorphisms preserve invariant probability measures.* A measurable surjective
+homomorphism from an additive monoid with a left-invariant probability measure {lean}`μ` onto an
+additive measurable group with a left-invariant probability measure {lean}`ν` carries {lean}`μ` to
+{lean}`ν`. Examples are quotient maps onto finite groups with their uniform measures, and
+automorphisms such as multiplication by a unit of {forward_lean}`ZMod N`. -/]
 theorem _root_.MonoidHom.measurePreserving_of_isProbabilityMeasure {G H : Type*} [Monoid G]
     [MeasurableSpace G] [MeasurableMul G] [Group H] [MeasurableSpace H] [MeasurableMul₂ H]
     [MeasurableInv H] {μ : Measure G} [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant]
@@ -220,12 +235,12 @@ variable {G H : Type*} [Monoid G] [MeasurableSpace G] [MeasurableMul G]
   (μ : Measure G) (ν : Measure H) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   [μ.IsMulRightInvariant] [ν.IsMulRightInvariant]
 
-/-- A measurable surjective homomorphism `f : G → H` onto a compact group carries a
-right-invariant probability measure `μ` of `G` to the right-invariant probability measure `ν` of
-`H`. -/
-@[to_additive /-- A measurable surjective additive homomorphism `f : G → H` onto a compact
-additive group carries a right-invariant probability measure `μ` of `G` to the right-invariant
-probability measure `ν` of `H`. -/]
+/-- A measurable surjective homomorphism $`f : G \to H` onto a compact group carries a
+right-invariant probability measure {lean}`μ` of {lean}`G` to the right-invariant probability
+measure {lean}`ν` of {lean}`H`. -/
+@[to_additive /-- A measurable surjective additive homomorphism $`f : G \to H` onto a compact
+additive group carries a right-invariant probability measure {lean}`μ` of {lean}`G` to the
+right-invariant probability measure {lean}`ν` of {lean}`H`. -/]
 theorem map_eq_of_isMulRightInvariant (f : G →* H) (hf : Measurable f)
     (hsurj : Surjective f) : μ.map f = ν := by
   -- The image of the right-invariant `μ` under the surjective `f` is right invariant.
@@ -238,13 +253,15 @@ theorem map_eq_of_isMulRightInvariant (f : G →* H) (hf : Measurable f)
   rw [← (μ.map f).inv_inv, ← ν.inv_inv,
     isMulLeftInvariant_eq_of_measure_univ_eq (μ.map f).inv ν.inv (by simp)]
 
-/-- **Means along a measurable surjective homomorphism**: for right-invariant probability measures
-`μ` on `G` and `ν` on a compact group `H` and a measurable surjective homomorphism `f : G → H`,
-`∫ F (f x) dμ(x) = ∫ F dν` for every `F` that is a.e. strongly measurable for `ν`. -/
-@[to_additive /-- **Means along a measurable surjective additive homomorphism**: for right-invariant
-probability measures `μ` on `G` and `ν` on a compact additive group `H` and a measurable
-surjective additive homomorphism `f : G → H`, `∫ F (f x) dμ(x) = ∫ F dν` for every `F` that is a.e.
-strongly measurable for `ν`. -/]
+/-- *Means along a measurable surjective homomorphism*: for right-invariant probability measures
+{lean}`μ` on {lean}`G` and {lean}`ν` on a compact group {lean}`H` and a measurable surjective
+homomorphism $`f : G \to H`, $`\int F(f(x)) \, d\mu(x) = \int F \, d\nu` for every {lean}`F` that is
+a.e. strongly measurable for {lean}`ν`. -/
+@[to_additive /-- *Means along a measurable surjective additive homomorphism*: for right-invariant
+probability measures {lean}`μ` on {lean}`G` and {lean}`ν` on a compact additive group {lean}`H` and
+a measurable surjective additive homomorphism $`f : G \to H`,
+$`\int F(f(x)) \, d\mu(x) = \int F \, d\nu` for every {lean}`F` that is a.e. strongly measurable for
+{lean}`ν`. -/]
 theorem integral_comp_eq_of_isMulRightInvariant {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (f : G →* H) (hf : Measurable f) (hsurj : Surjective f) {F : H → E}
     (hF : AEStronglyMeasurable F ν) : ∫ x, F (f x) ∂μ = ∫ y, F y ∂ν := by
@@ -259,10 +276,10 @@ section DivisionLaw
 
 variable {G : Type*} [DivInvMonoid G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]
 
-/-- **The law of a quotient of independent variables.** If `x` and `y` are independent with laws
-`μ` and `ν`, then `x / y` has law `μ ∗ₘ ν.inv`. -/
-@[to_additive /-- **The law of a difference of independent variables.** If `x` and `y` are
-independent with laws `μ` and `ν`, then `x - y` has law `μ ∗ ν.neg`. -/]
+/-- *The law of a quotient of independent variables.* If $`x` and $`y` are independent with laws
+{lean}`μ` and {lean}`ν`, then $`x / y` has law {lean}`μ ∗ₘ ν.inv`. -/
+@[to_additive /-- *The law of a difference of independent variables.* If $`x` and $`y` are
+independent with laws {lean}`μ` and {lean}`ν`, then $`x - y` has law {lean}`μ ∗ ν.neg`. -/]
 theorem Measure.mconv_inv_eq_map_div (μ ν : Measure G) [SFinite ν] :
     μ ∗ₘ ν.inv = (μ.prod ν).map (fun p ↦ p.1 / p.2) := by
   have h : μ.prod (ν.map Inv.inv) = (μ.prod ν).map (Prod.map id Inv.inv) := by
@@ -270,12 +287,13 @@ theorem Measure.mconv_inv_eq_map_div (μ ν : Measure G) [SFinite ν] :
   rw [mconv, Measure.inv, h, map_map measurable_mul (measurable_id.prodMap measurable_inv)]
   simp [comp_def, div_eq_mul_inv]
 
-/-- **The law of a coordinatewise quotient of independent product samples.** If `x` and `y` are
-independent samples of the finite product measures `Measure.pi μ` and `Measure.pi ν`, then the
-coordinatewise quotient `x / y` has law `Measure.pi fun i ↦ μ i ∗ₘ (ν i).inv`. -/
-@[to_additive /-- **The law of a coordinatewise difference of independent product samples.** If `x`
-and `y` are independent samples of the finite product measures `Measure.pi μ` and `Measure.pi ν`,
-then the coordinatewise difference `x - y` has law `Measure.pi fun i ↦ μ i ∗ (ν i).neg`. -/]
+/-- *The law of a coordinatewise quotient of independent product samples.* If $`x` and $`y` are
+independent samples of the finite product measures {lean}`Measure.pi μ` and {lean}`Measure.pi ν`,
+then the coordinatewise quotient $`x / y` has law {lean}`Measure.pi fun i ↦ μ i ∗ₘ (ν i).inv`. -/
+@[to_additive /-- *The law of a coordinatewise difference of independent product samples.* If $`x`
+and $`y` are independent samples of the finite product measures {lean}`Measure.pi μ` and
+{lean}`Measure.pi ν`, then the coordinatewise difference $`x - y` has law
+{lean}`Measure.pi fun i ↦ μ i ∗ (ν i).neg`. -/]
 theorem Measure.pi_mconv_inv_eq_map_div {ι : Type*} [Fintype ι] (μ ν : ι → Measure G)
     [∀ i, IsFiniteMeasure (μ i)] [∀ i, IsFiniteMeasure (ν i)] :
     Measure.pi (fun i ↦ μ i ∗ₘ (ν i).inv) =
@@ -291,13 +309,14 @@ theorem Measure.pi_mconv_inv_eq_map_div {ι : Type*} [Fintype ι] (μ ν : ι �
     pi_map_pi (f := fun _ (q : G × G) ↦ q.1 / q.2) fun _ ↦ by fun_prop]
   simp_rw [Measure.mconv_inv_eq_map_div]
 
-/-- **Change of variables to a base point and coordinatewise quotients.** Let `μ` be a
-right-invariant measure on `G`, and `y⁰`, `y¹` independent samples of the products of the
-finite measures `ν₀ i` and `ν₁ i` on `ι → G`. For every measurable `g : (ι → G) → G`, the map
-`(x, y⁰, y¹) ↦ (x * g y⁰, y¹ / y⁰)` carries `μ ⊗ (Measure.pi ν₀ ⊗ Measure.pi ν₁)` to
-`μ ⊗ Measure.pi fun i ↦ ν₁ i ∗ₘ (ν₀ i).inv`. -/
+/-- *Change of variables to a base point and coordinatewise quotients.* Let {lean}`μ` be a
+right-invariant measure on {lean}`G`, and $`y^0`, $`y^1` independent samples of the products of the
+finite measures $`\nu_0 i` and $`\nu_1 i` on $`\iota \to G`. For every measurable
+$`g : (\iota \to G) \to G`, the map $`(x, y^0, y^1) \mapsto (x \cdot g(y^0), y^1 / y^0)` carries
+$`\mu \otimes \left(\bigotimes_i \nu_0(i) \otimes \bigotimes_i \nu_1(i)\right)` to
+$`\mu \otimes \bigotimes_i (\nu_1(i) \ast \nu_0(i)^{-1})`. -/
 @[to_additive measurePreserving_add_comp_prod_sub
-/-- **Change of variables to a base point and coordinatewise differences.** Let `μ`
+/-- *Change of variables to a base point and coordinatewise differences.* Let `μ`
 be a right-invariant measure on `G`, and `y⁰`, `y¹` independent samples of the products of the
 finite measures `ν₀ i` and `ν₁ i` on `ι → G`. For every measurable `g : (ι → G) → G`, the map
 `(x, y⁰, y¹) ↦ (x + g y⁰, y¹ - y⁰)` carries `μ ⊗ (Measure.pi ν₀ ⊗ Measure.pi ν₁)` to

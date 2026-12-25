@@ -16,44 +16,52 @@ public import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of continuous functions on a compact space
 
-Throughout, `X` is a compact space whose measurable sets include the open sets
-(`OpensMeasurableSpace X`). On such a space, every continuous function is integrable against a
-finite measure (`Continuous.integrable_of_compactSpace`, `ContinuousMap.integrable`), as is its
-product with an integrable function against any measure
-(`MeasureTheory.Integrable.mul_continuous_of_compactSpace`). When the finite measure is positive on
-nonempty open sets, a continuous `u` with `∫ ⟪u, u⟫ dμ = 0` vanishes
-(`Continuous.eq_zero_of_integral_inner_self_eq_zero`), and a pointwise bound
-`u + v ≤ C (p + q)` between continuous real functions integrates to the same bound on integrals
-(`TauCeti.integral_add_integral_le_mul_of_forall_le`). Integration against a finite
-measure is Lipschitz, hence continuous, in the integrand for the sup norm on `C(X, E)`
-(`MeasureTheory.Measure.lipschitzWith_integral_continuousMap`,
-`TauCeti.continuous_integral_continuousMap`). This is what lets an identity between integrals
-pass from a dense subset of `C(X, E)` to all of it. Consequently, integrating a jointly continuous
-function of a parameter and of `x ∈ X` gives a continuous function of the parameter
-(`TauCeti.continuous_parametric_integral_of_compactSpace`).
+Throughout, $`X` is a compact space whose measurable sets include the open sets
+({name}`OpensMeasurableSpace` of $`X`). On such a space, every continuous function is integrable
+against a finite measure ({forward}`Continuous.integrable_of_compactSpace`,
+{forward}`ContinuousMap.integrable`), as is its product with an integrable function against any
+measure ({forward}`MeasureTheory.Integrable.mul_continuous_of_compactSpace`). When the finite
+measure is positive on nonempty open sets, a continuous $`u` with
+$`\int \langle u, u \rangle \, d\mu = 0` vanishes
+({forward}`Continuous.eq_zero_of_integral_inner_self_eq_zero`), and a pointwise bound
+$`u + v \le C (p + q)` between continuous real functions integrates to the same bound on integrals
+({forward}`TauCeti.integral_add_integral_le_mul_of_forall_le`). Integration against a finite measure
+is Lipschitz, hence continuous, in the integrand for the sup norm on $`C(X, E)`
+({forward}`MeasureTheory.Measure.lipschitzWith_integral_continuousMap`,
+{forward}`TauCeti.continuous_integral_continuousMap`). This is what lets an identity between
+integrals pass from a dense subset of $`C(X, E)` to all of it. Consequently, integrating a jointly
+continuous function of a parameter and of $`x \in X` gives a continuous function of the parameter
+({forward}`TauCeti.continuous_parametric_integral_of_compactSpace`).
 
-For `𝕜 = ℝ` or `ℂ`, integration against a finite measure is a positive linear functional on
-`C(X, 𝕜)` (`ContinuousMap.integralPositiveLinearMap`), the compact-space, `𝕜`-valued counterpart of
-Mathlib's `CompactlySupportedContinuousMap.integralPositiveLinearMap`. For `𝕜 = ℂ` it is a positive
-functional on the commutative C⋆-algebra `C(X, ℂ)`, and a state when the measure is a probability
-measure. In particular, integration against a probability measure concentrated on a compact set `K`
-is a state on `C(K, 𝕜)` (`ContinuousMap.integralPositiveLinearMap_comap_subtypeVal_one`).
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, integration against a finite measure is a positive
+linear functional on $`C(X, \mathbb{k})` ({forward}`ContinuousMap.integralPositiveLinearMap`), the
+compact-space, $`\mathbb{k}`-valued counterpart of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.CompactlySupported")}`CompactlySupportedContinuousMap.integralPositiveLinearMap`.
+For $`\mathbb{k} = \mathbb{C}` it is a positive functional on the commutative C⋆-algebra
+$`C(X, \mathbb{C})`, and a state when the measure is a probability measure. In particular,
+integration against a probability measure concentrated on a compact set $`K` is a state on
+$`C(K, \mathbb{k})` ({forward}`ContinuousMap.integralPositiveLinearMap_comap_subtypeVal_one`).
 
-A `𝕜`-linear functional on `C(X, 𝕜)` that agrees with integration on real functions agrees with it
-everywhere (`LinearMap.apply_eq_integral_of_forall_realToRCLike`), since every `f : C(X, 𝕜)` is
-`re f + i im f`. This turns a Riesz–Markov–Kakutani measure of a real positive functional into a
-representation of its complexification.
+A $`\mathbb{k}`-linear functional on $`C(X, \mathbb{k})` that agrees with integration on real
+functions agrees with it everywhere ({forward}`LinearMap.apply_eq_integral_of_forall_realToRCLike`),
+since every $`f : C(X, \mathbb{k})` is $`\operatorname{re} f + i \operatorname{im} f`. This turns a
+Riesz–Markov–Kakutani measure of a real positive functional into a representation of its
+complexification.
 
-More generally, pairing `f : C(X, E)` through a continuous `𝕜`-bilinear map
-`B : E →L[𝕜] F →L[𝕜] G` with an `L¹` weight `g : X → F` produces an integrable integrand against
-any Borel-compatible measure `μ` (`ContinuousLinearMap.integrable_bilin_continuousMap_left`), and
-`f ↦ ∫ x, B (f x) (g x) ∂μ` defines a continuous `𝕜`-linear operator
-`ContinuousLinearMap.continuousMapIntegralCLM : C(X, E) →L[𝕜] G` of norm at most
-`‖B‖ * ∫ x, ‖g x‖ ∂μ`.
+More generally, pairing $`f : C(X, E)` through a continuous $`\mathbb{k}`-bilinear map
+$`B : E \to_{L[\mathbb{k}]} F \to_{L[\mathbb{k}]} G` with an $`L^1`
+weight $`g : X \to F` produces an integrable integrand against any Borel-compatible measure $`\mu`
+({forward}`ContinuousLinearMap.integrable_bilin_continuousMap_left`), and
+$`f \mapsto \int B(f(x))(g(x)) \, d\mu(x)` defines a continuous $`\mathbb{k}`-linear operator
+$`C(X, E) \to_{L[\mathbb{k}]} G` ({forward}`ContinuousLinearMap.continuousMapIntegralCLM`) of norm
+at most $`\|B\| \cdot \int \|g(x)\| \, d\mu(x)`.
 -/
 
 public section
@@ -83,8 +91,9 @@ theorem MeasureTheory.Integrable.mul_continuous_of_compactSpace {𝕜 : Type*} [
     Integrable (fun x ↦ φ x * f x) μ :=
   hφ.mul_of_top_left (hf.memLp_top_of_hasCompactSupport (.of_compactSpace _) μ)
 
-/-- On a compact space with a finite measure `μ` positive on nonempty open sets, a continuous
-function `u` with values in an inner product space and `∫ ⟪u, u⟫ dμ = 0` vanishes. -/
+/-- On a compact space with a finite measure {lean}`μ` positive on nonempty open sets, a continuous
+function {lean}`u` with values in an inner product space and
+$`\int \langle u, u \rangle \, d\mu = 0` vanishes. -/
 theorem Continuous.eq_zero_of_integral_inner_self_eq_zero {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {μ : Measure X} [IsFiniteMeasure μ]
     [μ.IsOpenPosMeasure] {u : X → E} (hu : Continuous u) (h : ∫ x, inner 𝕜 (u x) (u x) ∂μ = 0) :
@@ -96,9 +105,9 @@ theorem Continuous.eq_zero_of_integral_inner_self_eq_zero {𝕜 E : Type*} [RCLi
   exact ((hu.norm.pow 2).integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ := μ) (x := x)
     (.of_compactSpace _) (fun _ ↦ sq_nonneg _) (by simpa using hx)).ne' h
 
-/-- On a compact space, a pointwise bound `u + v ≤ C (p + q)` between continuous real functions
-integrates to `∫ u + ∫ v ≤ C (∫ p + ∫ q)` against a finite measure. This is how pointwise bounds on
-a value and on its derivative give a bound on squared `H¹` norms. -/
+/-- On a compact space, a pointwise bound $`u + v \le C (p + q)` between continuous real functions
+integrates to $`\int u + \int v \le C \left(\int p + \int q\right)` against a finite measure. This
+is how pointwise bounds on a value and on its derivative give a bound on squared $`H^1` norms. -/
 theorem TauCeti.integral_add_integral_le_mul_of_forall_le {μ : Measure X} [IsFiniteMeasure μ]
     {u v p q : X → ℝ} (hu : Continuous u) (hv : Continuous v) (hp : Continuous p)
     (hq : Continuous q) {C : ℝ} (h : ∀ x, u x + v x ≤ C * (p x + q x)) :
@@ -116,7 +125,7 @@ section integralPositiveLinearMap
 variable {𝕜 : Type*} [RCLike 𝕜] (μ : Measure X) [IsFiniteMeasure μ]
 
 /-- Integration against a finite measure on a compact space, as a positive linear functional on
-`C(X, 𝕜)`. -/
+$`C(X, \mathbb{k})`. -/
 noncomputable def ContinuousMap.integralPositiveLinearMap : C(X, 𝕜) →ₚ[𝕜] 𝕜 :=
   PositiveLinearMap.mk₀
     { toFun f := ∫ x, f x ∂μ
@@ -124,22 +133,22 @@ noncomputable def ContinuousMap.integralPositiveLinearMap : C(X, 𝕜) →ₚ[�
       map_smul' c f := integral_smul c f }
     fun _ hf ↦ integral_nonneg fun x ↦ hf x
 
-/-- `ContinuousMap.integralPositiveLinearMap μ` integrates against `μ`. -/
+/-- {lean}`ContinuousMap.integralPositiveLinearMap (𝕜 := 𝕜) μ` integrates against {lean}`μ`. -/
 @[simp]
 theorem ContinuousMap.integralPositiveLinearMap_apply (f : C(X, 𝕜)) :
     integralPositiveLinearMap μ f = ∫ x, f x ∂μ :=
   (rfl)
 
-/-- Integration against `μ` sends the constant function `1` to the total mass of `μ`, so it is a
-state exactly when `μ` is a probability measure. -/
+/-- Integration against {lean}`μ` sends the constant function $`1` to the total mass of {lean}`μ`,
+so it is a state exactly when {lean}`μ` is a probability measure. -/
 theorem ContinuousMap.integralPositiveLinearMap_one :
     integralPositiveLinearMap μ (1 : C(X, 𝕜)) = (μ.real univ : 𝕜) := by
   simp [integral_const, RCLike.real_smul_eq_coe_mul]
 
 end integralPositiveLinearMap
 
-/-- Integration against a probability measure `μ` on a Hausdorff space concentrated on a compact
-set `K` is a state on `C(K, 𝕜)`. -/
+/-- Integration against a probability measure {lean}`μ` on a Hausdorff space concentrated on a
+compact set {lean}`K` is a state on $`C(K, \mathbb{k})`. -/
 theorem ContinuousMap.integralPositiveLinearMap_comap_subtypeVal_one {X 𝕜 : Type*}
     [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X] [RCLike 𝕜]
     {K : Set X} [CompactSpace K] {μ : Measure X} [IsProbabilityMeasure μ] (hμ : μ Kᶜ = 0) :
@@ -149,8 +158,9 @@ theorem ContinuousMap.integralPositiveLinearMap_comap_subtypeVal_one {X 𝕜 : T
     (MeasurableEmbedding.subtypeVal hK).comap_apply]
   simp [(prob_compl_eq_zero_iff hK).1 hμ]
 
-/-- On a compact space, a `𝕜`-linear functional `φ` on `C(X, 𝕜)` that agrees with integration
-against a finite measure `μ` on real functions is integration against `μ`. -/
+/-- On a compact space, a {lean}`𝕜`-linear functional {lean}`φ` on $`C(X, \mathbb{k})` that agrees
+with integration against a finite measure {lean}`μ` on real functions is integration against
+{lean}`μ`. -/
 theorem LinearMap.apply_eq_integral_of_forall_realToRCLike {𝕜 : Type*} [RCLike 𝕜]
     (φ : C(X, 𝕜) →ₗ[𝕜] 𝕜) {μ : Measure X} [IsFiniteMeasure μ]
     (h : ∀ g : C(X, ℝ), φ (g.realToRCLike 𝕜) = ((∫ x, g x ∂μ : ℝ) : 𝕜)) (f : C(X, 𝕜)) :
@@ -170,8 +180,8 @@ section LipschitzIntegral
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- On a compact space whose measurable sets include the open sets, integration against a finite
-measure `μ` is Lipschitz in the integrand, with constant the total mass of `μ`, for the sup norm
-on `C(X, E)`. -/
+measure {lean}`μ` is Lipschitz in the integrand, with constant the total mass of {lean}`μ`, for the
+sup norm on $`C(X, E)`. -/
 theorem MeasureTheory.Measure.lipschitzWith_integral_continuousMap (μ : Measure X)
     [IsFiniteMeasure μ] : LipschitzWith (μ univ).toNNReal fun f : C(X, E) ↦ ∫ x, f x ∂μ :=
   LipschitzWith.of_dist_le_mul fun f g ↦ by
@@ -181,15 +191,15 @@ theorem MeasureTheory.Measure.lipschitzWith_integral_continuousMap (μ : Measure
 
 /-- On a compact space whose measurable sets include the open sets, integration against a finite
 measure is a continuous function of the integrand for the topology of uniform convergence on
-`C(X, E)`. -/
+$`C(X, E)`. -/
 @[fun_prop]
 theorem TauCeti.continuous_integral_continuousMap {μ : Measure X} [IsFiniteMeasure μ] :
     Continuous fun f : C(X, E) ↦ ∫ x, f x ∂μ :=
   μ.lipschitzWith_integral_continuousMap.continuous
 
-/-- Integrating a jointly continuous function `f y x` in `x` against a finite measure on a compact
-space gives a continuous function of the parameter `y`: `y ↦ f y` is continuous for the sup norm,
-and so is integration. -/
+/-- Integrating a jointly continuous function $`f(y, x)` in $`x` against a finite measure on a
+compact space gives a continuous function of the parameter $`y`: $`y \mapsto f y` is continuous for
+the sup norm, and so is integration. -/
 theorem TauCeti.continuous_parametric_integral_of_compactSpace {Y : Type*} [TopologicalSpace Y]
     (μ : Measure X) [IsFiniteMeasure μ] {f : Y → X → E} (hf : Continuous (Function.uncurry f)) :
     Continuous fun y ↦ ∫ x, f y x ∂μ :=
@@ -229,23 +239,25 @@ section IntegralCLM
 
 variable [NormedSpace ℝ G] [SMulCommClass ℝ 𝕜 G]
 
-/-- Weighted Bochner integration `f ↦ ∫ x, B (f x) (g x) ∂μ` on a compact space as a continuous
-`𝕜`-linear map `C(X, E) →L[𝕜] G`. For an incomplete codomain `G`, Mathlib defines the Bochner
-integral to be zero, so this operator is zero as well. -/
+/-- Weighted Bochner integration $`f \mapsto \int B(f(x))(g(x)) \, d\mu(x)` on a compact space as a
+continuous {lean}`𝕜`-linear map {lean}`C(X, E) →L[𝕜] G`. For an incomplete codomain {lean}`G`,
+Mathlib defines the Bochner integral to be zero, so this operator is zero as well. -/
 noncomputable def continuousMapIntegralCLM (B : E →L[𝕜] F →L[𝕜] G) {g : X → F}
     (hg : Integrable g μ) : C(X, E) →L[𝕜] G :=
   B.integralBilinCLM (ContinuousMap.evalCLM 𝕜)
     (fun f ↦ f.norm_coe_le_norm)
     (fun f ↦ f.continuous.aestronglyMeasurable_of_compactSpace) hg
 
-/-- Applying `B.continuousMapIntegralCLM hg` to `f` evaluates `∫ x, B (f x) (g x) ∂μ`. -/
+/-- Applying {lean}`B.continuousMapIntegralCLM hg` to {lean}`f` evaluates
+{lean}`∫ x, B (f x) (g x) ∂μ`. -/
 @[simp]
 theorem continuousMapIntegralCLM_apply (B : E →L[𝕜] F →L[𝕜] G) {g : X → F}
     (hg : Integrable g μ) (f : C(X, E)) :
     B.continuousMapIntegralCLM hg f = ∫ x, B (f x) (g x) ∂μ := by
   exact B.integralBilinCLM_apply (ContinuousMap.evalCLM 𝕜) _ _ hg f
 
-/-- The operator norm of `B.continuousMapIntegralCLM hg` is bounded by `‖B‖ * ∫ x, ‖g x‖ ∂μ`. -/
+/-- The operator norm of {lean}`B.continuousMapIntegralCLM hg` is bounded by
+{lean}`‖B‖ * ∫ x, ‖g x‖ ∂μ`. -/
 theorem norm_continuousMapIntegralCLM_le (B : E →L[𝕜] F →L[𝕜] G) {g : X → F}
     (hg : Integrable g μ) :
     ‖B.continuousMapIntegralCLM hg‖ ≤ ‖B‖ * ∫ x, ‖g x‖ ∂μ :=

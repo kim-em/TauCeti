@@ -10,26 +10,32 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import TauCeti.GroupTheory.QuotientGroup.LiftPeriodic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Quotient
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Push-forward measures on a quotient group
 
-Let `N` be a normal subgroup of a group `G` and give `G ⧸ N` the quotient σ-algebra. The
-projection `G → G ⧸ N` is a group homomorphism, so it carries left invariant and right invariant
-measures on `G` to measures on `G ⧸ N` with the same invariance. This gives the invariance of the
-Haar measure of a quotient such as `PSL(2, ℝ) = SL(2, ℝ) ⧸ {±1}`. For any subgroup `s`, the
-function on `G ⧸ s` induced by a measurable function invariant under `s` is measurable, and it is
-strongly measurable when the function is.
+Let $`N` be a normal subgroup of a group $`G` and give $`G / N` the quotient σ-algebra. The
+projection $`G \to G / N` is a group homomorphism, so it carries left invariant and right invariant
+measures on $`G` to measures on $`G / N` with the same invariance. This gives the invariance of the
+Haar measure of a quotient such as
+$`\operatorname{PSL}(2, \mathbb{R}) = \operatorname{SL}(2, \mathbb{R}) / \{\pm 1\}`. For any
+subgroup $`s`, the function on $`G / s` induced by a measurable function invariant under $`s` is
+measurable, and it is strongly measurable when the function is.
 
 ## Main results
 
-* `QuotientGroup.instMeasurableMul`, `QuotientGroup.instMeasurableInv`: multiplication by a
-  constant on either side and inversion are measurable on `G ⧸ N`.
-* `QuotientGroup.isMulLeftInvariant_map_mk`, `QuotientGroup.isMulRightInvariant_map_mk`: the
-  push-forward of an invariant measure is invariant.
-* `QuotientGroup.measurable_liftPeriodic`, `QuotientGroup.stronglyMeasurable_liftPeriodic`: the
-  function induced on `G ⧸ s` by a (strongly) measurable function invariant under right
-  multiplication by `s` is (strongly) measurable.
+* {forward}`QuotientGroup.instMeasurableMul`, {forward}`QuotientGroup.instMeasurableInv`:
+  multiplication by a constant on either side and inversion are measurable on $`G / N`.
+* {forward}`QuotientGroup.isMulLeftInvariant_map_mk`,
+  {forward}`QuotientGroup.isMulRightInvariant_map_mk`: the push-forward of an invariant measure is
+  invariant.
+* {forward}`QuotientGroup.measurable_liftPeriodic`,
+  {forward}`QuotientGroup.stronglyMeasurable_liftPeriodic`: the function induced on $`G / s` by a
+  (strongly) measurable function invariant under right multiplication by $`s` is (strongly)
+  measurable.
 -/
 
 public section
@@ -40,8 +46,8 @@ variable {G : Type*} [Group G] [MeasurableSpace G]
 
 namespace QuotientGroup
 
-/-- On the quotient of a group by a normal subgroup, with the quotient σ-algebra, multiplication
-by a constant on either side is measurable: it lifts to multiplication by a constant on `G`. -/
+/-- On the quotient of a group by a normal subgroup, with the quotient σ-algebra, multiplication by
+a constant on either side is measurable: it lifts to multiplication by a constant on {lean}`G`. -/
 @[to_additive /-- On the quotient of an additive group by a normal subgroup, with the quotient
 σ-algebra, addition of a constant on either side is measurable. -/]
 instance instMeasurableMul [MeasurableMul G] (N : Subgroup G) [N.Normal] :
@@ -58,7 +64,7 @@ instance instMeasurableMul [MeasurableMul G] (N : Subgroup G) [N.Normal] :
       (measurable_coe (S := N)).comp (measurable_mul_const g)
 
 /-- On the quotient of a group by a normal subgroup, with the quotient σ-algebra, inversion is
-measurable: it lifts to inversion on `G`. -/
+measurable: it lifts to inversion on {lean}`G`. -/
 @[to_additive /-- On the quotient of an additive group by a normal subgroup, with the quotient
 σ-algebra, negation is measurable. -/]
 instance instMeasurableInv [MeasurableInv G] (N : Subgroup G) [N.Normal] :
@@ -68,19 +74,19 @@ instance instMeasurableInv [MeasurableInv G] (N : Subgroup G) [N.Normal] :
     simpa only [Function.comp_def, mk_inv] using
       (measurable_coe (S := N)).comp (measurable_inv (G := G))
 
-/-- The function on `G ⧸ s` induced by a measurable function invariant under right multiplication
-by `s` is measurable. -/
-@[to_additive /-- The function on `G ⧸ s` induced by a measurable `s`-periodic function is
+/-- The function on $`G / s` induced by a measurable function invariant under right multiplication
+by {lean}`s` is measurable. -/
+@[to_additive /-- The function on $`G / s` induced by a measurable {lean}`s`-periodic function is
 measurable. -/]
 theorem measurable_liftPeriodic {α : Type*} [MeasurableSpace α] (s : Subgroup G) {g : G → α}
     (hg : ∀ a, ∀ v ∈ s, g (a * v) = g a) (hm : Measurable g) :
     Measurable (liftPeriodic s g hg) :=
   measurable_from_quotient.2 <| by rwa [liftPeriodic_comp_mk]
 
-/-- The function on `G ⧸ s` induced by a strongly measurable function invariant under right
-multiplication by `s` is strongly measurable. -/
-@[to_additive /-- The function on `G ⧸ s` induced by a strongly measurable `s`-periodic function
-is strongly measurable. -/]
+/-- The function on $`G / s` induced by a strongly measurable function invariant under right
+multiplication by {lean}`s` is strongly measurable. -/
+@[to_additive /-- The function on $`G / s` induced by a strongly measurable {lean}`s`-periodic
+function is strongly measurable. -/]
 theorem stronglyMeasurable_liftPeriodic {F : Type*} [TopologicalSpace F]
     [TopologicalSpace.PseudoMetrizableSpace F]
     (s : Subgroup G) {g : G → F} (hg : ∀ a, ∀ v ∈ s, g (a * v) = g a)
@@ -89,15 +95,15 @@ theorem stronglyMeasurable_liftPeriodic {F : Type*} [TopologicalSpace F]
 
 variable (N : Subgroup G) [N.Normal] (μ : Measure G)
 
-/-- The push-forward to `G ⧸ N` of a left invariant measure is left invariant. -/
-@[to_additive /-- The push-forward to `G ⧸ N` of an additive left invariant measure is additive
+/-- The push-forward to $`G / N` of a left invariant measure is left invariant. -/
+@[to_additive /-- The push-forward to $`G / N` of an additive left invariant measure is additive
 left invariant. -/]
 theorem isMulLeftInvariant_map_mk [MeasurableMul G] [μ.IsMulLeftInvariant] :
     (μ.map (mk : G → G ⧸ N)).IsMulLeftInvariant :=
   isMulLeftInvariant_map (mk' N).toMulHom measurable_coe mk_surjective
 
-/-- The push-forward to `G ⧸ N` of a right invariant measure is right invariant. -/
-@[to_additive /-- The push-forward to `G ⧸ N` of an additive right invariant measure is additive
+/-- The push-forward to $`G / N` of a right invariant measure is right invariant. -/
+@[to_additive /-- The push-forward to $`G / N` of an additive right invariant measure is additive
 right invariant. -/]
 theorem isMulRightInvariant_map_mk [MeasurableMul G] [μ.IsMulRightInvariant] :
     (μ.map (mk : G → G ⧸ N)).IsMulRightInvariant :=

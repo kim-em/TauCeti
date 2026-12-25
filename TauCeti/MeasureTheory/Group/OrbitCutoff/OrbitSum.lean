@@ -6,35 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unfolding sums over orbits
 
-Let a discrete subgroup `Γ` of a second countable locally compact group `G` act on a countable set
-`Y`, and let `k_y` (`y ∈ Y`) be measurable functions on `G` with `k_{γ • y} (γ x) = k_y (x)`. The
-integral over `Γ \ G` of the sum of the `k_z` over the orbit of `y` is the integral of `k_y` over
-`Γ_y \ G`, where `Γ_y` is the stabiliser of `y`
-(`Subgroup.integral_tsum_orbit_eq_integral_stabilizer`). The hypothesis is that the sum of the
-norms `‖k_z‖` over the orbit has finite integral over `Γ \ G`, or equivalently that `k_y` is
-integrable over `Γ_y \ G`; integrability over `Γ \ G` of the sum of the `k_z` themselves does not
-suffice, since it allows cancellation. This is the unfolding of Poincaré-type series.
+Let a discrete subgroup $`\Gamma` of a second countable locally compact group $`G` act on a
+countable set $`Y`, and let $`k_y` ($`y \in Y`) be measurable functions on $`G` with
+$`k_{\gamma \cdot y} (\gamma x) = k_y (x)`. The integral over $`\Gamma \backslash G` of the sum of
+the $`k_z` over the orbit of $`y` is the integral of $`k_y` over $`\Gamma_y \backslash G`, where
+$`\Gamma_y` is the stabiliser of $`y`
+({forward}`Subgroup.integral_tsum_orbit_eq_integral_stabilizer`). The hypothesis is that the sum of
+the norms $`\|k_z\|` over the orbit has finite integral over $`\Gamma \backslash G`, or equivalently
+that $`k_y` is integrable over $`\Gamma_y \backslash G`; integrability over $`\Gamma \backslash G`
+of the sum of the $`k_z` themselves does not suffice, since it allows cancellation. This is the
+unfolding of Poincaré-type series.
 
-More generally, if `C ⊂ Y` is a block, in the sense that `γ` carries a point of `C` into `C`
-exactly when `γ` lies in a subgroup `S ⊂ Γ`, and `∑_{y ∈ D} ‖k_y‖` has finite integral over
-`Γ \ G`, or equivalently `∑_{y ∈ C} ‖k_y‖` has finite integral over `S \ G`, then the integral
-over `Γ \ G` of the sum over the union `D` of the translates of `C` is the integral over `S \ G` of
-the sum over `C` (`Subgroup.integral_tsum_block`).
+More generally, if $`C \subset Y` is a block, in the sense that $`\gamma` carries a point of $`C`
+into $`C` exactly when $`\gamma` lies in a subgroup $`S \subset \Gamma`, and
+$`\sum_{y \in D} \|k_y\|` has finite integral over $`\Gamma \backslash G`, or equivalently
+$`\sum_{y \in C} \|k_y\|` has finite integral over $`S \backslash G`, then the integral over
+$`\Gamma \backslash G` of the sum over the union $`D` of the translates of $`C` is the integral over
+$`S \backslash G` of the sum over $`C` ({forward}`Subgroup.integral_tsum_block`).
 
-Integrals over `Γ \ G` are integrals against `Γ.cutoffMeasure μ`
-(`TauCeti/MeasureTheory/Group/OrbitCutoff/Basic.lean`).
+Integrals over $`\Gamma \backslash G` are integrals against
+$`\operatorname{cutoffMeasure}(\Gamma, \mu)`
+({module}`TauCeti.MeasureTheory.Group.OrbitCutoff.Basic`).
 
 ## References
 
 The statements and proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache
-2.0, Copyright 2026 Anthropic PBC), `src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean`
-(`New.tsum_cutoff_smul_mem_block`, `New.lintegral_tsum_block`,
-`New.integral_tsum_eq_integral_tsum_block`, `New.tsum_integral_eq_integral_tsum_block`,
-`New.integral_tsum_block`, `New.integral_tsum_orbit_eq_integral_stabilizer`).
+2.0, Copyright 2026 Anthropic PBC),
+[src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean)
+(the source's lemma on the cutoff sum over translates landing in a block, the source's
+lower-integral unfolding over a block, the source's lemma equating the integrals of the sums over
+the union and over a block, the source's lemma exchanging sum and integral for the unfolding over a
+block, the source's integral unfolding over a block, the source's unfolding over an orbit to the
+stabiliser).
 -/
 
 public section
@@ -48,9 +58,10 @@ namespace Subgroup
 variable {G Y : Type*} [Group G] {Γ S : Subgroup G} [MulAction Γ Y] {C D : Set Y}
 
 open scoped Classical in
-/-- Let `γ ∈ Γ` carry a point of `C` into `C` exactly when `γ ∈ S`, and let `D` be the union of the
-translates of `C`. If the values of `β` along each `S`-orbit in `G` sum to one, then the sum of
-`β (γ x)` over the `γ` that carry `y` into `C` is `1` if `y ∈ D` and `0` otherwise. -/
+/-- Let $`\gamma \in \Gamma` carry a point of {lean}`C` into {lean}`C` exactly when $`\gamma \in S`,
+and let {lean}`D` be the union of the translates of {lean}`C`. If the values of {lean}`β` along each
+{lean}`S`-orbit in {lean}`G` sum to one, then the sum of $`\beta(\gamma x)` over the $`\gamma` that
+carry {lean}`y` into {lean}`C` is $`1` if $`y \in D` and $`0` otherwise. -/
 private theorem tsum_ite_smul_mem_eq (hS : S ≤ Γ) (hC : ∀ γ : Γ, ∀ y ∈ C, γ • y ∈ C ↔ ↑γ ∈ S)
     (hD : ∀ y, y ∈ D ↔ ∃ γ : Γ, γ • y ∈ C) {β : G → ℝ≥0∞} (hβ : ∀ x, ∑' s : S, β (s * x) = 1)
     (y : Y) (x : G) :
@@ -75,10 +86,11 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G] [DiscreteTopology Γ]
   [Countable Y] {μ : Measure G} [μ.IsHaarMeasure]
 
-/-- **Unfolding over a block, for nonnegative functions.** Let `γ ∈ Γ` carry a point of `C ⊂ Y`
-into `C` exactly when `γ ∈ S ⊂ Γ`, and let `D` be the union of the translates of `C`. For
-measurable `g_y ≥ 0` with `g_{γ • y} (γ x) = g_y (x)`,
-`∫_{Γ\G} ∑_{y ∈ D} g_y = ∫_{S\G} ∑_{y ∈ C} g_y`. -/
+/-- *Unfolding over a block, for nonnegative functions.* Let $`\gamma \in \Gamma` carry a point of
+$`C \subset Y` into {lean}`C` exactly when $`\gamma \in S \subset \Gamma`, and let {lean}`D` be the
+union of the translates of {lean}`C`. For measurable $`g_y \ge 0` with
+$`g_{\gamma \cdot y} (\gamma x) = g_y (x)`,
+$`\int_{\Gamma\backslash G} \sum_{y \in D} g_y = \int_{S\backslash G} \sum_{y \in C} g_y`. -/
 theorem lintegral_tsum_block (hS : S ≤ Γ) (hC : ∀ γ : Γ, ∀ y ∈ C, γ • y ∈ C ↔ ↑γ ∈ S)
     (hD : ∀ y, y ∈ D ↔ ∃ γ : Γ, γ • y ∈ C) {g : Y → G → ℝ≥0∞} (hg : ∀ y, Measurable (g y))
     (hg_inv : ∀ (γ : Γ) y x, g (γ • y) (γ * x) = g y x) :
@@ -118,12 +130,14 @@ theorem lintegral_tsum_block (hS : S ≤ Γ) (hC : ∀ γ : Γ, ∀ y ∈ C, γ 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace E]
   [BorelSpace E] [SecondCountableTopology E]
 
-/-- **Unfolding over a block.** Let `γ ∈ Γ` carry a point of `C ⊂ Y` into `C` exactly when
-`γ ∈ S ⊂ Γ`, let `D` be the union of the translates of `C`, and let the `k_y` be measurable with
-`k_{γ • y} (γ x) = k_y (x)`. If `∑_{y ∈ D} ‖k_y‖` has finite integral over `Γ \ G`, or
-`∑_{y ∈ C} ‖k_y‖` has finite integral over `S \ G`, then both have, `∑_{y ∈ D} k_y` is integrable
-over `Γ \ G`, `∑_{y ∈ C} k_y` is integrable over `S \ G`, and
-`∫_{Γ\G} ∑_{y ∈ D} k_y = ∫_{S\G} ∑_{y ∈ C} k_y`. -/
+/-- *Unfolding over a block.* Let $`\gamma \in \Gamma` carry a point of $`C \subset Y` into
+{lean}`C` exactly when $`\gamma \in S \subset \Gamma`, let {lean}`D` be the union of the translates
+of {lean}`C`, and let the $`k_y` be measurable with $`k_{\gamma \cdot y} (\gamma x) = k_y (x)`. If
+$`\sum_{y \in D} \|k_y\|` has finite integral over $`\Gamma \backslash G`, or
+$`\sum_{y \in C} \|k_y\|` has finite integral over $`S \backslash G`, then both have,
+$`\sum_{y \in D} k_y` is integrable over $`\Gamma \backslash G`, $`\sum_{y \in C} k_y` is integrable
+over $`S \backslash G`, and
+$`\int_{\Gamma\backslash G} \sum_{y \in D} k_y = \int_{S\backslash G} \sum_{y \in C} k_y`. -/
 theorem integral_tsum_block (hS : S ≤ Γ) (hC : ∀ γ : Γ, ∀ y ∈ C, γ • y ∈ C ↔ ↑γ ∈ S)
     (hD : ∀ y, y ∈ D ↔ ∃ γ : Γ, γ • y ∈ C) {k : Y → G → E} (hk : ∀ y, Measurable (k y))
     (hk_inv : ∀ (γ : Γ) y x, k (γ • y) (γ * x) = k y x)
@@ -167,11 +181,12 @@ theorem integral_tsum_block (hS : S ≤ Γ) (hC : ∀ γ : Γ, ∀ y ∈ C, γ �
       _ = ∫ x, ∑' y : C, k y x ∂S.cutoffMeasure μ :=
         integral_prod_count_eq_integral_tsum (k := fun (y : C) x ↦ k y x) hC_int
 
-/-- **Unfolding over an orbit.** Let the `k_y` be measurable with `k_{γ • y} (γ x) = k_y (x)`, and
-let `Γ_y` be the stabiliser of `y`, as a subgroup of `G`. If the sum of `‖k_z‖` over the orbit of
-`y` has finite integral over `Γ \ G`, or `k_y` is integrable over `Γ_y \ G`, then both hold, the
-sum of the `k_z` over the orbit is integrable over `Γ \ G`, and
-`∫_{Γ\G} ∑_{z ∈ Γ y} k_z = ∫_{Γ_y\G} k_y`. -/
+/-- *Unfolding over an orbit.* Let the $`k_y` be measurable with
+$`k_{\gamma \cdot y} (\gamma x) = k_y (x)`, and let $`\Gamma_y` be the stabiliser of {lean}`y`, as a
+subgroup of {lean}`G`. If the sum of $`\|k_z\|` over the orbit of {lean}`y` has finite integral over
+$`\Gamma \backslash G`, or $`k_y` is integrable over $`\Gamma_y \backslash G`, then both hold, the
+sum of the $`k_z` over the orbit is integrable over $`\Gamma \backslash G`, and
+$`\int_{\Gamma\backslash G} \sum_{z \in \Gamma y} k_z = \int_{\Gamma_y\backslash G} k_y`. -/
 theorem integral_tsum_orbit_eq_integral_stabilizer {k : Y → G → E} (hk : ∀ y, Measurable (k y))
     (hk_inv : ∀ (γ : Γ) y x, k (γ • y) (γ * x) = k y x) {y : Y}
     (h_fin : ∫⁻ x, ∑' z : orbit Γ y, ‖k z x‖ₑ ∂Γ.cutoffMeasure μ < ∞ ∨

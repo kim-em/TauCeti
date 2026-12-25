@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The average of an indicator
 
-The average over a set `t` of the norm of the indicator of a measurable set `s`, with value `1`,
-is the proportion `μ (s ∩ t) / μ t` of `t` that `s` covers. No assumption is made on `t`: when
-`μ t` is `0` or `∞` both sides follow the conventions of `ENNReal` division.
+The average over a set $`t` of the norm of the indicator of a measurable set $`s`, with value $`1`,
+is the proportion $`\mu (s \cap t) / \mu t` of $`t` that $`s` covers. No assumption is made on $`t`:
+when $`\mu t` is $`0` or $`\infty` both sides follow the conventions of {name}`ENNReal` division.
 
 ## Main results
 
-* `TauCeti.setLAverage_enorm_indicator_one`: `⨍⁻_t ‖1_s‖ₑ ∂μ = μ (s ∩ t) / μ t`.
+* {forward}`TauCeti.setLAverage_enorm_indicator_one`:
+  $`{-}\!\!\!\!\!\!\int^{-}_t \|1_s\|_e \, \partial\mu = \mu(s \cap t) / \mu(t)`.
 -/
 
 public section
@@ -25,8 +29,8 @@ namespace TauCeti
 
 open MeasureTheory
 
-/-- The average over a set `t` of the norm of the indicator of a measurable set `s` is the
-proportion of `t` that `s` covers. -/
+/-- The average over a set {lean}`t` of the norm of the indicator of a measurable set {lean}`s` is
+the proportion of {lean}`t` that {lean}`s` covers. -/
 theorem setLAverage_enorm_indicator_one {X G : Type*} [MeasurableSpace X]
     [SeminormedAddCommGroup G] [One G] [NormOneClass G] {μ : Measure X} {s : Set X}
     (hs : MeasurableSet s) (t : Set X) :

@@ -10,26 +10,31 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's lemma: antitone weights preserve integral comparisons on initial intervals
 
-Let `φ, ψ : ℝ → ℝ≥0∞` satisfy `∫_{(0, t]} φ ≤ ∫_{(0, t]} ψ` for every `t > 0`, and let `w` be
-antitone on `(0, ∞)`. Then `∫_{(0, ∞)} w φ ≤ ∫_{(0, ∞)} w ψ`
-(`TauCeti.setLIntegral_Ioi_mul_le_of_antitoneOn`). Neither `φ` nor `ψ` needs to be monotone.
+Let $`\varphi, \psi : \mathbb{R} \to \mathbb{R}\ge0\infty` satisfy
+$`\int_{(0, t]} \varphi \le \int_{(0, t]} \psi` for every $`t > 0`, and let $`w` be antitone on
+$`(0, \infty)`. Then $`\int_{(0, \infty)} w \varphi \le \int_{(0, \infty)} w \psi`
+({forward}`TauCeti.setLIntegral_Ioi_mul_le_of_antitoneOn`). Neither $`\varphi` nor $`\psi` needs to
+be monotone.
 
 This is how comparisons of integrated decreasing rearrangements `∫₀ᵗ f*` pass to weighted
-integrals of `f*`. For instance, the subadditivity `∫₀ᵗ (f + g)* ≤ ∫₀ᵗ f* + ∫₀ᵗ g*` together with
-the antitone weight `t ^ (1 / p - 1)`, `p ≥ 1`, gives the triangle inequality for the Lorentz
-gauge `‖·‖_{p, 1}`.
+integrals of $`f^*`. For instance, the subadditivity `∫₀ᵗ (f + g)* ≤ ∫₀ᵗ f* + ∫₀ᵗ g*` together with
+the antitone weight $`t^{1 / p - 1}`, $`p \ge 1`, gives the triangle inequality for the Lorentz
+gauge $`\|\cdot\|_{p, 1}`.
 
-The proof writes `w` as the integral of its superlevel sets (the layer-cake formula). Each
-superlevel set of `w` in `(0, ∞)` is an initial segment of `(0, ∞)`, which agrees almost
-everywhere with an interval `(0, t]` or is all of `(0, ∞)`.
+The proof writes $`w` as the integral of its superlevel sets (the layer-cake formula). Each
+superlevel set of $`w` in $`(0, \infty)` is an initial segment of $`(0, \infty)`, which agrees
+almost everywhere with an interval $`(0, t]` or is all of $`(0, \infty)`.
 
 ## References
 
-* C. Bennett and R. Sharpley, *Interpolation of Operators*, Academic Press, 1988, Chapter 2,
+* C. Bennett and R. Sharpley, _Interpolation of Operators_, Academic Press, 1988, Chapter 2,
   Proposition 3.6.
 -/
 
@@ -40,8 +45,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The comparison `∫_{(0, t]} φ ≤ ∫_{(0, t]} ψ` for all `t > 0` passes to every initial segment
-`I` of `(0, ∞)`. -/
+/-- The comparison $`\int_{(0, t]} \varphi \le \int_{(0, t]} \psi` for all $`t > 0` passes to every
+initial segment {lean}`I` of $`(0, \infty)`. -/
 private theorem setLIntegral_le_of_isInitialSegment {φ ψ : ℝ → ℝ≥0∞} {I : Set ℝ}
     (h : ∀ t, 0 < t → ∫⁻ s in Ioc 0 t, φ s ≤ ∫⁻ s in Ioc 0 t, ψ s) (hI0 : I ⊆ Ioi 0)
     (hI : ∀ x ∈ I, ∀ y, 0 < y → y ≤ x → y ∈ I) :
@@ -75,8 +80,9 @@ private theorem setLIntegral_le_of_isInitialSegment {φ ψ : ℝ → ℝ≥0∞}
     rw [hI_eq, setLIntegral_iUnion_of_directed _ hdir, setLIntegral_iUnion_of_directed _ hdir]
     exact iSup_mono fun n ↦ h _ (by positivity)
 
-/-- **Hardy's lemma.** If `∫_{(0, t]} φ ≤ ∫_{(0, t]} ψ` for every `t > 0` and the weight `w` is
-antitone on `(0, ∞)`, then `∫_{(0, ∞)} w φ ≤ ∫_{(0, ∞)} w ψ`. -/
+/-- *Hardy's lemma.* If $`\int_{(0, t]} \varphi \le \int_{(0, t]} \psi` for every $`t > 0` and the
+weight {lean}`w` is antitone on $`(0, \infty)`, then
+$`\int_{(0, \infty)} w \varphi \le \int_{(0, \infty)} w \psi`. -/
 theorem setLIntegral_Ioi_mul_le_of_antitoneOn {φ ψ w : ℝ → ℝ≥0∞}
     (hφ : AEMeasurable φ (volume.restrict (Ioi 0))) (hψ : AEMeasurable ψ (volume.restrict (Ioi 0)))
     (hw : AntitoneOn w (Ioi 0))

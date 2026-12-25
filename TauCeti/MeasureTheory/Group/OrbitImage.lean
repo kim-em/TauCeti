@@ -7,12 +7,14 @@ module
 
 public import Mathlib.MeasureTheory.Group.LIntegral
 
+set_option doc.verso true
+
 /-!
 # Measures of images under injective orbit maps
 
 For a measure-preserving action with an open orbit map, we compare
 the volumes of two injective charts. We integrate the volume of the
-orbit image of `U ∩ (g * ·) ⁻¹' W` over the translation parameter `g`.
+orbit image of $`U \cap (g \cdot -)^{-1}(W)` over the translation parameter $`g`.
 -/
 
 public section
@@ -31,9 +33,9 @@ variable {G X : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (μ : Measure X) [SFinite μ]
   {U W : Set G}
 
-/-- For an open map `f` injective on `U`, integrate the volume of
-`f '' (U ∩ (g * ·) ⁻¹' W)` against a right invariant measure. The result is
-the product of the volumes of `W` and `f '' U`. -/
+/-- For an open map {lean}`f` injective on {lean}`U`, integrate the volume of
+$`f(U \cap (g \cdot -)^{-1}(W))` against a right invariant measure. The result is
+the product of the volumes of {lean}`W` and $`f '' U`. -/
 theorem lintegral_measure_image_inter_preimage_mul_left (f : G → X)
     (ho : IsOpenMap f) (hU : IsOpen U) (hW : IsOpen W) (hi : InjOn f U) :
     (∫⁻ g, μ (f '' (U ∩ (g * ·) ⁻¹' W)) ∂m) = m W * μ (f '' U) := by
@@ -101,9 +103,9 @@ theorem mul_measure_image_smul_eq_mul_measure_image (x : X)
   rw [← he, ← image_smul, image_image, image_image]
   simp only [mul_smul]
 
-/-- Let `m` be invariant under right translations and inversion. Suppose that the orbit map
-at `x` is open and that `y` lies in its orbit. If both orbit maps are injective on an open set
-`U` of positive finite `m`-measure, the images of `U` have equal measure. -/
+/-- Let {lean}`m` be invariant under right translations and inversion. Suppose that the orbit map at
+{lean}`x` is open and that {lean}`y` lies in its orbit. If both orbit maps are injective on an open
+set {lean}`U` of positive finite {lean}`m`-measure, the images of {lean}`U` have equal measure. -/
 theorem measure_image_smul_eq_of_injOn {x y : X}
     (ho : IsOpenMap (fun g : G ↦ g • x)) (hyx : y ∈ MulAction.orbit G x) (hU : IsOpen U)
     (h0 : m U ≠ 0) (ht : m U ≠ ∞)

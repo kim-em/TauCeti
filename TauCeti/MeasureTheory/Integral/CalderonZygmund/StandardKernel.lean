@@ -7,56 +7,68 @@ module
 
 public import TauCeti.MeasureTheory.Integral.CalderonZygmund.WeakType
 public import TauCeti.MeasureTheory.Integral.DistRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard Calderón–Zygmund kernels satisfy Hörmander's condition
 
-The Calderón–Zygmund theorem (`ContinuousLinearMap.mul_volume_lt_enorm_le_of_hormander`) asks of
-the kernel `K` of a singular integral operator only **Hörmander's condition**
+The Calderón–Zygmund theorem ({name}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_hormander`) asks
+of the kernel $`K` of a singular integral operator only *Hörmander's condition*
 
-`∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ B` for all `y`, `y'`.
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le B` for all
+$`y`, $`y'`.
 
 The kernels met in practice (the Hilbert and Riesz transforms, the second derivatives of the
-Newtonian kernel) are instead known to satisfy the pointwise **standard smoothness estimate**
+Newtonian kernel) are instead known to satisfy the pointwise *standard smoothness estimate*
 
-`‖K x y - K x y'‖ ≤ C dist y y' ^ δ / dist x y' ^ (n + δ)` whenever `dist x y' > 2 dist y y'`,
+$`\|K x y - K x y'\| \le C \operatorname{dist} y y'^{\delta} / \operatorname{dist} x y'^{n + \delta}`
+whenever $`\operatorname{dist} x y' > 2 \operatorname{dist} y y'`,
 
-for some `δ > 0`. This file shows that the pointwise estimate implies Hörmander's condition with
-`B = C A 2ⁿ / (2^δ - 1)`, in any metric measure space whose balls satisfy the growth bound
-`μ (closedBall y r) ≤ A rⁿ` (`TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow`). The
-exponent `n` need not be an integer. On `ℝⁿ = ι → ℝ` with Lebesgue measure, where closed balls
-are cubes of volume `(2r)ⁿ`, this gives `B = 4ⁿ C / (2^δ - 1)`
-(`TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow_pi`), and so the Calderón–Zygmund
-theorem for operators with a standard kernel: they are of weak type `(1, 1)` as soon as they are
-bounded on `L²` (`ContinuousLinearMap.mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`). The same
-bound is the hypothesis of the strong type `(p, p)` theorem for `1 < p < 2`
-(`ContinuousLinearMap.eLpNorm_le_of_hormander`).
+for some $`\delta > 0`. This file shows that the pointwise estimate implies Hörmander's condition
+with $`B = C A 2^n / (2^{\delta} - 1)`, in any metric measure space whose balls satisfy the growth
+bound $`\mu(\operatorname{closedBall}(y, r)) \le A(r^n)`
+({forward}`TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow`). The exponent $`n` need not
+be an integer. On $`\mathbb{R}^n = \iota \to \mathbb{R}` with Lebesgue measure, where closed balls
+are cubes of volume $`(2r)^n`, this gives $`B = 4^n C / (2^{\delta} - 1)`
+({forward}`TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow_pi`), and so the
+Calderón–Zygmund theorem for operators with a standard kernel: they are of weak type $`(1, 1)` as
+soon as they are bounded on $`L^2`
+({forward}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`). The same bound is
+the hypothesis of the strong type $`(p, p)` theorem for $`1 < p < 2`
+({name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.StrongType")}`ContinuousLinearMap.eLpNorm_le_of_hormander`).
 
 The proof integrates the pointwise estimate against the tail bound
-`∫_{dist x y' > R} dist x y' ^ (-s) dx ≤ A 2ⁿ R ^ (n - s) / (1 - 2 ^ (n - s))` for `s > n`
-(`TauCeti.setLIntegral_ofReal_dist_rpow_neg_le`). Taking `R = 2 dist y y'` and `s = n + δ` gives
-Hörmander's condition, with a bound independent of `y` and `y'`.
+$`\int_{\operatorname{dist} x y' > R} \operatorname{dist} x y'^{-s} dx \le A 2^n R^{n - s} / (1 - 2^{n - s})`
+for $`s > n` ({name}`TauCeti.setLIntegral_ofReal_dist_rpow_neg_le`). Taking
+$`R = 2 \operatorname{dist} y y'` and $`s = n + \delta` gives Hörmander's condition, with a bound
+independent of $`y` and $`y'`.
 
-The smoothness estimate is sometimes only available when `dist x y' > c dist y y'` for some
-`c > 2`, for instance after comparing two equivalent distances. Together with the **size
-estimate** `‖K x y‖ ≤ C₀ dist x y ^ (-n)` it then holds with the factor `2` and a larger constant
-(`TauCeti.norm_sub_le_mul_rpow_of_norm_le_mul_rpow`), since for
-`2 dist y y' < dist x y' ≤ c dist y y'` both terms are bounded by the size estimate.
+The smoothness estimate is sometimes only available when
+$`\operatorname{dist} x y' > c \operatorname{dist} y y'` for some $`c > 2`, for instance after
+comparing two equivalent distances. Together with the *size estimate*
+$`\|K x y\| \le C_0 \operatorname{dist} x y^{-n}` it then holds with the factor $`2` and a larger
+constant ({forward}`TauCeti.norm_sub_le_mul_rpow_of_norm_le_mul_rpow`), since for
+$`2 \operatorname{dist} y y' < \operatorname{dist} x y' \le c \operatorname{dist} y y'` both terms
+are bounded by the size estimate.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow`: the standard smoothness estimate
-  implies Hörmander's condition.
-* `TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow_pi`: the same on `ℝⁿ`.
-* `TauCeti.norm_sub_le_mul_rpow_of_norm_le_mul_rpow`: the size estimate lowers the factor in the
-  smoothness estimate to `2`.
-* `ContinuousLinearMap.mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`: an operator bounded on
-  `L²(ℝⁿ)` with a kernel satisfying the standard smoothness estimate is of weak type `(1, 1)`.
+* {forward}`TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow`: the standard smoothness
+  estimate implies Hörmander's condition.
+* {forward}`TauCeti.setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow_pi`: the same on
+  $`\mathbb{R}^n`.
+* {forward}`TauCeti.norm_sub_le_mul_rpow_of_norm_le_mul_rpow`: the size estimate lowers the factor
+  in the smoothness estimate to $`2`.
+* {forward}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow`: an operator bounded
+  on $`L^2(\mathbb{R}^n)` with a kernel satisfying the standard smoothness estimate is of weak type
+  $`(1, 1)`.
 
 ## References
 
-* E. Stein, *Harmonic Analysis*, Chapter I, §6.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.3.
+* E. Stein, _Harmonic Analysis_, Chapter I, §6.
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.3.
 -/
 
 public section
@@ -70,14 +82,16 @@ section Size
 
 variable {X G : Type*} [PseudoMetricSpace X] [SeminormedAddGroup G]
 
-/-- **The size estimate lowers the factor in the smoothness estimate.** Let `K` satisfy the size
-estimate `‖K x y‖ ≤ C₀ dist x y ^ (-n)` with `0 ≤ n` and, for some `c ≥ 2` and some `δ` with
-`0 ≤ n + δ`, the smoothness estimate
+/-- *The size estimate lowers the factor in the smoothness estimate.* Let {lean}`K` satisfy the size
+estimate $`\|K x y\| \le C_0 \operatorname{dist} x y^{-n}` with $`0 \le n` and, for some $`c \ge 2`
+and some {lean}`δ` with $`0 \le n + \delta`, the smoothness estimate
 
-`‖K x y - K x y'‖ ≤ C dist y y' ^ δ dist x y' ^ (-(n + δ))` whenever `dist x y' > c dist y y'`.
+$`\|K x y - K x y'\| \le C \operatorname{dist} y y'^{\delta} \operatorname{dist} x y'^{-(n + \delta)}`
+whenever $`\operatorname{dist} x y' > c \operatorname{dist} y y'`.
 
-Then the smoothness estimate holds whenever `dist x y' > 2 dist y y'`, with the constant
-`C + 2 C₀ c ^ (n + δ)`. -/
+Then the smoothness estimate holds whenever
+$`\operatorname{dist} x y' > 2 \operatorname{dist} y y'`, with the constant
+$`C + 2 C_0 c^{n + \delta}`. -/
 theorem norm_sub_le_mul_rpow_of_norm_le_mul_rpow {K : X → X → G} {n δ : ℝ} (hn : 0 ≤ n)
     (hnδ : 0 ≤ n + δ) {c C₀ C : ℝ≥0} (hc : 2 ≤ c)
     (hsize : ∀ x y, 0 < dist x y → ‖K x y‖ ≤ C₀ * dist x y ^ (-n))
@@ -131,13 +145,16 @@ section Metric
 variable {X G : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {μ : Measure X} [SeminormedAddGroup G]
 
-/-- **The standard smoothness estimate implies Hörmander's condition.** Let the closed balls
-about `y'` satisfy the growth bound `μ (closedBall y' r) ≤ A rⁿ`, and let `K` satisfy
-the standard smoothness estimate with exponent `δ > 0`,
+/-- *The standard smoothness estimate implies Hörmander's condition.* Let the closed balls about
+{lean}`y'` satisfy the growth bound $`\mu(\operatorname{closedBall}(y', r)) \le A(r^n)`, and let
+{lean}`K` satisfy the standard smoothness estimate with exponent $`\delta > 0`,
 
-`‖K x y - K x y'‖ ≤ C dist y y' ^ δ dist x y' ^ (-(n + δ))` whenever `dist x y' > 2 dist y y'`.
+$`\|K x y - K x y'\| \le C \operatorname{dist} y y'^{\delta} \operatorname{dist} x y'^{-(n + \delta)}`
+whenever $`\operatorname{dist} x y' > 2 \operatorname{dist} y y'`.
 
-Then `∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ C A 2ⁿ / (2^δ - 1)`. -/
+Then
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le C A 2^n / (2^{\delta} - 1)`.
+-/
 theorem setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow {K : X → X → G} {y y' : X}
     {A : ℝ≥0∞} {n : ℝ} (hμ : ∀ r, 0 < r → μ (closedBall y' r) ≤ A * ENNReal.ofReal (r ^ n))
     {C : ℝ≥0} {δ : ℝ} (hδ : 0 < δ)
@@ -195,12 +212,15 @@ section Pi
 
 variable {ι G : Type*} [Fintype ι] [SeminormedAddGroup G]
 
-/-- **The standard smoothness estimate implies Hörmander's condition** on `ℝⁿ = ι → ℝ`, with the
-sup norm and Lebesgue measure. If `δ > 0` and
+/-- *The standard smoothness estimate implies Hörmander's condition* on
+$`\mathbb{R}^n = \iota \to \mathbb{R}`, with the sup norm and Lebesgue measure. If $`\delta > 0` and
 
-`‖K x y - K x y'‖ ≤ C dist y y' ^ δ dist x y' ^ (-(n + δ))` whenever `dist x y' > 2 dist y y'`,
+$`\|K x y - K x y'\| \le C \operatorname{dist} y y'^{\delta} \operatorname{dist} x y'^{-(n + \delta)}`
+whenever $`\operatorname{dist} x y' > 2 \operatorname{dist} y y'`,
 
-then `∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ 4ⁿ C / (2^δ - 1)`. -/
+then
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le 4^n C / (2^{\delta} - 1)`.
+-/
 theorem setLIntegral_enorm_sub_le_of_norm_sub_le_mul_rpow_pi {K : (ι → ℝ) → (ι → ℝ) → G}
     {y y' : ι → ℝ} {C : ℝ≥0} {δ : ℝ} (hδ : 0 < δ)
     (hK : ∀ x, 2 * dist y y' < dist x y' →
@@ -232,16 +252,18 @@ open scoped ENNReal NNReal
 variable {ι : Type*} [Fintype ι] {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The Calderón–Zygmund theorem** for an operator with a standard kernel. Let `T` be a bounded
-linear operator on `L²(ℝⁿ)` such that `T b x = ∫ K x y (b y) dy` for almost every `x` off any
-closed ball outside which `b` vanishes, where for some `δ > 0` the kernel `K` satisfies the
-standard smoothness estimate
+/-- *The Calderón–Zygmund theorem* for an operator with a standard kernel. Let {lean}`T` be a
+bounded linear operator on $`L^2(\mathbb{R}^n)` such that $`T(b)(x) = \int K(x, y)(b(y)) \, dy` for
+almost every $`x` off any closed ball outside which $`b` vanishes, where for some $`\delta > 0` the
+kernel {lean}`K` satisfies the standard smoothness estimate
 
-`‖K x y - K x y'‖ ≤ C dist y y' ^ δ dist x y' ^ (-(n + δ))` whenever `dist x y' > 2 dist y y'`.
+$`\|K x y - K x y'\| \le C \operatorname{dist} y y'^{\delta} \operatorname{dist} x y'^{-(n + \delta)}`
+whenever $`\operatorname{dist} x y' > 2 \operatorname{dist} y y'`.
 
-Then for every `f ∈ L²` and every `t`,
+Then for every $`f \in L^2` and every {lean}`t`,
 
-`t · |{‖T f‖ > t}| ≤ (2ⁿ (4 ‖T‖² + 1) + 4 · 4ⁿ C / (2^δ - 1)) ‖f‖₁`. -/
+$`t \cdot |\{\|T f\| > t\}| \le (2^n (4 \|T\|^2 + 1) + 4 \cdot 4^n C / (2^{\delta} - 1)) \|f\|_1`.
+-/
 theorem mul_volume_lt_enorm_le_of_norm_sub_le_mul_rpow
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {K : (ι → ℝ) → (ι → ℝ) → E →L[ℝ] F} (hKm : StronglyMeasurable (Function.uncurry K))

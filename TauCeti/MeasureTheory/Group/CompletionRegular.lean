@@ -27,36 +27,38 @@ $`\mu`-null sets to second-countable metrizable quotients $`G / K` by closed com
 subgroups $`K`:
 
 1. *Quotient Borel sandwiching*: every countable family of $`\mu`-null-measurable sets
-   $`E i \subseteq G` is simultaneously sandwiched as `π ⁻¹' (A' i) ⊆ E i ⊆ π ⁻¹' (B' i)` for a
-   single closed compact normal subgroup $`K` with metrizable second-countable quotient $`G / K` and
-   sets $`A' i \subseteq B' i` in $`\operatorname{borel}(G / K)` satisfying
-   `μ (π ⁻¹' (B' i \ A' i)) = 0`.
+   $`E i \subseteq G` is simultaneously sandwiched as
+   $`\pi^{-1}(A'(i)) \subseteq E(i) \subseteq \pi^{-1}(B'(i))` for a single closed compact normal
+   subgroup $`K` with metrizable second-countable quotient $`G / K` and sets $`A' i \subseteq B' i`
+   in $`\operatorname{borel}(G / K)` satisfying $`\mu(\pi^{-1}(B'(i) \setminus A'(i))) = 0`.
 2. *Haar completion regularity* (Fremlin §443M): because $`\operatorname{borel}(G / K)` pulls back
-   into the Baire σ-algebra `TauCeti.baire G` ({name}`Continuous.comap_borel_le_baire`), every Borel
-   (or $`\mu`-null-measurable) set $`E \subseteq G` is sandwiched between two Baire sets whose
-   difference has $`\mu`-measure zero, and therefore differs from a Baire set by a subset of a Baire
-   $`\mu`-null set. Unlike `MeasureTheory.NullMeasurableSet.exists_baire_ae_eq`, this supplies a
-   Baire-measurable null envelope for the error and requires neither `[T2Space G]` nor
-   `[μ.OuterRegular]`.
-3. *Quotient factorization of `AEStronglyMeasurable` functions*: every $`\mu`-almost everywhere
-   strongly measurable function $`f : G \to \beta` into a metrizable space agrees outside
-   {forward_lean}`π ⁻¹' Z'` ($`Z' \in \operatorname{borel}(G / K)`, `μ (π ⁻¹' Z') = 0`) with
-   $`g \circ \pi` for a $`\operatorname{borel}(G / K)`-strongly measurable map
-   $`g : G / K \to \beta`, and is consequently `AEStronglyMeasurable` with respect to
-   `TauCeti.baire G`.
+   into the Baire σ-algebra {name}`TauCeti.baire` $`G` ({name}`Continuous.comap_borel_le_baire`),
+   every Borel (or $`\mu`-null-measurable) set $`E \subseteq G` is sandwiched between two Baire sets
+   whose difference has $`\mu`-measure zero, and therefore differs from a Baire set by a subset of a
+   Baire $`\mu`-null set. Unlike
+   {name (scope := "TauCeti.MeasureTheory.Constructions.Baire.Regular")}`MeasureTheory.NullMeasurableSet.exists_baire_ae_eq`,
+   this supplies a Baire-measurable null envelope for the error and requires neither {name}`T2Space`
+   on $`G` nor {name}`MeasureTheory.Measure.OuterRegular` for μ.
+3. *Quotient factorization of {name}`MeasureTheory.AEStronglyMeasurable` functions*: every
+   $`\mu`-almost everywhere strongly measurable function $`f : G \to \beta` into a metrizable space
+   agrees outside {forward_lean}`π ⁻¹' Z'` ($`Z' \in \operatorname{borel}(G / K)`,
+   $`\mu(\pi^{-1}(Z')) = 0`) with $`g \circ \pi` for a $`\operatorname{borel}(G / K)`-strongly
+   measurable map $`g : G / K \to \beta`, and is consequently
+   {name}`MeasureTheory.AEStronglyMeasurable` with respect to {name}`TauCeti.baire` $`G`.
 
 The key step is a right-$`K` saturation lemma for open sets: if $`U \subseteq G` is open and
-$`A' \subseteq G / K` is a Borel set with {forward_lean}`π ⁻¹' A' ⊆ U` and `μ (U \ π ⁻¹' A') = 0`,
-then for every $`k \in K` the right translate `((· * k⁻¹) ⁻¹' U) ∩ π ⁻¹' ((π '' U) \ A')` is
-contained in `(· * k⁻¹) ⁻¹' (U \ π ⁻¹' A')` and hence has $`\mu`-measure zero by right
+$`A' \subseteq G / K` is a Borel set with {forward_lean}`π ⁻¹' A' ⊆ U` and
+$`\mu(U \setminus \pi^{-1}(A')) = 0`, then for every $`k \in K` the right translate
+$`(\,\cdot\, k^{-1})^{-1}(U) \cap \pi^{-1}(\pi(U) \setminus A')` is contained in
+$`(\,\cdot\, k^{-1})^{-1}(U \setminus \pi^{-1}(A'))` and hence has $`\mu`-measure zero by right
 quasi-invariance of $`\mu`. Compact subsets of {forward_lean}`π ⁻¹' ((π '' U) \ A')` are covered by
 finitely many such translates and therefore have measure zero; inner regularity and σ-finiteness
-then yield `μ (π ⁻¹' ((π '' U) \ A')) = 0`.
+then yield $`\mu(\pi^{-1}(\pi(U) \setminus A')) = 0`.
 
 ## Main results
 
 * {forward}`TauCeti.exists_compact_normal_subgroup_forall_quotient_borel_sandwich`: simultaneous
-  quotient Borel sandwiching of a countable family of `NullMeasurableSet`s.
+  quotient Borel sandwiching of a countable family of {name}`MeasureTheory.NullMeasurableSet`s.
 * {forward}`MeasureTheory.NullMeasurableSet.exists_compact_normal_subgroup_quotient_borel_sandwich`
   and {forward}`MeasurableSet.exists_compact_normal_subgroup_quotient_borel_sandwich`: single-set
   quotient Borel sandwiching.
@@ -64,15 +66,16 @@ then yield `μ (π ⁻¹' ((π '' U) \ A')) = 0`.
   {forward}`MeasurableSet.exists_baire_sandwich`: Haar completion regularity in sandwich form.
 * {forward}`MeasureTheory.NullMeasurableSet.exists_baire_symmDiff_subset_null_of_isMulLeftInvariant`
   and {forward}`MeasurableSet.exists_baire_symmDiff_subset_null_of_isMulLeftInvariant`: Haar
-  completion regularity in symmetric-difference form (Fremlin §443M), without `T2Space G`; compare
-  `MeasureTheory.NullMeasurableSet.exists_baire_symmDiff_subset_null` for regular Haar measures on
-  locally compact Hausdorff groups.
+  completion regularity in symmetric-difference form (Fremlin §443M), without {name}`T2Space` on
+  $`G`; compare
+  {name (scope := "TauCeti.MeasureTheory.Constructions.Baire.Haar")}`MeasureTheory.NullMeasurableSet.exists_baire_symmDiff_subset_null`
+  for regular Haar measures on locally compact Hausdorff groups.
 * {forward}`MeasureTheory.AEStronglyMeasurable.exists_compact_normal_subgroup_quotient_eq_off_null`:
-  factorization of `AEStronglyMeasurable` functions outside a pullback Haar-null set through a
-  metrizable second-countable quotient $`G / K`.
+  factorization of {name}`MeasureTheory.AEStronglyMeasurable` functions outside a pullback Haar-null
+  set through a metrizable second-countable quotient $`G / K`.
 * {forward}`MeasureTheory.AEStronglyMeasurable.aestronglyMeasurable_baire`: every
-  `AEStronglyMeasurable` function into a metrizable space is a.e. strongly measurable with respect
-  to `TauCeti.baire G`.
+  {name}`MeasureTheory.AEStronglyMeasurable` function into a metrizable space is a.e. strongly
+  measurable with respect to {name}`TauCeti.baire` $`G`.
 
 ## References
 
@@ -92,7 +95,7 @@ namespace TauCeti
 section BorelHelpers
 
 /-- Construct a simple function on an abstract measurable space {lean}`Q` from a finite list of
-values `l : List β` and corresponding measurable sets {lean}`A : β → Set Q`. -/
+values $`l` of type {lean}`List β` and corresponding measurable sets {lean}`A : β → Set Q`. -/
 private noncomputable def liftSimpleList {Q β : Type*} [MeasurableSpace Q] (A : β → Set Q)
     (hA : ∀ b, MeasurableSet (A b)) (b₀ : β) : List β → SimpleFunc Q β
   | [] => SimpleFunc.const Q b₀
@@ -147,8 +150,8 @@ private theorem exists_stronglyMeasurable_of_quotient_fibers {Q G β : Type*}
     simpa [hs'_good hx] using hconv x hx
   exact tendsto_nhds_unique (htend (π x)) hc
 
-/-- Extend a family of sets indexed by {lean}`↥s.range` to all of {lean}`β` by `∅` outside
-{lean}`s.range`. -/
+/-- Extend a family of sets indexed by {lean}`↥s.range` to all of {lean}`β` by {lean}`(∅ : Set Q)`
+outside {lean}`s.range`. -/
 private noncomputable def extendSimpleRange {Q G β : Type*} [MeasurableSpace G] (s : SimpleFunc G β)
     (A : ↥s.range → Set Q) (b : β) : Set Q :=
   open Classical in if hb : b ∈ s.range then A ⟨b, hb⟩ else ∅
@@ -163,8 +166,8 @@ private theorem measurableSet_extendSimpleRange {Q G β : Type*} [mQ : Measurabl
   · exact hA ⟨b, hb⟩
   · exact .empty
 
-/-- Outside the quotient sandwich error sets `B b \ A b`, the lifted simple function built from
-{lean}`A` agrees with {lean}`s` along {lean}`π`. -/
+/-- Outside the quotient sandwich error sets $`B(b) \setminus A(b)`, the lifted simple function
+built from {lean}`A` agrees with {lean}`s` along {lean}`π`. -/
 private theorem liftSimpleList_apply_eq {Q G β : Type*} [mQ : MeasurableSpace Q]
     [MeasurableSpace G] (π : G → Q) (s : SimpleFunc G β) (b₀ : β) {A B : ↥s.range → Set Q}
     (hA : ∀ b, MeasurableSet (A b)) (hpreA : ∀ b, π ⁻¹' A b ⊆ s ⁻¹' {b.val})
@@ -183,8 +186,8 @@ private theorem liftSimpleList_apply_eq {Q G β : Type*} [mQ : MeasurableSpace Q
     exact (mem_singleton_iff.mp (hpreA ⟨b, hb_mem⟩ hπb)).symm
 
 /-- Assemble the quotient Borel null set $`Z'` collecting the upper sandwich of a null set
-{lean}`N₀` and the sandwich remainders `B' (Sum.inr i) \ A' (Sum.inr i)` of a countable family of
-fibers. -/
+{lean}`N₀` and the sandwich remainders
+$`B'(\operatorname{inr} i) \setminus A'(\operatorname{inr} i)` of a countable family of fibers. -/
 private theorem exists_quotient_null_error_set {Q G ι : Type*} [mQ : MeasurableSpace Q]
     [MeasurableSpace G] [Countable ι] {μ : Measure G} (π : G → Q) {N₀ : Set G}
     (hN₀ : μ N₀ = 0) {A' B' : Unit ⊕ ι → Set Q} (hA' : ∀ i, MeasurableSet (A' i))
@@ -220,8 +223,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {μ : Measure G} [μ.IsMulLeftInvariant] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
 /-- *Right-{lean}`K` saturation of null open remainders*: if {lean}`K` is a normal subgroup of
-{lean}`G`, $`U \subseteq G` is open, $`A' \subseteq G / K` is Borel, and `μ (U \ π ⁻¹' A') = 0`,
-then the saturated remainder {forward_lean}`π ⁻¹' ((π '' U) \ A')` also has {lean}`μ`-measure zero.
+{lean}`G`, $`U \subseteq G` is open, $`A' \subseteq G / K` is Borel, and
+$`\mu(U \setminus \pi^{-1}(A')) = 0`, then the saturated remainder
+{forward_lean}`π ⁻¹' ((π '' U) \ A')` also has {lean}`μ`-measure zero.
 -/
 private theorem measure_preimage_image_diff_eq_zero {K : Subgroup G} [K.Normal]
     {U : Set G} (hU : IsOpen U) {A' : Set (G ⧸ K)}
@@ -510,7 +514,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 /-- *Quotient Borel sandwiching* for a {lean}`μ`-null-measurable set {lean}`E` on a σ-compact
 locally compact group {lean}`G`: there exist a closed compact normal subgroup $`K` with metrizable
 second-countable quotient $`G / K` and Borel sets $`A' \subseteq B'` in $`G / K` such that
-`π ⁻¹' A' ⊆ E ⊆ π ⁻¹' B'` and `μ (π ⁻¹' (B' \ A')) = 0`. -/
+$`\pi^{-1}(A') \subseteq E \subseteq \pi^{-1}(B')` and $`\mu(\pi^{-1}(B' \setminus A')) = 0`. -/
 theorem NullMeasurableSet.exists_compact_normal_subgroup_quotient_borel_sandwich {E : Set G}
     (hE : NullMeasurableSet E μ) :
     ∃ (K : Subgroup G) (_ : K.Normal), IsCompact (K : Set G) ∧ IsClosed (K : Set G) ∧
@@ -539,7 +543,7 @@ theorem _root_.MeasurableSet.exists_compact_normal_subgroup_quotient_borel_sandw
 
 /-- *Haar completion regularity* (sandwich form): every {lean}`μ`-null-measurable set {lean}`E` on a
 σ-compact locally compact group {lean}`G` is sandwiched between two Baire sets
-$`A \subseteq E \subseteq B` in {lean}`TauCeti.baire G` with `μ (B \ A) = 0`. -/
+$`A \subseteq E \subseteq B` in {lean}`TauCeti.baire G` with $`\mu(B \setminus A) = 0`. -/
 theorem NullMeasurableSet.exists_baire_sandwich {E : Set G}
     (hE : NullMeasurableSet E μ) :
     ∃ A B : Set G, MeasurableSet[TauCeti.baire G] A ∧ MeasurableSet[TauCeti.baire G] B ∧
@@ -578,8 +582,8 @@ theorem _root_.MeasurableSet.exists_baire_symmDiff_subset_null_of_isMulLeftInvar
 
 /-- *Quotient factorization of {name}`AEStronglyMeasurable` functions*: every {lean}`μ`-a.e.
 strongly measurable function $`f : G \to \beta` into a metrizable space agrees outside
-{forward_lean}`π ⁻¹' Z'` ($`Z'` Borel in $`G / K` with `μ (π ⁻¹' Z') = 0`) with $`g \circ \pi` for a
-closed compact normal subgroup $`K` with metrizable second-countable quotient $`G / K` and a
+{forward_lean}`π ⁻¹' Z'` ($`Z'` Borel in $`G / K` with $`\mu(\pi^{-1}(Z')) = 0`) with $`g \circ \pi`
+for a closed compact normal subgroup $`K` with metrizable second-countable quotient $`G / K` and a
 $`\operatorname{borel}(G / K)`-strongly measurable function $`g : G / K \to \beta`. -/
 theorem AEStronglyMeasurable.exists_compact_normal_subgroup_quotient_eq_off_null {β : Type*}
     [TopologicalSpace β] [MetrizableSpace β] {f : G → β} (hf : AEStronglyMeasurable f μ) :

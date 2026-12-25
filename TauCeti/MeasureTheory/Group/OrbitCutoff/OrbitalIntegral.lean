@@ -11,33 +11,36 @@ public import TauCeti.MeasureTheory.Group.Conjugation
 public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Group.Arithmetic
 
+set_option doc.verso true
+
 /-!
 # Orbital integrals with centralizer Haar measure
 
-Let `H` be a closed subgroup centralizing `γ` in a locally compact group `G`. For Haar
-measures `μ` on `G` and `ν` on `H`, integration on the conjugacy class is defined by
-pushing the quotient measure on `H ∖ G` forward along `H x ↦ x⁻¹ γ x`. In particular,
-one may take `H` to be the points of the connected algebraic centralizer, even if the
+Let $`H` be a closed subgroup centralizing $`\gamma` in a locally compact group $`G`. For Haar
+measures $`\mu` on $`G` and $`\nu` on $`H`, integration on the conjugacy class is defined by pushing
+the quotient measure on $`H \setminus G` forward along $`H x \mapsto x^{-1} \gamma x`. In
+particular, one may take $`H` to be the points of the connected algebraic centralizer, even if the
 full centralizer contains further components.
 
-The quotient measure here is the projection of `ν.cutoffMeasure μ` to the right cosets.
-Suppose inversion on `H` and the action of `H` on `G` are measurable, both measures are
-s-finite, `ν` is inversion invariant and `μ` is `H`-invariant. Given an orbit cutoff for `ν`,
-`MeasureTheory.measurePreserving_cutoffMeasure` fixes the normalization by unfolding
-`ν.cutoffMeasure μ × ν` to `μ` along `(x, h) ↦ h • x`. For right Haar measure on a closed
-subgroup of a second countable locally compact Hausdorff group, such a cutoff exists by
-`MeasureTheory.Subgroup.hasOrbitCutoff_of_isClosed` in
-`TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete`.
+The quotient measure here is the projection of $`\operatorname{cutoffMeasure}_\nu(\mu)` to the right
+cosets. Suppose inversion on $`H` and the action of $`H` on $`G` are measurable, both measures are
+s-finite, $`\nu` is inversion invariant and $`\mu` is $`H`-invariant. Given an orbit cutoff for
+$`\nu`, {name}`MeasureTheory.measurePreserving_cutoffMeasure` fixes the normalization by unfolding
+the product of {name}`MeasureTheory.Measure.cutoffMeasure` of ν and μ with ν to $`\mu` along
+$`(x, h) \mapsto h \cdot x`. For right Haar measure on a closed subgroup of a second countable
+locally compact Hausdorff group, such a cutoff exists by
+{name (scope := "TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete")}`MeasureTheory.Subgroup.hasOrbitCutoff_of_isClosed`
+in {module -checked}`TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete`.
 
 With bi-invariant ambient Haar and unimodular centralizer Haar, the resulting orbital
 measure is invariant under conjugation. Scaling the centralizer Haar measure by a
 positive finite scalar scales the orbital measure by its inverse. Integrating against this
-measure gives the unweighted orbital integral. Its support in `G` is the closure of
+measure gives the unweighted orbital integral. Its support in $`G` is the closure of
 the conjugacy class.
 
 ## References
 
-* J. Arthur, *An introduction to the trace formula*, §18, pp. 102–104.
+* J. Arthur, _An introduction to the trace formula_, §18, pp. 102–104.
 -/
 
 public section
@@ -51,11 +54,12 @@ open _root_.Subgroup (conj_smul_eq_of_le_centralizer)
 
 variable {G : Type*} [Group G] {H : Subgroup G} {γ : G} [MeasurableSpace G]
 
-/-- The orbital measure for `γ` obtained from the quotient by `H`, with `μ` the ambient
-measure and `ν` the subgroup measure. The definition uses the chosen weight `ν.orbitCutoff`.
-Unfolding gives the normalization when `ν` admits an orbit cutoff, inversion on `H` and
-the action of `H` on `G` are measurable, both measures are s-finite, `ν` is inversion
-invariant and `μ` is `H`-invariant. -/
+/-- The orbital measure for {lean}`γ` obtained from the quotient by {lean}`H`, with {lean}`μ` the
+ambient measure and {lean}`ν` the subgroup measure. The definition uses the chosen weight
+{name}`MeasureTheory.Measure.orbitCutoff` of {lean}`ν`. Unfolding gives the normalization when
+{lean}`ν` admits an orbit cutoff, inversion on {lean}`H` and the action of {lean}`H` on {lean}`G`
+are measurable, both measures are s-finite, {lean}`ν` is inversion invariant and {lean}`μ` is
+{lean}`H`-invariant. -/
 noncomputable def orbitalMeasure (μ : Measure G) (ν : Measure H)
     (hH : H ≤ Subgroup.centralizer {γ}) : Measure G :=
   ((ν.cutoffMeasure μ).map (Quotient.mk (rightRel H))).map (H.conjugacyOrbitMap hH)
@@ -104,7 +108,8 @@ section MeasurableGroup
 variable [MeasurableMul₂ G] [MeasurableInv G] (μ : Measure G) (ν : Measure H)
   (hH : H ≤ Subgroup.centralizer {γ})
 
-/-- On representatives the orbital measure is the law of `x⁻¹ γ x` for the cutoff measure. -/
+/-- On representatives the orbital measure is the law of $`x^{-1} \gamma x` for the cutoff measure.
+-/
 theorem orbitalMeasure_eq_map :
     μ.orbitalMeasure ν hH = (ν.cutoffMeasure μ).map fun x : G ↦ x⁻¹ * γ * x := by
   rw [orbitalMeasure_def,
@@ -146,7 +151,7 @@ theorem orbitalMeasure_smul (c : ℝ≥0∞) :
 
 variable [SFinite μ] [SFinite ν] [ν.IsInvInvariant] [HasOrbitCutoff ν G]
 
-/-- Scaling the subgroup Haar by `c` scales orbital measure by `c⁻¹`. -/
+/-- Scaling the subgroup Haar by {lean}`c` scales orbital measure by $`c^{-1}`. -/
 @[simp]
 theorem orbitalMeasure_smul_subgroup [SMulInvariantMeasure H G μ] (c : ℝ≥0∞ˣ) :
     μ.orbitalMeasure ((c : ℝ≥0∞) • ν) hH = (↑c⁻¹ : ℝ≥0∞) • μ.orbitalMeasure ν hH := by
@@ -191,7 +196,7 @@ theorem orbitalMeasure_conj [μ.IsMulLeftInvariant] (y : G) :
 
 end MeasurableGroup
 
-/-- If the inversion-invariant subgroup measure admits an orbit cutoff and the `H`-invariant
+/-- If the inversion-invariant subgroup measure admits an orbit cutoff and the {lean}`H`-invariant
 ambient measure is positive on nonempty open sets, the orbital measure has support equal to
 the closure of the conjugacy class. -/
 theorem support_orbitalMeasure [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G]

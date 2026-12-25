@@ -11,6 +11,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Algebra.Order.Interval.Set.Group
 
+set_option doc.verso true
+
 /-!
 # Substitution by decreasing absolutely continuous parameters
 

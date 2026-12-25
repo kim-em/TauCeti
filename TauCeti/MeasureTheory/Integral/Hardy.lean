@@ -13,75 +13,88 @@ import TauCeti.MeasureTheory.Integral.SchurTest
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.Lebesgue.Cumulative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weighted Hardy inequalities on `(0, ∞)`
+# Weighted Hardy inequalities on $`(0, \infty)`
 
-For `θ > 0` and `1 ≤ q ≤ ∞`, the prefix and tail integration operators satisfy the weighted norm
-bounds with respect to the multiplicative Haar measure `dt / t` (`TauCeti.multHaar`):
+For $`\theta > 0` and $`1 \le q \le \infty`, the prefix and tail integration operators satisfy the
+weighted norm bounds with respect to the multiplicative Haar measure $`dt / t`
+({name}`TauCeti.multHaar`):
 
-* `‖t ↦ t ^ (-θ) ∫₀ᵗ ψ(s) ds / s‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ (-θ) ψ(s)‖_{L^q(ds / s)}`,
-* `‖t ↦ t ^ θ ∫_t^∞ ψ(s) ds / s‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ θ ψ(s)‖_{L^q(ds / s)}`.
+* $`\|t \mapsto t^{-\theta} \int_0^t \psi(s) ds / s\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{-\theta} \psi(s)\|_{L^q(ds / s)}`,
+* $`\|t \mapsto t^{\theta} \int_t^{\infty} \psi(s) ds / s\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{\theta} \psi(s)\|_{L^q(ds / s)}`.
 
-Substituting `ψ(s) = s φ(s)` turns the inner integrals into Lebesgue integrals on `(0, t]` and
-`[t, ∞)`:
+Substituting $`\psi(s) = s \varphi(s)` turns the inner integrals into Lebesgue integrals on
+$`(0, t]` and $`[t, \infty)`:
 
-* `‖t ↦ t ^ (-θ) ∫₀ᵗ φ(s) ds‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ (1 - θ) φ(s)‖_{L^q(ds / s)}`,
-* `‖t ↦ t ^ θ ∫_t^∞ φ(s) ds‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ (1 + θ) φ(s)‖_{L^q(ds / s)}`.
+* $`\|t \mapsto t^{-\theta} \int_0^t \varphi(s) ds\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{1 - \theta} \varphi(s)\|_{L^q(ds / s)}`,
+* $`\|t \mapsto t^{\theta} \int_t^{\infty} \varphi(s) ds\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{1 + \theta} \varphi(s)\|_{L^q(ds / s)}`.
 
-Both pairs follow uniformly across `1 ≤ q ≤ ∞` from Schur's test
-(`TauCeti.eLpNorm_lintegral_mul_le`) applied to `k(t, s) = 1_{0 < s ≤ t} (s / t) ^ θ` and its
-transpose on `multHaar`, whose row and column integrals against `dt / t` both equal `θ⁻¹`. In real
-interpolation, the prefix inequality bounds the `K`-method norm of `(L¹, L^∞)` by `‖·‖_{p, q}`
-(`1 / p = 1 - θ`), while both inequalities together underlie Holmstedt's reiteration estimates.
+Both pairs follow uniformly across $`1 \le q \le \infty` from Schur's test
+({name}`TauCeti.eLpNorm_lintegral_mul_le`) applied to $`k(t, s) = 1_{0 < s \le t} (s / t)^{\theta}`
+and its transpose on {forward_lean (ns := TauCeti)}`multHaar`, whose row and column integrals
+against $`dt / t` both equal $`\theta^{-1}`. In real interpolation, the prefix inequality bounds the
+$`K`-method norm of $`(L^1, L^{\infty})` by $`\|\cdot\|_{p, q}` ($`1 / p = 1 - \theta`), while both
+inequalities together underlie Holmstedt's reiteration estimates.
 
-For `p ≥ 1` and a real `ε`, the case `q = p` of the second pair with `θ = 1 - 1/p - ε`
-(respectively `θ = ε - 1 + 1/p`), raised to the power `p` and with `dt / t` rewritten as
-`t⁻¹ dt` (`TauCeti.setLIntegral_rpow_weight_le_of_eLpNorm_multHaar_le`), gives Hardy's
-inequalities with power weights:
+For $`p \ge 1` and a real $`\varepsilon`, the case $`q = p` of the second pair with
+$`\theta = 1 - 1/p - \varepsilon` (respectively $`\theta = \varepsilon - 1 + 1/p`), raised to the
+power $`p` and with $`dt / t` rewritten as $`t^{-1} dt`
+({name}`TauCeti.setLIntegral_rpow_weight_le_of_eLpNorm_multHaar_le`), gives Hardy's inequalities
+with power weights:
 
-* if `ε < 1 - 1/p`,
-  `∫₀^∞ (∫₀ˣ f)^p x^(p(ε - 1)) dx ≤ (1 - 1/p - ε)^(-p) ∫₀^∞ f^p x^(εp) dx`;
-* if `ε > 1 - 1/p`,
-  `∫₀^∞ (∫ₓ^∞ f)^p x^(p(ε - 1)) dx ≤ (ε - 1 + 1/p)^(-p) ∫₀^∞ f^p x^(εp) dx`.
+* if $`\varepsilon < 1 - 1/p`,
+  $`\int_0^{\infty} \left(\int_0^x f\right)^p x^{p(\varepsilon - 1)} dx \le (1 - 1/p - \varepsilon)^{-p} \int_0^{\infty} f^p x^{\varepsilon p} dx`;
+* if $`\varepsilon > 1 - 1/p`,
+  $`\int_0^{\infty} \left(\int_x^{\infty} f\right)^p x^{p(\varepsilon - 1)} dx \le (\varepsilon - 1 + 1/p)^{-p} \int_0^{\infty} f^p x^{\varepsilon p} dx`.
 
-The values are in `ℝ≥0∞`, so no integrability hypothesis is needed.
+The values are in $`\mathbb{R}\ge0\infty`, so no integrability hypothesis is needed.
 
-Neither constant can be lowered, for any `p > 0`; for `p ≥ 1` they are therefore the best
-constants. Below `(1 - 1/p - ε)^(-p)` the first inequality fails for `x ^ (δ - ε - 1/p)` cut off to
-`(0, 1]`, and below `(ε - 1 + 1/p)^(-p)` the second fails for `x ^ (-δ - ε - 1/p)` cut off to
-`(1, ∞)`, once `δ > 0` is small. At `ε = 0` the first says that `(p / (p - 1))^p` is the best
-constant in Hardy's inequality `∫₀^∞ (x⁻¹ ∫₀ˣ f)^p dx ≤ (p / (p - 1))^p ∫₀^∞ f^p dx`, to which the
-optimality of the constant `p / (p - 1)` in Doob's maximal inequality reduces.
+Neither constant can be lowered, for any $`p > 0`; for $`p \ge 1` they are therefore the best
+constants. Below $`(1 - 1/p - \varepsilon)^{-p}` the first inequality fails for
+$`x^{\delta - \varepsilon - 1/p}` cut off to $`(0, 1]`, and below $`(\varepsilon - 1 + 1/p)^{-p}`
+the second fails for $`x^{-\delta - \varepsilon - 1/p}` cut off to $`(1, \infty)`, once
+$`\delta > 0` is small. At $`\varepsilon = 0` the first says that $`(p / (p - 1))^p` is the best
+constant in Hardy's inequality
+$`\int_0^{\infty} \left(x^{-1} \int_0^x f\right)^p dx \le (p / (p - 1))^p \int_0^{\infty} f^p dx`,
+to which the optimality of the constant $`p / (p - 1)` in Doob's maximal inequality reduces.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_rpow_neg_mul_setLIntegral_Ioc_multHaar_le`: prefix Hardy inequality (`dt / t`).
-* `TauCeti.eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le`: prefix Hardy inequality (`∫₀ᵗ φ(s) ds`).
-* `TauCeti.eLpNorm_rpow_mul_setLIntegral_Ici_multHaar_le`: tail Hardy inequality (`dt / t`).
-* `TauCeti.eLpNorm_rpow_mul_setLIntegral_Ici_le`: tail Hardy inequality (`∫_t^∞ φ(s) ds`).
-* `TauCeti.hardy_rpow_weight_le`: Hardy's inequality with a power weight.
-* `TauCeti.hardy_le`: its unweighted case `ε = 0`, with the constant `(p / (p - 1))^p`.
-* `TauCeti.hardy_tail_rpow_weight_le`: its tail form.
-* `TauCeti.hardy_rpow_weight_sharp`, `TauCeti.hardy_tail_rpow_weight_sharp`: their constants
-  cannot be lowered.
-* `TauCeti.hardy_sharp`: the unweighted case `ε = 0`, so `(p / (p - 1))^p` is the best constant
-  in `TauCeti.hardy_le`.
-* `TauCeti.setLIntegral_Ioc_multHaar_ne_top`: for `θ > 0`, `1 ≤ p ≤ ∞` and an almost everywhere
-  measurable `ψ`, the prefix integral `a(s) = ∫₀ˢ ψ(r) dr / r` is finite when
-  `‖r ^ (-θ) ψ‖_{L^p(dr / r)}` is.
-* `TauCeti.lintegral_rpow_neg_mul_setLIntegral_Ioc_rpow_mul_le`: for `θ > 0`, `1 ≤ p < ∞` and an
-  almost everywhere measurable `ψ`, Hölder's inequality and the prefix inequality bound
-  `∫ (r ^ (-θ) a(r)) ^ (p - 1) r ^ (-θ) ψ(r) dr / r` by `θ ^ (1 - p)` times the `p`-th power of
-  `‖r ^ (-θ) ψ‖_{L^p(dr / r)}`.
+* {forward}`TauCeti.eLpNorm_rpow_neg_mul_setLIntegral_Ioc_multHaar_le`: prefix Hardy inequality
+  ($`dt / t`).
+* {forward}`TauCeti.eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le`: prefix Hardy inequality
+  ($`\int_0^t \varphi(s) ds`).
+* {forward}`TauCeti.eLpNorm_rpow_mul_setLIntegral_Ici_multHaar_le`: tail Hardy inequality
+  ($`dt / t`).
+* {forward}`TauCeti.eLpNorm_rpow_mul_setLIntegral_Ici_le`: tail Hardy inequality
+  ($`\int_t^{\infty} \varphi(s) ds`).
+* {forward}`TauCeti.hardy_rpow_weight_le`: Hardy's inequality with a power weight.
+* {forward}`TauCeti.hardy_le`: its unweighted case $`\varepsilon = 0`, with the constant
+  $`(p / (p - 1))^p`.
+* {forward}`TauCeti.hardy_tail_rpow_weight_le`: its tail form.
+* {forward}`TauCeti.hardy_rpow_weight_sharp`, {forward}`TauCeti.hardy_tail_rpow_weight_sharp`: their
+  constants cannot be lowered.
+* {forward}`TauCeti.hardy_sharp`: the unweighted case $`\varepsilon = 0`, so $`(p / (p - 1))^p` is
+  the best constant in {forward}`TauCeti.hardy_le`.
+* {forward}`TauCeti.setLIntegral_Ioc_multHaar_ne_top`: for $`\theta > 0`, $`1 \le p \le \infty` and
+  an almost everywhere measurable $`\psi`, the prefix integral $`a(s) = \int_0^s \psi(r) dr / r` is
+  finite when $`\|r^{-\theta} \psi\|_{L^p(dr / r)}` is.
+* {forward}`TauCeti.lintegral_rpow_neg_mul_setLIntegral_Ioc_rpow_mul_le`: for $`\theta > 0`,
+  $`1 \le p < \infty` and an almost everywhere measurable $`\psi`, Hölder's inequality and the
+  prefix inequality bound $`\int (r^{-\theta} a(r))^{p - 1} r^{-\theta} \psi(r) dr / r` by
+  $`\theta^{1 - p}` times the $`p`-th power of $`\|r^{-\theta} \psi\|_{L^p(dr / r)}`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, Lemma 5.3.1.
-* G. H. Hardy, J. E. Littlewood, and G. Pólya, *Inequalities*, 2nd ed., Cambridge University
+* G. H. Hardy, J. E. Littlewood, and G. Pólya, _Inequalities_, 2nd ed., Cambridge University
   Press, 1952, Theorem 330.
-* A. A. Balinsky, W. D. Evans and R. T. Lewis, *The Analysis and Geometry of Hardy's Inequality*,
+* A. A. Balinsky, W. D. Evans and R. T. Lewis, _The Analysis and Geometry of Hardy's Inequality_,
   Universitext, Springer, 2015, Theorem 1.2.1 and its proof, pp. 3–4.
 -/
 
@@ -92,8 +105,10 @@ open scoped ENNReal Topology
 
 namespace TauCeti
 
-/-- The homogeneous Schur kernel `1_{0 < s ≤ t} (s / t) ^ θ` on `(0, ∞) × (0, ∞)`. Its transpose
-`(t, s) ↦ hardyKernel θ s t` is the kernel of the tail Hardy operator. -/
+/-- The homogeneous Schur kernel $`1_{0 < s \le t} (s / t)^{\theta}` on
+$`(0, \infty) \times (0, \infty)`. Its transpose
+$`(t, s) \mapsto \operatorname{hardyKernel}(\theta, s, t)` is the kernel of the tail Hardy operator.
+-/
 private noncomputable def hardyKernel (θ t s : ℝ) : ℝ≥0∞ :=
   if 0 < t ∧ 0 < s ∧ s ≤ t then ENNReal.ofReal ((s / t) ^ θ) else 0
 
@@ -134,8 +149,10 @@ private theorem lintegral_hardyKernel_col {θ s : ℝ} (hθ : 0 < θ) (hs : 0 < 
   rw [lintegral_congr_ae hae, (measurePreserving_div_left_multHaar hs).lintegral_comp hm,
     lintegral_hardyKernel_row hθ one_pos]
 
-/-- **Prefix Hardy inequality** in multiplicative Haar form: for `θ > 0` and `1 ≤ q ≤ ∞`,
-`‖t ↦ t ^ (-θ) ∫₀ᵗ ψ(s) ds / s‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ (-θ) ψ(s)‖_{L^q(ds / s)}`. -/
+/-- *Prefix Hardy inequality* in multiplicative Haar form: for $`\theta > 0` and
+$`1 \le q \le \infty`,
+$`\|t \mapsto t^{-\theta} \int_0^t \psi(s) ds / s\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{-\theta} \psi(s)\|_{L^q(ds / s)}`.
+-/
 theorem eLpNorm_rpow_neg_mul_setLIntegral_Ioc_multHaar_le {θ : ℝ} (hθ : 0 < θ) {q : ℝ≥0∞}
     (hq : 1 ≤ q) {ψ : ℝ → ℝ≥0∞} (hψ : AEMeasurable ψ multHaar) :
     eLpNorm (fun t ↦ ENNReal.ofReal (t ^ (-θ)) * ∫⁻ s in Ioc 0 t, ψ s ∂multHaar) q multHaar ≤
@@ -163,8 +180,10 @@ theorem eLpNorm_rpow_neg_mul_setLIntegral_Ioc_multHaar_le {θ : ℝ} (hθ : 0 < 
       rw [mul_comm (_ ^ _), ENNReal.rpow_mul_rpow_one_sub _ (by positivity)
         (sub_nonneg.1 (by simpa only [one_div] using ENNReal.one_sub_one_div_toReal_nonneg hq))]
 
-/-- **Prefix Hardy inequality** for Lebesgue integrals on `(0, t]`: for `θ > 0` and `1 ≤ q ≤ ∞`,
-`‖t ↦ t ^ (-θ) ∫₀ᵗ φ(s) ds‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ (1 - θ) φ(s)‖_{L^q(ds / s)}`. -/
+/-- *Prefix Hardy inequality* for Lebesgue integrals on $`(0, t]`: for $`\theta > 0` and
+$`1 \le q \le \infty`,
+$`\|t \mapsto t^{-\theta} \int_0^t \varphi(s) ds\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{1 - \theta} \varphi(s)\|_{L^q(ds / s)}`.
+-/
 theorem eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le {θ : ℝ} (hθ : 0 < θ) {q : ℝ≥0∞}
     (hq : 1 ≤ q) {φ : ℝ → ℝ≥0∞} (hφ : AEMeasurable φ (volume.restrict (Ioi 0))) :
     eLpNorm (fun t ↦ ENNReal.ofReal (t ^ (-θ)) * ∫⁻ s in Ioc 0 t, φ s) q multHaar ≤
@@ -179,8 +198,10 @@ theorem eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le {θ : ℝ} (hθ : 0 < θ) {q : 
   rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.rpow_nonneg hs.le _), ← Real.rpow_add_one hs.ne',
     neg_add_eq_sub]
 
-/-- **Tail Hardy inequality** in multiplicative Haar form: for `θ > 0` and `1 ≤ q ≤ ∞`,
-`‖t ↦ t ^ θ ∫_t^∞ ψ(s) ds / s‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ θ ψ(s)‖_{L^q(ds / s)}`. -/
+/-- *Tail Hardy inequality* in multiplicative Haar form: for $`\theta > 0` and
+$`1 \le q \le \infty`,
+$`\|t \mapsto t^{\theta} \int_t^{\infty} \psi(s) ds / s\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{\theta} \psi(s)\|_{L^q(ds / s)}`.
+-/
 theorem eLpNorm_rpow_mul_setLIntegral_Ici_multHaar_le {θ : ℝ} (hθ : 0 < θ) {q : ℝ≥0∞}
     (hq : 1 ≤ q) {ψ : ℝ → ℝ≥0∞} (hψ : AEMeasurable ψ multHaar) :
     eLpNorm (fun t ↦ ENNReal.ofReal (t ^ θ) * ∫⁻ s in Ici t, ψ s ∂multHaar) q multHaar ≤
@@ -208,8 +229,10 @@ theorem eLpNorm_rpow_mul_setLIntegral_Ici_multHaar_le {θ : ℝ} (hθ : 0 < θ) 
       rw [mul_comm (_ ^ _), ENNReal.rpow_mul_rpow_one_sub _ (by positivity)
         (sub_nonneg.1 (by simpa only [one_div] using ENNReal.one_sub_one_div_toReal_nonneg hq))]
 
-/-- **Tail Hardy inequality** for Lebesgue integrals on `[t, ∞)`: for `θ > 0` and `1 ≤ q ≤ ∞`,
-`‖t ↦ t ^ θ ∫_t^∞ φ(s) ds‖_{L^q(dt / t)} ≤ θ⁻¹ ‖s ↦ s ^ (1 + θ) φ(s)‖_{L^q(ds / s)}`. -/
+/-- *Tail Hardy inequality* for Lebesgue integrals on $`[t, \infty)`: for $`\theta > 0` and
+$`1 \le q \le \infty`,
+$`\|t \mapsto t^{\theta} \int_t^{\infty} \varphi(s) ds\|_{L^q(dt / t)} \le \theta^{-1} \|s \mapsto s^{1 + \theta} \varphi(s)\|_{L^q(ds / s)}`.
+-/
 theorem eLpNorm_rpow_mul_setLIntegral_Ici_le {θ : ℝ} (hθ : 0 < θ) {q : ℝ≥0∞}
     (hq : 1 ≤ q) {φ : ℝ → ℝ≥0∞} (hφ : AEMeasurable φ (volume.restrict (Ioi 0))) :
     eLpNorm (fun t ↦ ENNReal.ofReal (t ^ θ) * ∫⁻ s in Ici t, φ s) q multHaar ≤
@@ -228,10 +251,10 @@ theorem eLpNorm_rpow_mul_setLIntegral_Ici_le {θ : ℝ} (hθ : 0 < θ) {q : ℝ�
   rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.rpow_nonneg hs.le _), ← Real.rpow_add_one hs.ne',
     add_comm θ 1]
 
-/-- A bound `‖t ^ a g t‖_{Lᵖ(dt / t)} ≤ c⁻¹ ‖t ^ (a + 1) f t‖_{Lᵖ(dt / t)}` with
-`a = ε - 1 + 1/p`, raised to the power `p`:
-`∫₀^∞ g^p x^(p(ε - 1)) dx ≤ c^(-p) ∫₀^∞ f^p x^(εp) dx`. Each weighted Hardy inequality below
-supplies its own identities for `a` and `a + 1`. -/
+/-- A bound $`\|t^a g t\|_{L^p(dt / t)} \le c^{-1} \|t^{a + 1} f t\|_{L^p(dt / t)}` with
+$`a = \varepsilon - 1 + 1/p`, raised to the power {lean}`p`:
+$`\int_0^{\infty} g^p x^{p(\varepsilon - 1)} dx \le c^{-p} \int_0^{\infty} f^p x^{\varepsilon p} dx`.
+Each weighted Hardy inequality below supplies its own identities for {lean}`a` and $`a + 1`. -/
 private theorem setLIntegral_rpow_weight_le_of_eLpNorm_le {p ε a b c : ℝ} (hp : 0 < p)
     (hc : 0 < c) (ha : a = ε - 1 + p⁻¹) (hb : b = a + 1) {g f : ℝ → ℝ≥0∞}
     (hg : AEMeasurable g multHaar) (hf : AEMeasurable f (volume.restrict (Ioi 0)))
@@ -247,9 +270,10 @@ private theorem setLIntegral_rpow_weight_le_of_eLpNorm_le {p ε a b c : ℝ} (hp
   rwa [hα, hβ, ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.2 hc.le) hp.le,
     ← Real.rpow_neg_eq_inv_rpow] at h
 
-/-- **Hardy's inequality with a power weight** (Hardy–Littlewood–Pólya, Theorem 330;
-Balinsky–Evans–Lewis, Theorem 1.2.1, (1.2.1)): for `p ≥ 1` and `ε < 1 - 1/p`,
-`∫₀^∞ (∫₀ˣ f)^p x^(p(ε - 1)) dx ≤ (1 - 1/p - ε)^(-p) ∫₀^∞ f^p x^(εp) dx`. -/
+/-- *Hardy's inequality with a power weight* (Hardy–Littlewood–Pólya, Theorem 330;
+Balinsky–Evans–Lewis, Theorem 1.2.1, (1.2.1)): for $`p \ge 1` and $`\varepsilon < 1 - 1/p`,
+$`\int_0^{\infty} \left(\int_0^x f\right)^p x^{p(\varepsilon - 1)} dx \le (1 - 1/p - \varepsilon)^{-p} \int_0^{\infty} f^p x^{\varepsilon p} dx`.
+-/
 theorem hardy_rpow_weight_le {p ε : ℝ} (hp : 1 ≤ p) (hε : ε < 1 - p⁻¹) {f : ℝ → ℝ≥0∞}
     (hf : AEMeasurable f (volume.restrict (Ioi 0))) :
     ∫⁻ x in Ioi 0, (∫⁻ t in Ioc 0 x, f t) ^ p * ENNReal.ofReal (x ^ (p * (ε - 1))) ≤
@@ -260,16 +284,16 @@ theorem hardy_rpow_weight_le {p ε : ℝ} (hp : 1 ≤ p) (hε : ε < 1 - p⁻¹)
     (by ring) (monotone_setLIntegral_Ioc f 0).measurable.aemeasurable hf
     (eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le hc (ENNReal.one_le_ofReal.2 hp) hf)
 
-/-- At the weight exponent `ε = 0`, the constant `(1 - 1/p - ε)^(-p)` of the weighted Hardy
-inequality is `(p / (p - 1))^p`. -/
+/-- At the weight exponent $`\varepsilon = 0`, the constant $`(1 - 1/p - \varepsilon)^{-p}` of the
+weighted Hardy inequality is $`(p / (p - 1))^p`. -/
 private theorem one_sub_inv_sub_zero_rpow_neg {p : ℝ} (hp : 1 < p) :
     (1 - p⁻¹ - 0) ^ (-p) = (p / (p - 1)) ^ p := by
   rw [sub_zero, (Real.HolderConjugate.conjExponent hp).one_sub_inv, Real.rpow_neg_eq_inv_rpow,
     inv_inv, Real.conjExponent]
 
-/-- **Hardy's inequality** (Hardy–Littlewood–Pólya, Theorem 327): for `p > 1`,
-`∫₀^∞ ((∫₀ˣ f) / x)^p dx ≤ (p / (p - 1))^p ∫₀^∞ f^p dx`. This is the case `ε = 0` of
-`TauCeti.hardy_rpow_weight_le`. -/
+/-- *Hardy's inequality* (Hardy–Littlewood–Pólya, Theorem 327): for $`p > 1`,
+$`\int_0^{\infty} \left(\left(\int_0^x f\right) / x\right)^p dx \le (p / (p - 1))^p \int_0^{\infty} f^p dx`.
+This is the case $`\varepsilon = 0` of {name}`TauCeti.hardy_rpow_weight_le`. -/
 theorem hardy_le {p : ℝ} (hp : 1 < p) {f : ℝ → ℝ≥0∞}
     (hf : AEMeasurable f (volume.restrict (Ioi 0))) :
     ∫⁻ x in Ioi 0, ((∫⁻ t in Ioc 0 x, f t) / ENNReal.ofReal x) ^ p ≤
@@ -280,9 +304,10 @@ theorem hardy_le {p : ℝ} (hp : 1 < p) {f : ℝ → ℝ≥0∞}
   exact le_of_eq_of_le (setLIntegral_congr_fun measurableSet_Ioi fun x (hx : 0 < x) ↦
     ENNReal.div_ofReal_rpow_of_pos hx _) h
 
-/-- **The tail form of Hardy's inequality with a power weight** (Balinsky–Evans–Lewis,
-Theorem 1.2.1, (1.2.2); Hardy–Littlewood–Pólya, Theorem 330): for `p ≥ 1` and `ε > 1 - 1/p`,
-`∫₀^∞ (∫ₓ^∞ f)^p x^(p(ε - 1)) dx ≤ (ε - 1 + 1/p)^(-p) ∫₀^∞ f^p x^(εp) dx`. -/
+/-- *The tail form of Hardy's inequality with a power weight* (Balinsky–Evans–Lewis, Theorem 1.2.1,
+(1.2.2); Hardy–Littlewood–Pólya, Theorem 330): for $`p \ge 1` and $`\varepsilon > 1 - 1/p`,
+$`\int_0^{\infty} \left(\int_x^{\infty} f\right)^p x^{p(\varepsilon - 1)} dx \le (\varepsilon - 1 + 1/p)^{-p} \int_0^{\infty} f^p x^{\varepsilon p} dx`.
+-/
 theorem hardy_tail_rpow_weight_le {p ε : ℝ} (hp : 1 ≤ p) (hε : 1 - p⁻¹ < ε) {f : ℝ → ℝ≥0∞}
     (hf : AEMeasurable f (volume.restrict (Ioi 0))) :
     ∫⁻ x in Ioi 0, (∫⁻ t in Ici x, f t) ^ p * ENNReal.ofReal (x ^ (p * (ε - 1))) ≤
@@ -295,8 +320,8 @@ theorem hardy_tail_rpow_weight_le {p ε : ℝ} (hp : 1 ≤ p) (hε : 1 - p⁻¹ 
     (add_comm _ _) hanti.measurable.aemeasurable hf
     (eLpNorm_rpow_mul_setLIntegral_Ici_le hc (ENNReal.one_le_ofReal.2 hp) hf)
 
-/-- A constant below `θ ^ (-p)` stays below `(θ + δ) ^ (-p)` for some `δ > 0`. This is the room
-left by a constant below the best one in the weighted Hardy inequalities. -/
+/-- A constant below $`\theta^{-p}` stays below $`(\theta + \delta)^{-p}` for some $`\delta > 0`.
+This is the room left by a constant below the best one in the weighted Hardy inequalities. -/
 private theorem exists_pos_lt_ofReal_add_rpow_neg {p θ : ℝ} (hθ : 0 < θ) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal (θ ^ (-p))) :
     ∃ δ : ℝ, c < ENNReal.ofReal ((θ + δ) ^ (-p)) ∧ 0 < δ := by
@@ -308,15 +333,16 @@ private theorem exists_pos_lt_ofReal_add_rpow_neg {p θ : ℝ} (hθ : 0 < θ) {c
   rw [add_zero] at hlim
   exact ((hlim.eventually (eventually_gt_nhds hc)).and self_mem_nhdsWithin).exists
 
-/-- `(x ^ s) ^ p * x ^ r = x ^ (s * p + r)` in `ℝ≥0∞`, for `x > 0` and `p ≥ 0`: the right-hand
-integrand of the weighted Hardy inequality at a power of `x`. -/
+/-- $`(x^s)^p \cdot x^r = x^{s \cdot p + r}` in $`\mathbb{R}\ge0\infty`, for $`x > 0` and
+$`p \ge 0`: the right-hand integrand of the weighted Hardy inequality at a power of {lean}`x`. -/
 private theorem ofReal_rpow_rpow_mul_ofReal_rpow {x s p r : ℝ} (hx : 0 < x) (hp : 0 ≤ p) :
     ENNReal.ofReal (x ^ s) ^ p * ENNReal.ofReal (x ^ r) = ENNReal.ofReal (x ^ (s * p + r)) := by
   rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg hx.le _) hp, ← Real.rpow_mul hx.le,
     ← ENNReal.ofReal_mul (Real.rpow_nonneg hx.le _), ← Real.rpow_add hx]
 
-/-- `(x ^ s / b) ^ p * x ^ r = b ^ (-p) * x ^ (s * p + r)` in `ℝ≥0∞`, for `x > 0`, `b > 0` and
-`p ≥ 0`: the left-hand integrand of the weighted Hardy inequality at a power of `x`. -/
+/-- $`(x^s / b)^p \cdot x^r = b^{-p} \cdot x^{s \cdot p + r}` in $`\mathbb{R}\ge0\infty`, for
+$`x > 0`, $`b > 0` and $`p \ge 0`: the left-hand integrand of the weighted Hardy inequality at a
+power of {lean}`x`. -/
 private theorem ofReal_rpow_div_rpow_mul_ofReal_rpow {x b s p r : ℝ} (hx : 0 < x) (hb : 0 < b)
     (hp : 0 ≤ p) :
     ENNReal.ofReal (x ^ s / b) ^ p * ENNReal.ofReal (x ^ r) =
@@ -325,12 +351,13 @@ private theorem ofReal_rpow_div_rpow_mul_ofReal_rpow {x b s p r : ℝ} (hx : 0 <
     mul_assoc, ofReal_rpow_rpow_mul_ofReal_rpow hx hp,
     ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.2 hb.le) hp, Real.inv_rpow hb.le, Real.rpow_neg hb.le]
 
-/-- **The constant of Hardy's inequality with a power weight cannot be lowered**
+/-- *The constant of Hardy's inequality with a power weight cannot be lowered*
 (Balinsky–Evans–Lewis, Theorem 1.2.1, p. 4; Hardy–Littlewood–Pólya, Theorems 327 and 330): for
-`p > 0`, `ε < 1 - 1/p` and every `c < (1 - 1/p - ε)^(-p)` there is a measurable `f` with
-`∫₀^∞ f^p x^(εp) dx < ∞` and
-`c ∫₀^∞ f^p x^(εp) dx < ∫₀^∞ (∫₀ˣ f)^p x^(p(ε - 1)) dx`.
-For `p ≥ 1`, together with `TauCeti.hardy_rpow_weight_le`, the constant is best possible. -/
+$`p > 0`, $`\varepsilon < 1 - 1/p` and every $`c < (1 - 1/p - \varepsilon)^{-p}` there is a
+measurable $`f` with $`\int_0^{\infty} f^p x^{\varepsilon p} dx < \infty` and
+$`c \int_0^{\infty} f^p x^{\varepsilon p} dx < \int_0^{\infty} \left(\int_0^x f\right)^p x^{p(\varepsilon - 1)} dx`.
+For $`p \ge 1`, together with {name}`TauCeti.hardy_rpow_weight_le`, the constant is best possible.
+-/
 theorem hardy_rpow_weight_sharp {p ε : ℝ} (hp : 0 < p) (hε : ε < 1 - p⁻¹) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal ((1 - p⁻¹ - ε) ^ (-p))) :
     ∃ f : ℝ → ℝ≥0∞, Measurable f ∧
@@ -379,11 +406,12 @@ theorem hardy_rpow_weight_sharp {p ε : ℝ} (hp : 0 < p) (hε : ε < 1 - p⁻¹
   exact (ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.2 (inv_pos.2 hδp)).ne'
     ENNReal.ofReal_ne_top hcδ).trans_le hL
 
-/-- **The constant of Hardy's inequality cannot be lowered** (Hardy–Littlewood–Pólya,
-Theorem 327): for `p > 1` and every `c < (p / (p - 1))^p` there is a measurable `f` with
-`∫₀^∞ f^p dx < ∞` and `c ∫₀^∞ f^p dx < ∫₀^∞ ((∫₀ˣ f) / x)^p dx`. Together with
-`TauCeti.hardy_le`, `(p / (p - 1))^p` is the best constant. This is the case `ε = 0` of
-`TauCeti.hardy_rpow_weight_sharp`. -/
+/-- *The constant of Hardy's inequality cannot be lowered* (Hardy–Littlewood–Pólya, Theorem 327):
+for $`p > 1` and every $`c < (p / (p - 1))^p` there is a measurable $`f` with
+$`\int_0^{\infty} f^p dx < \infty` and
+$`c \int_0^{\infty} f^p dx < \int_0^{\infty} \left(\left(\int_0^x f\right) / x\right)^p dx`.
+Together with {name}`TauCeti.hardy_le`, $`(p / (p - 1))^p` is the best constant. This is the case
+$`\varepsilon = 0` of {name}`TauCeti.hardy_rpow_weight_sharp`. -/
 theorem hardy_sharp {p : ℝ} (hp : 1 < p) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal ((p / (p - 1)) ^ p)) :
     ∃ f : ℝ → ℝ≥0∞, Measurable f ∧ ∫⁻ x in Ioi 0, f x ^ p ≠ ∞ ∧
@@ -396,11 +424,13 @@ theorem hardy_sharp {p : ℝ} (hp : 1 < p) {c : ℝ≥0∞}
   exact ⟨f, hf, hfin, hlt.trans_eq (setLIntegral_congr_fun measurableSet_Ioi fun x (hx : 0 < x) ↦
     (ENNReal.div_ofReal_rpow_of_pos hx _).symm)⟩
 
-/-- **The constant of the tail form of Hardy's inequality with a power weight cannot be lowered**
-(Balinsky–Evans–Lewis, Theorem 1.2.1, p. 4): for `p > 0`, `ε > 1 - 1/p` and every
-`c < (ε - 1 + 1/p)^(-p)` there is a measurable `f` with `∫₀^∞ f^p x^(εp) dx < ∞` and
-`c ∫₀^∞ f^p x^(εp) dx < ∫₀^∞ (∫ₓ^∞ f)^p x^(p(ε - 1)) dx`.
-For `p ≥ 1`, together with `TauCeti.hardy_tail_rpow_weight_le`, the constant is best possible. -/
+/-- *The constant of the tail form of Hardy's inequality with a power weight cannot be lowered*
+(Balinsky–Evans–Lewis, Theorem 1.2.1, p. 4): for $`p > 0`, $`\varepsilon > 1 - 1/p` and every
+$`c < (\varepsilon - 1 + 1/p)^{-p}` there is a measurable $`f` with
+$`\int_0^{\infty} f^p x^{\varepsilon p} dx < \infty` and
+$`c \int_0^{\infty} f^p x^{\varepsilon p} dx < \int_0^{\infty} \left(\int_x^{\infty} f\right)^p x^{p(\varepsilon - 1)} dx`.
+For $`p \ge 1`, together with {name}`TauCeti.hardy_tail_rpow_weight_le`, the constant is best
+possible. -/
 theorem hardy_tail_rpow_weight_sharp {p ε : ℝ} (hp : 0 < p) (hε : 1 - p⁻¹ < ε) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal ((ε - 1 + p⁻¹) ^ (-p))) :
     ∃ f : ℝ → ℝ≥0∞, Measurable f ∧
@@ -452,10 +482,10 @@ theorem hardy_tail_rpow_weight_sharp {p ε : ℝ} (hp : 0 < p) (hε : 1 - p⁻¹
   exact (ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.2 (inv_pos.2 hδp)).ne'
     ENNReal.ofReal_ne_top hcδ).trans_le hL
 
-/-! ### Prefix integrals against `dt / t` -/
+/-! ### Prefix integrals against $`dt / t` -/
 
-/-- The prefix integrals `a(s) = ∫₀ˢ ψ(r) dr / r` are finite when `‖r ^ (-θ) ψ‖_{L^p(dr / r)}` is,
-for `θ > 0` and `1 ≤ p ≤ ∞`. -/
+/-- The prefix integrals $`a(s) = \int_0^s \psi(r) dr / r` are finite when
+$`\|r^{-\theta} \psi\|_{L^p(dr / r)}` is, for $`\theta > 0` and $`1 \le p \le \infty`. -/
 theorem setLIntegral_Ioc_multHaar_ne_top {θ : ℝ} {ψ : ℝ → ℝ≥0∞}
     (hψ : AEMeasurable ψ multHaar) (hθ : 0 < θ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hA : eLpNorm (fun r ↦ ENNReal.ofReal (r ^ (-θ)) * ψ r) p multHaar ≠ ⊤) (s : ℝ) :
@@ -483,9 +513,9 @@ theorem setLIntegral_Ioc_multHaar_ne_top {θ : ℝ} {ψ : ℝ → ℝ≥0∞}
   simp only [hat, ENNReal.mul_top (ENNReal.ofReal_pos.2 (Real.rpow_pos_of_pos ht0 _)).ne',
     lt_self_iff_false] at ht
 
-/-- **Hölder and Hardy for prefix integrals.** For `θ > 0` and `1 ≤ p < ∞`, with
-`a(r) = ∫₀ʳ ψ(v) dv / v` and `A = ‖r ^ (-θ) ψ‖_{L^p(dr / r)}`,
-`∫ (r ^ (-θ) a(r)) ^ (p - 1) r ^ (-θ) ψ(r) dr / r ≤ (θ⁻¹ A) ^ (p - 1) A`. -/
+/-- *Hölder and Hardy for prefix integrals.* For $`\theta > 0` and $`1 \le p < \infty`, with
+$`a(r) = \int_0^r \psi(v) dv / v` and $`A = \|r^{-\theta} \psi\|_{L^p(dr / r)}`,
+$`\int (r^{-\theta} a(r))^{p - 1} r^{-\theta} \psi(r) dr / r \le (\theta^{-1} A)^{p - 1} A`. -/
 theorem lintegral_rpow_neg_mul_setLIntegral_Ioc_rpow_mul_le {θ : ℝ} (hθ : 0 < θ) {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hptop : p ≠ ⊤) {ψ : ℝ → ℝ≥0∞} (hψ : AEMeasurable ψ multHaar) :
     ∫⁻ r, (ENNReal.ofReal (r ^ (-θ)) * ∫⁻ v in Ioc 0 r, ψ v ∂multHaar) ^ (p.toReal - 1) *

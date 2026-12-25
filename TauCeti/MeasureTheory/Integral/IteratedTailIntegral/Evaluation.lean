@@ -11,24 +11,29 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-integral representations and explicit evaluations of iterated tail integrals
 
-This file establishes Cauchy's single-integral representation for `TauCeti.iteratedTailIntegral`
-via a triangular Fubini swap on `(y, ∞)`, together with closed-form evaluation for decaying
-exponentials.
+This file establishes Cauchy's single-integral representation for
+{name}`TauCeti.iteratedTailIntegral` via a triangular Fubini swap on $`(y, \infty)`, together with
+closed-form evaluation for decaying exponentials.
 
 ## Main results
 
-* `TauCeti.integrableOn_integral_Ioi_sub_pow_smul` and
-  `TauCeti.integral_Ioi_integral_Ioi_sub_pow_smul`: the Cauchy triangle Fubini swap on `(y, ∞)`.
-* `TauCeti.iteratedTailIntegral_succ_eq_inv_factorial_smul_integral_Ioi`: Cauchy's repeated
+* {forward}`TauCeti.integrableOn_integral_Ioi_sub_pow_smul` and
+  {forward}`TauCeti.integral_Ioi_integral_Ioi_sub_pow_smul`: the Cauchy triangle Fubini swap on
+  $`(y, \infty)`.
+* {forward}`TauCeti.iteratedTailIntegral_succ_eq_inv_factorial_smul_integral_Ioi`: Cauchy's repeated
   tail-integral formula
-  `iteratedTailIntegral f (n + 1) x = (n !)⁻¹ • ∫ t in Ioi x, (t - x) ^ n • f t` when the
-  weighted tail is Bochner integrable.
-* `TauCeti.iteratedTailIntegral_exp_neg_mul`: closed form
-  `iteratedTailIntegral (fun t ↦ exp (-(a * t))) n x = exp (-(a * x)) / a ^ n` for `0 < a`.
+  {forward_lean (ns := TauCeti)}`TauCeti.iteratedTailIntegral (f : ℝ → ℝ) (n + 1) x = (n.factorial : ℝ)⁻¹ • ∫ t in Set.Ioi x, (t - x) ^ n • f t`
+  when the weighted tail is Bochner integrable.
+* {forward}`TauCeti.iteratedTailIntegral_exp_neg_mul`: closed form
+  {forward_lean (ns := TauCeti)}`TauCeti.iteratedTailIntegral (fun t : ℝ ↦ Real.exp (-(a * t))) n x = Real.exp (-(a * x)) / a ^ n`
+  for $`0 < a`.
 -/
 
 public section
@@ -42,12 +47,12 @@ section CauchyTriangle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Triangular Cauchy kernel `(s, t) ↦ (t - s) ^ m • f t` supported on `y < s < t`. -/
+/-- Triangular Cauchy kernel $`(s, t) \mapsto (t - s)^m \cdot f t` supported on $`y < s < t`. -/
 private noncomputable def cauchyTriangleKernel (f : ℝ → E) (y : ℝ) (m : ℕ) : ℝ × ℝ → E :=
   {p : ℝ × ℝ | y < p.1 ∧ p.1 < p.2}.indicator
     fun p ↦ (p.2 - p.1) ^ m • (Ioi y).indicator f p.2
 
-/-- Horizontal slice of `cauchyTriangleKernel` at fixed `t`. -/
+/-- Horizontal slice of {name}`cauchyTriangleKernel` at fixed {lean}`t`. -/
 private theorem cauchyTriangleKernel_snd (f : ℝ → E) (y : ℝ) (m : ℕ) (t : ℝ) :
     (fun s : ℝ ↦ cauchyTriangleKernel f y m (s, t)) =
       if y < t then (Ioo y t).indicator fun s ↦ (t - s) ^ m • f t else (0 : ℝ → E) := by
@@ -56,7 +61,7 @@ private theorem cauchyTriangleKernel_snd (f : ℝ → E) (y : ℝ) (m : ℕ) (t 
   · by_cases hs : y < s ∧ s < t <;> simp [hs, ht]
   · exact ite_eq_right_iff.mpr fun h ↦ absurd (h.1.trans h.2) ht
 
-/-- Vertical slice of `cauchyTriangleKernel` at fixed `s`. -/
+/-- Vertical slice of {name}`cauchyTriangleKernel` at fixed {lean}`s`. -/
 private theorem cauchyTriangleKernel_fst (f : ℝ → E) (y : ℝ) (m : ℕ) (s : ℝ) :
     (fun t : ℝ ↦ cauchyTriangleKernel f y m (s, t)) =
       if y < s then (Ioi s).indicator fun t ↦ (t - s) ^ m • f t else (0 : ℝ → E) := by
@@ -67,7 +72,7 @@ private theorem cauchyTriangleKernel_fst (f : ℝ → E) (y : ℝ) (m : ℕ) (s 
     · simp [hst]
   · exact ite_eq_right_iff.mpr fun h ↦ absurd h.1 hs
 
-/-- Vertical slice integral of `cauchyTriangleKernel` at fixed `s`. -/
+/-- Vertical slice integral of {name}`cauchyTriangleKernel` at fixed {lean}`s`. -/
 private theorem integral_cauchyTriangleKernel_fst (f : ℝ → E) (y : ℝ) (m : ℕ) (s : ℝ) :
     (∫ t, cauchyTriangleKernel f y m (s, t)) =
       (Ioi y).indicator (fun r ↦ ∫ t in Ioi r, (t - r) ^ m • f t) s := by
@@ -76,7 +81,7 @@ private theorem integral_cauchyTriangleKernel_fst (f : ℝ → E) (y : ℝ) (m :
   · rw [indicator_of_mem hs, MeasureTheory.integral_indicator measurableSet_Ioi]
   · simp [hs]
 
-/-- Horizontal slice integral of `cauchyTriangleKernel` at fixed `t`. -/
+/-- Horizontal slice integral of {name}`cauchyTriangleKernel` at fixed {lean}`t`. -/
 private theorem integral_cauchyTriangleKernel_snd [CompleteSpace E]
     (f : ℝ → E) (y : ℝ) (m : ℕ) (t : ℝ) :
     (∫ s, cauchyTriangleKernel f y m (s, t)) =
@@ -91,8 +96,8 @@ private theorem integral_cauchyTriangleKernel_snd [CompleteSpace E]
       intervalIntegral.integral_smul_const, hsub, div_eq_inv_mul]
   · simp [ht]
 
-/-- Product integrability of `cauchyTriangleKernel` on `ℝ × ℝ` from integrability of
-`t ↦ (t - y) ^ (m + 1) • f t` on `(y, ∞)`. -/
+/-- Product integrability of {name}`cauchyTriangleKernel` on $`\mathbb{R} \times \mathbb{R}` from
+integrability of $`t \mapsto (t - y)^{m + 1} \cdot f t` on $`(y, \infty)`. -/
 private theorem integrable_cauchyTriangleKernel {f : ℝ → E} {y : ℝ} {m : ℕ}
     (hfm1 : IntegrableOn (fun t : ℝ ↦ (t - y) ^ (m + 1) • f t) (Ioi y)) :
     Integrable (cauchyTriangleKernel f y m) (volume.prod volume) := by
@@ -126,8 +131,9 @@ private theorem integrable_cauchyTriangleKernel {f : ℝ → E} {y : ℝ} {m : �
     rw [norm_smul, Real.norm_of_nonneg (pow_nonneg (sub_nonneg.mpr (mem_Ioi.mp ht).le) _),
       mul_assoc]
 
-/-- Integrability of the Cauchy tail transform `s ↦ ∫ t in Ioi s, (t - s) ^ m • f t` on `(y, ∞)`
-whenever `t ↦ (t - y) ^ (m + 1) • f t` is integrable on `(y, ∞)`. -/
+/-- Integrability of the Cauchy tail transform {lean}`fun s : ℝ ↦ ∫ t in Ioi s, (t - s) ^ m • f t`
+on $`(y, \infty)` whenever $`t \mapsto (t - y)^{m + 1} \cdot f t` is integrable on $`(y, \infty)`.
+-/
 theorem integrableOn_integral_Ioi_sub_pow_smul {f : ℝ → E} {y : ℝ} {m : ℕ}
     (hf : IntegrableOn (fun t : ℝ ↦ (t - y) ^ (m + 1) • f t) (Ioi y)) :
     IntegrableOn (fun s : ℝ ↦ ∫ t in Ioi s, (t - s) ^ m • f t) (Ioi y) := by
@@ -139,9 +145,9 @@ theorem integrableOn_integral_Ioi_sub_pow_smul {f : ℝ → E} {y : ℝ} {m : �
     ((integrable_cauchyTriangleKernel hf).integral_prod_left.congr
       (ae_of_all _ (integral_cauchyTriangleKernel_fst f y m)))
 
-/-- **Cauchy Fubini swap on `(y, ∞)`.** Whenever `t ↦ (t - y) ^ (m + 1) • f t` is integrable on
-`(y, ∞)`,
-`∫ s in Ioi y, ∫ t in Ioi s, (t - s) ^ m • f t = (m + 1)⁻¹ • ∫ t in Ioi y, (t - y) ^ (m + 1) • f t`.
+/-- *Cauchy Fubini swap on $`(y, \infty)`.* Whenever $`t \mapsto (t - y)^{m + 1} \cdot f t` is
+integrable on $`(y, \infty)`,
+{lean}`∫ s in Ioi y, ∫ t in Ioi s, (t - s) ^ m • f t = (m + 1 : ℝ)⁻¹ • ∫ t in Ioi y, (t - y) ^ (m + 1) • f t`.
 -/
 theorem integral_Ioi_integral_Ioi_sub_pow_smul {f : ℝ → E} {y : ℝ} {m : ℕ}
     (hf : IntegrableOn (fun t : ℝ ↦ (t - y) ^ (m + 1) • f t) (Ioi y)) :
@@ -166,9 +172,9 @@ theorem integral_Ioi_integral_Ioi_sub_pow_smul {f : ℝ → E} {y : ℝ} {m : �
 
 end CauchyTriangle
 
-/-- **Cauchy's repeated tail-integral formula.** If `t ↦ (t - x) ^ n • f t` is Bochner integrable
-on `(x, ∞)`, then
-`iteratedTailIntegral f (n + 1) x = (n !)⁻¹ • ∫ t in Ioi x, (t - x) ^ n • f t`. -/
+/-- *Cauchy's repeated tail-integral formula.* If $`t \mapsto (t - x)^n \cdot f t` is Bochner
+integrable on $`(x, \infty)`, then
+{lean}`iteratedTailIntegral f (n + 1) x = (n.factorial : ℝ)⁻¹ • ∫ t in Ioi x, (t - x) ^ n • f t`. -/
 theorem iteratedTailIntegral_succ_eq_inv_factorial_smul_integral_Ioi
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {x : ℝ} {n : ℕ}
     (hf_top : IntegrableOn (fun t : ℝ ↦ (t - x) ^ n • f t) (Ioi x)) :
@@ -212,8 +218,9 @@ theorem iteratedTailIntegral_succ_eq_inv_factorial_smul_integral_Ioi
     congr 1
     simp [Nat.factorial_succ, mul_comm]
 
-/-- Closed form of `iteratedTailIntegral` for a decaying exponential `t ↦ exp (-(a * t))` with
-`0 < a`: `iteratedTailIntegral (fun t ↦ exp (-(a * t))) n x = exp (-(a * x)) / a ^ n`. -/
+/-- Closed form of {name}`iteratedTailIntegral` for a decaying exponential
+$`t \mapsto \exp (-(a \cdot t))` with $`0 < a`:
+{lean}`iteratedTailIntegral (fun t ↦ Real.exp (-(a * t))) n x = Real.exp (-(a * x)) / a ^ n`. -/
 theorem iteratedTailIntegral_exp_neg_mul {a : ℝ} (ha : 0 < a) (n : ℕ) (x : ℝ) :
     iteratedTailIntegral (fun t : ℝ ↦ Real.exp (-(a * t))) n x = Real.exp (-(a * x)) / a ^ n := by
   induction n generalizing x with

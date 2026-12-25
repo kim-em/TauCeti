@@ -8,38 +8,45 @@ module
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import TauCeti.MeasureTheory.Group.QuotientGroup
 import TauCeti.MeasureTheory.Function.LusinN.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental domains in a quotient by a normal subgroup
 
-Let `N` be a countable normal subgroup of a group `G` with a left invariant measure `μ`, and let
-`Γ` be a subgroup containing `N`. Give `G ⧸ N` the quotient σ-algebra and the push-forward
-measure `μ.map QuotientGroup.mk`. The image of a fundamental domain `s` of the left action of `Γ`
-on `G` is a fundamental domain of the left action of the image of `Γ` on `G ⧸ N`, and its measure
-is that of the saturation `⋃ n ∈ N, n • s`, a union of almost disjoint translates of `s`. When `N`
-is finite, `Γ` is countable and `Γ` has a fundamental domain, the covolume of the image of `Γ` is
-therefore `Nat.card N` times the covolume of `Γ`.
+Let $`N` be a countable normal subgroup of a group $`G` with a left invariant measure $`\mu`, and
+let $`\Gamma` be a subgroup containing $`N`. Give $`G / N` the quotient σ-algebra and the
+push-forward measure of $`\mu` along {name}`QuotientGroup.mk`. The image of a fundamental domain
+$`s` of the left action of $`\Gamma` on $`G` is a fundamental domain of the left action of the
+image of $`\Gamma` on $`G / N`, and its measure is that of the saturation
+$`\bigcup n \in N, n \cdot s`, a union of almost disjoint translates of $`s`. When $`N` is finite,
+$`\Gamma` is countable and $`\Gamma` has a fundamental domain, the covolume of the image of
+$`\Gamma` is therefore {forward_lean}`Nat.card N` times the covolume of $`\Gamma`.
 
-This is the comparison of covolumes along a finite quotient such as `SL(2, ℝ) → PSL(2, ℝ)`, where
-the image of `SL(2, ℤ)` has twice the covolume of `SL(2, ℤ)`.
+This is the comparison of covolumes along a finite quotient such as
+$`\operatorname{SL}(2, \mathbb{R}) \to \operatorname{PSL}(2, \mathbb{R})`, where the image of
+$`\operatorname{SL}(2, \mathbb{Z})` has twice the covolume of $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## Main results
 
-* `QuotientGroup.preimage_image_mk_eq_iUnion_smul`: for normal `N`, the saturation of `s` is
-  `⋃ n ∈ N, n • s`.
-* `QuotientGroup.smul_image_mk`: left multiplication by the image of `γ` carries the image of `s`
-  to the image of `γ • s`.
-* `QuotientGroup.measurableSet_image_mk`: for countable normal `N`, the image of a measurable set
-  is measurable.
-* `QuotientGroup.measure_preimage_image_mk_eq_zero`: for countable normal `N` and a left invariant
-  measure, the saturation of a null set is null.
-* `QuotientGroup.map_mk_apply_eq_zero`: a set in `G ⧸ N` is null for the push-forward measure if
-  its preimage is null.
-* `MeasureTheory.IsFundamentalDomain.image_mk`: the image of a fundamental domain of `Γ` is a
-  fundamental domain of `Γ.map (QuotientGroup.mk' N)`.
-* `MeasureTheory.IsFundamentalDomain.map_mk_image`: it has measure `Nat.card N * μ s`.
-* `MeasureTheory.covolume_map_mk'`: the covolume of the image of `Γ` is `Nat.card N` times the
-  covolume of `Γ`, when `Γ` has a fundamental domain.
+* {forward}`QuotientGroup.preimage_image_mk_eq_iUnion_smul`: for normal $`N`, the saturation of $`s`
+  is $`\bigcup n \in N, n \cdot s`.
+* {forward}`QuotientGroup.smul_image_mk`: left multiplication by the image of $`\gamma` carries the
+  image of $`s` to the image of $`\gamma \cdot s`.
+* {forward}`QuotientGroup.measurableSet_image_mk`: for countable normal $`N`, the image of a
+  measurable set is measurable.
+* {forward}`QuotientGroup.measure_preimage_image_mk_eq_zero`: for countable normal $`N` and a left
+  invariant measure, the saturation of a null set is null.
+* {forward}`QuotientGroup.map_mk_apply_eq_zero`: a set in $`G / N` is null for the push-forward
+  measure if its preimage is null.
+* {forward}`MeasureTheory.IsFundamentalDomain.image_mk`: the image of a fundamental domain of
+  $`\Gamma` is a fundamental domain of its image under {name}`QuotientGroup.mk'`.
+* {forward}`MeasureTheory.IsFundamentalDomain.map_mk_image`: it has measure
+  {forward_lean}`Nat.card N` times $`\mu(s)`.
+* {forward}`MeasureTheory.covolume_map_mk'`: the covolume of the image of $`\Gamma` is
+  {forward_lean}`Nat.card N` times the covolume of $`\Gamma`, when $`\Gamma` has a fundamental
+  domain.
 -/
 
 public section
@@ -55,8 +62,9 @@ namespace QuotientGroup
 variable {N : Subgroup G} [N.Normal]
 
 omit [MeasurableSpace G] in
-/-- For a normal subgroup `N`, the saturation `mk⁻¹(mk '' s)` of a set `s` is the union of its
-left translates by the elements of `N`: it is `s * N`, and `s * N = N * s` by normality. -/
+/-- For a normal subgroup {lean}`N`, the saturation $`mk^{-1}(mk '' s)` of a set {lean}`s` is the
+union of its left translates by the elements of {lean}`N`: it is $`s \cdot N`, and
+$`s \cdot N = N \cdot s` by normality. -/
 theorem preimage_image_mk_eq_iUnion_smul (s : Set G) :
     mk ⁻¹' ((mk : G → G ⧸ N) '' s) = ⋃ n : N, (n : G) • s := by
   rw [preimage_image_mk_eq_iUnion_image]
@@ -70,16 +78,16 @@ theorem preimage_image_mk_eq_iUnion_smul (s : Set G) :
     simpa using ‹N.Normal›.conj_mem n n.property y⁻¹
 
 omit [MeasurableSpace G] in
-/-- Left multiplication by the image of `γ` carries the image of `s` in `G ⧸ N` to the image of
-`γ • s`. -/
+/-- Left multiplication by the image of {lean}`γ` carries the image of {lean}`s` in $`G / N` to the
+image of $`\gamma \cdot s`. -/
 theorem smul_image_mk (γ : G) (s : Set G) :
     (γ : G ⧸ N) • ((mk : G → G ⧸ N) '' s) = mk '' (γ • s) := by
   simpa using (image_smul_distrib (mk' N) γ s).symm
 
 variable [MeasurableMul G] [Countable N]
 
-/-- For a countable normal subgroup `N`, the image in `G ⧸ N` of a measurable set is measurable:
-its preimage is the countable union of the translates `n • s`, `n ∈ N`. -/
+/-- For a countable normal subgroup {lean}`N`, the image in $`G / N` of a measurable set is
+measurable: its preimage is the countable union of the translates $`n \cdot s`, $`n \in N`. -/
 theorem measurableSet_image_mk {s : Set G} (hs : MeasurableSet s) :
     MeasurableSet ((mk : G → G ⧸ N) '' s) := by
   refine measurableSet_quotient.mpr ?_
@@ -88,16 +96,17 @@ theorem measurableSet_image_mk {s : Set G} (hs : MeasurableSet s) :
 
 variable {μ : Measure G} [μ.IsMulLeftInvariant]
 
-/-- For a countable normal subgroup `N` and a left invariant measure `μ`, the saturation
-`mk⁻¹(mk '' s)` of a `μ`-null set `s` is `μ`-null: it is a countable union of translates of `s`. -/
+/-- For a countable normal subgroup {lean}`N` and a left invariant measure {lean}`μ`, the saturation
+$`mk^{-1}(mk '' s)` of a {lean}`μ`-null set {lean}`s` is {lean}`μ`-null: it is a countable union of
+translates of {lean}`s`. -/
 theorem measure_preimage_image_mk_eq_zero {s : Set G} (hs : μ s = 0) :
     μ (mk ⁻¹' ((mk : G → G ⧸ N) '' s)) = 0 := by
   rw [preimage_image_mk_eq_iUnion_smul]
   exact measure_iUnion_null fun n ↦ by rw [measure_smul]; exact hs
 
-/-- For a countable normal subgroup `N` and a left invariant measure `μ`, a set in `G ⧸ N`
-whose preimage is `μ`-null is null for the push-forward measure: the saturation of a measurable
-null hull of the preimage is a measurable null saturated set. -/
+/-- For a countable normal subgroup {lean}`N` and a left invariant measure {lean}`μ`, a set in
+$`G / N` whose preimage is {lean}`μ`-null is null for the push-forward measure: the saturation of a
+measurable null hull of the preimage is a measurable null saturated set. -/
 theorem map_mk_apply_eq_zero {t : Set (G ⧸ N)} (ht : μ (mk ⁻¹' t) = 0) : μ.map mk t = 0 := by
   set u := toMeasurable μ (mk ⁻¹' t)
   have hu : μ u = 0 := by rwa [measure_toMeasurable]
@@ -107,8 +116,8 @@ theorem map_mk_apply_eq_zero {t : Set (G ⧸ N)} (ht : μ (mk ⁻¹' t) = 0) : �
   · rw [map_apply measurable_coe (measurableSet_image_mk (measurableSet_toMeasurable _ _))]
     exact measure_preimage_image_mk_eq_zero hu
 
-/-- For a countable normal subgroup `N` and a left invariant measure `μ`, the image of a
-`μ`-null set is null for the push-forward measure on `G ⧸ N`. -/
+/-- For a countable normal subgroup {lean}`N` and a left invariant measure {lean}`μ`, the image of a
+{lean}`μ`-null set is null for the push-forward measure on $`G / N`. -/
 theorem map_mk_image_eq_zero {s : Set G} (hs : μ s = 0) :
     μ.map mk ((mk : G → G ⧸ N) '' s) = 0 :=
   map_mk_apply_eq_zero (measure_preimage_image_mk_eq_zero hs)
@@ -122,10 +131,10 @@ open QuotientGroup
 variable [MeasurableMul G] {N Γ : Subgroup G} [N.Normal] [Countable N] {μ : Measure G}
   [μ.IsMulLeftInvariant] {s : Set G}
 
-/-- **Fundamental domains descend along a quotient.** If `N` is a countable normal subgroup of
-`G` contained in `Γ` and `μ` is left invariant, the image in `G ⧸ N` of a fundamental domain of
-the left action of `Γ` on `G` is a fundamental domain of the left action of the image of `Γ`, for
-the push-forward measure. -/
+/-- *Fundamental domains descend along a quotient.* If {lean}`N` is a countable normal subgroup of
+{lean}`G` contained in {lean}`Γ` and {lean}`μ` is left invariant, the image in $`G / N` of a
+fundamental domain of the left action of {lean}`Γ` on {lean}`G` is a fundamental domain of the left
+action of the image of {lean}`Γ`, for the push-forward measure. -/
 theorem IsFundamentalDomain.image_mk (hNΓ : N ≤ Γ) (hs : IsFundamentalDomain Γ s μ) :
     IsFundamentalDomain (Γ.map (QuotientGroup.mk' N)) ((QuotientGroup.mk : G → G ⧸ N) '' s)
       (μ.map QuotientGroup.mk) where
@@ -160,10 +169,10 @@ theorem IsFundamentalDomain.image_mk (hNΓ : N ≤ Γ) (hs : IsFundamentalDomain
           using h')
     exact hs.aedisjoint hne'
 
-/-- **Measure of a descended fundamental domain.** For a finite normal subgroup `N` contained in
-`Γ` and a left invariant `μ`, the image in `G ⧸ N` of a fundamental domain `s` of `Γ` has
-push-forward measure `Nat.card N * μ s`: its preimage is the almost disjoint union of the `|N|`
-translates `n • s`, `n ∈ N`. -/
+/-- *Measure of a descended fundamental domain.* For a finite normal subgroup {lean}`N` contained in
+{lean}`Γ` and a left invariant {lean}`μ`, the image in $`G / N` of a fundamental domain {lean}`s` of
+{lean}`Γ` has push-forward measure {lean}`Nat.card N * μ s`: its preimage is the almost disjoint
+union of the $`|N|` translates $`n \cdot s`, $`n \in N`. -/
 theorem IsFundamentalDomain.map_mk_image [Finite N] (hNΓ : N ≤ Γ)
     (hs : IsFundamentalDomain Γ s μ) :
     μ.map QuotientGroup.mk ((QuotientGroup.mk : G → G ⧸ N) '' s) = Nat.card N * μ s := by
@@ -176,10 +185,10 @@ theorem IsFundamentalDomain.map_mk_image [Finite N] (hNΓ : N ≤ Γ)
     exact hs.aedisjoint hne
   · exact fun n ↦ hs.nullMeasurableSet.smul _
 
-/-- **Covolume along a finite quotient.** For a countable subgroup `Γ` of `G` containing a
-finite normal subgroup `N`, and a left invariant `μ`, the covolume of the image of `Γ` in
-`G ⧸ N` for the push-forward measure is `Nat.card N` times the covolume of `Γ`, provided `Γ` has a
-fundamental domain. -/
+/-- *Covolume along a finite quotient.* For a countable subgroup {lean}`Γ` of {lean}`G` containing a
+finite normal subgroup {lean}`N`, and a left invariant {lean}`μ`, the covolume of the image of
+{lean}`Γ` in $`G / N` for the push-forward measure is {lean}`Nat.card N` times the covolume of
+{lean}`Γ`, provided {lean}`Γ` has a fundamental domain. -/
 theorem covolume_map_mk' [Finite N] [Countable Γ] (hNΓ : N ≤ Γ) (h : HasFundamentalDomain Γ G μ) :
     covolume (Γ.map (QuotientGroup.mk' N)) (G ⧸ N) (μ.map QuotientGroup.mk) =
       Nat.card N * covolume Γ G μ := by

@@ -10,30 +10,34 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Schwarz inequality for real integrals
 
-For square-integrable real functions `f` and `g`,
+For square-integrable real functions $`f` and $`g`,
 
-`(∫ f g)² ≤ (∫ f²) (∫ g²)`
+$`\left(\int f g\right)^2 \le \left(\int f^2\right) \left(\int g^2\right)`
 
-(`TauCeti.sq_integral_mul_le_integral_sq_mul_integral_sq`). Mathlib states Hölder's inequality
-for real integrals with real exponents and roots
-(`MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`); this is the squared form for `p = q = 2`,
-without roots or sign conditions, as it is used in energy estimates.
+({forward}`TauCeti.sq_integral_mul_le_integral_sq_mul_integral_sq`). Mathlib states Hölder's
+inequality for real integrals with real exponents and roots
+({name}`MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`); this is the squared form for
+$`p = q = 2`, without roots or sign conditions, as it is used in energy estimates.
 
-Against the constant function `1` it gives the set-integral form
-`(∫ x in S, f x ∂μ)² ≤ μ(S) ∫ x in S, f x² ∂μ` on a set of finite measure
-(`TauCeti.sq_setIntegral_le_measureReal_mul_setIntegral_sq`), which needs only `f²`
-to be integrable on `S`. Applied to `|f|`, it bounds the integral of `|f|` over a measurable set
-`S` of finite measure by `√(∫ f² dμ) √(μ S)` for `f ∈ L²(μ)`
-(`TauCeti.integral_abs_indicator_le_sqrt_mul`). For a measure of total mass at most `1`, such as
-a probability measure or its restriction to an event, the set-integral form becomes the
-first-moment bound `|∫ g dμ| ≤ √(∫ g² dμ)` for `g`
-with `g²` integrable (`MeasureTheory.Integrable.abs_integral_le_sqrt_integral_sq`). Its
-consequence for absolute moments is `∫ ‖f‖ᵏ dμ ≤ √(∫ ‖f‖²ᵏ dμ)` for `f` with `‖f‖²ᵏ` integrable
-(`MeasureTheory.Integrable.integral_norm_pow_le_sqrt_integral_norm_pow_two_mul`).
+Against the constant function $`1` it gives the set-integral form
+$`\left(\int_{x \in S} f(x) \, d\mu\right)^2 \le \mu(S) \int_{x \in S} f(x)^2 \, d\mu` on a set of
+finite measure ({forward}`TauCeti.sq_setIntegral_le_measureReal_mul_setIntegral_sq`), which needs
+only $`f^2` to be integrable on $`S`. Applied to $`|f|`, it bounds the integral of $`|f|` over a
+measurable set $`S` of finite measure by $`\sqrt{\int f^2 \, d\mu} \sqrt{\mu(S)}` for
+$`f \in L^2(\mu)` ({forward}`TauCeti.integral_abs_indicator_le_sqrt_mul`). For a measure of total
+mass at most $`1`, such as a probability measure or its restriction to an event, the set-integral
+form becomes the first-moment bound $`\left|\int g \, d\mu\right| \le \sqrt{\int g^2 \, d\mu}` for
+$`g` with $`g^2` integrable ({forward}`MeasureTheory.Integrable.abs_integral_le_sqrt_integral_sq`).
+Its consequence for absolute moments is $`\int \|f\|^k \, d\mu \le \sqrt{\int \|f\|^{2k} \, d\mu}`
+for $`f` with $`\|f\|^{2k}` integrable
+({forward}`MeasureTheory.Integrable.integral_norm_pow_le_sqrt_integral_norm_pow_two_mul`).
 -/
 
 public section
@@ -42,8 +46,9 @@ namespace TauCeti
 
 open MeasureTheory
 
-/-- **The Cauchy–Schwarz inequality** `(∫ f g)² ≤ (∫ f²) (∫ g²)` for square-integrable real
-functions. -/
+/-- *The Cauchy–Schwarz inequality*
+$`\left(\int f g\right)^2 \le \left(\int f^2\right) \left(\int g^2\right)` for square-integrable
+real functions. -/
 theorem sq_integral_mul_le_integral_sq_mul_integral_sq {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {f g : α → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     (∫ x, f x * g x ∂μ) ^ 2 ≤ (∫ x, f x ^ 2 ∂μ) * ∫ x, g x ^ 2 ∂μ := by
@@ -64,9 +69,10 @@ theorem sq_integral_mul_le_integral_sq_mul_integral_sq {α : Type*} [MeasurableS
     _ = (∫ x, f x ^ 2 ∂μ) * ∫ x, g x ^ 2 ∂μ := by
         rw [mul_pow, Real.sq_sqrt hF, Real.sq_sqrt hG]
 
-/-- If `v` is almost everywhere strongly measurable and `w` is positive almost everywhere,
-integrability of `w * v²` and `w⁻¹` implies integrability of `v`. The square of the integral of `v`
-is at most the product of the integrals of `w * v²` and `w⁻¹`. -/
+/-- If {lean}`v` is almost everywhere strongly measurable and {lean}`w` is positive almost
+everywhere, integrability of $`w \cdot v^2` and $`w^{-1}` implies integrability of {lean}`v`. The
+square of the integral of {lean}`v` is at most the product of the integrals of $`w \cdot v^2` and
+$`w^{-1}`. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.integrable_and_sq_integral_le_weighted
     {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {v w : α → ℝ} (hv : AEStronglyMeasurable v μ)
@@ -96,7 +102,7 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.integrable_and_sq_integral_le_
     using sq_integral_mul_le_integral_sq_mul_integral_sq hf₂ hg₂
 
 /-- Cauchy--Schwarz for a real-valued set integral over a set of finite measure, in squared form.
-Only `f²` needs to be integrable on `S`. -/
+Only $`f^2` needs to be integrable on {lean}`S`. -/
 theorem sq_setIntegral_le_measureReal_mul_setIntegral_sq {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} (f : Ω → ℝ) (S : Set Ω) (hS_top : μ S ≠ ⊤)
     (hf_sq : IntegrableOn (fun x => f x ^ 2) S μ) :
@@ -109,8 +115,9 @@ theorem sq_setIntegral_le_measureReal_mul_setIntegral_sq {Ω : Type*} [Measurabl
   · rw [integral_non_aestronglyMeasurable hf]
     simpa using mul_nonneg measureReal_nonneg (integral_nonneg fun x => sq_nonneg (f x))
 
-/-- Cauchy–Schwarz on a set of finite measure: for `f ∈ L²(μ)` and a measurable set `s` with
-`μ s < ∞`, the integral of `|f|` over `s` is at most `√(∫ f² dμ) √(μ s)`. -/
+/-- Cauchy–Schwarz on a set of finite measure: for $`f \in L^2(\mu)` and a measurable set {lean}`s`
+with $`\mu s < \infty`, the integral of $`|f|` over {lean}`s` is at most
+$`\sqrt{\int f^2 \, d\mu} \sqrt{\mu(s)}`. -/
 theorem integral_abs_indicator_le_sqrt_mul {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : α → ℝ} (hf : MemLp f 2 μ) {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ⊤) :
     ∫ x, |s.indicator f x| ∂μ ≤ √(∫ x, f x ^ 2 ∂μ) * √(μ.real s) := by
@@ -130,7 +137,7 @@ end TauCeti
 
 namespace MeasureTheory.Integrable
 
-/-- For a measure of total mass at most `1`, the absolute value of the mean of a real function with
+/-- For a measure of total mass at most $`1`, the absolute value of the mean of a real function with
 integrable square is at most the square root of its second moment. -/
 theorem abs_integral_le_sqrt_integral_sq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {g : Ω → ℝ} (hg : Integrable (fun x => g x ^ 2) μ) (hμ : μ Set.univ ≤ 1) :
@@ -142,8 +149,9 @@ theorem abs_integral_le_sqrt_integral_sq {Ω : Type*} [MeasurableSpace Ω] {μ :
   exact h.trans (mul_le_of_le_one_left (integral_nonneg fun x => sq_nonneg _)
     (ENNReal.toReal_le_of_le_ofReal zero_le_one (by rwa [ENNReal.ofReal_one])))
 
-/-- For a measure of total mass at most `1`, the `k`-th absolute moment of a function is at most
-the square root of its `2k`-th absolute moment, provided `‖f‖ ^ (2 * k)` is integrable. -/
+/-- For a measure of total mass at most $`1`, the {lean}`k`-th absolute moment of a function is at
+most the square root of its $`2k`-th absolute moment, provided $`\|f\|^{2 \cdot k}` is integrable.
+-/
 theorem integral_norm_pow_le_sqrt_integral_norm_pow_two_mul {Ω E : Type*} [MeasurableSpace Ω]
     [Norm E] {μ : Measure Ω} {f : Ω → E} {k : ℕ}
     (hf : Integrable (fun x => ‖f x‖ ^ (2 * k)) μ) (hμ : μ Set.univ ≤ 1) :

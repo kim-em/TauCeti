@@ -6,12 +6,15 @@ Authors: Codex
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of powers of the positive part
 
-Integrating a positive natural power of `max x 0` increases its degree by one. This formula
-also applies when either endpoint is negative, and permits successive integration of
+Integrating a positive natural power of {forward_lean}`max x 0` increases its degree by one. This
+formula also applies when either endpoint is negative, and permits successive integration of
 piecewise polynomials expressed using truncated powers.
 -/
 

@@ -9,26 +9,30 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging over cosets of a subgroup
 
-Let `μ` be a right-invariant measure on an additive group and `M` a subgroup of positive finite
-measure. If a set `S` is a union of cosets `v + M` and a measurable function integrable on `S` has
-integral zero over every coset `v + M` with `v ∈ S`, then it has integral zero over `S`. The proof
-averages the translates `v ↦ f (v + m)` over `m ∈ M`: each has the same integral over `S` by
-invariance, and swapping the two integrals (Fubini) gives the integrals over the cosets.
+Let $`\mu` be a right-invariant measure on an additive group and $`M` a subgroup of positive finite
+measure. If a set $`S` is a union of cosets $`v + M` and a measurable function integrable on $`S`
+has integral zero over every coset $`v + M` with $`v \in S`, then it has integral zero over $`S`.
+The proof averages the translates $`v \mapsto f (v + m)` over $`m \in M`: each has the same integral
+over $`S` by invariance, and swapping the two integrals (Fubini) gives the integrals over the
+cosets.
 
-When `L ≤ L'` are subgroups with `L' ⧸ L` finite and `f` is invariant under `L` on `L'`, cutting
-`L'` into the cosets of `L` instead computes the integral over `L'` as a finite sum.
+When $`L \le L'` are subgroups with $`L' / L` finite and $`f` is invariant under $`L` on $`L'`,
+cutting $`L'` into the cosets of $`L` instead computes the integral over $`L'` as a finite sum.
 
 ## Main results
 
-* `MeasureTheory.setIntegral_eq_zero_of_forall_setIntegral_add_eq_zero`: the integral over `S`
-  vanishes when the integral over every coset in `S` does.
-* `MeasureTheory.setIntegral_addSubgroup_eq_smul_finsum`: for a right-invariant measure,
-  subgroups `L ≤ L'` with finite quotient and a function invariant under `L` on `L'`,
-  `∫_{L'} f = vol L • ∑_{L'/L} f`.
+* {forward}`MeasureTheory.setIntegral_eq_zero_of_forall_setIntegral_add_eq_zero`: the integral over
+  $`S` vanishes when the integral over every coset in $`S` does.
+* {forward}`MeasureTheory.setIntegral_addSubgroup_eq_smul_finsum`: for a right-invariant measure,
+  subgroups $`L \le L'` with finite quotient and a function invariant under $`L` on $`L'`,
+  $`\int_{L'} f = \operatorname{vol} L \cdot \sum_{L'/L} f`.
 -/
 
 public section
@@ -41,9 +45,9 @@ namespace MeasureTheory
 variable {V E : Type*} [AddGroup V] [MeasurableSpace V] [MeasurableAdd₂ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E] (μ : Measure V) [μ.IsAddRightInvariant] [SFinite μ]
 
-/-- **Averaging over a subgroup.** If `S` is a union of cosets of `M`, with `M` of positive finite
-measure, and a strongly measurable `f`, integrable on `S`, has integral zero over every coset
-`v + M` with `v ∈ S`, then `f` has integral zero over `S`. -/
+/-- *Averaging over a subgroup.* If {lean}`S` is a union of cosets of {lean}`M`, with {lean}`M` of
+positive finite measure, and a strongly measurable {lean}`f`, integrable on {lean}`S`, has integral
+zero over every coset $`v + M` with $`v \in S`, then {lean}`f` has integral zero over {lean}`S`. -/
 theorem setIntegral_eq_zero_of_forall_setIntegral_add_eq_zero {M : AddSubgroup V} {S : Set V}
     (hM : MeasurableSet (M : Set V)) (hS : MeasurableSet S)
     (hSM : ∀ m ∈ M, ∀ v, v + m ∈ S ↔ v ∈ S) (hμM : μ M ≠ 0) (hμMfin : μ M ≠ ∞)
@@ -85,11 +89,12 @@ section FiniteQuotient
 variable {V E : Type*} [AddCommGroup V] [MeasurableSpace V] [MeasurableAdd V] {μ : Measure V}
   [μ.IsAddRightInvariant] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Integrals over a finite union of cosets.** Let `μ` be a right-invariant measure and let
-`L ≤ L'` be additive subgroups with `L` measurable of finite measure and `L' ⧸ L` finite. If
-`f (x + l) = f x` for `x ∈ L'` and `l ∈ L`, then `∫_{L'} f = vol L • ∑_{c ∈ L' ⧸ L} f c.out`,
-evaluating `f` at the chosen representative `c.out`; by the invariance of `f` any other
-representative gives the same value. -/
+/-- *Integrals over a finite union of cosets.* Let {lean}`μ` be a right-invariant measure and let
+$`L \le L'` be additive subgroups with {lean}`L` measurable of finite measure and $`L' / L` finite.
+If $`f(x + l) = f(x)` for $`x \in L'` and $`l \in L`, then
+$`\int_{L'} f = \operatorname{vol}(L) \cdot \sum_{c \in L' / L} f(\operatorname{out}(c))`,
+evaluating {lean}`f` at the chosen representative {name}`Quotient.out` of $`c`; by the invariance of
+{lean}`f` any other representative gives the same value. -/
 theorem setIntegral_addSubgroup_eq_smul_finsum {L L' : AddSubgroup V} (hLL' : L ≤ L')
     [Finite (L' ⧸ L.addSubgroupOf L')] (hL : MeasurableSet (L : Set V)) (hμL : μ L ≠ ∞)
     {f : V → E} (hf : ∀ x ∈ L', ∀ l ∈ L, f (x + l) = f x) :

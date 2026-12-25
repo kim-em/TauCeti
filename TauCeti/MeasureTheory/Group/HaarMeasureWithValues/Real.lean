@@ -8,17 +8,22 @@ module
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Measure.Real
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-valued Haar measures from Haar measures
 
-A left-invariant measure `m` on a topological group `G` that is finite on compact sets restricts to
-an `ℝ`-valued Haar measure on the compact open subsets of `G`, `K ↦ m.real K`
-(`TauCeti.HaarMeasureWithValues.ofMeasure`). By uniqueness of ring-valued Haar measures, when `m`
-is a Haar measure and `U₀` is a compact open subgroup, the `ℝ`-valued Haar measure normalised on
-`U₀` is `K ↦ m(K) / m(U₀)` (`TauCeti.HaarMeasureWithValues.normalized_real_apply`). So the volumes
-of compact open sets defined over an arbitrary coefficient ring agree over `ℝ` with the ones given
-by Mathlib's Haar measure, for instance `MeasureTheory.Measure.haar`.
+A left-invariant measure $`m` on a topological group $`G` that is finite on compact sets restricts
+to an $`\mathbb{R}`-valued Haar measure on the compact open subsets of $`G`,
+$`K \mapsto m(K) \in \mathbb{R}` ({forward}`TauCeti.HaarMeasureWithValues.ofMeasure`). By uniqueness
+of ring-valued Haar measures, when $`m` is a Haar measure and $`U_0` is a compact open subgroup, the
+$`\mathbb{R}`-valued Haar measure normalised on $`U_0` is $`K \mapsto m(K) / m(U_0)`
+({forward}`TauCeti.HaarMeasureWithValues.normalized_real_apply`). So the volumes of compact open
+sets defined over an arbitrary coefficient ring agree over $`\mathbb{R}` with the ones given by
+Mathlib's Haar measure, for instance
+{name (scope := "Mathlib.MeasureTheory.Measure.Haar.Basic")}`MeasureTheory.Measure.haar`.
 -/
 
 public section
@@ -31,8 +36,8 @@ namespace TauCeti.HaarMeasureWithValues
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
   [BorelSpace G]
 
-/-- The `ℝ`-valued Haar measure `K ↦ m.real K` on the compact open subsets of `G` defined by a
-left-invariant measure `m` that is finite on compact sets. -/
+/-- The $`\mathbb{R}`-valued Haar measure {lean}`fun K => m.real K` on the compact open subsets of
+{lean}`G` defined by a left-invariant measure {lean}`m` that is finite on compact sets. -/
 noncomputable def ofMeasure (m : Measure G) [m.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts m] :
     HaarMeasureWithValues ℝ G where
   toFun K := m.real K
@@ -46,9 +51,9 @@ theorem ofMeasure_apply (m : Measure G) [m.IsMulLeftInvariant] [IsFiniteMeasureO
     (K : CompactOpens G) : ofMeasure m K = m.real K :=
   (rfl)
 
-/-- **Comparison with Mathlib's Haar measures.** For a Haar measure `m` on `G` and a compact open
-subgroup `U₀`, the `ℝ`-valued Haar measure normalised on `U₀` gives a compact open set `K` the
-volume `m(K) / m(U₀)`. -/
+/-- *Comparison with Mathlib's Haar measures.* For a Haar measure {lean}`m` on {lean}`G` and a
+compact open subgroup {lean}`U₀`, the $`\mathbb{R}`-valued Haar measure normalised on {lean}`U₀`
+gives a compact open set {lean}`K` the volume $`m(K) / m(U_0)`. -/
 theorem normalized_real_apply {U₀ : OpenSubgroup G} (hU₀ : IsCompact (U₀ : Set G))
     (h : HasUnitProOrder ℝ U₀) (m : Measure G) [m.IsHaarMeasure] (K : CompactOpens G) :
     normalized ℝ U₀ hU₀ h K = m.real K / m.real (U₀ : Set G) := by

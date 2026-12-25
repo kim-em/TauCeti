@@ -15,100 +15,123 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation scaling of the lower Lebesgue integral
 
-Dilating the variable of a function on a finite-dimensional real normed space `E` by a nonzero
-scalar `r` rescales its integral against an additive Haar measure by `|(r ^ n)⁻¹|`, where `n` is
-the dimension of `E`. Mathlib records this for the Bochner integral as
-`MeasureTheory.Measure.integral_comp_smul`; this file is the lower-Lebesgue-integral counterpart,
-proved the same way from `MeasureTheory.Measure.map_addHaar_smul`, and, like the Bochner version,
-needing no measurability hypothesis. Unlike the Bochner version, it needs `r ≠ 0`: for `r = 0`
-the left-hand side is `g 0 * μ univ`, which is `∞` in positive dimension unless `g 0 = 0`.
+Dilating the variable of a function on a finite-dimensional real normed space $`E` by a nonzero
+scalar $`r` rescales its integral against an additive Haar measure by $`|(r^n)^{-1}|`, where $`n` is
+the dimension of $`E`. Mathlib records this for the Bochner integral as
+{name}`MeasureTheory.Measure.integral_comp_smul`; this file is the lower-Lebesgue-integral
+counterpart, proved the same way from {name}`MeasureTheory.Measure.map_addHaar_smul`, and, like the
+Bochner version, needing no measurability hypothesis. Unlike the Bochner version, it needs
+$`r \ne 0`: for $`r = 0` the left-hand side is $`g(0) \cdot \mu(\operatorname{univ})`, which is
+$`\infty` in positive dimension unless $`g(0) = 0`.
 
-Dilating each coordinate of `ℝ^ι` by its own nonzero factor `cᵢ` rescales an additive Haar
-measure by `|∏ᵢ cᵢ|⁻¹` (`MeasureTheory.Measure.map_mul_pi_addHaar_eq_smul`), by Mathlib's
-`MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar` for the diagonal matrix of the
+Dilating each coordinate of $`\mathbb{R}^{\iota}` by its own nonzero factor $`c_i` rescales an
+additive Haar measure by $`|\prod_i c_i|^{-1}`
+({forward}`MeasureTheory.Measure.map_mul_pi_addHaar_eq_smul`), by Mathlib's
+{name}`MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar` for the diagonal matrix of the
 factors. The Bochner integral is rescaled by the same factor, for all factors
-(`TauCeti.integral_comp_mul_pi`), by the linear change of variables
-`MeasureTheory.Measure.integral_comp_linearMap` for the diagonal matrix.
+({forward}`TauCeti.integral_comp_mul_pi`), by the linear change of variables
+{name}`MeasureTheory.Measure.integral_comp_linearMap` for the diagonal matrix.
 
-For `ε > 0` the dilation `k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` of a kernel `k`, where `d` is the dimension
-of `E`, has the same integral as `k`. Substituting `y = ε • z` turns the average of a function `g`
-against `k_ε` into the average of `z ↦ g (ε • z)` against `k`. When `g` is bounded and continuous
-at `0`, these averages converge to `(∫ k) • g 0` as `ε → 0⁺` by dominated convergence, with no sign,
-normalization or support condition on the real or complex kernel `k`. Applied to the translates of
-an `Lᵖ` function, this gives the approximate-identity property of dilated kernels in
-`TauCeti.MeasureTheory.Function.Lp.Convolution.Basic`. For an essentially bounded kernel
-supported in
-`ball 0 R`, continuity of `g` can be replaced by a Lebesgue point condition at `0` with a
-prescribed value `v`: the averages differ from `(∫ k) • v` by at most `K μ(ball 0 R)` times the
-mean oscillation `⨍_{ball 0 (ε R)} ‖g - v‖`. This gives the convergence of approximate identities
-at Lebesgue points in `TauCeti.Analysis.Convolution.LebesguePoint`.
+For $`\varepsilon > 0` the dilation
+$`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` of a kernel $`k`, where $`d` is
+the dimension of $`E`, has the same integral as $`k`. Substituting $`y = \varepsilon \cdot z` turns
+the average of a function $`g` against $`k_{\varepsilon}` into the average of
+$`z \mapsto g (\varepsilon \cdot z)` against $`k`. When $`g` is bounded and continuous at $`0`,
+these averages converge to $`(\int k) \cdot g(0)` as $`\varepsilon \to 0^+` by dominated
+convergence, with no sign, normalization or support condition on the real or complex kernel $`k`.
+Applied to the translates of an $`L^p` function, this gives the approximate-identity property of
+dilated kernels in {module -checked}`TauCeti.MeasureTheory.Function.Lp.Convolution.Basic`. For an
+essentially bounded kernel supported in $`\operatorname{ball}(0, R)`, continuity of $`g` can be
+replaced by a Lebesgue point condition at $`0` with a prescribed value $`v`: the averages differ
+from $`(\int k) \cdot v` by at most $`K \mu(\operatorname{ball}(0, R))` times the mean oscillation
+$`\frac{1}{\mu(\operatorname{ball}(0, \varepsilon R))} \int_{\operatorname{ball}(0, \varepsilon R)} \|g - v\|`.
+This gives the convergence of approximate identities at Lebesgue points in
+{module -checked}`TauCeti.Analysis.Convolution.LebesguePoint`.
 
-On the plane `ℝ × ℝ`, the Bochner case `MeasureTheory.Measure.setIntegral_comp_smul` of a set
-integral is restated with its Jacobian computed: substituting `z = c • z'` contributes the factor
-`c * c`. On the complex plane, the Bochner case `MeasureTheory.Measure.integral_comp_smul` is
-restated likewise: pulling back by the real dilation `z ↦ t • z` divides the integral by `t²`.
+On the plane $`\mathbb{R} \times \mathbb{R}`, the Bochner case
+{name}`MeasureTheory.Measure.setIntegral_comp_smul` of a set integral is restated with its Jacobian
+computed: substituting $`z = c \cdot z'` contributes the factor $`c \cdot c`. On the complex plane,
+the Bochner case {name}`MeasureTheory.Measure.integral_comp_smul` is restated likewise: pulling back
+by the real dilation $`z \mapsto t \cdot z` divides the integral by $`t^2`.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.lintegral_comp_smul`:
-  `∫⁻ x, g (r • x) ∂μ = |(r ^ n)⁻¹| * ∫⁻ x, g x ∂μ`.
-* `MeasureTheory.Measure.lintegral_comp_inv_smul`: the same law written for `r⁻¹`, with factor
-  `|r ^ n|`.
-* `MeasureTheory.Measure.lintegral_comp_homothety`: the same law for the homothety of ratio `r`
-  about any centre.
-* `MeasureTheory.Measure.integral_comp_homothety`: the Bochner counterpart, for every ratio `r`.
-* `MeasureTheory.Measure.integral_pow_finrank_smul_comp_add_smul_sub`: for `t > 0`, the
-  substitution `w = x + t • (y - x)`, of Jacobian `t ^ n`, preserves the Bochner integral.
-* `MeasureTheory.Measure.map_addHaar_const_add_smul`: the image of an additive Haar measure under
-  the affine map `y ↦ c + r • y`, `r ≠ 0`, is the measure scaled by `|(r ^ n)⁻¹|`.
-* `MeasureTheory.Measure.setLIntegral_comp_add_smul`: the `lintegral_comp_smul` law for the
-  affine map `y ↦ c + r • y`, on the preimage of any set.
-* `MeasureTheory.Measure.lintegral_comp_mul_add`: the `ℝ` specialization for `t ↦ a * t + b`,
-  `a ≠ 0`, with factor `|a⁻¹|`.
-* `MeasureTheory.Measure.setLIntegral_comp_sub_smul`: the same law for `y ↦ x - r • y`, on any
-  set, and `MeasureTheory.Measure.setLIntegral_ball_comp_sub_smul`: over a ball `B(0, R)` it gives
-  `μ (B(0, R))` times the average over `B(x, r R)`, for `r > 0`.
-* `MeasureTheory.Measure.setIntegral_comp_add_smul`: the Bochner counterpart of
-  `setLIntegral_comp_add_smul`, on any set and for every `r`, and
-  `MeasureTheory.Measure.setIntegral_ball_comp_add_smul`: the substitution `y = c + R • ζ` from
-  `B(0, r)` to `B(c, R r)`, for `R > 0`, with factor `(R ^ n)⁻¹`.
-* `MeasureTheory.Measure.measure_eq_ofReal_mul_measure_preimage_sub_smul`: the corresponding
-  scaling of the measure of a set under `z ↦ r⁻¹ • (x - z)`.
-* `MeasureTheory.Measure.setIntegral_ball_comp_inv_smul_sub`: for `R > 0`, the Bochner integral
-  over `B(c, R)` of `y ↦ g (R⁻¹ • (y - c))` is `Rⁿ` times the integral of `g` over the unit ball.
-* `MeasureTheory.Measure.map_mul_pi_addHaar_eq_smul`: the image of an additive Haar measure on
-  `ℝ^ι` under `x ↦ (cᵢ xᵢ)ᵢ` is the measure scaled by `|∏ᵢ cᵢ|⁻¹`.
-* `TauCeti.integral_eq_smul_integral_add_mul`: `∫ y, F y = L • ∫ u, F (b + L * u)` on `ℝ` for
-  `L > 0`.
-* `TauCeti.integral_comp_mul_pi`: `∫ x, F (fun i ↦ cᵢ xᵢ) = |∏ᵢ cᵢ|⁻¹ • ∫ y, F y` on `ℝ^ι`.
-* `TauCeti.integral_inv_pow_finrank_smul_comp_inv_smul`: for `ε > 0` the dilation `k_ε` has the
-  same integral as `k`.
-* `TauCeti.setIntegral_inv_pow_finrank_smul_comp_inv_smul`: the integral of `k_ε` over a set `s`
-  is the integral of `k` over `ε⁻¹ • s`.
-* `TauCeti.integral_comp_inv_smul_smul`: the average of a function against the dilation
-  `k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` of a kernel is the average of its rescaling `g (ε • ·)` against `k`.
-* `MeasureTheory.Integrable.inv_pow_finrank_smul_comp_inv_smul`: the dilation `k_ε` of an
-  integrable function is integrable for every real `ε`.
-* `TauCeti.integral_norm_inv_pow_finrank_smul_comp_inv_smul`: for `ε ≠ 0` the dilation `k_ε` has
-  the same `L¹` norm as `k`, and `TauCeti.integral_norm_inv_pow_finrank_smul_comp_inv_smul_le`
-  bounds its `L¹` norm by that of `k` for every real `ε`.
-* `TauCeti.tendsto_integral_comp_inv_smul_smul`: for an integrable real or complex kernel `k` and
-  a bounded function `g` continuous at `0`, the averages of `g` against `k_ε` converge to
-  `(∫ k) • g 0` as `ε → 0⁺`.
-* `TauCeti.norm_integral_comp_inv_smul_smul_sub_le`: for a kernel `k` bounded by `K` and supported
-  in `ball 0 R`, the average of `g` against `k_ε` differs from `(∫ k) • v` by at most
-  `K μ(ball 0 R) ⨍_{ball 0 (ε R)} ‖g - v‖`.
-* `TauCeti.tendsto_integral_comp_inv_smul_smul_of_tendsto_average_norm_sub`: for an essentially
-  bounded, compactly supported kernel `k` and a function `g` with Lebesgue value `v` at `0`, the
-  averages of `g` against `k_ε` converge to `(∫ k) • v` as `ε → 0⁺`.
-* `MeasureTheory.Measure.setIntegral_prod_eq_mul_smul_setIntegral_comp_smul`:
-  `∫ z in s, f z = (c * c) • ∫ z in c⁻¹ • s, f (c • z)` on the plane `ℝ × ℝ`.
-* `MeasureTheory.Measure.integral_comp_real_smul_complex`:
-  `∫ z, g (t • z) = (t ^ 2)⁻¹ • ∫ z, g z` on `ℂ`, for every real `t`.
+* {forward}`MeasureTheory.Measure.lintegral_comp_smul`:
+  $`\int^{-} g(r \cdot x) \, d\mu(x) = |(r^n)^{-1}| \cdot \int^{-} g(x) \, d\mu(x)`.
+* {forward}`MeasureTheory.Measure.lintegral_comp_inv_smul`: the same law written for $`r^{-1}`, with
+  factor $`|r^n|`.
+* {forward}`MeasureTheory.Measure.lintegral_comp_homothety`: the same law for the homothety of ratio
+  $`r` about any centre.
+* {forward}`MeasureTheory.Measure.integral_comp_homothety`: the Bochner counterpart, for every ratio
+  $`r`.
+* {forward}`MeasureTheory.Measure.integral_pow_finrank_smul_comp_add_smul_sub`: for $`t > 0`, the
+  substitution $`w = x + t \cdot (y - x)`, of Jacobian $`t^n`, preserves the Bochner integral.
+* {forward}`MeasureTheory.Measure.map_addHaar_const_add_smul`: the image of an additive Haar measure
+  under the affine map $`y \mapsto c + r \cdot y`, $`r \ne 0`, is the measure scaled by
+  $`|(r^n)^{-1}|`.
+* {forward}`MeasureTheory.Measure.setLIntegral_comp_add_smul`: the
+  {forward (full := MeasureTheory.Measure.lintegral_comp_smul)}`lintegral_comp_smul` law for the
+  affine map $`y \mapsto c + r \cdot y`, on the preimage of any set.
+* {forward}`MeasureTheory.Measure.lintegral_comp_mul_add`: the $`\mathbb{R}` specialization for
+  $`t \mapsto a \cdot t + b`, $`a \ne 0`, with factor $`|a^{-1}|`.
+* {forward}`MeasureTheory.Measure.setLIntegral_comp_sub_smul`: the same law for
+  $`y \mapsto x - r \cdot y`, on any set, and
+  {forward}`MeasureTheory.Measure.setLIntegral_ball_comp_sub_smul`: over a ball $`B(0, R)` it gives
+  $`\mu (B(0, R))` times the average over $`B(x, r R)`, for $`r > 0`.
+* {forward}`MeasureTheory.Measure.setIntegral_comp_add_smul`: the Bochner counterpart of
+  {forward (full := MeasureTheory.Measure.setLIntegral_comp_add_smul)}`setLIntegral_comp_add_smul`,
+  on any set and for every $`r`, and
+  {forward}`MeasureTheory.Measure.setIntegral_ball_comp_add_smul`: the substitution
+  $`y = c + R \cdot \zeta` from $`B(0, r)` to $`B(c, R r)`, for $`R > 0`, with factor $`(R^n)^{-1}`.
+* {forward}`MeasureTheory.Measure.measure_eq_ofReal_mul_measure_preimage_sub_smul`: the
+  corresponding scaling of the measure of a set under $`z \mapsto r^{-1} \cdot (x - z)`.
+* {forward}`MeasureTheory.Measure.setIntegral_ball_comp_inv_smul_sub`: for $`R > 0`, the Bochner
+  integral over $`B(c, R)` of $`y \mapsto g (R^{-1} \cdot (y - c))` is $`R^n` times the integral of
+  $`g` over the unit ball.
+* {forward}`MeasureTheory.Measure.map_mul_pi_addHaar_eq_smul`: the image of an additive Haar measure
+  on $`\mathbb{R}^{\iota}` under $`x \mapsto (c_i x_i)_i` is the measure scaled by
+  $`|\prod_i c_i|^{-1}`.
+* {forward}`TauCeti.integral_eq_smul_integral_add_mul`:
+  $`\int F(y) \, dy = L \cdot \int F(b + L u) \, du` on $`\mathbb{R}` for $`L > 0`.
+* {forward}`TauCeti.integral_comp_mul_pi`:
+  $`\int F((c_i x_i)_i) \, dx = |\prod_i c_i|^{-1} \cdot \int F(y) \, dy` on $`\mathbb{R}^{\iota}`.
+* {forward}`TauCeti.integral_inv_pow_finrank_smul_comp_inv_smul`: for $`\varepsilon > 0` the
+  dilation $`k_{\varepsilon}` has the same integral as $`k`.
+* {forward}`TauCeti.setIntegral_inv_pow_finrank_smul_comp_inv_smul`: the integral of
+  $`k_{\varepsilon}` over a set $`s` is the integral of $`k` over $`\varepsilon^{-1} \cdot s`.
+* {forward}`TauCeti.integral_comp_inv_smul_smul`: the average of a function against the dilation
+  $`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` of a kernel is the average of
+  its rescaling $`g (\varepsilon \cdot \cdot)` against $`k`.
+* {forward}`MeasureTheory.Integrable.inv_pow_finrank_smul_comp_inv_smul`: the dilation
+  $`k_{\varepsilon}` of an integrable function is integrable for every real $`\varepsilon`.
+* {forward}`TauCeti.integral_norm_inv_pow_finrank_smul_comp_inv_smul`: for $`\varepsilon \ne 0` the
+  dilation $`k_{\varepsilon}` has the same $`L^1` norm as $`k`, and
+  {forward}`TauCeti.integral_norm_inv_pow_finrank_smul_comp_inv_smul_le` bounds its $`L^1` norm by
+  that of $`k` for every real $`\varepsilon`.
+* {forward}`TauCeti.tendsto_integral_comp_inv_smul_smul`: for an integrable real or complex kernel
+  $`k` and a bounded function $`g` continuous at $`0`, the averages of $`g` against
+  $`k_{\varepsilon}` converge to $`(\int k) \cdot g(0)` as $`\varepsilon \to 0^+`.
+* {forward}`TauCeti.norm_integral_comp_inv_smul_smul_sub_le`: for a kernel $`k` bounded by $`K` and
+  supported in $`\operatorname{ball}(0, R)`, the average of $`g` against $`k_{\varepsilon}` differs
+  from $`(\int k) \cdot v` by at most
+  $`K \mu(\operatorname{ball}(0, R)) \frac{1}{\mu(\operatorname{ball}(0, \varepsilon R))} \int_{\operatorname{ball}(0, \varepsilon R)} \|g - v\|`.
+* {forward}`TauCeti.tendsto_integral_comp_inv_smul_smul_of_tendsto_average_norm_sub`: for an
+  essentially bounded, compactly supported kernel $`k` and a function $`g` with Lebesgue value $`v`
+  at $`0`, the averages of $`g` against $`k_{\varepsilon}` converge to $`(\int k) \cdot v` as
+  $`\varepsilon \to 0^+`.
+* {forward}`MeasureTheory.Measure.setIntegral_prod_eq_mul_smul_setIntegral_comp_smul`:
+  $`\int_{s} f(z) \, dz = (c \cdot c) \cdot \int_{c^{-1} \cdot s} f(c \cdot z) \, dz` on the plane
+  $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`MeasureTheory.Measure.integral_comp_real_smul_complex`:
+  $`\int g(t \cdot z) \, dz = (t^2)^{-1} \cdot \int g(z) \, dz` on $`\mathbb{C}`, for every real
+  $`t`.
 -/
 
 public section
@@ -121,22 +144,22 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Dilation scaling of the lower Lebesgue integral.** This is the counterpart, for `∫⁻`, of
-`MeasureTheory.Measure.integral_comp_smul`; as there, `g` need not be measurable. -/
+/-- *Dilation scaling of the lower Lebesgue integral.* This is the counterpart, for $`\int^{-}`, of
+{name}`MeasureTheory.Measure.integral_comp_smul`; as there, {lean}`g` need not be measurable. -/
 theorem lintegral_comp_smul (g : E → ℝ≥0∞) {r : ℝ} (hr : r ≠ 0) :
     ∫⁻ x, g (r • x) ∂μ = ENNReal.ofReal |(r ^ finrank ℝ E)⁻¹| * ∫⁻ x, g x ∂μ := by
   rw [← (measurableEmbedding_const_smul₀ hr).lintegral_map, map_addHaar_smul μ hr,
     lintegral_smul_measure, smul_eq_mul]
 
-/-- Dilating the variable by `r⁻¹`, for `r ≠ 0`, multiplies a lower Lebesgue integral by
-`|r ^ n|`, where `n` is the dimension of the ambient space. -/
+/-- Dilating the variable by $`r^{-1}`, for $`r \ne 0`, multiplies a lower Lebesgue integral by
+$`|r^n|`, where $`n` is the dimension of the ambient space. -/
 theorem lintegral_comp_inv_smul (g : E → ℝ≥0∞) {r : ℝ} (hr : r ≠ 0) :
     ∫⁻ x, g (r⁻¹ • x) ∂μ = ENNReal.ofReal |r ^ finrank ℝ E| * ∫⁻ x, g x ∂μ := by
   rw [lintegral_comp_smul μ g (inv_ne_zero hr), inv_pow, inv_inv]
 
-/-- **Homothety scaling of the lower Lebesgue integral.** Precomposing with the homothety of
-ratio `r ≠ 0` about any centre `x` rescales a lower Lebesgue integral against an additive Haar
-measure by `|(r ^ n)⁻¹|`, where `n` is the dimension of the ambient space. -/
+/-- *Homothety scaling of the lower Lebesgue integral.* Precomposing with the homothety of ratio
+$`r \ne 0` about any centre {lean}`x` rescales a lower Lebesgue integral against an additive Haar
+measure by $`|(r^n)^{-1}|`, where $`n` is the dimension of the ambient space. -/
 theorem lintegral_comp_homothety (g : E → ℝ≥0∞) (x : E) {r : ℝ} (hr : r ≠ 0) :
     ∫⁻ y, g (AffineMap.homothety x r y) ∂μ =
       ENNReal.ofReal |(r ^ finrank ℝ E)⁻¹| * ∫⁻ y, g y ∂μ := by
@@ -144,10 +167,11 @@ theorem lintegral_comp_homothety (g : E → ℝ≥0∞) (x : E) {r : ℝ} (hr : 
   rw [lintegral_sub_right_eq_self (fun z => g (r • z + x)) x,
     lintegral_comp_smul μ (fun z => g (z + x)) hr, lintegral_add_right_eq_self]
 
-/-- **Homothety scaling of the Bochner integral.** Precomposing with the homothety of ratio `r`
-about any centre `x` rescales a Bochner integral against an additive Haar measure by
-`|(r ^ n)⁻¹|`, where `n` is the dimension of the ambient space. As for
-`MeasureTheory.Measure.integral_comp_smul`, `g` need not be integrable and `r` may be `0`. -/
+/-- *Homothety scaling of the Bochner integral.* Precomposing with the homothety of ratio {lean}`r`
+about any centre {lean}`x` rescales a Bochner integral against an additive Haar measure by
+$`|(r^n)^{-1}|`, where $`n` is the dimension of the ambient space. As for
+{name}`MeasureTheory.Measure.integral_comp_smul`, {lean}`g` need not be integrable and {lean}`r` may
+be $`0`. -/
 theorem integral_comp_homothety {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g : E → F) (x : E) (r : ℝ) :
     ∫ y, g (AffineMap.homothety x r y) ∂μ = |(r ^ finrank ℝ E)⁻¹| • ∫ y, g y ∂μ := by
@@ -155,10 +179,10 @@ theorem integral_comp_homothety {F : Type*} [NormedAddCommGroup F] [NormedSpace 
   rw [integral_sub_right_eq_self (fun z => g (r • z + x)) x,
     integral_comp_smul μ (fun z => g (z + x)) r, integral_add_right_eq_self]
 
-/-- **Change of variables along segments from a centre.** For `t > 0`, the substitution
-`w = x + t • (y - x)`, of Jacobian `t ^ n` where `n` is the dimension of the ambient space,
+/-- *Change of variables along segments from a centre.* For $`t > 0`, the substitution
+$`w = x + t \cdot (y - x)`, of Jacobian $`t^n` where $`n` is the dimension of the ambient space,
 preserves the Bochner integral against an additive Haar measure:
-`∫ y, t ^ n • g (x + t • (y - x)) ∂μ = ∫ w, g w ∂μ`. -/
+$`\int t^n \cdot g(x + t \cdot (y - x)) \, d\mu(y) = \int g(w) \, d\mu(w)`. -/
 theorem integral_pow_finrank_smul_comp_add_smul_sub {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (g : E → F) (x : E) {t : ℝ} (ht : 0 < t) :
     ∫ y, t ^ finrank ℝ E • g (x + t • (y - x)) ∂μ = ∫ w, g w ∂μ := by
@@ -168,9 +192,9 @@ theorem integral_pow_finrank_smul_comp_add_smul_sub {F : Type*} [NormedAddCommGr
   rw [integral_smul, integral_comp_homothety, smul_smul, abs_of_pos (by positivity),
     mul_inv_cancel₀ (by positivity), one_smul]
 
-/-- **The image of an additive Haar measure under an affine dilation.** For `r ≠ 0`, pushing an
-additive Haar measure forward along `y ↦ c + r • y` multiplies it by `|(r ^ n)⁻¹|`, where `n` is the
-dimension of the ambient space. -/
+/-- *The image of an additive Haar measure under an affine dilation.* For $`r \ne 0`, pushing an
+additive Haar measure forward along $`y \mapsto c + r \cdot y` multiplies it by $`|(r^n)^{-1}|`,
+where $`n` is the dimension of the ambient space. -/
 theorem map_addHaar_const_add_smul (c : E) {r : ℝ} (hr : r ≠ 0) :
     μ.map (fun y ↦ c + r • y) = ENNReal.ofReal |(r ^ finrank ℝ E)⁻¹| • μ := by
   calc μ.map (fun y ↦ c + r • y) = (μ.map (r • ·)).map (c + ·) :=
@@ -179,9 +203,10 @@ theorem map_addHaar_const_add_smul (c : E) {r : ℝ} (hr : r ≠ 0) :
         rw [map_addHaar_smul μ hr, Measure.map_smul _ (measurable_const_add c).aemeasurable,
           map_add_left_eq_self]
 
-/-- **Affine scaling of a set lower Lebesgue integral.** Precomposing with `y ↦ c + r • y`,
-`r ≠ 0`, and integrating over the preimage of a set `s` gives `|(r ^ n)⁻¹|` times the integral over
-`s`, where `n` is the dimension of the ambient space. Neither `g` nor `s` need be measurable. -/
+/-- *Affine scaling of a set lower Lebesgue integral.* Precomposing with $`y \mapsto c + r \cdot y`,
+$`r \ne 0`, and integrating over the preimage of a set {lean}`s` gives $`|(r^n)^{-1}|` times the
+integral over {lean}`s`, where $`n` is the dimension of the ambient space. Neither {lean}`g` nor
+{lean}`s` need be measurable. -/
 theorem setLIntegral_comp_add_smul (g : E → ℝ≥0∞) (c : E) {r : ℝ} (hr : r ≠ 0) (s : Set E) :
     ∫⁻ y in (fun y ↦ c + r • y) ⁻¹' s, g (c + r • y) ∂μ =
       ENNReal.ofReal |(r ^ finrank ℝ E)⁻¹| * ∫⁻ z in s, g z ∂μ := by
@@ -190,9 +215,9 @@ theorem setLIntegral_comp_add_smul (g : E → ℝ≥0∞) (c : E) {r : ℝ} (hr 
   rw [← he.lintegral_map, ← he.restrict_map, map_addHaar_const_add_smul μ c hr,
     Measure.restrict_smul, lintegral_smul_measure, smul_eq_mul]
 
-/-- **Affine scaling of the lower Lebesgue integral on `ℝ`.** Precomposing with `t ↦ a * t + b`,
-`a ≠ 0`, rescales a lower Lebesgue integral against an additive Haar measure on `ℝ` by `|a⁻¹|`.
-No measurability hypothesis on `g` is needed. -/
+/-- *Affine scaling of the lower Lebesgue integral on $`\mathbb{R}`.* Precomposing with
+$`t \mapsto a \cdot t + b`, $`a \ne 0`, rescales a lower Lebesgue integral against an additive Haar
+measure on $`\mathbb{R}` by $`|a^{-1}|`. No measurability hypothesis on {lean}`g` is needed. -/
 theorem lintegral_comp_mul_add (μ : Measure ℝ) [μ.IsAddHaarMeasure] (g : ℝ → ℝ≥0∞)
     {a : ℝ} (ha : a ≠ 0) (b : ℝ) :
     ∫⁻ t, g (a * t + b) ∂μ = ENNReal.ofReal |a⁻¹| * ∫⁻ r, g r ∂μ := by
@@ -200,10 +225,10 @@ theorem lintegral_comp_mul_add (μ : Measure ℝ) [μ.IsAddHaarMeasure] (g : ℝ
   simpa only [Set.preimage_univ, Measure.restrict_univ, finrank_self, pow_one, smul_eq_mul,
     add_comm b] using h
 
-/-- **Affine scaling of a set lower Lebesgue integral, subtraction form.** Precomposing with
-`y ↦ x - r • y`, `r ≠ 0`, and integrating over a set `s` gives `|(r ^ n)⁻¹|` times the integral
-over `{z | r⁻¹ • (x - z) ∈ s}`, where `n` is the dimension of the ambient space. Neither `g` nor
-`s` need be measurable. -/
+/-- *Affine scaling of a set lower Lebesgue integral, subtraction form.* Precomposing with
+$`y \mapsto x - r \cdot y`, $`r \ne 0`, and integrating over a set {lean}`s` gives $`|(r^n)^{-1}|`
+times the integral over {lean}`{z | r⁻¹ • (x - z) ∈ s}`, where $`n` is the dimension of the ambient
+space. Neither {lean}`g` nor {lean}`s` need be measurable. -/
 theorem setLIntegral_comp_sub_smul (g : E → ℝ≥0∞) (x : E) {r : ℝ} (hr : r ≠ 0) (s : Set E) :
     ∫⁻ y in s, g (x - r • y) ∂μ = ENNReal.ofReal |(r ^ finrank ℝ E)⁻¹| *
       ∫⁻ z in (fun z ↦ r⁻¹ • (x - z)) ⁻¹' s, g z ∂μ := by
@@ -214,16 +239,16 @@ theorem setLIntegral_comp_sub_smul (g : E → ℝ≥0∞) (x : E) {r : ℝ} (hr 
   rw [hpre] at h
   simpa only [neg_smul, ← sub_eq_add_neg, abs_inv, abs_pow, abs_neg] using h
 
-/-- **Affine scaling of a measure, subtraction form.** For `r ≠ 0`, the measure of a set `s` is
-`|(r ^ n)⁻¹|` times the measure of `{z | r⁻¹ • (x - z) ∈ s}`, where `n` is the dimension of the
-ambient space. The set `s` need not be measurable. -/
+/-- *Affine scaling of a measure, subtraction form.* For $`r \ne 0`, the measure of a set {lean}`s`
+is $`|(r^n)^{-1}|` times the measure of {lean}`{z | r⁻¹ • (x - z) ∈ s}`, where $`n` is the dimension
+of the ambient space. The set {lean}`s` need not be measurable. -/
 theorem measure_eq_ofReal_mul_measure_preimage_sub_smul (x : E) {r : ℝ} (hr : r ≠ 0) (s : Set E) :
     μ s = ENNReal.ofReal |(r ^ finrank ℝ E)⁻¹| * μ ((fun z ↦ r⁻¹ • (x - z)) ⁻¹' s) := by
   simpa only [setLIntegral_one] using setLIntegral_comp_sub_smul μ (fun _ ↦ 1) x hr s
 
 open Metric in
-/-- Over a ball `B(0, R)`, the integral of `y ↦ g (x - r • y)` is `μ (B(0, R))` times the average
-of `g` over the ball `B(x, r R)`, for every `r > 0`. -/
+/-- Over a ball $`B(0, R)`, the integral of $`y \mapsto g (x - r \cdot y)` is $`\mu (B(0, R))` times
+the average of {lean}`g` over the ball $`B(x, r R)`, for every $`r > 0`. -/
 theorem setLIntegral_ball_comp_sub_smul (g : E → ℝ≥0∞) (x : E) (R : ℝ) {r : ℝ} (hr : 0 < r) :
     ∫⁻ y in ball 0 R, g (x - r • y) ∂μ = μ (ball 0 R) * ⨍⁻ z in ball x (r * R), g z ∂μ := by
   have hpre : (fun z ↦ r⁻¹ • (x - z)) ⁻¹' ball (0 : E) R = ball x (r * R) := by
@@ -234,11 +259,11 @@ theorem setLIntegral_ball_comp_sub_smul (g : E → ℝ≥0∞) (x : E) (R : ℝ)
     measure_eq_ofReal_mul_measure_preimage_sub_smul μ x hr.ne', hpre, mul_assoc,
     measure_mul_setLAverage _ measure_ball_lt_top.ne]
 
-/-- **Affine scaling of a set Bochner integral.** Precomposing with `y ↦ c + r • y` and integrating
-over the preimage of a set `s` gives `|(r ^ n)⁻¹|` times the integral over `s`, where `n` is the
-dimension of the ambient space. Neither `f` nor `s` need be measurable, `f` need not be integrable,
-and, unlike `setLIntegral_comp_add_smul`, `r` may be `0`. This is the scalar case of
-`LinearMap.integral_preimage_affine`. -/
+/-- *Affine scaling of a set Bochner integral.* Precomposing with $`y \mapsto c + r \cdot y` and
+integrating over the preimage of a set {lean}`s` gives $`|(r^n)^{-1}|` times the integral over
+{lean}`s`, where $`n` is the dimension of the ambient space. Neither {lean}`f` nor {lean}`s` need be
+measurable, {lean}`f` need not be integrable, and, unlike {name}`setLIntegral_comp_add_smul`,
+{lean}`r` may be $`0`. This is the scalar case of {name}`LinearMap.integral_preimage_affine`. -/
 theorem setIntegral_comp_add_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : E → F) (c : E) (r : ℝ) (s : Set E) :
     ∫ y in (fun y ↦ c + r • y) ⁻¹' s, f (c + r • y) ∂μ =
@@ -249,11 +274,11 @@ theorem setIntegral_comp_add_smul {F : Type*} [NormedAddCommGroup F] [NormedSpac
   rw [h, abs_inv]
 
 open Metric in
-/-- **Affine change of variables on balls.** For `R > 0`, substituting `y = c + R • ζ` turns the
-integral over the ball `B(0, r)` of `ζ ↦ f (c + R • ζ)` into `(R ^ n)⁻¹` times the integral of
-`f` over `B(c, R r)`, where `n` is the dimension of the ambient space. The function `f` need not
-be integrable. This is the ball case of
-`MeasureTheory.Measure.setIntegral_comp_add_smul`. -/
+/-- *Affine change of variables on balls.* For $`R > 0`, substituting $`y = c + R \cdot \zeta` turns
+the integral over the ball $`B(0, r)` of $`\zeta \mapsto f (c + R \cdot \zeta)` into $`(R^n)^{-1}`
+times the integral of {lean}`f` over $`B(c, R r)`, where $`n` is the dimension of the ambient space.
+The function {lean}`f` need not be integrable. This is the ball case of
+{name}`MeasureTheory.Measure.setIntegral_comp_add_smul`. -/
 theorem setIntegral_ball_comp_add_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : E → F) (c : E) {R : ℝ} (hR : 0 < R) (r : ℝ) :
     ∫ ζ in ball 0 r, f (c + R • ζ) ∂μ = (R ^ finrank ℝ E)⁻¹ • ∫ y in ball c (R * r), f y ∂μ := by
@@ -264,11 +289,11 @@ theorem setIntegral_ball_comp_add_smul {F : Type*} [NormedAddCommGroup F] [Norme
   rw [← hpre, setIntegral_comp_add_smul μ f c R, abs_of_pos (by positivity)]
 
 open Metric in
-/-- **Affine scaling of a Bochner integral over a ball.** For `R > 0`, the substitution
-`z = R⁻¹ • (y - c)` maps the ball `B(c, R)` onto the unit ball, with Jacobian `R⁻ⁿ` where `n` is
-the dimension of the ambient space:
-`∫_{B(c, R)} g (R⁻¹ • (y - c)) dy = Rⁿ • ∫_{B(0, 1)} g(z) dz`. As for
-`MeasureTheory.Measure.integral_comp_smul`, `g` need not be integrable. -/
+/-- *Affine scaling of a Bochner integral over a ball.* For $`R > 0`, the substitution
+$`z = R^{-1} \cdot (y - c)` maps the ball $`B(c, R)` onto the unit ball, with Jacobian $`R^{-n}`
+where $`n` is the dimension of the ambient space:
+$`\int_{B(c, R)} g (R^{-1} \cdot (y - c)) dy = R^n \cdot \int_{B(0, 1)} g(z) dz`. As for
+{name}`MeasureTheory.Measure.integral_comp_smul`, {lean}`g` need not be integrable. -/
 theorem setIntegral_ball_comp_inv_smul_sub {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g : E → F) (c : E) {R : ℝ} (hR : 0 < R) :
     ∫ y in ball c R, g (R⁻¹ • (y - c)) ∂μ = R ^ finrank ℝ E • ∫ z in ball 0 1, g z ∂μ := by
@@ -285,20 +310,22 @@ theorem setIntegral_ball_comp_inv_smul_sub {F : Type*} [NormedAddCommGroup F] [N
     integral_sub_right_eq_self (fun z ↦ (ball (0 : E) 1).indicator g (R⁻¹ • z)) c,
     integral_comp_inv_smul_of_nonneg μ _ hR.le]
 
-/-- Multiplying the `i`-th coordinate of `ℝ^ι` by `cᵢ` is the linear map of the diagonal matrix
-of the `cᵢ`. -/
+/-- Multiplying the $`i`-th coordinate of $`\mathbb{R}^{\iota}` by $`c_i` is the linear map of the
+diagonal matrix of the $`c_i`. -/
 private theorem mul_pi_eq_toLin'_diagonal {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℝ) :
     (fun (x : ι → ℝ) i ↦ c i * x i) = Matrix.toLin' (Matrix.diagonal c) := by
   funext x i
   simp [Matrix.mulVec_diagonal]
 
-/-- The determinant of multiplying the `i`-th coordinate of `ℝ^ι` by `cᵢ` is `∏ᵢ cᵢ`. -/
+/-- The determinant of multiplying the $`i`-th coordinate of $`\mathbb{R}^{\iota}` by $`c_i` is
+$`\prod_i c_i`. -/
 private theorem det_toLin'_diagonal {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℝ) :
     LinearMap.det (Matrix.toLin' (Matrix.diagonal c)) = ∏ i, c i := by
   rw [Matrix.toLin'_apply', Matrix.det_mulVecLin, Matrix.det_diagonal]
 
-/-- **Rescaling the coordinates of `ℝ^ι`.** The image of an additive Haar measure under the
-map multiplying the `i`-th coordinate by `cᵢ ≠ 0` is the measure scaled by `|∏ᵢ cᵢ|⁻¹`. -/
+/-- *Rescaling the coordinates of $`\mathbb{R}^{\iota}`.* The image of an additive Haar measure
+under the map multiplying the $`i`-th coordinate by $`c_i \ne 0` is the measure scaled by
+$`|\prod_i c_i|^{-1}`. -/
 theorem map_mul_pi_addHaar_eq_smul {ι : Type*} [Fintype ι] (μ : Measure (ι → ℝ))
     [μ.IsAddHaarMeasure] {c : ι → ℝ} (hc : ∀ i, c i ≠ 0) :
     μ.map (fun x i ↦ c i * x i) = ENNReal.ofReal |∏ i, c i|⁻¹ • μ := by
@@ -308,10 +335,11 @@ theorem map_mul_pi_addHaar_eq_smul {ι : Type*} [Fintype ι] (μ : Measure (ι �
     abs_inv]
 
 open scoped Pointwise in
-/-- **Dilation of a set integral over the plane.** For `c ≠ 0`, substituting `z = c • z'` in an
-integral over a set `s ⊆ ℝ × ℝ` against a product of additive Haar measures contributes the
-Jacobian `c * c`. This is `MeasureTheory.Measure.setIntegral_comp_smul` on `ℝ × ℝ`, where
-`|(c ^ 2)⁻¹|` cancels against `c * c`. -/
+/-- *Dilation of a set integral over the plane.* For $`c \ne 0`, substituting $`z = c \cdot z'` in
+an integral over a set $`s \subseteq \mathbb{R} \times \mathbb{R}` against a product of additive
+Haar measures contributes the Jacobian $`c \cdot c`. This is
+{name}`MeasureTheory.Measure.setIntegral_comp_smul` on $`\mathbb{R} \times \mathbb{R}`, where
+$`|(c^2)^{-1}|` cancels against $`c \cdot c`. -/
 theorem setIntegral_prod_eq_mul_smul_setIntegral_comp_smul {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (μ ν : Measure ℝ) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
     (f : ℝ × ℝ → F) {c : ℝ} (hc : c ≠ 0) (s : Set (ℝ × ℝ)) :
@@ -320,10 +348,10 @@ theorem setIntegral_prod_eq_mul_smul_setIntegral_comp_smul {F : Type*} [NormedAd
   -- `finrank ℝ (ℝ × ℝ) = 2`, so the factor is `(c * c) * |(c ^ 2)⁻¹| = 1`.
   simp [finrank_prod, hc, ← sq]
 
-/-- **The change of area of a real dilation of the complex plane.** For an additive Haar measure
-on `ℂ`, pulling a function back by `z ↦ t • z` divides its integral by `t²`. This is
-`MeasureTheory.Measure.integral_comp_smul` with `finrank ℝ ℂ = 2`; it holds for every `t`: at
-`t = 0` both sides vanish, with the convention `0⁻¹ = 0`. -/
+/-- *The change of area of a real dilation of the complex plane.* For an additive Haar measure on
+$`\mathbb{C}`, pulling a function back by $`z \mapsto t \cdot z` divides its integral by $`t^2`.
+This is {name}`MeasureTheory.Measure.integral_comp_smul` with {lean}`finrank ℝ ℂ = 2`; it holds for
+every {lean}`t`: at $`t = 0` both sides vanish, with the convention $`0^{-1} = 0`. -/
 theorem integral_comp_real_smul_complex (μ : Measure ℂ) [μ.IsAddHaarMeasure] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (g : ℂ → F) (t : ℝ) :
     ∫ z, g (t • z) ∂μ = (t ^ 2)⁻¹ • ∫ z, g z ∂μ := by
@@ -336,7 +364,7 @@ namespace TauCeti
 
 open MeasureTheory
 
-/-- Dilation of the argument of a real function by a positive factor `L⁻¹`
+/-- Dilation of the argument of a real function by a positive factor $`L^{-1}`
 rescales its squared derivative integral by the same factor. -/
 theorem integral_deriv_sq_comp_div (φ : ℝ → ℝ) {L : ℝ} (hLp : 0 < L) :
     (∫ x, deriv (fun y ↦ φ (y / L)) x ^ 2) = (∫ x, deriv φ x ^ 2) / L := by
@@ -348,7 +376,7 @@ theorem integral_deriv_sq_comp_div (φ : ℝ → ℝ) {L : ℝ} (hLp : 0 < L) :
     abs_of_pos hLp, smul_eq_mul]
   field_simp
 
-/-- Affine change of variables `y = b + L u`, `L > 0`, in a Bochner integral on the line. -/
+/-- Affine change of variables $`y = b + L u`, $`L > 0`, in a Bochner integral on the line. -/
 theorem integral_eq_smul_integral_add_mul {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (F : ℝ → X) {L : ℝ} (hL : 0 < L) (b : ℝ) :
     ∫ y, F y = L • ∫ u, F (b + L * u) := by
@@ -369,8 +397,9 @@ theorem integral_sq_norm_fderiv_comp_smul {μ : Measure E} {f : E → ℝ} {a : 
   simp only [norm_fderiv_comp_smul a, mul_pow, sq_abs]
   field_simp
 
-/-- Multiplying the `i`-th coordinate by `cᵢ` scales the integral against an additive Haar
-measure on `ℝ^ι` by `|∏ᵢ cᵢ|⁻¹`. If some `cᵢ` is `0`, both sides are `0`. -/
+/-- Multiplying the $`i`-th coordinate by $`c_i` scales the integral against an additive Haar
+measure on $`\mathbb{R}^{\iota}` by $`|\prod_i c_i|^{-1}`. If some $`c_i` is $`0`, both sides are
+$`0`. -/
 theorem integral_comp_mul_pi {ι G : Type*} [Fintype ι] [NormedAddCommGroup G] [NormedSpace ℝ G]
     {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure] (c : ι → ℝ) (F : (ι → ℝ) → G) :
     ∫ x, F (fun i ↦ c i * x i) ∂μ = |∏ i, c i|⁻¹ • ∫ y, F y ∂μ := by
@@ -390,8 +419,9 @@ variable [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [IsScalarTower ℝ 𝕜 V]
 
 omit [RCLike 𝕜] [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] in
-/-- **Dilations preserve integrals.** For `ε > 0`, the dilation `y ↦ ε⁻ᵈ • g (ε⁻¹ • y)` of a
-function `g` has the same integral as `g`. -/
+/-- *Dilations preserve integrals.* For $`\varepsilon > 0`, the dilation
+$`y \mapsto \varepsilon^{-d} \cdot g (\varepsilon^{-1} \cdot y)` of a function {lean}`g` has the
+same integral as {lean}`g`. -/
 theorem integral_inv_pow_finrank_smul_comp_inv_smul {ε : ℝ} (hε : 0 < ε) (g : E → V) :
     ∫ y, (ε ^ finrank ℝ E)⁻¹ • g (ε⁻¹ • y) ∂μ = ∫ y, g y ∂μ := by
   rw [integral_smul, Measure.integral_comp_inv_smul_of_nonneg μ g hε.le,
@@ -399,16 +429,18 @@ theorem integral_inv_pow_finrank_smul_comp_inv_smul {ε : ℝ} (hε : 0 < ε) (g
 
 omit [RCLike 𝕜] [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] in
 open scoped Pointwise in
-/-- **Dilations of set integrals.** For `ε > 0`, the integral over a set `s` of the dilation
-`y ↦ ε⁻ᵈ • g (ε⁻¹ • y)` of a function `g` is the integral of `g` over `ε⁻¹ • s`. -/
+/-- *Dilations of set integrals.* For $`\varepsilon > 0`, the integral over a set {lean}`s` of the
+dilation $`y \mapsto \varepsilon^{-d} \cdot g (\varepsilon^{-1} \cdot y)` of a function {lean}`g` is
+the integral of {lean}`g` over $`\varepsilon^{-1} \cdot s`. -/
 theorem setIntegral_inv_pow_finrank_smul_comp_inv_smul {ε : ℝ} (hε : 0 < ε) (g : E → V)
     (s : Set E) :
     ∫ y in s, (ε ^ finrank ℝ E)⁻¹ • g (ε⁻¹ • y) ∂μ = ∫ y in ε⁻¹ • s, g y ∂μ := by
   rw [integral_smul, Measure.setIntegral_comp_smul_of_pos μ g s (inv_pos.2 hε), inv_pow, inv_inv,
     inv_smul_smul₀ (pow_ne_zero _ hε.ne')]
 
-/-- **Rescaling an average against a dilated kernel.** For `ε > 0`, the average of `g` against
-the dilation `ε⁻ᵈ k(ε⁻¹ • y)` of a kernel `k` is the average of `z ↦ g (ε • z)` against `k`. -/
+/-- *Rescaling an average against a dilated kernel.* For $`\varepsilon > 0`, the average of
+{lean}`g` against the dilation $`\varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` of a kernel {lean}`k`
+is the average of $`z \mapsto g (\varepsilon \cdot z)` against {lean}`k`. -/
 theorem integral_comp_inv_smul_smul {ε : ℝ} (hε : 0 < ε) (k : E → 𝕜) (g : E → V) :
     ∫ y, ((ε ^ finrank ℝ E)⁻¹ • k (ε⁻¹ • y)) • g y ∂μ = ∫ z, k z • g (ε • z) ∂μ := by
   set G : E → V := fun z ↦ k z • g (ε • z)
@@ -419,7 +451,9 @@ theorem integral_comp_inv_smul_smul {ε : ℝ} (hε : 0 < ε) (k : E → 𝕜) (
   exact integral_inv_pow_finrank_smul_comp_inv_smul hε G
 
 omit [MeasurableSpace E] [BorelSpace E] [RCLike 𝕜] [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] in
-/-- On a zero-dimensional space every dilation `y ↦ ε⁻ᵈ • k (ε⁻¹ • y)` of `k` is `k` itself. -/
+/-- On a zero-dimensional space every dilation
+$`y \mapsto \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)` of {lean}`k` is {lean}`k` itself.
+-/
 private theorem inv_pow_finrank_smul_comp_inv_smul_of_finrank_eq_zero
     (hd : finrank ℝ E = 0) (k : E → V) (ε : ℝ) (y : E) :
     (ε ^ finrank ℝ E)⁻¹ • k (ε⁻¹ • y) = k y := by
@@ -427,11 +461,12 @@ private theorem inv_pow_finrank_smul_comp_inv_smul_of_finrank_eq_zero
   simp only [hd, pow_zero, inv_one, one_smul, Subsingleton.elim (ε⁻¹ • y) y]
 
 omit [RCLike 𝕜] [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] in
-/-- **Dilations of an integrable function are integrable**, at every real scale `ε`. For
-`ε ≠ 0` this is Mathlib's `MeasureTheory.Integrable.comp_smul`. For `ε = 0` the dilation
-`y ↦ ε⁻ᵈ • k (ε⁻¹ • y)` is, by the conventions `0⁻¹ = 0` and `0 ^ d = 0`, the zero function in
-positive dimension and `k` itself on a zero-dimensional space. So the `L¹` classes of the
-dilations of `k` form a family indexed by all of `ℝ`. -/
+/-- *Dilations of an integrable function are integrable*, at every real scale {lean}`ε`. For
+$`\varepsilon \ne 0` this is Mathlib's {name}`MeasureTheory.Integrable.comp_smul`. For
+$`\varepsilon = 0` the dilation $`y \mapsto \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)` is,
+by the conventions $`0^{-1} = 0` and $`0^d = 0`, the zero function in positive dimension and
+{lean}`k` itself on a zero-dimensional space. So the $`L^1` classes of the dilations of {lean}`k`
+form a family indexed by all of $`\mathbb{R}`. -/
 theorem _root_.MeasureTheory.Integrable.inv_pow_finrank_smul_comp_inv_smul {k : E → V}
     (hk : Integrable k μ) (ε : ℝ) :
     Integrable (fun y ↦ (ε ^ finrank ℝ E)⁻¹ • k (ε⁻¹ • y)) μ := by
@@ -443,8 +478,9 @@ theorem _root_.MeasureTheory.Integrable.inv_pow_finrank_smul_comp_inv_smul {k : 
   · exact (hk.comp_smul (inv_ne_zero hε)).smul _
 
 omit [RCLike 𝕜] [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] in
-/-- For `ε ≠ 0`, the dilation `y ↦ ε⁻ᵈ • k (ε⁻¹ • y)` of a function `k` has the same `L¹` norm
-`∫ ‖k‖` as `k`. -/
+/-- For $`\varepsilon \ne 0`, the dilation
+$`y \mapsto \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)` of a function {lean}`k` has the
+same $`L^1` norm $`\int \|k\|` as {lean}`k`. -/
 theorem integral_norm_inv_pow_finrank_smul_comp_inv_smul (k : E → V) {ε : ℝ} (hε : ε ≠ 0) :
     ∫ y, ‖(ε ^ finrank ℝ E)⁻¹ • k (ε⁻¹ • y)‖ ∂μ = ∫ y, ‖k y‖ ∂μ := by
   simp_rw [norm_smul, norm_inv, Real.norm_eq_abs]
@@ -452,9 +488,10 @@ theorem integral_norm_inv_pow_finrank_smul_comp_inv_smul (k : E → V) {ε : ℝ
     inv_mul_cancel_left₀ (abs_ne_zero.2 (pow_ne_zero _ hε))]
 
 omit [RCLike 𝕜] [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] in
-/-- At every real scale `ε`, the dilation `y ↦ ε⁻ᵈ • k (ε⁻¹ • y)` of a function `k` has `L¹`
-norm at most `∫ ‖k‖`: with equality for `ε ≠ 0`, while for `ε = 0` the dilation is `0` in
-positive dimension and `k` itself on a zero-dimensional space. -/
+/-- At every real scale {lean}`ε`, the dilation
+$`y \mapsto \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)` of a function {lean}`k` has $`L^1`
+norm at most $`\int \|k\|`: with equality for $`\varepsilon \ne 0`, while for $`\varepsilon = 0` the
+dilation is $`0` in positive dimension and {lean}`k` itself on a zero-dimensional space. -/
 theorem integral_norm_inv_pow_finrank_smul_comp_inv_smul_le (k : E → V) (ε : ℝ) :
     ∫ y, ‖(ε ^ finrank ℝ E)⁻¹ • k (ε⁻¹ • y)‖ ∂μ ≤ ∫ y, ‖k y‖ ∂μ := by
   rcases eq_or_ne (finrank ℝ E) 0 with hd | hd
@@ -463,10 +500,11 @@ theorem integral_norm_inv_pow_finrank_smul_comp_inv_smul_le (k : E → V) (ε : 
   · simpa [zero_pow hd] using integral_nonneg fun y ↦ norm_nonneg (k y)
   · exact (integral_norm_inv_pow_finrank_smul_comp_inv_smul k hε).le
 
-/-- **Dilations of an integrable kernel concentrate at the origin.** Let `k` be an integrable
-real or complex kernel and let `g` be an almost everywhere strongly measurable, essentially
-bounded function with values in a Banach space, continuous at `0`. Then the averages of `g`
-against the dilations `k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` converge to `(∫ k) • g 0` as `ε → 0⁺`. -/
+/-- *Dilations of an integrable kernel concentrate at the origin.* Let {lean}`k` be an integrable
+real or complex kernel and let {lean}`g` be an almost everywhere strongly measurable, essentially
+bounded function with values in a Banach space, continuous at $`0`. Then the averages of {lean}`g`
+against the dilations $`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` converge
+to $`(\int k) \cdot g(0)` as $`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_comp_inv_smul_smul [CompleteSpace V] {k : E → 𝕜} (hk : Integrable k μ)
     {g : E → V} (hg : AEStronglyMeasurable g μ) {C : ℝ} (hgC : ∀ᵐ y ∂μ, ‖g y‖ ≤ C)
     (hg₀ : ContinuousAt g 0) :
@@ -492,12 +530,15 @@ theorem tendsto_integral_comp_inv_smul_smul [CompleteSpace V] {k : E → 𝕜} (
   exact (hg₀.tendsto.comp hz).const_smul (k z)
 
 omit [IsScalarTower ℝ 𝕜 V] in
-/-- **Approximate identities at a Lebesgue value, quantitatively.** Let `k` be a real or complex
-kernel vanishing outside `ball 0 R` with `‖k‖ ≤ K` almost everywhere, and let `ε > 0`. If `g` is
-integrable on `ball 0 (ε * R)`, then for every vector `v` the average of `g` against the dilation
-`k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` differs from `(∫ k) • v` by at most
-`K μ(ball 0 R) ⨍_{ball 0 (ε * R)} ‖g - v‖`. The argument adapts the proof of Mathlib's
-`MeasureTheory.tendsto_integral_smul_of_tendsto_average_norm_sub` to non-normalized real or
+/-- *Approximate identities at a Lebesgue value, quantitatively.* Let {lean}`k` be a real or complex
+kernel vanishing outside $`\operatorname{ball}(0, R)` with $`\|k\| \le K` almost everywhere, and let
+$`\varepsilon > 0`. If {lean}`g` is integrable on $`\operatorname{ball}(0, \varepsilon \cdot R)`,
+then for every vector {lean}`v` the average of {lean}`g` against the dilation
+$`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` differs from
+$`(\int k) \cdot v` by at most
+$`K \mu(\operatorname{ball}(0, R)) \frac{1}{\mu(\operatorname{ball}(0, \varepsilon R))} \int_{\operatorname{ball}(0, \varepsilon R)} \|g - v\|`.
+The argument adapts the proof of Mathlib's
+{name}`MeasureTheory.tendsto_integral_smul_of_tendsto_average_norm_sub` to non-normalized real or
 complex dilated kernels. -/
 theorem norm_integral_comp_inv_smul_smul_sub_le [CompleteSpace V] (k : E → 𝕜)
     (hk : AEStronglyMeasurable k μ) {R K : ℝ} (hkR : Function.support k ⊆ Metric.ball 0 R)
@@ -556,11 +597,14 @@ theorem norm_integral_comp_inv_smul_smul_sub_le [CompleteSpace V] (k : E → �
         field_simp
 
 omit [IsScalarTower ℝ 𝕜 V] in
-/-- **Approximate identities at a Lebesgue value.** Let `k` be an essentially bounded, compactly
-supported real or complex kernel. If the mean oscillation `⨍_{ball 0 r} ‖g - v‖` of a function `g`,
-integrable near `0`, around a vector `v` tends to zero as `r → 0⁺`, then the averages of `g` against
-the dilations `k_ε(y) = ε⁻ᵈ k(ε⁻¹ • y)` converge to `(∫ k) • v` as `ε → 0⁺`. No continuity of
-`g` is required, and `v` need not equal `g 0`: it is the Lebesgue value of `g` at `0`. -/
+/-- *Approximate identities at a Lebesgue value.* Let {lean}`k` be an essentially bounded, compactly
+supported real or complex kernel. If the mean oscillation
+$`\frac{1}{\mu(\operatorname{ball}(0, r))} \int_{\operatorname{ball}(0, r)} \|g - v\|` of a function
+{lean}`g`, integrable near $`0`, around a vector {lean}`v` tends to zero as $`r \to 0^+`, then the
+averages of {lean}`g` against the dilations
+$`k_{\varepsilon}(y) = \varepsilon^{-d} k(\varepsilon^{-1} \cdot y)` converge to $`(\int k) \cdot v`
+as $`\varepsilon \to 0^+`. No continuity of {lean}`g` is required, and {lean}`v` need not equal
+{lean}`g 0`: it is the Lebesgue value of {lean}`g` at $`0`. -/
 theorem tendsto_integral_comp_inv_smul_smul_of_tendsto_average_norm_sub [CompleteSpace V]
     (k : E → 𝕜) (hk : AEStronglyMeasurable k μ) (hk_supp : HasCompactSupport k) {K : ℝ}
     (hkK : ∀ᵐ y ∂μ, ‖k y‖ ≤ K) {g : E → V} (hg : IntegrableAtFilter g (𝓝 0) μ) {v : V}

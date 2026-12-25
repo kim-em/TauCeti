@@ -8,16 +8,19 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import TauCeti.Analysis.Normed.Lp.Infty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of bounded real functions
 
-For a bounded real function `v : TauCeti.BoundedFn S`, this file records two basic facts about
-integrating `v` against a measure on `S`:
+For a bounded real function {forward_lean}`(v : TauCeti.BoundedFn S)`, this file records two basic
+facts about integrating $`v` against a measure on $`S`:
 
-* `TauCeti.BoundedFn.abs_integral_le_norm`: against a probability measure, the absolute value of
-  the integral of `v` is at most the sup norm `‖v‖`;
-* `TauCeti.BoundedFn.integrable`: on a countable space with measurable singletons, `v` is
+* {forward}`TauCeti.BoundedFn.abs_integral_le_norm`: against a probability measure, the absolute
+  value of the integral of $`v` is at most the sup norm $`\|v\|`;
+* {forward}`TauCeti.BoundedFn.integrable`: on a countable space with measurable singletons, $`v` is
   integrable for every finite measure.
 
 They are the estimates through which Markov decision processes on countable state spaces

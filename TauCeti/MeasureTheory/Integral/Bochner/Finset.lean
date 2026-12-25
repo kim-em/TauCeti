@@ -11,19 +11,22 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Algebra.Order.BigOperators.Indicator
 
+set_option doc.verso true
+
 /-!
 # Bochner integrals of finite sums
 
-Opposite integrals of integrable functions remain opposite after taking finite sums, the integral
-of `c - f` is `c` times the mass minus `∫ f`, and the integral of a real linear combination
-`∑ wᵢ Yᵢ` is the dot product of `w` with the vector of integrals, as is the mean of the affine
-error `ψ − c − ∑ wᵢ Yᵢ` under a probability measure.
-Likewise the integral of a bilinear expression `F ⬝ᵥ (A *ᵥ G)` is `∑ᵢⱼ Aᵢⱼ ∫ Fᵢ Gⱼ`, and the
-expression stays integrable when `A` varies measurably with almost everywhere bounded entries.
-The step function `c + ∑ aⱼ 1_{Sⱼ}` on measurable sets `Sⱼ` is measurable, and under a finite
-measure it is integrable with integral `c μ(univ) + ∑ aⱼ μ(Sⱼ)`; in particular, under a
-probability measure the lower layer-cake step function `a + ∑_{j < k} h μ(a + (j + 1) h ≤ g)` of
-an integrable `g ≥ a` is at most `∫ g dμ`.
+Opposite integrals of integrable functions remain opposite after taking finite sums, the integral of
+$`c - f` is $`c` times the mass minus $`\int f`, and the integral of a real linear combination
+$`\sum_i w_i Y_i` is the dot product of $`w` with the vector of integrals, as is the mean of the
+affine error $`\psi - c - \sum_i w_i Y_i` under a probability measure. Likewise the integral of a
+bilinear expression $`F \cdot (A G)` is $`\sum_{i,j} A_{ij} \int F_i G_j`, and the expression stays
+integrable when $`A` varies measurably with almost everywhere bounded entries. The step function
+$`c + \sum_j a_j 1_{S_j}` on measurable sets $`S_j` is measurable, and under a finite measure it is
+integrable with integral $`c \mu(\operatorname{univ}) + \sum_j a_j \mu(S_j)`; in particular, under a
+probability measure the lower layer-cake step function
+$`a + \sum_{j < k} h \mu(a + (j + 1) h \le g)` of an integrable $`g \ge a` is at most
+$`\int g \, d\mu`.
 -/
 
 public section
@@ -45,14 +48,15 @@ theorem integral_finsetSum_eq_neg_of_integral_eq_neg
     integral_finsetSum _ fun i hi ↦ (h i hi).2.1, ← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun i hi ↦ (h i hi).2.2
 
-/-- Under a finite measure, the integral of `c - f` is `μ.real univ • c - ∫ f`. -/
+/-- Under a finite measure, the integral of $`c - f` is {lean}`μ.real Set.univ • c - ∫ ω, f ω ∂μ`.
+-/
 theorem integral_const_sub {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {μ : Measure Ω} [IsFiniteMeasure μ] {f : Ω → E}
     (hf : Integrable f μ) (c : E) : ∫ ω, (c - f ω) ∂μ = μ.real Set.univ • c - ∫ ω, f ω ∂μ := by
   rw [integral_sub (integrable_const c) hf, integral_const]
 
-/-- Under a probability measure, the sum over `s` of the integrals of `c - X i` is `s.card • c`
-minus the sum of the integrals of `X i`. -/
+/-- Under a probability measure, the sum over {lean}`s` of the integrals of $`c - X_i` is
+{lean}`s.card • c` minus the sum of the integrals of $`X_i`. -/
 theorem sum_integral_const_sub {Ω ι E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : ι → Ω → E} {s : Finset ι}
@@ -62,7 +66,8 @@ theorem sum_integral_const_sub {Ω ι E : Type*} [MeasurableSpace Ω] [NormedAdd
     rw [integral_const_sub (hX i hi), probReal_univ, one_smul]
   rw [Finset.sum_congr rfl hint, Finset.sum_sub_distrib, Finset.sum_const]
 
-/-- The integral of the linear combination `∑ wᵢ Yᵢ` of integrable `Yᵢ` is `w ⬝ᵥ (∫ Yᵢ)ᵢ`. -/
+/-- The integral of the linear combination $`\sum_i w_i Y_i` of integrable $`Y_i` is
+$`w \cdot (\int Y_i)_i`. -/
 theorem integral_sum_mul {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω}
     {Y : ι → Ω → ℝ} (hY : ∀ i, Integrable (Y i) P) (w : ι → ℝ) :
     ∫ ω, ∑ i, w i * Y i ω ∂P = w ⬝ᵥ fun i ↦ ∫ ω, Y i ω ∂P := by
@@ -70,8 +75,8 @@ theorem integral_sum_mul {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : 
   simp [dotProduct, integral_const_mul]
 
 open scoped Matrix in
-/-- If the entrywise products `Fᵢ Gⱼ` are integrable, the integral of the bilinear expression
-`F ⬝ᵥ (A *ᵥ G)` is `∑ᵢⱼ Aᵢⱼ ∫ Fᵢ Gⱼ`. -/
+/-- If the entrywise products $`F_i G_j` are integrable, the integral of the bilinear expression
+$`F \cdot (A G)` is $`\sum_{i,j} A_{ij} \int F_i G_j`. -/
 theorem integral_dotProduct_mulVec {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n]
     {μ : Measure Ω} (A : Matrix m n ℝ) {F : Ω → m → ℝ} {G : Ω → n → ℝ}
     (h : ∀ i j, Integrable (fun ω ↦ F ω i * G ω j) μ) :
@@ -87,9 +92,9 @@ theorem integral_dotProduct_mulVec {Ω m n : Type*} [MeasurableSpace Ω] [Fintyp
   exact integral_congr_ae (ae_of_all _ fun ω ↦ by ring)
 
 open scoped Matrix in
-/-- If the entrywise products `Fᵢ Gⱼ` are integrable and the matrix `A ω` has a.e.-strongly
-measurable entries almost everywhere bounded by `Λ`, then the bilinear expression
-`F ⬝ᵥ (A *ᵥ G)` is integrable. -/
+/-- If the entrywise products $`F_i G_j` are integrable and the matrix $`A \omega` has a.e.-strongly
+measurable entries almost everywhere bounded by {lean}`Λ`, then the bilinear expression
+$`F \cdot (A G)` is integrable. -/
 theorem integrable_dotProduct_mulVec {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n]
     {μ : Measure Ω} {A : Ω → Matrix m n ℝ} {Λ : ℝ}
     (hAm : ∀ i j, AEStronglyMeasurable (fun ω ↦ A ω i j) μ)
@@ -101,8 +106,8 @@ theorem integrable_dotProduct_mulVec {Ω m n : Type*} [MeasurableSpace Ω] [Fint
   exact ((h i j).bdd_mul (hAm i j) (hA.mono fun ω hω ↦ hω i j)).congr
     (ae_of_all _ fun ω ↦ by ring)
 
-/-- Under a probability measure, the mean of the error `ψ − c − ∑ wᵢ Yᵢ` of an affine
-predictor is `∫ ψ − c − w ⬝ᵥ (∫ Yᵢ)ᵢ`. -/
+/-- Under a probability measure, the mean of the error $`\psi - c - \sum_i w_i Y_i` of an affine
+predictor is $`\int \psi - c - w \cdot (\int Y_i)_i`. -/
 theorem integral_sub_sub_sum_mul {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω}
     [IsProbabilityMeasure P] {Y : ι → Ω → ℝ} (hY : ∀ i, Integrable (Y i) P) {ψ : Ω → ℝ}
     (hψ : Integrable ψ P) (c : ℝ) (w : ι → ℝ) :
@@ -112,14 +117,14 @@ theorem integral_sub_sub_sum_mul {Ω ι : Type*} [MeasurableSpace Ω] [Fintype �
     integral_sub hψ (integrable_const c), integral_sum_mul hY]
   simp
 
-/-- The step function `c + ∑ aⱼ 1_{Sⱼ}` on measurable sets `Sⱼ` is measurable. -/
+/-- The step function $`c + \sum_j a_j 1_{S_j}` on measurable sets $`S_j` is measurable. -/
 theorem measurable_const_add_sum_mul_indicator {Ω ι : Type*} [MeasurableSpace Ω] (c : ℝ)
     (s : Finset ι) (a : ι → ℝ) {S : ι → Set Ω} (hS : ∀ j ∈ s, MeasurableSet (S j)) :
     Measurable fun ω ↦ c + ∑ j ∈ s, a j * (S j).indicator 1 ω :=
   measurable_const.add <| Finset.measurable_sum s fun j hj ↦
     (measurable_const.indicator (hS j hj)).const_mul (a j)
 
-/-- Under a finite measure, each summand `aⱼ 1_{Sⱼ}` of a step function on measurable sets is
+/-- Under a finite measure, each summand $`a_j 1_{S_j}` of a step function on measurable sets is
 integrable. -/
 private theorem integrable_mul_indicator_one {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsFiniteMeasure μ] (s : Finset ι) (a : ι → ℝ) {S : ι → Set Ω}
@@ -127,7 +132,7 @@ private theorem integrable_mul_indicator_one {Ω ι : Type*} [MeasurableSpace Ω
     ∀ j ∈ s, Integrable (fun ω ↦ a j * (S j).indicator (1 : Ω → ℝ) ω) μ := fun j hj ↦
   ((integrable_const (1 : ℝ)).indicator (hS j hj)).const_mul (a j)
 
-/-- Under a finite measure, the step function `c + ∑ aⱼ 1_{Sⱼ}` on measurable sets `Sⱼ` is
+/-- Under a finite measure, the step function $`c + \sum_j a_j 1_{S_j}` on measurable sets $`S_j` is
 integrable. -/
 theorem integrable_const_add_sum_mul_indicator {Ω ι : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsFiniteMeasure μ] (c : ℝ) (s : Finset ι) (a : ι → ℝ) {S : ι → Set Ω}
@@ -135,8 +140,8 @@ theorem integrable_const_add_sum_mul_indicator {Ω ι : Type*} [MeasurableSpace 
     Integrable (fun ω ↦ c + ∑ j ∈ s, a j * (S j).indicator 1 ω) μ :=
   (integrable_const c).add (integrable_finsetSum s (integrable_mul_indicator_one μ s a hS))
 
-/-- Under a finite measure, the step function `c + ∑ aⱼ 1_{Sⱼ}` on measurable sets `Sⱼ`
-integrates to `c μ(univ) + ∑ aⱼ μ(Sⱼ)`. -/
+/-- Under a finite measure, the step function $`c + \sum_j a_j 1_{S_j}` on measurable sets $`S_j`
+integrates to $`c \mu(\operatorname{univ}) + \sum_j a_j \mu(S_j)`. -/
 theorem integral_const_add_sum_mul_indicator {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsFiniteMeasure μ] (c : ℝ) (s : Finset ι) (a : ι → ℝ) {S : ι → Set Ω}
     (hS : ∀ j ∈ s, MeasurableSet (S j)) :
@@ -150,8 +155,8 @@ theorem integral_const_add_sum_mul_indicator {Ω ι : Type*} [MeasurableSpace Ω
   rw [integral_const_mul, integral_indicator_one (hS j hj)]
 
 /-- Under a probability measure, the lower layer-cake step function of a measurable integrable
-`g ≥ a` at the levels `a + (j + 1) h` integrates to at most `∫ g dμ`:
-`a + ∑_{j < k} h μ(a + (j + 1) h ≤ g) ≤ ∫ g dμ`. -/
+$`g \ge a` at the levels $`a + (j + 1) h` integrates to at most $`\int g \, d\mu`:
+$`a + \sum_{j < k} h \mu(a + (j + 1) h \le g) \le \int g \, d\mu`. -/
 theorem add_sum_mul_measureReal_le_integral {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] {g : Ω → ℝ} (hgm : Measurable g) (hgi : Integrable g μ) {a h : ℝ}
     (ha : ∀ᵐ ω ∂μ, a ≤ g ω) (hh : 0 < h) (k : ℕ) :

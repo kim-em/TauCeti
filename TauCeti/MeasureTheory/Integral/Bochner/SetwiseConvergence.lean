@@ -7,24 +7,28 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of integrals under uniform approximation and setwise convergence of measures
 
-A family of finite measures `μ i` converges *setwise* to a finite measure `ν` along a filter when
-`μ i s → ν s` for every measurable set `s`. Then the integrals of every bounded measurable real
-function converge (`MeasureTheory.tendsto_integral_of_forall_tendsto_measureReal`).
+A family of finite measures $`\mu i` converges _setwise_ to a finite measure $`\nu` along a filter
+when $`\mu i s \to \nu s` for every measurable set $`s`. Then the integrals of every bounded
+measurable real function converge
+({forward}`MeasureTheory.tendsto_integral_of_forall_tendsto_measureReal`).
 
 The bounded measurable function is a uniform limit of simple functions
-(`MeasureTheory.SimpleFunc.tendstoUniformly_approxOn`), the integral of a simple function is a
-finite combination of masses of measurable sets, and the total masses `μ i univ` are eventually
-bounded, so the uniform error of the approximation is uniformly small in `i`.
+({name}`MeasureTheory.SimpleFunc.tendstoUniformly_approxOn`), the integral of a simple function is a
+finite combination of masses of measurable sets, and the total masses $`\mu(i)(\operatorname{univ})`
+are eventually bounded, so the uniform error of the approximation is uniformly small in $`i`.
 
-More generally, if the total masses `μ i univ` converge to `ν univ` and a real function `g` is,
-for every `δ > 0`, uniformly within `δ` of a measurable function whose integrals converge, then
-the integrals of `g` converge
-(`MeasureTheory.tendsto_integral_of_forall_exists_dist_le`). The measures `μ i` need not be
-finite: they are eventually finite because their total masses converge.
+More generally, if the total masses $`\mu(i)(\operatorname{univ})` converge to
+$`\nu(\operatorname{univ})` and a real function $`g` is, for every $`\delta > 0`, uniformly within
+$`\delta` of a measurable function whose integrals converge, then the integrals of $`g` converge
+({forward}`MeasureTheory.tendsto_integral_of_forall_exists_dist_le`). The measures $`\mu i` need not
+be finite: they are eventually finite because their total masses converge.
 
 This is the statement used for the topology of local convergence on measures on configurations,
 where the masses of cylinder events, and hence the integrals of bounded measurable functions of
@@ -39,10 +43,11 @@ namespace MeasureTheory
 
 variable {ι Y : Type*} [MeasurableSpace Y]
 
-/-- **Integrals under uniform approximation.** Let the total masses of measures `μ i` converge to
-that of a finite measure `ν` along a filter, and let `g` be a real function such that, for every
-`δ > 0`, some measurable function `a` uniformly within `δ` of `g` has integrals `∫ a dμ i`
-converging to `∫ a dν`. Then `∫ g dμ i` converges to `∫ g dν`. -/
+/-- *Integrals under uniform approximation.* Let the total masses of measures $`\mu i` converge to
+that of a finite measure {lean}`ν` along a filter, and let {lean}`g` be a real function such that,
+for every $`\delta > 0`, some measurable function $`a` uniformly within $`\delta` of {lean}`g` has
+integrals $`\int a \, d\mu_i` converging to $`\int a \, d\nu`. Then $`\int g \, d\mu_i` converges to
+$`\int g \, d\nu`. -/
 theorem tendsto_integral_of_forall_exists_dist_le {l : Filter ι} {μ : ι → Measure Y}
     {ν : Measure Y} [IsFiniteMeasure ν] (hmass : Tendsto (fun i ↦ μ i univ) l (𝓝 (ν univ)))
     {g : Y → ℝ} (happrox : ∀ δ > 0, ∃ a : Y → ℝ, Measurable a ∧ (∀ y, dist (g y) (a y) ≤ δ) ∧
@@ -97,9 +102,9 @@ theorem tendsto_integral_of_forall_exists_dist_le {l : Filter ι} {μ : ι → M
         ((herr ν).trans (mul_le_mul_of_nonneg_left (by simp [M]) (by positivity)))
     _ = ε := by rw [hδ]; ring
 
-/-- **Integrals under setwise convergence.** If finite measures `μ i` converge to a finite
-measure `ν` on every measurable set, then the integrals of a bounded measurable real function
-against `μ i` converge to its integral against `ν`. -/
+/-- *Integrals under setwise convergence.* If finite measures $`\mu i` converge to a finite
+measure {lean}`ν` on every measurable set, then the integrals of a bounded measurable real function
+against $`\mu i` converge to its integral against {lean}`ν`. -/
 theorem tendsto_integral_of_forall_tendsto_measureReal {l : Filter ι} {μ : ι → Measure Y}
     {ν : Measure Y} [∀ i, IsFiniteMeasure (μ i)] [IsFiniteMeasure ν]
     (h : ∀ s, MeasurableSet s → Tendsto (fun i ↦ (μ i).real s) l (𝓝 (ν.real s)))

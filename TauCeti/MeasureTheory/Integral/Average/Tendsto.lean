@@ -7,32 +7,35 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of averages along sets
 
-If the complements of sets `B i` have measures tending to zero along a filter, the averages of an
-integrable function over the sets `B i` tend to its average over the whole space. On a probability
+If the complements of sets $`B(i)` have measures tending to zero along a filter, the averages of an
+integrable function over the sets $`B(i)` tend to its average over the whole space. On a probability
 space the limit is the integral, so this is how the means and second moments under conditional
-measures `μ[|B i]` converge, as when a law is truncated to growing balls.
+measures $`\mu[|B i]` converge, as when a law is truncated to growing balls.
 
-Along an increasing sequence of sets `V n` covering a set `s` of finite measure, the measures of
-the pieces `s ∩ V n` converge to that of `s`, and so do the averages of an integrable function, as
-used when an inequality proved on each set of an exhaustion is passed to the whole domain.
+Along an increasing sequence of sets $`V(n)` covering a set $`s` of finite measure, the measures of
+the pieces $`s \cap V n` converge to that of $`s`, and so do the averages of an integrable function,
+as used when an inequality proved on each set of an exhaustion is passed to the whole domain.
 
 Continuity at a point also makes the average norm of the deviation over shrinking balls tend to
 zero, for any measure.
 
 ## Main results
 
-* `ContinuousAt.tendsto_setAverage_ball_norm_sub`: continuity implies vanishing average deviation
-  over shrinking balls.
-* `TauCeti.tendsto_setAverage_of_tendsto_measure_compl`: averages over sets whose complements
-  have measures tending to zero converge to the average over the whole space. Neither finiteness
-  of the measure nor measurability of the sets is needed.
-* `TauCeti.tendsto_measureReal_inter_of_monotone`, `TauCeti.tendsto_setAverage_inter_of_monotone`:
-  along an increasing sequence of sets covering `s`, the measures of and averages over the pieces
-  of `s` converge to those over `s`.
+* {forward}`ContinuousAt.tendsto_setAverage_ball_norm_sub`: continuity implies vanishing average
+  deviation over shrinking balls.
+* {forward}`TauCeti.tendsto_setAverage_of_tendsto_measure_compl`: averages over sets whose
+  complements have measures tending to zero converge to the average over the whole space. Neither
+  finiteness of the measure nor measurability of the sets is needed.
+* {forward}`TauCeti.tendsto_measureReal_inter_of_monotone`,
+  {forward}`TauCeti.tendsto_setAverage_inter_of_monotone`: along an increasing sequence of sets
+  covering $`s`, the measures of and averages over the pieces of $`s` converge to those over $`s`.
 -/
 
 public section
@@ -45,9 +48,9 @@ open scoped ENNReal Topology
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup F]
   [NormedSpace ℝ F] {f : X → F}
 
-/-- If the complements of sets `B i` have measures tending to zero along a filter, then the
-averages of an integrable function over the sets `B i` tend to its average over the whole space.
-If the measure is infinite, both sides are eventually `0` by the convention for averages. -/
+/-- If the complements of sets $`B(i)` have measures tending to zero along a filter, then the
+averages of an integrable function over the sets $`B(i)` tend to its average over the whole space.
+If the measure is infinite, both sides are eventually $`0` by the convention for averages. -/
 theorem tendsto_setAverage_of_tendsto_measure_compl {ι : Type*} {l : Filter ι} {B : ι → Set X}
     (hcompl : Tendsto (fun i ↦ μ (B i)ᶜ) l (𝓝 0)) (hf : Integrable f μ) :
     Tendsto (fun i ↦ ⨍ x in B i, f x ∂μ) l (𝓝 (⨍ x, f x ∂μ)) := by
@@ -87,8 +90,8 @@ section Exhaustion
 
 variable {s : Set X} {V : ℕ → Set X}
 
-/-- Along an increasing sequence of sets `V n` whose union contains `s`, the measures of the
-pieces `s ∩ V n` converge to the measure of `s`, if it is finite. -/
+/-- Along an increasing sequence of sets $`V(n)` whose union contains {lean}`s`, the measures of the
+pieces $`s \cap V n` converge to the measure of {lean}`s`, if it is finite. -/
 theorem tendsto_measureReal_inter_of_monotone (hV : Monotone V) (hsV : s ⊆ ⋃ n, V n)
     (hs : μ s ≠ ⊤) : Tendsto (fun n ↦ μ.real (s ∩ V n)) atTop (𝓝 (μ.real s)) := by
   have hunion : ⋃ n, s ∩ V n = s := by rw [← Set.inter_iUnion, Set.inter_eq_left.2 hsV]
@@ -96,9 +99,9 @@ theorem tendsto_measureReal_inter_of_monotone (hV : Monotone V) (hsV : s ⊆ ⋃
   simpa [hunion, Function.comp_def] using
     tendsto_measure_iUnion_atTop (μ := μ) fun m n hmn ↦ Set.inter_subset_inter_right s (hV hmn)
 
-/-- Along an increasing sequence of sets `V n` whose union contains `s`, the averages of a
-function integrable on `s` over the pieces `s ∩ V n` converge to its average over `s`, if `s` has
-finite measure. -/
+/-- Along an increasing sequence of sets $`V(n)` whose union contains {lean}`s`, the averages of a
+function integrable on {lean}`s` over the pieces $`s \cap V n` converge to its average over
+{lean}`s`, if {lean}`s` has finite measure. -/
 theorem tendsto_setAverage_inter_of_monotone (hV : Monotone V) (hsV : s ⊆ ⋃ n, V n)
     (hm : ∀ n, NullMeasurableSet (s ∩ V n) μ) (hs : μ s ≠ ⊤) (hf : IntegrableOn f s μ) :
     Tendsto (fun n ↦ ⨍ x in s ∩ V n, f x ∂μ) atTop (𝓝 (⨍ x in s, f x ∂μ)) := by

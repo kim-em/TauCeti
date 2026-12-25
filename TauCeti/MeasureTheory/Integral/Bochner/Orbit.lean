@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Orbit
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Integration of operator fields with integrable orbits
 
@@ -22,7 +24,7 @@ Bochner integral.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_,
   Volume I, §1.1, for orbitwise measurable operator fields.
 -/
 

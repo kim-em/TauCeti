@@ -7,24 +7,31 @@ module
 
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete
 public import Mathlib.Analysis.Convex.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A function of mean zero over a cocompact quotient is small where it is nearly constant
 
-Let `Γ` be a discrete subgroup of a locally compact group `G` with `Γ C = G` for a compact set `C`.
-If an almost everywhere strongly measurable left `Γ`-invariant function `f` has integral zero over
-`Γ \ G` and stays within `D` of a value `c` on `C`, then `‖c‖ ≤ D`
-(`Subgroup.norm_le_of_integral_cutoffMeasure_eq_zero`): every value of `f` lies in the closed ball
-of radius `D` about `c`, hence so does its mean, which is `0`.
+Let $`\Gamma` be a discrete subgroup of a locally compact group $`G` with $`\Gamma C = G` for a
+compact set $`C`. If an almost everywhere strongly measurable left $`\Gamma`-invariant function $`f`
+has integral zero over $`\Gamma \backslash G` and stays within $`D` of a value $`c` on $`C`, then
+$`\|c\| \le D` ({forward}`Subgroup.norm_le_of_integral_cutoffMeasure_eq_zero`): every value of $`f`
+lies in the closed ball of radius $`D` about $`c`, hence so does its mean, which is $`0`.
 
 ## Attribution
 
-Adapted from `New.Space.norm_le_of_integral_eq_zero` in
-`src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean` of [lsernau/grh-lean][grh] at `72fead1`
-(Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for the rational points of a unipotent
-radical.
+Adapted from [`New.Space.norm_le_of_integral_eq_zero`][UnipotentRadical-278] in
+[src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean][UnipotentRadical] of [lsernau/grh-lean][grh]
+at [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for the
+rational points of a unipotent radical.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean
+
+[UnipotentRadical]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[UnipotentRadical-278]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean#L278
 -/
 
 public section
@@ -38,9 +45,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Loca
   [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   (Γ : Subgroup G) [DiscreteTopology Γ] {μ : Measure G} [μ.IsHaarMeasure]
 
-/-- **A function of mean zero is small where it is nearly constant**: if `Γ C = G` with `C` compact,
-and an almost everywhere strongly measurable left `Γ`-invariant function `f` has integral zero
-over `Γ \ G` and satisfies `dist (f x) c ≤ D` on `C`, then `‖c‖ ≤ D`. -/
+/-- *A function of mean zero is small where it is nearly constant*: if $`\Gamma C = G` with
+{lean}`C` compact, and an almost everywhere strongly measurable left {lean}`Γ`-invariant function
+{lean}`f` has integral zero over $`\Gamma \backslash G` and satisfies
+$`\operatorname{dist}(f(x), c) \le D` on {lean}`C`, then $`\|c\| \le D`. -/
 theorem norm_le_of_integral_cutoffMeasure_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] {C : Set G} (hC : IsCompact C)
     (hΓC : (Γ : Set G) * C = univ) {f : G → F} (hf : AEStronglyMeasurable f (Γ.cutoffMeasure μ))

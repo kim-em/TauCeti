@@ -9,19 +9,21 @@ public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 import TauCeti.InformationTheory.KullbackLeibler.Convex
 public import TauCeti.MeasureTheory.Integral.Prod.MulLog
 
+set_option doc.verso true
+
 /-!
 # Functional entropy and product measures
 
-The product chain rule applies to signed functions when `g`, `g log g`, and the first marginal's
-`x log x` transform are integrable. An integral log-sum inequality yields entropy
-convexity under unnormalized mixtures and product subadditivity for a.e. nonnegative functions.
-The mixture inequality integrates both sides against the mixing measure without dividing by its
-mass. For finite factors, integrability of `g` and `g log g` on the product suffices. The s-finite
-mixture and subadditivity results require both marginal transforms to be integrable; the chain
-rule and averaging inequality require only the first. Averaging assumes a probability second
-factor and an a.e. nonnegative function; the mixture inequality needs no normalization.
-Product subadditivity bounds joint entropy by the sum of integrated coordinate entropies;
-factorwise logarithmic Sobolev bounds can therefore be applied to the sections for tensorization.
+The product chain rule applies to signed functions when $`g`, $`g \log g`, and the first marginal's
+$`x \log x` transform are integrable. An integral log-sum inequality yields entropy convexity under
+unnormalized mixtures and product subadditivity for a.e. nonnegative functions. The mixture
+inequality integrates both sides against the mixing measure without dividing by its mass. For finite
+factors, integrability of $`g` and $`g \log g` on the product suffices. The s-finite mixture and
+subadditivity results require both marginal transforms to be integrable; the chain rule and
+averaging inequality require only the first. Averaging assumes a probability second factor and an
+a.e. nonnegative function; the mixture inequality needs no normalization. Product subadditivity
+bounds joint entropy by the sum of integrated coordinate entropies; factorwise logarithmic Sobolev
+bounds can therefore be applied to the sections for tensorization.
 -/
 
 public section
@@ -41,7 +43,7 @@ theorem entropy_prod_swap {α β : Type*} [MeasurableSpace α] [MeasurableSpace 
   rw [entropy_map hswap]
   simp [Function.comp_def]
 
-/-- The mean entropy of sections in the second coordinate is the joint `x log x` integral
+/-- The mean entropy of sections in the second coordinate is the joint $`x \log x` integral
 minus that of the first marginal, provided both transforms are integrable. -/
 theorem integral_entropy_prod_left {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
@@ -55,8 +57,8 @@ theorem integral_entropy_prod_left {α β : Type*}
   simp only [entropy_def]
   rw [integral_sub hlog.integral_prod_left hmarg, ← integral_prod _ hlog]
 
-/-- The functional entropy chain rule when `g`, `g log g`, and the first marginal's `x log x`
-transform are integrable. -/
+/-- The functional entropy chain rule when {lean}`g`, $`g \log g`, and the first marginal's
+$`x \log x` transform are integrable. -/
 theorem entropy_prod_eq {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [SFinite μ] [SFinite ν] (g : α × β → ℝ)
     (hg : Integrable g (μ.prod ν))
@@ -71,7 +73,7 @@ theorem entropy_prod_eq {α β : Type*} [MeasurableSpace α] [MeasurableSpace β
   rw [integral_prod g hg]
   ring
 
-/-- Section entropies are integrable when the joint and first marginal `x log x`
+/-- Section entropies are integrable when the joint and first marginal $`x \log x`
 transforms are integrable. -/
 theorem integrable_entropy_prod_left {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
@@ -85,7 +87,7 @@ theorem integrable_entropy_prod_left {α β : Type*}
   simp only [entropy_def, Pi.sub_apply]
 
 /-- Section entropies in the second coordinate are integrable under the corresponding
-joint and marginal `x log x` hypotheses. -/
+joint and marginal $`x \log x` hypotheses. -/
 theorem integrable_entropy_prod_right {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
     [SFinite μ] [SFinite ν] (g : α × β → ℝ)
@@ -97,9 +99,9 @@ theorem integrable_entropy_prod_right {α β : Type*}
   funext y
   simp only [entropy_def, Pi.sub_apply]
 
-/-- Averaging out a probability-measure coordinate cannot increase functional entropy for an
-a.e. nonnegative function, when the function, its `x log x` transform, and the marginal `x log x`
-are integrable. -/
+/-- Averaging out a probability-measure coordinate cannot increase functional entropy for an a.e.
+nonnegative function, when the function, its $`x \log x` transform, and the marginal $`x \log x` are
+integrable. -/
 theorem entropy_integral_prod_left_le_entropy_prod_of_integrable_marginal_mul_log
     {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [SFinite μ] [IsProbabilityMeasure ν]
@@ -118,7 +120,7 @@ theorem entropy_integral_prod_left_le_entropy_prod_of_integrable_marginal_mul_lo
   linarith
 
 /-- Averaging an a.e. nonnegative function over a probability coordinate cannot increase entropy
-when the outer measure is finite and the function and its `x log x` transform are integrable. -/
+when the outer measure is finite and the function and its $`x \log x` transform are integrable. -/
 theorem entropy_integral_prod_left_le_entropy_prod
     {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [IsFiniteMeasure μ] [IsProbabilityMeasure ν]
@@ -129,7 +131,7 @@ theorem entropy_integral_prod_left_le_entropy_prod
   entropy_integral_prod_left_le_entropy_prod_of_integrable_marginal_mul_log μ ν g hnonneg hg hlog
     (integrable_marginal_mul_log_left μ ν hg hlog)
 
-/-- The mean entropy of sections in the first coordinate is the joint `x log x` integral
+/-- The mean entropy of sections in the first coordinate is the joint $`x \log x` integral
 minus that of the second marginal, provided both transforms are integrable. -/
 theorem integral_entropy_prod_right {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
@@ -147,7 +149,7 @@ theorem integral_entropy_prod_right {α β : Type*}
   simpa only [Function.comp_apply, Prod.swap_prod_mk, hswap] using h
 
 /-- For an a.e. nonnegative function, entropy is convex under mixtures if
-the function, its `x log x` transform, both marginal `x log x` terms, and the marginal cross-log
+the function, its $`x \log x` transform, both marginal $`x \log x` terms, and the marginal cross-log
 are integrable. The support condition says that a zero marginal forces the function to vanish
 a.e. in that section. -/
 private theorem entropy_integral_le_integral_entropy_aux {α β : Type*}
@@ -211,9 +213,9 @@ private theorem entropy_integral_le_integral_entropy_aux {α β : Type*}
   exact hint'
 
 /-- Entropy is convex under unnormalized mixtures for an a.e. nonnegative function and s-finite
-measures, including when its total mass is zero. Both sides integrate against `ν` without
-dividing by its mass. The function and its `x log x` transform must be integrable on the product,
-and both marginal `x log x` transforms must be integrable. -/
+measures, including when its total mass is zero. Both sides integrate against {lean}`ν` without
+dividing by its mass. The function and its $`x \log x` transform must be integrable on the product,
+and both marginal $`x \log x` transforms must be integrable. -/
 theorem entropy_integral_le_integral_entropy_of_integrable_marginals_mul_log {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
     [SFinite μ] [SFinite ν] (g : α × β → ℝ)
@@ -233,7 +235,7 @@ theorem entropy_integral_le_integral_entropy_of_integrable_marginals_mul_log {α
       hg.aestronglyMeasurable hg.prod_left_ae))
 
 /-- Product entropy subadditivity for an a.e. nonnegative function when the function and its
-`x log x` transform are integrable on the product, and both marginal transforms are integrable. -/
+$`x \log x` transform are integrable on the product, and both marginal transforms are integrable. -/
 theorem entropy_prod_le_of_integrable_marginals_mul_log {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [SFinite μ] [SFinite ν]
@@ -252,9 +254,10 @@ theorem entropy_prod_le_of_integrable_marginals_mul_log {α β : Type*}
     μ ν g hnonneg hg hlog hmargx hmargy
   linarith
 
-/-- Entropy is convex when integrating sections of an a.e. nonnegative function against `ν`,
-with the reference measure `μ` fixed. Both sides integrate against `ν` without dividing by its
-mass. Both measures are finite and the function and its `x log x` transform are integrable. -/
+/-- Entropy is convex when integrating sections of an a.e. nonnegative function against {lean}`ν`,
+with the reference measure {lean}`μ` fixed. Both sides integrate against {lean}`ν` without dividing
+by its mass. Both measures are finite and the function and its $`x \log x` transform are integrable.
+-/
 theorem entropy_integral_le_integral_entropy {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] (g : α × β → ℝ)
@@ -268,7 +271,7 @@ theorem entropy_integral_le_integral_entropy {α β : Type*}
     (integrable_marginal_mul_log_right μ ν hg hlog)
 
 /-- Product entropy subadditivity for an a.e. nonnegative function under finite measures,
-assuming integrability of the function and its `x log x` transform. -/
+assuming integrability of the function and its $`x \log x` transform. -/
 theorem entropy_prod_le {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (g : α × β → ℝ) (hnonneg : 0 ≤ᵐ[μ.prod ν] g)

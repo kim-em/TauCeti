@@ -9,13 +9,15 @@ public import TauCeti.MeasureTheory.Group.Convolution.Power
 public import TauCeti.MeasureTheory.Measure.Weighted
 import TauCeti.Probability.Moments.ConvolutionPower
 
+set_option doc.verso true
+
 /-!
 # Additive weighting of convolution powers
 
 Weighting a convolution by an additive nonnegative function satisfies a product rule.
 For a convolution power on a commutative monoid, its terms coincide: weighting a sum of
-`n + 1` independent copies has the same normalized law as weighting one copy and leaving
-the other `n` copies unchanged. In particular, size-biasing a sum of natural-valued
+$`n + 1` independent copies has the same normalized law as weighting one copy and leaving
+the other $`n` copies unchanged. In particular, size-biasing a sum of natural-valued
 independent copies amounts to size-biasing one summand. This identity is the one-step
 change of measure underlying the size-biased Galton–Watson process.
 
@@ -24,7 +26,7 @@ weighted measures on both sides are then zero.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press,
   2016, Exercise 12.12(c).
 -/
 
@@ -83,7 +85,7 @@ theorem withDensity_convolutionPower_succ (μ : Measure α) [SFinite μ]
       ih, conv_smul_left, hcomm]
     simp [Nat.cast_add, Nat.cast_one, add_smul]
 
-/-- Weighting the sum of `n + 1` independent copies of a probability law by an additive
+/-- Weighting the sum of $`n + 1` independent copies of a probability law by an additive
 nonnegative weight is equivalent to weighting just one copy. No moment hypothesis is needed:
 when the total weight is zero or infinite, both sides vanish. -/
 theorem weighted_convolutionPower_succ (μ : Measure α) [IsProbabilityMeasure μ]

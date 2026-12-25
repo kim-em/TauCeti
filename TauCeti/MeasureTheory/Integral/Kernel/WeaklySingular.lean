@@ -12,43 +12,47 @@ import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Integral.DistRpow
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
 import TauCeti.Topology.MetricSpace.BallCutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of integral operators with weakly singular kernels
 
-Let `X` be a compact metric space with a measure `μ` of dimension `d > 0` in the sense of the
-growth bound `μ (closedBall x r) ≤ C r^d` for every centre `x` and radius `r > 0`. A kernel `k`
-on `X` is *weakly singular* when it is continuous off the diagonal and
-`|k(x, y)| ≤ M dist x y ^ (α - d)` for `x ≠ y`, with `α > 0`. Such kernels are integrable in `y`
-although they may be unbounded near the diagonal, and the integral operator
-`(A φ)(x) = ∫ k(x, y) φ(y) dμ(y)` is a compact operator on `C(X, 𝕜)`. Two cases are the volume
-case, a compact subset of a finite-dimensional real normed space of dimension `d` with an additive
-Haar measure (Lebesgue measure on `ℝᵈ`), as for weakly singular volume potentials (Kress,
-Theorem 2.29), and the surface case, a compact surface of dimension `d` with its surface measure,
-as for the boundary integral operators of potential theory (Kress, Theorem 2.30).
+Let $`X` be a compact metric space with a measure $`\mu` of dimension $`d > 0` in the sense of the
+growth bound $`\mu(\operatorname{closedBall}(x, r)) \le C(r)^d` for every centre $`x` and radius
+$`r > 0`. A kernel $`k` on $`X` is _weakly singular_ when it is continuous off the diagonal and
+$`|k(x, y)| \le M \operatorname{dist} x y^{\alpha - d}` for $`x \ne y`, with $`\alpha > 0`. Such
+kernels are integrable in $`y` although they may be unbounded near the diagonal, and the integral
+operator $`(A \varphi)(x) = \int k(x, y) \varphi(y) \, d\mu(y)` is a compact operator on
+$`C(X, \mathbb{k})`. Two cases are the volume case, a compact subset of a finite-dimensional real
+normed space of dimension $`d` with an additive Haar measure (Lebesgue measure on $`\mathbb{R}^d`),
+as for weakly singular volume potentials (Kress, Theorem 2.29), and the surface case, a compact
+surface of dimension $`d` with its surface measure, as for the boundary integral operators of
+potential theory (Kress, Theorem 2.30).
 
 ## Main results
 
-* `TauCeti.exists_isCompactOperator_of_weaklySingular_of_measure_closedBall_le`: under the growth
-  bound a weakly singular kernel has integrable sections and is the kernel of a compact operator
-  on `C(X, 𝕜)`.
-* `TauCeti.exists_isCompactOperator_of_weaklySingular`: the volume case.
+* {forward}`TauCeti.exists_isCompactOperator_of_weaklySingular_of_measure_closedBall_le`: under the
+  growth bound a weakly singular kernel has integrable sections and is the kernel of a compact
+  operator on $`C(X, \mathbb{k})`.
+* {forward}`TauCeti.exists_isCompactOperator_of_weaklySingular`: the volume case.
 
-The proof cuts the kernel off near the diagonal: `kᵣ(x, y) = χ(|x - y| / r) k(x, y)` with a
-continuous `χ` that vanishes on `[0, 1/2]` and is `1` on `[1, ∞)`, namely
-`1 - TauCeti.ballCutoff y (r / 2) x`. Each `kᵣ` is continuous, and
-`∫ |k(x, y) - kᵣ(x, y)| dμ(y) ≤ M ∫_{dist x y < r} dist x y ^ (α - d) dμ(y) ≤ M C K r ^ α` with a
-constant `K` depending only on `α` and `d` (`TauCeti.setLIntegral_ball_ofReal_dist_rpow_sub_le`),
-which tends to `0` with `r` uniformly in `x`. The growth bound also makes the points null sets, so
-the values of `k` on the diagonal do not matter. The operator of `k` is then the operator-norm
-limit of the compact operators of the `kᵣ`
-(`TauCeti.exists_isCompactOperator_of_tendsto_integral_norm_sub`). Kress states the theorems for
-Jordan measurable sets and surfaces of class `C²` and for `α ≤ d`; the proof needs neither
-restriction.
+The proof cuts the kernel off near the diagonal: $`k_r(x, y) = \chi(|x - y| / r) k(x, y)` with a
+continuous $`\chi` that vanishes on $`[0, 1/2]` and is $`1` on $`[1, \infty)`, namely $`1 -`
+{name}`TauCeti.ballCutoff` applied to $`y`, $`r / 2` and $`x`. Each $`k_r` is continuous, and
+$`\int |k(x, y) - k_r(x, y)| \, d\mu(y) \le M \int_{\operatorname{dist}(x, y) < r} \operatorname{dist}(x, y)^{\alpha - d} \, d\mu(y) \le M C K r^{\alpha}`
+with a constant $`K` depending only on $`\alpha` and $`d`
+({name}`TauCeti.setLIntegral_ball_ofReal_dist_rpow_sub_le`), which tends to $`0` with $`r` uniformly
+in $`x`. The growth bound also makes the points null sets, so the values of $`k` on the diagonal do
+not matter. The operator of $`k` is then the operator-norm limit of the compact operators of the
+$`k_r` ({name}`TauCeti.exists_isCompactOperator_of_tendsto_integral_norm_sub`). Kress states the
+theorems for Jordan measurable sets and surfaces of class $`C^2` and for $`\alpha \le d`; the proof
+needs neither restriction.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer 2014, Theorems 2.29 and 2.30.
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer 2014, Theorems 2.29 and 2.30.
 -/
 
 public section
@@ -65,8 +69,9 @@ section Cutoff
 variable {𝕜 X : Type*} [RCLike 𝕜] [MetricSpace X]
 
 /-- A kernel continuous off the diagonal, cut off near the diagonal: the continuous kernel
-`(x, y) ↦ (1 - ballCutoff y (r / 2) x) * k x y`, which vanishes where `dist x y ≤ r / 2` and
-agrees with `k` where `dist x y ≥ r`. -/
+{lean}`fun (x, y) ↦ ((1 - ballCutoff y (r / 2) x : ℝ) : 𝕜) * k x y`, which vanishes where
+$`\operatorname{dist} x y \le r / 2` and agrees with {lean}`k` where
+$`\operatorname{dist} x y \ge r`. -/
 private def truncKernel (k : X → X → 𝕜) (hk : ContinuousOn (uncurry k) {p | p.1 ≠ p.2})
     {r : ℝ} (hr : 0 < r) : C(X × X, 𝕜) where
   toFun p := ((1 - ballCutoff p.2 (r / 2) p.1 : ℝ) : 𝕜) * k p.1 p.2
@@ -89,7 +94,8 @@ private theorem truncKernel_apply (k : X → X → 𝕜) (hk : ContinuousOn (unc
     truncKernel k hk hr (x, y) = ((1 - ballCutoff y (r / 2) x : ℝ) : 𝕜) * k x y :=
   (rfl)
 
-/-- The truncation changes the kernel only where `dist x y < r`, and there by at most `|k x y|`. -/
+/-- The truncation changes the kernel only where {lean}`dist x y < r`, and there by at most
+{lean}`‖k x y‖`. -/
 private theorem norm_sub_truncKernel_le (k : X → X → 𝕜)
     (hk : ContinuousOn (uncurry k) {p | p.1 ≠ p.2}) {r : ℝ} (hr : 0 < r) (x y : X) :
     ‖k x y - truncKernel k hk hr (x, y)‖ ≤ if dist x y < r then ‖k x y‖ else 0 := by
@@ -110,8 +116,10 @@ section Growth
 variable {𝕜 X : Type*} [RCLike 𝕜] [MetricSpace X] [MeasurableSpace X] {μ : Measure X}
   {k : X → X → 𝕜} {C : ℝ≥0} {M α d : ℝ}
 
-/-- Under the growth bound `μ (closedBall x r) ≤ C r^d` with `d > 0` the point `x` is a null set,
-so `|k(x, y)| ≤ max M 0 · dist y x ^ (α - d)` holds for almost every `y`, with `y ≠ x`. -/
+/-- Under the growth bound $`\mu(\operatorname{closedBall}(x, r)) \le C(r)^d` with $`d > 0` the
+point {lean}`x` is a null set, so
+$`|k(x, y)| \le \max M 0 \cdot \operatorname{dist} y x^{\alpha - d}` holds for almost every $`y`,
+with $`y \ne x`. -/
 private theorem ae_norm_le_of_measure_closedBall_le
     (hμ : ∀ (x : X) r, 0 < r → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ d)) (hd : 0 < d)
     (hM : ∀ x y, x ≠ y → ‖k x y‖ ≤ M * dist x y ^ (α - d)) (x : X) :
@@ -126,8 +134,9 @@ private theorem ae_norm_le_of_measure_closedBall_le
 
 variable [OpensMeasurableSpace X] [CompactSpace X]
 
-/-- Under the growth bound `μ (closedBall x r) ≤ C r^d`, `d > 0`, the sections of a kernel
-continuous off the diagonal with `|k(x, y)| ≤ M dist x y ^ (α - d)`, `α > 0`, are integrable. -/
+/-- Under the growth bound $`\mu(\operatorname{closedBall}(x, r)) \le C(r)^d`, $`d > 0`, the
+sections of a kernel continuous off the diagonal with
+$`|k(x, y)| \le M \operatorname{dist} x y^{\alpha - d}`, $`\alpha > 0`, are integrable. -/
 private theorem integrable_of_measure_closedBall_le
     (hμ : ∀ (x : X) r, 0 < r → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ d)) (hd : 0 < d)
     (hk : ContinuousOn (uncurry k) {p | p.1 ≠ p.2}) (hα : 0 < α)
@@ -154,8 +163,10 @@ private theorem integrable_of_measure_closedBall_le
   rw [← Measure.restrict_eq_self_of_ae_mem (s := {y | y ≠ x}) (hae.mono fun y hy ↦ hy.1)]
   exact hkx.aestronglyMeasurable isOpen_ne.measurableSet
 
-/-- The truncated kernels approximate a weakly singular kernel in `L¹(μ)`, uniformly in `x`:
-`∫ |k(x, y) - kᵣ(x, y)| dμ(y) ≤ max M 0 · C · max 1 (2^(d - α) / (1 - 2^(-α))) r^α`. -/
+/-- The truncated kernels approximate a weakly singular kernel in $`L^1(\mu)`, uniformly in
+{lean}`x`:
+$`\int |k(x, y) - k_r(x, y)| \, d\mu(y) \le \max(M, 0) \cdot C \cdot \max(1, 2^{d - \alpha} / (1 - 2^{-\alpha})) \, r^{\alpha}`.
+-/
 private theorem integral_norm_sub_truncKernel_le_of_measure_closedBall_le [IsFiniteMeasure μ]
     (hμ : ∀ (x : X) r, 0 < r → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ d)) (hd : 0 < d)
     (hk : ContinuousOn (uncurry k) {p | p.1 ≠ p.2}) (hα : 0 < α)
@@ -193,13 +204,14 @@ private theorem integral_norm_sub_truncKernel_le_of_measure_closedBall_le [IsFin
         rw [ENNReal.ofReal_mul (le_max_right _ _), ENNReal.ofReal_mul C.coe_nonneg,
           ENNReal.ofReal_coe_nnreal]
 
-/-- **Compactness for weakly singular kernels against a measure of dimension `d`.** Let `X` be a
-compact metric space with a measure `μ` whose closed balls satisfy `μ (closedBall x r) ≤ C r^d`
-for every centre `x` and radius `r > 0`, where `d > 0`, and let `k` be a kernel on `X` that is
-continuous off the diagonal and satisfies `|k(x, y)| ≤ M dist x y ^ (α - d)` for `x ≠ y`, where
-`α > 0`. Then every section `y ↦ k(x, y) φ(y)` with `φ` continuous is integrable, and `k` is the
-kernel of a compact operator on `C(X, 𝕜)`. For a surface of dimension `d` with its surface
-measure this is Kress, Theorem 2.30. -/
+/-- *Compactness for weakly singular kernels against a measure of dimension {lean}`d`.* Let
+{lean}`X` be a compact metric space with a measure {lean}`μ` whose closed balls satisfy
+$`\mu(\operatorname{closedBall}(x, r)) \le C(r)^d` for every centre $`x` and radius $`r > 0`, where
+$`d > 0`, and let {lean}`k` be a kernel on {lean}`X` that is continuous off the diagonal and
+satisfies $`|k(x, y)| \le M \operatorname{dist} x y^{\alpha - d}` for $`x \ne y`, where
+$`\alpha > 0`. Then every section $`y \mapsto k(x, y) \varphi(y)` with $`\varphi` continuous is
+integrable, and {lean}`k` is the kernel of a compact operator on $`C(X, \mathbb{k})`. For a surface
+of dimension {lean}`d` with its surface measure this is Kress, Theorem 2.30. -/
 theorem exists_isCompactOperator_of_weaklySingular_of_measure_closedBall_le
     (hμ : ∀ (x : X) r, 0 < r → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ d)) (hd : 0 < d)
     (hk : ContinuousOn (uncurry k) {p | p.1 ≠ p.2}) (hα : 0 < α)
@@ -231,12 +243,12 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ 
 
 variable {G : Set E} [CompactSpace G] {k : G → G → 𝕜} {M α : ℝ}
 
-/-- **Compactness for weakly singular kernels** (Kress, Theorem 2.29). Let `G` be a compact
-subset of a finite-dimensional real normed space `E` of dimension `d`, with an additive Haar
-measure `μ`, and let `k` be a kernel on `G` that is continuous off the diagonal and satisfies
-`|k(x, y)| ≤ M |x - y| ^ (α - d)` for `x ≠ y`, where `α > 0`. Then every section
-`y ↦ k(x, y) φ(y)` with `φ` continuous is integrable, and `k` is the kernel of a compact operator
-on `C(G, 𝕜)`. -/
+/-- *Compactness for weakly singular kernels* (Kress, Theorem 2.29). Let {lean}`G` be a compact
+subset of a finite-dimensional real normed space {lean}`E` of dimension $`d`, with an additive Haar
+measure {lean}`μ`, and let {lean}`k` be a kernel on {lean}`G` that is continuous off the diagonal
+and satisfies $`|k(x, y)| \le M |x - y|^{\alpha - d}` for $`x \ne y`, where $`\alpha > 0`. Then
+every section $`y \mapsto k(x, y) \varphi(y)` with $`\varphi` continuous is integrable, and
+{lean}`k` is the kernel of a compact operator on $`C(G, \mathbb{k})`. -/
 theorem exists_isCompactOperator_of_weaklySingular
     (hk : ContinuousOn (uncurry k) {p | p.1 ≠ p.2}) (hα : 0 < α)
     (hM : ∀ x y, x ≠ y → ‖k x y‖ ≤ M * dist x y ^ (α - finrank ℝ E)) :

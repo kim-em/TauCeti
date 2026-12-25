@@ -9,24 +9,28 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivative of the integral of `exp (u + t v)`
+# Derivative of the integral of $`\exp(u + t(v))`
 
-For functions `u` and `v` such that `exp (u + s v)` is integrable for every real `s` near `t₀`,
-this file differentiates `t ↦ ∫ exp (u + t v) dμ` under the integral sign:
+For functions $`u` and $`v` such that $`\exp(u + s(v))` is integrable for every real $`s` near
+$`t_0`, this file differentiates $`t \mapsto \int \exp(u + t v)\, d\mu` under the integral sign:
 
-`d/dt ∫ exp (u + t v) dμ = ∫ v exp (u + t v) dμ`.
+$`\frac{d}{dt} \int \exp(u + t v)\, d\mu = \int v \exp(u + t v)\, d\mu`.
 
-This is the directional derivative of the exponential integral `∫ e^u dμ` at `u` in the direction
-`v`, the derivative of the exponential term in Liouville-type energies such as
-`TauCeti.Manifold.liouvilleEnergy`. The integrability hypothesis holds for continuous `u` and `v`
-on a compact space with a finite measure, and, by Trudinger's inequality, for the values of
-`H¹` functions on a closed surface.
+This is the directional derivative of the exponential integral $`\int e^u\, d\mu` at $`u` in the
+direction $`v`, the derivative of the exponential term in Liouville-type energies such as
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.LiouvilleEnergy.Basic")}`TauCeti.Manifold.liouvilleEnergy`.
+The integrability hypothesis holds for continuous $`u` and $`v` on a compact space with a finite
+measure, and, by Trudinger's inequality, for the values of $`H^1` functions on a closed surface.
 
 ## Main declarations
 
-* `TauCeti.hasDerivAt_integral_exp_add_mul`: the derivative of `t ↦ ∫ exp (u + t v) dμ`.
+* {forward}`TauCeti.hasDerivAt_integral_exp_add_mul`: the derivative of
+  $`t \mapsto \int \exp(u + t v)\, d\mu`.
 -/
 
 public section
@@ -39,8 +43,9 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-/-- **Differentiating `∫ exp (u + t v) dμ`.** Let `exp (u + s v)` be integrable for every real `s`
-near `t₀`. Then the derivative of `t ↦ ∫ exp (u + t v) dμ` at `t₀` is `∫ v exp (u + t₀ v) dμ`. -/
+/-- *Differentiating $`\int \exp(u + t v)\, d\mu`.* Let $`\exp(u + s(v))` be integrable for every
+real $`s` near {lean}`t₀`. Then the derivative of $`t \mapsto \int \exp(u + t v)\, d\mu` at
+{lean}`t₀` is $`\int v \exp(u + t_0 v)\, d\mu`. -/
 theorem hasDerivAt_integral_exp_add_mul {u v : X → ℝ} {t₀ : ℝ}
     (hint : ∀ᶠ s in 𝓝 t₀, Integrable (fun x ↦ Real.exp (u x + s * v x)) μ) :
     HasDerivAt (fun t : ℝ ↦ ∫ x, Real.exp (u x + t * v x) ∂μ)

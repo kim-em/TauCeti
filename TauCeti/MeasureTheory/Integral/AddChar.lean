@@ -10,44 +10,53 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals and Fourier coefficients of additive characters
 
-An additive character `χ` that is nontrivial on an additive subgroup `H` has integral zero over
-every coset `x₀ + H`, for any right-invariant measure: translating by an element `v ∈ H` with
-`χ v ≠ 1` multiplies the integral by `χ v` and leaves the coset unchanged. No finiteness of the
-measure or integrability of `χ` is needed, because the Bochner integral is totalized.
+An additive character $`\chi` that is nontrivial on an additive subgroup $`H` has integral zero over
+every coset $`x_0 + H`, for any right-invariant measure: translating by an element $`v \in H` with
+$`\chi v \ne 1` multiplies the integral by $`\chi v` and leaves the coset unchanged. No finiteness
+of the measure or integrability of $`\chi` is needed, because the Bochner integral is totalized.
 
 Testing an absolutely summable character series against the inverse of a character selects all
 terms with that character, including when the coefficients are themselves integrals.
 
 ## Main results
 
-* `AddChar.setIntegral_vadd_addSubgroup_eq_zero`: integrals of a character over cosets of a
+* {forward}`AddChar.setIntegral_vadd_addSubgroup_eq_zero`: integrals of a character over cosets of a
   subgroup on which it is nontrivial vanish.
-* `AddChar.integral_eq_ite`: orthogonality of a `Circle`-valued additive character against any
-  right-invariant probability measure.
-* `AddChar.tsum_eq_integral_tsum_smul`: term-by-term extraction of the trivial-character sub-sum
-  of an absolutely summable Banach-space series.
-* `AddChar.integral_inv_smul_tsum_coe_circle_smul`: extraction at a tested character.
-* `AddChar.integral_inv_smul_integral_tsum_coe_circle_smul`: extraction when the coefficients
-  are integrals over another measure space.
-* `AddChar.integral_smul_eq_zero_of_smul_comp_add`: vanishing of `∫ y, (ψ y : ℂ) • f y ∂μ` when
-  `f` has a quasi-period `c • f (x + a) = f x` with `(ψ a : ℂ) ≠ c`.
+* {forward}`AddChar.integral_eq_ite`: orthogonality of a {name}`Circle`-valued additive character
+  against any right-invariant probability measure.
+* {forward}`AddChar.tsum_eq_integral_tsum_smul`: term-by-term extraction of the trivial-character
+  sub-sum of an absolutely summable Banach-space series.
+* {forward}`AddChar.integral_inv_smul_tsum_coe_circle_smul`: extraction at a tested character.
+* {forward}`AddChar.integral_inv_smul_integral_tsum_coe_circle_smul`: extraction when the
+  coefficients are integrals over another measure space.
+* {forward}`AddChar.integral_smul_eq_zero_of_smul_comp_add`: vanishing of
+  $`\int (\psi(y) : \mathbb{C}) \cdot f(y) \, d\mu(y)` when $`f` has a quasi-period
+  $`c \cdot f (x + a) = f x` with $`(\psi a : \mathbb{C}) \ne c`.
 
 ## References
 
-This is a step of the Weyl differencing bound for class Gauss sums, whose plan follows
-`New.Floors.IntegralPlace.enorm_classGaussSum_sq_le` in
-`grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean` of
+This is a step of the Weyl differencing bound for class Gauss sums, whose plan follows the source's
+lemma bounding the squared norm of a class Gauss sum in
+[grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean][ClassGaussSums] of
 [grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC).
-`AddChar.integral_eq_ite`, `AddChar.tsum_eq_integral_tsum_smul`, and
-`AddChar.integral_smul_eq_zero_of_smul_comp_add` are adapted from
-`New.IsDualFamily.quotMean_eq_ite`, `New.IsDualFamily.tsum_coeff_eq_quotMean`, and
-`New.IsDualFamily.eq_zero_of_quotMean_mul_eq_zero` in
-`src/Lib/General/Analysis/FourierTransforms.lean` of the same repository.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC). {forward}`AddChar.integral_eq_ite`, {forward}`AddChar.tsum_eq_integral_tsum_smul`, and
+{forward}`AddChar.integral_smul_eq_zero_of_smul_comp_add` are adapted from the source's
+orthogonality lemma for quotient means of a dual family, the source's lemma expressing the sum of
+the trivial-character coefficients as a quotient mean, and the source's lemma deriving vanishing
+from a vanishing quotient mean of a product in
+[src/Lib/General/Analysis/FourierTransforms.lean][FourierTransforms] of the same repository.
+
+[ClassGaussSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FourierTransforms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/FourierTransforms.lean
 -/
 
 public section
@@ -60,9 +69,9 @@ namespace AddChar
 variable {G : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableAdd G]
   (χ : AddChar G Circle) (μ : Measure G) [μ.IsAddRightInvariant]
 
-/-- **Orthogonality on cosets.** If the character `χ` is nontrivial on the additive subgroup `H`,
-as witnessed by `v ∈ H` with `χ v ≠ 1`, then its integral over every coset `x₀ + H` vanishes for
-a right-invariant measure. -/
+/-- *Orthogonality on cosets.* If the character {lean}`χ` is nontrivial on the additive subgroup
+{lean}`H`, as witnessed by $`v \in H` with {lean}`χ v ≠ 1`, then its integral over every coset
+$`x_0 + H` vanishes for a right-invariant measure. -/
 theorem setIntegral_vadd_addSubgroup_eq_zero (H : AddSubgroup G) (x₀ : G) {v : G} (hv : v ∈ H)
     (hχ : χ v ≠ 1) : ∫ x in x₀ +ᵥ (H : Set G), (χ x : ℂ) ∂μ = 0 := by
   -- right translation by `v` is the action of `op v`, which fixes the coset since `-v ∈ H`
@@ -77,9 +86,9 @@ theorem setIntegral_vadd_addSubgroup_eq_zero (H : AddSubgroup G) (x₀ : G) {v :
   refine ((mul_eq_mul_left_iff.1 ((mul_one _).trans key)).resolve_left fun h ↦ hχ ?_)
   exact Circle.coe_inj.1 (h.symm.trans Circle.coe_one.symm)
 
-/-- **Orthogonality of additive characters.** For any `Circle`-valued additive character `χ` on a
-measurable additive group `G` with a right-invariant probability measure `μ`, the integral of `χ`
-is `1` if `χ = 1` and `0` otherwise. -/
+/-- *Orthogonality of additive characters.* For any {name}`Circle`-valued additive character
+{lean}`χ` on a measurable additive group {lean}`G` with a right-invariant probability measure
+{lean}`μ`, the integral of {lean}`χ` is $`1` if $`\chi = 1` and $`0` otherwise. -/
 theorem integral_eq_ite [IsProbabilityMeasure μ] :
     ∫ x, (χ x : ℂ) ∂μ = if χ = 1 then 1 else 0 := by
   split_ifs with hχ
@@ -88,10 +97,11 @@ theorem integral_eq_ite [IsProbabilityMeasure μ] :
     have h0 := χ.setIntegral_vadd_addSubgroup_eq_zero μ ⊤ 0 (AddSubgroup.mem_top a) ha
     simpa [Set.vadd_set_univ] using h0
 
-/-- **Term-by-term extraction of trivial-character terms.** Let `ψ : ι → AddChar G Circle` be a
-measurable family of characters on `G` with a right-invariant probability measure `μ`, trivial
-precisely on `S`. For an absolutely summable family `c : ι → E` in a complex Banach space `E`,
-integrating `x ↦ ∑' i, (ψ i x : ℂ) • c i` against `μ` recovers `∑' i : S, c i`. -/
+/-- *Term-by-term extraction of trivial-character terms.* Let {lean}`ψ : ι → AddChar G Circle` be a
+measurable family of characters on {lean}`G` with a right-invariant probability measure {lean}`μ`,
+trivial precisely on {lean}`S`. For an absolutely summable family $`c : \iota \to E` in a complex
+Banach space {lean}`E`, integrating {lean}`fun x ↦ ∑' i, (ψ i x : ℂ) • c i` against {lean}`μ`
+recovers {lean}`∑' i : S, c i`. -/
 theorem tsum_eq_integral_tsum_smul [IsProbabilityMeasure μ] {ι E : Type*}
     {ψ : ι → AddChar G Circle}
     (hmeas : ∀ i : ι, AEStronglyMeasurable (fun x : G ↦ (ψ i x : ℂ)) μ)
@@ -137,7 +147,7 @@ variable {G E ι : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd G]
   [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- A Fourier coefficient of an absolutely summable character series with values in a complex
-Banach space is the sum of the coefficients with the tested character `ψ`. -/
+Banach space is the sum of the coefficients with the tested character {lean}`ψ`. -/
 theorem integral_inv_smul_tsum_coe_circle_smul [CompleteSpace E]
     (ψ : AddChar G Circle) (χ : ι → AddChar G Circle) (c : ι → E)
     (hχ : ∀ i, AEStronglyMeasurable (fun x ↦ ((χ i - ψ : AddChar G Circle) x : ℂ)) μ)
@@ -178,8 +188,8 @@ theorem integral_inv_smul_integral_tsum_coe_circle_smul {X : Type*}
 
 end FourierCoefficients
 
-/-- If `f : G → E` satisfies the quasi-periodicity relation `∀ x, c • f (x + a) = f x` and
-`(ψ a : ℂ) ≠ c`, then `∫ y, (ψ y : ℂ) • f y ∂μ = 0`. -/
+/-- If $`f : G \to E` satisfies the quasi-periodicity relation {lean}`∀ x, c • f (x + a) = f x` and
+{lean}`(ψ a : ℂ) ≠ c`, then {lean}`∫ y, (ψ y : ℂ) • f y ∂μ = 0`. -/
 theorem integral_smul_eq_zero_of_smul_comp_add {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] (ψ : AddChar G Circle) {f : G → E} {a : G} {c : ℂ}
     (hper : ∀ x : G, c • f (x + a) = f x) (hψ : (ψ a : ℂ) ≠ c) :

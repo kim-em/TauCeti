@@ -11,23 +11,27 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Integral.Asymptotics
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Improper integration by parts for iterated tail integrals
 
-This file establishes improper integration by parts on `(a, ∞)` for a possibly conditionally
-convergent improper tail integral `TauCeti.iteratedTailIntegral g 1` against a `C¹` scalar weight
-`φ` whose derivative is integrable on `(a, ∞)`.
+This file establishes improper integration by parts on $`(a, \infty)` for a possibly conditionally
+convergent improper tail integral {name}`TauCeti.iteratedTailIntegral` applied to $`g` and $`1`
+against a $`C^1` scalar weight $`\varphi` whose derivative is integrable on $`(a, \infty)`.
 
 ## Main results
 
-* `TauCeti.integrableOn_deriv_smul_iteratedTailIntegral_one_and_integral_Ioi_smul_eq`: if `g` is
-  locally integrable on `[a, ∞)` with convergent (possibly only conditionally) improper integral
-  `R ↦ ∫ t in a..R, g t`, `φ` is `C¹` with `deriv φ` integrable on `(a, ∞)`, and `t ↦ φ t • g t`
-  is Bochner integrable on `(a, ∞)`, then `s ↦ deriv φ s • iteratedTailIntegral g 1 s` is
-  integrable on `(a, ∞)` and
-  `∫ t in Ioi a, φ t • g t = φ a • iteratedTailIntegral g 1 a +
-    ∫ s in Ioi a, deriv φ s • iteratedTailIntegral g 1 s`.
+* {forward}`TauCeti.integrableOn_deriv_smul_iteratedTailIntegral_one_and_integral_Ioi_smul_eq`: if
+  $`g` is locally integrable on $`[a, \infty)` with convergent (possibly only conditionally)
+  improper integral $`R \mapsto \int_a^R g(t)\,dt`, $`\varphi` is $`C^1` with
+  $`\operatorname{deriv}(\varphi)` integrable on $`(a, \infty)`, and
+  $`t \mapsto \varphi t \cdot g t` is Bochner integrable on $`(a, \infty)`, then
+  $`s \mapsto \operatorname{deriv}(\varphi)(s) \cdot \operatorname{iteratedTailIntegral}(g, 1)(s)`
+  is integrable on $`(a, \infty)` and
+  $`\int_{(a, \infty)} \varphi(t) \cdot g(t)\,dt = \varphi(a) \cdot \operatorname{iteratedTailIntegral}(g, 1)(a) + \int_{(a, \infty)} \operatorname{deriv}(\varphi)(s) \cdot \operatorname{iteratedTailIntegral}(g, 1)(s)\,ds`.
 -/
 
 public section
@@ -37,12 +41,14 @@ namespace TauCeti
 open Asymptotics Filter MeasureTheory Set Topology
 open scoped Interval
 
-/-- Improper integration by parts on `(a, ∞)` for `G := iteratedTailIntegral g 1`: if `g` is
-locally integrable on `[a, ∞)` with convergent (possibly only conditionally) improper integral
-`R ↦ ∫ t in a..R, g t`, `φ` is `C¹` with `deriv φ` integrable on `(a, ∞)`, and `t ↦ φ t • g t` is
-Bochner integrable on `(a, ∞)`, then `s ↦ deriv φ s • G s` is integrable on `(a, ∞)` and
-`∫ t in Ioi a, φ t • g t = φ a • G a + ∫ s in Ioi a, deriv φ s • G s`. (When `E` is incomplete,
-both integrals and `G` vanish.) -/
+/-- Improper integration by parts on $`(a, \infty)` for $`G` := {lean}`iteratedTailIntegral g 1`: if
+{lean}`g` is locally integrable on $`[a, \infty)` with convergent (possibly only conditionally)
+improper integral $`R \mapsto \int_a^R g(t)\,dt`, {lean}`φ` is $`C^1` with {lean}`deriv φ`
+integrable on $`(a, \infty)`, and $`t \mapsto \varphi t \cdot g t` is Bochner integrable on
+$`(a, \infty)`, then $`s \mapsto \operatorname{deriv}(\varphi)(s) \cdot G(s)` is integrable on
+$`(a, \infty)` and
+$`\int_{(a, \infty)} \varphi(t) \cdot g(t)\,dt = \varphi(a) \cdot G(a) + \int_{(a, \infty)} \operatorname{deriv}(\varphi)(s) \cdot G(s)\,ds`.
+(When {lean}`E` is incomplete, both integrals and $`G` vanish.) -/
 theorem integrableOn_deriv_smul_iteratedTailIntegral_one_and_integral_Ioi_smul_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {φ : ℝ → ℝ} {g : ℝ → E} {a : ℝ}

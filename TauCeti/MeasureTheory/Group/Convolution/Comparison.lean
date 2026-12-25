@@ -9,25 +9,29 @@ public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.LConvolution
 public import Mathlib.Combinatorics.Additive.Convolution
 public import TauCeti.MeasureTheory.Group.Convolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparison of `MeasureTheory.mconvolution` with Mathlib's convolutions
+# Comparison of {name}`MeasureTheory.mconvolution` with Mathlib's convolutions
 
-The convolution `(f ⋆ₘ[μ] g) x = ∫ y, f y * g (y⁻¹ * x) ∂μ` of scalar functions on a group
-(`MeasureTheory.mconvolution`) agrees with three convolutions of Mathlib:
+The convolution $`(f \star_{\mu} g)(x) = \int f(y) \, g(y^{-1} x) \, d\mu(y)` of scalar functions on
+a group ({name}`MeasureTheory.mconvolution`) agrees with three convolutions of Mathlib:
 
-* `MeasureTheory.ofReal_mconvolution_apply`: for real functions that are almost everywhere
+* {forward}`MeasureTheory.ofReal_mconvolution_apply`: for real functions that are almost everywhere
   nonnegative on the integration variable, with the lower-integral convolution
-  `MeasureTheory.mlconvolution` of the functions read in `ℝ≥0∞`, at every point where the Bochner
-  integrand is integrable. Without that integrability the Bochner integral is `0` by convention:
-  on `ℤ` with the counting measure, `1 ⋆ₘ[count] 1` vanishes, whereas the lower-integral
-  convolution of the constant `1` with itself is `∞`.
-* `MeasureTheory.mconvolution_map_ofAdd_apply`: on a commutative group, written additively and
-  read on `Multiplicative`, with Mathlib's convolution `MeasureTheory.convolution` along
-  multiplication.
-* `MeasureTheory.mconvolution_indicator_count`: for the counting measure, the convolution of
-  indicators of finite sets counts the representations `a * b = x`, as `Finset.convolution`
-  does.
+  {name}`MeasureTheory.mlconvolution` of the functions read in $`\mathbb{R}\ge0\infty`, at every
+  point where the Bochner integrand is integrable. Without that integrability the Bochner integral
+  is $`0` by convention: on $`\mathbb{Z}` with the counting measure,
+  $`1 \star_{\operatorname{count}} 1` vanishes, whereas the lower-integral convolution of the
+  constant $`1` with itself is $`\infty`.
+* {forward}`MeasureTheory.mconvolution_map_ofAdd_apply`: on a commutative group, written additively
+  and read on {name}`Multiplicative`, with Mathlib's convolution {name}`MeasureTheory.convolution`
+  along multiplication.
+* {forward}`MeasureTheory.mconvolution_indicator_count`: for the counting measure, the convolution
+  of indicators of finite sets counts the representations $`a \cdot b = x`, as
+  {name}`Finset.convolution` does.
 -/
 
 public section
@@ -40,9 +44,10 @@ open Measure
 
 variable {G 𝕜 : Type*} {mG : MeasurableSpace G} [RCLike 𝕜]
 
-/-- For real functions whose convolution integrand at `x` is integrable and which are almost
+/-- For real functions whose convolution integrand at {lean}`x` is integrable and which are almost
 everywhere nonnegative where the integrand evaluates them, the convolution agrees with Mathlib's
-lower-integral convolution `MeasureTheory.mlconvolution` of the functions read in `ℝ≥0∞`. -/
+lower-integral convolution {name}`MeasureTheory.mlconvolution` of the functions read in
+$`\mathbb{R}\ge0\infty`. -/
 theorem ofReal_mconvolution_apply [Mul G] [Inv G] {f g : G → ℝ} {μ : Measure G} {x : G}
     (hf : ∀ᵐ y ∂μ, 0 ≤ f y) (hg : ∀ᵐ y ∂μ, 0 ≤ g (y⁻¹ * x))
     (hfgx : Integrable (fun y ↦ f y * g (y⁻¹ * x)) μ) :
@@ -58,8 +63,8 @@ theorem ofReal_mconvolution_apply [Mul G] [Inv G] {f g : G → ℝ} {μ : Measur
   rw [mconvolution_def, mlconvolution_def, ofReal_integral_eq_lintegral_ofReal hfgx hfg]
   exact lintegral_congr_ae hmul
 
-/-- On a commutative group, written additively and read on `Multiplicative`, the convolution is
-Mathlib's convolution `MeasureTheory.convolution` along multiplication. -/
+/-- On a commutative group, written additively and read on {name}`Multiplicative`, the convolution
+is Mathlib's convolution {name}`MeasureTheory.convolution` along multiplication. -/
 theorem mconvolution_map_ofAdd_apply {A : Type*} [AddCommGroup A] [MeasurableSpace A]
     (f g : A → 𝕜) (μ : Measure A) (x : A) :
     ((f ∘ Multiplicative.toAdd) ⋆ₘ[μ.map Multiplicative.ofAdd] (g ∘ Multiplicative.toAdd))
@@ -71,7 +76,8 @@ theorem mconvolution_map_ofAdd_apply {A : Type*} [AddCommGroup A] [MeasurableSpa
   simp [neg_add_eq_sub]
 
 /-- The convolution of indicators of finite sets with respect to the counting measure counts the
-representations `a * b = x` with `a ∈ A` and `b ∈ B`, as `Finset.convolution` does. -/
+representations $`a \cdot b = x` with $`a \in A` and $`b \in B`, as {name}`Finset.convolution` does.
+-/
 theorem mconvolution_indicator_count [Group G] [MeasurableSingletonClass G] [DecidableEq G]
     (A B : Finset G) (x : G) :
     ((A : Set G).indicator (1 : G → 𝕜) ⋆ₘ[count] (B : Set G).indicator 1) x =

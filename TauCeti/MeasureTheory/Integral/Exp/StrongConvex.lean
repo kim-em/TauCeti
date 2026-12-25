@@ -13,26 +13,30 @@ public import Mathlib.MeasureTheory.Group.Measure
 import TauCeti.Analysis.Convex.Continuous
 import TauCeti.Analysis.Convex.Function.LowerBound
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrability of `exp (-V)` for a strongly convex potential
+# Integrability of $`\exp (-V)` for a strongly convex potential
 
-Let `V` be an `m`-strongly convex function on a finite-dimensional real inner product space `E`,
-and `μ` an additive Haar measure on `E`. Then `exp (c ‖x‖ ^ 2 - V x)` is `μ`-integrable for every
-`c < m / 2` (`StrongConvexOn.integrable_exp_mul_sq_norm_sub`), whatever the sign of `m`. In
-particular, for `m > 0`, the density `exp (-V)` is integrable
-(`StrongConvexOn.integrable_exp_neg`), so that it normalises to a probability density, the Gibbs
-law of the potential `V`; the factor `exp (c ‖x‖ ^ 2)` with `0 < c < m / 2` gives that law
+Let $`V` be an $`m`-strongly convex function on a finite-dimensional real inner product space $`E`,
+and $`\mu` an additive Haar measure on $`E`. Then $`\exp (c \|x\|^2 - V x)` is $`\mu`-integrable for
+every $`c < m / 2` ({forward}`StrongConvexOn.integrable_exp_mul_sq_norm_sub`), whatever the sign of
+$`m`. In particular, for $`m > 0`, the density $`\exp (-V)` is integrable
+({forward}`StrongConvexOn.integrable_exp_neg`), so that it normalises to a probability density, the
+Gibbs law of the potential $`V`; the factor $`\exp (c \|x\|^2)` with $`0 < c < m / 2` gives that law
 Gaussian moments.
 
-The proof uses the quadratic growth `V x ≥ a + c' ‖x‖ ^ 2` for `c < c' < m / 2`
-(`StrongConvexOn.exists_add_mul_sq_norm_le`), which bounds `exp (c ‖x‖ ^ 2 - V x)` by a multiple
-of the integrable radial exponential `exp (-‖x‖)` (`TauCeti.integrable_exp_neg_mul_norm`).
+The proof uses the quadratic growth $`V x \ge a + c' \|x\|^2` for $`c < c' < m / 2`
+({name}`StrongConvexOn.exists_add_mul_sq_norm_le`), which bounds $`\exp (c \|x\|^2 - V x)` by a
+multiple of the integrable radial exponential $`\exp (-\|x\|)`
+({name}`TauCeti.integrable_exp_neg_mul_norm`).
 
-The bound `m / 2` is sharp: for `V x = m / 2 * ‖x‖ ^ 2` with `m > 0` the function
-`exp ((c - m / 2) ‖x‖ ^ 2)` is not integrable at `c = m / 2` in positive dimension. The hypothesis
-`m > 0` of `StrongConvexOn.integrable_exp_neg` cannot be dropped either: `V = 0` is convex and
-`exp (-V) = 1` is not integrable in positive dimension.
+The bound $`m / 2` is sharp: for $`V(x) = m / 2 \cdot \|x\|^2` with $`m > 0` the function
+$`\exp ((c - m / 2) \|x\|^2)` is not integrable at $`c = m / 2` in positive dimension. The
+hypothesis $`m > 0` of {forward}`StrongConvexOn.integrable_exp_neg` cannot be dropped either:
+$`V = 0` is convex and $`\exp (-V) = 1` is not integrable in positive dimension.
 -/
 
 public section
@@ -44,9 +48,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace StrongConvexOn
 
-/-- If `V` is `m`-strongly convex on a finite-dimensional real inner product space, then
-`exp (c ‖x‖ ^ 2 - V x)` is integrable against every additive Haar measure for every `c < m / 2`.
-The modulus `m` may have either sign. -/
+/-- If {lean}`V` is {lean}`m`-strongly convex on a finite-dimensional real inner product space, then
+$`\exp (c \|x\|^2 - V x)` is integrable against every additive Haar measure for every $`c < m / 2`.
+The modulus {lean}`m` may have either sign. -/
 theorem integrable_exp_mul_sq_norm_sub (hV : StrongConvexOn univ m V) (hc : c < m / 2)
     (μ : Measure E) [μ.IsAddHaarMeasure] :
     Integrable (fun x ↦ Real.exp (c * ‖x‖ ^ 2 - V x)) μ := by
@@ -63,8 +67,8 @@ theorem integrable_exp_mul_sq_norm_sub (hV : StrongConvexOn univ m V) (hc : c < 
   have := ha x
   linarith
 
-/-- If `V` is `m`-strongly convex on a finite-dimensional real inner product space with `m > 0`,
-then `exp (-V)` is integrable against every additive Haar measure. -/
+/-- If {lean}`V` is {lean}`m`-strongly convex on a finite-dimensional real inner product space with
+$`m > 0`, then $`\exp (-V)` is integrable against every additive Haar measure. -/
 theorem integrable_exp_neg (hV : StrongConvexOn univ m V) (hm : 0 < m) (μ : Measure E)
     [μ.IsAddHaarMeasure] : Integrable (fun x ↦ Real.exp (-V x)) μ := by
   simpa using hV.integrable_exp_mul_sq_norm_sub (c := 0) (by linarith) μ

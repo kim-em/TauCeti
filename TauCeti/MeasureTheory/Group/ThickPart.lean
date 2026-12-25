@@ -10,6 +10,9 @@ public import TauCeti.MeasureTheory.Group.OrbitImage
 public import TauCeti.Topology.Algebra.GroupAction.ThickPart
 import Mathlib.Topology.Metrizable.Urysohn
 import Mathlib.Topology.Baire.LocallyCompactRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability and compactness of the thick part
@@ -19,9 +22,9 @@ nonidentity element in a prescribed set form a measurable set when
 the nonidentity elements form a countable union of compact sets.
 
 For a continuous transitive action with a finite nonzero invariant measure,
-`isCompact_compl_thinPart` gives compactness of the thick part for each open
-neighborhood `U` of the identity. This is the set of points whose stabilizer
-has no nonidentity element in `U`.
+{forward (full := MeasureTheory.isCompact_compl_thinPart)}`isCompact_compl_thinPart` gives
+compactness of the thick part for each open neighborhood $`U` of the identity. This is the set of
+points whose stabilizer has no nonidentity element in $`U`.
 
 -/
 

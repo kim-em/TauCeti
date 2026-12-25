@@ -17,6 +17,9 @@ import Mathlib.MeasureTheory.Group.Prod
 import Mathlib.MeasureTheory.Measure.Prod
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration on groups
@@ -30,81 +33,96 @@ the function over the translated ball. Only measurability of translations is nee
 need not be an additive Haar measure, and the function need not be integrable. If the measure is
 also invariant under negation, the centre of a ball is its barycentre.
 
-For a right-invariant `s`-finite measure `μ`, integrating `z ↦ f (x * g z)` or `z ↦ f (x / g z)`
-against an `s`-finite measure `ν` (or over a set `s`) and then `x` against `μ` factors out
-`ν univ` (or `ν s`) times `∫⁻ x, f x ∂μ` by Tonelli's theorem and right-translation invariance.
+For a right-invariant $`s`-finite measure $`\mu`, integrating $`z \mapsto f(x \cdot g(z))` or
+$`z \mapsto f(x / g(z))` against an $`s`-finite measure $`\nu` (or over a set $`s`) and then $`x`
+against $`\mu` factors out $`\nu(\operatorname{univ})` (or $`\nu s`) times
+$`\int^- f(x) \, \partial\mu(x)` by Tonelli's theorem and right-translation invariance.
 
-For a group `G` acting jointly measurably on `X` and preserving an `s`-finite measure `μ`, and a
-finite measure `ν` on `G`, the translates `(x, g) ↦ F (g • x)` of an integrable `F` are integrable
-for `μ.prod ν`, and `∫ (∫ F (g • x) dν(g)) dμ(x) = ν(G) • ∫ F dμ` by Fubini's theorem and
-invariance.
+For a group $`G` acting jointly measurably on $`X` and preserving an $`s`-finite measure $`\mu`, and
+a finite measure $`\nu` on $`G`, the translates $`(x, g) \mapsto F (g \cdot x)` of an integrable
+$`F` are integrable for the product measure $`\mu \times \nu`, and
+$`\int \left(\int F(g \cdot x)\, d\nu(g)\right) d\mu(x) = \nu(G) \cdot \int F \, d\mu` by Fubini's
+theorem and invariance.
 
-For a left-invariant `s`-finite measure `ν` on a group and integrable `A`, `B`, the substitution
-`v = u t` in `∫∫ A(u) B(v) dν(u) dν(v)` gives `(∫ A dν) (∫ B dν) = ∫_t ∫_u A(u) B(u t) dν(u) dν(t)`;
-this is the first step of Tate's proof of the local functional equation. The same shear gives
-Fubini for a convolution of integrable weights tested against an essentially bounded function.
-The autocorrelation `t ↦ ∫ g, x g * conj (x (t * g))` of a function against a left-invariant
-measure is hermitian.
+For a left-invariant $`s`-finite measure $`\nu` on a group and integrable $`A`, $`B`, the
+substitution $`v = u t` in $`\iint A(u) B(v)\, d\nu(u)\, d\nu(v)` gives
+$`\left(\int A\, d\nu\right) \left(\int B\, d\nu\right) = \int_t \int_u A(u) B(u t)\, d\nu(u)\, d\nu(t)`;
+this is the first step of Tate's proof of the local functional equation. The same shear gives Fubini
+for a convolution of integrable weights tested against an essentially bounded function. The
+autocorrelation $`t \mapsto \int_g x(g) \cdot \operatorname{conj}(x(t \cdot g))` of a function
+against a left-invariant measure is hermitian.
 
 For a translation-invariant measure, the row and column integrals of a convolution kernel
-`k (ξ - ζ)` with integrable `k ≥ 0` all equal `∫ k`; these are the bounds that Schur's test asks
-of the kernel.
+$`k (\xi - \zeta)` with integrable $`k \ge 0` all equal $`\int k`; these are the bounds that Schur's
+test asks of the kernel.
 
-For a measure invariant under a group action, an integrand invariant under `g` has the same
-integral, and the same integrability, on `g • V` as on `V`.
+For a measure invariant under a group action, an integrand invariant under $`g` has the same
+integral, and the same integrability, on $`g \cdot V` as on $`V`.
 
-For a left-invariant measure, a function whose left translate by some `g` is `c • f` with `c ≠ 1`
-has integral `0`: the integral of a character over a subgroup on which it is nontrivial vanishes.
+For a left-invariant measure, a function whose left translate by some $`g` is $`c \cdot f` with
+$`c \ne 1` has integral $`0`: the integral of a character over a subgroup on which it is nontrivial
+vanishes.
 
-The integral of the difference `w (· + a) - w` of an integrable function against an
-a.e. strongly measurable, essentially bounded function `φ` (that is, `φ ∈ L^∞`) equals the
-integral of `w` against `φ (· - a) - φ`, by right-translation invariance. Only right translations
-need to be measurable.
+The integral of the difference $`w (\cdot + a) - w` of an integrable function against an a.e.
+strongly measurable, essentially bounded function $`\varphi` (that is, $`\varphi \in L^{\infty}`)
+equals the integral of $`w` against $`\varphi (\cdot - a) - \varphi`, by right-translation
+invariance. Only right translations need to be measurable.
 
 ## Main declarations
 
-* `TauCeti.integral_comp_add_sub_mul_eq`: moving a translation of an integrable function
+* {forward}`TauCeti.integral_comp_add_sub_mul_eq`: moving a translation of an integrable function
   onto an a.e. strongly measurable, essentially bounded function inside an integral.
-* `TauCeti.setIntegral_ball_eq_setIntegral_ball_zero_add`: translating a ball integral to the
-  origin.
-* `TauCeti.setIntegral_ball_comp_add_right`: the integral of a translate over a ball is the
+* {forward}`TauCeti.setIntegral_ball_eq_setIntegral_ball_zero_add`: translating a ball integral to
+  the origin.
+* {forward}`TauCeti.setIntegral_ball_comp_add_right`: the integral of a translate over a ball is the
   integral over the translated ball.
-* `TauCeti.setIntegral_ball_sub_eq_zero`, `TauCeti.setAverage_ball_id`: for a measure invariant
-  under translation and negation, the centre of a ball is its barycentre.
-* `TauCeti.lintegral_lintegral_mul_right`, `TauCeti.lintegral_lintegral_add_right`,
-  `TauCeti.lintegral_lintegral_div_right`, `TauCeti.lintegral_lintegral_sub_right`,
-  `TauCeti.lintegral_setLIntegral_mul_right`, `TauCeti.lintegral_setLIntegral_add_right`,
-  `TauCeti.lintegral_setLIntegral_div_right`, `TauCeti.lintegral_setLIntegral_sub_right`:
-  factoring out the parameter measure when integrating right-translated lower Lebesgue integrals.
-* `TauCeti.integrable_smul_prod`, `TauCeti.integral_integral_smul_eq` and their additive versions
-  `TauCeti.integrable_vadd_prod`, `TauCeti.integral_integral_vadd_eq`: Fubini's theorem for the
-  translates of an integrable function under a measure-preserving action.
-* `TauCeti.integral_mul_integral_eq_integral_integral_mul`: the product of two integrals against
-  a left-invariant measure as an iterated correlation integral.
-* `TauCeti.integral_integral_mul_comp_inv_mul_swap`: Fubini for a convolution of integrable
+* {forward}`TauCeti.setIntegral_ball_sub_eq_zero`, {forward}`TauCeti.setAverage_ball_id`: for a
+  measure invariant under translation and negation, the centre of a ball is its barycentre.
+* {forward}`TauCeti.lintegral_lintegral_mul_right`,
+  {forward}`TauCeti.lintegral_lintegral_add_right`,
+  {forward}`TauCeti.lintegral_lintegral_div_right`,
+  {forward}`TauCeti.lintegral_lintegral_sub_right`,
+  {forward}`TauCeti.lintegral_setLIntegral_mul_right`,
+  {forward}`TauCeti.lintegral_setLIntegral_add_right`,
+  {forward}`TauCeti.lintegral_setLIntegral_div_right`,
+  {forward}`TauCeti.lintegral_setLIntegral_sub_right`: factoring out the parameter measure when
+  integrating right-translated lower Lebesgue integrals.
+* {forward}`TauCeti.integrable_smul_prod`, {forward}`TauCeti.integral_integral_smul_eq` and their
+  additive versions {forward}`TauCeti.integrable_vadd_prod`,
+  {forward}`TauCeti.integral_integral_vadd_eq`: Fubini's theorem for the translates of an integrable
+  function under a measure-preserving action.
+* {forward}`TauCeti.integral_mul_integral_eq_integral_integral_mul`: the product of two integrals
+  against a left-invariant measure as an iterated correlation integral.
+* {forward}`TauCeti.integral_integral_mul_comp_inv_mul_swap`: Fubini for a convolution of integrable
   weights tested against an essentially bounded function.
-* `TauCeti.integral_mul_conj_inv_mul`: the autocorrelation `t ↦ ∫ g, x g * conj (x (t * g))` is
-  hermitian for a left-invariant measure.
-* `TauCeti.lintegral_ofReal_sub_left_eq_ofReal_integral`,
-  `TauCeti.lintegral_ofReal_sub_right_eq_ofReal_integral`: the row and column integrals of a
-  convolution kernel.
-* `TauCeti.setIntegral_smul_set`, `TauCeti.integrableOn_smul_set_iff`: integrals and
-  integrability of an invariant integrand over a translated set.
-* `TauCeti.setLIntegral_Ioc_comp_sub_le`: translating by `s ∈ [c, d]` bounds
-  `∫⁻ t in Ioc a b, g (t - s) ∂μ` by `∫⁻ u in Icc (a - d) (b - c), g u ∂μ`.
-* `TauCeti.integral_eq_zero_of_sum_comp_mul_right_eq_zero`: if right translations by the `m i`
-  preserve the measure and the right translates of `F` by them add up to zero, `∫ F = 0`.
-* `TauCeti.integral_eq_zero_of_mul_left_eq_smul`, `TauCeti.integral_eq_zero_of_add_left_eq_smul`:
-  a function whose left translate by some `g` is `c • f` with `c ≠ 1` has integral `0` against a
-  left-invariant measure.
+* {forward}`TauCeti.integral_mul_conj_inv_mul`: the autocorrelation
+  $`t \mapsto \int_g x(g) \cdot \operatorname{conj}(x(t \cdot g))` is hermitian for a left-invariant
+  measure.
+* {forward}`TauCeti.lintegral_ofReal_sub_left_eq_ofReal_integral`,
+  {forward}`TauCeti.lintegral_ofReal_sub_right_eq_ofReal_integral`: the row and column integrals of
+  a convolution kernel.
+* {forward}`TauCeti.setIntegral_smul_set`, {forward}`TauCeti.integrableOn_smul_set_iff`: integrals
+  and integrability of an invariant integrand over a translated set.
+* {forward}`TauCeti.setLIntegral_Ioc_comp_sub_le`: translating by $`s \in [c, d]` bounds
+  $`\int^-_{t \in \operatorname{Ioc}(a, b)} g(t - s)\, \partial\mu` by
+  $`\int^-_{u \in \operatorname{Icc}(a - d, b - c)} g(u)\, \partial\mu`.
+* {forward}`TauCeti.integral_eq_zero_of_sum_comp_mul_right_eq_zero`: if right translations by the
+  $`m(i)` preserve the measure and the right translates of $`F` by them add up to zero,
+  $`\int F = 0`.
+* {forward}`TauCeti.integral_eq_zero_of_mul_left_eq_smul`,
+  {forward}`TauCeti.integral_eq_zero_of_add_left_eq_smul`: a function whose left translate by some
+  $`g` is $`c \cdot f` with $`c \ne 1` has integral $`0` against a left-invariant measure.
 
 ## Attribution
 
-`TauCeti.integral_eq_zero_of_sum_comp_mul_right_eq_zero` is adapted from grh-lean
+{forward}`TauCeti.integral_eq_zero_of_sum_comp_mul_right_eq_zero` is adapted from grh-lean
 (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean`, a step of
-`New.integral_indicator_iwasawaSet_eq_zero`.
+[grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean][CoprimeFactors], a step of
+[New.integral_indicator_iwasawaSet_eq_zero][CoprimeFactors-720].
+
+[CoprimeFactors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean
+[CoprimeFactors-720]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean#L720
 -/
 
 public section
@@ -115,7 +133,7 @@ open scoped ENNReal Pointwise
 
 namespace TauCeti
 
-/-- An integral against `μ.inv` is an integral against `μ` with the argument inverted.
+/-- An integral against {lean}`μ.inv` is an integral against {lean}`μ` with the argument inverted.
 This orientation removes the inverse measure and needs no integrability assumption. -/
 theorem integral_inv_measure {G E : Type*} [MeasurableSpace G] [InvolutiveInv G]
     [MeasurableInv G] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -134,9 +152,9 @@ theorem continuous_integral_apply_mul {G E : Type*} [Group G] [TopologicalSpace 
   have h := continuous_integral_apply_inv_mul (μ := μ.inv) hf hs
   simpa only [integral_inv_measure, inv_inv] using h
 
-/-- For a measure invariant under right addition, integrating the translate `y ↦ f (y + a)` over
-`ball x₀ R` is integrating `f` over the translated ball `ball (x₀ + a) R`. No integrability
-hypothesis is needed. -/
+/-- For a measure invariant under right addition, integrating the translate $`y \mapsto f (y + a)`
+over {lean}`ball x₀ R` is integrating {lean}`f` over the translated ball {lean}`ball (x₀ + a) R`. No
+integrability hypothesis is needed. -/
 theorem setIntegral_ball_comp_add_right
     {E F : Type*} [SeminormedAddCommGroup E] [MeasurableSpace E] [MeasurableAdd E]
     {μ : Measure E} [μ.IsAddRightInvariant] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -145,8 +163,9 @@ theorem setIntegral_ball_comp_add_right
   simpa using ((measurePreserving_add_right μ a).setIntegral_preimage_emb
     (MeasurableEquiv.addRight a).measurableEmbedding f (ball (x₀ + a) R))
 
-/-- For a measure invariant under right addition, the integral over `ball x₀ R` is the integral
-over `ball 0 R` of the translate `y ↦ f (y + x₀)`. No integrability hypothesis is needed. -/
+/-- For a measure invariant under right addition, the integral over {lean}`ball x₀ R` is the
+integral over {lean}`ball 0 R` of the translate $`y \mapsto f (y + x_0)`. No integrability
+hypothesis is needed. -/
 theorem setIntegral_ball_eq_setIntegral_ball_zero_add
     {E F : Type*} [SeminormedAddCommGroup E] [MeasurableSpace E] [MeasurableAdd E]
     {μ : Measure E} [μ.IsAddRightInvariant] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -155,7 +174,7 @@ theorem setIntegral_ball_eq_setIntegral_ball_zero_add
   simpa using (setIntegral_ball_comp_add_right f 0 x₀ R).symm
 
 /-- For a measure invariant under right addition and under negation, such as an additive Haar
-measure on a finite-dimensional real normed space, the integral of `x - x₀` over `ball x₀ R`
+measure on a finite-dimensional real normed space, the integral of $`x - x_0` over {lean}`ball x₀ R`
 vanishes: the centre is the barycentre of the ball. -/
 @[simp]
 theorem setIntegral_ball_sub_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -189,9 +208,9 @@ section LIntegral
 variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G]
   {μ : Measure G} [SFinite μ] [μ.IsMulRightInvariant] {f : G → ℝ≥0∞}
 
-/-- Integrating `z ↦ f (x * g z)` against an `s`-finite measure `ν` and then `x` against a
-right-invariant `s`-finite measure `μ` factors out `ν univ` by Tonelli's theorem and
-right-translation invariance of `μ`. -/
+/-- Integrating $`z \mapsto f(x \cdot g(z))` against an $`s`-finite measure {lean}`ν` and then $`x`
+against a right-invariant $`s`-finite measure {lean}`μ` factors out {lean}`ν univ` by Tonelli's
+theorem and right-translation invariance of {lean}`μ`. -/
 @[to_additive
 /-- Integrating `z ↦ f (x + g z)` against an `s`-finite measure `ν` and then `x` against a
 right-invariant `s`-finite measure `μ` factors out `ν univ` by Tonelli's theorem and
@@ -208,8 +227,8 @@ theorem lintegral_lintegral_mul_right (hf : AEMeasurable f μ) {α : Type*} [Mea
   simp_rw [lintegral_mul_right_eq_self f]
   rw [lintegral_const, mul_comm]
 
-/-- Integrating `z ↦ f (x / g z)` against an `s`-finite measure `ν` and then `x` against a
-right-invariant `s`-finite measure `μ` factors out `ν univ`. -/
+/-- Integrating $`z \mapsto f(x / g(z))` against an $`s`-finite measure {lean}`ν` and then $`x`
+against a right-invariant $`s`-finite measure {lean}`μ` factors out {lean}`ν univ`. -/
 @[to_additive
 /-- Integrating `z ↦ f (x - g z)` against an `s`-finite measure `ν` and then `x` against a
 right-invariant `s`-finite measure `μ` factors out `ν univ`. -/]
@@ -219,8 +238,9 @@ theorem lintegral_lintegral_div_right [MeasurableInv G] (hf : AEMeasurable f μ)
   simp_rw [div_eq_mul_inv]
   exact lintegral_lintegral_mul_right hf hg.inv
 
-/-- Integrating `z ↦ f (x * g z)` over `s` against an `s`-finite measure `ν` and then `x` against
-a right-invariant `s`-finite measure `μ` factors out `ν s`. -/
+/-- Integrating $`z \mapsto f(x \cdot g(z))` over {lean}`s` against an {lean}`s`-finite measure
+{lean}`ν` and then $`x` against a right-invariant {lean}`s`-finite measure {lean}`μ` factors out
+{lean}`ν s`. -/
 @[to_additive
 /-- Integrating `z ↦ f (x + g z)` over `s` against an `s`-finite measure `ν` and then `x` against
 a right-invariant `s`-finite measure `μ` factors out `ν s`. -/]
@@ -229,8 +249,9 @@ theorem lintegral_setLIntegral_mul_right (hf : AEMeasurable f μ) {α : Type*} [
     ∫⁻ x, ∫⁻ z in s, f (x * g z) ∂ν ∂μ = ν s * ∫⁻ x, f x ∂μ := by
   rw [lintegral_lintegral_mul_right hf hg, Measure.restrict_apply_univ]
 
-/-- Integrating `z ↦ f (x / g z)` over `s` against an `s`-finite measure `ν` and then `x` against
-a right-invariant `s`-finite measure `μ` factors out `ν s`. -/
+/-- Integrating $`z \mapsto f(x / g(z))` over {lean}`s` against an {lean}`s`-finite measure
+{lean}`ν` and then $`x` against a right-invariant {lean}`s`-finite measure {lean}`μ` factors out
+{lean}`ν s`. -/
 @[to_additive
 /-- Integrating `z ↦ f (x - g z)` over `s` against an `s`-finite measure `ν` and then `x` against
 a right-invariant `s`-finite measure `μ` factors out `ν s`. -/]
@@ -248,8 +269,8 @@ variable {G X E : Type*} [MeasurableSpace G] [MeasurableSpace X] [Group G] [MulA
   [MeasurableSMul₂ G X] {μ : Measure X} [SFinite μ] [SMulInvariantMeasure G X μ]
   {ν : Measure G} [IsFiniteMeasure ν] [NormedAddCommGroup E] {F : X → E}
 
-/-- For an integrable `F` and a finite measure `ν` on `G`, the translates `(x, g) ↦ F (g • x)` are
-integrable for `μ.prod ν`. -/
+/-- For an integrable {lean}`F` and a finite measure {lean}`ν` on {lean}`G`, the translates
+$`(x, g) \mapsto F (g \cdot x)` are integrable for {lean}`μ.prod ν`. -/
 @[to_additive integrable_vadd_prod
 /-- For an integrable `F` and a finite measure `ν` on `G`, the translates `(x, g) ↦ F (g +ᵥ x)` are
 integrable for `μ.prod ν`. -/]
@@ -263,8 +284,8 @@ theorem integrable_smul_prod (hF : Integrable F μ) :
   exact (integrable_const (∫ x, ‖F x‖ ∂μ)).congr
     (ae_of_all _ fun g => (integral_smul_eq_self (μ := μ) (fun x => ‖F x‖)).symm)
 
-/-- For an integrable `F` and a finite measure `ν` on `G`,
-`∫ (∫ F (g • x) dν(g)) dμ(x) = ν(G) • ∫ F dμ`. -/
+/-- For an integrable {lean}`F` and a finite measure {lean}`ν` on {lean}`G`,
+$`\int \left(\int F(g \cdot x)\, d\nu(g)\right) d\mu(x) = \nu(G) \cdot \int F \, d\mu`. -/
 @[to_additive
 /-- For an integrable `F` and a finite measure `ν` on `G`,
 `∫ (∫ F (g +ᵥ x) dν(g)) dμ(x) = ν(G) • ∫ F dμ`. -/]
@@ -280,8 +301,9 @@ end ActionFubini
 
 section Correlation
 
-/-- **Correlation formula.** For a left-invariant s-finite measure `ν` on a group and integrable
-`A`, `B`, `(∫ A) (∫ B) = ∫_t ∫_u A(u) B(u t)`: substitute `v = u t` in the double integral. -/
+/-- *Correlation formula.* For a left-invariant s-finite measure {lean}`ν` on a group and integrable
+{lean}`A`, {lean}`B`, $`\left(\int A\right) \left(\int B\right) = \int_t \int_u A(u) B(u t)`:
+substitute $`v = u t` in the double integral. -/
 theorem integral_mul_integral_eq_integral_integral_mul {G : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul₂ G] [MeasurableInv G] (ν : Measure G) [SFinite ν] [ν.IsMulLeftInvariant]
     {L : Type*} [RCLike L] {A B : G → L} (hA : Integrable A ν) (hB : Integrable B ν) :
@@ -293,9 +315,10 @@ theorem integral_mul_integral_eq_integral_integral_mul {G : Type*} [Group G] [Me
   exact integral_prod_symm _ ((hmp.integrable_comp_emb he).2 hint)
 
 open scoped ComplexConjugate in
-/-- **The autocorrelation is hermitian.** For a left-invariant measure on a group, the
-autocorrelation `K t = ∫ g, x g * conj (x (t * g))` of any function `x` satisfies
-`K t⁻¹ = conj (K t)`: substitute `g ↦ t * g`. No integrability is needed. -/
+/-- *The autocorrelation is hermitian.* For a left-invariant measure on a group, the autocorrelation
+$`K(t) = \int_g x(g) \cdot \operatorname{conj}(x(t \cdot g))` of any function {lean}`x` satisfies
+$`K(t^{-1}) = \operatorname{conj}(K(t))`: substitute $`g \mapsto t \cdot g`. No integrability is
+needed. -/
 theorem integral_mul_conj_inv_mul {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
     {μ : Measure G} [μ.IsMulLeftInvariant] {L : Type*} [RCLike L] (x : G → L) (t : G) :
     ∫ g, x g * conj (x (t⁻¹ * g)) ∂μ = conj (∫ g, x g * conj (x (t * g)) ∂μ) := by
@@ -326,17 +349,18 @@ section ConvolutionKernel
 variable {G : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableAdd G] {μ : Measure G}
   {k : G → ℝ}
 
-/-- **The row integrals of a convolution kernel.** For a measure invariant under translation and
-negation, every row integral `∫⁻ ζ, k (ξ - ζ)` of the kernel `k (ξ - ζ)` of an integrable `k ≥ 0`
-equals `∫ k`. -/
+/-- *The row integrals of a convolution kernel.* For a measure invariant under translation and
+negation, every row integral $`\int^-_\zeta k(\xi - \zeta)` of the kernel $`k (\xi - \zeta)` of an
+integrable $`k \ge 0` equals $`\int k`. -/
 theorem lintegral_ofReal_sub_left_eq_ofReal_integral [μ.IsAddLeftInvariant] [MeasurableNeg G]
     [μ.IsNegInvariant] (hk : Integrable k μ) (hk0 : 0 ≤ᵐ[μ] k) (ξ : G) :
     ∫⁻ ζ, ENNReal.ofReal (k (ξ - ζ)) ∂μ = ENNReal.ofReal (∫ η, k η ∂μ) := by
   rw [lintegral_sub_left_eq_self (fun η ↦ ENNReal.ofReal (k η)) ξ,
     ofReal_integral_eq_lintegral_ofReal hk hk0]
 
-/-- **The column integrals of a convolution kernel.** For a right-invariant measure, every column
-integral `∫⁻ ξ, k (ξ - ζ)` of the kernel `k (ξ - ζ)` of an integrable `k ≥ 0` equals `∫ k`. -/
+/-- *The column integrals of a convolution kernel.* For a right-invariant measure, every column
+integral $`\int^-_\xi k(\xi - \zeta)` of the kernel $`k (\xi - \zeta)` of an integrable $`k \ge 0`
+equals $`\int k`. -/
 theorem lintegral_ofReal_sub_right_eq_ofReal_integral [μ.IsAddRightInvariant]
     (hk : Integrable k μ) (hk0 : 0 ≤ᵐ[μ] k) (ζ : G) :
     ∫⁻ ξ, ENNReal.ofReal (k (ξ - ζ)) ∂μ = ENNReal.ofReal (∫ η, k η ∂μ) := by
@@ -350,8 +374,8 @@ section SMulSet
 variable {G α ε E : Type*} [Group G] [MulAction G α] [MeasurableSpace α]
   [MeasurableConstSMul G α] {μ : Measure α} [SMulInvariantMeasure G α μ]
 
-/-- For an invariant measure, an integrand invariant under `g` is integrable on `g • V` exactly
-when it is integrable on `V`. -/
+/-- For an invariant measure, an integrand invariant under {lean}`g` is integrable on $`g \cdot V`
+exactly when it is integrable on {lean}`V`. -/
 theorem integrableOn_smul_set_iff [TopologicalSpace ε] [ContinuousENorm ε] {g : G} {f : α → ε}
     (hf : ∀ x, f (g • x) = f x) (V : Set α) : IntegrableOn f (g • V) μ ↔ IntegrableOn f V μ := by
   rw [← image_smul, (measurePreserving_smul g μ).integrableOn_image
@@ -360,8 +384,8 @@ theorem integrableOn_smul_set_iff [TopologicalSpace ε] [ContinuousENorm ε] {g 
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For an invariant measure, an integrand invariant under `g` has the same integral over
-`g • V` as over `V`. No integrability or measurability hypothesis is needed. -/
+/-- For an invariant measure, an integrand invariant under {lean}`g` has the same integral over
+$`g \cdot V` as over {lean}`V`. No integrability or measurability hypothesis is needed. -/
 theorem setIntegral_smul_set {g : G} {f : α → E} (hf : ∀ x, f (g • x) = f x)
     (V : Set α) : ∫ x in g • V, f x ∂μ = ∫ x in V, f x ∂μ := by
   rw [← image_smul, (measurePreserving_smul g μ).setIntegral_image_emb
@@ -375,10 +399,11 @@ section Translation
 variable {G 𝕜 : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableConstVAdd Gᵃᵒᵖ G]
   {μ : Measure G} [μ.IsAddRightInvariant] [NormedCommRing 𝕜] [NormedSpace ℝ 𝕜]
 
-/-- Moving a translation from the integrable function `w` onto the a.e. strongly measurable,
-essentially bounded function `φ` (the hypothesis `MemLp φ ∞ μ`) inside an integral:
-`∫ (w (· + a) - w) * φ = ∫ (φ (· - a) - φ) * w`. Only right translations need to be measurable,
-which `[MeasurableConstVAdd Gᵃᵒᵖ G]` expresses; `[MeasurableAdd G]` provides it. -/
+/-- Moving a translation from the integrable function {lean}`w` onto the a.e. strongly measurable,
+essentially bounded function {lean}`φ` (the hypothesis {lean}`MemLp φ ∞ μ`) inside an integral:
+$`\int (w(\cdot + a) - w) \cdot \varphi = \int (\varphi(\cdot - a) - \varphi) \cdot w`. Only right
+translations need to be measurable, which {lean}`[MeasurableConstVAdd Gᵃᵒᵖ G]` expresses;
+{lean}`[MeasurableAdd G]` provides it. -/
 theorem integral_comp_add_sub_mul_eq {w φ : G → 𝕜} (hw : Integrable w μ) (hφ : MemLp φ ∞ μ)
     (a : G) : ∫ x, (w (x + a) - w x) * φ x ∂μ = ∫ y, (φ (y - a) - φ y) * w y ∂μ := by
   have hadd (b : G) : MeasurePreserving (· + b) μ μ :=
@@ -404,8 +429,8 @@ theorem integral_comp_add_sub_mul_eq {w φ : G → 𝕜} (hw : Integrable w μ) 
 
 end Translation
 
-/-- Translating by `s ∈ [c, d]` bounds the set Lebesgue integral of `t ↦ g (t - s)` over
-`(a, b]` by the integral of `g` over `[a - d, b - c]`, for any right-invariant measure on an
+/-- Translating by $`s \in [c, d]` bounds the set Lebesgue integral of $`t \mapsto g (t - s)` over
+$`(a, b]` by the integral of {lean}`g` over $`[a - d, b - c]`, for any right-invariant measure on an
 ordered additive commutative group. -/
 theorem setLIntegral_Ioc_comp_sub_le {G : Type*} [AddCommGroup G] [PartialOrder G]
     [IsOrderedAddMonoid G] [MeasurableSpace G] [MeasurableAdd G] {μ : Measure G}
@@ -424,10 +449,10 @@ variable {G 𝕜 E : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] {μ 
   [μ.IsMulLeftInvariant] [NormedDivisionRing 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module 𝕜 E] [NormSMulClass 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- If a left translate `x ↦ f (g * x)` of a function is a scalar multiple `c • f` with `c ≠ 1`,
-then the integral of `f` against a left-invariant measure is `0`. For `c = -1` this is
-`MeasureTheory.integral_eq_zero_of_mul_left_eq_neg`; the typical use is the integral of a
-character over a subgroup on which it is nontrivial. -/
+/-- If a left translate {lean}`fun x => f (g * x)` of a function is a scalar multiple $`c \cdot f`
+with $`c \ne 1`, then the integral of {lean}`f` against a left-invariant measure is $`0`. For
+$`c = -1` this is {name}`MeasureTheory.integral_eq_zero_of_mul_left_eq_neg`; the typical use is the
+integral of a character over a subgroup on which it is nontrivial. -/
 @[to_additive (dont_translate := 𝕜) integral_eq_zero_of_add_left_eq_smul
   /-- If a left translate `x ↦ f (g + x)` of a function is a scalar multiple `c • f` with
   `c ≠ 1`, then the integral of `f` against a left-invariant measure is `0`. For `c = -1` this is
@@ -447,8 +472,9 @@ section RightTranslates
 variable {G E : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] [NormedAddCommGroup E]
   [NormedSpace ℝ E] {μ : Measure G}
 
-/-- If right translation by each `m i` preserves `μ`, and the right translates `g ↦ F (g * m i)`
-of a function `F` add up to zero, then the integral of `F` is zero. -/
+/-- If right translation by each $`m(i)` preserves {lean}`μ`, and the right translates
+$`g \mapsto F(g \cdot m(i))` of a function {lean}`F` add up to zero, then the integral of {lean}`F`
+is zero. -/
 theorem integral_eq_zero_of_sum_comp_mul_right_eq_zero {ι : Type*} [Fintype ι] [Nonempty ι]
     {m : ι → G} (hpres : ∀ i, MeasurePreserving (· * m i) μ μ) {F : G → E}
     (hsum : ∀ g, ∑ i, F (g * m i) = 0) : ∫ g, F g ∂μ = 0 := by

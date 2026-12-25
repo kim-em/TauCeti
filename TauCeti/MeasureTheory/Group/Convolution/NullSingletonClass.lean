@@ -7,21 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution preserves null singletons
 
 On an additive group with measurable addition and measurable singletons, the convolution
-`μ ∗ ν` of a measure `μ` with null singletons and an s-finite measure `ν` has null singletons
-(`MeasureTheory.instNullSingletonClassConv`).
+$`\mu * \nu` of a measure $`\mu` with null singletons and an s-finite measure $`\nu` has null
+singletons ({forward}`MeasureTheory.instNullSingletonClassConv`).
 -/
 
 public section
 
 namespace MeasureTheory
 
-/-- The convolution of a measure with null singletons with an s-finite measure on an additive
-group has null singletons: the mass of `{x}` is the average over `y` of the mass of `{x - y}`. -/
+/-- The convolution of a measure with null singletons with an s-finite measure on an additive group
+has null singletons: the mass of {forward_lean}`({x} : Set G)` is the average over $`y` of the mass
+of $`\{x - y\}`. -/
 instance instNullSingletonClassConv {G : Type*} [AddGroup G] [MeasurableSpace G]
     [MeasurableAdd₂ G] [MeasurableSingletonClass G] {μ ν : Measure G} [SFinite μ] [SFinite ν]
     [NullSingletonClass μ] : NullSingletonClass (μ ∗ ν) :=

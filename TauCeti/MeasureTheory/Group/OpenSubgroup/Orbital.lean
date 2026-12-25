@@ -8,40 +8,52 @@ module
 public import TauCeti.MeasureTheory.Group.OpenSubgroup.Quotient
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbital integrals on open-subgroup quotients as Kloosterman-type sums
 
-Let `G` be a separable group with separately continuous multiplication, an open subgroup
-`K : Subgroup G`, a subgroup `U : Subgroup G`, and a left-invariant measure `μ`. For right-`K`-
-invariant functions `χ₁, χ₂ : G → A` supported in `(U : Set G) * K` (with values in a
-finite-dimensional real non-unital normed ring `A`) and `s ∈ Subgroup.normalizer (K : Set G)`:
+Let $`G` be a separable group with separately continuous multiplication, an open subgroup
+$`K \le G`, a subgroup $`U \le G`, and a left-invariant measure $`\mu`. For right-$`K`-
+invariant functions $`\chi_1, \chi_2 : G \to A` supported in $`U \cdot K` (with values in a
+finite-dimensional real non-unital normed ring $`A`) and $`s \in \operatorname{normalizer}(K)`:
 
-* `TauCeti.orbitalKloostermanSum K U χ₁ χ₂ x s`: the Kloosterman-type sum over
-  `(w, w') ∈ (U ⧸ (K ∩ U)) × (U ⧸ (K ∩ U))` satisfying `s⁻¹ * (w⁻¹ * x * w') ∈ K` of
-  `χ₁ w * χ₂ w'` (on chosen representatives).
-* `TauCeti.orbitalKloostermanSum_summand_mk` and
-  `TauCeti.orbitalKloostermanSum_eq_tsum_of_section`: for right-`K`-invariant `χ₁, χ₂`, the
-  summands do not depend on the chosen representatives, so the sum may be computed at any lifts.
-* `TauCeti.tsum_mul_inv_eq_orbitalKloostermanSum`: reindexes the coset sum
-  `∑' q : G ⧸ K, χ₁ (q.out * s⁻¹) * χ₂ (x⁻¹ * q.out)` as `orbitalKloostermanSum K U χ₁ χ₂ x s`.
-* `MeasureTheory.integral_mul_inv_eq_measureReal_smul_orbitalKloostermanSum_of_isOpen`: the
-  orbital integral `∫ y, χ₁ (y * s⁻¹) * χ₂ (x⁻¹ * y) ∂μ` equals `μ.real K` times
-  `orbitalKloostermanSum K U χ₁ χ₂ x s`.
-* `MeasureTheory.integral_mul_inv_mul_inv_eq_measureReal_smul_orbitalKloostermanSum_of_isOpen`:
-  when `μ` is also right-invariant and `s⁻¹ * a * b⁻¹ ∈ K`, the right-translated orbital integral
-  `∫ y, χ₁ (y * a⁻¹) * χ₂ (x⁻¹ * y * b⁻¹) ∂μ` equals the same Kloosterman-type sum at `s`.
+* $`\operatorname{orbitalKloostermanSum}(K, U, \chi_1, \chi_2, x, s)`: the Kloosterman-type sum over
+  $`(w, w') \in (U / (K \cap U)) \times (U / (K \cap U))` satisfying
+  $`s^{-1} \cdot (w^{-1} \cdot x \cdot w') \in K` of $`\chi_1(w) \cdot \chi_2(w')` (on chosen
+  representatives).
+* {forward}`TauCeti.orbitalKloostermanSum_summand_mk` and
+  {forward}`TauCeti.orbitalKloostermanSum_eq_tsum_of_section`: for right-$`K`-invariant
+  $`\chi_1, \chi_2`, the summands do not depend on the chosen representatives, so the sum may be
+  computed at any lifts.
+* {forward}`TauCeti.tsum_mul_inv_eq_orbitalKloostermanSum`: reindexes the coset sum
+  $`\sum_{q \in G / K} \chi_1(\operatorname{out}(q) \cdot s^{-1}) \cdot \chi_2(x^{-1} \cdot \operatorname{out}(q))`
+  as $`\operatorname{orbitalKloostermanSum}(K, U, \chi_1, \chi_2, x, s)`.
+* {forward}`MeasureTheory.integral_mul_inv_eq_measureReal_smul_orbitalKloostermanSum_of_isOpen`: the
+  orbital integral $`\int \chi_1(y \cdot s^{-1}) \cdot \chi_2(x^{-1} \cdot y) \, d\mu(y)` equals the
+  real number $`\mu(K)` times $`\operatorname{orbitalKloostermanSum}(K, U, \chi_1, \chi_2, x, s)`.
+* {forward}`MeasureTheory.integral_mul_inv_mul_inv_eq_measureReal_smul_orbitalKloostermanSum_of_isOpen`:
+  when $`\mu` is also right-invariant and $`s^{-1} \cdot a \cdot b^{-1} \in K`, the right-translated
+  orbital integral
+  $`\int \chi_1(y \cdot a^{-1}) \cdot \chi_2(x^{-1} \cdot y \cdot b^{-1}) \, d\mu(y)` equals the
+  same Kloosterman-type sum at $`s`.
 
 ## Provenance
 
-Adapted from `New.Floors.PlaceData.tsum_extendedBesselChar_mul_star_extendedBesselChar` and
-`New.Floors.IntegralPlace.IsLargeLatticeData.besselOrbitalIntegral_besselVector_apply` in
-`src/New/Spanning/MainTerm/KloostermanSum.lean` of
+Adapted from the source's lemma on the coset sum of products of extended Bessel characters and
+the source's lemma evaluating the Bessel orbital integral of a Bessel vector in
+[src/New/Spanning/MainTerm/KloostermanSum.lean][KloostermanSum] of
 [grh-lean](https://github.com/lsernau/grh-lean) at revision
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized
-from `ℂ`, second-countable Borel groups, and finite Bessel functions to arbitrary finite-dimensional
-real non-unital normed rings, separable `OpensMeasurableSpace` groups with separately continuous
-multiplication, and arbitrary right-`K`-invariant functions supported in `(U : Set G) * K`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from $`\mathbb{C}`, second-countable Borel groups, and finite Bessel functions to
+arbitrary finite-dimensional real non-unital normed rings, separable {name}`OpensMeasurableSpace`
+groups with separately continuous multiplication, and arbitrary right-$`K`-invariant functions
+supported in $`U \cdot K`.
+
+[KloostermanSum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/KloostermanSum.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -53,10 +65,11 @@ namespace TauCeti
 
 open QuotientGroup
 
-/-- The **orbital Kloosterman-type sum** attached to subgroups `K, U ≤ G`, functions
-`χ₁, χ₂ : G → A`, and `x, s : G`: the sum over `(w, w') ∈ (U ⧸ (K ∩ U)) × (U ⧸ (K ∩ U))` with
-`s⁻¹ * (w⁻¹ * x * w') ∈ K` of `χ₁ w * χ₂ w'`, evaluated on the chosen representatives
-`w.out, w'.out`. -/
+/-- The *orbital Kloosterman-type sum* attached to subgroups $`K, U \le G`, functions
+$`\chi_1, \chi_2 : G \to A`, and $`x, s : G`: the sum over
+$`(w, w') \in (U / (K \cap U)) \times (U / (K \cap U))` with
+$`s^{-1} \cdot (w^{-1} \cdot x \cdot w') \in K` of $`\chi_1(w) \cdot \chi_2(w')`, evaluated on the
+chosen representatives $`\operatorname{out}(w), \operatorname{out}(w')`. -/
 noncomputable def orbitalKloostermanSum {G A : Type*} [Group G] [NonUnitalNonAssocSemiring A]
     [TopologicalSpace A] (K U : Subgroup G) [DecidablePred (· ∈ K)] (χ₁ χ₂ : G → A) (x s : G) :
     A :=
@@ -64,7 +77,7 @@ noncomputable def orbitalKloostermanSum {G A : Type*} [Group G] [NonUnitalNonAss
     if s⁻¹ * ((w.1.out : G)⁻¹ * x * (w.2.out : G)) ∈ K then
       χ₁ (w.1.out : G) * χ₂ (w.2.out : G) else 0
 
-/-- Unfolding lemma for `TauCeti.orbitalKloostermanSum`. -/
+/-- Unfolding lemma for {name}`TauCeti.orbitalKloostermanSum`. -/
 theorem orbitalKloostermanSum_def {G A : Type*} [Group G] [NonUnitalNonAssocSemiring A]
     [TopologicalSpace A] (K U : Subgroup G) [DecidablePred (· ∈ K)] (χ₁ χ₂ : G → A) (x s : G) :
     orbitalKloostermanSum K U χ₁ χ₂ x s =
@@ -73,9 +86,10 @@ theorem orbitalKloostermanSum_def {G A : Type*} [Group G] [NonUnitalNonAssocSemi
           χ₁ (w.1.out : G) * χ₂ (w.2.out : G) else 0 :=
   (rfl)
 
-/-- Each summand of `TauCeti.orbitalKloostermanSum` is independent of the chosen
-representatives: for right-`K`-invariant `χ₁, χ₂` and `s ∈ Subgroup.normalizer (K : Set G)`, the
-summand at the cosets of `u, u' ∈ U` may be computed at `u, u'` themselves. -/
+/-- Each summand of {name}`TauCeti.orbitalKloostermanSum` is independent of the chosen
+representatives: for right-{lean}`K`-invariant $`\chi_1, \chi_2` and
+{lean}`s ∈ Subgroup.normalizer (K : Set G)`, the summand at the cosets of $`u, u' \in U` may be
+computed at $`u, u'` themselves. -/
 theorem orbitalKloostermanSum_summand_mk {G A : Type*} [Group G] [NonUnitalNonAssocSemiring A]
     {K U : Subgroup G} [DecidablePred (· ∈ K)] {χ₁ χ₂ : G → A}
     (hχ₁ : ∀ y : G, ∀ k ∈ K, χ₁ (y * k) = χ₁ y) (hχ₂ : ∀ y : G, ∀ k ∈ K, χ₂ (y * k) = χ₂ y)
@@ -101,9 +115,9 @@ theorem orbitalKloostermanSum_summand_mk {G A : Type*} [Group G] [NonUnitalNonAs
   rw [hχ₁ _ _ hcK, hχ₂ _ _ hc'K]
   exact if_congr hcond rfl rfl
 
-/-- `TauCeti.orbitalKloostermanSum` may be computed with any section `σ` of the projection
-`U → U ⧸ K.subgroupOf U` in place of the chosen representatives, when `χ₁, χ₂` are
-right-`K`-invariant and `s ∈ Subgroup.normalizer (K : Set G)`. -/
+/-- {name}`TauCeti.orbitalKloostermanSum` may be computed with any section {lean}`σ` of the
+projection {lean}`U → U ⧸ K.subgroupOf U` in place of the chosen representatives, when
+$`\chi_1, \chi_2` are right-{lean}`K`-invariant and {lean}`s ∈ Subgroup.normalizer (K : Set G)`. -/
 theorem orbitalKloostermanSum_eq_tsum_of_section {G A : Type*} [Group G]
     [NonUnitalNonAssocSemiring A] [TopologicalSpace A] {K U : Subgroup G} [DecidablePred (· ∈ K)]
     {χ₁ χ₂ : G → A}
@@ -119,9 +133,10 @@ theorem orbitalKloostermanSum_eq_tsum_of_section {G A : Type*} [Group G]
   have h := orbitalKloostermanSum_summand_mk hχ₁ hχ₂ x hs (σ w.1) (σ w.2)
   rwa [hσ, hσ] at h
 
-/-- Reindexing of a coset sum `∑' q : G ⧸ K, χ₁ (q.out * s⁻¹) * χ₂ (x⁻¹ * q.out)` as the
-Kloosterman-type sum `orbitalKloostermanSum K U χ₁ χ₂ x s` when `χ₁, χ₂` are right-`K`-invariant
-and supported in `(U : Set G) * K`, and `s ∈ Subgroup.normalizer (K : Set G)`. -/
+/-- Reindexing of a coset sum {lean}`∑' q : G ⧸ K, χ₁ (q.out * s⁻¹) * χ₂ (x⁻¹ * q.out)` as the
+Kloosterman-type sum {lean}`orbitalKloostermanSum K U χ₁ χ₂ x s` when $`\chi_1, \chi_2` are
+right-{lean}`K`-invariant and supported in {lean}`(U : Set G) * K`, and
+{lean}`s ∈ Subgroup.normalizer (K : Set G)`. -/
 theorem tsum_mul_inv_eq_orbitalKloostermanSum {G A : Type*} [Group G]
     [NonUnitalNonAssocSemiring A] [TopologicalSpace A] {K U : Subgroup G} [DecidablePred (· ∈ K)]
     {χ₁ χ₂ : G → A}
@@ -174,13 +189,14 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G
   {μ : Measure G} [μ.IsMulLeftInvariant] [NonUnitalNormedRing A] [NormedSpace ℝ A]
   [FiniteDimensional ℝ A]
 
-/-- **Orbital integral as a Kloosterman-type sum.** Let `μ` be a left-invariant measure on a
-separable group `G` with separately continuous multiplication, `K ≤ G` an open subgroup, `U ≤ G`
-a subgroup, and `s ∈ Subgroup.normalizer (K : Set G)`. For right-`K`-invariant functions
-`χ₁, χ₂ : G → A` supported in `(U : Set G) * K`, the orbital integral
-`∫ y, χ₁ (y * s⁻¹) * χ₂ (x⁻¹ * y) ∂μ` equals `μ.real K` times the sum over
-`(w, w') ∈ (U ⧸ (K ∩ U)) × (U ⧸ (K ∩ U))` with `s⁻¹ * (w⁻¹ * x * w') ∈ K` of `χ₁ w * χ₂ w'`,
-that is, `TauCeti.orbitalKloostermanSum K U χ₁ χ₂ x s`. -/
+/-- *Orbital integral as a Kloosterman-type sum.* Let {lean}`μ` be a left-invariant measure on a
+separable group {lean}`G` with separately continuous multiplication, $`K \le G` an open subgroup,
+$`U \le G` a subgroup, and {lean}`s ∈ Subgroup.normalizer (K : Set G)`. For
+right-{lean}`K`-invariant functions $`\chi_1, \chi_2 : G \to A` supported in
+{lean}`(U : Set G) * K`, the orbital integral {lean}`∫ y, χ₁ (y * s⁻¹) * χ₂ (x⁻¹ * y) ∂μ` equals
+{lean}`μ.real K` times the sum over $`(w, w') \in (U / (K \cap U)) \times (U / (K \cap U))` with
+$`s^{-1} \cdot (w^{-1} \cdot x \cdot w') \in K` of $`\chi_1(w) \cdot \chi_2(w')`, that is,
+{lean}`TauCeti.orbitalKloostermanSum K U χ₁ χ₂ x s`. -/
 theorem integral_mul_inv_eq_measureReal_smul_orbitalKloostermanSum_of_isOpen {K U : Subgroup G}
     [DecidablePred (· ∈ K)] (hK : IsOpen (K : Set G)) {χ₁ χ₂ : G → A}
     (hχ₁ : ∀ y : G, ∀ k ∈ K, χ₁ (y * k) = χ₁ y)
@@ -202,10 +218,11 @@ theorem integral_mul_inv_eq_measureReal_smul_orbitalKloostermanSum_of_isOpen {K 
   rw [integral_eq_measureReal_smul_tsum_quotientGroup_of_isOpen hK hinv,
     TauCeti.tsum_mul_inv_eq_orbitalKloostermanSum hχ₁ hχ₂ hsupp₁ hsupp₂ x hs]
 
-/-- **Right-translated orbital integral as a Kloosterman-type sum.** When `μ` is also
-right-invariant and `s⁻¹ * a * b⁻¹ ∈ K` with `s ∈ Subgroup.normalizer (K : Set G)`, the translated
-orbital integral `∫ y, χ₁ (y * a⁻¹) * χ₂ (x⁻¹ * y * b⁻¹) ∂μ` equals the same Kloosterman-type sum
-at `s`. -/
+/-- *Right-translated orbital integral as a Kloosterman-type sum.* When {lean}`μ` is also
+right-invariant and $`s^{-1} \cdot a \cdot b^{-1} \in K` with
+{lean}`s ∈ Subgroup.normalizer (K : Set G)`, the translated orbital integral
+{lean}`∫ y, χ₁ (y * a⁻¹) * χ₂ (x⁻¹ * y * b⁻¹) ∂μ` equals the same Kloosterman-type sum at {lean}`s`.
+-/
 theorem integral_mul_inv_mul_inv_eq_measureReal_smul_orbitalKloostermanSum_of_isOpen
     [μ.IsMulRightInvariant] {K U : Subgroup G} [DecidablePred (· ∈ K)] (hK : IsOpen (K : Set G))
     {χ₁ χ₂ : G → A}

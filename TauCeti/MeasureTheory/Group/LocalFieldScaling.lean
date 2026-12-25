@@ -18,75 +18,84 @@ import TauCeti.RingTheory.DiscreteValuationRing.FractionRing
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 import TauCeti.Topology.Algebra.ValuativeRel.AdicTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scaling of Haar measure on `ι → K` under integral matrices
+# Scaling of Haar measure on $`\iota \to K` under integral matrices
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, and let `A` be a
-square matrix over `𝒪[K]` whose determinant is associated to `ϖ ^ k` for a uniformizer `ϖ`.
-Acting on `ι → K` by `mulVec`, `A` multiplies the measure of the integer box `∏ i, 𝒪[K]`, and of
-every ball, by `q ^ (-k)`, for every left-invariant measure.
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, and let $`A` be a
+square matrix over $`\mathcal{O}[K]` whose determinant is associated to $`\varpi^k` for a
+uniformizer $`\varpi`. Acting on $`\iota \to K` by {name}`Matrix.mulVec`, $`A` multiplies the
+measure of the integer box $`\prod_i \mathcal{O}[K]`, and of every ball, by $`q^{-k}`, for every
+left-invariant measure.
 
-The proof runs through the lattice index. The image under `A` of the integer box
-`∏ i, 𝒪[K]` is a subgroup of index `q ^ k` in it
-(`Matrix.card_quotient_range_mulVecLin_eq_pow`), so the box is the disjoint union of `q ^ k`
-translates of that image, and Mathlib's `MeasureTheory.AddSubgroup.index_mul_measure` turns this
-into the measure identity. On a translate of a scaled box — that is, on a ball of `ι → K` — the
-same identity holds for every left-invariant measure, with no regularity hypothesis. For a general
-set and an additive Haar measure the scaling law follows from the Haar character of `GL_n`
-(`MeasureTheory.Measure.addHaar_image_mulVec` in `TauCeti.NumberTheory.LocalField.Haar.Character`).
+The proof runs through the lattice index. The image under $`A` of the integer box
+$`\prod_i \mathcal{O}[K]` is a subgroup of index $`q^k` in it
+({name}`Matrix.card_quotient_range_mulVecLin_eq_pow`), so the box is the disjoint union of $`q^k`
+translates of that image, and Mathlib's {name}`MeasureTheory.AddSubgroup.index_mul_measure` turns
+this into the measure identity. On a translate of a scaled box — that is, on a ball of
+$`\iota \to K` — the same identity holds for every left-invariant measure, with no regularity
+hypothesis. For a general set and an additive Haar measure the scaling law follows from the Haar
+character of $`\operatorname{GL}_n`
+({name (scope := "TauCeti.NumberTheory.LocalField.Haar.Character")}`MeasureTheory.Measure.addHaar_image_mulVec`
+in {module -checked}`TauCeti.NumberTheory.LocalField.Haar.Character`).
 
-Specializing to diagonal matrices gives the volume of a box of ideals: the box whose `i`-th factor
-is `𝓂[K] ^ e i` is the image of the integer box under the diagonal matrix with entries `ϖ ^ e i`,
-whose determinant is `ϖ ^ ∑ i, e i`, so it has `q ^ (-∑ i, e i)` times the measure of the box.
-The topological box lemmas apply to valuative fields without local compactness; compactness of the
-integer box only requires compactness of `𝒪[K]`.
+Specializing to diagonal matrices gives the volume of a box of ideals: the box whose $`i`-th factor
+is $`\mathcal{m}[K]^e i` is the image of the integer box under the diagonal matrix with entries
+$`\varpi^e i`, whose determinant is $`\varpi^{\sum_i e(i)}`, so it has $`q^{-\sum_i e(i)}` times the
+measure of the box. The topological box lemmas apply to valuative fields without local compactness;
+compactness of the integer box only requires compactness of $`\mathcal{O}[K]`.
 
 These volumes are the change of variables in Serre's proof of his mass formula for totally
-ramified extensions, where `A` is the matrix of multiplication by an element of the ring of
-integers of an extension of `K` in an integral basis and `k` is the valuation of its norm.
+ramified extensions, where $`A` is the matrix of multiplication by an element of the ring of
+integers of an extension of $`K` in an integral basis and $`k` is the valuation of its norm.
 
 ## Main definitions
 
-* `TauCeti.integerBox K ι`: the integer box `∏ i, 𝒪[K]` in `ι → K`.
-* `TauCeti.scaledIntegerBox ι ϖ k`: the scaled integer box `{x | ϖ ^ k • x ∈ integerBox K ι}`,
-  an additive subgroup of `ι → K`.
-* `TauCeti.idealBoxSdiff K d k`: the ideal-power box with exponents `d` minus its subbox where
-  coordinate `k` is deepened by `1`.
+* {forward}`TauCeti.integerBox` K ι: the integer box $`\prod_i \mathcal{O}[K]` in $`\iota \to K`.
+* {forward}`TauCeti.scaledIntegerBox` ι ϖ k: the scaled integer box
+  $`\{x \mid \varpi^k \cdot x \in \operatorname{integerBox}(K, \iota)\}`, an additive subgroup of
+  $`\iota \to K`.
+* {forward}`TauCeti.idealBoxSdiff` K d k: the ideal-power box with exponents $`d` minus its subbox
+  where coordinate $`k` is deepened by $`1`.
 
 ## Main results
 
-* `TauCeti.isOpen_integerBox`, `TauCeti.isCompact_integerBox`,
-  `TauCeti.exists_addHaarMeasure_integerBox_eq_one`: the integer box is open and compact, and on a
-  finite product there is an additive Haar measure giving it volume `1`.
-* `TauCeti.isCompact_scaledIntegerBox`, `TauCeti.exists_mem_scaledIntegerBox`: the scaled
-  integer boxes are compact, and for a uniformizer `ϖ` they exhaust `ι → K`.
-* `TauCeti.univ_pi_image_maximalIdeal_pow_subset`,
-  `TauCeti.isClosed_univ_pi_image_maximalIdeal_pow`,
-  `TauCeti.isOpen_univ_pi_image_maximalIdeal_pow`,
-  `TauCeti.isClopen_univ_pi_image_maximalIdeal_pow`,
-  `TauCeti.measurableSet_univ_pi_image_maximalIdeal_pow`,
-  `TauCeti.mem_idealBoxSdiff`, `TauCeti.isClopen_idealBoxSdiff`,
-  `TauCeti.measurableSet_idealBoxSdiff`: boxes of ideal powers shrink as the exponents grow, are
-  closed and measurable (and clopen on a finite index type), and coordinatewise membership in
-  `idealBoxSdiff` characterizes the single-coordinate deepening difference.
+* {forward}`TauCeti.isOpen_integerBox`, {forward}`TauCeti.isCompact_integerBox`,
+  {forward}`TauCeti.exists_addHaarMeasure_integerBox_eq_one`: the integer box is open and compact,
+  and on a finite product there is an additive Haar measure giving it volume $`1`.
+* {forward}`TauCeti.isCompact_scaledIntegerBox`, {forward}`TauCeti.exists_mem_scaledIntegerBox`: the
+  scaled integer boxes are compact, and for a uniformizer $`\varpi` they exhaust $`\iota \to K`.
+* {forward}`TauCeti.univ_pi_image_maximalIdeal_pow_subset`,
+  {forward}`TauCeti.isClosed_univ_pi_image_maximalIdeal_pow`,
+  {forward}`TauCeti.isOpen_univ_pi_image_maximalIdeal_pow`,
+  {forward}`TauCeti.isClopen_univ_pi_image_maximalIdeal_pow`,
+  {forward}`TauCeti.measurableSet_univ_pi_image_maximalIdeal_pow`,
+  {forward}`TauCeti.mem_idealBoxSdiff`, {forward}`TauCeti.isClopen_idealBoxSdiff`,
+  {forward}`TauCeti.measurableSet_idealBoxSdiff`: boxes of ideal powers shrink as the exponents
+  grow, are closed and measurable (and clopen on a finite index type), and coordinatewise membership
+  in {forward (full := TauCeti.idealBoxSdiff)}`idealBoxSdiff` characterizes the single-coordinate
+  deepening difference.
 
-* `MeasureTheory.Measure.measure_image_mulVec_integerBox`: for a left-invariant `μ`,
-  the image of the integer box has measure `q ^ (-k)` times that of the box.
-* `MeasureTheory.Measure.measure_image_mulVec_vadd_smul_integerBox`: the same for every
-  ball `x +ᵥ c • ∏ i, 𝒪[K]` with `c ≠ 0`.
-* `MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow`,
-  `MeasureTheory.Measure.measure_idealBoxSdiff`: for a left-invariant `μ`, the box with factors
-  `𝓂[K] ^ e i` has `q ^ (-∑ i, e i)` times the volume of the integer box; deepening one
-  coordinate by `1` gives a set difference `idealBoxSdiff` of `q ^ (-∑ i, d i) * (1 - q⁻¹)` times
-  the volume of `integerBox K ι`.
-* `MeasureTheory.Measure.measure_integerBox_inter_coord_eq_zero`: a coordinate hyperplane
+* {forward}`MeasureTheory.Measure.measure_image_mulVec_integerBox`: for a left-invariant $`\mu`,
+  the image of the integer box has measure $`q^{-k}` times that of the box.
+* {forward}`MeasureTheory.Measure.measure_image_mulVec_vadd_smul_integerBox`: the same for every
+  ball $`x + c \cdot \prod_i \mathcal{O}[K]` with $`c \ne 0`.
+* {forward}`MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow`,
+  {forward}`MeasureTheory.Measure.measure_idealBoxSdiff`: for a left-invariant $`\mu`, the box with
+  factors $`\mathcal{m}[K]^e i` has $`q^{-\sum_i e(i)}` times the volume of the integer box;
+  deepening one coordinate by $`1` gives a set difference
+  {forward (full := TauCeti.idealBoxSdiff)}`idealBoxSdiff` of $`q^{-\sum_i d(i)} (1 - q^{-1})` times
+  the volume of {forward}`TauCeti.integerBox` K ι.
+* {forward}`MeasureTheory.Measure.measure_integerBox_inter_coord_eq_zero`: a coordinate hyperplane
   inside an integer box of finite measure is null.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3.
 -/
 
 public section
@@ -99,7 +108,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K]
 
 variable (K) in
-/-- The integer box `∏ i, 𝒪[K]` of `ι → K`, on which Haar measure on `ι → K` is normalized. -/
+/-- The integer box $`\prod_i \mathcal{O}[K]` of $`\iota \to K`, on which Haar measure on
+$`\iota \to K` is normalized. -/
 noncomputable def integerBox (ι : Type*) : Set (ι → K) :=
   univ.pi fun _ ↦ (𝒪[K] : Set K)
 
@@ -108,7 +118,7 @@ noncomputable def integerBox (ι : Type*) : Set (ι → K) :=
 theorem mem_integerBox {ι : Type*} {a : ι → K} : a ∈ integerBox K ι ↔ ∀ i, a i ∈ 𝒪[K] := by
   simp [integerBox]
 
-/-- The integer box is the product of copies of `𝒪[K]`. -/
+/-- The integer box is the product of copies of $`\mathcal{O}[K]`. -/
 theorem integerBox_def {ι : Type*} : integerBox K ι = univ.pi fun _ ↦ (𝒪[K] : Set K) :=
   (rfl)
 
@@ -119,21 +129,21 @@ theorem univ_pi_image_maximalIdeal_pow_subset {ι : Type*} {e e' : ι → ℕ} (
   pi_mono fun i _ ↦ image_mono <| Ideal.pow_le_pow_right (h i)
 
 variable (K) in
-/-- The ideal-power box with exponents `d` minus its subbox where coordinate `k` is deepened by
-`1`. -/
+/-- The ideal-power box with exponents {lean}`d` minus its subbox where coordinate {lean}`k` is
+deepened by $`1`. -/
 noncomputable def idealBoxSdiff {ι : Type*} [DecidableEq ι] (d : ι → ℕ) (k : ι) : Set (ι → K) :=
   (univ.pi fun i ↦ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ d i)) \
     univ.pi fun i ↦ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ Function.update d k (d k + 1) i)
 
-/-- Unfolding `TauCeti.idealBoxSdiff`. -/
+/-- Unfolding {name}`TauCeti.idealBoxSdiff`. -/
 theorem idealBoxSdiff_def {ι : Type*} [DecidableEq ι] (d : ι → ℕ) (k : ι) :
     idealBoxSdiff K d k =
       (univ.pi fun i ↦ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ d i)) \
         univ.pi fun i ↦ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ Function.update d k (d k + 1) i) :=
   by rw [idealBoxSdiff]
 
-/-- Membership in `TauCeti.idealBoxSdiff`: every coordinate `i` lies in `𝓂[K] ^ d i` and
-coordinate `k` lies outside `𝓂[K] ^ (d k + 1)`. -/
+/-- Membership in {name}`TauCeti.idealBoxSdiff`: every coordinate $`i` lies in $`\mathcal{m}[K]^d i`
+and coordinate {lean}`k` lies outside {lean}`𝓂[K] ^ (d k + 1)`. -/
 theorem mem_idealBoxSdiff {ι : Type*} [DecidableEq ι] {d : ι → ℕ} {k : ι} {a : ι → K} :
     a ∈ idealBoxSdiff K d k ↔
       (∀ i, a i ∈ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ d i)) ∧
@@ -142,8 +152,8 @@ theorem mem_idealBoxSdiff {ι : Type*} [DecidableEq ι] {d : ι → ℕ} {k : ι
   simp_rw [Function.apply_update (fun (_ : ι) (m : ℕ) ↦ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ m))]
   exact Set.mem_univ_pi_sdiff_update_iff _ k _
 
-/-- The scaled integer box `{x | ϖ ^ k • x ∈ integerBox K ι}`, an additive subgroup of
-`ι → K`. -/
+/-- The scaled integer box {lean}`{x | ϖ ^ k • x ∈ integerBox K ι}`, an additive subgroup of
+$`\iota \to K`. -/
 noncomputable def scaledIntegerBox (ι : Type*) (ϖ : K) (k : ℕ) : AddSubgroup (ι → K) :=
   (AddSubgroup.pi univ fun _ ↦ (𝒪[K]).toAddSubgroup).comap
     (DistribSMul.toAddMonoidHom (ι → K) (ϖ ^ k))
@@ -154,15 +164,15 @@ theorem mem_scaledIntegerBox {ι : Type*} {ϖ : K} {k : ℕ} {x : ι → K} :
     x ∈ scaledIntegerBox ι ϖ k ↔ ∀ i, ϖ ^ k * x i ∈ 𝒪[K] := by
   simp [scaledIntegerBox, AddSubgroup.mem_pi]
 
-/-- A scaled integer box is the preimage of the integer box under multiplication by `ϖ ^ k`. -/
+/-- A scaled integer box is the preimage of the integer box under multiplication by $`\varpi^k`. -/
 theorem coe_scaledIntegerBox {ι : Type*} {ϖ : K} {k : ℕ} :
     (scaledIntegerBox ι ϖ k : Set (ι → K)) = (ϖ ^ k • ·) ⁻¹' integerBox K ι := by
   ext x
   simp
 
-/-- For a uniformizer `ϖ` and a finite type `ι`, the scaled integer boxes exhaust `ι → K`: a power
-of `ϖ` clears the denominators of the coordinates of `x`, since `K` is the localization of `𝒪[K]`
-away from `ϖ`. -/
+/-- For a uniformizer {lean}`ϖ` and a finite type {lean}`ι`, the scaled integer boxes exhaust
+$`\iota \to K`: a power of {lean}`ϖ` clears the denominators of the coordinates of {lean}`x`, since
+{lean}`K` is the localization of $`\mathcal{O}[K]` away from {lean}`ϖ`. -/
 theorem exists_mem_scaledIntegerBox [IsDiscreteValuationRing 𝒪[K]] {ι : Type*} [Finite ι]
     {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ) (x : ι → K) : ∃ k, x ∈ scaledIntegerBox ι (ϖ : K) k := by
   have := hϖ.isLocalizationAway_fractionRing (K := K)
@@ -181,14 +191,15 @@ theorem isOpen_integerBox [IsValuativeTopology K] [Finite ι] : IsOpen (integerB
   rw [integerBox_def]
   exact isOpen_set_pi finite_univ fun _ _ ↦ Valuation.isOpen_integer
 
-/-- If `𝒪[K]` is compact, its integer box is compact for any index type. -/
+/-- If $`\mathcal{O}[K]` is compact, its integer box is compact for any index type. -/
 theorem isCompact_integerBox [CompactSpace 𝒪[K]] : IsCompact (integerBox K ι) := by
   rw [integerBox_def]
   exact isCompact_univ_pi fun _ ↦ isCompact_iff_compactSpace.2 ‹_›
 
 variable (K ι) in
-/-- If `K` has valuative topology and `𝒪[K]` is compact, any finite product `ι → K` carries an
-additive Haar measure normalized so that `integerBox K ι` has measure `1`. -/
+/-- If {lean}`K` has valuative topology and $`\mathcal{O}[K]` is compact, any finite product
+$`\iota \to K` carries an additive Haar measure normalized so that {lean}`integerBox K ι` has
+measure $`1`. -/
 theorem exists_addHaarMeasure_integerBox_eq_one [IsValuativeTopology K] [CompactSpace 𝒪[K]]
     [Finite ι] [MeasurableSpace (ι → K)] [BorelSpace (ι → K)] :
     ∃ μ : MeasureTheory.Measure (ι → K), μ.IsAddHaarMeasure ∧ μ (integerBox K ι) = 1 := by
@@ -199,8 +210,8 @@ theorem exists_addHaarMeasure_integerBox_eq_one [IsValuativeTopology K] [Compact
   exact ⟨MeasureTheory.Measure.addHaarMeasure B, inferInstance,
     MeasureTheory.Measure.addHaarMeasure_self⟩
 
-/-- If `𝒪[K]` is compact, a scaled integer box with nonzero scale is compact: it is the preimage
-of the integer box under a homeomorphism. -/
+/-- If $`\mathcal{O}[K]` is compact, a scaled integer box with nonzero scale is compact: it is the
+preimage of the integer box under a homeomorphism. -/
 theorem isCompact_scaledIntegerBox [ContinuousMul K] [CompactSpace 𝒪[K]] {ϖ : K} (hϖ : ϖ ≠ 0)
     (k : ℕ) : IsCompact (scaledIntegerBox ι ϖ k : Set (ι → K)) := by
   have h := (Homeomorph.smulOfNeZero (α := ι → K) (ϖ ^ k) (pow_ne_zero k hϖ)).isCompact_preimage.2
@@ -256,10 +267,10 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
   [MeasurableSpace (ι → K)] [BorelSpace (ι → K)]
 
-/-- **The scaling law on the integer box.** If the determinant of a square matrix `A` over
-`𝒪[K]` is associated to `ϖ ^ k` for a uniformizer `ϖ`, then for every left-invariant measure on
-`ι → K`, the image of the integer box `∏ i, 𝒪[K]` under `A` has `q ^ (-k)` times the measure of
-the box, where `q = Nat.card 𝓀[K]`. -/
+/-- *The scaling law on the integer box.* If the determinant of a square matrix {lean}`A` over
+$`\mathcal{O}[K]` is associated to $`\varpi^k` for a uniformizer {lean}`ϖ`, then for every
+left-invariant measure on $`\iota \to K`, the image of the integer box $`\prod_i \mathcal{O}[K]`
+under {lean}`A` has $`q^{-k}` times the measure of the box, where $`q` is {lean}`Nat.card 𝓀[K]`. -/
 theorem measure_image_mulVec_integerBox (μ : Measure (ι → K)) [μ.IsAddLeftInvariant]
     {A : Matrix ι ι 𝒪[K]} {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ) {k : ℕ}
     (hk : Associated A.det (ϖ ^ k)) :
@@ -306,9 +317,9 @@ theorem measure_image_mulVec_integerBox (μ : Measure (ι → K)) [μ.IsAddLeftI
   rw [← h, Nat.cast_pow, ← mul_assoc, one_div, ENNReal.inv_mul_cancel hq (by simp), one_mul]
 
 omit [DecidableEq ι] in
-/-- **The volume of a box of ideals**: for a left-invariant measure on `ι → K`, the box whose
-`i`-th factor is `𝓂[K] ^ e i` has `q ^ (-∑ i, e i)` times the volume of the integer box, where
-`q = Nat.card 𝓀[K]`. -/
+/-- *The volume of a box of ideals*: for a left-invariant measure on $`\iota \to K`, the box whose
+$`i`-th factor is $`\mathcal{m}[K]^e i` has $`q^{-\sum_i e(i)}` times the volume of the integer box,
+where $`q` is {lean}`Nat.card 𝓀[K]`. -/
 theorem measure_univ_pi_image_maximalIdeal_pow (μ : Measure (ι → K)) [μ.IsAddLeftInvariant]
     (e : ι → ℕ) :
     μ (univ.pi fun i ↦ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ e i)) =
@@ -325,9 +336,9 @@ theorem measure_univ_pi_image_maximalIdeal_pow (μ : Measure (ι → K)) [μ.IsA
   rw [hϖ.image_maximalIdeal_pow_eq_smul, Algebra.algebraMap_ofSubsemiring_apply,
     SubmonoidClass.coe_pow]
 
-/-- For a left-invariant measure on `ι → K`, removing from an ideal box the subbox where coordinate
-`k` is deepened by `1` leaves `q ^ (-∑ i, d i) * (1 - q⁻¹)` times the volume of the integer box,
-where `q = Nat.card 𝓀[K]`. -/
+/-- For a left-invariant measure on $`\iota \to K`, removing from an ideal box the subbox where
+coordinate {lean}`k` is deepened by $`1` leaves $`q^{-\sum_i d(i)} (1 - q^{-1})` times the volume of
+the integer box, where $`q` is {lean}`Nat.card 𝓀[K]`. -/
 theorem measure_idealBoxSdiff (μ : Measure (ι → K)) [μ.IsAddLeftInvariant]
     (d : ι → ℕ) (k : ι) :
     μ (idealBoxSdiff K d k) =
@@ -404,10 +415,11 @@ theorem measure_integerBox_inter_coord_eq_zero [Finite ι]
     (measure_univ_pi_image_maximalIdeal_pow μ (fun i ↦ if i = j then k else 0))
   simpa [ENNReal.coe_toNNReal hμ, one_div, ENNReal.inv_pow, mul_comm] using h
 
-/-- **The scaling law on balls.** If the determinant of a square matrix `A` over `𝒪[K]` is
-associated to `ϖ ^ k` for a uniformizer `ϖ`, then for every left-invariant measure on `ι → K`,
-the image under `A` of the ball `x +ᵥ c • ∏ i, 𝒪[K]` (with `c ≠ 0`) has `q ^ (-k)` times the
-measure of the ball, where `q = Nat.card 𝓀[K]`. -/
+/-- *The scaling law on balls.* If the determinant of a square matrix {lean}`A` over
+$`\mathcal{O}[K]` is associated to $`\varpi^k` for a uniformizer {lean}`ϖ`, then for every
+left-invariant measure on $`\iota \to K`, the image under {lean}`A` of the ball
+$`x + c \cdot \prod_i \mathcal{O}[K]` (with $`c \ne 0`) has $`q^{-k}` times the measure of the ball,
+where $`q` is {lean}`Nat.card 𝓀[K]`. -/
 theorem measure_image_mulVec_vadd_smul_integerBox (μ : Measure (ι → K))
     [μ.IsAddLeftInvariant] {A : Matrix ι ι 𝒪[K]} {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ) {k : ℕ}
     (hk : Associated A.det (ϖ ^ k)) (x : ι → K) {c : K} (hc : c ≠ 0) :

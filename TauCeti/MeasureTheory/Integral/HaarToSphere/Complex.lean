@@ -12,34 +12,45 @@ public import TauCeti.MeasureTheory.Integral.EReal.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Geometry.Euclidean.Volume.Sphere
 import TauCeti.Probability.Distributions.Uniform.Sphere.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The surface measure of the unit circle of `ℂ` is arc length
+# The surface measure of the unit circle of $`\mathbb{C}` is arc length
 
-Mathlib's surface measure `μ.toSphere` on the unit sphere of a finite-dimensional real normed
-space is defined through cones: `μ.toSphere s = d · μ ((0, 1) • s)`. For the plane `ℂ` with its
-Lebesgue measure it is the arc-length measure of the unit circle, parametrized by
-`θ ↦ circleMap 0 1 θ = exp (θ i)` on one period `(0, 2π]`. So the sphere integrals in which the
-mean-value properties of (sub)harmonic functions are stated become the angular integrals in which
-Mathlib's circle averages `Real.circleAverage` are computed.
+Mathlib's surface measure {name}`MeasureTheory.Measure.toSphere` of μ on the unit sphere of a
+finite-dimensional real normed space is defined through cones:
+$`\operatorname{toSphere}(\mu)(s) = d \cdot \mu((0, 1) \cdot s)`. For the plane $`\mathbb{C}` with
+its Lebesgue measure it is the arc-length measure of the unit circle, parametrized by
+$`\theta \mapsto \operatorname{circleMap}(0, 1, \theta) = \exp(\theta i)` on one period
+$`(0, 2\pi]`. So the sphere integrals in which the mean-value properties of (sub)harmonic functions
+are stated become the angular integrals in which Mathlib's circle averages
+{name}`Real.circleAverage` are computed.
 
-The surface measure has total mass `2π` (`TauCeti.toSphere_volume_apply_univ`), so it is `2π`
-times the uniform law on the circle, which is the image of Haar probability on the angles
-`AddCircle (2π)` under `θ ↦ exp (θ i)` (`TauCeti.Probability.map_homeomorphCircle'_haarAddCircle`).
-Hence the surface measure is the image of Lebesgue measure on `AddCircle (2π)`, whose integrals are
-those over the period `(0, 2π]`.
+The surface measure has total mass $`2\pi` ({name}`TauCeti.toSphere_volume_apply_univ`), so it is
+$`2\pi` times the uniform law on the circle, which is the image of Haar probability on the angles
+$`\operatorname{AddCircle}(2\pi)` under $`\theta \mapsto \exp(\theta i)`
+({name}`TauCeti.Probability.map_homeomorphCircle'_haarAddCircle`). Hence the surface measure is the
+image of Lebesgue measure on $`\operatorname{AddCircle}(2\pi)`, whose integrals are those over the
+period $`(0, 2\pi]`.
 
 ## Main declarations
 
-* `TauCeti.toSphere_volume_eq_circleArcLength`: `volume.toSphere` on the unit circle of `ℂ` is the
-  arc-length measure `TauCeti.circleArcLength`, the image of Lebesgue measure on `AddCircle (2π)`
-  under `θ ↦ exp (θ i)`.
-* `TauCeti.lintegral_toSphere_eq_lintegral_circleMap`: for every `f : ℂ → ℝ≥0∞`,
-  `∫⁻ u ∈ S¹, f u ∂volume.toSphere = ∫⁻ θ in (0, 2π], f (exp (θ i))`.
-* `TauCeti.erealIntegral_toSphere_eq_erealIntegral_circleMap`: the same for the extended-real
-  integral `MeasureTheory.erealIntegral` of every `f : ℂ → EReal`.
-* `TauCeti.toSphere_univ_eq_ofReal_two_mul_pi`, `TauCeti.toSphere_real_univ_eq_two_mul_pi`: the
-  unit circle has length `2π`, in `ℝ≥0∞` and in `ℝ`.
+* {forward}`TauCeti.toSphere_volume_eq_circleArcLength`:
+  {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere` on the unit circle of
+  $`\mathbb{C}` is the arc-length measure {name}`TauCeti.circleArcLength`, the image of Lebesgue
+  measure on $`\operatorname{AddCircle}(2\pi)` under $`\theta \mapsto \exp(\theta i)`.
+* {forward}`TauCeti.lintegral_toSphere_eq_lintegral_circleMap`: for every
+  $`f : \mathbb{C} \to \mathbb{R}\ge0\infty`, $`\int^{-}_{u \in S^1} f(u)` against
+  {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere` equals
+  $`\int^{-}_{\theta \in (0, 2\pi]} f(\exp(\theta i))`.
+* {forward}`TauCeti.erealIntegral_toSphere_eq_erealIntegral_circleMap`: the same for the
+  extended-real integral {name}`MeasureTheory.erealIntegral` of every $`f : \mathbb{C} \to`
+  {name}`EReal`.
+* {forward}`TauCeti.toSphere_univ_eq_ofReal_two_mul_pi`,
+  {forward}`TauCeti.toSphere_real_univ_eq_two_mul_pi`: the unit circle has length $`2\pi`, in
+  $`\mathbb{R}\ge0\infty` and in $`\mathbb{R}`.
 -/
 
 public section
@@ -51,15 +62,18 @@ namespace TauCeti
 
 local instance instFactTwoPiPosHaarToSphere : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The unit circle of `ℂ` has mass `2π` for the surface measure `volume.toSphere`. -/
+/-- The unit circle of $`\mathbb{C}` has mass $`2\pi` for the surface measure
+{lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere`. -/
 theorem toSphere_univ_eq_ofReal_two_mul_pi :
     (volume : Measure ℂ).toSphere univ = ENNReal.ofReal (2 * π) := by
   rw [toSphere_volume_apply_univ, Complex.finrank_real_complex]
   norm_num
 
-/-- **The surface measure of the unit circle of `ℂ` is arc length**: `volume.toSphere` is the
-arc-length measure `TauCeti.circleArcLength`, the image of Lebesgue measure on the angles
-`AddCircle (2π)` under `θ ↦ exp (θ i)` (`AddCircle.homeomorphCircle'`). -/
+/-- *The surface measure of the unit circle of $`\mathbb{C}` is arc length*:
+{lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere` is the arc-length measure
+{name}`TauCeti.circleArcLength`, the image of Lebesgue measure on the angles
+$`\operatorname{AddCircle}(2\pi)` under $`\theta \mapsto \exp(\theta i)`
+({name}`AddCircle.homeomorphCircle'`). -/
 theorem toSphere_volume_eq_circleArcLength : (volume : Measure ℂ).toSphere = circleArcLength := by
   let h : AddCircle (2 * π) ≃ₜ sphere (0 : ℂ) 1 := AddCircle.homeomorphCircle'
   have hh : AddCircle.haarAddCircle.map h = Probability.uniformSphereMeasure ℂ :=
@@ -72,9 +86,10 @@ theorem toSphere_volume_eq_circleArcLength : (volume : Measure ℂ).toSphere = c
     Probability.uniformSphereMeasure_def, smul_smul, toSphere_univ_eq_ofReal_two_mul_pi,
     ENNReal.mul_inv_cancel (by simp [pi_pos]) ENNReal.ofReal_ne_top, one_smul]
 
-/-- **The surface measure of the unit circle of `ℂ` is arc length**, for nonnegative functions:
-the integral of a function `f : ℂ → ℝ≥0∞` over the unit circle against `volume.toSphere` is
-its integral along the parametrization `θ ↦ circleMap 0 1 θ` over one period `(0, 2π]`. -/
+/-- *The surface measure of the unit circle of $`\mathbb{C}` is arc length*, for nonnegative
+functions: the integral of a function $`f : \mathbb{C} \to \mathbb{R}\ge0\infty` over the unit
+circle against {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere` is its integral
+along the parametrization {lean}`fun θ : ℝ => circleMap 0 1 θ` over one period $`(0, 2\pi]`. -/
 theorem lintegral_toSphere_eq_lintegral_circleMap (f : ℂ → ℝ≥0∞) :
     ∫⁻ u : sphere (0 : ℂ) 1, f u ∂(volume : Measure ℂ).toSphere =
       ∫⁻ θ in Ioc 0 (2 * π), f (circleMap 0 1 θ) := by
@@ -89,9 +104,10 @@ theorem lintegral_toSphere_eq_lintegral_circleMap (f : ℂ → ℝ≥0∞) :
   refine setLIntegral_congr_fun measurableSet_Ioc fun θ _ ↦ ?_
   rw [hcoe, Circle.coe_exp, circleMap_zero, Complex.ofReal_one, one_mul]
 
-/-- **The surface measure of the unit circle of `ℂ` is arc length**, for extended-real functions:
-the extended-real integral of a function `f : ℂ → EReal` over the unit circle against
-`volume.toSphere` is its extended-real integral along `θ ↦ circleMap 0 1 θ` over `(0, 2π]`. -/
+/-- *The surface measure of the unit circle of $`\mathbb{C}` is arc length*, for extended-real
+functions: the extended-real integral of a function {lean}`f : ℂ → EReal` over the unit circle
+against {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere` is its extended-real
+integral along {lean}`fun θ : ℝ => circleMap 0 1 θ` over $`(0, 2\pi]`. -/
 theorem erealIntegral_toSphere_eq_erealIntegral_circleMap (f : ℂ → EReal) :
     erealIntegral (volume : Measure ℂ).toSphere (fun u ↦ f u) =
       erealIntegral (volume.restrict (Ioc 0 (2 * π))) fun θ ↦ f (circleMap 0 1 θ) := by
@@ -99,7 +115,9 @@ theorem erealIntegral_toSphere_eq_erealIntegral_circleMap (f : ℂ → EReal) :
     lintegral_toSphere_eq_lintegral_circleMap fun z ↦ (f z).toENNReal,
     lintegral_toSphere_eq_lintegral_circleMap fun z ↦ (-f z).toENNReal]
 
-/-- The unit circle of `ℂ` has length `2π` for the surface measure `volume.toSphere`. -/
+/-- The unit circle of $`\mathbb{C}` has length $`2\pi` for the surface measure
+{lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere`.
+-/
 theorem toSphere_real_univ_eq_two_mul_pi : (volume : Measure ℂ).toSphere.real univ = 2 * π := by
   rw [measureReal_def, toSphere_univ_eq_ofReal_two_mul_pi, ENNReal.toReal_ofReal two_pi_pos.le]
 

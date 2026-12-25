@@ -8,28 +8,32 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.ContinuousOn.JointLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval integrals of jointly converging families
 
-Let `G i : ℝ → E` be functions continuous on `[a, b]`, and suppose that `G i t` tends to `g t₀`
-jointly as `i` tends along a filter `l` and `t` tends to `t₀` within `[a, b]`, for every
-`t₀ ∈ [a, b]`. Then the limit `g` is continuous on `[a, b]`
-(`TauCeti.continuousOn_of_tendsto_prod`), `G i` converges to `g` uniformly on the compact
-interval, and the integrals of `G i` over `a..b` tend to that of `g`
-(`TauCeti.tendsto_intervalIntegral_of_tendsto_prod`). In particular, for curves `γ i` converging
-jointly to `x` in a topological space and a jointly continuous `H`, the integrals of
-`H t (γ i t)` tend to that of `H t (x t)`
-(`TauCeti.tendsto_intervalIntegral_comp_of_tendsto_prod`). Likewise, for continuous functions
-`G i` of two variables converging jointly on the rectangle `[a, b] × [c, d]`, the iterated integrals
-`∫ s in a..b, ∫ t in c..d, G i (s, t)` converge
-(`TauCeti.tendsto_intervalIntegral_intervalIntegral_of_tendsto_prod`), as used for the rectangle
-integrals of cylinders.
+Let $`G i : \mathbb{R} \to E` be functions continuous on $`[a, b]`, and suppose that $`G(i)(t)`
+tends to $`g t_0` jointly as $`i` tends along a filter $`l` and $`t` tends to $`t_0` within
+$`[a, b]`, for every $`t_0 \in [a, b]`. Then the limit $`g` is continuous on $`[a, b]`
+({name}`TauCeti.continuousOn_of_tendsto_prod`), $`G(i)` converges to $`g` uniformly on the compact
+interval, and the integrals of $`G(i)` over $`a..b` tend to that of $`g`
+({forward}`TauCeti.tendsto_intervalIntegral_of_tendsto_prod`). In particular, for curves $`\gamma i`
+converging jointly to $`x` in a topological space and a jointly continuous $`H`, the integrals of
+$`H(t, \gamma(i)(t))` tend to that of $`H(t, x(t))`
+({forward}`TauCeti.tendsto_intervalIntegral_comp_of_tendsto_prod`). Likewise, for continuous
+functions $`G(i)` of two variables converging jointly on the rectangle $`[a, b] \times [c, d]`, the
+iterated integrals $`\int_a^b \int_c^d G(i)(s, t) \, dt \, ds` converge
+({forward}`TauCeti.tendsto_intervalIntegral_intervalIntegral_of_tendsto_prod`), as used for the
+rectangle integrals of cylinders.
 
-Joint convergence along `l ×ˢ 𝓝[[[a, b]]] t₀` is how the loops `t ↦ u (s, t)` of a cylinder
-converge to a loop as `s → ±∞` when the target carries no uniform structure, such as a manifold or
-its tangent bundle. Composing with a continuous function gives joint convergence of the values,
-to which this applies.
+Joint convergence along the product of the filter $`l` with the neighbourhood filter of $`t_0`
+within $`[a, b]` is how the loops $`t \mapsto u (s, t)` of a cylinder converge to a loop as
+$`s \to \pm\infty` when the target carries no uniform structure, such as a manifold or its tangent
+bundle. Composing with a continuous function gives joint convergence of the values, to which this
+applies.
 -/
 
 public section
@@ -39,9 +43,10 @@ open scoped Topology Interval
 
 namespace TauCeti
 
-/-- **Integrals of a jointly converging family.** Let the functions `G i` be eventually continuous
-on `[a, b]`. If `G i t` tends to `g t₀` as `i` tends along `l` and `t` tends to `t₀` within
-`[a, b]`, for every `t₀ ∈ [a, b]`, then `∫ t in a..b, G i t ∂μ` tends to `∫ t in a..b, g t ∂μ`. -/
+/-- *Integrals of a jointly converging family.* Let the functions $`G(i)` be eventually continuous
+on $`[a, b]`. If $`G(i)(t)` tends to $`g t_0` as $`i` tends along {lean}`l` and $`t` tends to $`t_0`
+within $`[a, b]`, for every $`t_0 \in [a, b]`, then {lean}`fun i ↦ ∫ t in a..b, G i t ∂μ` tends to
+{lean}`∫ t in a..b, g t ∂μ`. -/
 theorem tendsto_intervalIntegral_of_tendsto_prod {ι E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {μ : Measure ℝ} [IsLocallyFiniteMeasure μ] {l : Filter ι}
     [l.IsCountablyGenerated] {G : ι → ℝ → E} {g : ℝ → E} {a b : ℝ}
@@ -61,10 +66,11 @@ theorem tendsto_intervalIntegral_of_tendsto_prod {ι E : Type*} [NormedAddCommGr
   exact (((hg t ht).tendsto.comp hsnd).prodMk_nhds (hlim t ht)).mono_right
     (nhds_le_uniformity _)
 
-/-- **Integrals along jointly converging curves.** Let `H : ℝ → X → E` be jointly continuous and
-let the curves `γ i` be eventually continuous on `[a, b]`. If `γ i t` tends to `x t₀` as `i` tends
-along `l` and `t` tends to `t₀` within `[a, b]`, for every `t₀ ∈ [a, b]`, then
-`∫ t in a..b, H t (γ i t) ∂μ` tends to `∫ t in a..b, H t (x t) ∂μ`. -/
+/-- *Integrals along jointly converging curves.* Let $`H : \mathbb{R} \to X \to E` be jointly
+continuous and let the curves $`\gamma i` be eventually continuous on $`[a, b]`. If $`\gamma i t`
+tends to $`x t_0` as $`i` tends along {lean}`l` and $`t` tends to $`t_0` within $`[a, b]`, for every
+$`t_0 \in [a, b]`, then {lean}`fun i ↦ ∫ t in a..b, H t (γ i t) ∂μ` tends to
+{lean}`∫ t in a..b, H t (x t) ∂μ`. -/
 theorem tendsto_intervalIntegral_comp_of_tendsto_prod {ι X E : Type*} [TopologicalSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]
     {l : Filter ι} [l.IsCountablyGenerated] {H : ℝ → X → E} (hH : Continuous (Function.uncurry H))
@@ -77,10 +83,11 @@ theorem tendsto_intervalIntegral_comp_of_tendsto_prod {ι X E : Type*} [Topologi
       (hH.tendsto (t, x t)).comp ((tendsto_snd.mono_right nhdsWithin_le_nhds).prodMk_nhds
         (hlim t ht))
 
-/-- **Iterated integrals of a jointly converging family.** Let the functions `G i` of two
-variables be eventually continuous. If `G i z` tends to `g z₀` as `i` tends along `l` and `z`
-tends to `z₀` within the rectangle `[a, b] × [c, d]`, for every `z₀` in the rectangle, then the
-iterated integrals `∫ s in a..b, ∫ t in c..d, G i (s, t)` tend to that of `g`. -/
+/-- *Iterated integrals of a jointly converging family.* Let the functions $`G(i)` of two variables
+be eventually continuous. If $`G(i)(z)` tends to $`g z_0` as $`i` tends along {lean}`l` and $`z`
+tends to $`z_0` within the rectangle $`[a, b] \times [c, d]`, for every $`z_0` in the rectangle,
+then the iterated integrals $`\int_a^b \int_c^d G(i)(s, t) \, dt \, ds` tend to that of {lean}`g`.
+-/
 theorem tendsto_intervalIntegral_intervalIntegral_of_tendsto_prod {ι E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {l : Filter ι} [l.IsCountablyGenerated]
     {G : ι → ℝ × ℝ → E} {g : ℝ × ℝ → E} {a b c d : ℝ} (hG : ∀ᶠ i in l, Continuous (G i))

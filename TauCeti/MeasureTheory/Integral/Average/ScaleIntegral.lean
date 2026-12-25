@@ -9,21 +9,23 @@ public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 public import TauCeti.MeasureTheory.Integral.Average
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating ball averages over scales
 
 Integrating a nonnegative function over balls and then integrating the radius against a power
-of `dt / t` gives an integral against a power of the distance. For a Haar measure on a
+of $`dt / t` gives an integral against a power of the distance. For a Haar measure on a
 finite-dimensional normed space, normalization by the measure of the ball gives
 
-`∫ t^(-a) (⨍⁻ x in B(0,t), u x) dt/t =
-  (dim E + a)⁻¹ μ(B(0,1))⁻¹ ∫ u x / ‖x‖^(dim E + a) dμ(x)`.
+$`\int t^{-a} \left(⨍⁻_{x \in B(0,t)} u(x)\right) \frac{dt}{t} = (\dim E + a)^{-1} \mu(B(0,1))^{-1} \int \frac{u(x)}{\|x\|^{\dim E + a}} \, d\mu(x)`.
 
 The lower average over a ball is a measurable function of the radius
-(`TauCeti.measurable_setLAverage_ball`), so these averages can be integrated over scales.
-Jensen's inequality then bounds the scale integral of the `p`-th power of a ball average by
-the distance-weighted integral of `u^p`. Applied to translation increments, this controls the
+({forward}`TauCeti.measurable_setLAverage_ball`), so these averages can be integrated over scales.
+Jensen's inequality then bounds the scale integral of the $`p`-th power of a ball average by
+the distance-weighted integral of $`u^p`. Applied to translation increments, this controls the
 average modulus of continuity by the Gagliardo–Slobodeckij energy.
 
 ## References
@@ -41,8 +43,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Integrating ball integrals over their radii against `t^(-a) dt/t` gives the kernel
-`dist(x,c)^(-a) / a`. The centre is assumed to have measure zero. -/
+/-- Integrating ball integrals over their radii against $`t^{-a} dt/t` gives the kernel
+$`\operatorname{dist}(x,c)^{-a} / a`. The centre is assumed to have measure zero. -/
 theorem lintegral_rpow_mul_setLIntegral_ball {X : Type*} [MetricSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] [SecondCountableTopology X] {μ : Measure X} [SFinite μ]
     {u : X → ℝ≥0∞} (hu : Measurable u) (c : X) (hc : μ {c} = 0) {a : ℝ} (ha : 0 < a) :
@@ -73,8 +75,9 @@ theorem lintegral_rpow_mul_setLIntegral_ball {X : Type*} [MetricSpace X] [Measur
     lintegral_Ici_multHaar_rpow_neg ha hxc, ENNReal.ofReal_mul (by positivity)]
   ring
 
-/-- The lower average of any function over the ball `B(c, t)` is a measurable function of the
-radius `t`: the integral over the ball and the measure of the ball are both monotone in `t`. -/
+/-- The lower average of any function over the ball $`B(c, t)` is a measurable function of the
+radius {lean}`t`: the integral over the ball and the measure of the ball are both monotone in
+{lean}`t`. -/
 theorem measurable_setLAverage_ball {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
     (μ : Measure X) (u : X → ℝ≥0∞) (c : X) :
     Measurable fun t : ℝ ↦ ⨍⁻ x in ball c t, u x ∂μ := by
@@ -120,8 +123,9 @@ theorem lintegral_rpow_mul_setLAverage_ball {u : E → ℝ≥0∞} (hu : Measura
       simp only [dist_zero_right, div_eq_mul_inv]
       ring
 
-/-- Jensen's inequality integrated over ball radii. For `p ≥ 1`, the scale integral of the
-`p`-th power of a ball average is controlled by the norm-weighted integral of the `p`-th power. -/
+/-- Jensen's inequality integrated over ball radii. For $`p \ge 1`, the scale integral of the
+{lean}`p`-th power of a ball average is controlled by the norm-weighted integral of the {lean}`p`-th
+power. -/
 theorem lintegral_rpow_mul_setLAverage_rpow_le {u : E → ℝ≥0∞} (hu : Measurable u)
     {p a : ℝ} (hp : 1 ≤ p) (ha : 0 < (Module.finrank ℝ E : ℝ) + a) :
     ∫⁻ t, ENNReal.ofReal (t ^ (-a)) * (⨍⁻ x in ball (0 : E) t, u x ∂μ) ^ p ∂multHaar ≤

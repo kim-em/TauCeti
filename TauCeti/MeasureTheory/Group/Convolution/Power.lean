@@ -10,24 +10,36 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import TauCeti.MeasureTheory.Group.Convolution.LIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution powers of measures
 
-This file defines `MeasureTheory.Measure.mconvolutionPower` and its additive counterpart
-`MeasureTheory.Measure.convolutionPower`, using the corresponding convolution operations from
-Mathlib. The lemma `mconvolutionPower_succ_of_not_sfinite` records vanishing when the measure is
-not s-finite.
-Both powers preserve s-finiteness, finiteness, and probability. The algebraic laws include
-`mconvolutionPower_one`, `mconvolutionPower_add`, `mconvolutionPower_succ'`,
-`mconvolutionPower_dirac`, `mconvolutionPower_smul` and `mconvolutionPower_mconv` and their
-additive counterparts. The file
-also records measure-theoretic, measurability, and integration properties of additive powers, the
-distributivity of convolution over countable sums (`conv_sum`), the bound of the mass of `Iic t`
-under a convolution in a canonically ordered monoid (`conv_Iic_le`), the compatibility of
-mixtures of a convolution-additive family with convolution (`bind_conv_bind`) and of
-composition-products with a convolution-additive kernel (`compProd_conv_compProd`), and the
-characteristic function of a convolution power (`charFun_convolutionPower`).
+This file defines {forward}`MeasureTheory.Measure.mconvolutionPower` and its additive counterpart
+{forward}`MeasureTheory.Measure.convolutionPower`, using the corresponding convolution operations
+from Mathlib. The lemma
+{forward (full := MeasureTheory.Measure.mconvolutionPower_succ_of_not_sfinite)}`mconvolutionPower_succ_of_not_sfinite`
+records vanishing when the measure is not s-finite. Both powers preserve s-finiteness, finiteness,
+and probability. The algebraic laws include
+{forward (full := MeasureTheory.Measure.mconvolutionPower_one)}`mconvolutionPower_one`,
+{forward (full := MeasureTheory.Measure.mconvolutionPower_add)}`mconvolutionPower_add`,
+{forward (full := MeasureTheory.Measure.mconvolutionPower_succ')}`mconvolutionPower_succ'`,
+{forward (full := MeasureTheory.Measure.mconvolutionPower_dirac)}`mconvolutionPower_dirac`,
+{forward (full := MeasureTheory.Measure.mconvolutionPower_smul)}`mconvolutionPower_smul` and
+{forward (full := MeasureTheory.Measure.mconvolutionPower_mconv)}`mconvolutionPower_mconv` and their
+additive counterparts. The file also records measure-theoretic, measurability, and integration
+properties of additive powers, the distributivity of convolution over countable sums
+({forward (full := MeasureTheory.Measure.conv_sum)}`conv_sum`), the bound of the mass of
+{name}`Set.Iic` $`t` under a convolution in a canonically ordered monoid
+({forward (full := MeasureTheory.Measure.conv_Iic_le)}`conv_Iic_le`), the compatibility of mixtures
+of a convolution-additive family with convolution
+({forward (full := MeasureTheory.Measure.bind_conv_bind)}`bind_conv_bind`) and of
+composition-products with a convolution-additive kernel
+({forward (full := MeasureTheory.Measure.compProd_conv_compProd)}`compProd_conv_compProd`), and the
+characteristic function of a convolution power
+({forward (full := MeasureTheory.Measure.charFun_convolutionPower)}`charFun_convolutionPower`).
 -/
 
 public section
@@ -43,14 +55,14 @@ section
 
 variable {α : Type*} [MeasurableSpace α] [Monoid α]
 
-/-- The `n`-fold multiplicative convolution of a measure, starting at the point mass at `1`. -/
+/-- The $`n`-fold multiplicative convolution of a measure, starting at the point mass at $`1`. -/
 @[to_additive convolutionPower
   /-- The `n`-fold additive convolution of a measure, starting at the point mass at `0`. -/]
 def mconvolutionPower (μ : Measure α) : ℕ → Measure α
   | 0 => Measure.dirac 1
   | n + 1 => mconvolutionPower μ n ∗ₘ μ
 
-/-- The zeroth multiplicative convolution power is the point mass at `1`. -/
+/-- The zeroth multiplicative convolution power is the point mass at $`1`. -/
 @[to_additive (attr := simp) convolutionPower_zero
   /-- The zeroth additive convolution power is the point mass at `0`. -/]
 theorem mconvolutionPower_zero (μ : Measure α) : μ.mconvolutionPower 0 = Measure.dirac 1 := (rfl)
@@ -140,7 +152,8 @@ theorem mconvolutionPower_dirac (x : α) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [mconvolutionPower_succ, ih, dirac_mconv_dirac, pow_succ]
 
-/-- Scaling a measure by `c` scales its `n`-th multiplicative convolution power by `c ^ n`. -/
+/-- Scaling a measure by {lean}`c` scales its {lean}`n`-th multiplicative convolution power by
+$`c^n`. -/
 @[to_additive convolutionPower_smul
   /-- Scaling a measure by `c` scales its `n`-th convolution power by `c ^ n`. -/]
 theorem mconvolutionPower_smul (μ : Measure α) [SFinite μ] (c : ℝ≥0∞) (n : ℕ) :
@@ -230,8 +243,9 @@ theorem conv_sum {ι : Type*} [Countable ι] (μ : Measure α) (ν : ι → Meas
     [∀ i, SFinite (ν i)] : μ ∗ Measure.sum ν = Measure.sum fun i ↦ μ ∗ ν i := by
   simp only [Measure.conv, prod_sum_right, map_sum measurable_add.aemeasurable]
 
-/-- In a canonically ordered additive monoid, the convolution of two measures gives `Iic t` at most
-the product of their masses of `Iic t`, since `x + y ≤ t` forces `x ≤ t` and `y ≤ t`. -/
+/-- In a canonically ordered additive monoid, the convolution of two measures gives {name}`Set.Iic`
+$`t` at most the product of their masses of {name}`Set.Iic` $`t`, since $`x + y \le t` forces
+$`x \le t` and $`y \le t`. -/
 theorem conv_Iic_le {M : Type*} [MeasurableSpace M] [AddCommMonoid M] [PartialOrder M]
     [CanonicallyOrderedAdd M] [MeasurableAdd₂ M] [TopologicalSpace M] [OrderClosedTopology M]
     [OpensMeasurableSpace M] (μ ν : Measure M) (t : M) :
@@ -249,9 +263,9 @@ theorem conv_Iic_le {M : Type*} [MeasurableSpace M] [AddCommMonoid M] [PartialOr
         simp_rw [Set.mk_preimage_prod_right_eq_if, measure_if]
         rw [lintegral_indicator measurableSet_Iic, setLIntegral_const, mul_comm]
 
-/-- Mixing a family of measures indexed by `ℕ` that turns addition into convolution commutes
-with convolution: `(ρ.bind K) ∗ (σ.bind K) = (ρ ∗ σ).bind K` when
-`K (m + n) = K m ∗ K n`. -/
+/-- Mixing a family of measures indexed by $`\mathbb{N}` that turns addition into convolution
+commutes with convolution: {lean}`(ρ.bind K) ∗ (σ.bind K) = (ρ ∗ σ).bind K` when
+$`K (m + n) = K m * K n`. -/
 theorem bind_conv_bind {E : Type*} [AddMonoid E] [MeasurableSpace E] [MeasurableAdd₂ E]
     {K : ℕ → Measure E} [∀ n, SFinite (K n)] (hK : ∀ m n, K (m + n) = K m ∗ K n)
     (ρ σ : Measure ℕ) :
@@ -281,8 +295,8 @@ theorem bind_conv_bind {E : Type*} [AddMonoid E] [MeasurableSpace E] [Measurable
         rw [hK, lintegral_conv hf]
 
 /-- Composition-products with a kernel that turns addition into convolution commute with
-convolution: `(ρ ⊗ₘ K) ∗ (σ ⊗ₘ K) = (ρ ∗ σ) ⊗ₘ K` when `K (a + a') = K a ∗ K a'`. The
-convolution on the left is taken in the product monoid `A × B`. -/
+convolution: {lean}`(ρ ⊗ₘ K) ∗ (σ ⊗ₘ K) = (ρ ∗ σ) ⊗ₘ K` when $`K (a + a') = K a * K a'`. The
+convolution on the left is taken in the product monoid $`A \times B`. -/
 theorem compProd_conv_compProd {A B : Type*} [AddMonoid A] [AddMonoid B] [MeasurableSpace A]
     [MeasurableSpace B] [MeasurableAdd₂ A] [MeasurableAdd₂ B] [MeasurableAdd₂ (A × B)]
     {K : Kernel A B} [IsSFiniteKernel K]
@@ -312,8 +326,8 @@ section CharFun
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [SecondCountableTopology E]
 
-/-- The characteristic function of the `n`-th convolution power of a finite measure is the
-`n`-th power of its characteristic function. -/
+/-- The characteristic function of the {lean}`n`-th convolution power of a finite measure is the
+{lean}`n`-th power of its characteristic function. -/
 @[simp]
 theorem charFun_convolutionPower (μ : Measure E) [IsFiniteMeasure μ] (n : ℕ) (t : E) :
     charFun (μ.convolutionPower n) t = charFun μ t ^ n := by

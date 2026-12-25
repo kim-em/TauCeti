@@ -12,20 +12,22 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 
+set_option doc.verso true
+
 /-!
 # Two-sided Gamma integrals on the real line
 
-For `0 < p`, the even function `x ↦ |x| ^ q * exp (-|x| ^ p)` is Lebesgue integrable on `ℝ`
-exactly when `-1 < q`, and then its integral is `2 / p * Γ ((q + 1) / p)`.
+For $`0 < p`, the even function $`x \mapsto |x|^q \cdot \exp (-|x|^p)` is Lebesgue integrable on
+$`\mathbb{R}` exactly when $`-1 < q`, and then its integral is $`2 / p \cdot \Gamma((q + 1) / p)`.
 
-Mathlib's `integral_rpow_mul_exp_neg_mul_rpow` evaluates the scaled half-line integral; folding
-the line onto the positive half-line by `integral_comp_abs` doubles it. The unscaled case follows
-by specialization. Below the threshold the integrand is comparable to `x ^ q` near the origin,
-which is not integrable there.
+Mathlib's {name}`integral_rpow_mul_exp_neg_mul_rpow` evaluates the scaled half-line integral;
+folding the line onto the positive half-line by {name}`integral_comp_abs` doubles it. The unscaled
+case follows by specialization. Below the threshold the integrand is comparable to $`x^q` near the
+origin, which is not integrable there.
 
 These integrals normalize the generalized normal (exponential power) densities
-`exp (-|x| ^ p)` and compute all of their absolute moments.
-The scaled case `exp (-b * |x| ^ p)` is also evaluated for `b > 0`.
+$`\exp (-|x|^p)` and compute all of their absolute moments.
+The scaled case $`\exp (-b \cdot |x|^p)` is also evaluated for $`b > 0`.
 -/
 
 public section
@@ -47,8 +49,9 @@ private theorem integrableOn_rpow_of_exp_lower_bound {p q b c : ℝ} {s : Set �
   filter_upwards [ae_restrict_mem hs] with x hx
   exact hbound x hx
 
-/-- **Integrability of the scaled two-sided Gamma integrand.** For `0 < p`, the function
-`x ↦ |x| ^ q * exp (-b * |x| ^ p)` is integrable on `ℝ` exactly when `-1 < q` and `0 < b`. -/
+/-- *Integrability of the scaled two-sided Gamma integrand.* For $`0 < p`, the function
+$`x \mapsto |x|^q \cdot \exp (-b \cdot |x|^p)` is integrable on $`\mathbb{R}` exactly when $`-1 < q`
+and $`0 < b`. -/
 theorem integrable_abs_rpow_mul_exp_neg_mul_abs_rpow_iff {p q b : ℝ} (hp : 0 < p) :
     Integrable (fun x : ℝ => |x| ^ q * Real.exp (-b * |x| ^ p)) ↔ -1 < q ∧ 0 < b := by
   refine ⟨fun hint => ?_, fun ⟨hq, hb⟩ => MeasureTheory.integrable_comp_abs
@@ -83,7 +86,7 @@ theorem integrable_abs_rpow_mul_exp_neg_mul_abs_rpow_iff {p q b : ℝ} (hp : 0 <
     linarith
   exact ⟨hq, hb⟩
 
-/-- The scaled two-sided Gamma integral for `0 < p`, `-1 < q`, and `0 < b`. -/
+/-- The scaled two-sided Gamma integral for $`0 < p`, $`-1 < q`, and $`0 < b`. -/
 theorem integral_abs_rpow_mul_exp_neg_mul_abs_rpow {p q b : ℝ}
     (hp : 0 < p) (hq : -1 < q) (hb : 0 < b) :
     ∫ x : ℝ, |x| ^ q * Real.exp (-b * |x| ^ p) =
@@ -92,14 +95,14 @@ theorem integral_abs_rpow_mul_exp_neg_mul_abs_rpow {p q b : ℝ}
     integral_rpow_mul_exp_neg_mul_rpow hp hq hb]
   ring
 
-/-- **Integrability of the unscaled two-sided Gamma integrand.** For `0 < p`, the function
-`x ↦ |x| ^ q * exp (-|x| ^ p)` is integrable on `ℝ` exactly when `-1 < q`. -/
+/-- *Integrability of the unscaled two-sided Gamma integrand.* For $`0 < p`, the function
+$`x \mapsto |x|^q \cdot \exp (-|x|^p)` is integrable on $`\mathbb{R}` exactly when $`-1 < q`. -/
 theorem integrable_abs_rpow_mul_exp_neg_abs_rpow_iff {p q : ℝ} (hp : 0 < p) :
     Integrable (fun x : ℝ => |x| ^ q * Real.exp (-|x| ^ p)) ↔ -1 < q := by
   simpa using
     (integrable_abs_rpow_mul_exp_neg_mul_abs_rpow_iff (p := p) (q := q) (b := 1) hp)
 
-/-- The unscaled two-sided Gamma integral for `0 < p` and `-1 < q`. -/
+/-- The unscaled two-sided Gamma integral for $`0 < p` and $`-1 < q`. -/
 theorem integral_abs_rpow_mul_exp_neg_abs_rpow {p q : ℝ} (hp : 0 < p) (hq : -1 < q) :
     ∫ x : ℝ, |x| ^ q * Real.exp (-|x| ^ p) = 2 / p * Real.Gamma ((q + 1) / p) := by
   simpa using

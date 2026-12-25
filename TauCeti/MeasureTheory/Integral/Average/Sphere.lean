@@ -10,28 +10,35 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.TietzeExtension
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sphere means by continuous minorants
 
-This file defines the mean of an extended-real function over a sphere `sphere x r` of a normed
-space, as the supremum of the averages of its continuous real minorants on that sphere. It is the
-sphere counterpart of `TauCeti.ballMean`. Like the ball mean, it needs no integrability, so it
-applies to lower semicontinuous functions with poles of value `⊤`, such as superharmonic
-functions.
+This file defines the mean of an extended-real function over a sphere $`\operatorname{sphere}(x, r)`
+of a normed space, as the supremum of the averages of its continuous real minorants on that sphere.
+It is the sphere counterpart of
+{name (scope := "TauCeti.MeasureTheory.Integral.Average.Ball")}`TauCeti.ballMean`. Like the ball
+mean, it needs no integrability, so it applies to lower semicontinuous functions with poles of value
+{lean}`(⊤ : EReal)`, such as superharmonic functions.
 
-The sphere is parametrized by `θ ↦ x + r • θ` on the unit sphere, carrying the surface measure
-`μ.toSphere` of `μ`, the convention of the mean-value property
-`InnerProductSpace.HarmonicOnNhd.average_toSphere_eq`. For a real function continuous on the
-sphere the sphere mean is its usual average (`ContinuousOn.sphereMean_coe_eq_average`).
+The sphere is parametrized by $`\theta \mapsto x + r \cdot \theta` on the unit sphere, carrying the
+surface measure $`\mu`'s {name}`MeasureTheory.Measure.toSphere` of $`\mu`, the convention of the
+mean-value property
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic")}`InnerProductSpace.HarmonicOnNhd.average_toSphere_eq`.
+For a real function continuous on the sphere the sphere mean is its usual average
+({forward}`ContinuousOn.sphereMean_coe_eq_average`).
 
 ## Main declarations
 
-* `TauCeti.sphereMean`: the sphere mean by continuous minorants.
-* `TauCeti.sphereMean_le`, `ContinuousMap.average_toSphere_le_sphereMean`: its defining upper and
-  lower bounds.
-* `TauCeti.le_sphereMean_of_forall_le`: a constant lower bound on the sphere bounds the mean.
-* `ContinuousOn.sphereMean_coe_eq_average`: agreement with the average for continuous data.
+* {forward}`TauCeti.sphereMean`: the sphere mean by continuous minorants.
+* {forward}`TauCeti.sphereMean_le`, {forward}`ContinuousMap.average_toSphere_le_sphereMean`: its
+  defining upper and lower bounds.
+* {forward}`TauCeti.le_sphereMean_of_forall_le`: a constant lower bound on the sphere bounds the
+  mean.
+* {forward}`ContinuousOn.sphereMean_coe_eq_average`: agreement with the average for continuous data.
 -/
 
 public section
@@ -45,10 +52,11 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {μ : Measure E} {s t : E → EReal} {x : E} {r : ℝ} {a : EReal}
 
-/-- The mean of `s` over the sphere `sphere x r`: the supremum of the averages of the continuous
-real minorants of `s` on the sphere. The sphere is parametrized by `θ ↦ x + r • θ` on the unit
-sphere with the surface measure `μ.toSphere`, which describes `sphere x r` for `0 ≤ r`. The
-supremum is `⊥` if there are no such minorants. -/
+/-- The mean of {lean}`s` over the sphere {lean}`sphere x r`: the supremum of the averages of the
+continuous real minorants of {lean}`s` on the sphere. The sphere is parametrized by
+$`\theta \mapsto x + r \cdot \theta` on the unit sphere with the surface measure {lean}`μ.toSphere`,
+which describes {lean}`sphere x r` for $`0 \le r`. The supremum is {lean}`(⊥ : EReal)` if there are
+no such minorants. -/
 noncomputable def sphereMean (s : E → EReal) (x : E) (r : ℝ) (μ : Measure E := by volume_tac) :
     EReal :=
   ⨆ (φ : C(E, ℝ)) (_ : ∀ y ∈ sphere x r, (φ y : EReal) ≤ s y),

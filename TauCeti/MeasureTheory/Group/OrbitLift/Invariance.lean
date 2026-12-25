@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Group.RelativeInvariant.Left
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.MetricSpace.Polish.LocallyCompact
 
+set_option doc.verso true
+
 /-!
 # Invariance from a normal subgroup and a stabilizer
 
@@ -25,7 +27,7 @@ translation scales the lift and preserves the original probability.
 ## References
 
 G. A. Margulis and G. M. Tomanov,
-*Invariant measures for actions of unipotent groups over local fields on homogeneous spaces*,
+_Invariant measures for actions of unipotent groups over local fields on homogeneous spaces_,
 Invent. Math. 116 (1994), Lemmas 10.1–10.2 and the proof in §10, pp. 386–387.
 -/
 

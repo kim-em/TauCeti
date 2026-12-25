@@ -9,24 +9,28 @@ public import Mathlib.MeasureTheory.Group.Prod
 public import TauCeti.Topology.Algebra.GroupExtension.FactorSet
 import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Group.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product Haar measure on factor-set extensions
 
-`TauCeti.FactorSet.prodMeasure` transports the product of the coefficient and
-quotient measures across `TauCeti.FactorSet.Extension.homeomorphProd`. For a measurable
-factor set, `TauCeti.FactorSet.isHaarMeasure_prodMeasure` gives left Haar measure when the
-quotient acts by measure-preserving maps on the coefficients.
-`TauCeti.FactorSet.isMulRightInvariant_prodMeasure` gives right invariance for right invariant
-factor measures and measurable orbit maps. Both apply to bilinear Heisenberg extensions with
-additive Haar measures. `TauCeti.FactorSet.measurePreserving_prodMeasure` transfers
+{forward}`TauCeti.FactorSet.prodMeasure` transports the product of the coefficient and quotient
+measures across {name}`TauCeti.FactorSet.Extension.homeomorphProd`. For a measurable factor set,
+{forward}`TauCeti.FactorSet.isHaarMeasure_prodMeasure` gives left Haar measure when the quotient
+acts by measure-preserving maps on the coefficients.
+{forward}`TauCeti.FactorSet.isMulRightInvariant_prodMeasure` gives right invariance for right
+invariant factor measures and measurable orbit maps. Both apply to bilinear Heisenberg extensions
+with additive Haar measures. {forward}`TauCeti.FactorSet.measurePreserving_prodMeasure` transfers
 measure preservation from product coordinates to a map between extensions via Mathlib's
-`MeasureTheory.MeasurePreserving.comp_left_iff`. The translation proofs use Mathlib's
-`MeasureTheory.MeasurePreserving.skew_product` and `TauCeti.measurePreserving_skew_mul_right`.
+{name}`MeasureTheory.MeasurePreserving.comp_left_iff`. The translation proofs use Mathlib's
+{name}`MeasureTheory.MeasurePreserving.skew_product` and
+{name}`TauCeti.measurePreserving_skew_mul_right`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I, §§2–4.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I, §§2–4.
 -/
 
 public section
@@ -40,7 +44,8 @@ namespace TauCeti.FactorSet
 variable {G M : Type*} [Group G] [CommGroup M] [MulDistribMulAction G M]
   [MeasurableSpace G] [MeasurableSpace M]
 
-/-- The trivial factor set is measurable for any measurable structures on `G` and `M`. -/
+/-- The trivial factor set is measurable for any measurable structures on {lean}`G` and {lean}`M`.
+-/
 @[fun_prop]
 theorem measurable_trivial : Measurable ⇑(trivial G M) :=
   measurable_const' fun _ _ ↦ by simp

@@ -18,31 +18,36 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positivity, derivative and exponent dependence of the integral of `|u| ^ p`
+# Positivity, derivative and exponent dependence of the integral of $`|u|^p`
 
-For `p ≥ 1` and `u ∈ Lᵖ(μ)` on any measure space, the signed power `|u| ^ (p - 2) u` belongs to the
-Hölder conjugate space `L^{p'}(μ)` (`MeasureTheory.MemLp.abs_rpow_sub_two_mul`), so
-`|u| ^ (p - 2) u v` is integrable for every `v ∈ Lᵖ(μ)`
-(`MeasureTheory.MemLp.integrable_abs_rpow_sub_two_mul_mul`).
+For $`p \ge 1` and $`u \in L^p(\mu)` on any measure space, the signed power $`|u|^{p - 2} u` belongs
+to the Hölder conjugate space $`L^{p'}(\mu)` ({forward}`MeasureTheory.MemLp.abs_rpow_sub_two_mul`),
+so $`|u|^{p - 2} u v` is integrable for every $`v \in L^p(\mu)`
+({forward}`MeasureTheory.MemLp.integrable_abs_rpow_sub_two_mul_mul`).
 
-For `p > 1` and `u, v ∈ Lᵖ(μ)`, differentiating under the integral sign gives
-`d/dt ∫ |u + t v| ^ p dμ |_(t = 0) = p ∫ |u| ^ (p - 2) u v dμ`
-(`MeasureTheory.MemLp.hasDerivAt_integral_abs_add_mul_rpow`), with continuous-function
-specialization `TauCeti.hasDerivAt_integral_abs_add_mul_rpow` on a compact space. For continuous
-`u ≠ 0` on a compact space with an open-positive finite measure, `∫ |u| ^ p dμ > 0` for `p > 0`
-(`TauCeti.integral_abs_rpow_pos`).
+For $`p > 1` and $`u, v \in L^p(\mu)`, differentiating under the integral sign gives
+$`\frac{d}{dt} \int |u + t v|^p \, d\mu \Big|_{t = 0} = p \int |u|^{p - 2} u v \, d\mu`
+({forward}`MeasureTheory.MemLp.hasDerivAt_integral_abs_add_mul_rpow`), with continuous-function
+specialization {forward}`TauCeti.hasDerivAt_integral_abs_add_mul_rpow` on a compact space. For
+continuous $`u \ne 0` on a compact space with an open-positive finite measure,
+$`\int |u|^p \, d\mu > 0` for $`p > 0` ({forward}`TauCeti.integral_abs_rpow_pos`).
 
-On a finite measure space the moments of `u ∈ Lᵖ(μ)` are compared and vary continuously with the
-exponent: for `0 < s ≤ p`, Hölder's inequality gives
-`∫ |u| ^ s dμ ≤ (∫ |u| ^ p dμ) ^ (s / p) μ(X) ^ (1 - s / p)`
-(`MeasureTheory.MemLp.integral_abs_rpow_le_mul_measureReal_univ_rpow`), and `s ↦ ∫ |u| ^ s dμ` is
-continuous on `(0, p]` (`MeasureTheory.MemLp.continuousOn_integral_abs_rpow`).
+On a finite measure space the moments of $`u \in L^p(\mu)` are compared and vary continuously with
+the exponent: for $`0 < s \le p`, Hölder's inequality gives
+$`\int |u|^s \, d\mu \le \left(\int |u|^p \, d\mu\right)^{s / p} \mu(X)^{1 - s / p}`
+({forward}`MeasureTheory.MemLp.integral_abs_rpow_le_mul_measureReal_univ_rpow`), and
+$`s \mapsto \int |u|^s \, d\mu` is continuous on $`(0, p]`
+({forward}`MeasureTheory.MemLp.continuousOn_integral_abs_rpow`).
 
-For any real-valued function `f`, the `q`-th moment scales as
-`∫ |c • f| ^ q dμ = |c| ^ q ∫ |f| ^ q dμ` (`MeasureTheory.integral_abs_smul_rpow`), so a
-positive moment can be normalized to one (`MeasureTheory.integral_abs_rpow_neg_inv_smul_eq_one`).
+For any real-valued function $`f`, the $`q`-th moment scales as
+$`\int |c \cdot f|^q \, d\mu = |c|^q \int |f|^q \, d\mu`
+({forward}`MeasureTheory.integral_abs_smul_rpow`), so a positive moment can be normalized to one
+({forward}`MeasureTheory.integral_abs_rpow_neg_inv_smul_eq_one`).
 -/
 
 public section
@@ -54,8 +59,9 @@ namespace MeasureTheory.MemLp
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-/-- For `p ≥ 1` and `u ∈ Lᵖ(μ)`, the signed power `|u| ^ (p - 2) u` belongs to the Hölder
-conjugate space `L^{q'}(μ)`. At `p = 1` this gives essential boundedness in `L^∞(μ)`. -/
+/-- For $`p \ge 1` and $`u \in L^p(\mu)`, the signed power $`|u|^{p - 2} u` belongs to the Hölder
+conjugate space $`L^{q'}(\mu)`. At $`p = 1` this gives essential boundedness in $`L^{\infty}(\mu)`.
+-/
 theorem abs_rpow_sub_two_mul {u : X → ℝ} {p : ℝ} {q' : ℝ≥0∞}
     (hu : MemLp u (ENNReal.ofReal p) μ) [(ENNReal.ofReal p).HolderConjugate q'] :
     MemLp (fun x ↦ |u x| ^ (p - 2) * u x) q' μ := by
@@ -63,7 +69,7 @@ theorem abs_rpow_sub_two_mul {u : X → ℝ} {p : ℝ} {q' : ℝ≥0∞}
   simpa [ENNReal.toReal_ofReal (zero_le_one.trans hp)] using
     hu.ofReal_rpow_sub_two_smul ℝ ENNReal.ofReal_ne_top
 
-/-- For `p ≥ 1` and `u, v ∈ Lᵖ(μ)`, the product `|u| ^ (p - 2) u v` is integrable. -/
+/-- For $`p \ge 1` and $`u, v \in L^p(\mu)`, the product $`|u|^{p - 2} u v` is integrable. -/
 theorem integrable_abs_rpow_sub_two_mul_mul {u v : X → ℝ} {p : ℝ}
     (hu : MemLp u (ENNReal.ofReal p) μ) (hv : MemLp v (ENNReal.ofReal p) μ) (hp : 1 ≤ p) :
     Integrable (fun x ↦ |u x| ^ (p - 2) * u x * v x) μ := by
@@ -72,9 +78,9 @@ theorem integrable_abs_rpow_sub_two_mul_mul {u v : X → ℝ} {p : ℝ}
     (ENNReal.ofReal p).HolderConjugate (ENNReal.conjExponent (ENNReal.ofReal p))).symm
   exact (hu.abs_rpow_sub_two_mul (q' := ENNReal.conjExponent (ENNReal.ofReal p))).integrable_mul hv
 
-/-- **Differentiating `∫ |u + t v| ^ p dμ` on `Lᵖ`.** For `p > 1` and `u, v ∈ Lᵖ(μ)` on an
-arbitrary measure space, the derivative of `t ↦ ∫ |u + t v| ^ p dμ` at `t = 0` is
-`p ∫ |u| ^ (p - 2) u v dμ`. -/
+/-- *Differentiating $`\int |u + t v|^p \, d\mu` on $`L^p`.* For $`p > 1` and $`u, v \in L^p(\mu)`
+on an arbitrary measure space, the derivative of $`t \mapsto \int |u + t v|^p \, d\mu` at $`t = 0`
+is $`p \int |u|^{p - 2} u v \, d\mu`. -/
 theorem hasDerivAt_integral_abs_add_mul_rpow {u v : X → ℝ} {p : ℝ}
     (hu : MemLp u (ENNReal.ofReal p) μ) (hv : MemLp v (ENNReal.ofReal p) μ) (hp : 1 < p) :
     HasDerivAt (fun t : ℝ ↦ ∫ x, |u x + t * v x| ^ p ∂μ)
@@ -111,8 +117,9 @@ theorem hasDerivAt_integral_abs_add_mul_rpow {u v : X → ℝ} {p : ℝ}
           (((hasDerivAt_id t).mul_const (v x)).const_add (u x)))
   simpa only [zero_mul, add_zero, integral_const_mul] using h.2
 
-/-- **Hölder comparison of moments on a finite measure.** For `0 < s ≤ p` and `u ∈ Lᵖ(μ)` on a
-finite measure space, `∫ |u| ^ s dμ ≤ (∫ |u| ^ p dμ) ^ (s / p) μ(X) ^ (1 - s / p)`. -/
+/-- *Hölder comparison of moments on a finite measure.* For $`0 < s \le p` and $`u \in L^p(\mu)` on
+a finite measure space,
+$`\int |u|^s \, d\mu \le \left(\int |u|^p \, d\mu\right)^{s / p} \mu(X)^{1 - s / p}`. -/
 theorem integral_abs_rpow_le_mul_measureReal_univ_rpow [IsFiniteMeasure μ] {u : X → ℝ}
     {s p : ℝ} (hu : MemLp u (ENNReal.ofReal p) μ) (hs : 0 < s) (hsp : s ≤ p) :
     ∫ x, |u x| ^ s ∂μ ≤ (∫ x, |u x| ^ p ∂μ) ^ (s / p) * μ.real Set.univ ^ (1 - s / p) := by
@@ -134,8 +141,8 @@ theorem integral_abs_rpow_le_mul_measureReal_univ_rpow [IsFiniteMeasure μ] {u :
   simpa only [mul_one, Real.one_rpow, integral_const, smul_eq_mul, hpow, one_div_div, hinv]
     using h
 
-/-- **Continuity of moments in the exponent.** For `u ∈ Lᵖ(μ)` on a finite measure space, the
-moment `s ↦ ∫ |u| ^ s dμ` is continuous on `(0, p]`. -/
+/-- *Continuity of moments in the exponent.* For $`u \in L^p(\mu)` on a finite measure space, the
+moment $`s \mapsto \int |u|^s \, d\mu` is continuous on $`(0, p]`. -/
 theorem continuousOn_integral_abs_rpow [IsFiniteMeasure μ] {u : X → ℝ} {p : ℝ}
     (hu : MemLp u (ENNReal.ofReal p) μ) :
     ContinuousOn (fun s ↦ ∫ x, |u x| ^ s ∂μ) (Set.Ioc 0 p) := by
@@ -160,15 +167,17 @@ namespace MeasureTheory
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-/-- **Scaling the `q`-th moment.** For a real-valued function `f` and a constant `c`, the moment
-`∫ |c • f| ^ q dμ` is `|c| ^ q` times `∫ |f| ^ q dμ`. -/
+/-- *Scaling the {lean}`q`-th moment.* For a real-valued function {lean}`f` and a constant
+{lean}`c`, the moment $`\int |c \cdot f|^q \, d\mu` is $`|c|^q` times $`\int |f|^q \, d\mu`. -/
 theorem integral_abs_smul_rpow (q c : ℝ) (f : X → ℝ) :
     ∫ x, |(c • f) x| ^ q ∂μ = |c| ^ q * ∫ x, |f x| ^ q ∂μ := by
   simp only [Pi.smul_apply, smul_eq_mul, abs_mul,
     Real.mul_rpow (abs_nonneg _) (abs_nonneg _), integral_const_mul]
 
-/-- **Normalizing the `q`-th moment.** For `q ≠ 0` and a real-valued function `f`, if
-`N_q(f) = ∫ |f| ^ q dμ` is positive, then `N_q(f) ^ (-1 / q) • f` has unit `q`-th moment. -/
+/-- *Normalizing the {lean}`q`-th moment.* For $`q \ne 0` and a real-valued function {lean}`f`, if
+$`N_q(f) = \int |f|^q \, d\mu` is positive, then $`N_q(f)^{-1 / q} \cdot f` has unit {lean}`q`-th
+moment.
+-/
 theorem integral_abs_rpow_neg_inv_smul_eq_one {q : ℝ} (hq : q ≠ 0) {f : X → ℝ}
     (hN : 0 < ∫ x, |f x| ^ q ∂μ) :
     ∫ x, |((∫ x, |f x| ^ q ∂μ) ^ (-q⁻¹) • f) x| ^ q ∂μ = 1 := by
@@ -182,8 +191,8 @@ namespace TauCeti
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
 
-/-- The integral `∫ |u| ^ p dμ` of a continuous function `u ≠ 0` on a compact space is positive
-for `p > 0`, when the finite measure `μ` is positive on nonempty open sets. -/
+/-- The integral $`\int |u|^p \, d\mu` of a continuous function $`u \ne 0` on a compact space is
+positive for $`p > 0`, when the finite measure {lean}`μ` is positive on nonempty open sets. -/
 theorem integral_abs_rpow_pos [μ.IsOpenPosMeasure] {u : X → ℝ} (hu : Continuous u) (hu0 : u ≠ 0)
     {p : ℝ} (hp : 0 < p) : 0 < ∫ x, |u x| ^ p ∂μ := by
   obtain ⟨x, hx⟩ := Function.ne_iff.1 hu0
@@ -191,9 +200,9 @@ theorem integral_abs_rpow_pos [μ.IsOpenPosMeasure] {u : X → ℝ} (hu : Contin
     (.of_compactSpace _) (fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _)
     (Real.rpow_pos_of_pos (abs_pos.2 hx) p).ne'
 
-/-- **Differentiating `∫ |u + t v| ^ p dμ`.** For continuous `u` and `v` on a compact space with
-a finite measure and `p > 1`, the derivative of `t ↦ ∫ |u + t v| ^ p dμ` at `t = 0` is
-`p ∫ |u| ^ (p - 2) u v dμ`. -/
+/-- *Differentiating $`\int |u + t v|^p \, d\mu`.* For continuous {lean}`u` and {lean}`v` on a
+compact space with a finite measure and $`p > 1`, the derivative of
+$`t \mapsto \int |u + t v|^p \, d\mu` at $`t = 0` is $`p \int |u|^{p - 2} u v \, d\mu`. -/
 theorem hasDerivAt_integral_abs_add_mul_rpow {u v : X → ℝ} (hu : Continuous u)
     (hv : Continuous v) {p : ℝ} (hp : 1 < p) :
     HasDerivAt (fun t : ℝ ↦ ∫ x, |u x + t * v x| ^ p ∂μ)

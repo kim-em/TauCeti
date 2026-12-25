@@ -19,72 +19,79 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calculus along absolutely continuous curves
 
-Mathlib's `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub` is the fundamental theorem of
-calculus for an absolutely continuous real function. This file composes it with a `C¹` function:
-if `γ : ℝ → F` is an absolutely continuous curve in a normed space with derivative `V t` at almost
-every time and `φ : F → ℝ` is `C¹`, then `∫_a^b φ'(γ t) (V t) dt = φ (γ b) - φ (γ a)`.
-In finite dimension, it also extends Mathlib's real-valued derivative integrability and
-fundamental-theorem results to curves.
+Mathlib's {name}`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub` is the fundamental theorem of
+calculus for an absolutely continuous real function. This file composes it with a $`C^1` function:
+if $`\gamma : \mathbb{R} \to F` is an absolutely continuous curve in a normed space with derivative
+$`V(t)` at almost every time and $`\varphi : F \to \mathbb{R}` is $`C^1`, then
+$`\int_a^b \varphi'(\gamma(t))(V(t))\,dt = \varphi(\gamma(b)) - \varphi(\gamma(a))`. In finite
+dimension, it also extends Mathlib's real-valued derivative integrability and fundamental-theorem
+results to curves.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.integral_fderiv_apply_eq_sub`: the fundamental theorem of
-  calculus for the composition of a `C¹` function with an absolutely continuous curve.
-* `AbsolutelyContinuousOnInterval.intervalIntegrable_of_ae_hasDerivAt`: the almost-everywhere
-  derivative of an absolutely continuous curve in a finite-dimensional space is interval
-  integrable.
-* `AbsolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt`: the fundamental theorem for
-  the almost-everywhere derivative of an absolutely continuous curve in finite dimension;
-  `AbsolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt_of_intervalIntegrable` is the
-  same in any real Banach space for an interval integrable derivative.
-* `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_finiteDimensional` and
-  `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_finiteDimensional`: integrability and
-  the fundamental theorem for the canonical derivative of such a curve.
-* `AbsolutelyContinuousOnInterval.eNorm_sub_le_lintegral_deriv`: the increment of such a curve is
-  at most the lower integral of the norm of its derivative;
-  `TauCeti.eNorm_le_lintegral_Ioc_deriv_of_tendsto_nhdsGT` and
-  `TauCeti.eNorm_le_lintegral_Ici_deriv_of_tendsto_atTop` are its limits for a curve tending to
-  `0` at the left end of `(c, x]` or at `∞`.
-* `AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul_of_ae_hasDerivAt`:
+* {forward}`AbsolutelyContinuousOnInterval.integral_fderiv_apply_eq_sub`: the fundamental theorem of
+  calculus for the composition of a $`C^1` function with an absolutely continuous curve.
+* {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_of_ae_hasDerivAt`: the
+  almost-everywhere derivative of an absolutely continuous curve in a finite-dimensional space is
+  interval integrable.
+* {forward}`AbsolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt`: the fundamental
+  theorem for the almost-everywhere derivative of an absolutely continuous curve in finite
+  dimension;
+  {forward}`AbsolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt_of_intervalIntegrable`
+  is the same in any real Banach space for an interval integrable derivative.
+* {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_of_finiteDimensional` and
+  {forward}`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub_of_finiteDimensional`:
+  integrability and the fundamental theorem for the canonical derivative of such a curve.
+* {forward}`AbsolutelyContinuousOnInterval.eNorm_sub_le_lintegral_deriv`: the increment of such a
+  curve is at most the lower integral of the norm of its derivative;
+  {forward}`TauCeti.eNorm_le_lintegral_Ioc_deriv_of_tendsto_nhdsGT` and
+  {forward}`TauCeti.eNorm_le_lintegral_Ici_deriv_of_tendsto_atTop` are its limits for a curve
+  tending to $`0` at the left end of $`(c, x]` or at $`\infty`.
+* {forward}`AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul_of_ae_hasDerivAt`:
   integration by parts with supplied almost-everywhere derivatives.
-* `AbsolutelyContinuousOnInterval.integral_div_eq_log_sub_log`: the fundamental theorem for the
-  logarithmic derivative of a nonvanishing absolutely continuous real function.
-* `TauCeti.Probability.survival_eq_exp_integral_hazard`: a positive absolutely continuous
+* {forward}`AbsolutelyContinuousOnInterval.integral_div_eq_log_sub_log`: the fundamental theorem for
+  the logarithmic derivative of a nonvanishing absolutely continuous real function.
+* {forward}`TauCeti.Probability.survival_eq_exp_integral_hazard`: a positive absolutely continuous
   survival function is reconstructed from its hazard rate.
-* `ContinuousOn.absolutelyContinuousOnInterval_of_hasDerivAt_off_countable`: a continuous curve
-  with an integrable derivative off a countable set is absolutely continuous.
-* `IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral'`: indefinite integrals
-  with base point in the integrability interval are absolutely continuous in any real normed space;
-  `IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_left` and
-  `IntervalIntegrable.ae_hasDerivAt_intervalIntegral_left` treat a variable lower limit, and
-  `IntervalIntegrable.comp_intervalIntegral_left_eq_add_integral` is the resulting chain rule for
-  `φ (∫ r in s..c, k r)`.
-* `AbsolutelyContinuousOnInterval.clm_apply_eq_add_intervalIntegral`: the fundamental theorem
-  of calculus for `Φ v`, with `v` absolutely continuous and `Φ` a `C¹` path of operators from a
-  real normed space to a real Banach space: `Φ t (v t) = Φ a (v a) + ∫ s in a..t, Φ' v + Φ v'`.
-* `IntervalIntegrable.integral_mul_pow_integral`, `IntervalIntegrable.integral_mul_rpow_integral`:
-  for a real `g` with primitive `G` based at `c`,
-  `∫ s in c..d, g s * G s ^ k = G d ^ (k + 1) / (k + 1)`, also for real exponents `k ≥ 0`;
-  `IntervalIntegrable.abs_integral_mul_abs_pow_integral` is its form with `|G|` for nonnegative `g`.
-* `TauCeti.abs_integral_norm_mul_abs_pow`: with `Λ s = ∫ r in t₀..s, ‖M r‖`,
-  `|∫ s in t₀..t, ‖M s‖ * |Λ s| ^ n| = |Λ t| ^ (n + 1) / (n + 1)`, and
-  `TauCeti.norm_integral_le_abs_integral_norm_pow_div_factorial_mul`, the resulting inductive step
-  of factorial bounds on iterated integrals.
-* `TauCeti.intervalIntegral.intervalIntegrable_mul_add_integral` and
-  `TauCeti.intervalIntegral.sq_add_integral_sub_sq`: integrability and integration by parts for
-  the square of a primitive `c + ∫_{t₀}^· f` valued in a normed ring / finite-dimensional
-  commutative real normed algebra.
-* `TauCeti.intervalIntegral.sub_eq_add_integral_sub_of_eq_add_integral`,
-  `TauCeti.intervalIntegral.intervalIntegrable_sub_mul_sub_of_eq_add_integral`,
-  `TauCeti.intervalIntegral.sub_sq_sub_sub_sq_eq_of_eq_add_integral`,
-  `TauCeti.intervalIntegral.sum_sub_sq_eq_of_eq_add_integral`, and
-  `TauCeti.intervalIntegral.sum_sub_sq_le_of_eq_add_integral`: shared-noise cancellation,
-  integrability, sum-of-squares energy identities, and real `ℓ²`-dissipation bound for two integral
-  equations sharing an additive driving term.
+* {forward}`ContinuousOn.absolutelyContinuousOnInterval_of_hasDerivAt_off_countable`: a continuous
+  curve with an integrable derivative off a countable set is absolutely continuous.
+* {forward}`IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral'`: indefinite
+  integrals with base point in the integrability interval are absolutely continuous in any real
+  normed space; {forward}`IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_left`
+  and {forward}`IntervalIntegrable.ae_hasDerivAt_intervalIntegral_left` treat a variable lower
+  limit, and {forward}`IntervalIntegrable.comp_intervalIntegral_left_eq_add_integral` is the
+  resulting chain rule for $`\varphi\left(\int_s^c k(r)\,dr\right)`.
+* {forward}`AbsolutelyContinuousOnInterval.clm_apply_eq_add_intervalIntegral`: the fundamental
+  theorem of calculus for $`\Phi v`, with $`v` absolutely continuous and $`\Phi` a $`C^1` path of
+  operators from a real normed space to a real Banach space:
+  $`\Phi(t)(v(t)) = \Phi(a)(v(a)) + \int_a^t \Phi' v + \Phi v'`.
+* {forward}`IntervalIntegrable.integral_mul_pow_integral`,
+  {forward}`IntervalIntegrable.integral_mul_rpow_integral`: for a real $`g` with primitive $`G`
+  based at $`c`, $`\int_c^d g(s) G(s)^k\,ds = G(d)^{k + 1} / (k + 1)`, also for real exponents
+  $`k \ge 0`; {forward}`IntervalIntegrable.abs_integral_mul_abs_pow_integral` is its form with
+  $`|G|` for nonnegative $`g`.
+* {forward}`TauCeti.abs_integral_norm_mul_abs_pow`: with $`\Lambda(s) = \int_{t_0}^s \|M(r)\|\,dr`,
+  $`\left|\int_{t_0}^t \|M(s)\| |\Lambda(s)|^n\,ds\right| = |\Lambda(t)|^{n + 1} / (n + 1)`, and
+  {forward}`TauCeti.norm_integral_le_abs_integral_norm_pow_div_factorial_mul`, the resulting
+  inductive step of factorial bounds on iterated integrals.
+* {forward}`TauCeti.intervalIntegral.intervalIntegrable_mul_add_integral` and
+  {forward}`TauCeti.intervalIntegral.sq_add_integral_sub_sq`: integrability and integration by parts
+  for the square of a primitive $`c + \int_{t_0}^{\cdot} f` valued in a normed ring /
+  finite-dimensional commutative real normed algebra.
+* {forward}`TauCeti.intervalIntegral.sub_eq_add_integral_sub_of_eq_add_integral`,
+  {forward}`TauCeti.intervalIntegral.intervalIntegrable_sub_mul_sub_of_eq_add_integral`,
+  {forward}`TauCeti.intervalIntegral.sub_sq_sub_sub_sq_eq_of_eq_add_integral`,
+  {forward}`TauCeti.intervalIntegral.sum_sub_sq_eq_of_eq_add_integral`, and
+  {forward}`TauCeti.intervalIntegral.sum_sub_sq_le_of_eq_add_integral`: shared-noise cancellation,
+  integrability, sum-of-squares energy identities, and real $`\mathcal{l}^2`-dissipation bound for
+  two integral equations sharing an additive driving term.
 -/
 
 public section
@@ -95,10 +102,12 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {γ V : ℝ → F} {a b : ℝ}
 
-/-- *Fundamental theorem of calculus* along an absolutely continuous curve: if `γ` is absolutely
-continuous on `uIcc a b` with derivative `V t` at almost every `t ∈ uIoc a b` and `φ` is `C¹`, then
-`∫ t in a..b, fderiv ℝ φ (γ t) (V t) = φ (γ b) - φ (γ a)`. The composition `φ ∘ γ` is absolutely
-continuous because `φ` is Lipschitz on the compact image `γ '' uIcc a b`. -/
+/-- _Fundamental theorem of calculus_ along an absolutely continuous curve: if {lean}`γ` is
+absolutely continuous on {lean}`uIcc a b` with derivative $`V(t)` at almost every
+$`t \in \operatorname{uIoc}(a, b)` and {lean}`φ` is $`C^1`, then
+{lean}`∫ t in a..b, fderiv ℝ φ (γ t) (V t) = φ (γ b) - φ (γ a)`. The composition
+$`\varphi \circ \gamma` is absolutely continuous because {lean}`φ` is Lipschitz on the compact image
+{lean}`γ '' uIcc a b`. -/
 theorem integral_fderiv_apply_eq_sub (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hV : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (V t) t) {φ : F → ℝ} (hφ : ContDiff ℝ 1 φ) :
     ∫ t in a..b, fderiv ℝ φ (γ t) (V t) = φ (γ b) - φ (γ a) := by
@@ -108,10 +117,10 @@ theorem integral_fderiv_apply_eq_sub (hγ : AbsolutelyContinuousOnInterval γ a 
   exact (HasFDerivAt.comp_hasDerivAt t (hφ.differentiable one_ne_zero (γ t)).hasFDerivAt
     (ht hmem)).deriv.symm
 
-/-- The almost-everywhere derivative `V` of a curve `γ` which is absolutely continuous on
-`uIcc a b` in a finite-dimensional real normed space is interval integrable on `a..b`. This reduces
-to Mathlib's real-valued `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv` in the
-coordinates of a basis. -/
+/-- The almost-everywhere derivative {lean}`V` of a curve {lean}`γ` which is absolutely continuous
+on {lean}`uIcc a b` in a finite-dimensional real normed space is interval integrable on $`a..b`.
+This reduces to Mathlib's real-valued
+{name}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv` in the coordinates of a basis. -/
 theorem intervalIntegrable_of_ae_hasDerivAt [FiniteDimensional ℝ F]
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hV : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (V t) t) :
@@ -165,9 +174,11 @@ theorem integral_deriv_eq_sub_of_finiteDimensional [FiniteDimensional ℝ F]
   exact (ht (uIoc_subset_uIcc hmem)).hasDerivAt
 
 /-- The increment of an absolutely continuous curve in a finite-dimensional real normed space is
-bounded by the lower integral of the norm of its derivative: `‖γ b - γ a‖ₑ ≤ ∫⁻_{[[a, b]]} ‖γ'‖ₑ`,
-for endpoints in either order. This is the absolutely continuous analogue of
-`eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc`. -/
+bounded by the lower integral of the norm of its derivative:
+$`\|\gamma(b) - \gamma(a)\|_e \le \int^{-}_{[[a, b]]} \|\gamma'\|_e`, for endpoints in either order.
+This is the absolutely continuous analogue of
+{name (scope := "Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff")}`eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc`.
+-/
 theorem eNorm_sub_le_lintegral_deriv [FiniteDimensional ℝ F]
     (hγ : AbsolutelyContinuousOnInterval γ a b) :
     ‖γ b - γ a‖ₑ ≤ ∫⁻ t in uIcc a b, ‖deriv γ t‖ₑ := by
@@ -179,7 +190,7 @@ theorem eNorm_sub_le_lintegral_deriv [FiniteDimensional ℝ F]
   exact eNorm_integral_le_lintegral_eNorm _
 
 /-- For two absolutely continuous curves with the same left endpoint, their pointwise distance
-is bounded by the `L¹` difference of their velocities over the whole interval. -/
+is bounded by the $`L^1` difference of their velocities over the whole interval. -/
 theorem norm_sub_le_integral_norm_deriv_sub [FiniteDimensional ℝ F] {p : ℝ → F}
     (hp : AbsolutelyContinuousOnInterval p a b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (ha : p a = γ a) {t : ℝ} (ht : t ∈ Icc a b) :
@@ -205,10 +216,11 @@ theorem integrableOn_deriv_Ioc [FiniteDimensional ℝ F]
     IntegrableOn (deriv γ) (Ioc a b) :=
   hγ.intervalIntegrable_deriv_of_finiteDimensional.1
 
-/-- If an interval-integrable function `s` approximates the velocity of `γ` in `L¹` on `(a, b]`
-to within `ε`, then the endpoint defect `γ b - γ a - ∫ s` has norm at most `ε`. For `a < b`, this
-says that the average correction `(γ b - γ a - ∫ s) / (b - a)` to `s` has norm at most
-`ε / (b - a)`. -/
+/-- If an interval-integrable function {lean}`s` approximates the velocity of {lean}`γ` in $`L^1` on
+$`(a, b]` to within {lean}`ε`, then the endpoint defect $`\gamma(b) - \gamma(a) - \int s` has norm
+at most {lean}`ε`. For $`a < b`, this says that the average correction
+$`(\gamma(b) - \gamma(a) - \int s) / (b - a)` to {lean}`s` has norm at most
+$`\varepsilon / (b - a)`. -/
 theorem norm_sub_integral_le [FiniteDimensional ℝ F]
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a ≤ b) {s : ℝ → F}
     (hsi : IntervalIntegrable s volume a b) {ε : ℝ}
@@ -229,8 +241,9 @@ open Filter Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {γ : ℝ → F}
 
-/-- A curve in a finite-dimensional real normed space which is absolutely continuous on `[a, x]`
-for every `a ∈ (c, x)` and tends to `0` at `c⁺` satisfies `‖γ x‖ₑ ≤ ∫⁻_{(c, x]} ‖γ'‖ₑ`. -/
+/-- A curve in a finite-dimensional real normed space which is absolutely continuous on $`[a, x]`
+for every $`a \in (c, x)` and tends to $`0` at $`c^+` satisfies
+$`\|\gamma(x)\|_e \le \int^{-}_{(c, x]} \|\gamma'\|_e`. -/
 theorem eNorm_le_lintegral_Ioc_deriv_of_tendsto_nhdsGT {c x : ℝ} (hcx : c < x)
     (hγ : ∀ a ∈ Ioo c x, AbsolutelyContinuousOnInterval γ a x)
     (hγ0 : Tendsto γ (𝓝[>] c) (𝓝 0)) :
@@ -242,8 +255,9 @@ theorem eNorm_le_lintegral_Ioc_deriv_of_tendsto_nhdsGT {c x : ℝ} (hcx : c < x)
   exact (hγ a ha).eNorm_sub_le_lintegral_deriv.trans (lintegral_mono_set
     ((uIcc_of_le ha.2.le).trans_subset (Icc_subset_Ioc_iff ha.2.le |>.2 ⟨ha.1, le_rfl⟩)))
 
-/-- A curve in a finite-dimensional real normed space which is absolutely continuous on `[x, b]`
-for every `b ≥ x` and tends to `0` at `∞` satisfies `‖γ x‖ₑ ≤ ∫⁻_{[x, ∞)} ‖γ'‖ₑ`. -/
+/-- A curve in a finite-dimensional real normed space which is absolutely continuous on $`[x, b]`
+for every $`b \ge x` and tends to $`0` at $`\infty` satisfies
+$`\|\gamma(x)\|_e \le \int^{-}_{[x, \infty)} \|\gamma'\|_e`. -/
 theorem eNorm_le_lintegral_Ici_deriv_of_tendsto_atTop {x : ℝ}
     (hγ : ∀ b, x ≤ b → AbsolutelyContinuousOnInterval γ x b) (hγ0 : Tendsto γ atTop (𝓝 0)) :
     ‖γ x‖ₑ ≤ ∫⁻ t in Ici x, ‖deriv γ t‖ₑ := by
@@ -261,7 +275,7 @@ namespace AbsolutelyContinuousOnInterval
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A]
   {f f' g g' : ℝ → A} {a b : ℝ}
 
-/-- **Integration by parts** for absolutely continuous functions valued in a finite-dimensional
+/-- *Integration by parts* for absolutely continuous functions valued in a finite-dimensional
 real normed ring. The derivatives may be supplied only almost everywhere. -/
 theorem integral_mul_deriv_eq_deriv_mul_of_ae_hasDerivAt
     (hf : AbsolutelyContinuousOnInterval f a b)
@@ -292,17 +306,17 @@ private theorem ae_hasDerivAt_log (h0 : ∀ t ∈ uIcc a b, f t ≠ 0)
   filter_upwards [hV] with t ht hmem
   exact (ht hmem).log (h0 t (uIoc_subset_uIcc hmem))
 
-/-- The logarithmic derivative `V / f` of an absolutely continuous real function `f` that does not
-vanish on the interval is interval integrable, where `V` is the derivative of `f` at almost every
-point. -/
+/-- The logarithmic derivative $`V / f` of an absolutely continuous real function {lean}`f` that
+does not vanish on the interval is interval integrable, where {lean}`V` is the derivative of
+{lean}`f` at almost every point. -/
 theorem intervalIntegrable_div_of_ae_hasDerivAt (hf : AbsolutelyContinuousOnInterval f a b)
     (h0 : ∀ t ∈ uIcc a b, f t ≠ 0) (hV : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (V t) t) :
     IntervalIntegrable (fun t ↦ V t / f t) volume a b :=
   (hf.log h0).intervalIntegrable_of_ae_hasDerivAt (ae_hasDerivAt_log h0 hV)
 
-/-- The fundamental theorem of calculus for the logarithmic derivative: if `f` is absolutely
-continuous and nonvanishing on the interval, with derivative `V` at almost every point, then
-`∫ t in a..b, V t / f t = log (f b) - log (f a)`. -/
+/-- The fundamental theorem of calculus for the logarithmic derivative: if {lean}`f` is absolutely
+continuous and nonvanishing on the interval, with derivative {lean}`V` at almost every point, then
+{lean}`∫ t in a..b, V t / f t = Real.log (f b) - Real.log (f a)`. -/
 theorem integral_div_eq_log_sub_log (hf : AbsolutelyContinuousOnInterval f a b)
     (h0 : ∀ t ∈ uIcc a b, f t ≠ 0) (hV : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (V t) t) :
     ∫ t in a..b, V t / f t = Real.log (f b) - Real.log (f a) :=
@@ -314,10 +328,10 @@ namespace TauCeti.Probability
 
 variable {f : ℝ → ℝ} {a x : ℝ}
 
-/-- **Survival reconstruction from the hazard rate.** If `S` is absolutely continuous on the
-interval between `a` and `x`, is positive there, and has derivative `-f` almost everywhere, then
-the hazard rate `f / S` is interval integrable and
-`S x = S a * exp (-∫ t in a..x, f t / S t)`. -/
+/-- *Survival reconstruction from the hazard rate.* If {lean}`S` is absolutely continuous on the
+interval between {lean}`a` and {lean}`x`, is positive there, and has derivative $`-f` almost
+everywhere, then the hazard rate $`f / S` is interval integrable and
+{lean}`S x = S a * Real.exp (-∫ t in a..x, f t / S t)`. -/
 theorem survival_eq_exp_integral_hazard {S : ℝ → ℝ}
     (hS : AbsolutelyContinuousOnInterval S a x) (hpos : ∀ t ∈ uIcc a x, 0 < S t)
     (hderiv : ∀ᵐ t, t ∈ uIoc a x → HasDerivAt S (-f t) t) :
@@ -371,7 +385,7 @@ theorem IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_left
   simpa only [intervalIntegral.integral_symm c, Pi.neg_def] using
     (hf.absolutelyContinuousOnInterval_intervalIntegral' hc).neg
 
-/-- An interval integral with variable lower limit has derivative `-f t` at almost every `t` of
+/-- An interval integral with variable lower limit has derivative $`-f(t)` at almost every $`t` of
 the integrability interval, provided its fixed upper limit belongs to that interval. -/
 theorem IntervalIntegrable.ae_hasDerivAt_intervalIntegral_left
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -380,9 +394,10 @@ theorem IntervalIntegrable.ae_hasDerivAt_intervalIntegral_left
   filter_upwards [hf.ae_hasDerivAt_integral] with t ht hmem
   simpa only [intervalIntegral.integral_symm c, Pi.neg_def] using (ht hmem c hc).neg
 
-/-- **The chain rule for an interval integral with variable lower limit.** If `k` is interval
-integrable on `a..b`, `c, s ∈ uIcc a b`, and `φ` is `C¹` with derivative `φ'`, then
-`φ (∫ r in s..c, k r) = φ 0 + ∫ r in s..c, k r * φ' (∫ u in r..c, k u)`. -/
+/-- *The chain rule for an interval integral with variable lower limit.* If {lean}`k` is interval
+integrable on $`a..b`, $`c, s \in \operatorname{uIcc}(a, b)`, and {lean}`φ` is $`C^1` with
+derivative {lean}`φ'`, then
+{lean}`φ (∫ r in s..c, k r) = φ 0 + ∫ r in s..c, k r * φ' (∫ u in r..c, k u)`. -/
 theorem IntervalIntegrable.comp_intervalIntegral_left_eq_add_integral {k : ℝ → ℝ} {a b c : ℝ}
     (hk : IntervalIntegrable k volume a b) (hc : c ∈ uIcc a b) {φ φ' : ℝ → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφ' : ∀ x, HasDerivAt φ (φ' x) x) {s : ℝ} (hs : s ∈ uIcc a b) :
@@ -406,9 +421,10 @@ namespace AbsolutelyContinuousOnInterval
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
   [NormedSpace ℝ G] [CompleteSpace G] {Φ : ℝ → F →L[ℝ] G} {v v' : ℝ → F} {a b : ℝ}
 
-/-- **The fundamental theorem of calculus for `Φ v`**, for an absolutely continuous curve `v`
-with derivative `v'` almost everywhere and a factor `Φ` that is `C¹` on `[a, b]`: on `[a, b]`,
-`Φ t (v t) = Φ a (v a) + ∫ s in a..t, Φ' s (v s) + Φ s (v' s)`. -/
+/-- *The fundamental theorem of calculus for $`\Phi v`*, for an absolutely continuous curve
+{lean}`v` with derivative {lean}`v'` almost everywhere and a factor {lean}`Φ` that is $`C^1` on
+$`[a, b]`: on $`[a, b]`,
+$`\Phi(t)(v(t)) = \Phi(a)(v(a)) + \int_a^t \Phi'(s)(v(s)) + \Phi(s)(v'(s))\,ds`. -/
 theorem clm_apply_eq_add_intervalIntegral
     (hv : AbsolutelyContinuousOnInterval v a b) (hab : a ≤ b)
     (hΦ : ContDiffOn ℝ 1 Φ (Icc a b)) (hvd : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt v (v' t) t)
@@ -429,10 +445,10 @@ theorem clm_apply_eq_add_intervalIntegral
 
 end AbsolutelyContinuousOnInterval
 
-/-- For `g` interval integrable on `c..d`, with primitive `G s = ∫ u in c..s, g u`, and a real
-exponent `q ≥ 0`, the integral of `g * G ^ q` over `c..d` is `G d ^ (q + 1) / (q + 1)`, whatever
-the order of `c` and `d`. This is the real-exponent form of
-`IntervalIntegrable.integral_mul_pow_integral`. -/
+/-- For {lean}`g` interval integrable on $`c..d`, with primitive $`G(s) = \int_c^s g(u)\,du`, and a
+real exponent $`q \ge 0`, the integral of $`g \cdot G^q` over $`c..d` is $`G d^{q + 1} / (q + 1)`,
+whatever the order of {lean}`c` and {lean}`d`. This is the real-exponent form of
+{forward}`IntervalIntegrable.integral_mul_pow_integral`. -/
 theorem IntervalIntegrable.integral_mul_rpow_integral {g : ℝ → ℝ} {c d : ℝ}
     (hg : IntervalIntegrable g volume c d) {q : ℝ} (hq : 0 ≤ q) :
     ∫ s in c..d, g s * (∫ u in c..s, g u) ^ q = (∫ u in c..d, g u) ^ (q + 1) / (q + 1) := by
@@ -450,9 +466,10 @@ theorem IntervalIntegrable.integral_mul_rpow_integral {g : ℝ → ℝ} {c d : �
   rw [← h]
   field_simp
 
-/-- For `g` interval integrable on `c..d`, with primitive `G s = ∫ u in c..s, g u`, the integral
-of `g * G ^ k` over `c..d` is `G d ^ (k + 1) / (k + 1)`, whatever the order of `c` and `d`. This
-is the finite-interval form of `MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`;
+/-- For {lean}`g` interval integrable on $`c..d`, with primitive $`G(s) = \int_c^s g(u)\,du`, the
+integral of $`g \cdot G^k` over $`c..d` is $`G d^{k + 1} / (k + 1)`, whatever the order of {lean}`c`
+and {lean}`d`. This is the finite-interval form of
+{name (scope := "TauCeti.MeasureTheory.Integral.IntegralEqImproper")}`MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`;
 it gives the factorial decay of the Picard iterates of linear equations with integrable
 coefficients. -/
 theorem IntervalIntegrable.integral_mul_pow_integral {g : ℝ → ℝ} {c d : ℝ}
@@ -463,9 +480,9 @@ theorem IntervalIntegrable.integral_mul_pow_integral {g : ℝ → ℝ} {c d : �
   simp only [Real.rpow_natCast] at h
   rwa [Nat.cast_add, Nat.cast_one] at h
 
-/-- For `g` interval integrable and almost everywhere nonnegative between `c` and `d`, with
-primitive `G s = ∫ u in c..s, g u`, the integral of `g * |G| ^ k` over `c..d` has absolute value
-`|G d| ^ (k + 1) / (k + 1)`, whatever the order of `c` and `d`. -/
+/-- For {lean}`g` interval integrable and almost everywhere nonnegative between {lean}`c` and
+{lean}`d`, with primitive $`G(s) = \int_c^s g(u)\,du`, the integral of $`g \cdot |G|^k` over $`c..d`
+has absolute value $`|G d|^{k + 1} / (k + 1)`, whatever the order of {lean}`c` and {lean}`d`. -/
 theorem IntervalIntegrable.abs_integral_mul_abs_pow_integral {g : ℝ → ℝ} {c d : ℝ}
     (hg : IntervalIntegrable g volume c d) (hg₀ : ∀ᵐ s ∂volume.restrict (uIcc c d), 0 ≤ g s)
     (k : ℕ) :
@@ -500,17 +517,20 @@ namespace TauCeti
 open intervalIntegral
 open scoped Nat
 
-/-- With `Λ s = ∫ r in t₀..s, ‖M r‖` for a function `M` into a normed group, the integral of
-`‖M‖ |Λ| ^ n` from `t₀` to `t` is `|Λ t| ^ (n + 1) / (n + 1)`, in either order of `t₀` and `t`. -/
+/-- With $`\Lambda(s) = \int_{t_0}^s \|M(r)\|\,dr` for a function {lean}`M` into a normed group, the
+integral of $`\|M\| |\Lambda|^n` from {lean}`t₀` to {lean}`t` is $`|\Lambda t|^{n + 1} / (n + 1)`,
+in either order of {lean}`t₀` and {lean}`t`. -/
 theorem abs_integral_norm_mul_abs_pow {G : Type*} [NormedAddCommGroup G] {M : ℝ → G} {t₀ t : ℝ}
     (hM : IntervalIntegrable (fun s ↦ ‖M s‖) volume t₀ t) (n : ℕ) :
     |∫ s in t₀..t, ‖M s‖ * |∫ r in t₀..s, ‖M r‖| ^ n| =
       |∫ s in t₀..t, ‖M s‖| ^ (n + 1) / (n + 1) :=
   hM.abs_integral_mul_abs_pow_integral (.of_forall fun _ ↦ norm_nonneg _) n
 
-/-- **The inductive step of a factorial bound.** With `Λ r = ∫ u in t₀..r, ‖M u‖` for a function
-`M` into a normed group, if `‖f r‖ ≤ ‖M r‖ * (|Λ r| ^ n / n! * K)` for almost every `r` between
-`t₀` and `t`, with `0 ≤ K`, then `‖∫ r in t₀..t, f r‖ ≤ |Λ t| ^ (n + 1) / (n + 1)! * K`. -/
+/-- *The inductive step of a factorial bound.* With $`\Lambda(r) = \int_{t_0}^r \|M(u)\|\,du` for a
+function {lean}`M` into a normed group, if
+$`\|f(r)\| \le \|M(r)\| \left(|\Lambda(r)|^n / n! \cdot K\right)` for almost every $`r` between
+{lean}`t₀` and {lean}`t`, with $`0 \le K`, then
+$`\left\|\int_{t_0}^t f(r)\,dr\right\| \le |\Lambda(t)|^{n + 1} / (n + 1)! \cdot K`. -/
 theorem norm_integral_le_abs_integral_norm_pow_div_factorial_mul {F G : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] {f : ℝ → F} {M : ℝ → G}
     {t₀ t K : ℝ} (hK : 0 ≤ K) (hM : IntervalIntegrable (fun s ↦ ‖M s‖) volume t₀ t) {n : ℕ}
@@ -568,8 +588,8 @@ namespace TauCeti.intervalIntegral
 
 /-! ### Square of a primitive and sum-of-squares energy identities -/
 
-/-- If `f : ℝ → A` is interval integrable on `t₀..a` and `t₀..b`, then
-`s ↦ f s * (c + ∫ u in t₀..s, f u ∂μ)` is interval integrable on `a..b`. -/
+/-- If $`f : \mathbb{R} \to A` is interval integrable on $`t_0..a` and $`t_0..b`, then
+{lean}`fun s ↦ f s * (c + ∫ u in t₀..s, f u ∂μ)` is interval integrable on $`a..b`. -/
 theorem intervalIntegrable_mul_add_integral {A : Type*} [NormedRing A] [NormedSpace ℝ A]
     {μ : Measure ℝ} [NullSingletonClass μ] {f : ℝ → A} (c : A) {t₀ a b : ℝ}
     (hfa : IntervalIntegrable f μ t₀ a) (hfb : IntervalIntegrable f μ t₀ b) :
@@ -583,11 +603,11 @@ theorem intervalIntegrable_mul_add_integral {A : Type*} [NormedRing A] [NormedSp
       (hfab.mono_set (uIcc_subset_uIcc_left hs))]
   exact hfab.mul_continuousOn hcont
 
-/-- **Integration by parts for the square of an indefinite integral.** If `f : ℝ → A` is interval
-integrable on `t₀..a` and `t₀..b` with values in a finite-dimensional commutative real normed
-algebra `A`, then
-`(c + ∫ s in t₀..b, f s) ^ 2 - (c + ∫ s in t₀..a, f s) ^ 2 =
-  2 * ∫ s in a..b, f s * (c + ∫ u in t₀..s, f u)`. -/
+/-- *Integration by parts for the square of an indefinite integral.* If $`f : \mathbb{R} \to A` is
+interval integrable on $`t_0..a` and $`t_0..b` with values in a finite-dimensional commutative real
+normed algebra {lean}`A`, then
+{lean}`(c + ∫ s in t₀..b, f s) ^ 2 - (c + ∫ s in t₀..a, f s) ^ 2 = 2 * ∫ s in a..b, f s * (c + ∫ u in t₀..s, f u)`.
+-/
 theorem sq_add_integral_sub_sq {A : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
     [FiniteDimensional ℝ A] {f : ℝ → A} (c : A) {t₀ a b : ℝ}
     (hfa : IntervalIntegrable f volume t₀ a) (hfb : IntervalIntegrable f volume t₀ b) :
@@ -615,9 +635,9 @@ theorem sq_add_integral_sub_sq {A : Type*} [NormedCommRing A] [NormedAlgebra ℝ
   rw [hcomm] at hibp
   exact (eq_sub_iff_add_eq.1 hibp).symm
 
-/-- If `X = x + w + ∫ u in t₀..t, F u ∂μ` and `Y = y + w + ∫ u in t₀..t, G u ∂μ` with `F` and `G`
-interval integrable on `t₀..t`, then the shared additive term `w` cancels:
-`X - Y = (x - y) + ∫ u in t₀..t, (F u - G u) ∂μ`. -/
+/-- If {lean}`X = x + w + ∫ u in t₀..t, F u ∂μ` and {lean}`Y = y + w + ∫ u in t₀..t, G u ∂μ` with
+{lean}`F` and {lean}`G` interval integrable on $`t_0..t`, then the shared additive term {lean}`w`
+cancels: {lean}`X - Y = (x - y) + ∫ u in t₀..t, (F u - G u) ∂μ`. -/
 theorem sub_eq_add_integral_sub_of_eq_add_integral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {μ : Measure ℝ} {x y w X Y : E} {F G : ℝ → E} {t₀ t : ℝ}
     (hF : IntervalIntegrable F μ t₀ t) (hG : IntervalIntegrable G μ t₀ t)
@@ -626,9 +646,10 @@ theorem sub_eq_add_integral_sub_of_eq_add_integral {E : Type*} [NormedAddCommGro
   rw [_root_.intervalIntegral.integral_sub hF hG, hX, hY]
   abel
 
-/-- On `uIoc t₁ t₂`, if `X` and `Y` satisfy two integral equations sharing an additive driving
-term `w`, then `u ↦ (F u - G u) * (X u - Y u)` is interval integrable on `t₁..t₂` because `w`
-cancels and `X - Y` agrees with the continuous indefinite integral of `F - G`. -/
+/-- On {lean}`uIoc t₁ t₂`, if {lean}`X` and {lean}`Y` satisfy two integral equations sharing an
+additive driving term {lean}`w`, then {lean}`fun u ↦ (F u - G u) * (X u - Y u)` is interval
+integrable on $`t_1..t_2` because {lean}`w` cancels and $`X - Y` agrees with the continuous
+indefinite integral of $`F - G`. -/
 theorem intervalIntegrable_sub_mul_sub_of_eq_add_integral {A : Type*} [NormedRing A]
     [NormedSpace ℝ A] {μ : Measure ℝ} [NullSingletonClass μ] {x y : A} {w X Y F G : ℝ → A}
     {t₀ t₁ t₂ : ℝ}
@@ -644,11 +665,12 @@ theorem intervalIntegrable_sub_mul_sub_of_eq_add_integral {A : Type*} [NormedRin
     (hF₁.trans ((hF₁.symm.trans hF₂).mono_set hsub))
     (hG₁.trans ((hG₁.symm.trans hG₂).mono_set hsub)) (hX t ht) (hY t ht)]
 
-/-- **Square-difference identity for two integral equations sharing an additive driving term.**
-If `X` and `Y` take values in a finite-dimensional commutative real normed algebra `A` and satisfy
-`X t = x + w t + ∫ u in t₀..t, F u` and `Y t = y + w t + ∫ u in t₀..t, G u` for all
-`t ∈ uIcc t₁ t₂`, with `F` and `G` interval integrable on `t₀..t₁` and `t₀..t₂`, then
-`(X t₂ - Y t₂) ^ 2 - (X t₁ - Y t₁) ^ 2 = 2 * ∫ u in t₁..t₂, (F u - G u) * (X u - Y u)`. -/
+/-- *Square-difference identity for two integral equations sharing an additive driving term.* If
+{lean}`X` and {lean}`Y` take values in a finite-dimensional commutative real normed algebra
+{lean}`A` and satisfy $`X(t) = x + w(t) + \int_{t_0}^t F(u)\,du` and
+$`Y(t) = y + w(t) + \int_{t_0}^t G(u)\,du` for all $`t \in \operatorname{uIcc}(t_1, t_2)`, with
+{lean}`F` and {lean}`G` interval integrable on $`t_0..t_1` and $`t_0..t_2`, then
+{lean}`(X t₂ - Y t₂) ^ 2 - (X t₁ - Y t₁) ^ 2 = 2 * ∫ u in t₁..t₂, (F u - G u) * (X u - Y u)`. -/
 theorem sub_sq_sub_sub_sq_eq_of_eq_add_integral {A : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
     [FiniteDimensional ℝ A] {x y : A} {w X Y F G : ℝ → A} {t₀ t₁ t₂ : ℝ}
     (hF₁ : IntervalIntegrable F volume t₀ t₁) (hF₂ : IntervalIntegrable F volume t₀ t₂)
@@ -667,15 +689,16 @@ theorem sub_sq_sub_sub_sq_eq_of_eq_add_integral {A : Type*} [NormedCommRing A] [
   congr 1
   exact _root_.intervalIntegral.integral_congr fun u hu ↦ by rw [← hsub u hu]
 
-/-- **Sum-of-squares energy identity for two integral equations sharing an additive driving term.**
-If `X` and `Y` take values in `ι → A` for a finite-dimensional commutative real normed algebra `A`
-and satisfy `X t i = x i + w t i + ∫ u in t₀..t, F u i` and
-`Y t i = y i + w t i + ∫ u in t₀..t, G u i` for all `t ∈ uIcc t₁ t₂` and `i ∈ s`, with `F · i`
-and `G · i` interval integrable on `t₀..t₁` and `t₀..t₂`, then the change in
-`∑ i ∈ s, (X t i - Y t i) ^ 2` from `t₁` to `t₂` equals twice the integrated drift-difference
-pairing `∫ u in t₁..t₂, ∑ i ∈ s, (F u i - G u i) * (X u i - Y u i)`.
-No continuity assumption on `X`, `Y`, or `w` is needed because the shared `w` cancels.
-For `A = ℝ`, this is the `ℓ²`-energy identity. -/
+/-- *Sum-of-squares energy identity for two integral equations sharing an additive driving term.* If
+{lean}`X` and {lean}`Y` take values in $`\iota \to A` for a finite-dimensional commutative real
+normed algebra {lean}`A` and satisfy $`X(t)(i) = x(i) + w(t)(i) + \int_{t_0}^t F(u)(i)\,du` and
+$`Y(t)(i) = y(i) + w(t)(i) + \int_{t_0}^t G(u)(i)\,du` for all
+$`t \in \operatorname{uIcc}(t_1, t_2)` and $`i \in s`, with $`F \cdot i` and $`G \cdot i` interval
+integrable on $`t_0..t_1` and $`t_0..t_2`, then the change in
+$`\sum_{i \in s} (X(t)(i) - Y(t)(i))^2` from {lean}`t₁` to {lean}`t₂` equals twice the integrated
+drift-difference pairing {lean}`∫ u in t₁..t₂, ∑ i ∈ s, (F u i - G u i) * (X u i - Y u i)`. No
+continuity assumption on {lean}`X`, {lean}`Y`, or {lean}`w` is needed because the shared {lean}`w`
+cancels. For $`A = \mathbb{R}`, this is the $`\mathcal{l}^2`-energy identity. -/
 theorem sum_sub_sq_eq_of_eq_add_integral {ι A : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
     [FiniteDimensional ℝ A] (s : Finset ι) {x y : ι → A} {w X Y F G : ℝ → ι → A} {t₀ t₁ t₂ : ℝ}
     (hF₁ : ∀ i ∈ s, IntervalIntegrable (fun u ↦ F u i) volume t₀ t₁)
@@ -696,10 +719,10 @@ theorem sum_sub_sq_eq_of_eq_add_integral {ι A : Type*} [NormedCommRing A] [Norm
         (fun t ht ↦ hX t (uIoc_subset_uIcc ht) i hi)
         (fun t ht ↦ hY t (uIoc_subset_uIcc ht) i hi)]
 
-/-- **`ℓ²`-dissipation for two integral equations sharing an additive driving term.**
-Under the hypotheses of `sum_sub_sq_eq_of_eq_add_integral` with `t₁ ≤ t₂`, if the drift-difference
-pairing is nonpositive on `(t₁, t₂)`, then
-`∑ i ∈ s, (X t₂ i - Y t₂ i) ^ 2 ≤ ∑ i ∈ s, (X t₁ i - Y t₁ i) ^ 2`. -/
+/-- *$`\mathcal{l}^2`-dissipation for two integral equations sharing an additive driving term.*
+Under the hypotheses of {name}`sum_sub_sq_eq_of_eq_add_integral` with $`t_1 \le t_2`, if the
+drift-difference pairing is nonpositive on $`(t_1, t_2)`, then
+{lean}`∑ i ∈ s, (X t₂ i - Y t₂ i) ^ 2 ≤ ∑ i ∈ s, (X t₁ i - Y t₁ i) ^ 2`. -/
 theorem sum_sub_sq_le_of_eq_add_integral {ι : Type*} (s : Finset ι) {x y : ι → ℝ}
     {w X Y F G : ℝ → ι → ℝ} {t₀ t₁ t₂ : ℝ} (ht : t₁ ≤ t₂)
     (hF₁ : ∀ i ∈ s, IntervalIntegrable (fun u ↦ F u i) volume t₀ t₁)

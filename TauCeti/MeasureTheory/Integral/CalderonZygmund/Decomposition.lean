@@ -10,72 +10,83 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube
 import TauCeti.Analysis.Normed.Group.InfiniteSum
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Calderón–Zygmund decomposition
 
-Let `f : (ι → ℝ) → E` be integrable on `ℝⁿ`, `n ≥ 1`, and let `t > 0`. The **Calderón–Zygmund
-decomposition** of `f` at height `t` writes
+Let $`f : (\iota \to \mathbb{R}) \to E` be integrable on $`\mathbb{R}^n`, $`n \ge 1`, and let
+$`t > 0`. The *Calderón–Zygmund decomposition* of $`f` at height $`t` writes
 
-`f = g + ∑_Q b_Q`,
+$`f = g + \sum_Q b_Q`,
 
-where the sum runs over a countable family of pairwise disjoint dyadic cubes `Q`, the
-*Calderón–Zygmund cubes*, such that
+where the sum runs over a countable family of pairwise disjoint dyadic cubes $`Q`, the
+_Calderón–Zygmund cubes_, such that
 
-* `t < ⨍_Q ‖f‖ ≤ 2ⁿ t` on each cube, and `t |⋃ Q| ≤ ∫_{⋃ Q} ‖f‖`;
-* the **good part** `g` is `f` off the cubes and the average of `f` on each cube, so that
-  `‖g‖ ≤ 2ⁿ t` almost everywhere and `‖g‖₁ ≤ ‖f‖₁`;
-* each **bad part** `b_Q` is supported on `Q`, has integral zero, and `‖b_Q‖₁ ≤ 2 ∫_Q ‖f‖`;
-  if `f ∈ Lᵖ` for a finite `p`, the series `∑_Q b_Q` converges to `f - g` in `Lᵖ`.
+* $`t < \frac{1}{|Q|} \int_Q \|f\| \le 2^n t` on each cube, and
+  $`t |\bigcup Q| \le \int_{\bigcup Q} \|f\|`;
+* the *good part* $`g` is $`f` off the cubes and the average of $`f` on each cube, so that
+  $`\|g\| \le 2^n t` almost everywhere and $`\|g\|_1 \le \|f\|_1`;
+* each *bad part* $`b_Q` is supported on $`Q`, has integral zero, and
+  $`\|b_Q\|_1 \le 2 \int_Q \|f\|`; if $`f \in L^p` for a finite $`p`, the series $`\sum_Q b_Q`
+  converges to $`f - g` in $`L^p`.
 
-It is the device that turns `L²` bounds for singular integral operators into weak type `(1, 1)`
-bounds (`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`): the
-good part is bounded, hence in `L²` with `‖g‖₂² ≤ 2ⁿ t ‖f‖₁`, while the bad parts have mean
-zero on small cubes, where the smoothness of the kernel makes them nearly cancel. Together with
-Marcinkiewicz interpolation this gives `Lᵖ` boundedness for `1 < p < 2`; the range `2 < p < ∞`
-then follows by applying the corresponding bounds to the adjoint and using duality.
+It is the device that turns $`L^2` bounds for singular integral operators into weak type $`(1, 1)`
+bounds
+({name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.WeakType")}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`):
+the good part is bounded, hence in $`L^2` with $`\|g\|_2^2 \le 2^n t \|f\|_1`, while the bad parts
+have mean zero on small cubes, where the smoothness of the kernel makes them nearly cancel. Together
+with Marcinkiewicz interpolation this gives $`L^p` boundedness for $`1 < p < 2`; the range
+$`2 < p < \infty` then follows by applying the corresponding bounds to the adjoint and using
+duality.
 
-The cubes are the maximal dyadic cubes on which the average of `‖f‖` exceeds `t`
-(`TauCeti.calderonZygmundCubes`). They exist because averages over large cubes are small, which
-is where integrability and positive dimension enter; and `‖f‖ ≤ t` almost everywhere off them by
-the Lebesgue differentiation theorem along dyadic cubes. The selection of the cubes is stated for
-an arbitrary `g : (ι → ℝ) → ℝ≥0∞` in place of `‖f‖ₑ`, and needs only `∫ g ^ p < ∞` for some
-`p ≥ 1`: then Jensen's inequality bounds the `p`-th power of the average over a cube `Q` by
-`∫ g ^ p / |Q|`, which is below `t ^ p` for large `Q`. This lets the Fefferman–Stein inequality
-run the same stopping time on functions in `Lᵖ`.
+The cubes are the maximal dyadic cubes on which the average of $`\|f\|` exceeds $`t`
+({forward}`TauCeti.calderonZygmundCubes`). They exist because averages over large cubes are small,
+which is where integrability and positive dimension enter; and $`\|f\| \le t` almost everywhere off
+them by the Lebesgue differentiation theorem along dyadic cubes. The selection of the cubes is
+stated for an arbitrary $`g : (\iota \to \mathbb{R}) \to \mathbb{R}\ge0\infty` in place of
+$`\|f\|_e`, and needs only $`\int g^p < \infty` for some $`p \ge 1`: then Jensen's inequality bounds
+the $`p`-th power of the average over a cube $`Q` by $`\int g^p / |Q|`, which is below $`t^p` for
+large $`Q`. This lets the Fefferman–Stein inequality run the same stopping time on functions in
+$`L^p`.
 
 ## Main declarations
 
-* `TauCeti.calderonZygmundCubes`: the Calderón–Zygmund cubes of `g` at height `t`, with
-  `TauCeti.lt_setLAverage_of_mem_calderonZygmundCubes`,
-  `TauCeti.setLAverage_le_of_mem_calderonZygmundCubes`,
-  `TauCeti.mul_volume_lt_volume_inter_of_mem_calderonZygmundCubes_indicator`,
-  `TauCeti.volume_inter_le_mul_volume_of_mem_calderonZygmundCubes_indicator`,
-  `TauCeti.pairwiseDisjoint_calderonZygmundCubes`,
-  `TauCeti.dyadicCube_subset_of_mem_calderonZygmundCubes_of_le`,
-  `TauCeti.exists_mem_calderonZygmundCubes_of_lt_setLAverage`,
-  `TauCeti.biUnion_calderonZygmundCubes_subset`,
-  `TauCeti.ae_le_of_forall_notMem_calderonZygmundCubes` and
-  `TauCeti.mul_volume_biUnion_calderonZygmundCubes_le`.
-* `TauCeti.volume_biUnion_closedBall_calderonZygmundCubes_le`,
-  `TauCeti.mul_volume_biUnion_closedBall_calderonZygmundCubes_le`: the concentric cubes of `c`
-  times the side have at most `cⁿ` times the total volume, so `t` times their measure is at most
-  `cⁿ` times the integral of `g`.
-* `TauCeti.calderonZygmundBad`, `TauCeti.calderonZygmundGood`: the bad parts and the good part,
-  with `TauCeti.calderonZygmundGood_add_tsum_calderonZygmundBad` (the decomposition),
-  `TauCeti.integral_calderonZygmundBad`, `TauCeti.lintegral_enorm_calderonZygmundBad_le`,
-  `TauCeti.ae_enorm_calderonZygmundGood_le` and
-  `TauCeti.lintegral_enorm_calderonZygmundGood_le`.
-* `TauCeti.sq_eLpNorm_calderonZygmundGood_le`, `TauCeti.memLp_two_calderonZygmundGood`: the good
-  part is in `L²`, with `‖g‖₂² ≤ 2ⁿ t ‖f‖₁`.
-* `TauCeti.hasSum_toLp_calderonZygmundBad`: in `Lᵖ`, `p < ∞`, the bad parts sum to `f - g`.
+* {forward}`TauCeti.calderonZygmundCubes`: the Calderón–Zygmund cubes of $`g` at height $`t`, with
+  {forward}`TauCeti.lt_setLAverage_of_mem_calderonZygmundCubes`,
+  {forward}`TauCeti.setLAverage_le_of_mem_calderonZygmundCubes`,
+  {forward}`TauCeti.mul_volume_lt_volume_inter_of_mem_calderonZygmundCubes_indicator`,
+  {forward}`TauCeti.volume_inter_le_mul_volume_of_mem_calderonZygmundCubes_indicator`,
+  {forward}`TauCeti.pairwiseDisjoint_calderonZygmundCubes`,
+  {forward}`TauCeti.dyadicCube_subset_of_mem_calderonZygmundCubes_of_le`,
+  {forward}`TauCeti.exists_mem_calderonZygmundCubes_of_lt_setLAverage`,
+  {forward}`TauCeti.biUnion_calderonZygmundCubes_subset`,
+  {forward}`TauCeti.ae_le_of_forall_notMem_calderonZygmundCubes` and
+  {forward}`TauCeti.mul_volume_biUnion_calderonZygmundCubes_le`.
+* {forward}`TauCeti.volume_biUnion_closedBall_calderonZygmundCubes_le`,
+  {forward}`TauCeti.mul_volume_biUnion_closedBall_calderonZygmundCubes_le`: the concentric cubes of
+  $`c` times the side have at most $`c^n` times the total volume, so $`t` times their measure is at
+  most $`c^n` times the integral of $`g`.
+* {forward}`TauCeti.calderonZygmundBad`, {forward}`TauCeti.calderonZygmundGood`: the bad parts and
+  the good part, with {forward}`TauCeti.calderonZygmundGood_add_tsum_calderonZygmundBad` (the
+  decomposition), {forward}`TauCeti.integral_calderonZygmundBad`,
+  {forward}`TauCeti.lintegral_enorm_calderonZygmundBad_le`,
+  {forward}`TauCeti.ae_enorm_calderonZygmundGood_le` and
+  {forward}`TauCeti.lintegral_enorm_calderonZygmundGood_le`.
+* {forward}`TauCeti.sq_eLpNorm_calderonZygmundGood_le`,
+  {forward}`TauCeti.memLp_two_calderonZygmundGood`: the good part is in $`L^2`, with
+  $`\|g\|_2^2 \le 2^n t \|f\|_1`.
+* {forward}`TauCeti.hasSum_toLp_calderonZygmundBad`: in $`L^p`, $`p < \infty`, the bad parts sum to
+  $`f - g`.
 
 ## References
 
-* A. P. Calderón and A. Zygmund, *On the existence of certain singular integrals*, Acta Math.
-  **88** (1952), 85–139.
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter I, §4.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.3.1.
+* A. P. Calderón and A. Zygmund, _On the existence of certain singular integrals_, Acta Math.
+  *88* (1952), 85–139.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter I, §4.
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.3.1.
 -/
 
 public section
@@ -91,10 +102,10 @@ section Cubes
 
 variable {g : (ι → ℝ) → ℝ≥0∞} {t : ℝ≥0∞} {q : ℤ × (ι → ℤ)}
 
-/-- The **Calderón–Zygmund cubes** of `g` at height `t`: the dyadic cubes, recorded by level and
-position, on which the average of `g` exceeds `t` while it is at most `t` on every dyadic cube of
-higher level containing them. These are the maximal dyadic cubes on which the average of `g`
-exceeds `t`. -/
+/-- The *Calderón–Zygmund cubes* of {lean}`g` at height {lean}`t`: the dyadic cubes, recorded by
+level and position, on which the average of {lean}`g` exceeds {lean}`t` while it is at most
+{lean}`t` on every dyadic cube of higher level containing them. These are the maximal dyadic cubes
+on which the average of {lean}`g` exceeds {lean}`t`. -/
 def calderonZygmundCubes (g : (ι → ℝ) → ℝ≥0∞) (t : ℝ≥0∞) : Set (ℤ × (ι → ℤ)) :=
   {q | t < ⨍⁻ x in dyadicCube q.1 q.2, g x ∂volume ∧
     ∀ j m, q.1 < j → dyadicCube q.1 q.2 ⊆ dyadicCube j m →
@@ -119,8 +130,8 @@ theorem mul_volume_lt_setLIntegral_of_mem_calderonZygmundCubes
   rwa [setLAverage_eq, ENNReal.lt_div_iff_mul_lt (.inl (volume_dyadicCube_pos _ _).ne')
     (.inl (volume_dyadicCube_ne_top _ _))] at h
 
-/-- The average over a Calderón–Zygmund cube is at most `2ⁿ` times the height: the average over
-its parent cube is at most the height, and the parent is `2ⁿ` times larger. -/
+/-- The average over a Calderón–Zygmund cube is at most $`2^n` times the height: the average over
+its parent cube is at most the height, and the parent is $`2^n` times larger. -/
 theorem setLAverage_le_of_mem_calderonZygmundCubes (hq : q ∈ calderonZygmundCubes g t) :
     ⨍⁻ x in dyadicCube q.1 q.2, g x ∂volume ≤ 2 ^ Fintype.card ι * t := by
   obtain ⟨x, hx⟩ := nonempty_of_measure_ne_zero (volume_dyadicCube_pos q.1 q.2).ne'
@@ -138,10 +149,10 @@ theorem setLAverage_le_of_mem_calderonZygmundCubes (hq : q ∈ calderonZygmundCu
         rw [volume_dyadicCube_add_one q.1 q.2]
         ring
 
-/-- **Localization.** The Calderón–Zygmund cubes of `g` restricted to a dyadic cube `Q₀`, at a
-height `t` at least the average of `g` over `Q₀`, lie inside `Q₀`: by the nesting of dyadic cubes,
-any other dyadic cube is either disjoint from `Q₀` or contains it, and so has average at most
-`t`. -/
+/-- *Localization.* The Calderón–Zygmund cubes of {lean}`g` restricted to a dyadic cube $`Q_0`, at a
+height {lean}`t` at least the average of {lean}`g` over $`Q_0`, lie inside $`Q_0`: by the nesting of
+dyadic cubes, any other dyadic cube is either disjoint from $`Q_0` or contains it, and so has
+average at most {lean}`t`. -/
 theorem dyadicCube_subset_of_mem_calderonZygmundCubes_indicator {q₀ : ℤ × (ι → ℤ)}
     (ht : ⨍⁻ x in dyadicCube q₀.1 q₀.2, g x ∂volume ≤ t)
     (hq : q ∈ calderonZygmundCubes ((dyadicCube q₀.1 q₀.2).indicator g) t) :
@@ -167,8 +178,8 @@ theorem dyadicCube_subset_of_mem_calderonZygmundCubes_indicator {q₀ : ℤ × (
       ENNReal.zero_div] at hlt
     exact absurd hlt not_lt_zero
 
-/-- A Calderón–Zygmund cube `Q` of the indicator of `A` at height `t` meets `A` in more than a `t`
-fraction of its volume: `t |Q| < |A ∩ Q|`. -/
+/-- A Calderón–Zygmund cube $`Q` of the indicator of {lean}`A` at height {lean}`t` meets {lean}`A`
+in more than a {lean}`t` fraction of its volume: $`t |Q| < |A \cap Q|`. -/
 theorem mul_volume_lt_volume_inter_of_mem_calderonZygmundCubes_indicator {A : Set (ι → ℝ)}
     (hA : NullMeasurableSet A) (hq : q ∈ calderonZygmundCubes (A.indicator 1) t) :
     t * volume (dyadicCube q.1 q.2) < volume (A ∩ dyadicCube q.1 q.2) := by
@@ -176,8 +187,9 @@ theorem mul_volume_lt_volume_inter_of_mem_calderonZygmundCubes_indicator {A : Se
   rwa [lintegral_indicator_one₀ (hA.mono Measure.restrict_le_self),
     Measure.restrict_apply' (measurableSet_dyadicCube _ _)] at h
 
-/-- A dyadic cube `P` of higher level containing a Calderón–Zygmund cube of the indicator of `A`
-at height `t` meets `A` in at most a `t` fraction of its volume: `|A ∩ P| ≤ t |P|`. -/
+/-- A dyadic cube $`P` of higher level containing a Calderón–Zygmund cube of the indicator of
+{lean}`A` at height {lean}`t` meets {lean}`A` in at most a {lean}`t` fraction of its volume:
+$`|A \cap P| \le t |P|`. -/
 theorem volume_inter_le_mul_volume_of_mem_calderonZygmundCubes_indicator {A : Set (ι → ℝ)}
     (hA : NullMeasurableSet A) (hq : q ∈ calderonZygmundCubes (A.indicator 1) t) {j : ℤ}
     {m : ι → ℤ} (hj : q.1 < j) (hsub : dyadicCube q.1 q.2 ⊆ dyadicCube j m) :
@@ -205,9 +217,9 @@ theorem pairwiseDisjoint_calderonZygmundCubes :
   · exact key q hq q' hq' h hne
   · exact (key q' hq' q hq h hne.symm).symm
 
-/-- **Nesting across heights.** A Calderón–Zygmund cube at a height `t'` that meets a
-Calderón–Zygmund cube at a height `t ≤ t'` lies inside it: by maximality, every dyadic cube strictly
-containing the lower cube has average at most `t`. -/
+/-- *Nesting across heights.* A Calderón–Zygmund cube at a height {lean}`t'` that meets a
+Calderón–Zygmund cube at a height $`t \le t'` lies inside it: by maximality, every dyadic cube
+strictly containing the lower cube has average at most {lean}`t`. -/
 theorem dyadicCube_subset_of_mem_calderonZygmundCubes_of_le {t' : ℝ≥0∞} (htt' : t ≤ t')
     {p : ℤ × (ι → ℤ)} (hp : p ∈ calderonZygmundCubes g t') (hq : q ∈ calderonZygmundCubes g t)
     (hpq : (dyadicCube p.1 p.2 ∩ dyadicCube q.1 q.2).Nonempty) :
@@ -220,9 +232,9 @@ theorem dyadicCube_subset_of_mem_calderonZygmundCubes_of_le {t' : ℝ≥0∞} (h
         (hq.2 p.1 p.2 h hsub)) (not_lt.2 htt')
     · exact absurd hdisj.symm (not_disjoint_iff_nonempty_inter.2 hpq)
 
-/-- In positive dimension, every dyadic cube on which the average of `g` exceeds a positive height
-`t` lies in a Calderón–Zygmund cube of `g` at height `t`, provided `∫ g ^ p < ∞` for some `p ≥ 1`;
-the case `p = 1` is that of an integrable `g`. -/
+/-- In positive dimension, every dyadic cube on which the average of {lean}`g` exceeds a positive
+height {lean}`t` lies in a Calderón–Zygmund cube of {lean}`g` at height {lean}`t`, provided
+$`\int g^p < \infty` for some $`p \ge 1`; the case $`p = 1` is that of an integrable {lean}`g`. -/
 theorem exists_mem_calderonZygmundCubes_of_lt_setLAverage [Nonempty ι] {p : ℝ} (hp : 1 ≤ p)
     (hg : ∫⁻ x, g x ^ p ≠ ∞) (ht : t ≠ 0) {k : ℤ} {m : ι → ℤ}
     (h : t < ⨍⁻ x in dyadicCube k m, g x ∂volume) :
@@ -252,9 +264,10 @@ theorem exists_mem_calderonZygmundCubes_of_lt_setLAverage [Nonempty ι] {p : ℝ
   subst hm'
   exact le_of_not_gt fun hlt => (hmax j ⟨hkj₀.trans hj.le, hlt⟩).not_gt hj
 
-/-- The union of the Calderón–Zygmund cubes of `g` with `∫ g ^ p < ∞` for some `p ≥ 1` shrinks as
-the height grows: for `0 < t ≤ t'`, each cube at height `t'` has average above `t`, so it lies in a
-cube at height `t`. In dimension zero both unions are empty. -/
+/-- The union of the Calderón–Zygmund cubes of {lean}`g` with $`\int g^p < \infty` for some
+$`p \ge 1` shrinks as the height grows: for $`0 < t \le t'`, each cube at height {lean}`t'` has
+average above {lean}`t`, so it lies in a cube at height {lean}`t`. In dimension zero both unions are
+empty. -/
 theorem biUnion_calderonZygmundCubes_subset {p : ℝ} (hp : 1 ≤ p)
     (hg : ∫⁻ x, g x ^ p ≠ ∞) (ht : t ≠ 0) {t' : ℝ≥0∞} (htt' : t ≤ t') :
     ⋃ q ∈ calderonZygmundCubes g t', dyadicCube q.1 q.2 ⊆
@@ -271,8 +284,9 @@ theorem biUnion_calderonZygmundCubes_subset {p : ℝ} (hp : 1 ≤ p)
     (htt'.trans_lt (lt_setLAverage_of_mem_calderonZygmundCubes hp'))
   exact mem_biUnion hq (hsub hx)
 
-/-- In positive dimension, an a.e. measurable `g` with `∫ g ^ p < ∞` for some `p ≥ 1` is at most
-`t` almost everywhere off its Calderón–Zygmund cubes at a positive height `t`. -/
+/-- In positive dimension, an a.e. measurable {lean}`g` with $`\int g^p < \infty` for some
+$`p \ge 1` is at most {lean}`t` almost everywhere off its Calderón–Zygmund cubes at a positive
+height {lean}`t`. -/
 theorem ae_le_of_forall_notMem_calderonZygmundCubes [Nonempty ι] (hg : AEMeasurable g) {p : ℝ}
     (hp : 1 ≤ p) (hg' : ∫⁻ x, g x ^ p ≠ ∞) (ht : t ≠ 0) :
     ∀ᵐ x, (∀ q ∈ calderonZygmundCubes g t, x ∉ dyadicCube q.1 q.2) → g x ≤ t := by
@@ -293,8 +307,9 @@ theorem measurableSet_biUnion_calderonZygmundCubes (g : (ι → ℝ) → ℝ≥0
     MeasurableSet (⋃ q ∈ calderonZygmundCubes g t, dyadicCube q.1 q.2) :=
   MeasurableSet.biUnion (to_countable _) fun q _ => measurableSet_dyadicCube q.1 q.2
 
-/-- The **Calderón–Zygmund measure estimate**: `t` times the measure of the union of the
-Calderón–Zygmund cubes of `g` at height `t` is at most the integral of `g` over that union. -/
+/-- The *Calderón–Zygmund measure estimate*: {lean}`t` times the measure of the union of the
+Calderón–Zygmund cubes of {lean}`g` at height {lean}`t` is at most the integral of {lean}`g` over
+that union. -/
 theorem mul_volume_biUnion_calderonZygmundCubes_le :
     t * volume (⋃ q ∈ calderonZygmundCubes g t, dyadicCube q.1 q.2) ≤
       ∫⁻ x in ⋃ q ∈ calderonZygmundCubes g t, dyadicCube q.1 q.2, g x := by
@@ -306,8 +321,8 @@ theorem mul_volume_biUnion_calderonZygmundCubes_le :
   exact tsum_le_tsum fun q =>
     (mul_volume_lt_setLIntegral_of_mem_calderonZygmundCubes q.property).le
 
-/-- The concentric cubes of `c` times the side of the Calderón–Zygmund cubes, closed sup-norm
-balls about their centres, have total volume at most `cⁿ` times that of the Calderón–Zygmund
+/-- The concentric cubes of {lean}`c` times the side of the Calderón–Zygmund cubes, closed sup-norm
+balls about their centres, have total volume at most $`c^n` times that of the Calderón–Zygmund
 cubes. -/
 theorem volume_biUnion_closedBall_calderonZygmundCubes_le (c : ℝ) :
     volume (⋃ q ∈ calderonZygmundCubes g t,
@@ -324,8 +339,9 @@ theorem volume_biUnion_closedBall_calderonZygmundCubes_le (c : ℝ) :
         rw [ENNReal.tsum_mul_left, measure_biUnion (to_countable _)
           pairwiseDisjoint_calderonZygmundCubes fun q _ => measurableSet_dyadicCube q.1 q.2]
 
-/-- `t` times the measure of the union of the concentric cubes of `c` times the side of the
-Calderón–Zygmund cubes of `g` at height `t` is at most `cⁿ` times the integral of `g`. -/
+/-- {lean}`t` times the measure of the union of the concentric cubes of {lean}`c` times the side of
+the Calderón–Zygmund cubes of {lean}`g` at height {lean}`t` is at most $`c^n` times the integral of
+{lean}`g`. -/
 theorem mul_volume_biUnion_closedBall_calderonZygmundCubes_le (c : ℝ) :
     t * volume (⋃ q ∈ calderonZygmundCubes g t,
         Metric.closedBall (fun i => ((q.2 i : ℝ) + 2⁻¹) * 2 ^ q.1) (c * (2 ^ q.1 / 2))) ≤
@@ -346,8 +362,8 @@ section Decomposition
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : (ι → ℝ) → E} {t : ℝ≥0∞}
   {q : ℤ × (ι → ℤ)} {x : ι → ℝ}
 
-/-- The **bad part** of `f` on the dyadic cube `q`: `f` minus its average over the cube, on the
-cube, and `0` off it. -/
+/-- The *bad part* of {lean}`f` on the dyadic cube {lean}`q`: {lean}`f` minus its average over the
+cube, on the cube, and $`0` off it. -/
 noncomputable def calderonZygmundBad (f : (ι → ℝ) → E) (q : ℤ × (ι → ℤ)) : (ι → ℝ) → E :=
   (dyadicCube q.1 q.2).indicator fun x => f x - ⨍ y in dyadicCube q.1 q.2, f y ∂volume
 
@@ -361,22 +377,22 @@ theorem calderonZygmundBad_of_notMem (hx : x ∉ dyadicCube q.1 q.2) :
     calderonZygmundBad f q x = 0 :=
   indicator_of_notMem hx _
 
-/-- The **good part** of the Calderón–Zygmund decomposition of `f` at height `t`: `f` minus its
-bad parts on the Calderón–Zygmund cubes of `‖f‖ₑ` at height `t`. It is the average of `f` on each
-of these cubes (`TauCeti.calderonZygmundGood_of_mem`) and `f` off them
-(`TauCeti.calderonZygmundGood_of_forall_notMem`). -/
+/-- The *good part* of the Calderón–Zygmund decomposition of {lean}`f` at height {lean}`t`:
+{lean}`f` minus its bad parts on the Calderón–Zygmund cubes of $`\|f\|_e` at height {lean}`t`. It is
+the average of {lean}`f` on each of these cubes ({forward}`TauCeti.calderonZygmundGood_of_mem`) and
+{lean}`f` off them ({forward}`TauCeti.calderonZygmundGood_of_forall_notMem`). -/
 noncomputable def calderonZygmundGood (f : (ι → ℝ) → E) (t : ℝ≥0∞) : (ι → ℝ) → E :=
   fun x => f x - ∑' q : calderonZygmundCubes (‖f ·‖ₑ) t, calderonZygmundBad f q x
 
-/-- The **Calderón–Zygmund decomposition**: `f` is its good part plus the sum of its bad parts on
-the Calderón–Zygmund cubes. At each point at most one bad part is nonzero. -/
+/-- The *Calderón–Zygmund decomposition*: {lean}`f` is its good part plus the sum of its bad parts
+on the Calderón–Zygmund cubes. At each point at most one bad part is nonzero. -/
 theorem calderonZygmundGood_add_tsum_calderonZygmundBad (f : (ι → ℝ) → E) (t : ℝ≥0∞)
     (x : ι → ℝ) :
     calderonZygmundGood f t x +
       ∑' q : calderonZygmundCubes (‖f ·‖ₑ) t, calderonZygmundBad f q x = f x :=
   sub_add_cancel _ _
 
-/-- On a Calderón–Zygmund cube, the good part is the average of `f` over the cube. -/
+/-- On a Calderón–Zygmund cube, the good part is the average of {lean}`f` over the cube. -/
 theorem calderonZygmundGood_of_mem (hq : q ∈ calderonZygmundCubes (‖f ·‖ₑ) t)
     (hx : x ∈ dyadicCube q.1 q.2) :
     calderonZygmundGood f t x = ⨍ y in dyadicCube q.1 q.2, f y ∂volume := by
@@ -388,7 +404,7 @@ theorem calderonZygmundGood_of_mem (hq : q ∈ calderonZygmundCubes (‖f ·‖�
       fun h => hne (Subtype.ext h)) hx' hx
   rw [calderonZygmundGood, hsum, calderonZygmundBad_of_mem hx, sub_sub_cancel]
 
-/-- Off the Calderón–Zygmund cubes, the good part is `f`. -/
+/-- Off the Calderón–Zygmund cubes, the good part is {lean}`f`. -/
 theorem calderonZygmundGood_of_forall_notMem
     (hx : ∀ q ∈ calderonZygmundCubes (‖f ·‖ₑ) t, x ∉ dyadicCube q.1 q.2) :
     calderonZygmundGood f t x = f x := by
@@ -410,7 +426,7 @@ theorem integral_calderonZygmundBad (f : (ι → ℝ) → E) (q : ℤ × (ι →
   rw [calderonZygmundBad, integral_indicator (measurableSet_dyadicCube q.1 q.2)]
   exact setAverage_sub_setAverage (volume_dyadicCube_ne_top q.1 q.2) f
 
-/-- Each bad part has `L¹` norm at most twice the integral of `‖f‖` over its cube. -/
+/-- Each bad part has $`L^1` norm at most twice the integral of $`\|f\|` over its cube. -/
 theorem lintegral_enorm_calderonZygmundBad_le (f : (ι → ℝ) → E) (q : ℤ × (ι → ℤ)) :
     ∫⁻ x, ‖calderonZygmundBad f q x‖ₑ ≤ 2 * ∫⁻ x in dyadicCube q.1 q.2, ‖f x‖ₑ := by
   simp_rw [calderonZygmundBad, eNorm_indicator_eq_indicator_eNorm]
@@ -426,8 +442,8 @@ theorem lintegral_enorm_calderonZygmundBad_le (f : (ι → ℝ) → E) (q : ℤ 
         gcongr
         exact measure_mul_enorm_setAverage_le _ _ _
 
-/-- In positive dimension, the good part of an integrable `f` at a positive height `t` is bounded
-by `2ⁿ t` almost everywhere. -/
+/-- In positive dimension, the good part of an integrable {lean}`f` at a positive height {lean}`t`
+is bounded by $`2^n t` almost everywhere. -/
 theorem ae_enorm_calderonZygmundGood_le [Nonempty ι] (hf : Integrable f) (ht : t ≠ 0) :
     ∀ᵐ x, ‖calderonZygmundGood f t x‖ₑ ≤ 2 ^ Fintype.card ι * t := by
   filter_upwards [ae_le_of_forall_notMem_calderonZygmundCubes hf.1.eNorm le_rfl
@@ -441,7 +457,7 @@ theorem ae_enorm_calderonZygmundGood_le [Nonempty ι] (hf : Integrable f) (ht : 
     rw [calderonZygmundGood_of_forall_notMem hmem]
     exact (hx hmem).trans (le_mul_of_one_le_left' (one_le_pow₀ one_le_two))
 
-/-- The good part has `L¹` norm at most that of `f`. -/
+/-- The good part has $`L^1` norm at most that of {lean}`f`. -/
 theorem lintegral_enorm_calderonZygmundGood_le (f : (ι → ℝ) → E) (t : ℝ≥0∞) :
     ∫⁻ x, ‖calderonZygmundGood f t x‖ₑ ≤ ∫⁻ x, ‖f x‖ₑ := by
   set Ω := ⋃ q ∈ calderonZygmundCubes (‖f ·‖ₑ) t, dyadicCube q.1 q.2
@@ -460,8 +476,9 @@ theorem lintegral_enorm_calderonZygmundGood_le (f : (ι → ℝ) → E) (t : ℝ
   · refine (setLIntegral_congr_fun hΩ.compl fun x hx => ?_).le
     rw [calderonZygmundGood_of_forall_notMem fun q hq hxq => hx (mem_biUnion hq hxq)]
 
-/-- The good part of an almost everywhere strongly measurable `f` is almost everywhere strongly
-measurable: it is constant on each Calderón–Zygmund cube and equal to `f` off them. -/
+/-- The good part of an almost everywhere strongly measurable {lean}`f` is almost everywhere
+strongly measurable: it is constant on each Calderón–Zygmund cube and equal to {lean}`f` off them.
+-/
 theorem aestronglyMeasurable_calderonZygmundGood (hf : AEStronglyMeasurable f) (t : ℝ≥0∞) :
     AEStronglyMeasurable (calderonZygmundGood f t) := by
   set Ω := ⋃ q ∈ calderonZygmundCubes (‖f ·‖ₑ) t, dyadicCube q.1 q.2
@@ -477,13 +494,13 @@ theorem aestronglyMeasurable_calderonZygmundGood (hf : AEStronglyMeasurable f) (
     filter_upwards [ae_restrict_mem hΩ.compl] with x hx
     rw [calderonZygmundGood_of_forall_notMem fun q hq hxq => hx (mem_biUnion hq hxq)]
 
-/-- The good part of an integrable `f` is integrable. -/
+/-- The good part of an integrable {lean}`f` is integrable. -/
 theorem integrable_calderonZygmundGood (hf : Integrable f) (t : ℝ≥0∞) :
     Integrable (calderonZygmundGood f t) :=
   ⟨aestronglyMeasurable_calderonZygmundGood hf.1 t, hasFiniteIntegral_iff_eNorm.2 <|
     (lintegral_enorm_calderonZygmundGood_le f t).trans_lt (hasFiniteIntegral_iff_eNorm.1 hf.2)⟩
 
-/-- The bad parts of a function in `Lᵖ` are in `Lᵖ`. -/
+/-- The bad parts of a function in $`L^p` are in $`L^p`. -/
 theorem memLp_calderonZygmundBad {p : ℝ≥0∞} (hf : MemLp f p) (q : ℤ × (ι → ℤ)) :
     MemLp (calderonZygmundBad f q) p := by
   have : IsFiniteMeasure (volume.restrict (dyadicCube q.1 q.2)) :=
@@ -492,9 +509,9 @@ theorem memLp_calderonZygmundBad {p : ℝ≥0∞} (hf : MemLp f p) (q : ℤ × (
     memLp_indicator_iff_restrict (measurableSet_dyadicCube q.1 q.2).nullMeasurableSet]
   exact hf.restrict _ |>.sub (memLp_const _)
 
-/-- In positive dimension, the square of the `L²` norm of the good part of an integrable `f` at a
-positive height `t` is at most `2ⁿ t ‖f‖₁`: the good part is bounded by `2ⁿ t` and has `L¹` norm at
-most `‖f‖₁`. -/
+/-- In positive dimension, the square of the $`L^2` norm of the good part of an integrable {lean}`f`
+at a positive height {lean}`t` is at most $`2^n t \|f\|_1`: the good part is bounded by $`2^n t` and
+has $`L^1` norm at most $`\|f\|_1`. -/
 theorem sq_eLpNorm_calderonZygmundGood_le [Nonempty ι] (hf : Integrable f) (ht : t ≠ 0) :
     eLpNorm (calderonZygmundGood f t) 2 volume ^ 2 ≤
       2 ^ Fintype.card ι * t * ∫⁻ x, ‖f x‖ₑ := by
@@ -511,7 +528,7 @@ theorem sq_eLpNorm_calderonZygmundGood_le [Nonempty ι] (hf : Integrable f) (ht 
     _ ≤ 2 ^ Fintype.card ι * t * ∫⁻ x, ‖f x‖ₑ :=
         mul_le_mul_right (lintegral_enorm_calderonZygmundGood_le f t) _
 
-/-- The good part of an integrable `f` at a finite positive height is in `L²`. -/
+/-- The good part of an integrable {lean}`f` at a finite positive height is in $`L^2`. -/
 theorem memLp_two_calderonZygmundGood (hf : Integrable f) (ht : t ≠ 0)
     (ht' : t ≠ ∞) : MemLp (calderonZygmundGood f t) 2 := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -537,8 +554,8 @@ theorem subsingleton_support_calderonZygmundBad (f : (ι → ℝ) → E) (t : �
   exact Set.disjoint_left.1 (pairwiseDisjoint_calderonZygmundCubes q.property q'.property
     fun h => hne (Subtype.ext h)) (hmem hq) (hmem hq')
 
-/-- If `f` and its good part at height `t` are in `Lᵖ` for a finite `p ≥ 1`, then the bad parts sum
-in `Lᵖ` to `f` minus the good part. -/
+/-- If {lean}`f` and its good part at height {lean}`t` are in $`L^p` for a finite $`p \ge 1`, then
+the bad parts sum in $`L^p` to {lean}`f` minus the good part. -/
 theorem hasSum_toLp_calderonZygmundBad {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hf : MemLp f p)
     (hg : MemLp (calderonZygmundGood f t) p) :
     HasSum (fun q : calderonZygmundCubes (‖f ·‖ₑ) t => (memLp_calderonZygmundBad hf q.val).toLp _)

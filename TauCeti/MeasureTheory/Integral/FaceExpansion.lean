@@ -14,39 +14,42 @@ import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Affine
 import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face expansion of a function on a box
 
-Let `D ∅` be a function on a box `[a, b]` in `ι → ℝ` and, for each set `A` of coordinates,
-let `D A` be its mixed partial derivative in the coordinates of `A`. Applying the fundamental
-theorem of calculus once in every coordinate writes the value of `D ∅` at a point `ξ` of the
-box as a sum over `A` of the integral of `D A` over the face of the box through the lower
-corner `a` spanned by the coordinates in `A`, cut off at `ξ`:
-```text
+Let $`D \emptyset` be a function on a box $`[a, b]` in $`\iota \to \mathbb{R}` and, for each set
+$`A` of coordinates, let $`D A` be its mixed partial derivative in the coordinates of $`A`. Applying
+the fundamental theorem of calculus once in every coordinate writes the value of $`D \emptyset` at a
+point $`\xi` of the box as a sum over $`A` of the integral of $`D A` over the face of the box
+through the lower corner $`a` spanned by the coordinates in $`A`, cut off at $`\xi`:
+```
 D ∅ ξ = ∑ A, (∏ i ∈ A, (b i - a i)) •
   ∫ t ∈ [0, 1]^ι, 1{a i + (b i - a i) t i ≤ ξ i for i ∈ A} D A (face point of t).
 ```
-The faces are parametrized by the unit cube, so the point `ξ` enters only through the
+The faces are parametrized by the unit cube, so the point $`\xi` enters only through the
 cut-off. For a symbol on a frequency cube this writes the localized symbol as an integral of
 rectangular indicators weighted by its mixed derivatives, which is how mixed-derivative
 (Mihlin) conditions are turned into multiplier bounds through rectangular projections.
 
-The derivatives need only be strongly measurable (on `ι → ℝ`) and bounded on the box. The
-fundamental theorem of calculus is assumed along coordinate segments in the box, so the
+The derivatives need only be strongly measurable (on $`\iota \to \mathbb{R}`) and bounded on the
+box. The fundamental theorem of calculus is assumed along coordinate segments in the box, so the
 derivatives may jump across coordinate hyperplanes.
 
 ## Main statements
 
-* `TauCeti.eq_sum_smul_setIntegral_Icc_of_eq_add_intervalIntegral`: the face expansion, with
-  the derivatives related by the fundamental theorem of calculus along coordinate segments.
-* `TauCeti.eq_sum_smul_setIntegral_Icc_of_hasDerivAt`: the same expansion when each `D A` is
-  continuous along coordinate segments in a coordinate `i ∉ A` and has derivative
-  `D (insert i A)` there off a countable set.
+* {forward}`TauCeti.eq_sum_smul_setIntegral_Icc_of_eq_add_intervalIntegral`: the face expansion,
+  with the derivatives related by the fundamental theorem of calculus along coordinate segments.
+* {forward}`TauCeti.eq_sum_smul_setIntegral_Icc_of_hasDerivAt`: the same expansion when each $`D A`
+  is continuous along coordinate segments in a coordinate $`i \notin A` and has derivative
+  $`D(\operatorname{insert}(i, A))` there off a countable set.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.5, the representation of a symbol on a cube used for the
   multidimensional Mihlin multiplier theorem.
 -/
@@ -60,12 +63,13 @@ namespace TauCeti
 variable {E ι : Type*} [NormedAddCommGroup E] [DecidableEq ι]
   {a b ξ : ι → ℝ} {D : Finset ι → (ι → ℝ) → E}
 
-/-- The point of the box `[a, b]` with coordinates `a i + (b i - a i) * t i` in `A`, the
-lower corner `a i` in `S \ A`, and `ξ i` outside `S ∪ A`. -/
+/-- The point of the box $`[a, b]` with coordinates $`a(i) + (b(i) - a(i)) \cdot t(i)` in {lean}`A`,
+the lower corner $`a(i)` in {lean}`S \ A`, and $`\xi i` outside $`S \cup A`. -/
 private noncomputable def facePoint (a b ξ : ι → ℝ) (S A : Finset ι) (t : ι → ℝ) : ι → ℝ :=
   A.piecewise (fun i ↦ a i + (b i - a i) * t i) (S.piecewise a ξ)
 
-/-- The integrand of the face term for `A` once the coordinates in `S` have been expanded. -/
+/-- The integrand of the face term for {lean}`A` once the coordinates in {lean}`S` have been
+expanded. -/
 private noncomputable def faceIntegrand (D : Finset ι → (ι → ℝ) → E) (a b ξ : ι → ℝ)
     (S A : Finset ι) (t : ι → ℝ) : E :=
   if ∀ i ∈ A, a i + (b i - a i) * t i ≤ ξ i then D A (facePoint a b ξ S A t) else 0
@@ -121,7 +125,8 @@ private theorem facePoint_insert_insert_update {S A : Finset ι} {j : ι} (t : �
     simp [facePoint]
   · by_cases hA : i ∈ A <;> simp [facePoint, hA, hij, Finset.piecewise_insert]
 
-/-- Along a new coordinate `j`, the cut-off for `insert j A` splits off the cut-off for `A`. -/
+/-- Along a new coordinate {lean}`j`, the cut-off for {lean}`insert j A` splits off the cut-off for
+{lean}`A`. -/
 private theorem faceIntegrand_insert_insert_update {S A : Finset ι} {j : ι} (hjA : j ∉ A)
     (t : ι → ℝ) (s : ℝ) :
     faceIntegrand D a b ξ (insert j S) (insert j A) (update t j s) =
@@ -154,10 +159,10 @@ private theorem integrable_faceIntegrand (hξ : ξ ∈ Icc a b)
 
 variable [NormedSpace ℝ E]
 
-/-- One coordinate step of the expansion: the fundamental theorem of calculus in the
-coordinate `j` splits a face term into the term on the lower face `a j` and the term with
-`j` added to the differentiated coordinates. The new integration variable is the coordinate
-`j` of the unit cube, which the face term for `A` does not use. -/
+/-- One coordinate step of the expansion: the fundamental theorem of calculus in the coordinate
+{lean}`j` splits a face term into the term on the lower face {lean}`a j` and the term with {lean}`j`
+added to the differentiated coordinates. The new integration variable is the coordinate {lean}`j` of
+the unit cube, which the face term for {lean}`A` does not use. -/
 private theorem integral_faceIntegrand_eq_add (hξ : ξ ∈ Icc a b)
     (hD : ∀ A, StronglyMeasurable (D A)) (hbdd : ∀ A, ∃ M, ∀ x ∈ Icc a b, ‖D A x‖ ≤ M)
     (hFTC : ∀ A i, i ∉ A → ∀ x ∈ Icc a b,
@@ -198,7 +203,7 @@ private theorem integral_faceIntegrand_eq_add (hξ : ξ ∈ Icc a b)
 
 variable [CompleteSpace E]
 
-/-- The expansion after the coordinates in `S` have been processed. -/
+/-- The expansion after the coordinates in {lean}`S` have been processed. -/
 private theorem eq_sum_powerset_integral_faceIntegrand (hξ : ξ ∈ Icc a b)
     (hD : ∀ A, StronglyMeasurable (D A)) (hbdd : ∀ A, ∃ M, ∀ x ∈ Icc a b, ‖D A x‖ ≤ M)
     (hFTC : ∀ A i, i ∉ A → ∀ x ∈ Icc a b,
@@ -215,19 +220,20 @@ private theorem eq_sum_powerset_integral_faceIntegrand (hξ : ξ ∈ Icc a b)
     rw [integral_faceIntegrand_eq_add hξ hD hbdd hFTC hjS hjA, smul_add,
       Finset.prod_insert hjA, smul_smul, mul_comm (b j - a j)]
 
-/-- **Face expansion of a function on a box.** Let `ξ` lie in the box `[a, b]` of `ι → ℝ`,
-and let `D A` play the role of the mixed partial derivative of `D ∅` in the coordinates of
-`A`: in each coordinate `i ∉ A`, `D A` is its value on the lower face `x i = a i` plus the
-integral of `D (insert i A)` along the `i`-th coordinate (`hFTC`). Then `D ∅ ξ` is the sum
-over all coordinate sets `A` of the integrals of `D A` over the face of the box through the
-lower corner `a` spanned by the coordinates in `A`, cut off at `ξ`.
+/-- *Face expansion of a function on a box.* Let {lean}`ξ` lie in the box $`[a, b]` of
+$`\iota \to \mathbb{R}`, and let $`D A` play the role of the mixed partial derivative of
+$`D \emptyset` in the coordinates of $`A`: in each coordinate $`i \notin A`, $`D A` is its value on
+the lower face $`x(i) = a(i)` plus the integral of $`D(\operatorname{insert}(i, A))` along the
+$`i`-th coordinate ({lean}`hFTC`). Then $`D \emptyset \xi` is the sum over all coordinate sets $`A`
+of the integrals of $`D A` over the face of the box through the lower corner {lean}`a` spanned by
+the coordinates in $`A`, cut off at {lean}`ξ`.
 
 Each face is parametrized by the unit cube: its points have the coordinates
-`a i + (b i - a i) * t i` for `i ∈ A` and `a i` otherwise, the coordinates of `t` outside `A`
-are integrated out, and `ξ` enters only through the cut-off `a i + (b i - a i) * t i ≤ ξ i`
-for `i ∈ A`. The derivatives need only be strongly measurable and bounded on the box, and
-`hFTC` is only assumed along coordinate segments in the box, so they may jump across coordinate
-hyperplanes. -/
+$`a(i) + (b(i) - a(i)) \cdot t(i)` for $`i \in A` and $`a(i)` otherwise, the coordinates of $`t`
+outside $`A` are integrated out, and {lean}`ξ` enters only through the cut-off
+$`a(i) + (b(i) - a(i)) \cdot t(i) \le \xi(i)` for $`i \in A`. The derivatives need only be strongly
+measurable and bounded on the box, and {lean}`hFTC` is only assumed along coordinate segments in the
+box, so they may jump across coordinate hyperplanes. -/
 theorem eq_sum_smul_setIntegral_Icc_of_eq_add_intervalIntegral (hξ : ξ ∈ Icc a b)
     (hD : ∀ A, StronglyMeasurable (D A)) (hbdd : ∀ A, ∃ M, ∀ x ∈ Icc a b, ‖D A x‖ ≤ M)
     (hFTC : ∀ A i, i ∉ A → ∀ x ∈ Icc a b,
@@ -238,10 +244,10 @@ theorem eq_sum_smul_setIntegral_Icc_of_eq_add_intervalIntegral (hξ : ξ ∈ Icc
   rw [eq_sum_powerset_integral_faceIntegrand hξ hD hbdd hFTC Finset.univ, Finset.powerset_univ]
   simp only [faceIntegrand, facePoint, Finset.piecewise_univ]
 
-/-- **Face expansion of a piecewise differentiable function on a box.** The form of
-`TauCeti.eq_sum_smul_setIntegral_Icc_of_eq_add_intervalIntegral` in which, along every
-coordinate segment of the box in a coordinate `i ∉ A`, `D A` is continuous and has derivative
-`D (insert i A)` off a countable set of points, which may depend on the segment. -/
+/-- *Face expansion of a piecewise differentiable function on a box.* The form of
+{name}`TauCeti.eq_sum_smul_setIntegral_Icc_of_eq_add_intervalIntegral` in which, along every
+coordinate segment of the box in a coordinate $`i \notin A`, $`D A` is continuous and has derivative
+$`D(\operatorname{insert}(i, A))` off a countable set of points, which may depend on the segment. -/
 theorem eq_sum_smul_setIntegral_Icc_of_hasDerivAt (hξ : ξ ∈ Icc a b)
     (hD : ∀ A, StronglyMeasurable (D A)) (hbdd : ∀ A, ∃ M, ∀ x ∈ Icc a b, ‖D A x‖ ≤ M)
     (hcont : ∀ A i, i ∉ A → ∀ x ∈ Icc a b,

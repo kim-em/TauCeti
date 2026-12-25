@@ -8,15 +8,19 @@ module
 public import Mathlib.GroupTheory.Commensurable
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental domains for subgroups by coset tiling
 
-If `s` is a fundamental domain for a group `G` acting on `α`, a subgroup `H ≤ G` with
-countable coset space has the `[G : H]`-fold tiling `⋃ q : G ⧸ H, (q.out)⁻¹ • s` as a
+If $`s` is a fundamental domain for a group $`G` acting on $`\alpha`, a subgroup $`H \le G` with
+countable coset space has the $`[G : H]`-fold tiling
+$`\bigcup_{q \in G / H} \operatorname{out}(q)^{-1} \cdot s` as a
 fundamental domain. This is how a fundamental domain for a finite-index subgroup (a
 congruence subgroup, say) is manufactured from a fundamental domain of the ambient group;
-countability of `G ⧸ H` — automatic at finite index — is what makes the tiling a countable
+countability of $`G / H` — automatic at finite index — is what makes the tiling a countable
 union.
 
 In the other direction, a set whose translates tile the space with disjoint interiors, overlapping
@@ -24,61 +28,71 @@ only along a null frontier, is itself a fundamental domain.
 
 ## Main results
 
-* `MeasureTheory.IsFundamentalDomain.iUnion_smul_of_transversal`: for any family `r : ι → G`
-  with `i ↦ ⟦(r i)⁻¹⟧` bijective onto `G ⧸ H`, the tiling `⋃ i, r i • s` is an
-  `H`-fundamental domain.
-* `MeasureTheory.IsFundamentalDomain.subgroup_iUnion_out_inv_smul`: the special case of the
-  canonical representatives, `⋃ q : G ⧸ H, (q.out)⁻¹ • s`.
-* `MeasureTheory.IsFundamentalDomain.smul_of_eq_conjAct_pointwise_smul`: an `H₁`-fundamental domain
-  translates to a `g H₁ g⁻¹`-fundamental domain under `g`.
-* `MeasureTheory.isFundamentalDomain_subgroupOf_iff`: a fundamental domain for `H.subgroupOf K`
-  is the same as one for `H ⊓ K`, the two subgroups being the same elements acting the same way.
-* `MeasureTheory.IsFundamentalDomain.iUnion_mul_smul_of_transversal`: the **double-coset
-  tiling**, at an arbitrary transversal — for any `r : ι → Γ₂` with `i ↦ ⟦(r i)⁻¹⟧` bijective
-  onto `Γ₂ ⧸ (δ⁻¹Γ₁δ ⊓ Γ₂)`, the translates `⋃ i, (δ · r i) • s` tile a fundamental domain for
-  `Γ₁ ⊓ δΓ₂δ⁻¹`.
-* `MeasureTheory.IsFundamentalDomain.iUnion_mul_out_inv_smul`: the same at the canonical
-  `Quotient.out` representatives, `⋃ᵥ (δ σᵥ⁻¹) • s` over `Γ₂ ⧸ (δ⁻¹Γ₁δ ⊓ Γ₂)`. A Hecke operator
-  supplies its own representatives rather than `Quotient.out`'s, so it is the transversal form
-  above that applies there.
-* `MeasureTheory.IsFundamentalDomain.aedisjoint_smul_of_inv_mul_mem`: translates `g₁ • D`,
-  `g₂ • D` of an `H`-fundamental domain are a.e. disjoint whenever `g₁ ≠ g₂` and
-  `g₁⁻¹ * g₂ ∈ H` (needing only quasi-measure-preservation of the one translation).
-* `MeasureTheory.IsFundamentalDomain.of_disjoint_smul_interior`: a null-measurable set with null
-  translated frontiers, whose translates cover almost everything and have pairwise disjoint
-  interiors, is a fundamental domain. This is how a closed tile of a tessellation, such
+* {forward}`MeasureTheory.IsFundamentalDomain.iUnion_smul_of_transversal`: for any family
+  $`r : \iota \to G` with $`i \mapsto [r(i)^{-1}]` bijective onto $`G / H`, the tiling
+  $`\bigcup_i r(i) \cdot s` is an $`H`-fundamental domain.
+* {forward}`MeasureTheory.IsFundamentalDomain.subgroup_iUnion_out_inv_smul`: the special case of
+  the canonical representatives, $`\bigcup_{q \in G / H} \operatorname{out}(q)^{-1} \cdot s`.
+* {forward}`MeasureTheory.IsFundamentalDomain.smul_of_eq_conjAct_pointwise_smul`: an
+  $`H_1`-fundamental domain translates to a $`g H_1 g^{-1}`-fundamental domain under $`g`.
+* {forward}`MeasureTheory.isFundamentalDomain_subgroupOf_iff`: a fundamental domain for $`H` as
+  a subgroup of $`K` ({name}`Subgroup.subgroupOf`) is the same as one for $`H \sqcap K`, the two
+  subgroups being the same elements acting the same way.
+* {forward}`MeasureTheory.IsFundamentalDomain.iUnion_mul_smul_of_transversal`: the *double-coset
+  tiling*, at an arbitrary transversal — for any $`r : \iota \to \Gamma_2` with
+  $`i \mapsto [r(i)^{-1}]` bijective onto $`\Gamma_2 / (\delta^{-1}\Gamma_1\delta \sqcap \Gamma_2)`,
+  the translates $`\bigcup_i (\delta \cdot r(i)) \cdot s` tile a fundamental domain for
+  $`\Gamma_1 \sqcap \delta\Gamma_2\delta^{-1}`.
+* {forward}`MeasureTheory.IsFundamentalDomain.iUnion_mul_out_inv_smul`: the same at the canonical
+  {name}`Quotient.out` representatives, $`\bigcup_v (\delta \sigma_v^{-1}) \cdot s` over
+  $`\Gamma_2 / (\delta^{-1}\Gamma_1\delta \sqcap \Gamma_2)`. A Hecke operator supplies its own
+  representatives rather than {name}`Quotient.out`'s, so it is the transversal form above that
+  applies there.
+* {forward}`MeasureTheory.IsFundamentalDomain.aedisjoint_smul_of_inv_mul_mem`: translates
+  $`g_1 \cdot D`, $`g_2 \cdot D` of an $`H`-fundamental domain are a.e. disjoint whenever
+  $`g_1 \ne g_2` and $`g_1^{-1} g_2 \in H` (needing only quasi-measure-preservation of the one
+  translation).
+* {forward}`MeasureTheory.IsFundamentalDomain.of_disjoint_smul_interior`: a null-measurable set
+  with null translated frontiers, whose translates cover almost everything and have pairwise
+  disjoint interiors, is a fundamental domain. This is how a closed tile of a tessellation, such
   as a fundamental polygon, becomes a measurable fundamental domain.
-* `MeasureTheory.IsFundamentalDomain.of_existsUnique_div`,
-  `MeasureTheory.IsAddFundamentalDomain.of_existsUnique_sub`: in a commutative group, a
-  null-measurable set meeting each coset of the subgroup swept out by a map `φ` exactly once, in
-  the form `a / φ x` (`a - φ x`), is a fundamental domain.
-* `MeasureTheory.IsFundamentalDomain.congr_set`: a set a.e. equal to a fundamental domain is one.
-* `MeasureTheory.IsFundamentalDomain.measure_le_of_aedisjoint_smul`: a set a.e. disjoint from its
-  nonidentity translates has measure at most that of a fundamental domain.
-* `MeasureTheory.IsFundamentalDomain.setLIntegral_le_of_pairwise_aedisjoint`: the integral of an
-  invariant weight over a set with pairwise a.e. disjoint translates is at most its integral over
-  a fundamental domain.
-* `MeasureTheory.IsFundamentalDomain.measure_le_of_subset_iUnion_smul`: a fundamental domain has
-  measure at most that of any set whose translates cover it.
-* `MeasureTheory.covolume_pos`, `MeasureTheory.covolume_conjAct_smul`,
-  `MeasureTheory.covolume_eq_card_mul_covolume`: for an invariant measure the covolume is
+* {forward}`MeasureTheory.IsFundamentalDomain.of_existsUnique_div`,
+  {forward}`MeasureTheory.IsAddFundamentalDomain.of_existsUnique_sub`: in a commutative group, a
+  null-measurable set meeting each coset of the subgroup swept out by a map $`\varphi` exactly
+  once, in the form $`a / \varphi(x)` ($`a - \varphi(x)`), is a fundamental domain.
+* {forward}`MeasureTheory.IsFundamentalDomain.congr_set`: a set a.e. equal to a fundamental domain
+  is one.
+* {forward}`MeasureTheory.IsFundamentalDomain.measure_le_of_aedisjoint_smul`: a set a.e. disjoint
+  from its nonidentity translates has measure at most that of a fundamental domain.
+* {forward}`MeasureTheory.IsFundamentalDomain.setLIntegral_le_of_pairwise_aedisjoint`: the
+  integral of an invariant weight over a set with pairwise a.e. disjoint translates is at most its
+  integral over a fundamental domain.
+* {forward}`MeasureTheory.IsFundamentalDomain.measure_le_of_subset_iUnion_smul`: a fundamental
+  domain has measure at most that of any set whose translates cover it.
+* {forward}`MeasureTheory.covolume_pos`, {forward}`MeasureTheory.covolume_conjAct_smul`,
+  {forward}`MeasureTheory.covolume_eq_card_mul_covolume`: for an invariant measure the covolume is
   positive, invariant under conjugation, and multiplied by the index on passing to a subgroup.
-* `MeasureTheory.covolume_eq_index_mul_covolume`: the same multiplicativity at finite index, with
-  the index as a natural number.
-* `MeasureTheory.covolume_le_covolume_of_le`: passing to a subgroup does not decrease the covolume.
-* `MeasureTheory.covolume_ne_top_iff_of_le`: a subgroup has finite covolume exactly when the
-  larger group does and the index is finite.
-* `Subgroup.Commensurable.relIndex_mul_covolume_eq`: commensurable subgroups `Γ`, `Δ` have
-  `[Γ : Γ ∩ Δ] · covol Γ = [Δ : Γ ∩ Δ] · covol Δ`, both sides being the covolume of `Γ ∩ Δ`.
-* `Subgroup.Commensurable.exists_rat_covolume_toReal_eq_mul`: so the real covolumes of
+* {forward}`MeasureTheory.covolume_eq_index_mul_covolume`: the same multiplicativity at finite
+  index, with the index as a natural number.
+* {forward}`MeasureTheory.covolume_le_covolume_of_le`: passing to a subgroup does not decrease the
+  covolume.
+* {forward}`MeasureTheory.covolume_ne_top_iff_of_le`: a subgroup has finite covolume exactly when
+  the larger group does and the index is finite.
+* {forward}`Subgroup.Commensurable.relIndex_mul_covolume_eq`: commensurable subgroups
+  $`\Gamma`, $`\Delta` have
+  $`[\Gamma : \Gamma \cap \Delta] \cdot \operatorname{covol}(\Gamma) = [\Delta : \Gamma \cap \Delta] \cdot \operatorname{covol}(\Delta)`,
+  both sides being the covolume of $`\Gamma \cap \Delta`.
+* {forward}`Subgroup.Commensurable.exists_rat_covolume_toReal_eq_mul`: so the real covolumes of
   commensurable subgroups are in positive rational ratio.
-* `MeasureTheory.covolume_smul_measure`: for an invariant measure, scaling the measure by `c`
-  scales the covolume by `c`.
+* {forward}`MeasureTheory.covolume_smul_measure`: for an invariant measure, scaling the measure by
+  $`c` scales the covolume by $`c`.
 
-Ported from the
-[AINTLIB `LeanModularForms` project](https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms),
-`projects/LeanModularForms/Modularforms/PeterssonLevelN.lean` (measure-theory section), as a
-prerequisite for fundamental domains of congruence subgroups.
+Ported from the [AINTLIB project LeanModularForms][AINTLIB-LeanModularForms],
+[projects/LeanModularForms/Modularforms/PeterssonLevelN.lean][AINTLIB-PeterssonLevelN]
+(measure-theory section), as a prerequisite for fundamental domains of congruence subgroups.
+
+[AINTLIB-LeanModularForms]: https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms
+[AINTLIB-PeterssonLevelN]: https://github.com/CBirkbeck/AINTLIB/blob/main/projects/LeanModularForms/Modularforms/PeterssonLevelN.lean
 -/
 
 public section
@@ -89,23 +103,25 @@ open Measure Set
 
 open scoped ENNReal Pointwise
 
-/-- **Transversal coset tiling of a fundamental domain.** If `s` is a fundamental domain
-for a group `G` acting on `α`, `H ≤ G` a subgroup, and `r : ι → G` a family such that
-`i ↦ ⟦(r i)⁻¹⟧` enumerates the left cosets `G ⧸ H` bijectively, then `⋃ i, r i • s` is a
-fundamental domain for the restricted `H`-action. The inverses make `r` a *right*
-transversal: each `x ∈ G` factors as `h * r i` with `h ∈ H` for exactly one `i`.
+/-- *Transversal coset tiling of a fundamental domain.* If {lean}`s` is a fundamental domain for a
+group {lean}`G` acting on {lean}`α`, $`H \le G` a subgroup, and $`r : \iota \to G` a family such
+that $`i \mapsto [r(i)^{-1}]` enumerates the left cosets $`G / H` bijectively, then
+{lean}`⋃ i, r i • s` is a fundamental domain for the restricted {lean}`H`-action. The inverses make
+{lean}`r` a _right_ transversal: each $`x \in G` factors as $`h \cdot r(i)` with $`h \in H` for
+exactly one $`i`.
 
-The index type must be countable (`[Countable ι]`), so that the tiling is a countable union.
-Beyond that, the *only* measure-theoretic hypothesis is null-measurability of the individual
-translates `r i • s`: measurability and invariance of the whole ambient action are not needed.
-`subgroup_iUnion_out_inv_smul` is the convenience form that supplies `hnull` from
-`[MeasurableConstSMul G α]` and `[SMulInvariantMeasure G α μ]`. -/
-@[to_additive /-- **Transversal coset tiling of a fundamental domain.** If `s` is a fundamental
-domain for an additive group `G` acting on `α`, `H ≤ G` a subgroup, and `r : ι → G` a family
-over a **countable** index type (`[Countable ι]`) such that `i ↦ ⟦-(r i)⟧` enumerates the
-cosets `G ⧸ H` bijectively, then `⋃ i, r i +ᵥ s` is a fundamental domain for the restricted
-`H`-action. Beyond countability the only measure-theoretic hypothesis is null-measurability
-of the individual translates `r i +ᵥ s`. -/]
+The index type must be countable ({lean}`[Countable ι]`), so that the tiling is a countable union.
+Beyond that, the _only_ measure-theoretic hypothesis is null-measurability of the individual
+translates $`r i \cdot s`: measurability and invariance of the whole ambient action are not needed.
+{forward (full := MeasureTheory.IsFundamentalDomain.subgroup_iUnion_out_inv_smul)}`subgroup_iUnion_out_inv_smul`
+is the convenience form that supplies {lean}`hnull` from {lean}`[MeasurableConstSMul G α]` and
+{lean}`[SMulInvariantMeasure G α μ]`. -/
+@[to_additive /-- *Transversal coset tiling of a fundamental domain.* If {lean}`s` is a fundamental
+domain for an additive group {lean}`G` acting on {lean}`α`, $`H \le G` a subgroup, and
+$`r : \iota \to G` a family over a *countable* index type ({lean}`[Countable ι]`) such that
+$`i \mapsto [-r(i)]` enumerates the cosets $`G / H` bijectively, then {lean}`⋃ i, r i +ᵥ s` is a
+fundamental domain for the restricted {lean}`H`-action. Beyond countability the only
+measure-theoretic hypothesis is null-measurability of the individual translates $`r(i) +_v s`. -/]
 theorem IsFundamentalDomain.iUnion_smul_of_transversal
     {G α ι : Type*} [Group G] [MeasurableSpace α] [MulAction G α] [Countable ι]
     {μ : Measure α}
@@ -131,18 +147,18 @@ theorem IsFundamentalDomain.iUnion_smul_of_transversal
       simpa [hji] using H.mul_mem (H.inv_mem h₁.property) h₂.property
     exact Subtype.ext (mul_right_cancel heq)
 
-/-- **Subgroup coset tiling of a fundamental domain.** If `s` is a fundamental
-domain for a group `G` acting on `α`, then for any subgroup `H ≤ G`, the union of
-`[G : H]`-many translates `(q.out)⁻¹ • s` (for `q ∈ G ⧸ H`) is a fundamental
-domain for the restricted `H`-action on `α`: the inverses `(q.out)⁻¹` of the canonical
-representatives form the right transversal. The coset space must be countable
-(`[Countable (G ⧸ H)]`) — in particular this covers every finite-index subgroup. This is
-`IsFundamentalDomain.iUnion_smul_of_transversal` at `r q = (q.out)⁻¹`. -/
-@[to_additive /-- **Subgroup coset tiling of a fundamental domain.** If `s` is a fundamental
-domain for an additive group `G` acting on `α`, then for any subgroup `H ≤ G` whose coset
-space is **countable** (`[Countable (G ⧸ H)]`, automatic at finite index), the union of the
-translates `-q.out +ᵥ s` (for `q ∈ G ⧸ H`) is a fundamental domain for the restricted
-`H`-action on `α`. -/]
+/-- *Subgroup coset tiling of a fundamental domain.* If {lean}`s` is a fundamental domain for a
+group {lean}`G` acting on {lean}`α`, then for any subgroup $`H \le G`, the union of $`[G : H]`-many
+translates $`\operatorname{out}(q)^{-1} \cdot s` (for $`q \in G / H`) is a fundamental domain for
+the restricted {lean}`H`-action on {lean}`α`: the inverses $`\operatorname{out}(q)^{-1}` of the
+canonical representatives form the right transversal. The coset space must be countable
+({lean}`[Countable (G ⧸ H)]`) — in particular this covers every finite-index subgroup. This is
+{name}`IsFundamentalDomain.iUnion_smul_of_transversal` at $`r(q) = \operatorname{out}(q)^{-1}`. -/
+@[to_additive /-- *Subgroup coset tiling of a fundamental domain.* If {lean}`s` is a fundamental
+domain for an additive group {lean}`G` acting on {lean}`α`, then for any subgroup $`H \le G` whose
+coset space is *countable* ({lean}`[Countable (G ⧸ H)]`, automatic at finite index), the union of
+the translates $`-\operatorname{out}(q) +_v s` (for $`q \in G / H`) is a fundamental domain for the
+restricted {lean}`H`-action on {lean}`α`. -/]
 theorem IsFundamentalDomain.subgroup_iUnion_out_inv_smul
     {G α : Type*} [Group G] [MeasurableSpace α] [MulAction G α]
     [MeasurableConstSMul G α] {μ : Measure α} [SMulInvariantMeasure G α μ]
@@ -153,11 +169,11 @@ theorem IsFundamentalDomain.subgroup_iUnion_out_inv_smul
       (fun q ↦ hs.nullMeasurableSet_smul _) <| by
     simpa only [inv_inv, QuotientGroup.out_eq', Function.id_def] using Function.bijective_id
 
-/-- **Conjugation-shift of a fundamental domain.** If `s` is an `H₁`-fundamental
-domain (where `H₁ ≤ G`) and `H₂` is the pointwise conjugate `g · H₁ · g⁻¹`
-(in `Subgroup` pointwise smul form, via the `ConjAct G`-action), then
-`g • s` is an `H₂`-fundamental domain. Only quasi-measure-preservation of the single
-translation `x ↦ g⁻¹ • x` is required, not invariance under the whole group. -/
+/-- *Conjugation-shift of a fundamental domain.* If {lean}`s` is an {lean}`H₁`-fundamental
+domain (where $`H_1 \le G`) and {lean}`H₂` is the pointwise conjugate $`g \cdot H_1 \cdot g^{-1}`
+(in {name}`Subgroup` pointwise smul form, via the {lean}`ConjAct G`-action), then
+$`g \cdot s` is an {lean}`H₂`-fundamental domain. Only quasi-measure-preservation of the single
+translation $`x \mapsto g^{-1} \cdot x` is required, not invariance under the whole group. -/
 theorem IsFundamentalDomain.smul_of_eq_conjAct_pointwise_smul
     {G α : Type*} [Group G] [MeasurableSpace α] [MulAction G α]
     {μ : Measure α}
@@ -181,17 +197,17 @@ theorem IsFundamentalDomain.smul_of_eq_conjAct_pointwise_smul
     MulAut.conj_symm_apply, MulAction.subgroup_smul_def, MulAction.toPerm_apply, smul_smul,
     mul_inv_cancel_left, mul_assoc]
 
-/-- **AE-disjointness of arbitrary `G`-translates related by an `H`-element.**
-Let `D` be a fundamental domain for a subgroup `H ≤ G` acting on `α` with a measure `μ`.
-For any distinct pair `g₁, g₂ ∈ G` whose relative
-position `g₁⁻¹ * g₂` lies in `H`, the translates `g₁ • D` and `g₂ • D` are
-`AE`-disjoint with respect to `μ` — needing only quasi-measure-preservation of the single
-translation `x ↦ g₁⁻¹ • x`, not invariance under the whole group. -/
-@[to_additive /-- **AE-disjointness of arbitrary `G`-translates related by an `H`-element.**
-Let `D` be a fundamental domain for a subgroup `H ≤ G` of an additive group acting on `α`
-with a measure `μ`. For any distinct pair `g₁, g₂ ∈ G` with `-g₁ + g₂ ∈ H`, the translates
-`g₁ +ᵥ D` and `g₂ +ᵥ D` are `AE`-disjoint, given quasi-measure-preservation of the single
-translation `x ↦ -g₁ +ᵥ x`. -/]
+/-- *AE-disjointness of arbitrary {lean}`G`-translates related by an {lean}`H`-element.* Let
+{lean}`D` be a fundamental domain for a subgroup $`H \le G` acting on {lean}`α` with a measure
+{lean}`μ`. For any distinct pair $`g_1, g_2 \in G` whose relative position $`g_1^{-1} \cdot g_2`
+lies in {lean}`H`, the translates $`g_1 \cdot D` and $`g_2 \cdot D` are AE-disjoint with respect
+to {lean}`μ` — needing only quasi-measure-preservation of the single translation
+$`x \mapsto g_1^{-1} \cdot x`, not invariance under the whole group. -/
+@[to_additive /-- *AE-disjointness of arbitrary {lean}`G`-translates related by an
+{lean}`H`-element.* Let {lean}`D` be a fundamental domain for a subgroup $`H \le G` of an additive
+group acting on {lean}`α` with a measure {lean}`μ`. For any distinct pair $`g_1, g_2 \in G` with
+$`-g_1 + g_2 \in H`, the translates {lean}`g₁ +ᵥ D` and {lean}`g₂ +ᵥ D` are AE-disjoint, given
+quasi-measure-preservation of the single translation $`x \mapsto -g_1 +_v x`. -/]
 theorem IsFundamentalDomain.aedisjoint_smul_of_inv_mul_mem
     {G α : Type*} [Group G] [MeasurableSpace α] [MulAction G α]
     {μ : Measure α}
@@ -207,10 +223,10 @@ theorem IsFundamentalDomain.aedisjoint_smul_of_inv_mul_mem
   -- Pull the disjointness back along `x ↦ g₁⁻¹ • x`; the two preimages are the stated translates.
   simpa [Set.preimage_smul_inv, smul_smul] using h_core.preimage hg₁
 
-/-- **A fundamental domain for a subgroup, read through a larger group it sits inside.** `s` is a
-fundamental domain for `H.subgroupOf K` acting through `K` if and only if it is one for `H ⊓ K`
-acting through the ambient group: the two subgroups are the same set of elements and act the same
-way, so only the packaging differs. -/
+/-- *A fundamental domain for a subgroup, read through a larger group it sits inside.* {lean}`s` is
+a fundamental domain for {lean}`H.subgroupOf K` acting through {lean}`K` if and only if it is one
+for $`H \sqcap K` acting through the ambient group: the two subgroups are the same set of elements
+and act the same way, so only the packaging differs. -/
 theorem isFundamentalDomain_subgroupOf_iff {G α : Type*} [Group G] [MeasurableSpace α]
     [MulAction G α] {μ : Measure α} {H K : Subgroup G} {s : Set α} :
     IsFundamentalDomain (H.subgroupOf K) s μ ↔ IsFundamentalDomain (H ⊓ K : Subgroup G) s μ := by
@@ -224,21 +240,27 @@ theorem isFundamentalDomain_subgroupOf_iff {G α : Type*} [Group G] [MeasurableS
   · simpa only [Set.preimage_id] using hs.preimage_of_equiv (.id μ) e.bijective he
   · simpa only [Equiv.coe_refl, Set.image_id] using hs.image_of_equiv (.refl α) (.id μ) e.toEquiv he
 
-/-- **The double-coset tiling of a fundamental domain, at an arbitrary transversal.** Let `s` be
-a fundamental domain for `Γ₂` and let `δ` be any element acting quasi-measure-preservingly. If
-`r : ι → Γ₂` is a family with `i ↦ ⟦(r i)⁻¹⟧` a bijection onto `Γ₂ ⧸ (δ⁻¹Γ₁δ ⊓ Γ₂)`, then the
-translates `(δ · r i) • s` tile a fundamental domain for `Γ₁ ⊓ δΓ₂δ⁻¹`.
+/-- *The double-coset tiling of a fundamental domain, at an arbitrary transversal.* Let {lean}`s` be
+a fundamental domain for {lean}`Γ₂` and let {lean}`δ` be any element acting
+quasi-measure-preservingly. If $`r : \iota \to \Gamma_2` is a family with $`i \mapsto [r(i)^{-1}]` a
+bijection onto $`\Gamma_2 / (\delta^{-1}\Gamma_1\delta \sqcap \Gamma_2)`, then the translates
+$`(\delta \cdot r i) \cdot s` tile a fundamental domain for
+$`\Gamma_1 \sqcap \delta\Gamma_2\delta^{-1}`.
 
-`iUnion_mul_out_inv_smul` below is this at `r v = σᵥ⁻¹` for the canonical representatives, and is
-the statement to reach for when the family is not already fixed. **The transversal form is what a
-Hecke operator needs**, because the elements it sums over are supplied by the double-coset
-machinery rather than chosen by `Quotient.out`: two transversals of the same coset space give
-different translates, so a tiling stated only at `Quotient.out` does not transfer to them. That
-is the same reason `iUnion_smul_of_transversal` sits under `subgroup_iUnion_out_inv_smul` above.
+{forward (full := MeasureTheory.IsFundamentalDomain.iUnion_mul_out_inv_smul)}`iUnion_mul_out_inv_smul`
+below is this at $`r v = \sigma_v^{-1}` for the canonical representatives, and is the statement to
+reach for when the family is not already fixed. *The transversal form is what a Hecke operator
+needs*, because the elements it sums over are supplied by the double-coset machinery rather than
+chosen by {name}`Quotient.out`: two transversals of the same coset space give different translates,
+so a tiling stated only at {name}`Quotient.out` does not transfer to them. That is the same reason
+{name (full := MeasureTheory.IsFundamentalDomain.iUnion_smul_of_transversal)}`iUnion_smul_of_transversal`
+sits under
+{name (full := MeasureTheory.IsFundamentalDomain.subgroup_iUnion_out_inv_smul)}`subgroup_iUnion_out_inv_smul`
+above.
 
-Note the hypotheses this does *not* take: no measurability of the ambient action and no
-invariance of `μ` under it, only the null-measurability of the individual translates and
-quasi-measure-preservation of the single translation by `δ⁻¹`. -/
+Note the hypotheses this does _not_ take: no measurability of the ambient action and no
+invariance of {lean}`μ` under it, only the null-measurability of the individual translates and
+quasi-measure-preservation of the single translation by $`\delta^{-1}`. -/
 theorem IsFundamentalDomain.iUnion_mul_smul_of_transversal {G α ι : Type*} [Group G]
     [MeasurableSpace α] [MulAction G α] [Countable ι] {μ : Measure α} {Γ₁ Γ₂ : Subgroup G}
     (δ : G) {s : Set α} (hs : IsFundamentalDomain Γ₂ s μ)
@@ -264,20 +286,29 @@ theorem IsFundamentalDomain.iUnion_mul_smul_of_transversal {G α ι : Type*} [Gr
   rw [hgrp, Set.smul_set_iUnion] at hconj
   exact (Set.iUnion_congr hset) ▸ hconj
 
-/-- **The double-coset tiling of a fundamental domain.** Let `s` be a fundamental domain for
-`Γ₂`, and let `δ` be any element acting quasi-measure-preservingly. The translates
-`(δ · σᵥ⁻¹) • s`, taken over the canonical representatives `σᵥ` of `Γ₂ ⧸ (δ⁻¹Γ₁δ ⊓ Γ₂)`, tile a
-fundamental domain for `Γ₁ ⊓ δΓ₂δ⁻¹`.
+/-- *The double-coset tiling of a fundamental domain.* Let {lean}`s` be a fundamental domain for
+{lean}`Γ₂`, and let {lean}`δ` be any element acting quasi-measure-preservingly. The translates
+$`(\delta \cdot \sigma_v^{-1}) \cdot s`, taken over the canonical representatives $`\sigma_v` of
+$`\Gamma_2 / (\delta^{-1}\Gamma_1\delta \sqcap \Gamma_2)`, tile a fundamental domain for
+$`\Gamma_1 \sqcap \delta\Gamma_2\delta^{-1}`.
 
-The index type is `DoubleCoset.DecompQuotient Γ₂ Γ₁ δ⁻¹`, the one a Hecke decomposition
-`Γ₁ δ Γ₂ = ⊔ᵥ Γ₁ (δ σᵥ⁻¹)` is indexed by — but `σᵥ` here is `Quotient.out`'s choice, and a Hecke
-operator's `σᵥ` comes from the double-coset machinery instead. **Two transversals of the same
-coset space give different translates**, so this statement does not transfer to them;
-`iUnion_mul_smul_of_transversal` is the form that does.
+The index type {lean}`Γ₂ ⧸ (ConjAct.toConjAct δ⁻¹ • Γ₁).subgroupOf Γ₂` is the Hecke ring's
+decomposition quotient of $`\Gamma_2` by $`\Gamma_1` at $`\delta^{-1}`, the one a Hecke
+decomposition
+$`\Gamma_1 \delta \Gamma_2 = \bigsqcup_v \Gamma_1 (\delta \sigma_v^{-1})` is indexed by — but
+$`\sigma_v` here is {name}`Quotient.out`'s choice, and a Hecke operator's $`\sigma_v` comes from the
+double-coset machinery instead. *Two transversals of the same coset space give different
+translates*, so this statement does not transfer to them;
+{name (full := MeasureTheory.IsFundamentalDomain.iUnion_mul_smul_of_transversal)}`iUnion_mul_smul_of_transversal`
+is the form that does.
 
-Ported from AINTLIB (github.com/CBirkbeck/AINTLIB @ `6d87d596a5372d5b122c47b7082d4c3afa9b7c3b`,
-Apache-2.0), `projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/
-FDTransport.lean`, which proves this for `Γ₁(N)` and a concrete `α`. -/
+Ported from AINTLIB (github.com/CBirkbeck/AINTLIB @
+[6d87d596a5372d5b122c47b7082d4c3afa9b7c3b][AINTLIB-6d87d59], Apache-2.0),
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/FDTransport.lean](https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/FDTransport.lean),
+which proves this for $`\Gamma_1(N)` and a concrete {lean}`α`.
+
+[AINTLIB-6d87d59]: https://github.com/CBirkbeck/AINTLIB/tree/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b
+-/
 theorem IsFundamentalDomain.iUnion_mul_out_inv_smul {G α : Type*} [Group G] [MeasurableSpace α]
     [MulAction G α] {μ : Measure α} {Γ₁ Γ₂ : Subgroup G}
     [MeasurableConstSMul Γ₂ α] [SMulInvariantMeasure Γ₂ α μ]
@@ -292,14 +323,14 @@ theorem IsFundamentalDomain.iUnion_mul_out_inv_smul {G α : Type*} [Group G] [Me
     (fun v ↦ hs.nullMeasurableSet_smul _) <| by
       simpa only [inv_inv, QuotientGroup.out_eq', Function.id_def] using Function.bijective_id
 
-/-- **A set meeting every coset exactly once is a fundamental domain.** In a commutative group
-`α`, a null-measurable set `s` containing exactly one quotient `a / φ x` of every point `a` by
-the values of a map `φ` is a fundamental domain for the subgroup `S` swept out by `φ`, acting by
-multiplication. -/
-@[to_additive /-- **A set meeting every coset exactly once is an additive fundamental domain.**
-In a commutative additive group `α`, a null-measurable set `s` containing exactly one difference
-`a - φ x` of every point `a` with the values of a map `φ` is an additive fundamental domain for the
-subgroup `S` swept out by `φ`, acting by addition. -/]
+/-- *A set meeting every coset exactly once is a fundamental domain.* In a commutative group
+{lean}`α`, a null-measurable set {lean}`s` containing exactly one quotient $`a / \varphi x` of every
+point $`a` by the values of a map {lean}`φ` is a fundamental domain for the subgroup {lean}`S` swept
+out by {lean}`φ`, acting by multiplication. -/
+@[to_additive /-- *A set meeting every coset exactly once is an additive fundamental domain.* In a
+commutative additive group {lean}`α`, a null-measurable set {lean}`s` containing exactly one
+difference $`a - \varphi x` of every point $`a` with the values of a map {lean}`φ` is an additive
+fundamental domain for the subgroup {lean}`S` swept out by {lean}`φ`, acting by addition. -/]
 theorem IsFundamentalDomain.of_existsUnique_div {A α : Type*} [CommGroup α] [MeasurableSpace α]
     {μ : Measure α} (φ : A → α) {S : Subgroup α} (hS : ∀ g, g ∈ S ↔ ∃ x, φ x = g) {s : Set α}
     (hs : NullMeasurableSet s μ) (h : ∀ a, ∃! x, a / φ x ∈ s) :
@@ -316,16 +347,16 @@ theorem IsFundamentalDomain.of_existsUnique_div {A α : Type*} [CommGroup α] [M
     obtain rfl := hxu y hy'
     exact Subtype.ext (show g = (φ y)⁻¹ by rw [hy, inv_inv])
 
-/-- **A tile with disjoint interiors and null frontier is a fundamental domain.** Let `s` be a
-null-measurable set whose translates cover almost every point, all of whose translated frontiers
-are null, and whose interior is disjoint from its translates by nonidentity elements. Then `s` is
-a fundamental domain. Neither invariance of the measure nor continuity of the action is needed;
-for an invariant measure the frontier hypothesis follows from `μ (frontier s) = 0` by
-`measure_smul_null`. -/
-@[to_additive /-- **A tile with disjoint interiors and null frontier is an additive fundamental
-domain.** Let `s` be a null-measurable set whose translates cover almost every point, all of whose
-translated frontiers are null, and whose interior is disjoint from its translates by nonzero
-elements. Then `s` is an additive fundamental domain. -/]
+/-- *A tile with disjoint interiors and null frontier is a fundamental domain.* Let {lean}`s` be a
+null-measurable set whose translates cover almost every point, all of whose translated frontiers are
+null, and whose interior is disjoint from its translates by nonidentity elements. Then {lean}`s` is
+a fundamental domain. Neither invariance of the measure nor continuity of the action is needed; for
+an invariant measure the frontier hypothesis follows from {lean}`μ (frontier s) = 0` by
+{name}`measure_smul_null`. -/
+@[to_additive /-- *A tile with disjoint interiors and null frontier is an additive fundamental
+domain.* Let {lean}`s` be a null-measurable set whose translates cover almost every point, all of
+whose translated frontiers are null, and whose interior is disjoint from its translates by nonzero
+elements. Then {lean}`s` is an additive fundamental domain. -/]
 theorem IsFundamentalDomain.of_disjoint_smul_interior {G α : Type*} [Group G] [MulAction G α]
     [TopologicalSpace α] [MeasurableSpace α] {μ : Measure α}
     {s : Set α} (h_meas : NullMeasurableSet s μ) (h_ae_covers : ∀ᵐ x ∂μ, ∃ g : G, g • x ∈ s)
@@ -351,12 +382,12 @@ theorem IsFundamentalDomain.of_disjoint_smul_interior {G α : Type*} [Group G] [
       exact hint hxg hx.1
     exact measure_mono_null hsub (measure_union_null (h_frontier g) (h_frontier h))
 
-/-- **A set a.e. equal to a fundamental domain is a fundamental domain.** Fundamental domains are
-determined only up to null sets: changing `s` on a null set, for instance by choosing which
+/-- *A set a.e. equal to a fundamental domain is a fundamental domain.* Fundamental domains are
+determined only up to null sets: changing {lean}`s` on a null set, for instance by choosing which
 boundary points of a polygon to keep, gives another fundamental domain, provided the translations
 are quasi-measure-preserving and the group is countable. -/
-@[to_additive /-- **A set a.e. equal to an additive fundamental domain is an additive fundamental
-domain**, for a countable group acting by quasi-measure-preserving translations. -/]
+@[to_additive /-- *A set a.e. equal to an additive fundamental domain is an additive fundamental
+domain*, for a countable group acting by quasi-measure-preserving translations. -/]
 theorem IsFundamentalDomain.congr_set {G α : Type*} [Group G] [MulAction G α]
     [MeasurableSpace α] [Countable G] {μ : Measure α} {s t : Set α}
     (h : IsFundamentalDomain G s μ) (hst : s =ᵐ[μ] t)
@@ -373,12 +404,12 @@ theorem IsFundamentalDomain.congr_set {G α : Type*} [Group G] [MulAction G α]
       simpa only [preimage_smul_inv] using (h_qmp g⁻¹).preimage_ae_eq hst.symm
     exact (h.aedisjoint hne).congr (key g) (key g')
 
-/-- **A set a.e. disjoint from its translates is no larger than a fundamental domain.** If a
-null-measurable set `t` is a.e. disjoint from each of its translates by nonidentity elements, so
-that it embeds in the orbit space up to a null set, then its measure is at most that of any
+/-- *A set a.e. disjoint from its translates is no larger than a fundamental domain.* If a
+null-measurable set {lean}`t` is a.e. disjoint from each of its translates by nonidentity elements,
+so that it embeds in the orbit space up to a null set, then its measure is at most that of any
 fundamental domain. -/
-@[to_additive /-- **A set a.e. disjoint from its translates is no larger than a fundamental
-domain.** If a null-measurable set `t` is a.e. disjoint from each of its translates by nonzero
+@[to_additive /-- *A set a.e. disjoint from its translates is no larger than a fundamental
+domain.* If a null-measurable set {lean}`t` is a.e. disjoint from each of its translates by nonzero
 elements, then its measure is at most that of any fundamental domain. -/]
 theorem IsFundamentalDomain.measure_le_of_aedisjoint_smul {G α : Type*} [Group G]
     [MulAction G α] [MeasurableSpace α] [Countable G] [MeasurableConstSMul G α] {μ : Measure α}
@@ -388,13 +419,14 @@ theorem IsFundamentalDomain.measure_le_of_aedisjoint_smul {G α : Type*} [Group 
     fun g ↦ (measurePreserving_smul g μ).quasiMeasurePreserving).mono fun _ _ h ↦
       h.mono inter_subset_left inter_subset_left
 
-/-- **Integrals over a set with disjoint translates are bounded by integrals over a fundamental
-domain.** For an invariant weight `f`, the integral of `f` over a null-measurable set `t` whose
-translates are pairwise a.e. disjoint is at most its integral over any fundamental domain `s`. -/
-@[to_additive /-- **Integrals over a set with disjoint translates are bounded by integrals over an
-additive fundamental domain.** For an invariant weight `f`, the integral of `f` over a
-null-measurable set `t` whose translates are pairwise a.e. disjoint is at most its integral over
-any additive fundamental domain `s`. -/]
+/-- *Integrals over a set with disjoint translates are bounded by integrals over a fundamental
+domain.* For an invariant weight {lean}`f`, the integral of {lean}`f` over a null-measurable set
+{lean}`t` whose translates are pairwise a.e. disjoint is at most its integral over any fundamental
+domain {lean}`s`. -/
+@[to_additive /-- *Integrals over a set with disjoint translates are bounded by integrals over an
+additive fundamental domain.* For an invariant weight {lean}`f`, the integral of {lean}`f` over a
+null-measurable set {lean}`t` whose translates are pairwise a.e. disjoint is at most its integral
+over any additive fundamental domain {lean}`s`. -/]
 theorem IsFundamentalDomain.setLIntegral_le_of_pairwise_aedisjoint {G α : Type*} [Group G]
     [MulAction G α] [MeasurableSpace α] [Countable G] [MeasurableConstSMul G α] {μ : Measure α}
     [SMulInvariantMeasure G α μ] {s t : Set α} (hs : IsFundamentalDomain G s μ)
@@ -407,11 +439,11 @@ theorem IsFundamentalDomain.setLIntegral_le_of_pairwise_aedisjoint {G α : Type*
     (hd.mono fun _ _ h ↦ h.mono inter_subset_left inter_subset_left)]
   exact lintegral_mono_set (iUnion_subset fun _ ↦ inter_subset_right)
 
-/-- **A fundamental domain is no larger than a set whose translates cover it.** If the translates
-of `t` cover a fundamental domain `s`, for instance because they cover the whole space, then
-`μ s ≤ μ t`. -/
-@[to_additive /-- **A fundamental domain is no larger than a set whose translates cover it.** If
-the translates of `t` cover an additive fundamental domain `s`, then `μ s ≤ μ t`. -/]
+/-- *A fundamental domain is no larger than a set whose translates cover it.* If the translates of
+{lean}`t` cover a fundamental domain {lean}`s`, for instance because they cover the whole space,
+then {lean}`μ s ≤ μ t`. -/
+@[to_additive /-- *A fundamental domain is no larger than a set whose translates cover it.* If the
+translates of {lean}`t` cover an additive fundamental domain {lean}`s`, then {lean}`μ s ≤ μ t`. -/]
 theorem IsFundamentalDomain.measure_le_of_subset_iUnion_smul {G α : Type*} [Group G]
     [MulAction G α] [MeasurableSpace α] [Countable G] [MeasurableConstSMul G α] {μ : Measure α}
     [SMulInvariantMeasure G α μ] {s t : Set α} (hs : IsFundamentalDomain G s μ)
@@ -421,7 +453,7 @@ theorem IsFundamentalDomain.measure_le_of_subset_iUnion_smul {G α : Type*} [Gro
     _ ≤ ∑' g : G, μ (g • t ∩ s) := measure_iUnion_le _
     _ = μ t := (hs.measure_eq_tsum t).symm
 
-/-- **Covolume is positive**: a countable group acting with a fundamental domain for a nonzero
+/-- *Covolume is positive*: a countable group acting with a fundamental domain for a nonzero
 invariant measure has positive covolume. -/
 theorem covolume_pos {G α : Type*} [Group G] [MulAction G α] [MeasurableSpace α] [Countable G]
     [MeasurableConstSMul G α] {μ : Measure α} [SMulInvariantMeasure G α μ]
@@ -430,8 +462,8 @@ theorem covolume_pos {G α : Type*} [Group G] [MulAction G α] [MeasurableSpace 
   rw [hs.covolume_eq_volume]
   exact pos_iff_ne_zero.mpr (hs.measure_ne_zero hμ)
 
-/-- **Covolume is a conjugacy invariant**: for an invariant measure, a countable subgroup `Γ`
-with a fundamental domain and its conjugate `g Γ g⁻¹` have the same covolume. -/
+/-- *Covolume is a conjugacy invariant*: for an invariant measure, a countable subgroup {lean}`Γ`
+with a fundamental domain and its conjugate $`g \Gamma g^{-1}` have the same covolume. -/
 @[simp]
 theorem covolume_conjAct_smul {G α : Type*} [Group G] [MulAction G α] [MeasurableSpace α]
     [MeasurableConstSMul G α] {μ : Measure α} [SMulInvariantMeasure G α μ] (Γ : Subgroup G)
@@ -444,9 +476,10 @@ theorem covolume_conjAct_smul {G α : Type*} [Group G] [MulAction G α] [Measura
     (measurePreserving_smul g⁻¹ μ).quasiMeasurePreserving rfl).covolume_eq_volume,
     measure_smul]
 
-/-- **Covolume is multiplicative in the index**: for a measure invariant under subgroups `Δ ≤ Γ`
-with `Γ` countable and having a fundamental domain, the covolume of `Δ` is the index `[Γ : Δ]`,
-counted in `ℕ∞`, times the covolume of `Γ`. -/
+/-- *Covolume is multiplicative in the index*: for a measure invariant under subgroups
+$`\Delta \le \Gamma` with {lean}`Γ` countable and having a fundamental domain, the covolume of
+{lean}`Δ` is the index $`[\Gamma : \Delta]`, counted in {lean}`ℕ∞`, times the covolume of {lean}`Γ`.
+-/
 theorem covolume_eq_card_mul_covolume {G α : Type*} [Group G] [MulAction G α]
     [MeasurableSpace α] {μ : Measure α} {Γ Δ : Subgroup G} [MeasurableConstSMul Γ α]
     [SMulInvariantMeasure Γ α μ] [Countable Γ] [HasFundamentalDomain Γ α μ] (h : Δ ≤ Γ) :
@@ -467,9 +500,9 @@ theorem covolume_eq_card_mul_covolume {G α : Type*} [Group G] [MulAction G α]
     refine hs.aedisjoint fun heq ↦ hqq' ?_
     rw [← q.out_eq', ← q'.out_eq', inv_inj.mp heq]
 
-/-- **Covolume is multiplicative in a finite index**: the form of
-`MeasureTheory.covolume_eq_card_mul_covolume` for `Δ` of finite index in `Γ`, with the index
-`[Γ : Δ]` as a natural number. -/
+/-- *Covolume is multiplicative in a finite index*: the form of
+{name}`MeasureTheory.covolume_eq_card_mul_covolume` for {lean}`Δ` of finite index in {lean}`Γ`, with
+the index $`[\Gamma : \Delta]` as a natural number. -/
 theorem covolume_eq_index_mul_covolume {G α : Type*} [Group G] [MulAction G α]
     [MeasurableSpace α] {μ : Measure α} {Γ Δ : Subgroup G} [MeasurableConstSMul Γ α]
     [SMulInvariantMeasure Γ α μ] [Countable Γ] [HasFundamentalDomain Γ α μ] (h : Δ ≤ Γ)
@@ -478,9 +511,10 @@ theorem covolume_eq_index_mul_covolume {G α : Type*} [Group G] [MulAction G α]
   rw [covolume_eq_card_mul_covolume h, ENat.card_eq_coe_natCard, ENat.toENNReal_coe,
     Subgroup.index]
 
-/-- **Covolume is antitone**: for a measure invariant under subgroups `Δ ≤ Γ` with `Γ` countable,
-the covolume of `Γ` is at most that of `Δ`. If `Γ` has a fundamental domain, the index `[Γ : Δ]`
-is at least `1`; otherwise the covolume of `Γ` is `0` by convention. -/
+/-- *Covolume is antitone*: for a measure invariant under subgroups $`\Delta \le \Gamma` with
+{lean}`Γ` countable, the covolume of {lean}`Γ` is at most that of {lean}`Δ`. If {lean}`Γ` has a
+fundamental domain, the index $`[\Gamma : \Delta]` is at least $`1`; otherwise the covolume of
+{lean}`Γ` is $`0` by convention. -/
 theorem covolume_le_covolume_of_le {G α : Type*} [Group G] [MulAction G α]
     [MeasurableSpace α] {μ : Measure α} {Γ Δ : Subgroup G} [MeasurableConstSMul Γ α]
     [SMulInvariantMeasure Γ α μ] [Countable Γ] (h : Δ ≤ Γ) :
@@ -493,9 +527,9 @@ theorem covolume_le_covolume_of_le {G α : Type*} [Group G] [MulAction G α]
   have : ENat.card (Γ ⧸ Δ.subgroupOf Γ) ≠ 0 := by simp
   exact_mod_cast Order.one_le_iff_ne_zero.mpr this
 
-/-- **Finite covolume and finite index**: for a measure invariant under subgroups `Δ ≤ Γ` with `Γ`
-countable, having a fundamental domain and nonzero covolume, `Δ` has finite covolume exactly when
-`Γ` has finite covolume and `Δ` has finite index in `Γ`. -/
+/-- *Finite covolume and finite index*: for a measure invariant under subgroups $`\Delta \le \Gamma`
+with {lean}`Γ` countable, having a fundamental domain and nonzero covolume, {lean}`Δ` has finite
+covolume exactly when {lean}`Γ` has finite covolume and {lean}`Δ` has finite index in {lean}`Γ`. -/
 theorem covolume_ne_top_iff_of_le {G α : Type*} [Group G] [MulAction G α]
     [MeasurableSpace α] {μ : Measure α} {Γ Δ : Subgroup G} [MeasurableConstSMul Γ α]
     [SMulInvariantMeasure Γ α μ] [Countable Γ] [HasFundamentalDomain Γ α μ] (h : Δ ≤ Γ)
@@ -506,10 +540,10 @@ theorem covolume_ne_top_iff_of_le {G α : Type*} [Group G] [MulAction G α]
     ← ENat.card_lt_top, Ne, ENNReal.mul_eq_top]
   simp [hcard, hΓ, and_comm, lt_top_iff_ne_top]
 
-/-- **Covolume scales with the measure**: multiplying the measure by `c` multiplies the covolume
-by `c`. -/
-@[to_additive (attr := simp) addCovolume_smul_measure /-- **Covolume scales with the measure**:
-multiplying the measure by `c` multiplies the additive covolume by `c`. -/]
+/-- *Covolume scales with the measure*: multiplying the measure by {lean}`c` multiplies the covolume
+by {lean}`c`. -/
+@[to_additive (attr := simp) addCovolume_smul_measure /-- *Covolume scales with the measure*:
+multiplying the measure by {lean}`c` multiplies the additive covolume by {lean}`c`. -/]
 theorem covolume_smul_measure {G α : Type*} [Group G] [MulAction G α] [MeasurableSpace α]
     [Countable G] [MeasurableConstSMul G α] {μ : Measure α} [SMulInvariantMeasure G α μ]
     (c : ℝ≥0∞) : covolume G α (c • μ) = c * covolume G α μ := by
@@ -532,11 +566,11 @@ namespace Subgroup.Commensurable
 open MeasureTheory
 open scoped ENNReal
 
-/-- **Covolumes of commensurable subgroups**: for commensurable subgroups `Γ`, `Δ`, both countable,
-leaving the measure invariant and having fundamental domains,
-`[Γ : Γ ∩ Δ] · covol Γ = [Δ : Γ ∩ Δ] · covol Δ`; both sides are the covolume of `Γ ∩ Δ`. So one
-covolume is finite exactly when the other is, and when finite and nonzero they are in rational
-ratio. -/
+/-- *Covolumes of commensurable subgroups*: for commensurable subgroups {lean}`Γ`, {lean}`Δ`, both
+countable, leaving the measure invariant and having fundamental domains,
+$`[\Gamma : \Gamma \cap \Delta] \cdot \operatorname{covol}(\Gamma) = [\Delta : \Gamma \cap \Delta] \cdot \operatorname{covol}(\Delta)`;
+both sides are the covolume of $`\Gamma \cap \Delta`. So one covolume is finite exactly when the
+other is, and when finite and nonzero they are in rational ratio. -/
 theorem relIndex_mul_covolume_eq {G α : Type*} [Group G] [MulAction G α] [MeasurableSpace α]
     {μ : Measure α} {Γ Δ : Subgroup G} [MeasurableConstSMul Γ α] [SMulInvariantMeasure Γ α μ]
     [Countable Γ] [HasFundamentalDomain Γ α μ] [MeasurableConstSMul Δ α]
@@ -550,10 +584,11 @@ theorem relIndex_mul_covolume_eq {G α : Type*} [Group G] [MulAction G α] [Meas
     _ = Γ.relIndex Δ * covolume Δ α μ := by
         rw [covolume_eq_index_mul_covolume inf_le_right, ← relIndex, inf_relIndex_right]
 
-/-- **Commensurable subgroups have rationally related covolumes**: for commensurable subgroups
-`Γ`, `Δ`, both countable, leaving the measure invariant and having fundamental domains, the real
-covolume of `Γ` is a positive rational multiple of that of `Δ`, namely
-`[Δ : Γ ∩ Δ] / [Γ : Γ ∩ Δ]`. When the covolumes are infinite both real covolumes are `0`. -/
+/-- *Commensurable subgroups have rationally related covolumes*: for commensurable subgroups
+{lean}`Γ`, {lean}`Δ`, both countable, leaving the measure invariant and having fundamental domains,
+the real covolume of {lean}`Γ` is a positive rational multiple of that of {lean}`Δ`, namely
+$`[\Delta : \Gamma \cap \Delta] / [\Gamma : \Gamma \cap \Delta]`. When the covolumes are infinite
+both real covolumes are $`0`. -/
 theorem exists_rat_covolume_toReal_eq_mul {G α : Type*} [Group G] [MulAction G α]
     [MeasurableSpace α] {μ : Measure α} {Γ Δ : Subgroup G} [MeasurableConstSMul Γ α]
     [SMulInvariantMeasure Γ α μ] [Countable Γ] [HasFundamentalDomain Γ α μ]

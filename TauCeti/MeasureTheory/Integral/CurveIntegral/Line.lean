@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Curve integrals along a fixed affine line
 
@@ -27,7 +29,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
 
 /-- The integral along a segment on a fixed affine line is the oriented interval integral
 in its real line coordinate. No ordering of the two parameters is required. The form may be
-linear over any `RCLike` field whose action is compatible with the real one. -/
+linear over any {name}`RCLike` field whose action is compatible with the real one. -/
 theorem curveIntegral_segment_line (ω : E → E →L[𝕜] F) (c v : E) (a b : ℝ) :
     curveIntegral ω (Path.segment (c + a • v) (c + b • v)) =
       ∫ t in a..b, ω (c + t • v) v := by

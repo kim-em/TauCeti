@@ -9,25 +9,28 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.GraphSpace
 import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hille's theorem and integration in the graph norm
 
-A closed partial linear map commutes with Bochner integration: if `f` and `g` are integrable
-and `(f s, g s)` lies in the graph almost everywhere, then their integrals lie in the graph.
+A closed partial linear map commutes with Bochner integration: if $`f` and $`g` are integrable
+and $`(f(s), g(s))` lies in the graph almost everywhere, then their integrals lie in the graph.
 There is no dense-domain assumption and the measure is arbitrary.
 
-The existing `LinearPMap.graphSpace` realizes the domain with its graph norm. A function into
+The existing {name}`LinearPMap.graphSpace` realizes the domain with its graph norm. A function into
 this space is integrable exactly when both coordinates are integrable. In particular, for a
-function `u` taking values in the operator's domain, integrability in the graph norm is
-integrability of both `u` and its image. For a closed operator between Banach spaces, its
+function $`u` taking values in the operator's domain, integrability in the graph norm is
+integrability of both $`u` and its image. For a closed operator between Banach spaces, its
 integral in the graph space identifies the integral in the original domain and its image.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Theorem 1.2.4 (Hille's theorem).
-* The quotient-map proof of `LinearPMap.integral_mem_graph` is adapted from
+* The quotient-map proof of {forward}`LinearPMap.integral_mem_graph` is adapted from
   Emiel Lorist's formal proof of Hille's theorem.
 -/
 
@@ -61,7 +64,7 @@ theorem integrable_graphSpace_iff (T : E →ₗ.[𝕜] F) (u : S → T.graphSpac
 
 /-- Integrability in the graph norm is equivalent to integrability of the function and its
 image under the partial linear map. The domain here carries its original subspace norm;
-`toGraphSpace` equips it with the graph norm. -/
+{name}`toGraphSpace` equips it with the graph norm. -/
 theorem integrable_toGraphSpace_iff (T : E →ₗ.[𝕜] F) (u : S → T.domain) :
     Integrable (fun s ↦ T.toGraphSpace (u s)) μ ↔
       Integrable (fun s ↦ (u s : E)) μ ∧ Integrable (fun s ↦ T (u s)) μ := by
@@ -74,7 +77,7 @@ variable [NormedSpace ℝ E] [NormedSpace ℝ F]
   [RCLike 𝕜] [NormedSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E]
   [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F]
 
-/-- **Hille's theorem.** The integral of an integrable pair lying almost everywhere in the
+/-- *Hille's theorem.* The integral of an integrable pair lying almost everywhere in the
 graph of a closed partial linear map also lies in that graph. -/
 theorem integral_mem_graph [CompleteSpace E] [CompleteSpace F]
     (T : E →ₗ.[𝕜] F) (hT : T.IsClosed) {f : S → E} {g : S → F}

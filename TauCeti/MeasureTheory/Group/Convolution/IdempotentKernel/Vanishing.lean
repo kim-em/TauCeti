@@ -14,67 +14,73 @@ import TauCeti.Algebra.Algebra.Basic
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.EqOne
 import TauCeti.MeasureTheory.Function.Lp.LeftTranslation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotents kill the functions invariant under the radical of a group of dilations
 
-Let `G` be a second countable locally compact group with a left Haar measure `μ`, and
-`ρ(e) F = (x ↦ ∫ g, e g * F (x * g) ∂μ)` the right regular representation integrated against
-`e : G → ℂ` (`TauCeti.rightRegularIntegral`). The main theorem,
-`TauCeti.rightRegularIntegral_apply_eq_zero`, is the vanishing of the constant terms of an
-idempotent `e ⋆ e = e`. Let `H : G → ℝ` be a continuous height whose right variation
-`|H (x * g) - H x|` is bounded by some `ℓ g` uniformly in `x`, and let `D` be a subgroup of
-`G × ℂˣ` whose elements `(r, c)` shift the height, `H (r * g) = H g - log ‖c‖`, and which contains
-dilations `(x * b * x⁻¹, c)` with `log ‖c‖ ≠ 0` and `b` in any prescribed neighbourhood of `1`,
-simultaneously for all `x`. Then `ρ(e) f = 0` for every bounded continuous `f` that is left
-invariant under the radical `{r | (r, 1) ∈ D}`. For an idempotent kernel
-(`TauCeti.IsIdempotentKernel`) this is
-`TauCeti.IsIdempotentKernel.integral_mul_comp_mul_left_eq_zero`. Applied to the dilations of a
-parabolic subgroup of a unitary group
-(`Matrix.unitaryGroupOf.exists_norm_sub_one_le_and_conj_dilates`) and a height `H`, this is the
-analytic input of the theorem that coefficients of integrable discrete series are cusp forms.
+Let $`G` be a second countable locally compact group with a left Haar measure $`\mu`, and
+$`\rho(e) F = (x \mapsto \int e(g) F(x g) \, d\mu(g))` the right regular representation integrated
+against $`e : G \to \mathbb{C}` ({name}`TauCeti.rightRegularIntegral`). The main theorem,
+{forward}`TauCeti.rightRegularIntegral_apply_eq_zero`, is the vanishing of the constant terms of an
+idempotent $`e \star e = e`. Let $`H : G \to \mathbb{R}` be a continuous height whose right
+variation $`|H(x g) - H(x)|` is bounded by some $`\mathcal{l} g` uniformly in $`x`, and let $`D` be
+a subgroup of $`G \times \mathbb{C}^x` whose elements $`(r, c)` shift the height,
+$`H(r g) = H(g) - \log \|c\|`, and which contains dilations $`(x \cdot b \cdot x^{-1}, c)` with
+$`\log \|c\| \ne 0` and $`b` in any prescribed neighbourhood of $`1`, simultaneously for all $`x`.
+Then $`\rho(e) f = 0` for every bounded continuous $`f` that is left invariant under the radical
+$`\{r \mid (r, 1) \in D\}`. For an idempotent kernel ({name}`TauCeti.IsIdempotentKernel`) this is
+{forward}`TauCeti.IsIdempotentKernel.integral_mul_comp_mul_left_eq_zero`. Applied to the dilations
+of a parabolic subgroup of a unitary group
+({name (scope := "TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Dilation")}`Matrix.unitaryGroupOf.exists_norm_sub_one_le_and_conj_dilates`)
+and a height $`H`, this is the analytic input of the theorem that coefficients of integrable
+discrete series are cusp forms.
 
-The proof is an operator argument on the Banach space `V` of bounded continuous functions that
-are invariant under the radical and reproduced by `e`. Since `e ⋆ e = e`, `ρ(e)` maps the
-radical-invariant bounded continuous functions into `V`, so it suffices that `V = 0`. The twisted
-operator `T = ρ(e) ∘ exp(i t H)` maps `V` to itself, and on `V` it is within
-`ε(t) = ∫ ‖e g‖ * sup_z ‖exp(i t H (z * g)) - exp(i t H z)‖` of multiplication by the phase
-`exp(i t H)`. The supremum is at most `min 2 (|t| ℓ g)`, so `ε(t) → 0` as `t → 0` by dominated
-convergence, and `T` is injective on `V` for small `t`. Left translation by an element `(r₀, c)`
-of `D` maps `V` to itself and multiplies the phase by `exp(-i t log ‖c‖)`; choosing `t` so that a
-power `T ^ k` acquires the factor `-1`, left translation anticommutes with `T ^ k`. On functions
-invariant under the radical, left translation by `r₀` agrees at each point `x` with left
-translation by any `x * b * x⁻¹` with the same `c`, and functions reproduced by `e` are uniformly
-continuous under small right translations, so left translation by `r₀` is within `1 / 2` of the
-identity on `V`. An operator anticommuting with one so close to the identity vanishes
-(`TauCeti.apply_eq_zero_of_mul_eq_neg_mul`), so `T ^ k = 0` on `V`, and injectivity gives
-`V = 0`. Only the idempotence `e ⋆ e = e` of the kernel enters; neither its continuity nor its
+The proof is an operator argument on the Banach space $`V` of bounded continuous functions that are
+invariant under the radical and reproduced by $`e`. Since $`e \star e = e`, $`\rho(e)` maps the
+radical-invariant bounded continuous functions into $`V`, so it suffices that $`V = 0`. The twisted
+operator $`T = \rho(e) \circ \exp(i t H)` maps $`V` to itself, and on $`V` it is within
+$`\varepsilon(t) = \int \|e(g)\| \sup_z \|\exp(i t H(z g)) - \exp(i t H(z))\|` of multiplication by
+the phase $`\exp(i t H)`. The supremum is at most $`\min 2 (|t| \mathcal{l} g)`, so
+$`\varepsilon(t) \to 0` as $`t \to 0` by dominated convergence, and $`T` is injective on $`V` for
+small $`t`. Left translation by an element $`(r_0, c)` of $`D` maps $`V` to itself and multiplies
+the phase by $`\exp(-i t \log \|c\|)`; choosing $`t` so that a power $`T^k` acquires the factor
+$`-1`, left translation anticommutes with $`T^k`. On functions invariant under the radical, left
+translation by $`r_0` agrees at each point $`x` with left translation by any
+$`x \cdot b \cdot x^{-1}` with the same $`c`, and functions reproduced by $`e` are uniformly
+continuous under small right translations, so left translation by $`r_0` is within $`1 / 2` of the
+identity on $`V`. An operator anticommuting with one so close to the identity vanishes
+({name}`TauCeti.apply_eq_zero_of_mul_eq_neg_mul`), so $`T^k = 0` on $`V`, and injectivity gives
+$`V = 0`. Only the idempotence $`e \star e = e` of the kernel enters; neither its continuity nor its
 symmetry nor the minimal idempotence identity of an idempotent kernel is used.
 
 ## Main results
 
-* `TauCeti.rightRegularIntegral_apply_eq_zero`: an idempotent `e ⋆ e = e` kills the bounded
-  continuous functions invariant under the radical of a group of dilations.
-* `TauCeti.IsIdempotentKernel.integral_mul_comp_mul_left_eq_zero`: the same statement for an
-  idempotent kernel, `∫ g, e g * f (x * g) ∂μ = 0`.
+* {forward}`TauCeti.rightRegularIntegral_apply_eq_zero`: an idempotent $`e \star e = e` kills the
+  bounded continuous functions invariant under the radical of a group of dilations.
+* {forward}`TauCeti.IsIdempotentKernel.integral_mul_comp_mul_left_eq_zero`: the same statement for
+  an idempotent kernel, $`\int e(g) f(x g) \, d\mu(g) = 0`.
 
 ## References
 
 * R. Godement, C. R. Acad. Sci. Paris 225 (1947), for the cuspidality of coefficients of
   integrable discrete series.
-* N. R. Wallach, *Real reductive groups I*, Academic Press (1988), Chapter 7.
+* N. R. Wallach, _Real reductive groups I_, Academic Press (1988), Chapter 7.
 * B. Barnes, Proc. Edinburgh Math. Soc. 23 (1980), and A. Valette, Math. Ann. 294 (1992), for
   arguments through minimal idempotents.
 
 ## Provenance
 
-The strategy of the proof of `TauCeti.rightRegularIntegral_apply_eq_zero` (a reproducing operator
-twisted by a phase of the height, and a dilation close to the identity anticommuting with a power
-of it) is that of `New.DiscreteSeries.integral_idempotentKernel_mul_eq_zero` (file
-`src/Lib/DiscreteSeries/CuspKernel.lean`) in grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC). The statement here is more general: only the
-idempotence `e ⋆ e = e` of the kernel is assumed, and the variation bound `ℓ` need not be
-integrable against `‖e‖`.
+The strategy of the proof of {forward}`TauCeti.rightRegularIntegral_apply_eq_zero` (a reproducing
+operator twisted by a phase of the height, and a dilation close to the identity anticommuting with a
+power of it) is that of the source's vanishing lemma for integrals against an idempotent kernel
+(file
+[src/Lib/DiscreteSeries/CuspKernel.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/CuspKernel.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
+statement here is more general: only the idempotence $`e \star e = e` of the kernel is assumed, and
+the variation bound $`\mathcal{l}` need not be integrable against $`\|e\|`.
 -/
 
 public section
@@ -92,7 +98,7 @@ section Phase
 
 variable [TopologicalSpace G] {H : G → ℝ} (hH : Continuous H)
 
-/-- The phase `z ↦ exp (i t H z)`, a bounded continuous function of modulus one. -/
+/-- The phase $`z \mapsto \exp(i t H(z))`, a bounded continuous function of modulus one. -/
 private def phase (t : ℝ) : G →ᵇ ℂ :=
   .ofNormedAddCommGroup (fun z => Complex.exp (Complex.I * ↑(t * H z))) (by fun_prop) 1
     fun z => (Complex.norm_exp_I_mul_ofReal _).le
@@ -106,7 +112,7 @@ private theorem norm_phase_apply (t : ℝ) (z : G) : ‖phase hH t z‖ = 1 := b
   exact Complex.norm_exp_I_mul_ofReal _
 
 include hH in
-/-- The right variation of the phase is controlled by that of `H`. -/
+/-- The right variation of the phase is controlled by that of {lean}`H`. -/
 private theorem norm_phase_mul_sub_le [Group G] {ℓ : G → ℝ}
     (hHℓ : ∀ x g : G, |H (x * g) - H x| ≤ ℓ g) (t : ℝ)
     (z g : G) : ‖phase hH t (z * g) - phase hH t z‖ ≤ |t| * ℓ g := by
@@ -121,15 +127,15 @@ private theorem norm_phase_mul_sub_le [Group G] {ℓ : G → ℝ}
     _ = |t| * |H (z * g) - H z| := by rw [Real.norm_eq_abs, abs_mul]
     _ ≤ |t| * ℓ g := mul_le_mul_of_nonneg_left (hHℓ z g) (abs_nonneg t)
 
-/-- The right variation of the phase is at most `2`. -/
+/-- The right variation of the phase is at most $`2`. -/
 private theorem norm_phase_mul_sub_le_two [Mul G] (t : ℝ) (z g : G) :
     ‖phase hH t (z * g) - phase hH t z‖ ≤ 2 := by
   refine (norm_sub_le _ _).trans ?_
   rw [norm_phase_apply, norm_phase_apply]
   norm_num
 
-/-- The supremum `sup_z ‖φ (z * g) - φ z‖` of the right variation by `g` of the phase
-`φ = exp (i t H)`. -/
+/-- The supremum $`\sup_z \|\varphi(z g) - \varphi(z)\|` of the right variation by {lean}`g` of the
+phase $`\varphi = \exp(i(t, H))`. -/
 private def phaseVar [Mul G] (t : ℝ) (g : G) : ℝ :=
   ⨆ z, ‖phase hH t (z * g) - phase hH t z‖
 
@@ -151,7 +157,7 @@ private theorem phaseVar_le [Group G] {ℓ : G → ℝ} (hHℓ : ∀ x g : G, |H
     (t : ℝ) (g : G) : phaseVar hH t g ≤ |t| * ℓ g :=
   ciSup_le fun z => norm_phase_mul_sub_le hH hHℓ t z g
 
-/-- `phaseVar` is lower semicontinuous, as a supremum of continuous functions, hence
+/-- {name}`phaseVar` is lower semicontinuous, as a supremum of continuous functions, hence
 measurable. -/
 private theorem measurable_phaseVar [Mul G] [SeparatelyContinuousMul G] [MeasurableSpace G]
     [OpensMeasurableSpace G] (t : ℝ) : Measurable (phaseVar hH t) :=
@@ -159,7 +165,7 @@ private theorem measurable_phaseVar [Mul G] [SeparatelyContinuousMul G] [Measura
     (((phase hH t).continuous.comp (continuous_const_mul z)).sub
       continuous_const).norm.lowerSemicontinuous).measurable
 
-/-- An element `(r, c)` of `D` multiplies the phase by `exp (-i t log ‖c‖)`. -/
+/-- An element $`(r, c)` of {lean}`D` multiplies the phase by $`\exp (-i t \log \|c\|)`. -/
 private theorem phase_mul_left [Group G] {D : Subgroup (G × ℂˣ)}
     (hD_shift : ∀ p ∈ D, ∀ g : G, H (p.1 * g) = H g - Real.log ‖(p.2 : ℂ)‖)
     {r : G} {c : ℂˣ} (hrc : (r, c) ∈ D) (t : ℝ) (z : G) :
@@ -173,7 +179,7 @@ private theorem phase_mul_left [Group G] {D : Subgroup (G × ℂˣ)}
 variable [Group G] [IsTopologicalGroup G] [MeasurableSpace G] [OpensMeasurableSpace G]
   {e : G → ℂ} {μ : Measure G}
 
-/-- The twist error `∫ ‖e g‖ * phaseVar t g` is finite. -/
+/-- The twist error {lean}`∫ g, ‖e g‖ * phaseVar hH t g ∂μ` is finite. -/
 private theorem integrable_norm_mul_phaseVar (he : Integrable e μ) (t : ℝ) :
     Integrable (fun g => ‖e g‖ * phaseVar hH t g) μ :=
   (he.norm.const_mul 2).mono'
@@ -183,8 +189,8 @@ private theorem integrable_norm_mul_phaseVar (he : Integrable e μ) (t : ℝ) :
         mul_comm 2]
       exact mul_le_mul_of_nonneg_left (phaseVar_le_two hH t g) (norm_nonneg _))
 
-/-- **The twist error tends to `0` with the twist**, by dominated convergence, since
-`phaseVar t g ≤ min 2 (|t| ℓ g)`. -/
+/-- *The twist error tends to $`0` with the twist*, by dominated convergence, since
+$`\operatorname{phaseVar}(t, g) \le \min(2, |t| \ell(g))`. -/
 private theorem tendsto_integral_norm_mul_phaseVar (he : Integrable e μ) {ℓ : G → ℝ}
     (hHℓ : ∀ x g : G, |H (x * g) - H x| ≤ ℓ g) :
     Tendsto (fun t => ∫ g, ‖e g‖ * phaseVar hH t g ∂μ) (𝓝 0) (𝓝 0) := by
@@ -212,8 +218,8 @@ variable [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [SecondCountableT
   {D : Subgroup (G × ℂˣ)} {H ℓ : G → ℝ} (hH : Continuous H)
 
 variable (e μ D) in
-/-- The bounded continuous functions `F` reproduced by `e`, `ρ(e) F = F`, and left invariant
-under the radical `{r | (r, 1) ∈ D}`. -/
+/-- The bounded continuous functions $`F` reproduced by {lean}`e`, $`\rho(e) F = F`, and left
+invariant under the radical {lean}`{r | (r, 1) ∈ D}`. -/
 private def reproducing : Submodule ℂ (G →ᵇ ℂ) where
   carrier := {F | rightRegularIntegral e μ F = F ∧
     ∀ r : G, (r, (1 : ℂˣ)) ∈ D → ∀ g, F (r * g) = F g}
@@ -222,7 +228,7 @@ private def reproducing : Submodule ℂ (G →ᵇ ℂ) where
   zero_mem' := ⟨map_zero _, fun _ _ _ => rfl⟩
   smul_mem' c F hF := ⟨by rw [map_smul, hF.1], fun r hr g => by simp [hF.2 r hr g]⟩
 
-/-- An idempotent `e ⋆ e = e` maps the functions invariant under the radical into `V`. -/
+/-- An idempotent $`e \star e = e` maps the functions invariant under the radical into $`V`. -/
 private theorem rightRegularIntegral_mem_reproducing [SFinite μ] (he : Integrable e μ)
     (he_idem : (fun y => ∫ z, e z * e (z⁻¹ * y) ∂μ) =ᵐ[μ] e) {f : G →ᵇ ℂ}
     (hf : ∀ r : G, (r, (1 : ℂˣ)) ∈ D → ∀ g, f (r * g) = f g) :
@@ -232,7 +238,7 @@ private theorem rightRegularIntegral_mem_reproducing [SFinite μ] (he : Integrab
   · simp only [rightRegularIntegral_apply he, mul_assoc, hf r hr]
 
 variable (e μ) in
-/-- The twisted reproducing operator `F ↦ ρ(e) (exp (i t H) * F)`. -/
+/-- The twisted reproducing operator $`F \mapsto \rho(e)(\exp(i t H) F)`. -/
 private def twisted (t : ℝ) : (G →ᵇ ℂ) →L[ℂ] G →ᵇ ℂ :=
   rightRegularIntegral e μ ∘L ContinuousLinearMap.mul ℂ (G →ᵇ ℂ) (phase hH t)
 
@@ -241,7 +247,7 @@ private theorem twisted_apply (t : ℝ) (F : G →ᵇ ℂ) :
     twisted e μ hH t F = rightRegularIntegral e μ (phase hH t * F) := by
   rw [twisted, ContinuousLinearMap.comp_apply, ContinuousLinearMap.mul_apply']
 
-/-- The twisted operator maps `V` into itself. -/
+/-- The twisted operator maps $`V` into itself. -/
 private theorem twisted_mem_reproducing [SFinite μ] (he : Integrable e μ)
     (he_idem : (fun y => ∫ z, e z * e (z⁻¹ * y) ∂μ) =ᵐ[μ] e)
     (hD_shift : ∀ p ∈ D, ∀ g : G, H (p.1 * g) = H g - Real.log ‖(p.2 : ℂ)‖) (t : ℝ)
@@ -251,8 +257,8 @@ private theorem twisted_mem_reproducing [SFinite μ] (he : Integrable e μ)
     simp [phase_mul_left hH hD_shift hr, hF.2 r hr g]
 
 omit [μ.IsMulLeftInvariant] in
-/-- Left translation by the first component of an element of `D` maps `V` into itself, since it
-normalizes the radical. -/
+/-- Left translation by the first component of an element of {lean}`D` maps $`V` into itself, since
+it normalizes the radical. -/
 private theorem compContinuous_mulLeft_mem_reproducing {r : G} {c : ℂˣ} (hrc : (r, c) ∈ D)
     {F : G →ᵇ ℂ} (hF : F ∈ reproducing e μ D) :
     F.compContinuous (ContinuousMap.mulLeft r) ∈ reproducing e μ D := by
@@ -262,8 +268,8 @@ private theorem compContinuous_mulLeft_mem_reproducing {r : G} {c : ℂˣ} (hrc 
   simpa [mul_assoc] using hF.2 _ hmem (r * g)
 
 omit [μ.IsMulLeftInvariant] in
-/-- Left translation by `r` with `(r, c) ∈ D` commutes with the twisted operator up to the
-factor `exp (-i t log ‖c‖)`. -/
+/-- Left translation by {lean}`r` with $`(r, c) \in D` commutes with the twisted operator up to the
+factor $`\exp (-i t \log \|c\|)`. -/
 private theorem compContinuousCLM_mul_twisted
     (hD_shift : ∀ p ∈ D, ∀ g : G, H (p.1 * g) = H g - Real.log ‖(p.2 : ℂ)‖) {r : G} {c : ℂˣ}
     (hrc : (r, c) ∈ D) (t : ℝ) :
@@ -281,10 +287,11 @@ private theorem compContinuousCLM_mul_twisted
     simp [phase_mul_left hH hD_shift hrc, mul_assoc]
   rw [h, map_smul]
 
-/-- **Left translation by `r₀` is close to the identity on `V`.** At each point `z`, left
-translation by `r₀` agrees on `V` with left translation by a conjugate `z * b * z⁻¹` carrying the
-same `c`, that is with right translation by `b`, which moves functions reproduced by `e` by at
-most `∫ ‖e (b⁻¹ * ·) - e‖` times their norm. -/
+/-- *Left translation by {lean}`r₀` is close to the identity on $`V`.* At each point $`z`, left
+translation by {lean}`r₀` agrees on $`V` with left translation by a conjugate
+$`z \cdot b \cdot z^{-1}` carrying the same {lean}`c`, that is with right translation by $`b`, which
+moves functions reproduced by {lean}`e` by at most $`\int \|e(b^{-1} \cdot) - e\|` times their norm.
+-/
 private theorem norm_compContinuous_mulLeft_sub_le (he : Integrable e μ) {W : Set G} {δ : ℝ}
     (hδ : 0 ≤ δ) (hW : ∀ b ∈ W, ∫ g, ‖e (b⁻¹ * g) - e g‖ ∂μ ≤ δ) {r₀ : G} {c : ℂˣ}
     (hr₀ : (r₀, c) ∈ D) (hc : ∀ x : G, ∃ b ∈ W, (x * b * x⁻¹, c) ∈ D) {F : G →ᵇ ℂ}
@@ -311,8 +318,8 @@ private theorem norm_compContinuous_mulLeft_sub_le (he : Integrable e μ) {W : S
         mul_le_mul_of_nonneg_right (norm_rightRegularIntegral_le.trans (hW b hbW)) (norm_nonneg F)
 
 omit [μ.IsMulLeftInvariant] in
-/-- **The twisted operator is almost injective on reproduced functions**: it is within the twist
-error `∫ ‖e g‖ * phaseVar t g` of multiplication by the phase, which preserves the norm. -/
+/-- *The twisted operator is almost injective on reproduced functions*: it is within the twist error
+{lean}`∫ g, ‖e g‖ * phaseVar hH t g ∂μ` of multiplication by the phase, which preserves the norm. -/
 private theorem norm_mul_one_sub_le_norm_twisted (he : Integrable e μ) (t : ℝ) {F : G →ᵇ ℂ}
     (hF : rightRegularIntegral e μ F = F) :
     ‖F‖ * (1 - ∫ g, ‖e g‖ * phaseVar hH t g ∂μ) ≤ ‖twisted e μ hH t F‖ := by
@@ -349,7 +356,7 @@ private theorem norm_mul_one_sub_le_norm_twisted (he : Integrable e μ) (t : ℝ
         norm_sub_le _ _
     _ ≤ _ := add_le_add ((twisted e μ hH t F).norm_coe_le_norm z) hle
 
-/-- The powers of the twisted operator map `V` into itself. -/
+/-- The powers of the twisted operator map $`V` into itself. -/
 private theorem pow_twisted_mem_reproducing [SFinite μ] (he : Integrable e μ)
     (he_idem : (fun y => ∫ z, e z * e (z⁻¹ * y) ∂μ) =ᵐ[μ] e)
     (hD_shift : ∀ p ∈ D, ∀ g : G, H (p.1 * g) = H g - Real.log ‖(p.2 : ℂ)‖) (t : ℝ) (n : ℕ)
@@ -361,8 +368,8 @@ private theorem pow_twisted_mem_reproducing [SFinite μ] (he : Integrable e μ)
     rw [pow_succ', mul_apply_eq_comp]
     exact twisted_mem_reproducing hH he he_idem hD_shift t ih
 
-/-- On `V`, the powers of the twisted operator satisfy
-`‖F‖ * (1 - ∫ ‖e‖ phaseVar t) ^ n ≤ ‖T ^ n F‖`. -/
+/-- On $`V`, the powers of the twisted operator satisfy
+$`\|F\| \left(1 - \int \|e\| \operatorname{phaseVar}(t)\right)^n \le \|T^n F\|`. -/
 private theorem norm_mul_pow_le_norm_pow_twisted [SFinite μ] (he : Integrable e μ)
     (he_idem : (fun y => ∫ z, e z * e (z⁻¹ * y) ∂μ) =ᵐ[μ] e)
     (hD_shift : ∀ p ∈ D, ∀ g : G, H (p.1 * g) = H g - Real.log ‖(p.2 : ℂ)‖)
@@ -379,16 +386,17 @@ private theorem norm_mul_pow_le_norm_pow_twisted [SFinite μ] (he : Integrable e
 
 omit [μ.IsMulLeftInvariant] in
 include hH in
-/-- **An integrable idempotent kills the functions invariant under the radical of a group of
-dilations.** Let `μ` be a left Haar measure on a second countable locally compact group `G`, and
-`e : G → ℂ` with `e ⋆ e = e` almost everywhere. Let `H : G → ℝ` be continuous with
-`|H (x * g) - H x| ≤ ℓ g` for all `x` and `g`, and `D` a subgroup of `G × ℂˣ` such that
-`H (r * g) = H g - log ‖c‖` for `(r, c) ∈ D`, and such that every neighbourhood `W` of `1` has a
-`c` with `log ‖c‖ ≠ 0` for which every `x` admits `b ∈ W` with `(x * b * x⁻¹, c) ∈ D`. Then
-`ρ(e) f = 0` for every bounded continuous `f` with `f (r * g) = f g` whenever `(r, 1) ∈ D`. For
-integrable `e` this says `∫ g, e g * f (x * g) ∂μ = 0` for all `x`
-(`TauCeti.rightRegularIntegral_apply`); for non-integrable `e` the operator `ρ(e)` is `0` by
-definition. -/
+/-- *An integrable idempotent kills the functions invariant under the radical of a group of
+dilations.* Let {lean}`μ` be a left Haar measure on a second countable locally compact group
+{lean}`G`, and $`e : G \to \mathbb{C}` with $`e \star e = e` almost everywhere. Let
+$`H : G \to \mathbb{R}` be continuous with $`|H(x g) - H(x)| \le \ell(g)` for all $`x` and $`g`, and
+{lean}`D` a subgroup of $`G \times \mathbb{C}^x` such that $`H(r g) = H(g) - \log \|c\|` for
+$`(r, c) \in D`, and such that every neighbourhood $`W` of $`1` has a $`c` with $`\log \|c\| \ne 0`
+for which every $`x` admits $`b \in W` with $`(x \cdot b \cdot x^{-1}, c) \in D`. Then
+$`\rho(e) f = 0` for every bounded continuous {lean}`f` with $`f(r \cdot g) = f(g)` whenever
+$`(r, 1) \in D`. For integrable {lean}`e` this says $`\int e(g) f(x g) \, d\mu(g) = 0` for all $`x`
+({name}`TauCeti.rightRegularIntegral_apply`); for non-integrable {lean}`e` the operator $`\rho(e)`
+is $`0` by definition. -/
 theorem rightRegularIntegral_apply_eq_zero [LocallyCompactSpace G] [μ.IsHaarMeasure]
     (he_idem : (fun y => ∫ z, e z * e (z⁻¹ * y) ∂μ) =ᵐ[μ] e)
     (hHℓ : ∀ x g : G, |H (x * g) - H x| ≤ ℓ g)
@@ -442,9 +450,9 @@ theorem rightRegularIntegral_apply_eq_zero [LocallyCompactSpace G] [μ.IsHaarMea
 
 end Vanishing
 
-/-- **Idempotent kernels kill the bounded functions invariant under the radical of a group of
-dilations**: `∫ g, e g * f (x * g) ∂μ = 0` under the hypotheses of
-`TauCeti.rightRegularIntegral_apply_eq_zero`, for an idempotent kernel `e`. -/
+/-- *Idempotent kernels kill the bounded functions invariant under the radical of a group of
+dilations*: {lean}`∫ g, e g * f (x * g) ∂μ = 0` under the hypotheses of
+{name}`TauCeti.rightRegularIntegral_apply_eq_zero`, for an idempotent kernel {lean}`e`. -/
 theorem IsIdempotentKernel.integral_mul_comp_mul_left_eq_zero [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [SecondCountableTopology G] [LocallyCompactSpace G] [MeasurableSpace G]
     [BorelSpace G] {μ : Measure G} [μ.IsHaarMeasure] {e : G → ℂ} (he : IsIdempotentKernel e μ)

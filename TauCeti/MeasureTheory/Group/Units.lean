@@ -11,34 +11,39 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.Algebra.GroupWithZero.Units.Basic
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures pulled back to the units of a group with zero
 
-Let `K` be a group with zero with measurable singletons and `μ` a measure on `K` that does not
-charge `0`. Pulling `μ` back along the measurable embedding `Units.val : Kˣ → K`
-(`Units.measurableEmbedding_val₀`) loses nothing, since the range of `Units.val` is `{0}ᶜ`: the
-pushforward of the pullback is `μ` again, so integrals and integrability of functions of `x : K`
-over `Kˣ` are those over `K`. If `μ` is invariant under multiplication by every unit, its pullback
-is a left-invariant measure on the group `Kˣ`. More generally, pulling back to the units of a monoid
-loses nothing when almost every element is a unit.
+Let $`K` be a group with zero with measurable singletons and $`\mu` a measure on $`K` that does not
+charge $`0`. Pulling $`\mu` back along the measurable embedding {name}`Units.val` of $`K^x` into
+$`K` ({name}`Units.measurableEmbedding_val₀`) loses nothing, since the range of {name}`Units.val` is
+$`\{0\}^c`: the pushforward of the pullback is $`\mu` again, so integrals and integrability of
+functions of $`x : K` over $`K^x` are those over $`K`. If $`\mu` is invariant under multiplication
+by every unit, its pullback is a left-invariant measure on the group $`K^x`. More generally, pulling
+back to the units of a monoid loses nothing when almost every element is a unit.
 
 On a nontrivially normed field, the pullback of an additive Haar measure with a density
-that is continuous and positive away from `0` is finite on compact sets and positive on nonempty
-open sets of `Kˣ`, the topological conditions of a Haar measure.
+that is continuous and positive away from $`0` is finite on compact sets and positive on nonempty
+open sets of $`K^x`, the topological conditions of a Haar measure.
 
 ## Main results
 
-* `Units.map_val_comap_val_of_ae_isUnit`: `(μ.comap Units.val).map Units.val = μ` on a monoid, when
-  almost every element is a unit.
-* `Units.map_val_comap_val`: `(μ.comap Units.val).map Units.val = μ`.
-* `Units.integral_comap_val`, `Units.integrable_comap_val_iff`: integrals and integrability over
-  `Kˣ` against `μ.comap Units.val` are those over `K` against `μ`.
-* `Units.isMulLeftInvariant_comap_val`: the pullback of a measure invariant under multiplication
-  by units is left-invariant.
-* `Units.isFiniteMeasureOnCompacts_comap_val_withDensity`,
-  `Units.isOpenPosMeasure_comap_val_withDensity`: pulled-back densities continuous and positive
-  away from `0`.
+* {forward}`Units.map_val_comap_val_of_ae_isUnit`: on a monoid, when almost every element is a
+  unit, the pushforward ({name}`MeasureTheory.Measure.map`) along {name}`Units.val` of the pullback
+  ({name}`MeasureTheory.Measure.comap`) of $`\mu` along {name}`Units.val` is $`\mu`.
+* {forward}`Units.map_val_comap_val`: the same for $`\mu` on $`K`.
+* {forward}`Units.integral_comap_val`, {forward}`Units.integrable_comap_val_iff`: integrals and
+  integrability over $`K^x` against the pullback of $`\mu` along {name}`Units.val` are those over
+  $`K` against $`\mu`.
+* {forward}`Units.isMulLeftInvariant_comap_val`: the pullback of a measure invariant under
+  multiplication by units is left-invariant.
+* {forward}`Units.isFiniteMeasureOnCompacts_comap_val_withDensity`,
+  {forward}`Units.isOpenPosMeasure_comap_val_withDensity`: pulled-back densities continuous and
+  positive away from $`0`.
 -/
 
 public section
@@ -49,11 +54,11 @@ namespace Units
 
 section Monoid
 
-/-- **A measure carried by the units is the image of its pullback to them.** If almost every
-element of a monoid is a unit for `μ`, pushing forward the pullback of `μ` to the units recovers
-`μ`. -/
-@[to_additive /-- If almost every element of an additive monoid is an additive unit for `μ`,
-pushing forward the pullback of `μ` to the additive units recovers `μ`. -/]
+/-- *A measure carried by the units is the image of its pullback to them.* If almost every element
+of a monoid is a unit for {lean}`μ`, pushing forward the pullback of {lean}`μ` to the units recovers
+{lean}`μ`. -/
+@[to_additive /-- If almost every element of an additive monoid is an additive unit for {lean}`μ`,
+pushing forward the pullback of {lean}`μ` to the additive units recovers {lean}`μ`. -/]
 theorem map_val_comap_val_of_ae_isUnit {M : Type*} [Monoid M] [MeasurableSpace M] {μ : Measure M}
     (h : ∀ᵐ x ∂μ, IsUnit x) : (μ.comap val).map (val : Mˣ → M) = μ := by
   -- `IsUnit x` says that `x` is the value of some unit
@@ -78,26 +83,27 @@ section GroupWithZero
 variable {K : Type*} [GroupWithZero K] [MeasurableSpace K] [MeasurableSingletonClass K]
   {μ : Measure K} {E : Type*} [NormedAddCommGroup E]
 
-/-- Pushing forward to `K` the pullback to `Kˣ` of a measure that does not charge `0` recovers the
-measure. -/
+/-- Pushing forward to {lean}`K` the pullback to $`K^x` of a measure that does not charge $`0`
+recovers the measure. -/
 theorem map_val_comap_val [NullSingletonClass μ] : (μ.comap Units.val).map Units.val = μ := by
   rw [measurableEmbedding_val₀.map_comap, range_val_eq_compl_zero, restrict_compl_singleton]
 
-/-- Integrating a function of `x : K` over `Kˣ` against the pullback of a measure that does not
-charge `0` is integrating it over `K`. -/
+/-- Integrating a function of $`x : K` over $`K^x` against the pullback of a measure that does not
+charge $`0` is integrating it over {lean}`K`. -/
 theorem integral_comap_val [NormedSpace ℝ E] [NullSingletonClass μ] (g : K → E) :
     ∫ x : Kˣ, g x ∂μ.comap Units.val = ∫ y, g y ∂μ := by
   rw [← measurableEmbedding_val₀.integral_map, map_val_comap_val]
 
-/-- A function of `x : K` is integrable over `Kˣ` against the pullback of a measure that does not
-charge `0` exactly when it is integrable over `K`. -/
+/-- A function of $`x : K` is integrable over $`K^x` against the pullback of a measure that does not
+charge $`0` exactly when it is integrable over {lean}`K`. -/
 theorem integrable_comap_val_iff [NullSingletonClass μ] {g : K → E} :
     Integrable (fun x : Kˣ ↦ g x) (μ.comap Units.val) ↔ Integrable g μ := by
   have h := measurableEmbedding_val₀.integrable_map_iff (μ := μ.comap Units.val) (g := g)
   rw [map_val_comap_val, Function.comp_def] at h
   exact h.symm
 
-/-- The pullback to `Kˣ` of a measure invariant under multiplication by units is left invariant. -/
+/-- The pullback to $`K^x` of a measure invariant under multiplication by units is left invariant.
+-/
 theorem isMulLeftInvariant_comap_val [MeasurableMul K] (h : ∀ b : Kˣ, μ.map ((b : K) * ·) = μ) :
     (μ.comap Units.val).IsMulLeftInvariant where
   map_mul_left_eq_self b := by
@@ -123,8 +129,8 @@ section NormedField
 variable {K : Type*} [NontriviallyNormedField K] [MeasurableSpace K]
   [BorelSpace K] (ν : Measure K) {ρ : K → ℝ}
 
-/-- The pullback to `Kˣ` of a measure finite on compact sets, with a density that is continuous
-away from `0`, is finite on compact sets. -/
+/-- The pullback to $`K^x` of a measure finite on compact sets, with a density that is continuous
+away from $`0`, is finite on compact sets. -/
 theorem isFiniteMeasureOnCompacts_comap_val_withDensity [IsFiniteMeasureOnCompacts ν]
     (hρ : ContinuousOn ρ {0}ᶜ) :
     IsFiniteMeasureOnCompacts ((ν.withDensity fun x ↦ ENNReal.ofReal (ρ x)).comap Units.val) := by
@@ -142,8 +148,8 @@ theorem isFiniteMeasureOnCompacts_comap_val_withDensity [IsFiniteMeasureOnCompac
         rw [setLIntegral_const]
         exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hC'.measure_lt_top
 
-/-- The pullback to `Kˣ` of a measure positive on nonempty open sets, with a measurable density
-that is positive away from `0`, is positive on nonempty open sets. -/
+/-- The pullback to $`K^x` of a measure positive on nonempty open sets, with a measurable density
+that is positive away from $`0`, is positive on nonempty open sets. -/
 theorem isOpenPosMeasure_comap_val_withDensity [ν.IsOpenPosMeasure] (hρm : Measurable ρ)
     (hρpos : ∀ x ≠ 0, 0 < ρ x) :
     ((ν.withDensity fun x ↦ ENNReal.ofReal (ρ x)).comap Units.val).IsOpenPosMeasure := by

@@ -10,6 +10,8 @@ import TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete
 import TauCeti.Topology.Algebra.Group.Conjugacy
 import TauCeti.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Right translations by a normal subgroup
 

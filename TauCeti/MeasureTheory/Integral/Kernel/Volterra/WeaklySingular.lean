@@ -10,34 +10,38 @@ public import TauCeti.MeasureTheory.Integral.Kernel.Volterra.Basic
 import Mathlib.Topology.MetricSpace.Contracting
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.RpowLaplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly singular Volterra equations of the second kind
 
-Let `α < 1`, let `K` be a kernel with values in the bounded operators of a real normed space `E`,
-continuous on the triangle `{(t, s) | 0 ≤ s ≤ t ≤ T}`, and let `g` be continuous on `[0, T]` with
-values in `E`. The Volterra equation
+Let $`\alpha < 1`, let $`K` be a kernel with values in the bounded operators of a real normed space
+$`E`, continuous on the triangle $`\{(t, s) \mid 0 \le s \le t \le T\}`, and let $`g` be continuous
+on $`[0, T]` with values in $`E`. The Volterra equation
 
-`y(t) = g(t) + ∫₀ᵗ (t - s)^(-α) K(t, s) y(s) ds`, `t ∈ [0, T]`,
+$`y(t) = g(t) + \int_0^t (t - s)^{-\alpha} K(t, s) y(s) \, ds`, $`t \in [0, T]`,
 
-has exactly one continuous solution. No smallness of `K` or `T` is assumed. For `0 < α < 1` the
-kernel `(t - s)^(-α) K(t, s)` is unbounded, but integrable, at the diagonal `s = t`; for `α ≤ 0` it
-is continuous.
+has exactly one continuous solution. No smallness of $`K` or $`T` is assumed. For $`0 < \alpha < 1`
+the kernel $`(t - s)^{-\alpha} K(t, s)` is unbounded, but integrable, at the diagonal $`s = t`; for
+$`\alpha \le 0` it is continuous.
 
-The integral is a continuous function of `t`, by the substitution `s = t τ`, so the right-hand side
-of the equation is a map of `C([0, T], E)`. After multiplication of the equation by `exp (-L t)` the
-kernel acquires the factor `exp (-L (t - s))`, and the bound
-`∫₀ᵗ (t - s)^(-α) exp (-L (t - s)) ds ≤ L^(α - 1) Γ(1 - α)`
-(from Euler's integral, `TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le`) makes this map a
-contraction for large `L`.
+The integral is a continuous function of $`t`, by the substitution $`s = t \tau`, so the right-hand
+side of the equation is a map of $`C([0, T], E)`. After multiplication of the equation by
+$`\exp(-L(t))` the kernel acquires the factor $`\exp(-L(t - s))`, and the bound
+$`\int_0^t (t - s)^{-\alpha} \exp(-L(t - s)) \, ds \le L^{\alpha - 1} \Gamma(1 - \alpha)` (from
+Euler's integral, {name}`TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le`) makes this map a
+contraction for large $`L`.
 
 ## Main results
 
-* `TauCeti.continuousOn_integral_sub_rpow_smul`: for `F` continuous on the triangle,
-  `t ↦ ∫₀ᵗ (t - s)^(-α) F(t, s) ds` is continuous on `[0, T]`.
-* `TauCeti.volterra_weaklySingular_existsUnique_solution_clm`: the equation has exactly one
+* {forward}`TauCeti.continuousOn_integral_sub_rpow_smul`: for $`F` continuous on the triangle,
+  $`t \mapsto \int_0^t (t - s)^{-\alpha} F(t, s) \, ds` is continuous on $`[0, T]`.
+* {forward}`TauCeti.volterra_weaklySingular_existsUnique_solution_clm`: the equation has exactly one
   continuous solution.
-* `TauCeti.volterra_weaklySingular_existsUnique_solution`: the same for real-valued kernels.
+* {forward}`TauCeti.volterra_weaklySingular_existsUnique_solution`: the same for real-valued
+  kernels.
 
 ## References
 
@@ -55,11 +59,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {T α : ℝ}
 
-/-! ### Weakly singular integrals over `[0, t]` -/
+/-! ### Weakly singular integrals over $`[0, t]` -/
 
-/-- **Continuity of weakly singular Volterra integrals.** If `F` is continuous on the triangle
-`{(t, s) | 0 ≤ s ≤ t ≤ T}` and `α < 1`, then `t ↦ ∫₀ᵗ (t - s)^(-α) F(t, s) ds` is continuous on
-`[0, T]`. -/
+/-- *Continuity of weakly singular Volterra integrals.* If {lean}`F` is continuous on the triangle
+$`\{(t, s) \mid 0 \le s \le t \le T\}` and $`\alpha < 1`, then
+$`t \mapsto \int_0^t (t - s)^{-\alpha} F(t, s) \, ds` is continuous on $`[0, T]`. -/
 theorem continuousOn_integral_sub_rpow_smul (hα : α < 1) {F : ℝ → ℝ → E}
     (hF : ContinuousOn (Function.uncurry F) (volterraTriangle T)) :
     ContinuousOn (fun t ↦ ∫ s in 0..t, (t - s) ^ (-α) • F t s) (Icc 0 T) := by
@@ -103,7 +107,8 @@ theorem continuousOn_integral_sub_rpow_smul (hα : α < 1) {F : ℝ → ℝ → 
 
 /-! ### The equation with a contractive kernel -/
 
-/-- The slice `s ↦ H(t, s)` of a kernel continuous on the triangle is continuous on `[0, t]`. -/
+/-- The slice $`s \mapsto H(t, s)` of a kernel continuous on the triangle is continuous on
+$`[0, t]`. -/
 private theorem continuousOn_slice {F : Type*} [TopologicalSpace F] {H : ℝ → ℝ → F}
     (hH : ContinuousOn (Function.uncurry H) (volterraTriangle T)) {t : ℝ} (ht : t ∈ Icc 0 T) :
     ContinuousOn (H t) (uIcc 0 t) := by
@@ -132,7 +137,7 @@ private theorem dist_integral_sub_rpow_smul_le (hα : α < 1) {t : ℝ} (ht : 0 
   exact hC s
 
 /-- The equation has exactly one continuous solution when the integrals of the norm of the kernel
-are at most `1 / 2`, by Banach's fixed-point theorem in `C([0, T], E)`. -/
+are at most $`1 / 2`, by Banach's fixed-point theorem in $`C([0, T], E)`. -/
 private theorem existsUnique_of_integral_norm_le_half [CompleteSpace E] (hT : 0 ≤ T) (hα : α < 1)
     {H : ℝ → ℝ → E →L[ℝ] E} (hH : ContinuousOn (Function.uncurry H) (volterraTriangle T))
     (hbound : ∀ t ∈ Icc 0 T, ∫ s in 0..t, (t - s) ^ (-α) * ‖H t s‖ ≤ 1 / 2) {g : ℝ → E}
@@ -178,9 +183,10 @@ private theorem existsUnique_of_integral_norm_le_half [CompleteSpace E] (hT : 0 
 
 /-! ### The general equation -/
 
-/-- For `α < 1`, `L > 0` and `t ≥ 0`,
-`∫₀ᵗ (t - s)^(-α) exp (-L (t - s)) ds ≤ (1 / L)^(1 - α) Γ(1 - α)`, by Euler's integral
-(`TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le` with `G u = u^(-α)`). -/
+/-- For $`\alpha < 1`, $`L > 0` and $`t \ge 0`,
+$`\int_0^t (t - s)^{-\alpha} \exp(-L(t - s)) \, ds \le (1 / L)^{1 - \alpha} \Gamma(1 - \alpha)`, by
+Euler's integral ({name}`TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le` with
+$`G u = u^{-\alpha}`). -/
 private theorem integral_sub_rpow_mul_exp_neg_le (hα : α < 1) {L t : ℝ} (hL : 0 < L)
     (ht : 0 ≤ t) :
     ∫ s in 0..t, (t - s) ^ (-α) * Real.exp (-(L * (t - s))) ≤
@@ -195,8 +201,8 @@ private theorem integral_sub_rpow_mul_exp_neg_le (hα : α < 1) {L t : ℝ} (hL 
   refine setIntegral_congr_fun measurableSet_Ioc fun u _ ↦ ?_
   rw [smul_eq_mul, neg_mul, mul_comm]
 
-/-- For a kernel `K` continuous on the triangle and large `L`, the integrals of
-`(t - s)^(-α) exp (-L (t - s)) ‖K(t, s)‖` over `[0, t]` are at most `1 / 2`. -/
+/-- For a kernel {lean}`K` continuous on the triangle and large $`L`, the integrals of
+$`(t - s)^{-\alpha} \exp (-L (t - s)) \|K(t, s)\|` over $`[0, t]` are at most $`1 / 2`. -/
 private theorem exists_integral_norm_exp_smul_le_half (hα : α < 1) {K : ℝ → ℝ → E →L[ℝ] E}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T)) :
     ∃ L : ℝ, ∀ t ∈ Icc 0 T,
@@ -228,8 +234,8 @@ private theorem exists_integral_norm_exp_smul_le_half (hα : α < 1) {K : ℝ �
         exact (mul_le_mul_of_nonneg_right (integral_sub_rpow_mul_exp_neg_le hα hL ht.1)
           (le_max_right _ _)).trans hLM
 
-/-- Multiplication by `exp (-L t)` takes the integral operator with kernel `K(t, s)` to the one
-with kernel `exp (-L (t - s)) K(t, s)`. -/
+/-- Multiplication by $`\exp(-L(t))` takes the integral operator with kernel $`K(t, s)` to the one
+with kernel $`\exp(-L(t - s)) K(t, s)`. -/
 private theorem integral_sub_rpow_smul_exp_smul (K : ℝ → ℝ → E →L[ℝ] E) (L : ℝ) (f : ℝ → E)
     (t : ℝ) :
     ∫ s in 0..t, (t - s) ^ (-α) •
@@ -244,11 +250,12 @@ private theorem integral_sub_rpow_smul_exp_smul (K : ℝ → ℝ → E →L[ℝ]
   congr 1
   ring
 
-/-- **Weakly singular Volterra equations of the second kind.** Let `α < 1`, let `K` be
-operator-valued and continuous on the triangle `{(t, s) | 0 ≤ s ≤ t ≤ T}`, and let `g` be
-continuous on `[0, T]`. Then the equation `y(t) = g(t) + ∫₀ᵗ (t - s)^(-α) K(t, s) y(s) ds` has
-exactly one continuous solution on `[0, T]`. (When `E` is not complete, the integral is `0` by
-convention and the solution is `g`.) -/
+/-- *Weakly singular Volterra equations of the second kind.* Let $`\alpha < 1`, let {lean}`K` be
+operator-valued and continuous on the triangle $`\{(t, s) \mid 0 \le s \le t \le T\}`, and let
+{lean}`g` be continuous on $`[0, T]`. Then the equation
+$`y(t) = g(t) + \int_0^t (t - s)^{-\alpha} K(t, s) y(s) \, ds` has exactly one continuous solution
+on $`[0, T]`. (When {lean}`E` is not complete, the integral is $`0` by convention and the solution
+is {lean}`g`.) -/
 theorem volterra_weaklySingular_existsUnique_solution_clm (hα : α < 1) {K : ℝ → ℝ → E →L[ℝ] E}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T)) {g : ℝ → E}
     (hg : ContinuousOn g (Icc 0 T)) :
@@ -287,10 +294,11 @@ theorem volterra_weaklySingular_existsUnique_solution_clm (hα : α < 1) {K : �
         rw [integral_sub_rpow_smul_exp_smul, ← smul_add, ← hueq t ht]) ht
     simp only [← hu', hinv']
 
-/-- **Weakly singular Volterra equations with a real kernel.** For `α < 1`, `K` continuous on the
-triangle `{(t, s) | 0 ≤ s ≤ t ≤ T}` and `g` continuous on `[0, T]`, the equation
-`y(t) = g(t) + ∫₀ᵗ (t - s)^(-α) K(t, s) y(s) ds` has exactly one continuous solution on
-`[0, T]`. -/
+/-- *Weakly singular Volterra equations with a real kernel.* For $`\alpha < 1`, {lean}`K` continuous
+on the triangle $`\{(t, s) \mid 0 \le s \le t \le T\}` and {lean}`g` continuous on $`[0, T]`, the
+equation $`y(t) = g(t) + \int_0^t (t - s)^{-\alpha} K(t, s) y(s) \, ds` has exactly one continuous
+solution on $`[0, T]`.
+-/
 theorem volterra_weaklySingular_existsUnique_solution (hα : α < 1) {K : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T)) {g : ℝ → ℝ}
     (hg : ContinuousOn g (Icc 0 T)) :

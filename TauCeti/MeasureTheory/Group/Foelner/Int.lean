@@ -10,18 +10,22 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Group.FoelnerFilter
 public import Mathlib.MeasureTheory.Measure.Count
 public import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Følner sequence of integer intervals
 
-The intervals `{0, …, n}` have cardinality `n + 1` and translation boundary at most `2 * |k|`.
-Their relative boundaries tend to zero. We give the real cardinality limit and the
-counting-measure statement `TauCeti.isAddFoelner_int_Icc`, using Mathlib's additive action API.
+The intervals $`\{0, \ldots, n\}` have cardinality $`n + 1` and translation boundary at most
+$`2 \cdot |k|`. Their relative boundaries tend to zero. We give the real cardinality limit and the
+counting-measure statement {forward}`TauCeti.isAddFoelner_int_Icc`, using Mathlib's additive action
+API.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Example 3.5.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Example G.5.4.
+* A. Garrido, _An introduction to amenable groups_, Example 3.5.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Example G.5.4.
 -/
 
 public section
@@ -49,7 +53,8 @@ end Int
 
 namespace TauCeti
 
-/-- The integer intervals `{0, …, n}` form an additive Følner sequence for counting measure. -/
+/-- The integer intervals $`\{0, \ldots, n\}` form an additive Følner sequence for counting measure.
+-/
 theorem isAddFoelner_int_Icc :
     IsAddFoelner ℤ Measure.count atTop (fun n : ℕ => (Icc 0 (n : ℤ) : Set ℤ)) where
   eventually_measurableSet := .of_forall fun n => (Icc 0 (n : ℤ)).measurableSet

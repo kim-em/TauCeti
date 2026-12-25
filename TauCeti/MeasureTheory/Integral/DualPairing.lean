@@ -11,23 +11,27 @@ public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Lebesgue.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing a field with a density of dual norm at most one
 
-Let `F` be a real normed space and `τ : X → StrongDual ℝ F` a density with `‖τ x‖ ≤ 1` almost
-everywhere. This file bounds the integral of the pairing `x ↦ τ x (f x)` of `τ` with a field
-`f : X → F`:
+Let $`F` be a real normed space and $`\tau : X \to \operatorname{StrongDual}(\mathbb{R}, F)` a
+density with $`\|\tau x\| \le 1` almost everywhere. This file bounds the integral of the pairing
+$`x \mapsto \tau(x)(f(x))` of $`\tau` with a field $`f : X \to F`:
 
-* `TauCeti.enorm_integral_apply_le_lintegral_enorm`: `‖∫ τ x (f x) dμ‖ₑ ≤ ∫⁻ ‖f x‖ₑ dμ`;
-* `TauCeti.enorm_integral_apply_le_measure`: a field of norm at most one supported in a measurable
-  set `U` has `‖∫ τ x (f x) dμ‖ₑ ≤ μ U`;
-* `TauCeti.abs_integral_apply_le_mul_measureReal`: a field bounded by `c` and supported in a set
-  `K` of finite measure has `|∫ τ x (f x) dμ| ≤ c μ(K)`;
-* `CompactlySupportedContinuousMap.integrable_dual_apply`: for a compactly supported continuous
-  field `f` and a measure finite on compact sets, the pairing is integrable.
+* {forward}`TauCeti.enorm_integral_apply_le_lintegral_enorm`:
+  $`\|\int \tau(x)(f(x))\,d\mu\|_e \le \int^{-} \|f(x)\|_e\,d\mu`;
+* {forward}`TauCeti.enorm_integral_apply_le_measure`: a field of norm at most one supported in a
+  measurable set $`U` has $`\|\int \tau(x)(f(x))\,d\mu\|_e \le \mu(U)`;
+* {forward}`TauCeti.abs_integral_apply_le_mul_measureReal`: a field bounded by $`c` and supported in
+  a set $`K` of finite measure has $`|\int \tau(x)(f(x))\,d\mu| \le c\,\mu(K)`;
+* {forward}`CompactlySupportedContinuousMap.integrable_dual_apply`: for a compactly supported
+  continuous field $`f` and a measure finite on compact sets, the pairing is integrable.
 
-These are the estimates behind the Riesz representation of functionals on `C_c(X, F)` by a measure
+These are the estimates behind the Riesz representation of functionals on $`C_c(X, F)` by a measure
 and a density of dual norm one.
 -/
 
@@ -40,7 +44,7 @@ variable {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F]
 
 namespace TauCeti
 
-/-- A density of dual norm at most one bounds its pairing with `f` by `∫ ‖f‖`. -/
+/-- A density of dual norm at most one bounds its pairing with {lean}`f` by $`\int \|f\|`. -/
 theorem enorm_integral_apply_le_lintegral_enorm [NormedSpace ℝ F] {μ : Measure X}
     {τ : X → StrongDual ℝ F} (hτ : ∀ᵐ x ∂μ, ‖τ x‖ ≤ 1) (f : X → F) :
     ‖∫ x, τ x (f x) ∂μ‖ₑ ≤ ∫⁻ x, ‖f x‖ₑ ∂μ := by
@@ -49,8 +53,8 @@ theorem enorm_integral_apply_le_lintegral_enorm [NormedSpace ℝ F] {μ : Measur
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_one.2 hx
 
-/-- The pairing of a field of norm at most one supported in a measurable set `U` with a density of
-dual norm at most one is at most `μ U`. -/
+/-- The pairing of a field of norm at most one supported in a measurable set {lean}`U` with a
+density of dual norm at most one is at most {lean}`μ U`. -/
 theorem enorm_integral_apply_le_measure [NormedSpace ℝ F] {μ : Measure X}
     {τ : X → StrongDual ℝ F} (hτ : ∀ᵐ x ∂μ, ‖τ x‖ ≤ 1) {f : X → F} {U : Set X}
     (hU : MeasurableSet U) (hfU : Function.support f ⊆ U) (hf : ∀ x, ‖f x‖ ≤ 1) :
@@ -58,8 +62,8 @@ theorem enorm_integral_apply_le_measure [NormedSpace ℝ F] {μ : Measure X}
   (enorm_integral_apply_le_lintegral_enorm hτ f).trans <| by
     simpa using lintegral_enorm_le_ofReal_mul_measure μ hU hfU hf
 
-/-- The pairing of a field bounded by `c` and supported in a measurable set `K` of finite measure
-with a density of dual norm at most one is at most `c μ(K)`. -/
+/-- The pairing of a field bounded by {lean}`c` and supported in a measurable set {lean}`K` of
+finite measure with a density of dual norm at most one is at most $`c \mu(K)`. -/
 theorem abs_integral_apply_le_mul_measureReal [NormedSpace ℝ F] {μ : Measure X}
     {τ : X → StrongDual ℝ F} (hτ : ∀ᵐ x ∂μ, ‖τ x‖ ≤ 1) {K : Set X} (hK : MeasurableSet K)
     (hKμ : μ K ≠ ∞) {f : X → F} (hfK : Function.support f ⊆ K) {c : ℝ} (hf : ∀ x, ‖f x‖ ≤ c) :

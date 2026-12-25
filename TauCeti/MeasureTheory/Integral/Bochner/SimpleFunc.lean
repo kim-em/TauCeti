@@ -7,24 +7,30 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner integrals along simple-function fibres
 
-For any function `g` of a simple function `f`,
-`MeasureTheory.SimpleFunc.integral_comp_eq_sum` computes its integral as the sum of `g`'s values
-weighted by the measures of `f`'s fibres. No regularity of `g` or zero-preserving condition is
-required.
+For any function $`g` of a simple function $`f`,
+{forward}`MeasureTheory.SimpleFunc.integral_comp_eq_sum` computes its integral as the sum of $`g`'s
+values weighted by the measures of $`f`'s fibres. No regularity of $`g` or zero-preserving condition
+is required.
 
-For a simple function `f : SimpleFunc X (Z → E)` taking values in a function space `Z → E` over a
-normed `ℝ`-vector space `E` under a finite measure `μ`:
+For a simple function $`f`, a {name}`MeasureTheory.SimpleFunc` from $`X` to $`Z \to E`, taking
+values in a function space $`Z \to E` over a normed $`\mathbb{R}`-vector space $`E` under a finite
+measure $`\mu`:
 
-* `MeasureTheory.SimpleFunc.integral_apply_eq_sum_measureReal_smul`: when `E` is complete, the
-  pointwise Bochner integral `fun z ↦ ∫ x, f x z ∂μ` equals the finite sum
-  `∑ v ∈ f.range, μ.real (f ⁻¹' {v}) • v`.
-* `MeasureTheory.SimpleFunc.integral_apply_mem`: without completeness, if `f x ∈ P` almost
-  everywhere for an `R`-submodule `P : Submodule R (Z → E)` with `[SMul ℝ R]` and
-  `[IsScalarTower ℝ R E]`, then `fun z ↦ ∫ x, f x z ∂μ ∈ P`.
+* {forward}`MeasureTheory.SimpleFunc.integral_apply_eq_sum_measureReal_smul`: when $`E` is complete,
+  the pointwise Bochner integral $`z \mapsto \int f(x, z) \, d\mu(x)` equals the finite sum
+  $`\sum_{v \in \operatorname{range}(f)} \mu(f^{-1}(\{v\})) \cdot v` (with the measures taken as
+  real numbers).
+* {forward}`MeasureTheory.SimpleFunc.integral_apply_mem`: without completeness, if $`f x \in P`
+  almost everywhere for an $`R`-submodule $`P` (a {name}`Submodule` over $`R` of $`Z \to E`) with
+  {forward_lean}`[SMul ℝ R]` and an {name}`IsScalarTower` instance for $`\mathbb{R}`, $`R` and
+  $`E`, then $`(z \mapsto \int f(x, z) \, d\mu(x)) \in P`.
 -/
 
 public section
@@ -37,7 +43,8 @@ variable {X Z E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [NormedSpace
   {μ : Measure X}
 
 /-- Integrating any function of a simple function against a finite measure gives the sum of its
-values weighted by the real measures of the original fibres. No regularity of `g` is required. -/
+values weighted by the real measures of the original fibres. No regularity of {lean}`g` is required.
+-/
 theorem integral_comp_eq_sum {β : Type*} [CompleteSpace E] [IsFiniteMeasure μ]
     (f : SimpleFunc X β) (g : β → E) :
     ∫ x, g (f x) ∂μ = ∑ b ∈ f.range, μ.real (f ⁻¹' {b}) • g b := by
@@ -53,18 +60,19 @@ theorem integral_comp_eq_sum {β : Type*} [CompleteSpace E] [IsFiniteMeasure μ]
     _ = _ := Finset.sum_congr rfl fun b _ ↦
       integral_indicator_const (g b) (f.measurableSet_fiber b)
 
-/-- The pointwise Bochner integral of a simple function `f : SimpleFunc X (Z → E)` into a complete
-normed `ℝ`-vector space equals the finite sum of its values weighted by the real measures of their
-fibres, for any finite measure `μ`. -/
+/-- The pointwise Bochner integral of a simple function {lean}`f : SimpleFunc X (Z → E)` into a
+complete normed $`\mathbb{R}`-vector space equals the finite sum of its values weighted by the real
+measures of their fibres, for any finite measure {lean}`μ`. -/
 theorem integral_apply_eq_sum_measureReal_smul [CompleteSpace E] [IsFiniteMeasure μ]
     (f : SimpleFunc X (Z → E)) :
     (fun z ↦ ∫ x, f x z ∂μ) = ∑ v ∈ f.range, μ.real (f ⁻¹' {v}) • v := by
   ext z
   simpa only [Finset.sum_apply, Pi.smul_apply] using f.integral_comp_eq_sum (fun v ↦ v z)
 
-/-- The pointwise Bochner integral of a simple function `f : SimpleFunc X (Z → E)` taking values
-almost everywhere in an `R`-submodule `P : Submodule R (Z → E)` lies in `P`, for any finite measure
-`μ` and any `[SMul ℝ R]` with `[IsScalarTower ℝ R E]`. -/
+/-- The pointwise Bochner integral of a simple function {lean}`f : SimpleFunc X (Z → E)` taking
+values almost everywhere in an {lean}`R`-submodule {lean}`P : Submodule R (Z → E)` lies in
+{lean}`P`, for any finite measure {lean}`μ` and any {lean}`[SMul ℝ R]` with
+{lean}`[IsScalarTower ℝ R E]`. -/
 theorem integral_apply_mem {R : Type*} [IsFiniteMeasure μ] [Semiring R] [Module R E] [SMul ℝ R]
     [IsScalarTower ℝ R E] (f : SimpleFunc X (Z → E)) {P : Submodule R (Z → E)}
     (hP : ∀ᵐ x ∂μ, f x ∈ P) :

@@ -19,38 +19,43 @@ import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 -- `Mathlib.Tactic.Positivity.Finset` lets `positivity` see that `#ι` is positive.
 import Mathlib.Tactic.Positivity.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dyadic maximal function and Euclidean balls
 
-The dyadic cubes live in coordinates, on `ι → ℝ`, while Lebesgue measure on `ℝⁿ` and the centred
-Hardy–Littlewood maximal function `TauCeti.maximalFunction` are taken on `EuclideanSpace ℝ ι`, with
-balls of the Euclidean distance. For `f : EuclideanSpace ℝ ι → F`, the dyadic maximal function of
-`f` at `x` is that of `f` read in coordinates, `y ↦ f (WithLp.toLp 2 y)`, at `WithLp.ofLp x`.
-This file shows that it is comparable to the centred maximal function for Euclidean balls, with
-constants depending only on the dimension `n = #ι`:
+The dyadic cubes live in coordinates, on $`\iota \to \mathbb{R}`, while Lebesgue measure on
+$`\mathbb{R}^n` and the centred Hardy–Littlewood maximal function {name}`TauCeti.maximalFunction`
+are taken on {forward_lean}`EuclideanSpace ℝ ι`, with balls of the Euclidean distance. For
+{forward_lean}`(f : EuclideanSpace ℝ ι → F)`, the dyadic maximal function of $`f` at $`x` is that of
+$`f` read in coordinates,
+{forward_lean}`fun y ↦ (f : EuclideanSpace ℝ ι → F) (WithLp.toLp 2 y)`, at
+{forward_lean}`WithLp.ofLp x`. This file shows that it is comparable to the centred maximal
+function for Euclidean balls, with constants depending only on the dimension $`n = \#\iota`:
 
-* pointwise, `M_d f ≤ √nⁿ |B(0, 1)| M f`, since a dyadic cube of side `2ᵏ` containing `x` lies in
-  the Euclidean ball of radius `√n 2ᵏ` about `x`
-  (`TauCeti.dyadicMaximalFunction_comp_toLp_le_mul_maximalFunction`);
-* in measure, `|{M f > 3ⁿ √nⁿ t}| ≤ 3ⁿ |{M_d f > t}|` in positive dimension, for `f` with finite
-  `L¹` norm and `t ≠ 0`
-  (`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction_comp_toLp`).
+* pointwise, $`M_d f \le \sqrt{n}^n |B(0, 1)| M f`, since a dyadic cube of side $`2^k` containing
+  $`x` lies in the Euclidean ball of radius $`\sqrt{n} 2^k` about $`x`
+  ({forward}`TauCeti.dyadicMaximalFunction_comp_toLp_le_mul_maximalFunction`);
+* in measure, $`|\{M f > 3^n \sqrt{n}^n t\}| \le 3^n |\{M_d f > t\}|` in positive dimension, for
+  $`f` with finite $`L^1` norm and $`t \ne 0`
+  ({forward}`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction_comp_toLp`).
 
-These are the comparisons `TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction` and
-`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction` for balls of the sup
-distance, transported to Euclidean balls. In positive dimension the factor `√nⁿ |B(0, 1)|` of the
-first comparison is the volume of the Euclidean ball of radius `√n`, the diameter of the unit
-cube. The factor `√nⁿ` of the second comparison comes from the Euclidean ball of radius `r`
-lying between the cubes of half-sides `r / √n` and `r` about its centre, whose volumes differ by
-that factor: the centred maximal function for Euclidean balls is at most `√nⁿ` times the one for
-balls of the sup distance read in coordinates
-(`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_comp_toLp`).
+These are the comparisons {name}`TauCeti.dyadicMaximalFunction_le_two_pow_mul_maximalFunction` and
+{name}`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction` for balls of the
+sup distance, transported to Euclidean balls. In positive dimension the factor
+$`\sqrt{n}^n |B(0, 1)|` of the first comparison is the volume of the Euclidean ball of radius
+$`\sqrt{n}`, the diameter of the unit cube. The factor $`\sqrt{n}^n` of the second comparison comes
+from the Euclidean ball of radius $`r` lying between the cubes of half-sides $`r / \sqrt{n}` and
+$`r` about its centre, whose volumes differ by that factor: the centred maximal function for
+Euclidean balls is at most $`\sqrt{n}^n` times the one for balls of the sup distance read in
+coordinates ({name}`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_comp_toLp`).
 
 ## References
 
-* E. Stein, *Harmonic Analysis*, Chapter I.
-* L. Grafakos, *Classical Fourier Analysis*, Section 2.1.
+* E. Stein, _Harmonic Analysis_, Chapter I.
+* L. Grafakos, _Classical Fourier Analysis_, Section 2.1.
 -/
 
 public section
@@ -62,8 +67,8 @@ open scoped ENNReal
 
 variable {ι : Type*} [Fintype ι] {F : Type*} [ENorm F] {f : EuclideanSpace ℝ ι → F}
 
-/-- The average of `f` read in coordinates over a dyadic cube whose preimage lies in the
-Euclidean ball of radius `c 2ᵏ` about `x` is at most `cⁿ |B(0, 1)| M f x`. -/
+/-- The average of {lean}`f` read in coordinates over a dyadic cube whose preimage lies in the
+Euclidean ball of radius $`c 2^k` about {lean}`x` is at most $`c^n |B(0, 1)| M f x`. -/
 private theorem setLAverage_dyadicCube_comp_toLp_le {x : EuclideanSpace ℝ ι} {k : ℤ}
     {m : ι → ℤ} {c : ℝ} (hc : 0 < c)
     (hsub : WithLp.ofLp ⁻¹' dyadicCube k m ⊆ ball x (c * 2 ^ k)) :
@@ -96,11 +101,11 @@ private theorem setLAverage_dyadicCube_comp_toLp_le {x : EuclideanSpace ℝ ι} 
         gcongr
         exact setLAverage_le_maximalFunction volume f x (by positivity)
 
-/-- **The dyadic maximal function is controlled by the centred one, for Euclidean balls**:
-`M_d f ≤ √nⁿ |B(0, 1)| M f` on `EuclideanSpace ℝ ι`, `n = #ι`, where the dyadic maximal function
-is that of `f` read in coordinates. A dyadic cube of side `2ᵏ` containing `x` lies in the
-Euclidean ball of radius `√n 2ᵏ` about `x`, whose volume is `√nⁿ |B(0, 1)|` times that of the
-cube. In dimension `0` the constant is `1`. -/
+/-- *The dyadic maximal function is controlled by the centred one, for Euclidean balls*:
+$`M_d f \le \sqrt{n}^n |B(0, 1)| M f` on {lean}`EuclideanSpace ℝ ι`, $`n = \#\iota`, where the
+dyadic maximal function is that of {lean}`f` read in coordinates. A dyadic cube of side $`2^k`
+containing {lean}`x` lies in the Euclidean ball of radius $`\sqrt{n} 2^k` about {lean}`x`, whose
+volume is $`\sqrt{n}^n |B(0, 1)|` times that of the cube. In dimension $`0` the constant is $`1`. -/
 theorem dyadicMaximalFunction_comp_toLp_le_mul_maximalFunction (f : EuclideanSpace ℝ ι → F)
     (x : EuclideanSpace ℝ ι) :
     dyadicMaximalFunction (fun y => f (WithLp.toLp 2 y)) (WithLp.ofLp x) ≤
@@ -118,16 +123,16 @@ theorem dyadicMaximalFunction_comp_toLp_le_mul_maximalFunction (f : EuclideanSpa
     exact PiLp.preimage_ofLp_ball_subset_ball x (2 ^ k)
       (mem_ball.2 (dist_lt_of_mem_dyadicCube hy hx))
 
-/-- **The centred maximal function is controlled by the dyadic one in measure, for Euclidean
-balls**: on `EuclideanSpace ℝ ι` of positive dimension `n = #ι`, for `f` with finite `L¹` norm and
-`t ≠ 0`,
+/-- *The centred maximal function is controlled by the dyadic one in measure, for Euclidean balls*:
+on {lean}`EuclideanSpace ℝ ι` of positive dimension $`n = \#\iota`, for {lean}`f` with finite $`L^1`
+norm and $`t \ne 0`,
 
-`|{M f > 3ⁿ √nⁿ t}| ≤ 3ⁿ |{M_d f > t}|`,
+$`|\{M f > 3^n \sqrt{n}^n t\}| \le 3^n |\{M_d f > t\}|`,
 
-where the dyadic maximal function is that of `f` read in coordinates. In coordinates, the
-centred maximal function for Euclidean balls is at most `√nⁿ` times the one for balls of the sup
-distance, to which `TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction`
-applies. -/
+where the dyadic maximal function is that of {lean}`f` read in coordinates. In coordinates, the
+centred maximal function for Euclidean balls is at most $`\sqrt{n}^n` times the one for balls of the
+sup distance, to which
+{name}`TauCeti.volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction` applies. -/
 theorem volume_lt_maximalFunction_le_mul_volume_lt_dyadicMaximalFunction_comp_toLp [Nonempty ι]
     (hf : ∫⁻ y, ‖f y‖ₑ ≠ ∞) {t : ℝ≥0∞} (ht : t ≠ 0) :
     volume {x | 3 ^ Fintype.card ι * ENNReal.ofReal (√(Fintype.card ι) ^ Fintype.card ι) * t <

@@ -11,13 +11,15 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 
+set_option doc.verso true
+
 /-!
 # Exponential estimates for square-integrable tails
 
-The weight `exp(-rate * s)` has exact `L²` norm `exp(-rate * a) / √(2 * rate)`
-on the half-line above `a`. Cauchy–Schwarz therefore bounds any integral dominated by
-that weight times a square-integrable density, including integrals over a finite part
-of the half-line.
+The weight $`\exp(-\mathrm{rate} \cdot s)` has exact $`L^2` norm
+$`\exp(-\mathrm{rate} \cdot a) / \sqrt{2 \cdot \mathrm{rate}}` on the half-line above $`a`.
+Cauchy–Schwarz therefore bounds any integral dominated by that weight times a square-integrable
+density, including integrals over a finite part of the half-line.
 -/
 
 public section
@@ -33,7 +35,7 @@ private theorem exp_neg_mul_sq (rate s : ℝ) :
   congr 1
   ring
 
-/-- The exact `L²` norm of an exponentially decreasing weight on a right half-line. -/
+/-- The exact $`L^2` norm of an exponentially decreasing weight on a right half-line. -/
 theorem lpNorm_exp_neg_mul_Ioi {rate : ℝ} (hrate : 0 < rate) (a : ℝ) :
     lpNorm (fun s : ℝ ↦ Real.exp (-rate * s)) 2 (volume.restrict (Ioi a)) =
       Real.exp (-rate * a) / Real.sqrt (2 * rate) := by

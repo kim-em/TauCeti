@@ -11,37 +11,43 @@ public import TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport
 import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.Module.BigOperators
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration against a Haar measure with values in a ring
 
-Let `G` be a topological group, `A` a commutative semiring, `μ` an `A`-valued Haar measure on `G`
-(`TauCeti.HaarMeasureWithValues A G`, with no normalisation) and `M` an `A`-module. A locally
-constant function `f : G → M` with compact support, an element of `C_c^∞(G, M)`, is a finite sum
-`f = ∑ 1_{K_i} • m_i` of indicators of compact open sets, and its integral is
-`∫ f dμ = ∑ μ(K_i) • m_i`. No topology or completeness is needed on `M`, and taking `M = A` gives
-the scalar integral on `C_c^∞(G, A)`.
+Let $`G` be a topological group, $`A` a commutative semiring, $`\mu` an $`A`-valued Haar measure on
+$`G` ({name}`TauCeti.HaarMeasureWithValues` applied to $`A` and $`G`, with no normalisation) and
+$`M` an $`A`-module. A locally constant function $`f : G \to M` with compact support, an element of
+$`C_c^{\infty}(G, M)`, is a finite sum $`f = \sum_i 1_{K_i} \cdot m_i` of indicators of compact open
+sets, and its integral is $`\int f \, d\mu = \sum_i \mu(K_i) \cdot m_i`. No topology or completeness
+is needed on $`M`, and taking $`M = A` gives the scalar integral on $`C_c^{\infty}(G, A)`.
 
-The integral only uses finite additivity of `μ`: it is the integral `μ.integral` against the
-underlying finitely additive function `μ.toCompactOpensAddContent` on compact open sets
-(`TauCeti.CompactOpensAddContent.integral`), where its independence of the chosen expansion, its
-linearity and its naturality are proved. This file adds what left invariance gives: on a finite
-discrete group the integral is `μ({1})` times the sum of the values, and a test function invariant
-under a compact open subgroup `U` integrates to `μ(U)` times its sum over the cosets of `U`.
+The integral only uses finite additivity of $`\mu`: it is the integral against the underlying
+finitely additive function on compact open sets
+({name}`TauCeti.HaarMeasureWithValues.toCompactOpensAddContent` applied to $`\mu`), that is
+{name}`TauCeti.CompactOpensAddContent.integral`, where its independence of the chosen expansion,
+its linearity and its naturality are proved. This file adds what left invariance gives: on a finite
+discrete group the integral is $`\mu(\{1\})` times the sum of the values, and a test function
+invariant under a compact open subgroup $`U` integrates to $`\mu(U)` times its sum over the cosets
+of $`U`.
 
 ## Main results
 
-* `TauCeti.HaarMeasureWithValues.integral_eq_smul_sum_of_discrete`: on a finite discrete group,
-  `∫ f dμ = μ({1}) • ∑_g f(g)`.
-* `TauCeti.HaarMeasureWithValues.integral_eq_smul_sum`: for a compact open subgroup `U` and a
-  right `U`-invariant test function, the integral is the coset sum `μ(U) • ∑_{gU} f(g)`.
-* `TauCeti.HaarMeasureWithValues.integral_eq_smul_finsum_of_mul_right_invariant`: the integral of
-  a right `U`-invariant test function is `μ(U)` times the sum over the cosets `G ⧸ U` of its
-  values at the chosen representatives.
+* {forward}`TauCeti.HaarMeasureWithValues.integral_eq_smul_sum_of_discrete`: on a finite discrete
+  group, $`\int f \, d\mu = \mu(\{1\}) \cdot \sum_g f(g)`.
+* {forward}`TauCeti.HaarMeasureWithValues.integral_eq_smul_sum`: for a compact open subgroup $`U`
+  and a right $`U`-invariant test function, the integral is the coset sum
+  $`\mu(U) \cdot \sum_{gU} f(g)`.
+* {forward}`TauCeti.HaarMeasureWithValues.integral_eq_smul_finsum_of_mul_right_invariant`: the
+  integral of a right $`U`-invariant test function is $`\mu(U)` times the sum over the cosets
+  $`G / U` of its values at the chosen representatives.
 
 ## References
 
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §3.2, pp. 28–29.
 -/
 
@@ -58,9 +64,10 @@ section CommSemiring
 
 variable [CommSemiring A] [AddCommMonoid M] [Module A M] (μ : HaarMeasureWithValues A G)
 
-/-- **Coset sums.** For a compact open subgroup `U` and a test function `f` invariant under right
-translation by `U`, the integral is the sum over the cosets `gU` of `μ(U) • f(g)`, written through
-the finitely supported function on `G ⧸ U` attached to `f`. -/
+/-- *Coset sums.* For a compact open subgroup {lean}`U` and a test function {lean}`f` invariant
+under right translation by {lean}`U`, the integral is the sum over the cosets $`gU` of
+$`\mu(U) \cdot f(g)`, written through the finitely supported function on $`G / U` attached to
+{lean}`f`. -/
 theorem integral_eq_smul_sum [IsTopologicalGroup G] (U : OpenSubgroup G)
     (hU : IsCompact (U : Set G)) (f : compactlySupportedRightInvariant A M (U : Subgroup G)) :
     μ.integral ⟨f, compactlySupportedRightInvariant_le_compactlySupported _ f.property⟩ =
@@ -75,8 +82,8 @@ theorem integral_eq_smul_sum [IsTopologicalGroup G] (U : OpenSubgroup G)
     Finsupp.sum, Finset.smul_sum]
   simp
 
-/-- **Finite discrete groups.** On a finite discrete group the integral is the volume of a point
-times the sum of the values: `∫ f dμ = μ({1}) • ∑_g f(g)`. -/
+/-- *Finite discrete groups.* On a finite discrete group the integral is the volume of a point
+times the sum of the values: $`\int f \, d\mu = \mu(\{1\}) \cdot \sum_g f(g)`. -/
 theorem integral_eq_smul_sum_of_discrete [DiscreteTopology G] [Fintype G]
     (f : compactlySupported A G M) :
     μ.integral f = μ ⟨⟨{1}, isCompact_singleton⟩, isOpen_discrete _⟩ •
@@ -105,11 +112,13 @@ section Finsum
 
 variable [CommSemiring A] [AddCommMonoid M] [Module A M] (μ : HaarMeasureWithValues A G)
 
-/-- **Integration is a coset sum.** For a compact open subgroup `U` and a test function `F`
-invariant under right translation by `U`, the integral of `F` against `μ` is `μ(U)` times
-the sum of its values at the chosen coset representatives:
-`∫ F dμ = μ(U) • ∑ᶠ q : G ⧸ U, F q.out`. At volume one (`μ(U) = 1`) this is the coset sum
-itself. -/
+/-- *Integration is a coset sum.* For a compact open subgroup {lean}`U` and a test function
+{lean}`F` invariant under right translation by {lean}`U`, the integral of {lean}`F` against
+{lean}`μ` is $`\mu(U)` times the sum of its values at the chosen coset representatives:
+$`\int F \, d\mu = \mu(U) \cdot \sum_{q \in G / U} F(\operatorname{out}(q))`, where
+$`\operatorname{out}(q)` is the chosen representative of $`q`. At volume one ($`\mu(U) = 1`) this is
+the coset sum itself.
+-/
 theorem integral_eq_smul_finsum_of_mul_right_invariant [IsTopologicalGroup G] (U : OpenSubgroup G)
     (hU : IsCompact (U : Set G))
     (F : compactlySupported A G M)

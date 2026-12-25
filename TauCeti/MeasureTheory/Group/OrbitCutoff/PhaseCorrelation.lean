@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Group.OrbitCutoff.Basic
 import TauCeti.MeasureTheory.Group.OrbitCutoff.TranslatedCutoff
 import TauCeti.MeasureTheory.Measure.WithDensity.Fibre
 
+set_option doc.verso true
+
 /-!
 # Translated-cutoff correlations of functions with a common phase
 
@@ -17,15 +19,15 @@ Under a product unfolding with constant cutoff fibre mass, the translated-cutoff
 correlations of two functions with a common unit phase sum to the fibre mass times
 their Gram entry. The phase cancels along the fibres and is trivial on the counting subgroup.
 
-In the Bessel application, `H` is the real unipotent group, `Γ` is the class unipotent
-lattice, `χ` is the Bessel character, and `u` and `v` are coordinate functions of the full
+In the Bessel application, $`H` is the real unipotent group, $`\Gamma` is the class unipotent
+lattice, $`\chi` is the Bessel character, and $`u` and $`v` are coordinate functions of the full
 Bessel function. Once the rational terms at identity reduction in a fixed class are
-identified with `Γ`, the sum over `Γ` gives that diagonal class block. When the cutoff
+identified with $`\Gamma`, the sum over $`\Gamma` gives that diagonal class block. When the cutoff
 fibre mass is the unipotent covolume, the block is that covolume times the quotient
 Gram matrix. The theorem takes the indexing subgroup and fibre mass as inputs.
 
-The Bessel identity-block formula is due to `New.Filling.amplitudeSum_besselS_one_eq_ite`
-in [lsernau/grh-lean][short-proof].
+The Bessel identity-block formula is due to the source's lemma on the amplitude sum of the order-one
+Bessel function (an if-then-else formula) in [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/AmplitudeSums.lean
 -/
@@ -37,10 +39,11 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.MeasurePreserving
 
-/-- Under a product unfolding of `μ` from `m × ν`, suppose the counting cutoff `β` for `Γ`
-has constant fibre mass `c` along the `H`-action. For two functions `u` and `v` with the same
-unit phase, trivial on `Γ`, their translated-cutoff correlations over `Γ` sum to `c` times
-their Gram entry under `m`. -/
+/-- Under a product unfolding of {lean}`μ` from $`m \times \nu`, suppose the counting cutoff
+{lean}`β` for {lean}`Γ` has constant fibre mass {lean}`c` along the {lean}`H`-action. For two
+functions {lean}`u` and {lean}`v` with the same unit phase, trivial on {lean}`Γ`, their
+translated-cutoff correlations over {lean}`Γ` sum to {lean}`c` times their Gram entry under
+{lean}`m`. -/
 theorem hasSum_integral_mul_star_inv_smul {H X : Type*} [Group H] [MeasurableSpace H]
     [MeasurableSpace X] [MulAction H X] {Γ : Subgroup H} [MeasurableSingletonClass Γ]
     [Countable Γ] {μ m : Measure X} {ν : Measure H} [SFinite ν]

@@ -12,39 +12,44 @@ import Mathlib.Topology.ContinuousMap.Weierstrass
 import Mathlib.Topology.Order.LiminfLimsup
 import TauCeti.NumericalAnalysis.Quadrature.Steklov
 import TauCeti.Topology.ContinuousMap.Bounded.EvalCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of a sequence of quadrature rules
 
-A quadrature rule on `[a, b]` with weights `w i` and nodes `x i` replaces `∫_a^b f` by
-`∑ i, w i * f (x i)`. This file proves the Pólya–Steklov criterion for a sequence of rules
-`(w n, x n)`: when the nodes of each rule lie in `[a, b]` and are distinct, the rules converge to
-`∫_a^b f` for every function `f` continuous on `[a, b]` if and only if they converge for every
-polynomial and the sums `∑ i, |w n i|` are bounded in `n`.
+A quadrature rule on $`[a, b]` with weights $`w(i)` and nodes $`x(i)` replaces $`\int_a^b f` by
+$`\sum_i w(i) f(x(i))`. This file proves the Pólya–Steklov criterion for a sequence of rules
+$`(w(n), x(n))`: when the nodes of each rule lie in $`[a, b]` and are distinct, the rules converge
+to $`\int_a^b f` for every function $`f` continuous on $`[a, b]` if and only if they converge for
+every polynomial and the sums $`\sum_i |w(n, i)|` are bounded in $`n`.
 
 The two directions use different hypotheses, and each has its own statement.
 
-* Sufficiency needs the nodes in `[a, b]`, but not distinct nodes. Weierstrass' theorem gives a
-  polynomial `p` with `|f - p| < ε` on `[a, b]`; the errors on `f` and on `p` then differ by at
-  most `(C + (b - a)) ε`, where `C` bounds `∑ i, |w n i|`. This is the general step
-  `TauCeti.tendsto_sum_smul_of_forall_exists_approx` for Lebesgue measure restricted to `(a, b]`.
-* Necessity needs distinct nodes, but not nodes in `[a, b]`. The rules are continuous linear
-  functionals on the bounded continuous functions `ℝ →ᵇ ℝ`, and they converge at each of them, so
-  the Banach–Steinhaus theorem bounds their norms. The norm of the `n`-th functional is
-  `∑ i, |w n i|` (`BoundedContinuousFunction.norm_sum_smul_evalCLM`), so these sums are bounded
-  (`BoundedContinuousFunction.exists_sum_abs_le_of_forall_bounded`).
+* Sufficiency needs the nodes in $`[a, b]`, but not distinct nodes. Weierstrass' theorem gives a
+  polynomial $`p` with $`|f - p| < \varepsilon` on $`[a, b]`; the errors on $`f` and on $`p` then
+  differ by at most $`(C + (b - a)) \varepsilon`, where $`C` bounds $`\sum_i |w(n, i)|`. This is the
+  general step {name}`TauCeti.tendsto_sum_smul_of_forall_exists_approx` for Lebesgue measure
+  restricted to $`(a, b]`.
+* Necessity needs distinct nodes, but not nodes in $`[a, b]`. The rules are continuous linear
+  functionals on the bounded continuous functions {lean}`BoundedContinuousFunction ℝ ℝ`, and they
+  converge at each of them, so the Banach–Steinhaus theorem bounds their norms. The norm of the
+  $`n`-th functional is $`\sum_i |w(n, i)|`
+  ({name}`BoundedContinuousFunction.norm_sum_smul_evalCLM`), so these sums are bounded
+  ({name}`BoundedContinuousFunction.exists_sum_abs_le_of_forall_bounded`).
 
 ## Main statements
 
-* `TauCeti.tendsto_sum_mul_integral_of_tendsto_polynomial`: for nodes in `[a, b]`, convergence
-  on polynomials and bounded sums `∑ i, |w n i|` give convergence for every `f` continuous on
-  `[a, b]`.
-* `TauCeti.tendsto_sum_mul_integral_iff`: the Pólya–Steklov criterion, for distinct nodes in
-  `[a, b]`.
+* {forward}`TauCeti.tendsto_sum_mul_integral_of_tendsto_polynomial`: for nodes in $`[a, b]`,
+  convergence on polynomials and bounded sums $`\sum_i |w(n, i)|` give convergence for every $`f`
+  continuous on $`[a, b]`.
+* {forward}`TauCeti.tendsto_sum_mul_integral_iff`: the Pólya–Steklov criterion, for distinct nodes
+  in $`[a, b]`.
 
 ## References
 
-* G. Pólya, *Über die Konvergenz von Quadraturverfahren*, Mathematische Zeitschrift 37 (1933),
+* G. Pólya, _Über die Konvergenz von Quadraturverfahren_, Mathematische Zeitschrift 37 (1933),
   264–286.
 -/
 
@@ -58,9 +63,9 @@ variable {a b : ℝ}
 
 variable {ι : ℕ → Type*} [∀ n, Fintype (ι n)] {w x : (n : ℕ) → ι n → ℝ}
 
-/-- **Sufficiency in the Pólya–Steklov criterion.** A sequence of rules with nodes in `[a, b]` that
-converges to the integral for every polynomial, and whose sums `∑ i, |w n i|` are bounded,
-converges to `∫_a^b f` for every `f` continuous on `[a, b]`. -/
+/-- *Sufficiency in the Pólya–Steklov criterion.* A sequence of rules with nodes in $`[a, b]` that
+converges to the integral for every polynomial, and whose sums $`\sum_i |w(n, i)|` are bounded,
+converges to $`\int_a^b f` for every {lean}`f` continuous on $`[a, b]`. -/
 theorem tendsto_sum_mul_integral_of_tendsto_polynomial (hx : ∀ n i, x n i ∈ Icc a b)
     (hp : ∀ p : ℝ[X], Tendsto (fun n ↦ ∑ i, w n i * p.eval (x n i)) atTop
       (𝓝 (∫ y in a..b, p.eval y)))
@@ -89,9 +94,9 @@ theorem tendsto_sum_mul_integral_of_tendsto_polynomial (hx : ∀ n i, x n i ∈ 
   rw [Real.norm_eq_abs, abs_sub_comm]
   exact (hpf y hy).le
 
-/-- **The Pólya–Steklov criterion.** A sequence of rules on `[a, b]`, each with distinct nodes in
-`[a, b]`, converges to `∫_a^b f` for every `f` continuous on `[a, b]` if and only if it converges
-for every polynomial and the sums `∑ i, |w n i|` are bounded. -/
+/-- *The Pólya–Steklov criterion.* A sequence of rules on $`[a, b]`, each with distinct nodes in
+$`[a, b]`, converges to $`\int_a^b f` for every $`f` continuous on $`[a, b]` if and only if it
+converges for every polynomial and the sums $`\sum_i |w(n, i)|` are bounded. -/
 theorem tendsto_sum_mul_integral_iff (hx : ∀ n i, x n i ∈ Icc a b)
     (hinj : ∀ n, Function.Injective (x n)) :
     (∀ f : ℝ → ℝ, ContinuousOn f (Icc a b) →

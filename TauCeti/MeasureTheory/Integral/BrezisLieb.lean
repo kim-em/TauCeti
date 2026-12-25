@@ -10,43 +10,48 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brezis–Lieb lemma
 
-Let `0 < p < ∞`, and let `f n` be a sequence of functions on a measure space `(X, ν)` with values in
-a normed group, bounded in `Lᵖ` and converging almost everywhere to `g`. Fatou's lemma only gives
-`‖g‖_p ≤ liminf ‖f n‖_p`. The Brezis–Lieb lemma identifies the defect: the `p`-th power of the norm
-splits asymptotically between the limit and the remainder,
+Let $`0 < p < \infty`, and let $`f(n)` be a sequence of functions on a measure space $`(X, \nu)`
+with values in a normed group, bounded in $`L^p` and converging almost everywhere to $`g`. Fatou's
+lemma only gives $`\|g\|_p \le \liminf \|f n\|_p`. The Brezis–Lieb lemma identifies the defect: the
+$`p`-th power of the norm splits asymptotically between the limit and the remainder,
 
-`∫ |‖f n‖ ^ p - ‖f n - g‖ ^ p - ‖g‖ ^ p| → 0`,
+$`\int \left|\|f(n)\|^p - \|f(n) - g\|^p - \|g\|^p\right| \to 0`,
 
-so `‖f n‖_p ^ p - ‖f n - g‖_p ^ p → ‖g‖_p ^ p`. This is how a loss of compactness is measured in
-concentration-compactness arguments: along a minimizing sequence for a variational problem it
-separates the part of the `Lᵖ` mass that is kept in the weak limit from the part that escapes.
+so $`\|f(n)\|_p^p - \|f(n) - g\|_p^p \to \|g\|_p^p`. This is how a loss of compactness is measured
+in concentration-compactness arguments: along a minimizing sequence for a variational problem it
+separates the part of the $`L^p` mass that is kept in the weak limit from the part that escapes.
 
-The bound on `‖f n‖_p` cannot be dropped: on `(0, 1)` with `p = 2`, the functions
-`1 + n 1_{(0, 1/n)}` converge almost everywhere to `1`, but the integrals above all equal `2`.
+The bound on $`\|f n\|_p` cannot be dropped: on $`(0, 1)` with $`p = 2`, the functions
+$`1 + n 1_{(0, 1/n)}` converge almost everywhere to $`1`, but the integrals above all equal $`2`.
 
-The proof rests on an elementary inequality: for every `δ > 0` and all `a`, `b` in a normed group,
-`|‖a + b‖ ^ p - ‖b‖ ^ p| ≤ ((1 + δ) ^ p - 1) ‖b‖ ^ p + (1 + δ⁻¹) ^ p ‖a‖ ^ p`. With `a = g` and
-`b = f n - g`, the positive part of `|‖f n‖ ^ p - ‖f n - g‖ ^ p - ‖g‖ ^ p| - ε ‖f n - g‖ ^ p`,
-where `ε = (1 + δ) ^ p - 1`, is dominated by a multiple of `‖g‖ ^ p` and tends to `0` almost
-everywhere, so its integral tends to `0` by dominated convergence. The remaining term is at most
-`ε` times a bound for `∫ ‖f n - g‖ ^ p`, and `ε` can be taken as small as we like.
+The proof rests on an elementary inequality: for every $`\delta > 0` and all $`a`, $`b` in a normed
+group, $`|\|a + b\|^p - \|b\|^p| \le ((1 + \delta)^p - 1) \|b\|^p + (1 + \delta^{-1})^p \|a\|^p`.
+With $`a = g` and $`b = f(n) - g`, the positive part of
+$`|\|f n\|^p - \|f n - g\|^p - \|g\|^p| - \varepsilon \|f n - g\|^p`, where
+$`\varepsilon = (1 + \delta)^p - 1`, is dominated by a multiple of $`\|g\|^p` and tends to $`0`
+almost everywhere, so its integral tends to $`0` by dominated convergence. The remaining term is at
+most $`\varepsilon` times a bound for $`\int \|f(n) - g\|^p`, and $`\varepsilon` can be taken as
+small as we like.
 
 ## Main results
 
-* `TauCeti.tendsto_integral_abs_norm_rpow_sub_sub`: the Brezis–Lieb lemma,
-  `∫ |‖f n‖ ^ p - ‖f n - g‖ ^ p - ‖g‖ ^ p| → 0`.
-* `TauCeti.tendsto_integral_norm_rpow_sub_integral_norm_sub_rpow`: its consequence
-  `∫ ‖f n‖ ^ p - ∫ ‖f n - g‖ ^ p → ∫ ‖g‖ ^ p`.
+* {forward}`TauCeti.tendsto_integral_abs_norm_rpow_sub_sub`: the Brezis–Lieb lemma,
+  $`\int \left|\|f(n)\|^p - \|f(n) - g\|^p - \|g\|^p\right| \to 0`.
+* {forward}`TauCeti.tendsto_integral_norm_rpow_sub_integral_norm_sub_rpow`: its consequence
+  $`\int \|f(n)\|^p - \int \|f(n) - g\|^p \to \int \|g\|^p`.
 
 ## References
 
 * H. Brezis and E. Lieb, *A relation between pointwise convergence of functions and convergence of
-  functionals*, Proc. Amer. Math. Soc. **88** (1983), 486–490, Theorem 2.
-* R. L. Frank, *Ground states of semi-linear PDEs*, lecture notes, Lemma 3.1.
+  functionals*, Proc. Amer. Math. Soc. *88* (1983), 486–490, Theorem 2.
+* R. L. Frank, _Ground states of semi-linear PDEs_, lecture notes, Lemma 3.1.
 -/
 
 public section
@@ -58,8 +63,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] {X : Type*} [MeasurableSpace X] {ν : Measure X}
 
-/-- The elementary inequality in the form used for the Brezis–Lieb lemma: for `0 < p` and `ε > 0`
-there is `K ≥ 0` with `|‖u‖ ^ p - ‖u - v‖ ^ p - ‖v‖ ^ p| ≤ ε ‖u - v‖ ^ p + K ‖v‖ ^ p`. -/
+/-- The elementary inequality in the form used for the Brezis–Lieb lemma: for $`0 < p` and
+$`\varepsilon > 0` there is $`K \ge 0` with
+$`|\|u\|^p - \|u - v\|^p - \|v\|^p| \le \varepsilon \|u - v\|^p + K \|v\|^p`. -/
 private lemma exists_abs_norm_rpow_sub_sub_le {p ε : ℝ} (hp : 0 < p) (hε : 0 < ε) :
     ∃ K, 0 ≤ K ∧ ∀ u v : E, |‖u‖ ^ p - ‖u - v‖ ^ p - ‖v‖ ^ p| ≤ ε * ‖u - v‖ ^ p + K * ‖v‖ ^ p := by
   -- Take `δ` with `(1 + δ) ^ p - 1 = ε`.
@@ -75,8 +81,8 @@ private lemma exists_abs_norm_rpow_sub_sub_le {p ε : ℝ} (hp : 0 < p) (hε : 0
   linarith
 
 /-- The dominated convergence step of the Brezis–Lieb lemma: the positive part of
-`|‖f n‖ ^ p - ‖f n - g‖ ^ p - ‖g‖ ^ p| - ε ‖f n - g‖ ^ p` is integrable, and its integral tends
-to `0`. -/
+$`|\|f n\|^p - \|f n - g\|^p - \|g\|^p| - \varepsilon \|f n - g\|^p` is integrable, and its integral
+tends to $`0`. -/
 private lemma tendsto_integral_max_zero_abs_norm_rpow_sub_sub_sub_mul {p ε : ℝ} (hp : 0 < p)
     (hε : 0 < ε) {f : ℕ → X → E} {g : X → E} (hf : ∀ n, AEStronglyMeasurable (f n) ν)
     (hg : AEStronglyMeasurable g ν) (hgi : Integrable (fun x ↦ ‖g x‖ ^ p) ν)
@@ -109,8 +115,8 @@ private lemma tendsto_integral_max_zero_abs_norm_rpow_sub_sub_sub_mul {p ε : �
         (hF.tendsto (g x, g x)).comp (hx.prodMk_nhds tendsto_const_nhds))
   simpa using h
 
-/-- **The Brezis–Lieb lemma.** Let `0 < p`, and let `f n` be bounded in `Lᵖ` and converge almost
-everywhere to `g`. Then `∫ |‖f n‖ ^ p - ‖f n - g‖ ^ p - ‖g‖ ^ p| → 0`. -/
+/-- *The Brezis–Lieb lemma.* Let $`0 < p`, and let $`f(n)` be bounded in $`L^p` and converge almost
+everywhere to {lean}`g`. Then $`\int \left|\|f(n)\|^p - \|f(n) - g\|^p - \|g\|^p\right| \to 0`. -/
 theorem tendsto_integral_abs_norm_rpow_sub_sub {p : ℝ} (hp : 0 < p) {f : ℕ → X → E} {g : X → E}
     {C : ℝ≥0∞} (hC : C ≠ ∞) (hbdd : ∀ n, eLpNorm (f n) (ENNReal.ofReal p) ν ≤ C)
     (hlim : ∀ᵐ x ∂ν, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x))) :
@@ -158,9 +164,10 @@ theorem tendsto_integral_abs_norm_rpow_sub_sub {p : ℝ} (hp : 0 < p) {f : ℕ �
         rw [integral_add ((hfgi n).const_mul ε) (hFint n), integral_const_mul]
     _ < b := by nlinarith [hM n]
 
-/-- **The Brezis–Lieb lemma, integrated form.** Let `0 < p`, and let `f n` be bounded in `Lᵖ` and
-converge almost everywhere to `g`. Then `∫ ‖f n‖ ^ p - ∫ ‖f n - g‖ ^ p → ∫ ‖g‖ ^ p`, that is,
-`‖f n‖_p ^ p - ‖f n - g‖_p ^ p → ‖g‖_p ^ p`. -/
+/-- *The Brezis–Lieb lemma, integrated form.* Let $`0 < p`, and let $`f(n)` be bounded in $`L^p` and
+converge almost everywhere to {lean}`g`. Then
+$`\int \|f(n)\|^p - \int \|f(n) - g\|^p \to \int \|g\|^p`, that is,
+$`\|f(n)\|_p^p - \|f(n) - g\|_p^p \to \|g\|_p^p`. -/
 theorem tendsto_integral_norm_rpow_sub_integral_norm_sub_rpow {p : ℝ} (hp : 0 < p)
     {f : ℕ → X → E} {g : X → E} {C : ℝ≥0∞} (hC : C ≠ ∞)
     (hbdd : ∀ n, eLpNorm (f n) (ENNReal.ofReal p) ν ≤ C)

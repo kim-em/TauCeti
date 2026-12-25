@@ -14,57 +14,64 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Calculus.FDeriv.CircleMap
 import TauCeti.Analysis.Calculus.FDeriv.Integrable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's formula for bilinear pairings on rectangles, annuli, half-annuli and discs
 
-Let `u : ℝ × ℝ → V` be a `C²` map near a closed rectangle `R = [a₁, b₁] × [a₂, b₂]` and let `B` be
-a continuous bilinear map. Writing `∂s u` and `∂t u` for the derivatives of `u` in the directions
-`(1, 0)` and `(0, 1)`,
+Let $`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^2` map near a closed rectangle
+$`R = [a_1, b_1] \times [a_2, b_2]` and let $`B` be a continuous bilinear map. Writing
+$`\partial s u` and $`\partial t u` for the derivatives of $`u` in the directions $`(1, 0)` and
+$`(0, 1)`,
 
-`∫_R (B (∂s u) (∂t u) - B (∂t u) (∂s u)) = ∮_{∂R} B (u) (du)`,
+$`\int_R (B(\partial_s u, \partial_t u) - B(\partial_t u, \partial_s u)) = \oint_{\partial R} B(u, du)`,
 
-where the right-hand side is the integral over the positively oriented boundary of `R`, written
-out as four interval integrals. This is Green's theorem for the pullback along `u` of the one-form
-`x ↦ B x`, whose exterior derivative is the constant two-form `(v, w) ↦ B v w - B w v`.
-The rectangle and annulus formulas below are `TauCeti.integral_extDeriv_prod_Icc` and
-`TauCeti.integral_extDeriv_annulus` applied to the pullback along `u` of the one-form `x ↦ B x`.
-The half-annulus formula is `TauCeti.integral_upperHalfAnnulus_eq_of_extDeriv_eq` applied to the
-one-form `β u (Du)` built from a one-form `β` on `V` and the derivative `Du` of `u` within the
-closed half-plane, which agrees with the pullback `u^*β` off the diameter. In the same way, the
-formula on an open disc, for a map which is `C²` inside and only `C¹` up to the boundary circle, is
-`TauCeti.integral_extDeriv_ball` applied to the one-form built from the derivative within the
-closed disc.
+where the right-hand side is the integral over the positively oriented boundary of $`R`, written out
+as four interval integrals. This is Green's theorem for the pullback along $`u` of the one-form
+$`x \mapsto B x`, whose exterior derivative is the constant two-form
+$`(v, w) \mapsto B v w - B w v`. The rectangle and annulus formulas below are
+{name}`TauCeti.integral_extDeriv_prod_Icc` and {name}`TauCeti.integral_extDeriv_annulus` applied to
+the pullback along $`u` of the one-form $`x \mapsto B x`. The half-annulus formula is
+{name}`TauCeti.integral_upperHalfAnnulus_eq_of_extDeriv_eq` applied to the one-form $`\beta(u, Du)`
+built from a one-form $`\beta` on $`V` and the derivative $`Du` of $`u` within the closed
+half-plane, which agrees with the pullback $`u^*\beta` off the diameter. In the same way, the
+formula on an open disc, for a map which is $`C^2` inside and only $`C^1` up to the boundary circle,
+is {name}`TauCeti.integral_extDeriv_ball` applied to the one-form built from the derivative within
+the closed disc.
 
 For a compactly supported map on the whole plane the boundary terms are absent and the integral
-vanishes (`TauCeti.integral_bilinear_fderiv_apply_comm`). With boundary, this is the formula that
-expresses the symplectic area of a map from a rectangle into an exact symplectic vector space by
-integrals of a primitive along its four sides.
+vanishes
+({name (scope := "TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts")}`TauCeti.integral_bilinear_fderiv_apply_comm`).
+With boundary, this is the formula that expresses the symplectic area of a map from a rectangle into
+an exact symplectic vector space by integrals of a primitive along its four sides.
 
 For positive inner radius, neither the map nor its derivatives need be regular on the inner disc.
 At zero inner radius the inner boundary integral vanishes, giving Green's formula on a disc.
 
-On a closed upper half-annulus the map need only be `C²` up to the diameter, with its derivatives
+On a closed upper half-annulus the map need only be $`C^2` up to the diameter, with its derivatives
 taken within the closed half-plane; the boundary consists of the two half-circles and the two
-segments of the diameter. This is the form used for maps on half-discs with boundary conditions
-on the real axis. There the formula holds for the pullback along `u` of any one-form `β` which is
-`C¹` near the image of the half-annulus, not only for the linear one-form `x ↦ B x`: the integral
-of `u^*dβ` is the integral of `u^*β` over the boundary
-(`TauCeti.integral_extDeriv_pullback_upperHalfAnnulus`). This is the Stokes step for holomorphic
-half-discs with boundary on a curved submanifold, where `β` is a primitive adapted to it.
+segments of the diameter. This is the form used for maps on half-discs with boundary conditions on
+the real axis. There the formula holds for the pullback along $`u` of any one-form $`\beta` which is
+$`C^1` near the image of the half-annulus, not only for the linear one-form $`x \mapsto B x`: the
+integral of $`u^*d\beta` is the integral of $`u^*\beta` over the boundary
+({forward}`TauCeti.integral_extDeriv_pullback_upperHalfAnnulus`). This is the Stokes step for
+holomorphic half-discs with boundary on a curved submanifold, where $`\beta` is a primitive adapted
+to it.
 
 ## Main results
 
-* `ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc`: Green's formula above, over
-  `Set.Icc a b` for points `a ≤ b` of `ℝ × ℝ`.
-* `ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus`: the corresponding formula on a
-  translated annulus of nonnegative inner radius, with outer minus inner circle boundary terms.
-* `TauCeti.integral_extDeriv_pullback_upperHalfAnnulus`: Green's formula for the pullback of a
-  `C¹` one-form on a closed upper half-annulus, for a map that is `C²` up to the diameter.
-* `ContinuousLinearMap.integral_bilinear_fderivWithin_sub_upperHalfAnnulus`: its case of a bilinear
-  pairing.
-* `ContinuousLinearMap.integral_bilinear_fderiv_sub_ball`: the formula on an open disc, for a map
-  that is `C²` inside and `C¹` up to the boundary circle.
+* {forward}`ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc`: Green's formula above, over
+  $`\operatorname{Icc}(a, b)` for points $`a \le b` of $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus`: the corresponding formula on
+  a translated annulus of nonnegative inner radius, with outer minus inner circle boundary terms.
+* {forward}`TauCeti.integral_extDeriv_pullback_upperHalfAnnulus`: Green's formula for the pullback
+  of a $`C^1` one-form on a closed upper half-annulus, for a map that is $`C^2` up to the diameter.
+* {forward}`ContinuousLinearMap.integral_bilinear_fderivWithin_sub_upperHalfAnnulus`: its case of a
+  bilinear pairing.
+* {forward}`ContinuousLinearMap.integral_bilinear_fderiv_sub_ball`: the formula on an open disc, for
+  a map that is $`C^2` inside and $`C^1` up to the boundary circle.
 -/
 
 public section
@@ -106,11 +113,13 @@ private theorem extDeriv_bilinearPullbackOneForm_apply
     hvec, ContinuousLinearMap.extDeriv_liouvilleFormCLM_apply] at h
   simpa [← smul_sub, smul_smul] using h
 
-/-- **Green's formula for a bilinear pairing of partial derivatives.** If `u` is `C²` at every
-point of the rectangle `Icc a b ⊆ ℝ × ℝ` and `B` is a continuous bilinear map, the integral over
-the rectangle of `B (∂s u) (∂t u) - B (∂t u) (∂s u)` is the integral of the one-form `B u (du)`
-over the positively oriented boundary: the right side minus the left side of
-`t ↦ B u (∂t u)`, minus the top side minus the bottom side of `s ↦ B u (∂s u)`. -/
+/-- *Green's formula for a bilinear pairing of partial derivatives.* If {lean}`u` is $`C^2` at every
+point of the rectangle $`\operatorname{Icc}(a, b) \subseteq \mathbb{R} \times \mathbb{R}` and
+{lean}`B` is a continuous bilinear map, the integral over the rectangle of
+$`B(\partial_s u, \partial_t u) - B(\partial_t u, \partial_s u)` is the integral of the one-form
+$`B(u, du)` over the positively oriented boundary: the right side minus the left side of
+$`t \mapsto B(u, \partial_t u)`, minus the top side minus the bottom side of
+$`s \mapsto B(u, \partial_s u)`. -/
 theorem _root_.ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc
     (B : V →L[ℝ] V →L[ℝ] W) {u : ℝ × ℝ → V} {a b : ℝ × ℝ} (hle : a ≤ b)
     (hu : ∀ z ∈ Icc a b, ContDiffAt ℝ 2 u z) :
@@ -127,9 +136,9 @@ theorem _root_.ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc
   simpa [bilinearPullbackOneForm, ContinuousAlternatingMap.compContinuousLinearMap_apply,
     Function.comp_def, smul_smul] using h
 
-/-- **Green's formula on a closed annulus.** For a `C²` map near the annulus of radii
-`0 ≤ a ≤ b`, the integral of the alternating part of a bilinear pairing of its derivatives equals
-the outer circle integral of `B u du` minus the inner circle integral. Both circles are
+/-- *Green's formula on a closed annulus.* For a $`C^2` map near the annulus of radii
+$`0 \le a \le b`, the integral of the alternating part of a bilinear pairing of its derivatives
+equals the outer circle integral of $`B(u, du)` minus the inner circle integral. Both circles are
 parametrized counterclockwise; their difference gives the boundary orientation. -/
 theorem _root_.ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus
     (B : V →L[ℝ] V →L[ℝ] W) {u : ℂ → V} (z₀ : ℂ) {a b : ℝ}
@@ -151,12 +160,12 @@ theorem _root_.ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus
   simpa [bilinearPullbackOneForm, ContinuousAlternatingMap.compContinuousLinearMap_apply,
     Function.comp_def, smul_smul] using h
 
-/-- **Green's formula on a disc with `C¹` boundary values.** For a map which is `C²` on the open
-disc `‖z - z₀‖ < b` and `C¹` up to its boundary circle, the integral over the open disc of the
-alternating part of a bilinear pairing of its derivatives is the integral of `B u (∂_θ u)` along
-the boundary circle, parametrized counterclockwise. Unlike
-`ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus`, no second derivative is required at the
-boundary. -/
+/-- *Green's formula on a disc with $`C^1` boundary values.* For a map which is $`C^2` on the open
+disc $`\|z - z_0\| < b` and $`C^1` up to its boundary circle, the integral over the open disc of the
+alternating part of a bilinear pairing of its derivatives is the integral of
+$`B(u, \partial_\theta u)` along the boundary circle, parametrized counterclockwise. Unlike
+{name}`ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus`, no second derivative is required
+at the boundary. -/
 theorem _root_.ContinuousLinearMap.integral_bilinear_fderiv_sub_ball
     (B : V →L[ℝ] V →L[ℝ] W) {u : ℂ → V} (z₀ : ℂ) {b : ℝ} (hb : 0 ≤ b)
     (hu : ∀ z ∈ Metric.ball z₀ b, ContDiffAt ℝ 2 u z)
@@ -201,14 +210,15 @@ theorem _root_.ContinuousLinearMap.integral_bilinear_fderiv_sub_ball
     (hu₁.differentiableOn one_ne_zero _ (hmem θ))]
   simp [ω, ContinuousAlternatingMap.compContinuousLinearMap_apply, Du, smul_smul]
 
-/-- **Green's formula for a one-form on a closed upper half-annulus.** Let `S` be the closed upper
-half `{z | z₀.im ≤ z.im}` of the annulus of radii `0 ≤ a ≤ b` about `z₀`, contained in an open set
-`O`, and let `u` be `C²` on `{z | z₀.im ≤ z.im} ∩ O`, up to the line `z.im = z₀.im`, with derivative
-`Du` taken within the closed half-plane. Let `β` be a one-form which is `C¹` on an open set `U`
-containing `u(S)`. The integral over `S` of the pullback `u^*dβ`, that is of
-`dβ_{u z}(Du z 1, Du z I)`, is the integral of `u^*β` over the positively oriented boundary of `S`:
-the outer minus the inner half-circle, both from the angle `0` to `π`, plus the two segments of the
-diameter, both towards increasing real part. -/
+/-- *Green's formula for a one-form on a closed upper half-annulus.* Let $`S` be the closed upper
+half {lean}`{z : ℂ | z₀.im ≤ z.im}` of the annulus of radii $`0 \le a \le b` about {lean}`z₀`,
+contained in an open set {lean}`O`, and let {lean}`u` be $`C^2` on {lean}`{z | z₀.im ≤ z.im} ∩ O`,
+up to the line $`\operatorname{Im} z = \operatorname{Im} z_0`, with derivative $`Du` taken within
+the closed half-plane. Let {lean}`β` be a one-form which is $`C^1` on an open set {lean}`U`
+containing $`u(S)`. The integral over $`S` of the pullback $`u^*d\beta`, that is of
+$`d\beta_{u(z)}(Du(z, 1), Du(z, I))`, is the integral of $`u^*\beta` over the positively oriented
+boundary of $`S`: the outer minus the inner half-circle, both from the angle $`0` to $`\pi`, plus
+the two segments of the diameter, both towards increasing real part. -/
 theorem integral_extDeriv_pullback_upperHalfAnnulus {β : V → V [⋀^Fin 1]→L[ℝ] W} {U : Set V}
     (hU : IsOpen U) (hβ : ContDiffOn ℝ 1 β U) {u : ℂ → V} (z₀ : ℂ) {a b : ℝ} {O : Set ℂ}
     (hO : IsOpen O) (ha : 0 ≤ a) (hab : a ≤ b)
@@ -263,13 +273,14 @@ theorem integral_extDeriv_pullback_upperHalfAnnulus {β : V → V [⋀^Fin 1]→
   have h := integral_upperHalfAnnulus_eq_of_extDeriv_eq z₀ ha hab hω hdω hd
   simpa [ω, ContinuousAlternatingMap.compContinuousLinearMap_apply, Function.comp_def] using h
 
-/-- **Green's formula on a closed upper half-annulus.** Let `S` be the closed upper half
-`{z | z₀.im ≤ z.im}` of the annulus of radii `0 ≤ a ≤ b` about `z₀`, contained in an open set `O`,
-and let `u` be `C²` on `{z | z₀.im ≤ z.im} ∩ O`, up to the line `z.im = z₀.im`, with derivative
-`Du` taken within the closed half-plane. The integral over `S` of the alternating part
-`B (Du 1) (Du I) - B (Du I) (Du 1)` of a bilinear pairing is the integral of `B u (Du)` over the
-positively oriented boundary of `S`: the outer minus the inner half-circle, both from the angle
-`0` to `π`, plus the two segments of the diameter, both towards increasing real part. -/
+/-- *Green's formula on a closed upper half-annulus.* Let $`S` be the closed upper half
+{lean}`{z : ℂ | z₀.im ≤ z.im}` of the annulus of radii $`0 \le a \le b` about {lean}`z₀`, contained
+in an open set {lean}`O`, and let {lean}`u` be $`C^2` on {lean}`{z | z₀.im ≤ z.im} ∩ O`, up to the
+line $`\operatorname{Im} z = \operatorname{Im} z_0`, with derivative $`Du` taken within the closed
+half-plane. The integral over $`S` of the alternating part $`B(Du(1), Du(I)) - B(Du(I), Du(1))` of a
+bilinear pairing is the integral of $`B(u, Du)` over the positively oriented boundary of $`S`: the
+outer minus the inner half-circle, both from the angle $`0` to $`\pi`, plus the two segments of the
+diameter, both towards increasing real part. -/
 theorem _root_.ContinuousLinearMap.integral_bilinear_fderivWithin_sub_upperHalfAnnulus
     (B : V →L[ℝ] V →L[ℝ] W) {u : ℂ → V} (z₀ : ℂ) {a b : ℝ} {O : Set ℂ} (hO : IsOpen O)
     (ha : 0 ≤ a) (hab : a ≤ b)

@@ -11,25 +11,30 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.Analysis.Matrix.L2OpNorm
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner integrals of matrix-valued functions
 
-For real or complex matrices with the Euclidean operator norm (`Matrix.Norms.L2Operator`),
+For real or complex matrices with the Euclidean operator norm
+({name}`Matrix.instL2OpNormedAddCommGroup`, scoped in Matrix.Norms.L2Operator),
 the Bochner integral of an integrable matrix-valued function is computed entry by entry.
 
 ## Main results
 
-* `MeasureTheory.integral_matrix_apply`: `(∫ ω, F ω ∂μ) i j = ∫ ω, F ω i j ∂μ`.
-* `MeasureTheory.integrable_matrix_iff`: a matrix-valued function is integrable exactly when its
-  entries are.
-* `MeasureTheory.integral_fromBlocks`: the integral of a block matrix-valued function is the block
-  matrix of the integrals of its blocks.
-* `MeasureTheory.MemLp.integrable_conjTranspose_mul_self`: the Gram product `Mᴴ M` of a
+* {forward}`MeasureTheory.integral_matrix_apply`:
+  $`\left(\int F(\omega)\,d\mu\right)_{ij} = \int F(\omega)_{ij}\,d\mu`.
+* {forward}`MeasureTheory.integrable_matrix_iff`: a matrix-valued function is integrable exactly
+  when its entries are.
+* {forward}`MeasureTheory.integral_fromBlocks`: the integral of a block matrix-valued function is
+  the block matrix of the integrals of its blocks.
+* {forward}`MeasureTheory.MemLp.integrable_conjTranspose_mul_self`: the Gram product $`M^H M` of a
   square-integrable random matrix is integrable.
-* `MeasureTheory.AEStronglyMeasurable.integrable_of_integrable_mul_self`: integrability of a
-  random Hermitian matrix from that of its square, under a finite measure.
-* `MeasureTheory.integral_mul_self_nonneg`: the second moment of a random Hermitian matrix
+* {forward}`MeasureTheory.AEStronglyMeasurable.integrable_of_integrable_mul_self`: integrability of
+  a random Hermitian matrix from that of its square, under a finite measure.
+* {forward}`MeasureTheory.integral_mul_self_nonneg`: the second moment of a random Hermitian matrix
   is positive semidefinite.
 -/
 
@@ -92,8 +97,8 @@ theorem integral_fromBlocks {l o : Type*} [Fintype l] [Fintype o] [DecidableEq l
       Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂]
 
 open scoped Matrix in
-/-- The Gram product `Mᴴ M` of a square-integrable random matrix is integrable, since
-`‖Mᴴ M‖ = ‖M‖²`. -/
+/-- The Gram product $`M^H M` of a square-integrable random matrix is integrable, since
+$`\|M^H M\| = \|M\|^2`. -/
 theorem MemLp.integrable_conjTranspose_mul_self {M : Ω → Matrix m n 𝕜} (hM : MemLp M 2 μ) :
     Integrable (fun ω ↦ (M ω)ᴴ * M ω) μ :=
   (hM.integrable_norm_pow two_ne_zero).mono'
@@ -114,7 +119,7 @@ theorem AEStronglyMeasurable.integrable_of_integrable_mul_self [IsFiniteMeasure 
   simp only [Pi.add_apply]
   nlinarith [norm_nonneg (X ω)]
 
-/-- The second moment `E X²` of a random Hermitian matrix is positive semidefinite. -/
+/-- The second moment $`E X^2` of a random Hermitian matrix is positive semidefinite. -/
 theorem integral_mul_self_nonneg (hX : ∀ᵐ ω ∂μ, (X ω).IsHermitian) :
     0 ≤ ∫ ω, X ω * X ω ∂μ :=
   integral_nonneg_of_ae (hX.mono fun _ hω ↦ hω.isSelfAdjoint.mul_self_nonneg)

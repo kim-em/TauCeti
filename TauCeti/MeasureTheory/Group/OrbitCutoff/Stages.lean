@@ -7,45 +7,57 @@ module
 
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.CosetMeasure
 public import TauCeti.MeasureTheory.Measure.Count.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient integrals in stages, and two vanishing criteria
 
-Let `G`, `H` be second countable locally compact groups with left Haar measures `μ`, `ν`, and
-`Γ ⊂ G`, `Λ ⊂ H` discrete subgroups. Integrals over `Γ \ G` are integrals against
-`Γ.cutoffMeasure μ` (`TauCeti/MeasureTheory/Group/OrbitCutoff/Basic.lean`). This file compares them
-with integrals over `Λ \ H`, writes them as iterated integrals with inner integral over `Λ \ H`, and
-deduces two criteria for the integral of a continuous left `Γ`-invariant function to vanish.
+Let $`G`, $`H` be second countable locally compact groups with left Haar measures $`\mu`, $`\nu`,
+and $`\Gamma \subset G`, $`\Lambda \subset H` discrete subgroups. Integrals over
+$`\Gamma \backslash G` are integrals against {name}`Subgroup.cutoffMeasure` applied to Γ and μ
+({module}`TauCeti.MeasureTheory.Group.OrbitCutoff.Basic`). This file compares them with integrals
+over $`\Lambda \backslash H`, writes them as iterated integrals with inner integral over
+$`\Lambda \backslash H`, and deduces two criteria for the integral of a continuous left
+$`\Gamma`-invariant function to vanish.
 
 ## Main results
 
-* `Subgroup.exists_integral_comp_cutoffMeasure_eq_smul`: for a continuous surjective homomorphism
-  `π : H → G` of unimodular groups with `π(Λ) ⊂ Γ`, the integral over `Λ \ H` of `F ∘ π` is a fixed
-  multiple of the integral of `F` over `Γ \ G`.
-* `Subgroup.integral_cutoffMeasure_stages`: if `(z, a) ↦ i(a) T(z)` carries `m × ν` to `μ`, with
-  `i(Λ) = Γ`, the integral over `Γ \ G` is an iterated integral with inner integral over `Λ \ H`.
-  `Subgroup.lintegral_cutoffMeasure_stages` is the nonnegative version, allowing infinite integrals.
-* `MeasureTheory.Measure.cosetMeasure μ ν i` is the cutoff-weighted measure on `G`.
-  See `OrbitCutoff/CosetMeasure.lean` for the hypotheses for quotient integration and unfolding.
-* `Subgroup.integral_cutoffMeasure_eq_integral_cosetMeasure`: the case of a closed embedding
-  `i : H → G`, with outer integral over `i(H) \ G`.
-  `Subgroup.lintegral_cutoffMeasure_eq_lintegral_cosetMeasure` is the corresponding nonnegative
-  formula.
-* `Subgroup.integral_cutoffMeasure_eq_zero_of_mean`: the integral vanishes if an average of right
-  translates by elements of a closed subgroup `H ⊇ Γ` multiplies `F` by `a`, while these elements
-  scale the Haar measure of `H` by `d ≠ a`.
-* `Subgroup.integral_cutoffMeasure_eq_zero_of_twist`: the integral vanishes if
-  `F (u y) = c F (y)` with `|c| = 1`, `c ≠ 1`.
+* {forward}`Subgroup.exists_integral_comp_cutoffMeasure_eq_smul`: for a continuous surjective
+  homomorphism $`\pi : H \to G` of unimodular groups with $`\pi(\Lambda) \subset \Gamma`, the
+  integral over $`\Lambda \backslash H` of $`F \circ \pi` is a fixed multiple of the integral of
+  $`F` over $`\Gamma \backslash G`.
+* {forward}`Subgroup.integral_cutoffMeasure_stages`: if $`(z, a) \mapsto i(a) T(z)` carries
+  $`m \times \nu` to $`\mu`, with $`i(\Lambda) = \Gamma`, the integral over $`\Gamma \backslash G`
+  is an iterated integral with inner integral over $`\Lambda \backslash H`.
+  {forward}`Subgroup.lintegral_cutoffMeasure_stages` is the nonnegative version, allowing infinite
+  integrals.
+* {name}`MeasureTheory.Measure.cosetMeasure` applied to μ, ν and i is the cutoff-weighted measure on
+  $`G`. See {module}`TauCeti.MeasureTheory.Group.OrbitCutoff.CosetMeasure` for the hypotheses for
+  quotient integration and unfolding.
+* {forward}`Subgroup.integral_cutoffMeasure_eq_integral_cosetMeasure`: the case of a closed
+  embedding $`i : H \to G`, with outer integral over $`i(H) \backslash G`.
+  {forward}`Subgroup.lintegral_cutoffMeasure_eq_lintegral_cosetMeasure` is the corresponding
+  nonnegative formula.
+* {forward}`Subgroup.integral_cutoffMeasure_eq_zero_of_mean`: the integral vanishes if an average of
+  right translates by elements of a closed subgroup $`H \supseteq \Gamma` multiplies $`F` by $`a`,
+  while these elements scale the Haar measure of $`H` by $`d \ne a`.
+* {forward}`Subgroup.integral_cutoffMeasure_eq_zero_of_twist`: the integral vanishes if
+  $`F(u y) = c F(y)` with $`|c| = 1`, $`c \ne 1`.
 
 ## References
 
-* N. Bourbaki, *Intégration*, chapitre VII, Hermann, 1963.
+* N. Bourbaki, _Intégration_, chapitre VII, Hermann, 1963.
 
 The statements and proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache
-2.0, Copyright 2026 Anthropic PBC), `src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean`
-(`New.exists_integral_comp_quotMeasure_eq_smul`, `New.integral_quotMeasure_stages`,
-`New.integral_quotMeasure_eq_integral_cosetMeasure`,
-`New.integral_quotMeasure_eq_zero_of_mean`, `New.integral_quotMeasure_eq_zero_of_twist`).
+2.0, Copyright 2026 Anthropic PBC),
+[src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean)
+(the source's analogue of {forward}`Subgroup.exists_integral_comp_cutoffMeasure_eq_smul`, the
+source's analogue of {forward}`Subgroup.integral_cutoffMeasure_stages`, the source's analogue of
+{forward}`Subgroup.integral_cutoffMeasure_eq_integral_cosetMeasure`, the source's analogue of
+{forward}`Subgroup.integral_cutoffMeasure_eq_zero_of_mean`, the source's analogue of
+{forward}`Subgroup.integral_cutoffMeasure_eq_zero_of_twist`).
 -/
 
 public section
@@ -93,11 +105,12 @@ private theorem identDistrib_cutoffMeasure_stages {Z E : Type*}
   exact identDistrib_cutoffMeasure_of_measurePreserving e.toEquiv.measurePreserving_count h_unfold
     hF hT.measurable fun γ ↦ hF_inv γ γ.property
 
-/-- **Nonnegative unfolding in stages.** Let `i : H → G` be injective with `i(Λ) = Γ`, and let
-`(z, h) ↦ i(h) T(z)` carry `m × ν` to `μ`, where `ν` is s-finite and invariant under left
-multiplication by `Λ`. Assume `Λ` is countable and both subgroup actions admit cutoffs for counting
-measure. For a measurable left `Γ`-invariant function `F`, the integral over `Γ \ G` is the
-iterated integral over `Z` and `Λ \ H`, even when it is infinite. -/
+/-- *Nonnegative unfolding in stages.* Let $`i : H \to G` be injective with $`i(\Lambda) = \Gamma`,
+and let $`(z, h) \mapsto i(h) T(z)` carry $`m \times \nu` to {lean}`μ`, where {lean}`ν` is s-finite
+and invariant under left multiplication by {lean}`Λ`. Assume {lean}`Λ` is countable and both
+subgroup actions admit cutoffs for counting measure. For a measurable left {lean}`Γ`-invariant
+function {lean}`F`, the integral over $`\Gamma \backslash G` is the iterated integral over {lean}`Z`
+and $`\Lambda \backslash H`, even when it is infinite. -/
 theorem lintegral_cutoffMeasure_stages {Z : Type*} [MeasurableSpace Z] {m : Measure Z}
     (T : Z → G) {i : H →* G} (hi : Injective i)
     (hT : MeasurePreserving (fun p : Z × H ↦ i p.2 * T p.1) (m.prod ν) μ) (hΓ : Λ.map i = Γ)
@@ -116,9 +129,11 @@ variable {G H V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {Γ : Subgroup G} [DiscreteTopology Γ] (Λ : Subgroup H) [DiscreteTopology Λ]
   (μ : Measure G) [μ.IsHaarMeasure] (ν : Measure H) [ν.IsHaarMeasure]
 
-/-- **Pushing quotient integrals forward.** Let `π : H → G` be a continuous surjective homomorphism
-with `π(Λ) ⊂ Γ`, and let the left Haar measures `μ` and `ν` be also right invariant. There is
-`c ∈ ℝ` such that `∫_{Λ\H} F (π r) dr = c ∫_{Γ\G} F` for every measurable left `Γ`-invariant `F`. -/
+/-- *Pushing quotient integrals forward.* Let $`\pi : H \to G` be a continuous surjective
+homomorphism with $`\pi(\Lambda) \subset \Gamma`, and let the left Haar measures {lean}`μ` and
+{lean}`ν` be also right invariant. There is $`c \in \mathbb{R}` such that
+$`\int_{\Lambda\backslash H} F(\pi(r))\,dr = c \int_{\Gamma\backslash G} F` for every measurable
+left {lean}`Γ`-invariant $`F`. -/
 theorem exists_integral_comp_cutoffMeasure_eq_smul [μ.IsMulRightInvariant] [ν.IsMulRightInvariant]
     {π : H →* G} (hπ : Continuous π) (hπ_surj : Surjective π) (hΛ : Λ ≤ Γ.comap π) :
     ∃ c : ℝ, ∀ F : G → V, Measurable F → (∀ γ ∈ Γ, ∀ g, F (γ * g) = F g) →
@@ -145,10 +160,12 @@ theorem exists_integral_comp_cutoffMeasure_eq_smul [μ.IsMulRightInvariant] [ν.
   simpa [cutoffMeasure_def, withDensity_smul_measure] using h_dist.integral_eq.symm
 
 omit [μ.IsHaarMeasure] in
-/-- **Unfolding in stages.** Let `i : H → G` be an injective homomorphism with `i(Λ) = Γ`, and let
-`(z, a) ↦ i(a) T(z)` carry `m × ν` to `μ`, with `m` s-finite. If `F` is measurable, left
-`Γ`-invariant and integrable over `Γ \ G`, then `z ↦ ∫_{Λ\H} F (i(a) T(z)) da` is `m`-integrable
-and `∫_{Γ\G} F = ∫_Z ∫_{Λ\H} F (i(a) T(z)) da dm(z)`. -/
+/-- *Unfolding in stages.* Let $`i : H \to G` be an injective homomorphism with
+$`i(\Lambda) = \Gamma`, and let $`(z, a) \mapsto i(a) T(z)` carry $`m \times \nu` to {lean}`μ`, with
+{lean}`m` s-finite. If {lean}`F` is measurable, left {lean}`Γ`-invariant and integrable over
+$`\Gamma \backslash G`, then $`z \mapsto \int_{\Lambda\backslash H} F(i(a) T(z))\,da` is
+{lean}`m`-integrable and
+$`\int_{\Gamma\backslash G} F = \int_Z \int_{\Lambda\backslash H} F(i(a) T(z))\,da\,dm(z)`. -/
 theorem integral_cutoffMeasure_stages {Z : Type*} [MeasurableSpace Z] {m : Measure Z} [SFinite m]
     (T : Z → G) {i : H →* G} (hi : Injective i)
     (hT : MeasurePreserving (fun p : Z × H ↦ i p.2 * T p.1) (m.prod ν) μ) (hΓ : Λ.map i = Γ)
@@ -161,10 +178,12 @@ theorem integral_cutoffMeasure_stages {Z : Type*} [MeasurableSpace Z] {m : Measu
   have h_int := h_dist.integrable_snd hF_int
   exact ⟨h_int.integral_prod_left, h_dist.integral_eq.trans (integral_prod _ h_int)⟩
 
-/-- **Integration in stages along a closed subgroup.** Let `i : H → G` be a closed embedding with
-`ν` also right invariant, and `F` measurable, left `i(Λ)`-invariant and integrable over
-`i(Λ) \ G`. Then `g ↦ ∫_{Λ\H} F (i(a) g) da` is integrable over `i(H) \ G`, and
-`∫_{i(Λ)\G} F = ∫_{i(H)\G} ∫_{Λ\H} F (i(a) g) da dg`. -/
+/-- *Integration in stages along a closed subgroup.* Let $`i : H \to G` be a closed embedding with
+{lean}`ν` also right invariant, and {lean}`F` measurable, left $`i(\Lambda)`-invariant and
+integrable over $`i(\Lambda) \backslash G`. Then
+$`g \mapsto \int_{\Lambda\backslash H} F(i(a) g)\,da` is integrable over $`i(H) \backslash G`, and
+$`\int_{i(\Lambda)\backslash G} F = \int_{i(H)\backslash G} \int_{\Lambda\backslash H} F(i(a) g)\,da\,dg`.
+-/
 theorem integral_cutoffMeasure_eq_integral_cosetMeasure [ν.IsMulRightInvariant] {i : H →* G}
     (hi : IsClosedEmbedding i) {F : G → V} (hF : Measurable F)
     (hF_inv : ∀ γ ∈ Λ.map i, ∀ g, F (γ * g) = F g)
@@ -177,10 +196,11 @@ theorem integral_cutoffMeasure_eq_integral_cosetMeasure [ν.IsMulRightInvariant]
     (measurePreserving_cosetMeasure μ ν hi) rfl hF hF_inv hF_int
 
 omit [LocallyCompactSpace H] [SecondCountableTopology H] [T2Space H] in
-/-- **Nonnegative integration in stages along a closed subgroup.** Let `i : H → G` be a closed
-embedding and `Λ` a discrete subgroup of `H`. For left Haar measures `μ` and `ν`, with `ν` also
-right invariant, the integral of a measurable left `i(Λ)`-invariant function over `i(Λ) \ G`
-is the iterated integral over `i(H) \ G` and `Λ \ H`, even when it is infinite. -/
+/-- *Nonnegative integration in stages along a closed subgroup.* Let $`i : H \to G` be a closed
+embedding and {lean}`Λ` a discrete subgroup of {lean}`H`. For left Haar measures {lean}`μ` and
+{lean}`ν`, with {lean}`ν` also right invariant, the integral of a measurable left
+$`i(\Lambda)`-invariant function over $`i(\Lambda) \backslash G` is the iterated integral over
+$`i(H) \backslash G` and $`\Lambda \backslash H`, even when it is infinite. -/
 theorem lintegral_cutoffMeasure_eq_lintegral_cosetMeasure [ν.IsMulRightInvariant] {i : H →* G}
     (hi : IsClosedEmbedding i) {F : G → ℝ≥0∞} (hF : Measurable F)
     (hinv : ∀ (l : Λ) g, F (i l * g) = F g) :
@@ -205,11 +225,12 @@ variable {G V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   (μ : Measure G) [μ.IsHaarMeasure] {Γ : Subgroup G} [DiscreteTopology Γ] {F : G → V}
 
-/-- **Vanishing by a mean.** Let `Γ ⊂ H ⊂ G` with `H` closed, and `F` continuous and left
-`Γ`-invariant. Let `κ` be a probability measure on `C` and `t x b ∈ H` elements, measurable in `b`,
-such that right translation by `t x b` multiplies a left Haar measure `ν` of `H` by `d`, and
-`∫ F (s t(x, b) x) dκ(b) = a F (s x)` for all `s ∈ H` and `x ∈ G`. If `a ≠ d`, then
-`∫_{Γ\G} F = 0`. -/
+/-- *Vanishing by a mean.* Let $`\Gamma \subset H \subset G` with {lean}`H` closed, and {lean}`F`
+continuous and left {lean}`Γ`-invariant. Let {lean}`κ` be a probability measure on {lean}`C` and
+$`t x b \in H` elements, measurable in $`b`, such that right translation by $`t(x, b)` multiplies a
+left Haar measure {lean}`ν` of {lean}`H` by {lean}`d`, and
+$`\int F(s\, t(x, b)\, x)\,d\kappa(b) = a F(s x)` for all $`s \in H` and $`x \in G`. If $`a \ne d`,
+then $`\int_{\Gamma\backslash G} F = 0`. -/
 theorem integral_cutoffMeasure_eq_zero_of_mean (hF : Continuous F)
     (hF_inv : ∀ γ ∈ Γ, ∀ g, F (γ * g) = F g) {H : Subgroup G} (hH : IsClosed (H : Set G))
     (hΓH : Γ ≤ H) (ν : Measure H) [ν.IsHaarMeasure] {C : Type*} [MeasurableSpace C] (κ : Measure C)
@@ -260,8 +281,9 @@ theorem integral_cutoffMeasure_eq_zero_of_mean (hF : Continuous F)
     _ = ∫ b, ∫ s, F (s * t x b * x) ∂σ ∂κ := integral_integral_swap h_prod
     _ = (d : ℂ) • ∫ s, F (s * x) ∂σ := by simp [(h_dist _).integral_eq, NNReal.smul_def]
 
-/-- **Vanishing by a twist.** Let `F` be continuous and left `Γ`-invariant. If left translation by
-some `u` multiplies `F` by a constant `c ≠ 1` with `|c| = 1`, then `∫_{Γ\G} F = 0`. -/
+/-- *Vanishing by a twist.* Let {lean}`F` be continuous and left {lean}`Γ`-invariant. If left
+translation by some {lean}`u` multiplies {lean}`F` by a constant $`c \ne 1` with $`|c| = 1`, then
+$`\int_{\Gamma\backslash G} F = 0`. -/
 theorem integral_cutoffMeasure_eq_zero_of_twist (hF : Continuous F)
     (hF_inv : ∀ γ ∈ Γ, ∀ g, F (γ * g) = F g) {u : G} {c : ℂ} (hc : ‖c‖ = 1) (hc_ne : c ≠ 1)
     (hu : ∀ y, F (u * y) = c • F y) : ∫ g, F g ∂Γ.cutoffMeasure μ = 0 := by

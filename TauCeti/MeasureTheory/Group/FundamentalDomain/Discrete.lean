@@ -7,39 +7,43 @@ module
 
 public import TauCeti.MeasureTheory.Group.ProperlyDiscontinuous
 public import TauCeti.MeasureTheory.Group.FundamentalDomain.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental domains for discrete subgroups
 
 A discrete subgroup of a second countable locally compact Hausdorff group has a measurable
 fundamental domain for its left action, by
-`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`: translation is
-free, so every point belongs to the free locus. If the orbit quotient is compact, a compact set
-`K` meets every orbit, and the fundamental domain has measure at most `μ K` for any invariant
-measure `μ` that is finite on compact sets.
+{name}`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`: translation
+is free, so every point belongs to the free locus. If the orbit quotient is compact, a compact set
+$`K` meets every orbit, and the fundamental domain has measure at most $`\mu K` for any invariant
+measure $`\mu` that is finite on compact sets.
 
 ## Main statements
 
-* `Subgroup.exists_isFundamentalDomain_mul_left`: a measurable fundamental domain for the left
-  action of a discrete subgroup, for every measure.
-* `Subgroup.hasFundamentalDomain_mul_left`: the same in the form of the class
-  `HasFundamentalDomain Λ T μ`.
-* `MonoidHom.hasFundamentalDomain_mul_left`: the same for a group acting by left multiplication
-  through an injective homomorphism with discrete image.
-* `Subgroup.exists_isFundamentalDomain_measure_lt_top`: a measurable fundamental domain of finite
-  measure when the quotient is compact and the invariant measure is finite on compact sets.
+* {forward}`Subgroup.exists_isFundamentalDomain_mul_left`: a measurable fundamental domain for the
+  left action of a discrete subgroup, for every measure.
+* {forward}`Subgroup.hasFundamentalDomain_mul_left`: the same in the form of the class
+  {name}`MeasureTheory.HasFundamentalDomain` for $`\Lambda` acting on $`T` with measure $`\mu`.
+* {forward}`MonoidHom.hasFundamentalDomain_mul_left`: the same for a group acting by left
+  multiplication through an injective homomorphism with discrete image.
+* {forward}`Subgroup.exists_isFundamentalDomain_measure_lt_top`: a measurable fundamental domain of
+  finite measure when the quotient is compact and the invariant measure is finite on compact sets.
 
 ## Provenance
 
-The statement of `Subgroup.exists_isFundamentalDomain_measure_lt_top` is adapted from
-`New.isFiniteMeasure_quotMeasure_of_cocompact` (file `src/Lib/Adelic/QuotientMeasure/Basic.lean`)
-in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-There finiteness is stated for a quotient measure built from a cutoff weight; here it is stated
-for a measurable fundamental domain. The proofs are new here.
+The statement of {forward}`Subgroup.exists_isFundamentalDomain_measure_lt_top` is adapted from the
+source's finiteness lemma for the quotient measure of a cocompact subgroup (file
+[src/Lib/Adelic/QuotientMeasure/Basic.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/Adelic/QuotientMeasure/Basic.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There
+finiteness is stated for a quotient measure built from a cutoff weight; here it is stated for a
+measurable fundamental domain. The proofs are new here.
 
 ## References
 
-* Dave Witte Morris, *Introduction to Arithmetic Groups*, Deductive Press, 2015,
+* Dave Witte Morris, _Introduction to Arithmetic Groups_, Deductive Press, 2015,
   Proposition 4.1.18.
 -/
 
@@ -53,8 +57,8 @@ namespace Subgroup
 variable {T : Type*} [Group T] [TopologicalSpace T] [IsTopologicalGroup T] [LocallyCompactSpace T]
   [SecondCountableTopology T] [T2Space T] (Λ : Subgroup T) [DiscreteTopology Λ]
 
-/-- A discrete subgroup `Λ` of a second countable locally compact Hausdorff group `T` has a
-measurable fundamental domain for its left action on `T`, for every measure. -/
+/-- A discrete subgroup {lean}`Λ` of a second countable locally compact Hausdorff group {lean}`T`
+has a measurable fundamental domain for its left action on {lean}`T`, for every measure. -/
 theorem exists_isFundamentalDomain_mul_left [MeasurableSpace T] [OpensMeasurableSpace T]
     (μ : Measure T) :
     ∃ D : Set T, MeasurableSet D ∧ IsFundamentalDomain Λ D μ := by
@@ -69,16 +73,18 @@ theorem exists_isFundamentalDomain_mul_left [MeasurableSpace T] [OpensMeasurable
     exists_isFundamentalDomain_of_properlyDiscontinuousSMul (G := Λ) μ (by simp [hfree])
   exact ⟨D, hDm, hD⟩
 
-/-- A discrete subgroup `Λ` of a second countable locally compact Hausdorff group `T` has a
-fundamental domain for its left action on `T`, for every measure: the class
-`HasFundamentalDomain`, as `Subgroup.hasFundamentalDomain_op` gives it for the right action. -/
+/-- A discrete subgroup {lean}`Λ` of a second countable locally compact Hausdorff group {lean}`T`
+has a fundamental domain for its left action on {lean}`T`, for every measure: the class
+{name}`HasFundamentalDomain`, as {name}`Subgroup.hasFundamentalDomain_op` gives it for the right
+action. -/
 theorem hasFundamentalDomain_mul_left [MeasurableSpace T] [OpensMeasurableSpace T]
     (μ : Measure T) : HasFundamentalDomain Λ T μ :=
   ⟨(Λ.exists_isFundamentalDomain_mul_left μ).imp fun _ ↦ And.right⟩
 
-/-- A group `H` acting on a second countable locally compact Hausdorff group `T` by
-`h • x = j h * x`, through an injective homomorphism `j : H →* T` with discrete image, has a
-fundamental domain for every measure on `T`: one for the image `j.range` serves. -/
+/-- A group {lean}`H` acting on a second countable locally compact Hausdorff group {lean}`T` by
+$`h \cdot x = j(h) \cdot x`, through an injective homomorphism {lean}`j : H →* T` with discrete
+image, has a fundamental domain for every measure on {lean}`T`: one for the image {lean}`j.range`
+serves. -/
 theorem _root_.MonoidHom.hasFundamentalDomain_mul_left [MeasurableSpace T]
     [OpensMeasurableSpace T] {H : Type*} [Group H] [MulAction H T] (j : H →* T)
     (hj : Function.Injective j) [DiscreteTopology j.range]
@@ -93,9 +99,9 @@ theorem _root_.MonoidHom.hasFundamentalDomain_mul_left [MeasurableSpace T]
 
 variable [CompactSpace (MulAction.orbitRel.Quotient Λ T)]
 
-/-- A discrete subgroup `Λ` of a second countable locally compact Hausdorff group, with compact
-quotient `Λ\T`, has a measurable fundamental domain of finite measure for its left action, for
-every `Λ`-invariant measure that is finite on compact sets. -/
+/-- A discrete subgroup {lean}`Λ` of a second countable locally compact Hausdorff group, with
+compact quotient $`\Lambda\backslash T`, has a measurable fundamental domain of finite measure for
+its left action, for every {lean}`Λ`-invariant measure that is finite on compact sets. -/
 theorem exists_isFundamentalDomain_measure_lt_top [MeasurableSpace T] [BorelSpace T]
     (μ : Measure T) [SMulInvariantMeasure Λ T μ] [IsFiniteMeasureOnCompacts μ] :
     ∃ D : Set T, MeasurableSet D ∧ IsFundamentalDomain Λ D μ ∧ μ D < ∞ := by

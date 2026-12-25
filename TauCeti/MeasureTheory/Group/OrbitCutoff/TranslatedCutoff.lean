@@ -7,14 +7,20 @@ module
 
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing correlations of an orbit cutoff
 
-For a counting orbit cutoff, `sum_withDensity_mul_inv_smul` identifies the sum of measures
-weighted by the cutoff times each inverse translate with the measure weighted by the cutoff
-alone. The corresponding `hasSum_integral_mul_inv_smul` states this identity for Bochner
-integrals of a function integrable against the single-cutoff measure.
+For a counting orbit cutoff,
+{forward (full := MeasureTheory.IsOrbitCutoff.sum_withDensity_mul_inv_smul)}`sum_withDensity_mul_inv_smul`
+identifies the sum of measures weighted by the cutoff times each inverse translate with the measure
+weighted by the cutoff alone. The corresponding
+{forward (full := MeasureTheory.IsOrbitCutoff.hasSum_integral_mul_inv_smul)}`hasSum_integral_mul_inv_smul`
+states this identity for Bochner integrals of a function integrable against the single-cutoff
+measure.
 -/
 
 public section
@@ -44,7 +50,7 @@ theorem sum_withDensity_mul_inv_smul {Γ X : Type*} [Group Γ] [Countable Γ]
     withDensity_mul μ hβ.measurable (hm g)
   simp_rw [hmul, ← withDensity_tsum hm, hsum, withDensity_one]
 
-/-- If `f` is integrable against the counting cutoff, summing its integrals against the
+/-- If {lean}`f` is integrable against the counting cutoff, summing its integrals against the
 cutoff times each inverse translate recovers the single-cutoff integral. -/
 theorem hasSum_integral_mul_inv_smul {Γ X E : Type*} [Group Γ] [Countable Γ]
     [MeasurableSpace Γ] [MeasurableSingletonClass Γ] [MeasurableSpace X] [MulAction Γ X]

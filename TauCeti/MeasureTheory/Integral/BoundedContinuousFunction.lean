@@ -8,30 +8,37 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating bounded continuous functions against an integrable weight
 
-On a space `α` with a measure `μ`, where `α` or `F` is second-countable, a bounded continuous
-function `u : α →ᵇ F` times an integrable scalar weight `w` is integrable, and the integral
-`∫ w • u ∂μ` depends Lipschitz continuously on `u` for the supremum norm, with constant
-`∫ ‖w‖ ∂μ` (`MeasureTheory.Integrable.lipschitzWith_integral_smul`). The space need not
-be compact, and the measure need not be finite. This is what lets an integral identity against a
-fixed weight pass to uniform limits, for instance from smooth functions to all bounded uniformly
-continuous ones in a distributional identity tested against a compactly supported function.
+On a space $`\alpha` with a measure $`\mu`, where $`\alpha` or $`F` is second-countable, a bounded
+continuous function $`u \colon \alpha \to F` times an integrable scalar weight $`w` is integrable,
+and the integral $`\int w \cdot u \, d\mu` depends Lipschitz continuously on $`u` for the supremum
+norm, with constant $`\int \|w\| \, d\mu`
+({forward}`MeasureTheory.Integrable.lipschitzWith_integral_smul`). The space need not be compact,
+and the measure need not be finite. This is what lets an integral identity against a fixed weight
+pass to uniform limits, for instance from smooth functions to all bounded uniformly continuous ones
+in a distributional identity tested against a compactly supported function.
 
-Integration against `w` is then a continuous linear functional `u ↦ ∫ w • u ∂μ` on
-`α →ᵇ F` (`BoundedContinuousFunction.integralSMulCLM`), of norm at most `∫ ‖w‖ ∂μ`
-(`BoundedContinuousFunction.norm_integralSMulCLM_le`).
+Integration against $`w` is then a continuous linear functional $`u \mapsto \int w \cdot u \, d\mu`
+on the bounded continuous functions from $`\alpha` to $`F`
+({forward}`BoundedContinuousFunction.integralSMulCLM`), of norm at most $`\int \|w\| \, d\mu`
+({forward}`BoundedContinuousFunction.norm_integralSMulCLM_le`).
 
-More generally, a continuous bilinear pairing `B` with an integrable vector-valued weight defines
-`ContinuousLinearMap.boundedContinuousFunctionIntegralCLM`, with norm at most `‖B‖ * ∫ ‖w‖`.
-This includes scalar bounded functions acting on vector-valued windows.
+More generally, a continuous bilinear pairing $`B` with an integrable vector-valued weight defines
+{forward}`ContinuousLinearMap.boundedContinuousFunctionIntegralCLM`, with norm at most
+$`\|B\| \cdot \int \|w\|`. This includes scalar bounded functions acting on vector-valued windows.
 
-For a real integrable weight `Y`, nonnegative pairings with all nonnegative bounded continuous
-functions of an a.e. measurable observation `X` imply nonnegative integrals over Borel preimages.
-The approximation uses `Integrable.exists_boundedContinuous_integral_sub_le` for the
-pushforward of `‖Y‖ dμ` by `X`. This measure is finite even when `μ` is infinite.
+For a real integrable weight $`Y`, nonnegative pairings with all nonnegative bounded continuous
+functions of an a.e. measurable observation $`X` imply nonnegative integrals over Borel preimages.
+The approximation uses
+{name (full := MeasureTheory.Integrable.exists_boundedContinuous_integral_sub_le)}`Integrable.exists_boundedContinuous_integral_sub_le`
+for the pushforward of $`\|Y\| \, d\mu` by $`X`. This measure is finite even when $`\mu` is
+infinite.
 -/
 
 public section
@@ -52,9 +59,9 @@ theorem _root_.BoundedContinuousFunction.integrable_smul (u : α →ᵇ F) (hw :
 
 variable [NormedSpace ℝ F]
 
-/-- **Integration against an integrable weight is Lipschitz in the supremum norm.** For an
-integrable scalar weight `w`, the map `u ↦ ∫ w • u ∂μ` on bounded continuous functions is
-Lipschitz with constant `∫ ‖w‖ ∂μ`. -/
+/-- *Integration against an integrable weight is Lipschitz in the supremum norm.* For an integrable
+scalar weight {lean}`w`, the map $`u \mapsto \int w \cdot u \, d\mu` on bounded continuous functions
+is Lipschitz with constant $`\int \|w\| \, d\mu`. -/
 theorem Integrable.lipschitzWith_integral_smul (hw : Integrable w μ) :
     LipschitzWith (∫ x, ‖w x‖ ∂μ).toNNReal fun u : α →ᵇ F ↦ ∫ x, w x • u x ∂μ := by
   refine LipschitzWith.of_dist_le_mul fun u v ↦ ?_
@@ -72,8 +79,9 @@ theorem Integrable.continuous_integral_smul (hw : Integrable w μ) :
 
 variable [SMulCommClass 𝕜 ℝ F]
 
-/-- Integration against an integrable scalar weight `w`, as the continuous linear map
-`u ↦ ∫ w • u ∂μ` on bounded continuous functions, of norm at most `∫ ‖w‖ ∂μ`. -/
+/-- Integration against an integrable scalar weight {lean}`w`, as the continuous linear map
+$`u \mapsto \int w \cdot u \, d\mu` on bounded continuous functions, of norm at most
+$`\int \|w\| \, d\mu`. -/
 noncomputable def _root_.BoundedContinuousFunction.integralSMulCLM (hw : Integrable w μ) :
     (α →ᵇ F) →L[ℝ] F :=
   LinearMap.mkContinuous
@@ -87,13 +95,15 @@ noncomputable def _root_.BoundedContinuousFunction.integralSMulCLM (hw : Integra
       simpa [Real.coe_toNNReal _ (integral_nonneg fun _ ↦ norm_nonneg _)] using
         hw.lipschitzWith_integral_smul.dist_le_mul u 0
 
-/-- `integralSMulCLM hw` integrates `u` against the weight `w`. -/
+/-- {name}`BoundedContinuousFunction.integralSMulCLM` applied to {lean}`hw` integrates {lean}`u`
+against the weight {lean}`w`. -/
 @[simp]
 theorem _root_.BoundedContinuousFunction.integralSMulCLM_apply (hw : Integrable w μ)
     (u : α →ᵇ F) : BoundedContinuousFunction.integralSMulCLM hw u = ∫ x, w x • u x ∂μ := by
   rfl
 
-/-- The operator norm of integration against `w` is at most the `L¹` norm `∫ ‖w‖` of `w`. -/
+/-- The operator norm of integration against {lean}`w` is at most the $`L^1` norm
+{lean}`∫ x, ‖w x‖ ∂μ` of {lean}`w`. -/
 theorem _root_.BoundedContinuousFunction.norm_integralSMulCLM_le (hw : Integrable w μ) :
     ‖(BoundedContinuousFunction.integralSMulCLM hw : (α →ᵇ F) →L[ℝ] F)‖ ≤ ∫ x, ‖w x‖ ∂μ :=
   LinearMap.mkContinuous_norm_le _ (integral_nonneg fun _ ↦ norm_nonneg _) _
@@ -104,8 +114,9 @@ open scoped ENNReal
 variable {Ω E : Type*} [MeasurableSpace Ω] [TopologicalSpace E] [PseudoMetrizableSpace E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure Ω} {X : Ω → E} {Y : Ω → ℝ}
 
-/-- If all nonnegative bounded continuous functions of `X` pair nonnegatively with `Y`, then
-the integral of `Y` over every event `{X ∈ s}` with `s` Borel is nonnegative. -/
+/-- If all nonnegative bounded continuous functions of {lean}`X` pair nonnegatively with {lean}`Y`,
+then the integral of {lean}`Y` over every event $`\{X \in s\}` with {lean}`s` Borel is nonnegative.
+-/
 theorem Integrable.setIntegral_preimage_nonneg_of_forall_integral_mul_nonneg
     (hY : Integrable Y μ) (hX : AEMeasurable X μ)
     (h : ∀ g : E →ᵇ ℝ, (∀ x, 0 ≤ g x) → 0 ≤ ∫ ω, g (X ω) * Y ω ∂μ)
@@ -162,7 +173,7 @@ variable {α 𝕜 E F G : Type*} [TopologicalSpace α] [MeasurableSpace α] [Ope
 variable [NormedSpace ℝ G] [SMulCommClass ℝ 𝕜 G]
 
 /-- Integration of a bounded continuous function against an integrable vector-valued weight,
-paired through a continuous bilinear map. The operator norm is at most `‖B‖ * ∫ ‖w‖`.
+paired through a continuous bilinear map. The operator norm is at most $`\|B\| \cdot \int \|w\|`.
 For an incomplete codomain, the Bochner integral and hence this operator are zero. -/
 noncomputable def boundedContinuousFunctionIntegralCLM (B : E →L[𝕜] F →L[𝕜] G)
     {w : α → F} (hw : Integrable w μ) : (α →ᵇ E) →L[𝕜] G :=

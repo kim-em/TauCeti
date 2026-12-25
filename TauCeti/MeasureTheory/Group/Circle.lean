@@ -23,8 +23,9 @@ This file defines the measure on {name}`Circle` obtained from a nonnegative dens
 circle with respect to normalized arc length. For a circle-integrable density it is finite, and for
 a measurable nonnegative density its integral is identified with Mathlib's
 {name}`Real.circleAverage`. The file also defines the unnormalized arclength measure
-{forward (full := TauCeti.circleArcLength)}`circleArcLength`, the image of `volume` on
-`AddCircle (2π)` under {name}`AddCircle.homeomorphCircle'`, of total mass $`2\pi`.
+{forward (full := TauCeti.circleArcLength)}`circleArcLength`, the image of
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` on $`\operatorname{AddCircle}(2\pi)`
+under {name}`AddCircle.homeomorphCircle'`, of total mass $`2\pi`.
 
 ## Main definitions and results
 
@@ -36,21 +37,22 @@ a measurable nonnegative density its integral is identified with Mathlib's
   integrand.
 * {forward}`TauCeti.integral_circleDensityMeasure`: for a nonnegative measurable density,
   integration against the weighted measure is a circle average.
-* {forward}`TauCeti.circleArcLength`: the arclength measure `dθ` on {name}`Circle`, of total mass
-  $`2\pi`.
+* {forward}`TauCeti.circleArcLength`: the arclength measure $`d\theta` on {name}`Circle`, of total
+  mass $`2\pi`.
 * {forward}`TauCeti.measurePreserving_circleExp_restrict_Ioc`: the angular parametrization sends
   Lebesgue measure on any full period to arclength, using {name}`AddCircle.measurePreserving_mk`.
 * {forward}`TauCeti.circleArcLength_univ`: the arclength measure has total mass $`2\pi`, so it is
   finite.
 * {forward}`TauCeti.isMulLeftInvariant_circleArcLength`: the arclength measure is invariant under
   rotations.
-* {forward}`TauCeti.lintegral_Ioo_sin_mul_circleExp_mul`: integrating `H(exp(iδ) u) sin δ` over
-  $`\delta \in (0, \pi)` is integrating $`H` against arclength with the weight $`(u \times e)^+`.
+* {forward}`TauCeti.lintegral_Ioo_sin_mul_circleExp_mul`: integrating
+  $`H(\exp(i\delta) u) \sin \delta` over $`\delta \in (0, \pi)` is integrating $`H` against
+  arclength with the weight $`(u \times e)^+`.
 * {forward}`TauCeti.measurePreserving_circleExp_restrict_Ico`,
   {forward}`TauCeti.measurePreserving_circleExp_restrict_Ioo`,
   {forward}`TauCeti.measurePreserving_circleExp_half_restrict_Ico`: the angular parametrization on
-  other period intervals, and the half-angle parametrization `γ ↦ exp (i γ / 2)`, which gives twice
-  arclength on an interval of length $`4\pi`.
+  other period intervals, and the half-angle parametrization $`\gamma \mapsto \exp(i \gamma / 2)`,
+  which gives twice arclength on an interval of length $`4\pi`.
 * {forward}`TauCeti.measurePreserving_circleExp_add_half_sub_half`: the half-sum and half-difference
   phases $`(\exp (i (\alpha + \gamma) / 2), \exp (i (\alpha - \gamma) / 2))` send Lebesgue measure
   on $`[0, 2\pi) \times [-2\pi, 2\pi)` to twice the product of the arclength measures.
@@ -62,8 +64,8 @@ a measurable nonnegative density its integral is identified with Mathlib's
   for every finite measure on {name}`Circle`.
 
 The half-angle phase computations are adapted from B. Braams,
-`lean-SFVK`, `SFVKMathlib/Analysis/Complex/EulerPhases.lean`
-{url}`https://github.com/bjbraams/lean-SFVK`.
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK), the file
+SFVKMathlib/Analysis/Complex/EulerPhases.lean {url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -147,11 +149,12 @@ theorem integral_circleDensityMeasure {E : Type*} [NormedAddCommGroup E] [Normed
   simp only [ENNReal.toReal_ofReal h₀, smul_smul]
   simp [Circle.coe_exp, circleMap]
 
-/-- $`2\pi` is positive, so that `AddCircle (2π)` carries its Haar measure. -/
+/-- $`2\pi` is positive, so that $`\operatorname{AddCircle}(2\pi)` carries its Haar measure. -/
 local instance instFactZeroLtTwoPi : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
 /-- *The arclength measure on {name}`Circle`.* The image of the Haar measure {name}`volume` of
-`AddCircle (2π)`, of total mass $`2\pi`, under the homeomorphism `θ ↦ exp(iθ)`. -/
+$`\operatorname{AddCircle}(2\pi)`, of total mass $`2\pi`, under the homeomorphism
+$`\theta \mapsto \exp(i\theta)`. -/
 def circleArcLength : Measure Circle :=
   Measure.map AddCircle.homeomorphCircle' volume
 
@@ -199,10 +202,11 @@ instance isMulLeftInvariant_circleArcLength : circleArcLength.IsMulLeftInvariant
   rw [circleArcLength_def, Measure.map_map hmul hh, hcomp, ← Measure.map_map hh hadd.measurable,
     hadd.map_eq]
 
-/-- *Arclength of a half circle with the weight $`\sin`.* Integrating `H(exp(iδ) u) sin δ` over
-$`\delta \in (0, \pi)` is integrating {lean}`H` against arclength with the weight $`(u \times e)^+`,
-where $`u \times e = \operatorname{Im}(\operatorname{conj}(u) \cdot e) = \sin \delta` for
-`e = exp(iδ) u`; the weight vanishes on the half circle to the right of {lean}`u`. -/
+/-- *Arclength of a half circle with the weight $`\sin`.* Integrating
+$`H(\exp(i\delta) u) \sin \delta` over $`\delta \in (0, \pi)` is integrating {lean}`H` against
+arclength with the weight $`(u \times e)^+`, where
+$`u \times e = \operatorname{Im}(\operatorname{conj}(u) \cdot e) = \sin \delta` for
+$`e = \exp(i\delta) u`; the weight vanishes on the half circle to the right of {lean}`u`. -/
 theorem lintegral_Ioo_sin_mul_circleExp_mul (u : Circle) {H : Circle → ℝ≥0∞} (hH : Measurable H) :
     ∫⁻ δ in Ioo 0 π, ENNReal.ofReal (Real.sin δ) * H (Circle.exp δ * u) =
       ∫⁻ e, ENNReal.ofReal (conj (u : ℂ) * e).im * H e ∂circleArcLength := by
@@ -268,9 +272,10 @@ theorem measurePreserving_circleExp_prod_inv_restrict_Ioo :
   rw [Measure.volume_eq_prod, ← Measure.prod_restrict]
   exact h₁.prod ((Measure.measurePreserving_inv circleArcLength).comp h₁)
 
-/-- The half-angle parametrization `γ ↦ exp (i γ / 2)` sends Lebesgue measure on $`[2a, 2a + 4\pi)`
-to twice arclength. The factor $`2` is that of the substitution $`\gamma = 2 \theta`, `dγ = 2 dθ`;
-on this interval the parametrization winds once around the circle. -/
+/-- The half-angle parametrization $`\gamma \mapsto \exp(i \gamma / 2)` sends Lebesgue measure on
+$`[2a, 2a + 4\pi)` to twice arclength. The factor $`2` is that of the substitution
+$`\gamma = 2 \theta`, $`d\gamma = 2\, d\theta`; on this interval the parametrization winds once
+around the circle. -/
 theorem measurePreserving_circleExp_half_restrict_Ico (a : ℝ) :
     MeasurePreserving (fun γ : ℝ ↦ Circle.exp (γ / 2))
       (volume.restrict (Ico (2 * a) (2 * a + 4 * π))) ((2 : ℝ≥0∞) • circleArcLength) := by

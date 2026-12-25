@@ -8,29 +8,34 @@ module
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import TauCeti.Analysis.Normed.Group.BallSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hörmander's condition from the integrable tail of a kernel
 
-Let `f` be a function on a seminormed additive group with a right-invariant measure, integrable
-on `{‖x‖ > r}`. Since `x ↦ x - h` maps `{‖x‖ > s}` into `{‖x‖ > r}` whenever `r + ‖h‖ ≤ s`,
+Let $`f` be a function on a seminormed additive group with a right-invariant measure, integrable on
+$`\{\|x\| > r\}`. Since $`x \mapsto x - h` maps $`\{\|x\| > s\}` into $`\{\|x\| > r\}` whenever
+$`r + \|h\| \le s`,
 
-`∫_{‖x‖ > s} ‖f (x - h) - f x‖ dx ≤ 2 ∫_{‖x‖ > r} ‖f x‖ dx`.
+$`\int_{\|x\| > s} \|f (x - h) - f x\| dx \le 2 \int_{\|x\| > r} \|f x\| dx`.
 
-With `r = ‖h‖` and `s = 2 ‖h‖` this is the crude form of Hörmander's condition for the convolution
-kernel `f`, used at the scales where its tail is small: in the proof of the Mihlin–Hörmander
-multiplier theorem it handles the Littlewood–Paley pieces of frequency `2 ^ j > ‖h‖⁻¹`.
+With $`r = \|h\|` and $`s = 2 \|h\|` this is the crude form of Hörmander's condition for the
+convolution kernel $`f`, used at the scales where its tail is small: in the proof of the
+Mihlin–Hörmander multiplier theorem it handles the Littlewood–Paley pieces of frequency
+$`2^j > \|h\|^{-1}`.
 
 ## Main declarations
 
-* `MeasureTheory.IntegrableOn.setIntegral_norm_comp_sub_le`: the translate of `f` on
-  `{‖x‖ > s}` is controlled by the tail of `f` on `{‖x‖ > r}`.
-* `MeasureTheory.IntegrableOn.setIntegral_norm_comp_sub_sub_le`: Hörmander's condition bounded by
-  twice the tail.
+* {forward}`MeasureTheory.IntegrableOn.setIntegral_norm_comp_sub_le`: the translate of $`f` on
+  $`\{\|x\| > s\}` is controlled by the tail of $`f` on $`\{\|x\| > r\}`.
+* {forward}`MeasureTheory.IntegrableOn.setIntegral_norm_comp_sub_sub_le`: Hörmander's condition
+  bounded by twice the tail.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 6.2 (proof of Theorem 6.2.7).
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 6.2 (proof of Theorem 6.2.7).
 -/
 
 public section
@@ -40,8 +45,8 @@ namespace MeasureTheory.IntegrableOn
 variable {G E : Type*} [SeminormedAddGroup G] {h : G} {r s : ℝ} [MeasurableSpace G]
   [MeasurableAdd G] [NormedAddCommGroup E] {μ : Measure G} [μ.IsAddRightInvariant] {f : G → E}
 
-/-- If `f` is integrable on `{‖x‖ > r}` and `r + ‖h‖ ≤ s`, the integral of `‖f (x - h)‖` over
-`{‖x‖ > s}` is at most that of `‖f x‖` over `{‖x‖ > r}`. -/
+/-- If {lean}`f` is integrable on $`\{\|x\| > r\}` and $`r + \|h\| \le s`, the integral of
+$`\|f (x - h)\|` over $`\{\|x\| > s\}` is at most that of $`\|f x\|` over $`\{\|x\| > r\}`. -/
 theorem setIntegral_norm_comp_sub_le (hf : IntegrableOn f {x | r < ‖x‖} μ) (hrs : r + ‖h‖ ≤ s) :
     ∫ x in {x | s < ‖x‖}, ‖f (x - h)‖ ∂μ ≤ ∫ x in {x | r < ‖x‖}, ‖f x‖ ∂μ := by
   rw [← (measurePreserving_sub_right μ h).setIntegral_image_emb
@@ -49,9 +54,9 @@ theorem setIntegral_norm_comp_sub_le (hf : IntegrableOn f {x | r < ‖x‖} μ) 
   exact setIntegral_mono_set hf.norm (.of_forall fun _ ↦ norm_nonneg _)
     (.of_forall (TauCeti.image_sub_const_setOf_lt_norm_subset hrs))
 
-/-- **Hörmander's condition from the tail of the kernel.** If `r + ‖h‖ ≤ s`, then on `{‖x‖ > s}`
-the difference `f (x - h) - f x` is controlled by twice the tail of `f` on `{‖x‖ > r}`. The
-classical case is `r = ‖h‖` and `s = 2 * ‖h‖`. -/
+/-- *Hörmander's condition from the tail of the kernel.* If $`r + \|h\| \le s`, then on
+$`\{\|x\| > s\}` the difference $`f(x - h) - f(x)` is controlled by twice the tail of {lean}`f` on
+$`\{\|x\| > r\}`. The classical case is $`r = \|h\|` and $`s = 2 \cdot \|h\|`. -/
 theorem setIntegral_norm_comp_sub_sub_le (hf : IntegrableOn f {x | r < ‖x‖} μ)
     (hrs : r + ‖h‖ ≤ s) :
     ∫ x in {x | s < ‖x‖}, ‖f (x - h) - f x‖ ∂μ ≤ 2 * ∫ x in {x | r < ‖x‖}, ‖f x‖ ∂μ := by

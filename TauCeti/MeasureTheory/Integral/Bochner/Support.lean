@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Support
 import Mathlib.Topology.Maps.Basic
 
+set_option doc.verso true
+
 /-!
 # Positive integrals over fibers of closed maps
 
@@ -18,8 +20,8 @@ Closedness extends positivity to all fibers over an open neighborhood of that po
 
 ## References
 
-* Riccardo Brasca, *ColdingMinicozziTheory*,
-  [staged Grassmann-bundle barrier](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/25b939dc/ForTauCeti/Geometry/MeasureTheory/Varifold/BarrierBundle.lean).
+* Riccardo Brasca, _ColdingMinicozziTheory_, [staged Grassmann-bundle
+  barrier](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/25b939dc/ForTauCeti/Geometry/MeasureTheory/Varifold/BarrierBundle.lean).
   The integral test here generalizes the bundle-specific test in that formalization.
 -/
 

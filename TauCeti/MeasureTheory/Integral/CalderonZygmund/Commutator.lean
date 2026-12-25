@@ -21,112 +21,120 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.SpanningSets
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators of singular integral operators with functions of bounded mean oscillation
 
-Let `T` be a singular integral operator on `ℝⁿ = ι → ℝ`, and let `b` have bounded mean
-oscillation. The **commutator** of `T` with multiplication by `b` is
+Let $`T` be a singular integral operator on $`\mathbb{R}^n = \iota \to \mathbb{R}`, and let $`b`
+have bounded mean oscillation. The *commutator* of $`T` with multiplication by $`b` is
 
-`[b, T] f = b T f - T (b f)`.
+$`[b, T] f = b T f - T(b f)`.
 
-Coifman, Rochberg and Weiss proved that `[b, T]` is bounded on `Lᵖ` for `1 < p < ∞`, with norm
-`O(‖b‖_{BMO})`. This is the perturbative engine of the `W^{1,p}` and `W^{2,p}` theories of elliptic
-equations whose coefficients have vanishing mean oscillation: freezing a coefficient `a` at a
-point leaves an error that is a commutator `[a, T]` of a Calderón–Zygmund operator with `a`.
+Coifman, Rochberg and Weiss proved that $`[b, T]` is bounded on $`L^p` for $`1 < p < \infty`, with
+norm $`O(\|b\|_{BMO})`. This is the perturbative engine of the $`W^{1,p}` and $`W^{2,p}` theories of
+elliptic equations whose coefficients have vanishing mean oscillation: freezing a coefficient $`a`
+at a point leaves an error that is a commutator $`[a, T]` of a Calderón–Zygmund operator with $`a`.
 
-This file proves that theorem (`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`),
-following Janson's proof. Its core is a pointwise estimate: for `1 < q < ∞` and `n ≥ 1`,
+This file proves that theorem
+({forward}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`), following Janson's proof.
+Its core is a pointwise estimate: for $`1 < q < \infty` and $`n \ge 1`,
 
-`([b, T] f)^# x ≤ C ‖b‖_{BMO} ((M(‖T f‖^q) x)^{1/q} + (M(‖f‖^q) x)^{1/q})`
+$`([b, T] f)^\#(x) \le C \|b\|_{BMO} \left((M(\|T f\|^q)(x))^{1/q} + (M(\|f\|^q)(x))^{1/q}\right)`
 
-at every point `x` (`TauCeti.exists_sharpMaximalFunction_smul_sub_le_of_norm_sub_le_mul_rpow`),
-where `^#` is the sharp maximal function and `M` the centred Hardy–Littlewood maximal function.
-The operator `T` is bounded on `L²`, given away from the support of its argument by a kernel `K`
-with the standard smoothness estimate in its first variable, and bounded in some `Lˢ` norm with
-`1 ≤ s < q`; the commutator theorem also uses a bound in the `Lᵖ` norm. Calderón–Zygmund
-operators satisfy the `Lˢ` bound for every `1 < s < q`; the case `s = 1` requires an additional
-strong `L¹` bound. Balls are taken in the sup distance, so that they are cubes. The theorems
-are carried to the Euclidean balls of a finite-dimensional inner product space, for operators whose
+at every point $`x`
+({forward}`TauCeti.exists_sharpMaximalFunction_smul_sub_le_of_norm_sub_le_mul_rpow`), where $`{}^\#`
+is the sharp maximal function and $`M` the centred Hardy–Littlewood maximal function. The operator
+$`T` is bounded on $`L^2`, given away from the support of its argument by a kernel $`K` with the
+standard smoothness estimate in its first variable, and bounded in some $`L^s` norm with
+$`1 \le s < q`; the commutator theorem also uses a bound in the $`L^p` norm. Calderón–Zygmund
+operators satisfy the $`L^s` bound for every $`1 < s < q`; the case $`s = 1` requires an additional
+strong $`L^1` bound. Balls are taken in the sup distance, so that they are cubes. The theorems are
+carried to the Euclidean balls of a finite-dimensional inner product space, for operators whose
 kernel also satisfies the size estimate, in
-`TauCeti.MeasureTheory.Integral.CalderonZygmund.InnerProductSpace`
-(`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`).
+{module -checked}`TauCeti.MeasureTheory.Integral.CalderonZygmund.InnerProductSpace`
+({name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.InnerProductSpace")}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_le_mul_rpow`).
 
 ## The pointwise estimate
 
-Fix a ball `B = B(c, r)` containing `x`, let `2B = B(c, 2 r)` and `a = b_{2B}`. Split
-`(b - a) f = h₁ + h₂` with `h₁` supported on `2B` and `h₂` vanishing there. Then
+Fix a ball $`B = B(c, r)` containing $`x`, let $`2B = B(c, 2 r)` and $`a = b_{2B}`. Split
+$`(b - a) f = h_1 + h_2` with $`h_1` supported on $`2B` and $`h_2` vanishing there. Then
 
-`[b, T] f = (b - a) T f - T h₁ - T h₂`,
+$`[b, T] f = (b - a) T f - T h_1 - T h_2`,
 
-and the three terms are compared with the constant `-∫ K c z (h₂ z) dz` on `B`.
+and the three terms are compared with the constant $`-\int K(c, z)(h_2(z))\, dz` on $`B`.
 
-* `(b - a) T f`: by Hölder's inequality, `⨍_B |b - a| ‖T f‖` is at most the `L^{q'}` mean
-  oscillation of `b`, which the John–Nirenberg inequality bounds by `‖b‖_{BMO}`
-  (`TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le`), times the `L^q` average of
-  `T f`, which the maximal function bounds.
-* `T h₁`: by Hölder's inequality and the `Lˢ` bound,
-  `⨍_B ‖T h₁‖ ≤ A |B|^{-1/s} ‖(b - a) f‖_{Lˢ(2B)}`, and the same Hölder and John–Nirenberg
-  argument bounds the right-hand side.
-* `T h₂`: for almost every `y ∈ B`, `‖T h₂ y - ∫ K c z (h₂ z) dz‖` is at most
-  `∫ ‖K y z - K c z‖ ‖h₂ z‖ dz`.
-  On the dyadic annulus `2^(k+1) r ≤ dist z c < 2^(k+2) r` the kernel difference is
-  `O(2^(-kδ) / |2^(k+2) B|)`, while `|b_{2^(k+2) B} - b_{2B}| ≤ (k + 3) 2ⁿ ‖b‖_{BMO}`. The sum over
-  `k` converges.
+* $`(b - a) T f`: by Hölder's inequality, $`\frac{1}{|B|}\int_B |b - a| \|T f\|` is at most the
+  $`L^{q'}` mean oscillation of $`b`, which the John–Nirenberg inequality bounds by $`\|b\|_{BMO}`
+  ({name}`TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le`), times the $`L^q`
+  average of $`T f`, which the maximal function bounds.
+* $`T h_1`: by Hölder's inequality and the $`L^s` bound,
+  $`\frac{1}{|B|}\int_B \|T h_1\| \le A |B|^{-1/s} \|(b - a) f\|_{L^s(2B)}`, and the same Hölder and
+  John–Nirenberg argument bounds the right-hand side.
+* $`T h_2`: for almost every $`y \in B`, $`\|T h_2(y) - \int K(c, z)(h_2(z))\, dz\|` is at most
+  $`\int \|K(y, z) - K(c, z)\| \|h_2(z)\|\, dz`. On the dyadic annulus
+  $`2^{k+1} r \le \operatorname{dist} z c < 2^{k+2} r` the kernel difference is
+  $`O(2^{-k\delta} / |2^{k+2} B|)`, while $`|b_{2^{k+2} B} - b_{2B}| \le (k + 3) 2^n \|b\|_{BMO}`.
+  The sum over $`k` converges.
 
-## The `Lᵖ` bound
+## The $`L^p` bound
 
-Fix `s < q < p`. The Fefferman–Stein inequality `TauCeti.eLpNorm_le_eLpNorm_sharpMaximalFunction`
-bounds `‖h‖_p` by `‖h^#‖_p` for `h ∈ Lᵖ`, and `(M(‖·‖^q))^{1/q}` is bounded on `Lᵖ`
-(`TauCeti.eLpNorm_maximalFunction_rpow_rpow_inv_le`). Together with the pointwise estimate and the
-`Lᵖ` bound for `T` they give `‖[b, T] f‖_p ≤ C ‖b‖_{BMO} ‖f‖_p` as soon as `[b, T] f ∈ Lᵖ`. This a
-priori integrability holds for the clipped multipliers `bₖ = max (-k) (min k b)`, whose BMO
-seminorm is at most `2 ‖b‖_{BMO}` (`TauCeti.bmoSeminorm_max_min_le`), and for the bounded
-truncations `fₖ = 1_{Sₖ} f` with `Sₖ = spanningSets volume k ∩ {‖f‖ ≤ k}`. As `k → ∞`,
-`fₖ → f` and `bₖ fₖ → b f` in `L²` by dominated convergence, so `T fₖ → T f` and
-`T (bₖ fₖ) → T (b f)` almost everywhere along a subsequence, and the uniform bound passes to
-`[b, T] f` by Fatou's lemma. In dimension `0` the commutator vanishes.
+Fix $`s < q < p`. The Fefferman–Stein inequality
+{name}`TauCeti.eLpNorm_le_eLpNorm_sharpMaximalFunction` bounds $`\|h\|_p` by $`\|h^\#\|_p` for
+$`h \in L^p`, and $`(M(\|\cdot\|^q))^{1/q}` is bounded on $`L^p`
+({name}`TauCeti.eLpNorm_maximalFunction_rpow_rpow_inv_le`). Together with the pointwise estimate and
+the $`L^p` bound for $`T` they give $`\|[b, T] f\|_p \le C \|b\|_{BMO} \|f\|_p` as soon as
+$`[b, T] f \in L^p`. This a priori integrability holds for the clipped multipliers
+$`b_k = \max (-k) (\min k b)`, whose BMO seminorm is at most $`2 \|b\|_{BMO}`
+({name}`TauCeti.bmoSeminorm_max_min_le`), and for the bounded truncations $`f_k = 1_{S_k} f` with
+$`S_k = \operatorname{spanningSets}(\operatorname{volume}, k) \cap \{\|f\| \le k\}`. As
+$`k \to \infty`, $`f_k \to f` and $`b_k f_k \to b f` in $`L^2` by dominated convergence, so
+$`T f_k \to T f` and $`T(b_k f_k) \to T(b f)` almost everywhere along a subsequence, and the uniform
+bound passes to $`[b, T] f` by Fatou's lemma. In dimension $`0` the commutator vanishes.
 
-## The commutator on `Lᵖ`
+## The commutator on $`L^p`
 
-Since `T` is only given on `L²`, and `b f` need not lie in `L²` for unbounded `b`, the bound above
-is stated for `f ∈ L²` with `b f ∈ L²`. Among these, the `f ∈ Lᵖ` are dense in `Lᵖ`: truncating
-`f` to the sets where `‖f‖` and `|b|` are at most `k`, inside sets of finite measure, gives such
-functions converging to `f` in `Lᵖ`. So `[b, T]` extends uniquely to a bounded operator on `Lᵖ`
-of norm `O(‖b‖_{BMO})`
-(`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_sub_le_mul_rpow`), which is the
-Coifman–Rochberg–Weiss theorem in its operator form.
+Since $`T` is only given on $`L^2`, and $`b f` need not lie in $`L^2` for unbounded $`b`, the bound
+above is stated for $`f \in L^2` with $`b f \in L^2`. Among these, the $`f \in L^p` are dense in
+$`L^p`: truncating $`f` to the sets where $`\|f\|` and $`|b|` are at most $`k`, inside sets of
+finite measure, gives such functions converging to $`f` in $`L^p`. So $`[b, T]` extends uniquely to
+a bounded operator on $`L^p` of norm $`O(\|b\|_{BMO})`
+({forward}`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_sub_le_mul_rpow`), which
+is the Coifman–Rochberg–Weiss theorem in its operator form.
 
 ## The small-radius estimate
 
-On a ball `B = B(x₀, r)`, the commutator only sees `b` on `B`, up to an additive constant. There
-`b` agrees, up to a constant, with a function of BMO seminorm `O(η_b(16 r))`
-(`MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn`), where `η_b` is the VMO modulus
-of `b`. The modulus at `16 r` is at most a dimensional multiple of the modulus at `r`
-(`TauCeti.exists_vmoModulus_mul_le_mul`), so `‖[b, T] f‖_{Lᵖ(B)} ≤ C η_b(r) ‖f‖_p` for `f`
-vanishing off `B` (`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le`). For `b`
-of vanishing mean oscillation this is small for small balls, which is how the commutator theorem
+On a ball $`B = B(x_0, r)`, the commutator only sees $`b` on $`B`, up to an additive constant. There
+$`b` agrees, up to a constant, with a function of BMO seminorm $`O(\eta_b(16 r))`
+({name}`MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn`), where $`\eta_b` is the VMO
+modulus of $`b`. The modulus at $`16 r` is at most a dimensional multiple of the modulus at $`r`
+({name}`TauCeti.exists_vmoModulus_mul_le_mul`), so $`\|[b, T] f\|_{L^p(B)} \le C \eta_b(r) \|f\|_p`
+for $`f` vanishing off $`B`
+({forward}`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le`). For $`b` of
+vanishing mean oscillation this is small for small balls, which is how the commutator theorem
 perturbs equations with such coefficients.
 
 ## Main declarations
 
-* `TauCeti.exists_sharpMaximalFunction_smul_sub_le_of_norm_sub_le_mul_rpow`: the sharp maximal
-  function estimate for `[b, T] f`.
-* `TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`: the Coifman–Rochberg–Weiss
-  theorem, `‖[b, T] f‖_p ≤ C ‖b‖_{BMO} ‖f‖_p` for `f ∈ L²` with `b f ∈ L²`.
-* `TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_sub_le_mul_rpow`: `[b, T]`
-  extends uniquely to a bounded operator on `Lᵖ` with norm at most `C ‖b‖_{BMO}`.
-* `TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le`: the **small-radius
-  commutator estimate** `‖[b, T] f‖_{Lᵖ(B)} ≤ C η_b(r) ‖f‖_p` on a ball `B` of radius `r`, for
-  `f` vanishing off `B`, where `η_b` is the VMO modulus of `b`.
+* {forward}`TauCeti.exists_sharpMaximalFunction_smul_sub_le_of_norm_sub_le_mul_rpow`: the sharp
+  maximal function estimate for $`[b, T] f`.
+* {forward}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`: the Coifman–Rochberg–Weiss
+  theorem, $`\|[b, T] f\|_p \le C \|b\|_{BMO} \|f\|_p` for $`f \in L^2` with $`b f \in L^2`.
+* {forward}`TauCeti.exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_sub_le_mul_rpow`:
+  $`[b, T]` extends uniquely to a bounded operator on $`L^p` with norm at most $`C \|b\|_{BMO}`.
+* {forward}`TauCeti.exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le`: the *small-radius
+  commutator estimate* $`\|[b, T] f\|_{L^p(B)} \le C \eta_b(r) \|f\|_p` on a ball $`B` of radius
+  $`r`, for $`f` vanishing off $`B`, where $`\eta_b` is the VMO modulus of $`b`.
 
 ## References
 
 * R. R. Coifman, R. Rochberg, G. Weiss, *Factorization theorems for Hardy spaces in several
-  variables*, Ann. of Math. **103** (1976), 611–635.
-* S. Janson, *Mean oscillation and commutators of singular integral operators*, Ark. Mat. **16**
+  variables*, Ann. of Math. *103* (1976), 611–635.
+* S. Janson, _Mean oscillation and commutators of singular integral operators_, Ark. Mat. *16*
   (1978), 263–270.
-* L. Grafakos, *Modern Fourier Analysis*, Section 3.5.
+* L. Grafakos, _Modern Fourier Analysis_, Section 3.5.
 -/
 
 public section
@@ -139,8 +147,8 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {E G : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [NormedAddCommGroup G]
 
-/-- The arithmetic of the dyadic annuli: `C r^δ (2^(k+1) r)^(-(n+δ)) (2 · 2^(k+2) r)ⁿ = C 4ⁿ
-(2^(-δ))^(k+1)`. -/
+/-- The arithmetic of the dyadic annuli:
+$`C r^{\delta} (2^{k+1} r)^{-(n+\delta)} (2 \cdot 2^{k+2} r)^n = C 4^n (2^{-\delta})^{k+1}`. -/
 private theorem mul_rpow_mul_rpow_neg_mul_pow_eq (C : ℝ) (n k : ℕ) {r δ : ℝ} (hr : 0 < r) :
     C * r ^ δ * (2 ^ (k + 1) * r) ^ (-(n + δ)) * (2 * (2 ^ (k + 2) * r)) ^ n =
       C * 4 ^ n * (2 ^ (-δ)) ^ (k + 1) := by
@@ -156,13 +164,13 @@ private theorem mul_rpow_mul_rpow_neg_mul_pow_eq (C : ℝ) (n k : ℕ) {r δ : �
     mul_comm δ]
   field_simp
 
-/-- **The local part.** Let `T` be bounded in the `Lˢ` norm with constant `A`, and let `h ∈ L²` be
-`(b - b_{2B}) f` on the ball `2B = B(c, 2 r)` and zero off it. Then for `x ∈ B = B(c, r)` and
-`s < q`,
+/-- *The local part.* Let {lean}`T` be bounded in the $`L^s` norm with constant {lean}`A`, and let
+$`h \in L^2` be $`(b - b_{2B}) f` on the ball $`2B = B(c, 2 r)` and zero off it. Then for
+$`x \in B = B(c, r)` and $`s < q`,
 
-`∫_B ‖T h‖ ≤ A C 2^{n/q} 2^{n/s} ‖b‖_{BMO} |B| (M(‖f‖^q) x)^{1/q}`,
+$`\int_B \|T h\| \le A C 2^{n/q} 2^{n/s} \|b\|_{BMO} |B| (M(\|f\|^q)(x))^{1/q}`,
 
-by Hölder's inequality on `B`, the `Lˢ` bound, and the John–Nirenberg estimate on `2B`. -/
+by Hölder's inequality on $`B`, the $`L^s` bound, and the John–Nirenberg estimate on $`2B`. -/
 private theorem setLIntegral_enorm_apply_le_of_eLpNorm_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 volume)
     {s q : ℝ} (hs : 1 ≤ s) (hsq : s < q) {A : ℝ≥0}
@@ -237,8 +245,9 @@ private theorem setLIntegral_enorm_apply_le_of_eLpNorm_le {F : Type*} [NormedAdd
           Mf ^ q⁻¹ := by
         rw [← ENNReal.rpow_add _ _ hB0 hBtop, add_sub_cancel, ENNReal.rpow_one]
 
-/-- The constant of the far part, `TauCeti.lintegral_enorm_sub_apply_le`: a sum over the dyadic
-annuli `2^(k+1) r ≤ dist z c < 2^(k+2) r`, convergent since `2^(-δ) < 1`. -/
+/-- The constant of the far part, {forward}`TauCeti.lintegral_enorm_sub_apply_le`: a sum over the
+dyadic annuli $`2^{k+1} r \le \operatorname{dist} z c < 2^{k+2} r`, convergent since
+$`2^{-\delta} < 1`. -/
 private noncomputable def farConst (n : ℕ) (q : ℝ) (C₀ : ℝ≥0) (δ : ℝ) : ℝ≥0∞ :=
   (∑' k : ℕ, ENNReal.ofReal (C₀ * 4 ^ n * (2 ^ (-δ)) ^ (k + 1)) *
     (bmoHolderConst n 1 q + ((k + 2 : ℕ) + 1) * 2 ^ n)) * (2 ^ n : ℝ≥0∞) ^ q⁻¹
@@ -276,14 +285,16 @@ private theorem farConst_ne_top (n : ℕ) {q : ℝ} (hq : 1 < q) (C₀ : ℝ≥0
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     (ENNReal.rpow_ne_top_of_nonneg (by positivity) (by simp))
 
-/-- **The far part.** Let `K` satisfy the standard smoothness estimate in its first variable, and
-let `h` be `(b - b_{2B}) f` off the ball `2B = B(c, 2 r)` and zero on it. For `x, y ∈ B(c, r)`,
+/-- *The far part.* Let {lean}`K` satisfy the standard smoothness estimate in its first variable,
+and let {lean}`h` be $`(b - b_{2B}) f` off the ball $`2B = B(c, 2 r)` and zero on it. For
+$`x, y \in B(c, r)`,
 
-`∫ ‖(K y z - K c z) (h z)‖ dz ≤ C ‖b‖_{BMO} (M(‖f‖^q) x)^{1/q}`.
+$`\int \|(K(y, z) - K(c, z))(h(z))\|\, dz \le C \|b\|_{BMO} (M(\|f\|^q)(x))^{1/q}`.
 
-Off `2B`, the kernel difference is at most `C₀ r^δ dist z c^(-(n+δ))`. On the annulus
-`2^(k+1) r ≤ dist z c < 2^(k+2) r` this is `C₀ 4ⁿ 2^(-(k+1)δ) / |B(c, 2^(k+2) r)|`, while the
-average of `|b - b_{2B}| ‖f‖` over `B(c, 2^(k+2) r)` grows only linearly in `k`. -/
+Off $`2B`, the kernel difference is at most $`C_0 r^{\delta} \operatorname{dist} z c^{-(n+\delta)}`.
+On the annulus $`2^{k+1} r \le \operatorname{dist} z c < 2^{k+2} r` this is
+$`C_0 4^n 2^{-(k+1)\delta} / |B(c, 2^{k+2} r)|`, while the average of $`|b - b_{2B}| \|f\|` over
+$`B(c, 2^{k+2} r)` grows only linearly in $`k`. -/
 private theorem lintegral_enorm_sub_apply_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {K : (ι → ℝ) → (ι → ℝ) → E →L[ℝ] F} {C₀ : ℝ≥0} {δ : ℝ} (hδ : 0 < δ)
     (hK : ∀ x x' y, 2 * dist x x' < dist y x' →
@@ -397,7 +408,7 @@ private theorem commutatorConst_ne_top (n : ℕ) {s q : ℝ} (hs : 1 ≤ s) (hsq
   exact ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top
     (bmoHolderConst_ne_top n (one_pos.trans_le hs) hsq)) (h2 _ hq0)) (h2 _ hs0)
 
-/-- **The commutator estimate on one ball**, with an explicit constant. -/
+/-- *The commutator estimate on one ball*, with an explicit constant. -/
 private theorem setLAverage_enorm_smul_sub_sub_setAverage_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F]
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 volume)
@@ -547,29 +558,31 @@ private theorem setLAverage_enorm_smul_sub_sub_setAverage_le {F : Type*} [Normed
         setLAverage_enorm_sub_setAverage_le hint _
     _ ≤ 2 * R := by gcongr
 
-/-- **The sharp maximal function of a commutator with a BMO function.** Let `1 ≤ s < q`, `δ > 0`,
-and let `A`, `C₀` be constants. There is a constant `C`, depending only on these and the
-dimension `n ≥ 1`, with the following property on `ℝⁿ = ι → ℝ` with the sup distance.
+/-- *The sharp maximal function of a commutator with a BMO function.* Let $`1 \le s < q`,
+$`\delta > 0`, and let {lean}`A`, {lean}`C₀` be constants. There is a constant $`C`, depending only
+on these and the dimension $`n \ge 1`, with the following property on
+$`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance.
 
-Let `T` be a bounded linear operator on `L²` such that `T h x = ∫ K x z (h z) dz` for almost every
-`x` in any ball on which `h` vanishes, where the kernel satisfies the standard smoothness estimate
-in its first variable,
+Let $`T` be a bounded linear operator on $`L^2` such that $`T h(x) = \int K(x, z)(h(z))\, dz` for
+almost every $`x` in any ball on which $`h` vanishes, where the kernel satisfies the standard
+smoothness estimate in its first variable,
 
-`‖K x y - K x' y‖ ≤ C₀ dist x x' ^ δ dist y x' ^ (-(n + δ))` whenever `dist y x' > 2 dist x x'`,
+$`\|K x y - K x' y\| \le C_0 \operatorname{dist} x x'^{\delta} \operatorname{dist} y x'^{-(n + \delta)}`
+whenever $`\operatorname{dist}(y, x') > 2 \operatorname{dist}(x, x')`,
 
-and such that `‖T h‖_s ≤ A ‖h‖_s` for `h ∈ L²`. Let `b` be locally integrable with
-`‖b‖_{BMO} ≤ M`, and let `f, g ∈ L²` with `g = b f`. Then the commutator
-`[b, T] f = b T f - T (b f)` satisfies, at every point `x`,
+and such that $`\|T h\|_s \le A \|h\|_s` for $`h \in L^2`. Let $`b` be locally integrable with
+$`\|b\|_{BMO} \le M`, and let $`f, g \in L^2` with $`g = b f`. Then the commutator
+$`[b, T] f = b T f - T(b f)` satisfies, at every point $`x`,
 
-`([b, T] f)^# x ≤ C M ((M(‖T f‖^q) x)^{1/q} + (M(‖f‖^q) x)^{1/q})`,
+$`([b, T] f)^\#(x) \le C M \left((M(\|T f\|^q)(x))^{1/q} + (M(\|f\|^q)(x))^{1/q}\right)`,
 
-where `^#` is the sharp maximal function and `M` the centred Hardy–Littlewood maximal function.
+where $`{}^\#` is the sharp maximal function and $`M` the centred Hardy–Littlewood maximal function.
 
-Calderón–Zygmund operators with a standard kernel satisfy the hypotheses for `1 < s < q`, with the
-`Lˢ` bound supplied by the Calderón–Zygmund theorem; the case `s = 1` requires an additional strong
-`L¹` bound. Combined with the Fefferman–Stein inequality, an approximation argument and the `Lᵖ`
-bounds for the maximal function, it gives the Coifman–Rochberg–Weiss theorem
-`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`. -/
+Calderón–Zygmund operators with a standard kernel satisfy the hypotheses for $`1 < s < q`, with the
+$`L^s` bound supplied by the Calderón–Zygmund theorem; the case $`s = 1` requires an additional
+strong $`L^1` bound. Combined with the Fefferman–Stein inequality, an approximation argument and the
+$`L^p` bounds for the maximal function, it gives the Coifman–Rochberg–Weiss theorem
+{forward}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`. -/
 theorem exists_sharpMaximalFunction_smul_sub_le_of_norm_sub_le_mul_rpow {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {s q : ℝ} (hs : 1 ≤ s)
     (hsq : s < q) (A C₀ : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
@@ -593,17 +606,18 @@ theorem exists_sharpMaximalFunction_smul_sub_le_of_norm_sub_le_mul_rpow {F : Typ
   rw [ENNReal.coe_toNNReal hC]
   exact setLAverage_enorm_smul_sub_sub_setAverage_le T hKm hδ hK hrep hs hsq hT hb hM f g hg hx
 
-/-- The constant in the `Lᵖ` Fefferman–Stein inequality `eLpNorm_le_eLpNorm_sharpMaximalFunction`
-in dimension `n`. -/
+/-- The constant in the $`L^p` Fefferman–Stein inequality
+{name}`eLpNorm_le_eLpNorm_sharpMaximalFunction` in dimension {lean}`n`. -/
 private noncomputable def feffermanSteinConst (n : ℕ) (p : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (2 ^ (p + 1) * 2 ^ ((p + 2 * n + 2) * p)) ^ (1 / p)
 
-/-- **Integrating a sharp function estimate.** Let `1 < p` and `0 < q < p`. If `h ∈ Lᵖ` satisfies
+/-- *Integrating a sharp function estimate.* Let $`1 < p` and $`0 < q < p`. If $`h \in L^p`
+satisfies
 
-`h^# ≤ c ((M(‖u‖^q))^{1/q} + (M(‖v‖^q))^{1/q})`
+$`h^\# \le c \left((M(\|u\|^q))^{1/q} + (M(\|v\|^q))^{1/q}\right)`
 
-everywhere, then `‖h‖_p` is at most `c (‖u‖_p + ‖v‖_p)` times the Fefferman–Stein constant and
-the constant of the `Lᵖ` bound for `(M(‖·‖^q))^{1/q}`. -/
+everywhere, then $`\|h\|_p` is at most $`c (\|u\|_p + \|v\|_p)` times the Fefferman–Stein constant
+and the constant of the $`L^p` bound for $`(M(\|\cdot\|^q))^{1/q}`. -/
 private theorem eLpNorm_le_of_sharpMaximalFunction_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] {p q : ℝ} (hp : 1 < p) (hq : 0 < q) (hqp : q < p)
     {h u : (ι → ℝ) → F} {v : (ι → ℝ) → G} (hh : MemLp h (ENNReal.ofReal p) volume)
@@ -649,11 +663,13 @@ private theorem eLpNorm_le_of_sharpMaximalFunction_le {F : Type*} [NormedAddComm
           rwa [hpR, hcard] at h
     _ = _ := by ring
 
-/-- **The commutator estimate for data in `Lᵖ`.** Let `1 < p`, `0 < q < p`, let `T` be bounded in
-the `Lᵖ` norm with constant `Aₚ` on `L²`, let `b` be essentially bounded, and let `f, g ∈ L² ∩ Lᵖ`.
-If `([b, T] f)^# ≤ c ((M(‖T f‖^q))^{1/q} + (M(‖f‖^q))^{1/q})`, where `[b, T] f = b T f - T g`,
-then `‖[b, T] f‖_p ≤ C c (Aₚ + 1) ‖f‖_p`. The boundedness of `b` and the integrability of `f` and
-`g` make `[b, T] f` an `Lᵖ` function, as the Fefferman–Stein inequality requires. -/
+/-- *The commutator estimate for data in $`L^p`.* Let $`1 < p`, $`0 < q < p`, let {lean}`T` be
+bounded in the $`L^p` norm with constant {lean}`Aₚ` on $`L^2`, let {lean}`b` be essentially bounded,
+and let $`f, g \in L^2 \cap L^p`. If
+$`([b, T] f)^\# \le c \left((M(\|T f\|^q))^{1/q} + (M(\|f\|^q))^{1/q}\right)`, where
+$`[b, T] f = b T f - T g`, then $`\|[b, T] f\|_p \le C c (A_p + 1) \|f\|_p`. The boundedness of
+{lean}`b` and the integrability of {lean}`f` and {lean}`g` make $`[b, T] f` an $`L^p` function, as
+the Fefferman–Stein inequality requires. -/
 private theorem eLpNorm_smul_sub_le_of_sharpMaximalFunction_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 volume)
     {p q : ℝ} (hp : 1 < p) (hq : 0 < q) (hqp : q < p) {Aₚ : ℝ≥0}
@@ -686,10 +702,10 @@ private theorem eLpNorm_smul_sub_le_of_sharpMaximalFunction_le {F : Type*} [Norm
     _ = _ := by ring
 
 omit [Nonempty ι] in
-/-- **Passing to the limit in commutators.** Let `bₖ → b` pointwise and `fₖ → f`, `gₖ → g` in
-`L²`. If the functions `bₖ T fₖ - T gₖ` all have `Lᵖ` seminorm at most `B`, then so does
-`b T f - T g`, by Fatou's lemma along a subsequence on which `T fₖ` and `T gₖ` converge almost
-everywhere. -/
+/-- *Passing to the limit in commutators.* Let $`b_k \to b` pointwise and $`f_k \to f`, $`g_k \to g`
+in $`L^2`. If the functions $`b_k T f_k - T g_k` all have $`L^p` seminorm at most {lean}`B`, then so
+does $`b T f - T g`, by Fatou's lemma along a subsequence on which $`T f_k` and $`T g_k` converge
+almost everywhere. -/
 private theorem eLpNorm_smul_sub_le_of_tendsto {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 volume)
     {p : ℝ≥0∞} {bs : ℕ → (ι → ℝ) → ℝ} {b : (ι → ℝ) → ℝ}
@@ -714,8 +730,8 @@ private theorem eLpNorm_smul_sub_le_of_tendsto {F : Type*} [NormedAddCommGroup F
   exact (((hbs_lim y).comp hφ).smul (hy₁.comp hns₂.tendsto_atTop)).sub hy₂
 
 omit [Nonempty ι] in
-/-- In dimension `0` the space is a point, so `g = b f` is a scalar multiple of `f` and the
-commutator `b T f - T g` vanishes. -/
+/-- In dimension $`0` the space is a point, so $`g = b f` is a scalar multiple of {lean}`f` and the
+commutator $`b T f - T g` vanishes. -/
 private theorem smul_sub_ae_eq_zero_of_isEmpty [IsEmpty ι] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 volume)
     {b : (ι → ℝ) → ℝ} {f g : Lp E 2 (volume : Measure (ι → ℝ))}
@@ -731,11 +747,12 @@ private theorem smul_sub_ae_eq_zero_of_isEmpty [IsEmpty ι] {F : Type*} [NormedA
   rw [hTg, hy, Pi.smul_apply, Subsingleton.elim y x₀, sub_self, Pi.zero_apply]
 
 omit [Nonempty ι] in
-/-- **Reduction to bounded data.** Let `g = b f` with `f, g ∈ L²`. If, for every `k`, the
-commutator with the clipped multiplier `bₖ = max (-k) (min k b)` satisfies
-`‖bₖ T F - T G‖_p ≤ B ‖F‖_p` for all `F, G ∈ L² ∩ Lᵖ` with `G = bₖ F`, then
-`‖b T f - T g‖_p ≤ B ‖f‖_p`. The data are approximated by bounded truncations supported in sets of
-finite measure, and the estimate passes to the limit by `eLpNorm_smul_sub_le_of_tendsto`. -/
+/-- *Reduction to bounded data.* Let $`g = b f` with $`f, g \in L^2`. If, for every $`k`, the
+commutator with the clipped multiplier $`b_k = \max (-k) (\min k b)` satisfies
+$`\|b_k T F - T G\|_p \le B \|F\|_p` for all $`F, G \in L^2 \cap L^p` with $`G = b_k F`, then
+$`\|b T f - T g\|_p \le B \|f\|_p`. The data are approximated by bounded truncations supported in
+sets of finite measure, and the estimate passes to the limit by
+{name}`eLpNorm_smul_sub_le_of_tendsto`. -/
 private theorem eLpNorm_smul_sub_le_of_forall_max_min {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 volume)
     {p : ℝ≥0∞} {b : (ι → ℝ) → ℝ} (hb : AEStronglyMeasurable b volume)
@@ -793,27 +810,28 @@ private theorem eLpNorm_smul_sub_le_of_forall_max_min {F : Type*} [NormedAddComm
           eNorm_le_iff_norm_le.2 (norm_indicator_le_norm_self _ _)
 
 omit [Nonempty ι] in
-/-- **The Coifman–Rochberg–Weiss theorem.** Let `1 ≤ s < p`, `δ > 0`, and let `A`, `Aₚ`, `C₀` be
-constants. There is a constant `C`, depending only on these and the dimension `n`, with the
-following property on `ℝⁿ = ι → ℝ` with the sup distance.
+/-- *The Coifman–Rochberg–Weiss theorem.* Let $`1 \le s < p`, $`\delta > 0`, and let {lean}`A`,
+{lean}`Aₚ`, {lean}`C₀` be constants. There is a constant $`C`, depending only on these and the
+dimension $`n`, with the following property on $`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup
+distance.
 
-Let `T` be a bounded linear operator on `L²` such that `T h x = ∫ K x z (h z) dz` for almost every
-`x` in any ball on which `h` vanishes, where the kernel satisfies the standard smoothness estimate
-in its first variable,
+Let $`T` be a bounded linear operator on $`L^2` such that $`T h(x) = \int K(x, z)(h(z))\, dz` for
+almost every $`x` in any ball on which $`h` vanishes, where the kernel satisfies the standard
+smoothness estimate in its first variable,
 
-`‖K x y - K x' y‖ ≤ C₀ dist x x' ^ δ dist y x' ^ (-(n + δ))` whenever `dist y x' > 2 dist x x'`,
+$`\|K x y - K x' y\| \le C_0 \operatorname{dist} x x'^{\delta} \operatorname{dist} y x'^{-(n + \delta)}`
+whenever $`\operatorname{dist}(y, x') > 2 \operatorname{dist}(x, x')`,
 
-and such that `‖T h‖_s ≤ A ‖h‖_s` and `‖T h‖_p ≤ Aₚ ‖h‖_p` for `h ∈ L²`. Let `b` be almost
-everywhere strongly measurable with `‖b‖_{BMO} ≤ M`, and let `f, g ∈ L²` with `g = b f`. Then the
-commutator
-`[b, T] f = b T f - T (b f)` satisfies
+and such that $`\|T h\|_s \le A \|h\|_s` and $`\|T h\|_p \le A_p \|h\|_p` for $`h \in L^2`. Let $`b`
+be almost everywhere strongly measurable with $`\|b\|_{BMO} \le M`, and let $`f, g \in L^2` with
+$`g = b f`. Then the commutator $`[b, T] f = b T f - T(b f)` satisfies
 
-`‖[b, T] f‖_p ≤ C M ‖f‖_p`.
+$`\|[b, T] f\|_p \le C M \|f\|_p`.
 
 Calderón–Zygmund operators with a standard kernel whose adjoint also has one satisfy the hypotheses
-for every `1 < s < p < ∞`, with the `Lˢ` and `Lᵖ` bounds supplied by the Calderón–Zygmund theorem.
-Since `T` is only given on `L²`, the commutator is stated for `f ∈ L²` with `b f ∈ L²`; neither
-`f ∈ Lᵖ` nor any integrability of the commutator is assumed. -/
+for every $`1 < s < p < \infty`, with the $`L^s` and $`L^p` bounds supplied by the Calderón–Zygmund
+theorem. Since $`T` is only given on $`L^2`, the commutator is stated for $`f \in L^2` with
+$`b f \in L^2`; neither $`f \in L^p` nor any integrability of the commutator is assumed. -/
 theorem exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {s p : ℝ} (hs : 1 ≤ s)
     (hsp : s < p) (A Aₚ C₀ : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
@@ -869,17 +887,18 @@ theorem exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow {F : Type*}
         ring
 
 omit [Nonempty ι] in
-/-- **The small-radius commutator estimate.** Let `ℝⁿ = ι → ℝ` carry the sup distance, let
-`1 ≤ s < p`, and let `T` be an operator as in
-`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`. Then for every locally integrable
-`b`, every ball `B = B(x₀, r)` and every `f ∈ L²` vanishing off `B`, with `b f ∈ L²`,
+/-- *The small-radius commutator estimate.* Let $`\mathbb{R}^n = \iota \to \mathbb{R}` carry the sup
+distance, let $`1 \le s < p`, and let $`T` be an operator as in
+{name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`. Then for every locally
+integrable $`b`, every ball $`B = B(x_0, r)` and every $`f \in L^2` vanishing off $`B`, with
+$`b f \in L^2`,
 
-`‖[b, T] f‖_{Lᵖ(B)} = ‖b T f - T (b f)‖_{Lᵖ(B)} ≤ C η_b(r) ‖f‖_p`,
+$`\|[b, T] f\|_{L^p(B)} = \|b T f - T (b f)\|_{L^p(B)} \le C \eta_b(r) \|f\|_p`,
 
-where `η_b` is the VMO modulus of `b`, bounded here by `M`, and `C` depends only on
-`n = Fintype.card ι`, `s`, `p`, `A`, `Aₚ`, `C₀` and `δ`. For `b` of vanishing mean oscillation the
-bound `‖[b, T] f‖_{Lᵖ(B)} ≤ C η_b(r) ‖f‖_p` is therefore small for small balls `B`, uniformly in
-their centre, for all such `f`. -/
+where $`\eta_b` is the VMO modulus of $`b`, bounded here by $`M`, and $`C` depends only on $`n` =
+{lean}`Fintype.card ι`, {lean}`s`, {lean}`p`, {lean}`A`, {lean}`Aₚ`, {lean}`C₀` and {lean}`δ`. For
+$`b` of vanishing mean oscillation the bound $`\|[b, T] f\|_{L^p(B)} \le C \eta_b(r) \|f\|_p` is
+therefore small for small balls $`B`, uniformly in their centre, for all such $`f`. -/
 theorem exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {s p : ℝ} (hs : 1 ≤ s)
     (hsp : s < p) (A Aₚ C₀ : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
@@ -941,14 +960,14 @@ theorem exists_eLpNorm_restrict_ball_smul_sub_le_of_vmoModulus_le {F : Type*}
     _ = (C * (2 + 20 * 8 ^ n) * D : ℝ≥0) * M * eLpNorm f (ENNReal.ofReal p) volume := by
         push_cast; ring
 
-/-! ### The commutator as a bounded operator on `Lᵖ`
+/-! ### The commutator as a bounded operator on $`L^p`
 
-The operator `T` is only given on `L²`, and for an unbounded `b` the product `b f` of an `Lᵖ`
-function need not lie in `L²`, so `[b, T] f` is defined a priori only for `f ∈ L² ∩ Lᵖ` with
-`b f ∈ L²`. These `f` are dense in `Lᵖ`: truncating `f` to the sets where `‖f‖` and `|b|` are at
-most `k`, inside sets of finite measure, gives such functions converging to `f`. The
-Coifman–Rochberg–Weiss bound therefore extends `[b, T]` uniquely to a bounded operator on `Lᵖ`
-(`ContinuousLinearMap.exists_continuousLinearMap_apply_ae_eq_smul_sub`). -/
+The operator $`T` is only given on $`L^2`, and for an unbounded $`b` the product $`b f` of an $`L^p`
+function need not lie in $`L^2`, so $`[b, T] f` is defined a priori only for $`f \in L^2 \cap L^p`
+with $`b f \in L^2`. These $`f` are dense in $`L^p`: truncating $`f` to the sets where $`\|f\|` and
+$`|b|` are at most $`k`, inside sets of finite measure, gives such functions converging to $`f`. The
+Coifman–Rochberg–Weiss bound therefore extends $`[b, T]` uniquely to a bounded operator on $`L^p`
+({name}`ContinuousLinearMap.exists_continuousLinearMap_apply_ae_eq_smul_sub`). -/
 
 section Extension
 
@@ -956,20 +975,23 @@ omit [Nonempty ι]
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The Coifman–Rochberg–Weiss theorem on `Lᵖ`.** Let `1 ≤ s`, let `1 ≤ p < ∞` with `s < p`,
-and let `δ > 0` and `A`, `Aₚ`, `C₀` be constants. There is a constant `C`, depending only on these
-and the dimension `n`, with the following property on `ℝⁿ = ι → ℝ` with the sup distance.
+/-- *The Coifman–Rochberg–Weiss theorem on $`L^p`.* Let $`1 \le s`, let $`1 \le p < \infty` with
+$`s < p`, and let $`\delta > 0` and {lean}`A`, {lean}`Aₚ`, {lean}`C₀` be constants. There is a
+constant $`C`, depending only on these and the dimension $`n`, with the following property on
+$`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance.
 
-Let `T` be an operator as in `TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`: bounded
-on `L²`, given away from the support of its argument by a kernel with the standard smoothness
-estimate in its first variable, and with `‖T h‖_s ≤ A ‖h‖_s` and `‖T h‖_p ≤ Aₚ ‖h‖_p` for `h ∈ L²`.
-Let `b` be almost everywhere strongly measurable with `‖b‖_{BMO} ≤ M`. Then the commutator
-`[b, T] f = b T f - T (b f)` extends to a bounded operator `S` on `Lᵖ` with
+Let $`T` be an operator as in {name}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`:
+bounded on $`L^2`, given away from the support of its argument by a kernel with the standard
+smoothness estimate in its first variable, and with $`\|T h\|_s \le A \|h\|_s` and
+$`\|T h\|_p \le A_p \|h\|_p` for $`h \in L^2`. Let $`b` be almost everywhere strongly measurable
+with $`\|b\|_{BMO} \le M`. Then the commutator $`[b, T] f = b T f - T(b f)` extends to a bounded
+operator $`S` on $`L^p` with
 
-`‖S‖ ≤ C M`,
+$`\|S\| \le C M`,
 
-in the sense that `S f = b T f - T g` for all `f, g ∈ L²` with `f ∈ Lᵖ` and `g = b f`. These `f`
-are dense in `Lᵖ`, so `S` is the only bounded operator on `Lᵖ` with this property. -/
+in the sense that $`S f = b T f - T g` for all $`f, g \in L^2` with $`f \in L^p` and $`g = b f`.
+These $`f` are dense in $`L^p`, so $`S` is the only bounded operator on $`L^p` with this property.
+-/
 theorem exists_continuousLinearMap_apply_ae_eq_smul_sub_of_norm_sub_le_mul_rpow
     [CompleteSpace F] {s : ℝ} (hs : 1 ≤ s)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hsp : ENNReal.ofReal s < p) (A Aₚ C₀ : ℝ≥0) {δ : ℝ}

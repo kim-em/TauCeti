@@ -8,21 +8,25 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Average.Rpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing from a pointwise bound on a power average
 
-Let `s ⊆ t` with `μ t < ∞`, and let `w ≥ 0` be in `Lᵠ` of `t`. Suppose the `p`-th power average
-of `w` over `t` is controlled by `w` pointwise on `s`: `(⨍_t w^p)^{1/p} ≤ C w(x)` for almost every
-`x ∈ s`. If `w` is below every `ε > 0` on subsets of `s` of positive measure, then the average
-vanishes, and so `w = 0` almost everywhere on `s`. This is the step of the strong maximum
-principle that turns a weak Harnack inequality into vanishing on a ball.
+Let $`s \subseteq t` with $`\mu t < \infty`, and let $`w \ge 0` be in $`L^q` of $`t`. Suppose the
+$`p`-th power average of $`w` over $`t` is controlled by $`w` pointwise on $`s`:
+$`\left(⨍_t w^p\right)^{1/p} \le C w(x)` for almost every $`x \in s`. If $`w` is below every
+$`\varepsilon > 0` on subsets of $`s` of positive measure, then the average vanishes, and so
+$`w = 0` almost everywhere on $`s`. This is the step of the strong maximum principle that turns a
+weak Harnack inequality into vanishing on a ball.
 
 ## Main results
 
-* `TauCeti.ae_eq_zero_of_frequently_lt_of_ae_setAverage_rpow_le`: under the bound above, a
-  nonnegative function that is essentially arbitrarily small on `s` vanishes almost everywhere on
-  `s`.
+* {forward}`TauCeti.ae_eq_zero_of_frequently_lt_of_ae_setAverage_rpow_le`: under the bound above, a
+  nonnegative function that is essentially arbitrarily small on $`s` vanishes almost everywhere on
+  $`s`.
 -/
 
 public section
@@ -34,10 +38,10 @@ open scoped ENNReal
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- If `w ≥ 0` in `Lᵠ` of a set `t` of finite measure satisfies the bound
-`(⨍_t w^p)^{1/p} ≤ C w(x)` for almost every `x` in a subset `s ⊆ t`, with `0 < p ≤ q`, and `w` is
-below every `ε > 0` on a subset of `s` of positive measure, then `w = 0` almost everywhere on
-`s`. -/
+/-- If $`w \ge 0` in $`L^q` of a set {lean}`t` of finite measure satisfies the bound
+$`\left(⨍_t w^p\right)^{1/p} \le C w(x)` for almost every $`x` in a subset $`s \subseteq t`, with
+$`0 < p \le q`, and {lean}`w` is below every $`\varepsilon > 0` on a subset of {lean}`s` of positive
+measure, then $`w = 0` almost everywhere on {lean}`s`. -/
 theorem ae_eq_zero_of_frequently_lt_of_ae_setAverage_rpow_le {s t : Set α} {p C : ℝ}
     {q : ℝ≥0∞} {w : α → ℝ} (hst : s ⊆ t) (ht : μ t ≠ ⊤) (hp : 0 < p)
     (hpq : ENNReal.ofReal p ≤ q) (hw : MemLp w q (μ.restrict t))

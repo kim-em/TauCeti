@@ -13,57 +13,61 @@ import TauCeti.Analysis.Asymptotics.Sum.EulerMaclaurin
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler–Maclaurin expansion of the composite trapezoidal rule
 
-For `a < b`, `N ≥ 1`, the mesh width `h = (b - a) / N` and `f` of class `C^{2m+2}` on `[a, b]`,
-the composite trapezoidal rule `T(h) = trapezoidal_integral f N a b` satisfies
+For $`a < b`, $`N \ge 1`, the mesh width $`h = (b - a) / N` and $`f` of class $`C^{2m+2}` on
+$`[a, b]`, the composite trapezoidal rule $`T(h)` = {forward_lean}`trapezoidal_integral f N a b`
+satisfies
 
-`T(h) = ∫_a^b f + ∑_{l=1}^m B_{2l}/(2l)! h^{2l} (f^{(2l-1)}(b) - f^{(2l-1)}(a))`
-`      + B_{2m+2}/(2m+2)! h^{2m+2} (b - a) f^{(2m+2)}(ξ)`
+$`T(h) = \int_a^b f + \sum_{l=1}^m B_{2l}/(2l)! h^{2l} (f^{(2l-1)}(b) - f^{(2l-1)}(a))`
+$`+ B_{2m+2}/(2m+2)! h^{2m+2} (b - a) f^{(2m+2)}(\xi)`
 
-for some `ξ ∈ (a, b)`, with derivatives taken within `[a, b]`. For a `(b - a)`-periodic `f` of
-class `C^{2m+2}` on `ℝ` the boundary terms cancel, and the error `T(h) - ∫_a^b f` is the
-remainder term alone.
+for some $`\xi \in (a, b)`, with derivatives taken within $`[a, b]`. For a $`(b - a)`-periodic $`f`
+of class $`C^{2m+2}` on $`\mathbb{R}` the boundary terms cancel, and the error $`T(h) - \int_a^b f`
+is the remainder term alone.
 
-The proof applies the even-order Euler–Maclaurin formula `TauCeti.sum_Icc_eq_eulerMaclaurin` with
-`m + 1` terms to `t ↦ f (a + t h)` on `[0, N]`. Its remainder is the integral of
-`f^{(2m+2)}` against the kernel `(B_{2m+2} - B_{2m+2}({x})) / (2m+2)!`, and
-`TauCeti.exists_integral_bernoulli_sub_bernoulliFun_fract_mul_eq` (the kernel has constant sign
-and integral `B_{2m+2} N / (2m+2)!`) gives an interior point.
+The proof applies the even-order Euler–Maclaurin formula {name}`TauCeti.sum_Icc_eq_eulerMaclaurin`
+with $`m + 1` terms to $`t \mapsto f(a + t h)` on $`[0, N]`. Its remainder is the integral of
+$`f^{(2m+2)}` against the kernel $`(B_{2m+2} - B_{2m+2}(\{x\})) / (2m+2)!`, and
+{name}`TauCeti.exists_integral_bernoulli_sub_bernoulliFun_fract_mul_eq` (the kernel has constant
+sign and integral $`B_{2m+2} N / (2m+2)!`) gives an interior point.
 
-If instead `f` is only of class `C^{2m}`, `m ≥ 1`, but its odd derivatives
-`f^{(1)}, f^{(3)}, …, f^{(2m-1)}` agree at `a` and at `b`, all boundary terms of the
-Euler–Maclaurin formula of order `2m` cancel, and so does the constant part `B_{2m}` of its kernel,
-whose integral against `f^{(2m)}` is `f^{(2m-1)}(b) - f^{(2m-1)}(a) = 0`. What is left is
+If instead $`f` is only of class $`C^{2m}`, $`m \ge 1`, but its odd derivatives
+$`f^{(1)}, f^{(3)}, \ldots, f^{(2m-1)}` agree at $`a` and at $`b`, all boundary terms of the
+Euler–Maclaurin formula of order $`2m` cancel, and so does the constant part $`B_{2m}` of its
+kernel, whose integral against $`f^{(2m)}` is $`f^{(2m-1)}(b) - f^{(2m-1)}(a) = 0`. What is left is
 
-`T(h) - ∫_a^b f = -h^{2m}/(2m)! ∫_a^b B_{2m}({(x - a)/h}) f^{(2m)}(x) dx`,
+$`T(h) - \int_a^b f = -\frac{h^{2m}}{(2m)!} \int_a^b B_{2m}(\{(x - a)/h\}) f^{(2m)}(x)\, dx`,
 
-and `|B_{2m}(u)| ≤ |B_{2m}|` on `[0, 1]` (`TauCeti.abs_bernoulliFun_even_fract_le`) bounds the
-error by `|B_{2m}|/(2m)! h^{2m} ∫_a^b |f^{(2m)}|`. This applies to one period of a periodic `f` of
-class `C^{2m}`.
+and $`|B_{2m}(u)| \le |B_{2m}|` on $`[0, 1]` ({name}`TauCeti.abs_bernoulliFun_even_fract_le`) bounds
+the error by $`|B_{2m}|/(2m)! h^{2m} \int_a^b |f^{(2m)}|`. This applies to one period of a periodic
+$`f` of class $`C^{2m}`.
 
 ## Main results
 
-* `TauCeti.exists_compositeTrapezoid_eulerMaclaurin`: the Euler–Maclaurin expansion of the
+* {forward}`TauCeti.exists_compositeTrapezoid_eulerMaclaurin`: the Euler–Maclaurin expansion of the
   composite trapezoidal rule with mean value remainder.
-* `TauCeti.trapezoidal_sub_integral_of_periodic`: the periodic case.
-* `TauCeti.trapezoidal_error_eq_neg_integral_bernoulliFun_of_odd_deriv_eq`: the error as an
+* {forward}`TauCeti.trapezoidal_sub_integral_of_periodic`: the periodic case.
+* {forward}`TauCeti.trapezoidal_error_eq_neg_integral_bernoulliFun_of_odd_deriv_eq`: the error as an
   integral against the periodic Bernoulli function when the odd derivatives match at the ends.
-* `TauCeti.abs_trapezoidal_error_le_of_odd_deriv_eq`: the resulting error bound.
-* `TauCeti.abs_trapezoidal_error_le_of_periodic`: the bound for periodic integrands.
+* {forward}`TauCeti.abs_trapezoidal_error_le_of_odd_deriv_eq`: the resulting error bound.
+* {forward}`TauCeti.abs_trapezoidal_error_le_of_periodic`: the bound for periodic integrands.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   Section 3.3, (3.3.4), pp. 157–159.
-* H. Brass and K. Petras, *Quadrature Theory*, AMS, 2011, Theorem 7.1.1, p. 212.
-* Adapted from the user project `lean-NASC` (https://github.com/bjbraams/lean-NASC), file
-  `NASC/Quadrature/Errors.lean`, theorem `NASC.exists_compositeTrapezoid_eulerMaclaurin` and its
-  helpers.
-* NIST *Digital Library of Mathematical Functions*, §24.9, formula 24.9.1, for
-  `|B_{2m}(u)| ≤ |B_{2m}|` on `[0, 1]`.
+* H. Brass and K. Petras, _Quadrature Theory_, AMS, 2011, Theorem 7.1.1, p. 212.
+* Adapted from the user project lean-NASC (https://github.com/bjbraams/lean-NASC), file
+  NASC/Quadrature/Errors.lean, theorem the counterpart of
+  {forward}`TauCeti.exists_compositeTrapezoid_eulerMaclaurin` and its helpers.
+* NIST _Digital Library of Mathematical Functions_, §24.9, formula 24.9.1, for
+  $`|B_{2m}(u)| \le |B_{2m}|` on $`[0, 1]`.
 -/
 
 public section
@@ -73,8 +77,8 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- For `0 < N`, the sum of `g` over the integers of `[0, N]` is `g 0 + g N` plus the sum over the
-interior nodes `1, …, N - 1`. -/
+/-- For $`0 < N`, the sum of {lean}`g` over the integers of $`[0, N]` is {lean}`g 0 + g N` plus the
+sum over the interior nodes $`1, \ldots, N - 1`. -/
 private theorem sum_Icc_intCast_eq {g : ℝ → ℝ} {N : ℕ} (hN : 0 < N) :
     ∑ k ∈ Finset.Icc (0 : ℤ) N, g k = g 0 + g N + ∑ k ∈ Finset.range (N - 1), g ((k : ℝ) + 1) := by
   have hmap : (Finset.Icc 0 N).map Nat.castEmbedding = Finset.Icc (0 : ℤ) N := by
@@ -86,8 +90,8 @@ private theorem sum_Icc_intCast_eq {g : ℝ → ℝ} {N : ℕ} (hN : 0 < N) :
   push_cast
   ring
 
-/-- For `a ≤ b` and `0 < N`, the map `t ↦ a + t h` with `h = (b - a) / N` sends `[0, N]` into
-`[a, b]`. -/
+/-- For $`a \le b` and $`0 < N`, the map $`t \mapsto a + t h` with $`h = (b - a) / N` sends
+$`[0, N]` into $`[a, b]`. -/
 private theorem mapsTo_add_smul_Icc {a b : ℝ} (hab : a ≤ b) {N : ℕ} (hN : 0 < N) :
     MapsTo (fun t : ℝ ↦ a + t • ((b - a) / N)) (Icc 0 (N : ℝ)) (Icc a b) := fun t ht ↦ by
   have hh : 0 ≤ (b - a) / N := div_nonneg (sub_nonneg.mpr hab) (Nat.cast_nonneg N)
@@ -96,9 +100,9 @@ private theorem mapsTo_add_smul_Icc {a b : ℝ} (hab : a ≤ b) {N : ℕ} (hN : 
   exact ⟨le_add_of_nonneg_right (smul_nonneg ht.1 hh),
     (add_le_add_right (smul_le_smul_of_nonneg_right ht.2 hh) a).trans_eq hb⟩
 
-/-- **Rescaling the trapezoidal error to the unit mesh.** For `0 < N` and `h = (b - a) / N`, the
-trapezoidal error on `[a, b]` is `h` times the trapezoidal error of `t ↦ f (a + t h)` on the unit
-mesh of `[0, N]`. -/
+/-- *Rescaling the trapezoidal error to the unit mesh.* For $`0 < N` and $`h = (b - a) / N`, the
+trapezoidal error on $`[a, b]` is $`h` times the trapezoidal error of $`t \mapsto f(a + t h)` on the
+unit mesh of $`[0, N]`. -/
 private theorem trapezoidal_error_eq_mul_unit_mesh (f : ℝ → ℝ) (a b : ℝ) {N : ℕ} (hN : 0 < N) :
     trapezoidal_error f N a b = (b - a) / N *
       ((f a + f b) / 2 + ∑ k ∈ Finset.range (N - 1), f (a + ((k : ℝ) + 1) • ((b - a) / N)) -
@@ -111,7 +115,7 @@ private theorem trapezoidal_error_eq_mul_unit_mesh (f : ℝ → ℝ) (a b : ℝ)
   rw [trapezoidal_error, trapezoidal_integral, ← hint, smul_eq_mul, ← mul_sub]
   simp only [smul_eq_mul, mul_div_assoc]
 
-/-- The composite trapezoidal sum of `g` on the unit mesh of `[0, N]` with mean value
+/-- The composite trapezoidal sum of {lean}`g` on the unit mesh of $`[0, N]` with mean value
 Euler–Maclaurin remainder. -/
 private theorem exists_trapezoid_natCast_eulerMaclaurin {g : ℝ → ℝ} (m : ℕ) {N : ℕ} (hN : 0 < N)
     (hg : ContDiffOn ℝ (2 * m + 2 : ℕ) g (Icc 0 (N : ℝ))) :
@@ -134,10 +138,10 @@ private theorem exists_trapezoid_natCast_eulerMaclaurin {g : ℝ → ℝ} (m : �
   rw [hzR, sum_Icc_intCast_eq hN] at hem
   exact ⟨z, hz, by linear_combination hem⟩
 
-/-- **The Euler–Maclaurin expansion of the composite trapezoidal rule.** For `a < b`, `0 < N`,
-`h = (b - a) / N` and `f` of class `C^{2m+2}` on `[a, b]`, there is `ξ ∈ (a, b)` with
-`T(h) = ∫_a^b f + ∑_{l=1}^m B_{2l}/(2l)! h^{2l} (f^{(2l-1)}(b) - f^{(2l-1)}(a))
-  + B_{2m+2}/(2m+2)! h^{2m+2} (b - a) f^{(2m+2)}(ξ)`, the derivatives taken within `[a, b]`. -/
+/-- *The Euler–Maclaurin expansion of the composite trapezoidal rule.* For $`a < b`, $`0 < N`,
+$`h = (b - a) / N` and {lean}`f` of class $`C^{2m+2}` on $`[a, b]`, there is $`\xi \in (a, b)` with
+$`T(h) = \int_a^b f + \sum_{l=1}^m \frac{B_{2l}}{(2l)!} h^{2l} (f^{(2l-1)}(b) - f^{(2l-1)}(a)) + \frac{B_{2m+2}}{(2m+2)!} h^{2m+2} (b - a) f^{(2m+2)}(\xi)`,
+the derivatives taken within $`[a, b]`. -/
 theorem exists_compositeTrapezoid_eulerMaclaurin {a b : ℝ} (hab : a < b) {N : ℕ} (hN : 0 < N)
     (m : ℕ) {f : ℝ → ℝ} (hf : ContDiffOn ℝ (2 * m + 2 : ℕ) f (Icc a b)) :
     ∃ ξ ∈ Ioo a b, trapezoidal_integral f N a b =
@@ -185,10 +189,11 @@ theorem exists_compositeTrapezoid_eulerMaclaurin {a b : ℝ} (hab : a < b) {N : 
   rw [← hhN, smul_eq_mul]
   linear_combination herr
 
-/-- **The trapezoidal rule for periodic integrands.** For `a < b`, `0 < N`, `h = (b - a) / N` and a
-`(b - a)`-periodic `f` of class `C^{2m+2}` on `ℝ`, the boundary terms of the Euler–Maclaurin
-expansion cancel: `T(h) - ∫_a^b f = B_{2m+2}/(2m+2)! h^{2m+2} (b - a) f^{(2m+2)}(ξ)` for some
-`ξ ∈ (a, b)`. -/
+/-- *The trapezoidal rule for periodic integrands.* For $`a < b`, $`0 < N`, $`h = (b - a) / N` and a
+$`(b - a)`-periodic {lean}`f` of class $`C^{2m+2}` on $`\mathbb{R}`, the boundary terms of the
+Euler–Maclaurin expansion cancel:
+$`T(h) - \int_a^b f = B_{2m+2}/(2m+2)! h^{2m+2} (b - a) f^{(2m+2)}(\xi)` for some $`\xi \in (a, b)`.
+-/
 theorem trapezoidal_sub_integral_of_periodic {a b : ℝ} (hab : a < b) {N : ℕ} (hN : 0 < N)
     (m : ℕ) {f : ℝ → ℝ} (hf : ContDiff ℝ (2 * m + 2 : ℕ) f) (hper : Function.Periodic f (b - a)) :
     ∃ ξ ∈ Ioo a b, trapezoidal_integral f N a b - ∫ x in a..b, f x =
@@ -205,9 +210,9 @@ theorem trapezoidal_sub_integral_of_periodic {a b : ℝ} (hab : a < b) {N : ℕ}
     hf.contDiffAt (Ioo_subset_Icc_self hξ)]
   ring
 
-/-- On the unit mesh of `[0, N]`, for `g` of class `C^{2m}`, `m ≥ 1`, whose odd derivatives of
-order at most `2m - 1` agree at `0` and `N`, the trapezoidal sum minus the integral is
-`-∫_0^N B_{2m}({x})/(2m)! g^{(2m)}(x) dx`. -/
+/-- On the unit mesh of $`[0, N]`, for {lean}`g` of class $`C^{2m}`, $`m \ge 1`, whose odd
+derivatives of order at most $`2m - 1` agree at $`0` and {lean}`N`, the trapezoidal sum minus the
+integral is $`-\int_0^N \frac{B_{2m}(\{x\})}{(2m)!} g^{(2m)}(x)\, dx`. -/
 private theorem trapezoid_natCast_sub_integral_of_odd_deriv_eq {g : ℝ → ℝ} {m N : ℕ}
     (hm : 1 ≤ m) (hN : 0 < N) (hg : ContDiffOn ℝ (2 * m : ℕ) g (Icc 0 (N : ℝ)))
     (hodd : ∀ j < m, iteratedDerivWithin (2 * j + 1) g (Icc 0 (N : ℝ)) 0 =
@@ -254,11 +259,12 @@ private theorem trapezoid_natCast_sub_integral_of_odd_deriv_eq {g : ℝ → ℝ}
   simp only [smul_eq_mul] at hem
   linear_combination hem
 
-/-- **The trapezoidal error for matching odd derivatives.** For `a ≤ b`, `m ≥ 1`, `0 < N`,
-`h = (b - a) / N` and `f` of class `C^{2m}` on `[a, b]` whose odd derivatives
-`f^{(1)}, f^{(3)}, …, f^{(2m-1)}` (taken within `[a, b]`) agree at `a` and at `b`,
-`T(h) - ∫_a^b f = -h^{2m}/(2m)! ∫_a^b B_{2m}({(x - a)/h}) f^{(2m)}(x) dx`, where
-`B_{2m}({u})` is the periodic Bernoulli function and `(x - a)/h = N (x - a)/(b - a)`. -/
+/-- *The trapezoidal error for matching odd derivatives.* For $`a \le b`, $`m \ge 1`, $`0 < N`,
+$`h = (b - a) / N` and {lean}`f` of class $`C^{2m}` on $`[a, b]` whose odd derivatives
+$`f^{(1)}, f^{(3)}, \ldots, f^{(2m-1)}` (taken within $`[a, b]`) agree at {lean}`a` and at
+{lean}`b`,
+$`T(h) - \int_a^b f = -\frac{h^{2m}}{(2m)!} \int_a^b B_{2m}(\{(x - a)/h\}) f^{(2m)}(x)\, dx`, where
+$`B_{2m}(\{u\})` is the periodic Bernoulli function and $`(x - a)/h = N(x - a)/(b - a)`. -/
 theorem trapezoidal_error_eq_neg_integral_bernoulliFun_of_odd_deriv_eq {f : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) {m N : ℕ} (hm : 1 ≤ m) (hN : 0 < N)
     (hf : ContDiffOn ℝ (2 * m : ℕ) f (Icc a b))
@@ -300,11 +306,11 @@ theorem trapezoidal_error_eq_neg_integral_bernoulliFun_of_odd_deriv_eq {f : ℝ 
   simp only [ht', smul_eq_mul, mul_comm t h]
   ring
 
-/-- **Trapezoidal error bound for matching odd derivatives.** For `a ≤ b`, `m ≥ 1`, `0 < N`,
-`h = (b - a) / N` and `f` of class `C^{2m}` on `[a, b]` whose odd derivatives
-`f^{(1)}, f^{(3)}, …, f^{(2m-1)}` (taken within `[a, b]`) agree at `a` and at `b`,
-`|T(h) - ∫_a^b f| ≤ |B_{2m}|/(2m)! h^{2m} ∫_a^b |f^{(2m)}|`. This applies to one period of a
-smooth periodic function. -/
+/-- *Trapezoidal error bound for matching odd derivatives.* For $`a \le b`, $`m \ge 1`, $`0 < N`,
+$`h = (b - a) / N` and {lean}`f` of class $`C^{2m}` on $`[a, b]` whose odd derivatives
+$`f^{(1)}, f^{(3)}, \ldots, f^{(2m-1)}` (taken within $`[a, b]`) agree at {lean}`a` and at
+{lean}`b`, $`|T(h) - \int_a^b f| \le |B_{2m}|/(2m)! h^{2m} \int_a^b |f^{(2m)}|`. This applies to one
+period of a smooth periodic function. -/
 theorem abs_trapezoidal_error_le_of_odd_deriv_eq {f : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) {m N : ℕ} (hm : 1 ≤ m) (hN : 0 < N)
     (hf : ContDiffOn ℝ (2 * m : ℕ) f (Icc a b))
@@ -335,9 +341,9 @@ theorem abs_trapezoidal_error_le_of_odd_deriv_eq {f : ℝ → ℝ} {a b : ℝ}
         mul_le_mul_of_nonneg_left hle hh
     _ = _ := by ring
 
-/-- **Trapezoidal error bound for periodic integrands.** For `a ≤ b`, `m ≥ 1`, `0 < N`,
-`h = (b - a) / N` and a `(b - a)`-periodic `f` of class `C^{2m}` on `ℝ`,
-`|T(h) - ∫_a^b f| ≤ |B_{2m}|/(2m)! h^{2m} ∫_a^b |f^{(2m)}|`. -/
+/-- *Trapezoidal error bound for periodic integrands.* For $`a \le b`, $`m \ge 1`, $`0 < N`,
+$`h = (b - a) / N` and a $`(b - a)`-periodic {lean}`f` of class $`C^{2m}` on $`\mathbb{R}`,
+$`|T(h) - \int_a^b f| \le |B_{2m}|/(2m)! h^{2m} \int_a^b |f^{(2m)}|`. -/
 theorem abs_trapezoidal_error_le_of_periodic {a b : ℝ} (hab : a ≤ b) {m N : ℕ} (hm : 1 ≤ m)
     (hN : 0 < N) {f : ℝ → ℝ} (hf : ContDiff ℝ (2 * m : ℕ) f)
     (hper : Function.Periodic f (b - a)) :

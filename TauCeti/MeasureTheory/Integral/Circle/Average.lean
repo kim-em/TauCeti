@@ -7,24 +7,32 @@ module
 
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle averages over the polar angles and their local radial continuity
 
-`TauCeti.circleAverage_eq_integral_neg_pi_pi` writes `Real.circleAverage f c R` as the normalized
-integral over the angles `[-π, π]`, the angular range of the polar-coordinate formulas such as
-`TauCeti.integral_annulus_eq_integral_circleMap`, rather than over `[0, 2π]` as in its definition.
+{forward}`TauCeti.circleAverage_eq_integral_neg_pi_pi` writes {name}`Real.circleAverage` $`f`, $`c`,
+$`R` as the normalized integral over the angles $`[-\pi, \pi]`, the angular range of the
+polar-coordinate formulas such as
+{name (scope := "TauCeti.MeasureTheory.Integral.PolarCoord")}`TauCeti.integral_annulus_eq_integral_circleMap`,
+rather than over $`[0, 2\pi]` as in its definition.
 
-Mathlib's `Continuous.circleAverage` and `ContinuousOn.circleAverage` establish continuity of
-`Real.circleAverage f c` globally when `f` is continuous on `ℂ`, or on a set of nonnegative radii
-over whose concentric circles `f` is continuous. When `f` has interior singularities inside
-`ball c |R|`, global continuity fails, yet if `f` is continuous on any neighbourhood of
-`sphere c |R|`, thickening `sphere c |R|` into an open annulus and using radius-sign invariance
-(`Real.circleAverage_abs_radius`) gives continuity of `Real.circleAverage f c` at `R` (including at
-`R = 0` and at negative radii).
+Mathlib's {name (full := Real.Continuous.circleAverage)}`Continuous.circleAverage` and
+{name (full := Real.ContinuousOn.circleAverage)}`ContinuousOn.circleAverage` establish continuity of
+{name}`Real.circleAverage` $`f`, $`c` globally when $`f` is continuous on $`\mathbb{C}`, or on a set
+of nonnegative radii over whose concentric circles $`f` is continuous. When $`f` has interior
+singularities inside $`\operatorname{ball}(c, |R|)`, global continuity fails, yet if $`f` is
+continuous on any neighbourhood of $`\operatorname{sphere}(c, |R|)`, thickening
+$`\operatorname{sphere}(c, |R|)` into an open annulus and using radius-sign invariance
+({name}`Real.circleAverage_abs_radius`) gives continuity of {name}`Real.circleAverage` $`f`, $`c` at
+$`R` (including at $`R = 0` and at negative radii).
 
-`CircleIntegrable.ofReal` casts circle-integrable real data to an `RCLike` field, the step that
-feeds real boundary data into complex-valued circle integrals such as the Herglotz–Riesz integral.
+{forward}`CircleIntegrable.ofReal` casts circle-integrable real data to an {name}`RCLike` field, the
+step that feeds real boundary data into complex-valued circle integrals such as the Herglotz–Riesz
+integral.
 -/
 
 public section
@@ -33,8 +41,8 @@ open Metric Real Set Topology
 
 namespace TauCeti
 
-/-- The circle average is the normalized integral over the angles `[-π, π]`, the angular range of
-the polar-coordinate formulas, instead of the period `[0, 2π]` of its definition. -/
+/-- The circle average is the normalized integral over the angles $`[-\pi, \pi]`, the angular range
+of the polar-coordinate formulas, instead of the period $`[0, 2\pi]` of its definition. -/
 theorem circleAverage_eq_integral_neg_pi_pi {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℂ → E} {c : ℂ} {R : ℝ} :
     circleAverage f c R = (2 * π)⁻¹ • ∫ θ in -π..π, f (circleMap c R θ) := by
@@ -44,15 +52,16 @@ theorem circleAverage_eq_integral_neg_pi_pi {E : Type*} [NormedAddCommGroup E]
 
 end TauCeti
 
-/-- Circle-integrable real data remain circle-integrable after casting to an `RCLike` field. -/
+/-- Circle-integrable real data remain circle-integrable after casting to an {name}`RCLike` field.
+-/
 theorem CircleIntegrable.ofReal {𝕜 : Type*} [RCLike 𝕜] {f : ℂ → ℝ} {c : ℂ} {R : ℝ}
     (hf : CircleIntegrable f c R) : CircleIntegrable (fun z ↦ (f z : 𝕜)) c R := by
   simp only [CircleIntegrable, intervalIntegrable_iff] at hf ⊢
   exact hf.ofReal
 
-/-- If `f : ℂ → E` is continuous on a set `s` that is a neighbourhood of `sphere c |R|`, then
-`Real.circleAverage f c` is continuous at `R` (including when `f` has singularities inside
-`ball c |R|` or when `R ≤ 0`). -/
+/-- If $`f : \mathbb{C} \to E` is continuous on a set {lean}`s` that is a neighbourhood of
+{lean}`sphere c |R|`, then {lean}`Real.circleAverage f c` is continuous at {lean}`R` (including when
+{lean}`f` has singularities inside {lean}`ball c |R|` or when $`R \le 0`). -/
 theorem ContinuousOn.continuousAt_circleAverage {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℂ → E} {s : Set ℂ} {c : ℂ} {R : ℝ} (hf : ContinuousOn f s)
     (hs : s ∈ 𝓝ˢ (sphere c |R|)) : ContinuousAt (Real.circleAverage f c) R := by

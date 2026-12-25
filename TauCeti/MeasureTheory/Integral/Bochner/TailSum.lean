@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
 
+set_option doc.verso true
+
 /-!
 # Summable integer-level tail measures
 

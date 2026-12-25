@@ -16,68 +16,86 @@ public import TauCeti.Topology.Algebra.Group.UCB.Translation
 
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convolution of `L¹` with `L∞` on a locally compact group
+# Convolution of $`L^1` with $`L^\infty` on a locally compact group
 
-Let `μ` be a regular left Haar measure on a locally compact group `G`. For `h ∈ L¹(G, μ)` and
-`φ ∈ L∞(G, μ)` the convolution
+Let $`\mu` be a regular left Haar measure on a locally compact group $`G`. For $`h \in L^1(G, \mu)`
+and $`\varphi \in L^\infty(G, \mu)` the convolution
 
-```text
+```
 (h ⋆ φ) x = ∫ y, h y * φ (y⁻¹ * x) ∂μ
 ```
 
 is an actual function, defined at every point and not only almost everywhere, and it lies in
-`TauCeti.UCB G`: it is bounded by `‖h‖₁ ‖φ‖∞`, and it is uniformly continuous under small left
-multiplication. Indeed, by left invariance of `μ`,
+{name}`TauCeti.UCB` $`G`: it is bounded by $`\|h\|_1 \|\varphi\|_\infty`, and it is uniformly
+continuous under small left multiplication. Indeed, by left invariance of $`\mu`,
 
-```text
+```
 (h ⋆ φ) (u * x) = (h (u * ·) ⋆ φ) x,
 ```
 
-so `|(h ⋆ φ) (u * x) - (h ⋆ φ) x| ≤ ‖h (u * ·) - h‖₁ ‖φ‖∞`, and left translation is continuous
-on `L¹(G, μ)`. The resulting operator `MeasureTheory.Lp.convolutionUCB h : L∞(G, μ) →L[ℝ] UCB G`
-has norm at most `‖h‖₁`, depends linearly on `h`, is positive when `h ≥ 0`, and sends the
-constant one to the constant `∫ h dμ`.
+so
+$`|(h \star \varphi)(u \cdot x) - (h \star \varphi)(x)| \le \|h(u \cdot \,\cdot\,) - h\|_1 \|\varphi\|_\infty`,
+and left translation is continuous on $`L^1(G, \mu)`. The resulting operator
+$`\operatorname{convolutionUCB}(h)`, a continuous $`\mathbb{R}`-linear map from $`L^\infty(G, \mu)`
+to $`\operatorname{UCB}(G)` has norm at most $`\|h\|_1`, depends linearly on $`h`, is positive when
+$`h \ge 0`, and sends the constant one to the constant $`\int h \, d\mu`.
 
-The point evaluation needs no σ-finiteness of `μ`: for each `x`, the map `y ↦ y⁻¹ * x` is the
-composite of inversion and right translation, which preserve the null sets of a regular Haar
-measure. So `y ↦ φ (y⁻¹ * x)` is well defined almost everywhere, and the value of `h ⋆ φ` at `x`
-does not depend on the representatives of `h` and `φ`.
+The point evaluation needs no σ-finiteness of $`\mu`: for each $`x`, the map
+$`y \mapsto y^{-1} \cdot x` is the composite of inversion and right translation, which preserve the
+null sets of a regular Haar measure. So $`y \mapsto \varphi(y^{-1} \cdot x)` is well defined almost
+everywhere, and the value of $`h \star \varphi` at $`x` does not depend on the representatives of
+$`h` and $`\varphi`.
 
-These operators turn essentially bounded functions into functions in `UCB G`, the space on which
-invariant means of a topological group are defined, so they are the tool for comparing invariant
-means on `UCB G` with invariant means on `L∞(G, μ)`.
+These operators turn essentially bounded functions into functions in {name}`TauCeti.UCB` $`G`, the
+space on which invariant means of a topological group are defined, so they are the tool for
+comparing invariant means on {name}`TauCeti.UCB` $`G` with invariant means on $`L^\infty(G, \mu)`.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.convolutionUCB h`: the operator `φ ↦ h ⋆ φ` from `L∞(G, μ)` to `UCB G`.
-* `MeasureTheory.Lp.convolutionUCBL`: the continuous bilinear map `h ↦ (φ ↦ h ⋆ φ)`.
+* {forward}`MeasureTheory.Lp.convolutionUCB` $`h`: the operator $`\varphi \mapsto h \star \varphi`
+  from $`L^\infty(G, \mu)` to {name}`TauCeti.UCB` $`G`.
+* {forward}`MeasureTheory.Lp.convolutionUCBL`: the continuous bilinear map
+  $`h \mapsto (\varphi \mapsto h \star \varphi)`.
 
 ## Main results
 
-* `MeasureTheory.Lp.convolutionUCB_apply`: the formula `(h ⋆ φ) x = ∫ y, h y * φ (y⁻¹ * x) ∂μ`,
-  and `MeasureTheory.Lp.convolutionUCB_apply_of_ae_eq` for arbitrary representatives.
-* `MeasureTheory.Lp.convolutionUCB_apply_mul`: `(h ⋆ φ) (u * x) = (h (u * ·) ⋆ φ) x`.
-* `MeasureTheory.Lp.norm_convolutionUCB_le`: the operator norm is at most `‖h‖₁`.
-* `MeasureTheory.Lp.continuous_convolutionUCB`: `h ⋆ ·` depends continuously on `h ∈ L¹(G, μ)`.
-* `MeasureTheory.Lp.convolutionUCB_nonneg`: `h ⋆ φ ≥ 0` when `h ≥ 0` and `φ ≥ 0`.
-* `MeasureTheory.Lp.convolutionUCB_one`: `h ⋆ 1 = (∫ h dμ) • 1`.
-* `MeasureTheory.Lp.convolutionUCB_leftTranslation_apply`: `(L_g h) ⋆ φ = L_g (h ⋆ φ)`.
-* `MeasureTheory.Lp.convolutionUCB_apply_leftTranslation`: `h ⋆ (L_g φ) = (R_(g⁻¹) h) ⋆ φ`, where
-  `R` is right translation on `L¹(G, μ)`, so `(R_(g⁻¹) h)(z) = c(g) * h (z * g⁻¹)` for the modular
-  character `c`.
-* `MeasureTheory.Lp.convolutionUCB_rightTranslation_apply`: `(h ⋆ R_g φ) x = (h ⋆ φ) (x * g)`.
-* `MeasureTheory.Lp.convolutionUCB_convolutionL`: mixed associativity, `(h ⋆ k) ⋆ φ = h ⋆ (k ⋆ φ)`
-  for `h, k ∈ L¹(G, μ)` and `φ ∈ L∞(G, μ)`, where `h ⋆ k` is the `L¹` convolution
-  `MeasureTheory.Lp.convolutionL` and `k ⋆ φ ∈ UCB G` is viewed in `L∞(G, μ)`. Since
-  `h ⋆ k = ∫ y, h y • L_y k ∂μ` is an `L¹`-valued integral and `(h ⋆ k ⋆ φ) x` depends
-  continuously and linearly on the kernel, both sides at `x` are `∫ y, h y * (k ⋆ φ) (y⁻¹ * x) ∂μ`;
-  no Fubini theorem is needed.
+* {forward}`MeasureTheory.Lp.convolutionUCB_apply`: the formula
+  $`(h \star \varphi)(x) = \int h(y) \varphi(y^{-1} \cdot x) \, d\mu(y)`, and
+  {forward}`MeasureTheory.Lp.convolutionUCB_apply_of_ae_eq` for arbitrary representatives.
+* {forward}`MeasureTheory.Lp.convolutionUCB_apply_mul`:
+  $`(h \star \varphi)(u \cdot x) = (h(u \cdot \,\cdot\,) \star \varphi)(x)`.
+* {forward}`MeasureTheory.Lp.norm_convolutionUCB_le`: the operator norm is at most $`\|h\|_1`.
+* {forward}`MeasureTheory.Lp.continuous_convolutionUCB`: $`h \star \cdot` depends continuously on
+  $`h \in L^1(G, \mu)`.
+* {forward}`MeasureTheory.Lp.convolutionUCB_nonneg`: $`h \star \varphi \ge 0` when $`h \ge 0` and
+  $`\varphi \ge 0`.
+* {forward}`MeasureTheory.Lp.convolutionUCB_one`:
+  $`h \star 1 = \left(\int h \, d\mu\right) \cdot 1`.
+* {forward}`MeasureTheory.Lp.convolutionUCB_leftTranslation_apply`:
+  $`(L_g h) \star \varphi = L_g(h \star \varphi)`.
+* {forward}`MeasureTheory.Lp.convolutionUCB_apply_leftTranslation`:
+  $`h \star (L_g \varphi) = (R_{g^{-1}} h) \star \varphi`, where $`R` is right translation on
+  $`L^1(G, \mu)`, so $`(R_{g^{-1}}(h))(z) = c(g) \cdot h(z \cdot g^{-1})` for the modular character
+  $`c`.
+* {forward}`MeasureTheory.Lp.convolutionUCB_rightTranslation_apply`:
+  $`(h \star R_g \varphi)(x) = (h \star \varphi)(x \cdot g)`.
+* {forward}`MeasureTheory.Lp.convolutionUCB_convolutionL`: mixed associativity,
+  $`(h \star k) \star \varphi = h \star (k \star \varphi)` for $`h, k \in L^1(G, \mu)` and
+  $`\varphi \in L^\infty(G, \mu)`, where $`h \star k` is the $`L^1` convolution
+  {name}`MeasureTheory.Lp.convolutionL` and $`k \star \varphi \in \operatorname{UCB}(G)` is viewed
+  in $`L^\infty(G, \mu)`. Since $`h \star k = \int h(y) \cdot L_y k \, d\mu(y)` is an $`L^1`-valued
+  integral and $`(h \star k \star \varphi)(x)` depends continuously and linearly on the kernel, both
+  sides at $`x` are $`\int h(y) (k \star \varphi)(y^{-1} \cdot x) \, d\mu(y)`; no Fubini theorem is
+  needed.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, proof of Theorem G.3.1.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, proof of Theorem G.3.1.
 -/
 
 public section
@@ -95,7 +113,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G] {μ : Measure G}
   [μ.IsHaarMeasure] [μ.Regular]
 
-/-- The translated function `y ↦ φ (y⁻¹ * x)` is bounded by `‖φ‖` almost everywhere. -/
+/-- The translated function $`y \mapsto \varphi(y^{-1} \cdot x)` is bounded by $`\|\varphi\|` almost
+everywhere. -/
 private theorem ae_norm_comp_inv_mul_le (φ : Lp ℝ ∞ μ) (x : G) :
     ∀ᵐ y ∂μ, ‖φ (y⁻¹ * x)‖ ≤ ‖φ‖ :=
   (quasiMeasurePreserving_inv_mul_of_regular μ x).ae (ae_le_lpNorm_exponent_top (Lp.memLp φ))
@@ -107,7 +126,7 @@ private theorem integrable_mul_comp_inv_mul (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ �
       (quasiMeasurePreserving_inv_mul_of_regular μ x))
     (ae_norm_comp_inv_mul_le φ x)
 
-/-- The convolution `x ↦ ∫ y, h y * φ (y⁻¹ * x) ∂μ` as a function. -/
+/-- The convolution $`x \mapsto \int h(y) \varphi(y^{-1} \cdot x) \, d\mu(y)` as a function. -/
 private def convFun (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) (x : G) : ℝ :=
   ∫ y, h y * φ (y⁻¹ * x) ∂μ
 
@@ -169,7 +188,7 @@ private theorem convFun_smul_right (c : ℝ) (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ 
   filter_upwards [(quasiMeasurePreserving_inv_mul_of_regular μ x).ae (Lp.coeFn_smul c φ)] with y hy
   rw [hy, Pi.smul_apply, smul_eq_mul, mul_left_comm]
 
-/-- Left translation of the argument of `h ⋆ φ` moves to the kernel `h`. -/
+/-- Left translation of the argument of $`h \star \varphi` moves to the kernel {lean}`h`. -/
 private theorem convFun_mul (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) (u x : G) :
     convFun h φ (u * x) = convFun (mk u • h) φ x := by
   rw [convFun_of_ae_eq (smul_Lp_ae_eq (mk u) h) (ae_eq_refl _) x, convFun,
@@ -198,7 +217,7 @@ private theorem convFun_mem_ucb (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) :
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
         nlinarith
 
-/-- The convolution `h ⋆ φ` as a bounded continuous function. -/
+/-- The convolution $`h \star \varphi` as a bounded continuous function. -/
 private def convBCF (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) : G →ᵇ ℝ :=
   .ofNormedAddCommGroup (convFun h φ)
     (continuous_of_forall_eventually_dist_mul_lt (convFun_mem_ucb h φ)) (‖h‖ * ‖φ‖)
@@ -208,16 +227,18 @@ private theorem convBCF_mem_ucb (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) : convBCF
   rw [mem_ucb_iff]
   simpa [convBCF, Real.dist_eq] using convFun_mem_ucb h φ
 
-/-- The convolution `φ ↦ h ⋆ φ` as a linear map from `L∞` to `UCB G`. -/
+/-- The convolution $`\varphi \mapsto h \star \varphi` as a linear map from $`L^\infty` to
+{lean}`UCB G`. -/
 private def convLinear (h : Lp ℝ 1 μ) : Lp ℝ ∞ μ →ₗ[ℝ] UCB G where
   toFun φ := ⟨convBCF h φ, convBCF_mem_ucb h φ⟩
   map_add' φ ψ := UCB.ext fun x => by simpa [convBCF] using convFun_add_right h φ ψ x
   map_smul' c φ := UCB.ext fun x => by simpa [convBCF] using convFun_smul_right c h φ x
 
-/-- **Convolution of `L¹` with `L∞`.** For `h ∈ L¹(G, μ)`, the operator
-`φ ↦ h ⋆ φ = (x ↦ ∫ y, h y * φ (y⁻¹ * x) ∂μ)` from `L∞(G, μ)` to `UCB G`. Its values are actual
-functions, uniformly continuous under small left multiplication; the operator norm is at most
-`‖h‖₁` (`MeasureTheory.Lp.norm_convolutionUCB_le`). -/
+/-- *Convolution of $`L^1` with $`L^\infty`.* For $`h \in L^1(G, \mu)`, the operator
+$`\varphi \mapsto h \star \varphi = \left(x \mapsto \int h(y) \varphi(y^{-1} \cdot x) \, d\mu(y)\right)`
+from $`L^\infty(G, \mu)` to {lean}`UCB G`. Its values are actual functions, uniformly continuous
+under small left multiplication; the operator norm is at most $`\|h\|_1`
+({forward}`MeasureTheory.Lp.norm_convolutionUCB_le`). -/
 def convolutionUCB (h : Lp ℝ 1 μ) : Lp ℝ ∞ μ →L[ℝ] UCB G :=
   (convLinear h).mkContinuous ‖h‖ fun φ => by
     refine (BoundedContinuousFunction.norm_le (by positivity)).2 fun x => ?_
@@ -229,23 +250,24 @@ theorem convolutionUCB_apply (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) (x : G) :
     (convolutionUCB h φ : G →ᵇ ℝ) x = ∫ y, h y * φ (y⁻¹ * x) ∂μ :=
   (rfl)
 
-/-- The value of `h ⋆ φ` at a point may be computed from any representatives of `h` and `φ`. -/
+/-- The value of $`h \star \varphi` at a point may be computed from any representatives of {lean}`h`
+and {lean}`φ`. -/
 theorem convolutionUCB_apply_of_ae_eq {h : Lp ℝ 1 μ} {φ : Lp ℝ ∞ μ} {h' φ' : G → ℝ}
     (hh : h =ᵐ[μ] h') (hφ : φ =ᵐ[μ] φ') (x : G) :
     (convolutionUCB h φ : G →ᵇ ℝ) x = ∫ y, h' y * φ' (y⁻¹ * x) ∂μ :=
   convFun_of_ae_eq hh hφ x
 
-/-- Left translation of the argument of `h ⋆ φ` moves to the kernel:
-`(h ⋆ φ) (u * x) = (h (u * ·) ⋆ φ) x`. -/
+/-- Left translation of the argument of $`h \star \varphi` moves to the kernel:
+$`(h \star \varphi)(u \cdot x) = (h(u \cdot \,\cdot\,) \star \varphi)(x)`. -/
 theorem convolutionUCB_apply_mul (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) (u x : G) :
     (convolutionUCB h φ : G →ᵇ ℝ) (u * x) = (convolutionUCB (mk u • h) φ : G →ᵇ ℝ) x :=
   convFun_mul h φ u x
 
-/-- The operator norm of `φ ↦ h ⋆ φ` is at most `‖h‖₁`. -/
+/-- The operator norm of $`\varphi \mapsto h \star \varphi` is at most $`\|h\|_1`. -/
 theorem norm_convolutionUCB_le (h : Lp ℝ 1 μ) : ‖convolutionUCB h‖ ≤ ‖h‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg h) _
 
-/-- `‖h ⋆ φ‖∞ ≤ ‖h‖₁ ‖φ‖∞`. -/
+/-- $`\|h \star \varphi\|_\infty \le \|h\|_1 \|\varphi\|_\infty`. -/
 theorem norm_convolutionUCB_apply_le (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) :
     ‖convolutionUCB h φ‖ ≤ ‖h‖ * ‖φ‖ :=
   (convolutionUCB h).le_of_opNorm_le (norm_convolutionUCB_le h) φ
@@ -264,8 +286,9 @@ theorem convolutionUCB_smul (c : ℝ) (h : Lp ℝ 1 μ) :
   ext φ x
   simpa [convFun] using convFun_smul_left c h φ x
 
-/-- Convolution as a continuous bilinear map `h ↦ (φ ↦ h ⋆ φ)` from `L¹(G, μ)` and `L∞(G, μ)` to
-`UCB G`, bounded by `‖h ⋆ φ‖∞ ≤ ‖h‖₁ ‖φ‖∞`. -/
+/-- Convolution as a continuous bilinear map $`h \mapsto (\varphi \mapsto h \star \varphi)` from
+$`L^1(G, \mu)` and $`L^\infty(G, \mu)` to {lean}`UCB G`, bounded by
+$`\|h \star \varphi\|_\infty \le \|h\|_1 \|\varphi\|_\infty`. -/
 def convolutionUCBL : Lp ℝ 1 μ →L[ℝ] Lp ℝ ∞ μ →L[ℝ] UCB G :=
   LinearMap.mkContinuous
     { toFun := convolutionUCB
@@ -277,7 +300,8 @@ def convolutionUCBL : Lp ℝ 1 μ →L[ℝ] Lp ℝ ∞ μ →L[ℝ] UCB G :=
 theorem convolutionUCBL_apply (h : Lp ℝ 1 μ) : convolutionUCBL h = convolutionUCB h :=
   (rfl)
 
-/-- The operator `φ ↦ h ⋆ φ` depends continuously on the kernel `h ∈ L¹(G, μ)`. -/
+/-- The operator $`\varphi \mapsto h \star \varphi` depends continuously on the kernel
+$`h \in L^1(G, \mu)`. -/
 theorem continuous_convolutionUCB :
     Continuous (convolutionUCB : Lp ℝ 1 μ → Lp ℝ ∞ μ →L[ℝ] UCB G) :=
   convolutionUCBL.continuous
@@ -310,7 +334,7 @@ theorem convolutionUCB_mono {h : Lp ℝ 1 μ} (hh : 0 ≤ h) {φ ψ : Lp ℝ ∞
     convolutionUCB h φ ≤ convolutionUCB h ψ := by
   simpa using convolutionUCB_nonneg hh (sub_nonneg.2 hφψ)
 
-/-- Convolution with the constant one is the constant `∫ h dμ`. -/
+/-- Convolution with the constant one is the constant $`\int h \, d\mu`. -/
 -- Evaluate convolution before simplifying its measure-Lp representatives.
 @[simp↓]
 theorem convolutionUCB_one (h : Lp ℝ 1 μ) :
@@ -320,16 +344,18 @@ theorem convolutionUCB_one (h : Lp ℝ 1 μ) :
   simp
 
 /-- Left translating the kernel left translates the convolution:
-`(L_g h) ⋆ φ = L_g (h ⋆ φ)`. -/
+$`(L_g h) \star \varphi = L_g(h \star \varphi)`. -/
 theorem convolutionUCB_leftTranslation_apply (g : G) (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) :
     convolutionUCB (leftTranslation μ 1 ℝ g h) φ = UCB.leftTranslation g (convolutionUCB h φ) := by
   refine UCB.ext fun x => ?_
   rw [UCB.leftTranslation_apply, convolutionUCB_apply_mul, leftTranslation_apply]
 
 /-- Left translating the function moves to the kernel as a right translation:
-`h ⋆ (L_g φ) = (R_(g⁻¹) h) ⋆ φ`, where `(R_(g⁻¹) h)(z) = c(g) * h (z * g⁻¹)` and `c` is the
-modular character. The kernel `R_(g⁻¹) h` is again nonnegative of integral `∫ h dμ` when `h` is
-(`MeasureTheory.Lp.rightTranslation_mono`, `MeasureTheory.Lp.integral_rightTranslation`). -/
+$`h \star (L_g \varphi) = (R_{g^{-1}} h) \star \varphi`, where
+$`(R_{g^{-1}}(h))(z) = c(g) \cdot h(z \cdot g^{-1})` and $`c` is the modular character. The kernel
+$`R_{g^{-1}} h` is again nonnegative of integral $`\int h \, d\mu` when {lean}`h` is
+({name}`MeasureTheory.Lp.rightTranslation_mono`,
+{name}`MeasureTheory.Lp.integral_rightTranslation`). -/
 theorem convolutionUCB_apply_leftTranslation (g : G) (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) :
     convolutionUCB h (leftTranslation μ ∞ ℝ g φ) =
       convolutionUCB (rightTranslation μ 1 ℝ g⁻¹ h) φ := by
@@ -342,8 +368,8 @@ theorem convolutionUCB_apply_leftTranslation (g : G) (h : Lp ℝ 1 μ) (φ : Lp 
   simp only [mul_inv_rev, mul_assoc, mul_inv_cancel, mul_one, smul_eq_mul] at key
   simp [key, mul_assoc, integral_const_mul]
 
-/-- Right translating `φ ∈ L∞(G, μ)` by `g` translates `h ⋆ φ` on the right:
-`(h ⋆ R_g φ) x = (h ⋆ φ) (x * g)`. -/
+/-- Right translating $`\varphi \in L^\infty(G, \mu)` by {lean}`g` translates $`h \star \varphi` on
+the right: $`(h \star R_g \varphi)(x) = (h \star \varphi)(x \cdot g)`. -/
 theorem convolutionUCB_rightTranslation_apply (g : G) (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) (x : G) :
     (convolutionUCB h (rightTranslation μ ∞ ℝ g φ) : G →ᵇ ℝ) x =
       (convolutionUCB h φ : G →ᵇ ℝ) (x * g) := by
@@ -353,9 +379,10 @@ theorem convolutionUCB_rightTranslation_apply (g : G) (h : Lp ℝ 1 μ) (φ : Lp
   rw [convolutionUCB_apply_of_ae_eq (ae_eq_refl _) hφ x, convolutionUCB_apply]
   simp_rw [mul_assoc]
 
-/-- **Mixed associativity of convolution**: `(h ⋆ k) ⋆ φ = h ⋆ (k ⋆ φ)` for kernels
-`h, k ∈ L¹(G, μ)` and `φ ∈ L∞(G, μ)`. Here `h ⋆ k` is the convolution in `L¹(G, μ)`, and on the
-right `h` is convolved with the class in `L∞(G, μ)` of the function `k ⋆ φ ∈ UCB G`. -/
+/-- *Mixed associativity of convolution*: $`(h \star k) \star \varphi = h \star (k \star \varphi)`
+for kernels $`h, k \in L^1(G, \mu)` and $`\varphi \in L^\infty(G, \mu)`. Here $`h \star k` is the
+convolution in $`L^1(G, \mu)`, and on the right {lean}`h` is convolved with the class in
+$`L^\infty(G, \mu)` of the function $`k \star \varphi \in \operatorname{UCB}(G)`. -/
 theorem convolutionUCB_convolutionL (h k : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) :
     convolutionUCB (convolutionL μ 1 ENNReal.one_ne_top h k) φ =
       convolutionUCB h (BoundedContinuousFunction.toLpTop μ ℝ (convolutionUCB k φ : G →ᵇ ℝ)) := by

@@ -23,83 +23,92 @@ import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.Order.ProjIcc
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitives of integrable functions on the line
 
-Facts about the primitive `t ↦ ∫ s in t₀..t, f s` of a vector-valued function `f`, which are
-used to identify weak derivatives on an interval with ordinary primitives.
+Facts about the primitive $`t \mapsto \int_{t_0}^{t} f(s)\,ds` of a vector-valued function $`f`,
+which are used to identify weak derivatives on an interval with ordinary primitives.
 
-* `TauCeti.intervalIntegral.exists_continuous_primitive_Icc`: a continuous integrand on a closed
-  interval has a globally continuous primitive with the prescribed derivative there and the
+* {forward}`TauCeti.intervalIntegral.exists_continuous_primitive_Icc`: a continuous integrand on a
+  closed interval has a globally continuous primitive with the prescribed derivative there and the
   expected increments between points of the interval.
-* `TauCeti.intervalIntegral.continuousOn_primitive_interval_of_locallyIntegrableOn`: if `f` is
-  only locally integrable on an open interval, its primitive based at a point of the interval is
-  continuous on the interval.
-  Mathlib's `intervalIntegral.continuousOn_primitive_interval'` covers a compact interval on which
-  `f` is integrable.
-* `TauCeti.intervalIntegral.continuousOn_primitive_interval_of_integrableOn_Ioo`: if `f` is
-  integrable on the open interval `(a, b)`, its primitive based at a point of `[a, b]` is
-  continuous on the closed interval `[a, b]`.
-* `TauCeti.intervalIntegral.continuousOn_setIntegral_Ioo_add`: for a measure without atoms and
-  `g` integrable on `(s, t)`, the window integral `a ↦ ∫ u in Ioo a (a + α), g u ∂μ` is
-  continuous on `[s, t - α]`.
-* `TauCeti.intervalIntegral.setIntegral_Ioo_add_adjacent_intervals`: for a measure without atoms,
-  a set integral over `(a, c)` splits at any `b ∈ [a, c]` into the integrals over `(a, b)` and
-  `(b, c)`.
-* `TauCeti.intervalIntegral.tendsto_integral_excise`: excising a symmetric interval around an
-  interior point `c ∈ uIoo a b` from an interval-integrable function recovers the full interval
-  integral as `ε → 0`.
-* `TauCeti.intervalIntegral.continuousOn_integral_prod`: the interval integral
-  `(s, t) ↦ ∫ x in s..t, f x ∂μ` is jointly continuous in both endpoints on
-  `uIcc a b ×ˢ uIcc a b` whenever `f` is interval integrable on `a..b` and `μ` has no atoms.
-* `TauCeti.intervalIntegral.tendsto_sum_integral_Ico_add_sub`: for `a ≤ n` and `f` interval
-  integrable on `a..n`, summing `∫ x in (j + δ₁ i)..(j + 1 - δ₂ i), f x ∂μ` over `j ∈ [a, n)`
-  converges to `∫ x in a..n, f x ∂μ` as `δ₁, δ₂ → 0` from the right.
-* `TauCeti.intervalIntegral.lipschitzWith_primitive`: the primitive of a locally integrable
-  function bounded almost everywhere by `K` is `K`-Lipschitz.
-* `TauCeti.intervalIntegral.integrableOn_primitive_of_integrableOn_Ioo` and
-  `TauCeti.intervalIntegral.integral_norm_primitive_le`: such a primitive is integrable on
-  `(a, b)`, with `L¹(a, b)` norm at most `(b - a) ‖f‖₁`.
-* `MeasureTheory.IntegrableOn.continuousOn_intervalIntegral_left`: if `f` is integrable on
-  `[a, b]`, the primitive `s ↦ ∫ r in s..b, f r` with variable lower limit is continuous on
-  `[a, b]`; this is the `Icc` form of Mathlib's
-  `intervalIntegral.continuousOn_primitive_interval_left`.
-* `Continuous.contDiff_one_primitive`: the primitive of a continuous function is `C¹`.
-* `TauCeti.intervalIntegral.memLp_primitive`: on a bounded interval `(a, b)`, the primitive based
-  at a point of `[a, b]` of a function integrable on `(a, b)` lies in every `Lᵖ(a, b)`, for any
-  measure finite on compact sets.
-* `TauCeti.intervalIntegral.eLpNorm_primitive_le` and
-  `TauCeti.intervalIntegral.eLpNorm_primitive_le_mul_eLpNorm`: on a bounded interval `(a, b)`,
-  the primitive based at a point of `[a, b]` is bounded by the `L¹(a, b)` norm of `f`, so its
-  `Lᵖ(a, b)` norm is at most `(b - a) ^ (1 / p) ‖f‖₁`, and hence at most `(b - a) ‖f‖_p`.
-* `TauCeti.intervalIntegral.continuous_of_forall_eq_add_integral`,
-  `TauCeti.intervalIntegral.norm_le_of_forall_eq_add_integral` and
-  `TauCeti.intervalIntegral.isCompact_closure_range_of_forall_eq_add_integral`: a family of
-  primitives `c + ∫_{t₀}^· d v` in `C([a, b], E)` is continuous in `v` when `d v` is continuous in
-  `v` in `L¹(a, b)`, is bounded by `‖c‖ + ∫ B` when `‖d v‖ ≤ B`, and then has relatively compact
-  range (Arzelà–Ascoli).
-* `ContDiff.contDiff_add_one_integral`: the primitive of a `C^k` function on `ℝ` is `C^(k+1)`.
-* `Continuous.exists_hasDerivAt_of_integral_eq_zero` and
-  `ContDiff.exists_contDiff_deriv_eq_of_integral_eq_zero`: a mean-zero function with support
-  inside an open interval has a primitive supported inside the same interval.
-* `ContDiff.exists_contDiff_deriv_eq_sub_integral_mul`: subtracting the integral times an
+* {forward}`TauCeti.intervalIntegral.continuousOn_primitive_interval_of_locallyIntegrableOn`: if
+  $`f` is only locally integrable on an open interval, its primitive based at a point of the
+  interval is continuous on the interval. Mathlib's
+  {name}`intervalIntegral.continuousOn_primitive_interval'` covers a compact interval on which $`f`
+  is integrable.
+* {forward}`TauCeti.intervalIntegral.continuousOn_primitive_interval_of_integrableOn_Ioo`: if $`f`
+  is integrable on the open interval $`(a, b)`, its primitive based at a point of $`[a, b]` is
+  continuous on the closed interval $`[a, b]`.
+* {forward}`TauCeti.intervalIntegral.continuousOn_setIntegral_Ioo_add`: for a measure without atoms
+  and $`g` integrable on $`(s, t)`, the window integral
+  $`a \mapsto \int_{(a, a + \alpha)} g(u)\,d\mu(u)` is continuous on $`[s, t - \alpha]`.
+* {forward}`TauCeti.intervalIntegral.setIntegral_Ioo_add_adjacent_intervals`: for a measure without
+  atoms, a set integral over $`(a, c)` splits at any $`b \in [a, c]` into the integrals over
+  $`(a, b)` and $`(b, c)`.
+* {forward}`TauCeti.intervalIntegral.tendsto_integral_excise`: excising a symmetric interval around
+  an interior point $`c \in \operatorname{uIoo}(a, b)` from an interval-integrable function recovers
+  the full interval integral as $`\varepsilon \to 0`.
+* {forward}`TauCeti.intervalIntegral.continuousOn_integral_prod`: the interval integral
+  $`(s, t) \mapsto \int_{s}^{t} f(x)\,d\mu(x)` is jointly continuous in both endpoints on
+  {forward_lean (ns := TauCeti.intervalIntegral)}`Set.uIcc (a : ℝ) b ×ˢ Set.uIcc (a : ℝ) b` whenever
+  $`f` is interval integrable on $`a..b` and $`\mu` has no atoms.
+* {forward}`TauCeti.intervalIntegral.tendsto_sum_integral_Ico_add_sub`: for $`a \le n` and $`f`
+  interval integrable on $`a..n`, summing
+  $`\int_{j + \delta_1(i)}^{j + 1 - \delta_2(i)} f(x)\,d\mu(x)` over $`j \in [a, n)` converges to
+  $`\int_{a}^{n} f(x)\,d\mu(x)` as $`\delta_1, \delta_2 \to 0` from the right.
+* {forward}`TauCeti.intervalIntegral.lipschitzWith_primitive`: the primitive of a locally integrable
+  function bounded almost everywhere by $`K` is $`K`-Lipschitz.
+* {forward}`TauCeti.intervalIntegral.integrableOn_primitive_of_integrableOn_Ioo` and
+  {forward}`TauCeti.intervalIntegral.integral_norm_primitive_le`: such a primitive is integrable on
+  $`(a, b)`, with $`L^1(a, b)` norm at most $`(b - a) \|f\|_1`.
+* {forward}`MeasureTheory.IntegrableOn.continuousOn_intervalIntegral_left`: if $`f` is integrable on
+  $`[a, b]`, the primitive $`s \mapsto \int_{s}^{b} f(r)\,dr` with variable lower limit is
+  continuous on $`[a, b]`; this is the {name}`Set.Icc` form of Mathlib's
+  {name}`intervalIntegral.continuousOn_primitive_interval_left`.
+* {forward}`Continuous.contDiff_one_primitive`: the primitive of a continuous function is $`C^1`.
+* {forward}`TauCeti.intervalIntegral.memLp_primitive`: on a bounded interval $`(a, b)`, the
+  primitive based at a point of $`[a, b]` of a function integrable on $`(a, b)` lies in every
+  $`L^p(a, b)`, for any measure finite on compact sets.
+* {forward}`TauCeti.intervalIntegral.eLpNorm_primitive_le` and
+  {forward}`TauCeti.intervalIntegral.eLpNorm_primitive_le_mul_eLpNorm`: on a bounded interval
+  $`(a, b)`, the primitive based at a point of $`[a, b]` is bounded by the $`L^1(a, b)` norm of
+  $`f`, so its $`L^p(a, b)` norm is at most $`(b - a)^{1 / p} \|f\|_1`, and hence at most
+  $`(b - a) \|f\|_p`.
+* {forward}`TauCeti.intervalIntegral.continuous_of_forall_eq_add_integral`,
+  {forward}`TauCeti.intervalIntegral.norm_le_of_forall_eq_add_integral` and
+  {forward}`TauCeti.intervalIntegral.isCompact_closure_range_of_forall_eq_add_integral`: a family of
+  primitives $`c + \int_{t_0}^{\cdot} d(v)` in $`C([a, b], E)` is continuous in $`v` when $`d(v)` is
+  continuous in $`v` in $`L^1(a, b)`, is bounded by $`\|c\| + \int B` when $`\|d v\| \le B`, and
+  then has relatively compact range (Arzelà–Ascoli).
+* {forward}`ContDiff.contDiff_add_one_integral`: the primitive of a $`C^k` function on $`\mathbb{R}`
+  is $`C^{k+1}`.
+* {forward}`Continuous.exists_hasDerivAt_of_integral_eq_zero` and
+  {forward}`ContDiff.exists_contDiff_deriv_eq_of_integral_eq_zero`: a mean-zero function with
+  support inside an open interval has a primitive supported inside the same interval.
+* {forward}`ContDiff.exists_contDiff_deriv_eq_sub_integral_mul`: subtracting the integral times an
   integral-one test gives a primitive supported inside the common open interval.
-* `TauCeti.intervalIntegral.integral_eq_of_ae_eq_Icc`: a.e. equal velocities on a closed interval
-  give equal integrals from its left endpoint.
-* `TauCeti.intervalIntegral.continuousOn_of_forall_eq_add_integral`: a path given by a constant
-  plus the integral primitive of an interval-integrable velocity is continuous on the interval.
-* `TauCeti.intervalIntegral.affine_primitive_mapsTo_of_convex`: on a positive-length
+* {forward}`TauCeti.intervalIntegral.integral_eq_of_ae_eq_Icc`: a.e. equal velocities on a closed
+  interval give equal integrals from its left endpoint.
+* {forward}`TauCeti.intervalIntegral.continuousOn_of_forall_eq_add_integral`: a path given by a
+  constant plus the integral primitive of an interval-integrable velocity is continuous on the
+  interval.
+* {forward}`TauCeti.intervalIntegral.affine_primitive_mapsTo_of_convex`: on a positive-length
   interval, two points in a convex set are joined by an affine integral path in that set with
   constant square-integrable velocity.
-* `TauCeti.intervalIntegral.ae_hasDerivAt_of_forall_eq_add_integral`: an integral path has its
-  specified velocity as its derivative almost everywhere on the closed interval.
-* `TauCeti.intervalIntegral.hasDerivWithinAt_and_contDiffOn_of_forall_eq_add_integral`: a
+* {forward}`TauCeti.intervalIntegral.ae_hasDerivAt_of_forall_eq_add_integral`: an integral path has
+  its specified velocity as its derivative almost everywhere on the closed interval.
+* {forward}`TauCeti.intervalIntegral.hasDerivWithinAt_and_contDiffOn_of_forall_eq_add_integral`: a
   continuous velocity gives an everywhere within derivative and C¹ regularity of the integral path.
-* `TauCeti.intervalIntegral.integral_deriv_smul_primitive_eq_sub_of_le`: integration by parts
-  between a `C¹` scalar function `φ : ℝ → 𝕜` (`[RCLike 𝕜]`) and the primitive of an integrable `f`,
-  which need not be differentiable anywhere:
-  `∫ t in a..b, φ' t • ∫ s in a..t, f s = φ b • ∫ s in a..b, f s - ∫ t in a..b, φ t • f t`.
+* {forward}`TauCeti.intervalIntegral.integral_deriv_smul_primitive_eq_sub_of_le`: integration by
+  parts between a $`C^1` scalar function $`\varphi : \mathbb{R} \to \mathbb{k}`
+  ({forward_lean}`[RCLike 𝕜]`) and the primitive of an integrable $`f`, which need not be
+  differentiable anywhere:
+  $`\int_a^b \varphi'(t) \cdot \int_a^t f(s)\,ds\,dt = \varphi(b) \cdot \int_a^b f(s)\,ds - \int_a^b \varphi(t) \cdot f(t)\,dt`.
   It is proved by exchanging the order of integration (Fubini's theorem), so no differentiation of
   the primitive is needed.
 -/
@@ -115,8 +124,9 @@ namespace intervalIntegral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {a b : ℝ}
 
-/-- The primitive `t ↦ ∫ s in t₀..t, f s ∂μ` of a function locally integrable on the open interval
-`Ioo a b`, based at a point `t₀` of the interval, is continuous on the interval. -/
+/-- The primitive {lean}`fun t ↦ ∫ s in t₀..t, f s ∂μ` of a function locally integrable on the open
+interval {lean}`Ioo a b`, based at a point {lean}`t₀` of the interval, is continuous on the
+interval. -/
 theorem continuousOn_primitive_interval_of_locallyIntegrableOn {μ : Measure ℝ}
     [NullSingletonClass μ] {t₀ : ℝ} (hf : LocallyIntegrableOn f (Ioo a b) μ)
     (ht₀ : t₀ ∈ Ioo a b) :
@@ -136,8 +146,9 @@ theorem continuousOn_primitive_interval_of_locallyIntegrableOn {μ : Measure ℝ
   rw [uIcc_of_le hle] at hcont
   exact (hcont.continuousAt (Icc_mem_nhds hx'.1 hx'.2)).continuousWithinAt
 
-/-- The primitive `t ↦ ∫ s in t₀..t, f s ∂μ` of a function integrable on the open interval
-`Ioo a b`, based at a point `t₀` of `Icc a b`, is continuous on the closed interval `Icc a b`. -/
+/-- The primitive {lean}`fun t ↦ ∫ s in t₀..t, f s ∂μ` of a function integrable on the open interval
+{lean}`Ioo a b`, based at a point {lean}`t₀` of {lean}`Icc a b`, is continuous on the closed
+interval {lean}`Icc a b`. -/
 theorem continuousOn_primitive_interval_of_integrableOn_Ioo {μ : Measure ℝ}
     [NullSingletonClass μ] {t₀ : ℝ} (hf : IntegrableOn f (Ioo a b) μ) (ht₀ : t₀ ∈ Icc a b) :
     ContinuousOn (fun t ↦ ∫ s in t₀..t, f s ∂μ) (Icc a b) := by
@@ -145,8 +156,8 @@ theorem continuousOn_primitive_interval_of_integrableOn_Ioo {μ : Measure ℝ}
   simpa [uIcc_of_le hab] using _root_.intervalIntegral.continuousOn_primitive_interval'
     ((intervalIntegrable_iff_integrableOn_Ioo_of_le hab).2 hf) (uIcc_of_le hab ▸ ht₀)
 
-/-- The integral of a function integrable on `(s, t)` over the window `(a, a + α)` is continuous
-in the starting point `a ∈ [s, t - α]`, for a measure without atoms. -/
+/-- The integral of a function integrable on $`(s, t)` over the window $`(a, a + \alpha)` is
+continuous in the starting point $`a \in [s, t - \alpha]`, for a measure without atoms. -/
 theorem continuousOn_setIntegral_Ioo_add {μ : Measure ℝ} [NullSingletonClass μ] {g : ℝ → E}
     {s t : ℝ} (hg : IntegrableOn g (Ioo s t) μ) (α : ℝ) :
     ContinuousOn (fun a ↦ ∫ u in Ioo a (a + α), g u ∂μ) (Icc s (t - α)) := by
@@ -177,8 +188,8 @@ theorem continuousOn_setIntegral_Ioo_add {μ : Measure ℝ} [NullSingletonClass 
     (hii (left_mem_Icc.2 hst) ⟨ha.1, by linarith [ha.2]⟩),
     _root_.intervalIntegral.integral_of_le (by linarith), integral_Ioc_eq_integral_Ioo]
 
-/-- Splitting a set integral over `(a, c)` at a point `b ∈ [a, c]`, for a measure without atoms:
-the analogue of `intervalIntegral.integral_add_adjacent_intervals` for open intervals. -/
+/-- Splitting a set integral over $`(a, c)` at a point $`b \in [a, c]`, for a measure without atoms:
+the analogue of {name}`intervalIntegral.integral_add_adjacent_intervals` for open intervals. -/
 theorem setIntegral_Ioo_add_adjacent_intervals {μ : Measure ℝ} [NullSingletonClass μ] {c : ℝ}
     (hab : a ≤ b) (hbc : b ≤ c) (hf : IntegrableOn f (Ioo a c) μ) :
     (∫ x in Ioo a b, f x ∂μ) + ∫ x in Ioo b c, f x ∂μ = ∫ x in Ioo a c, f x ∂μ := by
@@ -189,8 +200,8 @@ theorem setIntegral_Ioo_add_adjacent_intervals {μ : Measure ℝ} [NullSingleton
     ((intervalIntegrable_iff_integrableOn_Ioo_of_le hab).2 (hf.mono_set (Ioo_subset_Ioo_right hbc)))
     ((intervalIntegrable_iff_integrableOn_Ioo_of_le hbc).2 (hf.mono_set (Ioo_subset_Ioo_left hab)))
 
-/-- Symmetric excision around an interior point `c ∈ uIoo a b` of an interval-integrable function
-recovers the full interval integral as `ε → 0`. -/
+/-- Symmetric excision around an interior point {lean}`c ∈ uIoo a b` of an interval-integrable
+function recovers the full interval integral as $`\varepsilon \to 0`. -/
 theorem tendsto_integral_excise {μ : Measure ℝ} [NullSingletonClass μ]
     {c : ℝ} (hc : c ∈ uIoo a b) (hf : IntervalIntegrable f μ a b) :
     Tendsto (fun ε : ℝ ↦ (∫ t in a..(c - ε), f t ∂μ) + ∫ t in (c + ε)..b, f t ∂μ)
@@ -220,8 +231,9 @@ theorem tendsto_integral_excise {μ : Measure ℝ} [NullSingletonClass μ]
     (hf.mono_set (uIcc_subset_uIcc hε right_mem_uIcc))
   rw [← hsplit, add_sub_cancel_left]
 
-/-- The interval integral `(s, t) ↦ ∫ x in s..t, f x ∂μ` is jointly continuous in both endpoints on
-`uIcc a b ×ˢ uIcc a b` whenever `f` is interval integrable on `a..b` and `μ` has no atoms. -/
+/-- The interval integral {lean}`fun (s, t) ↦ ∫ x in s..t, f x ∂μ` is jointly continuous in both
+endpoints on {lean}`uIcc a b ×ˢ uIcc a b` whenever {lean}`f` is interval integrable on $`a..b` and
+{lean}`μ` has no atoms. -/
 theorem continuousOn_integral_prod {μ : Measure ℝ} [NullSingletonClass μ]
     (hf : IntervalIntegrable f μ a b) :
     ContinuousOn (fun p : ℝ × ℝ ↦ ∫ x in p.1..p.2, f x ∂μ) (uIcc a b ×ˢ uIcc a b) := by
@@ -236,9 +248,10 @@ theorem continuousOn_integral_prod {μ : Measure ℝ} [NullSingletonClass μ]
     (hf.mono_set (uIcc_subset_uIcc left_mem_uIcc hp2))
     (hf.mono_set (uIcc_subset_uIcc left_mem_uIcc hp1))).symm
 
-/-- For integers `a ≤ n`, a function `f` interval integrable on `a..n`, and nonnegative
-endpoint perturbations `δ₁, δ₂ → 0`, the sum of integrals `∫ x in (j + δ₁ i)..(j + 1 - δ₂ i), f x`
-over `j ∈ Finset.Ico a n` converges to `∫ x in a..n, f x`. -/
+/-- For integers $`a \le n`, a function {lean}`f` interval integrable on $`a..n`, and nonnegative
+endpoint perturbations $`\delta_1, \delta_2 \to 0`, the sum of integrals
+$`\int_{j + \delta_1(i)}^{j + 1 - \delta_2(i)} f(x)\,dx` over $`j` in {lean}`Finset.Ico a n`
+converges to {lean}`∫ x in a..n, f x`. -/
 theorem tendsto_sum_integral_Ico_add_sub {μ : Measure ℝ} [NullSingletonClass μ]
     {a n : ℤ} (han : a ≤ n) (hf : IntervalIntegrable f μ a n) {ι : Type*} {l : Filter ι}
     {δ₁ δ₂ : ι → ℝ} (hδ₁0 : ∀ᶠ i in l, 0 ≤ δ₁ i) (hδ₂0 : ∀ᶠ i in l, 0 ≤ δ₂ i)
@@ -271,17 +284,17 @@ theorem tendsto_sum_integral_Ico_add_sub {μ : Measure ℝ} [NullSingletonClass 
     rw [uIcc_of_le (by linarith : (j : ℝ) ≤ (j : ℝ) + 1)]
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
 
-/-- The primitive `t ↦ ∫ s in t₀..t, f s ∂μ` of a function integrable on `(a, b)`, based at a point
-`t₀` of `[a, b]`, lies in every `Lᵖ((a, b), ν)` for any measure `ν` that is finite on compact sets:
-it is continuous on the compact interval `[a, b]`. -/
+/-- The primitive {lean}`fun t ↦ ∫ s in t₀..t, f s ∂μ` of a function integrable on $`(a, b)`, based
+at a point {lean}`t₀` of $`[a, b]`, lies in every $`L^p((a, b), \nu)` for any measure {lean}`ν` that
+is finite on compact sets: it is continuous on the compact interval $`[a, b]`. -/
 theorem memLp_primitive {μ ν : Measure ℝ} [NullSingletonClass μ] [IsFiniteMeasureOnCompacts ν]
     {p : ENNReal} {t₀ : ℝ} (hf : IntegrableOn f (Ioo a b) μ) (ht₀ : t₀ ∈ Icc a b) :
     MemLp (fun t ↦ ∫ s in t₀..t, f s ∂μ) p (ν.restrict (Ioo a b)) :=
   (continuousOn_primitive_interval_of_integrableOn_Ioo hf ht₀).memLp_restrict_of_subset_isCompact
     isCompact_Icc measurableSet_Ioo Ioo_subset_Icc_self p
 
-/-- The primitive `t ↦ ∫ s in t₀..t, f s` of a locally integrable function bounded almost
-everywhere by `K` is `K`-Lipschitz. -/
+/-- The primitive {lean}`fun t ↦ ∫ s in t₀..t, f s` of a locally integrable function bounded almost
+everywhere by {lean}`K` is {lean}`K`-Lipschitz. -/
 theorem lipschitzWith_primitive {K : NNReal} (hf : LocallyIntegrable f) (hK : ∀ᵐ x, ‖f x‖ ≤ K)
     (t₀ : ℝ) : LipschitzWith K fun t ↦ ∫ s in t₀..t, f s :=
   LipschitzWith.of_dist_le_mul fun t s ↦ by
@@ -290,17 +303,18 @@ theorem lipschitzWith_primitive {K : NNReal} (hf : LocallyIntegrable f) (hK : �
       (hf.integrableOn_isCompact isCompact_uIcc).intervalIntegrable, Real.dist_eq]
     exact _root_.intervalIntegral.norm_integral_le_of_norm_le_const_ae (hK.mono fun _ hx _ ↦ hx)
 
-/-- The primitive `t ↦ ∫ s in t₀..t, f s ∂μ` of a function integrable on the open interval
-`Ioo a b`, based at a point `t₀` of `Icc a b`, is integrable on `Ioo a b` for any measure that is
-finite on compact sets. -/
+/-- The primitive {lean}`fun t ↦ ∫ s in t₀..t, f s ∂μ` of a function integrable on the open interval
+{lean}`Ioo a b`, based at a point {lean}`t₀` of {lean}`Icc a b`, is integrable on {lean}`Ioo a b`
+for any measure that is finite on compact sets. -/
 theorem integrableOn_primitive_of_integrableOn_Ioo {μ ν : Measure ℝ} [NullSingletonClass μ]
     [IsFiniteMeasureOnCompacts ν] {t₀ : ℝ} (hf : IntegrableOn f (Ioo a b) μ)
     (ht₀ : t₀ ∈ Icc a b) : IntegrableOn (fun t ↦ ∫ s in t₀..t, f s ∂μ) (Ioo a b) ν :=
   (continuousOn_primitive_interval_of_integrableOn_Ioo hf ht₀).integrableOn_Icc.mono_set
     Ioo_subset_Icc_self
 
-/-- The `L¹(a, b)` norm of the primitive `t ↦ ∫ s in t₀..t, f s` of a function integrable on
-`(a, b)`, based at a point `t₀` of `[a, b]`, is at most `b - a` times the `L¹(a, b)` norm of `f`. -/
+/-- The $`L^1(a, b)` norm of the primitive {lean}`fun t ↦ ∫ s in t₀..t, f s` of a function
+integrable on $`(a, b)`, based at a point {lean}`t₀` of $`[a, b]`, is at most $`b - a` times the
+$`L^1(a, b)` norm of {lean}`f`. -/
 theorem integral_norm_primitive_le {t₀ : ℝ} (hf : IntegrableOn f (Ioo a b)) (ht₀ : t₀ ∈ Icc a b) :
     ∫ t in Ioo a b, ‖∫ s in t₀..t, f s‖ ≤ (b - a) * ∫ s in Ioo a b, ‖f s‖ := by
   calc ∫ t in Ioo a b, ‖∫ s in t₀..t, f s‖ ≤ ∫ _ in Ioo a b, ∫ s in Ioo a b, ‖f s‖ :=
@@ -309,9 +323,11 @@ theorem integral_norm_primitive_le {t₀ : ℝ} (hf : IntegrableOn f (Ioo a b)) 
             norm_integral_le_setIntegral_norm hf ht₀ (Ioo_subset_Icc_self ht)
     _ = _ := by rw [setIntegral_const, Real.volume_real_Ioo_of_le (ht₀.1.trans ht₀.2), smul_eq_mul]
 
-/-- The `Lᵖ(a, b)` norm of the primitive `t ↦ ∫ s in t₀..t, f s` of a function integrable on
-`(a, b)`, based at a point `t₀` of `[a, b]`, is at most `(b - a) ^ (1 / p)` times the `L¹(a, b)`
-norm of `f`: the primitive is bounded by `∫ s in (a, b), ‖f s‖` at every point. -/
+/-- The $`L^p(a, b)` norm of the primitive {lean}`fun t ↦ ∫ s in t₀..t, f s` of a function
+integrable on $`(a, b)`, based at a point {lean}`t₀` of $`[a, b]`, is at most $`(b - a)^{1 / p}`
+times the $`L^1(a, b)` norm of {lean}`f`: the primitive is bounded by {lean}`∫ s in Ioo a b, ‖f s‖`
+at every point.
+-/
 theorem eLpNorm_primitive_le {p : ENNReal} {t₀ : ℝ} (hf : IntegrableOn f (Ioo a b))
     (ht₀ : t₀ ∈ Icc a b) :
     eLpNorm (fun t ↦ ∫ s in t₀..t, f s) p (volume.restrict (Ioo a b)) ≤
@@ -330,8 +346,10 @@ theorem eLpNorm_primitive_le {p : ENNReal} {t₀ : ℝ} (hf : IntegrableOn f (Io
       rw [Measure.restrict_apply_univ, ofReal_integral_norm_eq_lintegral_eNorm hf,
         eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable]
 
-/-- The `Lᵖ(a, b)` norm of the primitive `t ↦ ∫ s in t₀..t, f s`, based at a point `t₀` of
-`[a, b]`, is at most `b - a` times the `Lᵖ(a, b)` norm of `f`, for `1 ≤ p ≤ ∞`. -/
+/-- The $`L^p(a, b)` norm of the primitive {lean}`fun t ↦ ∫ s in t₀..t, f s`, based at a point
+{lean}`t₀` of $`[a, b]`, is at most $`b - a` times the $`L^p(a, b)` norm of {lean}`f`, for
+$`1 \le p \le \infty`.
+-/
 theorem eLpNorm_primitive_le_mul_eLpNorm {p : ENNReal} (hp : 1 ≤ p) {t₀ : ℝ}
     (hf : IntegrableOn f (Ioo a b)) (ht₀ : t₀ ∈ Icc a b) :
     eLpNorm (fun t ↦ ∫ s in t₀..t, f s) p (volume.restrict (Ioo a b)) ≤
@@ -357,14 +375,15 @@ theorem eLpNorm_primitive_le_mul_eLpNorm {p : ENNReal} (hp : 1 ≤ p) {t₀ : �
         rw [← hpow]
         ring
 
-/-! ### Families of primitives -/
+/-! ## Families of primitives -/
 
 section Family
 
 variable {X : Type*} {μ : Measure ℝ} [NullSingletonClass μ] {t₀ : ℝ} {c : E}
 
-/-- A family of primitives `T v = c + ∫_{t₀}^· d v ∂μ` on `[a, b]`, based at a point `t₀` of
-`[a, b]`, is continuous in `v` if the integrands `d v` depend continuously on `v` in `L¹(a, b)`. -/
+/-- A family of primitives $`T(v) = c + \int_{t_0}^{\cdot} d(v)\,d\mu` on $`[a, b]`, based at a
+point {lean}`t₀` of $`[a, b]`, is continuous in $`v` if the integrands $`d(v)` depend continuously
+on $`v` in $`L^1(a, b)`. -/
 theorem continuous_of_forall_eq_add_integral [TopologicalSpace X] {d : X → ℝ → E}
     {T : X → C(Icc a b, E)} (ht₀ : t₀ ∈ Icc a b) (hdi : ∀ v, IntegrableOn (d v) (Ioo a b) μ)
     (hdc : ∀ v₀, Continuous fun v ↦ ∫ t in Ioo a b, ‖d v t - d v₀ t‖ ∂μ)
@@ -377,8 +396,8 @@ theorem continuous_of_forall_eq_add_integral [TopologicalSpace X] {d : X → ℝ
     ((hdi v₀).intervalIntegrable_of_mem_Icc ht₀ t.property)]
   exact norm_integral_le_setIntegral_norm ((hdi v).sub (hdi v₀)) ht₀ t.property
 
-/-- A primitive `g = c + ∫_{t₀}^· d ∂μ` on `[a, b]`, based at a point `t₀` of `[a, b]`, with
-`‖d‖ ≤ B` almost everywhere on `(a, b)`, is bounded by `‖c‖ + ∫ B`. -/
+/-- A primitive $`g = c + \int_{t_0}^{\cdot} d\,d\mu` on $`[a, b]`, based at a point {lean}`t₀` of
+$`[a, b]`, with $`\|d\| \le B` almost everywhere on $`(a, b)`, is bounded by $`\|c\| + \int B`. -/
 theorem norm_le_of_forall_eq_add_integral {d : ℝ → E} {B : ℝ → ℝ} {g : C(Icc a b, E)}
     (ht₀ : t₀ ∈ Icc a b) (hdi : IntegrableOn d (Ioo a b) μ) (hBi : IntegrableOn B (Ioo a b) μ)
     (hdB : ∀ᵐ t ∂μ.restrict (Ioo a b), ‖d t‖ ≤ B t)
@@ -391,9 +410,10 @@ theorem norm_le_of_forall_eq_add_integral {d : ℝ → E} {B : ℝ → ℝ} {g :
   exact (norm_add_le _ _).trans
     (add_le_add le_rfl ((norm_integral_le_setIntegral_norm hdi ht₀ t.property).trans hB))
 
-/-- **Arzelà–Ascoli for primitives.** A family of primitives `T v = c + ∫_{t₀}^· d v ∂μ` on
-`[a, b]`, based at a point `t₀` of `[a, b]`, whose integrands are dominated almost everywhere on
-`(a, b)` by a fixed integrable function `B` has relatively compact range. -/
+/-- *Arzelà–Ascoli for primitives.* A family of primitives
+$`T(v) = c + \int_{t_0}^{\cdot} d(v)\,d\mu` on $`[a, b]`, based at a point {lean}`t₀` of $`[a, b]`,
+whose integrands are dominated almost everywhere on $`(a, b)` by a fixed integrable function
+{lean}`B` has relatively compact range. -/
 theorem isCompact_closure_range_of_forall_eq_add_integral [ProperSpace E] {d : X → ℝ → E}
     {B : ℝ → ℝ} {T : X → C(Icc a b, E)} (ht₀ : t₀ ∈ Icc a b)
     (hdi : ∀ v, IntegrableOn (d v) (Ioo a b) μ) (hBi : IntegrableOn B (Ioo a b) μ)
@@ -423,9 +443,9 @@ theorem isCompact_closure_range_of_forall_eq_add_integral [ProperSpace E] {d : X
 
 end Family
 
-/-- The primitive `x ↦ ∫ t in a..x, f t` of a `C^k` function `f` on `ℝ` is `C^(k+1)`. When `E` is
-complete its derivative is `f` (`Continuous.deriv_integral`); otherwise the primitive is the
-constant `0`. -/
+/-- The primitive {lean}`fun x ↦ ∫ t in a..x, f t` of a $`C^k` function {lean}`f` on $`\mathbb{R}`
+is $`C^{k+1}`. When {lean}`E` is complete its derivative is {lean}`f`
+({name}`Continuous.deriv_integral`); otherwise the primitive is the constant $`0`. -/
 theorem _root_.ContDiff.contDiff_add_one_integral {k : ℕ∞} (hf : ContDiff ℝ k f) (a : ℝ) :
     ContDiff ℝ (k + 1) (fun x ↦ ∫ t in a..x, f t) := by
   by_cases hE : CompleteSpace E
@@ -439,7 +459,7 @@ variable [CompleteSpace E]
 
 /-- A continuous integrand on a closed interval has a globally continuous primitive
 whose derivative agrees with the integrand throughout that interval, including its endpoints.
-The primitive increments are the oriented integrals between points of the interval. For `b < a`
+The primitive increments are the oriented integrals between points of the interval. For $`b < a`
 the interval is empty and the statement is vacuous. -/
 theorem exists_continuous_primitive_Icc (hf : ContinuousOn f (Icc a b)) :
     ∃ F : ℝ → E, Continuous F ∧ (∀ x ∈ Icc a b, HasDerivAt F (f x) x) ∧
@@ -461,9 +481,10 @@ theorem exists_continuous_primitive_Icc (hf : ContinuousOn f (Icc a b)) :
       _ = _ := _root_.intervalIntegral.integral_congr (hgf.mono (uIcc_subset_Icc hx hy))
 
 omit [CompleteSpace E] in
-/-- **Integration by parts against a primitive.** For `a ≤ b`, `f` integrable on `[a, b]` and a
-`C¹` scalar function `φ : ℝ → 𝕜` (`[RCLike 𝕜]`),
-`∫ t in a..b, φ' t • ∫ s in a..t, f s = φ b • ∫ s in a..b, f s - ∫ t in a..b, φ t • f t`. -/
+/-- *Integration by parts against a primitive.* For $`a \le b`, {lean}`f` integrable on $`[a, b]`
+and a $`C^1` scalar function $`\varphi : \mathbb{R} \to \mathbb{k}` ({lean}`[RCLike 𝕜]`),
+$`\int_a^b \varphi'(t) \cdot \int_a^t f(s)\,ds\,dt = \varphi(b) \cdot \int_a^b f(s)\,ds - \int_a^b \varphi(t) \cdot f(t)\,dt`.
+-/
 theorem integral_deriv_smul_primitive_eq_sub_of_le {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E]
     [IsScalarTower ℝ 𝕜 E] {φ : ℝ → 𝕜} (hab : a ≤ b)
     (hφ : ContDiff ℝ 1 φ) (hf : IntervalIntegrable f volume a b) :
@@ -625,9 +646,9 @@ end intervalIntegral
 
 end TauCeti
 
-/-- An interval integral `s ↦ ∫ r in s..b, f r` with variable lower limit is continuous on
-`[a, b]` when `f` is integrable on `[a, b]`. This is the `Icc` form of Mathlib's
-`intervalIntegral.continuousOn_primitive_interval_left`. -/
+/-- An interval integral {lean}`fun s ↦ ∫ r in s..b, f r` with variable lower limit is continuous on
+$`[a, b]` when {lean}`f` is integrable on $`[a, b]`. This is the {name}`Icc` form of Mathlib's
+{name}`intervalIntegral.continuousOn_primitive_interval_left`. -/
 theorem MeasureTheory.IntegrableOn.continuousOn_intervalIntegral_left
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : ℝ → F} {a b : ℝ} (hf : IntegrableOn f (Icc a b)) :
@@ -637,7 +658,8 @@ theorem MeasureTheory.IntegrableOn.continuousOn_intervalIntegral_left
     exact intervalIntegral.continuousOn_primitive_interval_left hf
   · simp [Icc_eq_empty_of_lt hab]
 
-/-- The primitive `z ↦ ∫ s in a..z, f s` of a continuous function is `C¹`, with derivative `f`. -/
+/-- The primitive {lean}`fun z ↦ ∫ s in a..z, f s` of a continuous function is $`C^1`, with
+derivative {lean}`f`. -/
 theorem Continuous.contDiff_one_primitive {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {f : ℝ → E} (hf : Continuous f) (a : ℝ) :
     ContDiff ℝ 1 fun z ↦ ∫ s in a..z, f s :=
@@ -645,8 +667,8 @@ theorem Continuous.contDiff_one_primitive {E : Type*} [NormedAddCommGroup E] [No
     ⟨fun y ↦ (hf.integral_hasStrictDerivAt a y).hasDerivAt.differentiableAt,
       by rw [funext (hf.deriv_integral _ a)]; exact hf⟩
 
-/-- A continuous function supported inside `Ioo a b` with integral zero has a primitive
-whose support is also inside `Ioo a b`. -/
+/-- A continuous function supported inside {lean}`Ioo a b` with integral zero has a primitive
+whose support is also inside {lean}`Ioo a b`. -/
 theorem Continuous.exists_hasDerivAt_of_integral_eq_zero
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {a b : ℝ} {φ : ℝ → F} (hφc : Continuous φ) (hφs : tsupport φ ⊆ Ioo a b)
@@ -683,7 +705,7 @@ theorem Continuous.exists_hasDerivAt_of_integral_eq_zero
     (fun t ht ↦ ⟨not_lt.mp fun h ↦ ht (hleft t h), not_lt.mp fun h ↦ ht (hright t h)⟩) isClosed_Icc
   exact ⟨ψ, hderiv, hsupp.trans (Icc_subset_Ioo (lt_add_of_pos_right a hεa) (sub_lt_self b hεb))⟩
 
-/-- A mean-zero `C^n` function supported inside an open interval has a `C^(n + 1)` primitive
+/-- A mean-zero $`C^n` function supported inside an open interval has a $`C^{n + 1}` primitive
 supported inside that interval. This includes continuous and smooth functions. -/
 theorem ContDiff.exists_contDiff_deriv_eq_of_integral_eq_zero
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]

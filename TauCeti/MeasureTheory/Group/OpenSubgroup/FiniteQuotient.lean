@@ -10,27 +10,30 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.MeasureTheory.Group.OpenSubgroup.Basic
 import TauCeti.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over an open subgroup of functions factoring through a finite quotient
 
-Let `H` be an open additive subgroup of a topological additive group `G` with a left-invariant
-Borel measure `μ`, and let `π : H →+ R` be a surjective, locally constant homomorphism onto a finite
-group `R`, such as the reduction `O → O / ϖ O` of the ring of integers of a non-archimedean local
-field. The translates of the kernel of `π` partition `H` into `#R` pieces of equal measure, so
-integrating over `H` a function that factors through `π` is averaging over `R`, provided
-`μ H < ∞`:
+Let $`H` be an open additive subgroup of a topological additive group $`G` with a left-invariant
+Borel measure $`\mu`, and let $`\pi` from $`H` to $`R` be a surjective, locally constant
+homomorphism onto a finite group $`R`, such as the reduction $`O \to O / \varpi O` of the ring of
+integers of a non-archimedean local field. The translates of the kernel of $`\pi` partition $`H`
+into $`\#R` pieces of equal measure, so integrating over $`H` a function that factors through $`\pi`
+is averaging over $`R`, provided $`\mu H < \infty`:
 
-* `MeasureTheory.card_smul_setIntegral_eq_measureReal_smul_sum`: if `μ H < ∞` and
-  `f x = Φ (π x)` on `H`, for `f` valued in a real Banach space, then
-  `#R • ∫ x in H, f x ∂μ = μ.real H • ∑ r, Φ r`.
+* {forward}`MeasureTheory.card_smul_setIntegral_eq_measureReal_smul_sum`: if $`\mu H < \infty` and
+  $`f(x) = \Phi(\pi(x))` on $`H`, for $`f` valued in a real Banach space, then
+  $`\#R \cdot \int_{x \in H} f(x)\,d\mu = \mu(H) \cdot \sum_{r} \Phi(r)`.
 
-This is how integrals over the integers of a local field of functions of level `ϖ`, such as
+This is how integrals over the integers of a local field of functions of level $`\varpi`, such as
 the local Gauss sums of tamely ramified characters, reduce to finite sums over the residue ring.
 The proof uses that a set integral over a subgroup is invariant under translation by an element
-of the subgroup (`MeasureTheory.setIntegral_add_left_eq_self_of_mem`), and that a function
+of the subgroup ({name}`MeasureTheory.setIntegral_add_left_eq_self_of_mem`), and that a function
 factoring on an open set of finite measure through a locally constant map to a finite type is
-integrable there (`MeasureTheory.integrableOn_of_eq_comp`).
+integrable there ({name}`MeasureTheory.integrableOn_of_eq_comp`).
 -/
 
 public section
@@ -42,12 +45,13 @@ open Finset
 variable {G R E S : Type*} [MeasurableSpace G] {μ : Measure G} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [AddGroup G] [SetLike S G] [AddSubgroupClass S G] {H : S}
 
-/-- **Integrating a function that factors through a finite quotient of an open subgroup.** Let
-`π : H →+ R` be a surjective, locally constant homomorphism from an open subgroup `H` of `G`
-onto a finite group `R`, and `μ` a left-invariant Borel measure with `μ H < ∞`. If `f`, valued in a
-real Banach space, satisfies `f x = Φ (π x)` for every `x ∈ H`, then
-`#R • ∫ x in H, f x ∂μ = μ.real H • ∑ r, Φ r`: the measure `μ` restricted to `H`
-distributes its mass evenly over the fibres of `π`. -/
+/-- *Integrating a function that factors through a finite quotient of an open subgroup.* Let
+{lean}`π : H →+ R` be a surjective, locally constant homomorphism from an open subgroup {lean}`H` of
+{lean}`G` onto a finite group {lean}`R`, and {lean}`μ` a left-invariant Borel measure with
+$`\mu H < \infty`. If {lean}`f`, valued in a real Banach space, satisfies $`f(x) = \Phi(\pi(x))` for
+every $`x \in H`, then $`\#R \cdot \int_{x \in H} f(x)\,d\mu = \mu(H) \cdot \sum_{r} \Phi(r)`: the
+measure {lean}`μ` restricted to {lean}`H` distributes its mass evenly over the fibres of {lean}`π`.
+-/
 theorem card_smul_setIntegral_eq_measureReal_smul_sum [TopologicalSpace G]
     [ContinuousAdd G] [BorelSpace G] [μ.IsAddLeftInvariant] [AddGroup R] [Fintype R]
     [CompleteSpace E] (hH : IsOpen (H : Set G)) (hμH : μ H ≠ ⊤) {π : H →+ R}

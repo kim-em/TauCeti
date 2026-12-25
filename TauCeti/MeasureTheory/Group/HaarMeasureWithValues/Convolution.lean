@@ -8,63 +8,69 @@ module
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Fubini
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Module
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution against a Haar measure with values in a ring
 
-Let `G` be a Hausdorff topological group, `A` a commutative semiring and `μ` an `A`-valued Haar
-measure on `G` (`TauCeti.HaarMeasureWithValues A G`). The convolution of two locally constant
-functions `f₁ f₂ : G → A` with compact support is
-`(f₁ ⋆ f₂)(x) = ∫ f₁(y) f₂(y⁻¹x) dμ(y)` (`TauCeti.HaarMeasureWithValues.convolution`).
-It is again locally constant with compact support, being the integral in the second variable of
-the kernel `(x, y) ↦ f₁(y) f₂(y⁻¹x)` on `G × G`
-(`TauCeti.HaarMeasureWithValues.convolutionKernel`). Convolution is `A`-bilinear and associative,
-so `C_c^∞(G, A)` with convolution is an associative non-unital `A`-algebra, the **Hecke algebra**
-`TauCeti.HeckeAlgebra μ` of `G` with respect to `μ`. For a locally profinite group this is the
-Hecke algebra `H(G, A)` of the representation theory of `G`; the coefficient ring is arbitrary,
-for instance `ℤ[1/p]` for a `p`-adic group.
+Let $`G` be a Hausdorff topological group, $`A` a commutative semiring and $`\mu` an $`A`-valued
+Haar measure on $`G` ({name}`TauCeti.HaarMeasureWithValues` with $`A` and $`G`). The convolution of
+two locally constant functions $`f_1 f_2 : G \to A` with compact support is
+$`(f_1 \star f_2)(x) = \int f_1(y) f_2(y^{-1}x) \, d\mu(y)`
+({forward}`TauCeti.HaarMeasureWithValues.convolution`). It is again locally constant with compact
+support, being the integral in the second variable of the kernel
+$`(x, y) \mapsto f_1(y) f_2(y^{-1}x)` on $`G \times G`
+({forward}`TauCeti.HaarMeasureWithValues.convolutionKernel`). Convolution is $`A`-bilinear and
+associative, so $`C_c^{\infty}(G, A)` with convolution is an associative non-unital $`A`-algebra,
+the *Hecke algebra* {forward_lean}`TauCeti.HeckeAlgebra μ` of $`G` with respect to $`\mu`. For a
+locally profinite group this is the Hecke algebra $`H(G, A)` of the representation theory of $`G`;
+the coefficient ring is arbitrary, for instance $`\mathbb{Z}[1/p]` for a $`p`-adic group.
 
 ## Main definitions
 
-* `TauCeti.HaarMeasureWithValues.convolution μ`: the `A`-bilinear convolution on `C_c^∞(G, A)`.
-* `TauCeti.HeckeAlgebra μ`: `C_c^∞(G, A)` with convolution as multiplication, a non-unital
-  semiring (a non-unital ring when `A` is a ring) and an `A`-module with
-  `IsScalarTower` and `SMulCommClass`, that is, a non-unital `A`-algebra.
+* {forward_lean}`TauCeti.HaarMeasureWithValues.convolution μ`: the $`A`-bilinear convolution on
+  $`C_c^{\infty}(G, A)`.
+* {forward_lean}`TauCeti.HeckeAlgebra μ`: $`C_c^{\infty}(G, A)` with convolution as multiplication,
+  a non-unital semiring (a non-unital ring when $`A` is a ring) and an $`A`-module with
+  {name}`IsScalarTower` and {name}`SMulCommClass`, that is, a non-unital $`A`-algebra.
 
 ## Main results
 
-* `TauCeti.HaarMeasureWithValues.integral_compactlySupportedRep`: the integral is invariant under
-  left translation.
-* `TauCeti.HaarMeasureWithValues.integral_rightTranslation`: integrating against the right
-  translate `(g • μ)(K) = μ(K g)` is integrating `x ↦ f(x g⁻¹)` against `μ`.
-* `TauCeti.HaarMeasureWithValues.convolution_assoc`: convolution is associative.
-* `TauCeti.HaarMeasureWithValues.convolution_smul_measure`: `f₁ ⋆_{cμ} f₂ = c (f₁ ⋆_μ f₂)`.
-* `TauCeti.HaarMeasureWithValues.support_convolution_subset`:
-  `supp (f₁ ⋆ f₂) ⊆ supp f₁ · supp f₂`.
-* `TauCeti.HaarMeasureWithValues.convolution_compactlySupportedRep_left`,
-  `TauCeti.HaarMeasureWithValues.convolution_compactlySupportedRep_right`: convolution commutes
-  with left translation of the first factor and with right translation of the second. In
-  particular, if `f₁` is invariant under left translation by a subgroup then so is `f₁ ⋆ f₂`, and
-  if `f₂` is invariant under right translation then so is `f₁ ⋆ f₂`.
-* `TauCeti.HaarMeasureWithValues.convolution_compactOpenIndicator_self`: `1_U ⋆ 1_U = μ(U) • 1_U`
-  for a compact open subgroup `U`.
-* `TauCeti.HaarMeasureWithValues.convolution_apply_of_discrete`: on a finite discrete group,
-  `(f₁ ⋆ f₂)(x) = μ({1}) • ∑_y f₁(y) f₂(y⁻¹x)`.
+* {forward}`TauCeti.HaarMeasureWithValues.integral_compactlySupportedRep`: the integral is invariant
+  under left translation.
+* {forward}`TauCeti.HaarMeasureWithValues.integral_rightTranslation`: integrating against the right
+  translate $`(g \cdot \mu)(K) = \mu(K g)` is integrating $`x \mapsto f(x g^{-1})` against $`\mu`.
+* {forward}`TauCeti.HaarMeasureWithValues.convolution_assoc`: convolution is associative.
+* {forward}`TauCeti.HaarMeasureWithValues.convolution_smul_measure`:
+  $`f_1 \star_{c\mu} f_2 = c (f_1 \star_\mu f_2)`.
+* {forward}`TauCeti.HaarMeasureWithValues.support_convolution_subset`:
+  $`\operatorname{supp}(f_1 \star f_2) \subseteq \operatorname{supp}(f_1) \cdot \operatorname{supp}(f_2)`.
+* {forward}`TauCeti.HaarMeasureWithValues.convolution_compactlySupportedRep_left`,
+  {forward}`TauCeti.HaarMeasureWithValues.convolution_compactlySupportedRep_right`: convolution
+  commutes with left translation of the first factor and with right translation of the second. In
+  particular, if $`f_1` is invariant under left translation by a subgroup then so is
+  $`f_1 \star f_2`, and if $`f_2` is invariant under right translation then so is $`f_1 \star f_2`.
+* {forward}`TauCeti.HaarMeasureWithValues.convolution_compactOpenIndicator_self`:
+  $`1_U \star 1_U = \mu(U) \bullet 1_U` for a compact open subgroup $`U`.
+* {forward}`TauCeti.HaarMeasureWithValues.convolution_apply_of_discrete`: on a finite discrete
+  group, $`(f_1 \star f_2)(x) = \mu(\{1\}) \bullet \sum_y f_1(y) f_2(y^{-1}x)`.
 
 ## Implementation notes
 
-Associativity is Fubini's theorem
-(`TauCeti.HaarMeasureWithValues.integral_integralRight`,
-`TauCeti.HaarMeasureWithValues.integral_integralLeft`) for
-`(y, z) ↦ f₁(z) f₂(z⁻¹y) f₃(y⁻¹x)`, together with the invariance of the integral under left
-translation. The Hecke algebra is a one-field structure around `C_c^∞(G, A)`, so that the
-multiplication, which depends on `μ`, is not an instance on `C_c^∞(G, A)` itself.
+Associativity is Fubini's theorem ({name}`TauCeti.HaarMeasureWithValues.integral_integralRight`,
+{name}`TauCeti.HaarMeasureWithValues.integral_integralLeft`) for
+$`(y, z) \mapsto f_1(z) f_2(z^{-1}y) f_3(y^{-1}x)`, together with the invariance of the integral
+under left translation. The Hecke algebra is a one-field structure around $`C_c^{\infty}(G, A)`, so
+that the multiplication, which depends on $`\mu`, is not an instance on $`C_c^{\infty}(G, A)`
+itself.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §2.1, Definition 7 and Proposition 5, pp. 11–12.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §4.1, pp. 33–34.
 -/
 
@@ -86,7 +92,7 @@ section Invariance
 variable [ContinuousConstSMul G G] [T2Space G] [AddCommMonoid M] [Module A M]
   (μ : HaarMeasureWithValues A G)
 
-/-- **Left invariance of the integral**: `∫ f(g⁻¹y) dμ(y) = ∫ f dμ`. -/
+/-- *Left invariance of the integral*: $`\int f(g^{-1}y) \, d\mu(y) = \int f \, d\mu`. -/
 @[simp]
 theorem integral_compactlySupportedRep (g : G) (f : compactlySupported A G M) :
     μ.integral (compactlySupportedRep A G G M g f) = μ.integral f := by
@@ -103,8 +109,8 @@ variable [SeparatelyContinuousMul G] [T2Space G] [AddCommMonoid M] [Module A M]
   (μ : HaarMeasureWithValues A G)
 
 open MulOpposite in
-/-- **Integrating against a right translate.** For the right translate `(g • μ)(K) = μ(K g)`,
-`∫ f d(g • μ) = ∫ f(x g⁻¹) dμ(x)`. -/
+/-- *Integrating against a right translate.* For the right translate $`(g \cdot \mu)(K) = \mu(K g)`,
+$`\int f \, d(g \cdot \mu) = \int f(x g^{-1}) \, d\mu(x)`. -/
 theorem integral_rightTranslation (g : G) (f : compactlySupported A G M) :
     (rightTranslation A A G g μ).integral f =
       μ.integral (compactlySupportedRep A Gᵐᵒᵖ G M (op g) f) := by
@@ -122,10 +128,11 @@ section Convolution
 
 variable [IsTopologicalGroup G] [T2Space G]
 
-/-- The **convolution kernel** `(x, y) ↦ f₁(y) f₂(y⁻¹x)` of two locally constant functions with
-compact support, a locally constant function on `G × G` with compact support: its support lies in
-the image of `supp f₁ × supp f₂` under `(y, z) ↦ (yz, y)`. Integrating it in the second variable
-gives the convolution `f₁ ⋆ f₂`. -/
+/-- The *convolution kernel* $`(x, y) \mapsto f_1(y) f_2(y^{-1}x)` of two locally constant functions
+with compact support, a locally constant function on $`G \times G` with compact support: its support
+lies in the image of $`\operatorname{supp}(f_1) \times \operatorname{supp}(f_2)` under
+$`(y, z) \mapsto (yz, y)`. Integrating it in the second variable gives the convolution
+$`f_1 \star f_2`. -/
 noncomputable def convolutionKernel (f₁ f₂ : compactlySupported A G A) :
     compactlySupported A (G × G) A :=
   ⟨(f₁ : LocallyConstant G A).comap ContinuousMap.snd *
@@ -139,7 +146,8 @@ noncomputable def convolutionKernel (f₁ f₂ : compactlySupported A G A) :
       simp⟩
 
 omit [T2Space G] in
-/-- The convolution kernel of `f₁` and `f₂` takes the value `f₁(y) f₂(y⁻¹x)` at `(x, y)`. -/
+/-- The convolution kernel of {lean}`f₁` and {lean}`f₂` takes the value $`f_1(y) f_2(y^{-1}x)` at
+$`(x, y)`. -/
 @[simp]
 theorem convolutionKernel_apply (f₁ f₂ : compactlySupported A G A) (p : G × G) :
     (convolutionKernel f₁ f₂ : LocallyConstant (G × G) A) p =
@@ -148,10 +156,10 @@ theorem convolutionKernel_apply (f₁ f₂ : compactlySupported A G A) (p : G ×
 
 variable (μ : HaarMeasureWithValues A G)
 
-/-- **Convolution** of locally constant functions with compact support against an `A`-valued Haar
-measure: `(f₁ ⋆ f₂)(x) = ∫ f₁(y) f₂(y⁻¹x) dμ(y)`
-(`TauCeti.HaarMeasureWithValues.convolution_apply`), an `A`-bilinear map
-`C_c^∞(G, A) → C_c^∞(G, A) → C_c^∞(G, A)`. -/
+/-- *Convolution* of locally constant functions with compact support against an {lean}`A`-valued
+Haar measure: $`(f_1 \star f_2)(x) = \int f_1(y) f_2(y^{-1}x) \, d\mu(y)`
+({forward}`TauCeti.HaarMeasureWithValues.convolution_apply`), an {lean}`A`-bilinear map
+$`C_c^{\infty}(G, A) \to C_c^{\infty}(G, A) \to C_c^{\infty}(G, A)`. -/
 noncomputable def convolution :
     compactlySupported A G A →ₗ[A] compactlySupported A G A →ₗ[A] compactlySupported A G A :=
   LinearMap.mk₂ A (fun f₁ f₂ ↦ integralRight A μ (convolutionKernel f₁ f₂))
@@ -181,8 +189,8 @@ theorem convolution_eq_integralRight (f₁ f₂ : compactlySupported A G A) :
     μ.convolution f₁ f₂ = integralRight A μ (convolutionKernel f₁ f₂) :=
   (rfl)
 
-/-- The value of a convolution: `(f₁ ⋆ f₂)(x) = ∫ f₁(y) f₂(y⁻¹x) dμ(y)`, the integral of the slice
-`y ↦ f₁(y) f₂(y⁻¹x)` of the convolution kernel. -/
+/-- The value of a convolution: $`(f_1 \star f_2)(x) = \int f_1(y) f_2(y^{-1}x) \, d\mu(y)`, the
+integral of the slice $`y \mapsto f_1(y) f_2(y^{-1}x)` of the convolution kernel. -/
 theorem convolution_apply (f₁ f₂ : compactlySupported A G A) (x : G) :
     (μ.convolution f₁ f₂ : LocallyConstant G A) x =
       μ.integral (compactlySupported.sliceRight A A x (convolutionKernel f₁ f₂)) := by
@@ -195,14 +203,16 @@ theorem convolution_zero_measure (f₁ f₂ : compactlySupported A G A) :
   ext x
   simp [convolution_apply]
 
-/-- **Convolution against a rescaled measure**: `f₁ ⋆_{cμ} f₂ = c (f₁ ⋆_μ f₂)`. -/
+/-- *Convolution against a rescaled measure*: $`f_1 \star_{c\mu} f_2 = c (f_1 \star_\mu f_2)`. -/
 @[simp]
 theorem convolution_smul_measure (c : A) (f₁ f₂ : compactlySupported A G A) :
     (c • μ).convolution f₁ f₂ = c • μ.convolution f₁ f₂ := by
   ext x
   simp [convolution_apply]
 
-/-- **Support of a convolution**: `supp (f₁ ⋆ f₂) ⊆ supp f₁ · supp f₂`. -/
+/-- *Support of a convolution*:
+$`\operatorname{supp}(f_1 \star f_2) \subseteq \operatorname{supp}(f_1) \cdot \operatorname{supp}(f_2)`.
+-/
 theorem support_convolution_subset (f₁ f₂ : compactlySupported A G A) :
     support (μ.convolution f₁ f₂ : LocallyConstant G A) ⊆
       support (f₁ : LocallyConstant G A) * support (f₂ : LocallyConstant G A) := by
@@ -217,8 +227,8 @@ theorem support_convolution_subset (f₁ f₂ : compactlySupported A G A) :
     exact hx (by rw [h0, map_zero])
   exact ⟨y, left_ne_zero_of_mul hy, y⁻¹ * x, right_ne_zero_of_mul hy, mul_inv_cancel_left y x⟩
 
-/-- **Convolution commutes with left translation of the first factor**:
-`(g · f₁) ⋆ f₂ = g · (f₁ ⋆ f₂)`, where `(g · f)(x) = f(g⁻¹x)`. -/
+/-- *Convolution commutes with left translation of the first factor*:
+$`(g \cdot f_1) \star f_2 = g \cdot (f_1 \star f_2)`, where $`(g \cdot f)(x) = f(g^{-1}x)`. -/
 theorem convolution_compactlySupportedRep_left (g : G) (f₁ f₂ : compactlySupported A G A) :
     μ.convolution (compactlySupportedRep A G G A g f₁) f₂ =
       compactlySupportedRep A G G A g (μ.convolution f₁ f₂) := by
@@ -230,9 +240,9 @@ theorem convolution_compactlySupportedRep_left (g : G) (f₁ f₂ : compactlySup
   ext y
   simp [mul_assoc]
 
-/-- **Convolution commutes with right translation of the second factor**:
-`f₁ ⋆ (g · f₂) = g · (f₁ ⋆ f₂)` for `g : Gᵐᵒᵖ` acting by right translation,
-`(g · f)(x) = f(x · (unop g)⁻¹)`. -/
+/-- *Convolution commutes with right translation of the second factor*:
+$`f_1 \star (g \cdot f_2) = g \cdot (f_1 \star f_2)` for $`g : G^{mop}` acting by right translation,
+$`(g \cdot f)(x) = f(x \cdot \operatorname{unop}(g)^{-1})`. -/
 theorem convolution_compactlySupportedRep_right (g : Gᵐᵒᵖ) (f₁ f₂ : compactlySupported A G A) :
     μ.convolution f₁ (compactlySupportedRep A Gᵐᵒᵖ G A g f₂) =
       compactlySupportedRep A Gᵐᵒᵖ G A g (μ.convolution f₁ f₂) := by
@@ -242,8 +252,8 @@ theorem convolution_compactlySupportedRep_right (g : Gᵐᵒᵖ) (f₁ f₂ : co
   ext y
   simp [mul_assoc]
 
-/-- The integrand `(y, z) ↦ f₁(z) f₂(z⁻¹y) f₃(y⁻¹x)` comparing the two bracketings of a triple
-convolution at `x`. -/
+/-- The integrand $`(y, z) \mapsto f_1(z) f_2(z^{-1}y) f_3(y^{-1}x)` comparing the two bracketings
+of a triple convolution at {lean}`x`. -/
 private noncomputable def assocKernel (f₁ f₂ f₃ : compactlySupported A G A) (x : G) :
     compactlySupported A (G × G) A :=
   ⟨(convolutionKernel f₁ f₂ : LocallyConstant (G × G) A) *
@@ -259,8 +269,8 @@ private theorem assocKernel_apply (f₁ f₂ f₃ : compactlySupported A G A) (x
         (f₃ : LocallyConstant G A) (p.1⁻¹ * x) :=
   (rfl)
 
-/-- Integrating the triple integrand in its second variable gives the slice at `x` of the kernel
-of `(f₁ ⋆ f₂) ⋆ f₃`. -/
+/-- Integrating the triple integrand in its second variable gives the slice at {lean}`x` of the
+kernel of $`(f_1 \star f_2) \star f_3`. -/
 private theorem integralRight_assocKernel (f₁ f₂ f₃ : compactlySupported A G A) (x : G) :
     integralRight A μ (assocKernel f₁ f₂ f₃ x) =
       compactlySupported.sliceRight A A x (convolutionKernel (μ.convolution f₁ f₂) f₃) := by
@@ -271,8 +281,8 @@ private theorem integralRight_assocKernel (f₁ f₂ f₃ : compactlySupported A
   ext z
   simp [assocKernel_apply, mul_comm]
 
-/-- Integrating the triple integrand in its first variable gives the slice at `x` of the kernel
-of `f₁ ⋆ (f₂ ⋆ f₃)`; this uses left invariance of `μ`. -/
+/-- Integrating the triple integrand in its first variable gives the slice at {lean}`x` of the
+kernel of $`f_1 \star (f_2 \star f_3)`; this uses left invariance of {lean}`μ`. -/
 private theorem integralLeft_assocKernel (f₁ f₂ f₃ : compactlySupported A G A) (x : G) :
     integralLeft A μ (assocKernel f₁ f₂ f₃ x) =
       compactlySupported.sliceRight A A x (convolutionKernel f₁ (μ.convolution f₂ f₃)) := by
@@ -286,14 +296,14 @@ private theorem integralLeft_assocKernel (f₁ f₂ f₃ : compactlySupported A 
   ext y
   simp [assocKernel_apply, mul_assoc]
 
-/-- **Convolution is associative**: `(f₁ ⋆ f₂) ⋆ f₃ = f₁ ⋆ (f₂ ⋆ f₃)`. -/
+/-- *Convolution is associative*: $`(f_1 \star f_2) \star f_3 = f_1 \star (f_2 \star f_3)`. -/
 theorem convolution_assoc (f₁ f₂ f₃ : compactlySupported A G A) :
     μ.convolution (μ.convolution f₁ f₂) f₃ = μ.convolution f₁ (μ.convolution f₂ f₃) := by
   ext x
   rw [convolution_apply, convolution_apply, ← integralRight_assocKernel,
     ← integralLeft_assocKernel, integral_integralRight, integral_integralLeft]
 
-/-- For a compact open subgroup `U`, `1_U ⋆ 1_U = μ(U) • 1_U`. -/
+/-- For a compact open subgroup {lean}`U`, $`1_U \star 1_U = \mu(U) \bullet 1_U`. -/
 theorem convolution_compactOpenIndicator_self (U : OpenSubgroup G) (hU : IsCompact (U : Set G)) :
     μ.convolution ⟨compactOpenIndicator (U.toCompactOpens hU) 1,
         compactOpenIndicator_mem_compactlySupported _ 1⟩
@@ -328,8 +338,9 @@ theorem convolution_compactOpenIndicator_self (U : OpenSubgroup G) (hU : IsCompa
     rw [h0, map_zero, compactOpenIndicator_of_notMem (mt OpenSubgroup.mem_toCompactOpens.1 hx),
       smul_zero]
 
-/-- **Finite discrete groups.** On a finite discrete group, convolution is the group-algebra
-product scaled by the volume of a point: `(f₁ ⋆ f₂)(x) = μ({1}) • ∑_y f₁(y) f₂(y⁻¹x)`. -/
+/-- *Finite discrete groups.* On a finite discrete group, convolution is the group-algebra product
+scaled by the volume of a point:
+$`(f_1 \star f_2)(x) = \mu(\{1\}) \bullet \sum_y f_1(y) f_2(y^{-1}x)`. -/
 theorem convolution_apply_of_discrete [DiscreteTopology G] [Fintype G]
     (f₁ f₂ : compactlySupported A G A) (x : G) :
     (μ.convolution f₁ f₂ : LocallyConstant G A) x =
@@ -346,12 +357,13 @@ end HaarMeasureWithValues
 variable {A G : Type*} [CommSemiring A] [Group G] [TopologicalSpace G]
   [ContinuousConstSMul G G]
 
-/-- The **Hecke algebra** of `G` with respect to an `A`-valued Haar measure `μ`: the locally
-constant functions `G → A` with compact support, with convolution against `μ` as multiplication
-(`TauCeti.HeckeAlgebra.toCompactlySupported_mul`). When `G` is a Hausdorff topological group it
-is a non-unital semiring and an `A`-module with `IsScalarTower` and `SMulCommClass`, that is, a
-non-unital `A`-algebra, and a non-unital ring when `A` is a ring. Its underlying `A`-module is
-`C_c^∞(G, A)`, through `TauCeti.HeckeAlgebra.linearEquiv`. -/
+/-- The *Hecke algebra* of {lean}`G` with respect to an {lean}`A`-valued Haar measure {lean}`μ`: the
+locally constant functions $`G \to A` with compact support, with convolution against {lean}`μ` as
+multiplication ({forward}`TauCeti.HeckeAlgebra.toCompactlySupported_mul`). When {lean}`G` is a
+Hausdorff topological group it is a non-unital semiring and an {lean}`A`-module with
+{name}`IsScalarTower` and {name}`SMulCommClass`, that is, a non-unital {lean}`A`-algebra, and a
+non-unital ring when {lean}`A` is a ring. Its underlying {lean}`A`-module is $`C_c^{\infty}(G, A)`,
+through {forward}`TauCeti.HeckeAlgebra.linearEquiv`. -/
 @[ext]
 structure HeckeAlgebra (μ : HaarMeasureWithValues A G) where
   /-- A locally constant function with compact support, as an element of the Hecke algebra. -/
@@ -412,7 +424,7 @@ instance : Module A (HeckeAlgebra μ) :=
   (toCompactlySupported_injective μ).module A
     ⟨⟨toCompactlySupported, rfl⟩, fun _ _ ↦ rfl⟩ fun _ _ ↦ rfl
 
-/-- The identification of the Hecke algebra with `C_c^∞(G, A)` as an `A`-module. -/
+/-- The identification of the Hecke algebra with $`C_c^{\infty}(G, A)` as an {lean}`A`-module. -/
 def linearEquiv : HeckeAlgebra μ ≃ₗ[A] LocallyConstant.compactlySupported A G A where
   toFun := toCompactlySupported
   invFun := ofCompactlySupported
@@ -432,11 +444,11 @@ theorem linearEquiv_symm_apply (f : LocallyConstant.compactlySupported A G A) :
 
 variable [IsTopologicalGroup G] [T2Space G]
 
-/-- Multiplication in the Hecke algebra is convolution against `μ`. -/
+/-- Multiplication in the Hecke algebra is convolution against {lean}`μ`. -/
 noncomputable instance : Mul (HeckeAlgebra μ) where
   mul f₁ f₂ := ⟨μ.convolution f₁.toCompactlySupported f₂.toCompactlySupported⟩
 
-/-- Multiplication in the Hecke algebra is convolution against `μ`. -/
+/-- Multiplication in the Hecke algebra is convolution against {lean}`μ`. -/
 @[simp]
 theorem toCompactlySupported_mul (f₁ f₂ : HeckeAlgebra μ) :
     (f₁ * f₂).toCompactlySupported =

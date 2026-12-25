@@ -12,24 +12,28 @@ public import TauCeti.MeasureTheory.Group.OrbitCutoff.CosetMeasure
 import TauCeti.GroupTheory.DoubleCoset.Basic
 import TauCeti.Topology.Algebra.Group.DoubleCoset
 
+set_option doc.verso true
+
 /-!
 # Double coset volumes on a quotient
 
-For a closed subgroup `H` with left and right invariant Haar measure `ν` and a compact open
-subgroup `J`, the volume of `H g J` in `H \ G` is the Haar volume of `J` divided by the
-`ν`-volume of the stabilizer of `g J` in `H`. This is a quotient volume, not the volume of
-`H g J` in `G`. It gives a finite sum for the quotient integral of a bi-invariant function
+For a closed subgroup $`H` with left and right invariant Haar measure $`\nu` and a compact open
+subgroup $`J`, the volume of $`HgJ` in $`H \backslash G` is the Haar volume of $`J` divided by the
+$`\nu`-volume of the stabilizer of $`gJ` in $`H`. This is a quotient volume, not the volume of
+$`HgJ` in $`G`. It gives a finite sum for the quotient integral of a bi-invariant function
 supported on finitely many double cosets.
 
 ## References
 
-The inverse stabilizer orders in Benedict H. Gross,
-[*Algebraic modular forms* (1999)](https://doi.org/10.1007/BF02780173), are the finite-stabilizer
-antecedent of these weights.
-The discrete integration step is motivated by `New.Grading.exists_integral_eq_sum_over_cut`
-in `grh/src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1). Here the double coset
-volume comes directly from the unfolding of `Measure.cosetMeasure` on a single left coset.
+The inverse stabilizer orders in Benedict H. Gross, [_Algebraic modular forms_
+(1999)](https://doi.org/10.1007/BF02780173), are the finite-stabilizer antecedent of these weights.
+The discrete integration step is motivated by the source's lemma expressing the integral as a sum
+over a cut in [grh/src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean][IntegralAsCosetSum] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1). Here the double coset volume
+comes directly from the unfolding of
+{name (full := MeasureTheory.Measure.cosetMeasure)}`Measure.cosetMeasure` on a single left coset.
+
+[IntegralAsCosetSum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean
 -/
 
 public section
@@ -44,9 +48,9 @@ namespace MeasureTheory.Measure
 variable [TopologicalSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G]
 
-/-- For a closed subgroup `H` with Haar measure `ν` also right invariant, and a compact open
-subgroup `J`, the volume of `H g J` for the quotient measure is the Haar volume of `J` divided by
-the `ν`-volume of the stabilizer of the coset `g J` in `H`. -/
+/-- For a closed subgroup {lean}`H` with Haar measure {lean}`ν` also right invariant, and a compact
+open subgroup {lean}`J`, the volume of $`HgJ` for the quotient measure is the Haar volume of
+{lean}`J` divided by the {lean}`ν`-volume of the stabilizer of the coset $`gJ` in {lean}`H`. -/
 theorem cosetMeasure_doubleCoset (μ : Measure G) [μ.IsHaarMeasure]
     {H : Subgroup G} (hH : IsClosed (H : Set G)) (ν : Measure H)
     [ν.IsHaarMeasure] [ν.IsMulRightInvariant]
@@ -81,11 +85,11 @@ theorem cosetMeasure_doubleCoset (μ : Measure G) [μ.IsHaarMeasure]
     exact congrArg ν (transporter_preimage_mul_right g g ⟨a, ha⟩ ⟨k, hk⟩).symm
   · rw [indicator_of_notMem hx, transporter_eq_empty hx, measure_empty]
 
-/-- The full quotient integral over `H \ G` of a left `H`- and right `J`-invariant function
-vanishing outside the double cosets indexed by `T` is a sum over the chosen representatives.
-For compact open `J` and right invariant Haar measure on the closed subgroup `H`, each value is
-weighted by the Haar volume of `J` divided by the Haar volume of the representative's stabilizer
-in `H`. -/
+/-- The full quotient integral over $`H \backslash G` of a left {lean}`H`- and right
+{lean}`J`-invariant function vanishing outside the double cosets indexed by {lean}`T` is a sum over
+the chosen representatives. For compact open {lean}`J` and right invariant Haar measure on the
+closed subgroup {lean}`H`, each value is weighted by the Haar volume of {lean}`J` divided by the
+Haar volume of the representative's stabilizer in {lean}`H`. -/
 theorem integral_cosetMeasure_eq_sum_doubleCosets {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (μ : Measure G) [μ.IsHaarMeasure]
     {H : Subgroup G} (hH : IsClosed (H : Set G)) (ν : Measure H)

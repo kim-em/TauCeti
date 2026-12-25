@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 
+set_option doc.verso true
+
 /-!
 # The positive normal moment of sphere measure
 

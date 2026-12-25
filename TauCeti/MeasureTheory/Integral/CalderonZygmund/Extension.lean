@@ -8,19 +8,21 @@ module
 public import TauCeti.MeasureTheory.Integral.CalderonZygmund.StrongType
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 
-/-!
-# Calderón–Zygmund operators on the full `Lᵖ` space
+set_option doc.verso true
 
-The strong-type estimates for a Calderón–Zygmund operator initially act on `L² ∩ Lᵖ`.
-Finite-measure simple functions are dense in `Lᵖ` for `p < ∞`, so these estimates determine a
-bounded linear operator on all of `Lᵖ`. The extension agrees almost everywhere with the original
-operator on the intersection. For `p > 2`, the cancellation hypothesis is applied to the adjoint.
+/-!
+# Calderón–Zygmund operators on the full $`L^p` space
+
+The strong-type estimates for a Calderón–Zygmund operator initially act on $`L^2 \cap L^p`.
+Finite-measure simple functions are dense in $`L^p` for $`p < \infty`, so these estimates determine
+a bounded linear operator on all of $`L^p`. The extension agrees almost everywhere with the original
+operator on the intersection. For $`p > 2`, the cancellation hypothesis is applied to the adjoint.
 
 ## References
 
-* A. P. Calderón and A. Zygmund, *On the existence of certain singular integrals*,
-  Acta Math. **88** (1952), 85–139.
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II, §2.
+* A. P. Calderón and A. Zygmund, _On the existence of certain singular integrals_,
+  Acta Math. *88* (1952), 85–139.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II, §2.
 -/
 
 public section
@@ -37,10 +39,10 @@ variable {ι : Type*} [Fintype ι] {H K : Type*}
   [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace K]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The full strong-type Calderón–Zygmund theorem.** An `L²`-bounded operator for which both
-it and its adjoint satisfy the cancellation estimate with finite constants extends to a bounded
-operator on `Lᵖ(ℝⁿ; H) → Lᵖ(ℝⁿ; K)` for every `1 < p < ∞`. On `L² ∩ Lᵖ`, the extended map agrees
-almost everywhere with the given operator. -/
+/-- *The full strong-type Calderón–Zygmund theorem.* An $`L^2`-bounded operator for which both it
+and its adjoint satisfy the cancellation estimate with finite constants extends to a bounded
+operator on $`L^p(\mathbb{R}^n; H) \to L^p(\mathbb{R}^n; K)` for every $`1 < p < \infty`. On
+$`L^2 \cap L^p`, the extended map agrees almost everywhere with the given operator. -/
 theorem exists_strongTypeExtension_of_setLIntegral_compl_closedBall_le
     (T : Lp H 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp K 2 (volume : Measure (ι → ℝ)))
     {B B' : ℝ≥0∞} (hB : B ≠ ∞) (hB' : B' ≠ ∞)

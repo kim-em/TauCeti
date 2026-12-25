@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete
 import TauCeti.GroupTheory.Coset.Normalizer
 
+set_option doc.verso true
+
 /-!
 # Unfolding Petersson pairings of Poincaré series
 
@@ -23,13 +25,13 @@ For classical Poincaré series of integrable functions, see:
 
 * H. Petersson, *Theorie der automorphen Formen beliebiger reeller Dimension und ihre
   Darstellung durch eine neue Art Poincaréscher Reihen*, Math. Ann. 103 (1930).
-* R. Godement, *Série de Poincaré et Spitzenformen*, Séminaire Henri Cartan 10 (1957–1958),
+* R. Godement, _Série de Poincaré et Spitzenformen_, Séminaire Henri Cartan 10 (1957–1958),
   exposé 10, §4, Théorèmes 5 and 5 bis.
 * G. Muić, *On a construction of certain classes of cuspidal automorphic forms via Poincaré
   series*, Math. Ann. 343 (2009), for the adelic setting.
 
-The formal source is `New.Filling.Fits.petersson_poincare` in `grh-lean`,
-`grh/src/New/Spanning/Unfolding/PoincareSeries.lean` at `72fead1`.
+The formal source is the source's Petersson–Poincaré lemma in the grh-lean project,
+the file grh/src/New/Spanning/Unfolding/PoincareSeries.lean at commit 72fead1.
 -/
 
 public section
@@ -45,11 +47,11 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Loca
   [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   (Γ : Subgroup G) [DiscreteTopology Γ] {μ : Measure G} [μ.IsHaarMeasure]
 
-/-- The Petersson pairing of two Poincaré series, with the second seed in the conjugate slot,
-is the sum of the correlation integrals on the full group. Absolute integrability of the
-translated products with respect to Haar times counting measure gives unconditional convergence
-of the series of integrals. The identity uses the usual `tsum` convention for nonsummable series;
-for convergent Poincaré series it gives their actual pairing. -/
+/-- The Petersson pairing of two Poincaré series, with the second seed in the conjugate slot, is the
+sum of the correlation integrals on the full group. Absolute integrability of the translated
+products with respect to Haar times counting measure gives unconditional convergence of the series
+of integrals. The identity uses the usual {name}`tsum` convention for nonsummable series; for
+convergent Poincaré series it gives their actual pairing. -/
 theorem hasSum_integral_mul_conj_translate {𝕜 : Type*} [RCLike 𝕜] {f g : G → 𝕜}
     (hfg : Integrable (fun p : G × Γ ↦ f p.1 * conj (g ((p.2 : G)⁻¹ * p.1))) (μ.prod count)) :
     HasSum (fun γ : Γ ↦ ∫ x, f x * conj (g ((γ : G)⁻¹ * x)) ∂μ)
@@ -86,9 +88,9 @@ variable {A B : Type*} [Group A] [Group B] [TopologicalSpace A] [TopologicalSpac
 
 open Classical in
 /-- For Poincaré series built from real-place functions supported on single finite-place cosets,
-the Petersson pairing after right translation by `k` is a sum of real-place amplitudes. A term
-survives precisely when the relative finite component belongs to `kJ`. Each surviving term is
-weighted by the volume of `J`. The convergence hypothesis is a bound on the sum of absolute
+the Petersson pairing after right translation by {lean}`k` is a sum of real-place amplitudes. A term
+survives precisely when the relative finite component belongs to $`kJ`. Each surviving term is
+weighted by the volume of {lean}`J`. The convergence hypothesis is a bound on the sum of absolute
 real-place overlaps, multiplied by that volume. -/
 theorem hasSum_integral_indicator_mul_conj_translate {𝕜 : Type*} [RCLike 𝕜]
     (Γ : Subgroup (A × B)) [DiscreteTopology Γ] (J : Subgroup B) (hJ : MeasurableSet (J : Set B))

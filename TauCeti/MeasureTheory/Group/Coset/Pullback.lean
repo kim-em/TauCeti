@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Measure.Prod
 public import TauCeti.GroupTheory.Coset.Pullback
 
+set_option doc.verso true
+
 /-!
 # Uniform integral bounds for translated level conditions
 
@@ -19,9 +21,11 @@ level's volume, even for a nonidentity summand. A majorant depending only on the
 can be integrated separately.
 
 This is the finite-volume step in the estimate of nonidentity terms in
-`New.Exchange.norm_poincare_period_sub_le` in [grh-lean, `DeepLevelPoincarePeriod.lean`][period].
+[`New.Exchange.norm_poincare_period_sub_le`][period-634] in
+[grh-lean, `DeepLevelPoincarePeriod.lean`][period].
 
 [period]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
+[period-634]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean#L634
 -/
 
 public section

@@ -9,32 +9,37 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.MeasureTheory.Group.GeometryOfNumbers
 import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blichfeldt's principle with multiplicity, and Minkowski's theorem for the integer lattice
 
-Mathlib states Blichfeldt's principle and Minkowski's convex body theorem for an arbitrary
-countable group acting with a fundamental domain. This file adds the counting form of Blichfeldt's
-principle: a point of the fundamental domain `s` has at least `μ t / μ s` translates in `t`,
-because the number of translates of a point in `t`, integrated over `s`, is `μ t`. It is the form
-of the principle that gives Minkowski's first theorem as a lower bound for the number of lattice
-points of a box, rather than for the existence of one.
+Mathlib states Blichfeldt's principle and Minkowski's convex body theorem for an arbitrary countable
+group acting with a fundamental domain. This file adds the counting form of Blichfeldt's principle:
+a point of the fundamental domain $`s` has at least $`\mu t / \mu s` translates in $`t`, because the
+number of translates of a point in $`t`, integrated over $`s`, is $`\mu t`. It is the form of the
+principle that gives Minkowski's first theorem as a lower bound for the number of lattice points of
+a box, rather than for the existence of one.
 
-The file also records the most common instance of Minkowski's theorem: the integer lattice `ℤ^η`
-in `η → ℝ` with Lebesgue measure, whose unit cube has volume one. The statement produces an
-integer vector directly, which is the form used in Diophantine approximation.
+The file also records the most common instance of Minkowski's theorem: the integer lattice
+$`\mathbb{Z}^{\eta}` in $`\eta \to \mathbb{R}` with Lebesgue measure, whose unit cube has volume
+one. The statement produces an integer vector directly, which is the form used in Diophantine
+approximation.
 
 ## Main results
 
-* `MeasureTheory.IsFundamentalDomain.exists_measure_le_mul_encard`,
-  `MeasureTheory.IsAddFundamentalDomain.exists_measure_le_mul_encard`: some point `x` of a
-  fundamental domain `s` satisfies `μ t ≤ μ s * #{g | g • x ∈ t}`.
-* `MeasureTheory.exists_ne_zero_int_vec_mem_of_two_pow_le_volume`: a compact convex symmetric
-  set `s ⊆ η → ℝ` of volume at least `2 ^ |η|` contains a nonzero integer vector.
+* {forward}`MeasureTheory.IsFundamentalDomain.exists_measure_le_mul_encard`,
+  {forward}`MeasureTheory.IsAddFundamentalDomain.exists_measure_le_mul_encard`: some point $`x` of a
+  fundamental domain $`s` satisfies $`\mu(t) \le \mu(s) \cdot \#\{g \mid g \cdot x \in t\}`.
+* {forward}`MeasureTheory.exists_ne_zero_int_vec_mem_of_two_pow_le_volume`: a compact convex
+  symmetric set $`s \subseteq \eta \to \mathbb{R}` of volume at least $`2^{|\eta|}` contains a
+  nonzero integer vector.
 
 ## References
 
-* H. F. Blichfeldt, *A new principle in the geometry of numbers, with some applications*,
+* H. F. Blichfeldt, _A new principle in the geometry of numbers, with some applications_,
   Trans. Amer. Math. Soc. 15 (1914), 227–235.
 -/
 
@@ -45,12 +50,13 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- **Blichfeldt's principle with multiplicity.** If `s` is a fundamental domain of nonzero
-measure for a countable group `G` acting on `α` with an invariant measure `μ`, and `t` is a
-null-measurable set of finite measure, some point `x ∈ s` has at least `μ t / μ s` translates
-`g • x` in `t`. The number of translates of `x` in `t`, integrated over `s`, is `μ t`. -/
+/-- *Blichfeldt's principle with multiplicity.* If {lean}`s` is a fundamental domain of nonzero
+measure for a countable group {lean}`G` acting on {lean}`α` with an invariant measure {lean}`μ`, and
+{lean}`t` is a null-measurable set of finite measure, some point $`x \in s` has at least
+{lean}`μ t / μ s` translates $`g \cdot x` in {lean}`t`. The number of translates of $`x` in
+{lean}`t`, integrated over {lean}`s`, is {lean}`μ t`. -/
 @[to_additive IsAddFundamentalDomain.exists_measure_le_mul_encard
-/-- **Blichfeldt's principle with multiplicity.** If `s` is a fundamental domain of
+/-- *Blichfeldt's principle with multiplicity.* If `s` is a fundamental domain of
 nonzero measure for a countable additive group `G` acting on `α` with an invariant measure `μ`,
 and `t` is a null-measurable set of finite measure, some point `x ∈ s` has at least `μ t / μ s`
 translates `g +ᵥ x` in `t`. The number of translates of `x` in `t`, integrated over `s`, is
@@ -94,9 +100,9 @@ theorem IsFundamentalDomain.exists_measure_le_mul_encard {G α : Type*} [Group G
     rw [setLAverage_eq, hint, ENNReal.div_le_iff_le_mul (.inl hs) (.inl hs')] at hle
     rwa [mul_comm]
 
-/-- **Minkowski's convex body theorem for the integer lattice.** A compact convex set
-`s ⊆ η → ℝ`, symmetric about the origin, of volume at least `2 ^ |η|` contains a nonzero integer
-vector. -/
+/-- *Minkowski's convex body theorem for the integer lattice.* A compact convex set
+$`s \subseteq \eta \to \mathbb{R}`, symmetric about the origin, of volume at least $`2^{|\eta|}`
+contains a nonzero integer vector. -/
 theorem exists_ne_zero_int_vec_mem_of_two_pow_le_volume {η : Type*} [Fintype η] [Nonempty η]
     {s : Set (η → ℝ)} (h_symm : ∀ x ∈ s, -x ∈ s) (h_conv : Convex ℝ s) (h_cpt : IsCompact s)
     (h : 2 ^ Fintype.card η ≤ volume s) :

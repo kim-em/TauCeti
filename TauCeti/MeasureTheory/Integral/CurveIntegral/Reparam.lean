@@ -8,20 +8,24 @@ module
 public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.DerivComp
 import Mathlib.Analysis.Calculus.Deriv.CompMul
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrizing integrals of 1-forms along absolutely continuous curves
 
-An absolutely continuous change of parameter that is monotone or antitone preserves the integral
-of a 1-form along an absolutely continuous curve. Integrability on the original interval implies
-integrability on the new interval. The oriented image interval records reversal of orientation.
-The statements use the raw-curve integral `∫ t in a..b, ω (γ t) (deriv γ t)`.
-For a `Path`, Mathlib's `curveIntegral_eq_intervalIntegral_deriv` gives this representation.
-The 1-form needs only the integrability of its pairing with the original velocity.
-`TauCeti.integral_oneForm_congr` records that this integral only depends on the curve on the
-closed parameter interval.
-`intervalIntegral.integral_oneForm_comp_lineMap` rescales an oriented parameter interval
-to the unit interval when the integrand is a `1`-form paired with the ordinary derivative.
+An absolutely continuous change of parameter that is monotone or antitone preserves the integral of
+a 1-form along an absolutely continuous curve. Integrability on the original interval implies
+integrability on the new interval. The oriented image interval records reversal of orientation. The
+statements use the raw-curve integral
+$`\int_a^b \omega(\gamma(t))(\operatorname{deriv}(\gamma)(t))\,dt`. For a {name}`Path`, Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.CurveIntegral.Basic")}`curveIntegral_eq_intervalIntegral_deriv`
+gives this representation. The 1-form needs only the integrability of its pairing with the original
+velocity. {forward}`TauCeti.integral_oneForm_congr` records that this integral only depends on the
+curve on the closed parameter interval. {forward}`intervalIntegral.integral_oneForm_comp_lineMap`
+rescales an oriented parameter interval to the unit interval when the integrand is a $`1`-form
+paired with the ordinary derivative.
 -/
 
 public section
@@ -30,8 +34,9 @@ open MeasureTheory Set
 
 namespace intervalIntegral
 
-/-- Affine rescaling from the unit interval to `a..b` preserves the oriented integral of a
-`1`-form paired with the ordinary derivative, even for reversed or degenerate intervals. -/
+/-- Affine rescaling from the unit interval to the oriented interval from $`a` to $`b` preserves
+the oriented integral of a $`1`-form paired with the ordinary derivative, even for reversed or
+degenerate intervals. -/
 theorem integral_oneForm_comp_lineMap {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ω : E → E →L[ℝ] F) (γ : ℝ → E) (a b : ℝ) :
@@ -93,7 +98,7 @@ theorem intervalIntegrable_oneForm_comp (hγ : AbsolutelyContinuousOnInterval γ
   exact (ht hmem).symm
 
 /-- A monotone or antitone absolutely continuous change of parameter preserves the integral of
-the raw integral `∫ t in a..b, ω (γ t) (deriv γ t)`, with its oriented image interval. -/
+the raw integral {lean}`∫ t in a..b, ω (γ t) (deriv γ t)`, with its oriented image interval. -/
 theorem integral_oneForm_comp (hγ : AbsolutelyContinuousOnInterval γ (θ a) (θ b))
     (hθ : AbsolutelyContinuousOnInterval θ a b) (hab : a ≤ b)
     (horder : MonotoneOn θ (Icc a b) ∨ AntitoneOn θ (Icc a b))
@@ -106,9 +111,9 @@ theorem integral_oneForm_comp (hγ : AbsolutelyContinuousOnInterval γ (θ a) (�
   · exact hθ.integral_deriv_smul_comp_of_monotoneOn hab hmono hω
   · exact hθ.integral_deriv_smul_comp_of_antitoneOn hab hanti hω
 
-/-- The **contour integral** `∫ t in a..b, deriv γ t • f (γ t)` along an absolutely continuous
-curve `γ` in `ℂ` is preserved by a monotone or antitone absolutely continuous change of parameter,
-with its oriented image interval, when its integrand along `γ` is integrable. -/
+/-- The *contour integral* {lean}`∫ t in a..b, deriv γ t • f (γ t)` along an absolutely continuous
+curve {lean}`γ` in $`\mathbb{C}` is preserved by a monotone or antitone absolutely continuous change
+of parameter, with its oriented image interval, when its integrand along {lean}`γ` is integrable. -/
 theorem integral_deriv_smul_comp_reparam {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
     {γ : ℝ → ℂ} {f : ℂ → G} (hγ : AbsolutelyContinuousOnInterval γ (θ a) (θ b))
     (hθ : AbsolutelyContinuousOnInterval θ a b) (hab : a ≤ b)
@@ -126,8 +131,8 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : E → E →L[ℝ] F} {c d : ℝ}
 
-/-- The integral `∫ u in c..d, ω (f u) (deriv f u)` of a 1-form along a curve only depends on
-the curve on `[[c, d]]`. -/
+/-- The integral {lean}`∫ u in c..d, ω (f u) (deriv f u)` of a 1-form along a curve only depends on
+the curve on $`[[c, d]]`. -/
 theorem integral_oneForm_congr {f g : ℝ → E} (h : EqOn f g (uIcc c d)) :
     ∫ u in c..d, ω (f u) (deriv f u) = ∫ u in c..d, ω (g u) (deriv g u) :=
   intervalIntegral.integral_congr_uIoo fun u hu ↦ by

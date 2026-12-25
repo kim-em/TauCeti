@@ -7,47 +7,50 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.PeriodicDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supplements to the fundamental theorem of calculus
 
-Mathlib's `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le` evaluates `∫ x in a..b, f x` as
-`F b - F a` for an antiderivative `F` that is continuous on `[a, b]`, provided `f` is interval
-integrable. When `f` is nonnegative on `(a, b)` the integrability is automatic
-(`intervalIntegral.integrableOn_deriv_of_nonneg`), which matters for integrands that are unbounded
-at an endpoint, such as `1 / √(x - a)`. This file records the combined statement.
+Mathlib's {name}`intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le` evaluates
+$`\int_a^b f(x)\,dx` as $`F(b) - F(a)` for an antiderivative $`F` that is continuous on $`[a, b]`,
+provided $`f` is interval integrable. When $`f` is nonnegative on $`(a, b)` the integrability is
+automatic ({name}`intervalIntegral.integrableOn_deriv_of_nonneg`), which matters for integrands that
+are unbounded at an endpoint, such as $`1 / \sqrt{x - a}`. This file records the combined statement.
 
-In the converse direction, FTC-1 recovers the derivative of a `T`-periodic function `x` from the
-integral equation `x(t) - x(0) = ∫₀ᵗ Y` over a single period `[0, T]`, when `Y` is continuous and
-`T`-periodic: FTC-1 gives the derivative within `[0, T]`, and periodicity extends it to all of `ℝ`
-(`TauCeti.hasDerivAt_of_periodic_of_hasDerivWithinAt`).
+In the converse direction, FTC-1 recovers the derivative of a $`T`-periodic function $`x` from the
+integral equation $`x(t) - x(0) = \int_0^t Y` over a single period $`[0, T]`, when $`Y` is
+continuous and $`T`-periodic: FTC-1 gives the derivative within $`[0, T]`, and periodicity extends
+it to all of $`\mathbb{R}` ({name}`TauCeti.hasDerivAt_of_periodic_of_hasDerivWithinAt`).
 
 It also records the slope form of FTC-1 at a point of right continuity: the right integral
-averages `(t - a)⁻¹ • ∫ u in a..t, g u` tend to `g a` as `t → a⁺`.
+averages $`(t - a)^{-1} \cdot \int_a^t g(u)\,du` tend to $`g(a)` as $`t \to a^+`.
 
-It also records that the integral of `B (f x) (f' x)` for a continuous bilinear map `B` is
-unchanged by subtracting a constant `m` from `f` when `B m (f a) = B m (f b)`, because
-`∫ B m f' = B m (f b - f a)`. This holds along a loop (`f a = f b`) for every `m`, and along an
-arc with endpoints in a subspace isotropic for `B` for every `m` in that subspace.
+It also records that the integral of $`B(f(x))(f'(x))` for a continuous bilinear map $`B` is
+unchanged by subtracting a constant $`m` from $`f` when $`B(m)(f(a)) = B(m)(f(b))`, because
+$`\int B(m)(f') = B(m)(f(b) - f(a))`. This holds along a loop ($`f(a) = f(b)`) for every $`m`, and
+along an arc with endpoints in a subspace isotropic for $`B` for every $`m` in that subspace.
 
-Finally, the primitive `u ↦ ∫ t in a..u, f t` of a function continuous on `[a, b]` has derivative
-`f x` at every point `x` of the open interval `(a, b)`, and so does any function which agrees with
-a constant plus this primitive on `(a, b)`.
-Within `[a, b]`, the primitive `σ ↦ ∫ r in t₀..σ, A r` of a function `A` continuous on `[a, b]`,
-based at any `t₀ ∈ [a, b]`, has derivative `A τ` within `[a, b]` at every `τ ∈ [a, b]`.
-Integrating once more, if `g` is a primitive of `v ↦ v • f v` within `[a, x]` for `f`
-continuous there, the repeated integral `∫_a^x ∫_a^v f` is `x • ∫_a^x f - g x + g a`.
+Finally, the primitive $`u \mapsto \int_a^u f(t)\,dt` of a function continuous on $`[a, b]` has
+derivative $`f(x)` at every point $`x` of the open interval $`(a, b)`, and so does any function
+which agrees with a constant plus this primitive on $`(a, b)`. Within $`[a, b]`, the primitive
+$`\sigma \mapsto \int_{t_0}^{\sigma} A(r)\,dr` of a function $`A` continuous on $`[a, b]`, based at
+any $`t_0 \in [a, b]`, has derivative $`A \tau` within $`[a, b]` at every $`\tau \in [a, b]`.
+Integrating once more, if $`g` is a primitive of $`v \mapsto v \cdot f v` within $`[a, x]` for $`f`
+continuous there, the repeated integral $`\int_a^x \int_a^v f` is $`x \cdot \int_a^x f - g x + g a`.
 
 ## Main declarations
 
-* `TauCeti.intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le_of_nonneg`
-* `TauCeti.intervalIntegral.tendsto_sub_inv_smul_integral_nhdsGT`
-* `TauCeti.intervalIntegral.hasDerivWithinAt_integral`
-* `TauCeti.intervalIntegral.integral_integral_eq_smul_integral_sub_add`
-* `ContinuousOn.integral_hasDerivAt_of_mem_Ioo`
-* `ContinuousOn.hasDerivAt_of_eq_add_integral`
-* `TauCeti.hasDerivAt_of_periodic_of_sub_eq_integral`
-* `ContinuousLinearMap.intervalIntegral_apply_apply_eq_sub_const`
+* {forward}`TauCeti.intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le_of_nonneg`
+* {forward}`TauCeti.intervalIntegral.tendsto_sub_inv_smul_integral_nhdsGT`
+* {forward}`TauCeti.intervalIntegral.hasDerivWithinAt_integral`
+* {forward}`TauCeti.intervalIntegral.integral_integral_eq_smul_integral_sub_add`
+* {forward}`ContinuousOn.integral_hasDerivAt_of_mem_Ioo`
+* {forward}`ContinuousOn.hasDerivAt_of_eq_add_integral`
+* {forward}`TauCeti.hasDerivAt_of_periodic_of_sub_eq_integral`
+* {forward}`ContinuousLinearMap.intervalIntegral_apply_apply_eq_sub_const`
 -/
 
 public section
@@ -59,9 +62,9 @@ namespace TauCeti
 
 namespace intervalIntegral
 
-/-- **FTC-2 for a nonnegative derivative.** If `F` is continuous on `[a, b]` and has derivative
-`f x ≥ 0` at every `x ∈ (a, b)`, then `∫ x in a..b, f x = F b - F a`; the integrability of `f`
-is a consequence rather than a hypothesis. -/
+/-- *FTC-2 for a nonnegative derivative.* If {lean}`F` is continuous on $`[a, b]` and has derivative
+$`f x \ge 0` at every $`x \in (a, b)`, then {lean}`∫ x in a..b, f x = F b - F a`; the integrability
+of {lean}`f` is a consequence rather than a hypothesis. -/
 theorem integral_eq_sub_of_hasDerivAt_of_le_of_nonneg {F f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hF : ContinuousOn F (Icc a b)) (hd : ∀ x ∈ Ioo a b, HasDerivAt F (f x) x)
     (hf : ∀ x ∈ Ioo a b, 0 ≤ f x) : ∫ x in a..b, f x = F b - F a :=
@@ -69,10 +72,10 @@ theorem integral_eq_sub_of_hasDerivAt_of_le_of_nonneg {F f : ℝ → ℝ} {a b :
     ((intervalIntegrable_iff_integrableOn_Ioc_of_le hab).2
       (_root_.intervalIntegral.integrableOn_deriv_of_nonneg hF hd hf))
 
-/-- **Right integral averages at a point of right continuity.** If `g` is strongly measurable
-near `a` from the right and continuous at `a` from the right, then the integral averages
-`(t - a)⁻¹ • ∫ u in a..t, g u` tend to `g a` as `t → a⁺`. This is the slope form of FTC-1
-(`intervalIntegral.integral_hasDerivWithinAt_right`). -/
+/-- *Right integral averages at a point of right continuity.* If {lean}`g` is strongly measurable
+near {lean}`a` from the right and continuous at {lean}`a` from the right, then the integral averages
+$`(t - a)^{-1} \cdot \int_a^t g(u)\,du` tend to {lean}`g a` as $`t \to a^+`. This is the slope form
+of FTC-1 ({name}`intervalIntegral.integral_hasDerivWithinAt_right`). -/
 theorem tendsto_sub_inv_smul_integral_nhdsGT {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {g : ℝ → E} {a : ℝ}
     (hmeas : StronglyMeasurableAtFilter g (𝓝[>] a) volume)
@@ -84,9 +87,10 @@ theorem tendsto_sub_inv_smul_integral_nhdsGT {E : Type*} [NormedAddCommGroup E]
   refine ((hasDerivWithinAt_iff_tendsto_slope' (by simp : a ∉ Ioi a)).mp h).congr fun t ↦ ?_
   rw [slope_def_module, _root_.intervalIntegral.integral_same, sub_zero]
 
-/-- **The fundamental theorem of calculus within a compact interval** `[a, b]` containing the
-base point `t₀`: for `A` continuous on `[a, b]`, the primitive `σ ↦ ∫_{t₀}^σ A r dr` has
-derivative `A τ` within `[a, b]` at every `τ ∈ [a, b]`. -/
+/-- *The fundamental theorem of calculus within a compact interval* $`[a, b]` containing the base
+point {lean}`t₀`: for {lean}`A` continuous on $`[a, b]`, the primitive
+$`\sigma \mapsto \int_{t_0}^{\sigma} A r dr` has derivative {lean}`A τ` within $`[a, b]` at every
+$`\tau \in [a, b]`. -/
 theorem hasDerivWithinAt_integral {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [CompleteSpace X] {A : ℝ → X} {a b t₀ τ : ℝ} (hA : ContinuousOn A (Icc a b))
     (ht₀ : t₀ ∈ Icc a b) (hτ : τ ∈ Icc a b) :
@@ -96,9 +100,9 @@ theorem hasDerivWithinAt_integral {X : Type*} [NormedAddCommGroup X] [NormedSpac
     (hA.mono (uIcc_subset_Icc ht₀ hτ)).intervalIntegrable
     (hA.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc τ) (hA τ hτ)
 
-/-- **Repeated integration on an interval.** If `f` is continuous on `[a, x]` and `g` is a
-primitive of `v ↦ v • f v` within `[a, x]`, then
-`∫_a^x ∫_a^v f(t) dt dv = x • ∫_a^x f - g x + g a`. -/
+/-- *Repeated integration on an interval.* If {lean}`f` is continuous on $`[a, x]` and {lean}`g` is
+a primitive of $`v \mapsto v \cdot f v` within $`[a, x]`, then
+$`\int_a^x \int_a^v f(t) dt dv = x \cdot \int_a^x f - g x + g a`. -/
 theorem integral_integral_eq_smul_integral_sub_add {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {f g : ℝ → E} {a x : ℝ} (hf : ContinuousOn f [[a, x]])
     (hg : ∀ v ∈ [[a, x]], HasDerivWithinAt g (v • f v) [[a, x]] v) :
@@ -120,8 +124,9 @@ theorem integral_integral_eq_smul_integral_sub_add {E : Type*} [NormedAddCommGro
 
 end intervalIntegral
 
-/-- **FTC-1 on an open interval.** If `f` is continuous on `[a, b]`, then its primitive
-`u ↦ ∫ t in a..u, f t` has derivative `f x` at every interior point `x ∈ (a, b)`. -/
+/-- *FTC-1 on an open interval.* If {lean}`f` is continuous on $`[a, b]`, then its primitive
+{lean}`fun u ↦ ∫ t in a..u, f t` has derivative {lean}`f x` at every interior point $`x \in (a, b)`.
+-/
 theorem _root_.ContinuousOn.integral_hasDerivAt_of_mem_Ioo {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E} {a b x : ℝ} (hf : ContinuousOn f (Icc a b))
     (hx : x ∈ Ioo a b) : HasDerivAt (fun u ↦ ∫ t in a..u, f t) (f x) x :=
@@ -131,8 +136,8 @@ theorem _root_.ContinuousOn.integral_hasDerivAt_of_mem_Ioo {E : Type*} [NormedAd
     ((hf.mono Ioo_subset_Icc_self).stronglyMeasurableAtFilter isOpen_Ioo x hx)
     ((hf.mono Ioo_subset_Icc_self).continuousAt (isOpen_Ioo.mem_nhds hx))
 
-/-- If `g` is continuous on `[a, b]` and `f t = f a + ∫ s in a..t, g s` for `t ∈ (a, b)`, then `f`
-has derivative `g x` at every `x ∈ (a, b)`. -/
+/-- If {lean}`g` is continuous on $`[a, b]` and $`f(t) = f(a) + \int_a^t g(s)\,ds` for
+$`t \in (a, b)`, then {lean}`f` has derivative {lean}`g x` at every $`x \in (a, b)`. -/
 theorem _root_.ContinuousOn.hasDerivAt_of_eq_add_integral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {f g : ℝ → E} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
     (hx : x ∈ Ioo a b) (heq : ∀ t ∈ Ioo a b, f t = f a + ∫ s in a..t, g s) :
@@ -140,9 +145,9 @@ theorem _root_.ContinuousOn.hasDerivAt_of_eq_add_integral {E : Type*} [NormedAdd
   ((hg.integral_hasDerivAt_of_mem_Ioo hx).const_add (f a)).congr_of_eventuallyEq
     (Filter.eventually_of_mem (isOpen_Ioo.mem_nhds hx) heq)
 
-/-- **Periodic solutions of an integral equation.** Let `x` and a continuous `Y` be `T`-periodic,
-with `T > 0`. If `x t - x 0 = ∫₀ᵗ Y` for every `t ∈ [0, T]`, then `x` has derivative `Y t` at every
-`t`. -/
+/-- *Periodic solutions of an integral equation.* Let {lean}`x` and a continuous {lean}`Y` be
+{lean}`T`-periodic, with $`T > 0`. If $`x(t) - x(0) = \int_0^t Y` for every $`t \in [0, T]`, then
+{lean}`x` has derivative {lean}`Y t` at every {lean}`t`. -/
 theorem hasDerivAt_of_periodic_of_sub_eq_integral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {x Y : ℝ → E} {T : ℝ} (hT : 0 < T)
     (hxper : Function.Periodic x T) (hY : Continuous Y) (hYper : Function.Periodic Y T)
@@ -158,10 +163,10 @@ end TauCeti
 
 namespace ContinuousLinearMap
 
-/-- For `f` continuous on `[a, b]` with derivative `f'` in the interior, subtracting a constant `m`
-from the first argument does not change the integral of `B (f x) (f' x)` when
-`B m (f a) = B m (f b)`, since `∫ B m f' = B m (f b) - B m (f a)`. This holds for every `m` along
-a loop, `f a = f b`. -/
+/-- For {lean}`f` continuous on $`[a, b]` with derivative {lean}`f'` in the interior, subtracting a
+constant {lean}`m` from the first argument does not change the integral of $`B(f(x))(f'(x))` when
+{lean}`B m (f a) = B m (f b)`, since $`\int B(m)(f') = B(m)(f(b)) - B(m)(f(a))`. This holds for
+every {lean}`m` along a loop, {lean}`f a = f b`. -/
 theorem intervalIntegral_apply_apply_eq_sub_const {V G : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedAddCommGroup G] [NormedSpace ℝ G] (B : V →L[ℝ] V →L[ℝ] G) {a b : ℝ}
     {f f' : ℝ → V}

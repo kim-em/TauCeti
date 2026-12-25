@@ -10,18 +10,22 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 
+set_option doc.verso true
+
 /-!
 # Gamma kernel mass outside an interval
 
-Exponential tilts bound the two tails of `u ^ n * exp (-a * u) / n!`. For a fixed window ratio
-`λ > 1` and a fixed loss of rate `A`, one can choose a rate `σ > A` and a degree `n ≥ U` so that
-the mass at rate `σ - A` outside `[U, λ * U]` is bounded by `C / σ ^ n`, with `C` independent
-of the window. This compensates for the loss of rate when bounding the part of a Laplace moment
-off the window for an input of exponential growth.
+Exponential tilts bound the two tails of $`u^n \cdot \exp (-a \cdot u) / n!`. For a fixed window
+ratio $`\lambda > 1` and a fixed loss of rate $`A`, one can choose a rate $`\sigma > A` and a degree
+$`n \ge U` so that the mass at rate $`\sigma - A` outside $`[U, \lambda \cdot U]` is bounded by
+$`C / \sigma^n`, with $`C` independent of the window. This compensates for the loss of rate when
+bounding the part of a Laplace moment off the window for an input of exponential growth.
 
-The interval bound and the scale-window estimate at `A = 2` are stated in Levent Alpöge's
-[formalization of the Riemann hypothesis for Dirichlet L-functions](https://github.com/leanprover-community/riemann-hypothesis)
-(`Deduction.landau_tails_chernoff` and `Deduction.landau_tails`, `LandauTheorems/landauTails.lean`).
+The interval bound and the scale-window estimate at $`A = 2` are stated in Levent Alpöge's
+[formalization of the Riemann hypothesis for Dirichlet
+L-functions](https://github.com/leanprover-community/riemann-hypothesis) (the source's Chernoff tail
+lemma and the source's tail lemma, the source's file on Landau tails in its Landau theorems
+directory).
 -/
 
 public section
@@ -31,7 +35,8 @@ open Filter MeasureTheory Real Set
 namespace TauCeti
 
 /-- Exponential tilting bounds the mass of the normalized Gamma kernel outside any interval
-`[U, V]`, by the full masses of the kernels at rates `a - l` and `a + l` with endpoint factors. -/
+$`[U, V]`, by the full masses of the kernels at rates $`a - l` and $`a + l` with endpoint factors.
+-/
 theorem integral_gammaKernel_sdiff_Icc_le (n : ℕ) {a l : ℝ} (hl : 0 ≤ l) (hla : l < a)
     (U V : ℝ) :
     ∫ u : ℝ in Ioi 0 \ Icc U V, u ^ n * exp (-(a * u)) / n.factorial ≤
@@ -82,7 +87,7 @@ theorem integral_gammaKernel_sdiff_Icc_le (n : ℕ) {a l : ℝ} (hl : 0 ≤ l) (
       rw [integral_add ((hint _ hm).const_mul _) ((hint _ hp).const_mul _)]
       simp [integral_const_mul, hmass _ hm, hmass _ hp, div_eq_mul_inv]
 
-/-- Rates for the two tilts: a degree near `m U` cancels the factors at both endpoints. -/
+/-- Rates for the two tilts: a degree near $`m U` cancels the factors at both endpoints. -/
 private theorem exists_gammaKernel_window_tilts (A : ℝ) {L : ℝ} (hL : 1 < L) :
     ∃ σ > max 1 A, ∃ m ≥ 1, ∃ l ≥ 0, l < σ - A ∧
       σ / (σ - A + l) ≤ exp (-(l / m)) ∧
@@ -129,9 +134,9 @@ private theorem exists_gammaKernel_window_tilts (A : ℝ) {L : ℝ} (hL : 1 < L)
       _ ≤ 1 + l * L / m := add_le_add_right ((div_le_div_iff₀ hc hm0).mpr hright) 1
       _ ≤ exp (l * L / m) := by simpa [add_comm] using add_one_le_exp (l * L / m)
 
-/-- At fixed ratio `L > 1`, the Gamma kernel of a suitable degree `n ≥ U` has mass at most
-`C / σ ^ n` outside `[U, L * U]` at rate `σ - A`. The rate `σ` and the constant `C` depend on
-`A` and `L`, not on the window. -/
+/-- At fixed ratio $`L > 1`, the Gamma kernel of a suitable degree $`n \ge U` has mass at most
+$`C / \sigma^n` outside $`[U, L \cdot U]` at rate $`\sigma - A`. The rate $`\sigma` and the constant
+$`C` depend on {lean}`A` and {lean}`L`, not on the window. -/
 theorem exists_integral_gammaKernel_sdiff_Icc_mul_le (A : ℝ) {L : ℝ} (hL : 1 < L) :
     ∃ σ > max 1 A, ∃ C > 0, ∀ U : ℝ, ∃ n : ℕ, U ≤ n ∧
       ∫ u : ℝ in Ioi 0 \ Icc U (L * U), u ^ n * exp (-((σ - A) * u)) / n.factorial ≤

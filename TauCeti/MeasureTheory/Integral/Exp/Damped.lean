@@ -11,45 +11,54 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.MellinTransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential damping of half-line integrals
 
-Damping an integrand on a half-line `u ≥ a` by `exp (-u (sigma - 1))` leaves the integral of an
-integrable function unchanged in the limit `sigma → 1⁺`: the damping factor is bounded on the
-half-line uniformly in `sigma ∈ [1, 2]`, so dominated convergence applies.
+Damping an integrand on a half-line $`u \ge a` by $`\exp(-u(\sigma - 1))` leaves the integral of an
+integrable function unchanged in the limit $`\sigma \to 1^+`: the damping factor is bounded on the
+half-line uniformly in $`\sigma \in [1, 2]`, so dominated convergence applies.
 
 This is the Abelian step of a Tauberian argument, where a Dirichlet series is tested on a vertical
-line `Re s = sigma` inside its half-plane of convergence and the line is pushed to the boundary;
-`TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral_boundary` uses it for the simple-pole
-term of the Wiener--Ikehara identity.
+line $`\operatorname{Re} s = \sigma` inside its half-plane of convergence and the line is pushed to
+the boundary;
+{name (scope := "TauCeti.NumberTheory.LSeries.WienerIkehara.Limit")}`TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral_boundary`
+uses it for the simple-pole term of the Wiener--Ikehara identity.
 
-Separately, increasing the damping rate from `σ` to `x ≥ σ` multiplies the integrand by
-`e^{-(x-σ)t}`, which is at most `1` for `t ≥ 0` and at most `e^{-(x-σ)δ}` for `t ≥ δ`
-(`TauCeti.exp_neg_sub_mul_le_of_le`). This preserves integrability for any measure carried by
-`[0, ∞)`, and on `(δ, ∞)` it gains the factor `e^{-(x-σ)δ}`: this bounds the tail of a Laplace
-integral.
+Separately, increasing the damping rate from $`\sigma` to $`x \ge \sigma` multiplies the integrand
+by $`e^{-(x-\sigma)t}`, which is at most $`1` for $`t \ge 0` and at most $`e^{-(x-\sigma)\delta}`
+for $`t \ge \delta` ({name}`TauCeti.exp_neg_sub_mul_le_of_le`). This preserves integrability for any
+measure carried by $`[0, \infty)`, and on $`(\delta, \infty)` it gains the factor
+$`e^{-(x-\sigma)\delta}`: this bounds the tail of a Laplace integral.
 
 ## Main results
 
-* `TauCeti.tendsto_setIntegral_exp_smul`: the damped integral converges to the undamped one as
-  `sigma` decreases to `1`.
-* `MeasureTheory.IntegrableOn.tendsto_setIntegral_Ioi_exp_neg_mul_smul`: on an open
+* {forward}`TauCeti.tendsto_setIntegral_exp_smul`: the damped integral converges to the undamped one
+  as $`\sigma` decreases to $`1`.
+* {forward}`MeasureTheory.IntegrableOn.tendsto_setIntegral_Ioi_exp_neg_mul_smul`: on an open
   half-line the same limit holds for the damping rate decreasing to zero.
-* `TauCeti.integrable_exp_neg_mul_smul_of_le`: if `e^{-σt} G(t)` is integrable for a measure
-  carried by `[0, ∞)`, so is the more strongly damped `e^{-xt} G(t)` for every `x ≥ σ`.
-* `TauCeti.norm_setIntegral_Ioi_exp_neg_mul_smul_le`: on `(δ, ∞)` the extra damping
-  `e^{-(x-σ)t}` is at most `e^{-(x-σ)δ}`, which bounds the tail of a Laplace integral.
+* {forward}`TauCeti.integrable_exp_neg_mul_smul_of_le`: if $`e^{-\sigma t} G(t)` is integrable for a
+  measure carried by $`[0, \infty)`, so is the more strongly damped $`e^{-xt} G(t)` for every
+  $`x \ge \sigma`.
+* {forward}`TauCeti.norm_setIntegral_Ioi_exp_neg_mul_smul_le`: on $`(\delta, \infty)` the extra
+  damping $`e^{-(x-\sigma)t}` is at most $`e^{-(x-\sigma)\delta}`, which bounds the tail of a
+  Laplace integral.
 
-* `TauCeti.integrableOn_exp_neg_mul_rpow_smul_of_isBigO`: local integrability and power growth
-  at zero, together with stretched-exponential growth at infinity, give weighted integrability.
-* `MeasureTheory.IntegrableOn.exp_neg_mul_rpow_smul_of_le`: increasing a stretched-exponential
-  damping rate preserves integrability on `(0, ∞)`.
+* {forward}`TauCeti.integrableOn_exp_neg_mul_rpow_smul_of_isBigO`: local integrability and power
+  growth at zero, together with stretched-exponential growth at infinity, give weighted
+  integrability.
+* {forward}`MeasureTheory.IntegrableOn.exp_neg_mul_rpow_smul_of_le`: increasing a
+  stretched-exponential damping rate preserves integrability on $`(0, \infty)`.
 
-The stretched-exponential criteria are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMFMathlib/Analysis/Asymptotics/WatsonKernel.lean`
-(`integrableOn_exp_neg_mul_rpow_mul_of_isBigO`, `IntegrableOn.exp_neg_mul_rpow_mul_of_le`).
+The stretched-exponential criteria are adapted from B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMFMathlib/Analysis/Asymptotics/WatsonKernel.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/WatsonKernel.lean)
+(the source's integrability criterion for a stretched exponential times a big-O bounded function,
+the source's comparison lemma for stretched exponentials with a smaller rate).
 -/
 
 public section
@@ -62,9 +71,9 @@ open scoped Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure ℝ} {f : ℝ → E}
   {a : ℝ}
 
-/-- As `sigma` decreases to `1`, the one-sided Laplace transform
-`∫ u in Ici a, exp (-u (sigma - 1)) • f u` of a function integrable on the half-line `u ≥ a`
-converges to its undamped integral. -/
+/-- As $`\sigma` decreases to $`1`, the one-sided Laplace transform
+{lean}`fun sigma : ℝ => ∫ u in Ici a, Real.exp (-u * (sigma - 1)) • f u ∂μ` of a function integrable
+on the half-line $`u \ge a` converges to its undamped integral. -/
 theorem tendsto_setIntegral_exp_smul (hf : IntegrableOn f (Ici a) μ) :
     Tendsto (fun sigma : ℝ ↦ ∫ u in Ici a, Real.exp (-u * (sigma - 1)) • f u ∂μ)
       (𝓝[≥] 1) (𝓝 (∫ u in Ici a, f u ∂μ)) := by
@@ -80,8 +89,9 @@ theorem tendsto_setIntegral_exp_smul (hf : IntegrableOn f (Ici a) μ) :
       (by fun_prop : Continuous fun sigma : ℝ ↦ Real.exp (-u * (sigma - 1))).tendsto' 1 1 (by simp)
     simpa using (hexp.mono_left nhdsWithin_le_nhds).smul_const (f u)
 
-/-- For a function integrable on `(a, ∞)`, the damped integral with factor `exp (-ε * t)`
-converges to the undamped integral as `ε` tends to zero from above. -/
+/-- For a function integrable on $`(a, \infty)`, the damped integral with factor
+$`\exp (-\varepsilon \cdot t)` converges to the undamped integral as $`\varepsilon` tends to zero
+from above. -/
 theorem _root_.MeasureTheory.IntegrableOn.tendsto_setIntegral_Ioi_exp_neg_mul_smul
     (hf : IntegrableOn f (Ioi a) μ) :
     Tendsto (fun ε : ℝ ↦ ∫ t in Ioi a, Real.exp (-ε * t) • f t ∂μ)
@@ -101,8 +111,8 @@ theorem _root_.MeasureTheory.IntegrableOn.tendsto_setIntegral_Ioi_exp_neg_mul_sm
   simpa only [Function.comp_def, hrestrict, hexp] using
     (tendsto_setIntegral_exp_smul hf').comp hmap
 
-/-- If `t ↦ e^{-σt} G(t)` is integrable for a measure `μ` carried by `[0, ∞)`, then so is
-`t ↦ e^{-xt} G(t)` for every `x ≥ σ`. -/
+/-- If $`t \mapsto e^{-\sigma t} G(t)` is integrable for a measure {lean}`μ` carried by
+$`[0, \infty)`, then so is $`t \mapsto e^{-xt} G(t)` for every $`x \ge \sigma`. -/
 theorem integrable_exp_neg_mul_smul_of_le {G : ℝ → E} {σ x : ℝ}
     (hint : Integrable (fun t => Real.exp (-σ * t) • G t) μ) (hμ : ∀ᵐ t ∂μ, 0 ≤ t)
     (hx : σ ≤ x) : Integrable (fun t => Real.exp (-x * t) • G t) μ := by
@@ -116,9 +126,10 @@ theorem integrable_exp_neg_mul_smul_of_le {G : ℝ → E} {σ x : ℝ}
   simp only [Pi.smul_apply', smul_smul, ← Real.exp_add]
   ring_nf
 
-/-- The part of a Laplace integral beyond `δ`: if `t ↦ e^{-σt} G(t)` is integrable on `(δ, ∞)`
-for a measure `μ` and `x ≥ σ`, then
-`‖∫_δ^∞ e^{-xt} G(t) dμ(t)‖ ≤ e^{-(x-σ)δ} ∫_δ^∞ ‖e^{-σt} G(t)‖ dμ(t)`. -/
+/-- The part of a Laplace integral beyond {lean}`δ`: if $`t \mapsto e^{-\sigma t} G(t)` is
+integrable on $`(\delta, \infty)` for a measure {lean}`μ` and $`x \ge \sigma`, then
+$`\left\| \int_\delta^\infty e^{-xt} G(t) \, d\mu(t) \right\| \le e^{-(x-\sigma)\delta} \int_\delta^\infty \left\| e^{-\sigma t} G(t) \right\| \, d\mu(t)`.
+-/
 theorem norm_setIntegral_Ioi_exp_neg_mul_smul_le {G : ℝ → E} {σ x δ : ℝ}
     (hint : IntegrableOn (fun t => Real.exp (-σ * t) • G t) (Ioi δ) μ) (hx : σ ≤ x) :
     ‖∫ t in Ioi δ, Real.exp (-x * t) • G t ∂μ‖ ≤
@@ -133,10 +144,10 @@ theorem norm_setIntegral_Ioi_exp_neg_mul_smul_le {G : ℝ → E} {σ x δ : ℝ}
     Real.norm_of_nonneg (Real.exp_pos _).le, hsplit, mul_assoc]
   exact mul_le_mul_of_nonneg_right (exp_neg_sub_mul_le_of_le hx ht.le) (by positivity)
 
-/-- A function `G` valued in a normed real vector space and locally integrable on `(0, ∞)`,
-with `G(t) = O(t^{s-1})` as `t → 0+` for some
-`s > 0` and `G(t) = O(e^{b t^κ})` as `t → +∞` with `κ > 0`, is integrable on `(0, ∞)` against
-`e^{-c t^κ}` for every `c > b`. -/
+/-- A function {lean}`G` valued in a normed real vector space and locally integrable on
+$`(0, \infty)`, with $`G(t) = O(t^{s-1})` as $`t \to 0+` for some $`s > 0` and
+$`G(t) = O(e^{b t^{\kappa}})` as $`t \to +\infty` with $`\kappa > 0`, is integrable on
+$`(0, \infty)` against $`e^{-c t^{\kappa}}` for every $`c > b`. -/
 theorem integrableOn_exp_neg_mul_rpow_smul_of_isBigO {G : ℝ → E} {κ b c s : ℝ}
     (hκ : 0 < κ) (hbc : b < c) (hs : 0 < s) (hGi : LocallyIntegrableOn G (Ioi 0))
     (hG0 : G =O[𝓝[>] 0] fun t => t ^ (s - 1))
@@ -175,7 +186,7 @@ theorem integrableOn_exp_neg_mul_rpow_smul_of_isBigO {G : ℝ → E} {κ b c s :
           Real.norm_of_nonneg (Real.exp_pos _).le] using hint)
 
 /-- For a function valued in a normed real vector space, integrability against a stretched
-exponential `e^{-c t^κ}` on `(0, ∞)` passes to every larger rate `z ≥ c`. -/
+exponential $`e^{-c t^{\kappa}}` on $`(0, \infty)` passes to every larger rate $`z \ge c`. -/
 theorem _root_.MeasureTheory.IntegrableOn.exp_neg_mul_rpow_smul_of_le {g : ℝ → E} {κ c z : ℝ}
     (hint : IntegrableOn (fun t => Real.exp (-c * t ^ κ) • g t) (Ioi 0)) (hcz : c ≤ z) :
     IntegrableOn (fun t => Real.exp (-z * t ^ κ) • g t) (Ioi 0) := by

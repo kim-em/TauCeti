@@ -12,28 +12,37 @@ import TauCeti.MeasureTheory.Constructions.Pi.Restriction
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary flux on boxes
 
-`boxBoundarySum` is the front-minus-back face sum in Mathlib's Bochner divergence theorem.
-The face parametrizations insert the omitted coordinate, in increasing coordinate order.
-The codomain may be any real normed space, so quaternion-valued fluxes need no separate
-integration theory.
+{forward (full := TauCeti.boxBoundarySum)}`boxBoundarySum` is the front-minus-back face sum in
+Mathlib's Bochner divergence theorem. The face parametrizations insert the omitted coordinate, in
+increasing coordinate order. The codomain may be any real normed space, so quaternion-valued fluxes
+need no separate integration theory.
 
-This file provides the algebraic and geometric calculus of `boxBoundarySum`:
-* vanishing on constant fields and on degenerate boxes with `a k = b k`;
-* scalar multiplication, negation, additivity over pairs and finite families, rescaling to
-  the unit cube (`boxBoundarySum_eq_boxBoundarySum_zero_one`) and face-volume norm bounds;
-* rectangular subdivision additivity (`boxBoundarySum_update_add_boxBoundarySum_update`,
-  `boxBoundarySum_update_add_boxBoundarySum_update_of_continuousOn`) when a box is split along
-  `x k = t`, with cancellation of the paired internal facets;
-* compatibility (`boxBoundarySum_eq_boxIntegral`) with `BoxIntegral.integral` on `Box.face`;
-* `integral_divergence_eq_boxBoundarySum`, expressing the integral of the divergence
-  of a field in terms of its boundary flux;
-* `boxBoundarySum_eq_zero_of_hasFDerivAt`, giving vanishing boundary flux for a continuous field
-  with pointwise derivatives and zero divergence in the open box, without continuity of the
-  derivatives and including degenerate boxes.
+This file provides the algebraic and geometric calculus of
+{forward (full := TauCeti.boxBoundarySum)}`boxBoundarySum`:
+* vanishing on constant fields and on degenerate boxes with $`a(k) = b(k)`;
+* scalar multiplication, negation, additivity over pairs and finite families, rescaling to the unit
+  cube
+  ({forward (full := TauCeti.boxBoundarySum_eq_boxBoundarySum_zero_one)}`boxBoundarySum_eq_boxBoundarySum_zero_one`)
+  and face-volume norm bounds;
+* rectangular subdivision additivity
+  ({forward (full := TauCeti.boxBoundarySum_update_add_boxBoundarySum_update)}`boxBoundarySum_update_add_boxBoundarySum_update`,
+  {forward (full := TauCeti.boxBoundarySum_update_add_boxBoundarySum_update_of_continuousOn)}`boxBoundarySum_update_add_boxBoundarySum_update_of_continuousOn`)
+  when a box is split along $`x(k) = t`, with cancellation of the paired internal facets;
+* compatibility
+  ({forward (full := TauCeti.boxBoundarySum_eq_boxIntegral)}`boxBoundarySum_eq_boxIntegral`) with
+  {name}`BoxIntegral.integral` on {name (full := BoxIntegral.Box.face)}`Box.face`;
+* {forward (full := TauCeti.integral_divergence_eq_boxBoundarySum)}`integral_divergence_eq_boxBoundarySum`,
+  expressing the integral of the divergence of a field in terms of its boundary flux;
+* {forward (full := TauCeti.boxBoundarySum_eq_zero_of_hasFDerivAt)}`boxBoundarySum_eq_zero_of_hasFDerivAt`,
+  giving vanishing boundary flux for a continuous field with pointwise derivatives and zero
+  divergence in the open box, without continuity of the derivatives and including degenerate boxes.
 -/
 
 public section
@@ -80,7 +89,7 @@ theorem boxBoundarySum_zero_one (F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E
   simp only [boxBoundarySum_def, Function.comp_def, Pi.zero_def, Pi.one_def]
 
 /-- The boundary flux of the zero field family vanishes. For the pointwise lambda form
-`fun _ _ ↦ 0`, see `boxBoundarySum_const`. -/
+{lean}`fun _ _ ↦ 0`, see {forward}`boxBoundarySum_const`. -/
 @[simp]
 theorem boxBoundarySum_zero (a b : Fin (n + 1) → ℝ) :
     boxBoundarySum a b (0 : Fin (n + 1) → (Fin (n + 1) → ℝ) → E) = 0 := by
@@ -93,8 +102,8 @@ theorem boxBoundarySum_const (a b : Fin (n + 1) → ℝ) (c : Fin (n + 1) → E)
     boxBoundarySum a b (fun i _ ↦ c i) = 0 := by
   simp [boxBoundarySum_def]
 
-/-- If a box has zero width along some coordinate `k`, its boundary flux vanishes for every field
-family: the `k`-faces coincide, while every other face has Lebesgue measure zero. -/
+/-- If a box has zero width along some coordinate {lean}`k`, its boundary flux vanishes for every
+field family: the {lean}`k`-faces coincide, while every other face has Lebesgue measure zero. -/
 theorem boxBoundarySum_eq_zero_of_eq {a b : Fin (n + 1) → ℝ} {k : Fin (n + 1)} (hk : a k = b k)
     (F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E) :
     boxBoundarySum a b F = 0 := by
@@ -115,10 +124,11 @@ theorem boxBoundarySum_self (a : Fin (n + 1) → ℝ)
     boxBoundarySum a a F = 0 :=
   boxBoundarySum_eq_zero_of_eq (k := 0) rfl F
 
-/-- Rescaling a closed rectangular box `Set.Icc a b` (`a ≤ b`) to the unit cube `[0, 1]ⁿ⁺¹`
-rewrites `boxBoundarySum a b F` as a unit-cube `boxBoundarySum`, with each `j`-face scaled by its
-`n`-dimensional face volume `∏ r, (b (j.succAbove r) - a (j.succAbove r))`, including on
-degenerate boxes and without continuity, measurability or completeness hypotheses. -/
+/-- Rescaling a closed rectangular box {lean}`Set.Icc a b` ($`a \le b`) to the unit cube
+$`[0, 1]^{n+1}` rewrites {lean}`boxBoundarySum a b F` as a unit-cube {name}`boxBoundarySum`, with
+each $`j`-face scaled by its {lean}`n`-dimensional face volume
+$`\prod_{r} \left(b(\operatorname{succAbove}_j(r)) - a(\operatorname{succAbove}_j(r))\right)`,
+including on degenerate boxes and without continuity, measurability or completeness hypotheses. -/
 theorem boxBoundarySum_eq_boxBoundarySum_zero_one {a b : Fin (n + 1) → ℝ} (hab : a ≤ b)
     (F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E) :
     boxBoundarySum a b F =
@@ -145,19 +155,19 @@ theorem boxBoundarySum_eq_boxBoundarySum_zero_one {a b : Fin (n + 1) → ℝ} (h
     setIntegral_Icc_eq_smul_setIntegral_Icc_zero_one hface (fun y ↦ F j (j.insertNth (a j) y))]
   simp only [Function.comp_apply]
 
-/-- Real scalars commute with `boxBoundarySum`, without integrability hypotheses. -/
+/-- Real scalars commute with {name}`boxBoundarySum`, without integrability hypotheses. -/
 theorem boxBoundarySum_smul (a b : Fin (n + 1) → ℝ) (r : ℝ)
     (F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E) :
     boxBoundarySum a b (fun i x ↦ r • F i x) = r • boxBoundarySum a b F := by
   simp [boxBoundarySum_def, integral_smul, smul_sub, Finset.smul_sum]
 
-/-- Negating every component of a field negates `boxBoundarySum`. -/
+/-- Negating every component of a field negates {name}`boxBoundarySum`. -/
 theorem boxBoundarySum_neg (a b : Fin (n + 1) → ℝ)
     (F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E) :
     boxBoundarySum a b (fun i x ↦ -F i x) = -boxBoundarySum a b F := by
   simpa using boxBoundarySum_smul a b (-1 : ℝ) F
 
-/-- `boxBoundarySum` is additive when both field families are integrable on every face. -/
+/-- {name}`boxBoundarySum` is additive when both field families are integrable on every face. -/
 theorem boxBoundarySum_add (a b : Fin (n + 1) → ℝ)
     {F G : Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
     (hFb : ∀ i, IntegrableOn (fun x ↦ F i (i.insertNth (b i) x))
@@ -174,7 +184,8 @@ theorem boxBoundarySum_add (a b : Fin (n + 1) → ℝ)
   simp_rw [integral_add (hFb _) (hGb _), integral_add (hFa _) (hGa _),
     add_sub_add_comm, Finset.sum_add_distrib]
 
-/-- `boxBoundarySum` is additive for field families continuous on the closed box `Set.Icc a b`. -/
+/-- {name}`boxBoundarySum` is additive for field families continuous on the closed box
+{lean}`Set.Icc a b`. -/
 theorem boxBoundarySum_add_of_continuousOn {a b : Fin (n + 1) → ℝ} (hab : a ≤ b)
     {F G : Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
     (hF : ∀ i, ContinuousOn (F i) (Icc a b)) (hG : ∀ i, ContinuousOn (G i) (Icc a b)) :
@@ -186,7 +197,7 @@ theorem boxBoundarySum_add_of_continuousOn {a b : Fin (n + 1) → ℝ} (hab : a 
     (fun i ↦ (hG i).integrableOn_insertNth_Icc i (right_mem_Icc.mpr (hab i)))
     (fun i ↦ (hG i).integrableOn_insertNth_Icc i (left_mem_Icc.mpr (hab i)))
 
-/-- `boxBoundarySum` commutes with finite sums of field families integrable on every face. -/
+/-- {name}`boxBoundarySum` commutes with finite sums of field families integrable on every face. -/
 theorem boxBoundarySum_finsetSum {κ : Type*} (a b : Fin (n + 1) → ℝ) {s : Finset κ}
     {F : κ → Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
     (hFb : ∀ k ∈ s, ∀ i, IntegrableOn (fun x ↦ F k i (i.insertNth (b i) x))
@@ -200,8 +211,8 @@ theorem boxBoundarySum_finsetSum {κ : Type*} (a b : Fin (n + 1) → ℝ) {s : F
   rw [integral_finsetSum s fun k hk ↦ hFb k hk i, integral_finsetSum s fun k hk ↦ hFa k hk i,
     Finset.sum_sub_distrib]
 
-/-- `boxBoundarySum` commutes with finite sums of field families continuous on the closed box
-`Set.Icc a b`. -/
+/-- {name}`boxBoundarySum` commutes with finite sums of field families continuous on the closed box
+{lean}`Set.Icc a b`. -/
 theorem boxBoundarySum_finsetSum_of_continuousOn {κ : Type*} {a b : Fin (n + 1) → ℝ}
     (hab : a ≤ b) {s : Finset κ} {F : κ → Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
     (hF : ∀ k ∈ s, ∀ i, ContinuousOn (F k i) (Icc a b)) :
@@ -210,9 +221,9 @@ theorem boxBoundarySum_finsetSum_of_continuousOn {κ : Type*} {a b : Fin (n + 1)
     (fun k hk i ↦ (hF k hk i).integrableOn_insertNth_Icc i (right_mem_Icc.mpr (hab i)))
     (fun k hk i ↦ (hF k hk i).integrableOn_insertNth_Icc i (left_mem_Icc.mpr (hab i)))
 
-/-- Norm bound on `boxBoundarySum` from uniform bounds `M i` on the components `F i` along each
-front and back face: each pair of opposite `i`-faces contributes at most `2 * M i` times the
-`n`-dimensional face volume. No integrability hypothesis is needed. -/
+/-- Norm bound on {name}`boxBoundarySum` from uniform bounds $`M(i)` on the components $`F(i)` along
+each front and back face: each pair of opposite $`i`-faces contributes at most $`2 \cdot M(i)` times
+the {lean}`n`-dimensional face volume. No integrability hypothesis is needed. -/
 theorem norm_boxBoundarySum_le {a b : Fin (n + 1) → ℝ} (hab : a ≤ b)
     {F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E} {M : Fin (n + 1) → ℝ}
     (hFb : ∀ i, ∀ x ∈ Icc (a ∘ i.succAbove) (b ∘ i.succAbove), ‖F i (i.insertNth (b i) x)‖ ≤ M i)
@@ -242,9 +253,9 @@ theorem norm_boxBoundarySum_le {a b : Fin (n + 1) → ℝ} (hab : a ≤ b)
         rw [hvol]
         ring
 
-/-- Rectangular subdivision additivity of `boxBoundarySum`: splitting `Set.Icc a b` along
-coordinate `k` at `t ∈ Set.Icc (a k) (b k)` cancels the paired internal facets at `x k = t` and
-splits every transverse face `i ≠ k` into two sub-faces. -/
+/-- Rectangular subdivision additivity of {name}`boxBoundarySum`: splitting {lean}`Set.Icc a b`
+along coordinate {lean}`k` at {lean}`t ∈ Set.Icc (a k) (b k)` cancels the paired internal facets at
+$`x(k) = t` and splits every transverse face $`i \ne k` into two sub-faces. -/
 theorem boxBoundarySum_update_add_boxBoundarySum_update {a b : Fin (n + 1) → ℝ}
     (k : Fin (n + 1)) {t : ℝ} (ht : t ∈ Icc (a k) (b k))
     {F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
@@ -281,8 +292,8 @@ theorem boxBoundarySum_update_add_boxBoundarySum_update {a b : Fin (n + 1) → �
       setIntegral_Icc_update_add_setIntegral_Icc_update r htr hd
         (f := fun x ↦ F i (i.insertNth (a i) x)) (hFa i hik)]
 
-/-- Rectangular subdivision additivity of `boxBoundarySum` for fields continuous on
-`Set.Icc a b`. -/
+/-- Rectangular subdivision additivity of {name}`boxBoundarySum` for fields continuous on
+{lean}`Set.Icc a b`. -/
 theorem boxBoundarySum_update_add_boxBoundarySum_update_of_continuousOn
     {a b : Fin (n + 1) → ℝ} (hab : a ≤ b) (k : Fin (n + 1)) {t : ℝ} (ht : t ∈ Icc (a k) (b k))
     {F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E} (hF : ∀ i, ContinuousOn (F i) (Icc a b)) :
@@ -292,9 +303,11 @@ theorem boxBoundarySum_update_add_boxBoundarySum_update_of_continuousOn
     (fun i _ ↦ (hF i).integrableOn_insertNth_Icc i (right_mem_Icc.mpr (hab i)))
     (fun i _ ↦ (hF i).integrableOn_insertNth_Icc i (left_mem_Icc.mpr (hab i)))
 
-/-- For a Banach-valued field family whose components `F i` are continuous along each closed front
-and back face of a box `I`, each Bochner face integral in `boxBoundarySum` equals the native
-`BoxIntegral.integral` over `I.face i` for any `BoxIntegral.IntegrationParams`. -/
+/-- For a Banach-valued field family whose components $`F(i)` are continuous along each closed front
+and back face of a box {lean}`I`, each Bochner face integral in {name}`boxBoundarySum` equals the
+native {name}`BoxIntegral.integral` over {lean}`I.face` applied to $`i` for any
+{name}`BoxIntegral.IntegrationParams`.
+-/
 theorem boxBoundarySum_eq_boxIntegral [CompleteSpace E] (I : BoxIntegral.Box (Fin (n + 1)))
     (l : BoxIntegral.IntegrationParams) {F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
     (hFu : ∀ i, ContinuousOn (fun x ↦ F i (i.insertNth (I.upper i) x))
@@ -313,8 +326,8 @@ theorem boxBoundarySum_eq_boxIntegral [CompleteSpace E] (I : BoxIntegral.Box (Fi
 
 /-- For a field continuous on a closed box and differentiable in the open box outside a
 countable set, the integral of its integrable divergence equals its oriented boundary flux.
-This is the `boxBoundarySum` form of
-`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'`. -/
+This is the {name}`boxBoundarySum` form of
+{name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'`. -/
 theorem integral_divergence_eq_boxBoundarySum {a b : Fin (n + 1) → ℝ} (hab : a ≤ b)
     {F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
     {D : Fin (n + 1) → (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] E}

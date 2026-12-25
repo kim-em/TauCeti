@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating complementary power bounds
@@ -18,42 +21,47 @@ integrable at infinity. Splitting at an arbitrary positive scale gives a bound i
 the upper integration endpoint. This is useful for Hölder estimates of heat potentials, where
 the scale is the square of the spatial separation.
 
-The endpoint-singular form `TauCeti.norm_integral_le_of_ae_norm_le_rpow` reverses time and
+The endpoint-singular form {forward}`TauCeti.norm_integral_le_of_ae_norm_le_rpow` reverses time and
 specializes the scale to obtain a bound proportional to the spatial separation to the Hölder
 exponent.
 
-The one-sided estimates `TauCeti.intervalIntegral.intervalIntegrable_of_norm_le_mul_sub_rpow_right`
-and `TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_sub_rpow_right` treat `a ≤ b` and a
-function with values in a normed group whose norm is bounded almost everywhere on `(a, b]` by
-`K * (s - a) ^ u` with `-1 < u`. If the function is a.e. strongly measurable on `(a, b]`, it is
-interval integrable; without any measurability assumption, the norm of its integral over `[a, b]`
-is at most `K * ((b - a) ^ (u + 1) / (u + 1))`. Both use `TauCeti.intervalIntegrable_sub_const_rpow`
-and `TauCeti.integral_sub_const_rpow`. The `_left` forms treat the singularity at `b`, with bound
-`K * (b - s) ^ u`, using `TauCeti.intervalIntegrable_sub_rpow` and `TauCeti.integral_sub_rpow`.
+The one-sided estimates
+{forward}`TauCeti.intervalIntegral.intervalIntegrable_of_norm_le_mul_sub_rpow_right` and
+{forward}`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_sub_rpow_right` treat $`a \le b`
+and a function with values in a normed group whose norm is bounded almost everywhere on $`(a, b]` by
+$`K \cdot (s - a)^u` with $`-1 < u`. If the function is a.e. strongly measurable on $`(a, b]`, it is
+interval integrable; without any measurability assumption, the norm of its integral over $`[a, b]`
+is at most $`K \cdot ((b - a)^{u + 1} / (u + 1))`. Both use
+{name}`TauCeti.intervalIntegrable_sub_const_rpow` and {name}`TauCeti.integral_sub_const_rpow`. The
+left forms {forward}`TauCeti.intervalIntegral.intervalIntegrable_of_norm_le_mul_sub_rpow_left` and
+{forward}`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_sub_rpow_left` treat the
+singularity at $`b`, with bound $`K \cdot (b - s)^u`, using
+{name}`TauCeti.intervalIntegrable_sub_rpow` and {name}`TauCeti.integral_sub_rpow`.
 
 For a power integrable at infinity,
-`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_rpow_of_lt_neg_one` bounds the integral
-over `[a, b]`, `0 < a ≤ b`, of a function with `‖f s‖ ≤ K * s ^ u`, `u < -1`, by
-`K * ∫_a^∞ s ^ u ds = K * (-a ^ (u + 1) / (u + 1))`, uniformly in `b`.
+{forward}`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_rpow_of_lt_neg_one` bounds the
+integral over $`[a, b]`, $`0 < a \le b`, of a function with $`\|f(s)\| \le K \cdot s^u`, $`u < -1`,
+by $`K \cdot \int_a^\infty s^u \, ds = K \cdot (-a^{u + 1} / (u + 1))`, uniformly in $`b`.
 
-In the other direction, `TauCeti.intervalIntegral.le_sqrt_integral_sq_of_mul_le_abs_sub`
-integrates a quadratic lower bound: a function with `w²` interval integrable on `[c - R, c + R]`,
-whose increments there satisfy `|w z - w y| ≥ κ (z - y)`, has
-`κ ≤ √(3 ∫_{c-R}^{c+R} w² / (2 R³))`. Folding the interval about `c` reduces this to
-`w (c + s)² + w (c - s)² ≥ 2 κ² s²` integrated over `0 ≤ s ≤ R`.
+In the other direction, {forward}`TauCeti.intervalIntegral.le_sqrt_integral_sq_of_mul_le_abs_sub`
+integrates a quadratic lower bound: a function with $`w^2` interval integrable on $`[c - R, c + R]`,
+whose increments there satisfy $`|w z - w y| \ge \kappa (z - y)`, has
+$`\kappa \le \sqrt{3 \int_{c-R}^{c+R} w^2 / (2 R^3)}`. Folding the interval about $`c` reduces this
+to $`w (c + s)^2 + w (c - s)^2 \ge 2 \kappa^2 s^2` integrated over $`0 \le s \le R`.
 
-`TauCeti.norm_intervalIntegral_sub_le_of_sub_le` compares two oriented interval integrals, with
-respect to any measure on `ℝ`, that start at a common endpoint, by splitting both at a common
-point. Each integrand must be interval integrable on its two pieces: from the starting endpoint to
-the split point, and from the split point to its own final endpoint. No ordering of the endpoints
-is assumed. The norm of the difference of the two integrals is then at most a bound for the
-integral of the difference up to the split point plus bounds for the two tails.
+{forward}`TauCeti.norm_intervalIntegral_sub_le_of_sub_le` compares two oriented interval integrals,
+with respect to any measure on $`\mathbb{R}`, that start at a common endpoint, by splitting both at
+a common point. Each integrand must be interval integrable on its two pieces: from the starting
+endpoint to the split point, and from the split point to its own final endpoint. No ordering of the
+endpoints is assumed. The norm of the difference of the two integrals is then at most a bound for
+the integral of the difference up to the split point plus bounds for the two tails.
 
-`TauCeti.intervalIntegrable_rpow_sub_smul` integrates the endpoint kernel `(x - t)^(μ - 1)`,
-`μ > 0`, against a function integrable near `0` and continuous up to `x`;
-`TauCeti.intervalIntegrable_rpow_sub_smul_of_continuousOn` is the case of a function locally
-integrable on `[0, ∞)` and continuous on `(0, ∞)`. This is the absolute convergence of the
-Riemann–Liouville fractional integral `Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) g(t) dt`.
+{forward}`TauCeti.intervalIntegrable_rpow_sub_smul` integrates the endpoint kernel
+$`(x - t)^{\mu - 1}`, $`\mu > 0`, against a function integrable near $`0` and continuous up to $`x`;
+{forward}`TauCeti.intervalIntegrable_rpow_sub_smul_of_continuousOn` is the case of a function
+locally integrable on $`[0, \infty)` and continuous on $`(0, \infty)`. This is the absolute
+convergence of the Riemann–Liouville fractional integral
+$`\Gamma(\mu)^{-1} \int_0^x (x - t)^{\mu - 1} g(t) \, dt`.
 -/
 
 public section
@@ -67,8 +75,8 @@ open MeasureTheory Set
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-/-- A function whose norm is bounded almost everywhere on `(a, b]` by `K * (s - a) ^ u` with
-`-1 < u` is interval integrable on `[a, b]`, given that it is a.e. strongly measurable there. -/
+/-- A function whose norm is bounded almost everywhere on $`(a, b]` by $`K \cdot (s - a)^u` with
+$`-1 < u` is interval integrable on $`[a, b]`, given that it is a.e. strongly measurable there. -/
 theorem intervalIntegrable_of_norm_le_mul_sub_rpow_right {f : ℝ → E} {a b K u : ℝ}
     (hu : -1 < u) (hab : a ≤ b) (hmeas : AEStronglyMeasurable f (volume.restrict (Ioc a b)))
     (hbound : ∀ᵐ s ∂volume.restrict (Ioc a b), ‖f s‖ ≤ K * (s - a) ^ u) :
@@ -76,8 +84,8 @@ theorem intervalIntegrable_of_norm_le_mul_sub_rpow_right {f : ℝ → E} {a b K 
   rw [← uIoc_of_le hab] at hmeas hbound
   exact ((TauCeti.intervalIntegrable_sub_const_rpow hu a a b).const_mul K).mono_fun' hmeas hbound
 
-/-- A function whose norm is bounded almost everywhere on `(a, b]` by `K * (s - a) ^ u` with
-`-1 < u` has integral over `[a, b]` of norm at most `K * ((b - a) ^ (u + 1) / (u + 1))`. -/
+/-- A function whose norm is bounded almost everywhere on $`(a, b]` by $`K \cdot (s - a)^u` with
+$`-1 < u` has integral over $`[a, b]` of norm at most $`K \cdot ((b - a)^{u + 1} / (u + 1))`. -/
 theorem norm_integral_le_of_norm_le_mul_sub_rpow_right {f : ℝ → E} {a b K u : ℝ}
     (hu : -1 < u) (hab : a ≤ b)
     (hbound : ∀ᵐ s ∂volume.restrict (Ioc a b), ‖f s‖ ≤ K * (s - a) ^ u) :
@@ -89,8 +97,8 @@ theorem norm_integral_le_of_norm_le_mul_sub_rpow_right {f : ℝ → E} {a b K u 
 
 omit [NormedSpace ℝ E] in
 /-- The mirror image of
-`TauCeti.intervalIntegral.intervalIntegrable_of_norm_le_mul_sub_rpow_right`: the
-singularity is at the right endpoint `b`. -/
+{name}`TauCeti.intervalIntegral.intervalIntegrable_of_norm_le_mul_sub_rpow_right`: the
+singularity is at the right endpoint {lean}`b`. -/
 theorem intervalIntegrable_of_norm_le_mul_sub_rpow_left {f : ℝ → E} {a b K u : ℝ}
     (hu : -1 < u) (hab : a ≤ b) (hmeas : AEStronglyMeasurable f (volume.restrict (Ioc a b)))
     (hbound : ∀ᵐ s ∂volume.restrict (Ioc a b), ‖f s‖ ≤ K * (b - s) ^ u) :
@@ -99,8 +107,8 @@ theorem intervalIntegrable_of_norm_le_mul_sub_rpow_left {f : ℝ → E} {a b K u
   exact ((TauCeti.intervalIntegrable_sub_rpow hu a b).const_mul K).mono_fun' hmeas hbound
 
 /-- The mirror image of
-`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_sub_rpow_right`: the
-singularity is at the right endpoint `b`. -/
+{name}`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_sub_rpow_right`: the
+singularity is at the right endpoint {lean}`b`. -/
 theorem norm_integral_le_of_norm_le_mul_sub_rpow_left {f : ℝ → E} {a b K u : ℝ}
     (hu : -1 < u) (hab : a ≤ b)
     (hbound : ∀ᵐ s ∂volume.restrict (Ioc a b), ‖f s‖ ≤ K * (b - s) ^ u) :
@@ -110,9 +118,10 @@ theorem norm_integral_le_of_norm_le_mul_sub_rpow_left {f : ℝ → E} {a b K u :
     ((TauCeti.intervalIntegrable_sub_rpow hu a b).const_mul K)).trans_eq ?_
   rw [intervalIntegral.integral_const_mul, TauCeti.integral_sub_rpow hu]
 
-/-- A function whose norm is bounded almost everywhere on `(a, b]`, `0 < a ≤ b`, by `K * s ^ u`
-with `u < -1` and `0 ≤ K` has integral over `[a, b]` of norm at most
-`K * ∫_a^∞ s ^ u ds = K * (-a ^ (u + 1) / (u + 1))`, a bound independent of `b`. -/
+/-- A function whose norm is bounded almost everywhere on $`(a, b]`, $`0 < a \le b`, by
+$`K \cdot s^u` with $`u < -1` and $`0 \le K` has integral over $`[a, b]` of norm at most
+$`K \cdot \int_a^\infty s^u \, ds = K \cdot (-a^{u + 1} / (u + 1))`, a bound independent of
+{lean}`b`. -/
 theorem norm_integral_le_of_norm_le_mul_rpow_of_lt_neg_one {f : ℝ → E} {a b K u : ℝ}
     (hu : u < -1) (ha : 0 < a) (hab : a ≤ b) (hK : 0 ≤ K)
     (hbound : ∀ᵐ s ∂volume.restrict (Ioc a b), ‖f s‖ ≤ K * s ^ u) :
@@ -129,11 +138,11 @@ theorem norm_integral_le_of_norm_le_mul_rpow_of_lt_neg_one {f : ℝ → E} {a b 
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with s (hs : a < s)
   exact Real.rpow_nonneg (ha.trans hs).le u
 
-/-- If `w ^ 2` is interval integrable on `[c - R, c + R]`, with `R > 0`, and `w` has increments
-`|w z - w y| ≥ κ (z - y)` for `y ≤ z` in that interval, then
-`κ ≤ √(3 ∫_{c-R}^{c+R} w² / (2 R³))`. Indeed
-`w (c + s)² + w (c - s)² ≥ (w (c + s) - w (c - s))² / 2 ≥ 2 κ² s²`, and integrating over
-`0 ≤ s ≤ R` gives `∫_{c-R}^{c+R} w² ≥ 2 κ² R³ / 3`. -/
+/-- If $`w^2` is interval integrable on $`[c - R, c + R]`, with $`R > 0`, and {lean}`w` has
+increments $`|w z - w y| \ge \kappa (z - y)` for $`y \le z` in that interval, then
+$`\kappa \le \sqrt{3 \int_{c-R}^{c+R} w^2 / (2 R^3)}`. Indeed
+$`w (c + s)^2 + w (c - s)^2 \ge (w (c + s) - w (c - s))^2 / 2 \ge 2 \kappa^2 s^2`, and integrating
+over $`0 \le s \le R` gives $`\int_{c-R}^{c+R} w^2 \ge 2 \kappa^2 R^3 / 3`. -/
 theorem le_sqrt_integral_sq_of_mul_le_abs_sub {w : ℝ → ℝ} {c R κ : ℝ}
     (hw : IntervalIntegrable (fun t => w t ^ 2) volume (c - R) (c + R)) (hR : 0 < R)
     (h : ∀ y ∈ Icc (c - R) (c + R), ∀ z ∈ Icc (c - R) (c + R), y ≤ z →
@@ -184,8 +193,9 @@ open MeasureTheory Set Real
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Integrate two complementary power bounds by splitting at `d`. The first power is integrable
-at zero and the second at infinity; the resulting bound is uniform in the endpoint `t ≥ 0`. -/
+/-- Integrate two complementary power bounds by splitting at {lean}`d`. The first power is
+integrable at zero and the second at infinity; the resulting bound is uniform in the endpoint
+$`t \ge 0`. -/
 theorem norm_intervalIntegral_le_of_rpow_bounds {f : ℝ → F} {a b A B d t : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hA : 0 ≤ A) (hB : 0 ≤ B) (hd : 0 < d) (ht : 0 ≤ t)
     (hnear : ∀ᵐ r ∂volume.restrict (Ioo 0 t), ‖f r‖ ≤ A * r ^ (a - 1))
@@ -233,7 +243,7 @@ theorem norm_intervalIntegral_le_of_rpow_bounds {f : ℝ → F} {a b A B d t : �
     exact (norm_add_le _ _).trans (add_le_add (hsmall hd.le hdt) htail)
 
 /-- A constant bounding a norm almost everywhere against a function that is positive on
-`(0, t)` is nonnegative. -/
+$`(0, t)` is nonnegative. -/
 private theorem nonneg_of_ae_norm_le_mul {F : Type*} [NormedAddCommGroup F] {Φ : ℝ → F}
     {w : ℝ → ℝ} {t C : ℝ} (ht : 0 < t) (hw : ∀ s ∈ Ioo 0 t, 0 < w s)
     (h : ∀ᵐ s, s ∈ Ioc 0 t → ‖Φ s‖ ≤ C * w s) : 0 ≤ C := by
@@ -246,11 +256,12 @@ private theorem nonneg_of_ae_norm_le_mul {F : Type*} [NormedAddCommGroup F] {Φ 
   exact h'.exists.elim fun _ h => h
 
 open scoped Interval in
-/-- Splitting a singular integral at distance `δ²` from its singular endpoint. If the integrand
-is `O(A (t - s)^((α - 2)/2))`, which is integrable, and also `O(B δ (t - s)^((α - 3)/2))`, which is
-integrable away from `s = t`, then using the first bound on `t - δ² < s < t` and the second on
-`0 < s < t - δ²` bounds the integral over `[0, t]` by `(2A/α + 2B/(1 - α)) δ^α`. This is the time
-integration behind parabolic Hölder estimates at two points at distance `δ`. -/
+/-- Splitting a singular integral at distance $`\delta^2` from its singular endpoint. If the
+integrand is $`O(A (t - s)^{(\alpha - 2)/2})`, which is integrable, and also
+$`O(B \delta (t - s)^{(\alpha - 3)/2})`, which is integrable away from $`s = t`, then using the
+first bound on $`t - \delta^2 < s < t` and the second on $`0 < s < t - \delta^2` bounds the integral
+over $`[0, t]` by $`(2A/\alpha + 2B/(1 - \alpha)) \delta^{\alpha}`. This is the time integration
+behind parabolic Hölder estimates at two points at distance {lean}`δ`. -/
 theorem norm_integral_le_of_ae_norm_le_rpow {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {Φ : ℝ → F} {α δ t A B : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) (ht : 0 < t)
     (hδ : 0 < δ)
@@ -307,12 +318,13 @@ theorem norm_integral_le_of_ae_norm_le_rpow {F : Type*} [NormedAddCommGroup F]
         ((δ ^ 2) ^ (-((1 - α) / 2)) * δ) := by field_simp
     _ = (2 / α * A + 2 / (1 - α) * B) * δ ^ α := by rw [hpow]; ring
 
-/-- **Difference of two integrals over nearby intervals.** Split `∫ₐ^t g₁ ∂μ` and
-`∫ₐ^{t'} g₂ ∂μ` at a common point `s₀`, given that `g₁` is interval integrable for `μ` on
-`[a, s₀]` and `[s₀, t]` and `g₂` on `[a, s₀]` and `[s₀, t']`. If `‖∫ₐ^{s₀} (g₁ - g₂) ∂μ‖ ≤ D`,
-`‖∫_{s₀}^t g₁ ∂μ‖ ≤ B₁` and `‖∫_{s₀}^{t'} g₂ ∂μ‖ ≤ B₂`, then
-`‖∫ₐ^t g₁ ∂μ - ∫ₐ^{t'} g₂ ∂μ‖ ≤ D + B₁ + B₂`. The integrals are oriented, and no ordering of `a`,
-`s₀`, `t` and `t'` is assumed. -/
+/-- *Difference of two integrals over nearby intervals.* Split $`\int_a^t g_1 \partial\mu` and
+$`\int_a^{t'} g_2 \partial\mu` at a common point {lean}`s₀`, given that {lean}`g₁` is interval
+integrable for {lean}`μ` on $`[a, s_0]` and $`[s_0, t]` and {lean}`g₂` on $`[a, s_0]` and
+$`[s_0, t']`. If $`\|\int_a^{s_0} (g_1 - g_2) \partial\mu\| \le D`,
+$`\|\int_{s_0}^t g_1 \partial\mu\| \le B_1` and $`\|\int_{s_0}^{t'} g_2 \partial\mu\| \le B_2`, then
+$`\|\int_a^t g_1 \partial\mu - \int_a^{t'} g_2 \partial\mu\| \le D + B_1 + B_2`. The integrals are
+oriented, and no ordering of {lean}`a`, {lean}`s₀`, {lean}`t` and {lean}`t'` is assumed. -/
 theorem norm_intervalIntegral_sub_le_of_sub_le {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {μ : Measure ℝ} {g₁ g₂ : ℝ → V} {a s₀ t t' D B₁ B₂ : ℝ}
     (hg₁ : IntervalIntegrable g₁ μ a s₀) (hg₁' : IntervalIntegrable g₁ μ s₀ t)
@@ -337,7 +349,8 @@ section Kernel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A kernel `(x - t)^(μ - 1)` against a function integrable near `0` and continuous up to `x`. -/
+/-- A kernel $`(x - t)^{\mu - 1}` against a function integrable near $`0` and continuous up to
+{lean}`x`. -/
 theorem intervalIntegrable_rpow_sub_smul {h : ℝ → E} {μ x c : ℝ} (hμ : 0 < μ)
     (hc : 0 < c) (hcx : c < x) (h₀ : IntegrableOn h (Ioc 0 c)) (h₁ : ContinuousOn h (Icc c x)) :
     IntervalIntegrable (fun t ↦ (x - t) ^ (μ - 1) • h t) volume 0 x := by
@@ -352,8 +365,8 @@ theorem intervalIntegrable_rpow_sub_smul {h : ℝ → E} {μ x c : ℝ} (hμ : 0
       (by linarith : -1 < μ - 1)).comp_sub_left x
     simpa using this.symm
 
-/-- If `g` is locally integrable on `[0, ∞)` and continuous on `(0, ∞)`, then the integral
-defining `I^μ g(x)`, `μ > 0`, `x > 0`, converges absolutely. -/
+/-- If {lean}`g` is locally integrable on $`[0, \infty)` and continuous on $`(0, \infty)`, then the
+integral defining $`I^{\mu} g(x)`, $`\mu > 0`, $`x > 0`, converges absolutely. -/
 theorem intervalIntegrable_rpow_sub_smul_of_continuousOn {μ x : ℝ} (hμ : 0 < μ) (hx : 0 < x)
     {g : ℝ → E} (hg : LocallyIntegrableOn g (Ici 0)) (hgc : ContinuousOn g (Ioi 0)) :
     IntervalIntegrable (fun t ↦ (x - t) ^ (μ - 1) • g t) volume 0 x :=

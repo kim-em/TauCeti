@@ -9,58 +9,67 @@ public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.MeasureTheory.Group.FundamentalDomain.Discrete
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over the orbit space of a diagonal action
 
-Let a group `Λ` act on measure spaces `(X, ν)` and `(Y, μ)`, both s-finite, and diagonally on
-`X × Y`. Mathlib's quotient measure on an orbit space `Λ \ Z` for a measure `m` on `Z` is a
-measure `m'` with `m' = π_* (m|_s)` for every fundamental domain `s`
-(`MeasureTheory.QuotientMeasureEqMeasurePreimage m m'`, `π` the quotient map). If `s` is a
-fundamental domain in `Y`, then `X × s` is one in `X × Y`, so an integral over `Λ \ (X × Y)` is an
-integral over `X × s`; by Fubini's theorem it is the integral over `Λ \ Y` of the integral over
-`X` of the fibres:
-`∫_{Λ\(X×Y)} F = ∫_{Λ\Y} ∫_X F(x, y) dν(x) dy`, and in the same way, when `Λ` has a
-fundamental domain in `X`, `∫_{Λ\(X×Y)} F = ∫_{Λ\X} ∫_Y F(x, y) dμ(y) dx`. These identities
-take the quotient measures as hypotheses (a quotient measure need not exist: the images of the
-restrictions to two fundamental domains can differ) and the inner integral as a function on the
-orbit space. Both are supplied by invariance: for a countable `Λ` acting measurably and measures
-invariant under `Λ` the images agree (`MeasureTheory.IsFundamentalDomain.quotientMeasure_eq`),
-and the fibre integral over a factor with an invariant measure is constant on orbits
-(`MeasureTheory.integral_mk_smul_snd`, `MeasureTheory.integral_mk_smul_fst`). For a subgroup
-`Λ` of a second countable locally compact Hausdorff group `R`, discrete in `R` and mapped
-injectively onto a discrete subgroup of a second such group `G`, both fundamental domains exist,
-and the quotient can be moved from `G` to `R`:
-`∫_{Λ\G} ∫_R F(s, x) dν(s) dx = ∫_{Λ\(R×G)} F = ∫_{Λ\R} ∫_G F(s, x) dμ(x) ds`; for measures
-invariant under `Λ`, such as left Haar measures, the two inner integrals descend to the orbit
-spaces.
-This covers a continuous injective homomorphism `ι : R →* G` and a subgroup `Λ` of `R` with
-`ι(Λ)` discrete in `G`: then `Λ` is discrete in `R` (`DiscreteTopology.of_continuous_injective`),
-and `Λ` acts on `G` through `ι ∘ Λ.subtype`.
+Let a group $`\Lambda` act on measure spaces $`(X, \nu)` and $`(Y, \mu)`, both s-finite, and
+diagonally on $`X \times Y`. Mathlib's quotient measure on an orbit space $`\Lambda \backslash Z`
+for a measure $`m` on $`Z` is a measure $`m'` with $`m' = \pi_* (m|_s)` for every fundamental domain
+$`s` ({name}`MeasureTheory.QuotientMeasureEqMeasurePreimage` for $`m` and $`m'`, $`\pi` the quotient
+map). If $`s` is a fundamental domain in $`Y`, then $`X \times s` is one in $`X \times Y`, so an
+integral over $`\Lambda \backslash (X \times Y)` is an integral over $`X \times s`; by Fubini's
+theorem it is the integral over $`\Lambda \backslash Y` of the integral over $`X` of the fibres:
+$`\int_{\Lambda \backslash (X \times Y)} F = \int_{\Lambda \backslash Y} \int_X F(x, y) \, d\nu(x) \, dy`,
+and in the same way, when $`\Lambda` has a fundamental domain in $`X`,
+$`\int_{\Lambda \backslash (X \times Y)} F = \int_{\Lambda \backslash X} \int_Y F(x, y) \, d\mu(y) \, dx`.
+These identities take the quotient measures as hypotheses (a quotient measure need not exist: the
+images of the restrictions to two fundamental domains can differ) and the inner integral as a
+function on the orbit space. Both are supplied by invariance: for a countable $`\Lambda` acting
+measurably and measures invariant under $`\Lambda` the images agree
+({name}`MeasureTheory.IsFundamentalDomain.quotientMeasure_eq`), and the fibre integral over a factor
+with an invariant measure is constant on orbits ({forward}`MeasureTheory.integral_mk_smul_snd`,
+{forward}`MeasureTheory.integral_mk_smul_fst`). For a subgroup $`\Lambda` of a second countable
+locally compact Hausdorff group $`R`, discrete in $`R` and mapped injectively onto a discrete
+subgroup of a second such group $`G`, both fundamental domains exist, and the quotient can be moved
+from $`G` to $`R`:
+$`\int_{\Lambda \backslash G} \int_R F(s, x) \, d\nu(s) \, dx = \int_{\Lambda \backslash (R \times G)} F = \int_{\Lambda \backslash R} \int_G F(s, x) \, d\mu(x) \, ds`;
+for measures invariant under $`\Lambda`, such as left Haar measures, the two inner integrals descend
+to the orbit spaces. This covers a continuous injective homomorphism $`\iota` from $`R` to $`G` and
+a subgroup $`\Lambda` of $`R` with $`\iota(\Lambda)` discrete in $`G`: then $`\Lambda` is discrete
+in $`R` ({name}`DiscreteTopology.of_continuous_injective`), and $`\Lambda` acts on $`G` through
+$`\iota` composed with {name}`Subgroup.subtype` of $`\Lambda`.
 
-The same identity for integrals over orbit spaces computed by orbit cutoffs, with `R` a subgroup
-of `G` and left invariant measures, is `MeasureTheory.integral_cutoff_swap`; for a discrete
-subgroup the two kinds of integral agree by
-`MeasureTheory.IsOrbitCutoff.measurePreserving_quotient_mk`.
+The same identity for integrals over orbit spaces computed by orbit cutoffs, with $`R` a subgroup of
+$`G` and left invariant measures, is
+{name (scope := "TauCeti.MeasureTheory.Group.OrbitCutoff.Discrete")}`MeasureTheory.integral_cutoff_swap`;
+for a discrete subgroup the two kinds of integral agree by
+{name (scope := "TauCeti.MeasureTheory.Group.OrbitCutoff.QuotientMeasure")}`MeasureTheory.IsOrbitCutoff.measurePreserving_quotient_mk`.
 
-The integrands are functions on the orbit spaces, so they are invariant by construction: `F` is a
-function on `Λ \ (X × Y)`, and the fibre integral `y ↦ ∫_X F(π(x, y)) dν(x)` is given as a
-function `G` on `Λ \ Y` through its composite `G ∘ π`.
+The integrands are functions on the orbit spaces, so they are invariant by construction: $`F` is a
+function on $`\Lambda \backslash (X \times Y)`, and the fibre integral
+$`y \mapsto \int_X F(\pi(x, y)) \, d\nu(x)` is given as a function $`G` on $`\Lambda \backslash Y`
+through its composite $`G \circ \pi`.
 
 ## Main results
 
-* `MeasureTheory.integral_quotient_snd_eq_integral_quotient_prod`: for a fundamental domain of `Λ`
-  in `Y`, `∫_{Λ\Y} ∫_X F(x, y) dν(x) dy = ∫_{Λ\(X×Y)} F`, with the inner integral integrable over
-  `Λ \ Y`, for every strongly measurable `F` integrable over `Λ \ (X × Y)`.
-* `MeasureTheory.integral_quotient_fst_eq_integral_quotient_prod`: the same with the roles of the
-  factors exchanged.
-* `MeasureTheory.integral_mk_smul_snd`, `MeasureTheory.integral_mk_smul_fst`: for an invariant
-  measure on one factor, the fibre integral over that factor is constant on orbits.
-* `Subgroup.integral_quotient_snd_eq_integral_quotient_fst`: moving the quotient from one factor
-  to the other, for a subgroup `Λ` of `R` acting on `G` through an injective homomorphism with
-  discrete image, given the inner integrals as functions on the orbit spaces.
-* `Subgroup.exists_integral_quotient_snd_eq_integral_quotient_fst`: the same for measures
-  invariant under `Λ`, with the descent of the inner integrals proved.
+* {forward}`MeasureTheory.integral_quotient_snd_eq_integral_quotient_prod`: for a fundamental domain
+  of $`\Lambda` in $`Y`,
+  $`\int_{\Lambda \backslash Y} \int_X F(x, y) \, d\nu(x) \, dy = \int_{\Lambda \backslash (X \times Y)} F`,
+  with the inner integral integrable over $`\Lambda \backslash Y`, for every strongly measurable
+  $`F` integrable over $`\Lambda \backslash (X \times Y)`.
+* {forward}`MeasureTheory.integral_quotient_fst_eq_integral_quotient_prod`: the same with the roles
+  of the factors exchanged.
+* {forward}`MeasureTheory.integral_mk_smul_snd`, {forward}`MeasureTheory.integral_mk_smul_fst`: for
+  an invariant measure on one factor, the fibre integral over that factor is constant on orbits.
+* {forward}`Subgroup.integral_quotient_snd_eq_integral_quotient_fst`: moving the quotient from one
+  factor to the other, for a subgroup $`\Lambda` of $`R` acting on $`G` through an injective
+  homomorphism with discrete image, given the inner integrals as functions on the orbit spaces.
+* {forward}`Subgroup.exists_integral_quotient_snd_eq_integral_quotient_fst`: the same for measures
+  invariant under $`\Lambda`, with the descent of the inner integrals proved.
 -/
 
 public section
@@ -74,8 +83,9 @@ section Invariance
 variable {Λ X Y E : Type*} [Group Λ] [MulAction Λ X] [MulAction Λ Y] [NormedAddCommGroup E]
   [NormedSpace ℝ E] (F : orbitRel.Quotient Λ (X × Y) → E)
 
-/-- For a measure `ν` on `X` invariant under `Λ` and `F` on `Λ \ (X × Y)` (diagonal action), the
-fibre integral `∫_X F(Λ (x, y)) dν(x)` is constant on the orbits of `Λ` in `Y`. -/
+/-- For a measure {lean}`ν` on {lean}`X` invariant under {lean}`Λ` and {lean}`F` on
+$`\Lambda \backslash (X \times Y)` (diagonal action), the fibre integral
+$`\int_X F(\Lambda (x, y)) \, d\nu(x)` is constant on the orbits of {lean}`Λ` in {lean}`Y`. -/
 theorem integral_mk_smul_snd [MeasurableSpace X] [MeasurableConstSMul Λ X] {ν : Measure X}
     [SMulInvariantMeasure Λ X ν] (l : Λ) (y : Y) :
     ∫ x, F (Quotient.mk _ (x, l • y)) ∂ν = ∫ x, F (Quotient.mk _ (x, y)) ∂ν := by
@@ -83,8 +93,9 @@ theorem integral_mk_smul_snd [MeasurableSpace X] [MeasurableConstSMul Λ X] {ν 
   -- `(l • x, l • y)` and `(x, y)` lie in one orbit of the diagonal action
   exact integral_congr_ae (.of_forall fun x ↦ congrArg F (Quotient.sound ⟨l, rfl⟩))
 
-/-- For a measure `μ` on `Y` invariant under `Λ` and `F` on `Λ \ (X × Y)` (diagonal action), the
-fibre integral `∫_Y F(Λ (x, y)) dμ(y)` is constant on the orbits of `Λ` in `X`. -/
+/-- For a measure {lean}`μ` on {lean}`Y` invariant under {lean}`Λ` and {lean}`F` on
+$`\Lambda \backslash (X \times Y)` (diagonal action), the fibre integral
+$`\int_Y F(\Lambda (x, y)) \, d\mu(y)` is constant on the orbits of {lean}`Λ` in {lean}`X`. -/
 theorem integral_mk_smul_fst [MeasurableSpace Y] [MeasurableConstSMul Λ Y] {μ : Measure Y}
     [SMulInvariantMeasure Λ Y μ] (l : Λ) (x : X) :
     ∫ y, F (Quotient.mk _ (l • x, y)) ∂μ = ∫ y, F (Quotient.mk _ (x, y)) ∂μ := by
@@ -99,11 +110,13 @@ variable {Λ X Y E : Type*} [Group Λ] [MulAction Λ X] [MulAction Λ Y] [Measur
   [NormedAddCommGroup E] [NormedSpace ℝ E] (ρ : Measure (orbitRel.Quotient Λ (X × Y)))
   [QuotientMeasureEqMeasurePreimage (ν.prod μ) ρ] {F : orbitRel.Quotient Λ (X × Y) → E}
 
-/-- **Integrating out the first factor over an orbit space.** Let `Λ` act on s-finite measure
-spaces `(X, ν)` and `(Y, μ)`, with a fundamental domain in `Y`, and let `ρ`, `μ'` be the quotient
-measures on `Λ \ (X × Y)` (diagonal action) and on `Λ \ Y`. For `F` on `Λ \ (X × Y)` strongly
-measurable and `ρ`-integrable, the function `G` on `Λ \ Y` with
-`G(Λ y) = ∫_X F(Λ (x, y)) dν(x)` is `μ'`-integrable and `∫ G dμ' = ∫ F dρ`. -/
+/-- *Integrating out the first factor over an orbit space.* Let {lean}`Λ` act on s-finite measure
+spaces $`(X, \nu)` and $`(Y, \mu)`, with a fundamental domain in {lean}`Y`, and let {lean}`ρ`,
+{lean}`μ'` be the quotient measures on $`\Lambda \backslash (X \times Y)` (diagonal action) and on
+$`\Lambda \backslash Y`. For {lean}`F` on $`\Lambda \backslash (X \times Y)` strongly measurable and
+{lean}`ρ`-integrable, the function {lean}`G` on $`\Lambda \backslash Y` with
+$`G(\Lambda y) = \int_X F(\Lambda (x, y)) \, d\nu(x)` is {lean}`μ'`-integrable and
+$`\int G \, d\mu' = \int F \, d\rho`. -/
 theorem integral_quotient_snd_eq_integral_quotient_prod [HasFundamentalDomain Λ Y μ]
     (μ' : Measure (orbitRel.Quotient Λ Y)) [QuotientMeasureEqMeasurePreimage μ μ']
     (hF : StronglyMeasurable F) (hFi : Integrable F ρ) {G : orbitRel.Quotient Λ Y → E}
@@ -127,11 +140,13 @@ theorem integral_quotient_snd_eq_integral_quotient_prod [HasFundamentalDomain Λ
   simp only [hG]
   exact (integral_prod_symm _ hFπ).symm
 
-/-- **Integrating out the second factor over an orbit space.** Let `Λ` act on s-finite measure
-spaces `(X, ν)` and `(Y, μ)`, with a fundamental domain in `X`, and let `ρ`, `ν'` be the quotient
-measures on `Λ \ (X × Y)` (diagonal action) and on `Λ \ X`. For `F` on `Λ \ (X × Y)` strongly
-measurable and `ρ`-integrable, the function `G` on `Λ \ X` with
-`G(Λ x) = ∫_Y F(Λ (x, y)) dμ(y)` is `ν'`-integrable and `∫ G dν' = ∫ F dρ`. -/
+/-- *Integrating out the second factor over an orbit space.* Let {lean}`Λ` act on s-finite measure
+spaces $`(X, \nu)` and $`(Y, \mu)`, with a fundamental domain in {lean}`X`, and let {lean}`ρ`,
+{lean}`ν'` be the quotient measures on $`\Lambda \backslash (X \times Y)` (diagonal action) and on
+$`\Lambda \backslash X`. For {lean}`F` on $`\Lambda \backslash (X \times Y)` strongly measurable and
+{lean}`ρ`-integrable, the function {lean}`G` on $`\Lambda \backslash X` with
+$`G(\Lambda x) = \int_Y F(\Lambda (x, y)) \, d\mu(y)` is {lean}`ν'`-integrable and
+$`\int G \, d\nu' = \int F \, d\rho`. -/
 theorem integral_quotient_fst_eq_integral_quotient_prod [HasFundamentalDomain Λ X ν]
     (ν' : Measure (orbitRel.Quotient Λ X)) [QuotientMeasureEqMeasurePreimage ν ν']
     (hF : StronglyMeasurable F) (hFi : Integrable F ρ) {G : orbitRel.Quotient Λ X → E}
@@ -166,13 +181,16 @@ variable {R G E : Type*} [Group R] [TopologicalSpace R] [IsTopologicalGroup R]
   [OpensMeasurableSpace G]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Moving the quotient.** Let `R`, `G` be second countable locally compact Hausdorff groups
-with s-finite measures `ν`, `μ`, and let `Λ` be a discrete subgroup of `R` acting on `G` by
-`l • x = j l * x` through an injective homomorphism `j : Λ →* G` with discrete image. Let `ν'`,
-`μ'`, `ρ` be the quotient measures on `Λ \ R`, `Λ \ G` and `Λ \ (R × G)` (diagonal action). For
-`F` on `Λ \ (R × G)` strongly measurable and `ρ`-integrable, let `Fg` on `Λ \ G` and `Fr` on
-`Λ \ R` be given by `Fg(Λ x) = ∫_R F(Λ (s, x)) dν(s)` and `Fr(Λ s) = ∫_G F(Λ (s, x)) dμ(x)`. Then
-`∫ Fg dμ' = ∫ F dρ = ∫ Fr dν'`. -/
+/-- *Moving the quotient.* Let {lean}`R`, {lean}`G` be second countable locally compact Hausdorff
+groups with s-finite measures {lean}`ν`, {lean}`μ`, and let {lean}`Λ` be a discrete subgroup of
+{lean}`R` acting on {lean}`G` by $`l \cdot x = j(l) \cdot x` through an injective homomorphism
+{lean}`j : Λ →* G` with discrete image. Let {lean}`ν'`, {lean}`μ'`, {lean}`ρ` be the quotient
+measures on $`\Lambda \backslash R`, $`\Lambda \backslash G` and $`\Lambda \backslash (R \times G)`
+(diagonal action). For {lean}`F` on $`\Lambda \backslash (R \times G)` strongly measurable and
+{lean}`ρ`-integrable, let {lean}`Fg` on $`\Lambda \backslash G` and {lean}`Fr` on
+$`\Lambda \backslash R` be given by $`\mathit{Fg}(\Lambda x) = \int_R F(\Lambda (s, x)) \, d\nu(s)`
+and $`\mathit{Fr}(\Lambda s) = \int_G F(\Lambda (s, x)) \, d\mu(x)`. Then
+$`\int \mathit{Fg} \, d\mu' = \int F \, d\rho = \int \mathit{Fr} \, d\nu'`. -/
 theorem integral_quotient_snd_eq_integral_quotient_fst (Λ : Subgroup R) [DiscreteTopology Λ]
     [MulAction Λ G] (j : Λ →* G) (hj : Function.Injective j) [DiscreteTopology j.range]
     (h_smul : ∀ (l : Λ) (x : G), l • x = j l * x) {ν : Measure R} [SFinite ν] {μ : Measure G}
@@ -190,13 +208,16 @@ theorem integral_quotient_snd_eq_integral_quotient_fst (Λ : Subgroup R) [Discre
   exact ⟨(integral_quotient_snd_eq_integral_quotient_prod (ν := ν) (μ := μ) ρ μ' hF hFi hFg).2,
     (integral_quotient_fst_eq_integral_quotient_prod (ν := ν) (μ := μ) ρ ν' hF hFi hFr).2.symm⟩
 
-/-- **Moving the quotient, for invariant measures.** Let `R`, `G`, `Λ`, `j`, `ν'`, `μ'`, `ρ` be
-as in `Subgroup.integral_quotient_snd_eq_integral_quotient_fst`, with left multiplication
-measurable on `R` and `G`, and let the s-finite measures `ν` on `R` and `μ` on `G` be invariant
-under `Λ` (for instance left invariant). For `F` on `Λ \ (R × G)` strongly measurable and
-`ρ`-integrable, the fibre integrals `x ↦ ∫_R F(Λ (s, x)) dν(s)` and `s ↦ ∫_G F(Λ (s, x)) dμ(x)`
-are constant on orbits, so they are functions `Fg` on `Λ \ G` and `Fr` on `Λ \ R`, and
-`∫ Fg dμ' = ∫ F dρ = ∫ Fr dν'`. -/
+/-- *Moving the quotient, for invariant measures.* Let {lean}`R`, {lean}`G`, {lean}`Λ`, {lean}`j`,
+{lean}`ν'`, {lean}`μ'`, {lean}`ρ` be as in
+{name}`Subgroup.integral_quotient_snd_eq_integral_quotient_fst`, with left multiplication measurable
+on {lean}`R` and {lean}`G`, and let the s-finite measures {lean}`ν` on {lean}`R` and {lean}`μ` on
+{lean}`G` be invariant under {lean}`Λ` (for instance left invariant). For {lean}`F` on
+$`\Lambda \backslash (R \times G)` strongly measurable and {lean}`ρ`-integrable, the fibre integrals
+$`x \mapsto \int_R F(\Lambda (s, x)) \, d\nu(s)` and
+$`s \mapsto \int_G F(\Lambda (s, x)) \, d\mu(x)` are constant on orbits, so they are functions
+$`\mathit{Fg}` on $`\Lambda \backslash G` and $`\mathit{Fr}` on $`\Lambda \backslash R`, and
+$`\int \mathit{Fg} \, d\mu' = \int F \, d\rho = \int \mathit{Fr} \, d\nu'`. -/
 theorem exists_integral_quotient_snd_eq_integral_quotient_fst [MeasurableMul R] [MeasurableMul G]
     (Λ : Subgroup R) [DiscreteTopology Λ] [MulAction Λ G] (j : Λ →* G)
     (hj : Function.Injective j) [DiscreteTopology j.range]

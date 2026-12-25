@@ -9,44 +9,56 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.SigmaCompact
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.SigmaCompact
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # σ-compact open subgroups containing sets of σ-finite restriction and integrable functions
 
-A Haar measure on a locally compact group that is not σ-compact is not σ-finite, so Fubini's
-theorem does not apply to it directly. If `μ` is inner regular for compact sets on sets of finite
-measure and positive on nonempty open sets, every open set `V` of finite measure lies in a single
-σ-compact open subgroup `H`: inner compact approximations to `V` generate `H`, leaving the open
-difference `V \ H` of measure zero and hence empty, without requiring `T2Space G`. When `μ` is also
-outer regular, outer open approximations extend this to any set `s` on which `μ` has σ-finite
-restriction (`[SigmaFinite (μ.restrict s)]`), in particular to any finite-measure or null set.
+A Haar measure on a locally compact group that is not σ-compact is not σ-finite, so Fubini's theorem
+does not apply to it directly. If $`\mu` is inner regular for compact sets on sets of finite measure
+and positive on nonempty open sets, every open set $`V` of finite measure lies in a single σ-compact
+open subgroup $`H`: inner compact approximations to $`V` generate $`H`, leaving the open difference
+$`V \setminus H` of measure zero and hence empty, without requiring {name}`T2Space` for $`G`. When
+$`\mu` is also outer regular, outer open approximations extend this to any set $`s` on which $`\mu`
+has σ-finite restriction ({name}`MeasureTheory.SigmaFinite` for the
+{name (full := MeasureTheory.Measure.restrict)}`restrict` of μ to $`s`), in particular to any
+finite-measure or null set.
 
 On a locally compact Hausdorff group, countably many almost everywhere finitely strongly measurable
 functions vanish almost everywhere outside a σ-compact set
-(`MeasureTheory.exists_isSigmaCompact_forall_ae_eq_zero`). Adjoining any prescribed σ-compact set—in
-particular a compact neighbourhood of the identity—still leaves a σ-compact set, which lies in a
-σ-compact open subgroup (`IsSigmaCompact.exists_openSubgroup`). The restriction of the measure to
-this subgroup is σ-finite (`IsSigmaCompact.sigmaFinite_restrict`), and since the subgroup is open it
-contains a neighbourhood of the identity, so convolution kernels supported near the identity can be
-chosen inside it as well.
+({name}`MeasureTheory.exists_isSigmaCompact_forall_ae_eq_zero`). Adjoining any prescribed σ-compact
+set—in particular a compact neighbourhood of the identity—still leaves a σ-compact set, which lies
+in a σ-compact open subgroup ({name}`IsSigmaCompact.exists_openSubgroup`). The restriction of the
+measure to this subgroup is σ-finite
+({name (scope := "TauCeti.MeasureTheory.Measure.Typeclasses.SFinite")}`IsSigmaCompact.sigmaFinite_restrict`),
+and since the subgroup is open it contains a neighbourhood of the identity, so convolution kernels
+supported near the identity can be chosen inside it as well.
 
 ## Main results
 
-* `IsOpen.exists_openSubgroup_isSigmaCompact_of_measure_lt_top`: on a locally compact group
-  with `[μ.IsOpenPosMeasure]` and `[μ.InnerRegularCompactLTTop]`, every open set of finite measure
-  is contained in a σ-compact open subgroup (no `T2Space G` assumption is required).
-* `MeasureTheory.exists_openSubgroup_isSigmaCompact_of_sigmaFinite_restrict`: if `μ` is also outer
-  regular, every set `s` with `[SigmaFinite (μ.restrict s)]` is contained in a single σ-compact open
-  subgroup (no `T2Space G` assumption is required).
-* `MeasureTheory.exists_openSubgroup_subset_isSigmaCompact_forall_ae_eq_zero`: for any prescribed
-  σ-compact set `s` and countably many `AEFinStronglyMeasurable` functions, there exists a
-  σ-compact open subgroup `H` containing `s` outside which every function vanishes `μ`-almost
-  everywhere.
-* `MeasureTheory.exists_openSubgroup_isSigmaCompact_forall_ae_eq_zero`: specialization with no
-  prescribed subset.
-* `MeasureTheory.exists_compact_mem_nhds_subset_openSubgroup_isSigmaCompact_forall_ae_eq_zero`:
-  produces a compact neighbourhood of the identity and a σ-compact open subgroup `H` containing it
-  outside which countably many `AEFinStronglyMeasurable` functions vanish `μ`-almost everywhere.
+* {forward}`IsOpen.exists_openSubgroup_isSigmaCompact_of_measure_lt_top`: on a locally compact group
+  with {name (full := MeasureTheory.Measure.IsOpenPosMeasure)}`IsOpenPosMeasure` for μ and
+  {name (full := MeasureTheory.Measure.InnerRegularCompactLTTop)}`InnerRegularCompactLTTop` for μ,
+  every open set of finite measure is contained in a σ-compact open subgroup (no {name}`T2Space` for
+  $`G` assumption is required).
+* {forward}`MeasureTheory.exists_openSubgroup_isSigmaCompact_of_sigmaFinite_restrict`: if $`\mu` is
+  also outer regular, every set $`s` with {name}`MeasureTheory.SigmaFinite` for the
+  {name (full := MeasureTheory.Measure.restrict)}`restrict` of μ to $`s` is contained in a single
+  σ-compact open subgroup (no {name}`T2Space` for $`G` assumption is required).
+* {forward}`MeasureTheory.exists_openSubgroup_subset_isSigmaCompact_forall_ae_eq_zero`: for any
+  prescribed σ-compact set $`s` and countably many
+  {name (full := MeasureTheory.AEFinStronglyMeasurable)}`AEFinStronglyMeasurable` functions, there
+  exists a σ-compact open subgroup $`H` containing $`s` outside which every function vanishes
+  $`\mu`-almost everywhere.
+* {forward}`MeasureTheory.exists_openSubgroup_isSigmaCompact_forall_ae_eq_zero`: specialization with
+  no prescribed subset.
+* {forward}`MeasureTheory.exists_compact_mem_nhds_subset_openSubgroup_isSigmaCompact_forall_ae_eq_zero`:
+  produces a compact neighbourhood of the identity and a σ-compact open subgroup $`H` containing it
+  outside which countably many
+  {name (full := MeasureTheory.AEFinStronglyMeasurable)}`AEFinStronglyMeasurable` functions vanish
+  $`\mu`-almost everywhere.
 -/
 
 public section
@@ -61,13 +73,14 @@ section SigmaCompactSet
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [WeaklyLocallyCompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G]
 
-/-- **Open sets of finite measure lie in a σ-compact open subgroup.** On a locally compact group
-with a measure `μ` that is positive on nonempty open sets and inner regular for compact sets on sets
-of finite measure, every open set `V` with `μ V < ∞` is contained in a σ-compact open subgroup. -/
-@[to_additive /-- **Open sets of finite measure lie in a σ-compact open additive subgroup.** On a
-locally compact additive group with a measure `μ` that is positive on nonempty open sets and inner
-regular for compact sets on sets of finite measure, every open set `V` with `μ V < ∞` is contained
-in a σ-compact open additive subgroup. -/]
+/-- *Open sets of finite measure lie in a σ-compact open subgroup.* On a locally compact group with
+a measure {lean}`μ` that is positive on nonempty open sets and inner regular for compact sets on
+sets of finite measure, every open set {lean}`V` with {lean}`μ V < ∞` is contained in a σ-compact
+open subgroup. -/
+@[to_additive /-- *Open sets of finite measure lie in a σ-compact open additive subgroup.* On a
+locally compact additive group with a measure {lean}`μ` that is positive on nonempty open sets and
+inner regular for compact sets on sets of finite measure, every open set {lean}`V` with
+{lean}`μ V < ∞` is contained in a σ-compact open additive subgroup. -/]
 theorem _root_.IsOpen.exists_openSubgroup_isSigmaCompact_of_measure_lt_top {μ : Measure G}
     [μ.IsOpenPosMeasure] [μ.InnerRegularCompactLTTop] {V : Set G} (hVo : IsOpen V)
     (hVμ : μ V < ∞) :
@@ -89,14 +102,15 @@ theorem _root_.IsOpen.exists_openSubgroup_isSigmaCompact_of_measure_lt_top {μ :
     exact hn.not_ge hVH_lt.le
   exact ⟨H, sdiff_eq_empty.1 (((hVo.sdiff H.isClosed).measure_eq_zero_iff μ).1 hVH_null), hH⟩
 
-/-- **Sets of σ-finite restriction lie in a σ-compact open subgroup.** On a locally compact group
-with an outer regular measure `μ` that is positive on nonempty open sets and inner regular for
-compact sets on sets of finite measure, every subset `s` of `G` with `[SigmaFinite (μ.restrict s)]`
-is contained in a single σ-compact open subgroup. -/
-@[to_additive /-- **Sets of σ-finite restriction lie in a σ-compact open additive subgroup.** On a
-locally compact additive group with an outer regular measure `μ` that is positive on nonempty open
-sets and inner regular for compact sets on sets of finite measure, every subset `s` of `G` with
-`[SigmaFinite (μ.restrict s)]` is contained in a single σ-compact open additive subgroup. -/]
+/-- *Sets of σ-finite restriction lie in a σ-compact open subgroup.* On a locally compact group with
+an outer regular measure {lean}`μ` that is positive on nonempty open sets and inner regular for
+compact sets on sets of finite measure, every subset {lean}`s` of {lean}`G` with
+{lean}`[SigmaFinite (μ.restrict s)]` is contained in a single σ-compact open subgroup. -/
+@[to_additive /-- *Sets of σ-finite restriction lie in a σ-compact open additive subgroup.* On a
+locally compact additive group with an outer regular measure {lean}`μ` that is positive on nonempty
+open sets and inner regular for compact sets on sets of finite measure, every subset {lean}`s` of
+{lean}`G` with {lean}`[SigmaFinite (μ.restrict s)]` is contained in a single σ-compact open additive
+subgroup. -/]
 theorem exists_openSubgroup_isSigmaCompact_of_sigmaFinite_restrict (μ : Measure G)
     [μ.IsOpenPosMeasure] [μ.InnerRegularCompactLTTop] [μ.OuterRegular] (s : Set G)
     [SigmaFinite (μ.restrict s)] :
@@ -124,17 +138,17 @@ variable {G β ι : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {μ : Measure G} [μ.InnerRegularCompactLTTop] [Zero β] [TopologicalSpace β] [T2Space β]
   [Countable ι]
 
-/-- **Countably many finitely strongly measurable functions and a σ-compact set live on a single
-σ-compact open subgroup.** On a locally compact Hausdorff group with a measure that is inner regular
-for compact sets on sets of finite measure, for any σ-compact set `s` and countably many almost
-everywhere finitely strongly measurable functions, there exists a σ-compact open subgroup `H`
-containing `s` outside which every function vanishes `μ`-almost everywhere. -/
-@[to_additive /-- **Countably many finitely strongly measurable functions and a σ-compact set live
-on a single σ-compact open additive subgroup.** On a locally compact Hausdorff additive group with a
-measure that is inner regular for compact sets on sets of finite measure, for any σ-compact set `s`
-and countably many almost everywhere finitely strongly measurable functions, there exists a
-σ-compact open subgroup `H` containing `s` outside which every function vanishes `μ`-almost
-everywhere. -/]
+/-- *Countably many finitely strongly measurable functions and a σ-compact set live on a single
+σ-compact open subgroup.* On a locally compact Hausdorff group with a measure that is inner regular
+for compact sets on sets of finite measure, for any σ-compact set {lean}`s` and countably many
+almost everywhere finitely strongly measurable functions, there exists a σ-compact open subgroup
+$`H` containing {lean}`s` outside which every function vanishes {lean}`μ`-almost everywhere. -/
+@[to_additive /-- *Countably many finitely strongly measurable functions and a σ-compact set live on
+a single σ-compact open additive subgroup.* On a locally compact Hausdorff additive group with a
+measure that is inner regular for compact sets on sets of finite measure, for any σ-compact set
+{lean}`s` and countably many almost everywhere finitely strongly measurable functions, there exists
+a σ-compact open subgroup $`H` containing {lean}`s` outside which every function vanishes
+{lean}`μ`-almost everywhere. -/]
 theorem exists_openSubgroup_subset_isSigmaCompact_forall_ae_eq_zero {s : Set G}
     (hs : IsSigmaCompact s) {f : ι → G → β} (hf : ∀ i, AEFinStronglyMeasurable (f i) μ) :
     ∃ H : OpenSubgroup G, s ⊆ H ∧ IsSigmaCompact (H : Set G) ∧
@@ -145,11 +159,11 @@ theorem exists_openSubgroup_subset_isSigmaCompact_forall_ae_eq_zero {s : Set G}
     fun i ↦ ae_restrict_of_ae_restrict_of_subset
       (compl_subset_compl.2 (subset_union_right.trans hstH)) (hft i)⟩
 
-/-- **Countably many integrable functions live on a σ-compact open subgroup.** On a locally
+/-- *Countably many integrable functions live on a σ-compact open subgroup.* On a locally
 compact group with a measure that is inner regular for compact sets on sets of finite measure,
 such as a regular Haar measure, countably many almost everywhere finitely strongly measurable
 functions vanish almost everywhere outside a single σ-compact open subgroup. -/
-@[to_additive /-- **Countably many integrable functions live on a σ-compact open subgroup.** On a
+@[to_additive /-- *Countably many integrable functions live on a σ-compact open subgroup.* On a
 locally compact additive group with a measure that is inner regular for compact sets on sets of
 finite measure, such as a regular additive Haar measure, countably many almost everywhere finitely
 strongly measurable functions vanish almost everywhere outside a single σ-compact open
@@ -162,14 +176,14 @@ theorem exists_openSubgroup_isSigmaCompact_forall_ae_eq_zero {f : ι → G → �
     exists_openSubgroup_subset_isSigmaCompact_forall_ae_eq_zero isSigmaCompact_empty hf
   exact ⟨H, hH, hfH⟩
 
-/-- **Adjoining a compact identity neighbourhood to a σ-compact open subgroup.** Given countably
+/-- *Adjoining a compact identity neighbourhood to a σ-compact open subgroup.* Given countably
 many almost everywhere finitely strongly measurable functions on a locally compact Hausdorff group,
-there exist a compact neighbourhood `K` of `1` and a σ-compact open subgroup `H` containing `K`
+there exist a compact neighbourhood $`K` of $`1` and a σ-compact open subgroup $`H` containing $`K`
 outside which all the functions vanish almost everywhere. -/
-@[to_additive /-- **Adjoining a compact zero neighbourhood to a σ-compact open additive subgroup.**
+@[to_additive /-- *Adjoining a compact zero neighbourhood to a σ-compact open additive subgroup.*
 Given countably many almost everywhere finitely strongly measurable functions on a locally compact
-Hausdorff additive group, there exist a compact neighbourhood `K` of `0` and a σ-compact open
-subgroup `H` containing `K` outside which all the functions vanish almost everywhere. -/]
+Hausdorff additive group, there exist a compact neighbourhood $`K` of $`0` and a σ-compact open
+subgroup $`H` containing $`K` outside which all the functions vanish almost everywhere. -/]
 theorem exists_compact_mem_nhds_subset_openSubgroup_isSigmaCompact_forall_ae_eq_zero
     {f : ι → G → β} (hf : ∀ i, AEFinStronglyMeasurable (f i) μ) :
     ∃ K : Set G, IsCompact K ∧ K ∈ 𝓝 (1 : G) ∧

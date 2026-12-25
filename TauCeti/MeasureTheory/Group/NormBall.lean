@@ -12,32 +12,36 @@ public import TauCeti.MeasureTheory.Group.Opposite
 import Mathlib.Algebra.Group.Units.Opposite
 import Mathlib.Algebra.Module.Equiv.Opposite
 import TauCeti.Analysis.Normed.Module.CoveringNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial volume bounds for norm balls in groups of units
 
-For a homomorphism `j : S →* Eˣ` into a finite-dimensional real normed algebra, the set
-where `‖y * j s‖ ≤ R` and `‖(y * j s)⁻¹‖ ≤ R'` is covered by at most
-`(1 + 2 R R' / ε) ^ dim E` left translates of `{s | ‖j s - 1‖ ≤ ε}`.
-The theorem `MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le` gives the resulting
-bound for any left-invariant measure, without a measurability assumption on `j`.
-In particular, finite mass on the pulled-back closed ball implies σ-finiteness
-(`MeasureTheory.Measure.sigmaFinite_of_measure_setOf_norm_sub_one_le_ne_top`).
-For a right-invariant measure, the same estimate holds for `j s * y` by passing to
-the opposite group and the opposite ring.
+For a monoid homomorphism $`j \colon S \to E^\times` into a finite-dimensional real normed
+algebra, the set where $`\|y \cdot j(s)\| \le R` and $`\|(y \cdot j(s))^{-1}\| \le R'` is covered
+by at most $`(1 + 2 R R' / \varepsilon)^{\dim E}` left translates of
+$`\{s \mid \|j(s) - 1\| \le \varepsilon\}`. The theorem
+{forward}`MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le` gives the resulting bound for any
+left-invariant measure, without a measurability assumption on $`j`. In particular, finite mass on
+the pulled-back closed ball implies σ-finiteness
+({forward}`MeasureTheory.Measure.sigmaFinite_of_measure_setOf_norm_sub_one_le_ne_top`). For a
+right-invariant measure, the same estimate holds for $`j(s) \cdot y` by passing to the opposite
+group and the opposite ring.
 
 ## Provenance
 
-`MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le` is adapted from
-`New.DiscreteSeries.measure_ball_le_covering` (file `src/Lib/DiscreteSeries/Haar/TotalMass.lean`)
-in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The source treats unitary groups and right-invariant measures; here the algebra is arbitrary,
-the bound is available on both sides, and the net is supplied by
-`TauCeti.exists_finset_isCover_of_subset_closedBall`.
+{forward}`MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le` is adapted from the source's
+ball-covering measure bound in the New.DiscreteSeries namespace (file
+src/Lib/DiscreteSeries/Haar/TotalMass.lean) in grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC). The source treats unitary groups and right-invariant measures;
+here the algebra is arbitrary, the bound is available on both sides, and the net is supplied by
+{name}`TauCeti.exists_finset_isCover_of_subset_closedBall`.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press (2018), §4.2
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press (2018), §4.2
   (the volumetric bound on nets).
 -/
 
@@ -50,10 +54,11 @@ namespace MeasureTheory
 variable {S E : Type*} [Group S] [MeasurableSpace S] [MeasurableMul S]
   [NormedRing E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Polynomial covering bound for norm balls.** Let `ν` be a left-invariant measure on a group
-`S`, `j : S →* Eˣ` a homomorphism to the units of a finite-dimensional real normed algebra and
-`y ∈ Eˣ`. For `ε > 0`, the set where `‖y * j s‖ ≤ R` and `‖(y * j s)⁻¹‖ ≤ R'` has measure at most
-`(1 + 2 R R' / ε) ^ dim E` times the measure of the ball where `‖j s - 1‖ ≤ ε`. -/
+/-- *Polynomial covering bound for norm balls.* Let {lean}`ν` be a left-invariant measure on a group
+{lean}`S`, {lean}`j : S →* Eˣ` a homomorphism to the units of a finite-dimensional real normed
+algebra and $`y \in E^x`. For $`\varepsilon > 0`, the set where $`\|y \cdot j(s)\| \le R` and
+$`\|(y \cdot j(s))^{-1}\| \le R'` has measure at most $`(1 + 2 R R' / \varepsilon)^{\dim E}` times
+the measure of the ball where $`\|j s - 1\| \le \varepsilon`. -/
 theorem measure_setOf_norm_le_and_norm_inv_le_le (ν : Measure S) [ν.IsMulLeftInvariant]
     (j : S →* Eˣ) (y : Eˣ) {ε R R' : ℝ} (hε : 0 < ε) :
     ν {s | ‖((y * j s : Eˣ) : E)‖ ≤ R ∧ ‖(((y * j s)⁻¹ : Eˣ) : E)‖ ≤ R'} ≤
@@ -104,7 +109,7 @@ theorem measure_setOf_norm_le_and_norm_inv_le_le (ν : Measure S) [ν.IsMulLeftI
         field_simp
 
 /-- A left-invariant measure is σ-finite if it gives finite mass to the pullback of a closed ball
-of positive radius about `1` under a homomorphism to the units of a finite-dimensional real
+of positive radius about $`1` under a homomorphism to the units of a finite-dimensional real
 normed algebra. Sublevel sets bounding both the norm and the inverse norm span the group. -/
 theorem Measure.sigmaFinite_of_measure_setOf_norm_sub_one_le_ne_top (ν : Measure S)
     [ν.IsMulLeftInvariant]
@@ -123,11 +128,12 @@ theorem Measure.sigmaFinite_of_measure_setOf_norm_sub_one_le_ne_top (ν : Measur
     exact Set.mem_iUnion.2 ⟨m, max_le_iff.mp hm⟩
 
 open MulOpposite in
-/-- Let `ν` be a right-invariant measure, `j : S →* Eˣ` and `y : Eˣ`. For `ε > 0`,
+/-- Let {lean}`ν` be a right-invariant measure, {lean}`j : S →* Eˣ` and $`y : E^x`. For
+$`\varepsilon > 0`,
 
-`ν {s | ‖j s * y‖ ≤ R ∧ ‖(j s * y)⁻¹‖ ≤ R'} ≤ (1 + 2 R R' / ε) ^ d * ν {s | ‖j s - 1‖ ≤ ε}`,
+$`\nu\{s \mid \|j(s) \cdot y\| \le R \land \|(j(s) \cdot y)^{-1}\| \le R'\} \le (1 + 2 R R' / \varepsilon)^{d} \cdot \nu\{s \mid \|j(s) - 1\| \le \varepsilon\}`,
 
-where `d` is the real dimension of the normed algebra `E`. -/
+where $`d` is the real dimension of the normed algebra {lean}`E`. -/
 theorem measure_setOf_norm_le_and_norm_inv_le_le_of_isMulRightInvariant
     (ν : Measure S) [ν.IsMulRightInvariant] (j : S →* Eˣ) (y : Eˣ)
     {ε R R' : ℝ} (hε : 0 < ε) :

@@ -8,17 +8,19 @@ module
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounds for quotient integrals from support transporters
 
-A uniform bound on the integral along the smaller subgroup `H₀` controls the integral along
-`H` if the elements of `H` that connect two nonzero points of the integrand project to a set
-of bounded volume in `H₀ \ H`. One may bound that volume in real coordinates, for example by
-putting all the coordinates of the connecting elements in a cube. This separates the support
-calculation from unfolding against an invariant weight on the ambient group.
+A uniform bound on the integral along the smaller subgroup $`H_0` controls the integral along $`H`
+if the elements of $`H` that connect two nonzero points of the integrand project to a set of bounded
+volume in $`H_0 \backslash H`. One may bound that volume in real coordinates, for example by putting
+all the coordinates of the connecting elements in a cube. This separates the support calculation
+from unfolding against an invariant weight on the ambient group.
 
-The support argument follows `New.lintegral_mul_le_of_frameMatrix_le` in
-[`New/Spanning/Bessel/SobolevBound.lean`][short-proof] of lsernau/grh-lean, where the bounded
+The support argument follows the source's lemma on bounding a lintegral product via the frame matrix
+in [New/Spanning/Bessel/SobolevBound.lean][short-proof] of lsernau/grh-lean, where the bounded
 coordinates come from the unipotent group's action on the Bessel frame.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/SobolevBound.lean
@@ -33,7 +35,7 @@ namespace MeasureTheory.Measure
 
 /-- Bound an orbit integral by a uniform slice bound times the volume of the coordinate set
 containing all transporters between nonzero points. The chart unfolds the orbit measure as
-`m × ν₀`, with the smaller group acting on the left. -/
+$`m \times \nu_0`, with the smaller group acting on the left. -/
 theorem lintegral_smul_le_of_transporter {H X H₀ Z : Type*} [Group H] [MulAction H X]
     [MeasurableSpace H] [MeasurableMul H] [MeasurableSpace X] [MeasurableSMul₂ H X]
     [MeasurableSpace H₀] [MeasurableSpace Z] (ν : Measure H) [ν.IsMulRightInvariant]
@@ -63,9 +65,10 @@ theorem lintegral_smul_le_of_transporter {H X H₀ Z : Type*} [Group H] [MulActi
   · have hx₀ (u : H) : φ (u • x) = 0 := not_not.mp (fun hu ↦ hx ⟨u, hu⟩)
     simp [hx₀]
 
-/-- Unfold a weighted integral over `G` along `H`. If the smaller-group slice is bounded by `K`
-and the support transporters have chart coordinates in `S`, the resulting bound is `K * m S`
-times the integral of the invariant weight over `j(H) \ G` (against `μ.cosetMeasure ν j`). -/
+/-- Unfold a weighted integral over {lean}`G` along {lean}`H`. If the smaller-group slice is bounded
+by {lean}`K` and the support transporters have chart coordinates in {lean}`S`, the resulting bound
+is {lean}`K * m S` times the integral of the invariant weight over $`j(H) \backslash G` (against
+{lean}`μ.cosetMeasure ν j`). -/
 theorem lintegral_mul_le_cosetMeasure_of_transporter
     {G H H₀ Z : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G]

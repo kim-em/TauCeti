@@ -14,52 +14,58 @@ import TauCeti.MeasureTheory.Function.L1Space.HasFiniteIntegral
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Lebesgue.DisjointSequence
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Set integrals of a sequence along disjoint sets
 
-Let `h n` be integrable functions such that `∫ x in s, h n x ∂μ → 0` for every measurable set `s`,
-as happens for a weakly null sequence in `L¹`. If the measurable sets `B n` are pairwise
-disjoint, then also `∫ x in B n, h n x ∂μ → 0`, although the set of integration moves with `n`.
-For real or complex functions the conclusion improves to `∫ x in B n, ‖h n x‖ ∂μ → 0`, by
-splitting `B n` into the sets where the real and imaginary parts of `h n` have a fixed sign.
+Let $`h(n)` be integrable functions such that $`\int_{x \in s} h(n)(x) \, \partial\mu \to 0` for
+every measurable set $`s`, as happens for a weakly null sequence in $`L^1`. If the measurable sets
+$`B(n)` are pairwise disjoint, then also $`\int_{x \in B(n)} h(n)(x) \, \partial\mu \to 0`, although
+the set of integration moves with $`n`. For real or complex functions the conclusion improves to
+$`\int_{x \in B(n)} \|h(n)(x)\| \, \partial\mu \to 0`, by splitting $`B(n)` into the sets where the
+real and imaginary parts of $`h(n)` have a fixed sign.
 
-The proof is a gliding hump argument. If the conclusion fails, choose indices `n₀ < n₁ < ⋯` along
-which `‖∫ x in B nⱼ, h nⱼ x ∂μ‖ ≥ ε`, the integral of `h nⱼ` over the union of the earlier sets
-`B nᵢ` is small, and the integral of `‖h nⱼ‖` over all later sets `B m` is small. Then the
-integrals of `h nⱼ` over the single set `⋃ j, B nⱼ` stay away from zero.
+The proof is a gliding hump argument. If the conclusion fails, choose indices $`n_0 < n_1 < \cdots`
+along which $`\left\|\int_{x \in B(n_j)} h(n_j)(x) \, \partial\mu\right\| \ge \varepsilon`, the
+integral of $`h n_j` over the union of the earlier sets $`B n_i` is small, and the integral of
+$`\|h n_j\|` over all later sets $`B(m)` is small. Then the integrals of $`h n_j` over the single
+set $`\bigcup j, B n_j` stay away from zero.
 
-Together with `MeasureTheory.exists_strictMono_pairwise_disjoint_lintegral_le`, which produces
-such disjoint sets from sets of small measure, this shows that the lower integrals of `‖h n‖ₑ`
-over the `n`-th set of any sequence of measurable sets of measure tending to zero tend to zero.
-This gives the uniform integrability of weakly convergent sequences in `L¹`, which is the hard
+Together with {name}`MeasureTheory.exists_strictMono_pairwise_disjoint_lintegral_le`, which produces
+such disjoint sets from sets of small measure, this shows that the lower integrals of $`\|h(n)\|_e`
+over the $`n`-th set of any sequence of measurable sets of measure tending to zero tend to zero.
+This gives the uniform integrability of weakly convergent sequences in $`L^1`, which is the hard
 half of the Dunford–Pettis weak compactness criterion.
 
 More generally, a sequence of real or complex integrable functions whose integrals over every
-measurable set form Cauchy sequences, as happens for a weakly Cauchy sequence in `L¹`, is
-uniformly integrable. If the integrals of `‖h (i n)‖` over sets `s n` of measure tending to zero
-stay above `ε`, either infinitely many indices `i n` lie below some bound, contradicting the
-uniform integrability of finitely many functions, or the differences `h (i (ψ k)) - h k` along a
-suitable subsequence have vanishing integrals over every fixed set but not over the sets
-`s (ψ k)`. This is the key step of the weak sequential completeness of `L¹`.
+measurable set form Cauchy sequences, as happens for a weakly Cauchy sequence in $`L^1`, is
+uniformly integrable. If the integrals of $`\|h (i n)\|` over sets $`s(n)` of measure tending to
+zero stay above $`\varepsilon`, either infinitely many indices $`i(n)` lie below some bound,
+contradicting the uniform integrability of finitely many functions, or the differences
+$`h(i(\psi(k))) - h(k)` along a suitable subsequence have vanishing integrals over every fixed set
+but not over the sets $`s(\psi(k))`. This is the key step of the weak sequential completeness of
+$`L^1`.
 
 ## Main statements
 
-* `MeasureTheory.tendsto_setIntegral_iUnion_ge_of_pairwise_disjoint`: integrals over the tails
-  `⋃ m ≥ M, B m` of a pairwise disjoint sequence tend to zero.
-* `MeasureTheory.tendsto_setIntegral_of_pairwise_disjoint`: integrals along disjoint sets of a
-  sequence whose integrals over each fixed measurable set tend to zero tend to zero.
-* `MeasureTheory.tendsto_setIntegral_norm_of_pairwise_disjoint`: the same for the integrals of the
-  norm, for real or complex functions.
-* `MeasureTheory.tendsto_setLIntegral_enorm_of_tendsto_setIntegral`: the lower integrals of
-  `‖h n‖ₑ` over sets of measure tending to zero tend to zero, for real or complex functions.
-* `MeasureTheory.unifIntegrable_of_forall_cauchySeq_setIntegral`: a sequence of real or complex
-  integrable functions whose integrals over every measurable set are Cauchy is uniformly
+* {forward}`MeasureTheory.tendsto_setIntegral_iUnion_ge_of_pairwise_disjoint`: integrals over the
+  tails $`\bigcup m \ge M, B m` of a pairwise disjoint sequence tend to zero.
+* {forward}`MeasureTheory.tendsto_setIntegral_of_pairwise_disjoint`: integrals along disjoint sets
+  of a sequence whose integrals over each fixed measurable set tend to zero tend to zero.
+* {forward}`MeasureTheory.tendsto_setIntegral_norm_of_pairwise_disjoint`: the same for the integrals
+  of the norm, for real or complex functions.
+* {forward}`MeasureTheory.tendsto_setLIntegral_enorm_of_tendsto_setIntegral`: the lower integrals of
+  $`\|h(n)\|_e` over sets of measure tending to zero tend to zero, for real or complex functions.
+* {forward}`MeasureTheory.unifIntegrable_of_forall_cauchySeq_setIntegral`: a sequence of real or
+  complex integrable functions whose integrals over every measurable set are Cauchy is uniformly
   integrable.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §5.2, for the role of these
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §5.2, for the role of these
   statements in the Dunford–Pettis theorem.
 -/
 
@@ -76,7 +82,7 @@ section Bochner
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The integrals of an integrable function over the tails `⋃ m ≥ M, B m` of a pairwise
+/-- The integrals of an integrable function over the tails $`\bigcup m \ge M, B m` of a pairwise
 disjoint sequence of measurable sets tend to zero. -/
 theorem tendsto_setIntegral_iUnion_ge_of_pairwise_disjoint {g : α → E} (hg : Integrable g μ)
     {B : ℕ → Set α} (hBm : ∀ n, MeasurableSet (B n)) (hB : Pairwise (Disjoint on B)) :
@@ -95,10 +101,10 @@ theorem tendsto_setIntegral_iUnion_ge_of_pairwise_disjoint {g : α → E} (hg : 
     (fun M ↦ .iUnion fun m ↦ .iUnion fun _ ↦ hBm m) hanti ⟨0, hg.integrableOn⟩
   rwa [hinter, Measure.restrict_empty, integral_zero_measure] at hlim
 
-/-- The step of the gliding hump argument: if the integrals of `h n` over each fixed measurable set
-tend to zero and `‖∫ x in B n, h n x ∂μ‖ ≥ ε` for infinitely many `n`, then for any `N` and `K`
-there is an `n ≥ K` with a large integral over `B n` and small integrals over all unions of the
-first `N` sets. -/
+/-- The step of the gliding hump argument: if the integrals of $`h(n)` over each fixed measurable
+set tend to zero and $`\left\|\int_{x \in B(n)} h(n)(x) \, \partial\mu\right\| \ge \varepsilon` for
+infinitely many $`n`, then for any {lean}`N` and {lean}`K` there is an $`n \ge K` with a large
+integral over $`B(n)` and small integrals over all unions of the first {lean}`N` sets. -/
 private theorem exists_large_integral_small_unions {h : ℕ → α → E}
     (hlim : ∀ s, MeasurableSet s → Tendsto (fun n ↦ ∫ x in s, h n x ∂μ) atTop (𝓝 0))
     {B : ℕ → Set α} (hBm : ∀ n, MeasurableSet (B n)) {ε : ℝ} (hε : 0 < ε)
@@ -115,9 +121,9 @@ private theorem exists_large_integral_small_unions {h : ℕ → α → E}
   obtain ⟨n, hn, hev, hK⟩ := (hfreq.and_eventually (hev.and (eventually_ge_atTop K))).exists
   exact ⟨n, hK, hn, fun F hF ↦ hev F (Finset.mem_powerset.2 hF)⟩
 
-/-- The estimate of the gliding hump argument: if `f` has a large integral over `B (σ k)`, small
-integrals over unions of the sets `B m` with `m < N`, and small integral of `‖f‖` over the later
-sets, then its integral over `⋃ j, B (σ j)` is not small. -/
+/-- The estimate of the gliding hump argument: if {lean}`f` has a large integral over
+{lean}`B (σ k)`, small integrals over unions of the sets $`B(m)` with $`m < N`, and small integral
+of $`\|f\|` over the later sets, then its integral over {lean}`⋃ j, B (σ j)` is not small. -/
 private theorem lt_norm_setIntegral_iUnion_comp {f : α → E} (hf : Integrable f μ) {B : ℕ → Set α}
     (hBm : ∀ n, MeasurableSet (B n)) {σ : ℕ → ℕ}
     (hBσ : Pairwise (Disjoint on fun i ↦ B (σ i))) {ε : ℝ} {k N L : ℕ}
@@ -148,8 +154,8 @@ private theorem lt_norm_setIntegral_iUnion_comp {f : α → E} (hf : Integrable 
   rw [← hDeq] at hsplit
   linarith
 
-/-- If the integrals of `h n` over every fixed measurable set tend to zero, then so do the
-integrals of `h n` over the `n`-th set of a pairwise disjoint sequence of measurable sets. -/
+/-- If the integrals of $`h(n)` over every fixed measurable set tend to zero, then so do the
+integrals of $`h(n)` over the $`n`-th set of a pairwise disjoint sequence of measurable sets. -/
 theorem tendsto_setIntegral_of_pairwise_disjoint {h : ℕ → α → E} (hh : ∀ n, Integrable (h n) μ)
     (hlim : ∀ s, MeasurableSet s → Tendsto (fun n ↦ ∫ x in s, h n x ∂μ) atTop (𝓝 0))
     {B : ℕ → Set α} (hBm : ∀ n, MeasurableSet (B n)) (hB : Pairwise (Disjoint on B)) :
@@ -197,8 +203,8 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- If the integrals of the real or complex functions `h n` over every fixed measurable set tend to
-zero, then the integrals of `‖h n‖` over the `n`-th set of a pairwise disjoint sequence of
+/-- If the integrals of the real or complex functions $`h(n)` over every fixed measurable set tend
+to zero, then the integrals of $`\|h n\|` over the $`n`-th set of a pairwise disjoint sequence of
 measurable sets tend to zero. -/
 theorem tendsto_setIntegral_norm_of_pairwise_disjoint {h : ℕ → α → 𝕜}
     (hh : ∀ n, Integrable (h n) μ)
@@ -257,9 +263,9 @@ theorem tendsto_setIntegral_norm_of_pairwise_disjoint {h : ℕ → α → 𝕜}
   rw [sub_zero, add_zero] at hsum
   exact squeeze_zero (fun n ↦ integral_nonneg fun x ↦ norm_nonneg _) hle hsum
 
-/-- If the integrals of the real or complex functions `h n` over every fixed measurable set tend to
-zero, then the lower integrals of `‖h n‖ₑ` over the `n`-th set of any sequence of measurable sets
-whose measures tend to zero tend to zero. -/
+/-- If the integrals of the real or complex functions $`h(n)` over every fixed measurable set tend
+to zero, then the lower integrals of $`\|h(n)\|_e` over the $`n`-th set of any sequence of
+measurable sets whose measures tend to zero tend to zero. -/
 theorem tendsto_setLIntegral_enorm_of_tendsto_setIntegral {h : ℕ → α → 𝕜}
     (hh : ∀ n, Integrable (h n) μ)
     (hlim : ∀ s, MeasurableSet s → Tendsto (fun n ↦ ∫ x in s, h n x ∂μ) atTop (𝓝 0))
@@ -285,7 +291,7 @@ theorem tendsto_setLIntegral_enorm_of_tendsto_setIntegral {h : ℕ → α → �
     _ = ε := ENNReal.add_halves ε
 
 /-- A sequence of real or complex integrable functions whose integrals over every measurable set
-form Cauchy sequences, for instance a weakly Cauchy sequence in `L¹`, is uniformly integrable. -/
+form Cauchy sequences, for instance a weakly Cauchy sequence in $`L^1`, is uniformly integrable. -/
 theorem unifIntegrable_of_forall_cauchySeq_setIntegral {h : ℕ → α → 𝕜}
     (hh : ∀ n, Integrable (h n) μ)
     (hcauchy : ∀ s, MeasurableSet s → CauchySeq fun n ↦ ∫ x in s, h n x ∂μ) :

@@ -16,52 +16,63 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.MeasureTheory.Integral.CurveIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Curve integrals of continuous `1`-forms along segments
+# Curve integrals of continuous $`1`-forms along segments
 
-A continuous field `ω : E → E →L[𝕜] F` of continuous linear maps is curve integrable along every
-segment `Path.segment a b`. Reading a `1`-form `α : E [⋀^Fin 1]→L[𝕜] F` as the continuous linear
-map `v ↦ α ![v]` through `ContinuousAlternatingMap.ofSubsingletonLIE`, curve integration along the
-segment from `a` to `b` is therefore a continuous linear functional on bounded continuous
-`1`-form fields, of norm at most the length `‖b - a‖` of the segment.
+A continuous field $`\omega` on $`E` of continuous $`\Bbbk`-linear maps $`E \to F` is curve
+integrable along every segment {name}`Path.segment` from $`a` to $`b`. Reading a $`1`-form
+$`\alpha`, a continuous $`\Bbbk`-multilinear alternating map from $`E` to $`F` in one variable
+(indexed by $`\operatorname{Fin} 1`), as the continuous linear map $`v \mapsto \alpha([v])` through
+{name}`ContinuousAlternatingMap.ofSubsingletonLIE`, curve integration along the segment from $`a` to
+$`b` is therefore a continuous linear functional on bounded continuous $`1`-form fields, of norm at
+most the length $`\|b - a\|` of the segment.
 
-For a complex function `F` with continuous derivative `f` on the segment, the curve integral of
-the exact form `f(z) dz` along the segment from `a` to `b` is `F b - F a`
-(`TauCeti.curveIntegral_segment_toSpanSingleton_eq_sub`). Consequently, if `F` is a primitive of
-`f` on a set `S` star-convex at `c`, the curve integral of `f(z) dz` along the polygonal path from
-`a ∈ S` through `c` to `b ∈ S` is `F b - F a`
-(`TauCeti.curveIntegral_segment_add_segment_toSpanSingleton_eq_sub`).
+For a complex function $`F` with continuous derivative $`f` on the segment, the curve integral of
+the exact form $`f(z)\,dz` along the segment from $`a` to $`b` is $`F(b) - F(a)`
+({forward}`TauCeti.curveIntegral_segment_toSpanSingleton_eq_sub`). Consequently, if $`F` is a
+primitive of $`f` on a set $`S` star-convex at $`c`, the curve integral of $`f(z)\,dz` along the
+polygonal path from $`a \in S` through $`c` to $`b \in S` is $`F(b) - F(a)`
+({forward}`TauCeti.curveIntegral_segment_add_segment_toSpanSingleton_eq_sub`).
 
 A real-affine field of continuous linear maps is integrated exactly by the midpoint rule
-(`AffineMap.curveIntegral_segment_eq_apply_midpoint`). In a complete, possibly non-unital, normed
-ring `A` with compatible real scalars, this computes the ordered integrals of `g(x) dx` and
-`dx g(x)` along a segment for real-affine `g : A → A`. Around a closed polygon with vertices
-`p 0, …, p (n - 1)`, the integral of `(a + b x) dx` is `b * (∑ₖ (pₖ pₖ₊₁ - pₖ₊₁ pₖ)) / 2`,
-and that of `dx (a + x b)` is `(∑ₖ (pₖ₊₁ pₖ - pₖ pₖ₊₁)) * b / 2`; they need not vanish when `A`
-is not commutative.
+({forward}`AffineMap.curveIntegral_segment_eq_apply_midpoint`). In a complete, possibly non-unital,
+normed ring $`A` with compatible real scalars, this computes the ordered integrals of $`g(x)\,dx`
+and $`dx\,g(x)` along a segment for real-affine $`g : A \to A`. Around a closed polygon with
+vertices $`p 0, \ldots, p (n - 1)`, the integral of $`(a + b x)\,dx` is
+$`b \left(\sum_k (p_k p_{k+1} - p_{k+1} p_k)\right) / 2`, and that of $`\operatorname{dx}(a + x(b))`
+is $`\left(\sum_k (p_{k+1} p_k - p_k p_{k+1})\right) b / 2`; they need not vanish when $`A` is not
+commutative.
 
 ## Main declarations
 
-* `Continuous.curveIntegrable_segment`: a continuous field is curve integrable along segments.
-* `BoundedContinuousFunction.curveIntegralSegmentCLM a b`: curve integration along the segment
-  from `a` to `b`, as a continuous linear functional on bounded continuous `1`-form fields.
-* `BoundedContinuousFunction.norm_curveIntegralSegmentCLM_le`: its norm is at most `‖b - a‖`.
-* `TauCeti.curveIntegral_segment_toSpanSingleton_eq_sub`: the fundamental theorem of calculus
-  along a segment in `ℂ`.
-* `TauCeti.curveIntegral_segment_add_segment_toSpanSingleton_eq_sub`: the same along a two-segment
-  path through the center of a star-convex domain of a primitive.
-* `AffineMap.curveIntegral_segment_eq_apply_midpoint`: the midpoint rule for real-affine
-  `1`-forms along a segment.
-* `AffineMap.curveIntegral_segment_mul`, `AffineMap.curveIntegral_segment_mul_flip`: the ordered
-  integrals of `g(x) dx` and `dx g(x)` along a segment, for real-affine `g` in a normed ring.
-* `TauCeti.sum_curveIntegral_segment_mul_const_add_const_mul`,
-  `TauCeti.sum_curveIntegral_segment_mul_flip_const_add_mul_const`: the integrals of
-  `(a + b x) dx` and `dx (a + x b)` around a closed polygon, as commutator sums of consecutive
-  vertices.
-* `TauCeti.sum_curveIntegral_segment_mul_of_eqOn`,
-  `TauCeti.sum_curveIntegral_segment_mul_flip_of_eqOn`: the same for `f dx` and `dx f`, when `f`
-  agrees with `x ↦ a + b x`, respectively `x ↦ a + x b`, on a set containing the edges.
+* {forward}`Continuous.curveIntegrable_segment`: a continuous field is curve integrable along
+  segments.
+* {forward}`BoundedContinuousFunction.curveIntegralSegmentCLM` applied to $`a` and $`b`: curve
+  integration along the segment from $`a` to $`b`, as a continuous linear functional on bounded
+  continuous $`1`-form fields.
+* {forward}`BoundedContinuousFunction.norm_curveIntegralSegmentCLM_le`: its norm is at most
+  $`\|b - a\|`.
+* {forward}`TauCeti.curveIntegral_segment_toSpanSingleton_eq_sub`: the fundamental theorem of
+  calculus along a segment in $`\mathbb{C}`.
+* {forward}`TauCeti.curveIntegral_segment_add_segment_toSpanSingleton_eq_sub`: the same along a
+  two-segment path through the center of a star-convex domain of a primitive.
+* {forward}`AffineMap.curveIntegral_segment_eq_apply_midpoint`: the midpoint rule for real-affine
+  $`1`-forms along a segment.
+* {forward}`AffineMap.curveIntegral_segment_mul`,
+  {forward}`AffineMap.curveIntegral_segment_mul_flip`: the ordered integrals of $`g(x)\,dx` and
+  $`dx\,g(x)` along a segment, for real-affine $`g` in a normed ring.
+* {forward}`TauCeti.sum_curveIntegral_segment_mul_const_add_const_mul`,
+  {forward}`TauCeti.sum_curveIntegral_segment_mul_flip_const_add_mul_const`: the integrals of
+  $`(a + b x)\,dx` and $`\operatorname{dx}(a + x(b))` around a closed polygon, as commutator sums of
+  consecutive vertices.
+* {forward}`TauCeti.sum_curveIntegral_segment_mul_of_eqOn`,
+  {forward}`TauCeti.sum_curveIntegral_segment_mul_flip_of_eqOn`: the same for $`f\,dx` and
+  $`\operatorname{dx}(f)`, when $`f` agrees with $`x \mapsto a + b x`, respectively
+  $`x \mapsto a + x b`, on a set containing the edges.
 -/
 
 public section
@@ -80,9 +91,9 @@ theorem Continuous.curveIntegrable_segment {ω : E → E →L[𝕜] F} (hω : Co
   _root_.curveIntegrable_segment.2 <|
     ((hω.clm_apply continuous_const).comp lineMap_continuous).intervalIntegrable 0 1
 
-/-- **Midpoint rule for affine `1`-forms.** The curve integral of a real-affine field `ω` of
-continuous linear maps along the segment from `a` to `b` is the value of `ω` at the midpoint of
-the segment, applied to the displacement `b - a`. -/
+/-- *Midpoint rule for affine $`1`-forms.* The curve integral of a real-affine field {lean}`ω` of
+continuous linear maps along the segment from {lean}`a` to {lean}`b` is the value of {lean}`ω` at
+the midpoint of the segment, applied to the displacement $`b - a`. -/
 theorem AffineMap.curveIntegral_segment_eq_apply_midpoint {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
     (ω : V →ᵃ[ℝ] V →L[ℝ] W) (a b : V) : ∫ᶜ x in .segment a b, ω x = ω (midpoint ℝ a b) (b - a) := by
@@ -104,8 +115,8 @@ section NormedAlgebra
 variable {A : Type*} [NonUnitalNormedRing A] [NormedSpace ℝ A] [IsScalarTower ℝ A A]
   [SMulCommClass ℝ A A] [CompleteSpace A]
 
-/-- The integral of the ordered `1`-form `g(x) dx` along a segment, for a real-affine `g`, is the
-value of `g` at the midpoint times the displacement. -/
+/-- The integral of the ordered $`1`-form $`g(x)\,dx` along a segment, for a real-affine {lean}`g`,
+is the value of {lean}`g` at the midpoint times the displacement. -/
 theorem AffineMap.curveIntegral_segment_mul (g : A →ᵃ[ℝ] A) (p q : A) :
     ∫ᶜ x in .segment p q, ContinuousLinearMap.mul ℝ A (g x) = g (midpoint ℝ p q) * (q - p) := by
   have h := ((ContinuousLinearMap.mul ℝ A).toLinearMap.toAffineMap.comp
@@ -114,8 +125,8 @@ theorem AffineMap.curveIntegral_segment_mul (g : A →ᵃ[ℝ] A) (p q : A) :
     ContinuousLinearMap.coe_coe] at h
   rw [h, ContinuousLinearMap.mul_apply']
 
-/-- The integral of the ordered `1`-form `dx g(x)` along a segment, for a real-affine `g`, is the
-displacement times the value of `g` at the midpoint. -/
+/-- The integral of the ordered $`1`-form $`dx\,g(x)` along a segment, for a real-affine {lean}`g`,
+is the displacement times the value of {lean}`g` at the midpoint. -/
 theorem AffineMap.curveIntegral_segment_mul_flip (g : A →ᵃ[ℝ] A) (p q : A) :
     ∫ᶜ x in .segment p q, (ContinuousLinearMap.mul ℝ A).flip (g x) =
       (q - p) * g (midpoint ℝ p q) := by
@@ -129,9 +140,10 @@ end NormedAlgebra
 
 namespace BoundedContinuousFunction
 
-/-- Curve integration of bounded continuous `1`-form fields along the segment from `a` to `b`,
-a `1`-form `α` being read as the continuous linear map `v ↦ α ![v]`. It is a continuous linear
-functional of norm at most `‖b - a‖` (`BoundedContinuousFunction.norm_curveIntegralSegmentCLM_le`).
+/-- Curve integration of bounded continuous $`1`-form fields along the segment from {lean}`a` to
+{lean}`b`, a $`1`-form $`\alpha` being read as the continuous linear map $`v \mapsto \alpha([v])`.
+It is a continuous linear functional of norm at most $`\|b - a\|`
+({forward}`BoundedContinuousFunction.norm_curveIntegralSegmentCLM_le`).
 -/
 def curveIntegralSegmentCLM (a b : E) : (E →ᵇ E [⋀^Fin 1]→L[𝕜] F) →L[𝕜] F :=
   LinearMap.mkContinuous
@@ -148,15 +160,17 @@ def curveIntegralSegmentCLM (a b : E) : (E →ᵇ E [⋀^Fin 1]→L[𝕜] F) →
       ((ofSubsingletonLIE 0).symm.norm_map (ω z)).trans_le (ω.norm_coe_le_norm z)).trans_eq
         (mul_comm _ _)
 
-/-- `BoundedContinuousFunction.curveIntegralSegmentCLM a b ω` is the curve integral of `ω` along
-`Path.segment a b`, with `ω x` read as the continuous linear map `v ↦ ω x ![v]`. -/
+/-- {lean}`BoundedContinuousFunction.curveIntegralSegmentCLM a b ω` is the curve integral of
+{lean}`ω` along {lean}`Path.segment a b`, with $`\omega x` read as the continuous linear map
+$`v \mapsto \omega(x)([v])`. -/
 @[simp]
 theorem curveIntegralSegmentCLM_apply (a b : E) (ω : E →ᵇ E [⋀^Fin 1]→L[𝕜] F) :
     curveIntegralSegmentCLM a b ω =
       ∫ᶜ x in .segment a b, (ofSubsingleton 𝕜 E F (0 : Fin 1)).symm (ω x) := by
   simp [curveIntegralSegmentCLM]
 
-/-- Curve integration along the segment from `a` to `b` has norm at most `‖b - a‖`. -/
+/-- Curve integration along the segment from {lean}`a` to {lean}`b` has norm at most $`\|b - a\|`.
+-/
 theorem norm_curveIntegralSegmentCLM_le (a b : E) :
     ‖(curveIntegralSegmentCLM a b : (E →ᵇ E [⋀^Fin 1]→L[𝕜] F) →L[𝕜] F)‖ ≤ ‖b - a‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg _) _
@@ -167,9 +181,9 @@ namespace TauCeti
 
 open Set
 
-/-- **Fundamental theorem of calculus along a segment.** If `F` has complex derivative `f` at every
-point of the segment `[a, b]` and `f` is continuous there, the curve integral of `f(z) dz` along
-`Path.segment a b` is `F b - F a`. -/
+/-- *Fundamental theorem of calculus along a segment.* If {lean}`F` has complex derivative {lean}`f`
+at every point of the segment $`[a, b]` and {lean}`f` is continuous there, the curve integral of
+$`f(z)\,dz` along {lean}`Path.segment a b` is {lean}`F b - F a`. -/
 theorem curveIntegral_segment_toSpanSingleton_eq_sub {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {F f : ℂ → E} {a b : ℂ}
     (hF : ∀ z ∈ segment ℝ a b, HasDerivAt F (f z) z) (hf : ContinuousOn f (segment ℝ a b)) :
@@ -189,10 +203,10 @@ theorem curveIntegral_segment_toSpanSingleton_eq_sub {E : Type*} [NormedAddCommG
   refine continuousOn_const.smul (hf.comp ?_ hmem)
   exact (AffineMap.lineMap_continuous (R := ℝ)).continuousOn
 
-/-- **Fundamental theorem of calculus along a path through a star center.** If `F` has complex
-derivative `f` on a set `S` that is star-convex at `c`, and `f` is continuous on `S`, then for
-`a b ∈ S` the curve integrals of `f(z) dz` along `Path.segment a c` and `Path.segment c b` add up
-to `F b - F a`. -/
+/-- *Fundamental theorem of calculus along a path through a star center.* If {lean}`F` has complex
+derivative {lean}`f` on a set {lean}`S` that is star-convex at {lean}`c`, and {lean}`f` is
+continuous on {lean}`S`, then for $`a b \in S` the curve integrals of $`f(z)\,dz` along
+{lean}`Path.segment a c` and {lean}`Path.segment c b` add up to {lean}`F b - F a`. -/
 theorem curveIntegral_segment_add_segment_toSpanSingleton_eq_sub {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {F f : ℂ → E} {S : Set ℂ}
     {a b c : ℂ} (hS : StarConvex ℝ c S) (ha : a ∈ S) (hb : b ∈ S)
@@ -213,9 +227,10 @@ section NormedAlgebra
 variable {A : Type*} [NonUnitalNormedRing A] [NormedSpace ℝ A] [IsScalarTower ℝ A A]
   [SMulCommClass ℝ A A] [CompleteSpace A] {n : ℕ}
 
-/-- The integral of `(a + b x) dx` around the closed polygon with vertices `p 0, …, p (n - 1)` is
-`b / 2` times the sum of the commutators `p k * p (k + 1) - p (k + 1) * p k` of consecutive
-vertices. It vanishes when `A` is commutative, but not in general. -/
+/-- The integral of $`(a + b x)\,dx` around the closed polygon with vertices
+$`p 0, \ldots, p (n - 1)` is $`b / 2` times the sum of the commutators
+$`p(k) \cdot p(k + 1) - p(k + 1) \cdot p(k)` of consecutive vertices. It vanishes when {lean}`A` is
+commutative, but not in general. -/
 theorem sum_curveIntegral_segment_mul_const_add_const_mul (p : Fin n → A) (a b : A) :
     ∑ k, ∫ᶜ x in .segment (p k) (p (finRotate n k)), ContinuousLinearMap.mul ℝ A (a + b * x) =
       (2 : ℝ)⁻¹ • (b * ∑ k, (p k * p (finRotate n k) - p (finRotate n k) * p k)) := by
@@ -234,9 +249,10 @@ theorem sum_curveIntegral_segment_mul_const_add_const_mul (p : Fin n → A) (a b
     Fin.sum_univ_finRotate_sub (fun k ↦ p k * p k), Fin.sum_univ_finRotate_sub p]
   simp
 
-/-- The integral of `dx (a + x b)` around the closed polygon with vertices `p 0, …, p (n - 1)` is
-half the sum of the commutators `p (k + 1) * p k - p k * p (k + 1)` of consecutive vertices,
-times `b`. It vanishes when `A` is commutative, but not in general. -/
+/-- The integral of $`\operatorname{dx}(a + x(b))` around the closed polygon with vertices
+$`p 0, \ldots, p (n - 1)` is half the sum of the commutators
+$`p(k + 1) \cdot p(k) - p(k) \cdot p(k + 1)` of consecutive vertices, times {lean}`b`. It vanishes
+when {lean}`A` is commutative, but not in general. -/
 theorem sum_curveIntegral_segment_mul_flip_const_add_mul_const (p : Fin n → A) (a b : A) :
     ∑ k, ∫ᶜ x in .segment (p k) (p (finRotate n k)),
         (ContinuousLinearMap.mul ℝ A).flip (a + x * b) =
@@ -256,8 +272,9 @@ theorem sum_curveIntegral_segment_mul_flip_const_add_mul_const (p : Fin n → A)
     Fin.sum_univ_finRotate_sub (fun k ↦ p k * p k), Fin.sum_univ_finRotate_sub p]
   simp
 
-/-- Around a closed polygon whose edges lie in `s`, the integral of `f dx` for `f` agreeing on `s`
-with `x ↦ a + b * x` is `b / 2` times the commutator sum of the vertices. -/
+/-- Around a closed polygon whose edges lie in {lean}`s`, the integral of $`f\,dx` for {lean}`f`
+agreeing on {lean}`s` with $`x \mapsto a + b \cdot x` is $`b / 2` times the commutator sum of the
+vertices. -/
 theorem sum_curveIntegral_segment_mul_of_eqOn {f : A → A} {s : Set A} {a b : A}
     (hab : ∀ x ∈ s, f x = a + b * x) (p : Fin n → A)
     (hp : ∀ k, segment ℝ (p k) (p (finRotate n k)) ⊆ s) :
@@ -269,8 +286,9 @@ theorem sum_curveIntegral_segment_mul_of_eqOn {f : A → A} {s : Set A} {a b : A
   intro x hx
   simp only [hab x (hp k hx)]
 
-/-- Around a closed polygon whose edges lie in `s`, the integral of `dx f` for `f` agreeing on `s`
-with `x ↦ a + x * b` is the commutator sum of the vertices times `b / 2`. -/
+/-- Around a closed polygon whose edges lie in {lean}`s`, the integral of $`\operatorname{dx}(f)`
+for {lean}`f` agreeing on {lean}`s` with $`x \mapsto a + x \cdot b` is the commutator sum of the
+vertices times $`b / 2`. -/
 theorem sum_curveIntegral_segment_mul_flip_of_eqOn {f : A → A} {s : Set A} {a b : A}
     (hab : ∀ x ∈ s, f x = a + x * b) (p : Fin n → A)
     (hp : ∀ k, segment ℝ (p k) (p (finRotate n k)) ⊆ s) :

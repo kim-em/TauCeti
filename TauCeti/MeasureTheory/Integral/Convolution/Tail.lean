@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Uniform tails of half-line convolutions
 

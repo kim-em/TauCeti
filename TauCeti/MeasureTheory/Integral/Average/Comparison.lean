@@ -10,44 +10,58 @@ public import Mathlib.Basic.Real.ConjExponents
 public import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing averages
 
-If `0 ≤ f ≤ k (g₁ + g₂)` almost everywhere on `s`, with `g₁` and `g₂` integrable on `s`, then
-`⨍_s f ≤ k (⨍_s g₁ + ⨍_s g₂)` (`TauCeti.setAverage_le_mul_add_of_ae_le`). No integrability of
-`f` is needed: the bound on `f` makes it integrable when `μ s < ∞`, and every average is `0`
-otherwise. This passes pointwise estimates to averages.
+If $`0 \le f \le k (g_1 + g_2)` almost everywhere on $`s`, with $`g_1` and $`g_2` integrable on
+$`s`, then
+$`\mathop{\unicode{x2A0D}}_s f \le k \left(\mathop{\unicode{x2A0D}}_s g_1 + \mathop{\unicode{x2A0D}}_s g_2\right)`
+({forward}`TauCeti.setAverage_le_mul_add_of_ae_le`). No integrability of $`f` is needed: the bound
+on $`f` makes it integrable when $`\mu s < \infty`, and every average is $`0` otherwise. This passes
+pointwise estimates to averages.
 
-A bound `b` on the average of `‖h‖ ^ k`, `k ≥ 0`, over a set of finite measure bounds the integral
-of `‖h‖ₑ ^ k` there by `μ s · b`
-(`TauCeti.setLIntegral_enorm_rpow_le_of_setAverage_le`).
+A bound $`b` on the average of $`\|h\|^k`, $`k \ge 0`, over a set of finite measure bounds the
+integral of $`\|h\|_{e}^{k}` there by $`\mu s \cdot b`
+({forward}`TauCeti.setLIntegral_enorm_rpow_le_of_setAverage_le`).
 
-The average of a nonnegative function integrable on `t` over a subset `s ⊆ t` is at most
-`μ t / μ s` times its average over `t` (`TauCeti.setAverage_le_div_mul_setAverage_of_subset`), the
-real-valued form of `TauCeti.setLAverage_le_div_mul_setLAverage_of_subset`.
+The average of a nonnegative function integrable on $`t` over a subset $`s \subseteq t` is at most
+$`\mu t / \mu s` times its average over $`t`
+({forward}`TauCeti.setAverage_le_div_mul_setAverage_of_subset`), the real-valued form of
+{name}`TauCeti.setLAverage_le_div_mul_setLAverage_of_subset`.
 
-A function `g` bounded below by `t ≥ 0` almost everywhere on a set `s` of positive finite measure,
-with `g ^ p` integrable on `s`, has `p`-th power mean at least `t`:
-`t ≤ (⨍_s g ^ p) ^ (1 / p)` for every `p > 0` (`TauCeti.le_setAverage_rpow_rpow_inv_of_ae_le`).
-This is the inequality `ess inf_s g ≤ (⨍_s g ^ p) ^ (1 / p)` stated without an essential infimum.
+A function $`g` bounded below by $`t \ge 0` almost everywhere on a set $`s` of positive finite
+measure, with $`g^p` integrable on $`s`, has $`p`-th power mean at least $`t`:
+$`t \le \left(\mathop{\unicode{x2A0D}}_s g^p\right)^{1/p}` for every $`p > 0`
+({forward}`TauCeti.le_setAverage_rpow_rpow_inv_of_ae_le`). This is the inequality
+$`\operatorname{ess\,inf}_s g \le \left(\mathop{\unicode{x2A0D}}_s g^p\right)^{1/p}` stated without
+an essential infimum.
 
-An integral bound `∫_s f ≤ a ∫_t g` between sets with `μ t = k μ s`, `k > 0`, gives
-`⨍_s f ≤ a k ⨍_t g` (`TauCeti.setAverage_le_mul_mul_setAverage_of_setIntegral_le`).
+An integral bound $`\int_s f \le a \int_t g` between sets with $`\mu t = k \mu s`, $`k > 0`, gives
+$`\mathop{\unicode{x2A0D}}_s f \le a k \mathop{\unicode{x2A0D}}_t g`
+({forward}`TauCeti.setAverage_le_mul_mul_setAverage_of_setIntegral_le`).
 
-On a set of positive finite measure, adding a constant `c` to an integrable function adds `c` to
-its average (`TauCeti.setAverage_const_add`, in `TauCeti.MeasureTheory.Integral.Average`), so
-`⨍_s (c + g) ≤ m` exactly when `∫_s g ≤ (m - c) μ(s)` (`TauCeti.setAverage_const_add_le_iff`).
+On a set of positive finite measure, adding a constant $`c` to an integrable function adds $`c` to
+its average ({name}`TauCeti.setAverage_const_add`, in
+{module}`TauCeti.MeasureTheory.Integral.Average`), so $`\mathop{\unicode{x2A0D}}_s (c + g) \le m`
+exactly when $`\int_s g \le (m - c) \mu(s)` ({forward}`TauCeti.setAverage_const_add_le_iff`).
 
-Splitting `f₂ = f - f₁` on `S` bounds `⨍_s ‖1_S f₂‖²` by `2 (⨍_s ‖1_S f‖² + G)` when
-`⨍_s ‖1_S f₁‖² ≤ G` (`TauCeti.setAverage_norm_indicator_sq_le_two_mul_add`). In particular
-`⨍_s ‖g‖² ≤ 2 (⨍_s ‖f‖² + ⨍_s ‖f - g‖²)` for `f` and `g` in `L²` on `s`
-(`TauCeti.setAverage_norm_sq_le_two_mul_add`).
+Splitting $`f_2 = f - f_1` on $`S` bounds $`\mathop{\unicode{x2A0D}}_s \|1_S f_2\|^2` by
+$`2 \left(\mathop{\unicode{x2A0D}}_s \|1_S f\|^2 + G\right)` when
+$`\mathop{\unicode{x2A0D}}_s \|1_S f_1\|^2 \le G`
+({forward}`TauCeti.setAverage_norm_indicator_sq_le_two_mul_add`). In particular
+$`\mathop{\unicode{x2A0D}}_s \|g\|^2 \le 2 \left(\mathop{\unicode{x2A0D}}_s \|f\|^2 + \mathop{\unicode{x2A0D}}_s \|f - g\|^2\right)`
+for $`f` and $`g` in $`L^2` on $`s` ({forward}`TauCeti.setAverage_norm_sq_le_two_mul_add`).
 
-Hölder's inequality with a weight `0 ≤ θ ≤ M m`, `M ≥ 1`, `m > 0`, and a reverse Hölder
-(Meyers-type) bound `⨍_s ‖g‖^{2+ε} ≤ C (⨍_t ‖g‖²)^{(2+ε)/2}` bounds `⨍_s θ² ‖g‖²` by a power of
-the normalized mean `⨍_s θ / m` times `⨍_t ‖g‖²`
-(`TauCeti.setAverage_sq_mul_norm_sq_le_of_setAverage_rpow_le`).
+Hölder's inequality with a weight $`0 \le \theta \le M m`, $`M \ge 1`, $`m > 0`, and a reverse
+Hölder (Meyers-type) bound
+$`\mathop{\unicode{x2A0D}}_s \|g\|^{2+\varepsilon} \le C \left(\mathop{\unicode{x2A0D}}_t \|g\|^2\right)^{(2+\varepsilon)/2}`
+bounds $`\mathop{\unicode{x2A0D}}_s \theta^2 \|g\|^2` by a power of the normalized mean
+$`\mathop{\unicode{x2A0D}}_s \theta / m` times $`\mathop{\unicode{x2A0D}}_t \|g\|^2`
+({forward}`TauCeti.setAverage_sq_mul_norm_sq_le_of_setAverage_rpow_le`).
 -/
 
 public section
@@ -57,8 +71,10 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- An average bounded pointwise by a multiple of a sum: if `0 ≤ f ≤ k (g₁ + g₂)` almost everywhere
-on `s`, with `g₁` and `g₂` integrable on `s`, then `⨍_s f ≤ k (⨍_s g₁ + ⨍_s g₂)`. -/
+/-- An average bounded pointwise by a multiple of a sum: if $`0 \le f \le k (g_1 + g_2)` almost
+everywhere on {lean}`s`, with {lean}`g₁` and {lean}`g₂` integrable on {lean}`s`, then
+$`\mathop{\unicode{x2A0D}}_s f \le k \left(\mathop{\unicode{x2A0D}}_s g_1 + \mathop{\unicode{x2A0D}}_s g_2\right)`.
+-/
 theorem setAverage_le_mul_add_of_ae_le {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {s : Set X} {f g₁ g₂ : X → ℝ} {k : ℝ} (hg₁ : IntegrableOn g₁ s μ) (hg₂ : IntegrableOn g₂ s μ)
     (hf0 : ∀ᵐ x ∂μ.restrict s, 0 ≤ f x) (h : ∀ᵐ x ∂μ.restrict s, f x ≤ k * (g₁ x + g₂ x)) :
@@ -72,8 +88,8 @@ theorem setAverage_le_mul_add_of_ae_le {X : Type*} [MeasurableSpace X] {μ : Mea
         mul_le_mul_of_nonneg_left hI (inv_nonneg.2 measureReal_nonneg)
     _ = _ := by ring
 
-/-- On a set of positive finite measure, the average of `c + g` is at most `m` exactly when the
-integral of `g` is at most `(m - c) μ(s)`. -/
+/-- On a set of positive finite measure, the average of $`c + g` is at most {lean}`m` exactly when
+the integral of {lean}`g` is at most $`(m - c) \mu(s)`. -/
 theorem setAverage_const_add_le_iff {X : Type*} [MeasurableSpace X] {μ : Measure X} {s : Set X}
     {g : X → ℝ} {c m : ℝ} (hg : IntegrableOn g s μ) (h₀ : μ s ≠ 0) (hfin : μ s ≠ ∞) :
     ⨍ x in s, (c + g x) ∂μ ≤ m ↔ ∫ x in s, g x ∂μ ≤ (m - c) * μ.real s := by
@@ -81,8 +97,9 @@ theorem setAverage_const_add_le_iff {X : Type*} [MeasurableSpace X] {μ : Measur
   rw [setAverage_const_add c hg h₀ hfin, setAverage_eq, smul_eq_mul, ← le_sub_iff_add_le',
     inv_mul_le_iff₀ hpos, mul_comm]
 
-/-- A bound `⨍_s ‖h‖ᵏ ≤ b` on the mean of `‖h‖ ^ k`, for `k ≥ 0` and `‖h‖ ^ k` integrable on a
-set `s` of finite measure, bounds the integral of `‖h‖ₑ ^ k` over `s` by `μ s · b`. -/
+/-- A bound $`\mathop{\unicode{x2A0D}}_s \|h\|^k \le b` on the mean of $`\|h\|^k`, for $`k \ge 0`
+and $`\|h\|^k` integrable on a set {lean}`s` of finite measure, bounds the integral of
+$`\|h\|_{e}^{k}` over {lean}`s` by $`\mu s \cdot b`. -/
 theorem setLIntegral_enorm_rpow_le_of_setAverage_le {X E : Type*} [MeasurableSpace X]
     [NormedAddCommGroup E] {μ : Measure X} {s : Set X} {h : X → E} {k b : ℝ}
     (hk : 0 ≤ k) (hs : μ s ≠ ∞) (hi : IntegrableOn (fun x => ‖h x‖ ^ k) s μ)
@@ -91,9 +108,10 @@ theorem setLIntegral_enorm_rpow_le_of_setAverage_le {X E : Type*} [MeasurableSpa
   rw [← measure_mul_setLAverage _ hs, ← ofReal_setAverage_norm_rpow hk hi]
   gcongr
 
-/-- The average of a nonnegative function integrable on `t` over a subset `s` of `t` is at most
-`μ t / μ s` times its average over `t`. This is the real-valued form of
-`TauCeti.setLAverage_le_div_mul_setLAverage_of_subset`; when `μ s = 0` both sides vanish. -/
+/-- The average of a nonnegative function integrable on {lean}`t` over a subset {lean}`s` of
+{lean}`t` is at most {lean}`μ t / μ s` times its average over {lean}`t`. This is the real-valued
+form of {name}`TauCeti.setLAverage_le_div_mul_setLAverage_of_subset`; when {lean}`μ s = 0` both
+sides vanish. -/
 theorem setAverage_le_div_mul_setAverage_of_subset {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {s t : Set X} {g : X → ℝ} (hst : s ⊆ t) (ht : μ t ≠ ⊤)
     (hg : IntegrableOn g t μ) (hg0 : ∀ᵐ x ∂μ.restrict t, 0 ≤ g x) :
@@ -109,9 +127,9 @@ theorem setAverage_le_div_mul_setAverage_of_subset {X : Type*} [MeasurableSpace 
     _ = μ.real t / μ.real s * ((μ.real t)⁻¹ * ∫ x in t, g x ∂μ) := by
         field_simp
 
-/-- **A lower bound for a power mean.** If `0 ≤ t ≤ g` almost everywhere on a set `s` of positive
-finite measure and `g ^ p` is integrable on `s` for some `p > 0`, then
-`t ≤ (⨍_s g ^ p) ^ (1 / p)`. -/
+/-- *A lower bound for a power mean.* If $`0 \le t \le g` almost everywhere on a set {lean}`s` of
+positive finite measure and $`g^p` is integrable on {lean}`s` for some $`p > 0`, then
+$`t \le \left(\mathop{\unicode{x2A0D}}_s g^p\right)^{1/p}`. -/
 theorem le_setAverage_rpow_rpow_inv_of_ae_le {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {s : Set X} {g : X → ℝ} {t p : ℝ} (hp : 0 < p) (hs₀ : μ s ≠ 0) (hs : μ s ≠ ∞)
     (hg : IntegrableOn (fun x => g x ^ p) s μ) (ht : 0 ≤ t) (h : ∀ᵐ x ∂μ.restrict s, t ≤ g x) :
@@ -125,10 +143,11 @@ theorem le_setAverage_rpow_rpow_inv_of_ae_le {X : Type*} [MeasurableSpace X] {μ
     _ ≤ (⨍ x in s, g x ^ p ∂μ) ^ p⁻¹ :=
         Real.rpow_le_rpow (Real.rpow_nonneg ht p) hmean (inv_nonneg.2 hp.le)
 
-/-- **Averages from an integral bound.** If `∫_s f ≤ a ∫_t g` and `μ t = k μ s` with `k > 0` and
-`μ s > 0` (in real measure), then `⨍_s f ≤ a k ⨍_t g`. This turns integral estimates between
-sets of comparable measure, such as images of a ball under a change of variables, into estimates
-of averages. -/
+/-- *Averages from an integral bound.* If $`\int_s f \le a \int_t g` and $`\mu t = k \mu s` with
+$`k > 0` and {lean}`μ s > 0` (in real measure), then
+$`\mathop{\unicode{x2A0D}}_s f \le a k \mathop{\unicode{x2A0D}}_t g`. This turns integral estimates
+between sets of comparable measure, such as images of a ball under a change of variables, into
+estimates of averages. -/
 theorem setAverage_le_mul_mul_setAverage_of_setIntegral_le {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {s t : Set X} {f g : X → ℝ} {a k : ℝ} (hs : 0 < μ.real s) (hk : 0 < k)
     (ht : μ.real t = k * μ.real s) (h : ∫ x in s, f x ∂μ ≤ a * ∫ x in t, g x ∂μ) :
@@ -138,9 +157,11 @@ theorem setAverage_le_mul_mul_setAverage_of_setIntegral_le {X : Type*} [Measurab
         mul_le_mul_of_nonneg_left h (inv_nonneg.2 hs.le)
     _ = _ := by field_simp
 
-/-- **Removing a part of a field in mean square.** If `f₂ = f - f₁` almost everywhere on `S`, with
-`1_S f` and `1_S f₁` square integrable, and `⨍_s ‖1_S f₁‖² ≤ G`, then
-`⨍_s ‖1_S f₂‖² ≤ 2 (⨍_s ‖1_S f‖² + G)`. -/
+/-- *Removing a part of a field in mean square.* If $`f_2 = f - f_1` almost everywhere on {lean}`S`,
+with $`1_S f` and $`1_S f_1` square integrable, and
+$`\mathop{\unicode{x2A0D}}_s \|1_S f_1\|^2 \le G`, then
+$`\mathop{\unicode{x2A0D}}_s \|1_S f_2\|^2 \le 2 \left(\mathop{\unicode{x2A0D}}_s \|1_S f\|^2 + G\right)`.
+-/
 theorem setAverage_norm_indicator_sq_le_two_mul_add {X F : Type*} [MeasurableSpace X]
     {μ : Measure X} [NormedAddCommGroup F] {S s : Set X} {f f₁ f₂ : X → F} {G : ℝ}
     (hf₂ : ∀ᵐ x ∂μ, x ∈ S → f₂ x = f x - f₁ x) (hf : MemLp (S.indicator f) 2 μ)
@@ -155,8 +176,10 @@ theorem setAverage_norm_indicator_sq_le_two_mul_add {X F : Type*} [MeasurableSpa
     exact (pow_le_pow_left₀ (norm_nonneg _) (norm_sub_le _ _) 2).trans add_sq_le
   · simp [hxS]
 
-/-- The average of `‖g‖²` over `s` is at most `2 (⨍_s ‖f‖² + ⨍_s ‖f - g‖²)`, for `f` and `g` in
-`L²` on `s`: the case `S = univ` of `TauCeti.setAverage_norm_indicator_sq_le_two_mul_add`. -/
+/-- The average of $`\|g\|^2` over {lean}`s` is at most
+$`2 \left(\mathop{\unicode{x2A0D}}_s \|f\|^2 + \mathop{\unicode{x2A0D}}_s \|f - g\|^2\right)`, for
+{lean}`f` and {lean}`g` in $`L^2` on {lean}`s`: the case $`S` = {name}`Set.univ` of
+{name}`TauCeti.setAverage_norm_indicator_sq_le_two_mul_add`. -/
 theorem setAverage_norm_sq_le_two_mul_add {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
     {μ : Measure X} {s : Set X} {f g : X → E} (hf : MemLp f 2 (μ.restrict s))
     (hg : MemLp g 2 (μ.restrict s)) :
@@ -168,8 +191,8 @@ theorem setAverage_norm_sq_le_two_mul_add {X E : Type*} [MeasurableSpace X] [Nor
     (by simpa using hf.sub hg) (by simp)
 
 /-- The power of the weight bound left by Hölder's inequality in
-`TauCeti.setAverage_sq_mul_norm_sq_le_of_setAverage_rpow_le`: if `M ≥ 1`, `m > 0` and `s > 1`,
-then `((M m)^{2s - 1} Θ)^{1/s} ≤ M² m² (Θ / m)^{1/s}`. -/
+{forward}`TauCeti.setAverage_sq_mul_norm_sq_le_of_setAverage_rpow_le`: if $`M \ge 1`, $`m > 0` and
+$`s > 1`, then $`((M m)^{2s - 1} \Theta)^{1/s} \le M^2 m^2 (\Theta / m)^{1/s}`. -/
 private theorem rpow_mul_rpow_le_sq_mul_sq_mul {Θ m M s : ℝ} (hΘ : 0 ≤ Θ) (hm : 0 < m)
     (hM : 1 ≤ M) (hs : 1 < s) :
     ((M * m) ^ (2 * s - 1) * Θ) ^ s⁻¹ ≤ M ^ 2 * m ^ 2 * (Θ / m) ^ s⁻¹ := by
@@ -186,12 +209,14 @@ private theorem rpow_mul_rpow_le_sq_mul_sq_mul {Θ m M s : ℝ} (hΘ : 0 ≤ Θ)
     _ = M ^ 2 * m ^ 2 * (Θ / m) ^ s⁻¹ := by
         rw [Real.rpow_two, mul_pow]
 
-/-- **Hölder's inequality with a Meyers-type bound.** Let `0 ≤ θ ≤ M m` almost everywhere on `s`,
-with `M ≥ 1` and `m > 0`, and let `g ∈ L^{2+ε}(s)` satisfy
-`⨍_s ‖g‖^{2+ε} ≤ C (⨍_t ‖g‖²)^{(2+ε)/2}`. With `q = (2 + ε)/2` and `q'` its conjugate exponent,
-`⨍_s θ² ‖g‖² ≤ M² m² ((⨍_s θ) / m)^{1/q'} C^{1/q} ⨍_t ‖g‖²`. The scale `m` normalizes the mean
-of the weight; for `M = 1` and `m = L` this is the bound
-`(L^{2q' - 1} ⨍_s θ)^{1/q'} C^{1/q} ⨍_t ‖g‖²` for a weight `0 ≤ θ ≤ L`. -/
+/-- *Hölder's inequality with a Meyers-type bound.* Let $`0 \le \theta \le M m` almost everywhere on
+{lean}`s`, with $`M \ge 1` and $`m > 0`, and let $`g \in L^{2+\varepsilon}(s)` satisfy
+$`\mathop{\unicode{x2A0D}}_s \|g\|^{2+\varepsilon} \le C \left(\mathop{\unicode{x2A0D}}_t \|g\|^2\right)^{(2+\varepsilon)/2}`.
+With $`q = (2 + \varepsilon)/2` and $`q'` its conjugate exponent,
+$`\mathop{\unicode{x2A0D}}_s \theta^2 \|g\|^2 \le M^2 m^2 \left(\left(\mathop{\unicode{x2A0D}}_s \theta\right) / m\right)^{1/q'} C^{1/q} \mathop{\unicode{x2A0D}}_t \|g\|^2`.
+The scale {lean}`m` normalizes the mean of the weight; for $`M = 1` and $`m = L` this is the bound
+$`\left(L^{2q' - 1} \mathop{\unicode{x2A0D}}_s \theta\right)^{1/q'} C^{1/q} \mathop{\unicode{x2A0D}}_t \|g\|^2`
+for a weight $`0 \le \theta \le L`. -/
 theorem setAverage_sq_mul_norm_sq_le_of_setAverage_rpow_le {X F : Type*}
     [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup F] {s t : Set X} {θ : X → ℝ}
     {g : X → F} {ε C m M : ℝ} (hε : 0 < ε) (hC : 0 ≤ C) (hm : 0 < m) (hM : 1 ≤ M)

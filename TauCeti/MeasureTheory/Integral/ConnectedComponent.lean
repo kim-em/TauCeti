@@ -9,34 +9,37 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averages over connected components
 
-Let `μ` be a measure on a topological space `X`. Replacing a function `f` by its average over the
-connected component of each point,
+Let $`\mu` be a measure on a topological space $`X`. Replacing a function $`f` by its average over
+the connected component of each point,
 
-`x ↦ ⨍ y in connectedComponent x, f y ∂μ`,
+$`x \mapsto ⨍_{y \in \operatorname{connectedComponent}(x)} f(y) \, \partial\mu`,
 
-gives a function which is constant on every connected component, hence locally constant when `X`
-is locally connected (`TauCeti.isLocallyConstant_setAverage_connectedComponent`). Subtracting it
-normalizes `f` to have integral zero over every component of finite measure
-(`TauCeti.setIntegral_connectedComponent_sub_setAverage`).
+gives a function which is constant on every connected component, hence locally constant when $`X` is
+locally connected ({forward}`TauCeti.isLocallyConstant_setAverage_connectedComponent`). Subtracting
+it normalizes $`f` to have integral zero over every component of finite measure
+({forward}`TauCeti.setIntegral_connectedComponent_sub_setAverage`).
 
 This normalization is unique among locally constant corrections: a locally constant function whose
 integral over a component vanishes is zero there, provided that component has finite measure and
-`μ` charges every nonempty open set
-(`IsLocallyConstant.apply_eq_zero_of_setIntegral_connectedComponent_eq_zero`). So on a locally
-connected space, for such `μ`, two functions which differ by a locally constant function and are
-integrable on a component of finite measure agree on that component when their integrals over it
-are equal.
+$`\mu` charges every nonempty open set
+({forward}`IsLocallyConstant.apply_eq_zero_of_setIntegral_connectedComponent_eq_zero`). So on a
+locally connected space, for such $`\mu`, two functions which differ by a locally constant function
+and are integrable on a component of finite measure agree on that component when their integrals
+over it are equal.
 
 On a space with a finite measure charging every nonempty open set, a single condition on the
 integral over the whole space normalizes locally constant functions only when the space is
 preconnected
-(`TauCeti.forall_isLocallyConstant_eq_zero_of_integral_eq_zero_iff_preconnectedSpace`). If `U` is
-a clopen set other than `∅` and `X`, the function equal to `μ(Uᶜ) v` on `U` and to `-μ(U) v` off
-`U` is locally constant, nonzero for `v ≠ 0`, and has integral zero.
+({forward}`TauCeti.forall_isLocallyConstant_eq_zero_of_integral_eq_zero_iff_preconnectedSpace`). If
+$`U` is a clopen set other than $`\emptyset` and $`X`, the function equal to $`\mu(U^c) v` on $`U`
+and to $`-\mu(U) v` off $`U` is locally constant, nonzero for $`v \ne 0`, and has integral zero.
 
 These are the measure-theoretic steps in normalizing the primitive of an exact one-form on a
 compact manifold, or a Hamiltonian, to have mean zero on each component.
@@ -59,8 +62,8 @@ theorem isLocallyConstant_setAverage_connectedComponent [LocallyConnectedSpace X
   IsLocallyConstant.of_constant_on_connected_components fun _ _ hy ↦ by
     rw [connectedComponent_eq hy]
 
-/-- Subtracting from `f` its average over the connected component of each point leaves a function
-with integral zero over every connected component of finite measure. -/
+/-- Subtracting from {lean}`f` its average over the connected component of each point leaves a
+function with integral zero over every connected component of finite measure. -/
 theorem setIntegral_connectedComponent_sub_setAverage [OpensMeasurableSpace X] [CompleteSpace E]
     {x : X} (hx : μ (connectedComponent x) ≠ ∞) (f : X → E) :
     ∫ y in connectedComponent x, (f y - ⨍ z in connectedComponent y, f z ∂μ) ∂μ = 0 := by
@@ -68,8 +71,9 @@ theorem setIntegral_connectedComponent_sub_setAverage [OpensMeasurableSpace X] [
     rw [← connectedComponent_eq hy]]
   exact setAverage_sub_setAverage hx f
 
-/-- A locally constant function whose integral over the connected component of `x` vanishes is
-zero at `x`, when that component has finite measure and `μ` charges every nonempty open set. -/
+/-- A locally constant function whose integral over the connected component of {lean}`x` vanishes is
+zero at {lean}`x`, when that component has finite measure and {lean}`μ` charges every nonempty open
+set. -/
 theorem _root_.IsLocallyConstant.apply_eq_zero_of_setIntegral_connectedComponent_eq_zero
     [LocallyConnectedSpace X] [OpensMeasurableSpace X] [μ.IsOpenPosMeasure] [CompleteSpace E]
     {g : X → E} (hg : IsLocallyConstant g) {x : X} (hx : μ (connectedComponent x) ≠ ∞)
@@ -99,11 +103,12 @@ theorem integral_eq_zero_of_forall_setIntegral_connectedComponent_eq_zero
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe i
   rw [connectedComponents_preimage_singleton, h x]
 
-/-- **A global integral condition normalizes locally constant functions only on a preconnected
-space.** For a finite measure charging every nonempty open set, the only locally constant function
-with integral zero over `X` is zero exactly when `X` is preconnected. Otherwise `X` has a clopen
-subset `U` other than `∅` and `X`, and for `v ≠ 0` the function equal to `μ(Uᶜ) v` on `U` and to
-`-μ(U) v` off `U` is a nonzero locally constant function with integral zero. -/
+/-- *A global integral condition normalizes locally constant functions only on a preconnected
+space.* For a finite measure charging every nonempty open set, the only locally constant function
+with integral zero over {lean}`X` is zero exactly when {lean}`X` is preconnected. Otherwise
+{lean}`X` has a clopen subset $`U` other than $`\emptyset` and {lean}`X`, and for $`v \ne 0` the
+function equal to $`\mu(U^c) v` on $`U` and to $`-\mu(U) v` off $`U` is a nonzero locally constant
+function with integral zero. -/
 theorem forall_isLocallyConstant_eq_zero_of_integral_eq_zero_iff_preconnectedSpace
     [OpensMeasurableSpace X] [IsFiniteMeasure μ] [μ.IsOpenPosMeasure] [CompleteSpace E]
     [Nontrivial E] :

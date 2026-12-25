@@ -14,6 +14,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationTh
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution by absolutely continuous changes of parameter
@@ -24,11 +27,11 @@ volume on the image, giving change of variables and transformed integrability fo
 integrable normed-space-valued integrands. This accommodates constant pieces and unbounded
 parameter speeds. The same pushforward sends almost every time with nonzero derivative
 outside any null subset of the image interval
-(`AbsolutelyContinuousOnInterval.ae_notMem_of_deriv_ne_zero_of_monotoneOn`).
+({forward}`AbsolutelyContinuousOnInterval.ae_notMem_of_deriv_ne_zero_of_monotoneOn`).
 
-Substituting the primitive `G u = ∫ v in c..u, g v` of an interval integrable `g` gives
-`|∫ u in c..d, g u * exp |G u|| = exp |G d| - 1`
-(`IntervalIntegrable.abs_integral_mul_exp_abs_integral`), the exponential bound for linear
+Substituting the primitive $`G(u) = \int_c^u g(v)\,dv` of an interval integrable $`g` gives
+$`\left|\int_c^d g(u) \exp\left|G(u)\right|\,du\right| = \exp\left|G(d)\right| - 1`
+({forward}`IntervalIntegrable.abs_integral_mul_exp_abs_integral`), the exponential bound for linear
 equations with integrable coefficients.
 -/
 
@@ -106,8 +109,9 @@ theorem map_withDensity_deriv_of_monotoneOn {θ : ℝ → ℝ} {a b : ℝ}
     ← intervalIntegral.integral_of_le hab, ← intervalIntegral.integral_of_le hθab]
   exact hθ.integral_comp_mul_deriv_of_continuous f.continuous
 
-/-- A monotone absolutely continuous substitution `θ` maps almost every time of `[a, b]` at which
-its derivative does not vanish outside any null subset of the image interval `[θ a, θ b]`. -/
+/-- A monotone absolutely continuous substitution {lean}`θ` maps almost every time of $`[a, b]` at
+which its derivative does not vanish outside any null subset of the image interval
+{lean}`[θ a, θ b]`. -/
 theorem ae_notMem_of_deriv_ne_zero_of_monotoneOn {θ : ℝ → ℝ} {a b : ℝ}
     (hθ : AbsolutelyContinuousOnInterval θ a b) (hmono : MonotoneOn θ (Icc a b)) {N : Set ℝ}
     (hN : volume.restrict (Icc (θ a) (θ b)) N = 0) :
@@ -182,9 +186,11 @@ theorem integral_deriv_smul_comp_of_monotoneOn
 
 end AbsolutelyContinuousOnInterval
 
-/-- For `g` interval integrable on `c..d`, with primitive `G u = ∫ v in c..u, g v`,
-`|∫ u in c..d, g u * exp |G u|| = exp |G d| - 1`, whatever the order of `c` and `d` and the sign
-of `g`. This gives the exponential bound for linear equations with integrable coefficients. -/
+/-- For {lean}`g` interval integrable on {lean}`Set.uIcc c d`, with primitive
+$`G(u) = \int_c^u g(v)\,dv`,
+$`\left|\int_c^d g(u) \exp\left|G(u)\right|\,du\right| = \exp\left|G(d)\right| - 1`, whatever the
+order of {lean}`c` and {lean}`d` and the sign of {lean}`g`. This gives the exponential bound for
+linear equations with integrable coefficients. -/
 theorem IntervalIntegrable.abs_integral_mul_exp_abs_integral {g : ℝ → ℝ} {c d : ℝ}
     (hg : IntervalIntegrable g volume c d) :
     |∫ u in c..d, g u * Real.exp (|∫ v in c..u, g v|)| = Real.exp |∫ v in c..d, g v| - 1 := by

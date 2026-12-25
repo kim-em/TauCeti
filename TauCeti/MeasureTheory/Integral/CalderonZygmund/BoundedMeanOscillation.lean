@@ -11,73 +11,82 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Function.Lp.Operator.LocalBound
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular integral operators map bounded functions to functions of bounded mean oscillation
 
-A Calderón–Zygmund operator is bounded on `Lᵖ` for `1 < p < ∞` but not on `L^∞`. The substitute
-at the endpoint `p = ∞` is that it maps bounded functions to functions of **bounded mean
-oscillation**: there is a constant `C` with
+A Calderón–Zygmund operator is bounded on $`L^p` for $`1 < p < \infty` but not on $`L^{\infty}`. The
+substitute at the endpoint $`p = \infty` is that it maps bounded functions to functions of *bounded
+mean oscillation*: there is a constant $`C` with
 
-`⨍_Q ‖T f - (T f)_Q‖ ≤ C ‖f‖_∞`, where `(T f)_Q = ⨍_Q T f`,
+$`⨍_Q \|T f - (T f)_Q\| \le C \|f\|_{\infty}`, where $`(T f)_Q = ⨍_Q T f`,
 
-for every ball `Q`. Such a function need not be bounded, but by the John–Nirenberg inequality
-(`TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`) it is exponentially integrable on every
-cube of `ℝⁿ`.
+for every ball $`Q`. Such a function need not be bounded, but by the John–Nirenberg inequality
+({name (scope := "TauCeti.MeasureTheory.Integral.JohnNirenberg")}`TauCeti.measure_lt_norm_sub_setAverage_closedBall_le`)
+it is exponentially integrable on every cube of $`\mathbb{R}^n`.
 
-Let `T` be a bounded linear operator on `L²`, given away from the support of its argument by a
-kernel `K`: if `b ∈ L²` vanishes on a ball, then `T b x = ∫ K x y (b y) dy` for almost every `x`
-in that ball. Assume `K` satisfies **Hörmander's condition in the first variable**,
+Let $`T` be a bounded linear operator on $`L^2`, given away from the support of its argument by a
+kernel $`K`: if $`b \in L^2` vanishes on a ball, then $`T b(x) = \int K(x, y)(b(y)) \, dy` for
+almost every $`x` in that ball. Assume $`K` satisfies *Hörmander's condition in the first variable*,
 
-`∫_{dist y x' > 2 dist x x'} ‖K x y - K x' y‖ dy ≤ B` for all `x`, `x'`,
+$`\int_{\operatorname{dist} y x' > 2 \operatorname{dist} x x'} \|K x y - K x' y\| dy \le B` for all
+$`x`, $`x'`,
 
-which is the condition `TauCeti.setLIntegral_compl_closedBall_enorm_le_of_hormander` imposes on the
-transposed kernel `(x, y) ↦ K y x`. Then for every `f ∈ L²` and every closed ball
-`Q = closedBall c r` with `r > 0` and `μ (closedBall c (5 r)) ≤ D μ Q`,
+which is the condition
+{name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.WeakType")}`TauCeti.setLIntegral_compl_closedBall_enorm_le_of_hormander`
+imposes on the transposed kernel $`(x, y) \mapsto K y x`. Then for every $`f \in L^2` and every
+closed ball $`Q = \operatorname{closedBall}(c, r)` with $`r > 0` and
+$`\mu(\operatorname{closedBall}(c, 5 r)) \le D(\mu, Q)`,
 
-`⨍_Q ‖T f - (T f)_Q‖ ≤ 2 (√D ‖T‖ + B) ‖f‖_∞`
+$`⨍_Q \|T f - (T f)_Q\| \le 2 (\sqrt{D} \|T\| + B) \|f\|_{\infty}`
 
-(`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander_of_measure_closedBall_le`).
-In a finite-dimensional normed space with an additive Haar measure, `D = 5ⁿ` works for every
-ball, so the same estimate holds on every ball with constant `2 (5^{n/2} ‖T‖ + B) ‖f‖_∞`
-(`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander`). Both estimates are
-inequalities in `ℝ≥0∞`, stated for `f ∈ L²`, where `T f` is defined. When `B < ∞` and
-`‖f‖_∞ < ∞` the constant is finite, and then `T f` has bounded mean oscillation.
+({forward}`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander_of_measure_closedBall_le`).
+In a finite-dimensional normed space with an additive Haar measure, $`D = 5^n` works for every ball,
+so the same estimate holds on every ball with constant $`2 (5^{n/2} \|T\| + B) \|f\|_{\infty}`
+({forward}`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander`). Both estimates
+are inequalities in $`\mathbb{R}\ge0\infty`, stated for $`f \in L^2`, where $`T f` is defined. When
+$`B < \infty` and $`\|f\|_{\infty} < \infty` the constant is finite, and then $`T f` has bounded
+mean oscillation.
 
 ## The proof
 
-Split `f = f₁ + f₂`, where `f₁` is `f` on the enlarged ball `5Q = closedBall c (5 r)` and zero
-off it. The local part is controlled by the `L²` bound: by the Cauchy–Schwarz inequality,
-`⨍_Q ‖T f₁‖ ≤ (μ Q)^{-1/2} ‖T‖ ‖f₁‖₂ ≤ √D ‖T‖ ‖f‖_∞`. The far part `f₂` vanishes on `5Q`, so on `Q`
-it is given by the kernel, and for `x, x' ∈ Q` every point `y` with `f₂ y ≠ 0` satisfies
-`dist y x' > 4 r ≥ 2 dist x x'`. Hörmander's condition therefore gives
-`‖T f₂ x - T f₂ x'‖ ≤ B ‖f‖_∞` (`TauCeti.enorm_integral_sub_integral_le_of_hormander`): `T f₂` is
-nearly constant on `Q`. Comparing `T f` with the constant `T f₂ x'` bounds its mean oscillation,
-and replacing the constant by the average costs a factor `2`
-(`TauCeti.setLAverage_enorm_sub_setAverage_le`). These last two steps only use that `T f` stays
-within `B ‖f‖_∞` of `T f₁` plus a constant on `Q`
-(`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_enorm_sub_apply_sub_le`).
+Split $`f = f_1 + f_2`, where $`f_1` is $`f` on the enlarged ball
+$`5Q = \operatorname{closedBall}(c, 5 r)` and zero off it. The local part is controlled by the
+$`L^2` bound: by the Cauchy–Schwarz inequality,
+$`⨍_Q \|T f_1\| \le \mu(Q)^{-1/2} \|T\| \|f_1\|_2 \le \sqrt{D} \|T\| \|f\|_{\infty}`. The far part
+$`f_2` vanishes on $`5Q`, so on $`Q` it is given by the kernel, and for $`x, x' \in Q` every point
+$`y` with $`f_2 y \ne 0` satisfies $`\operatorname{dist} y x' > 4 r \ge 2 \operatorname{dist} x x'`.
+Hörmander's condition therefore gives $`\|T f_2 x - T f_2 x'\| \le B \|f\|_{\infty}`
+({forward}`TauCeti.enorm_integral_sub_integral_le_of_hormander`): $`T f_2` is nearly constant on
+$`Q`. Comparing $`T f` with the constant $`T f_2 x'` bounds its mean oscillation, and replacing the
+constant by the average costs a factor $`2` ({name}`TauCeti.setLAverage_enorm_sub_setAverage_le`).
+These last two steps only use that $`T f` stays within $`B \|f\|_{\infty}` of $`T f_1` plus a
+constant on $`Q`
+({forward}`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_enorm_sub_apply_sub_le`).
 
 ## Main declarations
 
-* `TauCeti.enorm_integral_sub_integral_le_of_hormander`: a bounded function vanishing near `x'`
-  has kernel integrals at `x` and `x'` that differ by at most `B ‖b‖_∞`.
-* `ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_enorm_sub_apply_sub_le`: the
-  comparison step, for any function within `B ‖f‖_∞` of `T f₁` plus a constant on a set, where
-  `f₁` is `f` cut off to a set of comparable measure.
-* `ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander_of_measure_closedBall_le`:
-  the mean oscillation of `T f` on a ball, in a metric measure space with a doubling bound for
-  that ball.
-* `ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander`:
-  the mean oscillation of `T f` on every ball of a finite-dimensional normed space with Haar
-  measure; when `B < ∞` and `‖f‖_∞ < ∞`, `T f` has bounded mean oscillation.
+* {forward}`TauCeti.enorm_integral_sub_integral_le_of_hormander`: a bounded function vanishing near
+  $`x'` has kernel integrals at $`x` and $`x'` that differ by at most $`B \|b\|_{\infty}`.
+* {forward}`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_enorm_sub_apply_sub_le`: the
+  comparison step, for any function within $`B \|f\|_{\infty}` of $`T f_1` plus a constant on a set,
+  where $`f_1` is $`f` cut off to a set of comparable measure.
+* {forward}`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander_of_measure_closedBall_le`:
+  the mean oscillation of $`T f` on a ball, in a metric measure space with a doubling bound for that
+  ball.
+* {forward}`ContinuousLinearMap.setLAverage_enorm_sub_setAverage_le_of_hormander`:
+  the mean oscillation of $`T f` on every ball of a finite-dimensional normed space with Haar
+  measure; when $`B < \infty` and $`\|f\|_{\infty} < \infty`, $`T f` has bounded mean oscillation.
 
 ## References
 
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter IV.
-* L. Grafakos, *Modern Fourier Analysis*, Chapter 3.
-* J. Duoandikoetxea, *Fourier Analysis*, Chapter 6.
+* L. Grafakos, _Modern Fourier Analysis_, Chapter 3.
+* J. Duoandikoetxea, _Fourier Analysis_, Chapter 6.
 -/
 
 public section
@@ -93,11 +102,13 @@ variable {X E F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasura
   {μ : Measure X} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Hörmander's condition in the first variable.** Let `K` be a kernel whose difference at the
-points `x`, `x'` satisfies `∫_{dist y x' > 2 dist x x'} ‖K x y - K x' y‖ dy ≤ B`. If `‖b‖ ≤ M`
-almost everywhere and `b` vanishes almost everywhere on `closedBall x' (2 dist x x')`, then the
-kernel integrals of `b` at `x` and at `x'` differ by at most `B M`. No integrability of
-`y ↦ K x y (b y)` is assumed. -/
+/-- *Hörmander's condition in the first variable.* Let {lean}`K` be a kernel whose difference at the
+points {lean}`x`, {lean}`x'` satisfies
+$`\int_{\operatorname{dist} y x' > 2 \operatorname{dist} x x'} \|K x y - K x' y\| dy \le B`. If
+$`\|b\| \le M` almost everywhere and {lean}`b` vanishes almost everywhere on
+{lean}`closedBall x' (2 * dist x x')`, then the kernel integrals of {lean}`b` at {lean}`x` and at
+{lean}`x'` differ by at most {lean}`B * M`. No integrability of {lean}`fun y => K x y (b y)` is
+assumed. -/
 theorem enorm_integral_sub_integral_le_of_hormander {K : X → X → E →L[ℝ] F} {x x' : X}
     (hKx : AEStronglyMeasurable (K x) μ) (hKx' : AEStronglyMeasurable (K x') μ) {B : ℝ≥0∞}
     (hB : ∫⁻ y in {y | 2 * dist x x' < dist y x'}, ‖K x y - K x' y‖ₑ ∂μ ≤ B)
@@ -145,12 +156,14 @@ variable {X 𝕜 𝕜' E F : Type*} [MeasurableSpace X] {μ : Measure X} [Nontri
   [NontriviallyNormedField 𝕜'] {σ : 𝕜 →+* 𝕜'} [RingHomIsometric σ] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜' F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Mean oscillation from a local part and a nearly constant far part.** Let `T` be a bounded
-(semi)linear operator on `L²(μ)`, let `μ t ≤ D μ s`, and let `f' ∈ L²` agree almost everywhere
-with `f` cut off to `t`. If `g` is integrable on `s` and, almost everywhere on `s`, stays within
-`B ‖f‖_∞` of `T f' + a` for a constant `a`, then the mean oscillation of `g` on `s` is at most
-`2 (√D ‖T‖ + B) ‖f‖_∞`: the local part `T f'` contributes `√D ‖T‖ ‖f‖_∞` on average by the `L²`
-bound, and replacing `a` by the average of `g` costs a factor `2`. -/
+/-- *Mean oscillation from a local part and a nearly constant far part.* Let {lean}`T` be a bounded
+(semi)linear operator on $`L^2(\mu)`, let $`\mu t \le D \mu s`, and let $`f' \in L^2` agree almost
+everywhere with {lean}`f` cut off to {lean}`t`. If {lean}`g` is integrable on {lean}`s` and, almost
+everywhere on {lean}`s`, stays within $`B \|f\|_{\infty}` of {lean}`fun x => T f' x + a` for a
+constant {lean}`a`, then the mean oscillation of {lean}`g` on {lean}`s` is at most
+$`2 (\sqrt{D} \|T\| + B) \|f\|_{\infty}`: the local part {lean}`T f'` contributes
+$`\sqrt{D} \|T\| \|f\|_{\infty}` on average by the $`L^2` bound, and replacing {lean}`a` by the
+average of {lean}`g` costs a factor $`2`. -/
 theorem setLAverage_enorm_sub_setAverage_le_of_enorm_sub_apply_sub_le
     (T : Lp E 2 μ →SL[σ] Lp F 2 μ) {f : X → E} {f' : Lp E 2 μ} {s t : Set X} {D : ℝ≥0∞}
     (hf' : f' =ᵐ[μ] t.indicator f) (hD : μ t ≤ D * μ s) {g : X → F} (hg : IntegrableOn g s μ)
@@ -194,8 +207,9 @@ variable {X E F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasura
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- The far part: if `b ∈ L²` is bounded by `M` and vanishes on `closedBall c (5 r)`, then on
-`closedBall c r` the function `T b` stays within `B M` of a constant, by Hörmander's condition. -/
+/-- The far part: if $`b \in L^2` is bounded by {lean}`M` and vanishes on
+{lean}`closedBall c (5 * r)`, then on {lean}`closedBall c r` the function {lean}`T b` stays within
+{lean}`B * M` of a constant, by Hörmander's condition. -/
 private theorem exists_ae_enorm_apply_sub_le_of_hormander (T : Lp E 2 μ →L[ℝ] Lp F 2 μ)
     {K : X → X → E →L[ℝ] F} (hK : ∀ x, AEStronglyMeasurable (K x) μ) {B : ℝ≥0∞}
     (hB : ∀ x x', ∫⁻ y in {y | 2 * dist x x' < dist y x'}, ‖K x y - K x' y‖ₑ ∂μ ≤ B)
@@ -225,12 +239,15 @@ private theorem exists_ae_enorm_apply_sub_le_of_hormander (T : Lp E 2 μ →L[�
   rw [mem_closedBall] at hyb hxQ hx'Q ⊢
   linarith [dist_triangle y x' c, dist_triangle_right x x' c]
 
-/-- **Singular integral operators map `L^∞` to BMO**, on one ball. Let `T` be a bounded linear
-operator on `L²(μ)` such that `T b x = ∫ K x y (b y) dy` for almost every `x` in any ball on
-which `b` vanishes, where the kernel `K` satisfies Hörmander's condition in the first variable,
-`∫_{dist y x' > 2 dist x x'} ‖K x y - K x' y‖ dy ≤ B` for all `x`, `x'`. If
-`μ (closedBall c (5 r)) ≤ D μ (closedBall c r)` with `r > 0`, then for every `f ∈ L²` the mean
-oscillation of `T f` on `closedBall c r` is at most `2 (√D ‖T‖ + B) ‖f‖_∞`. -/
+/-- *Singular integral operators map $`L^{\infty}` to BMO*, on one ball. Let {lean}`T` be a bounded
+linear operator on $`L^2(\mu)` such that $`T b(x) = \int K(x, y)(b(y)) \, dy` for almost every $`x`
+in any ball on which $`b` vanishes, where the kernel {lean}`K` satisfies Hörmander's condition in
+the first variable,
+$`\int_{\operatorname{dist} y x' > 2 \operatorname{dist} x x'} \|K x y - K x' y\| dy \le B` for all
+$`x`, $`x'`. If
+$`\mu(\operatorname{closedBall}(c, 5 r)) \le D(\mu, \operatorname{closedBall}(c, r))` with $`r > 0`,
+then for every $`f \in L^2` the mean oscillation of {lean}`T f` on {lean}`closedBall c r` is at most
+$`2 (\sqrt{D} \|T\| + B) \|f\|_{\infty}`. -/
 theorem setLAverage_enorm_sub_setAverage_le_of_hormander_of_measure_closedBall_le
     (T : Lp E 2 μ →L[ℝ] Lp F 2 μ) {K : X → X → E →L[ℝ] F}
     (hK : ∀ x, AEStronglyMeasurable (K x) μ) {B : ℝ≥0∞}
@@ -281,17 +298,18 @@ variable {V E F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimen
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [CompleteSpace F]
 
-/-- **Singular integral operators map `L^∞` to BMO.** Let `T` be a bounded linear operator on
-`L²(μ)`, for an additive Haar measure `μ` on a finite-dimensional real normed space `V` of
-dimension `n`, such that `T b x = ∫ K x y (b y) dy` for almost every `x` in any ball on which `b`
-vanishes, where the kernel `K` satisfies Hörmander's condition in the first variable,
-`∫_{dist y x' > 2 dist x x'} ‖K x y - K x' y‖ dy ≤ B` for all `x`, `x'`. Then for every `f ∈ L²`
-and every closed ball `Q`,
+/-- *Singular integral operators map $`L^{\infty}` to BMO.* Let {lean}`T` be a bounded linear
+operator on $`L^2(\mu)`, for an additive Haar measure {lean}`μ` on a finite-dimensional real normed
+space {lean}`V` of dimension $`n`, such that $`T b(x) = \int K(x, y)(b(y)) \, dy` for almost every
+$`x` in any ball on which $`b` vanishes, where the kernel {lean}`K` satisfies Hörmander's condition
+in the first variable,
+$`\int_{\operatorname{dist} y x' > 2 \operatorname{dist} x x'} \|K x y - K x' y\| dy \le B` for all
+$`x`, $`x'`. Then for every $`f \in L^2` and every closed ball $`Q`,
 
-`⨍_Q ‖T f - (T f)_Q‖ ≤ 2 (5^{n/2} ‖T‖ + B) ‖f‖_∞`
+$`⨍_Q \|T f - (T f)_Q\| \le 2 (5^{n/2} \|T\| + B) \|f\|_{\infty}`
 
-as an inequality in `ℝ≥0∞`. In particular, if `B < ∞` and `‖f‖_∞ < ∞`, then `T f` has bounded
-mean oscillation. -/
+as an inequality in $`\mathbb{R}\ge0\infty`. In particular, if $`B < \infty` and
+$`\|f\|_{\infty} < \infty`, then {lean}`T f` has bounded mean oscillation. -/
 theorem setLAverage_enorm_sub_setAverage_le_of_hormander
     (T : Lp E 2 μ →L[ℝ] Lp F 2 μ) {K : V → V → E →L[ℝ] F}
     (hK : ∀ x, AEStronglyMeasurable (K x) μ) {B : ℝ≥0∞}

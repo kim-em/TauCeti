@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linearity of Lebesgue integrals of `ENNReal.ofReal` finite sums
+# Linearity of Lebesgue integrals of {name}`ENNReal.ofReal` finite sums
 
 For almost everywhere measurable, almost everywhere nonnegative real functions `f i`, the map
-`ENNReal.ofReal` commutes almost everywhere with finite sums and nonnegative scalar multiples, so
-the Lebesgue integral `∫⁻ x, ENNReal.ofReal (∑ i ∈ s, c i * f i x) ∂μ` expands linearly. When the
-summands have the form `(g i x).toReal` for almost everywhere finite `ℝ≥0∞`-valued functions
-`g i`, this recovers `∑ i ∈ s, ENNReal.ofReal (c i) * ∫⁻ x, g i x ∂μ`.
+{name}`ENNReal.ofReal` commutes almost everywhere with finite sums and nonnegative scalar multiples,
+so the Lebesgue integral `∫⁻ x, ENNReal.ofReal (∑ i ∈ s, c i * f i x) ∂μ` expands linearly. When the
+summands have the form `(g i x).toReal` for almost everywhere finite $`\mathbb{R}\ge0\infty`-valued
+functions `g i`, this recovers `∑ i ∈ s, ENNReal.ofReal (c i) * ∫⁻ x, g i x ∂μ`.
 
 ## Main statements
 
-* `TauCeti.lintegral_ofReal_finsetSum`: `∫⁻ x, ENNReal.ofReal (∑ i ∈ s, f i x) ∂μ` equals
+* {forward}`TauCeti.lintegral_ofReal_finsetSum`: `∫⁻ x, ENNReal.ofReal (∑ i ∈ s, f i x) ∂μ` equals
   `∑ i ∈ s, ∫⁻ x, ENNReal.ofReal (f i x) ∂μ` for almost everywhere measurable, almost everywhere
   nonnegative `f i`.
-* `TauCeti.lintegral_ofReal_finsetSum_mul`: linear expansion of
+* {forward}`TauCeti.lintegral_ofReal_finsetSum_mul`: linear expansion of
   `∫⁻ x, ENNReal.ofReal (∑ i ∈ s, c i * f i x) ∂μ` for nonnegative weights `c i`.
-* `TauCeti.lintegral_ofReal_finsetSum_mul_toReal`: linear expansion of
+* {forward}`TauCeti.lintegral_ofReal_finsetSum_mul_toReal`: linear expansion of
   `∫⁻ x, ENNReal.ofReal (∑ i ∈ s, c i * (f i x).toReal) ∂μ` for almost everywhere finite
-  `f i : α → ℝ≥0∞`.
-* `TauCeti.lintegral_mul_add_mul_finsetSum`: linear expansion of
-  `∫⁻ x, c₁ * (f x + c₂ * ∑ i ∈ s, g i x) ∂μ` for arbitrary `c₁, c₂ : ℝ≥0∞`.
+  $`f i : \alpha \to \mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.lintegral_mul_add_mul_finsetSum`: linear expansion of
+  `∫⁻ x, c₁ * (f x + c₂ * ∑ i ∈ s, g i x) ∂μ` for arbitrary $`c_1, c_2 : \mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -39,8 +42,8 @@ open scoped ENNReal
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {s : Finset ι}
 
-/-- The Lebesgue integral of `ENNReal.ofReal` of a finite sum of almost everywhere measurable,
-almost everywhere nonnegative real functions is the sum of their `ENNReal.ofReal` Lebesgue
+/-- The Lebesgue integral of {name}`ENNReal.ofReal` of a finite sum of almost everywhere measurable,
+almost everywhere nonnegative real functions is the sum of their {name}`ENNReal.ofReal` Lebesgue
 integrals. -/
 theorem lintegral_ofReal_finsetSum {f : ι → α → ℝ} (hf_meas : ∀ i ∈ s, AEMeasurable (f i) μ)
     (hf_nonneg : ∀ i ∈ s, 0 ≤ᵐ[μ] f i) :
@@ -52,8 +55,8 @@ theorem lintegral_ofReal_finsetSum {f : ι → α → ℝ} (hf_meas : ∀ i ∈ 
   rw [lintegral_congr_ae hcongr,
     lintegral_finsetSum' s fun i hi ↦ (hf_meas i hi).ennreal_ofReal]
 
-/-- The Lebesgue integral of `ENNReal.ofReal` of a finite nonnegative linear combination of almost
-everywhere measurable, almost everywhere nonnegative real functions expands linearly. -/
+/-- The Lebesgue integral of {name}`ENNReal.ofReal` of a finite nonnegative linear combination of
+almost everywhere measurable, almost everywhere nonnegative real functions expands linearly. -/
 theorem lintegral_ofReal_finsetSum_mul {c : ι → ℝ} {f : ι → α → ℝ} (hc : ∀ i ∈ s, 0 ≤ c i)
     (hf_meas : ∀ i ∈ s, AEMeasurable (f i) μ) (hf_nonneg : ∀ i ∈ s, 0 ≤ᵐ[μ] f i) :
     ∫⁻ x, ENNReal.ofReal (∑ i ∈ s, c i * f i x) ∂μ =
@@ -65,8 +68,9 @@ theorem lintegral_ofReal_finsetSum_mul {c : ι → ℝ} {f : ι → α → ℝ} 
   exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
 /-- The Lebesgue integral of `ENNReal.ofReal (∑ i ∈ s, c i * (f i x).toReal)` for nonnegative
-weights `c i` and almost everywhere measurable, almost everywhere finite `ℝ≥0∞`-valued functions
-`f i` equals `∑ i ∈ s, ENNReal.ofReal (c i) * ∫⁻ x, f i x ∂μ`. -/
+weights `c i` and almost everywhere measurable, almost everywhere finite
+$`\mathbb{R}\ge0\infty`-valued functions `f i` equals
+{lean}`∑ i ∈ s, ENNReal.ofReal (c i) * ∫⁻ x, f i x ∂μ`. -/
 theorem lintegral_ofReal_finsetSum_mul_toReal {c : ι → ℝ} {f : ι → α → ℝ≥0∞}
     (hc : ∀ i ∈ s, 0 ≤ c i) (hf_meas : ∀ i ∈ s, AEMeasurable (f i) μ)
     (hf_fin : ∀ i ∈ s, ∀ᵐ x ∂μ, f i x ≠ ∞) :
@@ -77,8 +81,9 @@ theorem lintegral_ofReal_finsetSum_mul_toReal {c : ι → ℝ} {f : ι → α �
   refine Finset.sum_congr rfl fun i hi ↦ congrArg (ENNReal.ofReal (c i) * ·) ?_
   exact lintegral_congr_ae ((hf_fin i hi).mono fun _ hx ↦ ENNReal.ofReal_toReal hx)
 
-/-- Linear expansion of `∫⁻ x, c₁ * (f x + c₂ * ∑ i ∈ s, g i x) ∂μ` for arbitrary
-`c₁, c₂ : ℝ≥0∞`, almost everywhere measurable `f`, and almost everywhere measurable `g i`. -/
+/-- Linear expansion of {lean}`∫⁻ x, c₁ * (f x + c₂ * ∑ i ∈ s, g i x) ∂μ` for arbitrary
+$`c_1, c_2 : \mathbb{R}\ge0\infty`, almost everywhere measurable {lean}`f`, and almost everywhere
+measurable `g i`. -/
 theorem lintegral_mul_add_mul_finsetSum {c₁ c₂ : ℝ≥0∞}
     {f : α → ℝ≥0∞} {g : ι → α → ℝ≥0∞} (hf : AEMeasurable f μ)
     (hg : ∀ i ∈ s, AEMeasurable (g i) μ) :

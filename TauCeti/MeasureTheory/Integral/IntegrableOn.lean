@@ -9,25 +9,29 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability on pieces of a space
 
-Let `G` be a topological space with a measurable structure in which open sets are measurable. A
-function that agrees on an open set `U` of finite measure with `Φ ∘ π`, for a locally constant map
-`π : U → R` to a finite type, is a simple function on `U` for the pulled-back measure, hence
-integrable on `U` (`MeasureTheory.integrableOn_of_eq_comp`).
+Let $`G` be a topological space with a measurable structure in which open sets are measurable. A
+function that agrees on an open set $`U` of finite measure with $`\Phi \circ \pi`, for a locally
+constant map $`\pi : U \to R` to a finite type, is a simple function on $`U` for the pulled-back
+measure, hence integrable on $`U` ({forward}`MeasureTheory.integrableOn_of_eq_comp`).
 
 An almost everywhere finitely strongly measurable function, on an arbitrary measure space, is
 integrable on each piece of a countable measurable partition of a set off which it vanishes almost
-everywhere (`MeasureTheory.AEFinStronglyMeasurable.exists_pairwise_disjoint_integrableOn`). This
-reduces statements about such functions to statements about integrable ones, piece by piece.
+everywhere ({forward}`MeasureTheory.AEFinStronglyMeasurable.exists_pairwise_disjoint_integrableOn`).
+This reduces statements about such functions to statements about integrable ones, piece by piece.
 
 A map into a Borel space that is continuous at almost every point is almost everywhere measurable,
-with no measurability hypothesis (`TauCeti.aemeasurable_of_ae_continuousAt`): its continuity set has
-full measure, hence is null-measurable, and Mathlib's `ContinuousOn.aemeasurable₀` applies. This is
-what lets the mapping theorem of weak convergence push laws forward along maps that are only
-continuous at almost every point of the limit law.
+with no measurability hypothesis ({forward}`TauCeti.aemeasurable_of_ae_continuousAt`): its
+continuity set has full measure, hence is null-measurable, and Mathlib's
+{name}`ContinuousOn.aemeasurable₀` applies. This is what lets the mapping theorem of weak
+convergence push laws forward along maps that are only continuous at almost every point of the limit
+law.
 -/
 
 public section
@@ -39,9 +43,9 @@ namespace MeasureTheory
 variable {G R E : Type*} [MeasurableSpace G] {μ : Measure G} [NormedAddCommGroup E]
   [TopologicalSpace G] [OpensMeasurableSpace G]
 
-/-- In a space whose open sets are measurable, a function that agrees on an open set `U` of finite
-measure with a function of a locally constant map `π : U → R` to a finite type is integrable on
-`U`. -/
+/-- In a space whose open sets are measurable, a function that agrees on an open set {lean}`U` of
+finite measure with a function of a locally constant map $`\pi : U \to R` to a finite type is
+integrable on {lean}`U`. -/
 theorem integrableOn_of_eq_comp [Finite R] {U : Set G} (hU : IsOpen U) (hμU : μ U ≠ ⊤)
     {π : U → R} (hπ : IsLocallyConstant π) {f : G → E} {Φ : R → E}
     (hf : ∀ x : U, f x = Φ (π x)) : IntegrableOn f U μ := by

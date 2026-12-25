@@ -10,21 +10,24 @@ public import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import TauCeti.MeasureTheory.Integral.Bochner.Alternating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute alternating-form Lebesgue integrals over products
 
 A basis determines a real top-degree coefficient and normalized Haar measure, and the Lebesgue
 integral of the absolute value of a coefficient does not depend on the basis
-(`Module.Basis.addHaar_withDensity_ofReal_abs_apply_eq`). Over a product of measurable sets, such
-an integral whose integrand factors in a product basis is therefore the product of the factor
+({name}`Module.Basis.addHaar_withDensity_ofReal_abs_apply_eq`). Over a product of measurable sets,
+such an integral whose integrand factors in a product basis is therefore the product of the factor
 integrals, since the Haar measure of a product basis is the product of the Haar measures
-(`Module.Basis.setLIntegral_prod_of_addHaar_withDensity_eq`).
+({name}`Module.Basis.setLIntegral_prod_of_addHaar_withDensity_eq`).
 
 ## Main results
 
-* `Module.Basis.setLIntegral_ofReal_abs_apply_prod`: over a product set, a coefficient integral
-  whose integrand factors in a product basis is the product of the factor integrals.
+* {forward}`Module.Basis.setLIntegral_ofReal_abs_apply_prod`: over a product set, a coefficient
+  integral whose integrand factors in a product basis is the product of the factor integrals.
 -/
 
 public section
@@ -39,10 +42,10 @@ namespace Module.Basis
 variable {E F ι ι' κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι] [Fintype ι'] [Fintype κ]
 
-/-- A top-form coefficient integral over a product set whose integrand factors in the product
-basis, reindexed along any `e : ι ⊕ ι' ≃ κ`, is the product of the factor integrals. The Borel
-structure on `E × F` is arbitrary, so this applies to the chart measurable structure of
-`TauCeti.RoughForm.measure`. -/
+/-- A top-form coefficient integral over a product set whose integrand factors in the product basis,
+reindexed along any $`e : \iota \oplus \iota' \simeq \kappa`, is the product of the factor
+integrals. The Borel structure on $`E \times F` is arbitrary, so this applies to the chart
+measurable structure of `TauCeti.RoughForm.measure`. -/
 theorem setLIntegral_ofReal_abs_apply_prod [MeasurableSpace F] [BorelSpace F]
     [mEF : MeasurableSpace (E × F)] [BorelSpace (E × F)] (e : ι ⊕ ι' ≃ κ)
     (b₀ : Basis κ ℝ (E × F)) (b₁ : Basis ι ℝ E) (b₂ : Basis ι' ℝ F)

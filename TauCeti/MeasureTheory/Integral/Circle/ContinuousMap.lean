@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Circle integration on continuous boundary functions
 
-`TauCeti.circleIntegralCLM c R` integrates continuous functions on `sphere c |R|` with respect
-to `dz`. Its operator norm is at most the circumference `2 * π * |R|`, so uniformly convergent
-series of boundary functions can be integrated term by term.
+{forward}`TauCeti.circleIntegralCLM` applied to $`c` and $`R` integrates continuous functions on
+$`\operatorname{sphere}(c, |R|)` with respect to $`dz`. Its operator norm is at most the
+circumference $`2 \cdot \pi \cdot |R|`, so uniformly convergent series of boundary functions can be
+integrated term by term.
 
-The angular parametrization uses the signed radius `R` as in Mathlib's `circleIntegral`.
-For `R = 0` the operator is zero. For any radius, `TauCeti.circleIntegralCLM_eq_circleIntegral`
-identifies the result with the circle integral of any function on `ℂ` that agrees with the
-boundary data. No continuity away from the circle is required.
+The angular parametrization uses the signed radius $`R` as in Mathlib's {name}`circleIntegral`. For
+$`R = 0` the operator is zero. For any radius,
+{forward}`TauCeti.circleIntegralCLM_eq_circleIntegral` identifies the result with the circle
+integral of any function on $`\mathbb{C}` that agrees with the boundary data. No continuity away
+from the circle is required.
 -/
 
 public section

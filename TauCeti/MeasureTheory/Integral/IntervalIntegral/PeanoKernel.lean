@@ -19,46 +19,50 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Peano kernel of a quadrature rule
 
-A quadrature rule on `[a, b]` with weights `w i` and nodes `x i` replaces `∫_a^b f` by
-`∑ i, w i * f (x i)`; its *error* on `f` is `∫_a^b f - ∑ i, w i * f (x i)`. The *truncated power*
-`(y - t)₊ᵐ` is `(y - t) ^ m` for `t < y` and `0` for `y ≤ t`, and the *Peano kernel* of order `m`
-of the rule is the function `K(t)` giving the error of the rule on `y ↦ (y - t)₊ᵐ`
-(`TauCeti.peanoKernel`).
+A quadrature rule on $`[a, b]` with weights $`w(i)` and nodes $`x(i)` replaces $`\int_a^b f` by
+$`\sum_i w(i) \cdot f(x(i))`; its _error_ on $`f` is $`\int_a^b f - \sum_i w(i) \cdot f(x(i))`. The
+_truncated power_ $`(y - t)_+^m` is $`(y - t)^m` for $`t < y` and $`0` for $`y \le t`, and the
+_Peano kernel_ of order $`m` of the rule is the function $`K(t)` giving the error of the rule on
+$`y \mapsto (y - t)_+^m` ({forward}`TauCeti.peanoKernel`).
 
-The Peano kernel theorem (`TauCeti.integral_sub_sum_eq_integral_peanoKernel`) represents the error
-of a rule that integrates every polynomial of degree at most `m` exactly, on a function `f` of
-class `C^{m+1}` on `[a, b]`, as `(1/m!) ∫_a^b K(t) f⁽ᵐ⁺¹⁾(t) dt`, provided the nodes lie in
-`[a, b]`. Derivatives are taken within `[a, b]`, so that they are one-sided at the endpoints. When
-`K` keeps one sign on `[a, b]`, the first mean value theorem for integrals turns this into
-`E(y ^ (m + 1)) / (m + 1)! · f⁽ᵐ⁺¹⁾(ξ)` for some `ξ ∈ [a, b]`, where `E` is the error of the rule
-(`TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign`). This is the source of the mean value
-forms of the errors of the classical rules (trapezoidal, midpoint, Simpson), whose Peano kernels
-keep one sign.
+The Peano kernel theorem ({forward}`TauCeti.integral_sub_sum_eq_integral_peanoKernel`) represents
+the error of a rule that integrates every polynomial of degree at most $`m` exactly, on a function
+$`f` of class $`C^{m+1}` on $`[a, b]`, as $`(1/m!) \int_a^b K(t) f^{(m+1)}(t) dt`, provided the
+nodes lie in $`[a, b]`. Derivatives are taken within $`[a, b]`, so that they are one-sided at the
+endpoints. When $`K` keeps one sign on $`[a, b]`, the first mean value theorem for integrals turns
+this into $`E(y^{m + 1}) / (m + 1)! \cdot f^{(m+1)}(\xi)` for some $`\xi \in [a, b]`, where $`E` is
+the error of the rule ({forward}`TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign`). This is
+the source of the mean value forms of the errors of the classical rules (trapezoidal, midpoint,
+Simpson), whose Peano kernels keep one sign.
 
-The proof writes `f` on `[a, b]` as its Taylor polynomial of degree `m` at `a`, on which the error
-vanishes, plus the integral remainder `(1/m!) ∫_a^b (y - t)₊ᵐ f⁽ᵐ⁺¹⁾(t) dt`, and exchanges the
-integral over `y` and the sum over the nodes with the integral over `t`.
+The proof writes $`f` on $`[a, b]` as its Taylor polynomial of degree $`m` at $`a`, on which the
+error vanishes, plus the integral remainder $`(1/m!) \int_a^b (y - t)_+^m f^{(m+1)}(t) dt`, and
+exchanges the integral over $`y` and the sum over the nodes with the integral over $`t`.
 
 ## Main definitions
 
-* `TauCeti.peanoKernel a b w x m`: the Peano kernel of order `m` of the rule `(w, x)` on `[a, b]`.
+* {forward}`TauCeti.peanoKernel` applied to $`a`, $`b`, $`w`, $`x`, $`m`: the Peano kernel of order
+  $`m` of the rule $`(w, x)` on $`[a, b]`.
 
 ## Main results
 
-* `TauCeti.integral_sub_sum_eq_integral_peanoKernel`: the Peano kernel theorem.
-* `TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign`: its mean value form, for a kernel of
-  one sign.
-* `TauCeti.intervalIntegrable_peanoKernel`: the Peano kernel is integrable on `[a, b]`.
-* `TauCeti.peanoKernel_of_mem_Icc`: the Peano kernel on `[a, b]`, with its integral term
+* {forward}`TauCeti.integral_sub_sum_eq_integral_peanoKernel`: the Peano kernel theorem.
+* {forward}`TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign`: its mean value form, for a
+  kernel of one sign.
+* {forward}`TauCeti.intervalIntegrable_peanoKernel`: the Peano kernel is integrable on $`[a, b]`.
+* {forward}`TauCeti.peanoKernel_of_mem_Icc`: the Peano kernel on $`[a, b]`, with its integral term
   evaluated.
 
 ## References
 
-* G. Peano, *Resto nelle formule di quadratura espresso con un integrale definito*, Atti della
+* G. Peano, _Resto nelle formule di quadratura espresso con un integrale definito_, Atti della
   Reale Accademia dei Lincei, Rendiconti (5) 22 (1913), 562–569.
 -/
 
@@ -69,34 +73,35 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The Peano kernel of order `m` of the quadrature rule with weights `w` and nodes `x` on
-`[a, b]`, at `t`: the error `∫_a^b φ - ∑ i, w i * φ (x i)` of the rule on the truncated power
-`φ y = (y - t)₊ᵐ`, which is `(y - t) ^ m` for `t < y` and `0` for `y ≤ t`. -/
+/-- The Peano kernel of order {lean}`m` of the quadrature rule with weights {lean}`w` and nodes
+{lean}`x` on $`[a, b]`, at {lean}`t`: the error
+$`\int_a^b \varphi - \sum_i w(i) \cdot \varphi(x(i))` of the rule on the truncated power
+$`\varphi y = (y - t)_+^m`, which is $`(y - t)^m` for $`t < y` and $`0` for $`y \le t`. -/
 noncomputable def peanoKernel {ι : Type*} [Fintype ι] (a b : ℝ) (w x : ι → ℝ) (m : ℕ) (t : ℝ) :
     ℝ :=
   (∫ y in a..b, if t < y then (y - t) ^ m else 0) -
     ∑ i, w i * if t < x i then (x i - t) ^ m else 0
 
-/-- The defining formula of `peanoKernel`. -/
+/-- The defining formula of {name}`peanoKernel`. -/
 theorem peanoKernel_def {ι : Type*} [Fintype ι] (a b : ℝ) (w x : ι → ℝ) (m : ℕ) (t : ℝ) :
     peanoKernel a b w x m t =
       (∫ y in a..b, if t < y then (y - t) ^ m else 0) -
         ∑ i, w i * if t < x i then (x i - t) ^ m else 0 := (rfl)
 
-/-- The truncated power `t ↦ (y - t)₊ᵐ` as an indicator function. -/
+/-- The truncated power $`t \mapsto (y - t)_+^m` as an indicator function. -/
 private theorem truncatedPow_eq_indicator (m : ℕ) (y : ℝ) :
     (fun t : ℝ ↦ if t < y then (y - t) ^ m else 0) = (Iio y).indicator fun t ↦ (y - t) ^ m := by
   ext t
   simp [indicator_apply]
 
-/-- The truncated power `t ↦ (y - t)₊ᵐ` is integrable on every interval. -/
+/-- The truncated power $`t \mapsto (y - t)_+^m` is integrable on every interval. -/
 private theorem intervalIntegrable_truncatedPow (m : ℕ) (y a b : ℝ) :
     IntervalIntegrable (fun t ↦ if t < y then (y - t) ^ m else 0) volume a b := by
   rw [truncatedPow_eq_indicator, intervalIntegrable_iff]
   exact ((continuous_const.sub continuous_id).pow m).integrableOn_uIoc.indicator measurableSet_Iio
 
-/-- The truncated power `y ↦ (y - t)₊ᵐ`, as a function of its left variable, is integrable on every
-interval. -/
+/-- The truncated power $`y \mapsto (y - t)_+^m`, as a function of its left variable, is integrable
+on every interval. -/
 private theorem intervalIntegrable_truncatedPow_left (m : ℕ) (t c d : ℝ) :
     IntervalIntegrable (fun y ↦ if t < y then (y - t) ^ m else 0) volume c d := by
   have h : (fun y ↦ if t < y then (y - t) ^ m else 0) = (Ioi t).indicator fun y ↦ (y - t) ^ m := by
@@ -105,16 +110,17 @@ private theorem intervalIntegrable_truncatedPow_left (m : ℕ) (t c d : ℝ) :
   rw [h, intervalIntegrable_iff]
   exact ((continuous_id.sub continuous_const).pow m).integrableOn_uIoc.indicator measurableSet_Ioi
 
-/-- The product of a truncated power `t ↦ (y - t)₊ᵐ` and a function continuous on `[a, b]` is
-integrable on `[a, b]`. -/
+/-- The product of a truncated power $`t \mapsto (y - t)_+^m` and a function continuous on $`[a, b]`
+is integrable on $`[a, b]`. -/
 private theorem intervalIntegrable_truncatedPow_mul {g : ℝ → ℝ} {a b : ℝ}
     (hg : ContinuousOn g (uIcc a b)) (m : ℕ) (y : ℝ) :
     IntervalIntegrable (fun t ↦ (if t < y then (y - t) ^ m else 0) * g t) volume a b :=
   (intervalIntegrable_truncatedPow m y a b).mul_continuousOn hg
 
-/-- Taylor's theorem on `[a, b]` with the integral remainder written with a truncated power: for
-`f` of class `C^{m+1}` on `[a, b]` and `y ∈ [a, b]`, `f y` is the Taylor polynomial of degree `m`
-of `f` at `a`, evaluated at `y`, plus `(1/m!) ∫_a^b (y - t)₊ᵐ f⁽ᵐ⁺¹⁾(t) dt`. -/
+/-- Taylor's theorem on $`[a, b]` with the integral remainder written with a truncated power: for
+{lean}`f` of class $`C^{m+1}` on $`[a, b]` and $`y \in [a, b]`, {lean}`f y` is the Taylor polynomial
+of degree {lean}`m` of {lean}`f` at {lean}`a`, evaluated at {lean}`y`, plus
+$`(1/m!) \int_a^b (y - t)_+^m f^{(m+1)}(t) dt`. -/
 private theorem eq_taylor_add_integral_truncatedPow {f : ℝ → ℝ} {a b : ℝ} {m : ℕ} (hab : a < b)
     (hf : ContDiffOn ℝ (m + 1 : ℕ) f (Icc a b)) {y : ℝ} (hy : y ∈ Icc a b) :
     f y = ∑ j ∈ Finset.range (m + 1),
@@ -170,8 +176,8 @@ private theorem eq_taylor_add_integral_truncatedPow {f : ℝ → ℝ} {a b : ℝ
     ring
   linarith
 
-/-- The function `(y, t) ↦ (y - t)₊ᵐ g t` is integrable on `[a, b]²` when `g` is continuous on
-`[a, b]`. -/
+/-- The function $`(y, t) \mapsto (y - t)_+^m g t` is integrable on $`[a, b]^2` when {lean}`g` is
+continuous on $`[a, b]`. -/
 private theorem integrableOn_truncatedPow_mul {g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hg : ContinuousOn g (Icc a b)) (m : ℕ) :
     IntegrableOn (Function.uncurry fun y t ↦ (if t < y then (y - t) ^ m else 0) * g t)
@@ -196,7 +202,7 @@ private theorem integrableOn_truncatedPow_mul {g : ℝ → ℝ} {a b : ℝ} (hab
     · simp only [norm_zero]
       positivity
 
-/-- The function `t ↦ ∫_a^b (y - t)₊ᵐ dy` is integrable on `[a, b]`. -/
+/-- The function $`t \mapsto \int_a^b (y - t)_+^m dy` is integrable on $`[a, b]`. -/
 private theorem intervalIntegrable_integral_truncatedPow (m : ℕ) (a b : ℝ) :
     IntervalIntegrable (fun t ↦ ∫ y in a..b, if t < y then (y - t) ^ m else 0) volume a b := by
   wlog hab : a ≤ b generalizing a b
@@ -211,7 +217,7 @@ private theorem intervalIntegrable_integral_truncatedPow (m : ℕ) (a b : ℝ) :
       ((volume.restrict (Ioc a b)).prod (volume.restrict (Ioc a b))) by
     rwa [Measure.prod_restrict, ← Measure.volume_eq_prod]).integral_prod_right
 
-/-- The Peano kernel is integrable on `[a, b]`. -/
+/-- The Peano kernel is integrable on $`[a, b]`. -/
 theorem intervalIntegrable_peanoKernel {ι : Type*} [Fintype ι] (a b : ℝ) (w x : ι → ℝ) (m : ℕ) :
     IntervalIntegrable (peanoKernel a b w x m) volume a b := by
   have hsum : IntervalIntegrable
@@ -222,8 +228,8 @@ theorem intervalIntegrable_peanoKernel {ι : Type*} [Fintype ι] (a b : ℝ) (w 
   rw [show peanoKernel a b w x m = _ from funext (peanoKernel_def a b w x m)]
   exact (intervalIntegrable_integral_truncatedPow m a b).sub hsum
 
-/-- The Peano kernel at a point `t ∈ [a, b]`: the integral of the truncated power `y ↦ (y - t)₊ᵐ`
-over `[a, b]` is `(b - t) ^ (m + 1) / (m + 1)`. -/
+/-- The Peano kernel at a point $`t \in [a, b]`: the integral of the truncated power
+$`y \mapsto (y - t)_+^m` over $`[a, b]` is $`(b - t)^{m + 1} / (m + 1)`. -/
 theorem peanoKernel_of_mem_Icc {ι : Type*} [Fintype ι] {a b : ℝ} (w x : ι → ℝ) (m : ℕ)
     {t : ℝ} (ht : t ∈ Icc a b) :
     peanoKernel a b w x m t =
@@ -245,9 +251,9 @@ theorem peanoKernel_of_mem_Icc {ι : Type*} [Fintype ι] {a b : ℝ} (w x : ι �
     sub_self, integral_pow]
   simp
 
-/-- The error of the rule on the integral remainder `y ↦ ∫_a^b (y - t)₊ᵐ g t dt` is
-`∫_a^b K(t) g t dt`, `K = peanoKernel a b w x m`: the integral over `y` and the sum over the nodes
-are exchanged with the integral over `t`. -/
+/-- The error of the rule on the integral remainder $`y \mapsto \int_a^b (y - t)_+^m g t dt` is
+$`\int_a^b K(t) g t dt`, $`K = \operatorname{peanoKernel}(a, b, w, x, m)`: the integral over $`y`
+and the sum over the nodes are exchanged with the integral over $`t`. -/
 private theorem integral_sub_sum_integral_truncatedPow_mul {ι : Type*} [Fintype ι] {a b : ℝ}
     (hab : a ≤ b) (w x : ι → ℝ) (m : ℕ) {g : ℝ → ℝ} (hg : ContinuousOn g (Icc a b)) :
     (∫ y in a..b, ∫ t in a..b, (if t < y then (y - t) ^ m else 0) * g t) -
@@ -266,8 +272,8 @@ private theorem integral_sub_sum_integral_truncatedPow_mul {ι : Type*} [Fintype
   simp only [peanoKernel_def, Finset.sum_mul, sub_mul]
   exact congrArg _ (Finset.sum_congr rfl fun i _ ↦ by ring)
 
-/-- A rule with nodes in `[a, b]` whose weights sum to `b - a` (that is, a rule exact on constants)
-forces `a ≤ b`: for `b < a` there are no nodes, and the empty sum is not `b - a`. -/
+/-- A rule with nodes in $`[a, b]` whose weights sum to $`b - a` (that is, a rule exact on
+constants) forces $`a \le b`: for $`b < a` there are no nodes, and the empty sum is not $`b - a`. -/
 private theorem le_of_sum_eq_sub {ι : Type*} [Fintype ι] {a b : ℝ} {w x : ι → ℝ}
     (hx : ∀ i, x i ∈ Icc a b) (hone : b - a = ∑ i, w i) : a ≤ b := by
   by_contra hba
@@ -275,11 +281,11 @@ private theorem le_of_sum_eq_sub {ι : Type*} [Fintype ι] {a b : ℝ} {w x : ι
   simp only [Finset.univ_eq_empty, Finset.sum_empty] at hone
   linarith
 
-/-- **Peano kernel theorem.** Let a quadrature rule with weights `w` and nodes `x i ∈ [a, b]`
-integrate every real polynomial of degree at most `m` exactly over `[a, b]`, and let `f` be of
-class `C^{m+1}` on `[a, b]`. Then the error of the rule on `f` is
-`(1/m!) ∫_a^b K(t) f⁽ᵐ⁺¹⁾(t) dt`, where `K = peanoKernel a b w x m` and the derivative is taken
-within `[a, b]`. -/
+/-- *Peano kernel theorem.* Let a quadrature rule with weights {lean}`w` and nodes $`x i \in [a, b]`
+integrate every real polynomial of degree at most {lean}`m` exactly over $`[a, b]`, and let
+{lean}`f` be of class $`C^{m+1}` on $`[a, b]`. Then the error of the rule on {lean}`f` is
+$`(1/m!) \int_a^b K(t) f^{(m+1)}(t) dt`, where $`K = \operatorname{peanoKernel}(a, b, w, x, m)` and
+the derivative is taken within $`[a, b]`. -/
 theorem integral_sub_sum_eq_integral_peanoKernel {ι : Type*} [Fintype ι] {a b : ℝ}
     {w x : ι → ℝ} {m : ℕ} {f : ℝ → ℝ} (hx : ∀ i, x i ∈ Icc a b)
     (hexact : ∀ p : ℝ[X], p.natDegree ≤ m →
@@ -335,11 +341,11 @@ theorem integral_sub_sum_eq_integral_peanoKernel {ι : Type*} [Fintype ι] {a b 
   simp only [R, intervalIntegral.integral_const_mul, Finset.mul_sum, mul_sub]
   exact congrArg _ (Finset.sum_congr rfl fun i _ ↦ by ring)
 
-/-- **Peano kernel theorem, mean value form.** Under the hypotheses of
-`integral_sub_sum_eq_integral_peanoKernel`, if moreover the Peano kernel `K = peanoKernel a b w x m`
-keeps one sign on `[a, b]`, then the error of the rule on `f` is its error on `y ↦ y ^ (m + 1)`,
-divided by `(m + 1)!`, times `f⁽ᵐ⁺¹⁾(ξ)` for some `ξ ∈ [a, b]`, the derivative being taken within
-`[a, b]`. -/
+/-- *Peano kernel theorem, mean value form.* Under the hypotheses of
+{name}`integral_sub_sum_eq_integral_peanoKernel`, if moreover the Peano kernel
+$`K = \operatorname{peanoKernel}(a, b, w, x, m)` keeps one sign on $`[a, b]`, then the error of the
+rule on {lean}`f` is its error on $`y \mapsto y^{m + 1}`, divided by $`(m + 1)!`, times
+$`f^{(m+1)}(\xi)` for some $`\xi \in [a, b]`, the derivative being taken within $`[a, b]`. -/
 theorem exists_integral_sub_sum_eq_of_peanoKernel_sign {ι : Type*} [Fintype ι] {a b : ℝ}
     {w x : ι → ℝ} {m : ℕ} {f : ℝ → ℝ} (hx : ∀ i, x i ∈ Icc a b)
     (hexact : ∀ p : ℝ[X], p.natDegree ≤ m →

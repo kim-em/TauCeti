@@ -14,6 +14,8 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Right differentiation of group convolutions
 
@@ -22,9 +24,12 @@ of the kernel to the convolution. The derivative kernel need only be continuous 
 there is no compact support condition or integrable pointwise majorant for its nearby translates.
 This lets differentiated reproducing kernels compute the derivatives of functions they reproduce.
 
-The derivative transfer is the convolution step in `New.exists_derivative_kernels` in
-`New/Spanning/Bessel/SchurBound.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead1`).
+The derivative transfer is the convolution step in the source's lemma on the existence of derivative
+kernels in [New/Spanning/Bessel/SchurBound.lean][SchurBound] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[SchurBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/SchurBound.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,7 +48,7 @@ variable {G 𝕜 E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
 /-- Along a continuous path of right translates, the convolution with a bounded continuous
 function differentiates by replacing the kernel with its derivative. Both the kernel and its
 continuous derivative are integrable. The derivative identity for the kernel only needs to
-hold on a common neighborhood of `t` for all starting points `z`. -/
+hold on a common neighborhood of {lean}`t` for all starting points $`z`. -/
 theorem hasDerivAt_integral_smul_comp_inv_mul_mul [SFinite μ]
     (F : G →ᵇ E) {k k' : G → 𝕜} (hk : Integrable k μ) (hk' : Integrable k' μ)
     (hc' : Continuous k') {γ : ℝ → G} (hγ : Continuous γ) {t : ℝ}
@@ -102,9 +107,9 @@ theorem hasDerivAt_integral_smul_comp_inv_mul_mul [SFinite μ]
     (hcont.stronglyMeasurableAtFilter _ _) hcont.continuousAt
   exact (hasDerivAt_sub_const_iff _).1 (hderiv.congr_of_eventuallyEq (EventuallyEq.symm hFTC))
 
-/-- The right derivative of a kernel reproduced by convolution with `F` is still reproduced by
+/-- The right derivative of a kernel reproduced by convolution with {lean}`F` is still reproduced by
 that same convolution. It suffices that the kernel derivative identity holds near a single
-parameter `t`. In particular, this applies to successive derivatives of a bounded idempotent
+parameter {lean}`t`. In particular, this applies to successive derivatives of a bounded idempotent
 kernel, with the undifferentiated kernel on the left. -/
 theorem integral_mul_inv_mul_of_hasDerivAt [SFinite μ] (F : G →ᵇ 𝕜)
     {k k' : G → 𝕜} (hk : Integrable k μ) (hk' : Integrable k' μ) (hc' : Continuous k')

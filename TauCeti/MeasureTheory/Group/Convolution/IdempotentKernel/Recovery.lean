@@ -8,19 +8,22 @@ module
 public import TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Recovering a function from its smoothed translates
 
-On the image of the right integral operator of an idempotent kernel `e`, applying that operator
+On the image of the right integral operator of an idempotent kernel $`e`, applying that operator
 again after smoothing against another kernel acts by a scalar. The scalar is the pairing of the
-smoothing kernel with the normalized conjugate of `e`. Thus a bound on the smoothed translates of
+smoothing kernel with the normalized conjugate of $`e`. Thus a bound on the smoothed translates of
 a point controls the original value whenever the scalar pairing is nonzero. A majorant may grow
-with the translating element, as long as it is integrable against `‖e‖`.
+with the translating element, as long as it is integrable against $`\|e\|`.
 
-This is the convolution step in `New.Exchange.norm_le_half_of_le_firstMinimum` in
-[grh-lean, `New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean`][short-proof].
+This is the convolution step in [New.Exchange.norm\_le\_half\_of\_le\_firstMinimum][short-proof-510]
+in [grh-lean, New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean
+[short-proof-510]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean#L510
 -/
 
 public section
@@ -34,8 +37,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [FirstCountableTopology G] [MeasurableSpace G] [BorelSpace G] [MeasurableMul₂ G]
   {μ : Measure G} [SFinite μ] [μ.IsMulLeftInvariant] {e k : G → ℂ}
 
-/-- Compressing the right integral operator of `k` by the idempotent kernel `e` gives
-multiplication by the integral pairing of `k` with `g ↦ conj (e g) / e 1` on the image of `e`. -/
+/-- Compressing the right integral operator of {lean}`k` by the idempotent kernel {lean}`e` gives
+multiplication by the integral pairing of {lean}`k` with {lean}`fun g ↦ conj (e g) / e 1` on the
+image of {lean}`e`. -/
 theorem rightRegularIntegral_rightRegularIntegral_rightRegularIntegral_eq_integral_smul
     (he : IsIdempotentKernel e μ) (hk : Integrable k μ) (f : G →ᵇ ℂ) :
     rightRegularIntegral e μ (rightRegularIntegral k μ (rightRegularIntegral e μ f)) =
@@ -65,9 +69,9 @@ theorem rightRegularIntegral_rightRegularIntegral_rightRegularIntegral_eq_integr
           exact integral_congr_ae (.of_forall fun g ↦ by ring)
         _ = _ := by rw [hsandwich]; ring
 
-/-- A bound on the smoothed translates `rightRegularIntegral k μ F (x * g)` controls the
-unsmoothed value at `x` times the modulus of the kernel pairing. The error is integrated against
-`‖e‖`; no uniform bound on the smoothed translates is required. -/
+/-- A bound on the smoothed translates $`\operatorname{rightRegularIntegral}(k, \mu, F, x \cdot g)`
+controls the unsmoothed value at {lean}`x` times the modulus of the kernel pairing. The error is
+integrated against $`\|e\|`; no uniform bound on the smoothed translates is required. -/
 theorem norm_integral_mul_norm_le_integral_of_norm_rightRegularIntegral_le
     (he : IsIdempotentKernel e μ)
     (hk : Integrable k μ) {F : G →ᵇ ℂ} (hF : rightRegularIntegral e μ F = F) (x : G)

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.MeasureTheory.Group.OrbitCutoff.Basic
 
+set_option doc.verso true
+
 /-!
 # Scaling the measure along orbits
 

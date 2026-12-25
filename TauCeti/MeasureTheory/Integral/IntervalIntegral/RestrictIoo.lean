@@ -10,34 +10,38 @@ public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval integrals for Lebesgue measure restricted to an interval
 
-Functions of time on an interval `(a, b)` are often only given as elements of `Lᵖ` for Lebesgue
-measure restricted to `(a, b)`. This file relates such data to interval integrals over subintervals
-`[s, t]` of `[a, b]`:
+Functions of time on an interval $`(a, b)` are often only given as elements of $`L^p` for Lebesgue
+measure restricted to $`(a, b)`. This file relates such data to interval integrals over subintervals
+$`[s, t]` of $`[a, b]`:
 
-* `TauCeti.setIntegral_Ioo_eq_intervalIntegral`: on a subinterval `(s, t)`, integrals for the
-  restricted measure are interval integrals;
-* `TauCeti.intervalIntegrable_of_integrable_restrict_Ioo`: integrability on `(a, b)` gives
-  interval integrability on every `[s, t]` with `s, t ∈ [a, b]`, and in particular
-  (`ContinuousLinearMap.intervalIntegrable_of_bilin`) for a pairing `B (f r) (g r)` of `f ∈ Lᵖ`
-  and `g ∈ L^q` with `1 / p + 1 / q = 1`;
-* `TauCeti.tendsto_intervalIntegral_of_tendsto_eLpNorm`: convergence in `L¹(a, b)` gives
-  convergence of the primitives `∫ₐᵗ` at every `t ∈ [a, b]`;
-* `TauCeti.intervalIntegral_congr_of_ae_eq`: interval integrals over `[s, t]`, with
-  `a ≤ s ≤ t ≤ b`, of an expression in a function of time only see that function almost
-  everywhere on `(a, b)`;
-* `TauCeti.ae_restrict_uIoc_of_ae_restrict_Ioo`: a property that holds almost everywhere on
-  `(a, b)` holds almost everywhere on `Ι s t` for `s, t ∈ [a, b]`;
-* `TauCeti.ae_restrict_Ioo_of_forall_lt`: a property that holds almost everywhere on `(a, b')`
-  for every `b' ∈ (a, b)` holds almost everywhere on `(a, b)`, and
-  `TauCeti.ae_restrict_Ioo_forall_of_forall_lt` for properties depending antitonely on `b'`;
-* `TauCeti.measurePreserving_add_right_restrict_Ioo` and
-  `TauCeti.tendsto_add_right_nhdsGT_inf_ae`: translation in time maps Lebesgue measure on
-  `(a - c, b - c)` to Lebesgue measure on `(a, b)`, and right neighbourhoods of `a - c` to right
-  neighbourhoods of `a`, outside null sets.
+* {forward}`TauCeti.setIntegral_Ioo_eq_intervalIntegral`: on a subinterval $`(s, t)`, integrals for
+  the restricted measure are interval integrals;
+* {forward}`TauCeti.intervalIntegrable_of_integrable_restrict_Ioo`: integrability on $`(a, b)` gives
+  interval integrability on every $`[s, t]` with $`s, t \in [a, b]`, and in particular
+  ({forward}`ContinuousLinearMap.intervalIntegrable_of_bilin`) for a pairing $`B(f(r), g(r))` of
+  $`f \in L^p` and $`g \in L^q` with $`1 / p + 1 / q = 1`;
+* {forward}`TauCeti.tendsto_intervalIntegral_of_tendsto_eLpNorm`: convergence in $`L^1(a, b)` gives
+  convergence of the primitives $`\int_a^t` at every $`t \in [a, b]`;
+* {forward}`TauCeti.intervalIntegral_congr_of_ae_eq`: interval integrals over $`[s, t]`, with
+  $`a \le s \le t \le b`, of an expression in a function of time only see that function almost
+  everywhere on $`(a, b)`;
+* {forward}`TauCeti.ae_restrict_uIoc_of_ae_restrict_Ioo`: a property that holds almost everywhere on
+  $`(a, b)` holds almost everywhere on $`(\min(s, t), \max(s, t)]` for $`s, t \in [a, b]`;
+* {forward}`TauCeti.ae_restrict_Ioo_of_forall_lt`: a property that holds almost everywhere on
+  $`(a, b')` for every $`b' \in (a, b)` holds almost everywhere on $`(a, b)`, and
+  {forward}`TauCeti.ae_restrict_Ioo_forall_of_forall_lt` for properties depending antitonely on
+  $`b'`;
+* {forward}`TauCeti.measurePreserving_add_right_restrict_Ioo` and
+  {forward}`TauCeti.tendsto_add_right_nhdsGT_inf_ae`: translation in time maps Lebesgue measure on
+  $`(a - c, b - c)` to Lebesgue measure on $`(a, b)`, and right neighbourhoods of $`a - c` to right
+  neighbourhoods of $`a`, outside null sets.
 -/
 
 public section
@@ -49,7 +53,7 @@ namespace TauCeti
 
 variable {a b : ℝ}
 
-/-- On a subinterval `(s, t)` of `(a, b)`, integrals for Lebesgue measure restricted to `(a, b)`
+/-- On a subinterval $`(s, t)` of $`(a, b)`, integrals for Lebesgue measure restricted to $`(a, b)`
 are interval integrals. -/
 theorem setIntegral_Ioo_eq_intervalIntegral {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {s t : ℝ} (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b) (g : ℝ → F) :
@@ -57,15 +61,16 @@ theorem setIntegral_Ioo_eq_intervalIntegral {F : Type*} [NormedAddCommGroup F]
   rw [Measure.restrict_restrict measurableSet_Ioo, inter_eq_left.2 (Ioo_subset_Ioo has htb),
     intervalIntegral.integral_of_le hst, integral_Ioc_eq_integral_Ioo]
 
-/-- A function integrable on `(a, b)` is interval integrable on `[s, t]` for all
-`s, t ∈ [a, b]`. -/
+/-- A function integrable on $`(a, b)` is interval integrable on $`[s, t]` for all
+$`s, t \in [a, b]`. -/
 theorem intervalIntegrable_of_integrable_restrict_Ioo {F : Type*} [NormedAddCommGroup F]
     {g : ℝ → F} (hg : Integrable g (volume.restrict (Ioo a b))) {s t : ℝ} (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : IntervalIntegrable g volume s t :=
   ((intervalIntegrable_iff_integrableOn_Ioo_of_le (hs.1.trans hs.2)).2 hg).mono_set
     (uIcc_subset_uIcc (Icc_subset_uIcc hs) (Icc_subset_uIcc ht))
 
-/-- If `gₙ → g₀` in `L¹(a, b)`, then `∫ₐᵗ gₙ → ∫ₐᵗ g₀` for every `t ∈ [a, b]`. -/
+/-- If $`g_n \to g_0` in $`L^1(a, b)`, then $`\int_a^t g_n \to \int_a^t g_0` for every
+$`t \in [a, b]`. -/
 theorem tendsto_intervalIntegral_of_tendsto_eLpNorm {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {ι : Type*} {l : Filter ι} {g : ι → ℝ → F} {g₀ : ℝ → F}
     (hg : ∀ n, Integrable (g n) (volume.restrict (Ioo a b)))
@@ -77,8 +82,8 @@ theorem tendsto_intervalIntegral_of_tendsto_eLpNorm {F : Type*} [NormedAddCommGr
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ ↦ zero_le)
     fun n ↦ eLpNorm_mono_measure _ Measure.restrict_le_self
 
-/-- Interval integrals over `[s, t]` with `a ≤ s ≤ t ≤ b` of an expression in a function of time
-only see that function almost everywhere on `(a, b)`. -/
+/-- Interval integrals over $`[s, t]` with $`a \le s \le t \le b` of an expression in a function of
+time only see that function almost everywhere on $`(a, b)`. -/
 theorem intervalIntegral_congr_of_ae_eq {X F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {u v : ℝ → X} (huv : u =ᵐ[volume.restrict (Ioo a b)] v) (G : ℝ → X → F) {s t : ℝ}
     (hs : a ≤ s) (hst : s ≤ t) (ht : t ≤ b) :
@@ -90,8 +95,8 @@ theorem intervalIntegral_congr_of_ae_eq {X F : Type*} [NormedAddCommGroup F] [No
   rw [uIoc_of_le hst] at hr'
   rw [hr ⟨hs.trans_lt hr'.1, hr'.2.trans ht⟩]
 
-/-- An almost everywhere property on `(a, b)` holds almost everywhere on `Ι s t` for
-`s, t ∈ [a, b]`. -/
+/-- An almost everywhere property on $`(a, b)` holds almost everywhere on {lean}`Ι s t` for
+$`s, t \in [a, b]`. -/
 theorem ae_restrict_uIoc_of_ae_restrict_Ioo {s t : ℝ} {P : ℝ → Prop} (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) (h : ∀ᵐ r ∂volume.restrict (Ioo a b), P r) :
     ∀ᵐ r ∂volume.restrict (Ι s t), P r := by
@@ -99,9 +104,11 @@ theorem ae_restrict_uIoc_of_ae_restrict_Ioo {s t : ℝ} {P : ℝ → Prop} (hs :
   exact ae_restrict_of_ae_restrict_of_subset (show Ι s t ⊆ Ioc a b from
     fun r hr ↦ ⟨(le_inf hs.1 ht.1).trans_lt hr.1, hr.2.trans (sup_le hs.2 ht.2)⟩) h
 
-/-- **Exhausting an interval from the right, with a property depending on the endpoint.** Let
-`P t b'` be antitone in `b'`. If, for every `b' ∈ (a, b)`, `P t b'` holds for almost every
-`t ∈ (a, b')`, then for almost every `t ∈ (a, b)`, `P t b'` holds for every `b' ∈ (t, b)`. -/
+/-- *Exhausting an interval from the right, with a property depending on the endpoint.* Let
+$`P(t, b')` be antitone in $`b'`. If, for every $`b' \in (a, b)`, $`P(t, b')` holds for almost every
+$`t \in (a, b')`, then for almost every $`t \in (a, b)`, $`P(t, b')` holds for every
+$`b' \in (t, b)`.
+-/
 theorem ae_restrict_Ioo_forall_of_forall_lt {P : ℝ → ℝ → Prop}
     (hP : ∀ t b₁ b₂, b₁ ≤ b₂ → P t b₂ → P t b₁)
     (h : ∀ b' ∈ Ioo a b, ∀ᵐ t ∂volume.restrict (Ioo a b'), P t b') :
@@ -117,8 +124,8 @@ theorem ae_restrict_Ioo_forall_of_forall_lt {P : ℝ → ℝ → Prop}
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt (sub_pos.2 hb'.2)
   exact hP t _ _ (by linarith) (ht n ⟨htI.1, by linarith [hb'.1]⟩)
 
-/-- **Exhausting an interval from the right.** A property that holds almost everywhere on
-`(a, b')` for every `b' ∈ (a, b)` holds almost everywhere on `(a, b)`. -/
+/-- *Exhausting an interval from the right.* A property that holds almost everywhere on
+$`(a, b')` for every $`b' \in (a, b)` holds almost everywhere on $`(a, b)`. -/
 theorem ae_restrict_Ioo_of_forall_lt {P : ℝ → Prop}
     (h : ∀ b' ∈ Ioo a b, ∀ᵐ t ∂volume.restrict (Ioo a b'), P t) :
     ∀ᵐ t ∂volume.restrict (Ioo a b), P t := by
@@ -126,8 +133,8 @@ theorem ae_restrict_Ioo_of_forall_lt {P : ℝ → Prop}
     ae_restrict_mem measurableSet_Ioo] with t ht htI
   exact ht ((t + b) / 2) ⟨by linarith [htI.2], by linarith [htI.2]⟩
 
-/-- **Translation in time.** Translation by `c` maps Lebesgue measure on `(a - c, b - c)` to
-Lebesgue measure on `(a, b)`. -/
+/-- *Translation in time.* Translation by {lean}`c` maps Lebesgue measure on $`(a - c, b - c)` to
+Lebesgue measure on $`(a, b)`. -/
 theorem measurePreserving_add_right_restrict_Ioo (a b c : ℝ) :
     MeasurePreserving (· + c) (volume.restrict (Ioo (a - c) (b - c)))
       (volume.restrict (Ioo a b)) := by
@@ -135,8 +142,8 @@ theorem measurePreserving_add_right_restrict_Ioo (a b c : ℝ) :
     measurableSet_Ioo
   rwa [preimage_add_const_Ioo] at h
 
-/-- Translation by `c` maps right neighbourhoods of `a - c` to right neighbourhoods of `a`, outside
-null sets. -/
+/-- Translation by {lean}`c` maps right neighbourhoods of $`a - c` to right neighbourhoods of
+{lean}`a`, outside null sets. -/
 theorem tendsto_add_right_nhdsGT_inf_ae (a c : ℝ) :
     Tendsto (· + c) (𝓝[>] (a - c) ⊓ ae volume) (𝓝[>] a ⊓ ae volume) := by
   refine Tendsto.inf (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_)
@@ -154,9 +161,9 @@ variable {𝕜 X Y G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {p q : ℝ≥0∞} [p.HolderTriple q 1]
 
-/-- **Interval integrability of a pairing.** If `f ∈ Lᵖ(a, b)`, `g ∈ L^q(a, b)` with
-`1 / p + 1 / q = 1`, and `B` is a continuous bilinear map, then `r ↦ B (f r) (g r)` is interval
-integrable on `[s, t]` for all `s, t ∈ [a, b]`. -/
+/-- *Interval integrability of a pairing.* If $`f \in L^p(a, b)`, $`g \in L^q(a, b)` with
+$`1 / p + 1 / q = 1`, and {lean}`B` is a continuous bilinear map, then {lean}`fun r ↦ B (f r) (g r)`
+is interval integrable on $`[s, t]` for all $`s, t \in [a, b]`. -/
 theorem intervalIntegrable_of_bilin (B : X →L[𝕜] Y →L[𝕜] G) {a b : ℝ} {f : ℝ → X} {g : ℝ → Y}
     (hf : MemLp f p (volume.restrict (Ioo a b))) (hg : MemLp g q (volume.restrict (Ioo a b)))
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :

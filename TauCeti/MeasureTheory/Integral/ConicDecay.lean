@@ -10,31 +10,37 @@ public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rapid decay of integral convolutions on a smaller cone
 
-Let `F` grow at most polynomially on a finite-dimensional real normed space `E` and decay rapidly
-on a set `Γ` of frequencies, and let `K θ ζ` be a kernel rapidly decreasing in `θ`, with at most
-polynomial growth in `ζ`. Then the convolution-type integral `η ↦ ∫ K (η - ζ) ζ (F ζ) dζ` decays
-rapidly on every set `Γ'` whose conic neighbourhoods `closedBall η (c ‖η‖)`, `c > 0`, lie in `Γ`.
-The points `ζ` of the closed ball evaluate `F` inside `Γ` at frequencies of size comparable to
-`‖η‖`, and the remaining points have `‖η - ζ‖` comparable to `‖η‖` or larger, where the decay of
-the kernel wins.
+Let $`F` grow at most polynomially on a finite-dimensional real normed space $`E` and decay rapidly
+on a set $`\Gamma` of frequencies, and let $`K \theta \zeta` be a kernel rapidly decreasing in
+$`\theta`, with at most polynomial growth in $`\zeta`. Then the convolution-type integral
+$`\eta \mapsto \int K(\eta - \zeta, \zeta)(F(\zeta)) \, d\zeta` decays rapidly on every set
+$`\Gamma'` whose conic neighbourhoods $`\operatorname{closedBall}(\eta, c \|\eta\|)`, $`c > 0`, lie
+in $`\Gamma`. The points $`\zeta` of the closed ball evaluate $`F` inside $`\Gamma` at frequencies
+of size comparable to $`\|\eta\|`, and the remaining points have $`\|\eta - \zeta\|` comparable to
+$`\|\eta\|` or larger, where the decay of the kernel wins.
 
-This is the integral form of `TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum`, and rests on
-the same pointwise bound `TauCeti.exists_one_add_norm_pow_mul_norm_apply_sub_le`. It shows that
-a pseudodifferential operator with compact spatial support, whose output has Fourier transform
-`∫ â(η - ζ, ζ) û(ζ) dζ` with `â` the Fourier transform of the symbol in the position, preserves
-rapid decay of `û` in a cone, up to shrinking the cone.
+This is the integral form of {name}`TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum`, and
+rests on the same pointwise bound {name}`TauCeti.exists_one_add_norm_pow_mul_norm_apply_sub_le`. It
+shows that a pseudodifferential operator with compact spatial support, whose output has Fourier
+transform $`\int \hat{a}(\eta - \zeta, \zeta) \hat{u}(\zeta) \, d\zeta` with {forward_lean}`â` the
+Fourier transform of the symbol in the position, preserves rapid decay of {forward_lean}`û` in a
+cone, up to shrinking the cone.
 
 ## Main declarations
 
-* `TauCeti.exists_one_add_norm_pow_mul_norm_integral_le`: the decay bound above, order by order.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_le`: the decay bound above, order by
+  order.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, proof of Lemma 8.1.1.
 -/
 
@@ -47,10 +53,13 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Rapid decay of an integral convolution on a smaller cone.** Let `F` grow at most polynomially,
-and let the kernel `K θ ζ` satisfy `(1 + ‖θ‖) ^ j ‖K θ ζ‖ ≤ A_j (1 + ‖ζ‖) ^ M` for every `j`. If
-`(1 + ‖η‖) ^ (N + M) ‖F η‖` is bounded on a set `Γ`, and the closed ball of radius `c ‖η‖` about
-every `η ∈ Γ'` lies in `Γ`, then `(1 + ‖η‖) ^ N ‖∫ K (η - ζ) ζ (F ζ) dζ‖` is bounded on `Γ'`. -/
+/-- *Rapid decay of an integral convolution on a smaller cone.* Let {lean}`F` grow at most
+polynomially, and let the kernel $`K \theta \zeta` satisfy
+$`(1 + \|\theta\|)^j \|K \theta \zeta\| \le A_j (1 + \|\zeta\|)^M` for every $`j`. If
+$`(1 + \|\eta\|)^{N + M} \|F \eta\|` is bounded on a set {lean}`Γ`, and the closed ball of radius
+$`c \|\eta\|` about every $`\eta \in \Gamma'` lies in {lean}`Γ`, then
+$`(1 + \|\eta\|)^N \left\|\int K(\eta - \zeta, \zeta)(F(\zeta)) \, d\zeta\right\|` is bounded on
+{lean}`Γ'`. -/
 theorem exists_one_add_norm_pow_mul_norm_integral_le {𝕜 G H : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
     [NormedSpace ℝ H] {K : E → E → G →L[𝕜] H} {M : ℕ}

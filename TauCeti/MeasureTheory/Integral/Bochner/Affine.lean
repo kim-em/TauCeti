@@ -9,42 +9,47 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 public import TauCeti.Topology.Algebra.Module.Determinant
 import TauCeti.MeasureTheory.Integral.Bochner.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine change of variables for Bochner integrals
 
-An invertible affine map `x ↦ p + L x` rescales an additive Haar measure by
-`|det L|⁻¹`. Consequently, integration over its image is integration over the parameter
-set with the factor `|det L|`, including for orientation-reversing maps. For a singular `L` the
-image is null and the factor is `0`.
+An invertible affine map $`x \mapsto p + L x` rescales an additive Haar measure by
+$`|\det L|^{-1}`. Consequently, integration over its image is integration over the parameter
+set with the factor $`|\det L|`, including for orientation-reversing maps. For a singular $`L` the
+image is null and the factor is $`0`.
 
-`LinearMap.integral_image_affine` applies to arbitrary linear maps, parameter sets and
+{forward}`LinearMap.integral_image_affine` applies to arbitrary linear maps, parameter sets and
 arbitrary integrands: neither measurability nor integrability is required. The identity
-uses the totalized Bochner integral, and for invertible `L`
-`ContinuousLinearEquiv.integrableOn_image_affine_iff` shows that integrability on the image
+uses the totalized Bochner integral, and for invertible $`L`
+{forward}`ContinuousLinearEquiv.integrableOn_image_affine_iff` shows that integrability on the image
 is equivalent to integrability in the parameters. In particular, both integrals vanish
 when the integrands are not integrable. Over the whole space and without translation,
 precomposition with a linear automorphism preserves integrability
-(`MeasureTheory.Integrable.comp_linearEquiv`).
+({forward}`MeasureTheory.Integrable.comp_linearEquiv`).
 
-Read on preimages: for an additive Haar measure on a finite-dimensional real normed space with
-its Borel σ-algebra, `T x = p + L x` with `L` any linear map, any set `s` and any integrand `f`,
-the integral of `f ∘ T` over `T ⁻¹' s` equals the integral of `f` over `s` divided by `|det L|`
-(`LinearMap.integral_preimage_affine`). For singular `L` both sides are `0`, the right one through
-`0⁻¹ = 0`. Over the whole space and without translation, the integral of `f ∘ A` for a linear map
-`A` equals the integral of `f` divided by `|det A|`
-(`MeasureTheory.Measure.integral_comp_linearMap`).
+Read on preimages: for an additive Haar measure on a finite-dimensional real normed space with its
+Borel σ-algebra, $`T(x) = p + L(x)` with $`L` any linear map, any set $`s` and any integrand $`f`,
+the integral of $`f \circ T` over {forward_lean}`T ⁻¹' s` equals the integral of $`f` over $`s`
+divided by $`|\det L|` ({forward}`LinearMap.integral_preimage_affine`). For singular $`L` both sides
+are $`0`, the right one through $`0^{-1} = 0`. Over the whole space and without translation, the
+integral of $`f \circ A` for a linear map $`A` equals the integral of $`f` divided by $`|\det A|`
+({forward}`MeasureTheory.Measure.integral_comp_linearMap`).
 
-On `ι → ℝ` with Lebesgue measure, taking the parameter set to be `Set.Icc 0 1` gives invariance
-under single-coordinate reflections `u k ↦ 1 - u k`
-(`MeasureTheory.setIntegral_Icc_single_add_negCoord`) and rescaling of arbitrary closed
-boxes `Set.Icc a b` (`a ≤ b`) to `Set.Icc 0 1` with Jacobian `∏ i, (b i - a i)`
-(`MeasureTheory.setIntegral_Icc_eq_smul_setIntegral_Icc_zero_one`), including on degenerate boxes.
+On $`\iota \to \mathbb{R}` with Lebesgue measure, taking the parameter set to be {lean}`Set.Icc 0 1`
+gives invariance under single-coordinate reflections $`u k \mapsto 1 - u k`
+({forward}`MeasureTheory.setIntegral_Icc_single_add_negCoord`) and rescaling of arbitrary closed
+boxes {name}`Set.Icc` of $`a` and $`b` ($`a \le b`) to {lean}`Set.Icc 0 1` with Jacobian
+$`\prod_i (b(i) - a(i))`
+({forward}`MeasureTheory.setIntegral_Icc_eq_smul_setIntegral_Icc_zero_one`), including on degenerate
+boxes.
 
-The proofs use `MeasureTheory.Measure.map_affine_addHaar_eq_smul`, the image of an additive Haar
-measure under an affine map, and Mathlib's transport of set integrals along measurable
-equivalences. In the singular case, translation invariance along a nonzero kernel vector gives `0`
-via `MeasureTheory.integral_eq_zero_of_ae_add_right_eq`.
+The proofs use {name}`MeasureTheory.Measure.map_affine_addHaar_eq_smul`, the image of an additive
+Haar measure under an affine map, and Mathlib's transport of set integrals along measurable
+equivalences. In the singular case, translation invariance along a nonzero kernel vector gives $`0`
+via {name}`MeasureTheory.integral_eq_zero_of_ae_add_right_eq`.
 -/
 
 public section
@@ -79,7 +84,7 @@ theorem integrableOn_image_affine_iff (L : V ≃L[ℝ] V) (p : V) (f : V → E) 
   simpa only [he, IntegrableOn, Function.comp_def] using h
 
 /-- Precomposition with a linear automorphism preserves integrability for an additive Haar
-measure: the case `p = 0`, `s = univ` of `integrableOn_image_affine_iff`. -/
+measure: the case $`p = 0`, {forward_lean}`s = univ` of {name}`integrableOn_image_affine_iff`. -/
 theorem _root_.MeasureTheory.Integrable.comp_linearEquiv {μ : Measure V} [μ.IsAddHaarMeasure]
     {f : V → E} (hf : Integrable f μ) (A : V ≃ₗ[ℝ] V) : Integrable (f ∘ A) μ := by
   have h := (integrableOn_image_affine_iff A.toContinuousLinearEquiv 0 f univ μ).1
@@ -102,11 +107,12 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Change variables under an affine map `T x = p + L x`, for any linear map `L`, with the absolute
-determinant as Jacobian: `∫ y in T '' s, f y ∂μ = ∫ x in s, |det L| • f (T x) ∂μ`. This holds for
+/-- Change variables under an affine map $`T(x) = p + L(x)`, for any linear map {lean}`L`, with the
+absolute determinant as Jacobian:
+$`\int_{y \in T(s)} f(y)\,d\mu(y) = \int_{x \in s} |\det L| \cdot f(T(x))\,d\mu(x)`. This holds for
 every integrand and every parameter set, including when the totalized Bochner integrals are zero
-because of nonintegrability. For singular `L` both sides are `0`: the image then lies in a proper
-affine subspace, which is null. -/
+because of nonintegrability. For singular {lean}`L` both sides are $`0`: the image then lies in a
+proper affine subspace, which is null. -/
 theorem integral_image_affine (L : V →ₗ[ℝ] V) (p : V) (f : V → E) (s : Set V)
     (μ : Measure V) [μ.IsAddHaarMeasure] :
     ∫ y in (fun x ↦ p + L x) '' s, f y ∂μ = ∫ x in s, |LinearMap.det L| • f (p + L x) ∂μ := by
@@ -130,15 +136,16 @@ theorem integral_image_affine (L : V →ₗ[ℝ] V) (p : V) (f : V → E) (s : S
     ENNReal.toReal_ofReal (abs_nonneg _), e.preimage_image, he] at h
   rw [integral_smul, ← h, smul_smul, abs_inv, mul_inv_cancel₀ (abs_ne_zero.mpr hdet), one_smul]
 
-/-- **Affine change of variables on a preimage.** Let `μ` be an additive Haar measure on a
-finite-dimensional real normed space with its Borel σ-algebra, and `T x = p + L x` for any linear
-map `L`. For any set `s`, the integral of `f ∘ T` over the preimage `T ⁻¹' s` equals the integral
-of `f` over `s` divided by `|det L|`:
-`∫ x in T ⁻¹' s, f (T x) ∂μ = |det L|⁻¹ • ∫ y in s, f y ∂μ`. Neither measurability nor
-integrability is required. For invertible `L` this is `LinearMap.integral_image_affine` for the
-parameter set `T ⁻¹' s`, whose image is `s`.
-For singular `L` both sides are `0`: the left integrand is invariant under the translations by the
-kernel of `L`, and so is its domain, so it is integrable only when it vanishes almost everywhere. -/
+/-- *Affine change of variables on a preimage.* Let {lean}`μ` be an additive Haar measure on a
+finite-dimensional real normed space with its Borel σ-algebra, and $`T(x) = p + L(x)` for any linear
+map {lean}`L`. For any set {lean}`s`, the integral of $`f \circ T` over the preimage
+{forward_lean}`T ⁻¹' s` equals the integral of {lean}`f` over {lean}`s` divided by $`|\det L|`:
+$`\int_{x \in T^{-1}(s)} f(T(x))\,d\mu(x) = |\det L|^{-1} \cdot \int_{y \in s} f(y)\,d\mu(y)`.
+Neither measurability nor integrability is required. For invertible {lean}`L` this is
+{name}`LinearMap.integral_image_affine` for the parameter set {forward_lean}`T ⁻¹' s`, whose image
+is {lean}`s`. For singular {lean}`L` both sides are $`0`: the left integrand is invariant under the
+translations by the kernel of {lean}`L`, and so is its domain, so it is integrable only when it
+vanishes almost everywhere. -/
 theorem integral_preimage_affine (L : V →ₗ[ℝ] V) (p : V) (f : V → E) (s : Set V)
     (μ : Measure V) [μ.IsAddHaarMeasure] :
     ∫ x in (fun x ↦ p + L x) ⁻¹' s, f (p + L x) ∂μ = |LinearMap.det L|⁻¹ • ∫ y in s, f y ∂μ := by
@@ -170,11 +177,12 @@ theorem integral_preimage_affine (L : V →ₗ[ℝ] V) (p : V) (f : V → E) (s 
 -- Credit: the statement follows the sketch of `integral_comp_continuousLinearEquiv` in Tau Ceti
 -- PR #37628, https://github.com/TauCetiProject/TauCeti/pull/37628, extended here from continuous
 -- linear automorphisms to all linear maps.
-/-- **Linear change of variables.** Let `μ` be an additive Haar measure on a finite-dimensional
-real normed space with its Borel σ-algebra, and `A` a linear map. The integral of `f ∘ A` equals
-the integral of `f` divided by `|det A|`: `∫ x, f (A x) ∂μ = |det A|⁻¹ • ∫ x, f x ∂μ`, where both
-sides are `0` when `A` is singular. No integrability or measurability of `f` is needed. This is the
-whole-space, translation-free case of `LinearMap.integral_preimage_affine`. -/
+/-- *Linear change of variables.* Let {lean}`μ` be an additive Haar measure on a finite-dimensional
+real normed space with its Borel σ-algebra, and {lean}`A` a linear map. The integral of $`f \circ A`
+equals the integral of {lean}`f` divided by $`|\det A|`:
+$`\int f(A(x))\,d\mu(x) = |\det A|^{-1} \cdot \int f(x)\,d\mu(x)`, where both sides are $`0` when
+{lean}`A` is singular. No integrability or measurability of {lean}`f` is needed. This is the
+whole-space, translation-free case of {name}`LinearMap.integral_preimage_affine`. -/
 theorem _root_.MeasureTheory.Measure.integral_comp_linearMap (μ : Measure V)
     [μ.IsAddHaarMeasure] (f : V → E) (A : V →ₗ[ℝ] V) :
     ∫ x, f (A x) ∂μ = |LinearMap.det A|⁻¹ • ∫ x, f x ∂μ := by
@@ -185,8 +193,8 @@ end LinearMap
 
 namespace MeasureTheory
 
-/-- Reflecting one coordinate `u k ↦ 1 - u k` of the unit cube `[0, 1]^ι` leaves the Bochner set
-integral invariant, without measurability, integrability or completeness hypotheses. -/
+/-- Reflecting one coordinate $`u k \mapsto 1 - u k` of the unit cube $`[0, 1]^{\iota}` leaves the
+Bochner set integral invariant, without measurability, integrability or completeness hypotheses. -/
 theorem setIntegral_Icc_single_add_negCoord {ι E : Type*} [Fintype ι] [DecidableEq ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (k : ι) (f : (ι → ℝ) → E) :
     ∫ u in Icc (0 : ι → ℝ) 1, f (Pi.single k 1 + ContinuousLinearEquiv.negCoord ℝ k u) =
@@ -196,9 +204,10 @@ theorem setIntegral_Icc_single_add_negCoord {ι E : Type*} [Fintype ι] [Decidab
     (Pi.single k 1) f (Icc 0 1) volume
   simpa [TauCeti.image_single_add_negCoord_Icc] using h.symm
 
-/-- Rescaling a closed rectangular box `Set.Icc a b` (`a ≤ b`) in `ι → ℝ` to `Set.Icc 0 1` pulls
-back any Bochner set integral with the box volume `∏ i, (b i - a i)` as Jacobian, including on
-degenerate boxes and without measurability, integrability or completeness hypotheses. -/
+/-- Rescaling a closed rectangular box {lean}`Set.Icc a b` ($`a \le b`) in $`\iota \to \mathbb{R}`
+to {lean}`Set.Icc 0 1` pulls back any Bochner set integral with the box volume
+{lean}`∏ i, (b i - a i)` as Jacobian, including on degenerate boxes and without measurability,
+integrability or completeness hypotheses. -/
 theorem setIntegral_Icc_eq_smul_setIntegral_Icc_zero_one {ι E : Type*} [Fintype ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ι → ℝ} (hab : a ≤ b) (f : (ι → ℝ) → E) :
     ∫ y in Icc a b, f y =

@@ -11,59 +11,65 @@ import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Integral.CalderonZygmund.BoundedMeanOscillation
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calderón–Zygmund operators on essentially bounded functions
 
-A Calderón–Zygmund operator `T` is a bounded operator on `L²`, so `T f` is defined only for
-`f ∈ L²`. This file extends `T` to every essentially bounded `f`, as a function of bounded mean
-oscillation determined up to an additive constant, which is the `L^∞ → BMO` endpoint of the
-Calderón–Zygmund theory.
+A Calderón–Zygmund operator $`T` is a bounded operator on $`L^2`, so $`T f` is defined only for
+$`f \in L^2`. This file extends $`T` to every essentially bounded $`f`, as a function of bounded
+mean oscillation determined up to an additive constant, which is the
+$`L^{\infty} \to \operatorname{BMO}` endpoint of the Calderón–Zygmund theory.
 
-The extension is described ball by ball. On the ball `B(c, ρ / 2)`, split `f` into its part on the
-enlarged ball `B(c, ρ)`, which is in `L²`, and its part off `B(c, ρ)`. The first is mapped by `T`.
-The kernel integral `∫_{B(c, ρ)ᶜ} K x y f(y) dy` of the second need not converge, since `K x y`
-decays only like `dist x y ^ (-n)`, but its increments in `x` do: the smoothness estimate makes
-`∫_{B(c, ρ)ᶜ} (K x y - K c y) f(y) dy` converge for `x ∈ B(c, ρ / 2)`, with norm at most
-`B ‖f‖_∞`, where `B` is the bound of Hörmander's condition. So `g` **represents `T f` modulo
-constants** (`TauCeti.IsApplyModConst`) when on every such ball
+The extension is described ball by ball. On the ball $`B(c, \rho / 2)`, split $`f` into its part on
+the enlarged ball $`B(c, \rho)`, which is in $`L^2`, and its part off $`B(c, \rho)`. The first is
+mapped by $`T`. The kernel integral $`\int_{B(c, \rho)^c} K x y f(y) dy` of the second need not
+converge, since $`K(x, y)` decays only like $`\operatorname{dist} x y^{-n}`, but its increments in
+$`x` do: the smoothness estimate makes $`\int_{B(c, \rho)^c} (K x y - K c y) f(y) dy` converge for
+$`x \in B(c, \rho / 2)`, with norm at most $`B \|f\|_{\infty}`, where $`B` is the bound of
+Hörmander's condition. So $`g` *represents $`T f` modulo constants*
+({forward}`TauCeti.IsApplyModConst`) when on every such ball
 
-`g x = T (1_{B(c, ρ)} f) x + ∫_{B(c, ρ)ᶜ} (K x y - K c y) f(y) dy + a`
+$`g x = T (1_{B(c, \rho)} f) x + \int_{B(c, \rho)^c} (K x y - K c y) f(y) dy + a`
 
-almost everywhere, for a constant `a` depending on the ball. The main results:
+almost everywhere, for a constant $`a` depending on the ball. The main results:
 
-* **Existence.** Every essentially bounded `f` has such a representative
-  (`TauCeti.HasStandardKernel.exists_isApplyModConst`). The descriptions on two balls differ by a
-  constant on their common part, because the kernel integrals they add combine into one integral
-  independent of `x`. So the descriptions on the balls `B(0, k / 2)` glue together.
-* **Uniqueness.** Two representatives differ by a constant almost everywhere
-  (`TauCeti.IsApplyModConst.exists_ae_eq_add_const`). Conversely, adding a constant to a
-  representative, or changing it or `f` on a null set, gives a representative
-  (`TauCeti.IsApplyModConst.add_const`, `TauCeti.IsApplyModConst.congr_ae`,
-  `TauCeti.IsApplyModConst.congr_ae_left`).
-* **Linearity.** Representatives of `T f₁` and `T f₂` add up to one of `T (f₁ + f₂)`, scaling
-  `f` and a representative of `T f` by `z` gives one of `T (z • f)`, and `0` represents `T 0`
-  (`TauCeti.IsApplyModConst.add`, `TauCeti.IsApplyModConst.smul`,
-  `TauCeti.isApplyModConst_zero`).
-* **Consistency.** For `f ∈ L²` the function `T f` itself is a representative
-  (`TauCeti.HasStandardKernel.isApplyModConst_apply`): the extension agrees with `T` up to a
-  constant wherever both are defined.
-* **The `L^∞ → BMO` bound.** Every representative has bounded mean oscillation, with
-  `‖g‖_{BMO} ≤ 2 (2^{n/2} ‖T‖ + B) ‖f‖_∞` (`TauCeti.IsApplyModConst.bmoSeminorm_le`,
-  `TauCeti.IsApplyModConst.memBMO`). On `B(c, r)`, the part of `f` on `B(c, 2r)` contributes at
-  most `2^{n/2} ‖T‖ ‖f‖_∞` on average by the `L²` bound, and the kernel integral of the rest is at
-  most `B ‖f‖_∞` by Hörmander's condition in the first variable
-  (`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_left_le`). In particular, for `f ∈ L²` that is
-  also essentially bounded, `T f` has bounded mean oscillation
-  (`TauCeti.HasStandardKernel.bmoSeminorm_le`, `TauCeti.HasStandardKernel.memBMO`).
+* *Existence.* Every essentially bounded $`f` has such a representative
+  ({forward}`TauCeti.HasStandardKernel.exists_isApplyModConst`). The descriptions on two balls
+  differ by a constant on their common part, because the kernel integrals they add combine into one
+  integral independent of $`x`. So the descriptions on the balls $`B(0, k / 2)` glue together.
+* *Uniqueness.* Two representatives differ by a constant almost everywhere
+  ({forward}`TauCeti.IsApplyModConst.exists_ae_eq_add_const`). Conversely, adding a constant to a
+  representative, or changing it or $`f` on a null set, gives a representative
+  ({forward}`TauCeti.IsApplyModConst.add_const`, {forward}`TauCeti.IsApplyModConst.congr_ae`,
+  {forward}`TauCeti.IsApplyModConst.congr_ae_left`).
+* *Linearity.* Representatives of $`T f_1` and $`T f_2` add up to one of $`T (f_1 + f_2)`, scaling
+  $`f` and a representative of $`T f` by $`z` gives one of $`T (z \cdot f)`, and $`0` represents
+  $`T(0)` ({forward}`TauCeti.IsApplyModConst.add`, {forward}`TauCeti.IsApplyModConst.smul`,
+  {forward}`TauCeti.isApplyModConst_zero`).
+* *Consistency.* For $`f \in L^2` the function $`T f` itself is a representative
+  ({forward}`TauCeti.HasStandardKernel.isApplyModConst_apply`): the extension agrees with $`T` up to
+  a constant wherever both are defined.
+* *The $`L^{\infty} \to \operatorname{BMO}` bound.* Every representative has bounded mean
+  oscillation, with $`\|g\|_{\operatorname{BMO}} \le 2 (2^{n/2} \|T\| + B) \|f\|_{\infty}`
+  ({forward}`TauCeti.IsApplyModConst.bmoSeminorm_le`, {forward}`TauCeti.IsApplyModConst.memBMO`). On
+  $`B(c, r)`, the part of $`f` on $`B(c, 2r)` contributes at most $`2^{n/2} \|T\| \|f\|_{\infty}` on
+  average by the $`L^2` bound, and the kernel integral of the rest is at most $`B \|f\|_{\infty}` by
+  Hörmander's condition in the first variable
+  ({name}`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_left_le`). In particular, for
+  $`f \in L^2` that is also essentially bounded, $`T f` has bounded mean oscillation
+  ({forward}`TauCeti.HasStandardKernel.bmoSeminorm_le`,
+  {forward}`TauCeti.HasStandardKernel.memBMO`).
 
 ## References
 
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter IV, §4.1.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 250, Springer,
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 250, Springer,
   2014, Section 4.1.3 (Calderón–Zygmund operators acting on bounded functions: the definition of
-  `T` on `L^∞` and the `L^∞ → BMO` bound).
+  $`T` on $`L^{\infty}` and the $`L^{\infty} \to \operatorname{BMO}` bound).
 -/
 
 public section
@@ -78,19 +84,21 @@ namespace TauCeti
 variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- A function `g` **represents `T f` modulo constants**, for an operator `T` on `L²` with kernel
-`K` and a function `f` that need not be square integrable, when on every ball `B(c, ρ / 2)`
+/-- A function {lean}`g` *represents $`T f` modulo constants*, for an operator {lean}`T` on $`L^2`
+with kernel {lean}`K` and a function {lean}`f` that need not be square integrable, when on every
+ball $`B(c, \rho / 2)`
 
-`g x = T (1_{B(c, ρ)} f) x + ∫_{B(c, ρ)ᶜ} (K x y - K c y) f(y) dy + a`
+$`g x = T (1_{B(c, \rho)} f) x + \int_{B(c, \rho)^c} (K x y - K c y) f(y) dy + a`
 
-for almost every `x`, with a constant `a` depending on the ball. Here `1_{B(c, ρ)} f` is any
-element of `L²` almost everywhere equal to the restriction of `f` to `B(c, ρ)`.
+for almost every $`x`, with a constant $`a` depending on the ball. Here $`1_{B(c, \rho)} f` is any
+element of $`L^2` almost everywhere equal to the restriction of {lean}`f` to $`B(c, \rho)`.
 
-For a Calderón–Zygmund operator and an essentially bounded `f`, such a `g` exists
-(`TauCeti.HasStandardKernel.exists_isApplyModConst`), it is unique up to an additive constant
-(`TauCeti.IsApplyModConst.exists_ae_eq_add_const`, `TauCeti.IsApplyModConst.add_const`), it has
-bounded mean oscillation (`TauCeti.IsApplyModConst.bmoSeminorm_le`), and for `f ∈ L²` the function
-`T f` is one (`TauCeti.HasStandardKernel.isApplyModConst_apply`). -/
+For a Calderón–Zygmund operator and an essentially bounded {lean}`f`, such a {lean}`g` exists
+({forward}`TauCeti.HasStandardKernel.exists_isApplyModConst`), it is unique up to an additive
+constant ({forward}`TauCeti.IsApplyModConst.exists_ae_eq_add_const`,
+{forward}`TauCeti.IsApplyModConst.add_const`), it has bounded mean oscillation
+({forward}`TauCeti.IsApplyModConst.bmoSeminorm_le`), and for $`f \in L^2` the function $`T f` is one
+({forward}`TauCeti.HasStandardKernel.isApplyModConst_apply`). -/
 def IsApplyModConst (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
     (K : V → V → ℂ) (f g : V → F) : Prop :=
   ∀ (c : V) (ρ : ℝ) (f' : Lp F 2 (volume : Measure V)), f' =ᵐ[volume] (ball c ρ).indicator f →
@@ -100,7 +108,7 @@ def IsApplyModConst (T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : 
 variable {T : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V)} {K : V → V → ℂ}
   {C : ℝ≥0} {δ : ℝ} {f g : V → F}
 
-/-- The defining property of `TauCeti.IsApplyModConst`, ball by ball. -/
+/-- The defining property of {name}`TauCeti.IsApplyModConst`, ball by ball. -/
 theorem isApplyModConst_iff : IsApplyModConst T K f g ↔
     ∀ (c : V) (ρ : ℝ) (f' : Lp F 2 (volume : Measure V)), f' =ᵐ[volume] (ball c ρ).indicator f →
       ∃ a : F, ∀ᵐ x ∂volume.restrict (ball c (ρ / 2)),
@@ -108,8 +116,9 @@ theorem isApplyModConst_iff : IsApplyModConst T K f g ↔
   Iff.rfl
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Off `B(c, ρ)` the points are farther than `2 dist x c` from `c`, for `x ∈ B(c, ρ / 2)`: the
-complement of the ball lies in the region of Hörmander's condition for `x` and `c`. -/
+/-- Off $`B(c, \rho)` the points are farther than {lean}`2 * dist x c` from {lean}`c`, for
+$`x \in B(c, \rho / 2)`: the complement of the ball lies in the region of Hörmander's condition for
+{lean}`x` and {lean}`c`. -/
 private theorem compl_ball_subset {x c : V} {ρ : ℝ} (hx : x ∈ ball c (ρ / 2)) :
     (ball c ρ)ᶜ ⊆ {y | 2 * dist x c < dist y c} := fun y hy ↦ by
   rw [mem_ball] at hx
@@ -118,7 +127,8 @@ private theorem compl_ball_subset {x c : V} {ρ : ℝ} (hx : x ∈ ball c (ρ / 
   linarith
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Neither `x` nor `x'` lies in the region `dist y x' > 2 dist x x'` of Hörmander's condition. -/
+/-- Neither {lean}`x` nor {lean}`x'` lies in the region {lean}`{y : V | dist y x' > 2 * dist x x'}`
+of Hörmander's condition. -/
 private theorem notMem_of_subset_setOf_two_mul_dist_lt {x x' : V} {s : Set V}
     (hsub : s ⊆ {y | 2 * dist x x' < dist y x'}) : x ∉ s ∧ x' ∉ s := by
   have hd := dist_nonneg (x := x) (y := x')
@@ -131,9 +141,11 @@ private theorem notMem_of_subset_setOf_two_mul_dist_lt {x x' : V} {s : Set V}
 
 namespace HasStandardKernel
 
-/-- The kernel differences `K x y - K x' y`, against `f`, have integral at most `B ‖f‖_∞` over
-every measurable set in the region `dist y x' > 2 dist x x'` of Hörmander's condition, with the
-bound `B` of `TauCeti.HasStandardKernel.setLIntegral_enorm_sub_left_le`. -/
+/-- The kernel differences $`K(x, y) - K(x', y)`, against {lean}`f`, have integral at most
+$`B \|f\|_{\infty}` over every measurable set in the region
+{lean}`{y : V | dist y x' > 2 * dist x x'}` of Hörmander's condition, with the bound $`B` of
+{name}`TauCeti.HasStandardKernel.setLIntegral_enorm_sub_left_le`.
+-/
 private theorem setLIntegral_enorm_sub_smul_le (h : HasStandardKernel T K C δ)
     (hf : AEStronglyMeasurable f volume) {x x' : V} {s : Set V} (hs : MeasurableSet s)
     (hsub : s ⊆ {y | 2 * dist x x' < dist y x'}) :
@@ -156,8 +168,9 @@ private theorem setLIntegral_enorm_sub_smul_le (h : HasStandardKernel T K C δ)
         · exact (lintegral_mono_set hsub).trans (h.setLIntegral_enorm_sub_left_le x x')
         · exact Measure.restrict_le_self
 
-/-- The kernel differences `K x y - K x' y` are integrable against an essentially bounded function
-over every measurable set in the region `dist y x' > 2 dist x x'` of Hörmander's condition. -/
+/-- The kernel differences $`K(x, y) - K(x', y)` are integrable against an essentially bounded
+function over every measurable set in the region {lean}`{y : V | dist y x' > 2 * dist x x'}` of
+Hörmander's condition. -/
 private theorem integrableOn_sub_smul (h : HasStandardKernel T K C δ) (hf : MemLp f ∞ volume)
     {x x' : V} {s : Set V} (hs : MeasurableSet s) (hsub : s ⊆ {y | 2 * dist x x' < dist y x'}) :
     IntegrableOn (fun y ↦ (K x y - K x' y) • f y) s := by
@@ -167,8 +180,9 @@ private theorem integrableOn_sub_smul (h : HasStandardKernel T K C δ) (hf : Mem
   exact (h.setLIntegral_enorm_sub_smul_le hf.aestronglyMeasurable hs hsub).trans_lt
     (ENNReal.mul_lt_top (coe_mul_volume_ball_mul_ofReal_ne_top V C δ).lt_top hf.eLpNorm_lt_top)
 
-/-- **The kernel integral off a ball is bounded.** For `x ∈ B(c, ρ / 2)`,
-`‖∫_{B(c, ρ)ᶜ} (K x y - K c y) f(y) dy‖ ≤ B ‖f‖_∞`, with the bound `B` of Hörmander's condition. -/
+/-- *The kernel integral off a ball is bounded.* For $`x \in B(c, \rho / 2)`,
+$`\|\int_{B(c, \rho)^c} (K x y - K c y) f(y) dy\| \le B \|f\|_{\infty}`, with the bound $`B` of
+Hörmander's condition. -/
 private theorem enorm_setIntegral_sub_smul_le (h : HasStandardKernel T K C δ)
     (hf : AEStronglyMeasurable f volume) {c x : V} {ρ : ℝ} (hx : x ∈ ball c (ρ / 2)) :
     ‖∫ y in (ball c ρ)ᶜ, (K x y - K c y) • f y‖ₑ ≤
@@ -177,9 +191,9 @@ private theorem enorm_setIntegral_sub_smul_le (h : HasStandardKernel T K C δ)
   (eNorm_integral_le_lintegral_eNorm _).trans
     (h.setLIntegral_enorm_sub_smul_le hf measurableSet_ball.compl (compl_ball_subset hx))
 
-/-- The kernel integral `x ↦ ∫_{B(c, ρ)ᶜ} (K x y - K c y) f(y) dy` is almost everywhere strongly
-measurable on `B(c, ρ / 2)`: on `B(c, ρ / 2) × B(c, ρ)ᶜ` the integrand is continuous in `(x, y)`
-times `f y`. -/
+/-- The kernel integral $`x \mapsto \int_{B(c, \rho)^c} (K x y - K c y) f(y) dy` is almost
+everywhere strongly measurable on $`B(c, \rho / 2)`: on $`B(c, \rho / 2) \times B(c, \rho)^c` the
+integrand is continuous in $`(x, y)` times $`f(y)`. -/
 private theorem aestronglyMeasurable_setIntegral_sub_smul (h : HasStandardKernel T K C δ)
     (hf : AEStronglyMeasurable f volume) (c : V) (ρ : ℝ) :
     AEStronglyMeasurable (fun x ↦ ∫ y in (ball c ρ)ᶜ, (K x y - K c y) • f y)
@@ -204,16 +218,17 @@ private theorem aestronglyMeasurable_setIntegral_sub_smul (h : HasStandardKernel
     exact (hcont.aestronglyMeasurable hS).smul (hf.comp_snd (μ := volume)).restrict
   exact hF.integral_prod_right'
 
-/-- **The descriptions on two balls differ by a constant.** Let `f₁`, `f₂ ∈ L²` be the
-restrictions of an essentially bounded `f` to `B(p, ρ)` and `B(p', ρ')`. Then on
-`B(p, ρ / 2) ∩ B(p', ρ' / 2)` the functions
+/-- *The descriptions on two balls differ by a constant.* Let {lean}`f₁`, $`f_2 \in L^2` be the
+restrictions of an essentially bounded {lean}`f` to $`B(p, \rho)` and $`B(p', \rho')`. Then on
+$`B(p, \rho / 2) \cap B(p', \rho' / 2)` the functions
 
-`T f₁ x + ∫_{B(p, ρ)ᶜ} (K x y - K p y) f(y) dy` and
-`T f₂ x + ∫_{B(p', ρ')ᶜ} (K x y - K p' y) f(y) dy`
+$`T f_1 x + \int_{B(p, \rho)^c} (K x y - K p y) f(y) dy` and
+$`T f_2 x + \int_{B(p', \rho')^c} (K x y - K p' y) f(y) dy`
 
-differ by a constant almost everywhere. On `B(p, ρ) ∩ B(p', ρ')` the difference `f₁ - f₂`
-vanishes, so `T (f₁ - f₂)` is given by the kernel there, and the three kernel integrals combine
-into the integral of `1_{B(p', ρ')ᶜ} K p' y f(y) - 1_{B(p, ρ)ᶜ} K p y f(y)`, independent of `x`. -/
+differ by a constant almost everywhere. On $`B(p, \rho) \cap B(p', \rho')` the difference
+$`f_1 - f_2` vanishes, so {lean}`T (f₁ - f₂)` is given by the kernel there, and the three kernel
+integrals combine into the integral of
+$`1_{B(p', \rho')^c} K p' y f(y) - 1_{B(p, \rho)^c} K p y f(y)`, independent of $`x`. -/
 private theorem exists_ae_sub_eq (h : HasStandardKernel T K C δ) (hf : MemLp f ∞ volume)
     {p p' : V} {ρ ρ' : ℝ} {f₁ f₂ : Lp F 2 (volume : Measure V)}
     (hf₁ : f₁ =ᵐ[volume] (ball p ρ).indicator f) (hf₂ : f₂ =ᵐ[volume] (ball p' ρ').indicator f) :
@@ -262,10 +277,11 @@ private theorem exists_ae_sub_eq (h : HasStandardKernel T K C δ) (hf : MemLp f 
           module
         · simp [hyB, hyB', sub_smul]
 
-/-- **Calderón–Zygmund operators extend to essentially bounded functions.** If `T` has a standard
-kernel `K`, then every essentially bounded `f` has a function `g` representing `T f` modulo
-constants. It has bounded mean oscillation (`TauCeti.IsApplyModConst.bmoSeminorm_le`) and is unique
-up to an additive constant (`TauCeti.IsApplyModConst.exists_ae_eq_add_const`). -/
+/-- *Calderón–Zygmund operators extend to essentially bounded functions.* If {lean}`T` has a
+standard kernel {lean}`K`, then every essentially bounded {lean}`f` has a function $`g` representing
+$`T f` modulo constants. It has bounded mean oscillation
+({forward}`TauCeti.IsApplyModConst.bmoSeminorm_le`) and is unique up to an additive constant
+({forward}`TauCeti.IsApplyModConst.exists_ae_eq_add_const`). -/
 theorem exists_isApplyModConst (h : HasStandardKernel T K C δ) (hf : MemLp f ∞ volume) :
     ∃ g : V → F, IsApplyModConst T K f g := by
   have hf₀ (ρ : ℝ) : MemLp ((ball (0 : V) ρ).indicator f) 2 volume :=
@@ -312,11 +328,12 @@ theorem exists_isApplyModConst (h : HasStandardKernel T K C δ) (hf : MemLp f �
   rw [hGN, hG, ← hxa hx hxk]
   abel
 
-/-- **Consistency with `T` on `L²`.** For `f ∈ L²`, the function `T f` represents `T f` modulo
-constants: on `B(c, ρ / 2)` it is `T (1_{B(c, ρ)} f) + ∫_{B(c, ρ)ᶜ} (K x y - K c y) f(y) dy` plus
-the constant `∫_{B(c, ρ)ᶜ} K c y f(y) dy`. So the extension of `T` to essentially bounded functions
-(`TauCeti.HasStandardKernel.exists_isApplyModConst`) agrees with `T` up to a constant on
-`L² ∩ L^∞` (`TauCeti.IsApplyModConst.exists_ae_eq_add_const`). -/
+/-- *Consistency with {lean}`T` on $`L^2`.* For $`f \in L^2`, the function {lean}`T f` represents
+{lean}`T f` modulo constants: on $`B(c, \rho / 2)` it is
+$`T (1_{B(c, \rho)} f) + \int_{B(c, \rho)^c} (K x y - K c y) f(y) dy` plus the constant
+$`\int_{B(c, \rho)^c} K c y f(y) dy`. So the extension of {lean}`T` to essentially bounded functions
+({name}`TauCeti.HasStandardKernel.exists_isApplyModConst`) agrees with {lean}`T` up to a constant on
+$`L^2 \cap L^{\infty}` ({forward}`TauCeti.IsApplyModConst.exists_ae_eq_add_const`). -/
 theorem isApplyModConst_apply (h : HasStandardKernel T K C δ) (f : Lp F 2 (volume : Measure V)) :
     IsApplyModConst T K f (T f) := by
   intro c ρ f₁ hf₁
@@ -354,14 +371,14 @@ theorem isApplyModConst_apply (h : HasStandardKernel T K C δ) (f : Lp F 2 (volu
 
 end HasStandardKernel
 
-/-- The zero function represents `T 0 = 0` modulo constants. -/
+/-- The zero function represents {lean}`T 0 = 0` modulo constants. -/
 theorem isApplyModConst_zero : IsApplyModConst T K 0 0 := fun c ρ f' hf' ↦ by
   rw [show f' = 0 from Lp.eq_zero_iff_ae_eq_zero.2 (by simpa using hf'), map_zero]
   exact ⟨0, ae_of_all _ fun x ↦ by simp⟩
 
 namespace IsApplyModConst
 
-/-- Adding a constant to a function representing `T f` modulo constants gives another one. -/
+/-- Adding a constant to a function representing $`T f` modulo constants gives another one. -/
 theorem add_const (hg : IsApplyModConst T K f g) (b : F) :
     IsApplyModConst T K f fun x ↦ g x + b := fun c ρ f' hf' ↦ by
   obtain ⟨a, ha⟩ := hg c ρ f' hf'
@@ -369,8 +386,8 @@ theorem add_const (hg : IsApplyModConst T K f g) (b : F) :
   filter_upwards [ha] with x hx
   rw [hx, add_assoc]
 
-/-- A function almost everywhere equal to one representing `T f` modulo constants represents
-`T f` modulo constants. -/
+/-- A function almost everywhere equal to one representing $`T f` modulo constants represents
+$`T f` modulo constants. -/
 theorem congr_ae {g' : V → F} (hg : IsApplyModConst T K f g) (hgg' : g =ᵐ[volume] g') :
     IsApplyModConst T K f g' := fun c ρ f' hf' ↦ by
   obtain ⟨a, ha⟩ := hg c ρ f' hf'
@@ -378,8 +395,8 @@ theorem congr_ae {g' : V → F} (hg : IsApplyModConst T K f g) (hgg' : g =ᵐ[vo
   filter_upwards [ha, ae_restrict_of_ae hgg'] with x hx hx'
   rw [← hx', hx]
 
-/-- A function representing `T f` modulo constants represents `T f₂` modulo constants, for every
-`f₂` almost everywhere equal to `f`. -/
+/-- A function representing $`T f` modulo constants represents $`T f_2` modulo constants, for every
+{lean}`f₂` almost everywhere equal to {lean}`f`. -/
 theorem congr_ae_left {f₂ : V → F} (hg : IsApplyModConst T K f g) (hff₂ : f =ᵐ[volume] f₂) :
     IsApplyModConst T K f₂ g := fun c ρ f' hf' ↦ by
   have hind : (ball c ρ).indicator f =ᵐ[volume] (ball c ρ).indicator f₂ := by
@@ -393,8 +410,8 @@ theorem congr_ae_left {f₂ : V → F} (hg : IsApplyModConst T K f g) (hff₂ : 
     ae_restrict_of_ae (hff₂.mono fun y hy ↦ by simp only [hy])
   rw [hx, integral_congr_ae hint]
 
-/-- **Linearity.** Scaling `f` and a function representing `T f` modulo constants by `z` gives a
-function representing `T (z • f)` modulo constants. -/
+/-- *Linearity.* Scaling {lean}`f` and a function representing $`T f` modulo constants by {lean}`z`
+gives a function representing $`T (z \cdot f)` modulo constants. -/
 theorem smul (hg : IsApplyModConst T K f g) (z : ℂ) : IsApplyModConst T K (z • f) (z • g) := by
   rcases eq_or_ne z 0 with rfl | hz
   · simpa only [zero_smul] using isApplyModConst_zero
@@ -411,9 +428,9 @@ theorem smul (hg : IsApplyModConst T K f g) (z : ℂ) : IsApplyModConst T K (z �
   simp_rw [hT, hTx, Pi.smul_apply, hx, smul_comm _ z]
   rw [integral_smul, smul_add, smul_add]
 
-/-- **Linearity.** Adding functions representing `T f₁` and `T f₂` modulo constants gives a
-function representing `T (f₁ + f₂)` modulo constants, for a Calderón–Zygmund operator `T` and
-essentially bounded `f₁` and `f₂`. -/
+/-- *Linearity.* Adding functions representing $`T f_1` and $`T f_2` modulo constants gives a
+function representing $`T (f_1 + f_2)` modulo constants, for a Calderón–Zygmund operator {lean}`T`
+and essentially bounded {lean}`f₁` and {lean}`f₂`. -/
 theorem add {f₁ f₂ g₁ g₂ : V → F} (hg₁ : IsApplyModConst T K f₁ g₁)
     (hg₂ : IsApplyModConst T K f₂ g₂) (h : HasStandardKernel T K C δ) (hf₁ : MemLp f₁ ∞ volume)
     (hf₂ : MemLp f₂ ∞ volume) : IsApplyModConst T K (f₁ + f₂) (g₁ + g₂) := fun c ρ f' hf' ↦ by
@@ -438,9 +455,9 @@ theorem add {f₁ f₂ g₁ g₂ : V → F} (hg₁ : IsApplyModConst T K f₁ g�
     (h.integrableOn_sub_smul hf₂ measurableSet_ball.compl (compl_ball_subset hx))]
   abel
 
-/-- **Uniqueness up to a constant.** Two functions representing `T f` modulo constants differ by a
-constant almost everywhere, provided `f` is square integrable on every ball about `0`, so that
-its restrictions to balls are in `L²`. -/
+/-- *Uniqueness up to a constant.* Two functions representing $`T f` modulo constants differ by a
+constant almost everywhere, provided {lean}`f` is square integrable on every ball about $`0`, so
+that its restrictions to balls are in $`L^2`. -/
 theorem exists_ae_eq_add_const {g₁ g₂ : V → F}
     (hf : ∀ R, MemLp f 2 (volume.restrict (ball (0 : V) R)))
     (h₁ : IsApplyModConst T K f g₁) (h₂ : IsApplyModConst T K f g₂) :
@@ -473,8 +490,8 @@ theorem exists_ae_eq_add_const {g₁ g₂ : V → F}
   obtain ⟨k, hk⟩ := exists_nat_gt ‖x‖
   rw [hx k (mem_ball_zero_iff.2 (by linarith)), hb0 k]
 
-/-- On `B(c, r)`, a function representing `T f` modulo constants is `T (1_{B(c, 2r)} f)` plus the
-kernel integral off `B(c, 2r)`, up to a constant. -/
+/-- On $`B(c, r)`, a function representing $`T f` modulo constants is $`T (1_{B(c, 2r)} f)` plus the
+kernel integral off $`B(c, 2r)`, up to a constant. -/
 private theorem exists_ae_eq_on_ball (hg : IsApplyModConst T K f g) (hf : MemLp f ∞ volume)
     (c : V) (r : ℝ) :
     ∃ f' : Lp F 2 (volume : Measure V), f' =ᵐ[volume] (ball c (2 * r)).indicator f ∧
@@ -486,8 +503,8 @@ private theorem exists_ae_eq_on_ball (hg : IsApplyModConst T K f g) (hf : MemLp 
   rw [mul_div_cancel_left₀ r two_ne_zero] at ha
   exact ⟨_, hf', a, ha⟩
 
-/-- A function representing `T f` modulo constants, for a Calderón–Zygmund operator `T` and an
-essentially bounded `f`, is integrable on every ball. -/
+/-- A function representing $`T f` modulo constants, for a Calderón–Zygmund operator {lean}`T` and
+an essentially bounded {lean}`f`, is integrable on every ball. -/
 theorem integrableOn_ball (hg : IsApplyModConst T K f g) (h : HasStandardKernel T K C δ)
     (hf : MemLp f ∞ volume) (c : V) (r : ℝ) : IntegrableOn g (ball c r) := by
   obtain ⟨f', -, a, ha⟩ := hg.exists_ae_eq_on_ball hf c r
@@ -509,13 +526,15 @@ theorem integrableOn_ball (hg : IsApplyModConst T K f g) (h : HasStandardKernel 
     (integrable_const a) |>.congr (ha.mono fun x hx ↦ hx.symm)
 
 variable [CompleteSpace F] in
-/-- **Calderón–Zygmund operators map `L^∞` to BMO.** If `T` has the standard kernel `K` with
-constant `C` and exponent `δ`, then every function `g` representing `T f` modulo constants, for
-an essentially bounded `f` on the `n`-dimensional space `V`, satisfies
+/-- *Calderón–Zygmund operators map $`L^{\infty}` to BMO.* If {lean}`T` has the standard kernel
+{lean}`K` with constant {lean}`C` and exponent {lean}`δ`, then every function {lean}`g` representing
+$`T f` modulo constants, for an essentially bounded {lean}`f` on the $`n`-dimensional space
+{lean}`V`, satisfies
 
-`‖g‖_{BMO} ≤ 2 (2^{n/2} ‖T‖ + B) ‖f‖_∞`, where `B = C |B(0, 1)| 2ⁿ / (2^δ - 1)`,
+$`\|g\|_{\operatorname{BMO}} \le 2 (2^{n/2} \|T\| + B) \|f\|_{\infty}`, where
+$`B = C |B(0, 1)| 2^n / (2^{\delta} - 1)`,
 
-as an inequality in `ℝ≥0∞`. -/
+as an inequality in $`\mathbb{R}\ge0\infty`. -/
 theorem bmoSeminorm_le (hg : IsApplyModConst T K f g) (h : HasStandardKernel T K C δ)
     (hf : MemLp f ∞ volume) :
     bmoSeminorm g volume ≤
@@ -535,9 +554,10 @@ theorem bmoSeminorm_le (hg : IsApplyModConst T K f g) (h : HasStandardKernel T K
     (by rwa [mul_div_cancel_left₀ r two_ne_zero])
 
 variable [CompleteSpace F] in
-/-- **Calderón–Zygmund operators map `L^∞` to BMO.** A function representing `T f` modulo
-constants, for a Calderón–Zygmund operator `T` and an essentially bounded `f`, has bounded mean
-oscillation. Its BMO seminorm is bounded by `TauCeti.IsApplyModConst.bmoSeminorm_le`. -/
+/-- *Calderón–Zygmund operators map $`L^{\infty}` to BMO.* A function representing $`T f` modulo
+constants, for a Calderón–Zygmund operator {lean}`T` and an essentially bounded {lean}`f`, has
+bounded mean oscillation. Its BMO seminorm is bounded by
+{name}`TauCeti.IsApplyModConst.bmoSeminorm_le`. -/
 theorem memBMO (hg : IsApplyModConst T K f g) (h : HasStandardKernel T K C δ)
     (hf : MemLp f ∞ volume) : MemBMO g volume :=
   memBMO_iff.2 ⟨fun x ↦ ⟨ball x 1, ball_mem_nhds x one_pos, hg.integrableOn_ball h hf x 1⟩,
@@ -553,13 +573,15 @@ namespace HasStandardKernel
 
 variable [CompleteSpace F]
 
-/-- **Calderón–Zygmund operators map `L^∞` to BMO**, on `L²`. If `T` has the standard kernel `K`
-with constant `C` and exponent `δ`, then for every `f ∈ L²` on the `n`-dimensional space `V`,
+/-- *Calderón–Zygmund operators map $`L^{\infty}` to BMO*, on $`L^2`. If {lean}`T` has the standard
+kernel {lean}`K` with constant {lean}`C` and exponent {lean}`δ`, then for every $`f \in L^2` on the
+$`n`-dimensional space {lean}`V`,
 
-`‖T f‖_{BMO} ≤ 2 (2^{n/2} ‖T‖ + B) ‖f‖_∞`, where `B = C |B(0, 1)| 2ⁿ / (2^δ - 1)`,
+$`\|T f\|_{\operatorname{BMO}} \le 2 (2^{n/2} \|T\| + B) \|f\|_{\infty}`, where
+$`B = C |B(0, 1)| 2^n / (2^{\delta} - 1)`,
 
-as an inequality in `ℝ≥0∞`. This is `TauCeti.IsApplyModConst.bmoSeminorm_le` for the
-representative `T f` (`TauCeti.HasStandardKernel.isApplyModConst_apply`). -/
+as an inequality in $`\mathbb{R}\ge0\infty`. This is {name}`TauCeti.IsApplyModConst.bmoSeminorm_le`
+for the representative {lean}`T f` ({name}`TauCeti.HasStandardKernel.isApplyModConst_apply`). -/
 theorem bmoSeminorm_le (h : HasStandardKernel T K C δ) (f : Lp F 2 (volume : Measure V)) :
     bmoSeminorm (T f) volume ≤
       2 * ((2 ^ Module.finrank ℝ V : ℝ≥0∞) ^ (2⁻¹ : ℝ) * ‖T‖ₑ +
@@ -577,9 +599,9 @@ theorem bmoSeminorm_le (h : HasStandardKernel T K C δ) (f : Lp F 2 (volume : Me
   · rw [hf, ENNReal.mul_top (by simp [hT])]
     exact le_top
 
-/-- **Calderón–Zygmund operators map `L^∞` to BMO**: if `f ∈ L²` is also essentially bounded,
-then `T f` has bounded mean oscillation. Its BMO seminorm is bounded by
-`TauCeti.HasStandardKernel.bmoSeminorm_le`. -/
+/-- *Calderón–Zygmund operators map $`L^{\infty}` to BMO*: if $`f \in L^2` is also essentially
+bounded, then {lean}`T f` has bounded mean oscillation. Its BMO seminorm is bounded by
+{name}`TauCeti.HasStandardKernel.bmoSeminorm_le`. -/
 theorem memBMO (h : HasStandardKernel T K C δ) {f : Lp F 2 (volume : Measure V)}
     (hf : eLpNorm f ∞ volume ≠ ∞) : MemBMO (T f) volume :=
   (h.isApplyModConst_apply f).memBMO h

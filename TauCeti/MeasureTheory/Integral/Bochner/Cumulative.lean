@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 
+set_option doc.verso true
+
 /-!
 # Cumulative Bochner integrals on ordered spaces
 

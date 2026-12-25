@@ -7,39 +7,47 @@ module
 
 public import Mathlib.MeasureTheory.Integral.FinMeasAdditive
 public import Mathlib.MeasureTheory.Measure.AddContent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of simple functions against a real content
 
-Let `ν` be a real-valued content on a ring of sets `C` that contains the measurable sets of `α`.
-A real simple function `f` is integrated against `ν` by the finite sum
-`∑ c ∈ f.range, ν (f ⁻¹' {c}) * c` (`MeasureTheory.AddContent.integralSimple`). Neither the sum
-nor its properties involve countable additivity.
+Let $`\nu` be a real-valued content on a ring of sets $`C` that contains the measurable sets of
+$`\alpha`. A real simple function $`f` is integrated against $`\nu` by the finite sum
+$`\sum_{c \in \operatorname{range}(f)} \nu(f^{-1}(\{c\})) \cdot c`
+({forward}`MeasureTheory.AddContent.integralSimple`). Neither the sum nor its properties involve
+countable additivity.
 
-The sum is Mathlib's `MeasureTheory.SimpleFunc.setToSimpleFunc` for the set function
-`s ↦ ν s • id`, taken with the zero measure: for it, `FinMeasAdditive` is finite additivity on
-disjoint measurable sets, and every simple function is integrable. This gives linearity, the value
-`c * ν s` at `c` times the indicator of a measurable set `s`, and, for nonnegative `ν`, the bound
-`|∫ f dν| ≤ c * ν univ` whenever `|f| ≤ c`. If `ν` vanishes on the null sets of a measure `μ`,
-the integral depends only on the `μ`-almost everywhere class of `f`.
+The sum is Mathlib's {name}`MeasureTheory.SimpleFunc.setToSimpleFunc` for the set function
+$`s \mapsto \nu s \cdot id`, taken with the zero measure: for it,
+{name (full := MeasureTheory.FinMeasAdditive)}`FinMeasAdditive` is finite additivity on disjoint
+measurable sets, and every simple function is integrable. This gives linearity, the value
+$`c \cdot \nu(s)` at $`c` times the indicator of a measurable set $`s`, and, for nonnegative $`\nu`,
+the bound $`\left|\int f \, d\nu\right| \le c \cdot \nu(\operatorname{univ})` whenever $`|f| \le c`.
+If $`\nu` vanishes on the null sets of a measure $`\mu`, the integral depends only on the
+$`\mu`-almost everywhere class of $`f`.
 
-These finite sums underlie the correspondences between positive linear functionals and
-nonnegative contents in `TauCeti/Topology/ContinuousMap/Bounded/AddContent.lean` (bounded
-functions on a discrete space, contents on all subsets) and
-`TauCeti/MeasureTheory/Function/Lp/AddContent.lean` (`L∞`, contents on the measurable sets).
+These finite sums underlie the correspondences between positive linear functionals and nonnegative
+contents in {module -checked}`TauCeti.Topology.ContinuousMap.Bounded.AddContent` (bounded functions
+on a discrete space, contents on all subsets) and
+{module -checked}`TauCeti.MeasureTheory.Function.Lp.AddContent` ($`L^\infty`, contents on the
+measurable sets).
 
 ## Main definitions
 
-* `MeasureTheory.AddContent.integralSimple`: the integral of real simple functions against a real
-  content, as a linear map.
+* {forward}`MeasureTheory.AddContent.integralSimple`: the integral of real simple functions against
+  a real content, as a linear map.
 
 ## Main results
 
-* `MeasureTheory.AddContent.integralSimple_piecewise`: the integral of `c` times an indicator.
-* `MeasureTheory.AddContent.abs_integralSimple_le`: for a nonnegative content, the integral is
-  bounded by the total mass times a pointwise bound.
-* `MeasureTheory.AddContent.integralSimple_congr_ae`: for a content vanishing on `μ`-null sets,
-  the integral depends only on the `μ`-a.e. class.
+* {forward}`MeasureTheory.AddContent.integralSimple_piecewise`: the integral of $`c` times an
+  indicator.
+* {forward}`MeasureTheory.AddContent.abs_integralSimple_le`: for a nonnegative content, the integral
+  is bounded by the total mass times a pointwise bound.
+* {forward}`MeasureTheory.AddContent.integralSimple_congr_ae`: for a content vanishing on
+  $`\mu`-null sets, the integral depends only on the $`\mu`-a.e. class.
 -/
 
 public section
@@ -59,8 +67,8 @@ private theorem finMeasAdditive_smul_id :
   intro s t hs ht _ _ hst
   simp [addContent_union hC (hCm s hs) (hCm t ht) hst, add_smul]
 
-/-- The integral `∑ c ∈ f.range, ν (f ⁻¹' {c}) * c` of real simple functions `f` against a real
-content `ν` on a ring of sets containing the measurable sets. -/
+/-- The integral $`\sum_{c \in \operatorname{range}(f)} \nu(f^{-1}(\{c\})) \cdot c` of real simple
+functions $`f` against a real content {lean}`ν` on a ring of sets containing the measurable sets. -/
 def integralSimple : SimpleFunc α ℝ →ₗ[ℝ] ℝ where
   toFun := SimpleFunc.setToSimpleFunc fun s => ν s • ContinuousLinearMap.id ℝ ℝ
   map_add' _ _ := SimpleFunc.setToSimpleFunc_add _ (finMeasAdditive_smul_id ν hC hCm)
@@ -73,13 +81,14 @@ private theorem integralSimple_eq_setToSimpleFunc (f : SimpleFunc α ℝ) :
       SimpleFunc.setToSimpleFunc (fun s => ν s • ContinuousLinearMap.id ℝ ℝ) f :=
   (rfl)
 
-/-- The integral of a simple function against a content is the sum, over its values `c`, of `c`
-times the content of the fiber over `c`. -/
+/-- The integral of a simple function against a content is the sum, over its values $`c`, of $`c`
+times the content of the fiber over $`c`. -/
 theorem integralSimple_apply (f : SimpleFunc α ℝ) :
     ν.integralSimple hC hCm f = ∑ c ∈ f.range, ν (f ⁻¹' {c}) * c := by
   simp [integralSimple_eq_setToSimpleFunc, SimpleFunc.setToSimpleFunc]
 
-/-- The integral of `c` times the indicator of a measurable set `s` is `c * ν s`. -/
+/-- The integral of {lean}`c` times the indicator of a measurable set {lean}`s` is {lean}`c * ν s`.
+-/
 theorem integralSimple_piecewise {s : Set α} (hs : MeasurableSet s) (c : ℝ) :
     ν.integralSimple hC hCm
       (SimpleFunc.piecewise s hs (SimpleFunc.const α c) (SimpleFunc.const α 0)) = c * ν s := by
@@ -88,8 +97,8 @@ theorem integralSimple_piecewise {s : Set α} (hs : MeasurableSet s) (c : ℝ) :
 
 variable {ν}
 
-/-- Against a nonnegative content, a simple function bounded above by `c` has integral at most
-`c * ν univ`. -/
+/-- Against a nonnegative content, a simple function bounded above by {lean}`c` has integral at most
+{lean}`c * ν univ`. -/
 theorem integralSimple_le (hν : ∀ s, MeasurableSet s → 0 ≤ ν s) {f : SimpleFunc α ℝ} {c : ℝ}
     (h : ∀ x, f x ≤ c) : ν.integralSimple hC hCm f ≤ c * ν univ := by
   have := SimpleFunc.setToSimpleFunc_mono (finMeasAdditive_smul_id ν hC hCm)
@@ -100,8 +109,8 @@ theorem integralSimple_le (hν : ∀ s, MeasurableSet s → 0 ≤ ν s) {f : Sim
   rw [SimpleFunc.setToSimpleFunc_const _ (by simp)] at this
   simpa [integralSimple_eq_setToSimpleFunc, mul_comm] using this
 
-/-- Against a nonnegative content, a simple function bounded in absolute value by `c` has
-integral of absolute value at most `c * ν univ`. -/
+/-- Against a nonnegative content, a simple function bounded in absolute value by {lean}`c` has
+integral of absolute value at most {lean}`c * ν univ`. -/
 theorem abs_integralSimple_le (hν : ∀ s, MeasurableSet s → 0 ≤ ν s) {f : SimpleFunc α ℝ}
     {c : ℝ} (h : ∀ x, |f x| ≤ c) : |ν.integralSimple hC hCm f| ≤ c * ν univ := by
   rw [abs_le]
@@ -110,8 +119,8 @@ theorem abs_integralSimple_le (hν : ∀ s, MeasurableSet s → 0 ≤ ν s) {f :
   rw [map_neg] at this
   linarith
 
-/-- If a content vanishes on the measurable `μ`-null sets, the integral of a simple function
-against it depends only on its `μ`-almost everywhere class. -/
+/-- If a content vanishes on the measurable {lean}`μ`-null sets, the integral of a simple function
+against it depends only on its {lean}`μ`-almost everywhere class. -/
 theorem integralSimple_congr_ae {μ : Measure α}
     (hνμ : ∀ s, MeasurableSet s → μ s = 0 → ν s = 0) {f g : SimpleFunc α ℝ} (h : f =ᵐ[μ] g) :
     ν.integralSimple hC hCm f = ν.integralSimple hC hCm g := by

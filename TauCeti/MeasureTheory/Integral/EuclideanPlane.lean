@@ -8,21 +8,26 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Geometry.Euclidean.Circle
 import TauCeti.MeasureTheory.Integral.PolarCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar integration on the Euclidean plane
 
-Polar coordinates on `EuclideanSpace ℝ (Fin 2)`, with the unit vector at the angle `θ` given by
-`TauCeti.circleSphereHomeomorph θ = (cos θ, sin θ)`. These are the polar formulas on `ℂ` of
-`TauCeti.MeasureTheory.Integral.PolarCoord`, read in real orthonormal coordinates.
+Polar coordinates on {lean}`EuclideanSpace ℝ (Fin 2)`, with the unit vector at the angle $`\theta`
+given by {name}`TauCeti.circleSphereHomeomorph`, as $`(\cos\theta, \sin\theta)`. These are the
+polar formulas on
+$`\mathbb{C}` of {module}`TauCeti.MeasureTheory.Integral.PolarCoord`, read in real orthonormal
+coordinates.
 
 ## Main statements
 
-* `TauCeti.integrableOn_smul_comp_smul_circleSphereHomeomorph_iff`: a function on the plane is
-  integrable exactly when its polar pullback, weighted by the radius, is integrable on
-  `(0, ∞) × (-π, π)`.
-* `MeasureTheory.Integrable.integral_eq_integral_circleSphereHomeomorph`: the integral of an
-  integrable function is the iterated integral over the radius and the angle.
+* {forward}`TauCeti.integrableOn_smul_comp_smul_circleSphereHomeomorph_iff`: a function on the plane
+  is integrable exactly when its polar pullback, weighted by the radius, is integrable on
+  $`(0, \infty) \times (-\pi, \pi)`.
+* {forward}`MeasureTheory.Integrable.integral_eq_integral_circleSphereHomeomorph`: the integral of
+  an integrable function is the iterated integral over the radius and the angle.
 -/
 
 public section
@@ -33,7 +38,7 @@ open scoped Real
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {f : EuclideanSpace ℝ (Fin 2) → W}
 
 /-- The polar pullback of a function on the Euclidean plane, weighted by the radius, is integrable
-on `(0, ∞) × (-π, π)` exactly when the function is integrable. -/
+on $`(0, \infty) \times (-\pi, \pi)` exactly when the function is integrable. -/
 theorem TauCeti.integrableOn_smul_comp_smul_circleSphereHomeomorph_iff :
     IntegrableOn (fun p : ℝ × ℝ ↦
         p.1 • f (p.1 • (circleSphereHomeomorph p.2 : EuclideanSpace ℝ (Fin 2))))
@@ -43,8 +48,9 @@ theorem TauCeti.integrableOn_smul_comp_smul_circleSphereHomeomorph_iff :
   rw [← e, ← integrableOn_comp_complexPolarCoord_symm_iff, polarCoord_target]
   simp only [Function.comp_apply, orthonormalBasisOneI_repr_polarCoord_symm]
 
-/-- **Polar integration on the Euclidean plane.** The integral of an integrable function is
-`∫₀^∞ r ∫_{-π}^{π} f(r e(θ)) dθ dr`, with `e(θ) = (cos θ, sin θ)`. -/
+/-- *Polar integration on the Euclidean plane.* The integral of an integrable function is
+$`\int_0^\infty r \int_{-\pi}^{\pi} f(r e(\theta)) \, d\theta \, dr`, with
+$`e(\theta) = (\cos \theta, \sin \theta)`. -/
 theorem MeasureTheory.Integrable.integral_eq_integral_circleSphereHomeomorph
     (hf : Integrable f) :
     ∫ x, f x = ∫ r in Ioi (0 : ℝ), r • ∫ θ in -π..π,

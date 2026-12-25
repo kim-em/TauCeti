@@ -12,57 +12,64 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Tactic.Group
 import TauCeti.Topology.Algebra.Group.Basic
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration along the fibres of a slice
 
-Let `Γ` act on `G` by conjugation through `j : Γ →* G`, and let `X ⊆ C` be a slice for this action
-with stabiliser `H ⊆ Γ` (`TauCeti.IsSlice j H X C`), so that the fibres of
-`(γ, y) ↦ j γ * y * (j γ)⁻¹` from `Γ × X` onto `C` are the `H`-orbits
-`(γ * h, (j h)⁻¹ * y * j h)`. For a function `Ψ` on `Γ × G` with values in a real normed space `E`
-and a measure `μ` on `H`, the *fibre integral* (`TauCeti.fiberIntegral j μ Ψ γ y`) integrates `Ψ`
-over the `H`-orbit of `(γ, y)`.
+Let $`\Gamma` act on $`G` by conjugation through a monoid homomorphism $`j : \Gamma \to G`, and let
+$`X \subseteq C` be a slice for this action with stabiliser $`H \subseteq \Gamma`
+({name}`TauCeti.IsSlice` for $`j`, $`H`, $`X`, $`C`), so that the fibres of
+$`(\gamma, y) \mapsto j(\gamma) \cdot y \cdot j(\gamma)^{-1}` from $`\Gamma \times X` onto $`C` are
+the $`H`-orbits $`(\gamma \cdot h, j(h)^{-1} \cdot y \cdot j(h))`. For a function $`\Psi` on
+$`\Gamma \times G` with values in a real normed space $`E` and a measure $`\mu` on $`H`, the _fibre
+integral_ ({forward_lean}`TauCeti.fiberIntegral j μ Ψ γ y`) integrates $`\Psi` over the $`H`-orbit
+of $`(\gamma, y)`.
 
-When `μ` is left invariant, the fibre integral is constant on `H`-orbits
-(`TauCeti.fiberIntegral_mul_conj`), so on `Γ × X` its value at `(γ, y)` only depends on the point
-`j γ * y * (j γ)⁻¹` of `C` (`TauCeti.IsSlice.fiberIntegral_eq`). For a test function `Ψ` (a locally
-constant function with compact support, `LocallyConstant.compactlySupported`) and continuous `j`,
-the resulting function on `C` is a test function on `C`
-(`TauCeti.IsSlice.existsUnique_eq_fiberIntegral`), hence the restriction of a test function on `G`
-when `G` is Hausdorff, locally compact and totally disconnected
-(`TauCeti.IsSlice.exists_eq_fiberIntegral`). This is the descended test function of
+When $`\mu` is left invariant, the fibre integral is constant on $`H`-orbits
+({forward}`TauCeti.fiberIntegral_mul_conj`), so on $`\Gamma \times X` its value at $`(\gamma, y)`
+only depends on the point $`j(\gamma) \cdot y \cdot j(\gamma)^{-1}` of $`C`
+({forward}`TauCeti.IsSlice.fiberIntegral_eq`). For a test function $`\Psi` (a locally constant
+function with compact support, {name}`LocallyConstant.compactlySupported`) and continuous $`j`, the
+resulting function on $`C` is a test function on $`C`
+({forward}`TauCeti.IsSlice.existsUnique_eq_fiberIntegral`), hence the restriction of a test function
+on $`G` when $`G` is Hausdorff, locally compact and totally disconnected
+({forward}`TauCeti.IsSlice.exists_eq_fiberIntegral`). This is the descended test function of
 Harish-Chandra's descent of invariant distributions to a slice,
-`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral` in
-`TauCeti.RepresentationTheory.Smooth.SliceDescent`.
+{name (scope := "TauCeti.RepresentationTheory.Smooth.SliceDescent")}`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`
+in {module -checked}`TauCeti.RepresentationTheory.Smooth.SliceDescent`.
 
 ## Main definitions
 
-* `TauCeti.fiberIntegral j μ Ψ γ y`: the integral `∫ h, Ψ (γ * h, (j h)⁻¹ * y * j h) ∂μ` over the
-  `H`-orbit of `(γ, y)`.
+* {forward_lean}`TauCeti.fiberIntegral j μ Ψ γ y`: the integral
+  $`\int \Psi(\gamma \cdot h, j(h)^{-1} \cdot y \cdot j(h)) \, d\mu(h)` over the $`H`-orbit of
+  $`(\gamma, y)`.
 
 ## Main results
 
-* `TauCeti.fiberIntegral_add`, `TauCeti.fiberIntegral_smul`, `TauCeti.fiberIntegral_finsetSum`:
-  linearity of the fibre integral.
-* `TauCeti.fiberIntegral_mul_conj`: for left invariant `μ`, the fibre integral is constant on
-  `H`-orbits.
-* `TauCeti.IsSlice.fiberIntegral_eq`: for left invariant `μ`, the fibre integral is constant on the
-  fibres of `(γ, y) ↦ j γ * y * (j γ)⁻¹` over `C`.
-* `TauCeti.integrable_fiberIntegral_integrand`: the integrand of the fibre integral of a test
-  function is integrable.
-* `TauCeti.IsSlice.existsUnique_eq_fiberIntegral`: the fibre integral of a test function on
-  `Γ × G` is a uniquely determined test function on `C`.
-* `TauCeti.IsSlice.exists_eq_fiberIntegral`: the fibre integral of a test function on `Γ × G` is
-  the restriction to `C` of a test function on `G`.
+* {forward}`TauCeti.fiberIntegral_add`, {forward}`TauCeti.fiberIntegral_smul`,
+  {forward}`TauCeti.fiberIntegral_finsetSum`: linearity of the fibre integral.
+* {forward}`TauCeti.fiberIntegral_mul_conj`: for left invariant $`\mu`, the fibre integral is
+  constant on $`H`-orbits.
+* {forward}`TauCeti.IsSlice.fiberIntegral_eq`: for left invariant $`\mu`, the fibre integral is
+  constant on the fibres of $`(\gamma, y) \mapsto j(\gamma) \cdot y \cdot j(\gamma)^{-1}` over $`C`.
+* {forward}`TauCeti.integrable_fiberIntegral_integrand`: the integrand of the fibre integral of a
+  test function is integrable.
+* {forward}`TauCeti.IsSlice.existsUnique_eq_fiberIntegral`: the fibre integral of a test function on
+  $`\Gamma \times G` is a uniquely determined test function on $`C`.
+* {forward}`TauCeti.IsSlice.exists_eq_fiberIntegral`: the fibre integral of a test function on
+  $`\Gamma \times G` is the restriction to $`C` of a test function on $`G`.
 
 ## References
 
-* Harish-Chandra, *Harmonic analysis on reductive p-adic groups*, notes by G. van Dijk, Lecture
+* Harish-Chandra, _Harmonic analysis on reductive p-adic groups_, notes by G. van Dijk, Lecture
   Notes in Mathematics 162, Springer, 1970 (descent of invariant distributions to a slice).
-* The statements adapt the declarations `New.fibreIntegral` and `New.IsSlice.exists_isImage` of the
-  formal proof `[ShortProof]`, grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
-  2026 Anthropic PBC), file `src/Lib/Adelic/TraceFormula/FibreIntegral.lean`. Here the test
-  functions are those of `LocallyConstant.compactlySupported`, and the proofs are written
+* The statements adapt the declaration New.fibreIntegral and the source's lemma on the existence of
+  the descended test function, of the formal proof ShortProof, grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+  2026 Anthropic PBC), file src/Lib/Adelic/TraceFormula/FibreIntegral.lean. Here the test
+  functions are those of {name}`LocallyConstant.compactlySupported`, and the proofs are written
   independently.
 -/
 
@@ -82,19 +89,20 @@ section FiberIntegral
 variable [MeasurableSpace H]
 
 variable (j) in
-/-- The **fibre integral** of `Ψ : Γ × G → E` at `(γ, y)`: the integral
-`∫ h, Ψ (γ * h, (j h)⁻¹ * y * j h) ∂μ` of `Ψ` over the orbit of `(γ, y)` under the action of `H`
-by `h • (γ, y) = (γ * h⁻¹, j h * y * (j h)⁻¹)`. For `y` in a slice and left invariant `μ` it only
-depends on `j γ * y * (j γ)⁻¹` (`TauCeti.IsSlice.fiberIntegral_eq`). -/
+/-- The *fibre integral* of $`\Psi : \Gamma \times G \to E` at $`(\gamma, y)`: the integral
+{lean}`∫ h, Ψ (γ * h, (j h)⁻¹ * y * j h) ∂μ` of {lean}`Ψ` over the orbit of $`(\gamma, y)` under the
+action of {lean}`H` by $`h \cdot (\gamma, y) = (\gamma \cdot h^{-1}, j(h) \cdot y \cdot j(h)^{-1})`.
+For {lean}`y` in a slice and left invariant {lean}`μ` it only depends on {lean}`j γ * y * (j γ)⁻¹`
+({forward}`TauCeti.IsSlice.fiberIntegral_eq`). -/
 def fiberIntegral (μ : Measure H) (Ψ : Γ × G → E) (γ : Γ) (y : G) : E :=
   ∫ h, Ψ (γ * h, (j h)⁻¹ * y * j h) ∂μ
 
-/-- The value of the fibre integral at `(γ, y)` as an integral over `H`. -/
+/-- The value of the fibre integral at $`(\gamma, y)` as an integral over {lean}`H`. -/
 theorem fiberIntegral_apply (μ : Measure H) (Ψ : Γ × G → E) (γ : Γ) (y : G) :
     fiberIntegral j μ Ψ γ y = ∫ h, Ψ (γ * h, (j h)⁻¹ * y * j h) ∂μ :=
   (rfl)
 
-/-- The fibre integral of `0` vanishes. -/
+/-- The fibre integral of $`0` vanishes. -/
 @[simp]
 theorem fiberIntegral_zero (μ : Measure H) (γ : Γ) (y : G) :
     fiberIntegral j μ (0 : Γ × G → E) γ y = 0 := by
@@ -123,13 +131,14 @@ theorem fiberIntegral_finsetSum {ι : Type*} (μ : Measure H) (s : Finset ι) {�
   simp only [fiberIntegral_apply, Finset.sum_apply]
   exact integral_finsetSum s hΨ
 
-/-- Translating `Ψ` on the left in the first variable translates its fibre integral. -/
+/-- Translating {lean}`Ψ` on the left in the first variable translates its fibre integral. -/
 theorem fiberIntegral_comp_mul_left (μ : Measure H) (Ψ : Γ × G → E) (δ γ : Γ) (y : G) :
     fiberIntegral j μ (fun p => Ψ (δ * p.1, p.2)) γ y = fiberIntegral j μ Ψ (δ * γ) y := by
   simp only [fiberIntegral_apply, mul_assoc]
 
-/-- **Orbit invariance of the fibre integral.** For a left invariant measure `μ` on `H`, the fibre
-integral takes the same value at `(γ * k, (j k)⁻¹ * y * j k)` as at `(γ, y)`, for every `k : H`. -/
+/-- *Orbit invariance of the fibre integral.* For a left invariant measure {lean}`μ` on {lean}`H`,
+the fibre integral takes the same value at {lean}`(γ * k, (j k)⁻¹ * y * j k)` as at $`(\gamma, y)`,
+for every $`k : H`. -/
 theorem fiberIntegral_mul_conj [MeasurableMul H] (μ : Measure H) [μ.IsMulLeftInvariant]
     (Ψ : Γ × G → E) (γ : Γ) (y : G) (k : H) :
     fiberIntegral j μ Ψ (γ * k) ((j k)⁻¹ * y * j k) = fiberIntegral j μ Ψ γ y := by
@@ -142,9 +151,9 @@ theorem fiberIntegral_mul_conj [MeasurableMul H] (μ : Measure H) [μ.IsMulLeftI
   simp only [Subgroup.coe_mul, map_mul]
   congr 2 <;> group
 
-/-- **The fibre integral is constant on the fibres over `C`.** For a left invariant measure `μ` on
-`H`, if two points `(γ, y)` and `(γ', y')` of `Γ × X` have the same conjugate
-`j γ * y * (j γ)⁻¹ = j γ' * y' * (j γ')⁻¹`, their fibre integrals agree. -/
+/-- *The fibre integral is constant on the fibres over {lean}`C`.* For a left invariant measure
+{lean}`μ` on {lean}`H`, if two points $`(\gamma, y)` and $`(\gamma', y')` of $`\Gamma \times X` have
+the same conjugate {lean}`j γ * y * (j γ)⁻¹ = j γ' * y' * (j γ')⁻¹`, their fibre integrals agree. -/
 theorem IsSlice.fiberIntegral_eq [TopologicalSpace Γ] [TopologicalSpace G] [MeasurableMul H]
     (hs : IsSlice j H X C) (μ : Measure H) [μ.IsMulLeftInvariant] (Ψ : Γ × G → E) {γ γ' : Γ}
     {y y' : G} (hy : y ∈ X) (hy' : y' ∈ X)
@@ -156,8 +165,8 @@ theorem IsSlice.fiberIntegral_eq [TopologicalSpace Γ] [TopologicalSpace G] [Mea
 
 omit [NormedSpace ℝ E] in
 /-- The integrand of the fibre integral of a test function is integrable over a closed subgroup
-`H`, for continuous `j` and a measure `μ` finite on compact sets: it is continuous with compact
-support. -/
+{lean}`H`, for continuous {lean}`j` and a measure {lean}`μ` finite on compact sets: it is continuous
+with compact support. -/
 theorem integrable_fiberIntegral_integrand [TopologicalSpace Γ] [TopologicalSpace G]
     [IsTopologicalGroup Γ] [IsTopologicalGroup G] [OpensMeasurableSpace H] (hj : Continuous j)
     (hH : IsClosed (H : Set Γ)) (μ : Measure H) [IsFiniteMeasureOnCompacts μ]
@@ -186,8 +195,8 @@ variable [TopologicalSpace Γ] [TopologicalSpace G] [IsTopologicalGroup Γ] [IsT
   [MeasurableSpace H]
 
 omit [NormedSpace ℝ E] [MeasurableSpace H] in
-/-- A test function `Ψ` on `Γ × G` is invariant under left translation of the first variable by
-the conjugates `γ * u * γ⁻¹` of all `u` near `1`. -/
+/-- A test function {lean}`Ψ` on $`\Gamma \times G` is invariant under left translation of the first
+variable by the conjugates $`\gamma \cdot u \cdot \gamma^{-1}` of all $`u` near $`1`. -/
 private theorem eventually_forall_conj_mul_eq (Ψ : compactlySupported R (Γ × G) E) (γ : Γ) :
     ∀ᶠ u in 𝓝 (1 : Γ), ∀ a z, (Ψ : LocallyConstant (Γ × G) E) (γ * u * γ⁻¹ * a, z) =
       (Ψ : LocallyConstant (Γ × G) E) (a, z) := by
@@ -201,8 +210,9 @@ private theorem eventually_forall_conj_mul_eq (Ψ : compactlySupported R (Γ × 
   simpa using hu (a, z)
 
 omit [NormedSpace ℝ E] [MeasurableSpace H] [IsTopologicalGroup Γ] in
-/-- A test function `Ψ` on `Γ × G` is invariant under right translation of the second variable by
-the conjugates `(j l)⁻¹ * w * j l` of all `w` near `1`, uniformly for `l` in a compact set. -/
+/-- A test function {lean}`Ψ` on $`\Gamma \times G` is invariant under right translation of the
+second variable by the conjugates $`j(l)^{-1} \cdot w \cdot j(l)` of all $`w` near $`1`, uniformly
+for $`l` in a compact set. -/
 private theorem eventually_forall_mul_conj_eq (hj : Continuous j)
     (Ψ : compactlySupported R (Γ × G) E) {K : Set Γ} (hK : IsCompact K) :
     ∀ᶠ w in 𝓝 (1 : G), ∀ l ∈ K, ∀ a z,
@@ -220,10 +230,11 @@ private theorem eventually_forall_mul_conj_eq (hj : Continuous j)
   simpa using hWV _ ⟨j l, ⟨l, hl, rfl⟩, rfl⟩ w hw (a, z)
 
 omit [IsTopologicalGroup Γ] [IsTopologicalGroup G] in
-/-- The fibre integrals of `Ψ` at `(γ * u, x)` and at `(γ, y)` agree when `Ψ` is invariant under
-left translation of the first variable by `γ * u * γ⁻¹`, and under right translation of the second
-variable by the conjugates of `y⁻¹ * x` by `j l` for `l ∈ γ⁻¹ Q`, where `Q` is the projection of the
-support of `Ψ` to `Γ`. -/
+/-- The fibre integrals of {lean}`Ψ` at $`(\gamma \cdot u, x)` and at $`(\gamma, y)` agree when
+{lean}`Ψ` is invariant under left translation of the first variable by
+$`\gamma \cdot u \cdot \gamma^{-1}`, and under right translation of the second variable by the
+conjugates of $`y^{-1} \cdot x` by $`j(l)` for $`l \in \gamma^{-1} Q`, where $`Q` is the projection
+of the support of {lean}`Ψ` to {lean}`Γ`. -/
 private theorem fiberIntegral_mul_eq (μ : Measure H) (Ψ : compactlySupported R (Γ × G) E)
     {γ u : Γ} {x y : G}
     (hu : ∀ a z, (Ψ : LocallyConstant (Γ × G) E) (γ * u * γ⁻¹ * a, z) =
@@ -250,8 +261,8 @@ private theorem fiberIntegral_mul_eq (μ : Measure H) (Ψ : compactlySupported R
       exact hh ⟨(γ * h, z), hz, rfl⟩
     rw [h0, h0]
 
-/-- Near a point `j γ * y * (j γ)⁻¹` of `C` with `y ∈ X`, every point of `C` is a conjugate of a
-point of `X` whose fibre integral equals that of `(γ, y)`. -/
+/-- Near a point {lean}`j γ * y * (j γ)⁻¹` of {lean}`C` with $`y \in X`, every point of {lean}`C` is
+a conjugate of a point of {lean}`X` whose fibre integral equals that of $`(\gamma, y)`. -/
 private theorem IsSlice.eventually_exists_fiberIntegral_eq (hs : IsSlice j H X C)
     (hj : Continuous j) (μ : Measure H) (Ψ : compactlySupported R (Γ × G) E) (γ : Γ) {y : G}
     (hy : y ∈ X) :
@@ -289,10 +300,12 @@ private theorem IsSlice.eventually_exists_fiberIntegral_eq (hs : IsSlice j H X C
   filter_upwards [ht.eventually hy'] with c hc
   simpa [mul_assoc] using hc
 
-/-- **The fibre integral of a test function is a test function on `C`.** For a slice `X ⊆ C` for
-the conjugation action through a continuous homomorphism `j`, a left invariant measure `μ` on `H`
-and a test function `Ψ` on `Γ × G`, there is exactly one test function `F` on `C` whose value at
-`j γ * y * (j γ)⁻¹` is the fibre integral of `Ψ` at `(γ, y)`, for all `γ` and all `y ∈ X`. -/
+/-- *The fibre integral of a test function is a test function on {lean}`C`.* For a slice
+$`X \subseteq C` for the conjugation action through a continuous homomorphism {lean}`j`, a left
+invariant measure {lean}`μ` on {lean}`H` and a test function {lean}`Ψ` on $`\Gamma \times G`, there
+is exactly one test function $`F` on {lean}`C` whose value at
+$`j(\gamma) \cdot y \cdot j(\gamma)^{-1}` is the fibre integral of {lean}`Ψ` at $`(\gamma, y)`, for
+all $`\gamma` and all $`y \in X`. -/
 theorem IsSlice.existsUnique_eq_fiberIntegral [MeasurableMul H]
     (hs : IsSlice j H X C) (hj : Continuous j) (μ : Measure H) [μ.IsMulLeftInvariant]
     (Ψ : compactlySupported R (Γ × G) E) :
@@ -337,12 +350,13 @@ theorem IsSlice.existsUnique_eq_fiberIntegral [MeasurableMul H]
   obtain ⟨γ, y, hy, rfl⟩ := (hs.mem_iff c).1 hc
   exact (hF' γ y hy).trans (hF _ γ y hy rfl).symm
 
-/-- **The fibre integral of a test function is the restriction of a test function.** For a slice
-`X ⊆ C` in a Hausdorff, locally compact, totally disconnected group `G`, for the conjugation action
-through a continuous homomorphism `j`, a left invariant measure `μ` on `H` and a test function `Ψ`
-on `Γ × G`, there is a test function `f` on `G` with `f (j γ * y * (j γ)⁻¹)` equal to the fibre
-integral of `Ψ` at `(γ, y)` for all `γ` and all `y ∈ X`. Its restriction to `C` is the test
-function of `TauCeti.IsSlice.existsUnique_eq_fiberIntegral`. -/
+/-- *The fibre integral of a test function is the restriction of a test function.* For a slice
+$`X \subseteq C` in a Hausdorff, locally compact, totally disconnected group {lean}`G`, for the
+conjugation action through a continuous homomorphism {lean}`j`, a left invariant measure {lean}`μ`
+on {lean}`H` and a test function {lean}`Ψ` on $`\Gamma \times G`, there is a test function $`f` on
+{lean}`G` with $`f(j(\gamma) \cdot y \cdot j(\gamma)^{-1})` equal to the fibre integral of {lean}`Ψ`
+at $`(\gamma, y)` for all $`\gamma` and all $`y \in X`. Its restriction to {lean}`C` is the test
+function of {name}`TauCeti.IsSlice.existsUnique_eq_fiberIntegral`. -/
 theorem IsSlice.exists_eq_fiberIntegral [T2Space G] [WeaklyLocallyCompactSpace G]
     [TotallyDisconnectedSpace G] [MeasurableMul H] (hs : IsSlice j H X C) (hj : Continuous j)
     (μ : Measure H) [μ.IsMulLeftInvariant] (Ψ : compactlySupported R (Γ × G) E) :

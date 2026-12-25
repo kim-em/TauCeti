@@ -11,6 +11,8 @@ import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # Bochner integration of multilinear maps on product measures
 
@@ -19,10 +21,12 @@ Its integral over the product measure is the map applied to the individual integ
 scalar product integration, this applies to arbitrary multilinear tests of local vector-valued
 integrals. For example, it combines the local Bessel averages into a single integral when pairing
 their tensor product with a linear form. This application is in
-`New.Filling.Fits.exists_dotProduct_besselFn_eq_integral` in
-`New/Spanning/Unfolding/SeriesPeriod.lean` of [lsernau/grh-lean][short-proof].
+the external project's lemma on expressing the dot product of Bessel functions as an integral in
+[New/Spanning/Unfolding/SeriesPeriod.lean][SeriesPeriod] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/SeriesPeriod.lean
+
+[SeriesPeriod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/SeriesPeriod.lean
 -/
 
 public section
@@ -54,7 +58,7 @@ theorem integrable_pi [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F]
 
 variable [RCLike 𝕜] [NormedSpace 𝕜 F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- The product integral formula with coordinates indexed by `Fin n`. -/
+/-- The product integral formula with coordinates indexed by {lean}`Fin n`. -/
 private theorem integral_pi_fin {n : ℕ} {X E : Fin n → Type*}
     [∀ i, MeasurableSpace (X i)] [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)]
     [∀ i, NormedSpace ℝ (E i)] [∀ i, CompleteSpace (E i)] (L : ContinuousMultilinearMap 𝕜 E F)
@@ -89,7 +93,7 @@ private theorem integral_pi_fin {n : ℕ} {X E : Fin n → Type*}
         (ih (L.curryLeft (∫ t, f 0 t ∂μ 0)) (fun i ↦ hf i.succ)).trans (curryLeft_apply ..)
       _ = _ := congrArg L (funext fun i ↦ Fin.cases (Fin.cons_zero ..) (fun j ↦ Fin.cons_succ ..) i)
 
-/-- **Multilinear Fubini formula.** The product integral of a continuous multilinear map applied
+/-- *Multilinear Fubini formula.* The product integral of a continuous multilinear map applied
 to integrable functions in separate coordinates is that map applied to the individual Bochner
 integrals. In particular there is no finite-dimensionality restriction on the vector spaces. -/
 theorem integral_pi {ι : Type*} [Fintype ι] {X E : ι → Type*}

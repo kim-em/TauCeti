@@ -7,19 +7,24 @@ module
 
 public import Mathlib.MeasureTheory.Group.IntegralConvolution
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of convolutions
 
-`MeasureTheory.Measure.integrable_id_conv_iff` states that the convolution of two nonzero finite
-measures has a finite first moment exactly when both factors do. This allows an independent
+{forward}`MeasureTheory.Measure.integrable_id_conv_iff` states that the convolution of two nonzero
+finite measures has a finite first moment exactly when both factors do. This allows an independent
 summand with an infinite first moment to be detected from the law of the sum, without a moment
-assumption on the other summand. More generally, `MeasureTheory.Measure.memLp_id_conv` says that
-the convolution of two finite measures with finite `p`-th moments has a finite `p`-th moment: the
-law of a sum of independent variables in `Lᵖ` is again in `Lᵖ`. For probability measures on a
-real inner product space with finite second moments, `MeasureTheory.Measure.integral_norm_sq_conv`
-computes the second moment of the convolution: `E‖X + Y‖² = E‖X‖² + 2 ⟪E X, E Y⟫ + E‖Y‖²` for
-independent `X` and `Y`.
+assumption on the other summand. More generally, {forward}`MeasureTheory.Measure.memLp_id_conv` says
+that the convolution of two finite measures with finite $`p`-th moments has a finite $`p`-th moment:
+the law of a sum of independent variables in $`L^p` is again in $`L^p`. For probability measures on
+a real inner product space with finite second moments,
+{forward}`MeasureTheory.Measure.integral_norm_sq_conv` computes the second moment of the
+convolution:
+$`\mathbb{E}\|X + Y\|^2 = \mathbb{E}\|X\|^2 + 2 \langle \mathbb{E} X, \mathbb{E} Y \rangle + \mathbb{E}\|Y\|^2`
+for independent $`X` and $`Y`.
 -/
 
 public section
@@ -47,7 +52,8 @@ theorem integrable_id_conv_iff {E : Type*} [NormedAddCommGroup E] [MeasurableSpa
   · rintro ⟨hμ, hν⟩
     exact (hμ.comp_fst ν).add (hν.comp_snd μ)
 
-/-- A convolution of finite measures with finite `p`-th moments has a finite `p`-th moment. -/
+/-- A convolution of finite measures with finite {lean}`p`-th moments has a finite {lean}`p`-th
+moment. -/
 theorem memLp_id_conv {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     [SecondCountableTopology E] {p : ENNReal} {μ ν : Measure E} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] (hμ : MemLp id p μ) (hν : MemLp id p ν) : MemLp id p (μ ∗ ν) := by
@@ -55,7 +61,8 @@ theorem memLp_id_conv {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [Bo
   exact (hμ.comp_fst ν).add (hν.comp_snd μ)
 
 /-- The second moment of a convolution of probability measures with finite second moments:
-`E‖X + Y‖² = E‖X‖² + 2 ⟪E X, E Y⟫ + E‖Y‖²` for independent `X ∼ μ` and `Y ∼ ν`. -/
+$`\mathbb{E}\|X + Y\|^2 = \mathbb{E}\|X\|^2 + 2 \langle \mathbb{E} X, \mathbb{E} Y \rangle + \mathbb{E}\|Y\|^2`
+for independent $`X \sim \mu` and $`Y \sim \nu`. -/
 theorem integral_norm_sq_conv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     {μ ν : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]

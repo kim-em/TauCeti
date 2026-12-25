@@ -9,46 +9,56 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.MeasureTheory.Group.Lattice
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Shear
 public import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measure and the integer lattice of the real Heisenberg group
 
-The real Heisenberg group `H(ℝ)` (`TauCeti.HeisenbergGroup ℝ`), the group of real upper
-unitriangular `3 × 3` matrices with product
-`(x, y, z) * (x', y', z') = (x + x', y + y', z + z' + x y')`, carries Lebesgue measure in its
-coordinates `(x, y, z)`. Left and right multiplications are affine maps of `ℝ³` whose linear parts
-are shears (`TauCeti.measurePreserving_prod3_add_shear_fst`,
-`TauCeti.measurePreserving_prod3_add_shear_snd`), so this measure is a left and right invariant
-Haar measure: `H(ℝ)` is unimodular.
+The real Heisenberg group $`H(\mathbb{R})` ({lean}`TauCeti.HeisenbergGroup ℝ`), the group of real
+upper unitriangular $`3 \times 3` matrices with product
+$`(x, y, z) \cdot (x', y', z') = (x + x', y + y', z + z' + x(y'))`, carries Lebesgue measure in its
+coordinates $`(x, y, z)`. Left and right multiplications are affine maps of $`\mathbb{R}^3` whose
+linear parts are shears ({name}`TauCeti.measurePreserving_prod3_add_shear_fst`,
+{name}`TauCeti.measurePreserving_prod3_add_shear_snd`), so this measure is a left and right
+invariant Haar measure: $`H(\mathbb{R})` is unimodular.
 
-The integer Heisenberg group `H(ℤ)`, the image of `TauCeti.HeisenbergGroup.map` for the cast
-`ℤ → ℝ`, is a uniform lattice of covolume one. The half-open unit cube `[0, 1)³` is a fundamental
-domain for its right action `g ↦ g γ`: for `g = (x, y, z)` the translate `g (a, b, c)` is
-`(x + a, y + b, z + c + x b)`, so `a = -⌊x⌋`, `b = -⌊y⌋` and `c = -⌊z + x b⌋` are forced. Weil's
-formula for this lattice is the explicit unfolding
-`∫_{H(ℝ)} f = ∫_{[0,1)³} ∑_{(a, b, c) ∈ ℤ³} f(x + a, y + b, z + c + x b) dx dy dz`.
+The integer Heisenberg group $`H(\mathbb{Z})`, the image of {name}`TauCeti.HeisenbergGroup.map` for
+the cast $`\mathbb{Z} \to \mathbb{R}`, is a uniform lattice of covolume one. The half-open unit cube
+$`[0, 1)^3` is a fundamental domain for its right action $`g \mapsto g \gamma`: for $`g = (x, y, z)`
+the translate $`g(a, b, c)` is $`(x + a, y + b, z + c + x b)`, so $`a = -\lfloor x\rfloor`,
+$`b = -\lfloor y\rfloor` and $`c = -\lfloor z + x b\rfloor` are forced. Weil's formula for this
+lattice is the explicit unfolding
+$`\int_{H(\mathbb{R})} f = \int_{[0,1)^3} \sum_{(a, b, c) \in \mathbb{Z}^3} f(x + a, y + b, z + c + x b) dx dy dz`.
 
 This is the basic example of a uniform lattice in a non-abelian nilpotent Lie group.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergGroup.instMeasurableSpace`, `instBorelSpace`: the Borel measurable
-  structure of the topology on `HeisenbergGroup R`.
-* `TauCeti.HeisenbergGroup.instMeasureSpace`: Lebesgue measure on `H(ℝ)` in coordinates.
-* `TauCeti.HeisenbergGroup.unitCube`, `closedUnitCube`: the half-open unit cube `[0, 1)³` and the
-  closed unit cube `[0, 1]³` in coordinates.
+* {forward}`TauCeti.HeisenbergGroup.instMeasurableSpace`,
+  {forward (full := TauCeti.HeisenbergGroup.instBorelSpace)}`instBorelSpace`: the Borel measurable
+  structure of the topology on {forward_lean (ns := TauCeti.HeisenbergGroup)}`HeisenbergGroup R`.
+* {forward}`TauCeti.HeisenbergGroup.instMeasureSpace`: Lebesgue measure on $`H(\mathbb{R})` in
+  coordinates.
+* {forward}`TauCeti.HeisenbergGroup.unitCube`,
+  {forward (full := TauCeti.HeisenbergGroup.closedUnitCube)}`closedUnitCube`: the half-open unit
+  cube $`[0, 1)^3` and the closed unit cube $`[0, 1]^3` in coordinates.
 
 ## Main results
 
-* `TauCeti.HeisenbergGroup.measurePreserving_homeomorphProd`: the coordinates identify the
-  measure with Lebesgue measure on `ℝ × ℝ × ℝ`.
-* `TauCeti.HeisenbergGroup.instIsHaarMeasure`, `instIsMulRightInvariant`: Lebesgue measure is a
-  left and right invariant Haar measure.
-* `TauCeti.HeisenbergGroup.isFundamentalDomain_unitCube`: the unit cube is a fundamental domain
-  for the right action of `H(ℤ)`.
-* `TauCeti.HeisenbergGroup.covolume_intLattice`: `H(ℤ)` has covolume one.
-* `TauCeti.HeisenbergGroup.isUniformLattice_intLattice`: `H(ℤ)` is a uniform lattice.
-* `TauCeti.HeisenbergGroup.lintegral_eq_setLIntegral_unitCube_tsum`: Weil's formula for `H(ℤ)`.
+* {forward}`TauCeti.HeisenbergGroup.measurePreserving_homeomorphProd`: the coordinates identify the
+  measure with Lebesgue measure on $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}`.
+* {forward}`TauCeti.HeisenbergGroup.instIsHaarMeasure`,
+  {forward (full := TauCeti.HeisenbergGroup.instIsMulRightInvariant)}`instIsMulRightInvariant`:
+  Lebesgue measure is a left and right invariant Haar measure.
+* {forward}`TauCeti.HeisenbergGroup.isFundamentalDomain_unitCube`: the unit cube is a fundamental
+  domain for the right action of $`H(\mathbb{Z})`.
+* {forward}`TauCeti.HeisenbergGroup.covolume_intLattice`: $`H(\mathbb{Z})` has covolume one.
+* {forward}`TauCeti.HeisenbergGroup.isUniformLattice_intLattice`: $`H(\mathbb{Z})` is a uniform
+  lattice.
+* {forward}`TauCeti.HeisenbergGroup.lintegral_eq_setLIntegral_unitCube_tsum`: Weil's formula for
+  $`H(\mathbb{Z})`.
 -/
 
 public section
@@ -65,7 +75,7 @@ section Measurable
 
 variable {R : Type*} [TopologicalSpace R]
 
-/-- The measurable structure on the Heisenberg group over a topological space `R`: the Borel
+/-- The measurable structure on the Heisenberg group over a topological space {lean}`R`: the Borel
 structure of its topology. -/
 instance instMeasurableSpace : MeasurableSpace (HeisenbergGroup R) :=
   borel _
@@ -75,7 +85,7 @@ instance instBorelSpace : BorelSpace (HeisenbergGroup R) :=
   ⟨rfl⟩
 
 /-- Over a second countable Borel space, the coordinate homeomorphism
-`HeisenbergGroup R ≃ R × R × R` is a measurable equivalence. -/
+{lean}`HeisenbergGroup R ≃ R × R × R` is a measurable equivalence. -/
 def measurableEquivProd [MeasurableSpace R] [BorelSpace R] [SecondCountableTopology R] :
     HeisenbergGroup R ≃ᵐ R × R × R :=
   homeomorphProd.toMeasurableEquiv
@@ -100,29 +110,31 @@ theorem measurableEquivProd_symm_apply [MeasurableSpace R] [BorelSpace R]
 
 end Measurable
 
-/-- **Lebesgue measure** on the real Heisenberg group: the push-forward of Lebesgue measure on
-`ℝ × ℝ × ℝ` along the inverse of the coordinate map. -/
+/-- *Lebesgue measure* on the real Heisenberg group: the push-forward of Lebesgue measure on
+$`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` along the inverse of the coordinate map. -/
 noncomputable instance instMeasureSpace : MeasureSpace (HeisenbergGroup ℝ) :=
   ⟨Measure.map measurableEquivProd.symm volume⟩
 
-/-- The measure on `H(ℝ)` is the image of Lebesgue measure on `ℝ × ℝ × ℝ`. -/
+/-- The measure on $`H(\mathbb{R})` is the image of Lebesgue measure on
+$`\mathbb{R} \times \mathbb{R} \times \mathbb{R}`. -/
 theorem volume_eq : (volume : Measure (HeisenbergGroup ℝ)) =
     Measure.map measurableEquivProd.symm volume :=
   (rfl)
 
-/-- The coordinates `(x, y, z)` identify the measure on `H(ℝ)` with Lebesgue measure. -/
+/-- The coordinates $`(x, y, z)` identify the measure on $`H(\mathbb{R})` with Lebesgue measure. -/
 theorem measurePreserving_measurableEquivProd :
     MeasurePreserving (measurableEquivProd : HeisenbergGroup ℝ ≃ᵐ ℝ × ℝ × ℝ) volume volume := by
   refine ⟨measurableEquivProd.measurable, ?_⟩
   rw [volume_eq, Measure.map_map measurableEquivProd.measurable
     measurableEquivProd.symm.measurable, MeasurableEquiv.self_comp_symm, Measure.map_id]
 
-/-- The coordinate homeomorphism identifies the measure on `H(ℝ)` with Lebesgue measure. -/
+/-- The coordinate homeomorphism identifies the measure on $`H(\mathbb{R})` with Lebesgue measure.
+-/
 theorem measurePreserving_homeomorphProd :
     MeasurePreserving (homeomorphProd : HeisenbergGroup ℝ ≃ₜ ℝ × ℝ × ℝ) volume volume :=
   coe_measurableEquivProd (R := ℝ) ▸ measurePreserving_measurableEquivProd
 
-/-- Left multiplication preserves Lebesgue measure on `H(ℝ)`. -/
+/-- Left multiplication preserves Lebesgue measure on $`H(\mathbb{R})`. -/
 instance instIsMulLeftInvariant : (volume : Measure (HeisenbergGroup ℝ)).IsMulLeftInvariant := by
   refine ⟨fun g ↦ ?_⟩
   have h := (measurePreserving_measurableEquivProd.symm _).comp
@@ -132,7 +144,7 @@ instance instIsMulLeftInvariant : (volume : Measure (HeisenbergGroup ℝ)).IsMul
   congr 1
   ext a <;> simp [add_comm]
 
-/-- Right multiplication preserves Lebesgue measure on `H(ℝ)`: the Heisenberg group is
+/-- Right multiplication preserves Lebesgue measure on $`H(\mathbb{R})`: the Heisenberg group is
 unimodular. -/
 instance instIsMulRightInvariant :
     (volume : Measure (HeisenbergGroup ℝ)).IsMulRightInvariant := by
@@ -144,7 +156,7 @@ instance instIsMulRightInvariant :
   congr 1
   ext a <;> simp [mul_comm]
 
-/-- The half-open unit cube `[0, 1)³` in the coordinates of `H(ℝ)`. -/
+/-- The half-open unit cube $`[0, 1)^3` in the coordinates of $`H(\mathbb{R})`. -/
 def unitCube : Set (HeisenbergGroup ℝ) :=
   homeomorphProd ⁻¹' (Ico 0 1 ×ˢ Ico 0 1 ×ˢ Ico 0 1)
 
@@ -154,7 +166,7 @@ theorem mem_unitCube {g : HeisenbergGroup ℝ} :
     g ∈ unitCube ↔ g.x ∈ Ico 0 1 ∧ g.y ∈ Ico 0 1 ∧ g.z ∈ Ico 0 1 := by
   simp [unitCube]
 
-/-- The closed unit cube `[0, 1]³` in the coordinates of `H(ℝ)`. -/
+/-- The closed unit cube $`[0, 1]^3` in the coordinates of $`H(\mathbb{R})`. -/
 def closedUnitCube : Set (HeisenbergGroup ℝ) :=
   homeomorphProd ⁻¹' (Icc 0 1 ×ˢ Icc 0 1 ×ˢ Icc 0 1)
 
@@ -172,7 +184,8 @@ theorem isCompact_closedUnitCube : IsCompact closedUnitCube :=
 theorem unitCube_subset_closedUnitCube : unitCube ⊆ closedUnitCube := fun _ hg ↦
   ⟨Ico_subset_Icc_self hg.1, Ico_subset_Icc_self hg.2.1, Ico_subset_Icc_self hg.2.2⟩
 
-/-- The measure of a coordinate box in `H(ℝ)` is the product of the lengths of its sides. -/
+/-- The measure of a coordinate box in $`H(\mathbb{R})` is the product of the lengths of its sides.
+-/
 theorem volume_preimage_homeomorphProd_prod (s t u : Set ℝ) :
     volume (homeomorphProd ⁻¹' (s ×ˢ t ×ˢ u) : Set (HeisenbergGroup ℝ)) =
       volume s * volume t * volume u := by
@@ -183,7 +196,7 @@ theorem volume_preimage_homeomorphProd_prod (s t u : Set ℝ) :
 theorem volume_unitCube : volume unitCube = 1 := by
   simp [unitCube, volume_preimage_homeomorphProd_prod]
 
-/-- Lebesgue measure is a Haar measure on `H(ℝ)`. -/
+/-- Lebesgue measure is a Haar measure on $`H(\mathbb{R})`. -/
 instance instIsHaarMeasure : (volume : Measure (HeisenbergGroup ℝ)).IsHaarMeasure := by
   refine Measure.isHaarMeasure_of_isCompact_nonempty_interior volume closedUnitCube
     isCompact_closedUnitCube ?_ ?_ ?_
@@ -199,8 +212,9 @@ theorem measurableSet_unitCube : MeasurableSet unitCube :=
   homeomorphProd.continuous.measurable
     (measurableSet_Ico.prod (measurableSet_Ico.prod measurableSet_Ico))
 
-/-- The translate of `g` by an integer point `(a, b, c)` lies in the unit cube exactly when `a`,
-`b` and `c` cancel the integer parts of `x`, `y` and `z + x b`. -/
+/-- The translate of {lean}`g` by an integer point $`(a, b, c)` lies in the unit cube exactly when
+{lean}`a`, {lean}`b` and {lean}`c` cancel the integer parts of {name}`x`, {name}`y` and $`z + x b`.
+-/
 theorem mul_intCast_mem_unitCube_iff {g : HeisenbergGroup ℝ} {a b c : ℤ} :
     g * ⟨a, b, c⟩ ∈ unitCube ↔ ⌊g.x⌋ + a = 0 ∧ ⌊g.y⌋ + b = 0 ∧ ⌊g.z + g.x * b⌋ + c = 0 := by
   -- the translate of `g` by `(a, b, c)` is `(x + a, y + b, z + c + x b)`
@@ -208,14 +222,15 @@ theorem mul_intCast_mem_unitCube_iff {g : HeisenbergGroup ℝ} {a b c : ℤ} :
   rw [add_right_comm g.z]
   simp only [Int.floor_add_intCast]
 
-/-- Every coset `g H(ℤ)` meets the unit cube. -/
+/-- Every coset $`g H(\mathbb{Z})` meets the unit cube. -/
 theorem exists_mul_mem_unitCube (g : HeisenbergGroup ℝ) :
     ∃ γ ∈ intLattice, g * γ ∈ unitCube :=
   ⟨⟨((-⌊g.x⌋ : ℤ) : ℝ), ((-⌊g.y⌋ : ℤ) : ℝ), ((-⌊g.z + g.x * ((-⌊g.y⌋ : ℤ) : ℝ)⌋ : ℤ) : ℝ)⟩,
     mem_intLattice.mpr ⟨_, _, _, rfl⟩,
     mul_intCast_mem_unitCube_iff.mpr ⟨add_neg_cancel _, add_neg_cancel _, add_neg_cancel _⟩⟩
 
-/-- The half-open unit cube is a fundamental domain for the right action of `H(ℤ)` on `H(ℝ)`. -/
+/-- The half-open unit cube is a fundamental domain for the right action of $`H(\mathbb{Z})` on
+$`H(\mathbb{R})`. -/
 theorem isFundamentalDomain_unitCube :
     IsFundamentalDomain intLattice.op unitCube (volume : Measure (HeisenbergGroup ℝ)) := by
   refine .mk' measurableSet_unitCube.nullMeasurableSet fun g ↦ ?_
@@ -234,13 +249,13 @@ theorem isFundamentalDomain_unitCube :
   rintro ⟨δ, hδ⟩ hδmem
   exact Subtype.ext (MulOpposite.unop_injective (key _ (Subgroup.mem_op.mp hδ) hδmem))
 
-/-- The integer Heisenberg group has covolume one in `H(ℝ)`. -/
+/-- The integer Heisenberg group has covolume one in $`H(\mathbb{R})`. -/
 theorem covolume_intLattice :
     covolume intLattice.op (HeisenbergGroup ℝ) volume = 1 := by
   rw [isFundamentalDomain_unitCube.covolume_eq_volume, volume_unitCube]
 
-/-- The integer Heisenberg group is a uniform lattice in `H(ℝ)`: the closed unit cube is a
-compact set whose right `H(ℤ)`-translates cover `H(ℝ)`. -/
+/-- The integer Heisenberg group is a uniform lattice in $`H(\mathbb{R})`: the closed unit cube is a
+compact set whose right $`H(\mathbb{Z})`-translates cover $`H(\mathbb{R})`. -/
 theorem isUniformLattice_intLattice :
     intLattice.IsUniformLattice (volume : Measure (HeisenbergGroup ℝ)) := by
   refine ⟨⟨inferInstance, inferInstance, inferInstance, unitCube, isFundamentalDomain_unitCube,
@@ -249,8 +264,9 @@ theorem isUniformLattice_intLattice :
   obtain ⟨γ, hγ, hmem⟩ := exists_mul_mem_unitCube g
   exact ⟨g * γ, unitCube_subset_closedUnitCube hmem, γ⁻¹, Subgroup.inv_mem _ hγ, by group⟩
 
-/-- **Weil's formula** for the integer Heisenberg lattice: for measurable `f ≥ 0`,
-`∫_{H(ℝ)} f = ∫_{[0,1)³} ∑_{(a, b, c) ∈ ℤ³} f(x + a, y + b, z + c + x b)`. -/
+/-- *Weil's formula* for the integer Heisenberg lattice: for measurable $`f \ge 0`,
+$`\int_{H(\mathbb{R})} f = \int_{[0,1)^3} \sum_{(a, b, c) \in \mathbb{Z}^3} f(x + a, y + b, z + c + x b)`.
+-/
 theorem lintegral_eq_setLIntegral_unitCube_tsum {f : HeisenbergGroup ℝ → ℝ≥0∞}
     (hf : Measurable f) :
     ∫⁻ g, f g = ∫⁻ g in unitCube, ∑' n : HeisenbergGroup ℤ, f (g * map (Int.castRingHom ℝ) n) := by

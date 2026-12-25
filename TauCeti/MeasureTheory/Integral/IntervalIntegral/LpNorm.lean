@@ -8,22 +8,26 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 import TauCeti.Analysis.Convolution.Young
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` bounds for interval integrals
+# $`L^p` bounds for interval integrals
 
-Two `Lᵖ` bounds for functions defined by oriented interval integrals, the form in which time
+Two $`L^p` bounds for functions defined by oriented interval integrals, the form in which time
 integrals appear in Duhamel formulas and spatial averages appear in d'Alembert's formula.
 
-* `TauCeti.eLpNorm_intervalIntegral_le_lintegral_eLpNorm`: Minkowski's integral inequality
-  (`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`) for interval integrals. For `1 ≤ p ≤ ∞`, the
-  `Lᵖ` seminorm of `x ↦ ∫_a^b F(x, s) ds` is at most `∫_{Ι a b} ‖F(·, s)‖_p ds`, whatever the
-  order of `a` and `b`.
-* `TauCeti.eLpNorm_intervalIntegral_sub_add_le`: the integral of `g` over the window
-  `[x - τ, x + τ]` has `Lᵖ` norm at most `2 |τ| ‖g‖_p` on the real line, for every `1 ≤ p ≤ ∞`,
-  by Young's inequality (`MeasureTheory.eLpNorm_lintegral_convolution_le`) for the convolution
-  of `g` with the indicator of the window. It is the `Lᵖ` bound behind `D⁻¹ sin(τD)` in
-  d'Alembert's formula.
+* {forward}`TauCeti.eLpNorm_intervalIntegral_le_lintegral_eLpNorm`: Minkowski's integral inequality
+  ({name}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`) for interval integrals. For
+  $`1 \le p \le \infty`, the $`L^p` seminorm of $`x \mapsto \int_a^b F(x, s) ds` is at most
+  $`\int_{\mathrm{I}(a, b)} \|F(\cdot, s)\|_p \, ds`, whatever the order of $`a` and $`b`.
+* {forward}`TauCeti.eLpNorm_intervalIntegral_sub_add_le`: the integral of $`g` over the window
+  $`[x - \tau, x + \tau]` has $`L^p` norm at most $`2 |\tau| \|g\|_p` on the real line, for every
+  $`1 \le p \le \infty`, by Young's inequality
+  ({name}`MeasureTheory.eLpNorm_lintegral_convolution_le`) for the convolution of $`g` with the
+  indicator of the window. It is the $`L^p` bound behind $`D^{-1} \sin(\tau D)` in d'Alembert's
+  formula.
 -/
 
 public section
@@ -35,9 +39,9 @@ open scoped ENNReal Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Minkowski's integral inequality for interval integrals.** For `1 ≤ p ≤ ∞`, the `Lᵖ(μ)`
-seminorm of `x ↦ ∫_a^b F(x, s) ds` is at most the integral over the unordered interval `Ι a b` of
-the `Lᵖ(μ)` seminorms of the functions `x ↦ F(x, s)`. -/
+/-- *Minkowski's integral inequality for interval integrals.* For $`1 \le p \le \infty`, the
+$`L^p(\mu)` seminorm of $`x \mapsto \int_a^b F(x, s) ds` is at most the integral over the unordered
+interval {lean}`Ι a b` of the $`L^p(\mu)` seminorms of the functions $`x \mapsto F(x, s)`. -/
 theorem eLpNorm_intervalIntegral_le_lintegral_eLpNorm {α : Type*} [MeasurableSpace α]
     [TopologicalSpace α] {μ : Measure α} [μ.IsOpenPosMeasure] [SFinite μ] {F : α → ℝ → E}
     {a b : ℝ} (hF : AEStronglyMeasurable (uncurry F) (μ.prod (volume.restrict (Ι a b))))
@@ -50,9 +54,9 @@ theorem eLpNorm_intervalIntegral_le_lintegral_eLpNorm {α : Type*} [MeasurableSp
     _ = eLpNorm (fun x ↦ ∫ s in Ι a b, F x s) p μ := by split_ifs <;> simp
     _ ≤ _ := eLpNorm_integral_le_lintegral_eLpNorm hF hc hp
 
-/-- **The `Lᵖ` bound for integrals over a moving window.** For `1 ≤ p ≤ ∞` and every `τ`, the
-function `x ↦ ∫_{x - τ}^{x + τ} g` on the real line has `Lᵖ` norm at most `2 |τ| ‖g‖_p`. The
-constant is the length of the window. -/
+/-- *The $`L^p` bound for integrals over a moving window.* For $`1 \le p \le \infty` and every
+{lean}`τ`, the function $`x \mapsto \int_{x - \tau}^{x + \tau} g` on the real line has $`L^p` norm
+at most $`2 |\tau| \|g\|_p`. The constant is the length of the window. -/
 theorem eLpNorm_intervalIntegral_sub_add_le {g : ℝ → E} (hg : AEStronglyMeasurable g volume)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (τ : ℝ) :
     eLpNorm (fun x ↦ ∫ y in x - τ..x + τ, g y) p volume ≤

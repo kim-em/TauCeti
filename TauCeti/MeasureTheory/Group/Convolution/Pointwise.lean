@@ -20,107 +20,125 @@ import TauCeti.MeasureTheory.Group.OpenSubgroup
 import TauCeti.MeasureTheory.Group.Prod
 import TauCeti.MeasureTheory.Group.SigmaCompactSupport
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise representation and Fubini theory for group convolution
 
-On a locally compact Hausdorff group `G` that is not assumed second countable, `borel (G × G)` can
-be strictly larger than the product σ-algebra `borel G × borel G`, so `G` need not satisfy
-`MeasurableMul₂ G`. When `G` is also not assumed σ-compact, its Haar measure `μ` is not σ-finite
-either.
+On a locally compact Hausdorff group $`G` that is not assumed second countable,
+$`\operatorname{borel}(G \times G)` can be strictly larger than the product σ-algebra
+$`\operatorname{borel}(G) \times \operatorname{borel}(G)`, so $`G` need not satisfy
+{name}`MeasurableMul₂` for $`G`. When $`G` is also not assumed σ-compact, its Haar measure $`\mu` is
+not σ-finite either.
 
-Combining the Haar product strong-measurability theorems of `TauCeti.MeasureTheory.Group.Prod` with
-σ-compact open-subgroup reduction, this file identifies the operator convolution
-`MeasureTheory.Lp.convolutionL μ p hp h f` (`1 ≤ p < ∞`) almost everywhere with the classical
-pointwise Bochner integral `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ` for any regular Haar measure `μ` on an
-arbitrary locally compact Hausdorff group `G`:
+Combining the Haar product strong-measurability theorems of
+{module}`TauCeti.MeasureTheory.Group.Prod` with σ-compact open-subgroup reduction, this file
+identifies the operator convolution $`\operatorname{convolutionL}(\mu, p, hp, h, f)`
+($`1 \le p < \infty`) almost everywhere with the classical pointwise Bochner integral
+$`x \mapsto \int h(y) \cdot f(y^{-1} x) \, d\mu(y)` for any regular Haar measure $`\mu` on an
+arbitrary locally compact Hausdorff group $`G`:
 
-1. **Local Fubini and pointwise representation on σ-compact groups:** Bounding
-   `∫ x in s, ‖f (y⁻¹ * x)‖` uniformly in `y` via `Set.LpToL1RestrictCLM` and `Lp.leftTranslation`
-   shows that `(x, y) ↦ h y • f (y⁻¹ * x)` is integrable on `(μ.restrict s).prod μ` whenever
-   `μ s < ∞` (and on all of `μ.prod μ` when `f` is integrable). Testing against `Set.setIntegralLp`
-   and applying Fubini's theorem yields
-   `Lp.convolutionL μ p hp h f =ᵐ[μ] fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ` on σ-compact groups.
-2. **Reduction to σ-compact open subgroups on arbitrary locally compact Hausdorff groups:** For
-   `1 ≤ p < ∞`, an integrable kernel `h` and an `Lᵖ` function `f` vanish almost everywhere outside
-   one σ-compact open subgroup `H`
-   (`MeasureTheory.exists_openSubgroup_isSigmaCompact_forall_ae_eq_zero`).
-   Outside `H`, invariance of `Hᶜ` under left multiplication by `H` and
-   `Measure.quasiMeasurePreserving_inv_mul_of_regular` make `y ↦ h y • f (y⁻¹ * x)` almost
-   everywhere zero at *every* `x ∉ H` (`OpenSubgroup.ae_smul_inv_mul_eq_zero_of_notMem`). Inside
-   `H`, both the operator convolution and the pointwise integral reduce to `(H, μ.comap (↑))`
-   (`Lp.extendByZeroComapₗᵢ_convolutionL`,
-   `integral_convolution_eq_comap_of_ae_restrict_compl_eq_zero`), transferring almost-everywhere
-   integrability (`1 ≤ p ≤ ∞`, using `MemLp.comp_quasiMeasurePreserving_top` when `p = ∞`) and the
-   pointwise formula to arbitrary locally compact Hausdorff groups.
+1. *Local Fubini and pointwise representation on σ-compact groups:* Bounding
+   $`\int_{x \in s} \|f(y^{-1} x)\|` uniformly in $`y` via {name}`Set.LpToL1RestrictCLM` and
+   {name (full := MeasureTheory.Lp.leftTranslation)}`Lp.leftTranslation` shows that
+   $`(x, y) \mapsto h(y) \cdot f(y^{-1} x)` is integrable on $`\mu|_s \times \mu` whenever
+   $`\mu s < \infty` (and on all of $`\mu \times \mu` when $`f` is integrable). Testing against
+   {name}`Set.setIntegralLp` and applying Fubini's theorem yields
+   $`\operatorname{convolutionL}(\mu, p, hp, h, f) =_{\mu\text{-a.e.}}
+   (x \mapsto \int h(y) \cdot f(y^{-1} x) \, d\mu(y))` on σ-compact groups.
+2. *Reduction to σ-compact open subgroups on arbitrary locally compact Hausdorff groups:* For
+   $`1 \le p < \infty`, an integrable kernel $`h` and an $`L^p` function $`f` vanish almost
+   everywhere outside one σ-compact open subgroup $`H`
+   ({name}`MeasureTheory.exists_openSubgroup_isSigmaCompact_forall_ae_eq_zero`). Outside $`H`,
+   invariance of $`H^c` under left multiplication by $`H` and
+   {name (full := MeasureTheory.Measure.quasiMeasurePreserving_inv_mul_of_regular)}`Measure.quasiMeasurePreserving_inv_mul_of_regular`
+   make $`y \mapsto h(y) \cdot f(y^{-1} x)` almost everywhere zero at _every_ $`x \notin H`
+   ({name}`OpenSubgroup.ae_smul_inv_mul_eq_zero_of_notMem`). Inside $`H`, both the operator
+   convolution and the pointwise integral reduce to $`H` with {name}`MeasureTheory.Measure.comap` of
+   $`\mu` along the coercion $`H \to G`
+   ({name (full := MeasureTheory.Lp.extendByZeroComapₗᵢ_convolutionL)}`Lp.extendByZeroComapₗᵢ_convolutionL`,
+   {name (full := MeasureTheory.integral_convolution_eq_comap_of_ae_restrict_compl_eq_zero)}`integral_convolution_eq_comap_of_ae_restrict_compl_eq_zero`),
+   transferring almost-everywhere integrability ($`1 \le p \le \infty`, using
+   {name (full := MeasureTheory.MemLp.comp_quasiMeasurePreserving_top)}`MemLp.comp_quasiMeasurePreserving_top`
+   when $`p = \infty`) and the pointwise formula to arbitrary locally compact Hausdorff groups.
 
 ## Main results
 
-* `MeasureTheory.Integrable.smul_comp_inv_mul_swap_restrict_prod` and
-  `MeasureTheory.Integrable.smul_comp_inv_mul_swap_prod`: product integrability of the convolution
-  integrand on `(μ.restrict s).prod μ` (`μ s < ∞`, `1 ≤ p ≤ ∞`) and on `μ.prod μ` (`p = 1`) on
-  σ-compact locally compact Hausdorff groups.
-* `MeasureTheory.Integrable.ae_integrable_smul_comp_inv_mul` and
-  `MeasureTheory.Lp.ae_integrable_smul_comp_inv_mul`: on any locally compact Hausdorff group with a
-  regular Haar measure `μ` and `1 ≤ p ≤ ∞`, `y ↦ h y • f (y⁻¹ * x)` is `μ`-integrable for
-  `μ`-almost every `x : G`.
-* `MeasureTheory.Lp.convolutionL_ae_eq`, `MeasureTheory.Lp.convolutionL_ae_eq_modularCharacter`,
-  `MeasureTheory.Integrable.convolutionL_toLp_ae_eq`, and
-  `MeasureTheory.Integrable.convolutionL_toL1_ae_eq`:
-  `convolutionL μ p hp h f =ᵐ[μ] fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ` and its right-variable
-  modular counterpart `x ↦ ∫ z, (Measure.modularCharacter z : ℝ) • (h (x * z⁻¹) • f z) ∂μ` for a
-  regular Haar measure `μ` on any locally compact Hausdorff group (`1 ≤ p < ∞`).
-* `MeasureTheory.Integrable.continuous_integral_smul_comp_inv_mul`,
-  `MeasureTheory.Integrable.memLp_integral_smul_comp_inv_mul`,
-  `MeasureTheory.Integrable.integral_smul_comp_inv_mul`, and
-  `MeasureTheory.integral_integral_smul_comp_inv_mul`: continuity for `f ∈ L∞` (without
-  `T2Space G`), and `Lᵖ` membership (`1 ≤ p ≤ ∞`), integrability, and the integral product formula
-  for `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ` with respect to a regular Haar measure `μ` on any locally
-  compact Hausdorff group.
+* {forward}`MeasureTheory.Integrable.smul_comp_inv_mul_swap_restrict_prod` and
+  {forward}`MeasureTheory.Integrable.smul_comp_inv_mul_swap_prod`: product integrability of the
+  convolution integrand on $`\mu|_s \times \mu` ($`\mu s < \infty`, $`1 \le p \le \infty`) and on
+  $`\mu \times \mu` ($`p = 1`) on σ-compact locally compact Hausdorff groups.
+* {forward}`MeasureTheory.Integrable.ae_integrable_smul_comp_inv_mul` and
+  {forward}`MeasureTheory.Lp.ae_integrable_smul_comp_inv_mul`: on any locally compact Hausdorff
+  group with a regular Haar measure $`\mu` and $`1 \le p \le \infty`,
+  $`y \mapsto h(y) \cdot f(y^{-1} x)` is $`\mu`-integrable for $`\mu`-almost every $`x : G`.
+* {forward}`MeasureTheory.Lp.convolutionL_ae_eq`,
+  {forward}`MeasureTheory.Lp.convolutionL_ae_eq_modularCharacter`,
+  {forward}`MeasureTheory.Integrable.convolutionL_toLp_ae_eq`, and
+  {forward}`MeasureTheory.Integrable.convolutionL_toL1_ae_eq`:
+  $`\operatorname{convolutionL}(\mu, p, hp, h, f) =_{\mu\text{-a.e.}} \left(x \mapsto \int h(y) \cdot f(y^{-1} x) \, d\mu(y)\right)`
+  and its right-variable modular counterpart
+  $`x \mapsto \int \operatorname{modularCharacter}(z) \cdot (h(x z^{-1}) \cdot f(z)) \, d\mu(z)` for
+  a regular Haar measure $`\mu` on any locally compact Hausdorff group ($`1 \le p < \infty`).
+* {forward}`MeasureTheory.Integrable.continuous_integral_smul_comp_inv_mul`,
+  {forward}`MeasureTheory.Integrable.memLp_integral_smul_comp_inv_mul`,
+  {forward}`MeasureTheory.Integrable.integral_smul_comp_inv_mul`, and
+  {forward}`MeasureTheory.integral_integral_smul_comp_inv_mul`: continuity for $`f \in L^\infty`
+  (without {name}`T2Space` $`G`), and $`L^p` membership ($`1 \le p \le \infty`), integrability, and
+  the integral product formula for $`x \mapsto \int h(y) \cdot f(y^{-1} x) \, d\mu(y)` with respect
+  to a regular Haar measure $`\mu` on any locally compact Hausdorff group.
 
 ## Non-Hausdorff σ-compact groups
 
-The final sections of this file drop `T2Space G` on σ-compact groups and only ask `μ` to be a
-left-invariant locally finite measure that is inner regular for compact sets of finite measure (for
-instance, a regular left Haar measure). Every `μ`-a.e. strongly measurable function `f : G → β`
-into a metrizable space factors outside a lifted null set through a metrizable second-countable
-quotient `G ⧸ K`
-(`MeasureTheory.AEStronglyMeasurable.exists_compact_normal_subgroup_quotient_eq_off_null`), on which
-`(q₁, q₂) ↦ q₂⁻¹ * q₁` is Borel measurable, and left invariance of `μ` annihilates the lifted null
-set on `G × G`. This gives:
+The final sections of this file drop {name}`T2Space` $`G` on σ-compact groups and only ask $`\mu` to
+be a left-invariant locally finite measure that is inner regular for compact sets of finite measure
+(for instance, a regular left Haar measure). Every $`\mu`-a.e. strongly measurable function
+$`f : G \to \beta` into a metrizable space factors outside a lifted null set through a metrizable
+second-countable quotient $`G / K`
+({name}`MeasureTheory.AEStronglyMeasurable.exists_compact_normal_subgroup_quotient_eq_off_null`), on
+which $`(q_1, q_2) \mapsto q_2^{-1} \cdot q_1` is Borel measurable, and left invariance of $`\mu`
+annihilates the lifted null set on $`G \times G`. This gives:
 
-* `MeasureTheory.AEStronglyMeasurable.comp_inv_mul_swap_prod_of_isMulLeftInvariant` /
-  `MeasureTheory.AEStronglyMeasurable.comp_mul_prod_of_isMulLeftInvariant`: joint
-  `(μ.prod μ)`-almost-everywhere strong measurability of `(x, y) ↦ f (y⁻¹ * x)` and
-  `(x, y) ↦ f (x * y)`.
-* `AEMeasurable.lintegral_lintegral_mul_comp_inv_mul`:
-  `∫⁻ x, ∫⁻ y, h y * f (y⁻¹ * x) ∂μ ∂μ = (∫⁻ y, h y ∂μ) * ∫⁻ x, f x ∂μ`.
-* `MeasureTheory.Integrable.smul_comp_inv_mul_prod_restrict`: local product integrability of
-  `(x, y) ↦ h y • f (y⁻¹ * x)` on `(μ.restrict s).prod μ` when `μ s < ∞` and `f ∈ Lᵖ`.
-* `MeasureTheory.MemLp.ae_integrable_smul_comp_inv_mul`: for `h ∈ L¹` and `f ∈ Lᵖ` (`1 ≤ p ≤ ∞`),
-  `y ↦ h y • f (y⁻¹ * x)` is `μ`-integrable for `μ`-almost every `x`.
-* `MeasureTheory.Integrable.smul_comp_inv_mul_prod` and
-  `MeasureTheory.Integrable.integral_integral_smul_comp_inv_mul`: `L¹` product integrability and
-  Bochner Fubini for convolution.
-* `MeasureTheory.Lp.coeFn_convolutionL` and `MeasureTheory.Lp.coeFn_convolutionL_of_ae_eq`:
-  `convolutionL μ p hp h f` is almost everywhere equal to `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ`.
+* {forward}`MeasureTheory.AEStronglyMeasurable.comp_inv_mul_swap_prod_of_isMulLeftInvariant` /
+  {forward}`MeasureTheory.AEStronglyMeasurable.comp_mul_prod_of_isMulLeftInvariant`: joint
+  $`(\mu \times \mu)`-almost-everywhere strong measurability of $`(x, y) \mapsto f(y^{-1} x)` and
+  $`(x, y) \mapsto f(x y)`.
+* {forward}`AEMeasurable.lintegral_lintegral_mul_comp_inv_mul`:
+  $`\int\!\!\int h(y) \, f(y^{-1} x) \, d\mu(y) \, d\mu(x) = \left(\int h(y) \, d\mu(y)\right) \cdot \int f(x) \, d\mu(x)`.
+* {forward}`MeasureTheory.Integrable.smul_comp_inv_mul_prod_restrict`: local product integrability
+  of $`(x, y) \mapsto h(y) \cdot f(y^{-1} x)` on $`\mu|_s \times \mu` when $`\mu s < \infty` and
+  $`f \in L^p`.
+* {forward}`MeasureTheory.MemLp.ae_integrable_smul_comp_inv_mul`: for $`h \in L^1` and $`f \in L^p`
+  ($`1 \le p \le \infty`), $`y \mapsto h(y) \cdot f(y^{-1} x)` is $`\mu`-integrable for
+  $`\mu`-almost every $`x`.
+* {forward}`MeasureTheory.Integrable.smul_comp_inv_mul_prod` and
+  {forward}`MeasureTheory.Integrable.integral_integral_smul_comp_inv_mul`: $`L^1` product
+  integrability and Bochner Fubini for convolution.
+* {forward}`MeasureTheory.Lp.coeFn_convolutionL` and
+  {forward}`MeasureTheory.Lp.coeFn_convolutionL_of_ae_eq`:
+  $`\operatorname{convolutionL}(\mu, p, hp, h, f)` is almost everywhere equal to
+  $`x \mapsto \int h(y) \cdot f(y^{-1} x) \, d\mu(y)`.
 
 ## Provenance
 
-The finite-measure `Lᵖ → L¹` restriction and `Set.setIntegralLp` Fubini argument in the σ-compact
-case (`MeasureTheory.Integrable.smul_comp_inv_mul_swap_restrict_prod` and the σ-compact step of
-`MeasureTheory.Lp.convolutionL_ae_eq`) is adapted from the finite-dimensional additive proofs of
-`MeasureTheory.Integrable.convolution_integrand_restrict` and
-`TauCeti.integral_smul_translateLp_ae_eq_convolution` in
-`TauCeti/MeasureTheory/Function/Lp/Convolution/Basic.lean`.
+The finite-measure $`L^p \to L^1` restriction and {name}`Set.setIntegralLp` Fubini argument in the
+σ-compact case ({forward}`MeasureTheory.Integrable.smul_comp_inv_mul_swap_restrict_prod` and the
+σ-compact step of {forward}`MeasureTheory.Lp.convolutionL_ae_eq`) is adapted from the
+finite-dimensional additive proofs of
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Convolution.Basic")}`MeasureTheory.Integrable.convolution_integrand_restrict`
+and
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Convolution.Basic")}`TauCeti.integral_smul_translateLp_ae_eq_convolution`
+in {module -checked}`TauCeti.MeasureTheory.Function.Lp.Convolution.Basic`.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, Vol. 4, Torres Fremlin (2003), §443M and §444.
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §2.5.
-* B. Bekka, P. de la Harpe, and A. Valette, *Kazhdan's Property (T)*, Cambridge University Press
+* D. H. Fremlin, _Measure Theory_, Vol. 4, Torres Fremlin (2003), §443M and §444.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §2.5.
+* B. Bekka, P. de la Harpe, and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press
   (2008), proof of Theorem G.3.1.
-* E. Hewitt and K. A. Ross, *Abstract Harmonic Analysis*, Vol. I, 2nd ed., Springer (1979), §20.
+* E. Hewitt and K. A. Ross, _Abstract Harmonic Analysis_, Vol. I, 2nd ed., Springer (1979), §20.
 -/
 
 public section
@@ -141,9 +159,10 @@ variable {G 𝕜 E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   {μ : Measure G} [μ.IsHaarMeasure] [μ.Regular]
   [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- On a σ-compact locally compact Hausdorff group with a regular Haar measure `μ`, the convolution
-integrand `(x, y) ↦ h y • f (y⁻¹ * x)` of an integrable kernel `h` and `f ∈ Lᵖ(G, μ)` (`1 ≤ p ≤ ∞`)
-is integrable on `(μ.restrict s).prod μ` for every set `s` of finite measure. -/
+/-- On a σ-compact locally compact Hausdorff group with a regular Haar measure {lean}`μ`, the
+convolution integrand {lean}`fun (x, y) => h y • f (y⁻¹ * x)` of an integrable kernel {lean}`h` and
+$`f \in L^p(G, \mu)` ($`1 \le p \le \infty`) is integrable on {lean}`(μ.restrict s).prod μ` for
+every set {lean}`s` of finite measure. -/
 theorem Integrable.smul_comp_inv_mul_swap_restrict_prod {p : ℝ≥0∞} [Fact (1 ≤ p)] {h : G → 𝕜}
     (hh : Integrable h μ) {f : G → E} (hf : MemLp f p μ) {s : Set G} (hμs : μ s < ∞) :
     Integrable (fun q : G × G => h q.2 • f (q.2⁻¹ * q.1)) ((μ.restrict s).prod μ) := by
@@ -179,8 +198,9 @@ theorem Integrable.smul_comp_inv_mul_swap_restrict_prod {p : ℝ≥0∞} [Fact (
     norm_smul_le _ _).trans_eq (integral_const_mul _ _)).trans
       (mul_le_mul_of_nonneg_left (hbound y) (norm_nonneg _))
 
-/-- On a σ-compact locally compact Hausdorff group with a regular Haar measure `μ`, the convolution
-integrand `(x, y) ↦ h y • f (y⁻¹ * x)` of two integrable functions is integrable on `μ.prod μ`. -/
+/-- On a σ-compact locally compact Hausdorff group with a regular Haar measure {lean}`μ`, the
+convolution integrand {lean}`fun (x, y) => h y • f (y⁻¹ * x)` of two integrable functions is
+integrable on {lean}`μ.prod μ`. -/
 theorem Integrable.smul_comp_inv_mul_swap_prod {h : G → 𝕜} (hh : Integrable h μ) {f : G → E}
     (hf : Integrable f μ) :
     Integrable (fun q : G × G => h q.2 • f (q.2⁻¹ * q.1)) (μ.prod μ) := by
@@ -256,8 +276,9 @@ variable {G 𝕜 E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   {μ : Measure G} [μ.IsHaarMeasure] [μ.Regular]
 
 omit [μ.IsHaarMeasure] in
-/-- Simultaneously enclose an integrable function `h` and an `Lᵖ` function `f` (`1 ≤ p < ∞`) inside
-a single σ-compact open subgroup outside which both vanish `μ`-almost everywhere. -/
+/-- Simultaneously enclose an integrable function {lean}`h` and an $`L^p` function {lean}`f`
+($`1 \le p < \infty`) inside a single σ-compact open subgroup outside which both vanish
+{lean}`μ`-almost everywhere. -/
 private theorem exists_openSubgroup_isSigmaCompact_ae_eq_zero_pair
     [NormedAddCommGroup 𝕜] [NormedAddCommGroup E] {p : ℝ≥0∞} (hp : p ≠ ∞)
     {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : MemLp f p μ) :
@@ -275,10 +296,11 @@ private theorem exists_openSubgroup_isSigmaCompact_ae_eq_zero_pair
   · filter_upwards [hFH false] with x hx
     exact norm_eq_zero.1 hx
 
-/-- **Almost-everywhere integrability of the pointwise convolution integrand.** On any locally
-compact Hausdorff group with a regular Haar measure `μ` (without σ-compactness or second
-countability), if `h` is integrable and `f ∈ Lᵖ(G, μ)` (`1 ≤ p ≤ ∞`), then for `μ`-almost every
-`x : G` the function `y ↦ h y • f (y⁻¹ * x)` is `μ`-integrable. -/
+/-- *Almost-everywhere integrability of the pointwise convolution integrand.* On any locally compact
+Hausdorff group with a regular Haar measure {lean}`μ` (without σ-compactness or second
+countability), if {lean}`h` is integrable and $`f \in L^p(G, \mu)` ($`1 \le p \le \infty`), then for
+{lean}`μ`-almost every $`x : G` the function $`y \mapsto h(y) \cdot f(y^{-1} x)` is
+{lean}`μ`-integrable. -/
 theorem Integrable.ae_integrable_smul_comp_inv_mul [NormedRing 𝕜] [NormedAddCommGroup E]
     [Module 𝕜 E] [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : MemLp f p μ) :
@@ -306,9 +328,10 @@ namespace Lp
 
 section PointwiseConvolutionL
 
-/-- On a locally compact Hausdorff group `G` with a regular Haar measure `μ`, for
-`h ∈ L¹(G, μ; 𝕜)` and `f ∈ Lᵖ(G, μ; E)` (`1 ≤ p ≤ ∞`), the convolution integrand
-`y ↦ h y • f (y⁻¹ * x)` is `μ`-integrable for `μ`-almost every `x : G`. -/
+/-- On a locally compact Hausdorff group {lean}`G` with a regular Haar measure {lean}`μ`, for
+$`h \in L^1(G, \mu; \mathbb{k})` and $`f \in L^p(G, \mu; E)` ($`1 \le p \le \infty`), the
+convolution integrand $`y \mapsto h(y) \cdot f(y^{-1} x)` is {lean}`μ`-integrable for
+{lean}`μ`-almost every $`x : G`. -/
 theorem ae_integrable_smul_comp_inv_mul [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     ∀ᵐ x ∂μ, Integrable (fun y => h y • f (y⁻¹ * x)) μ :=
@@ -317,11 +340,12 @@ theorem ae_integrable_smul_comp_inv_mul [NormedRing 𝕜] [NormedAddCommGroup E]
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
   [SMulCommClass ℝ 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Pointwise representation of `Lp.convolutionL` on arbitrary locally compact Hausdorff groups.**
-On a locally compact Hausdorff group `G` with a regular Haar measure `μ` (without σ-compactness or
-second countability), for `1 ≤ p < ∞`, `h ∈ L¹(G, μ; 𝕜)`, and `f ∈ Lᵖ(G, μ; E)`, the operator
-convolution `convolutionL μ p hp h f` agrees `μ`-almost everywhere with the pointwise Bochner
-integral `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
+/-- *Pointwise representation of {name}`Lp.convolutionL` on arbitrary locally compact Hausdorff
+groups.* On a locally compact Hausdorff group {lean}`G` with a regular Haar measure {lean}`μ`
+(without σ-compactness or second countability), for $`1 \le p < \infty`,
+$`h \in L^1(G, \mu; \mathbb{k})`, and $`f \in L^p(G, \mu; E)`, the operator convolution
+{lean}`convolutionL μ p hp h f` agrees {lean}`μ`-almost everywhere with the pointwise Bochner
+integral {lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
 theorem convolutionL_ae_eq {hp : p ≠ ∞} (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     convolutionL μ p hp h f =ᵐ[μ] fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ := by
   by_cases hE : CompleteSpace E
@@ -365,11 +389,11 @@ theorem convolutionL_ae_eq {hp : p ≠ ∞} (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
       ae_restrict_mem hH_meas.compl] with x hx₁ hxH
     rw [hx₁, Pi.zero_apply, H.integral_smul_inv_mul_eq_zero_of_notMem hh_off hf_off hxH]
 
-/-- **Right-hand modular pointwise representation of `Lp.convolutionL`.** On a locally compact
-Hausdorff group `G` with a regular Haar measure `μ` (without σ-compactness or second countability),
-for `1 ≤ p < ∞`, `h ∈ L¹(G, μ; 𝕜)`, and `f ∈ Lᵖ(G, μ; E)`, `convolutionL μ p hp h f` agrees
-`μ`-almost everywhere with
-`x ↦ ∫ z, (Measure.modularCharacter z : ℝ) • (h (x * z⁻¹) • f z) ∂μ`. -/
+/-- *Right-hand modular pointwise representation of {name}`Lp.convolutionL`.* On a locally compact
+Hausdorff group {lean}`G` with a regular Haar measure {lean}`μ` (without σ-compactness or second
+countability), for $`1 \le p < \infty`, $`h \in L^1(G, \mu; \mathbb{k})`, and
+$`f \in L^p(G, \mu; E)`, {lean}`convolutionL μ p hp h f` agrees {lean}`μ`-almost everywhere with
+{lean}`fun x => ∫ z, (Measure.modularCharacter z : ℝ) • (h (x * z⁻¹) • f z) ∂μ`. -/
 theorem convolutionL_ae_eq_modularCharacter {hp : p ≠ ∞} (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     convolutionL μ p hp h f =ᵐ[μ]
       fun x => ∫ z, (Measure.modularCharacter z : ℝ) • (h (x * z⁻¹) • f z) ∂μ :=
@@ -382,9 +406,10 @@ end Lp
 
 section FunctionConsequences
 
-/-- On a locally compact Hausdorff group `G` with a regular Haar measure `μ`, `Lp.convolutionL`
-applied to `(hh.toL1 h)` and `(hf.toLp f)` for an integrable function `h` and an `Lᵖ` function `f`
-(`1 ≤ p < ∞`) is represented `μ`-almost everywhere by `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
+/-- On a locally compact Hausdorff group {lean}`G` with a regular Haar measure {lean}`μ`,
+{name}`Lp.convolutionL` applied to {lean}`(hh.toL1 h)` and {lean}`(hf.toLp f)` for an integrable
+function {lean}`h` and an $`L^p` function {lean}`f` ($`1 \le p < \infty`) is represented
+{lean}`μ`-almost everywhere by {lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
 theorem Integrable.convolutionL_toLp_ae_eq [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {hp : p ≠ ∞} {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : MemLp f p μ) :
@@ -395,11 +420,12 @@ theorem Integrable.convolutionL_toLp_ae_eq [NontriviallyNormedField 𝕜] [Norme
     (Measure.quasiMeasurePreserving_inv_mul_of_regular μ x).ae hf.coeFn_toLp] with y hy_h hy_f
   rw [hy_h, hy_f]
 
-/-- On a locally compact Hausdorff group `G` with a regular Haar measure `μ`, `Lp.convolutionL`
-applied to `(hh.toL1 h)` and `(hf.toL1 f)` agrees `μ`-almost everywhere with
-`x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ` for any two `μ`-integrable functions `h` and `f`, trading the
-continuity and compact-support hypotheses of `MeasureTheory.Lp.convolutionL_toL1_ae_eq` for local
-compactness, Hausdorffness, and a regular Haar measure. -/
+/-- On a locally compact Hausdorff group {lean}`G` with a regular Haar measure {lean}`μ`,
+{name}`Lp.convolutionL` applied to {lean}`(hh.toL1 h)` and {lean}`(hf.toL1 f)` agrees
+{lean}`μ`-almost everywhere with {lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ` for any two
+{lean}`μ`-integrable functions {lean}`h` and {lean}`f`, trading the continuity and compact-support
+hypotheses of {name}`MeasureTheory.Lp.convolutionL_toL1_ae_eq` for local compactness, Hausdorffness,
+and a regular Haar measure. -/
 theorem Integrable.convolutionL_toL1_ae_eq [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
     {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : Integrable f μ) :
@@ -408,8 +434,9 @@ theorem Integrable.convolutionL_toL1_ae_eq [NontriviallyNormedField 𝕜] [Norme
   hh.convolutionL_toLp_ae_eq (memLp_one_iff_integrable.2 hf)
 
 omit [T2Space G] in
-/-- On a locally compact group with a regular Haar measure `μ`, the pointwise group convolution
-`x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ` of `h ∈ L¹(G, μ; 𝕜)` and `f ∈ L∞(G, μ; E)` is continuous. -/
+/-- On a locally compact group with a regular Haar measure {lean}`μ`, the pointwise group
+convolution {lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ` of $`h \in L^1(G, \mu; \mathbb{k})` and
+$`f \in L^\infty(G, \mu; E)` is continuous. -/
 theorem Integrable.continuous_integral_smul_comp_inv_mul [NormedRing 𝕜]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
     {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : MemLp f ∞ μ) :
@@ -455,9 +482,9 @@ private theorem isSeparable_range_integral_smul_comp_inv_mul [NormedRing 𝕜]
   rw [hcongr, hsub, V.subtypeₗᵢ.integral_comp_comm]
   simp
 
-/-- On a locally compact Hausdorff group with a regular Haar measure `μ`, the pointwise group
-convolution `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ` of `h ∈ L¹(G, μ; 𝕜)` and `f ∈ Lᵖ(G, μ; E)` (`1 ≤ p ≤ ∞`)
-belongs to `Lᵖ(G, μ; E)`. -/
+/-- On a locally compact Hausdorff group with a regular Haar measure {lean}`μ`, the pointwise group
+convolution {lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ` of $`h \in L^1(G, \mu; \mathbb{k})` and
+$`f \in L^p(G, \mu; E)` ($`1 \le p \le \infty`) belongs to $`L^p(G, \mu; E)`. -/
 theorem Integrable.memLp_integral_smul_comp_inv_mul [NormedRing 𝕜] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : MemLp f p μ) :
@@ -497,17 +524,18 @@ theorem Integrable.memLp_integral_smul_comp_inv_mul [NormedRing 𝕜] [NormedAdd
   filter_upwards [hh.norm.ae_integrable_smul_comp_inv_mul hf.norm] with x hxint
   exact norm_integral_le_of_norm_le hxint (.of_forall fun _ => norm_smul_le _ _)
 
-/-- On a locally compact Hausdorff group with a regular Haar measure `μ`, the pointwise group
-convolution `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ` of two integrable functions is integrable. -/
+/-- On a locally compact Hausdorff group with a regular Haar measure {lean}`μ`, the pointwise group
+convolution {lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ` of two integrable functions is integrable. -/
 theorem Integrable.integral_smul_comp_inv_mul [NormedRing 𝕜] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
     {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : Integrable f μ) :
     Integrable (fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ) μ :=
   memLp_one_iff_integrable.1 <| hh.memLp_integral_smul_comp_inv_mul (memLp_one_iff_integrable.2 hf)
 
-/-- **Integral of a pointwise group convolution.** On any locally compact Hausdorff group with a
-regular Haar measure `μ`, `∫ x, (∫ y, h y • f (y⁻¹ * x) ∂μ) ∂μ = (∫ x, h x ∂μ) • ∫ x, f x ∂μ` for
-integrable `h` and `f`. -/
+/-- *Integral of a pointwise group convolution.* On any locally compact Hausdorff group with a
+regular Haar measure {lean}`μ`,
+{lean}`∫ x, (∫ y, h y • f (y⁻¹ * x) ∂μ) ∂μ = (∫ x, h x ∂μ) • ∫ x, f x ∂μ` for integrable {lean}`h`
+and {lean}`f`. -/
 theorem integral_integral_smul_comp_inv_mul [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E] {h : G → 𝕜} (hh : Integrable h μ)
     {f : G → E} (hf : Integrable f μ) :
@@ -528,9 +556,10 @@ open scoped Topology
 
 section QuotientBorelHelpers
 
-/-- On an abstract second-countable topological group `Q` equipped explicitly with `borel Q`,
-`(x ↦ u x * v x)` is measurable whenever `u` and `v` are `borel Q`-measurable. Taking `Q` without
-an ambient `MeasurableSpace` avoids the `QuotientGroup.measurableSpace` diamond on `G ⧸ K`. -/
+/-- On an abstract second-countable topological group {lean}`Q` equipped explicitly with
+{lean}`borel Q`, {lean}`(fun x => u x * v x)` is measurable whenever {lean}`u` and {lean}`v` are
+{lean}`borel Q`-measurable. Taking {lean}`Q` without an ambient {name}`MeasurableSpace` avoids the
+{name}`QuotientGroup.measurableSpace` diamond on $`G / K`. -/
 private theorem measurable_borel_mul {X Q : Type*} [MeasurableSpace X] [Group Q]
     [TopologicalSpace Q] [IsTopologicalGroup Q] [SecondCountableTopology Q] {u v : X → Q}
     (hu : @Measurable X Q ‹MeasurableSpace X› (borel Q) u)
@@ -552,8 +581,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [SigmaCompactSpace G] [MeasurableSpace G] [BorelSpace G]
   {μ : Measure G} [μ.IsMulLeftInvariant] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
-/-- Shared quotient-factorization argument for joint `(μ.prod μ)`-almost-everywhere strong
-measurability of `(p₁, p₂) ↦ f (φ p₁ * p₂)` along any continuous map `φ : G → G`. -/
+/-- Shared quotient-factorization argument for joint {lean}`(μ.prod μ)`-almost-everywhere strong
+measurability of {lean}`fun (p₁, p₂) => f (φ p₁ * p₂)` along any continuous map
+$`\varphi : G \to G`. -/
 private theorem aestronglyMeasurable_comp_mul_prod {β : Type*} [TopologicalSpace β]
     [MetrizableSpace β] {φ : G → G} (hφ : Continuous φ) {f : G → β}
     (hf : AEStronglyMeasurable f μ) :
@@ -589,22 +619,25 @@ private theorem aestronglyMeasurable_comp_mul_prod {β : Type*} [TopologicalSpac
     simpa [mem_preimage, ← hΨ_eq] using hpZ
   exact hp ((hfg _ hxZ).trans (congrArg g (hΨ_eq p).symm))
 
-/-- If `f : G → β` into a metrizable space is `μ`-a.e. strongly measurable on a σ-compact locally
-compact group `G`, then `(x, y) ↦ f (y⁻¹ * x)` is `(μ.prod μ)`-a.e. strongly measurable. -/
+/-- If $`f : G \to \beta` into a metrizable space is {lean}`μ`-a.e. strongly measurable on a
+σ-compact locally compact group {lean}`G`, then {lean}`fun (x, y) => f (y⁻¹ * x)` is
+{lean}`(μ.prod μ)`-a.e. strongly measurable. -/
 theorem AEStronglyMeasurable.comp_inv_mul_swap_prod_of_isMulLeftInvariant {β : Type*}
     [TopologicalSpace β] [MetrizableSpace β] {f : G → β} (hf : AEStronglyMeasurable f μ) :
     AEStronglyMeasurable (fun p : G × G ↦ f (p.2⁻¹ * p.1)) (μ.prod μ) :=
   (aestronglyMeasurable_comp_mul_prod continuous_inv hf).prod_swap
 
-/-- If `f : G → β` into a metrizable space is `μ`-a.e. strongly measurable on a σ-compact locally
-compact group `G`, then `(x, y) ↦ f (x * y)` is `(μ.prod μ)`-a.e. strongly measurable. -/
+/-- If $`f : G \to \beta` into a metrizable space is {lean}`μ`-a.e. strongly measurable on a
+σ-compact locally compact group {lean}`G`, then {lean}`fun (x, y) => f (x * y)` is
+{lean}`(μ.prod μ)`-a.e. strongly measurable. -/
 theorem AEStronglyMeasurable.comp_mul_prod_of_isMulLeftInvariant {β : Type*} [TopologicalSpace β]
     [MetrizableSpace β] {f : G → β} (hf : AEStronglyMeasurable f μ) :
     AEStronglyMeasurable (fun p : G × G ↦ f (p.1 * p.2)) (μ.prod μ) :=
   aestronglyMeasurable_comp_mul_prod continuous_id hf
 
-/-- Joint `(μ.prod μ)`-almost-everywhere strong measurability of the scalar-multiplied convolution
-integrand `(x, y) ↦ h y • f (y⁻¹ * x)` on a σ-compact locally compact group. -/
+/-- Joint {lean}`(μ.prod μ)`-almost-everywhere strong measurability of the scalar-multiplied
+convolution integrand {lean}`fun (x, y) => h y • f (y⁻¹ * x)` on a σ-compact locally compact group.
+-/
 theorem AEStronglyMeasurable.smul_comp_inv_mul_prod {𝕜 β : Type*} [TopologicalSpace 𝕜]
     [TopologicalSpace β] [MetrizableSpace β] [SMul 𝕜 β] [ContinuousSMul 𝕜 β]
     {h : G → 𝕜} {f : G → β} (hh : AEStronglyMeasurable h μ) (hf : AEStronglyMeasurable f μ) :
@@ -621,41 +654,42 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [SigmaCompactSpace G] [MeasurableSpace G] [BorelSpace G]
   {μ : Measure G} [μ.IsMulLeftInvariant] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
-/-- If `f : G → β` into a second-countable metrizable Borel space is `μ`-a.e. measurable on a
-σ-compact locally compact group `G`, then `(x, y) ↦ f (y⁻¹ * x)` is `(μ.prod μ)`-a.e.
-measurable. -/
+/-- If $`f : G \to \beta` into a second-countable metrizable Borel space is {lean}`μ`-a.e.
+measurable on a σ-compact locally compact group {lean}`G`, then {lean}`fun (x, y) => f (y⁻¹ * x)` is
+{lean}`(μ.prod μ)`-a.e. measurable. -/
 theorem AEMeasurable.comp_inv_mul_swap_prod {β : Type*} [TopologicalSpace β] [MetrizableSpace β]
     [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β] {f : G → β}
     (hf : AEMeasurable f μ) :
     AEMeasurable (fun p : G × G ↦ f (p.2⁻¹ * p.1)) (μ.prod μ) :=
   hf.aestronglyMeasurable.comp_inv_mul_swap_prod_of_isMulLeftInvariant.aemeasurable
 
-/-- If `f : G → β` into a second-countable metrizable Borel space is `μ`-a.e. measurable on a
-σ-compact locally compact group `G`, then `(x, y) ↦ f (x * y)` is `(μ.prod μ)`-a.e.
-measurable. -/
+/-- If $`f : G \to \beta` into a second-countable metrizable Borel space is {lean}`μ`-a.e.
+measurable on a σ-compact locally compact group {lean}`G`, then {lean}`fun (x, y) => f (x * y)` is
+{lean}`(μ.prod μ)`-a.e. measurable. -/
 theorem AEMeasurable.comp_mul_prod {β : Type*} [TopologicalSpace β] [MetrizableSpace β]
     [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β] {f : G → β}
     (hf : AEMeasurable f μ) :
     AEMeasurable (fun p : G × G ↦ f (p.1 * p.2)) (μ.prod μ) :=
   hf.aestronglyMeasurable.comp_mul_prod_of_isMulLeftInvariant.aemeasurable
 
-/-- For `μ`-a.e. measurable `h, f : G → ℝ≥0∞` on a σ-compact locally compact group `G`, the
-extended-real convolution `x ↦ ∫⁻ y, h y * f (y⁻¹ * x) ∂μ` is `μ`-a.e. measurable. -/
+/-- For {lean}`μ`-a.e. measurable $`h, f : G \to \mathbb{R}\ge0\infty` on a σ-compact locally
+compact group {lean}`G`, the extended-real convolution {lean}`fun x => ∫⁻ y, h y * f (y⁻¹ * x) ∂μ`
+is {lean}`μ`-a.e. measurable. -/
 theorem AEMeasurable.aemeasurable_lintegral_mul_comp_inv_mul {h f : G → ℝ≥0∞}
     (hh : AEMeasurable h μ) (hf : AEMeasurable f μ) :
     AEMeasurable (fun x ↦ ∫⁻ y, h y * f (y⁻¹ * x) ∂μ) μ :=
   (hh.comp_snd.mul hf.comp_inv_mul_swap_prod).lintegral_prod_right'
 
-/-- **Tonelli's theorem** (Fubini swap) for the nonnegative extended-real convolution integrand
-`(x, y) ↦ h y * f (y⁻¹ * x)` on a σ-compact locally compact group. -/
+/-- *Tonelli's theorem* (Fubini swap) for the nonnegative extended-real convolution integrand
+{lean}`fun (x, y) => h y * f (y⁻¹ * x)` on a σ-compact locally compact group. -/
 theorem AEMeasurable.lintegral_lintegral_mul_comp_inv_mul_swap {h f : G → ℝ≥0∞}
     (hh : AEMeasurable h μ) (hf : AEMeasurable f μ) :
     ∫⁻ x, ∫⁻ y, h y * f (y⁻¹ * x) ∂μ ∂μ = ∫⁻ y, ∫⁻ x, h y * f (y⁻¹ * x) ∂μ ∂μ :=
   lintegral_lintegral_swap (hh.comp_snd.mul hf.comp_inv_mul_swap_prod)
 
-/-- **Tonelli's theorem for group convolution**: for `μ`-a.e. measurable `h, f : G → ℝ≥0∞` on a
-σ-compact locally compact group, the integral of the convolution is the product of the
-integrals. -/
+/-- *Tonelli's theorem for group convolution*: for {lean}`μ`-a.e. measurable
+$`h, f : G \to \mathbb{R}\ge0\infty` on a σ-compact locally compact group, the integral of the
+convolution is the product of the integrals. -/
 theorem AEMeasurable.lintegral_lintegral_mul_comp_inv_mul {h f : G → ℝ≥0∞}
     (hh : AEMeasurable h μ) (hf : AEMeasurable f μ) :
     ∫⁻ x, ∫⁻ y, h y * f (y⁻¹ * x) ∂μ ∂μ = (∫⁻ y, h y ∂μ) * ∫⁻ x, f x ∂μ := by
@@ -681,8 +715,9 @@ variable {𝕜 E : Type*} [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 
 
 omit [IsTopologicalGroup G] [LocallyCompactSpace G] [BorelSpace G] [μ.IsMulLeftInvariant]
   [μ.InnerRegularCompactLTTop] in
-/-- A uniform bound `∫ x, ‖f (y⁻¹ * x)‖ ∂ν ≤ C` across left translates gives product integrability
-of the convolution integrand `(x, y) ↦ h y • f (y⁻¹ * x)` on `ν.prod μ`. -/
+/-- A uniform bound {lean}`∀ y, ∫ x, ‖f (y⁻¹ * x)‖ ∂ν ≤ C` across left translates gives product
+integrability of the convolution integrand {lean}`fun (x, y) => h y • f (y⁻¹ * x)` on
+{lean}`ν.prod μ`. -/
 private theorem integrable_smul_comp_inv_mul_of_norm_integral_le {ν : Measure G} [SFinite ν]
     {h : G → 𝕜} (hh : Integrable h μ) {f : G → E}
     (hmeas : AEStronglyMeasurable (Function.uncurry fun x y ↦ h y • f (y⁻¹ * x)) (ν.prod μ))
@@ -701,9 +736,9 @@ private theorem integrable_smul_comp_inv_mul_of_norm_integral_le {ν : Measure G
     _ = ‖h y‖ * ∫ x, ‖f (y⁻¹ * x)‖ ∂ν := integral_const_mul _ _
     _ ≤ ‖h y‖ * C := mul_le_mul_of_nonneg_left (hbound y) (norm_nonneg _)
 
-/-- On any finite-measure set `s ⊆ G`, the convolution integrand `(x, y) ↦ h y • f (y⁻¹ * x)` of an
-integrable kernel `h` and an `Lᵖ` function `f` (`1 ≤ p ≤ ∞`) is integrable with respect to
-`(μ.restrict s).prod μ`. -/
+/-- On any finite-measure set $`s \subseteq G`, the convolution integrand
+{lean}`fun (x, y) => h y • f (y⁻¹ * x)` of an integrable kernel {lean}`h` and an $`L^p` function
+{lean}`f` ($`1 \le p \le \infty`) is integrable with respect to {lean}`(μ.restrict s).prod μ`. -/
 theorem Integrable.smul_comp_inv_mul_prod_restrict {p : ℝ≥0∞} [Fact (1 ≤ p)] {h : G → 𝕜}
     (hh : Integrable h μ) {f : G → E} (hf : MemLp f p μ) {s : Set G} (hμs : μ s < ∞) :
     Integrable (Function.uncurry fun x y ↦ h y • f (y⁻¹ * x)) ((μ.restrict s).prod μ) := by
@@ -736,17 +771,18 @@ theorem Integrable.smul_comp_inv_mul_prod_restrict {p : ℝ≥0∞} [Fact (1 ≤
       Fact.out)
     hbound
 
-/-- For an integrable kernel `h` and an `Lᵖ` function `f` (`1 ≤ p ≤ ∞`) on a σ-compact locally
-compact group, `y ↦ h y • f (y⁻¹ * x)` is `μ`-integrable for `μ`-almost every `x`. -/
+/-- For an integrable kernel {lean}`h` and an $`L^p` function {lean}`f` ($`1 \le p \le \infty`) on a
+σ-compact locally compact group, $`y \mapsto h(y) \cdot f(y^{-1} x)` is {lean}`μ`-integrable for
+{lean}`μ`-almost every $`x`. -/
 theorem MemLp.ae_integrable_smul_comp_inv_mul {p : ℝ≥0∞} [Fact (1 ≤ p)] {h : G → 𝕜} {f : G → E}
     (hf : MemLp f p μ) (hh : Integrable h μ) :
     ∀ᵐ x ∂μ, Integrable (fun y ↦ h y • f (y⁻¹ * x)) μ :=
   ae_of_forall_measure_lt_top_ae_restrict _ fun _ _ hμs ↦
     (hh.smul_comp_inv_mul_prod_restrict hf hμs).prod_right_ae
 
-/-- Global product integrability on `G × G` of the convolution integrand
-`(x, y) ↦ h y • f (y⁻¹ * x)` for `h ∈ L¹(G, μ; 𝕜)` and `f ∈ L¹(G, μ; E)` on a σ-compact locally
-compact group. -/
+/-- Global product integrability on $`G \times G` of the convolution integrand
+{lean}`fun (x, y) => h y • f (y⁻¹ * x)` for $`h \in L^1(G, \mu; \mathbb{k})` and
+$`f \in L^1(G, \mu; E)` on a σ-compact locally compact group. -/
 theorem Integrable.smul_comp_inv_mul_prod {h : G → 𝕜} (hh : Integrable h μ) {f : G → E}
     (hf : Integrable f μ) :
     Integrable (Function.uncurry fun x y ↦ h y • f (y⁻¹ * x)) (μ.prod μ) :=
@@ -777,18 +813,20 @@ variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   [SMulCommClass ℝ 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [NormedSpace ℝ E] [SMulCommClass ℝ 𝕜 E] in
-/-- For `h ∈ L¹(G, μ; 𝕜)` and `f ∈ Lᵖ(G, μ; E)` (`1 ≤ p ≤ ∞`) on a σ-compact locally compact
-group, `y ↦ h y • f (y⁻¹ * x)` is `μ`-integrable for `μ`-almost every `x`. -/
+/-- For $`h \in L^1(G, \mu; \mathbb{k})` and $`f \in L^p(G, \mu; E)` ($`1 \le p \le \infty`) on a
+σ-compact locally compact group, $`y \mapsto h(y) \cdot f(y^{-1} x)` is {lean}`μ`-integrable for
+{lean}`μ`-almost every $`x`. -/
 theorem ae_integrable_smul_comp_inv_mul_of_isMulLeftInvariant (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     ∀ᵐ x ∂μ, Integrable (fun y ↦ h y • f (y⁻¹ * x)) μ :=
   (Lp.memLp f).ae_integrable_smul_comp_inv_mul (L1.integrable_coeFn h)
 
 variable {hp : p ≠ ∞}
 
-/-- **Pointwise formula for `convolutionL` on function representatives**: for `1 ≤ p < ∞`, an
-integrable kernel `h : G → 𝕜`, and `f : G → E` in `Lᵖ`, the operator-valued Bochner convolution
-`convolutionL μ p hp (hh.toL1 h) (hf.toLp f)` is represented `μ`-almost everywhere by the
-classical pointwise convolution `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
+/-- *Pointwise formula for {name}`convolutionL` on function representatives*: for
+$`1 \le p < \infty`, an integrable kernel $`h : G \to \mathbb{k}`, and $`f : G \to E` in $`L^p`, the
+operator-valued Bochner convolution {lean}`convolutionL μ p hp (hh.toL1 h) (hf.toLp f)` is
+represented {lean}`μ`-almost everywhere by the classical pointwise convolution
+{lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
 theorem coeFn_convolutionL_toL1_toLp [CompleteSpace E] {h : G → 𝕜}
     (hh : Integrable h μ) {f : G → E} (hf : MemLp f p μ) :
     convolutionL μ p hp (hh.toL1 h) (hf.toLp f) =ᵐ[μ] fun x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ := by
@@ -817,9 +855,9 @@ theorem coeFn_convolutionL_toL1_toLp [CompleteSpace E] {h : G → 𝕜}
     _ = ∫ x in s, ∫ y, h y • f (y⁻¹ * x) ∂μ ∂μ :=
         (integral_integral_swap (hh.smul_comp_inv_mul_prod_restrict hf hμs)).symm
 
-/-- **Pointwise formula for `convolutionL` with arbitrary `μ`-a.e. representatives**: if
-`h =ᵐ[μ] h₀` and `f =ᵐ[μ] f₀`, then `convolutionL μ p hp h f` agrees `μ`-almost everywhere with
-`x ↦ ∫ y, h₀ y • f₀ (y⁻¹ * x) ∂μ`. -/
+/-- *Pointwise formula for {name}`convolutionL` with arbitrary {lean}`μ`-a.e. representatives*: if
+{lean}`h =ᵐ[μ] h₀` and {lean}`f =ᵐ[μ] f₀`, then {lean}`convolutionL μ p hp h f` agrees
+{lean}`μ`-almost everywhere with {lean}`fun x => ∫ y, h₀ y • f₀ (y⁻¹ * x) ∂μ`. -/
 theorem coeFn_convolutionL_of_ae_eq [CompleteSpace E] (h : Lp 𝕜 1 μ) (f : Lp E p μ)
     {h₀ : G → 𝕜} {f₀ : G → E} (hh : h =ᵐ[μ] h₀) (hf : f =ᵐ[μ] f₀) :
     convolutionL μ p hp h f =ᵐ[μ] fun x ↦ ∫ y, h₀ y • f₀ (y⁻¹ * x) ∂μ := by
@@ -829,9 +867,10 @@ theorem coeFn_convolutionL_of_ae_eq [CompleteSpace E] (h : Lp 𝕜 1 μ) (f : Lp
   have f_eq : hf₀.toLp f₀ = f := Lp.ext (hf₀.coeFn_toLp.trans hf.symm)
   simpa only [h_eq, f_eq] using coeFn_convolutionL_toL1_toLp (hp := hp) hh₀ hf₀
 
-/-- **Pointwise formula for `convolutionL`**: for `1 ≤ p < ∞`, `h ∈ L¹(G, μ; 𝕜)`, and
-`f ∈ Lᵖ(G, μ; E)` on a σ-compact locally compact group, `convolutionL μ p hp h f` agrees `μ`-almost
-everywhere with `x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
+/-- *Pointwise formula for {name}`convolutionL`*: for $`1 \le p < \infty`,
+$`h \in L^1(G, \mu; \mathbb{k})`, and $`f \in L^p(G, \mu; E)` on a σ-compact locally compact group,
+{lean}`convolutionL μ p hp h f` agrees {lean}`μ`-almost everywhere with
+{lean}`fun x => ∫ y, h y • f (y⁻¹ * x) ∂μ`. -/
 theorem coeFn_convolutionL [CompleteSpace E] (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     convolutionL μ p hp h f =ᵐ[μ] fun x ↦ ∫ y, h y • f (y⁻¹ * x) ∂μ :=
   coeFn_convolutionL_of_ae_eq h f .rfl .rfl
@@ -846,9 +885,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [SigmaCompactSpace G] [MeasurableSpace G] [BorelSpace G]
   {μ : Measure G} [μ.IsMulLeftInvariant] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
-/-- **Fubini's theorem for pointwise group convolution**: for integrable `h` and `f` on a
+/-- *Fubini's theorem for pointwise group convolution*: for integrable {lean}`h` and {lean}`f` on a
 σ-compact locally compact group,
-`∫ x, ∫ y, h y • f (y⁻¹ * x) ∂μ ∂μ = (∫ y, h y ∂μ) • ∫ x, f x ∂μ`. -/
+{lean}`∫ x, ∫ y, h y • f (y⁻¹ * x) ∂μ ∂μ = (∫ y, h y ∂μ) • ∫ x, f x ∂μ`. -/
 theorem Integrable.integral_integral_smul_comp_inv_mul {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
     [CompleteSpace E] {h : G → 𝕜} (hh : Integrable h μ) {f : G → E} (hf : Integrable f μ) :

@@ -10,18 +10,21 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local integrability of `1 / f` at nondegenerate zeros
+# Local integrability of $`1 / f` at nondegenerate zeros
 
-Let `E` be a finite-dimensional real normed space of dimension `n ≥ 2` with an additive Haar
-measure `μ`, and let `f : E → ℂ`. If `f` vanishes at `x₀` and is differentiable there with an
-injective real derivative `L`, then `‖L h‖ ≥ m ‖h‖` for some `m > 0`, so
-`‖f(x₀ + h)‖ ≥ (m / 2) ‖h‖` for small `h`, and `1 / f` is bounded near `x₀` by a multiple of
-`‖x − x₀‖⁻¹`, which is integrable near `x₀` because `1 < n`
-(`TauCeti.integrableAtFilter_inv_of_hasFDerivAt`). Consequently, a continuous `f` whose zeros all
-have injective derivatives has a locally integrable inverse
-(`TauCeti.locallyIntegrable_inv_of_hasFDerivAt`). Here `(f x)⁻¹ = 0` where `f x = 0`.
+Let $`E` be a finite-dimensional real normed space of dimension $`n \ge 2` with an additive Haar
+measure $`\mu`, and let $`f : E \to \mathbb{C}`. If $`f` vanishes at $`x_0` and is differentiable
+there with an injective real derivative $`L`, then $`\|L h\| \ge m \|h\|` for some $`m > 0`, so
+$`\|f(x_0 + h)\| \ge (m / 2) \|h\|` for small $`h`, and $`1 / f` is bounded near $`x_0` by a
+multiple of $`\|x - x_0\|^{-1}`, which is integrable near $`x_0` because $`1 < n`
+({forward}`TauCeti.integrableAtFilter_inv_of_hasFDerivAt`). Consequently, a continuous $`f` whose
+zeros all have injective derivatives has a locally integrable inverse
+({forward}`TauCeti.locallyIntegrable_inv_of_hasFDerivAt`). Here $`(f x)^{-1} = 0` where $`f(x) = 0`.
 -/
 
 public section
@@ -36,9 +39,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **`1 / f` is integrable near a nondegenerate zero.** In dimension `n ≥ 2`, if `f : E → ℂ`
-vanishes at `x₀` and has an injective real derivative there, then `1 / f` is integrable on a
-neighbourhood of `x₀`. -/
+/-- *$`1 / f` is integrable near a nondegenerate zero.* In dimension $`n \ge 2`, if
+$`f : E \to \mathbb{C}` vanishes at {lean}`x₀` and has an injective real derivative there, then
+$`1 / f` is integrable on a neighbourhood of {lean}`x₀`. -/
 theorem integrableAtFilter_inv_of_hasFDerivAt (hE : 2 ≤ finrank ℝ E) {f : E → ℂ}
     {L : E →L[ℝ] ℂ} {x₀ : E} (hf : HasFDerivAt f L x₀) (h0 : f x₀ = 0) (hL : Function.Injective L)
     (hmeas : AEStronglyMeasurable (fun x => (f x)⁻¹) μ) :
@@ -85,9 +88,9 @@ theorem integrableAtFilter_inv_of_hasFDerivAt (hE : 2 ≤ finrank ℝ E) {f : E 
   rw [← hmp.integrableOn_comp_preimage (MeasurableEquiv.addLeft x₀).measurableEmbedding, hpre]
   exact hint
 
-/-- **`1 / f` is locally integrable when every zero is nondegenerate.** In dimension `n ≥ 2`, if
-`f : E → ℂ` is continuous and has an injective real derivative at each of its zeros, then `1 / f`
-is locally integrable. -/
+/-- *$`1 / f` is locally integrable when every zero is nondegenerate.* In dimension $`n \ge 2`, if
+$`f : E \to \mathbb{C}` is continuous and has an injective real derivative at each of its zeros,
+then $`1 / f` is locally integrable. -/
 theorem locallyIntegrable_inv_of_hasFDerivAt (hE : 2 ≤ finrank ℝ E) {f : E → ℂ}
     (hf : Continuous f)
     (hzero : ∀ x, f x = 0 → ∃ L : E →L[ℝ] ℂ, HasFDerivAt f L x ∧ Function.Injective L) :

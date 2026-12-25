@@ -16,49 +16,61 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.SchurBound
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's bound on a quotient
 
-Let `μ` be a measure on a second countable topological group `G`, invariant under left
-translations and inversion (hence under right translations), `ψ` an idempotent kernel, and `H` a
-group acting on `G` on the left, commuting with right multiplication, with an s-finite
-inversion-invariant measure `ρ` for which the action has an orbit cutoff. Integrals over `H \ G`
-are taken against `ν = ρ.cutoffMeasure μ`; for a closed unimodular subgroup `H` with Haar measure
-the cutoff formula identifies them with integrals for the quotient measure (for a discrete
-subgroup, `Subgroup.measurePreserving_quotient_mk_cutoffMeasure`). Write
-`(F ⋆ x) y = ∫ a, x a⁻¹ • F (y * a) ∂μ`. For bounded strongly measurable `ν`-integrable `F` with
-`F (h • y) = c h • F y`, `‖c h‖ = 1` and `F ⋆ ψ = F`, the right translates of `F` have inner
-products `ψ (a⁻¹ * b) / ψ 1 * ∫ ‖F‖² ∂ν` in `L²(ν)`, and Schur's bound
-(`TauCeti.IsIdempotentKernel.eNorm_integral_smul_sq_le`) for them bounds
-`(F ⋆ x) ⋆ z (·⁻¹)` in `L²(ν)`.
+Let $`\mu` be a measure on a second countable topological group $`G`, invariant under left
+translations and inversion (hence under right translations), $`\psi` an idempotent kernel, and $`H`
+a group acting on $`G` on the left, commuting with right multiplication, with an s-finite
+inversion-invariant measure $`\rho` for which the action has an orbit cutoff. Integrals over
+$`H \backslash G` are taken against $`\nu = \operatorname{cutoffMeasure}(\rho, \mu)`; for a closed
+unimodular subgroup $`H` with Haar measure the cutoff formula identifies them with integrals for the
+quotient measure (for a discrete subgroup,
+{name (scope := "TauCeti.MeasureTheory.Group.OrbitCutoff.QuotientMeasure")}`Subgroup.measurePreserving_quotient_mk_cutoffMeasure`).
+Write $`(F \star x)(y) = \int x(a^{-1}) \cdot F(y a) \, d\mu(a)`. For bounded strongly measurable
+$`\nu`-integrable $`F` with $`F (h \cdot y) = c h \cdot F y`, $`\|c h\| = 1` and
+$`F \star \psi = F`, the right translates of $`F` have inner products
+$`\frac{\psi(a^{-1} b)}{\psi(1)} \int \|F\|^2 \, d\nu` in $`L^2(\nu)`, and Schur's bound
+({name}`TauCeti.IsIdempotentKernel.eNorm_integral_smul_sq_le`) for them bounds
+$`(F \star x) \star z((\cdot)^{-1})` in $`L^2(\nu)`.
 
 ## Main results
 
-* `TauCeti.IsIdempotentKernel.integral_cutoffMeasure_inner_mul_right_eq`: the inner products of the
-  right translates of `F` in `L²(ν)`.
-* `TauCeti.IsIdempotentKernel.lintegral_eNorm_sq_integral_cutoffMeasure_inner_mul_right`: the
-  `L²(G)` norm squared of the matrix coefficient `g ↦ ∫ ⟪F y, F (y * g)⟫ ∂ν` is
-  `‖ψ 1‖⁻¹ * (∫⁻ ‖F‖ₑ² ∂ν)²`.
-* `TauCeti.IsIdempotentKernel.lintegral_cutoffMeasure_eNorm_sq_le`: Schur's bound in `L²(H \ G)`.
+* {forward}`TauCeti.IsIdempotentKernel.integral_cutoffMeasure_inner_mul_right_eq`: the inner
+  products of the right translates of $`F` in $`L^2(\nu)`.
+* {forward}`TauCeti.IsIdempotentKernel.lintegral_eNorm_sq_integral_cutoffMeasure_inner_mul_right`:
+  the $`L^2(G)` norm squared of the matrix coefficient
+  $`g \mapsto \int \langle F(y), F(y g)\rangle \, d\nu(y)` is
+  $`\|\psi(1)\|^{-1} \left(\int^{-} \|F\|_e^2 \, d\nu\right)^2`.
+* {forward}`TauCeti.IsIdempotentKernel.lintegral_cutoffMeasure_eNorm_sq_le`: Schur's bound in
+  $`L^2(H \backslash G)`.
 
 ## References
 
-* The statement follows `New.IsBoundedMeasurable.lintegral_sq_convolve_convolve_le` in
-  `grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), stated there
-  for a Haar measure, a subgroup `H` and a bounded kernel. The proofs closely adapt that file:
-  `integrable_prod_smul_mul_right` and `integral_inner_integral_smul` adapt
-  `New.IsBoundedMeasurable.integrable_prod_translate` and
-  `New.IsBoundedMeasurable.integral_inner_convolve`; `integral_cutoffMeasure_inner_mul_right_eq`
-  adapts `New.IsBoundedMeasurable.integral_inner_translate` (its minimality step is
-  `TauCeti.IsIdempotentKernel.eq_div_mul_of_integral_mul_eq` here, and the continuity of the
-  autocorrelation is `TauCeti.continuous_integral_smul_apply_mul`); the main theorem follows the
-  pairing argument of `New.IsBoundedMeasurable.lintegral_sq_convolve_convolve_le`.
-  `TauCeti.IsIdempotentKernel.lintegral_eNorm_sq_integral_cutoffMeasure_inner_mul_right` adapts
-  `New.IsBesselFunction.lintegral_enorm_sq_integral_inner_translate` in
-  `grh/src/New/Spanning/Bessel/SchurBound.lean` (revision `72fead1`), generalized from the
-  discrete-series kernel to any idempotent kernel `ψ`.
+* The statement follows the source's Schur bound for bounded measurable functions in
+  [grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean][SchurBound] of grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for
+  a Haar measure, a subgroup $`H` and a bounded kernel. The proofs closely adapt that file:
+  {forward}`TauCeti.IsIdempotentKernel.integrable_prod_smul_mul_right` and
+  {forward}`TauCeti.IsIdempotentKernel.integral_inner_integral_smul` adapt the source's
+  integrability lemma for translates and the source's lemma on inner products with convolutions;
+  {forward (full := TauCeti.IsIdempotentKernel.integral_cutoffMeasure_inner_mul_right_eq)}`integral_cutoffMeasure_inner_mul_right_eq`
+  adapts the source's lemma on inner products of translates (its minimality step is
+  {name}`TauCeti.IsIdempotentKernel.eq_div_mul_of_integral_mul_eq` here, and the continuity of the
+  autocorrelation is {name}`TauCeti.continuous_integral_smul_apply_mul`); the main theorem follows
+  the pairing argument of the source's Schur bound for bounded measurable functions.
+  {forward}`TauCeti.IsIdempotentKernel.lintegral_eNorm_sq_integral_cutoffMeasure_inner_mul_right`
+  adapts the source's lemma on the squared norm of matrix coefficients of Bessel functions in
+  [grh/src/New/Spanning/Bessel/SchurBound.lean][SchurBound-2] (revision [72fead1][grhlean-72fead1]),
+  generalized from the discrete-series kernel to any idempotent kernel $`\psi`.
+
+[SchurBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean
+[SchurBound-2]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/SchurBound.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -89,21 +101,21 @@ attribute [local instance] Measure.isMulRightInvariant_of_isInvInvariant
 include hc hF hFν hFc
 
 omit [SecondCountableTopology G] [CompleteSpace E] hFν in
-/-- Right translation preserves the law of `‖F‖` under `ν`. -/
+/-- Right translation preserves the law of $`\|F\|` under $`\nu`. -/
 private theorem identDistrib_norm_mul_right (b : G) : ProbabilityTheory.IdentDistrib
     (fun y => ‖F (y * b)‖) (fun y => ‖F y‖) (ρ.cutoffMeasure μ) (ρ.cutoffMeasure μ) :=
   identDistrib_cutoffMeasure_mul_right b (F := fun y => ‖F y‖) hF.norm.measurable fun h y => by
     rw [hFc, norm_smul, hc, one_mul]
 
 omit [SecondCountableTopology G] [CompleteSpace E] in
-/-- The right translates of `F` are `ν`-integrable. -/
+/-- The right translates of {lean}`F` are $`\nu`-integrable. -/
 private theorem integrable_comp_mul_right (b : G) :
     Integrable (fun y => F (y * b)) (ρ.cutoffMeasure μ) :=
   (integrable_norm_iff (hF.comp_measurable (measurable_mul_const b)).aestronglyMeasurable).1
     ((identDistrib_norm_mul_right hc hF hFc b).integrable_iff.2 hFν.norm)
 
 omit [CompleteSpace E] in
-/-- The integrand of `y ↦ (F ⋆ x) (y * b)` is integrable for `ν × μ`. -/
+/-- The integrand of $`y \mapsto (F \star x)(y b)` is integrable for $`\nu \times \mu`. -/
 private theorem integrable_prod_smul_mul_right (hx : Integrable x μ) (b : G) :
     Integrable (fun p : G × G => x p.2⁻¹ • F (p.1 * b * p.2)) ((ρ.cutoffMeasure μ).prod μ) := by
   refine (integrable_prod_iff' (hx.comp_inv.1.comp_snd.smul (hF.comp_measurable
@@ -118,14 +130,15 @@ private theorem integrable_prod_smul_mul_right (hx : Integrable x μ) (b : G) :
       integral_const_mul]
 
 omit [CompleteSpace E] in
-/-- The function `F ⋆ x` is `ν`-integrable. -/
+/-- The function $`F \star x` is $`\nu`-integrable. -/
 private theorem integrable_integral_smul_mul (hx : Integrable x μ) :
     Integrable (fun y => ∫ a, x a⁻¹ • F (y * a) ∂μ) (ρ.cutoffMeasure μ) := by
   simpa only [mul_one] using
     (integrable_prod_smul_mul_right hc hF hFν hFc hx 1).integral_prod_left
 
-/-- The `L^∞(ν)`–`L¹(ν)` pairing of a bounded `h` with `y ↦ (F ⋆ x) (y * b)` is
-`∫ a, x a⁻¹ * ⟪h, F (· * b * a)⟫`, by Fubini's theorem. -/
+/-- The $`L^{\infty}(\nu)`–$`L^1(\nu)` pairing of a bounded {lean}`h` with
+$`y \mapsto (F \star x)(y b)` is $`\int x(a^{-1}) \langle h, F(\cdot\, b a)\rangle \, d\mu(a)`, by
+Fubini's theorem. -/
 private theorem integral_inner_integral_smul (hx : Integrable x μ) {h : G → E}
     (hh : AEStronglyMeasurable h (ρ.cutoffMeasure μ)) {D : ℝ} (hD : ∀ y, ‖h y‖ ≤ D) (b : G) :
     ∫ y, ⟪h y, ∫ a, x a⁻¹ • F (y * b * a) ∂μ⟫_ℂ ∂ρ.cutoffMeasure μ =
@@ -143,8 +156,9 @@ private theorem integral_inner_integral_smul (hx : Integrable x μ) {h : G → E
     _ = _ := by simp only [inner_smul_right, integral_const_mul]
 
 omit [SecondCountableTopology G] [CompleteSpace E] hFν in
-/-- Right translation preserves the law of `⟪F, F (· * g)⟫` under `ν`, so the inner product of two
-right translates of `F` depends only on the quotient of the translations. -/
+/-- Right translation preserves the law of $`\langle F, F(\cdot\, g)\rangle` under $`\nu`, so the
+inner product of two right translates of {lean}`F` depends only on the quotient of the translations.
+-/
 private theorem integral_inner_mul_right_eq (s t : G) :
     ∫ y, ⟪F (y * s), F (y * t)⟫_ℂ ∂ρ.cutoffMeasure μ =
       ∫ y, ⟪F y, F (y * (s⁻¹ * t))⟫_ℂ ∂ρ.cutoffMeasure μ := by
@@ -158,10 +172,12 @@ private theorem integral_inner_mul_right_eq (s t : G) :
 variable [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
 omit [SFinite μ] in
-/-- **The right translates of `F` in `L²(H \ G)`.** If `F` is bounded, strongly measurable and
-`ν`-integrable for `ν = ρ.cutoffMeasure μ`, with `F (h • y) = c h • F y` for `‖c h‖ = 1`, and
-`F ⋆ ψ = F` for an idempotent kernel `ψ`, then
-`∫ ⟪F (y * a), F (y * b)⟫ ∂ν = ψ (a⁻¹ * b) / ψ 1 * ∫ ‖F‖² ∂ν`. -/
+/-- *The right translates of {lean}`F` in $`L^2(H \backslash G)`.* If {lean}`F` is bounded, strongly
+measurable and $`\nu`-integrable for $`\nu = \operatorname{cutoffMeasure}(\rho, \mu)`, with
+$`F (h \cdot y) = c h \cdot F y` for $`\|c h\| = 1`, and $`F \star \psi = F` for an idempotent
+kernel {lean}`ψ`, then
+$`\int \langle F(y a), F(y b)\rangle \, d\nu = \frac{\psi(a^{-1} b)}{\psi(1)} \int \|F\|^2 \, d\nu`.
+-/
 theorem integral_cutoffMeasure_inner_mul_right_eq (hψ : IsIdempotentKernel ψ μ) {C : ℝ}
     (hFb : ∀ y, ‖F y‖ ≤ C) (hFψ : ∀ y, ∫ a, ψ a⁻¹ • F (y * a) ∂μ = F y) (a b : G) :
     ∫ y, ⟪F (y * a), F (y * b)⟫_ℂ ∂ρ.cutoffMeasure μ =
@@ -209,9 +225,11 @@ theorem integral_cutoffMeasure_inner_mul_right_eq (hψ : IsIdempotentKernel ψ �
   simp only [e, hψ.apply_inv, Complex.conj_conj]
 
 omit [SFinite μ] [CompleteSpace E] in
-/-- **The squared `L²(G)` norm of the matrix coefficient of `F` in `L²(H \ G)`.** Under the
-hypotheses of `TauCeti.IsIdempotentKernel.integral_cutoffMeasure_inner_mul_right_eq`,
-`∫⁻ g, ‖∫ y, ⟪F y, F (y * g)⟫ ∂ν‖ₑ² ∂μ = ‖ψ 1‖⁻¹ * (∫⁻ y, ‖F y‖ₑ² ∂ν)²`. -/
+/-- *The squared $`L^2(G)` norm of the matrix coefficient of {lean}`F` in $`L^2(H \backslash G)`.*
+Under the hypotheses of
+{name}`TauCeti.IsIdempotentKernel.integral_cutoffMeasure_inner_mul_right_eq`,
+$`\int^{-} \left\|\int \langle F(y), F(y g)\rangle \, d\nu(y)\right\|_e^2 \, d\mu(g) = \|\psi(1)\|^{-1} \left(\int^{-} \|F(y)\|_e^2 \, d\nu(y)\right)^2`.
+-/
 theorem lintegral_eNorm_sq_integral_cutoffMeasure_inner_mul_right (hψ : IsIdempotentKernel ψ μ)
     {C : ℝ} (hFb : ∀ y, ‖F y‖ ≤ C) (hFψ : ∀ y, ∫ a, ψ a⁻¹ • F (y * a) ∂μ = F y) :
     ∫⁻ g, ‖∫ y, ⟪F y, F (y * g)⟫_ℂ ∂ρ.cutoffMeasure μ‖ₑ ^ 2 ∂μ =
@@ -237,8 +255,10 @@ theorem lintegral_eNorm_sq_integral_cutoffMeasure_inner_mul_right (hψ : IsIdemp
     hF2.ofReal_integral_norm_sq_eq_lintegral_enorm]
 
 omit [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop] in
-/-- For `w a` in `L²(ν)` representing `F (· * a)` with `⟪w a, w b⟫ = ψ (a⁻¹ * b) / ψ 1 * q`, the
-function `Φ = (F ⋆ x) ⋆ z (·⁻¹)` is in `L²(ν)` and `⟪Φ, Φ⟫ = ⟪Φ, ∫ b, z b • (w ⋆ x) b⟫`. -/
+/-- For $`w(a)` in $`L^2(\nu)` representing $`F(\cdot \cdot a)` with
+$`\langle w(a), w(b)\rangle = \frac{\psi(a^{-1} b)}{\psi(1)} q`, the function
+$`\Phi = (F \star x) \star z((\cdot)^{-1})` is in $`L^2(\nu)` and
+$`\langle \Phi, \Phi\rangle = \langle \Phi, \int z(b) \cdot (w \star x)(b) \, d\mu(b)\rangle`. -/
 private theorem exists_memLp_inner_eq (hψ : IsIdempotentKernel ψ μ) {C : ℝ}
     (hFb : ∀ y, ‖F y‖ ≤ C) (hx : Integrable x μ)
     {z : G → ℂ} (hz : Integrable z μ) {w : G → Lp E 2 (ρ.cutoffMeasure μ)}
@@ -276,10 +296,12 @@ private theorem exists_memLp_inner_eq (hψ : IsIdempotentKernel ψ μ) {C : ℝ}
   simp only [inner_smul_right, L2.toLp_inner_of_ae_eq hΦ2 (hwF _), mul_assoc]
 
 omit [SFinite μ] in
-/-- **Schur's bound in `L²(H \ G)`.** For `ν`, `ψ` and `F` as in
-`TauCeti.IsIdempotentKernel.integral_cutoffMeasure_inner_mul_right_eq`, `x` integrable with
-`ψ ⋆ x = x` and `z` integrable, `((F ⋆ x) ⋆ z (·⁻¹)) y = ∫ b, z b • ∫ a, x a⁻¹ • F (y * b * a)` has
-`∫⁻ ‖((F ⋆ x) ⋆ z (·⁻¹)) y‖ₑ² ∂ν ≤ ∫ ‖x‖² / ‖ψ 1‖ * (‖ψ 1‖⁻¹ * ∫⁻ ‖F‖ₑ² ∂ν) * ∫⁻ ‖z‖ₑ² ∂μ`. -/
+/-- *Schur's bound in $`L^2(H \backslash G)`.* For $`\nu`, {lean}`ψ` and {lean}`F` as in
+{name}`TauCeti.IsIdempotentKernel.integral_cutoffMeasure_inner_mul_right_eq`, {lean}`x` integrable
+with $`\psi \star x = x` and {lean}`z` integrable,
+$`((F \star x) \star z((\cdot)^{-1}))(y) = \int z(b) \cdot \int x(a^{-1}) \cdot F(y b a)` has
+$`\int^{-} \|((F \star x) \star z((\cdot)^{-1}))(y)\|_e^2 \, d\nu \le \frac{\int \|x\|^2}{\|\psi(1)\|} \left(\|\psi(1)\|^{-1} \int^{-} \|F\|_e^2 \, d\nu\right) \int^{-} \|z\|_e^2 \, d\mu`.
+-/
 theorem lintegral_cutoffMeasure_eNorm_sq_le (hψ : IsIdempotentKernel ψ μ) {C : ℝ}
     (hFb : ∀ y, ‖F y‖ ≤ C) (hFψ : ∀ y, ∫ a, ψ a⁻¹ • F (y * a) ∂μ = F y) (hx : Integrable x μ)
     (hxψ : ∀ y, ∫ a, x a⁻¹ * ψ (y * a) ∂μ = x y) {z : G → ℂ} (hz : Integrable z μ) :

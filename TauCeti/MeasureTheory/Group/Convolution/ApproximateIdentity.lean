@@ -17,25 +17,27 @@ set_option doc.verso true
 # Approximate identities for $`L^1` convolution on a locally compact group
 
 Let $`\mu` be a regular left Haar measure on a locally compact group $`G`, and let
-`h ⋆ f = ∫ y, h(y) • L_y f dμ(y)` be the convolution {name}`MeasureTheory.Lp.convolutionL` of an
-$`L^1` kernel with an $`L^p` function. A *kernel concentrating at the identity* is a family `k i` of
-nonnegative $`L^1` functions of integral one such that for every neighbourhood $`U` of $`1`,
-eventually every `k i` vanishes almost everywhere outside $`U`. Such kernels exist: the $`L^1`
-classes of the nonnegative compactly supported continuous functions of integral one supported in
-$`U`, given by {name}`TauCeti.exists_nonneg_tsupport_subset_integral_eq_one`.
+$`h \star f = \int h(y) \bullet L_y f \, d\mu(y)` be the convolution
+{name}`MeasureTheory.Lp.convolutionL` of an $`L^1` kernel with an $`L^p` function. A *kernel
+concentrating at the identity* is a family $`k(i)` of nonnegative $`L^1` functions of integral one
+such that for every neighbourhood $`U` of $`1`, eventually every $`k(i)` vanishes almost everywhere
+outside $`U`. Such kernels exist: the $`L^1` classes of the nonnegative compactly supported
+continuous functions of integral one supported in $`U`, given by
+{name}`TauCeti.exists_nonneg_tsupport_subset_integral_eq_one`.
 
 Convolving with such kernels on the left approximates the identity on $`L^p` for $`p < \infty`:
-`k ⋆ u = ∫ y, k(y) • L_y u dμ(y)`, and $`L_y u` tends to $`u` as $`y \to 1` by strong continuity of
-left translation, so the peak-function estimates {name}`TauCeti.norm_integral_smul_sub_le` and
-{name}`TauCeti.tendsto_integral_smul_of_tendsto` apply. Convolving on the right approximates the
-identity on `L¹(G, μ; 𝕜)` over any {name}`RCLike` scalar field $`\mathbb{k}`. Since convolution is
-not commutative, this is not a formal consequence of the left-hand statement. Instead, by
+$`k \star u = \int k(y) \bullet L_y u \, d\mu(y)`, and $`L_y u` tends to $`u` as $`y \to 1` by
+strong continuity of left translation, so the peak-function estimates
+{name}`TauCeti.norm_integral_smul_sub_le` and {name}`TauCeti.tendsto_integral_smul_of_tendsto`
+apply. Convolving on the right approximates the identity on $`L^1(G, \mu; \mathbb{k})` over any
+{name}`RCLike` scalar field $`\mathbb{k}`. Since convolution is not commutative, this is not a
+formal consequence of the left-hand statement. Instead, by
 {name}`MeasureTheory.Lp.convolutionL_eq_integral_smul_rightTranslation_inv` (derived from
 {name}`MeasureTheory.Lp.modularInversion_convolutionL` and the modular inversion formula), right
-convolution is the average of weighted right translates `h ⋆ k = ∫ z, k z • R_(z⁻¹) h ∂μ`. Strong
-continuity of right translation ({name}`MeasureTheory.Lp.tendsto_rightTranslation_inv`) then lets
-the same peak-function estimates apply directly. Neither σ-finiteness of $`\mu` nor any countability
-of $`G` is assumed.
+convolution is the average of weighted right translates
+$`h \star k = \int k(z) \bullet R_{z^{-1}} h \, d\mu(z)`. Strong continuity of right translation
+({name}`MeasureTheory.Lp.tendsto_rightTranslation_inv`) then lets the same peak-function estimates
+apply directly. Neither σ-finiteness of $`\mu` nor any countability of $`G` is assumed.
 
 ## Main results
 
@@ -44,7 +46,7 @@ of $`G` is assumed.
   left approximate-identity estimates on $`L^p` ($`1 \le p < \infty`) over any {name}`RCLike` scalar
   field.
 * {forward}`MeasureTheory.Lp.tendsto_convolutionL_left_of_norm_le`,
-  {forward}`MeasureTheory.Lp.tendsto_convolutionL_left`: `k i ⋆ u → u` in $`L^p` for kernels
+  {forward}`MeasureTheory.Lp.tendsto_convolutionL_left`: $`k(i) \star u \to u` in $`L^p` for kernels
   concentrating at the identity ($`1 \le p < \infty`), over any {name}`RCLike` scalar field and for
   nonnegative real kernels.
 * {forward}`MeasureTheory.Lp.norm_convolutionL_sub_le_right_of_integral_eq_one`,
@@ -52,7 +54,7 @@ of $`G` is assumed.
   quantitative right approximate-identity estimates on $`L^1`.
 * {forward}`MeasureTheory.Lp.tendsto_convolutionL_right_of_norm_le`,
   {forward}`MeasureTheory.Lp.tendsto_convolutionL_ofRealCLM_compLp_right`,
-  {forward}`MeasureTheory.Lp.tendsto_convolutionL_right`: `h ⋆ k i → h` in $`L^1` for such
+  {forward}`MeasureTheory.Lp.tendsto_convolutionL_right`: $`h \star k(i) \to h` in $`L^1` for such
   kernels, over any {name}`RCLike` scalar field and for nonnegative real kernels.
 
 ## References
@@ -82,9 +84,9 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- Over an {name}`RCLike` scalar field, if `k ∈ L¹(G, μ; 𝕜)` has integral one and vanishes outside
-{lean}`S`, and every left translate $`L_y u` with $`y \in S` lies within {lean}`ε` of {lean}`u`,
-then `‖k ⋆ u - u‖_p ≤ ε * ‖k‖₁`. -/
+/-- Over an {name}`RCLike` scalar field, if $`k \in L^1(G, \mu; \mathbb{k})` has integral one and
+vanishes outside {lean}`S`, and every left translate $`L_y u` with $`y \in S` lies within {lean}`ε`
+of {lean}`u`, then $`\|k \star u - u\|_p \le \varepsilon \cdot \|k\|_1`. -/
 theorem norm_convolutionL_sub_le_left_of_integral_eq_one {hp : p ≠ ∞} {k : Lp 𝕜 1 μ}
     (hk1 : ∫ y, k y ∂μ = 1) {S : Set G} (hkS : ∀ᵐ y ∂μ, y ∉ S → k y = 0) {u : Lp E p μ}
     {ε : ℝ} (hu : ∀ y ∈ S, ‖leftTranslation μ p 𝕜 y u - u‖ ≤ ε) :
@@ -95,9 +97,10 @@ theorem norm_convolutionL_sub_le_left_of_integral_eq_one {hp : p ≠ ∞} {k : L
     (ae_of_all _ hu)
 
 /-- *Left approximate identity*, quantitatively. Over an {name}`RCLike` scalar field, for
-`u ∈ Lᵖ(G, μ; E)` ($`1 \le p < \infty`), $`C : \mathbb{R}`, and $`\varepsilon > 0`, there is a
-neighbourhood $`U` of $`1` such that `‖k ⋆ u - u‖_p ≤ ε` for every `k ∈ L¹(G, μ; 𝕜)` with `‖k‖₁ ≤ C`
-and `∫ k = 1` vanishing almost everywhere outside $`U`. -/
+$`u \in L^p(G, \mu; E)` ($`1 \le p < \infty`), $`C : \mathbb{R}`, and $`\varepsilon > 0`, there is a
+neighbourhood $`U` of $`1` such that $`\|k \star u - u\|_p \le \varepsilon` for every
+$`k \in L^1(G, \mu; \mathbb{k})` with $`\|k\|_1 \le C` and $`\int k = 1` vanishing almost everywhere
+outside $`U`. -/
 theorem exists_mem_nhds_one_forall_norm_convolutionL_sub_le_left (hp : p ≠ ∞) (u : Lp E p μ)
     (C : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ U ∈ 𝓝 (1 : G), ∀ k : Lp 𝕜 1 μ, ‖k‖ ≤ C → ∫ y, k y ∂μ = 1 →
@@ -141,9 +144,9 @@ section ModularInversion
 
 variable [LocallyCompactSpace G] [μ.IsHaarMeasure] [μ.Regular]
 
-/-- Over an {name}`RCLike` scalar field, if `k ∈ L¹(G, μ; 𝕜)` has integral one and vanishes almost
-everywhere outside {lean}`U`, then `‖h ⋆ k - h‖₁ ≤ C * ‖k‖₁` for any bound {lean}`C` on
-`‖R_(z⁻¹) h - h‖₁` over $`z \in U`. -/
+/-- Over an {name}`RCLike` scalar field, if $`k \in L^1(G, \mu; \mathbb{k})` has integral one and
+vanishes almost everywhere outside {lean}`U`, then $`\|h \star k - h\|_1 \le C \cdot \|k\|_1` for
+any bound {lean}`C` on $`\|R_{z^{-1}} h - h\|_1` over $`z \in U`. -/
 theorem norm_convolutionL_sub_le_right_of_integral_eq_one {𝕜 : Type*} [RCLike 𝕜]
     {h k : Lp 𝕜 1 μ} (hk1 : ∫ z, k z ∂μ = 1) {U : Set G}
     (hkU : ∀ᵐ z ∂μ, z ∉ U → k z = 0) {C : ℝ}
@@ -156,9 +159,10 @@ theorem norm_convolutionL_sub_le_right_of_integral_eq_one {𝕜 : Type*} [RCLike
     (ae_of_all _ hC)
 
 /-- *Right approximate identity*, quantitatively. Over an {name}`RCLike` scalar field, for
-`h ∈ L¹(G, μ; 𝕜)`, $`C : \mathbb{R}`, and $`\varepsilon > 0`, there is a neighbourhood $`U` of $`1`
-such that `‖h ⋆ k - h‖₁ ≤ ε` for every `k ∈ L¹(G, μ; 𝕜)` with `‖k‖₁ ≤ C` and `∫ k = 1` vanishing
-almost everywhere outside $`U`. -/
+$`h \in L^1(G, \mu; \mathbb{k})`, $`C : \mathbb{R}`, and $`\varepsilon > 0`, there is a
+neighbourhood $`U` of $`1` such that $`\|h \star k - h\|_1 \le \varepsilon` for every
+$`k \in L^1(G, \mu; \mathbb{k})` with $`\|k\|_1 \le C` and $`\int k = 1` vanishing almost everywhere
+outside $`U`. -/
 theorem exists_mem_nhds_one_forall_norm_convolutionL_sub_le_right {𝕜 : Type*} [RCLike 𝕜]
     (h : Lp 𝕜 1 μ) (C : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ U ∈ 𝓝 (1 : G), ∀ k : Lp 𝕜 1 μ, ‖k‖ ≤ C → ∫ z, k z ∂μ = 1 →
@@ -173,7 +177,7 @@ theorem exists_mem_nhds_one_forall_norm_convolutionL_sub_le_right {𝕜 : Type*}
 
 /-- *Right approximate identity* over an {name}`RCLike` scalar field. Convolution on the right with
 a norm-bounded net of $`L^1` kernels of integral one concentrating at the identity converges
-strongly to the identity on `L¹(G, μ; 𝕜)`. -/
+strongly to the identity on $`L^1(G, \mu; \mathbb{k})`. -/
 theorem tendsto_convolutionL_right_of_norm_le {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} {l : Filter ι}
     {k : ι → Lp 𝕜 1 μ} {C : ℝ} (hk1 : ∀ᶠ i in l, ∫ y, k i y ∂μ = 1)
     (hkC : ∀ᶠ i in l, ‖k i‖ ≤ C)
@@ -188,7 +192,7 @@ theorem tendsto_convolutionL_right_of_norm_le {𝕜 : Type*} [RCLike 𝕜] {ι :
 
 /-- *Right approximate identity over an {name}`RCLike` field.* Convolution on the right with
 nonnegative real kernels of integral one which concentrate at the identity converges strongly to the
-identity on `L¹(G, μ; 𝕜)`. -/
+identity on $`L^1(G, \mu; \mathbb{k})`. -/
 theorem tendsto_convolutionL_ofRealCLM_compLp_right {𝕜 : Type*} [RCLike 𝕜] {ι : Type*}
     {l : Filter ι} {k : ι → Lp ℝ 1 μ} (hk : ∀ i, 0 ≤ k i) (hk1 : ∀ i, ∫ y, k i y ∂μ = 1)
     (hkl : ∀ U ∈ 𝓝 (1 : G), ∀ᶠ i in l, ∀ᵐ y ∂μ, y ∉ U → k i y = 0) (h : Lp 𝕜 1 μ) :

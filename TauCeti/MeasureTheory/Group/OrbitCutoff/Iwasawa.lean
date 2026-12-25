@@ -11,48 +11,57 @@ import TauCeti.Algebra.Group.Subgroup.SubgroupOf
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Real
 import TauCeti.MeasureTheory.Group.LIntegral
 import TauCeti.MeasureTheory.Integral.Bochner.SMulMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration in Iwasawa coordinates
 
-Let `G` be a unimodular second countable locally compact group, `N ⊂ G` a closed unimodular
-subgroup, `K ⊂ G` a compact subgroup and `i : M → G` a continuous homomorphism from a unimodular
-group `M`, with `G = N · i(M) · K`, and suppose that conjugation by `i(m)` multiplies the Haar
-measure of `N` by `w(m) > 0`. Then the measure `dn dm dk` in the coordinates `i(m) n k` is a
-multiple of the Haar measure of `G` (`MeasureTheory.exists_lintegral_iwasawa_eq_mul`); the constant
-is not computed, and may be infinite.
+Let $`G` be a unimodular second countable locally compact group, $`N \subset G` a closed unimodular
+subgroup, $`K \subset G` a compact subgroup and $`i : M \to G` a continuous homomorphism from a
+unimodular group $`M`, with $`G = N \cdot i(M) \cdot K`, and suppose that conjugation by $`i(m)`
+multiplies the Haar measure of $`N` by $`w(m) > 0`. Then the measure $`dn\, dm\, dk` in the
+coordinates $`i(m)\, n\, k` is a multiple of the Haar measure of $`G`
+({forward}`MeasureTheory.exists_lintegral_iwasawa_eq_mul`); the constant is not computed, and may be
+infinite.
 
-Combined with a discrete subgroup `Γ` with `Γ ∩ N` cocompact in `N` and `Γ = (Γ ∩ N) · i(Δ)`, the
-integral over `Γ \ G` of a function `F` left invariant under `N` and `Γ` is
-`c ∫_{Δ\M} ∫_K w(m) F(i(m) k) dk dm` for a constant `c ≠ 0`
-(`MeasureTheory.exists_integral_cutoffMeasure_iwasawa`). Here unimodularity of `N` is not assumed:
-it follows from cocompactness of `Γ ∩ N`. The quotient `Δ \ M` is described by a measure `α` on `M`
-whose unfolding along `Δ` is the Haar measure of `M`.
+Combined with a discrete subgroup $`\Gamma` with $`\Gamma \cap N` cocompact in $`N` and
+$`\Gamma = (\Gamma \cap N) \cdot i(\Delta)`, the integral over $`\Gamma \backslash G` of a function
+$`F` left invariant under $`N` and $`\Gamma` is
+$`c \int_{\Delta \backslash M} \int_K w(m) F(i(m) k)\, dk\, dm` for a constant $`c \ne 0`
+({forward}`MeasureTheory.exists_integral_cutoffMeasure_iwasawa`). Here unimodularity of $`N` is not
+assumed: it follows from cocompactness of $`\Gamma \cap N`. The quotient $`\Delta \backslash M` is
+described by a measure $`\alpha` on $`M` whose unfolding along $`\Delta` is the Haar measure of
+$`M`.
 
 ## Main results
 
-* `MeasureTheory.exists_lintegral_iwasawa_eq_mul`: the Iwasawa integration formula, up to a
+* {forward}`MeasureTheory.exists_lintegral_iwasawa_eq_mul`: the Iwasawa integration formula, up to a
   constant.
-* `MeasureTheory.exists_integral_cutoffMeasure_iwasawa`: integration over `Γ \ G` in Iwasawa
-  coordinates.
+* {forward}`MeasureTheory.exists_integral_cutoffMeasure_iwasawa`: integration over
+  $`\Gamma \backslash G` in Iwasawa coordinates.
 
 The proofs use the measurable choice of rescaling factors
-(`MeasureTheory.exists_measurable_mul_eq_of_scale`), the division of an integral formula by a factor
-`c ∈ (0, ∞]` of the measure (`MeasureTheory.exists_integral_eq_mul_of_smul_measure`), the splitting
-`D × (Γ ∩ N) ≃ Γ` of a subgroup along a complement (`Subgroup.exists_equiv_prod_subgroupOf`), and
-the averaged change of variables `x = b(p) y k⁻¹` for a two-sided invariant measure
-(`MeasureTheory.lintegral_mul_lintegral_translate`).
+({name}`MeasureTheory.exists_measurable_mul_eq_of_scale`), the division of an integral formula by a
+factor $`c \in (0, \infty]` of the measure
+({name}`MeasureTheory.exists_integral_eq_mul_of_smul_measure`), the splitting
+$`D \times (\Gamma \cap N) \simeq \Gamma` of a subgroup along a complement
+({name}`Subgroup.exists_equiv_prod_subgroupOf`), and the averaged change of variables
+$`x = b(p) y k^{-1}` for a two-sided invariant measure
+({name}`MeasureTheory.lintegral_mul_lintegral_translate`).
 
 ## References
 
-* A. W. Knapp, *Lie groups beyond an introduction*, second edition, Birkhäuser, 2002, Proposition
+* A. W. Knapp, _Lie groups beyond an introduction_, second edition, Birkhäuser, 2002, Proposition
   8.43, for the Iwasawa integration formula of a reductive group.
 
 The statements and proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache
-2.0, Copyright 2026 Anthropic PBC), `src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean`
-(`New.ofReal_mul_lintegral_iwasawa_translate`, `New.lintegral_iwasawa_inv_mul_translate`,
-`New.lintegral_iwasawa`, `New.ofReal_mul_lintegral_quotMeasure_tsum`,
-`New.integral_quotMeasure_iwasawa`).
+2.0, Copyright 2026 Anthropic PBC), the file IwasawaUnfolding.lean in the directory
+src/Lib/Adelic/QuotientMeasure (the source's translation lemma for the Iwasawa integral, the
+source's inverse-translation lemma for the Iwasawa integral, the source's Iwasawa integration
+formula, the source's unfolding lemma for sums under the quotient measure, the source's Iwasawa
+unfolding theorem for the quotient measure).
 -/
 
 public section
@@ -70,7 +79,7 @@ variable {G M : Type*} [Group G] [Group M] [TopologicalSpace G] [IsTopologicalGr
   {κ : Measure K} [κ.IsHaarMeasure] {lam : Measure N} {i : M →* G}
 
 omit [CompactSpace K] [κ.IsHaarMeasure] in
-/-- Moving `n i(m) k` through the Iwasawa coordinates multiplies the integral by `w(m)`. -/
+/-- Moving $`n\, i(m)\, k` through the Iwasawa coordinates multiplies the integral by $`w(m)`. -/
 private theorem ofReal_mul_lintegral_iwasawa_translate [lam.IsMulRightInvariant]
     [κ.IsMulRightInvariant]
     (h_conj : ∀ m (f : G → ℝ≥0∞), Measurable f →
@@ -99,8 +108,8 @@ private theorem ofReal_mul_lintegral_iwasawa_translate [lam.IsMulRightInvariant]
       simp
 
 omit [ν.IsMulRightInvariant] [CompactSpace K] [κ.IsHaarMeasure] in
-/-- Translating the argument by `n i(m) k` does not change the integral of `g ((i(a) u)⁻¹ x l)` in
-the Iwasawa coordinates. -/
+/-- Translating the argument by $`n\, i(m)\, k` does not change the integral of
+$`g ((i(a) u)^{-1} x l)` in the Iwasawa coordinates. -/
 private theorem lintegral_iwasawa_inv_mul_translate [ν.IsMulLeftInvariant]
     [κ.IsMulLeftInvariant] [lam.IsMulLeftInvariant]
     (h_conj : ∀ m (f : G → ℝ≥0∞), Measurable f →
@@ -129,10 +138,12 @@ private theorem lintegral_iwasawa_inv_mul_translate [ν.IsMulLeftInvariant]
 variable [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] [LocallyCompactSpace M]
   [SecondCountableTopology M] [ν.IsHaarMeasure] [lam.IsHaarMeasure]
 
-/-- **The Iwasawa integration formula**, up to a constant. Let `G` and `M` be unimodular, `N ⊂ G`
-closed and unimodular, `K ⊂ G` compact, `i : M → G` a continuous homomorphism with `G = N i(M) K`,
-and let conjugation by `i(m)` multiply integrals over `N` by `w(m) > 0`. Then there is
-`d ∈ [0, ∞]` with `∫_K ∫_M ∫_N f(i(m) n k) dn dm dk = d ∫_G f dμ` for every measurable `f ≥ 0`. -/
+/-- *The Iwasawa integration formula*, up to a constant. Let {lean}`G` and {lean}`M` be unimodular,
+$`N \subset G` closed and unimodular, $`K \subset G` compact, $`i : M \to G` a continuous
+homomorphism with $`G = N\, i(M)\, K`, and let conjugation by $`i(m)` multiply integrals over
+{lean}`N` by $`w(m) > 0`. Then there is $`d \in [0, \infty]` with
+$`\int_K \int_M \int_N f(i(m) n k)\, dn\, dm\, dk = d \int_G f\, d\mu` for every measurable
+$`f \ge 0`. -/
 theorem exists_lintegral_iwasawa_eq_mul (μ : Measure G) [μ.IsHaarMeasure]
     [μ.IsMulRightInvariant] [lam.IsMulRightInvariant] (hN : IsClosed (N : Set G))
     (hw_pos : ∀ m, 0 < w m) (hi : Continuous i)
@@ -189,8 +200,8 @@ theorem exists_lintegral_iwasawa_eq_mul (μ : Measure G) [μ.IsHaarMeasure]
 
 omit [TopologicalSpace M] [IsTopologicalGroup M] [MeasurableSpace M] [BorelSpace M]
   [LocallyCompactSpace M] [SecondCountableTopology M] [ν.IsHaarMeasure] in
-/-- `w(m)` times the integral over `(Γ ∩ N) \ N` of a sum over `Γ` unfolds to a sum over `d` of
-integrals over `N`. -/
+/-- $`w(m)` times the integral over $`(\Gamma \cap N) \backslash N` of a sum over {lean}`Γ` unfolds
+to a sum over $`d` of integrals over {lean}`N`. -/
 private theorem ofReal_mul_lintegral_cutoffMeasure_tsum {Γ : Subgroup G} [DiscreteTopology Γ]
     (hN : IsClosed (N : Set G)) [lam.IsMulRightInvariant]
     (h_conj : ∀ m (f : G → ℝ≥0∞), Measurable f →
@@ -221,14 +232,16 @@ private theorem ofReal_mul_lintegral_cutoffMeasure_tsum {Γ : Subgroup G} [Discr
       (h_conj m (fun y ↦ f (i (δ d) * y * i m * k)) (by fun_prop)).symm
     _ = ∫⁻ n : N, f (i (δ d * m) * n * k) ∂lam := by simp [mul_assoc]
 
-/-- **Unfolding in Iwasawa coordinates.** In the setting of
-`MeasureTheory.exists_lintegral_iwasawa_eq_mul`, let moreover `i(a) ∈ N` only for `a = 1`, and let
-`Γ ⊂ G` be discrete with `Γ ∩ N` cocompact in `N` and `Γ = (Γ ∩ N) · i(δ(D))` for an injective
-`δ : D → M` from a countable set. Let `α` be a measure on `M` that unfolds to `ν` along `δ`,
-standing for the quotient `δ(D) \ M`. Let `w` be measurable. There is `c ≠ 0` such that for every
-measurable `F` from `G` to a real normed space, left invariant under `N` and under `Γ`, with
-`(m, k) ↦ w(m) F(i(m) k)` integrable for `α × κ`, `F` is integrable over `Γ \ G` and
-`∫_{Γ\G} F = c ∫∫ w(m) F(i(m) k) dα(m) dκ(k)`. -/
+/-- *Unfolding in Iwasawa coordinates.* In the setting of
+{name}`MeasureTheory.exists_lintegral_iwasawa_eq_mul`, let moreover $`i(a) \in N` only for $`a = 1`,
+and let $`\Gamma \subset G` be discrete with $`\Gamma \cap N` cocompact in {lean}`N` and
+$`\Gamma = (\Gamma \cap N) \cdot i(\delta(D))` for an injective $`\delta : D \to M` from a countable
+set. Let {lean}`α` be a measure on {lean}`M` that unfolds to {lean}`ν` along {lean}`δ`, standing for
+the quotient $`\delta(D) \backslash M`. Let {lean}`w` be measurable. There is $`c \ne 0` such that
+for every measurable $`F` from {lean}`G` to a real normed space, left invariant under {lean}`N` and
+under {lean}`Γ`, with $`(m, k) \mapsto w(m) F(i(m) k)` integrable for $`\alpha \times \kappa`, $`F`
+is integrable over $`\Gamma \backslash G` and
+$`\int_{\Gamma \backslash G} F = c \iint w(m) F(i(m) k)\, d\alpha(m)\, d\kappa(k)`. -/
 theorem exists_integral_cutoffMeasure_iwasawa {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure G) [μ.IsHaarMeasure]
     [μ.IsMulRightInvariant] {Γ : Subgroup G} [DiscreteTopology Γ] (hN : IsClosed (N : Set G))

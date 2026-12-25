@@ -8,13 +8,15 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.VectorMeasure.RiemannSums
 
+set_option doc.verso true
+
 /-!
 # Tagged sums for the interval integral
 
 Tagged sums of a continuous Banach-space-valued function converge to its interval integral
 along arbitrary vanishing-mesh partitions. Repeated dates, empty partitions and either endpoint
 as tag are allowed. This specializes
-`MeasureTheory.VectorMeasure.tendsto_sum_tagged_Ioc` to the signed measure associated to
+{name}`MeasureTheory.VectorMeasure.tendsto_sum_tagged_Ioc` to the signed measure associated to
 restricted Lebesgue measure. In stochastic change-of-variables arguments it identifies the ordinary
 time term after centering the quadratic increments.
 -/
@@ -81,7 +83,7 @@ theorem ContinuousOn.tendsto_sum_tagged_sub_smul
   simp [min_eq_left hi.le, min_eq_left (Nat.succ_le_of_lt hi), hμ k i hi, B]
 
 /-- Tagged Riemann sums on nonnegative time converge to the real interval integral,
-using `Real.toNNReal` to extend the integrand. Only values on the given interval are used. -/
+using {name}`Real.toNNReal` to extend the integrand. Only values on the given interval are used. -/
 theorem ContinuousOn.tendsto_sum_tagged_sub_smul_toNNReal
     {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {f : ℝ≥0 → E} {a b : ℝ≥0} (hf : ContinuousOn f (Icc a b))

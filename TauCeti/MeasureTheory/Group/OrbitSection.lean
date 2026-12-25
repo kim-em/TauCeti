@@ -12,6 +12,8 @@ import Mathlib.Topology.Algebra.Group.Quotient
 import TauCeti.MeasureTheory.MeasurableSpace.Selection
 import TauCeti.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Borel sections of orbit maps
 

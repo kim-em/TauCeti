@@ -9,69 +9,76 @@ public import TauCeti.MeasureTheory.Integral.CalderonZygmund.Decomposition
 import Mathlib.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Singular integral operators of weak type `(1, 1)`
+# Singular integral operators of weak type $`(1, 1)`
 
-Let `T` be a bounded linear operator on `L²(ℝⁿ)`. The **Calderón–Zygmund theorem** says that `T`
-is of weak type `(1, 1)` as soon as it satisfies a **cancellation condition**: there is a constant
-`B` such that for every closed ball `closedBall y r` and every `b ∈ L²` vanishing off
-that ball with integral zero,
+Let $`T` be a bounded linear operator on $`L^2(\mathbb{R}^n)`. The *Calderón–Zygmund theorem* says
+that $`T` is of weak type $`(1, 1)` as soon as it satisfies a *cancellation condition*: there is a
+constant $`B` such that for every closed ball $`\operatorname{closedBall}(y, r)` and every
+$`b \in L^2` vanishing off that ball with integral zero,
 
-`∫_{ℝⁿ \ closedBall y (2r)} ‖T b‖ ≤ B ‖b‖₁`.
+$`\int_{\mathbb{R}^n \setminus \operatorname{closedBall}(y, 2r)} \|T b\| \le B \|b\|_1`.
 
-The conclusion is that for every `f ∈ L²` and every `t`,
+The conclusion is that for every $`f \in L^2` and every $`t`,
 
-`t · |{‖T f‖ > t}| ≤ (2ⁿ (4 ‖T‖² + 1) + 4 B) ‖f‖₁`
-(`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`). The theorem
-is stated more generally with `closedBall y (c r)` in place of the doubled ball, for any dilation
-factor `c`, and then gives the constant `4 · 2ⁿ ‖T‖² + cⁿ + 4 B`. Kernels satisfying only
-Hörmander's condition in the Euclidean distance give the cancellation condition in the sup distance
-with `c = 2 √n`.
+$`t \cdot |\{\|T f\| > t\}| \le (2^n (4 \|T\|^2 + 1) + 4 B) \|f\|_1`
+({forward}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`). The
+theorem is stated more generally with $`\operatorname{closedBall}(y, c(r))` in place of the doubled
+ball, for any dilation factor $`c`, and then gives the constant $`4 \cdot 2^n \|T\|^2 + c^n + 4 B`.
+Kernels satisfying only Hörmander's condition in the Euclidean distance give the cancellation
+condition in the sup distance with $`c = 2 \sqrt{n}`.
 
-The cancellation condition holds for an operator given off the support of `b` by a kernel,
-`T b x = ∫ K x y (b y) dy`, satisfying **Hörmander's kernel condition**
+The cancellation condition holds for an operator given off the support of $`b` by a kernel,
+$`T b(x) = \int K(x, y)(b(y)) \, dy`, satisfying *Hörmander's kernel condition*
 
-`∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ B` for all `y`, `y'`
-(`TauCeti.setLIntegral_compl_closedBall_enorm_le_of_hormander`). Since `b` has mean zero, `K x y₀`
-can be subtracted from the kernel, and for `y` in the ball and `x` outside the doubled ball the
-difference `K x y - K x y₀` is controlled by Hörmander's condition. Combining the two gives the
-classical form of the theorem (`ContinuousLinearMap.mul_volume_lt_enorm_le_of_hormander`). The
-weak-type bound is the endpoint estimate that Marcinkiewicz interpolation against the `L²` bound
-turns into `Lᵖ` bounds for `1 < p < 2`.
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le B` for all
+$`y`, $`y'` ({forward}`TauCeti.setLIntegral_compl_closedBall_enorm_le_of_hormander`). Since $`b` has
+mean zero, $`K x y_0` can be subtracted from the kernel, and for $`y` in the ball and $`x` outside
+the doubled ball the difference $`K x y - K x y_0` is controlled by Hörmander's condition. Combining
+the two gives the classical form of the theorem
+({forward}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_hormander`). The weak-type bound is the
+endpoint estimate that Marcinkiewicz interpolation against the $`L^2` bound turns into $`L^p` bounds
+for $`1 < p < 2`.
 
 ## The proof
 
-Decompose `f = g + ∑_Q b_Q` at height `t` (`TauCeti.calderonZygmundGood`,
-`TauCeti.calderonZygmundBad`). The good part satisfies `‖g‖₂² ≤ 2ⁿ t ‖f‖₁`, so Chebyshev's
-inequality and the `L²` bound give `t · |{‖T g‖ > t / 2}| ≤ 4 · 2ⁿ ‖T‖² ‖f‖₁`. Each cube `Q` lies in
-the closed sup-norm ball `B_Q` of radius half its side, and the union `Ω` of the dilated balls
-`c B_Q` has `t |Ω| ≤ cⁿ ‖f‖₁`. Off `Ω`, the cancellation condition applied to each `b_Q` gives
-`∫_{ℝⁿ \ Ω} ‖T b‖ ≤ ∑_Q B ‖b_Q‖₁ ≤ 2 B ‖f‖₁`, where `‖T b‖ ≤ ∑_Q ‖T b_Q‖` almost everywhere because
-the `b_Q` sum to `b` in `L²` (`MeasureTheory.Lp.ae_enorm_le_tsum_enorm_of_hasSum`). A last
-application of Chebyshev's inequality bounds `t · |{‖T b‖ > t / 2} \ Ω|` by `4 B ‖f‖₁`.
+Decompose $`f = g + \sum_Q b_Q` at height $`t` ({name}`TauCeti.calderonZygmundGood`,
+{name}`TauCeti.calderonZygmundBad`). The good part satisfies $`\|g\|_2^2 \le 2^n t \|f\|_1`, so
+Chebyshev's inequality and the $`L^2` bound give
+$`t \cdot |\{\|T g\| > t / 2\}| \le 4 \cdot 2^n \|T\|^2 \|f\|_1`. Each cube $`Q` lies in the closed
+sup-norm ball $`B_Q` of radius half its side, and the union $`\Omega` of the dilated balls $`c B_Q`
+has $`t |\Omega| \le c^n \|f\|_1`. Off $`\Omega`, the cancellation condition applied to each $`b_Q`
+gives $`\int_{\mathbb{R}^n \setminus \Omega} \|T b\| \le \sum_Q B \|b_Q\|_1 \le 2 B \|f\|_1`, where
+$`\|T b\| \le \sum_Q \|T b_Q\|` almost everywhere because the $`b_Q` sum to $`b` in $`L^2`
+({name}`MeasureTheory.Lp.ae_enorm_le_tsum_enorm_of_hasSum`). A last application of Chebyshev's
+inequality bounds $`t \cdot |\{\|T b\| > t / 2\} \setminus \Omega|` by $`4 B \|f\|_1`.
 
-Points of `ℝⁿ` are functions `ι → ℝ`, so distances and balls are taken in the sup norm.
+Points of $`\mathbb{R}^n` are functions $`\iota \to \mathbb{R}`, so distances and balls are taken in
+the sup norm.
 
 ## Main declarations
 
-* `ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`: an
-  `L²`-bounded operator satisfying the cancellation condition is of weak type `(1, 1)`.
-* `TauCeti.setLIntegral_compl_closedBall_enorm_le_of_hormander`: Hörmander's kernel condition
-  implies the cancellation condition, in any metric measure space.
-* `ContinuousLinearMap.setLIntegral_compl_closedBall_enorm_apply_le_of_hormander`: the same for an
-  operator on `L²(ℝⁿ)` given off balls by a kernel.
-* `ContinuousLinearMap.mul_volume_lt_enorm_le_of_hormander`: an `L²`-bounded operator with a
-  kernel satisfying Hörmander's condition is of weak type `(1, 1)`.
+* {forward}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le`: an
+  $`L^2`-bounded operator satisfying the cancellation condition is of weak type $`(1, 1)`.
+* {forward}`TauCeti.setLIntegral_compl_closedBall_enorm_le_of_hormander`: Hörmander's kernel
+  condition implies the cancellation condition, in any metric measure space.
+* {forward}`ContinuousLinearMap.setLIntegral_compl_closedBall_enorm_apply_le_of_hormander`: the same
+  for an operator on $`L^2(\mathbb{R}^n)` given off balls by a kernel.
+* {forward}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_hormander`: an $`L^2`-bounded operator
+  with a kernel satisfying Hörmander's condition is of weak type $`(1, 1)`.
 
 ## References
 
-* A. P. Calderón and A. Zygmund, *On the existence of certain singular integrals*, Acta Math.
-  **88** (1952), 85–139.
-* L. Hörmander, *Estimates for translation invariant operators in Lᵖ spaces*, Acta Math. **104**
+* A. P. Calderón and A. Zygmund, _On the existence of certain singular integrals_, Acta Math.
+  *88* (1952), 85–139.
+* L. Hörmander, _Estimates for translation invariant operators in Lᵖ spaces_, Acta Math. *104*
   (1960), 93–140.
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II, §2.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.3.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II, §2.
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.3.
 -/
 
 public section
@@ -88,11 +95,12 @@ variable {X E F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasura
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Hörmander's kernel condition implies the cancellation condition.** Let `K` be a kernel whose
-differences satisfy `∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ B` for all `y`, `y'`. If `b`
-is integrable, vanishes off `closedBall y₀ r` and has integral zero, and `h x = ∫ K x y (b y) dy`
-for almost every `x` off that ball, then the integral of `‖h‖` off `closedBall y₀ (2 r)` is at
-most `B ‖b‖₁`. -/
+/-- *Hörmander's kernel condition implies the cancellation condition.* Let {lean}`K` be a kernel
+whose differences satisfy
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le B` for all
+$`y`, $`y'`. If {lean}`b` is integrable, vanishes off {lean}`closedBall y₀ r` and has integral zero,
+and $`h(x) = \int K(x, y)(b(y)) \, dy` for almost every $`x` off that ball, then the integral of
+$`\|h\|` off $`\operatorname{closedBall}(y_0, 2 r)` is at most $`B \|b\|_1`. -/
 theorem setLIntegral_compl_closedBall_enorm_le_of_hormander {K : X → X → E →L[ℝ] F}
     (hK : StronglyMeasurable (Function.uncurry K)) {B : ℝ≥0∞}
     (hB : ∀ y y', ∫⁻ x in {x | 2 * dist y y' < dist x y'}, ‖K x y - K x y'‖ₑ ∂μ ≤ B)
@@ -166,9 +174,9 @@ variable {ι : Type*} [Fintype ι] {E F : Type*} [NormedAddCommGroup E] [NormedS
   [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 omit [CompleteSpace E] in
-/-- **The weak-type bound on a one-point space.** For empty `ι`, the space `ι → ℝ` is a single
-point carrying the Dirac measure, so `t |{‖T f‖ > t}| ≤ ‖T‖ ‖f‖₁` for any bounded operator on
-`L²`. -/
+/-- *The weak-type bound on a one-point space.* For empty {lean}`ι`, the space
+$`\iota \to \mathbb{R}` is a single point carrying the Dirac measure, so
+$`t \, |\{\|T f\| > t\}| \le \|T\| \, \|f\|_1` for any bounded operator on $`L^2`. -/
 theorem mul_volume_lt_enorm_le_of_isEmpty [IsEmpty ι]
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     (f : Lp E 2 (volume : Measure (ι → ℝ))) (t : ℝ≥0∞) :
@@ -197,9 +205,10 @@ theorem mul_volume_lt_enorm_le_of_isEmpty [IsEmpty ι]
     _ = ‖T‖ₑ * ∫⁻ x, ‖f x‖ₑ := by rw [hint, hnormE]
 
 omit [CompleteSpace E] in
-/-- On the one-point space `(ι → ℝ)` for empty `ι`, the sharp bound `t |{‖T f‖ > t}| ≤ ‖T‖ ‖f‖₁`
-(`ContinuousLinearMap.mul_volume_lt_enorm_le_of_isEmpty`) is below the weak-type constant of the
-Calderón–Zygmund theorem, whatever the coefficient `c` of the kernel term. -/
+/-- On the one-point space $`(\iota \to \mathbb{R})` for empty {lean}`ι`, the sharp bound
+$`t \, |\{\|T f\| > t\}| \le \|T\| \, \|f\|_1`
+({name}`ContinuousLinearMap.mul_volume_lt_enorm_le_of_isEmpty`) is below the weak-type constant of
+the Calderón–Zygmund theorem, whatever the coefficient {lean}`c` of the kernel term. -/
 private theorem mul_volume_lt_enorm_le_of_isEmpty_add [IsEmpty ι]
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     (f : Lp E 2 (volume : Measure (ι → ℝ))) (t c : ℝ≥0∞) :
@@ -217,7 +226,7 @@ private theorem mul_volume_lt_enorm_le_of_isEmpty_add [IsEmpty ι]
   exact (mul_volume_lt_enorm_le_of_isEmpty T f t).trans (by gcongr)
 
 omit [CompleteSpace E] in
-/-- Chebyshev's inequality for the image of the good part under an operator bounded on `L²`. -/
+/-- Chebyshev's inequality for the image of the good part under an operator bounded on $`L^2`. -/
 private theorem mul_volume_lt_enorm_calderonZygmundGood_le [Nonempty ι]
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {f : (ι → ℝ) → E} (hf : Integrable f) {t : ℝ≥0∞} (ht : t ≠ 0) (ht' : t ≠ ∞) :
@@ -255,8 +264,9 @@ private theorem mul_volume_lt_enorm_calderonZygmundGood_le [Nonempty ι]
         ring
 
 omit [CompleteSpace E] in
-/-- Off the balls `c B_Q` around the Calderón–Zygmund cubes `Q`, the cancellation condition with
-dilation factor `c` bounds the image of the sum of the bad parts in `L¹` by `2 B ‖f‖₁`. -/
+/-- Off the balls $`c B_Q` around the Calderón–Zygmund cubes $`Q`, the cancellation condition with
+dilation factor {lean}`c` bounds the image of the sum of the bad parts in $`L^1` by $`2 B \|f\|_1`.
+-/
 private theorem setLIntegral_compl_enorm_calderonZygmundBad_le
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {B : ℝ≥0∞} {c : ℝ}
@@ -305,9 +315,9 @@ private theorem setLIntegral_compl_enorm_calderonZygmundBad_le
     _ ≤ 2 * B * ∫⁻ x, ‖f x‖ₑ := mul_le_mul_right (setLIntegral_le_lintegral _ _) _
 
 omit [CompleteSpace E] in
-/-- Chebyshev's inequality for the image of the sum of the bad parts, off the balls `c B_Q` around
-the Calderón–Zygmund cubes `Q`: the set where it exceeds `t / 2` has measure at most
-`4 B ‖f‖₁ / t` there. -/
+/-- Chebyshev's inequality for the image of the sum of the bad parts, off the balls $`c B_Q` around
+the Calderón–Zygmund cubes $`Q`: the set where it exceeds $`t / 2` has measure at most
+$`4 B \|f\|_1 / t` there. -/
 private theorem mul_volume_lt_enorm_inter_compl_calderonZygmundBad_le
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {B : ℝ≥0∞} {c : ℝ}
@@ -339,18 +349,19 @@ private theorem mul_volume_lt_enorm_inter_compl_calderonZygmundBad_le
     _ = 4 * B * ∫⁻ x, ‖f x‖ₑ := by ring
 
 omit [CompleteSpace E] in
-/-- **The Calderón–Zygmund theorem**, weak type `(1, 1)`. Let `T` be a bounded linear operator on
-`L²(ℝⁿ)` satisfying the cancellation condition with dilation factor `c`: for every `b ∈ L²`
-vanishing off a closed ball `closedBall y r` with integral zero,
-`∫_{ℝⁿ \ closedBall y (c r)} ‖T b‖ ≤ B ‖b‖₁`. Then for every `f ∈ L²` and every `t`,
+/-- *The Calderón–Zygmund theorem*, weak type $`(1, 1)`. Let {lean}`T` be a bounded linear operator
+on $`L^2(\mathbb{R}^n)` satisfying the cancellation condition with dilation factor {lean}`c`: for
+every $`b \in L^2` vanishing off a closed ball $`\operatorname{closedBall}(y, r)` with integral
+zero, $`\int_{\mathbb{R}^n \setminus \operatorname{closedBall}(y, c r)} \|T b\| \le B \|b\|_1`. Then
+for every $`f \in L^2` and every {lean}`t`,
 
-`t · |{‖T f‖ > t}| ≤ (4 · 2ⁿ ‖T‖² + cⁿ + 4 B) ‖f‖₁`,
+$`t \cdot |\{\|T f\| > t\}| \le (4 \cdot 2^n \|T\|^2 + c^n + 4 B) \|f\|_1`,
 
-where `cⁿ` is `ENNReal.ofReal c ^ n`, which is `0` for `c < 0` when `n > 0` and is always `1` when
-`n = 0`. The classical factor is
-`c = 2`, for which the constant is `2ⁿ (4 ‖T‖² + 1) + 4 B`. A larger factor makes the cancellation
-condition weaker; it is needed when the condition comes from a kernel estimate in a distance other
-than the sup distance. The bound is vacuous unless `f` is also integrable. -/
+where $`c^n` is {forward_lean}`ENNReal.ofReal c ^ n`, which is $`0` for $`c < 0` when $`n > 0` and
+is always $`1` when $`n = 0`. The classical factor is $`c = 2`, for which the constant is
+$`2^n (4 \|T\|^2 + 1) + 4 B`. A larger factor makes the cancellation condition weaker; it is needed
+when the condition comes from a kernel estimate in a distance other than the sup distance. The bound
+is vacuous unless {lean}`f` is also integrable. -/
 theorem mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {B : ℝ≥0∞} {c : ℝ}
@@ -411,11 +422,13 @@ theorem mul_volume_lt_enorm_le_of_setLIntegral_compl_closedBall_le
     _ = (2 ^ Fintype.card ι * (4 * ‖T‖ₑ ^ 2) + ENNReal.ofReal c ^ Fintype.card ι + 4 * B) *
           ∫⁻ x, ‖f x‖ₑ := by ring
 
-/-- An operator on `L²(ℝⁿ)` given off balls by a kernel satisfying Hörmander's condition satisfies
-the cancellation condition: if `T b x = ∫ K x y (b y) dy` for almost every `x` off any closed ball
-outside which `b` vanishes, and `∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ B` for all `y`,
-`y'`, then `∫_{ℝⁿ \ closedBall y (2r)} ‖T b‖ ≤ B ‖b‖₁` for every `b ∈ L²` vanishing off
-`closedBall y r` with integral zero. -/
+/-- An operator on $`L^2(\mathbb{R}^n)` given off balls by a kernel satisfying Hörmander's condition
+satisfies the cancellation condition: if $`T b(x) = \int K(x, y)(b(y)) \, dy` for almost every $`x`
+off any closed ball outside which {lean}`b` vanishes, and
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le B` for all
+{lean}`y`, $`y'`, then
+$`\int_{\mathbb{R}^n \setminus \operatorname{closedBall}(y, 2r)} \|T b\| \le B \|b\|_1` for every
+$`b \in L^2` vanishing off {lean}`closedBall y r` with integral zero. -/
 theorem setLIntegral_compl_closedBall_enorm_apply_le_of_hormander [CompleteSpace F]
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {K : (ι → ℝ) → (ι → ℝ) → E →L[ℝ] F} (hK : StronglyMeasurable (Function.uncurry K))
@@ -432,13 +445,14 @@ theorem setLIntegral_compl_closedBall_enorm_apply_le_of_hormander [CompleteSpace
   exact setLIntegral_compl_closedBall_enorm_le_of_hormander hK hB hb hsupp hmean
     (hrep b y r hsupp)
 
-/-- **The Calderón–Zygmund theorem** for an operator given by a kernel. Let `T` be a bounded linear
-operator on `L²(ℝⁿ)` such that `T b x = ∫ K x y (b y) dy` for almost every `x` off any closed ball
-outside which `b` vanishes, where the kernel `K` satisfies Hörmander's condition
-`∫_{dist x y' > 2 dist y y'} ‖K x y - K x y'‖ dx ≤ B` for all `y`, `y'`. Then for every `f ∈ L²` and
-every `t`,
+/-- *The Calderón–Zygmund theorem* for an operator given by a kernel. Let {lean}`T` be a bounded
+linear operator on $`L^2(\mathbb{R}^n)` such that $`T b(x) = \int K(x, y)(b(y)) \, dy` for almost
+every $`x` off any closed ball outside which $`b` vanishes, where the kernel {lean}`K` satisfies
+Hörmander's condition
+$`\int_{\operatorname{dist} x y' > 2 \operatorname{dist} y y'} \|K x y - K x y'\| dx \le B` for all
+$`y`, $`y'`. Then for every $`f \in L^2` and every {lean}`t`,
 
-`t · |{‖T f‖ > t}| ≤ (2ⁿ (4 ‖T‖² + 1) + 4 B) ‖f‖₁`. -/
+$`t \cdot |\{\|T f\| > t\}| \le (2^n (4 \|T\|^2 + 1) + 4 B) \|f\|_1`. -/
 theorem mul_volume_lt_enorm_le_of_hormander [CompleteSpace F]
     (T : Lp E 2 (volume : Measure (ι → ℝ)) →L[ℝ] Lp F 2 (volume : Measure (ι → ℝ)))
     {K : (ι → ℝ) → (ι → ℝ) → E →L[ℝ] F} (hK : StronglyMeasurable (Function.uncurry K))

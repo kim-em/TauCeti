@@ -10,6 +10,9 @@ public import TauCeti.MeasureTheory.Measure.Real
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Topology.Algebra.Field
 import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine changes of variables in interval integrals
@@ -19,14 +22,14 @@ under an invertible affine change of variables. No measurability hypothesis on t
 is needed: the change of variables is a measurable equivalence. This form also handles reversal
 of time and infinite integrals, as needed when integrating the speed of a metric curve.
 
-For functions valued in a normed group, `IntervalIntegrable.comp_two_mul_sub_one_iff` and (in a
-real normed space) `intervalIntegral.integral_comp_two_mul_sub_one` record the substitution
-`x = 2t - 1` from `[0, 1]` to `[-1, 1]` for interval integrability and for the interval integral,
-used to relate beta integrals and Jacobi weights.
+For functions valued in a normed group, {forward}`IntervalIntegrable.comp_two_mul_sub_one_iff` and
+(in a real normed space) {forward}`intervalIntegral.integral_comp_two_mul_sub_one` record the
+substitution $`x = 2t - 1` from $`[0, 1]` to $`[-1, 1]` for interval integrability and for the
+interval integral, used to relate beta integrals and Jacobi weights.
 
-`intervalIntegral.integral_eq_smul_setIntegral_Icc_ite` rescales an integral from `a` to
-`x ≤ a + c` to `c` times an integral over the fixed interval `[0, 1]`, in which `x` appears only
-through a cut-off. This is the form in which iterated coordinate integrals over a box are
+{forward}`intervalIntegral.integral_eq_smul_setIntegral_Icc_ite` rescales an integral from $`a` to
+$`x \le a + c` to $`c` times an integral over the fixed interval $`[0, 1]`, in which $`x` appears
+only through a cut-off. This is the form in which iterated coordinate integrals over a box are
 parametrized by the unit cube.
 -/
 
@@ -63,8 +66,8 @@ theorem setLIntegral_comp_mul_add_uIoc (f : ℝ → ℝ≥0∞) {c : ℝ} (hc : 
 
 end TauCeti
 
-/-- The substitution `x = 2t - 1` carries `[0, 1]` onto `[-1, 1]`: interval integrability on
-`[-1, 1]` is interval integrability of the composite on `[0, 1]`. -/
+/-- The substitution $`x = 2t - 1` carries $`[0, 1]` onto $`[-1, 1]`: interval integrability on
+$`[-1, 1]` is interval integrability of the composite on $`[0, 1]`. -/
 theorem IntervalIntegrable.comp_two_mul_sub_one_iff {E : Type*} [NormedAddCommGroup E]
     {f : ℝ → E} :
     IntervalIntegrable (fun t => f (2 * t - 1)) volume 0 1 ↔
@@ -76,9 +79,10 @@ theorem IntervalIntegrable.comp_two_mul_sub_one_iff {E : Type*} [NormedAddCommGr
 
 namespace intervalIntegral
 
-/-- An interval integral starting at `a` is a rescaled integral over `[0, 1]`: if
-`a ≤ x ≤ a + c`, then `∫ y in a..x, g y` is `c` times the integral over `s ∈ [0, 1]` of
-`g (a + c * s)`, cut off where `a + c * s` exceeds `x`. No integrability is needed. -/
+/-- An interval integral starting at {lean}`a` is a rescaled integral over $`[0, 1]`: if
+$`a \le x \le a + c`, then {lean}`∫ y in a..x, g y` is {lean}`c` times the integral over
+$`s \in [0, 1]` of $`g(a + c \cdot s)`, cut off where $`a + c \cdot s` exceeds {lean}`x`. No
+integrability is needed. -/
 theorem integral_eq_smul_setIntegral_Icc_ite {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (g : ℝ → E) {a c x : ℝ} (hax : a ≤ x) (hxc : x ≤ a + c) :
     ∫ y in a..x, g y = c • ∫ s in Icc (0 : ℝ) 1, if a + c * s ≤ x then g (a + c * s) else 0 := by
@@ -106,8 +110,8 @@ theorem integral_eq_smul_setIntegral_Icc_ite {E : Type*} [NormedAddCommGroup E]
   rw [integral_comp_add_mul _ hc.ne']
   simp [hc.ne', smul_smul, mul_div_cancel₀]
 
-/-- The substitution `x = 2t - 1` carries `[0, 1]` onto `[-1, 1]`: an integral over `[-1, 1]` is
-twice the integral of the composite over `[0, 1]`. -/
+/-- The substitution $`x = 2t - 1` carries $`[0, 1]` onto $`[-1, 1]`: an integral over $`[-1, 1]` is
+twice the integral of the composite over $`[0, 1]`. -/
 theorem integral_comp_two_mul_sub_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℝ → E) :
     ∫ x in (-1)..1, f x = (2 : ℝ) • ∫ t in 0..1, f (2 * t - 1) := by

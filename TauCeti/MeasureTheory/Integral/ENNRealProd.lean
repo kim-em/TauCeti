@@ -6,25 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrating finite products of `ℝ≥0∞`-valued functions
+# Integrating finite products of $`\mathbb{R}\ge0\infty`-valued functions
 
-Two facts about a finite product `∏ i, f i ω` of `ℝ≥0∞`-valued functions, relating its real form
-to its `ℝ≥0∞` form.
+Two facts about a finite product $`\prod_i f(i, \omega)` of $`\mathbb{R}\ge0\infty`-valued
+functions, relating its real form to its $`\mathbb{R}\ge0\infty` form.
 
 ## Main results
 
-* `integrable_prod_toReal` — a finite product of measurable functions, each a.e. bounded by a
-  finite constant, is integrable in its real form against a finite measure.
-* `ofReal_integral_prod_toReal_eq_lintegral_prod` — the real integral of the product of the real
-  forms is the Lebesgue integral of the product, provided the product is a.e. finite.
+* {forward (full := TauCeti.MeasureTheory.integrable_prod_toReal)}`integrable_prod_toReal` — a
+  finite product of measurable functions, each a.e. bounded by a finite constant, is integrable in
+  its real form against a finite measure.
+* {forward (full := TauCeti.MeasureTheory.ofReal_integral_prod_toReal_eq_lintegral_prod)}`ofReal_integral_prod_toReal_eq_lintegral_prod`
+  — the real integral of the product of the real forms is the Lebesgue integral of the product,
+  provided the product is a.e. finite.
 
-Both are stated for an arbitrary family `f : ι → Ω → ℝ≥0∞` indexed over a `Finset`, with
-almost-everywhere hypotheses, since that is all integration sees. The motivating instance is a
-product of measure evaluations `f i ω = κ ω (B i)` for a measurable family of probability
-measures `κ`, where the bound `≤ 1` is `prob_le_one` and finiteness is `measure_ne_top`; nothing
-in the proofs uses that the factors come from measures, so neither statement mentions one.
+Both are stated for an arbitrary family $`f : \iota \to \Omega \to \mathbb{R}\ge0\infty` indexed
+over a {name}`Finset`, with almost-everywhere hypotheses, since that is all integration sees. The
+motivating instance is a product of measure evaluations $`f(i, \omega) = \kappa(\omega, B(i))` for a
+measurable family of probability measures $`\kappa`, where the bound $`\le 1` is
+{name (full := MeasureTheory.prob_le_one)}`prob_le_one` and finiteness is
+{name (full := MeasureTheory.measure_ne_top)}`measure_ne_top`; nothing in the proofs uses that the
+factors come from measures, so neither statement mentions one.
 -/
 
 public section
@@ -41,9 +48,9 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- **A finite product of bounded functions is integrable** against a finite measure: if every
-factor is a.e. bounded by a finite constant `C`, the product of the real forms is a.e. bounded by
-`C.toReal ^ #s`. -/
+/-- *A finite product of bounded functions is integrable* against a finite measure: if every factor
+is a.e. bounded by a finite constant {lean}`C`, the product of the real forms is a.e. bounded by
+{lean}`C.toReal ^ #s`. -/
 theorem integrable_prod_toReal {ι : Type*} {ν : Measure Ω} [IsFiniteMeasure ν] {s : Finset ι}
     {f : ι → Ω → ℝ≥0∞} {C : ℝ≥0∞} (hC : C ≠ ∞) (hf_meas : ∀ i ∈ s, AEMeasurable (f i) ν)
     (hf_le : ∀ i ∈ s, ∀ᵐ ω ∂ν, f i ω ≤ C) :
@@ -54,9 +61,9 @@ theorem integrable_prod_toReal {ι : Type*} {ν : Measure Ω} [IsFiniteMeasure �
   rw [← ENNReal.toReal_prod, Real.norm_of_nonneg ENNReal.toReal_nonneg, ← ENNReal.toReal_pow]
   exact ENNReal.toReal_mono (ENNReal.pow_ne_top hC) (Finset.prod_le_pow_card s _ C hω)
 
-/-- **The real integral of a finite product is its `ℝ≥0∞` integral**, provided the product of the
-real forms is integrable and the product itself is a.e. finite. Only the *product* need be a.e.
-finite, not each factor: an infinite factor annihilated by a zero one is allowed. -/
+/-- *The real integral of a finite product is its $`\mathbb{R}\ge0\infty` integral*, provided the
+product of the real forms is integrable and the product itself is a.e. finite. Only the _product_
+need be a.e. finite, not each factor: an infinite factor annihilated by a zero one is allowed. -/
 theorem ofReal_integral_prod_toReal_eq_lintegral_prod {ι : Type*} {ν : Measure Ω} {s : Finset ι}
     {f : ι → Ω → ℝ≥0∞} (hf_ne_top : ∀ᵐ ω ∂ν, (∏ i ∈ s, f i ω) ≠ ∞)
     (h_int : Integrable (fun ω => ∏ i ∈ s, (f i ω).toReal) ν) :

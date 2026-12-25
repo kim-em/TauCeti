@@ -8,35 +8,39 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.Topology.Compactness.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel sections of homomorphisms from local sections
 
-Let `p : E →* G` be a surjective homomorphism onto a topological group, for instance the
-projection of a central extension of `G` by the circle, and let `σ` be a section of `p` defined
-only near the identity: `p (σ g) = g` for `g` in a neighbourhood `V` of `1`. When `G` is Lindelöf,
-in particular second countable, the translates `g • V` have a countable subcover `gₙ • V`. Choosing
-lifts `ĝₙ` of the `gₙ` and putting `s g = ĝₙ * σ (gₙ⁻¹ * g)`, for the least `n` with `g ∈ gₙ • V`,
-patches `σ` into a global section, which is kept equal to `σ` on `V` itself. Each piece is a
-translate of `σ` restricted to a measurable set, so `s` is measurable when `σ` is.
+Let $`p \colon E \to G` be a surjective homomorphism onto a topological group, for instance the
+projection of a central extension of $`G` by the circle, and let $`\sigma` be a section of $`p`
+defined only near the identity: $`p(\sigma(g)) = g` for $`g` in a neighbourhood $`V` of $`1`. When
+$`G` is Lindelöf, in particular second countable, the translates $`g \cdot V` have a countable
+subcover $`g_n \cdot V`. Choosing lifts {forward_lean}`ĝₙ` of the $`g_n` and putting
+$`s(g) = \hat{g}_n * \sigma(g_n^{-1} * g)`, for the least $`n` with $`g \in g_n \cdot V`, patches
+$`\sigma` into a global section, which is kept equal to $`\sigma` on $`V` itself. Each piece is a
+translate of $`\sigma` restricted to a measurable set, so $`s` is measurable when $`\sigma` is.
 
-When `V` is open and `σ` is continuous on `V`, this gives a Borel section of `p` that is still
-continuous near the identity. Such sections are what the multipliers `s g * s h * (s (g * h))⁻¹`
-of projective representations are computed from: they are Borel everywhere and continuous near
-`(1, 1)`.
+When $`V` is open and $`\sigma` is continuous on $`V`, this gives a Borel section of $`p` that is
+still continuous near the identity. Such sections are what the multipliers
+$`s(g) * s(h) * (s(g * h))^{-1}` of projective representations are computed from: they are Borel
+everywhere and continuous near $`(1, 1)`.
 
 ## Main statements
 
-* `MonoidHom.exists_measurable_rightInverse_eqOn`: a measurable section of a surjective
-  homomorphism over a measurable neighbourhood `V` of `1` extends to a measurable global section
-  agreeing with it on `V`.
-* `MonoidHom.exists_measurable_rightInverse_eqOn_of_continuousOn`: a section continuous on an open
-  neighbourhood `V` of `1` extends to a Borel global section agreeing with it on `V`.
+* {forward}`MonoidHom.exists_measurable_rightInverse_eqOn`: a measurable section of a surjective
+  homomorphism over a measurable neighbourhood $`V` of $`1` extends to a measurable global section
+  agreeing with it on $`V`.
+* {forward}`MonoidHom.exists_measurable_rightInverse_eqOn_of_continuousOn`: a section continuous on
+  an open neighbourhood $`V` of $`1` extends to a Borel global section agreeing with it on $`V`.
 
 ## References
 
-* K.-H. Neeb, *Abelian extensions of infinite-dimensional Lie groups*, Travaux mathématiques 15
-  (2004), Proposition II.6, for extensions with a section continuous near `1` and the
+* K.-H. Neeb, _Abelian extensions of infinite-dimensional Lie groups_, Travaux mathématiques 15
+  (2004), Proposition II.6, for extensions with a section continuous near $`1` and the
   multipliers they define.
 -/
 
@@ -50,14 +54,15 @@ variable {E G : Type*} [MulOneClass E] [Group G] [TopologicalSpace G]
 
 namespace MonoidHom
 
-/-- **Countable patching of a local section.** Let `p : E →* G` be a surjective homomorphism onto
-a Lindelöf group with continuous left translations, and let `σ : G → E` be a measurable map that
-is a section of `p` on a measurable neighbourhood `V` of `1`. Then `p` has a measurable section
-that agrees with `σ` on `V`. -/
-@[to_additive /-- **Countable patching of a local section.** Let `p : E →+ G` be a surjective
-homomorphism onto a Lindelöf additive group with continuous translations, and let `σ : G → E` be
-a measurable map that is a section of `p` on a measurable neighbourhood `V` of `0`. Then `p` has a
-measurable section that agrees with `σ` on `V`. -/]
+/-- *Countable patching of a local section.* Let {lean}`p : E →* G` be a surjective homomorphism
+onto a Lindelöf group with continuous left translations, and let $`\sigma : G \to E` be a measurable
+map that is a section of {lean}`p` on a measurable neighbourhood {lean}`V` of $`1`. Then {lean}`p`
+has a measurable section that agrees with {lean}`σ` on {lean}`V`. -/
+@[to_additive /-- *Countable patching of a local section.* Let {lean}`p : E →+ G` be a surjective
+homomorphism onto a Lindelöf additive group with continuous translations, and let
+$`\sigma : G \to E` be a measurable map that is a section of {lean}`p` on a measurable neighbourhood
+{lean}`V` of $`0`. Then {lean}`p` has a measurable section that agrees with {lean}`σ` on {lean}`V`.
+-/]
 theorem exists_measurable_rightInverse_eqOn [MeasurableSpace E] [MeasurableMul E]
     [ContinuousConstSMul G G] [LindelofSpace G] [MeasurableSpace G] [MeasurableConstSMul G G]
     (p : E →* G) (hp : Surjective p) {V : Set G} (hV : V ∈ 𝓝 1) (hVm : MeasurableSet V) {σ : G → E}
@@ -84,16 +89,16 @@ theorem exists_measurable_rightInverse_eqOn [MeasurableSpace E] [MeasurableMul E
   · rw [piecewise_eq_of_notMem _ _ _ hx, map_mul, surjInv_eq hp,
       hpσ _ ((hmem _ _).1 (Nat.find_spec (htV x))), smul_eq_mul, mul_inv_cancel_left]
 
-/-- **Borel sections from a local continuous section.** Let `p : E →* G` be a surjective
+/-- *Borel sections from a local continuous section.* Let {lean}`p : E →* G` be a surjective
 homomorphism onto a Lindelöf group with continuous left translations, for instance a
-second-countable topological group, and let `σ : G → E` be a section of `p` on an open
-neighbourhood `V` of `1` that is continuous on `V`. Then `p` has a Borel section that agrees with
-`σ` on `V`, so it is continuous on `V`. -/
-@[to_additive /-- **Borel sections from a local continuous section.** Let `p : E →+ G` be a
+second-countable topological group, and let $`\sigma : G \to E` be a section of {lean}`p` on an open
+neighbourhood {lean}`V` of $`1` that is continuous on {lean}`V`. Then {lean}`p` has a Borel section
+that agrees with {lean}`σ` on {lean}`V`, so it is continuous on {lean}`V`. -/
+@[to_additive /-- *Borel sections from a local continuous section.* Let {lean}`p : E →+ G` be a
 surjective homomorphism onto a Lindelöf additive group with continuous left translations, for
-instance a second-countable topological additive group, and let `σ : G → E` be a section of `p`
-on an open neighbourhood `V` of `0` that is continuous on `V`. Then `p` has a Borel section that
-agrees with `σ` on `V`, so it is continuous on `V`. -/]
+instance a second-countable topological additive group, and let $`\sigma : G \to E` be a section of
+{lean}`p` on an open neighbourhood {lean}`V` of $`0` that is continuous on {lean}`V`. Then {lean}`p`
+has a Borel section that agrees with {lean}`σ` on {lean}`V`, so it is continuous on {lean}`V`. -/]
 theorem exists_measurable_rightInverse_eqOn_of_continuousOn [TopologicalSpace E]
     [MeasurableSpace E] [BorelSpace E] [MeasurableMul E] [ContinuousConstSMul G G]
     [LindelofSpace G] [MeasurableSpace G] [BorelSpace G] (p : E →* G) (hp : Surjective p)

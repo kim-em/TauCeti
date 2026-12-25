@@ -8,6 +8,8 @@ module
 public import TauCeti.Data.Fin.Tuple.Spacing
 public import Mathlib.MeasureTheory.Group.Arithmetic
 
+set_option doc.verso true
+
 /-!
 # Measurability of tuple spacings
 

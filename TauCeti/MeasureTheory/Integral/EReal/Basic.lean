@@ -15,45 +15,53 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Topology.Semicontinuity.Approximation
 import TauCeti.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of extended-real functions
 
-For `f : α → EReal` and a measure `μ`, the integral `MeasureTheory.erealIntegral μ f` is the
-difference `∫⁻ f⁺ - ∫⁻ f⁻` of the lower integrals of the positive and negative parts of `f`,
-computed in `EReal`. No integrability is assumed: the integral is `⊥` exactly when `∫⁻ f⁻ = ∞`,
-whatever `∫⁻ f⁺` is, because `x - ⊤ = ⊥` for every `x : EReal`. This is the convention for the mean
-of a function with values in `[-∞, ∞)`, such as an upper semicontinuous subharmonic function, over
-a sphere or a ball: the mean is `-∞` as soon as the negative part is not integrable.
+For {forward_lean (ns := MeasureTheory)}`(f : α → EReal)` and a measure $`\mu`, the integral
+{forward_lean (ns := MeasureTheory)}`erealIntegral μ f` is the difference
+$`\int^- f^+ - \int^- f^-` of the lower integrals of the positive and negative parts of $`f`,
+computed in {name}`EReal`. No integrability is
+assumed: the integral is {lean}`(⊥ : EReal)` exactly when $`\int^- f^- = \infty`, whatever
+$`\int^- f^+` is, because $`x - \top = \bot` for every $`x` in {name}`EReal`. This is the convention
+for the mean of a function with values in $`[-\infty, \infty)`, such as an upper semicontinuous
+subharmonic function, over a sphere or a ball: the mean is $`-\infty` as soon as the negative part
+is not integrable.
 
 On a compact pseudometrizable space with a finite measure, the integral of an upper semicontinuous
-function that never takes the value `⊤` is the infimum of the integrals of its continuous real
-majorants (`UpperSemicontinuous.erealIntegral_eq_iInf_integral`). This follows from the monotone
-convergence theorem for decreasing sequences (`MeasureTheory.erealIntegral_iInf`), along a
-decreasing sequence of continuous majorants that converges pointwise to the function
-(`UpperSemicontinuous.exists_continuous_antitone_iInf_eq`).
+function that never takes the value {lean}`(⊤ : EReal)` is the infimum of the integrals of its
+continuous real majorants ({forward}`UpperSemicontinuous.erealIntegral_eq_iInf_integral`). This
+follows from the monotone convergence theorem for decreasing sequences
+({forward}`MeasureTheory.erealIntegral_iInf`), along a decreasing sequence of continuous majorants
+that converges pointwise to the function
+({name}`UpperSemicontinuous.exists_continuous_antitone_iInf_eq`).
 
 ## Main declarations
 
-* `MeasureTheory.erealIntegral`: the integral of an extended-real function.
-* `MeasureTheory.erealIntegral_eq_bot_iff`: the integral is `⊥` exactly when the negative part
-  has infinite lower integral.
-* `MeasureTheory.erealIntegral_eq_bot_of_measure_eq_bot_ne_zero`: the integral is `⊥` when the
-  function is `⊥` on a set of positive measure.
-* `MeasureTheory.erealIntegral_coe`: for an integrable real function it is the Bochner integral.
-* `MeasureTheory.erealIntegral_const`: the integral of a constant over a finite measure.
-* `MeasureTheory.erealIntegral_mono_ae`: the integral is monotone.
-* `MeasureTheory.erealIntegral_iInf`: the monotone convergence theorem for a decreasing sequence
-  whose first term has a positive part of finite lower integral.
-* `UpperSemicontinuous.erealIntegral_eq_iInf_integral`: on a compact space, the integral of an
-  upper semicontinuous function is the infimum of the integrals of its continuous majorants.
-* `UpperSemicontinuousAt.erealIntegral_lt_integral`: the integral of a function lying below an
-  integrable real function is strictly smaller when the inequality is strict at a point where the
+* {forward}`MeasureTheory.erealIntegral`: the integral of an extended-real function.
+* {forward}`MeasureTheory.erealIntegral_eq_bot_iff`: the integral is {lean}`(⊥ : EReal)` exactly
+  when the negative part has infinite lower integral.
+* {forward}`MeasureTheory.erealIntegral_eq_bot_of_measure_eq_bot_ne_zero`: the integral is
+  {lean}`(⊥ : EReal)` when the function is {lean}`(⊥ : EReal)` on a set of positive measure.
+* {forward}`MeasureTheory.erealIntegral_coe`: for an integrable real function it is the Bochner
+  integral.
+* {forward}`MeasureTheory.erealIntegral_const`: the integral of a constant over a finite measure.
+* {forward}`MeasureTheory.erealIntegral_mono_ae`: the integral is monotone.
+* {forward}`MeasureTheory.erealIntegral_iInf`: the monotone convergence theorem for a decreasing
+  sequence whose first term has a positive part of finite lower integral.
+* {forward}`UpperSemicontinuous.erealIntegral_eq_iInf_integral`: on a compact space, the integral of
+  an upper semicontinuous function is the infimum of the integrals of its continuous majorants.
+* {forward}`UpperSemicontinuousAt.erealIntegral_lt_integral`: the integral of a function lying below
+  an integrable real function is strictly smaller when the inequality is strict at a point where the
   function is upper semicontinuous and the majorant continuous.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4.
 -/
 
 public section
@@ -65,10 +73,11 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {f g : α → EReal}
 
-/-- The integral of an extended-real function `f`: the difference `∫⁻ f⁺ - ∫⁻ f⁻` of the lower
-integrals of its positive and negative parts, computed in `EReal`. It is `⊥` exactly when
-`∫⁻ f⁻ = ∞`, whatever `∫⁻ f⁺` is (`MeasureTheory.erealIntegral_eq_bot_iff`), and for an
-integrable real function it is the Bochner integral (`MeasureTheory.erealIntegral_coe`). -/
+/-- The integral of an extended-real function {lean}`f`: the difference $`\int^- f^+ - \int^- f^-`
+of the lower integrals of its positive and negative parts, computed in {name}`EReal`. It is
+{lean}`(⊥ : EReal)` exactly when $`\int^- f^- = \infty`, whatever $`\int^- f^+` is
+({forward}`MeasureTheory.erealIntegral_eq_bot_iff`), and for an integrable real function it is the
+Bochner integral ({forward}`MeasureTheory.erealIntegral_coe`). -/
 noncomputable def erealIntegral (μ : Measure α) (f : α → EReal) : EReal :=
   ((∫⁻ x, (f x).toENNReal ∂μ : ℝ≥0∞) : EReal) - ((∫⁻ x, (-f x).toENNReal ∂μ : ℝ≥0∞) : EReal)
 
@@ -81,16 +90,16 @@ theorem erealIntegral_def (μ : Measure α) (f : α → EReal) :
 theorem erealIntegral_zero_measure (f : α → EReal) : erealIntegral 0 f = 0 := by
   simp [erealIntegral_def]
 
-/-- The integral of an extended-real function is `⊥` exactly when its negative part has infinite
-lower integral. -/
+/-- The integral of an extended-real function is {lean}`(⊥ : EReal)` exactly when its negative part
+has infinite lower integral. -/
 theorem erealIntegral_eq_bot_iff :
     erealIntegral μ f = ⊥ ↔ ∫⁻ x, (-f x).toENNReal ∂μ = ∞ := by
   rw [erealIntegral_def, sub_eq_add_neg, EReal.add_eq_bot_iff, EReal.neg_eq_bot_iff,
     EReal.coe_ennreal_eq_top_iff]
   simp
 
-/-- The integral of an almost everywhere measurable extended-real function is `⊥` as soon as the
-function equals `⊥` on a set of positive measure. -/
+/-- The integral of an almost everywhere measurable extended-real function is {lean}`(⊥ : EReal)` as
+soon as the function equals {lean}`(⊥ : EReal)` on a set of positive measure. -/
 theorem erealIntegral_eq_bot_of_measure_eq_bot_ne_zero (hf : AEMeasurable f μ)
     (h : μ {x | f x = ⊥} ≠ 0) : erealIntegral μ f = ⊥ := by
   refine erealIntegral_eq_bot_iff.2 (lintegral_eq_top_of_measure_eq_top_ne_zero
@@ -106,7 +115,7 @@ theorem erealIntegral_mono_ae (h : f ≤ᵐ[μ] g) : erealIntegral μ f ≤ erea
       EReal.toENNReal_le_toENNReal (EReal.neg_le_neg_iff.2 hx))))
 
 /-- The integral of an extended-real function is monotone. The hypothesis is stated pointwise so
-that `gcongr` can use this lemma under the binder. -/
+that {tactic}`gcongr` can use this lemma under the binder. -/
 @[gcongr]
 theorem erealIntegral_mono (h : ∀ x, f x ≤ g x) :
     erealIntegral μ (fun x ↦ f x) ≤ erealIntegral μ (fun x ↦ g x) :=
@@ -115,7 +124,7 @@ theorem erealIntegral_mono (h : ∀ x, f x ≤ g x) :
 theorem erealIntegral_congr_ae (h : f =ᵐ[μ] g) : erealIntegral μ f = erealIntegral μ g :=
   (erealIntegral_mono_ae h.le).antisymm (erealIntegral_mono_ae h.symm.le)
 
-/-- For an integrable real function, the integral of its coercion to `EReal` is the Bochner
+/-- For an integrable real function, the integral of its coercion to {name}`EReal` is the Bochner
 integral. -/
 theorem erealIntegral_coe {f : α → ℝ} (hf : Integrable f μ) :
     erealIntegral μ (fun x ↦ (f x : EReal)) = ((∫ x, f x ∂μ : ℝ) : EReal) := by
@@ -126,7 +135,7 @@ theorem erealIntegral_coe {f : α → ℝ} (hf : Integrable f μ) :
   simp [← EReal.coe_neg]
 
 /-- The integral of a constant over a finite measure is the total mass times the constant; for the
-constant `⊥` it is `⊥` unless the measure vanishes. -/
+constant {lean}`(⊥ : EReal)` it is {lean}`(⊥ : EReal)` unless the measure vanishes. -/
 @[simp]
 theorem erealIntegral_const [IsFiniteMeasure μ] (c : EReal) :
     erealIntegral μ (fun _ ↦ c) = (μ.real univ : EReal) * c := by
@@ -140,10 +149,10 @@ theorem erealIntegral_const [IsFiniteMeasure μ] (c : EReal) :
     simp [erealIntegral_def, ENNReal.top_mul (Measure.measure_univ_ne_zero.2 hμ),
       EReal.coe_mul_bot_of_pos hpos, EReal.coe_mul_top_of_pos hpos]
 
-/-- **The monotone convergence theorem for a decreasing sequence.** If almost everywhere
-measurable functions `g n : α → EReal` decrease almost everywhere and the positive part of `g 0`
-has finite lower integral, then the integral of their pointwise infimum is the infimum of their
-integrals. -/
+/-- *The monotone convergence theorem for a decreasing sequence.* If almost everywhere measurable
+functions $`g(n) : \alpha \to \operatorname{EReal}` decrease almost everywhere and the positive part
+of {lean}`g 0` has finite lower integral, then the integral of their pointwise infimum is the
+infimum of their integrals. -/
 theorem erealIntegral_iInf {g : ℕ → α → EReal} (hg : ∀ n, AEMeasurable (g n) μ)
     (hanti : ∀ᵐ x ∂μ, Antitone fun n ↦ g n x) (h0 : ∫⁻ x, (g 0 x).toENNReal ∂μ ≠ ∞) :
     erealIntegral μ (fun x ↦ ⨅ n, g n x) = ⨅ n, erealIntegral μ (g n) := by
@@ -190,8 +199,8 @@ end MeasureTheory
 open MeasureTheory
 
 /-- On a compact pseudometrizable space with a finite measure, the integral of an upper
-semicontinuous function that never takes the value `⊤` is the infimum of the integrals of the
-continuous real functions lying above it. -/
+semicontinuous function that never takes the value {lean}`(⊤ : EReal)` is the infimum of the
+integrals of the continuous real functions lying above it. -/
 theorem UpperSemicontinuous.erealIntegral_eq_iInf_integral {X : Type*} [TopologicalSpace X]
     [CompactSpace X] [TopologicalSpace.PseudoMetrizableSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ] {u : X → EReal}
@@ -217,10 +226,11 @@ theorem UpperSemicontinuous.erealIntegral_eq_iInf_integral {X : Type*} [Topologi
         (by simpa using (hint (g 0)).lintegral_lt_top.ne)).symm
     _ = erealIntegral μ u := by simp_rw [hinf]
 
-/-- **Strict monotonicity of the integral.** For a locally finite measure positive on open sets,
-let `f : X → EReal` lie almost everywhere below an integrable real function `g`. If `f x₀ < g x₀` at
-a point where `f` is upper semicontinuous and `g` is continuous, then the integral of `f` is
-strictly smaller than that of `g`: near `x₀`, `f` stays below `g` by a fixed margin. -/
+/-- *Strict monotonicity of the integral.* For a locally finite measure positive on open sets, let
+{lean}`f : X → EReal` lie almost everywhere below an integrable real function {lean}`g`. If
+{lean}`f x₀ < g x₀` at a point where {lean}`f` is upper semicontinuous and {lean}`g` is continuous,
+then the integral of {lean}`f` is strictly smaller than that of {lean}`g`: near {lean}`x₀`,
+{lean}`f` stays below {lean}`g` by a fixed margin. -/
 theorem UpperSemicontinuousAt.erealIntegral_lt_integral {X : Type*} [TopologicalSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} [IsLocallyFiniteMeasure μ]
     [μ.IsOpenPosMeasure] {f : X → EReal} {g : X → ℝ} {x₀ : X} (hf : UpperSemicontinuousAt f x₀)

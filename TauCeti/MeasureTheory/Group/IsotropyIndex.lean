@@ -10,40 +10,44 @@ public import TauCeti.MeasureTheory.Group.Integral
 public import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 -- Private: `FiniteDimensional.continuousConstSMul` is used only inside a proof.
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropy-index formula for averaged integrals over finite actions
 
-The local integral over a finite quotient chart `U/G` is `|G|⁻¹ ∫_U`, counted with the full
-group `G`, including any elements that act trivially. Shrinking the chart around a point
-replaces `G` by the subgroup `H` preserving a smaller piece `V`, and the two normalizations
+The local integral over a finite quotient chart $`U/G` is $`|G|^{-1} \int_U`, counted with the full
+group $`G`, including any elements that act trivially. Shrinking the chart around a point
+replaces $`G` by the subgroup $`H` preserving a smaller piece $`V`, and the two normalizations
 must agree. This file proves that agreement for an invariant measure and an invariant integrand.
 
-Suppose `H ≤ G` has finite index, `H` maps `V` onto itself, and every `g ∉ H` moves `V` off
-itself. Then the translates `g • V` are indexed by the cosets `G ⧸ H` and are pairwise
-disjoint, so the integral over `⋃ g, g • V` is `[G : H]` times the integral over `V`. When `G` is
-finite, `|G| = |H| [G : H]` turns this into the weighted form
-`|G|⁻¹ ∫_{⋃ g, g • V} f = |H|⁻¹ ∫_V f`.
+Suppose $`H \le G` has finite index, $`H` maps $`V` onto itself, and every $`g \notin H` moves $`V`
+off itself. Then the translates $`g \cdot V` are indexed by the cosets $`G / H` and are pairwise
+disjoint, so the integral over $`\bigcup g, g \cdot V` is $`[G : H]` times the integral over $`V`.
+When $`G` is finite, $`|G| = |H| [G : H]` turns this into the weighted form
+$`|G|^{-1} \int_{\bigcup g, g \cdot V} f = |H|^{-1} \int_V f`.
 
-In a linearizing chart the group acts linearly on a finite-dimensional real vector space. An
-element of finite order acts there by a linear map whose determinant has finite order in `ℝ`,
+In a linearizing chart the group acts linearly on a finite-dimensional real vector space. An element
+of finite order acts there by a linear map whose determinant has finite order in $`\mathbb{R}`,
 hence absolute value one, so it preserves every additive Haar measure. Finite linear actions
-therefore satisfy the invariance hypothesis for Lebesgue measure. No faithfulness assumption is
-made anywhere: the ineffective kernel stays in `G`, in `H`, and in both weights.
+therefore satisfy the invariance hypothesis for Lebesgue measure. No faithfulness assumption is made
+anywhere: the ineffective kernel stays in $`G`, in $`H`, and in both weights.
 
 The covering and disjointness of the translates by coset representatives are
-`QuotientGroup.iUnion_out_smul_eq` and `QuotientGroup.pairwise_disjoint_out_smul`; the invariance
-of a translated set integral is `TauCeti.setIntegral_smul_set`; and the invariance of additive
-Haar measure under finite linear actions is `MeasureTheory.Measure.smulInvariantMeasure_addHaar`.
+{name}`QuotientGroup.iUnion_out_smul_eq` and {name}`QuotientGroup.pairwise_disjoint_out_smul`; the
+invariance of a translated set integral is {name}`TauCeti.setIntegral_smul_set`; and the invariance
+of additive Haar measure under finite linear actions is
+{name}`MeasureTheory.Measure.smulInvariantMeasure_addHaar`.
 
 ## Main results
 
-* `TauCeti.setIntegral_iUnion_smul_eq_index_smul`: the integral over `⋃ g, g • V` is
-  `H.index` times the integral over `V`.
-* `TauCeti.inv_card_smul_setIntegral_iUnion_smul`: the weighted form
-  `|G|⁻¹ ∫_{⋃ g, g • V} f = |H|⁻¹ ∫_V f` for a finite group.
-* `MeasureTheory.Measure.inv_card_smul_setIntegral_iUnion_smul_addHaar`: the weighted formula
-  for a finite linear action and an additive Haar measure.
+* {forward}`TauCeti.setIntegral_iUnion_smul_eq_index_smul`: the integral over
+  $`\bigcup g, g \cdot V` is {name}`Subgroup.index` of $`H` times the integral over $`V`.
+* {forward}`TauCeti.inv_card_smul_setIntegral_iUnion_smul`: the weighted form
+  $`|G|^{-1} \int_{\bigcup g, g \cdot V} f = |H|^{-1} \int_V f` for a finite group.
+* {forward}`MeasureTheory.Measure.inv_card_smul_setIntegral_iUnion_smul_addHaar`: the weighted
+  formula for a finite linear action and an additive Haar measure.
 -/
 
 public section
@@ -59,10 +63,10 @@ section Index
 variable {G α E : Type*} [Group G] [MulAction G α] [MeasurableSpace α] [MeasurableConstSMul G α]
   {μ : Measure α} [SMulInvariantMeasure G α μ] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The isotropy-index formula.** Let `H ≤ G` have finite index, map `V` onto itself, and be
-exactly the set of elements not moving `V` off itself. For a `G`-invariant measure and a
-`G`-invariant integrand, the integral over `⋃ g, g • V` is `[G : H]` times the integral over
-`V`. No integrability hypothesis is needed: both sides vanish together. -/
+/-- *The isotropy-index formula.* Let $`H \le G` have finite index, map {lean}`V` onto itself, and
+be exactly the set of elements not moving {lean}`V` off itself. For a {lean}`G`-invariant measure
+and a {lean}`G`-invariant integrand, the integral over $`\bigcup g, g \cdot V` is $`[G : H]` times
+the integral over {lean}`V`. No integrability hypothesis is needed: both sides vanish together. -/
 theorem setIntegral_iUnion_smul_eq_index_smul {H : Subgroup G} [H.FiniteIndex] {V : Set α}
     (hV : MeasurableSet V) (hH : ∀ h ∈ H, h • V = V) (hdisj : ∀ g ∉ H, Disjoint (g • V) V)
     {f : α → E} (hf : ∀ (g : G) x, f (g • x) = f x) :
@@ -80,10 +84,10 @@ theorem setIntegral_iUnion_smul_eq_index_smul {H : Subgroup G} [H.FiniteIndex] {
       hfV (hU.mono_set (subset_iUnion_of_subset 1 (by rw [one_smul])))
     rw [integral_undef hfU, integral_undef hfV, smul_zero]
 
-/-- **The weighted isotropy-index formula.** For a finite group `G` and `H ≤ G` mapping `V`
-onto itself while every `g ∉ H` moves `V` off itself, the chart integral weighted by `|G|⁻¹`
-over `⋃ g, g • V` equals the integral over `V` weighted by `|H|⁻¹`. Both weights count every
-group element, including those acting trivially. -/
+/-- *The weighted isotropy-index formula.* For a finite group {lean}`G` and $`H \le G` mapping
+{lean}`V` onto itself while every $`g \notin H` moves {lean}`V` off itself, the chart integral
+weighted by $`|G|^{-1}` over $`\bigcup g, g \cdot V` equals the integral over {lean}`V` weighted by
+$`|H|^{-1}`. Both weights count every group element, including those acting trivially. -/
 theorem inv_card_smul_setIntegral_iUnion_smul [Finite G] {H : Subgroup G} {V : Set α}
     (hV : MeasurableSet V) (hH : ∀ h ∈ H, h • V = V) (hdisj : ∀ g ∉ H, Disjoint (g • V) V)
     {f : α → E} (hf : ∀ (g : G) x, f (g • x) = f x) :
@@ -105,10 +109,10 @@ namespace MeasureTheory.Measure
 variable {G E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **The weighted isotropy-index formula in a linear chart.** For a finite group acting
-linearly on a finite-dimensional real space and an additive Haar measure, the chart integral
-weighted by `|G|⁻¹` over `⋃ g, g • V` equals the integral over `V` weighted by `|H|⁻¹`, when
-`H` maps `V` onto itself and every `g ∉ H` moves `V` off itself. -/
+/-- *The weighted isotropy-index formula in a linear chart.* For a finite group acting linearly on a
+finite-dimensional real space and an additive Haar measure, the chart integral weighted by
+$`|G|^{-1}` over $`\bigcup g, g \cdot V` equals the integral over {lean}`V` weighted by $`|H|^{-1}`,
+when {lean}`H` maps {lean}`V` onto itself and every $`g \notin H` moves {lean}`V` off itself. -/
 theorem inv_card_smul_setIntegral_iUnion_smul_addHaar {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [Group G] [Finite G] [DistribMulAction G E] [SMulCommClass G ℝ E]
     {H : Subgroup G} {V : Set E} (hV : MeasurableSet V) (hH : ∀ h ∈ H, h • V = V)

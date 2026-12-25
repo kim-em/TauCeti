@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Group.RelativeInvariant.Basic
 public import TauCeti.MeasureTheory.Group.ModularCharacter
 
+set_option doc.verso true
+
 /-!
 # Left translations of a measure that scales under right translations
 

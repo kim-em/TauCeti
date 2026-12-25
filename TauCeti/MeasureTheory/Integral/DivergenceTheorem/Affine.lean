@@ -8,51 +8,62 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import TauCeti.MeasureTheory.Integral.DivergenceTheorem.Box
 public import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on affine parallelepipeds
 
-Let `L` be a real continuous linear automorphism of `ι → ℝ`, let `p : ι → ℝ` and write
-`A u = p + L u`, so that `A` maps the unit cube `[0, 1]^ι` onto a parallelepiped. A flux field
-`F : ι → (ι → ℝ) → E` (component `i` of the field is `F i`) is transported to the unit cube by
-the *cofactor pullback*
+Let $`L` be a real continuous linear automorphism of $`\iota \to \mathbb{R}`, let
+$`p : \iota \to \mathbb{R}` and write $`A(u) = p + L(u)`, so that $`A` maps the unit cube
+$`[0, 1]^{\iota}` onto a parallelepiped. A flux field $`F : \iota \to (\iota \to \mathbb{R}) \to E`
+(component $`i` of the field is $`F(i)`) is transported to the unit cube by the _cofactor pullback_
 
-`H j u = det L • ∑ i, (L⁻¹)ⱼᵢ • F i (A u)`,
+$`H(j, u) = \det L \cdot \sum_{i} (L^{-1})_{ji} \cdot F(i, A(u))`,
 
-where `(L⁻¹)ⱼᵢ = L.symm (Pi.single i 1) j` is the `(j, i)` entry of the matrix of `L⁻¹`. The
-matrix `det L • L⁻¹` is the adjugate of `L`. The field `H` is the contravariant Piola transform
-of `F` along `A`: it is the coordinate expression of the pullback along `A` of the flux form
-`∑ i, (-1)^i F i dx₀ ∧ ⋯ ∧ dxₙ` (with `dxᵢ` omitted from the `i`-th product). Its divergence is
-the signed determinant times the divergence of `F`:
+where $`(L^{-1})_{ji} = L^{-1}(\operatorname{Pi.single}(i, 1))(j)` is the $`(j, i)` entry of the
+matrix of $`L^{-1}`. The matrix $`\det L \cdot L^{-1}` is the adjugate of $`L`. The field $`H` is
+the contravariant Piola transform of $`F` along $`A`: it is the coordinate expression of the
+pullback along $`A` of the flux form $`\sum_{i} (-1)^i F(i) \, dx_0 \wedge \cdots \wedge dx_n`
+(with $`dx_i` omitted from the $`i`-th product). Its divergence is the signed determinant times the
+divergence of $`F`:
 
-`∑ j, ∂ⱼ H j (u) = det L • ∑ i, ∂ᵢ F i (A u)`,
+$`\sum_{j} \partial_j H(j, u) = \det L \cdot \sum_{i} \partial_i F(i, A(u))`,
 
-whenever every `F i` is differentiable at `A u`, because the coefficient of `∂ₖ F i` is
-`det L • ∑ j, (L⁻¹)ⱼᵢ Lₖⱼ = det L • δₖᵢ` (`ContinuousLinearEquiv.sum_cofactor_comp_apply_single`).
-Unlike the absolute value in the change of variables formula, the determinant here is signed.
+whenever every $`F(i)` is differentiable at $`A(u)`, because the coefficient of $`\partial_k F(i)`
+is $`\det L \cdot \sum_{j} (L^{-1})_{ji} L_{kj} = \det L \cdot \delta_{ki}`
+({name}`ContinuousLinearEquiv.sum_cofactor_comp_apply_single`). Unlike the absolute value in the
+change of variables formula, the determinant here is signed.
 
 Applying Mathlib's divergence theorem on the unit cube,
-`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'`, to `H` gives the divergence
-theorem on the parallelepiped `A '' [0, 1]^ι`, with the boundary flux
-`L.affineFluxBoundary p F = TauCeti.boxBoundarySum 0 1 H` over the faces of the unit cube on one
-side. When `L` is the positive diagonal scaling `diag(b - a)` from `a` to `b` (`a < b`
-coordinatewise), `L.affineFluxBoundary a F` recovers `TauCeti.boxBoundarySum a b F` unconditionally.
+{name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'`, to $`H` gives the
+divergence theorem on the parallelepiped $`A '' [0, 1]^{\iota}`, with the boundary flux
+{forward}`ContinuousLinearEquiv.affineFluxBoundary` of $`L`, $`p` and $`F`, which equals
+{name}`TauCeti.boxBoundarySum` with bounds $`0` and $`1` applied to $`H` over the faces of the unit
+cube on one side. When $`L` is the positive diagonal scaling $`\operatorname{diag}(b - a)` from $`a`
+to $`b` ($`a < b` coordinatewise), {name}`ContinuousLinearEquiv.affineFluxBoundary` of $`L`, $`a`
+and $`F` recovers {name}`TauCeti.boxBoundarySum` applied to $`a`, $`b` and $`F` unconditionally.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.affineFluxPullback`: the cofactor pullback `H` of a flux field.
-* `ContinuousLinearEquiv.hasFDerivAt_affineFluxPullback`: the derivative of `H j` at `u`.
-* `ContinuousLinearEquiv.sum_fderiv_affineFluxPullback`: the divergence of `H` at `u` is
-  `det L` times the divergence of `F` at `A u`.
-* `ContinuousLinearEquiv.affineFluxBoundary`: the signed cofactor boundary flux on `[0, 1]ⁿ⁺¹`.
-* `ContinuousLinearEquiv.integral_divergence_eq_affineFluxBoundary`: **the divergence theorem on
-  an affine parallelepiped**, in cofactor form on the unit cube.
-* `ContinuousLinearEquiv.affineFluxBoundary_piCongrRight_smulLeft`: positive diagonal scaling from
-  `a` by `b - a` identifies `affineFluxBoundary` with `TauCeti.boxBoundarySum a b F`.
+* {forward}`ContinuousLinearEquiv.affineFluxPullback`: the cofactor pullback $`H` of a flux field.
+* {forward}`ContinuousLinearEquiv.hasFDerivAt_affineFluxPullback`: the derivative of $`H(j)` at
+  $`u`.
+* {forward}`ContinuousLinearEquiv.sum_fderiv_affineFluxPullback`: the divergence of $`H` at $`u` is
+  $`\det L` times the divergence of $`F` at $`A(u)`.
+* {forward}`ContinuousLinearEquiv.affineFluxBoundary`: the signed cofactor boundary flux on
+  $`[0, 1]^{n+1}`.
+* {forward}`ContinuousLinearEquiv.integral_divergence_eq_affineFluxBoundary`: *the divergence
+  theorem on an affine parallelepiped*, in cofactor form on the unit cube.
+* {forward}`ContinuousLinearEquiv.affineFluxBoundary_piCongrRight_smulLeft`: positive diagonal
+  scaling from $`a` by $`b - a` identifies
+  {forward (full := ContinuousLinearEquiv.affineFluxBoundary)}`affineFluxBoundary` with
+  {name}`TauCeti.boxBoundarySum` applied to $`a`, $`b` and $`F`.
 
 ## References
 
-* P. G. Ciarlet, *Mathematical Elasticity, Vol. I: Three-Dimensional Elasticity*, North-Holland
+* P. G. Ciarlet, _Mathematical Elasticity, Vol. I: Three-Dimensional Elasticity_, North-Holland
   (1988), §1.7, for the Piola transform and the Piola identity, of which the cofactor pullback
   and its divergence formula are the affine case.
 -/
@@ -65,10 +76,11 @@ namespace ContinuousLinearEquiv
 
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The cofactor pullback of a flux field `F` along the affine map `u ↦ p + L u`:
-`H j u = det L • ∑ i, (L⁻¹)ⱼᵢ • F i (p + L u)`, where `(L⁻¹)ⱼᵢ = L.symm (Pi.single i 1) j`.
-When every `F i` is differentiable at `p + L u`, its divergence at `u` is `det L` times the
-divergence of `F` at `p + L u` (`ContinuousLinearEquiv.sum_fderiv_affineFluxPullback`). -/
+/-- The cofactor pullback of a flux field {lean}`F` along the affine map $`u \mapsto p + L u`:
+$`H(j, u) = \det L \cdot \sum_{i} (L^{-1})_{ji} \cdot F(i, p + L(u))`, where
+$`(L^{-1})_{ji} = L^{-1}(\operatorname{Pi.single}(i, 1))(j)`. When every $`F(i)` is differentiable
+at {lean}`p + L u`, its divergence at {lean}`u` is $`\det L` times the divergence of {lean}`F` at
+{lean}`p + L u` ({forward}`ContinuousLinearEquiv.sum_fderiv_affineFluxPullback`). -/
 noncomputable def affineFluxPullback (L : (ι → ℝ) ≃L[ℝ] (ι → ℝ)) (p : ι → ℝ)
     (F : ι → (ι → ℝ) → E) (j : ι) (u : ι → ℝ) : E :=
   LinearMap.det (L : (ι → ℝ) →ₗ[ℝ] ι → ℝ) • ∑ i, L.symm (Pi.single i 1) j • F i (p + L u)
@@ -80,7 +92,7 @@ theorem affineFluxPullback_apply (j : ι) (u : ι → ℝ) :
       LinearMap.det (L : (ι → ℝ) →ₗ[ℝ] ι → ℝ) • ∑ i, L.symm (Pi.single i 1) j • F i (p + L u) := by
   rw [affineFluxPullback]
 
-/-- For `L` the identity the cofactor pullback is the translated field `u ↦ F j (p + u)`. -/
+/-- For $`L` the identity the cofactor pullback is the translated field $`u \mapsto F j (p + u)`. -/
 @[simp]
 theorem affineFluxPullback_refl (j : ι) (u : ι → ℝ) :
     (ContinuousLinearEquiv.refl ℝ (ι → ℝ)).affineFluxPullback p F j u = F j (p + u) := by
@@ -95,9 +107,10 @@ theorem affineFluxPullback_zero :
   ext j u
   simp [affineFluxPullback_apply]
 
-/-- Pointwise-lambda form of `affineFluxPullback_zero`, retained as a separate `@[simp]` rule so
-`simp` rewrites `fun _ _ ↦ 0` as well as `0` (as in `MeasureTheory.integral_zero'` and
-`Matrix.dotProduct_zero'`). -/
+/-- Pointwise-lambda form of {name}`affineFluxPullback_zero`, retained as a separate {attr}`@[simp]`
+rule so {tactic}`simp` rewrites {lean}`fun _ _ ↦ 0` as well as $`0` (as in
+{name}`MeasureTheory.integral_zero'` and
+{name (scope := "Mathlib.Data.Matrix.Mul")}`Matrix.dotProduct_zero'`). -/
 @[simp]
 theorem affineFluxPullback_zero' :
     L.affineFluxPullback p (fun _ _ ↦ (0 : E)) = 0 :=
@@ -119,9 +132,10 @@ theorem affineFluxPullback_add (G : ι → (ι → ℝ) → E) :
   ext j u
   simp [affineFluxPullback_apply, smul_add, Finset.sum_add_distrib]
 
-/-- For an invertible diagonal scaling `L = diag d` (`d : ι → ℝˣ`) from base point `p`, the `j`-th
-component of `L.affineFluxPullback p F` scales `F j` by the signed cofactor product
-`∏ i ∈ Finset.univ.erase j, (d i : ℝ)`. -/
+/-- For an invertible diagonal scaling $`L = \operatorname{diag}(d)` ($`d : \iota \to \mathbb{R}^x`)
+from base point {lean}`p`, the {lean}`j`-th component of
+{lean}`affineFluxPullback (piCongrRight fun i ↦ (smulLeft (d i) : ℝ ≃L[ℝ] ℝ)) p F` scales
+{lean}`F j` by the signed cofactor product {lean}`∏ i ∈ Finset.univ.erase j, (d i : ℝ)`. -/
 theorem affineFluxPullback_piCongrRight_smulLeft (d : ι → ℝˣ) (p : ι → ℝ)
     (F : ι → (ι → ℝ) → E) (j : ι) (u : ι → ℝ) :
     affineFluxPullback (piCongrRight fun i ↦ (smulLeft (d i) : ℝ ≃L[ℝ] ℝ)) p F j u =
@@ -149,8 +163,8 @@ theorem affineFluxPullback_piCongrRight_smulLeft (d : ι → ℝˣ) (p : ι → 
     ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ j),
     mul_right_comm, mul_inv_cancel₀ (d j).ne_zero, one_mul]
 
-/-- The cofactor pullback of a field continuous on the parallelepiped `A '' s` is continuous on
-`s`, where `A u = p + L u`. -/
+/-- The cofactor pullback of a field continuous on the parallelepiped $`A '' s` is continuous on
+{lean}`s`, where $`A(u) = p + L(u)`. -/
 theorem continuousOn_affineFluxPullback {s : Set (ι → ℝ)}
     (hF : ∀ i, ContinuousOn (F i) ((fun u ↦ p + L u) '' s)) (j : ι) :
     ContinuousOn (L.affineFluxPullback p F j) s := by
@@ -158,8 +172,9 @@ theorem continuousOn_affineFluxPullback {s : Set (ι → ℝ)}
   refine continuousOn_const.smul (continuousOn_finsetSum _ fun i _ ↦ continuousOn_const.smul ?_)
   exact (hF i).comp hA (mapsTo_image _ s)
 
-/-- The derivative of a component of the cofactor pullback: if each `F i` has derivative `F' i`
-at `p + L u`, then `H j` has derivative `det L • ∑ i, (L⁻¹)ⱼᵢ • (F' i ∘ L)` at `u`. -/
+/-- The derivative of a component of the cofactor pullback: if each $`F(i)` has derivative $`F'(i)`
+at {lean}`p + L u`, then $`H(j)` has derivative
+$`\det L \cdot \sum_{i} (L^{-1})_{ji} \cdot (F'(i) \circ L)` at {lean}`u`. -/
 theorem hasFDerivAt_affineFluxPullback {F' : ι → (ι → ℝ) →L[ℝ] E} {u : ι → ℝ}
     (hF : ∀ i, HasFDerivAt (F i) (F' i) (p + L u)) (j : ι) :
     HasFDerivAt (L.affineFluxPullback p F j)
@@ -172,9 +187,9 @@ theorem hasFDerivAt_affineFluxPullback {F' : ι → (ι → ℝ) →L[ℝ] E} {u
     ((hF i).comp u hA).const_smul (L.symm (Pi.single i 1) j)).const_smul
       (LinearMap.det (L : (ι → ℝ) →ₗ[ℝ] ι → ℝ))
 
-/-- **The divergence of the cofactor pullback.** If every component of the field `F` is
-differentiable at `p + L u`, then the divergence of the cofactor pullback at `u` is `det L` times
-the divergence of `F` at `p + L u`. -/
+/-- *The divergence of the cofactor pullback.* If every component of the field {lean}`F` is
+differentiable at {lean}`p + L u`, then the divergence of the cofactor pullback at {lean}`u` is
+$`\det L` times the divergence of {lean}`F` at {lean}`p + L u`. -/
 theorem sum_fderiv_affineFluxPullback {u : ι → ℝ}
     (hF : ∀ i, DifferentiableAt ℝ (F i) (p + L u)) :
     ∑ j, fderiv ℝ (L.affineFluxPullback p F j) u (Pi.single j 1) =
@@ -189,8 +204,9 @@ section Boundary
 variable {n : ℕ} (L : (Fin (n + 1) → ℝ) ≃L[ℝ] (Fin (n + 1) → ℝ)) (p : Fin (n + 1) → ℝ)
   (F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E)
 
-/-- The signed cofactor boundary flux of `F` on the affine parallelepiped `u ↦ p + L u`: the unit-
-cube `TauCeti.boxBoundarySum` of the cofactor pullback `L.affineFluxPullback p F`. -/
+/-- The signed cofactor boundary flux of {lean}`F` on the affine parallelepiped
+$`u \mapsto p + L u`: the unit- cube {name}`TauCeti.boxBoundarySum` of the cofactor pullback
+{lean}`L.affineFluxPullback p F`. -/
 noncomputable def affineFluxBoundary : E :=
   TauCeti.boxBoundarySum 0 1 (L.affineFluxPullback p F)
 
@@ -205,13 +221,13 @@ theorem affineFluxBoundary_eq_sum :
   TauCeti.boxBoundarySum_zero_one _
 
 /-- The cofactor boundary flux of the zero field family vanishes. For the pointwise lambda form
-`fun _ _ ↦ 0`, see `affineFluxBoundary_const`. -/
+{lean}`fun _ _ ↦ 0`, see {forward}`affineFluxBoundary_const`. -/
 @[simp]
 theorem affineFluxBoundary_zero :
     L.affineFluxBoundary p (0 : Fin (n + 1) → (Fin (n + 1) → ℝ) → E) = 0 := by
   simp [affineFluxBoundary_def]
 
-/-- Constant field families have zero cofactor boundary flux, for either sign of `det L`. -/
+/-- Constant field families have zero cofactor boundary flux, for either sign of $`\det L`. -/
 @[simp]
 theorem affineFluxBoundary_const (c : Fin (n + 1) → E) :
     L.affineFluxBoundary p (fun i _ ↦ c i) = 0 := by
@@ -223,7 +239,9 @@ theorem affineFluxBoundary_const (c : Fin (n + 1) → E) :
   rw [affineFluxBoundary_def, h]
   exact TauCeti.boxBoundarySum_const 0 1 _
 
-/-- On the identity chart at the origin, `affineFluxBoundary` is `TauCeti.boxBoundarySum 0 1`. -/
+/-- On the identity chart at the origin, {name}`affineFluxBoundary` is
+{name}`TauCeti.boxBoundarySum` with bounds $`0` and $`1`.
+-/
 @[simp]
 theorem affineFluxBoundary_refl_zero :
     (ContinuousLinearEquiv.refl ℝ (Fin (n + 1) → ℝ)).affineFluxBoundary 0 F =
@@ -242,7 +260,7 @@ theorem affineFluxBoundary_neg :
     L.affineFluxBoundary p (fun i x ↦ -F i x) = -L.affineFluxBoundary p F := by
   simpa using L.affineFluxBoundary_smul p F (-1 : ℝ)
 
-/-- Additivity of `affineFluxBoundary` for fields continuous on the closed parallelepiped. -/
+/-- Additivity of {name}`affineFluxBoundary` for fields continuous on the closed parallelepiped. -/
 theorem affineFluxBoundary_add_of_continuousOn {G : Fin (n + 1) → (Fin (n + 1) → ℝ) → E}
     (hF : ∀ i, ContinuousOn (F i) ((fun u ↦ p + L u) '' Icc 0 1))
     (hG : ∀ i, ContinuousOn (G i) ((fun u ↦ p + L u) '' Icc 0 1)) :
@@ -252,11 +270,12 @@ theorem affineFluxBoundary_add_of_continuousOn {G : Fin (n + 1) → (Fin (n + 1)
   exact TauCeti.boxBoundarySum_add_of_continuousOn zero_le_one
     (L.continuousOn_affineFluxPullback p F hF) (L.continuousOn_affineFluxPullback p G hG)
 
-/-- **The divergence theorem on an affine parallelepiped.** Let `A u = p + L u` and let `F` be a
-flux field continuous on the parallelepiped `A '' [0, 1]ⁿ⁺¹`, differentiable with derivatives
-`F' i` at `A u` for every interior point `u` of the unit cube off a countable set, and with
-`u ↦ div F (A u)` integrable on the unit cube. Then `det L` times the integral of `div F ∘ A` over
-the unit cube equals the signed cofactor boundary flux `L.affineFluxBoundary p F`. -/
+/-- *The divergence theorem on an affine parallelepiped.* Let $`A(u) = p + L(u)` and let {lean}`F`
+be a flux field continuous on the parallelepiped $`A '' [0, 1]^{n+1}`, differentiable with
+derivatives $`F'(i)` at $`A(u)` for every interior point $`u` of the unit cube off a countable set,
+and with $`u \mapsto \operatorname{div}(F)(A(u))` integrable on the unit cube. Then $`\det L` times
+the integral of $`\operatorname{div}(F) \circ A` over the unit cube equals the signed cofactor
+boundary flux {lean}`L.affineFluxBoundary p F`. -/
 theorem integral_divergence_eq_affineFluxBoundary
     (F' : Fin (n + 1) → (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] E)
     (s : Set (Fin (n + 1) → ℝ)) (hs : s.Countable)
@@ -285,7 +304,7 @@ theorem integral_divergence_eq_affineFluxBoundary
     using h
 
 /-- A continuous field on the closed parallelepiped with pointwise interior derivatives of zero
-divergence has vanishing signed cofactor boundary flux, for either orientation of `L`. -/
+divergence has vanishing signed cofactor boundary flux, for either orientation of {lean}`L`. -/
 theorem affineFluxBoundary_eq_zero_of_hasFDerivAt
     {F' : Fin (n + 1) → (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] E}
     (Hc : ∀ i, ContinuousOn (F i) ((fun u ↦ p + L u) '' Icc 0 1))
@@ -305,9 +324,11 @@ section Diagonal
 
 variable {n : ℕ}
 
-/-- Positive diagonal scaling `L = diag(b - a)` from `a` (`a < b` coordinatewise) identifies the
-cofactor boundary flux `L.affineFluxBoundary a F` with `TauCeti.boxBoundarySum a b F`, without
-continuity, measurability or completeness hypotheses. -/
+/-- Positive diagonal scaling $`L = \operatorname{diag}(b - a)` from {lean}`a` ($`a < b`
+coordinatewise) identifies the cofactor boundary flux
+{name}`ContinuousLinearEquiv.affineFluxBoundary` of $`L`, $`a` and $`F` with
+{lean}`TauCeti.boxBoundarySum a b F`, without continuity, measurability or completeness hypotheses.
+-/
 theorem affineFluxBoundary_piCongrRight_smulLeft {a b : Fin (n + 1) → ℝ} (hab : ∀ i, a i < b i)
     (F : Fin (n + 1) → (Fin (n + 1) → ℝ) → E) :
     affineFluxBoundary (piCongrRight fun i ↦

@@ -19,91 +19,106 @@ import TauCeti.MeasureTheory.Integral.OddSymmetric
 import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.Topology.Instances.AddCircle.Annulus
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforwards of volume and Haar measure along circle maps
 
-Let `p, q > 0` and let `φ : AddCircle p → AddCircle q` have a differentiable lift `F : ℝ → ℝ`
-with `F (x + p) = F x + q` and `φ x = F x` for every real `x`. A lower bound `0 < c ≤ F'` gives
-an upper bound on the pushforward of source volume by `c⁻¹` times target volume. An upper bound
-`F' ≤ M` bounds target volume by `M` times this pushforward. Consequently any left inverse of `φ`
-pushes target volume forward to at most `M` times source volume.
+Let $`p, q > 0` and let $`\varphi : \operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)`
+have a differentiable lift $`F : \mathbb{R} \to \mathbb{R}` with $`F(x + p) = F(x) + q` and
+$`\varphi x = F x` for every real $`x`. A lower bound $`0 < c \le F'` gives an upper bound on the
+pushforward of source volume by $`c^{-1}` times target volume. An upper bound $`F' \le M` bounds
+target volume by $`M` times this pushforward. Consequently any left inverse of $`\varphi` pushes
+target volume forward to at most $`M` times source volume.
 
-When `p = q = T`, the same constants work for normalized Haar measure. These bounds make
-precomposition with a circle diffeomorphism whose lift satisfies `0 < c ≤ F' ≤ M` a bounded
-isomorphism of `L²` of the circle (`MeasureTheory.eLpNorm_comp_le_of_map_le_smul`).
+When $`p = q = T`, the same constants work for normalized Haar measure. These bounds make
+precomposition with a circle diffeomorphism whose lift satisfies $`0 < c \le F' \le M` a bounded
+isomorphism of $`L^2` of the circle ({name}`MeasureTheory.eLpNorm_comp_le_of_map_le_smul`).
 
-Both volume bounds use the fundamental interval `(0, p]`. For the lower derivative bound, the
-lift maps this interval bijectively onto `(F 0, F 0 + q]`, so change of variables applies.
-The reverse bound needs only `F' ≤ M`. Even when `F` changes direction, each value strictly
-between `F 0` and `F 0 + q` has a last preimage in the interval. There the derivative is
-nonnegative, so the Jacobian estimate on the part of the preimage where `0 ≤ F'` suffices.
+Both volume bounds use the fundamental interval $`(0, p]`. For the lower derivative bound, the
+lift maps this interval bijectively onto $`(F(0), F(0) + q]`, so change of variables applies.
+The reverse bound needs only $`F' \le M`. Even when $`F` changes direction, each value strictly
+between $`F(0)` and $`F(0) + q` has a last preimage in the interval. There the derivative is
+nonnegative, so the Jacobian estimate on the part of the preimage where $`0 \le F'` suffices.
 
-The same reading on a fundamental domain shows that maps of `AddCircle T × Y` lifted from
-measure-preserving maps `f` of `ℝ × Y` commuting with `(s, y) ↦ (s + T, y)` preserve
-`volume.prod ν`: both `(0, T] × Y` and its preimage under `f` are fundamental domains of these
-translations, and an invariant set has the same measure in both.
+The same reading on a fundamental domain shows that maps of $`\operatorname{AddCircle}(T) \times Y`
+lifted from measure-preserving maps $`f` of $`\mathbb{R} \times Y` commuting with
+$`(s, y) \mapsto (s + T, y)` preserve {name}`MeasureTheory.Measure.prod` of volume and ν: both
+$`(0, T] \times Y` and its preimage under $`f` are fundamental domains of these translations, and an
+invariant set has the same measure in both.
 
-The file also collects facts about interval integrals of periodic functions on `ℝ`, among them
-the integrals of an almost-everywhere even `T`-periodic function `f` over whole periods; pointwise
-evenness gives the hypothesis via `Filter.Eventually.of_forall`. Such a function is determined
-almost everywhere by its values on `[0, T/2]`: the reflection `x ↦ T - x` carries `[0, T/2]` to
-`[T/2, T]` and preserves `f` almost everywhere, so integrability on `[0, T/2]` gives
-integrability over a period; and the integral over `[-T/2, T/2]`, which is the integral over a
-period, is twice the integral over `[0, T/2]` (`intervalIntegral.integral_eq_two_smul_of_even`).
-If `T ≠ 0` and `f` is not integrable on `[0, T/2]`, then `f` is not integrable from `t` to
-`t + n T` for any integer `n ≠ 0`, and both sides of these identities are `0`.
+The file also collects facts about interval integrals of periodic functions on $`\mathbb{R}`, among
+them the integrals of an almost-everywhere even $`T`-periodic function $`f` over whole periods;
+pointwise evenness gives the hypothesis via {name}`Filter.Eventually.of_forall`. Such a function is
+determined almost everywhere by its values on $`[0, T/2]`: the reflection $`x \mapsto T - x` carries
+$`[0, T/2]` to $`[T/2, T]` and preserves $`f` almost everywhere, so integrability on $`[0, T/2]`
+gives integrability over a period; and the integral over $`[-T/2, T/2]`, which is the integral over
+a period, is twice the integral over $`[0, T/2]`
+({name}`intervalIntegral.integral_eq_two_smul_of_even`). If $`T \ne 0` and $`f` is not integrable on
+$`[0, T/2]`, then $`f` is not integrable from $`t` to $`t + nT` for any integer $`n \ne 0`, and both
+sides of these identities are $`0`.
 
-The file also records the lattice `θℤ ⊂ ℝ`: for `θ > 0` the interval `[t, t + θ)` is a fundamental
-domain for `θℤ`, so `θℤ` has covolume `θ`, and unfolding over `[t, t + θ)` gives Weil's formula
-`∫_ℝ f = ∫_t^(t + θ) ∑_n f(x + n θ) dx` for `θℤ ⊂ ℝ`.
+The file also records the lattice $`\theta\mathbb{Z} \subset \mathbb{R}`: for $`\theta > 0` the
+interval $`[t, t + \theta)` is a fundamental domain for $`\theta\mathbb{Z}`, so $`\theta\mathbb{Z}`
+has covolume $`\theta`, and unfolding over $`[t, t + \theta)` gives Weil's formula
+$`\int_{\mathbb{R}} f = \int_t^{t + \theta} \sum_n f(x + n \theta) dx` for
+$`\theta\mathbb{Z} \subset \mathbb{R}`.
 
 ## Main declarations
 
-* `AddCircle.map_volume_le_of_lift`: if `0 < c ≤ F'`, the pushforward of source volume is at
-  most `c⁻¹` times target volume.
-* `AddCircle.volume_le_smul_map_volume_of_lift`: if `F' ≤ M`, target volume is at most `M`
-  times the pushforward of source volume.
-* `AddCircle.map_volume_le_of_lift_of_leftInverse`: if `F' ≤ M`, a left inverse pushes target
-  volume forward to at most `M` times source volume.
-* `AddCircle.map_haarAddCircle_le_of_lift` and
-  `AddCircle.map_haarAddCircle_le_of_lift_of_leftInverse` give the corresponding estimates
+* {forward}`AddCircle.map_volume_le_of_lift`: if $`0 < c \le F'`, the pushforward of source volume
+  is at most $`c^{-1}` times target volume.
+* {forward}`AddCircle.volume_le_smul_map_volume_of_lift`: if $`F' \le M`, target volume is at most
+  $`M` times the pushforward of source volume.
+* {forward}`AddCircle.map_volume_le_of_lift_of_leftInverse`: if $`F' \le M`, a left inverse pushes
+  target volume forward to at most $`M` times source volume.
+* {forward}`AddCircle.map_haarAddCircle_le_of_lift` and
+  {forward}`AddCircle.map_haarAddCircle_le_of_lift_of_leftInverse` give the corresponding estimates
   for normalized Haar measure when the periods agree.
-* `AddCircle.integral_deriv_smul_comp_of_lift` and
-  `AddCircle.integral_haarAddCircle_deriv_smul_comp_of_lift`: the change of variables formula
-  `∫ F' x • g (φ x) dx = ∫ g x dx` over the circle, for a lift with nonnegative derivative.
-* `AddCircle.measurable_of_lift`: a map of `AddCircle T × Y` lifted from a measurable map of
-  `ℝ × Y` is measurable.
-* `AddCircle.measurePreserving_of_lift`: a measure-preserving map of `ℝ × Y` commuting with the
-  translation by `T` of the first coordinate descends to a measure-preserving map of
-  `AddCircle T × Y`.
-* `TauCeti.isAddFundamentalDomain_Ico_op_zmultiples`: `[t, t + θ)` is a fundamental domain for
-  the right translation action of `θℤ` on `ℝ`, the `Ico` companion of Mathlib's
-  `isAddFundamentalDomain_Ioc'`.
-* `TauCeti.addCovolume_op_zmultiples`: the covolume of `θℤ` in `ℝ` is `θ`.
-* `TauCeti.lintegral_eq_setLIntegral_Ico_tsum_add_zsmul`: Weil's formula
-  `∫_ℝ f = ∫_t^(t + θ) ∑_n f(x + n θ) dx` for `θℤ ⊂ ℝ` and measurable `f : ℝ → [0, ∞]`.
-* `Function.Periodic.eqOn_zero_of_intervalIntegral_eq_zero`: a continuous periodic function which
-  is nonnegative over a period and has integral zero over a period vanishes inside that period.
-* `Function.Periodic.intervalIntegral_neg_div_two_eq`: the integral of a `T`-periodic function
-  over `[-T/2, T/2]` is its integral over `[0, T]`.
-* `Function.Periodic.setLIntegral_Ioc_comp_int_mul`: for a nonzero integer `n`, the lower integral
-  of `x ↦ f (n x)` over a period of a `T`-periodic function `f` is the lower integral of `f`.
-* `Function.Periodic.intervalIntegral_comp_neg`: a `T`-periodic function and its reflection
-  `x ↦ f (-x)` have the same integral over `[0, T]`.
-* `Function.Periodic.intervalIntegrable_of_even`: an almost-everywhere even `T`-periodic function
-  (`T ≠ 0`) which is interval integrable on `[0, T/2]` is interval integrable on every interval.
-* `Function.Periodic.intervalIntegral_add_zsmul_eq'`: Mathlib's
-  `Function.Periodic.intervalIntegral_add_zsmul_eq` without its integrability hypothesis.
-* `Function.Periodic.intervalIntegral_eq_two_smul_of_even` and
-  `Function.Periodic.intervalIntegral_add_int_mul_eq_of_even`: an almost-everywhere even
-  `T`-periodic function integrates from `0` to `T` to twice, and from `t` to `t + n T` to `2 n`
-  times, its integral from `0` to `T / 2`, with no integrability hypothesis.
-* `Function.Periodic.intervalIntegral_add_int_mul_eq_add_of_even`: quasi-periodicity of the
-  integral of an almost-everywhere even `T`-periodic function which is interval integrable on
-  `[0, T/2]`.
-* `intervalIntegral.integral_add_nsmul_eq_geom_sum_smul`: if `f (x + T) = c • f x`, the integral
-  of `f` over `m` periods is `1 + c + ⋯ + c ^ (m - 1)` times its integral over one period.
+* {forward}`AddCircle.integral_deriv_smul_comp_of_lift` and
+  {forward}`AddCircle.integral_haarAddCircle_deriv_smul_comp_of_lift`: the change of variables
+  formula $`\int F'(x) \cdot g(\varphi(x))\,dx = \int g(x)\,dx` over the circle, for a lift with
+  nonnegative derivative.
+* {forward}`AddCircle.measurable_of_lift`: a map of $`\operatorname{AddCircle}(T) \times Y` lifted
+  from a measurable map of $`\mathbb{R} \times Y` is measurable.
+* {forward}`AddCircle.measurePreserving_of_lift`: a measure-preserving map of $`\mathbb{R} \times Y`
+  commuting with the translation by $`T` of the first coordinate descends to a measure-preserving
+  map of $`\operatorname{AddCircle}(T) \times Y`.
+* {forward}`TauCeti.isAddFundamentalDomain_Ico_op_zmultiples`: $`[t, t + \theta)` is a fundamental
+  domain for the right translation action of $`\theta\mathbb{Z}` on $`\mathbb{R}`, the
+  {name}`Set.Ico` companion of Mathlib's {name}`isAddFundamentalDomain_Ioc'`.
+* {forward}`TauCeti.addCovolume_op_zmultiples`: the covolume of $`\theta\mathbb{Z}` in $`\mathbb{R}`
+  is $`\theta`.
+* {forward}`TauCeti.lintegral_eq_setLIntegral_Ico_tsum_add_zsmul`: Weil's formula
+  $`\int_{\mathbb{R}} f = \int_t^{t + \theta} \sum_n f(x + n \theta) dx` for
+  $`\theta\mathbb{Z} \subset \mathbb{R}` and measurable $`f : \mathbb{R} \to [0, \infty]`.
+* {forward}`Function.Periodic.eqOn_zero_of_intervalIntegral_eq_zero`: a continuous periodic function
+  which is nonnegative over a period and has integral zero over a period vanishes inside that
+  period.
+* {forward}`Function.Periodic.intervalIntegral_neg_div_two_eq`: the integral of a $`T`-periodic
+  function over $`[-T/2, T/2]` is its integral over $`[0, T]`.
+* {forward}`Function.Periodic.setLIntegral_Ioc_comp_int_mul`: for a nonzero integer $`n`, the lower
+  integral of $`x \mapsto f(nx)` over a period of a $`T`-periodic function $`f` is the lower
+  integral of $`f`.
+* {forward}`Function.Periodic.intervalIntegral_comp_neg`: a $`T`-periodic function and its
+  reflection $`x \mapsto f (-x)` have the same integral over $`[0, T]`.
+* {forward}`Function.Periodic.intervalIntegrable_of_even`: an almost-everywhere even $`T`-periodic
+  function ($`T \ne 0`) which is interval integrable on $`[0, T/2]` is interval integrable on every
+  interval.
+* {forward}`Function.Periodic.intervalIntegral_add_zsmul_eq'`: Mathlib's
+  {name}`Function.Periodic.intervalIntegral_add_zsmul_eq` without its integrability hypothesis.
+* {forward}`Function.Periodic.intervalIntegral_eq_two_smul_of_even` and
+  {forward}`Function.Periodic.intervalIntegral_add_int_mul_eq_of_even`: an almost-everywhere even
+  $`T`-periodic function integrates from $`0` to $`T` to twice, and from $`t` to $`t + nT` to $`2n`
+  times, its integral from $`0` to $`T / 2`, with no integrability hypothesis.
+* {forward}`Function.Periodic.intervalIntegral_add_int_mul_eq_add_of_even`: quasi-periodicity of the
+  integral of an almost-everywhere even $`T`-periodic function which is interval integrable on
+  $`[0, T/2]`.
+* {forward}`intervalIntegral.integral_add_nsmul_eq_geom_sum_smul`: if $`f (x + T) = c \cdot f x`,
+  the integral of $`f` over $`m` periods is $`1 + c + \cdots + c^{m - 1}` times its integral over
+  one period.
 -/
 
 public section
@@ -117,7 +132,7 @@ namespace AddCircle
 
 variable {T : ℝ} [hT : Fact (0 < T)] {F F' : ℝ → ℝ}
 
-/-- Haar measure on the circle is the measure of the circle divided by its length `T`. -/
+/-- Haar measure on the circle is the measure of the circle divided by its length {lean}`T`. -/
 theorem haarAddCircle_eq_smul_volume :
     (haarAddCircle : Measure (AddCircle T)) = (ENNReal.ofReal T)⁻¹ • volume := by
   rw [volume_eq_smul_haarAddCircle, smul_smul, ENNReal.inv_mul_cancel
@@ -131,9 +146,9 @@ variable (hF : ∀ x, HasDerivAt F (F' x) x) (hper : ∀ x, F (x + p) = F x + q)
   (hφ : ∀ x : ℝ, φ x = F x)
 include hF hper hφ
 
-/-- **Pushforward bound for a circle map with derivative bounded below.** If the lift `F` of `φ`
-satisfies `F (x + p) = F x + q` and `0 < c ≤ F'`, then `φ` pushes source volume forward to at
-most `c⁻¹` times target volume. -/
+/-- *Pushforward bound for a circle map with derivative bounded below.* If the lift {lean}`F` of
+{lean}`φ` satisfies $`F(x + p) = F(x) + q` and $`0 < c \le F'`, then {lean}`φ` pushes source volume
+forward to at most $`c^{-1}` times target volume. -/
 theorem map_volume_le_of_lift {c : ℝ} (hc : 0 < c) (hcF : ∀ x, c ≤ F' x) :
     (volume : Measure (AddCircle p)).map φ ≤ (ENNReal.ofReal c)⁻¹ • volume := by
   have hFc : Continuous F := continuous_iff_continuousAt.2 fun x ↦ (hF x).continuousAt
@@ -149,9 +164,9 @@ theorem map_volume_le_of_lift {c : ℝ} (hc : 0 < c) (hcF : ∀ x, c ≤ F' x) :
   have hFp : F p = F 0 + q := by simpa using hper 0
   simpa only [hFp] using (hmono.strictMonoOn (Icc 0 p)).image_Ioc_subset
 
-/-- **Reverse pushforward bound for a circle map with derivative bounded above.** If the
-lift `F` satisfies `F (x + p) = F x + q` and `F' ≤ M`, target volume is at most `M` times
-the pushforward of source volume along `φ`, even when `F` changes direction. -/
+/-- *Reverse pushforward bound for a circle map with derivative bounded above.* If the lift
+{lean}`F` satisfies $`F(x + p) = F(x) + q` and $`F' \le M`, target volume is at most {lean}`M` times
+the pushforward of source volume along {lean}`φ`, even when {lean}`F` changes direction. -/
 theorem volume_le_smul_map_volume_of_lift {M : ℝ} (hMF : ∀ x, F' x ≤ M) :
     (volume : Measure (AddCircle q)) ≤
       ENNReal.ofReal M • (volume : Measure (AddCircle p)).map φ := by
@@ -195,15 +210,16 @@ theorem volume_le_smul_map_volume_of_lift {M : ℝ} (hMF : ∀ x, F' x ≤ M) :
     _ ≤ _ := by gcongr; exact inter_subset_left
 
 omit hF hp hq in
-/-- For a nonzero target period, a continuous degree-one lift makes `φ` a quotient map,
+/-- For a nonzero target period, a continuous degree-one lift makes {lean}`φ` a quotient map,
 so any left inverse is measurable. -/
 private theorem measurable_of_lift_of_leftInverse (hq₀ : q ≠ 0) (hFc : Continuous F)
     {ψ : AddCircle q → AddCircle p} (hψφ : Function.LeftInverse ψ φ) : Measurable ψ := by
   have hquot := isQuotientMap_of_lift hq₀ hFc hper hφ
   exact (hquot.continuous_iff.2 (by rw [hψφ.comp_eq_id]; exact continuous_id)).measurable
 
-/-- If the lift `F` of `φ` satisfies `F (x + p) = F x + q` and `F' ≤ M`, any left inverse `ψ` of
-`φ` pushes target volume forward to at most `M` times source volume. -/
+/-- If the lift {lean}`F` of {lean}`φ` satisfies $`F(x + p) = F(x) + q` and $`F' \le M`, any left
+inverse {lean}`ψ` of {lean}`φ` pushes target volume forward to at most {lean}`M` times source
+volume. -/
 theorem map_volume_le_of_lift_of_leftInverse {M : ℝ}
     (hMF : ∀ x, F' x ≤ M) {ψ : AddCircle q → AddCircle p}
     (hψφ : Function.LeftInverse ψ φ) :
@@ -227,7 +243,7 @@ variable (hF : ∀ x, HasDerivAt F (F' x) x) (hper : ∀ x, F (x + T) = F x + T)
   (hφ : ∀ x : ℝ, φ x = F x)
 include hF hper hφ
 
-/-- The `haarAddCircle` form of `AddCircle.map_volume_le_of_lift`. -/
+/-- The {name}`haarAddCircle` form of {name}`AddCircle.map_volume_le_of_lift`. -/
 theorem map_haarAddCircle_le_of_lift {c : ℝ} (hc : 0 < c) (hcF : ∀ x, c ≤ F' x) :
     (haarAddCircle : Measure (AddCircle T)).map φ ≤ (ENNReal.ofReal c)⁻¹ • haarAddCircle := by
   have hFc : Continuous F := continuous_iff_continuousAt.2 fun x ↦ (hF x).continuousAt
@@ -236,7 +252,7 @@ theorem map_haarAddCircle_le_of_lift {c : ℝ} (hc : 0 < c) (hcF : ∀ x, c ≤ 
   gcongr
   exact map_volume_le_of_lift hF hper hφ hc hcF
 
-/-- The `haarAddCircle` form of `AddCircle.map_volume_le_of_lift_of_leftInverse`. -/
+/-- The {name}`haarAddCircle` form of {name}`AddCircle.map_volume_le_of_lift_of_leftInverse`. -/
 theorem map_haarAddCircle_le_of_lift_of_leftInverse {M : ℝ}
     (hMF : ∀ x, F' x ≤ M) {ψ : AddCircle T → AddCircle T}
     (hψφ : Function.LeftInverse ψ φ) :
@@ -251,9 +267,10 @@ theorem map_haarAddCircle_le_of_lift_of_leftInverse {M : ℝ}
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Change of variables along a circle map.** If the lift `F` of `φ` has nonnegative derivative
-`F'`, read on the circle as `f'`, then `∫ f' x • g (φ x) dx = ∫ g x dx` over the circle, for every
-function `g`. -/
+/-- *Change of variables along a circle map.* If the lift {lean}`F` of {lean}`φ` has nonnegative
+derivative {lean}`F'`, read on the circle as {lean}`f'`, then
+$`\int f'(x) \cdot g(\varphi(x))\,dx = \int g(x)\,dx` over the circle, for every function {lean}`g`.
+-/
 theorem integral_deriv_smul_comp_of_lift (hpos : ∀ x, 0 ≤ F' x) {f' : AddCircle T → ℝ}
     (hf' : ∀ x : ℝ, f' x = F' x) (g : AddCircle T → E) :
     ∫ x, f' x • g (φ x) = ∫ x, g x := by
@@ -264,7 +281,7 @@ theorem integral_deriv_smul_comp_of_lift (hpos : ∀ x, 0 ≤ F' x) {f' : AddCir
   exact intervalIntegral.integral_deriv_smul_comp_of_deriv_nonneg (g := fun y : ℝ ↦ g y)
     hFc.continuousOn (fun x _ ↦ hF x) fun x _ ↦ hpos x
 
-/-- The `haarAddCircle` form of `AddCircle.integral_deriv_smul_comp_of_lift`. -/
+/-- The {name}`haarAddCircle` form of {name}`AddCircle.integral_deriv_smul_comp_of_lift`. -/
 theorem integral_haarAddCircle_deriv_smul_comp_of_lift (hpos : ∀ x, 0 ≤ F' x)
     {f' : AddCircle T → ℝ} (hf' : ∀ x : ℝ, f' x = F' x) (g : AddCircle T → E) :
     ∫ x, f' x • g (φ x) ∂haarAddCircle = ∫ x, g x ∂haarAddCircle := by
@@ -277,7 +294,8 @@ section Descent
 
 variable {Y : Type*} [MeasurableSpace Y] {ν : Measure Y}
 
-/-- The action of `ℤ` on `ℝ × Y` by translating the first coordinate by multiples of `T`. -/
+/-- The action of $`\mathbb{Z}` on $`\mathbb{R} \times Y` by translating the first coordinate by
+multiples of {lean}`T`. -/
 private abbrev translateAction (T : ℝ) (Y : Type*) : AddAction ℤ (ℝ × Y) where
   vadd n x := (x.1 + n • T, x.2)
   zero_vadd x := by simp [HVAdd.hVAdd]
@@ -286,7 +304,8 @@ private abbrev translateAction (T : ℝ) (Y : Type*) : AddAction ℤ (ℝ × Y) 
     rw [add_zsmul]
     ring
 
-/-- A map of `AddCircle T × Y` lifted from a measurable map of `ℝ × Y` is measurable. -/
+/-- A map of {lean}`AddCircle T × Y` lifted from a measurable map of $`\mathbb{R} \times Y` is
+measurable. -/
 theorem measurable_of_lift {f : ℝ × Y → ℝ × Y} (hf : Measurable f)
     {g : AddCircle T × Y → AddCircle T × Y}
     (hg : ∀ x : ℝ × Y, g ((x.1 : AddCircle T), x.2) = (((f x).1 : AddCircle T), (f x).2)) :
@@ -300,10 +319,12 @@ theorem measurable_of_lift {f : ℝ × Y → ℝ × Y} (hf : Measurable f)
   funext ⟨θ, y⟩
   simpa [Prod.map] using hg ((equivIoc T 0 θ : ℝ), y)
 
-/-- **Descent of measure-preserving maps to `AddCircle T × Y`.** Let `f` be a map of `ℝ × Y`
-preserving `volume.prod ν` and commuting with the translation `(s, y) ↦ (s + T, y)`. Then the map
-`g` it induces on `AddCircle T × Y`, characterized by `g ([s], y) = [f (s, y)]`, preserves
-`volume.prod ν`. -/
+/-- *Descent of measure-preserving maps to {lean}`AddCircle T × Y`.* Let {lean}`f` be a map of
+$`\mathbb{R} \times Y` preserving {lean}`(volume : Measure ℝ).prod ν` and commuting
+with the translation
+$`(s, y) \mapsto (s + T, y)`. Then the map {lean}`g` it induces on {lean}`AddCircle T × Y`,
+characterized by $`g([s], y) = [f(s, y)]`, preserves {name}`MeasureTheory.Measure.prod` of volume
+and ν. -/
 theorem measurePreserving_of_lift [SFinite ν] {f : ℝ × Y → ℝ × Y}
     (hf : MeasurePreserving f (volume.prod ν) (volume.prod ν))
     (hfT : ∀ x : ℝ × Y, f (x.1 + T, x.2) = ((f x).1 + T, (f x).2))
@@ -356,14 +377,16 @@ end Descent
 
 end AddCircle
 
-/-! ### The lattice `θℤ ⊂ ℝ` -/
+/-! ### The lattice $`\theta\mathbb{Z} \subset \mathbb{R}` -/
 
 namespace TauCeti
 
-/-- **`[t, t + θ)` is a fundamental domain for `θℤ` acting on `ℝ` by right translation.**
+/-- *$`[t, t + \theta)` is a fundamental domain for $`\theta\mathbb{Z}` acting on $`\mathbb{R}` by
+right translation.*
 
-Adapted from Mathlib's `isAddFundamentalDomain_Ioc'`
-(`Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean`), with `Ioc` replaced by `Ico`. -/
+Adapted from Mathlib's {name}`isAddFundamentalDomain_Ioc'`
+({module}`Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic`), with {name}`Ioc` replaced by
+{name}`Ico`. -/
 theorem isAddFundamentalDomain_Ico_op_zmultiples {θ : ℝ} (hθ : 0 < θ) (t : ℝ)
     (μ : Measure ℝ := by volume_tac) :
     IsAddFundamentalDomain (AddSubgroup.op <| .zmultiples θ) (Ico t (t + θ)) μ := by
@@ -372,7 +395,7 @@ theorem isAddFundamentalDomain_Ico_op_zmultiples {θ : ℝ} (hθ : 0 < θ) (t : 
     |>.existsUnique_iff.2 ?_
   simpa using existsUnique_add_zsmul_mem_Ico hθ x t
 
-/-- **The covolume of `θℤ` in `ℝ` is `θ`** for Lebesgue measure. -/
+/-- *The covolume of $`\theta\mathbb{Z}` in $`\mathbb{R}` is {lean}`θ`* for Lebesgue measure. -/
 @[simp]
 theorem addCovolume_op_zmultiples {θ : ℝ} (hθ : 0 < θ) :
     addCovolume (AddSubgroup.op <| .zmultiples θ) ℝ volume = ENNReal.ofReal θ := by
@@ -380,8 +403,9 @@ theorem addCovolume_op_zmultiples {θ : ℝ} (hθ : 0 < θ) :
     Real.volume_Ico]
   simp
 
-/-- **Weil's formula for `θℤ ⊂ ℝ`**: `∫_ℝ f = ∫_t^(t + θ) ∑_n f(x + n θ) dx` for `θ > 0` and
-measurable `f : ℝ → [0, ∞]`. -/
+/-- *Weil's formula for $`\theta\mathbb{Z} \subset \mathbb{R}`*:
+$`\int_{\mathbb{R}} f = \int_t^{t + \theta} \sum_n f(x + n \theta) dx` for $`\theta > 0` and
+measurable $`f : \mathbb{R} \to [0, \infty]`. -/
 theorem lintegral_eq_setLIntegral_Ico_tsum_add_zsmul {θ : ℝ} (hθ : 0 < θ) (t : ℝ)
     {f : ℝ → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x, f x = ∫⁻ x in Ico t (t + θ), ∑' n : ℤ, f (x + n • θ) := by
@@ -394,8 +418,8 @@ theorem lintegral_eq_setLIntegral_Ico_tsum_add_zsmul {θ : ℝ} (hθ : 0 < θ) (
 
 end TauCeti
 
-/-- A continuous `T`-periodic function which is nonnegative on `[a, a + T]` and whose integral over
-a period vanishes, vanishes on `(a, a + T)`. -/
+/-- A continuous {lean}`T`-periodic function which is nonnegative on $`[a, a + T]` and whose
+integral over a period vanishes, vanishes on $`(a, a + T)`. -/
 theorem Function.Periodic.eqOn_zero_of_intervalIntegral_eq_zero {f : ℝ → ℝ} {T : ℝ}
     (hper : Function.Periodic f T) (hf : Continuous f) {a : ℝ}
     (hnn : ∀ t ∈ Icc a (a + T), 0 ≤ f t) (hint : ∫ t in 0..T, f t = 0) :
@@ -415,17 +439,17 @@ theorem Function.Periodic.eqOn_zero_of_intervalIntegral_eq_zero {f : ℝ → ℝ
     (fun t ht ↦ Or.inl (Ioo_subset_Ioc_self ht)) hzero) isOpen_Ioo hf.continuousOn
     continuousOn_const ht
 
-/-- By periodicity, the integral of a `T`-periodic function over `[-T/2, T/2]` is its integral
-over the period `[0, T]`. -/
+/-- By periodicity, the integral of a {lean}`T`-periodic function over $`[-T/2, T/2]` is its
+integral over the period $`[0, T]`. -/
 theorem Function.Periodic.intervalIntegral_neg_div_two_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℝ → E} {T : ℝ} (hf : Function.Periodic f T) :
     ∫ t in -T / 2..T / 2, f t = ∫ t in 0..T, f t := by
   have h := hf.intervalIntegral_add_eq (-T / 2) 0
   rwa [zero_add, show -T / 2 + T = T / 2 by ring] at h
 
-/-- **Integer dilations preserve integrals over a period.** For a measurable `T`-periodic function
-`f : ℝ → [0, ∞]` and a nonzero integer `n`, the function `x ↦ f (n x)` has the same integral over
-any period `(t, t + T]` as `f`. -/
+/-- *Integer dilations preserve integrals over a period.* For a measurable {lean}`T`-periodic
+function $`f : \mathbb{R} \to [0, \infty]` and a nonzero integer {lean}`n`, the function
+$`x \mapsto f(nx)` has the same integral over any period $`(t, t + T]` as {lean}`f`. -/
 theorem Function.Periodic.setLIntegral_Ioc_comp_int_mul {f : ℝ → ℝ≥0∞} {T : ℝ} (hT : 0 < T)
     (hf : Periodic f T) (hfm : Measurable f) {n : ℤ} (hn : n ≠ 0) (t : ℝ) :
     ∫⁻ x in Ioc t (t + T), f (n * x) = ∫⁻ x in Ioc t (t + T), f x := by
@@ -450,8 +474,8 @@ namespace Function.Periodic
 
 variable {E : Type*} [NormedAddCommGroup E] {f : ℝ → E} {T : ℝ}
 
-/-- An almost-everywhere even `T`-periodic function (`T ≠ 0`) that is interval integrable from
-`0` to `T / 2` is interval integrable over every interval. -/
+/-- An almost-everywhere even {lean}`T`-periodic function ($`T \ne 0`) that is interval integrable
+from $`0` to $`T / 2` is interval integrable over every interval. -/
 theorem intervalIntegrable_of_even (hper : Periodic f T) (heven : ∀ᵐ x, f (-x) = f x)
     (hT : T ≠ 0) (hf : IntervalIntegrable f volume 0 (T / 2)) (a b : ℝ) :
     IntervalIntegrable f volume a b := by
@@ -465,16 +489,16 @@ theorem intervalIntegrable_of_even (hper : Periodic f T) (heven : ∀ᵐ x, f (-
 
 variable [NormedSpace ℝ E]
 
-/-- A `T`-periodic function and its reflection `x ↦ f (-x)` have the same integral over the period
-`[0, T]`. -/
+/-- A {lean}`T`-periodic function and its reflection $`x \mapsto f (-x)` have the same integral over
+the period $`[0, T]`. -/
 theorem intervalIntegral_comp_neg (hper : Periodic f T) :
     ∫ x in (0 : ℝ)..T, f (-x) = ∫ x in (0 : ℝ)..T, f x := by
   rw [intervalIntegral.integral_comp_neg, neg_zero]
   simpa using hper.intervalIntegral_add_eq (-T) 0
 
-/-- Version of `Function.Periodic.intervalIntegral_add_zsmul_eq` without the integrability
-hypothesis: if `f` is not interval integrable over one period, it is not interval integrable over
-`n` periods for `n ≠ 0`, and both sides are `0`. -/
+/-- Version of {name}`Function.Periodic.intervalIntegral_add_zsmul_eq` without the integrability
+hypothesis: if {lean}`f` is not interval integrable over one period, it is not interval integrable
+over {lean}`n` periods for $`n \ne 0`, and both sides are $`0`. -/
 theorem intervalIntegral_add_zsmul_eq' (hper : Periodic f T) (n : ℤ) (t : ℝ) :
     ∫ x in t..t + n • T, f x = n • ∫ x in t..t + T, f x := by
   rcases eq_or_ne T 0 with rfl | hT
@@ -487,17 +511,17 @@ theorem intervalIntegral_add_zsmul_eq' (hper : Periodic f T) (n : ℤ) (t : ℝ)
     exact intervalIntegral.integral_undef fun hI ↦
       h ((hper.zsmul n).intervalIntegrable (smul_ne_zero hn hT) hI _ _)
 
-/-- An almost-everywhere even `T`-periodic function integrates from `0` to `T` to twice its
-integral from `0` to `T / 2`; no integrability hypothesis is needed. -/
+/-- An almost-everywhere even {lean}`T`-periodic function integrates from $`0` to {lean}`T` to twice
+its integral from $`0` to $`T / 2`; no integrability hypothesis is needed. -/
 theorem intervalIntegral_eq_two_smul_of_even (hper : Periodic f T)
     (heven : ∀ᵐ x, f (-x) = f x) :
     ∫ x in (0 : ℝ)..T, f x = (2 : ℝ) • ∫ x in (0 : ℝ)..T / 2, f x := by
   rw [← hper.intervalIntegral_neg_div_two_eq, neg_div,
     intervalIntegral.integral_eq_two_smul_of_even heven]
 
-/-- An almost-everywhere even `T`-periodic function integrates over `n` periods, from `t` to
-`t + n T`, to `2 n` times its integral from `0` to `T / 2`; no integrability hypothesis is
-needed. -/
+/-- An almost-everywhere even {lean}`T`-periodic function integrates over {lean}`n` periods, from
+{lean}`t` to $`t + nT`, to $`2n` times its integral from $`0` to $`T / 2`; no integrability
+hypothesis is needed. -/
 theorem intervalIntegral_add_int_mul_eq_of_even (hper : Periodic f T)
     (heven : ∀ᵐ x, f (-x) = f x) (t : ℝ) (n : ℤ) :
     ∫ x in t..t + n * T, f x = (2 * (n : ℝ)) • ∫ x in (0 : ℝ)..T / 2, f x := by
@@ -505,9 +529,9 @@ theorem intervalIntegral_add_int_mul_eq_of_even (hper : Periodic f T)
     zero_add, hper.intervalIntegral_eq_two_smul_of_even heven, ← Int.cast_smul_eq_zsmul ℝ n,
     smul_smul, mul_comm (n : ℝ) 2]
 
-/-- **Quasi-periodicity** of the integral of an almost-everywhere even `T`-periodic function that
-is interval integrable from `0` to `T / 2`: adding `n` periods to the upper limit adds `2 n` times
-the integral over `[0, T / 2]`. -/
+/-- *Quasi-periodicity* of the integral of an almost-everywhere even {lean}`T`-periodic function
+that is interval integrable from $`0` to $`T / 2`: adding {lean}`n` periods to the upper limit adds
+$`2n` times the integral over $`[0, T / 2]`. -/
 theorem intervalIntegral_add_int_mul_eq_add_of_even (hper : Periodic f T)
     (heven : ∀ᵐ x, f (-x) = f x) (hf : IntervalIntegrable f volume 0 (T / 2)) (a x : ℝ) (n : ℤ) :
     ∫ θ in a..x + n * T, f θ =
@@ -520,11 +544,11 @@ theorem intervalIntegral_add_int_mul_eq_add_of_even (hper : Periodic f T)
 
 end Function.Periodic
 
-/-- **Integrals of a function with a multiplier over several periods.** If `f (x + T) = c • f x`
-for every `x`, then the integral of `f` over the `m` periods `[t, t + m T]` is
-`1 + c + ⋯ + c ^ (m - 1)` times its integral over `[t, t + T]`. No integrability hypothesis is
-needed: if `f` is not interval integrable on `[t, t + T]`, then for `m ≥ 1` it is not interval
-integrable on `[t, t + m T]`, and both sides are `0`. -/
+/-- *Integrals of a function with a multiplier over several periods.* If $`f (x + T) = c \cdot f x`
+for every $`x`, then the integral of {lean}`f` over the {lean}`m` periods $`[t, t + mT]` is
+$`1 + c + \cdots + c^{m - 1}` times its integral over $`[t, t + T]`. No integrability hypothesis is
+needed: if {lean}`f` is not interval integrable on $`[t, t + T]`, then for $`m \ge 1` it is not
+interval integrable on $`[t, t + mT]`, and both sides are $`0`. -/
 theorem intervalIntegral.integral_add_nsmul_eq_geom_sum_smul {𝕜 E : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
     [SMulCommClass ℝ 𝕜 E] {f : ℝ → E} {T : ℝ} {c : 𝕜} (hf : ∀ x, f (x + T) = c • f x)

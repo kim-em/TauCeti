@@ -11,33 +11,37 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.MeasureTheory.Group.IntegralConvolution
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures on the real line with uniformly bounded interval masses
 
-A measure `ν` on `ℝ` whose translates of a fixed interval `[a, b]` all have mass at most `B`
-integrates every translate of a function dominated by `C` times the indicator of `[a, b]` to at
-most `C * B`. Consequently, convolving such a measure with a finite measure gives a locally
-finite measure, even when neither factor is compactly supported.
+A measure $`\nu` on $`\mathbb{R}` whose translates of a fixed interval $`[a, b]` all have mass at
+most $`B` integrates every translate of a function dominated by $`C` times the indicator of
+$`[a, b]` to at most $`C \cdot B`. Consequently, convolving such a measure with a finite measure
+gives a locally finite measure, even when neither factor is compactly supported.
 
-For a finite measure `μ` on `ℝ≥0` and a compactly supported continuous `f`, the function
-`ψ z = ∫ f (x + z) dμ(x)` need not be compactly supported, but it is integrable against every
-such `ν`, and `∫ ψ dν` is the integral of `f` against `μ ∗ ν`. Truncating `μ` to `[0, n]` makes
-`ψ` compactly supported and changes `∫ ψ dν` by at most a multiple of `μ (n, ∞)`, uniformly in
-`ν`. Consequently, convergence of the integrals of all compactly supported test functions along
-measures with uniformly bounded interval masses carries over to `ψ`.
+For a finite measure $`\mu` on $`\mathbb{R}\ge0` and a compactly supported continuous $`f`, the
+function $`\psi(z) = \int f(x + z) \, d\mu(x)` need not be compactly supported, but it is integrable
+against every such $`\nu`, and $`\int \psi \, d\nu` is the integral of $`f` against $`\mu * \nu`.
+Truncating $`\mu` to $`[0, n]` makes $`\psi` compactly supported and changes $`\int \psi \, d\nu` by
+at most a multiple of $`\mu (n, \infty)`, uniformly in $`\nu`. Consequently, convergence of the
+integrals of all compactly supported test functions along measures with uniformly bounded interval
+masses carries over to $`\psi`.
 
 ## Main results
 
-* `MeasureTheory.lintegral_comp_add_le_of_le_indicator`: the integral of a translate of a
-  function dominated by `C` times the indicator of `[a, b]` is at most `C * B`.
-* `MeasureTheory.Measure.isLocallyFiniteMeasure_conv_of_measure_Icc_le`: the convolution of a
-  finite measure with a measure of uniformly bounded interval masses is locally finite.
-* `MeasureTheory.integral_map_coe_conv`: integrating `f` against `μ ∗ ν` is integrating
-  `z ↦ ∫ f (x + z) dμ(x)` against `ν`.
-* `MeasureTheory.tendsto_integral_integral_comp_add`: convergence of the integrals of compactly
-  supported test functions along measures with uniformly bounded interval masses carries over to
-  `z ↦ ∫ f (x + z) dμ(x)`.
+* {forward}`MeasureTheory.lintegral_comp_add_le_of_le_indicator`: the integral of a translate of a
+  function dominated by $`C` times the indicator of $`[a, b]` is at most $`C \cdot B`.
+* {forward}`MeasureTheory.Measure.isLocallyFiniteMeasure_conv_of_measure_Icc_le`: the convolution of
+  a finite measure with a measure of uniformly bounded interval masses is locally finite.
+* {forward}`MeasureTheory.integral_map_coe_conv`: integrating $`f` against $`\mu * \nu` is
+  integrating $`z \mapsto \int f(x + z) \, d\mu(x)` against $`\nu`.
+* {forward}`MeasureTheory.tendsto_integral_integral_comp_add`: convergence of the integrals of
+  compactly supported test functions along measures with uniformly bounded interval masses carries
+  over to $`z \mapsto \int f(x + z) \, d\mu(x)`.
 -/
 
 public section
@@ -47,8 +51,9 @@ open scoped ENNReal NNReal CompactlySupported
 
 namespace MeasureTheory
 
-/-- A function dominated by `C` times the indicator of `[a, b]` has translates whose integrals are
-at most `C * B`, when `B` bounds the masses of all translates of `[a, b]`. -/
+/-- A function dominated by {lean}`C` times the indicator of $`[a, b]` has translates whose
+integrals are at most $`C \cdot B`, when {lean}`B` bounds the masses of all translates of $`[a, b]`.
+-/
 theorem lintegral_comp_add_le_of_le_indicator {ν : Measure ℝ} {g : ℝ → ℝ≥0∞} {a b : ℝ}
     {C B : ℝ≥0∞} (hg : ∀ y, g y ≤ (Icc a b).indicator (fun _ ↦ C) y)
     (hν : ∀ c, ν (Icc (c + a) (c + b)) ≤ B) (x : ℝ) :
@@ -89,8 +94,8 @@ section Translate
 
 variable {μ : Measure ℝ≥0} {ν : Measure ℝ} {f : C_c(ℝ, ℝ)} {a b : ℝ} {C : ℝ≥0} {B : ℝ≥0∞}
 
-/-- Integrating `‖f (x + z)‖ₑ` first against a measure `ν` whose translated intervals have mass
-at most `B`, then against `μ` over `S`, gives at most `C * B * μ S`. -/
+/-- Integrating $`\|f(x + z)\|_e` first against a measure {lean}`ν` whose translated intervals have
+mass at most {lean}`B`, then against {lean}`μ` over {lean}`S`, gives at most {lean}`C * B * μ S`. -/
 theorem lintegral_lintegral_enorm_comp_add_le
     (hf : ∀ y, ‖f y‖ₑ ≤ (Icc a b).indicator (fun _ ↦ (C : ℝ≥0∞)) y)
     (hν : ∀ c, ν (Icc (c + a) (c + b)) ≤ B) (S : Set ℝ≥0) :
@@ -99,8 +104,9 @@ theorem lintegral_lintegral_enorm_comp_add_le
         lintegral_mono fun x ↦ lintegral_comp_add_le_of_le_indicator hf hν x
     _ = C * B * μ S := setLIntegral_const S _
 
-/-- The part of `x ↦ f (x + z)` integrated over `S` contributes at most `C * B * μ S` to every
-integral against a measure whose translated intervals have mass at most `B`. -/
+/-- The part of $`x \mapsto f (x + z)` integrated over {lean}`S` contributes at most
+{lean}`C * B * μ S` to every integral against a measure whose translated intervals have mass at most
+{lean}`B`. -/
 theorem lintegral_enorm_setIntegral_le [IsFiniteMeasure μ] [SFinite ν]
     (hf : ∀ y, ‖f y‖ₑ ≤ (Icc a b).indicator (fun _ ↦ (C : ℝ≥0∞)) y)
     (hν : ∀ c, ν (Icc (c + a) (c + b)) ≤ B) (S : Set ℝ≥0) :
@@ -111,16 +117,16 @@ theorem lintegral_enorm_setIntegral_le [IsFiniteMeasure μ] [SFinite ν]
         lintegral_lintegral_swap (by fun_prop)
     _ ≤ C * B * μ S := lintegral_lintegral_enorm_comp_add_le hf hν S
 
-/-- Integrating the translates of `f` over `S` against a finite measure gives a continuous
-function. -/
+/-- Integrating the translates of {lean}`f` over {lean}`S` against a finite measure gives a
+continuous function. -/
 theorem _root_.CompactlySupportedContinuousMap.continuous_setIntegral_comp_add [IsFiniteMeasure μ]
     (f : C_c(ℝ, ℝ)) (S : Set ℝ≥0) : Continuous fun z : ℝ ↦ ∫ x in S, f (x + z) ∂μ := by
   obtain ⟨D, hD⟩ := (map_continuous f).bounded_above_of_compact_support f.hasCompactSupport
   exact continuous_of_dominated (bound := fun _ ↦ D) (fun z ↦ by fun_prop)
     (fun z ↦ ae_of_all _ fun x ↦ hD _) (integrable_const D) (ae_of_all _ fun x ↦ by fun_prop)
 
-/-- Integrating the translates of `f` over `S` against a finite measure gives a function that is
-integrable against every measure whose translated intervals have uniformly bounded mass. -/
+/-- Integrating the translates of {lean}`f` over {lean}`S` against a finite measure gives a function
+that is integrable against every measure whose translated intervals have uniformly bounded mass. -/
 theorem integrable_setIntegral_comp_add [IsFiniteMeasure μ] [SFinite ν]
     (hf : ∀ y, ‖f y‖ₑ ≤ (Icc a b).indicator (fun _ ↦ (C : ℝ≥0∞)) y)
     (hν : ∀ c, ν (Icc (c + a) (c + b)) ≤ B) (hB : B ≠ ∞) (S : Set ℝ≥0) :
@@ -128,7 +134,8 @@ theorem integrable_setIntegral_comp_add [IsFiniteMeasure μ] [SFinite ν]
   ⟨(f.continuous_setIntegral_comp_add S).aestronglyMeasurable,
     (lintegral_enorm_setIntegral_le hf hν S).trans_lt (by finiteness)⟩
 
-/-- Integrating against `μ ∗ ν` is integrating `z ↦ ∫ f (x + z) dμ(x)` against `ν`. -/
+/-- Integrating against $`\mu * \nu` is integrating $`z \mapsto \int f(x + z) \, d\mu(x)` against
+{lean}`ν`. -/
 theorem integral_map_coe_conv [IsFiniteMeasure μ] [SFinite ν]
     (hf : ∀ y, ‖f y‖ₑ ≤ (Icc a b).indicator (fun _ ↦ (C : ℝ≥0∞)) y)
     (hν : ∀ c, ν (Icc (c + a) (c + b)) ≤ B) (hB : B ≠ ∞) :
@@ -148,8 +155,9 @@ theorem integral_map_coe_conv [IsFiniteMeasure μ] [SFinite ν]
   rw [integral_map measurable_coe_nnreal_real.aemeasurable (by fun_prop)]
   simp_rw [add_comm z]
 
-/-- The part of `x ↦ f (x + z)` over `(n, ∞)` is uniformly small: splitting the integral over
-`[0, n]` changes the integral against `ν` by at most `C * B * μ (n, ∞)`. -/
+/-- The part of $`x \mapsto f (x + z)` over $`(n, \infty)` is uniformly small: splitting the
+integral over $`[0, n]` changes the integral against {lean}`ν` by at most
+$`C \cdot B \cdot \mu(n, \infty)`. -/
 theorem dist_integral_setIntegral_Iic_le [IsFiniteMeasure μ] [SFinite ν]
     (hf : ∀ y, ‖f y‖ₑ ≤ (Icc a b).indicator (fun _ ↦ (C : ℝ≥0∞)) y)
     (hν : ∀ c, ν (Icc (c + a) (c + b)) ≤ B) (hB : B ≠ ∞) (n : ℝ≥0) :
@@ -167,7 +175,8 @@ theorem dist_integral_setIntegral_Iic_le [IsFiniteMeasure μ] [SFinite ν]
   exact ENNReal.toReal_mono (by finiteness) ((eNorm_integral_le_lintegral_eNorm _).trans
     (lintegral_enorm_setIntegral_le hf hν _))
 
-/-- Restricted to `[0, n]`, the function `z ↦ ∫ f (x + z) dμ(x)` is compactly supported. -/
+/-- Restricted to $`[0, n]`, the function $`z \mapsto \int f(x + z) \, d\mu(x)` is compactly
+supported. -/
 theorem hasCompactSupport_setIntegral_Iic
     (hf : ∀ y, ‖f y‖ₑ ≤ (Icc a b).indicator (fun _ ↦ (C : ℝ≥0∞)) y) (n : ℝ≥0) :
     HasCompactSupport fun z : ℝ ↦ ∫ x in Iic n, f (x + z) ∂μ := by
@@ -179,7 +188,7 @@ theorem hasCompactSupport_setIntegral_Iic
 
 /-- If the integrals of compactly supported test functions converge along a family of measures
 whose translated intervals have uniformly bounded mass, then so do the integrals of
-`z ↦ ∫ f (x + z) dμ(x)`, which need not be compactly supported. -/
+$`z \mapsto \int f(x + z) \, d\mu(x)`, which need not be compactly supported. -/
 theorem tendsto_integral_integral_comp_add [IsFiniteMeasure μ] {ι : Type*}
     {l : Filter ι} {ν' : ι → Measure ℝ} [∀ i, SFinite (ν' i)] [SFinite ν]
     (hlim : ∀ g : C_c(ℝ, ℝ), Tendsto (fun i ↦ ∫ x, g x ∂ν' i) l (𝓝 (∫ x, g x ∂ν)))

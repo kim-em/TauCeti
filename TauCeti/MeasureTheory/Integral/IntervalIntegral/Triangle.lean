@@ -9,31 +9,37 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini's theorem on a triangle
 
-For a function `g` integrable on the square with opposite corners `(c, c)` and `(d, d)`, the two
-iterated integrals over the triangle between the diagonal and the side `w = c` agree:
+For a function $`g` integrable on the square with opposite corners $`(c, c)` and $`(d, d)`, the two
+iterated integrals over the triangle between the diagonal and the side $`w = c` agree:
 
-`∫ v in c..d, ∫ w in c..v, g v w = ∫ w in c..d, ∫ v in w..d, g v w`.
+$`\int_c^d \int_c^v g(v, w)\,dw\,dv = \int_c^d \int_w^d g(v, w)\,dv\,dw`.
 
-As a consequence, the second primitive `θ(t) = ∫_t^d (s - t) g(s) ds` of `g` pairs with `b` on
-`[c, d]` as `g` pairs with the repeated integral `A(s) = ∫_{(c,s]} (s - t) b(t) dt` of `b`:
+As a consequence, the second primitive $`\theta(t) = \int_t^d (s - t) g(s) ds` of $`g` pairs with
+$`b` on $`[c, d]` as $`g` pairs with the repeated integral $`A(s) = \int_{(c,s]} (s - t) b(t) dt` of
+$`b`:
 
-`∫_{[c,d]} θ b = ∫_{[c,d]} g A`.
+$`\int_{[c,d]} \theta b = \int_{[c,d]} g A`.
 
 ## Main results
 
-* `intervalIntegral.integral_integral_swap_triangle`: Fubini's theorem on a triangle.
-* `TauCeti.integrableOn_Icc_prod_Icc_of_norm_le_mul`: a pairing `Θ (y s) (z t)` bounded by
-  `m (y s) ‖z t‖`, with `m ∘ y` integrable and `z` continuous, is integrable on the square, as
-  Fubini's theorem on a triangle requires; `TauCeti.integrableOn_Icc_of_norm_le_mul` is the same
-  statement on the diagonal `t ↦ Θ (y t) (z t)`.
-* `TauCeti.integrableOn_setIntegral_Ioc_sub_smul`: the repeated integral
-  `t ↦ ∫_{(c,t]} (t - s) b(s) ds` of a function `b` integrable on `[c, d]` is integrable there.
-* `TauCeti.setIntegral_integral_sub_smul_smul_eq`: the pairing identity
-  `∫_{[c,d]} θ b = ∫_{[c,d]} g A` above.
+* {forward}`intervalIntegral.integral_integral_swap_triangle`: Fubini's theorem on a triangle.
+* {forward}`TauCeti.integrableOn_Icc_prod_Icc_of_norm_le_mul`: a pairing $`\Theta(y(s), z(t))`
+  bounded by $`m (y s) \|z t\|`, with $`m \circ y` integrable and $`z` continuous, is integrable on
+  the square, as Fubini's theorem on a triangle requires;
+  {forward}`TauCeti.integrableOn_Icc_of_norm_le_mul` is the same statement on the diagonal
+  $`t \mapsto \Theta(y(t), z(t))`.
+* {forward}`TauCeti.integrableOn_setIntegral_Ioc_sub_smul`: the repeated integral
+  $`t \mapsto \int_{(c,t]} (t - s) b(s) ds` of a function $`b` integrable on $`[c, d]` is integrable
+  there.
+* {forward}`TauCeti.setIntegral_integral_sub_smul_smul_eq`: the pairing identity
+  $`\int_{[c,d]} \theta b = \int_{[c,d]} g A` above.
 -/
 
 public section
@@ -44,15 +50,15 @@ namespace intervalIntegral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- An interval integral over `c..v` with `v ≤ d` is the integral over `Ioc c d` of the restriction
-to `w ≤ v`. -/
+/-- An interval integral over $`[c, v]` with $`v \le d` is the integral over {lean}`Ioc c d` of the
+restriction to $`w \le v`. -/
 private theorem integral_eq_integral_indicator_le {c d v : ℝ} (hc : c ≤ v) (hd : v ≤ d)
     (f : ℝ → E) :
     ∫ w in c..v, f w = ∫ w in Ioc c d, (Iic v).indicator f w := by
   rw [integral_of_le hc, MeasureTheory.integral_indicator measurableSet_Iic,
     Measure.restrict_restrict measurableSet_Iic, Iic_inter_Ioc_of_le hd]
 
-/-- Fubini's theorem on a triangle, for `c ≤ d`. -/
+/-- Fubini's theorem on a triangle, for $`c \le d`. -/
 private theorem integral_integral_swap_triangle_of_le {g : ℝ → ℝ → E} {c d : ℝ} (hcd : c ≤ d)
     (hg : IntegrableOn (Function.uncurry g) (Icc c d ×ˢ Icc c d)) :
     ∫ v in c..d, ∫ w in c..v, g v w = ∫ w in c..d, ∫ v in w..d, g v w := by
@@ -84,8 +90,9 @@ private theorem integral_integral_symm (f : ℝ → ℝ → E) (c d : ℝ) :
   rw [integral_symm d c, ← integral_neg]
   exact integral_congr fun v _ ↦ by rw [integral_symm v c, neg_neg]
 
-/-- **Fubini's theorem on a triangle.** For `g` integrable on the square with opposite corners
-`(c, c)` and `(d, d)`, `∫ v in c..d, ∫ w in c..v, g v w = ∫ w in c..d, ∫ v in w..d, g v w`. -/
+/-- *Fubini's theorem on a triangle.* For {lean}`g` integrable on the square with opposite corners
+$`(c, c)` and $`(d, d)`, {lean}`∫ v in c..d, ∫ w in c..v, g v w = ∫ w in c..d, ∫ v in w..d, g v w`.
+-/
 theorem integral_integral_swap_triangle {g : ℝ → ℝ → E} {c d : ℝ}
     (hg : IntegrableOn (Function.uncurry g) (uIcc c d ×ˢ uIcc c d)) :
     ∫ v in c..d, ∫ w in c..v, g v w = ∫ w in c..d, ∫ v in w..d, g v w := by
@@ -105,9 +112,10 @@ end intervalIntegral
 
 namespace TauCeti
 
-/-- **Integrability of a pairing bounded by an integrable factor.** If a continuous `Θ` satisfies
-`‖Θ v w‖ ≤ m v * ‖w‖` with `m ≥ 0`, `m ∘ y` is integrable on `[a, b]` and `z` is continuous on
-`[a, b]`, then `t ↦ Θ (y t) (z t)` is integrable on `[a, b]`. -/
+/-- *Integrability of a pairing bounded by an integrable factor.* If a continuous {lean}`Θ`
+satisfies {lean}`∀ v w, ‖Θ v w‖ ≤ m v * ‖w‖` with $`m \ge 0`, $`m \circ y` is integrable on
+$`[a, b]` and {lean}`z` is continuous on $`[a, b]`, then $`t \mapsto \Theta(y(t), z(t))` is
+integrable on $`[a, b]`. -/
 theorem integrableOn_Icc_of_norm_le_mul {V Z : Type*} [NormedAddCommGroup V]
     [NormedAddCommGroup Z] {Θ : V → Z → ℝ} (hΘ : Continuous (Function.uncurry Θ)) {m : V → ℝ}
     (hm₀ : ∀ v, 0 ≤ m v) (hm : ∀ v w, ‖Θ v w‖ ≤ m v * ‖w‖) {a b : ℝ} {y : ℝ → V} {z : ℝ → Z}
@@ -120,9 +128,10 @@ theorem integrableOn_Icc_of_norm_le_mul {V Z : Type*} [NormedAddCommGroup V]
   filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
   exact (hm _ _).trans (mul_le_mul_of_nonneg_left (hC t ht) (hm₀ _))
 
-/-- **Integrability on a square of a pairing bounded by an integrable factor.** If a continuous `Θ`
-satisfies `‖Θ v w‖ ≤ m v * ‖w‖` with `m ≥ 0`, `m ∘ y` is integrable on `[a, b]` and `z` is
-continuous on `[a, b]`, then `(t, s) ↦ Θ (y s) (z t)` is integrable on the square `[a, b]²`. -/
+/-- *Integrability on a square of a pairing bounded by an integrable factor.* If a continuous
+{lean}`Θ` satisfies {lean}`∀ v w, ‖Θ v w‖ ≤ m v * ‖w‖` with $`m \ge 0`, $`m \circ y` is integrable
+on $`[a, b]` and {lean}`z` is continuous on $`[a, b]`, then
+{lean}`fun ((t, s) : ℝ × ℝ) ↦ Θ (y s) (z t)` is integrable on the square $`[a, b]^2`. -/
 theorem integrableOn_Icc_prod_Icc_of_norm_le_mul {V Z : Type*} [NormedAddCommGroup V]
     [NormedAddCommGroup Z] {Θ : V → Z → ℝ} (hΘ : Continuous (Function.uncurry Θ)) {m : V → ℝ}
     (hm₀ : ∀ v, 0 ≤ m v) (hm : ∀ v w, ‖Θ v w‖ ≤ m v * ‖w‖) {a b : ℝ} {y : ℝ → V} {z : ℝ → Z}
@@ -146,16 +155,16 @@ theorem integrableOn_Icc_prod_Icc_of_norm_le_mul {V Z : Type*} [NormedAddCommGro
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Almost every point for the product of two restrictions of the Lebesgue measure to `[c, d]`
-lies in the square `[c, d]²`. -/
+/-- Almost every point for the product of two restrictions of the Lebesgue measure to $`[c, d]`
+lies in the square $`[c, d]^2`. -/
 private theorem ae_mem_Icc_prod_Icc {c d : ℝ} :
     ∀ᵐ p ∂(volume.restrict (Icc c d)).prod (volume.restrict (Icc c d)),
       p ∈ Icc c d ×ˢ Icc c d := by
   rw [Measure.prod_restrict]
   exact ae_restrict_mem (measurableSet_Icc.prod measurableSet_Icc)
 
-/-- For `s ∈ [c, d]`, the integral of `(s - t) b(t)` over the `t ∈ [c, d]` with `t ≤ s` is the
-integral over `(c, s]`. -/
+/-- For $`s \in [c, d]`, the integral of $`(s - t) b(t)` over the $`t \in [c, d]` with $`t \le s` is
+the integral over $`(c, s]`. -/
 private theorem setIntegral_indicator_Iic_eq {b : ℝ → E} {c d s : ℝ} (hs : s ∈ Icc c d) :
     ∫ t in Icc c d, (Iic s).indicator (fun t ↦ (s - t) • b t) t =
       ∫ t in Ioc c s, (s - t) • b t := by
@@ -165,7 +174,7 @@ private theorem setIntegral_indicator_Iic_eq {b : ℝ → E} {c d s : ℝ} (hs :
     exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, h.2.trans hs.2⟩, h.2⟩⟩
   rw [setIntegral_indicator measurableSet_Iic, hI, integral_Icc_eq_integral_Ioc]
 
-/-- The kernel `(t, s) ↦ 1_{t ≤ s} (s - t) b(t)` is integrable on `[c, d]²`. -/
+/-- The kernel $`(t, s) \mapsto 1_{t \le s} (s - t) b(t)` is integrable on $`[c, d]^2`. -/
 private theorem integrable_indicator_sub_smul {b : ℝ → E} {c d : ℝ}
     (hb : IntegrableOn b (Icc c d)) :
     Integrable (fun p : ℝ × ℝ ↦ (Iic p.2).indicator (fun t ↦ (p.2 - t) • b t) p.1)
@@ -185,8 +194,8 @@ private theorem integrable_indicator_sub_smul {b : ℝ → E} {c d : ℝ}
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.2 (mem_Iic.1 ht))]
     exact mul_le_mul_of_nonneg_right (by linarith [hp.1.1, hp.2.2]) (norm_nonneg _)
 
-/-- The repeated integral `t ↦ ∫_{(c,t]} (t - s) b(s) ds` of a function `b` integrable on `[c, d]`
-is integrable on `[c, d]`. -/
+/-- The repeated integral $`t \mapsto \int_{(c,t]} (t - s) b(s) ds` of a function {lean}`b`
+integrable on $`[c, d]` is integrable on $`[c, d]`. -/
 theorem integrableOn_setIntegral_Ioc_sub_smul {b : ℝ → E} {c d : ℝ}
     (hb : IntegrableOn b (Icc c d)) :
     IntegrableOn (fun t ↦ ∫ s in Ioc c t, (t - s) • b s) (Icc c d) := by
@@ -194,10 +203,10 @@ theorem integrableOn_setIntegral_Ioc_sub_smul {b : ℝ → E} {c d : ℝ}
   filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
   exact setIntegral_indicator_Iic_eq hs
 
-/-- **Fubini for the second primitive.** For `g` and `b` integrable on `[c, d]`,
-`∫_{[c,d]} θ(t) b(t) dt = ∫_{[c,d]} g(s) ∫_{(c,s]} (s - t) b(t) dt ds`, where
-`θ(t) = ∫_t^d (s - t) g(s) ds` is the second primitive of `g` vanishing with its derivative at
-`d`. -/
+/-- *Fubini for the second primitive.* For {lean}`g` and {lean}`b` integrable on $`[c, d]`,
+$`\int_{[c,d]} \theta(t) b(t) dt = \int_{[c,d]} g(s) \int_{(c,s]} (s - t) b(t) dt ds`, where
+$`\theta(t) = \int_t^d (s - t) g(s) ds` is the second primitive of {lean}`g` vanishing with its
+derivative at {lean}`d`. -/
 theorem setIntegral_integral_sub_smul_smul_eq [CompleteSpace E] {g : ℝ → ℝ} {b : ℝ → E}
     {c d : ℝ} (hg : IntegrableOn g (Icc c d)) (hb : IntegrableOn b (Icc c d)) :
     ∫ t in Icc c d, (∫ s in t..d, (s - t) • g s) • b t =

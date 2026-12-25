@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Basic
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Group.Integral
 
+set_option doc.verso true
+
 /-!
 # Schur's orthogonality relation for an idempotent kernel
 
@@ -21,7 +23,7 @@ of a function `F` with an integrable function `x`. For an integrable `x : G → 
 a function in the minimal right ideal `e ⋆ L¹(G, μ)` of the convolution algebra, the inner
 products of the left translates of `x` are the matrix coefficient `e / e 1` times `∫ ‖x‖²`:
 
-```text
+```
 ∫ g, x (a⁻¹ * g) * conj (x (b⁻¹ * g)) ∂μ = e (a⁻¹ * b) / e 1 * ∫ ‖x‖².
 ```
 
@@ -46,10 +48,10 @@ is reproduced from the left as well, and the minimality of `e`
 
 ## References
 
-* R. Godement, *Sur les relations d'orthogonalité de V. Bargmann*, C. R. Acad. Sci. Paris 225
+* R. Godement, _Sur les relations d'orthogonalité de V. Bargmann_, C. R. Acad. Sci. Paris 225
   (1947), 521–523 and 657–659 (the orthogonality relations for square integrable representations
   of unimodular groups).
-* J. Dixmier, *C*-Algebras*, North-Holland (1977), Chapter 14 (square integrable
+* J. Dixmier, _C\*-Algebras_, North-Holland (1977), Chapter 14 (square integrable
   representations).
 * The statement follows `New.IsIdempotentKernel.integral_mul_conj_translate` in
   `grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean` of grh-lean
@@ -80,11 +82,13 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [FirstCountableTopology G] [MeasurableSpace G] [BorelSpace G] [MeasurableMul₂ G]
   {μ : Measure G} [μ.IsMulLeftInvariant] [μ.IsInvInvariant] [SFinite μ] {e x : G → ℂ}
 
-/-- **Schur's orthogonality relation.** Let `G` be a first countable topological group with its
-Borel σ-algebra and measurable multiplication, and `e` an idempotent kernel for an s-finite measure
-invariant under left translations and inversion. If `x` is integrable with `e ⋆ x = x`, the inner
-products of the left translates of `x` are the matrix coefficient `e / e 1` times `∫ ‖x‖²`:
-`∫ g, x (a⁻¹ * g) * conj (x (b⁻¹ * g)) ∂μ = e (a⁻¹ * b) / e 1 * ∫ ‖x‖²`. -/
+/-- *Schur's orthogonality relation.* Let {lean}`G` be a first countable topological group with its
+Borel σ-algebra and measurable multiplication, and {lean}`e` an idempotent kernel for an s-finite
+measure invariant under left translations and inversion. If {lean}`x` is integrable with
+$`e \star x = x`, the inner products of the left translates of {lean}`x` are the matrix coefficient
+$`e / e(1)` times $`\int \|x\|^2`:
+$`\int x(a^{-1} g) \, \overline{x(b^{-1} g)} \, d\mu(g) = e(a^{-1} b) / e(1) \cdot \int \|x\|^2`.
+-/
 theorem integral_mul_conj_left_translate_eq (he : IsIdempotentKernel e μ) (hx : Integrable x μ)
     (hex : ∀ y, ∫ a, x a⁻¹ * e (y * a) ∂μ = x y) (a b : G) :
     ∫ g, x (a⁻¹ * g) * conj (x (b⁻¹ * g)) ∂μ =

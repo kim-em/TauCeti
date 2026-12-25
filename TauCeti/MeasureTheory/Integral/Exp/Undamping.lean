@@ -7,19 +7,22 @@ module
 
 public import TauCeti.MeasureTheory.Integral.Exp.Damped
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing exponential damping from an integral with an integrable subtraction
 
-`TauCeti.integrableOn_and_integral_sub_eq_of_tendsto_exp_neg_mul` recovers the integral of a
-nonnegative function on the positive half-line from the finite limit of its exponentially damped
+{forward}`TauCeti.integrableOn_and_integral_sub_eq_of_tendsto_exp_neg_mul` recovers the integral of
+a nonnegative function on the positive half-line from the finite limit of its exponentially damped
 integrals after subtracting an integrable function. Fatou's lemma
-(`TauCeti.integrable_of_tendsto_of_integral_le`) gives integrability of the nonnegative term.
-Then `MeasureTheory.IntegrableOn.tendsto_setIntegral_Ioi_exp_neg_mul_smul` removes the damping
+({name}`TauCeti.integrable_of_tendsto_of_integral_le`) gives integrability of the nonnegative term.
+Then {name}`MeasureTheory.IntegrableOn.tendsto_setIntegral_Ioi_exp_neg_mul_smul` removes the damping
 from both terms.
 
 The time-side passage to the limit in Delange's smoothing argument is an application
-of this principle. See H. Delange, *Généralisation du théorème de Ikehara* (1954), §3.3.4.
+of this principle. See H. Delange, _Généralisation du théorème de Ikehara_ (1954), §3.3.4.
 -/
 
 public section
@@ -29,9 +32,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- A finite limit of the exponentially damped integrals of `f - g` on `(0, ∞)` implies
-integrability of `f` and identifies the limit with the undamped integral, provided `f` is
-nonnegative almost everywhere, `g` is integrable, and the damped integrals exist near zero. -/
+/-- A finite limit of the exponentially damped integrals of $`f - g` on $`(0, \infty)` implies
+integrability of {lean}`f` and identifies the limit with the undamped integral, provided {lean}`f`
+is nonnegative almost everywhere, {lean}`g` is integrable, and the damped integrals exist near zero.
+-/
 theorem integrableOn_and_integral_sub_eq_of_tendsto_exp_neg_mul
     {μ : Measure ℝ} {f g : ℝ → ℝ} {L : ℝ}
     (hf : 0 ≤ᵐ[μ.restrict (Ioi 0)] f) (hg : IntegrableOn g (Ioi 0) μ)

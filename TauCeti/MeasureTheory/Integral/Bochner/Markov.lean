@@ -8,33 +8,38 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov's inequality for a natural power
 
-For any measure and any real function `Y` whose `k`-th power is integrable and almost everywhere
-nonnegative, the set where `Y` is at least `c > 0` has extended measure at most
-`(∫ Y ^ k) / c ^ k`. This is Mathlib's `MeasureTheory.Integrable.measure_le_integral` applied to
-`Y ^ k / c ^ k`. Taking `Y = ‖Z‖` bounds the set where the norm of a function `Z` is at least `c`
-by its `k`-th absolute moment, and so also the set where it exceeds `c`.
+For any measure and any real function $`Y` whose $`k`-th power is integrable and almost everywhere
+nonnegative, the set where $`Y` is at least $`c > 0` has extended measure at most
+$`\left(\int Y^k\right) / c^k`. This is Mathlib's
+{name}`MeasureTheory.Integrable.measure_le_integral` applied to $`Y^k / c^k`. Taking $`Y = \|Z\|`
+bounds the set where the norm of a function $`Z` is at least $`c` by its $`k`-th absolute moment,
+and so also the set where it exceeds $`c`.
 
-On a finite measure space an almost everywhere bound `|f| ≤ c` bounds every moment of `f`.
-Conversely, for `c ≥ 0`, if the even powers of `f` are integrable and `∫ f ^ (2n) ≤ M c ^ (2n)` for
-all `n`, then `|f| ≤ c` almost everywhere.
+On a finite measure space an almost everywhere bound $`|f| \le c` bounds every moment of $`f`.
+Conversely, for $`c \ge 0`, if the even powers of $`f` are integrable and
+$`\int f^{2n} \le M c^{2n}` for all $`n`, then $`|f| \le c` almost everywhere.
 
 ## Main results
 
-* `TauCeti.meas_ge_le_integral_pow_div_pow`: `μ {c ≤ Y} ≤ (∫ Y ^ k) / c ^ k` for `0 < c`.
-* `TauCeti.meas_norm_gt_le_integral_norm_pow_div_pow`: `μ {c < ‖Z‖} ≤ (∫ ‖Z‖ ^ k) / c ^ k` for
-  `0 < c`.
-* `TauCeti.integral_pow_le_of_ae_abs_le`: `∫ f ^ k ≤ μ(univ) c ^ k` for a finite measure when
-  `|f| ≤ c` almost everywhere.
-* `TauCeti.measure_lt_abs_eq_zero_of_integral_pow_le`: `μ {c < |f|} = 0` when `0 ≤ c`, the even
-  powers of `f` are integrable and `∫ f ^ (2n) ≤ M c ^ (2n)` for all `n`.
+* {forward}`TauCeti.meas_ge_le_integral_pow_div_pow`:
+  $`\mu\{c \le Y\} \le \left(\int Y^k\right) / c^k` for $`0 < c`.
+* {forward}`TauCeti.meas_norm_gt_le_integral_norm_pow_div_pow`:
+  $`\mu\{c < \|Z\|\} \le \left(\int \|Z\|^k\right) / c^k` for $`0 < c`.
+* {forward}`TauCeti.integral_pow_le_of_ae_abs_le`: $`\int f^k \le \mu(\operatorname{univ})\, c^k`
+  for a finite measure when $`|f| \le c` almost everywhere.
+* {forward}`TauCeti.measure_lt_abs_eq_zero_of_integral_pow_le`: $`\mu\{c < |f|\} = 0` when
+  $`0 \le c`, the even powers of $`f` are integrable and $`\int f^{2n} \le M c^{2n}` for all $`n`.
 
 ## References
 
-* K. Schmüdgen, *The Moment Problem*, Graduate Texts in Mathematics 277, Springer, 2017,
+* K. Schmüdgen, _The Moment Problem_, Graduate Texts in Mathematics 277, Springer, 2017,
   Proposition 12.15, p. 291.
 -/
 
@@ -46,9 +51,10 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Markov's inequality for a natural power.** For any measure, if `Y ^ k` is integrable and
-almost everywhere nonnegative and `0 < c`, the set where `Y` is at least `c` has measure at most
-`(∫ Y ^ k) / c ^ k`. Taking `Y = ‖Z‖` gives the bound for the set where `‖Z‖` is at least `c`. -/
+/-- *Markov's inequality for a natural power.* For any measure, if $`Y^k` is integrable and almost
+everywhere nonnegative and $`0 < c`, the set where {lean}`Y` is at least {lean}`c` has measure at
+most $`\left(\int Y^k\right) / c^k`. Taking $`Y = \|Z\|` gives the bound for the set where $`\|Z\|`
+is at least {lean}`c`. -/
 theorem meas_ge_le_integral_pow_div_pow {Y : Ω → ℝ} (k : ℕ) (hY : Integrable (fun ω ↦ Y ω ^ k) μ)
     (hn : ∀ᵐ ω ∂μ, 0 ≤ Y ω ^ k) {c : ℝ} (hc : 0 < c) :
     μ {ω | c ≤ Y ω} ≤ ENNReal.ofReal ((∫ ω, Y ω ^ k ∂μ) / c ^ k) := by
@@ -57,16 +63,16 @@ theorem meas_ge_le_integral_pow_div_pow {Y : Ω → ℝ} (k : ℕ) (hY : Integra
   exact (hY.div_const _).measure_le_integral (hn.mono fun _ h ↦ div_nonneg h hck.le)
     fun _ hω ↦ (one_le_div hck).2 (pow_le_pow_left₀ hc.le hω k)
 
-/-- **Markov's inequality for the norm.** For any measure, if `‖Z‖ ^ k` is integrable and
-`0 < c`, the set where `‖Z‖` exceeds `c` has measure at most `(∫ ‖Z‖ ^ k) / c ^ k`. -/
+/-- *Markov's inequality for the norm.* For any measure, if $`\|Z\|^k` is integrable and $`0 < c`,
+the set where $`\|Z\|` exceeds {lean}`c` has measure at most {lean}`(∫ ω, ‖Z ω‖ ^ k ∂μ) / c ^ k`. -/
 theorem meas_norm_gt_le_integral_norm_pow_div_pow {E : Type*} [SeminormedAddGroup E] {Z : Ω → E}
     (k : ℕ) (hZ : Integrable (fun ω ↦ ‖Z ω‖ ^ k) μ) {c : ℝ} (hc : 0 < c) :
     μ {ω | c < ‖Z ω‖} ≤ ENNReal.ofReal ((∫ ω, ‖Z ω‖ ^ k ∂μ) / c ^ k) :=
   (measure_mono (Set.ofPred_subset_ofPred.2 fun _ ↦ le_of_lt)).trans
     (meas_ge_le_integral_pow_div_pow k hZ (.of_forall fun _ ↦ by positivity) hc)
 
-/-- An almost everywhere bound `|f| ≤ c` on a finite measure space bounds every moment:
-`∫ f ^ k ≤ μ(univ) * c ^ k`. -/
+/-- An almost everywhere bound $`|f| \le c` on a finite measure space bounds every moment:
+{lean}`∫ ω, f ω ^ k ∂μ ≤ μ.real Set.univ * c ^ k`. -/
 theorem integral_pow_le_of_ae_abs_le [IsFiniteMeasure μ] {f : Ω → ℝ} {c : ℝ}
     (h : ∀ᵐ ω ∂μ, |f ω| ≤ c) (k : ℕ) :
     ∫ ω, f ω ^ k ∂μ ≤ μ.real Set.univ * c ^ k := by
@@ -77,8 +83,8 @@ theorem integral_pow_le_of_ae_abs_le [IsFiniteMeasure μ] {f : Ω → ℝ} {c : 
     ((norm_integral_le_of_norm_le_const hb).trans_eq (mul_comm _ _))
 
 open Filter Set Topology in
-/-- **Markov's inequality for even moments.** If `0 ≤ c` and `∫ f^{2n} dμ ≤ M c^{2n}` for all `n`,
-with `f^{2n}` integrable, then `|f| ≤ c` almost everywhere. -/
+/-- *Markov's inequality for even moments.* If $`0 \le c` and $`\int f^{2n}\, d\mu \le M c^{2n}` for
+all $`n`, with $`f^{2n}` integrable, then $`|f| \le c` almost everywhere. -/
 theorem measure_lt_abs_eq_zero_of_integral_pow_le {f : Ω → ℝ} {c M : ℝ}
     (hc : 0 ≤ c) (hf : ∀ n : ℕ, Integrable (fun x ↦ f x ^ (2 * n)) μ)
     (hM : ∀ n : ℕ, ∫ x, f x ^ (2 * n) ∂μ ≤ M * c ^ (2 * n)) :

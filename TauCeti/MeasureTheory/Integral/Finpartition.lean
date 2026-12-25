@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Prod
 public import TauCeti.Order.Partition.Finpartition
 import Mathlib.Order.Setoid.Partition
 
+set_option doc.verso true
+
 /-!
 # Integrals split by finite measurable partitions
 

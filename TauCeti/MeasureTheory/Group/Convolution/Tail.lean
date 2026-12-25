@@ -10,26 +10,29 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 public import TauCeti.MeasureTheory.Measure.Interval
 import TauCeti.MeasureTheory.Integral.Bind
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-law tails of convolutions
 
-`tendsto_rpow_mul_conv_real_Ioi_of_tendsto` adds finite power-law right-tail constants under
-convolution, weighted by the other factor's total mass. No assumption on the left tails or
-existence of moments is needed. The proof separates a single large summand from the event that
-both summands are moderately large.
+{forward (full := MeasureTheory.Measure.tendsto_rpow_mul_conv_real_Ioi_of_tendsto)}`tendsto_rpow_mul_conv_real_Ioi_of_tendsto`
+adds finite power-law right-tail constants under convolution, weighted by the other factor's total
+mass. No assumption on the left tails or existence of moments is needed. The proof separates a
+single large summand from the event that both summands are moderately large.
 
-`tendsto_rpow_mul_bind_convolutionPower_real_Ioi` gives the corresponding random-sum formula: a
-finite count moment of order `α + 1` suffices to multiply the tail constant by the mean count.
-For `α < 0` the tail constant is `0` and the statement is degenerate: the count need not have a
-finite mean, and the integral and the real tail mass may vanish by the Bochner and `toReal`
-conventions. Genuine mean-count integrability and finite positive right tails for an infinite
-count measure require `0 ≤ α`.
+{forward (full := MeasureTheory.Measure.tendsto_rpow_mul_bind_convolutionPower_real_Ioi)}`tendsto_rpow_mul_bind_convolutionPower_real_Ioi`
+gives the corresponding random-sum formula: a finite count moment of order $`\alpha + 1` suffices to
+multiply the tail constant by the mean count. For $`\alpha < 0` the tail constant is $`0` and the
+statement is degenerate: the count need not have a finite mean, and the integral and the real tail
+mass may vanish by the Bochner and {name}`ENNReal.toReal` conventions. Genuine mean-count
+integrability and finite positive right tails for an infinite count measure require $`0 \le \alpha`.
 
 ## References
 
 * P. Embrechts, C. Klüppelberg and T. Mikosch,
-  *Modelling Extremal Events for Insurance and Finance*, Springer, 1997:
+  _Modelling Extremal Events for Insurance and Finance_, Springer, 1997:
   Lemma 1.3.1 (convolution tails) and §1.3.3 (random sums).
 -/
 
@@ -206,8 +209,8 @@ theorem convolutionPower_real_Ioi_le (μ : Measure ℝ) [IsProbabilityMeasure μ
         simpa only [mul_div_cancel_left₀ _ hn0] using ih ((n : ℝ) * (x / (n + 1)))
       _ = _ := by push_cast; ring
 
-/-- The power-law right-tail constant of an `n`-fold convolution of a probability law is
-`n` times the original constant, including the empty convolution. -/
+/-- The power-law right-tail constant of an {lean}`n`-fold convolution of a probability law is
+{lean}`n` times the original constant, including the empty convolution. -/
 theorem tendsto_rpow_mul_convolutionPower_real_Ioi {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {α C : ℝ}
     (hμ : Tendsto (fun x : ℝ ↦ x ^ α * μ.real (Ioi x)) atTop (𝓝 C)) (n : ℕ) :
@@ -241,7 +244,7 @@ theorem exists_rpow_mul_real_Ioi_le (μ : Measure ℝ) [IsFiniteMeasure μ]
       _ ≤ _ := le_max_right _ _
 
 /-- A uniform normalized tail bound for a probability law gives a polynomial bound of order
-`α + 1` for its convolution powers, including the empty convolution. -/
+$`\alpha + 1` for its convolution powers, including the empty convolution. -/
 theorem rpow_mul_convolutionPower_real_Ioi_le (μ : Measure ℝ) [IsProbabilityMeasure μ]
     {α K : ℝ}
     (hμ : ∀ x : ℝ, 0 < x → x ^ α * μ.real (Ioi x) ≤ K) {x : ℝ} (hx : 0 < x) (n : ℕ) :
@@ -267,13 +270,14 @@ theorem rpow_mul_convolutionPower_real_Ioi_le (μ : Measure ℝ) [IsProbabilityM
         (hμ _ (div_pos hx hn')) (rpow_nonneg hn'.le _)
       _ = _ := mul_comm _ _
 
-/-- Mixing convolution powers against a count law with a finite moment of order `α + 1`
-multiplies a power-law tail constant by the mean count. Jumps may have either sign, and
-their left tail is unrestricted. The count measure need not be finite. For `α < 0` the constant
-`C` is `0` and the result is degenerate: `n ↦ (n : ℝ)` need not be `ρ`-integrable, and the
-integral or the real tail mass may vanish by the Bochner and `toReal` conventions (for
-`α < -1` an infinite `ρ` can give infinite tail mass). Genuine mean-count integrability and
-finite positive right tails for infinite `ρ` require `0 ≤ α`. -/
+/-- Mixing convolution powers against a count law with a finite moment of order $`\alpha + 1`
+multiplies a power-law tail constant by the mean count. Jumps may have either sign, and their left
+tail is unrestricted. The count measure need not be finite. For $`\alpha < 0` the constant {lean}`C`
+is $`0` and the result is degenerate: $`n \mapsto (n : \mathbb{R})` need not be
+{lean}`ρ`-integrable, and the integral or the real tail mass may vanish by the Bochner and
+{name (full := Real.Angle.toReal)}`toReal` conventions (for $`\alpha < -1` an infinite {lean}`ρ` can
+give infinite tail mass). Genuine mean-count integrability and finite positive right tails for
+infinite {lean}`ρ` require $`0 \le \alpha`. -/
 theorem tendsto_rpow_mul_bind_convolutionPower_real_Ioi {μ : Measure ℝ}
     [IsProbabilityMeasure μ] {ρ : Measure ℕ} {α C : ℝ}
     (hμ : Tendsto (fun x : ℝ ↦ x ^ α * μ.real (Ioi x)) atTop (𝓝 C))

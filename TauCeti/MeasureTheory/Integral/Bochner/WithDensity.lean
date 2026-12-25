@@ -6,36 +6,44 @@ Authors: Claude
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals against a measure with density
 
 This file treats integration against a measure with an extended nonnegative density, weighting by
-`ENNReal.toReal`; the part where the density is infinite contributes zero. It then treats a measure
-`μ.withDensity (fun x => ENNReal.ofReal (ρ x))` presented by a real-valued density `ρ` that is
-nonnegative almost everywhere. Mathlib's integrability and integral lemmas for `withDensity` are
-stated for an `ℝ≥0∞`- or `ℝ≥0`-valued density, so applying them to such a measure needs the step
-`ENNReal.toReal (ENNReal.ofReal (ρ x)) = ρ x` each time. The lemmas here take that step once.
+{name}`ENNReal.toReal`; the part where the density is infinite contributes zero. It then treats a
+measure $`\mu.\operatorname{withDensity}(x \mapsto \operatorname{ofReal}(\rho(x)))` presented by a
+real-valued density $`\rho` that is nonnegative almost everywhere. Mathlib's integrability and
+integral lemmas for {name}`MeasureTheory.Measure.withDensity` are stated for an
+$`\mathbb{R}\ge0\infty`- or $`\mathbb{R}\ge0`-valued density, so applying them to such a measure
+needs the step $`\operatorname{toReal}(\operatorname{ofReal}(\rho(x))) = \rho(x)` each time. The
+lemmas here take that step once.
 
 ## Main results
 
-* `MeasureTheory.Integrable.integral_withDensity_eq_integral_toReal_smul`: for a function
-  integrable against `μ.withDensity w` with `w` almost everywhere measurable, its integral is the
-  integral against `μ` weighted by `(w x).toReal`; the part where `w` is infinite contributes zero;
-* `TauCeti.MeasureTheory.integral_withDensity_add`: an integral against `μ.withDensity w + σ` is
-  the `(w x).toReal`-weighted integral against `μ` plus the integral against `σ`;
-* `TauCeti.MeasureTheory.integrable_withDensity_ofReal_iff`: a function is integrable against the
-  measure iff its scalar product with `ρ` is integrable against `μ`;
-* `TauCeti.MeasureTheory.integrable_of_eq_withDensity`: if the measure is finite, `ρ` is integrable
-  against `μ`;
-* `TauCeti.MeasureTheory.integral_withDensity_ofReal`: integration against the measure is
-  integration of the `ρ`-weighted integrand against `μ`;
-* `TauCeti.MeasureTheory.isProbabilityMeasure_withDensity_ofReal`: if `ρ` has integral `1`, the
-  measure is a probability measure;
-* `TauCeti.MeasureTheory.integral_withDensity_ofReal_eq_integral_max_smul`: the same for a
+* {forward}`MeasureTheory.Integrable.integral_withDensity_eq_integral_toReal_smul`: for a function
+  integrable against $`\mu.\operatorname{withDensity}(w)` with $`w` almost everywhere measurable,
+  its integral is the integral against $`\mu` weighted by $`\operatorname{toReal}(w(x))`; the part
+  where $`w` is infinite contributes zero;
+* {forward}`TauCeti.MeasureTheory.integral_withDensity_add`: an integral against the measure $`\mu`
+  with density $`w` ({name}`MeasureTheory.Measure.withDensity`) plus $`\sigma` is the
+  $`\operatorname{toReal}(w(x))`-weighted integral against $`\mu` plus the integral against
+  $`\sigma`;
+* {forward}`TauCeti.MeasureTheory.integrable_withDensity_ofReal_iff`: a function is integrable
+  against the measure iff its scalar product with $`\rho` is integrable against $`\mu`;
+* {forward}`TauCeti.MeasureTheory.integrable_of_eq_withDensity`: if the measure is finite, $`\rho`
+  is integrable against $`\mu`;
+* {forward}`TauCeti.MeasureTheory.integral_withDensity_ofReal`: integration against the measure is
+  integration of the $`\rho`-weighted integrand against $`\mu`;
+* {forward}`TauCeti.MeasureTheory.isProbabilityMeasure_withDensity_ofReal`: if $`\rho` has integral
+  $`1`, the measure is a probability measure;
+* {forward}`TauCeti.MeasureTheory.integral_withDensity_ofReal_eq_integral_max_smul`: the same for a
   density of any sign, weighted by its positive part;
-* `TauCeti.MeasureTheory.measureReal_withDensity_ofReal`: the real mass of a null-measurable set is
-  the integral of `ρ` over it.
+* {forward}`TauCeti.MeasureTheory.measureReal_withDensity_ofReal`: the real mass of a
+  null-measurable set is the integral of $`\rho` over it.
 -/
 
 public section
@@ -44,8 +52,9 @@ open MeasureTheory
 
 open scoped ENNReal
 
-/-- An integrable function against `μ.withDensity w` can be integrated by weighting with
-`w.toReal`, even when `w` is infinite on a set of positive `μ`-measure. -/
+/-- An integrable function against {lean}`μ.withDensity w` can be integrated by weighting with
+{lean}`fun x => (w x).toReal`, even when {lean}`w` is infinite on a set of positive
+{lean}`μ`-measure. -/
 theorem MeasureTheory.Integrable.integral_withDensity_eq_integral_toReal_smul
     {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {μ : Measure α} {w : α → ℝ≥0∞} {g : α → F}
@@ -77,8 +86,8 @@ namespace MeasureTheory
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure α} {g : α → F} {ρ : α → ℝ} {s : Set α}
 
-/-- An integral against `μ.withDensity w + σ` splits into the `(w x).toReal`-weighted integral
-against `μ` and the integral against `σ`. -/
+/-- An integral against {lean}`μ.withDensity w + σ` splits into the integral
+against {lean}`μ` weighted by {lean}`fun x => (w x).toReal` and the integral against {lean}`σ`. -/
 theorem integral_withDensity_add {σ : Measure α} {w : α → ℝ≥0∞} (hw : AEMeasurable w μ)
     (hw_lt : ∀ᵐ x ∂μ, w x < ∞) (hg : Integrable g (μ.withDensity w + σ)) :
     ∫ x, g x ∂(μ.withDensity w + σ) = ∫ x, (w x).toReal • g x ∂μ + ∫ x, g x ∂σ := by
@@ -86,9 +95,10 @@ theorem integral_withDensity_add {σ : Measure α} {w : α → ℝ≥0∞} (hw :
     (hg.mono_measure (Measure.le_add_left le_rfl)),
     integral_withDensity_eq_integral_toReal_smul₀ hw hw_lt]
 
-/-- For a measure presented by a real-valued density `ρ`, a function is integrable iff its scalar
-product with `ρ` is integrable against the reference measure. The density need only be nonnegative
-a.e.; the `ℝ≥0∞`-valued density used in the presentation is its `ENNReal.ofReal` lift. -/
+/-- For a measure presented by a real-valued density {lean}`ρ`, a function is integrable iff its
+scalar product with {lean}`ρ` is integrable against the reference measure. The density need only be
+nonnegative a.e.; the $`\mathbb{R}\ge0\infty`-valued density used in the presentation is its
+{name}`ENNReal.ofReal` lift. -/
 theorem integrable_withDensity_ofReal_iff (hρ : AEMeasurable ρ μ) (hnn : 0 ≤ᵐ[μ] ρ) :
     Integrable g (μ.withDensity (fun x => ENNReal.ofReal (ρ x))) ↔
       Integrable (fun x => ρ x • g x) μ := by
@@ -108,13 +118,14 @@ theorem integrable_of_eq_withDensity {ν : Measure α} [IsFiniteMeasure ν]
   rw [hν, integrable_withDensity_ofReal_iff hρ hnn] at h1
   simpa using h1
 
-/-- For a measure presented by a real-valued density `ρ`, integration is integration of the
-`ρ`-weighted integrand against the reference measure. This is the integral counterpart of
-`TauCeti.MeasureTheory.integrable_withDensity_ofReal_iff`, and it needs no integrability
-hypothesis: when the integrand is not integrable both sides are `0`.
+/-- For a measure presented by a real-valued density {lean}`ρ`, integration is integration of the
+{lean}`ρ`-weighted integrand against the reference measure. This is the integral counterpart of
+{name}`TauCeti.MeasureTheory.integrable_withDensity_ofReal_iff`, and it needs no integrability
+hypothesis: when the integrand is not integrable both sides are $`0`.
 
-It specializes Mathlib's `integral_withDensity_eq_integral_toReal_smul₀` to densities of the form
-`ENNReal.ofReal ∘ ρ`, where the `toReal` of the density reduces to `ρ` itself. -/
+It specializes Mathlib's {name}`integral_withDensity_eq_integral_toReal_smul₀` to densities of the
+form {lean}`ENNReal.ofReal ∘ ρ`, where the {name}`ENNReal.toReal` of the density reduces to
+{lean}`ρ` itself. -/
 theorem integral_withDensity_ofReal (hρ : AEMeasurable ρ μ) (hnn : 0 ≤ᵐ[μ] ρ) (g : α → F) :
     ∫ x, g x ∂(μ.withDensity fun x => ENNReal.ofReal (ρ x)) = ∫ x, ρ x • g x ∂μ := by
   rw [integral_withDensity_eq_integral_toReal_smul₀ hρ.ennreal_ofReal
@@ -123,26 +134,28 @@ theorem integral_withDensity_ofReal (hρ : AEMeasurable ρ μ) (hnn : 0 ≤ᵐ[�
   filter_upwards [hnn] with x hx
   rw [ENNReal.toReal_ofReal hx]
 
-/-- A density that is nonnegative almost everywhere and has integral `1` is the density of a
+/-- A density that is nonnegative almost everywhere and has integral $`1` is the density of a
 probability measure. -/
 theorem isProbabilityMeasure_withDensity_ofReal (hnn : 0 ≤ᵐ[μ] ρ) (hρ : ∫ x, ρ x ∂μ = 1) :
     IsProbabilityMeasure (μ.withDensity fun x => ENNReal.ofReal (ρ x)) := ⟨by
   rw [withDensity_apply _ .univ, Measure.restrict_univ, ← ofReal_integral_eq_lintegral_ofReal
     (integrable_of_integral_eq_one hρ) hnn, hρ, ENNReal.ofReal_one]⟩
 
-/-- Integration against the measure with density `ENNReal.ofReal ∘ ρ`, for a real-valued function
-`ρ` of any sign, is integration of the `max ρ 0`-weighted integrand against the reference measure.
-Unlike `TauCeti.MeasureTheory.integral_withDensity_ofReal`, it needs no nonnegativity. -/
+/-- Integration against the measure with density {lean}`ENNReal.ofReal ∘ ρ`, for a real-valued
+function {lean}`ρ` of any sign, is integration of the {lean}`max ρ 0`-weighted integrand against the
+reference measure. Unlike {name}`TauCeti.MeasureTheory.integral_withDensity_ofReal`, it needs no
+nonnegativity. -/
 theorem integral_withDensity_ofReal_eq_integral_max_smul (hρ : AEMeasurable ρ μ) (g : α → F) :
     ∫ x, g x ∂(μ.withDensity fun x => ENNReal.ofReal (ρ x)) = ∫ x, max (ρ x) 0 • g x ∂μ := by
   rw [integral_withDensity_eq_integral_toReal_smul₀ hρ.ennreal_ofReal
     (ae_of_all _ fun _ => ENNReal.ofReal_lt_top)]
   simp only [ENNReal.toReal_ofReal']
 
-/-- Integrating a density that is nonnegative and measurable on `s` computes the real mass of `s`
-under the measure presented by that density. The set `s` need only be null-measurable for the
-reference measure. The nonnegativity and measurability hypotheses are only local to `s`, and no
-integrability is needed: when the integral is infinite both sides are `0`. -/
+/-- Integrating a density that is nonnegative and measurable on {lean}`s` computes the real mass of
+{lean}`s` under the measure presented by that density. The set {lean}`s` need only be
+null-measurable for the reference measure. The nonnegativity and measurability hypotheses are only
+local to {lean}`s`, and no integrability is needed: when the integral is infinite both sides are
+$`0`. -/
 theorem measureReal_withDensity_ofReal (hnn : 0 ≤ᵐ[μ.restrict s] ρ)
     (hs : NullMeasurableSet s μ) (hρ : AEMeasurable ρ (μ.restrict s)) :
     (μ.withDensity (fun x => ENNReal.ofReal (ρ x))).real s = ∫ x in s, ρ x ∂μ := by

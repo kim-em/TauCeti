@@ -9,24 +9,29 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval integrals of indicator functions
 
-For a locally finite measure `μ` on `ℝ` and a null-measurable set `s`, the indicator of a
-constant on `s` is interval integrable (`TauCeti.intervalIntegrable_indicator_const`, with the
-case `1_s` as `TauCeti.intervalIntegrable_indicator_one`), and for `a ≤ b` the integral of `1_s`
-over `a..b` is the measure of `s ∩ (a, b]` (`TauCeti.intervalIntegral.integral_indicator_one`).
-For Lebesgue measure, the integral of a constant restricted to `(-∞, c)` is the difference
-of the endpoints clipped at `c`, acting on that constant by scalar multiplication.
-Restricting the integrand to `Ici p` raises the lower limit to `max a p` when both lower bounds
-are at most the upper limit and the cutoff is at or below the lower limit or has measure zero.
-For Lebesgue measure, `TauCeti.intervalIntegral.integral_indicator_Ici_sub_pow_div_factorial_of_le`
-uses this restriction and `integral_pow` to integrate factorial-normalized powers on a half-line.
-The identity `indicator_eq_sub_setIntegral_indicator_of_hasDerivAt_off_countable` expresses an
-interval-localized Banach-valued function using its right endpoint value and shorter-interval
-indicators of its derivative, allowing countably many exceptional points. This uses Mathlib
-FTC in the form `MeasureTheory.integral_eq_of_hasDerivAt_off_countable_of_le`.
+For a locally finite measure $`\mu` on $`\mathbb{R}` and a null-measurable set $`s`, the indicator
+of a constant on $`s` is interval integrable ({forward}`TauCeti.intervalIntegrable_indicator_const`,
+with the case $`1_s` as {forward}`TauCeti.intervalIntegrable_indicator_one`), and for $`a \le b` the
+integral of $`1_s` over $`a..b` is the measure of $`s \cap (a, b]`
+({forward}`TauCeti.intervalIntegral.integral_indicator_one`). For Lebesgue measure, the integral of
+a constant restricted to $`(-\infty, c)` is the difference of the endpoints clipped at $`c`, acting
+on that constant by scalar multiplication. Restricting the integrand to {name}`Set.Ici` $`p` raises
+the lower limit to $`\max(a, p)` when both lower bounds are at most the upper limit and the cutoff
+is at or below the lower limit or has measure zero. For Lebesgue measure,
+{forward}`TauCeti.intervalIntegral.integral_indicator_Ici_sub_pow_div_factorial_of_le` uses this
+restriction and {name}`integral_pow` to integrate factorial-normalized powers on a half-line. The
+identity
+{forward (full := TauCeti.indicator_eq_sub_setIntegral_indicator_of_hasDerivAt_off_countable)}`indicator_eq_sub_setIntegral_indicator_of_hasDerivAt_off_countable`
+expresses an interval-localized Banach-valued function using its right endpoint value and
+shorter-interval indicators of its derivative, allowing countably many exceptional points. This uses
+Mathlib FTC in the form {name}`MeasureTheory.integral_eq_of_hasDerivAt_off_countable_of_le`.
 -/
 
 public section
@@ -54,16 +59,17 @@ theorem intervalIntegrable_indicator_one [IsLocallyFiniteMeasure μ] (hs : NullM
 
 namespace intervalIntegral
 
-/-- For `a ≤ b`, the integral of the indicator `1_s` of a null-measurable set over `a..b` is the
-measure of `s ∩ (a, b]`. -/
+/-- For $`a \le b`, the integral of the indicator $`1_s` of a null-measurable set over $`a..b` is
+the measure of $`s \cap (a, b]`. -/
 theorem integral_indicator_one (hs : NullMeasurableSet s μ) {a b : ℝ} (hab : a ≤ b) :
     ∫ t in a..b, s.indicator (1 : ℝ → ℝ) t ∂μ = μ.real (s ∩ Ioc a b) := by
   have h : NullMeasurableSet s (μ.restrict (Ioc a b)) := hs.mono Measure.restrict_le_self
   simp [_root_.intervalIntegral.integral_of_le hab, integral_indicator₀ h,
     measureReal_restrict_apply₀ h]
 
-/-- An indicator of `Ici p` raises the lower limit of an interval integral to `max a p`
-when `a` and `p` are both at most `b` and either `p ≤ a` or `μ {p} = 0`. -/
+/-- An indicator of {lean}`Ici p` raises the lower limit of an interval integral to {lean}`max a p`
+when {lean}`a` and {lean}`p` are both at most {lean}`b` and either $`p \le a` or {lean}`μ {p} = 0`.
+-/
 theorem integral_indicator_Ici_eq_integral_max {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℝ → E} {a b p : ℝ}
     (hab : a ≤ b) (hpb : p ≤ b) (hp : p ≤ a ∨ μ {p} = 0) :
@@ -77,8 +83,8 @@ theorem integral_indicator_Ici_eq_integral_max {E : Type*} [NormedAddCommGroup E
       Filter.EventuallyEqSet.rfl.inter (Ioi_ae_eq_Ici' hp).symm
     rw [setIntegral_congr_set hset, Ioc_inter_Ioi]
 
-/-- Integrating the truncated monomial `(t - n)^j / j!` from `a ≤ n` raises its order
-by one, with the same cutoff `n`. -/
+/-- Integrating the truncated monomial $`(t - n)^j / j!` from $`a \le n` raises its order
+by one, with the same cutoff {lean}`n`. -/
 theorem integral_indicator_Ici_sub_pow_div_factorial_of_le
     {a n : ℝ} (han : a ≤ n) (j : ℕ) (x : ℝ) :
     (∫ t in a..x, (Ici n).indicator (fun t ↦ (t - n) ^ j / (j.factorial : ℝ)) t) =
@@ -101,8 +107,8 @@ theorem integral_indicator_Ici_sub_pow_div_factorial_of_le
     exact _root_.intervalIntegral.integral_zero
 
 open _root_.intervalIntegral in
-/-- The interval integral of a constant on `(-∞, c)` is the oriented difference of the
-endpoints clipped at `c`, times that constant. -/
+/-- The interval integral of a constant on $`(-\infty, c)` is the oriented difference of the
+endpoints clipped at {lean}`c`, times that constant. -/
 theorem integral_indicator_Iio_const {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (a b c : ℝ) (z : E) :
     (∫ t in a..b, (Iio c).indicator (fun _ ↦ z) t) = (min b c - min a c) • z := by

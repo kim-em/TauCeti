@@ -9,14 +9,17 @@ public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Measure.IntegerSlabs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner integrals of translation-invariant functions
 
-An integrand invariant almost everywhere under translation by a nonzero vector `k` in a real
-vector space with a separating dual has Bochner integral `0` against every measure preserved by
-translation by `k` (`MeasureTheory.integral_eq_zero_of_ae_add_right_eq`). No integrability
-hypothesis is needed, since the Bochner integral of a nonintegrable function is `0`.
+An integrand invariant almost everywhere under translation by a nonzero vector $`k` in a real
+vector space with a separating dual has Bochner integral $`0` against every measure preserved by
+translation by $`k` ({forward}`MeasureTheory.integral_eq_zero_of_ae_add_right_eq`). No integrability
+hypothesis is needed, since the Bochner integral of a nonintegrable function is $`0`.
 -/
 
 public section
@@ -25,11 +28,12 @@ open Set
 
 namespace MeasureTheory
 
-/-- An integrand invariant almost everywhere under translation by a nonzero vector `k` of a real
-topological vector space with a separating dual has integral `0` against every measure preserved
-by translation by `k`. A continuous linear functional `φ` with `φ k = 1` cuts the space into the
-slabs `n ≤ φ x < n + 1`, which translation by `k` shifts by one index, so all slabs carry the same
-integral of the norm of the integrand; their sum over `ℤ` is finite only when each vanishes. -/
+/-- An integrand invariant almost everywhere under translation by a nonzero vector {lean}`k` of a
+real topological vector space with a separating dual has integral $`0` against every measure
+preserved by translation by {lean}`k`. A continuous linear functional $`\varphi` with
+$`\varphi k = 1` cuts the space into the slabs $`n \le \varphi x < n + 1`, which translation by
+{lean}`k` shifts by one index, so all slabs carry the same integral of the norm of the integrand;
+their sum over $`\mathbb{Z}` is finite only when each vanishes. -/
 theorem integral_eq_zero_of_ae_add_right_eq {V E : Type*} [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace V] [SeparatingDual ℝ V] [MeasurableSpace V] [OpensMeasurableSpace V]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {ν : Measure V} {k : V} (hk : k ≠ 0)

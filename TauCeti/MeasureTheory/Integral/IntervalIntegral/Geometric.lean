@@ -9,13 +9,15 @@ public import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrating geometric scale sums
 
 Integration over one multiplicative cell converts a finite geometric scale sum into an
 integral over the corresponding consecutive cells. Consequently a uniform bound on consecutive
-finite scale sums bounds every truncated logarithmic integral, with the factor `log q`
-for the dilation ratio `q > 1`. The cutoffs need not be powers of `q`: at each point of the
+finite scale sums bounds every truncated logarithmic integral, with the factor $`\log q`
+for the dilation ratio $`q > 1`. The cutoffs need not be powers of $`q`: at each point of the
 base cell, restricting to the cutoff interval selects a consecutive interval of scales.
 
 This applies to continuous scale averages of convolution operators, where the finite
@@ -50,7 +52,7 @@ theorem integral_sum_zpow_smul_comp_mul {q : ℝ} (hq : 0 < q) (f : ℝ → E)
   exact sum_integral_adjacent_intervals_Ico_int hmn _ hf
 
 /-- Uniform bounds for consecutive finite geometric scale sums give the same bound, multiplied
-by `log q`, for every logarithmic scale integral. The interval cutoffs are arbitrary
+by $`\log q`, for every logarithmic scale integral. The interval cutoffs are arbitrary
 positive real numbers, rather than only geometric grid points. -/
 theorem norm_integral_inv_smul_le_of_sum_zpow_le {q a b C : ℝ} (hq : 1 < q)
     (ha : 0 < a) (hab : a ≤ b) (f : ℝ → E)

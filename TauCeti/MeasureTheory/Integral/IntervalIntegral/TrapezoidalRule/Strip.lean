@@ -15,32 +15,37 @@ import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trapezoidal rule for analytic periodic integrands
 
-Let `f : ℂ → ℂ` be holomorphic on the strip `|Im z| < a`, `a > 0`, with `f (z + 2π) = f z` and
-`‖f z‖ ≤ M` there. The `N`-point trapezoidal rule `(2π/N) ∑_{j<N} f(2πj/N)` for `∫_0^{2π} f`,
-`N ≥ 1`, then has error at most `4πM/(e^{aN} - 1)`: it converges geometrically in `N`
-(`TauCeti.norm_trapezoid_sub_integral_le_of_strip`). For a periodic integrand the rule has the
-same value as the composite trapezoidal rule on `[0, 2π]` with `N` subintervals, since the two
-endpoint values agree.
+Let $`f : \mathbb{C} \to \mathbb{C}` be holomorphic on the strip $`|\operatorname{Im} z| < a`,
+$`a > 0`, with $`f (z + 2\pi) = f z` and $`\|f z\| \le M` there. The $`N`-point trapezoidal rule
+$`\frac{2\pi}{N} \sum_{j<N} f\left(\frac{2\pi j}{N}\right)` for $`\int_0^{2\pi} f`, $`N \ge 1`, then
+has error at most $`\frac{4\pi M}{e^{aN} - 1}`: it converges geometrically in $`N`
+({forward}`TauCeti.norm_trapezoid_sub_integral_le_of_strip`). For a periodic integrand the rule has
+the same value as the composite trapezoidal rule on $`[0, 2\pi]` with $`N` subintervals, since the
+two endpoint values agree.
 
-The proof compares Fourier coefficients. For every `0 < δ < a`, Cauchy's theorem on a rectangle
-moves the coefficient integrals to the lines `Im z = ±δ`, so the `n`-th Fourier coefficient `cₙ`
-of `f` on `[0, 2π]` has norm at most `M e^{-|n|δ}`
-(`TauCeti.norm_fourierCoeff_le_of_differentiableOn_strip`). These coefficients are summable, and
-by aliasing (`TauCeti.hasSum_sampleDFT_and_norm_sub_le`) the rule is `2π ∑_{l ∈ ℤ} c_{lN}`, while
-the integral is `2π c₀`. The error is therefore at most
-`2π ∑_{l ≠ 0} M e^{-|l|Nδ} = 4πM/(e^{δN} - 1)`, and letting `δ` tend to `a` gives the bound.
+The proof compares Fourier coefficients. For every $`0 < \delta < a`, Cauchy's theorem on a
+rectangle moves the coefficient integrals to the lines $`\operatorname{Im} z = \pm\delta`, so the
+$`n`-th Fourier coefficient $`c_n` of $`f` on $`[0, 2\pi]` has norm at most $`M e^{-|n|\delta}`
+({name}`TauCeti.norm_fourierCoeff_le_of_differentiableOn_strip`). These coefficients are summable,
+and by aliasing ({name}`TauCeti.hasSum_sampleDFT_and_norm_sub_le`) the rule is
+$`2\pi \sum_{l \in \mathbb{Z}} c_{lN}`, while the integral is $`2\pi c_0`. The error is therefore at
+most $`2\pi \sum_{l \ne 0} M e^{-|l|N\delta} = \frac{4\pi M}{e^{\delta N} - 1}`, and letting
+$`\delta` tend to $`a` gives the bound.
 
 ## Main results
 
-* `TauCeti.norm_trapezoid_sub_integral_le_of_strip`: the geometric error bound.
+* {forward}`TauCeti.norm_trapezoid_sub_integral_le_of_strip`: the geometric error bound.
 
 ## References
 
-* L. N. Trefethen and J. A. C. Weideman, *The exponentially convergent trapezoidal rule*,
+* L. N. Trefethen and J. A. C. Weideman, _The exponentially convergent trapezoidal rule_,
   SIAM Review 56 (2014), 385–458, Theorem 3.2 and equations (3.17) and (3.18), pp. 396–397.
 -/
 
@@ -50,8 +55,9 @@ open Complex Real Filter Set Topology
 
 namespace TauCeti
 
-/-- The Fourier coefficients on `[0, 2π]` of a `2π`-periodic function holomorphic and bounded by
-`M` on the strip `|Im z| < a` satisfy `‖cₙ‖ ≤ M e^{-|n|δ}` for every `0 ≤ δ < a`. -/
+/-- The Fourier coefficients on $`[0, 2\pi]` of a $`2\pi`-periodic function holomorphic and bounded
+by {lean}`M` on the strip $`|\operatorname{Im} z| < a` satisfy $`\|c_n\| \le M e^{-|n|\delta}` for
+every $`0 \le \delta < a`. -/
 private lemma norm_fourierCoeffOn_le_of_strip {f : ℂ → ℂ} {a M δ : ℝ}
     (hf : DifferentiableOn ℂ f {z | |z.im| < a})
     (hper : ∀ z : ℂ, |z.im| < a → f (z + 2 * π) = f z)
@@ -70,8 +76,9 @@ private lemma norm_fourierCoeffOn_le_of_strip {f : ℂ → ℂ} {a M δ : ℝ}
   have hexp : 2 * π * |(n : ℝ)| * δ / (2 * π) = |(n : ℝ)| * δ := by field_simp
   rwa [hexp] at h
 
-/-- The `N`-point trapezoidal rule minus the integral over `[0, 2π]` is `2π` times the
-difference of the trapezoidal value `sampleDFT N f 0` and the Fourier coefficient `c₀` of `f`. -/
+/-- The {lean}`N`-point trapezoidal rule minus the integral over $`[0, 2\pi]` is $`2\pi` times the
+difference of the trapezoidal value $`\operatorname{sampleDFT}(N, f, 0)` and the Fourier coefficient
+$`c_0` of {lean}`f`. -/
 private lemma trapezoid_sub_integral_eq (f : ℂ → ℂ) (N : ℕ) [NeZero N] :
     2 * π / N * ∑ j ∈ Finset.range N, f (2 * π * j / N) - ∫ x in (0 : ℝ)..2 * π, f x =
       2 * π * (sampleDFT N (fun t : ℝ ↦ f t) 0 -
@@ -91,8 +98,8 @@ private lemma trapezoid_sub_integral_eq (f : ℂ → ℂ) (N : ℕ) [NeZero N] :
     field_simp
   rw [hrule, hint, mul_sub]
 
-/-- The bound of `TauCeti.norm_trapezoid_sub_integral_le_of_strip` with `a` replaced by any
-`δ ∈ (0, a)`. -/
+/-- The bound of {forward}`TauCeti.norm_trapezoid_sub_integral_le_of_strip` with {lean}`a` replaced
+by any $`\delta \in (0, a)`. -/
 private lemma norm_trapezoid_sub_integral_le_of_lt {f : ℂ → ℂ} {a M δ : ℝ}
     (hf : DifferentiableOn ℂ f {z | |z.im| < a})
     (hper : ∀ z : ℂ, |z.im| < a → f (z + 2 * π) = f z)
@@ -144,10 +151,11 @@ private lemma norm_trapezoid_sub_integral_le_of_lt {f : ℂ → ℂ} {a M δ : �
       field_simp
       ring
 
-/-- **The trapezoidal rule for analytic periodic integrands.** If `f : ℂ → ℂ` is holomorphic and
-bounded by `M` on the strip `|Im z| < a`, `a > 0`, and `2π`-periodic on `ℝ`, then for `N ≥ 1` the
-`N`-point trapezoidal rule `(2π/N) ∑_{j<N} f(2πj/N)` approximates `∫_0^{2π} f` with error at most
-`4πM/(e^{aN} - 1)`. -/
+/-- *The trapezoidal rule for analytic periodic integrands.* If $`f : \mathbb{C} \to \mathbb{C}` is
+holomorphic and bounded by {lean}`M` on the strip $`|\operatorname{Im} z| < a`, $`a > 0`, and
+$`2\pi`-periodic on $`\mathbb{R}`, then for $`N \ge 1` the {lean}`N`-point trapezoidal rule
+$`\frac{2\pi}{N} \sum_{j<N} f\left(\frac{2\pi j}{N}\right)` approximates $`\int_0^{2\pi} f` with
+error at most $`\frac{4\pi M}{e^{aN} - 1}`. -/
 theorem norm_trapezoid_sub_integral_le_of_strip {f : ℂ → ℂ} {a M : ℝ} (ha : 0 < a)
     (hf : DifferentiableOn ℂ f {z | |z.im| < a}) (hper : ∀ x : ℝ, f (x + 2 * π) = f x)
     (hM : ∀ z : ℂ, |z.im| < a → ‖f z‖ ≤ M) {N : ℕ} (hN : 0 < N) :

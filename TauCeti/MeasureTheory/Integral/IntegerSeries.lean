@@ -10,6 +10,8 @@ import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import Mathlib.Order.Filter.AtTopBot.Finset
 
+set_option doc.verso true
+
 /-!
 # Summable series of integer weights
 
@@ -32,7 +34,7 @@ open scoped ENNReal Topology
 
 namespace MeasureTheory
 
-/-- The sum of a series of integer weights with summable `L¹` norms is represented
+/-- The sum of a series of integer weights with summable $`L^1` norms is represented
 almost everywhere by a measurable integrable integer weight. -/
 theorem exists_integrable_intCast_hasSum_of_tsum_lintegral_ne_top
     {X ι : Type*} [MeasurableSpace X] [Countable ι] {μ : Measure X} {w : ι → X → ℤ}

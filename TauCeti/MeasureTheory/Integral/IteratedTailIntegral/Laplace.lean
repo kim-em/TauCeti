@@ -10,36 +10,47 @@ public import TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Basic
 import TauCeti.Analysis.LaplaceTransform.Real
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Integral.IteratedTailIntegral.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian Laplace-moment theorems for iterated improper tail integrals
 
-This file relates the repeated improper tail integrals `TauCeti.iteratedTailIntegral f (n + 1) 0` of
-a function `f : ℝ → E` on `[0, ∞)` to the `p → 0⁺` limit of its Laplace moments
-`∫ t in Ioi 0, (exp (-(p * t)) * t ^ n) • f t` and of the `n`-th derivatives of its Laplace
-transform `p ↦ ∫ t in Ioi 0, exp (-(p * t)) • f t`.
+This file relates the repeated improper tail integrals
+{forward_lean (ns := TauCeti)}`TauCeti.iteratedTailIntegral (f : ℝ → ℝ) (n + 1) 0` of a function
+$`f : \mathbb{R} \to E` on $`[0, \infty)` to the $`p \to 0^+` limit of its Laplace moments
+{forward_lean (ns := TauCeti)}`∫ t in Set.Ioi 0, (Real.exp (-(p * t)) * t ^ n) • (f : ℝ → ℝ) t` and
+of the $`n`-th derivatives of its Laplace transform
+{forward_lean (ns := TauCeti)}`fun p : ℝ ↦ ∫ t in Set.Ioi 0, Real.exp (-(p * t)) • (f : ℝ → ℝ) t`.
 
-Crucially, `f` and its intermediate tail integrals are **not** required to be absolutely integrable
-on `(0, ∞)`: the Abelian theorems assume that the exponentially weighted Laplace integrals
-`t ↦ exp (-(p * t)) • f t` (`p > 0`) are Bochner integrable on `(0, ∞)` and that the unweighted
-improper integrals `R ↦ ∫ t in 0..R, iteratedTailIntegral f m t` (`m ≤ n`) converge (not
-necessarily absolutely) as `R → ∞`.
+Crucially, $`f` and its intermediate tail integrals are *not* required to be absolutely integrable
+on $`(0, \infty)`: the Abelian theorems assume that the exponentially weighted Laplace integrals
+$`t \mapsto e^{-p t} \cdot f(t)` ($`p > 0`) are Bochner integrable on $`(0, \infty)` and that the
+unweighted improper integrals
+$`R \mapsto \int_0^R \operatorname{iteratedTailIntegral}(f, m, t) \, dt` ($`m \le n`) converge (not
+necessarily absolutely) as $`R \to \infty`.
 
-General real Laplace moment integrability lives in `TauCeti.MeasureTheory.Integral.Exp.Decay`,
-while parametric differentiation and the rescaled Abelian limit live in
-`TauCeti.Analysis.LaplaceTransform.Real`. Specializations to oscillatory functions satisfying
-`TauCeti.HasOscillatoryDecay` live in `TauCeti.Analysis.LaplaceTransform.Oscillatory`.
+General real Laplace moment integrability lives in
+{module}`TauCeti.MeasureTheory.Integral.Exp.Decay`, while parametric differentiation and the
+rescaled Abelian limit live in {module}`TauCeti.Analysis.LaplaceTransform.Real`. Specializations to
+oscillatory functions satisfying
+{name (scope := "TauCeti.Analysis.Asymptotics.Oscillatory")}`TauCeti.HasOscillatoryDecay` live in
+{module -checked}`TauCeti.Analysis.LaplaceTransform.Oscillatory`.
 
 ## Main results
 
-* `TauCeti.tendsto_integral_exp_neg_mul_smul_nhdsGT_zero` and
-  `TauCeti.tendsto_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero`: if `t ↦ exp (-(p * t)) • f t` is
-  Bochner integrable on `(0, ∞)` for every `p > 0` and all improper integrals
-  `R ↦ ∫ t in 0..R, iteratedTailIntegral f m t` (`m ≤ n`) converge as `R → ∞`, then
-  `∫ t in Ioi 0, (exp (-(p * t)) * t ^ n) • f t → n ! • iteratedTailIntegral f (n + 1) 0` as
-  `p → 0⁺`.
-* `TauCeti.tendsto_iteratedDeriv_integral_exp_neg_mul_smul_nhdsGT_zero`: `n`-th derivative form
-  `iteratedDeriv n L p → ((-1) ^ n * n !) • iteratedTailIntegral f (n + 1) 0` as `p → 0⁺`.
+* {forward}`TauCeti.tendsto_integral_exp_neg_mul_smul_nhdsGT_zero` and
+  {forward}`TauCeti.tendsto_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero`: if
+  $`t \mapsto e^{-p t} \cdot f(t)` is Bochner integrable on $`(0, \infty)` for every $`p > 0` and
+  all improper integrals $`R \mapsto \int_0^R \operatorname{iteratedTailIntegral}(f, m, t) \, dt`
+  ($`m \le n`) converge as $`R \to \infty`, then
+  $`\int_{(0, \infty)} (e^{-p t} t^n) \cdot f(t) \, dt \to n! \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)`
+  as $`p \to 0^+`.
+* {forward}`TauCeti.tendsto_iteratedDeriv_integral_exp_neg_mul_smul_nhdsGT_zero`: $`n`-th derivative
+  form
+  $`\operatorname{iteratedDeriv}(n, L, p) \to ((-1)^n n!) \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)`
+  as $`p \to 0^+`.
 -/
 
 public section
@@ -53,9 +64,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-! ### Exponentially weighted improper integration by parts on `(0, ∞)` -/
+/-! ### Exponentially weighted improper integration by parts on $`(0, \infty)` -/
 
-/-- Improper integration by parts for `∫ t in Ioi 0, exp (-(p * t)) • g t` (`0 < p`). -/
+/-- Improper integration by parts for {lean}`∫ t in Ioi 0, Real.exp (-(p * t)) • g t` ($`0 < p`). -/
 private theorem integral_Ioi_exp_neg_mul_smul_eq {g : ℝ → E} {p : ℝ} (hp : 0 < p)
     (hg_loc : LocallyIntegrableOn g (Ici 0))
     (hg_conv : ∃ L, Tendsto (fun R : ℝ ↦ ∫ t in 0..R, g t) atTop (𝓝 L))
@@ -75,8 +86,8 @@ private theorem integral_Ioi_exp_neg_mul_smul_eq {g : ℝ → E} {p : ℝ} (hp :
   rw [heq]
   simp [hderiv, mul_smul, integral_neg, integral_smul, sub_eq_add_neg]
 
-/-- Improper integration by parts for `∫ t in Ioi 0, (exp (-(p * t)) * t ^ (m + 1)) • g t`
-(`0 < p`). -/
+/-- Improper integration by parts for
+{lean}`∫ t in Ioi 0, (Real.exp (-(p * t)) * t ^ (m + 1)) • g t` ($`0 < p`). -/
 private theorem integral_Ioi_exp_neg_mul_mul_pow_succ_smul_eq {g : ℝ → E} {p : ℝ}
     (hp : 0 < p) (m : ℕ) (hg_loc : LocallyIntegrableOn g (Ici 0))
     (hg_conv : ∃ L, Tendsto (fun R : ℝ ↦ ∫ t in 0..R, g t) atTop (𝓝 L))
@@ -119,10 +130,11 @@ private theorem integral_Ioi_exp_neg_mul_mul_pow_succ_smul_eq {g : ℝ → E} {p
 
 /-! ### Vanishing of rescaled Laplace moments and the Abelian theorem -/
 
-/-- Inductive vanishing lemma (`k ≤ j`): if `h` is continuous on `[0, ∞)`, `h(t) → 0` as `t → ∞`,
-and all repeated improper tail integrals `R ↦ ∫ t in 0..R, iteratedTailIntegral h r t` (`r < k`)
-converge as `R → ∞`, then
-`p ^ (j + 1 - k) • ∫ t in Ioi 0, (exp (-(p * t)) * t ^ j) • h t → 0` as `p → 0⁺`. -/
+/-- Inductive vanishing lemma ($`k \le j`): if {lean}`h` is continuous on $`[0, \infty)`,
+$`h(t) \to 0` as $`t \to \infty`, and all repeated improper tail integrals
+$`R \mapsto \int_0^R \operatorname{iteratedTailIntegral}(h, r, t) \, dt` ($`r < k`) converge as
+$`R \to \infty`, then
+$`p^{j + 1 - k} \cdot \int_{(0, \infty)} (e^{-p t} t^j) \cdot h(t) \, dt \to 0` as $`p \to 0^+`. -/
 private theorem tendsto_pow_sub_smul_integral_exp_neg_mul_mul_pow_smul_zero [CompleteSpace E] :
     ∀ {k j : ℕ}, k ≤ j → ∀ {h : ℝ → E}, ContinuousOn h (Ici 0) → Tendsto h atTop (𝓝 0) →
       (∀ r < k, ∃ L, Tendsto (fun R : ℝ ↦ ∫ t in 0..R, iteratedTailIntegral h r t) atTop (𝓝 L)) →
@@ -158,7 +170,7 @@ private theorem tendsto_pow_sub_smul_integral_exp_neg_mul_mul_pow_smul_zero [Com
       rw [hk₁, integral_Ioi_exp_neg_mul_mul_pow_succ_smul_eq hp m hloc ⟨L0, hL0'⟩ hh_int,
         smul_sub, smul_comm (p ^ (m + 1 - k)) (m + 1 : ℝ), hk₂, pow_succ, mul_smul]
 
-/-- Base case (`n = 0`) of the Abelian Laplace theorem assuming `[CompleteSpace E]`. -/
+/-- Base case ($`n = 0`) of the Abelian Laplace theorem assuming {lean}`[CompleteSpace E]`. -/
 private theorem tendsto_integral_exp_neg_mul_smul_nhdsGT_zero_aux [CompleteSpace E] {f : ℝ → E}
     (hf : ∀ p > 0, IntegrableOn (fun t : ℝ ↦ Real.exp (-(p * t)) • f t) (Ioi 0))
     (hconv : ∃ L, Tendsto (fun R : ℝ ↦ ∫ t in 0..R, f t) atTop (𝓝 L)) :
@@ -177,12 +189,12 @@ private theorem tendsto_integral_exp_neg_mul_smul_nhdsGT_zero_aux [CompleteSpace
   filter_upwards [self_mem_nhdsWithin] with p (hp : 0 < p)
   exact (integral_Ioi_exp_neg_mul_smul_eq hp hloc ⟨L0, hL0⟩ (hf p hp)).symm
 
-/-- **Abelian Laplace-moment theorem for `iteratedTailIntegral`.** If `t ↦ exp (-(p * t)) • f t` is
-Bochner integrable on `(0, ∞)` for every `p > 0` and all improper tail integrals
-`R ↦ ∫ t in 0..R, iteratedTailIntegral f m t` (`m ≤ n`) converge (not necessarily absolutely) as
-`R → ∞`, then
-`∫ t in Ioi 0, (exp (-(p * t)) * t ^ n) • f t → n ! • iteratedTailIntegral f (n + 1) 0` as
-`p → 0⁺`. -/
+/-- *Abelian Laplace-moment theorem for {name}`iteratedTailIntegral`.* If
+$`t \mapsto e^{-p t} \cdot f(t)` is Bochner integrable on $`(0, \infty)` for every $`p > 0` and all
+improper tail integrals $`R \mapsto \int_0^R \operatorname{iteratedTailIntegral}(f, m, t) \, dt`
+($`m \le n`) converge (not necessarily absolutely) as $`R \to \infty`, then
+$`\int_{(0, \infty)} (e^{-p t} t^n) \cdot f(t) \, dt \to n! \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)`
+as $`p \to 0^+`. -/
 theorem tendsto_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero {f : ℝ → E} {n : ℕ}
     (hf : ∀ p > 0, IntegrableOn (fun t : ℝ ↦ Real.exp (-(p * t)) • f t) (Ioi 0))
     (hconv : ∀ m ≤ n, ∃ L, Tendsto (fun R : ℝ ↦ ∫ t in 0..R, iteratedTailIntegral f m t)
@@ -223,10 +235,12 @@ theorem tendsto_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero {f : ℝ → E} {n
       (integrableOn_exp_neg_mul_mul_pow_smul_of_lt (half_lt_self hp) (hf (p / 2) (half_pos hp))
         (n + 1))).symm
 
-/-- **Abel's theorem for Laplace integrals of possibly conditionally convergent improper
-integrals.** If `t ↦ exp (-(p * t)) • f t` is Bochner integrable on `(0, ∞)` for every `p > 0` and
-the unweighted improper integral `R ↦ ∫ t in 0..R, f t` converges (not necessarily absolutely) as
-`R → ∞`, then `∫ t in Ioi 0, exp (-(p * t)) • f t → iteratedTailIntegral f 1 0` as `p → 0⁺`. -/
+/-- *Abel's theorem for Laplace integrals of possibly conditionally convergent improper integrals.*
+If $`t \mapsto e^{-p t} \cdot f(t)` is Bochner integrable on $`(0, \infty)` for every $`p > 0` and
+the unweighted improper integral {lean}`fun R : ℝ ↦ ∫ t in 0..R, f t` converges (not necessarily
+absolutely) as $`R \to \infty`, then
+$`\int_{(0, \infty)} e^{-p t} \cdot f(t) \, dt \to \operatorname{iteratedTailIntegral}(f, 1, 0)` as
+$`p \to 0^+`. -/
 theorem tendsto_integral_exp_neg_mul_smul_nhdsGT_zero {f : ℝ → E}
     (hf : ∀ p > 0, IntegrableOn (fun t : ℝ ↦ Real.exp (-(p * t)) • f t) (Ioi 0))
     (hconv : ∃ L, Tendsto (fun R : ℝ ↦ ∫ t in 0..R, f t) atTop (𝓝 L)) :
@@ -236,10 +250,10 @@ theorem tendsto_integral_exp_neg_mul_smul_nhdsGT_zero {f : ℝ → E}
     obtain rfl : m = 0 := Nat.le_zero.mp hm
     simpa using hconv
 
-/-- **Abelian Laplace-derivative theorem for `iteratedTailIntegral`.** Under the hypotheses of
-`tendsto_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero`, the `n`-th derivative of the Laplace
-integral `q ↦ ∫ t in Ioi 0, exp (-(q * t)) • f t` converges to
-`((-1) ^ n * n !) • iteratedTailIntegral f (n + 1) 0` as `p → 0⁺`. -/
+/-- *Abelian Laplace-derivative theorem for {name}`iteratedTailIntegral`.* Under the hypotheses of
+{name}`tendsto_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero`, the {lean}`n`-th derivative of the
+Laplace integral {lean}`fun q : ℝ ↦ ∫ t in Ioi 0, Real.exp (-(q * t)) • f t` converges to
+$`((-1)^n n!) \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)` as $`p \to 0^+`. -/
 theorem tendsto_iteratedDeriv_integral_exp_neg_mul_smul_nhdsGT_zero {f : ℝ → E}
     {n : ℕ} (hf : ∀ p > 0, IntegrableOn (fun t : ℝ ↦ Real.exp (-(p * t)) • f t) (Ioi 0))
     (hconv : ∀ m ≤ n, ∃ L, Tendsto (fun R : ℝ ↦ ∫ t in 0..R, iteratedTailIntegral f m t)

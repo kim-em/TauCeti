@@ -19,18 +19,19 @@ set_option doc.verso true
 For functions $`f g : G \to \mathbb{k}` with values in $`\mathbb{R}` or $`\mathbb{C}` on a group
 $`G` with a measure $`\mu`, the convolution is
 
-`(f ⋆ₘ[μ] g) x = ∫ y, f y * g (y⁻¹ * x) ∂μ`.
+$`(f \star_{\mu} g)(x) = \int f(y)\, g(y^{-1} x)\, d\mu(y)`.
 
 It is the Bochner counterpart of Mathlib's {name}`MeasureTheory.mlconvolution`, which integrates
 extended nonnegative functions with the lower Lebesgue integral. The group need not be commutative:
 the factor $`g(y^{-1} \cdot x)` is evaluated at a left translate, so that convolving the indicator
-of a set $`A` with $`g` integrates the left translates `x ↦ g (a⁻¹ * x)` over $`a \in A`. Convolving
-with `A.indicator 1 / μ A` instead, for $`A` of positive finite measure, averages them.
+of a set $`A` with $`g` integrates the left translates $`x \mapsto g(a^{-1} \cdot x)` over
+$`a \in A`. Convolving with $`\mathbf{1}_A / \mu(A)` instead, for $`A` of positive finite measure,
+averages them.
 
 The kernel $`f` may be integrated against a measure $`\nu` other than the measure $`\mu` on the
-group in which the convolution `f ⋆ₘ[ν] g` is measured or integrated. The analytic lemmas below only
-ask $`\mu` to be left invariant, so that they apply for instance to a kernel integrated against the
-counting measure of a countable subgroup.
+group in which the convolution $`f \star_{\nu} g` is measured or integrated. The analytic lemmas
+below only ask $`\mu` to be left invariant, so that they apply for instance to a kernel integrated
+against the counting measure of a countable subgroup.
 
 This is the convolution that the almost periodicity arguments of Croot and Sisask use on groups with
 a measure invariant under left and right translation and under inversion, such as the counting
@@ -41,7 +42,7 @@ with the convolutions of Mathlib in
 
 ## Main declarations
 
-* {forward}`MeasureTheory.mconvolution`: the convolution `f ⋆ₘ[μ] g`.
+* {forward}`MeasureTheory.mconvolution`: the convolution $`f \star_{\mu} g`.
 * {forward}`MeasureTheory.add_mconvolution_apply`, {forward}`MeasureTheory.mconvolution_add_apply`
   and their subtraction versions: additivity in each argument at a point where both integrands are
   integrable.
@@ -52,12 +53,14 @@ with the convolutions of Mathlib in
   everywhere equal convolutions.
 * {forward}`MeasureTheory.Integrable.mconvolution`: the convolution of integrable functions is
   integrable.
-* {forward}`MeasureTheory.integral_mconvolution`: `∫ f ⋆ₘ[ν] g ∂μ = (∫ f ∂ν) * (∫ g ∂μ)` for a
+* {forward}`MeasureTheory.integral_mconvolution`:
+  $`\int f \star_{\nu} g \, d\mu = \left(\int f \, d\nu\right) \left(\int g \, d\mu\right)` for a
   left-invariant $`\mu`, an s-finite $`\nu`, and integrable $`f` and $`g`.
 * {forward}`MeasureTheory.integral_mconvolution_mul`: the transfer identity
-  `∫ (f ⋆ₘ[ν] g) * h ∂μ = ∫ f * (h ⋆ₘ[μ] g') ∂ν`, where $`g' y = g y^{-1}`, for s-finite $`\mu` and
-  $`\nu` and an integrand `(x, y) ↦ f y * g (y⁻¹ * x) * h x` integrable on $`G \times G`. Without
-  this integrability the two iterated integrals can differ.
+  $`\int (f \star_{\nu} g)\, h \, d\mu = \int f\, (h \star_{\mu} g')\, d\nu`, where
+  $`g' y = g y^{-1}`, for s-finite $`\mu` and $`\nu` and an integrand
+  $`(x, y) \mapsto f(y)\, g(y^{-1} x)\, h(x)` integrable on $`G \times G`. Without this
+  integrability the two iterated integrals can differ.
 
 ## References
 
@@ -79,7 +82,7 @@ section Def
 variable [Mul G] [Inv G]
 
 /-- The convolution of scalar functions on a group with respect to a measure {lean}`μ`:
-`(f ⋆ₘ[μ] g) x = ∫ y, f y * g (y⁻¹ * x) ∂μ`. It is the Bochner counterpart of
+$`(f \star_{\mu} g)(x) = \int f(y)\, g(y^{-1} x)\, d\mu(y)`. It is the Bochner counterpart of
 {name}`MeasureTheory.mlconvolution`. -/
 noncomputable def mconvolution (f g : G → 𝕜) (μ : Measure G) : G → 𝕜 :=
   fun x ↦ ∫ y, f y * g (y⁻¹ * x) ∂μ
@@ -124,7 +127,7 @@ theorem mconvolution_neg (f g : G → 𝕜) (μ : Measure G) : f ⋆ₘ[μ] (-g)
   ext x
   simp [mconvolution_def, integral_neg]
 
-/-- The convolution with a constant function is the constant `(∫ f) * c`. -/
+/-- The convolution with a constant function is the constant $`(\int f) \cdot c`. -/
 @[simp]
 theorem mconvolution_const (f : G → 𝕜) (μ : Measure G) (c : 𝕜) :
     (f ⋆ₘ[μ] fun _ ↦ c) = fun _ ↦ (∫ y, f y ∂μ) * c := by
@@ -132,28 +135,28 @@ theorem mconvolution_const (f : G → 𝕜) (μ : Measure G) (c : 𝕜) :
   simp [mconvolution_def, integral_mul_const]
 
 /-- Convolution is additive in the first factor at a point {lean}`x` where both integrands
-`y ↦ f y * g (y⁻¹ * x)` and `y ↦ f' y * g (y⁻¹ * x)` are integrable. -/
+{lean}`fun y ↦ f y * g (y⁻¹ * x)` and {lean}`fun y ↦ f' y * g (y⁻¹ * x)` are integrable. -/
 theorem add_mconvolution_apply {x : G} (hf : Integrable (fun y ↦ f y * g (y⁻¹ * x)) μ)
     (hf' : Integrable (fun y ↦ f' y * g (y⁻¹ * x)) μ) :
     ((f + f') ⋆ₘ[μ] g) x = (f ⋆ₘ[μ] g) x + (f' ⋆ₘ[μ] g) x := by
   simp only [mconvolution_def, Pi.add_apply, add_mul, integral_add hf hf']
 
 /-- Convolution is additive in the second factor at a point {lean}`x` where both integrands
-`y ↦ f y * g (y⁻¹ * x)` and `y ↦ f y * g' (y⁻¹ * x)` are integrable. -/
+{lean}`fun y ↦ f y * g (y⁻¹ * x)` and {lean}`fun y ↦ f y * g' (y⁻¹ * x)` are integrable. -/
 theorem mconvolution_add_apply {x : G} (hg : Integrable (fun y ↦ f y * g (y⁻¹ * x)) μ)
     (hg' : Integrable (fun y ↦ f y * g' (y⁻¹ * x)) μ) :
     (f ⋆ₘ[μ] (g + g')) x = (f ⋆ₘ[μ] g) x + (f ⋆ₘ[μ] g') x := by
   simp only [mconvolution_def, Pi.add_apply, mul_add, integral_add hg hg']
 
 /-- Convolution is subtractive in the first factor at a point {lean}`x` where both integrands
-`y ↦ f y * g (y⁻¹ * x)` and `y ↦ f' y * g (y⁻¹ * x)` are integrable. -/
+{lean}`fun y ↦ f y * g (y⁻¹ * x)` and {lean}`fun y ↦ f' y * g (y⁻¹ * x)` are integrable. -/
 theorem sub_mconvolution_apply {x : G} (hf : Integrable (fun y ↦ f y * g (y⁻¹ * x)) μ)
     (hf' : Integrable (fun y ↦ f' y * g (y⁻¹ * x)) μ) :
     ((f - f') ⋆ₘ[μ] g) x = (f ⋆ₘ[μ] g) x - (f' ⋆ₘ[μ] g) x := by
   simp only [mconvolution_def, Pi.sub_apply, sub_mul, integral_sub hf hf']
 
 /-- Convolution is subtractive in the second factor at a point {lean}`x` where both integrands
-`y ↦ f y * g (y⁻¹ * x)` and `y ↦ f y * g' (y⁻¹ * x)` are integrable. -/
+{lean}`fun y ↦ f y * g (y⁻¹ * x)` and {lean}`fun y ↦ f y * g' (y⁻¹ * x)` are integrable. -/
 theorem mconvolution_sub_apply {x : G} (hg : Integrable (fun y ↦ f y * g (y⁻¹ * x)) μ)
     (hg' : Integrable (fun y ↦ f y * g' (y⁻¹ * x)) μ) :
     (f ⋆ₘ[μ] (g - g')) x = (f ⋆ₘ[μ] g) x - (f ⋆ₘ[μ] g') x := by
@@ -162,7 +165,8 @@ theorem mconvolution_sub_apply {x : G} (hg : Integrable (fun y ↦ f y * g (y⁻
 end Def
 
 /-- Convolution commutes with right translation of the second factor:
-`(f ⋆ₘ[μ] g) (y * x) = (f ⋆ₘ[μ] g (· * x)) y`. No invariance of {lean}`μ` is needed. -/
+{lean}`∀ y, (f ⋆ₘ[μ] g) (y * x) = (f ⋆ₘ[μ] (g ∘ (· * x))) y`. No invariance of {lean}`μ` is needed.
+-/
 theorem mconvolution_comp_mul_right [Semigroup G] [Inv G] {f g : G → 𝕜} {μ : Measure G} (x : G) :
     (fun y ↦ (f ⋆ₘ[μ] g) (y * x)) = f ⋆ₘ[μ] fun y ↦ g (y * x) := by
   ext y
@@ -173,7 +177,7 @@ section Group
 variable [Group G] {f f' g g' h : G → 𝕜} {μ ν : Measure G}
 
 /-- Convolution commutes with left translation of the first factor:
-`(f ⋆ₘ[μ] g) (x * y) = (f (x * ·) ⋆ₘ[μ] g) y` for a left-invariant measure. -/
+{lean}`∀ y, (f ⋆ₘ[μ] g) (x * y) = ((f ∘ (x * ·)) ⋆ₘ[μ] g) y` for a left-invariant measure. -/
 theorem mconvolution_comp_mul_left [MeasurableMul G] [μ.IsMulLeftInvariant] (x : G) :
     (fun y ↦ (f ⋆ₘ[μ] g) (x * y)) = (fun y ↦ f (x * y)) ⋆ₘ[μ] g := by
   ext y
@@ -183,12 +187,13 @@ theorem mconvolution_comp_mul_left [MeasurableMul G] [μ.IsMulLeftInvariant] (x 
 
 variable [SFinite μ] [SFinite ν]
 
-/-- *The transfer identity.* For the pairing `(u, v) ↦ ∫ u * v`, the operator `f ↦ f ⋆ₘ[ν] g` is the
-transpose of `h ↦ h ⋆ₘ[μ] g'`, where $`g' y = g y^{-1}`:
-`∫ (f ⋆ₘ[ν] g) * h ∂μ = ∫ f * (h ⋆ₘ[μ] g') ∂ν`, whenever the integrand
-`(x, y) ↦ f y * g (y⁻¹ * x) * h x` is integrable on $`G \times G`. This integrability is needed: on
-$`\mathbb{Z}` with the counting measure, for {lean}`f` and {lean}`h` the indicator of $`\mathbb{N}`
-and $`g = \delta_0 - \delta_1`, the left side is $`1` and the right side is $`0`. -/
+/-- *The transfer identity.* For the pairing $`(u, v) \mapsto \int u\, v`, the operator
+{lean}`fun f : G → 𝕜 ↦ f ⋆ₘ[ν] g` is the transpose of $`h \mapsto h \star_{\mu} g'`, where
+$`g' y = g y^{-1}`: $`\int (f \star_{\nu} g)\, h \, d\mu = \int f\, (h \star_{\mu} g')\, d\nu`,
+whenever the integrand $`(x, y) \mapsto f(y)\, g(y^{-1} x)\, h(x)` is integrable on $`G \times G`.
+This integrability is needed: on $`\mathbb{Z}` with the counting measure, for {lean}`f` and
+{lean}`h` the indicator of $`\mathbb{N}` and $`g = \delta_0 - \delta_1`, the left side is $`1` and
+the right side is $`0`. -/
 theorem integral_mconvolution_mul
     (hfgh : Integrable (fun p : G × G ↦ f p.2 * g (p.2⁻¹ * p.1) * h p.1) (μ.prod ν)) :
     ∫ x, (f ⋆ₘ[ν] g) x * h x ∂μ = ∫ y, f y * (h ⋆ₘ[μ] fun z ↦ g z⁻¹) y ∂ν := by
@@ -201,8 +206,9 @@ theorem integral_mconvolution_mul
 
 variable [MeasurableMul₂ G] [MeasurableInv G] [μ.IsMulLeftInvariant]
 
-/-- The integrand `(x, y) ↦ f y * g (y⁻¹ * x)` of a convolution of almost everywhere strongly
-measurable functions is almost everywhere strongly measurable on $`G \times G`. -/
+/-- The integrand {lean}`fun ((x, y) : G × G) ↦ f y * g (y⁻¹ * x)` of a convolution of almost
+everywhere strongly measurable functions is almost everywhere strongly measurable on $`G \times G`.
+-/
 theorem AEStronglyMeasurable.mconvolution_integrand (hf : AEStronglyMeasurable f ν)
     (hg : AEStronglyMeasurable g μ) :
     AEStronglyMeasurable (fun p : G × G ↦ f p.2 * g (p.2⁻¹ * p.1)) (μ.prod ν) :=
@@ -228,9 +234,9 @@ theorem mconvolution_congr_ae (hf : f =ᵐ[ν] f') (hg : g =ᵐ[μ] g') :
   simp only [mconvolution_def]
   exact integral_congr_ae hx
 
-/-- The integrand `(x, y) ↦ f y * g (y⁻¹ * x)` of a convolution of integrable functions is
-integrable on $`G \times G`: it is `(y, z) ↦ f y * g z` composed with the measure-preserving shear
-$`(x, y) \mapsto (y, y^{-1} \cdot x)`. -/
+/-- The integrand {lean}`fun ((x, y) : G × G) ↦ f y * g (y⁻¹ * x)` of a convolution of integrable
+functions is integrable on $`G \times G`: it is {lean}`fun ((y, z) : G × G) ↦ f y * g z` composed
+with the measure-preserving shear $`(x, y) \mapsto (y, y^{-1} \cdot x)`. -/
 theorem Integrable.mconvolution_integrand (hf : Integrable f ν) (hg : Integrable g μ) :
     Integrable (fun p : G × G ↦ f p.2 * g (p.2⁻¹ * p.1)) (μ.prod ν) :=
   (measurePreserving_prod_inv_mul_swap μ ν).integrable_comp_of_integrable (hf.mul_prod hg)

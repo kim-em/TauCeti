@@ -9,16 +9,19 @@ public import TauCeti.MeasureTheory.Group.OrbitCutoff.Basic
 import Mathlib.GroupTheory.Complement
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
 
+set_option doc.verso true
+
 /-!
 # Unfolding a group sum into coset periods
 
-Let `Λ` be a subgroup of a countable group `Γ`, acting on a measure space `X`. A family `k`
-with `k (γδ) x = k γ (δ • x)` for `δ ∈ Λ` can be summed over `Γ` and integrated over `Λ \ X`,
-or integrated over `X` and summed over the left cosets `γΛ`. The Bochner version uses an
-absolute-integrability condition on the unfolded terms. Any choice of representatives works,
-so the representative of the distinguished coset in a Poincaré series can be `1`.
+Let $`\Lambda` be a subgroup of a countable group $`\Gamma`, acting on a measure space $`X`. A
+family $`k` with $`k(\gamma\delta)(x) = k(\gamma)(\delta \cdot x)` for $`\delta \in \Lambda` can be
+summed over $`\Gamma` and integrated over $`\Lambda \backslash X`, or integrated over $`X` and
+summed over the left cosets $`\gamma\Lambda`. The Bochner version uses an absolute-integrability
+condition on the unfolded terms. Any choice of representatives works, so the representative of the
+distinguished coset in a Poincaré series can be $`1`.
 
-This is the discrete coset-unfolding step in `New.Space.tsum_eq_tsum_cosets` in
+This is the discrete coset-unfolding step in the source's lemma on unfolding a sum over cosets in
 [lsernau/grh-lean][source]. Here the proof uses the orbit-cutoff formulation of Weil integration.
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
@@ -36,8 +39,8 @@ variable {Γ X : Type*} [Group Γ] [Countable Γ] (Λ : Subgroup Γ) [Measurable
   {μ : Measure X} [SFinite μ] [SMulInvariantMeasure Λ X μ]
   [HasOrbitCutoff (count : Measure Λ) X]
 
-/-- The nonnegative integral of a covariant group sum on `Λ \ X` unfolds to a sum of
-integrals over `X`, one for each coset `γΛ`. -/
+/-- The nonnegative integral of a covariant group sum on $`\Lambda \backslash X` unfolds to a sum of
+integrals over {lean}`X`, one for each coset $`\gamma\Lambda`. -/
 theorem lintegral_cutoffMeasure_tsum_cosets {r : Γ ⧸ Λ → Γ}
     (hr : Function.RightInverse r QuotientGroup.mk) {k : Γ → X → ℝ≥0∞}
     (hk : ∀ γ, Measurable (k γ)) (hcov : ∀ γ (δ : Λ) x, k (γ * δ) x = k γ (δ • x)) :
@@ -60,8 +63,8 @@ theorem lintegral_cutoffMeasure_tsum_cosets {r : Γ ⧸ Λ → Γ}
   simp_rw [← lintegral_count]
   exact lintegral_cutoffMeasure_lintegral (hk (r c))
 
-/-- The absolute-integrability bound on the unfolded coset terms makes the original
-sum integrable on `Λ \ X`. The integrals for the cosets sum unconditionally to this period. -/
+/-- The absolute-integrability bound on the unfolded coset terms makes the original sum integrable
+on $`\Lambda \backslash X`. The integrals for the cosets sum unconditionally to this period. -/
 theorem integral_cutoffMeasure_tsum_cosets {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {r : Γ ⧸ Λ → Γ} (hr : Function.RightInverse r QuotientGroup.mk)
     {k : Γ → X → E} (hk : ∀ γ, StronglyMeasurable (k γ))

@@ -12,62 +12,71 @@ public import TauCeti.MeasureTheory.Integral.CurveIntegral.Reparam
 public import TauCeti.Topology.MetricSpace.Arclength.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of 1-forms along rectifiable curves
 
-The integral `∫ t in a..b, ω (γ t) (deriv γ t)` of a 1-form `ω` against the derivative of a
-parameter is the right notion only for absolutely continuous curves. A continuous curve of
-bounded variation can have zero derivative almost everywhere while tracing a circle: compose
-the circle with the Cantor function. Its derivative integral then vanishes for every 1-form.
+The integral $`\int_a^b \omega(\gamma(t))(\operatorname{deriv}(\gamma, t))\,dt` of a 1-form
+$`\omega` against the derivative of a parameter is the right notion only for absolutely continuous
+curves. A continuous curve of bounded variation can have zero derivative almost everywhere while
+tracing a circle: compose the circle with the Cantor function. Its derivative integral then vanishes
+for every 1-form.
 
-The geometric integral `TauCeti.rectifiableCurveIntegral ω γ a b` of a 1-form `ω` along a
-curve `γ` on `[a, b]` is instead computed along Mathlib's natural parameterization
-`naturalParameterization γ (Icc a b) a` on the length interval `[0, L]`, where
-`L = eVariationOn γ (Icc a b)`. For a continuous curve of bounded variation this parametrization
-is 1-Lipschitz, hence absolutely continuous, and it traces the same points with the same
-multiplicity: `γ` factors as the natural parameterization composed with cumulative variation.
+The geometric integral {forward}`TauCeti.rectifiableCurveIntegral` of a 1-form $`\omega` along a
+curve $`\gamma` on $`[a, b]` is instead computed along Mathlib's natural parameterization
+$`\operatorname{naturalParameterization}(\gamma, \operatorname{Icc}(a, b), a)` on the length
+interval $`[0, L]`, where $`L = \operatorname{eVariationOn}(\gamma, \operatorname{Icc}(a, b))`. For
+a continuous curve of bounded variation this parametrization is 1-Lipschitz, hence absolutely
+continuous, and it traces the same points with the same multiplicity: $`\gamma` factors as the
+natural parameterization composed with cumulative variation.
 
-The integral is meaningful when `E` is finite-dimensional, where a Lipschitz curve is
-differentiable almost everywhere and is the integral of its derivative. In an
-infinite-dimensional space a Lipschitz curve can be nowhere differentiable (for instance
-`t ↦ fun x ↦ |t - x|` in `C([0, 1], ℝ)`), and the formula then gives a junk value. The
-comparison theorems below therefore assume `[FiniteDimensional ℝ E]`; the invariance theorems
-are identities of the formula and hold in every normed space. The invariance and linearity
-theorems also need no bounded-variation hypothesis: for a curve of infinite length on `[a, b]`,
-or for `b < a`, the length interval is `[0, 0]` and the integral is zero
-(`TauCeti.rectifiableCurveIntegral_of_not_boundedVariationOn`,
-`TauCeti.rectifiableCurveIntegral_of_lt`).
+The integral is meaningful when $`E` is finite-dimensional, where a Lipschitz curve is
+differentiable almost everywhere and is the integral of its derivative. In an infinite-dimensional
+space a Lipschitz curve can be nowhere differentiable (for instance
+{lean}`fun (t : ℝ) => fun (x : ℝ) => |t - x|` in $`C([0, 1], \mathbb{R})`), and the formula then
+gives a junk value. The comparison theorems below therefore assume $`E` finite-dimensional
+({name}`FiniteDimensional`); the
+invariance theorems are identities of the formula and hold in every normed space. The invariance and
+linearity theorems also need no bounded-variation hypothesis: for a curve of infinite length on
+$`[a, b]`, or for $`b < a`, the length interval is $`[0, 0]` and the integral is zero
+({forward}`TauCeti.rectifiableCurveIntegral_of_not_boundedVariationOn`,
+{forward}`TauCeti.rectifiableCurveIntegral_of_lt`).
 
 The main results are:
 
-* `TauCeti.rectifiableCurveIntegral_eq_of_eqOn_comp_variationOnFromTo`: the integral may be
+* {forward}`TauCeti.rectifiableCurveIntegral_eq_of_eqOn_comp_variationOnFromTo`: the integral may be
   computed along any arclength factor of the curve, such as the one given by
-  `BoundedVariationOn.exists_arclength_factorization`.
-* `TauCeti.rectifiableCurveIntegral_congr`: the integral only depends on the curve on `[a, b]`.
-* `TauCeti.rectifiableCurveIntegral_comp_of_monotoneOn`: invariance under increasing continuous
-  onto reparametrizations, which need not be absolutely continuous.
-* `TauCeti.rectifiableCurveIntegral_comp_of_antitoneOn`: sign reversal under decreasing ones.
-* `TauCeti.rectifiableCurveIntegral_neg`, `TauCeti.rectifiableCurveIntegral_smul`,
-  `TauCeti.rectifiableCurveIntegral_add` and `TauCeti.rectifiableCurveIntegral_sub`: linearity in
-  the 1-form.
-* `AbsolutelyContinuousOnInterval.rectifiableCurveIntegral_eq_intervalIntegral_deriv`: for an
-  absolutely continuous curve and a 1-form continuous on its trace, the geometric integral is the
-  derivative integral `∫ t in a..b, ω (γ t) (deriv γ t)`;
-  `Path.rectifiableCurveIntegral_extend_eq_curveIntegral` compares it with Mathlib's
-  `curveIntegral`.
-* `TauCeti.rectifiableCurveIntegral_eq_of_eqOn_comp`: independence of the factorization. If
-  `γ = η ∘ ψ` on `[a, b]` with `η` absolutely continuous and `ψ` continuous and increasing, the
-  geometric integral is the derivative integral of `η`.
+  {name}`BoundedVariationOn.exists_arclength_factorization`.
+* {forward}`TauCeti.rectifiableCurveIntegral_congr`: the integral only depends on the curve on
+  $`[a, b]`.
+* {forward}`TauCeti.rectifiableCurveIntegral_comp_of_monotoneOn`: invariance under increasing
+  continuous onto reparametrizations, which need not be absolutely continuous.
+* {forward}`TauCeti.rectifiableCurveIntegral_comp_of_antitoneOn`: sign reversal under decreasing
+  ones.
+* {forward}`TauCeti.rectifiableCurveIntegral_neg`, {forward}`TauCeti.rectifiableCurveIntegral_smul`,
+  {forward}`TauCeti.rectifiableCurveIntegral_add` and
+  {forward}`TauCeti.rectifiableCurveIntegral_sub`: linearity in the 1-form.
+* {forward}`AbsolutelyContinuousOnInterval.rectifiableCurveIntegral_eq_intervalIntegral_deriv`: for
+  an absolutely continuous curve and a 1-form continuous on its trace, the geometric integral is the
+  derivative integral $`\int_a^b \omega(\gamma(t))(\operatorname{deriv}(\gamma, t))\,dt`;
+  {forward}`Path.rectifiableCurveIntegral_extend_eq_curveIntegral` compares it with Mathlib's
+  {name}`curveIntegral`.
+* {forward}`TauCeti.rectifiableCurveIntegral_eq_of_eqOn_comp`: independence of the factorization. If
+  $`\gamma = \eta \circ \psi` on $`[a, b]` with $`\eta` absolutely continuous and $`\psi` continuous
+  and increasing, the geometric integral is the derivative integral of $`\eta`.
 
 The comparison with absolutely continuous curves uses the absolute continuity of cumulative
-variation and the reparametrization formula `AbsolutelyContinuousOnInterval.integral_oneForm_comp`.
-For a 1-form continuous on the trace, the integrand along the natural parameterization is
-integrable on the length interval (`TauCeti.intervalIntegrable_oneForm_naturalParameterization`).
+variation and the reparametrization formula
+{name}`AbsolutelyContinuousOnInterval.integral_oneForm_comp`. For a 1-form continuous on the trace,
+the integrand along the natural parameterization is integrable on the length interval
+({forward}`TauCeti.intervalIntegrable_oneForm_naturalParameterization`).
 
 ## References
 
-* L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows*, second edition, §1.1
+* L. Ambrosio, N. Gigli, G. Savaré, _Gradient Flows_, second edition, §1.1
   (arclength parametrization of metric curves).
 -/
 
@@ -80,17 +89,18 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : E → E →L[ℝ] F} {γ : ℝ → E} {a b c d : ℝ}
 
-/-- The geometric integral of a 1-form `ω` along a curve `γ` on `[a, b]`: the integral
-`∫ u in 0..L, ω (η u) (deriv η u)` along the natural parameterization `η` of `γ` on its length
-interval, where `L` is the total variation of `γ` on `[a, b]`. It is meaningful for continuous
-curves of bounded variation with `a ≤ b` in a finite-dimensional space `E`; it then counts the
-trace with its traversal multiplicity and orientation. In infinite dimensions the natural
-parameterization need not be differentiable, and the value is junk. -/
+/-- The geometric integral of a 1-form {lean}`ω` along a curve {lean}`γ` on $`[a, b]`: the integral
+$`\int_0^L \omega(\eta(u))(\operatorname{deriv}(\eta, u))\,du` along the natural parameterization
+$`\eta` of {lean}`γ` on its length interval, where $`L` is the total variation of {lean}`γ` on
+$`[a, b]`. It is meaningful for continuous curves of bounded variation with $`a \le b` in a
+finite-dimensional space {lean}`E`; it then counts the trace with its traversal multiplicity and
+orientation. In infinite dimensions the natural parameterization need not be differentiable, and the
+value is junk. -/
 noncomputable def rectifiableCurveIntegral (ω : E → E →L[ℝ] F) (γ : ℝ → E) (a b : ℝ) : F :=
   ∫ u in 0..(eVariationOn γ (Icc a b)).toReal,
     ω (naturalParameterization γ (Icc a b) a u) (deriv (naturalParameterization γ (Icc a b) a) u)
 
-/-- The defining formula of `TauCeti.rectifiableCurveIntegral`. -/
+/-- The defining formula of {name}`TauCeti.rectifiableCurveIntegral`. -/
 theorem rectifiableCurveIntegral_def (ω : E → E →L[ℝ] F) (γ : ℝ → E) (a b : ℝ) :
     rectifiableCurveIntegral ω γ a b =
       ∫ u in 0..(eVariationOn γ (Icc a b)).toReal,
@@ -99,8 +109,8 @@ theorem rectifiableCurveIntegral_def (ω : E → E →L[ℝ] F) (γ : ℝ → E)
   (rfl)
 
 omit [NormedSpace ℝ E] in
-/-- The length interval is `[0, 0]` unless the curve has bounded variation on `[a, b]` and
-`a ≤ b`: the variation is infinite in the first case and the interval is empty in the second. -/
+/-- The length interval is $`[0, 0]` unless the curve has bounded variation on $`[a, b]` and
+$`a \le b`: the variation is infinite in the first case and the interval is empty in the second. -/
 private theorem toReal_eVariationOn_eq_zero_of_not
     (h : ¬(BoundedVariationOn γ (Icc a b) ∧ a ≤ b)) : (eVariationOn γ (Icc a b)).toReal = 0 := by
   rcases not_and_or.1 h with hγ | hba
@@ -109,18 +119,18 @@ private theorem toReal_eVariationOn_eq_zero_of_not
   · rw [eVariationOn.subsingleton γ ((Icc_eq_empty hba).symm ▸ subsingleton_empty),
       ENNReal.toReal_zero]
 
-/-- The geometric integral along a curve of infinite length on `[a, b]` is zero. -/
+/-- The geometric integral along a curve of infinite length on $`[a, b]` is zero. -/
 theorem rectifiableCurveIntegral_of_not_boundedVariationOn (h : ¬BoundedVariationOn γ (Icc a b)) :
     rectifiableCurveIntegral ω γ a b = 0 := by
   simp only [rectifiableCurveIntegral_def, toReal_eVariationOn_eq_zero_of_not fun h' ↦ h h'.1,
     intervalIntegral.integral_same]
 
-/-- The geometric integral on `[a, b]` with `b < a` is zero. -/
+/-- The geometric integral on $`[a, b]` with $`b < a` is zero. -/
 theorem rectifiableCurveIntegral_of_lt (h : b < a) : rectifiableCurveIntegral ω γ a b = 0 := by
   simp only [rectifiableCurveIntegral_def,
     toReal_eVariationOn_eq_zero_of_not fun h' ↦ h.not_ge h'.2, intervalIntegral.integral_same]
 
-/-- The geometric integral on a degenerate interval `[a, a]` is zero. -/
+/-- The geometric integral on a degenerate interval $`[a, a]` is zero. -/
 @[simp]
 theorem rectifiableCurveIntegral_self : rectifiableCurveIntegral ω γ a a = 0 := by
   rw [rectifiableCurveIntegral_def, Icc_self, eVariationOn.subsingleton γ subsingleton_singleton,
@@ -133,8 +143,8 @@ theorem rectifiableCurveIntegral_zero :
   simp only [rectifiableCurveIntegral_def, Pi.zero_apply, zero_apply,
     intervalIntegral.integral_zero]
 
-/-- The geometric integral along a continuous curve is the integral along any curve `g` through
-which the curve factors by cumulative variation. -/
+/-- The geometric integral along a continuous curve is the integral along any curve {lean}`g`
+through which the curve factors by cumulative variation. -/
 theorem rectifiableCurveIntegral_eq_of_eqOn_comp_variationOnFromTo
     (hcont : ContinuousOn γ (Icc a b)) {g : ℝ → E}
     (hg : EqOn (g ∘ variationOnFromTo γ (Icc a b) a) γ (Icc a b)) :
@@ -164,16 +174,16 @@ theorem rectifiableCurveIntegral_smul {𝕜 : Type*} [NormedField 𝕜] [NormedS
 
 omit [NormedSpace ℝ E] in
 /-- Mathlib's natural parameterization unfolds to the curve composed with a right inverse of
-cumulative variation chosen by `Function.invFunOn`. The proof of
-`rectifiableCurveIntegral_congr` needs this explicit right inverse, since two curves agreeing on
-`[a, b]` have the same cumulative variation and hence share it. -/
+cumulative variation chosen by {name}`Function.invFunOn`. The proof of
+{forward}`rectifiableCurveIntegral_congr` needs this explicit right inverse, since two curves
+agreeing on $`[a, b]` have the same cumulative variation and hence share it. -/
 private theorem naturalParameterization_eq_comp_invFunOn (γ : ℝ → E) (s : Set ℝ) (a : ℝ) :
     naturalParameterization γ s a =
       γ ∘ @Function.invFunOn _ _ ⟨a⟩ (variationOnFromTo γ s a) s :=
   rfl
 
 open Filter Topology in
-/-- The geometric integral only depends on the curve on `[a, b]`. -/
+/-- The geometric integral only depends on the curve on $`[a, b]`. -/
 theorem rectifiableCurveIntegral_congr {γ' : ℝ → E} (h : EqOn γ γ' (Icc a b)) :
     rectifiableCurveIntegral ω γ a b = rectifiableCurveIntegral ω γ' a b := by
   symm
@@ -220,7 +230,7 @@ theorem rectifiableCurveIntegral_congr {γ' : ℝ → E} (h : EqOn γ γ' (Icc a
     (countable_setOfPred_isolated_right_within.ae_notMem volume).mono fun u hu _ ↦ hkey u hu
 
 /-- The geometric integral is invariant under increasing continuous reparametrizations of
-`[c, d]` onto `[a, b]`. The reparametrization need not be absolutely continuous. -/
+$`[c, d]` onto $`[a, b]`. The reparametrization need not be absolutely continuous. -/
 theorem rectifiableCurveIntegral_comp_of_monotoneOn (hcont : ContinuousOn γ (Icc a b)) {φ : ℝ → ℝ}
     (hcd : c ≤ d) (hφ : ContinuousOn φ (Icc c d))
     (hφm : MonotoneOn φ (Icc c d)) (hφc : φ c = a) (hφd : φ d = b) :
@@ -246,7 +256,7 @@ theorem rectifiableCurveIntegral_comp_of_monotoneOn (hcont : ContinuousOn γ (Ic
     Function.comp_apply]
 
 /-- The geometric integral changes sign under decreasing continuous reparametrizations of
-`[c, d]` onto `[a, b]`. The reparametrization need not be absolutely continuous. -/
+$`[c, d]` onto $`[a, b]`. The reparametrization need not be absolutely continuous. -/
 theorem rectifiableCurveIntegral_comp_of_antitoneOn (hcont : ContinuousOn γ (Icc a b)) {φ : ℝ → ℝ}
     (hcd : c ≤ d) (hφ : ContinuousOn φ (Icc c d))
     (hφm : AntitoneOn φ (Icc c d)) (hφc : φ c = b) (hφd : φ d = a) :
@@ -306,7 +316,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] {ω : E → E →L[ℝ] F} {γ : ℝ → E} {a b : ℝ}
 
 /-- For an absolutely continuous curve and a 1-form continuous on its trace, the geometric
-integral is the integral `∫ t in a..b, ω (γ t) (deriv γ t)` against the derivative of the
+integral is the integral {lean}`∫ t in a..b, ω (γ t) (deriv γ t)` against the derivative of the
 parameter. -/
 theorem rectifiableCurveIntegral_eq_intervalIntegral_deriv
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a ≤ b)
@@ -334,10 +344,10 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {ω : E → E →L[ℝ] F} {γ : ℝ → E} {a b c d : ℝ}
 
-/-- **Independence of the factorization.** If a curve factors on `[a, b]` as an absolutely
-continuous curve `η` on `[c, d]` composed with a continuous increasing map of `[a, b]` onto
-`[c, d]`, then its geometric integral against a 1-form continuous on its trace is the integral
-along `η` against the derivative of `η`. -/
+/-- *Independence of the factorization.* If a curve factors on $`[a, b]` as an absolutely
+continuous curve {lean}`η` on $`[c, d]` composed with a continuous increasing map of $`[a, b]` onto
+$`[c, d]`, then its geometric integral against a 1-form continuous on its trace is the integral
+along {lean}`η` against the derivative of {lean}`η`. -/
 theorem rectifiableCurveIntegral_eq_of_eqOn_comp {η : ℝ → E} {ψ : ℝ → ℝ}
     (hη : AbsolutelyContinuousOnInterval η c d) (hab : a ≤ b) (hψ : ContinuousOn ψ (Icc a b))
     (hψm : MonotoneOn ψ (Icc a b)) (hψa : ψ a = c) (hψb : ψ b = d)
@@ -377,8 +387,8 @@ theorem rectifiableCurveIntegral_sub {ω₁ ω₂ : E → E →L[ℝ] F} (hcont 
     (intervalIntegrable_oneForm_naturalParameterization hcont hω₁)
     (intervalIntegrable_oneForm_naturalParameterization hcont hω₂)
 
-/-- For a path whose extension is absolutely continuous on `[0, 1]` and a 1-form continuous on
-its range, the geometric integral is Mathlib's `curveIntegral`. -/
+/-- For a path whose extension is absolutely continuous on $`[0, 1]` and a 1-form continuous on
+its range, the geometric integral is Mathlib's {name}`curveIntegral`. -/
 theorem _root_.Path.rectifiableCurveIntegral_extend_eq_curveIntegral {x y : E} (γ : Path x y)
     (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1) (hω : ContinuousOn ω (range γ)) :
     rectifiableCurveIntegral ω γ.extend 0 1 = ∫ᶜ z in γ, ω z := by

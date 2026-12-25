@@ -9,6 +9,9 @@ public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 public import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 public import TauCeti.LinearAlgebra.Orientation.Basis
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basis independence of alternating-form integrals
@@ -17,9 +20,10 @@ A basis determines a real top-degree coefficient and normalized Haar measure. Th
 changes by the orientation sign of the basis change. Relative orientation signs make it
 independent of an arbitrary basis, including negative orientations in dimension zero.
 
-The absolute value of the coefficient needs no sign: the Haar measure of a basis `b` with density
-`|ω(b)|` does not depend on `b` (`Module.Basis.addHaar_withDensity_ofReal_abs_apply_eq`). This is
-the density `|ω|` of a top-degree form, which may be computed in any basis.
+The absolute value of the coefficient needs no sign: the Haar measure of a basis $`b` with density
+$`|\omega(b)|` does not depend on $`b`
+({forward}`Module.Basis.addHaar_withDensity_ofReal_abs_apply_eq`). This is the density $`|\omega|`
+of a top-degree form, which may be computed in any basis.
 -/
 
 public section
@@ -73,8 +77,8 @@ theorem integrable_apply_basis_iff (b b' : Basis ι ℝ E)
   exact integrable_const_mul_iff (b.isUnit_det b') _
 
 omit [DecidableEq ι] in
-/-- **The density of a top-degree form is independent of the basis.** The Haar measure of a basis
-`b` with density `|ω(b)|` is the same for every basis: changing the basis multiplies the
+/-- *The density of a top-degree form is independent of the basis.* The Haar measure of a basis
+{lean}`b` with density $`|\omega(b)|` is the same for every basis: changing the basis multiplies the
 coefficient by the determinant of the change and the Haar measure by its inverse absolute value. -/
 theorem addHaar_withDensity_ofReal_abs_apply_eq (b b' : Basis ι ℝ E)
     (ω : E → E [⋀^ι]→L[ℝ] ℝ) :

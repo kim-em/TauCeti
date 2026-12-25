@@ -12,19 +12,24 @@ import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann sums over dilated integer lattices
 
-For a mesh `ε > 0`, the points `ε n`, `n ∈ ℤᵈ`, of the dilated integer lattice in
-`EuclideanSpace ℝ d` are the lower corners of the cells `∏ᵢ [ε nᵢ, ε (nᵢ + 1))`, which tile the
-space and have volume `εᵈ` each. Hence the Riemann sum `εᵈ ∑ₙ G (ε n)` is the integral of the step
-function equal to `G (ε n)` on the cell with corner `ε n`. If `G` is continuous almost everywhere
-and decays like `(1 + ‖ξ‖) ^ (-r)` for some `r > d`, these step functions converge to `G` almost
-everywhere as `ε → 0⁺`, under a common integrable bound, so the Riemann sums converge to `∫ G`
-(`TauCeti.tendsto_pow_smul_tsum_comp_smul_latticePoint`). The same comparison with the step
-functions shows that the samples `G (ε n)` are absolutely summable for every mesh
-(`TauCeti.summable_norm_comp_smul_latticePoint`).
+For a mesh $`\varepsilon > 0`, the points $`\varepsilon n`, $`n \in \mathbb{Z}^d`, of the dilated
+integer lattice in {forward_lean}`EuclideanSpace ℝ d` are the lower corners of the cells
+$`\prod_i [\varepsilon n_i, \varepsilon (n_i + 1))`, which tile the space and have volume
+$`\varepsilon^d` each. Hence the Riemann sum $`\varepsilon^d \sum_n G(\varepsilon n)` is the
+integral of the step function equal to $`G(\varepsilon n)` on the cell with corner $`\varepsilon n`.
+If $`G` is continuous almost everywhere and decays like $`(1 + \|\xi\|)^{-r}` for some $`r > d`,
+these step functions converge to $`G` almost everywhere as $`\varepsilon \to 0^+`, under a common
+integrable bound, so the Riemann sums converge to $`\int G`
+({forward}`TauCeti.tendsto_pow_smul_tsum_comp_smul_latticePoint`). The same comparison with the step
+functions shows that the samples $`G(\varepsilon n)` are absolutely summable for every mesh
+({forward}`TauCeti.summable_norm_comp_smul_latticePoint`).
 
 These sums arise when an integral over frequency space is sampled at the dual lattice of a torus
 of large period, for instance in the transference of Fourier multipliers from tori to Euclidean
@@ -32,8 +37,8 @@ space.
 
 ## Main results
 
-* `TauCeti.summable_norm_comp_smul_latticePoint`: absolute summability of the samples.
-* `TauCeti.tendsto_pow_smul_tsum_comp_smul_latticePoint`: convergence of the Riemann sums.
+* {forward}`TauCeti.summable_norm_comp_smul_latticePoint`: absolute summability of the samples.
+* {forward}`TauCeti.tendsto_pow_smul_tsum_comp_smul_latticePoint`: convergence of the Riemann sums.
 -/
 
 public section
@@ -45,7 +50,8 @@ namespace TauCeti
 
 variable {d : Type*} [Fintype d]
 
-/-- The index of the lattice cell `∏ᵢ [ε nᵢ, ε (nᵢ + 1))` containing `ξ`. -/
+/-- The index of the lattice cell $`\prod_i [\varepsilon n_i, \varepsilon (n_i + 1))` containing
+{lean}`ξ`. -/
 private noncomputable def cellIndex (ε : ℝ) (ξ : EuclideanSpace ℝ d) : d → ℤ := fun i ↦ ⌊ε⁻¹ * ξ i⌋
 
 omit [Fintype d] in
@@ -54,7 +60,7 @@ private theorem measurable_cellIndex [Finite d] (ε : ℝ) : Measurable (cellInd
   exact Measurable.of_eval fun i ↦ Int.measurable_floor.comp (measurable_const.mul
     ((EuclideanSpace.proj i : EuclideanSpace ℝ d →L[ℝ] ℝ).continuous.measurable))
 
-/-- Each lattice cell of mesh `ε` has volume `εᵈ`. -/
+/-- Each lattice cell of mesh {lean}`ε` has volume $`\varepsilon^d`. -/
 private theorem volume_cellIndex_preimage {ε : ℝ} (hε : 0 < ε) (n : d → ℤ) :
     volume (cellIndex (d := d) ε ⁻¹' {n}) = ENNReal.ofReal ε ^ Fintype.card d := by
   have hset : cellIndex (d := d) ε ⁻¹' {n} =
@@ -68,7 +74,7 @@ private theorem volume_cellIndex_preimage {ε : ℝ} (hε : 0 < ε) (n : d → �
     (MeasurableSet.univ_pi fun _ ↦ measurableSet_Ico).nullMeasurableSet, Real.volume_pi_Ico]
   simp [mul_add]
 
-/-- The integral of a function of the cell index is the sum of its values times `εᵈ`. -/
+/-- The integral of a function of the cell index is the sum of its values times $`\varepsilon^d`. -/
 private theorem lintegral_comp_cellIndex {ε : ℝ} (hε : 0 < ε) (F : (d → ℤ) → ℝ≥0∞) :
     ∫⁻ ξ, F (cellIndex ε ξ) = ∑' n, F n * ENNReal.ofReal ε ^ Fintype.card d := by
   rw [← lintegral_map (measurable_of_countable F) (measurable_cellIndex ε), lintegral_countable']
@@ -78,8 +84,9 @@ private theorem lintegral_comp_cellIndex {ε : ℝ} (hε : 0 < ε) (F : (d → �
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- A function bounded by `A (1 + ‖ξ‖) ^ (-r)`, `r ≥ 0`, sampled at the corner of the lattice cell
-of mesh `ε ≤ ε₀` containing `ξ`, is bounded by `A (1 + √d ε₀) ^ r (1 + ‖ξ‖) ^ (-r)`. -/
+/-- A function bounded by $`A (1 + \|\xi\|)^{-r}`, $`r \ge 0`, sampled at the corner of the lattice
+cell of mesh $`\varepsilon \le \varepsilon_0` containing {lean}`ξ`, is bounded by
+$`A (1 + \sqrt{d} \varepsilon_0)^r (1 + \|\xi\|)^{-r}`. -/
 private theorem norm_comp_smul_latticePoint_cellIndex_le {G : EuclideanSpace ℝ d → E} {A r : ℝ}
     (hr : 0 ≤ r) (hA : ∀ ξ, ‖G ξ‖ ≤ A * (1 + ‖ξ‖) ^ (-r)) {ε ε₀ : ℝ} (hε : 0 < ε)
     (hεε₀ : ε ≤ ε₀) (ξ : EuclideanSpace ℝ d) :
@@ -107,8 +114,8 @@ private theorem norm_comp_smul_latticePoint_cellIndex_le {G : EuclideanSpace ℝ
           Real.rpow_neg (x := 1 + c) (by positivity), inv_inv]
         ring
 
-/-- The samples `G (ε n)` at the points of a dilated integer lattice are absolutely summable when
-`‖G ξ‖ ≤ A (1 + ‖ξ‖) ^ (-r)` for some `r` larger than the dimension. -/
+/-- The samples $`G(\varepsilon n)` at the points of a dilated integer lattice are absolutely
+summable when $`\|G \xi\| \le A (1 + \|\xi\|)^{-r}` for some {lean}`r` larger than the dimension. -/
 theorem summable_norm_comp_smul_latticePoint {G : EuclideanSpace ℝ d → E} {A r : ℝ}
     (hr : (Fintype.card d : ℝ) < r) (hA : ∀ ξ, ‖G ξ‖ ≤ A * (1 + ‖ξ‖) ^ (-r)) {ε : ℝ}
     (hε : 0 < ε) : Summable fun n : d → ℤ ↦ ‖G (ε • latticePoint n)‖ := by
@@ -134,7 +141,7 @@ theorem summable_norm_comp_smul_latticePoint {G : EuclideanSpace ℝ d → E} {A
 
 variable [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- The integral of the step function sampling `G` at the cell corners is the Riemann sum. -/
+/-- The integral of the step function sampling {lean}`G` at the cell corners is the Riemann sum. -/
 private theorem integral_comp_smul_latticePoint_cellIndex {G : EuclideanSpace ℝ d → E} {A r : ℝ}
     (hr : (Fintype.card d : ℝ) < r) (hA : ∀ ξ, ‖G ξ‖ ≤ A * (1 + ‖ξ‖) ^ (-r)) {ε : ℝ}
     (hε : 0 < ε) :
@@ -157,10 +164,10 @@ private theorem integral_comp_smul_latticePoint_cellIndex {G : EuclideanSpace �
   rw [measureReal_def, Measure.map_apply (measurable_cellIndex ε) (measurableSet_singleton _),
     volume_cellIndex_preimage hε, ENNReal.toReal_pow, ENNReal.toReal_ofReal hε.le]
 
-/-- **Convergence of lattice Riemann sums.** Let `G` be continuous almost everywhere on
-`EuclideanSpace ℝ d`, with `‖G ξ‖ ≤ A (1 + ‖ξ‖) ^ (-r)` for some `r` larger than the dimension.
-Then the Riemann sums `εᵈ ∑ₙ G (ε n)` over the dilated integer lattice converge to `∫ G` as the
-mesh `ε` tends to `0`. -/
+/-- *Convergence of lattice Riemann sums.* Let {lean}`G` be continuous almost everywhere on
+{lean}`EuclideanSpace ℝ d`, with $`\|G \xi\| \le A (1 + \|\xi\|)^{-r}` for some {lean}`r` larger
+than the dimension. Then the Riemann sums $`\varepsilon^d \sum_n G(\varepsilon n)` over the dilated
+integer lattice converge to $`\int G` as the mesh $`\varepsilon` tends to $`0`. -/
 theorem tendsto_pow_smul_tsum_comp_smul_latticePoint {G : EuclideanSpace ℝ d → E} {A r : ℝ}
     (hG : ∀ᵐ ξ, ContinuousAt G ξ) (hr : (Fintype.card d : ℝ) < r)
     (hA : ∀ ξ, ‖G ξ‖ ≤ A * (1 + ‖ξ‖) ^ (-r)) :

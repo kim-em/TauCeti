@@ -8,29 +8,33 @@ module
 public import Mathlib.Dynamics.Ergodic.Action.Basic
 public import Mathlib.MeasureTheory.Group.Pointwise
 public import Mathlib.Order.Filter.CountableInter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable group actions: almost invariant events versus invariant events
 
-Mathlib's `ErgodicSMul` is phrased with **almost** invariant events: an action is ergodic when
-every measurable `s` with `(g • ·) ⁻¹' s =ᵐ[μ] s` for all `g` is null or conull.  Concrete
-σ-algebras of invariant events — the invariant σ-algebra of a map, or the exchangeable σ-algebra
-of path space — instead collect the **exactly** invariant events, those with
-`(g • ·) ⁻¹' s = s`.
+Mathlib's {name}`ErgodicSMul` is phrased with *almost* invariant events: an action is ergodic when
+every measurable $`s` with $`(g \cdot -)^{-1}(s) =_{\mu\text{-a.e.}} s` for all $`g` is null or
+conull. Concrete σ-algebras of invariant events — the invariant σ-algebra of a map, or the
+exchangeable σ-algebra of path space — instead collect the *exactly* invariant events, those with
+$`(g \cdot -)^{-1}(s) = s`.
 
-For a **countable** group the two formulations agree up to null sets: the saturation
-`⋃ g, g • s` is exactly invariant and, being a countable union of sets each almost equal to `s`,
-almost equal to `s`.  This file records that saturation
-(`exists_smul_invariant_ae_eq`) and the resulting characterization
-(`ergodicSMul_iff_forall_smul_invariant`): to prove a countable action ergodic it suffices to
-handle exactly invariant events.
+For a *countable* group the two formulations agree up to null sets: the saturation
+$`\bigcup g, g \cdot s` is exactly invariant and, being a countable union of sets each almost equal
+to $`s`, almost equal to $`s`. This file records that saturation
+({forward (full := TauCeti.MeasureTheory.exists_smul_invariant_ae_eq)}`exists_smul_invariant_ae_eq`)
+and the resulting characterization
+({forward (full := TauCeti.MeasureTheory.ergodicSMul_iff_forall_smul_invariant)}`ergodicSMul_iff_forall_smul_invariant`):
+to prove a countable action ergodic it suffices to handle exactly invariant events.
 
 Countability is essential and is not a technical convenience: the saturation of an almost
 invariant set by an uncountable group need not be measurable, let alone almost equal to the
 original set.
 
-No measure invariance is needed for the saturation itself; `SMulInvariantMeasure` enters only
-because `ErgodicSMul` extends it.
+No measure invariance is needed for the saturation itself;
+{name}`MeasureTheory.SMulInvariantMeasure` enters only because {name}`ErgodicSMul` extends it.
 -/
 
 public section
@@ -46,10 +50,10 @@ namespace MeasureTheory
 variable {G X : Type*} [Group G] [Countable G] [MeasurableSpace X] [MulAction G X]
   [MeasurableConstSMul G X] {μ : Measure X}
 
-/-- **An almost invariant event of a countable group action is almost equal to an exactly
-invariant one.**  The witness is the saturation `⋃ g, g • s`.
+/-- *An almost invariant event of a countable group action is almost equal to an exactly
+invariant one.*  The witness is the saturation $`\bigcup g, g \cdot s`.
 
-No invariance hypothesis on `μ` is needed. -/
+No invariance hypothesis on {lean}`μ` is needed. -/
 theorem exists_smul_invariant_ae_eq {s : Set X} (hs : MeasurableSet s)
     (hinv : ∀ g : G, (fun x => g • x) ⁻¹' s =ᵐ[μ] s) :
     ∃ t : Set X, MeasurableSet t ∧ (∀ g : G, (fun x => g • x) ⁻¹' t = t) ∧ t =ᵐ[μ] s := by
@@ -59,7 +63,7 @@ theorem exists_smul_invariant_ae_eq {s : Set X} (hs : MeasurableSet s)
   · refine (EventuallyEqSet.countable_iUnion fun g : G => ?_).trans (iUnion_const s).eventuallyEqSet
     simpa only [preimage_smul, inv_inv] using hinv g⁻¹
 
-/-- **Ergodicity of a countable group action can be tested on exactly invariant events**: for an
+/-- *Ergodicity of a countable group action can be tested on exactly invariant events*: for an
 invariant measure, the action is ergodic if and only if every measurable, exactly invariant event
 is null or conull.
 

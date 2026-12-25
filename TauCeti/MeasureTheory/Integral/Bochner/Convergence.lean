@@ -8,63 +8,72 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence estimates for Bochner integrals
 
-## `L¹` convergence
+## $`L^1` convergence
 
-`L¹` convergence is often produced in the Bochner form `∫ ω, ‖f i ω - g ω‖ ∂μ → 0` but consumed
-in the seminorm form `eLpNorm (f i - g) 1 μ → 0` (for instance by
-`MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm`).
+$`L^1` convergence is often produced in the Bochner form
+$`\int \|f(i, \omega) - g(\omega)\| \, d\mu \to 0` but consumed in the seminorm form
+$`\operatorname{eLpNorm}(f(i) - g, 1, \mu) \to 0` (for instance by
+{name}`MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm`).
 
-* `tendsto_eLpNorm_one_of_tendsto_integral_norm_sub` converts the former into the latter.
-* `tendsto_lintegral_enorm_of_tendsto_integral_norm` converts the vanishing of the
-  integrals of `‖f j‖` over sets `B j`, for `f j` eventually integrable on `B j`, into that
-  of the lower Lebesgue integrals of `‖f j‖ₑ`.
+* {forward (full := TauCeti.MeasureTheory.tendsto_eLpNorm_one_of_tendsto_integral_norm_sub)}`tendsto_eLpNorm_one_of_tendsto_integral_norm_sub`
+  converts the former into the latter.
+* {forward (full := TauCeti.MeasureTheory.tendsto_lintegral_enorm_of_tendsto_integral_norm)}`tendsto_lintegral_enorm_of_tendsto_integral_norm`
+  converts the vanishing of the integrals of $`\|f j\|` over sets $`B(j)`, for $`f(j)` eventually
+  integrable on $`B(j)`, into that of the lower Lebesgue integrals of $`\|f(j)\|_e`.
 
-The conversion is `MeasureTheory.ofReal_integral_norm_eq_lintegral_eNorm`, whose home is
-`Mathlib.MeasureTheory.Integral.Bochner.Basic`, plus continuity of `ENNReal.ofReal` at `0`.
+The conversion is {name}`MeasureTheory.ofReal_integral_norm_eq_lintegral_eNorm`, whose home is
+{module}`Mathlib.MeasureTheory.Integral.Bochner.Basic`, plus continuity of {name}`ENNReal.ofReal` at
+$`0`.
 
-* `tendsto_integral_smul_of_tendsto_lintegral_enorm_sub` turns `L¹(s)` convergence into
-  convergence of integrals against an almost everywhere bounded scalar multiplier vanishing
-  almost everywhere outside `s`.
-* `TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub`: uniform convergence on a set of finite
-  measure sends the lower integrals `∫⁻_s ‖f i - g‖ₑ` to `0`, which is `L¹` convergence on that set
-  when the differences are almost everywhere strongly measurable.
-* `TendstoUniformlyOn.tendsto_setIntegral_norm_sub_of_ae_eq_of_notMem`: if moreover `s` is
-  measurable and eventually `f i = g` almost everywhere on `t i` off `s`, then
-  `∫_{t i} ‖f i - g‖ → 0`, for sets `t i` which may vary with `i`, as when the domain of
+* {forward (full := TauCeti.MeasureTheory.tendsto_integral_smul_of_tendsto_lintegral_enorm_sub)}`tendsto_integral_smul_of_tendsto_lintegral_enorm_sub`
+  turns $`L^1(s)` convergence into convergence of integrals against an almost everywhere bounded
+  scalar multiplier vanishing almost everywhere outside $`s`.
+* {forward}`TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub`: uniform convergence on a set of
+  finite measure sends the lower integrals $`\int^-_s \|f(i) - g\|_e` to $`0`, which is $`L^1`
+  convergence on that set when the differences are almost everywhere strongly measurable.
+* {forward}`TendstoUniformlyOn.tendsto_setIntegral_norm_sub_of_ae_eq_of_notMem`: if moreover $`s` is
+  measurable and eventually $`f(i) = g` almost everywhere on $`t(i)` off $`s`, then
+  $`\int_{t i} \|f i - g\| \to 0`, for sets $`t(i)` which may vary with $`i`, as when the domain of
   integration is rescaled with the index.
-* `TendstoUniformly.tendsto_integral_smul_of_integrable`: integrals against a fixed integrable
-  weight `w` converge along any filter when scalar multipliers, in a space acting boundedly on the
-  codomain of `w`, converge uniformly to `f`, with `f • w` integrable and the products `fs i • w`
-  eventually almost everywhere strongly measurable.
-* `tendsto_integral_smul_of_tendstoUniformlyOn`: integrals against a compactly supported weight,
-  continuous on its support, pass to limits of maps, eventually continuous on the support of the
-  weight, that converge uniformly on that support.
-* `TendstoUniformlyOn.tendsto_setIntegral_of_continuousOn`: integrals over a compact measurable
-  set pass to uniform limits of maps eventually continuous on that set.
-* `norm_integral_smul_sub_integral_smul_le` and `norm_integral_smul_sub_le` bound the change of
-  such an integral when the weight is perturbed uniformly on a finite-measure or compact set.
+* {forward}`TendstoUniformly.tendsto_integral_smul_of_integrable`: integrals against a fixed
+  integrable weight $`w` converge along any filter when scalar multipliers, in a space acting
+  boundedly on the codomain of $`w`, converge uniformly to $`f`, with $`f \cdot w` integrable and
+  the products $`fs i \cdot w` eventually almost everywhere strongly measurable.
+* {forward (full := TauCeti.MeasureTheory.tendsto_integral_smul_of_tendstoUniformlyOn)}`tendsto_integral_smul_of_tendstoUniformlyOn`:
+  integrals against a compactly supported weight, continuous on its support, pass to limits of maps,
+  eventually continuous on the support of the weight, that converge uniformly on that support.
+* {forward}`TendstoUniformlyOn.tendsto_setIntegral_of_continuousOn`: integrals over a compact
+  measurable set pass to uniform limits of maps eventually continuous on that set.
+* {forward (full := TauCeti.MeasureTheory.norm_integral_smul_sub_integral_smul_le)}`norm_integral_smul_sub_integral_smul_le`
+  and {forward (full := TauCeti.MeasureTheory.norm_integral_smul_sub_le)}`norm_integral_smul_sub_le`
+  bound the change of such an integral when the weight is perturbed uniformly on a finite-measure or
+  compact set.
 
 ## Integrals against measures of small mass
 
-* `tendsto_integral_of_tendsto_measureReal_univ`: integrals of functions eventually bounded by a
-  common constant on a set `s` against finite measures carried by `s`, with total mass tending
-  to zero, tend to zero.
-* `tendsto_integral_of_tendsto_measureReal_univ_of_tendstoUniformlyOn`: the same for functions
-  converging uniformly on a compact set `K` to a function continuous on `K`, against measures
-  carried by `K`.
+* {forward (full := TauCeti.MeasureTheory.tendsto_integral_of_tendsto_measureReal_univ)}`tendsto_integral_of_tendsto_measureReal_univ`:
+  integrals of functions eventually bounded by a common constant on a set $`s` against finite
+  measures carried by $`s`, with total mass tending to zero, tend to zero.
+* {forward (full := TauCeti.MeasureTheory.tendsto_integral_of_tendsto_measureReal_univ_of_tendstoUniformlyOn)}`tendsto_integral_of_tendsto_measureReal_univ_of_tendstoUniformlyOn`:
+  the same for functions converging uniformly on a compact set $`K` to a function continuous on
+  $`K`, against measures carried by $`K`.
 
 ## Bounded convergence on a set of finite measure
 
-A function bounded by a constant `c` and vanishing outside a set `S` of finite measure is
-dominated by the integrable function equal to `c` on `S`, so dominated convergence applies with the
-constant bound alone.
+A function bounded by a constant $`c` and vanishing outside a set $`S` of finite measure is
+dominated by the integrable function equal to $`c` on $`S`, so dominated convergence applies with
+the constant bound alone.
 
-* `tendsto_integral_of_norm_le_of_support_subset`: bounded convergence for functions that are
-  uniformly bounded and vanish outside a fixed set of finite measure.
+* {forward (full := TauCeti.MeasureTheory.tendsto_integral_of_norm_le_of_support_subset)}`tendsto_integral_of_norm_le_of_support_subset`:
+  bounded convergence for functions that are uniformly bounded and vanish outside a fixed set of
+  finite measure.
 -/
 
 public section
@@ -74,8 +83,9 @@ open scoped ENNReal NNReal Function Topology
 
 namespace TauCeti.MeasureTheory
 
-/-- **`L¹` convergence in Bochner form is `eLpNorm _ 1` convergence.** If `∫ ‖f i - g‖ → 0` along
-`l` and the differences `f i - g` are eventually integrable, then `eLpNorm (f i - g) 1 μ → 0`. -/
+/-- *$`L^1` convergence in Bochner form is $`\operatorname{eLpNorm}(\cdot, 1)` convergence.* If
+$`\int \|f(i) - g\| \to 0` along {lean}`l` and the differences $`f(i) - g` are eventually
+integrable, then $`\operatorname{eLpNorm}(f(i) - g, 1, \mu) \to 0`. -/
 theorem tendsto_eLpNorm_one_of_tendsto_integral_norm_sub {Ω E ι : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] {μ : Measure Ω} {l : Filter ι} {f : ι → Ω → E} {g : Ω → E}
     (hf : ∀ᶠ i in l, Integrable (f i - g) μ)
@@ -88,8 +98,9 @@ theorem tendsto_eLpNorm_one_of_tendsto_integral_norm_sub {Ω E ι : Type*} [Meas
     ← ofReal_integral_norm_eq_lintegral_eNorm hi]
   simp only [Function.comp_apply, Pi.sub_apply]
 
-/-- If the integrals of `‖f j‖` over the sets `B j` tend to zero, and `f j` is eventually
-integrable on `B j`, then the lower Lebesgue integrals of `‖f j‖ₑ` over `B j` tend to zero. -/
+/-- If the integrals of $`\|f j\|` over the sets $`B(j)` tend to zero, and $`f(j)` is eventually
+integrable on $`B(j)`, then the lower Lebesgue integrals of $`\|f(j)\|_e` over $`B(j)` tend to zero.
+-/
 theorem tendsto_lintegral_enorm_of_tendsto_integral_norm {α E ι : Type*} {m : MeasurableSpace α}
     [NormedAddCommGroup E] {μ : Measure α} {l : Filter ι} {f : ι → α → E} {B : ι → Set α}
     (hf : ∀ᶠ j in l, IntegrableOn (f j) (B j) μ)
@@ -100,8 +111,8 @@ theorem tendsto_lintegral_enorm_of_tendsto_integral_norm {α E ι : Type*} {m : 
     exact ofReal_integral_norm_eq_lintegral_eNorm hj
   · rw [ENNReal.ofReal_zero]
 
-/-- Integrals against measures `ν i` carried by a set `s`, whose masses tend to zero, of functions
-eventually bounded on `s` by a common constant tend to zero. -/
+/-- Integrals against measures $`\nu i` carried by a set {lean}`s`, whose masses tend to zero, of
+functions eventually bounded on {lean}`s` by a common constant tend to zero. -/
 theorem tendsto_integral_of_tendsto_measureReal_univ {α G ι : Type*} [MeasurableSpace α]
     [NormedAddCommGroup G] [NormedSpace ℝ G] {L : Filter ι} {s : Set α} {ν : ι → Measure α}
     [∀ i, IsFiniteMeasure (ν i)] (hνs : ∀ i, ν i sᶜ = 0)
@@ -113,8 +124,9 @@ theorem tendsto_integral_of_tendsto_measureReal_univ {α G ι : Type*} [Measurab
   have hνae : ∀ᵐ w ∂ν i, w ∈ s := mem_ae_iff.2 (hνs i)
   exact norm_integral_le_of_norm_le_const (hνae.mono hi)
 
-/-- Integrals of functions converging uniformly on a compact set `K` to a function continuous on
-`K`, against measures carried by `K` with total mass tending to zero, tend to zero. -/
+/-- Integrals of functions converging uniformly on a compact set {lean}`K` to a function continuous
+on {lean}`K`, against measures carried by {lean}`K` with total mass tending to zero, tend to zero.
+-/
 theorem tendsto_integral_of_tendsto_measureReal_univ_of_tendstoUniformlyOn {E G ι : Type*}
     [TopologicalSpace E] [MeasurableSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G]
     {L : Filter ι} {K : Set E} (hK : IsCompact K)
@@ -129,11 +141,10 @@ theorem tendsto_integral_of_tendsto_measureReal_univ_of_tendstoUniformlyOn {E G 
   rw [dist_comm, dist_eq_norm] at h1
   linarith [norm_le_norm_add_norm_sub' (f i w) (g w), hCg w hw]
 
-/-- If `a i → b` in `L¹(s)`, then the integrals `∫ x, c x • a i x ∂μ` converge to
-`∫ x, c x • b x ∂μ` for an almost everywhere bounded scalar multiplier `c` vanishing
-almost everywhere outside `s`.
-The approximating pairings need only be eventually integrable, and the limiting pairing
-needs only to be almost everywhere strongly measurable. -/
+/-- If $`a i \to b` in $`L^1(s)`, then the integrals $`\int c(x) \bullet a(i, x) \, d\mu` converge
+to {lean}`∫ x, c x • b x ∂μ` for an almost everywhere bounded scalar multiplier {lean}`c` vanishing
+almost everywhere outside {lean}`s`. The approximating pairings need only be eventually integrable,
+and the limiting pairing needs only to be almost everywhere strongly measurable. -/
 theorem tendsto_integral_smul_of_tendsto_lintegral_enorm_sub {α 𝕜 F ι : Type*}
     [MeasurableSpace α] [SeminormedRing 𝕜] [NormedAddCommGroup F]
     [NormedSpace ℝ F] [Module 𝕜 F] [IsBoundedSMul 𝕜 F] {μ : Measure α} {s : Set α} {l : Filter ι}
@@ -166,11 +177,11 @@ theorem tendsto_integral_smul_of_tendsto_lintegral_enorm_sub {α 𝕜 F ι : Typ
     _ = ENNReal.ofReal K * ∫⁻ x in s, ‖a i x - b x‖ₑ ∂μ :=
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
-/-- **Uniform convergence on a set of finite measure sends the lower integrals of the differences
-to `0`.** If `f i → g` uniformly on a set `s` with `μ s ≠ ∞`, then
-`∫⁻ x in s, ‖f i x - g x‖ₑ ∂μ → 0`. This is `L¹` convergence on `s` when the differences
-`f i - g` are almost everywhere strongly measurable; neither the set nor the functions need be
-measurable. -/
+/-- *Uniform convergence on a set of finite measure sends the lower integrals of the differences to
+$`0`.* If $`f i \to g` uniformly on a set {lean}`s` with {lean}`μ s ≠ ∞`, then
+$`\int^-_{x \in s} \|f(i, x) - g(x)\|_e \, d\mu \to 0`. This is $`L^1` convergence on {lean}`s` when
+the differences $`f(i) - g` are almost everywhere strongly measurable; neither the set nor the
+functions need be measurable. -/
 theorem _root_.TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub {α E ι : Type*}
     [MeasurableSpace α] [SeminormedAddCommGroup E] {μ : Measure α} {s : Set α} {l : Filter ι}
     {f : ι → α → E} {g : α → E} (h : TendstoUniformlyOn f g l s) (hμs : μ s ≠ ∞) :
@@ -185,10 +196,10 @@ theorem _root_.TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub {α E ι : Type
     _ = η * μ s := setLIntegral_const _ _
     _ ≤ ε := hηε.le
 
-/-- **`L¹` convergence from uniform convergence on a set carrying the differences.** If `f i → g`
-uniformly on a measurable set `K` of finite measure and eventually `f i = g` almost everywhere on
-`s i` off `K`, then `∫_{s i} ‖f i - g‖ → 0`, for sets `s i` which may vary with `i`, as when the
-domain of integration is rescaled with the index. -/
+/-- *$`L^1` convergence from uniform convergence on a set carrying the differences.* If $`f i \to g`
+uniformly on a measurable set {lean}`K` of finite measure and eventually $`f(i) = g` almost
+everywhere on $`s(i)` off {lean}`K`, then $`\int_{s i} \|f i - g\| \to 0`, for sets $`s(i)` which
+may vary with $`i`, as when the domain of integration is rescaled with the index. -/
 theorem _root_.TendstoUniformlyOn.tendsto_setIntegral_norm_sub_of_ae_eq_of_notMem {X F ι : Type*}
     [MeasurableSpace X] [NormedAddCommGroup F] {μ : Measure X} {l : Filter ι} {f : ι → X → F}
     {g : X → F} {K : Set X} (h : TendstoUniformlyOn f g l K) (hK : MeasurableSet K)
@@ -215,11 +226,11 @@ theorem _root_.TendstoUniformlyOn.tendsto_setIntegral_norm_sub_of_ae_eq_of_notMe
         rw [← lintegral_indicator hK]
         exact setLIntegral_le_lintegral _ _
 
-/-- **Integrals against a compactly supported weight pass to uniform limits.** Let `a` be a
-weight, with values in a normed ring acting boundedly on `F`, with compact support that is
-continuous on its support (it may jump at the boundary of the support). If maps `f i`, eventually
-continuous on the support of `a`, converge to a map `g` uniformly on the support of `a`, then
-`∫ x, a x • f i x ∂μ → ∫ x, a x • g x ∂μ`. -/
+/-- *Integrals against a compactly supported weight pass to uniform limits.* Let {lean}`a` be a
+weight, with values in a normed ring acting boundedly on {lean}`F`, with compact support that is
+continuous on its support (it may jump at the boundary of the support). If maps $`f(i)`, eventually
+continuous on the support of {lean}`a`, converge to a map {lean}`g` uniformly on the support of
+{lean}`a`, then $`\int a(x) \bullet f(i, x) \, d\mu \to \int a(x) \bullet g(x) \, d\mu`. -/
 theorem tendsto_integral_smul_of_tendstoUniformlyOn {X 𝕜 F ι : Type*} [TopologicalSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] [NormedRing 𝕜] [NormedAddCommGroup F]
     [NormedSpace ℝ F] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
@@ -246,11 +257,11 @@ theorem tendsto_integral_smul_of_tendstoUniformlyOn {X 𝕜 F ι : Type*} [Topol
     (hf.mono fun i hi ↦ hint hi) (hint (hlim.continuousOn hf.frequently)).aestronglyMeasurable
     (hlim.tendsto_setLIntegral_enorm_sub hac.measure_lt_top.ne)
 
-/-- **Set integrals of uniformly convergent continuous functions converge.** If maps `f i`,
-eventually continuous on a compact measurable set `s`, converge uniformly on `s` to `g`, then their
-integrals over `s` converge to the integral of `g` over `s`, for any measure finite on compact
-sets. This is the set-integral analogue of Mathlib's
-`TendstoUniformlyOn.tendsto_intervalIntegral_of_continuousOn`. -/
+/-- *Set integrals of uniformly convergent continuous functions converge.* If maps $`f(i)`,
+eventually continuous on a compact measurable set {lean}`s`, converge uniformly on {lean}`s` to
+{lean}`g`, then their integrals over {lean}`s` converge to the integral of {lean}`g` over {lean}`s`,
+for any measure finite on compact sets. This is the set-integral analogue of Mathlib's
+{name}`TendstoUniformlyOn.tendsto_intervalIntegral_of_continuousOn`. -/
 theorem _root_.TendstoUniformlyOn.tendsto_setIntegral_of_continuousOn {X F ι : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {μ : Measure X} [IsFiniteMeasureOnCompacts μ] {l : Filter ι}
@@ -264,10 +275,10 @@ theorem _root_.TendstoUniformlyOn.tendsto_setIntegral_of_continuousOn {X F ι : 
     (hf.mono fun i hi ↦ hi.integrableOn_compact' hs hs')
     (hlim.tendsto_setLIntegral_enorm_sub hs.measure_lt_top.ne)
 
-/-- If functions `fᵢ` with values in a space `𝕜` acting boundedly on the codomain `G` of `w`
-converge uniformly to `f` along any filter, then `∫ fᵢ w → ∫ f w` for every integrable `w` such
-that `f w` is integrable and `fun x => fᵢ x • w x` is eventually almost everywhere strongly
-measurable along the filter. -/
+/-- If functions $`f_i` with values in a space {lean}`𝕜` acting boundedly on the codomain {lean}`G`
+of {lean}`w` converge uniformly to {lean}`f` along any filter, then $`\int f_i w \to \int f w` for
+every integrable {lean}`w` such that $`f w` is integrable and $`x \mapsto f_i(x) \bullet w(x)` is
+eventually almost everywhere strongly measurable along the filter. -/
 theorem _root_.TendstoUniformly.tendsto_integral_smul_of_integrable {α ι 𝕜 G : Type*}
     [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [PseudoMetricSpace 𝕜] [Zero 𝕜] [SMul 𝕜 G] [IsBoundedSMul 𝕜 G] {l : Filter ι}
@@ -298,10 +309,11 @@ theorem _root_.TendstoUniformly.tendsto_integral_smul_of_integrable {α ι 𝕜 
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
         nlinarith
 
-/-- **Perturbing the weight of an integral.** Replacing the weight `a` by `b`, with values in a
-normed ring acting boundedly on `F`, where the two agree off a set `K` of finite measure,
-`‖b - a‖ ≤ η` on `K`, and `h` is bounded by `B` on `K`, changes the integral against `h` by at
-most `η B μ(K)`. All pointwise hypotheses hold almost everywhere. -/
+/-- *Perturbing the weight of an integral.* Replacing the weight {lean}`a` by {lean}`b`, with values
+in a normed ring acting boundedly on {lean}`F`, where the two agree off a set {lean}`K` of finite
+measure, $`\|b - a\| \le \eta` on {lean}`K`, and {lean}`h` is bounded by {lean}`B` on {lean}`K`,
+changes the integral against {lean}`h` by at most $`\eta B \mu(K)`. All pointwise hypotheses hold
+almost everywhere. -/
 theorem norm_integral_smul_sub_integral_smul_le {X 𝕜 F : Type*} [MeasurableSpace X]
     [SeminormedRing 𝕜] [NormedAddCommGroup F] [NormedSpace ℝ F] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
     {μ : Measure X} {K : Set X} (hK : μ K < ∞)
@@ -317,8 +329,8 @@ theorem norm_integral_smul_sub_integral_smul_le {X 𝕜 F : Type*} [MeasurableSp
   exact (norm_smul_le _ _).trans (mul_le_mul ((norm_sub_rev _ _).trans_le (hx hxK)) (hxB hxK)
     (norm_nonneg _) ((norm_nonneg _).trans (hx hxK)))
 
-/-- Uniformly close multipliers continuous on their topological supports inside a compact set `K`
-have close Bochner integrals against a map integrable on `K`. -/
+/-- Uniformly close multipliers continuous on their topological supports inside a compact set
+{lean}`K` have close Bochner integrals against a map integrable on {lean}`K`. -/
 theorem norm_integral_smul_sub_le {X 𝕜 F : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] [NormedRing 𝕜] [NormedAddCommGroup F] [Module 𝕜 F]
     [IsBoundedSMul 𝕜 F] [NormedSpace ℝ F] {μ : Measure X} {w : X → F} {K : Set X}
@@ -352,9 +364,9 @@ open Function
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {S : Set X} {c : ℝ}
 
-/-- **Bounded convergence on a set of finite measure.** If functions `F i`, uniformly bounded by
-`c` and vanishing outside a set `S` of finite measure, converge almost everywhere to `f`, then
-their integrals converge to that of `f`. -/
+/-- *Bounded convergence on a set of finite measure.* If functions $`F(i)`, uniformly bounded by
+{lean}`c` and vanishing outside a set {lean}`S` of finite measure, converge almost everywhere to
+{lean}`f`, then their integrals converge to that of {lean}`f`. -/
 theorem tendsto_integral_of_norm_le_of_support_subset {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {F : ι → X → E}
     {f : X → E} (hF : ∀ i, AEStronglyMeasurable (F i) μ) (hμS : μ S < ∞)

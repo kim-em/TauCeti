@@ -12,43 +12,48 @@ import Mathlib.MeasureTheory.Integral.CircleAverage
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle integrals: linear maps, the angle interval and the radius
 
 This file records that continuous linear maps commute with Mathlib's circle integrals
-`∮ z in C(c, R), f z`, the circle-integral analogue of
-`ContinuousLinearMap.intervalIntegral_comp_comm`. It also writes a circle integral over the angle
-interval `[-π, π]` instead of `[0, 2π]`, and shows that for `f` continuous on a closed disc the
-circle integrals over the concentric circles depend continuously on the radius up to the
-boundary circle. By periodicity of `circleMap` a circle integral may also be computed over
-any parameter interval `[a, a + 2π]`.
+$`\oint_{C(c, R)} f(z)\,dz`, the circle-integral analogue of
+{name}`ContinuousLinearMap.intervalIntegral_comp_comm`. It also writes a circle integral over the
+angle interval $`[-\pi, \pi]` instead of $`[0, 2\pi]`, and shows that for $`f` continuous on a
+closed disc the circle integrals over the concentric circles depend continuously on the radius up to
+the boundary circle. By periodicity of {name}`circleMap` a circle integral may also be computed over
+any parameter interval $`[a, a + 2\pi]`.
 
 ## Main results
 
-* `ContinuousLinearMap.circleIntegral_comp_comm`: continuous linear maps commute with circle
-  integrals.
-* `circleIntegral.integral_zero`: the circle integral of the zero function is `0`.
-* `circleIntegral.integral_of_not_completeSpace`: in an incomplete codomain every circle integral
-  is `0`.
-* `TauCeti.circleIntegral_eq_intervalIntegral_add_two_pi`: a circle integral may be computed over
-  any parameter interval of length `2π`.
-* `TauCeti.integral_neg_pi_pi_eq_circleIntegral`: a circle integral as an integral over
-  `[-π, π]`.
-* `TauCeti.intervalIntegral_circleMap_sub_mul`: the integral over `t ∈ [0, 1]` around a circle run
-  through clockwise at the speed `2π` is the integral over the angles `[-π, π]` divided by `2π`.
-* `ContinuousOn.continuousOn_circleIntegral`: for `f` continuous on the closed disc
-  `|z - c| ≤ R`, the map `r ↦ ∮ z in C(c, r), f z` is continuous on `[-R, R]`.
-* `TauCeti.norm_circleIntegral_sub_inv_smul_sub_le` and
-  `TauCeti.norm_circleIntegral_sub_inv_smul_sub_le_sSup`: quantitative bounds on
-  `‖(∮ z in C(c, R), (z - c)⁻¹ • f z) - (2 * π * I) • y‖` in terms of `‖f z - y‖` on the circle.
-* `Filter.Tendsto.tendsto_circleIntegral_sub_inv_smul_nhdsNE`,
-  `ContinuousAt.tendsto_circleIntegral_sub_inv_smul_nhdsNE`, and
-  `ContinuousOn.tendsto_circleIntegral_sub_inv_smul_nhdsNE`: for maps into a complete space, as
-  `R → 0` with `R ≠ 0`, `∮ z in C(c, R), (z - c)⁻¹ • f z` tends to `(2 * π * I) • y` from a
-  punctured limit `f z → y` along `𝓝[≠] c` (or continuity at `c`) together with eventual
-  circle-integrability on small positive circles (automatic for `ContinuousOn` on a neighborhood
-  of `c`).
+* {forward}`ContinuousLinearMap.circleIntegral_comp_comm`: continuous linear maps commute with
+  circle integrals.
+* {forward}`circleIntegral.integral_zero`: the circle integral of the zero function is $`0`.
+* {forward}`circleIntegral.integral_of_not_completeSpace`: in an incomplete codomain every circle
+  integral is $`0`.
+* {forward}`TauCeti.circleIntegral_eq_intervalIntegral_add_two_pi`: a circle integral may be
+  computed over any parameter interval of length $`2\pi`.
+* {forward}`TauCeti.integral_neg_pi_pi_eq_circleIntegral`: a circle integral as an integral over
+  $`[-\pi, \pi]`.
+* {forward}`TauCeti.intervalIntegral_circleMap_sub_mul`: the integral over $`t \in [0, 1]` around a
+  circle run through clockwise at the speed $`2\pi` is the integral over the angles $`[-\pi, \pi]`
+  divided by $`2\pi`.
+* {forward}`ContinuousOn.continuousOn_circleIntegral`: for $`f` continuous on the closed disc
+  $`|z - c| \le R`, the map $`r \mapsto \oint_{C(c, r)} f(z)\,dz` is continuous on $`[-R, R]`.
+* {forward}`TauCeti.norm_circleIntegral_sub_inv_smul_sub_le` and
+  {forward}`TauCeti.norm_circleIntegral_sub_inv_smul_sub_le_sSup`: quantitative bounds on
+  $`\left\|\oint_{C(c, R)} (z - c)^{-1} \cdot f(z)\,dz - (2 \cdot \pi \cdot I) \cdot y\right\|` in
+  terms of $`\|f z - y\|` on the circle.
+* {forward}`Filter.Tendsto.tendsto_circleIntegral_sub_inv_smul_nhdsNE`,
+  {forward}`ContinuousAt.tendsto_circleIntegral_sub_inv_smul_nhdsNE`, and
+  {forward}`ContinuousOn.tendsto_circleIntegral_sub_inv_smul_nhdsNE`: for maps into a complete
+  space, as $`R \to 0` with $`R \ne 0`, $`\oint_{C(c, R)} (z - c)^{-1} \cdot f(z)\,dz` tends to
+  $`(2 \cdot \pi \cdot I) \cdot y` from a punctured limit $`f z \to y` along $`\mathcal{N}[\ne] c`
+  (or continuity at $`c`) together with eventual circle-integrability on small positive circles
+  (automatic for {name}`ContinuousOn` on a neighborhood of $`c`).
 -/
 
 public section
@@ -63,12 +68,12 @@ theorem ContinuousLinearMap.circleIntegral_comp_comm [CompleteSpace E] [Complete
   rw [circleIntegral, circleIntegral, ← L.intervalIntegral_comp_comm hf.out]
   simp only [map_smul]
 
-/-- The circle integral of the zero function is `0`. -/
+/-- The circle integral of the zero function is $`0`. -/
 @[simp]
 theorem circleIntegral.integral_zero (c : ℂ) (R : ℝ) : ∮ _ in C(c, R), (0 : E) = 0 := by
   simp [circleIntegral]
 
-/-- In an incomplete codomain every circle integral is `0`. -/
+/-- In an incomplete codomain every circle integral is $`0`. -/
 theorem circleIntegral.integral_of_not_completeSpace (hE : ¬CompleteSpace E) (f : ℂ → E) (c : ℂ)
     (R : ℝ) : ∮ z in C(c, R), f z = 0 := by
   rw [circleIntegral, intervalIntegral.integral_of_not_completeSpace hE]
@@ -76,8 +81,8 @@ theorem circleIntegral.integral_of_not_completeSpace (hE : ¬CompleteSpace E) (f
 open Complex Filter Metric Set
 open scoped Real Topology
 
-/-- By periodicity of `circleMap`, a circle integral may be computed over any parameter interval
-`[a, a + 2π]` instead of `[0, 2π]`. -/
+/-- By periodicity of {name}`circleMap`, a circle integral may be computed over any parameter
+interval $`[a, a + 2\pi]` instead of $`[0, 2\pi]`. -/
 theorem TauCeti.circleIntegral_eq_intervalIntegral_add_two_pi (f : ℂ → E) (c : ℂ) (R a : ℝ) :
     (∮ z in C(c, R), f z) = ∫ θ in a..a + 2 * π, deriv (circleMap c R) θ • f (circleMap c R θ) := by
   have hper : Function.Periodic
@@ -85,15 +90,16 @@ theorem TauCeti.circleIntegral_eq_intervalIntegral_add_two_pi (f : ℂ → E) (c
     simp only [deriv_circleMap, periodic_circleMap 0 R θ, periodic_circleMap c R θ]
   simpa [circleIntegral] using hper.intervalIntegral_add_eq 0 a
 
-/-- A circle integral written over the angle interval `[-π, π]`. -/
+/-- A circle integral written over the angle interval $`[-\pi, \pi]`. -/
 theorem TauCeti.integral_neg_pi_pi_eq_circleIntegral (f : ℂ → E) (c : ℂ) (R : ℝ) :
     (∫ θ in -π..π, (circleMap 0 R θ * I) • f (circleMap c R θ)) = ∮ z in C(c, R), f z := by
   rw [TauCeti.circleIntegral_eq_intervalIntegral_add_two_pi f c R (-π),
     show -π + 2 * π = π by ring]
   simp only [deriv_circleMap]
 
-/-- Running clockwise around a circle at the speed `2π` from the angle `α`, the integral over the
-parameters `t ∈ [0, 1]` is the integral over the angles `[-π, π]` divided by `2π`. -/
+/-- Running clockwise around a circle at the speed $`2\pi` from the angle {lean}`α`, the integral
+over the parameters $`t \in [0, 1]` is the integral over the angles $`[-\pi, \pi]` divided by
+$`2\pi`. -/
 theorem TauCeti.intervalIntegral_circleMap_sub_mul {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (g : ℂ → G) (c : ℂ) (r α : ℝ) :
     ∫ t in (0 : ℝ)..1, g (circleMap c r (α - 2 * π * t)) =
@@ -106,10 +112,10 @@ theorem TauCeti.intervalIntegral_circleMap_sub_mul {G : Type*} [NormedAddCommGro
   have h := hper.intervalIntegral_add_eq (α - 2 * π) (-π)
   rwa [sub_add_cancel, show -π + 2 * π = π by ring] at h
 
-/-- For `f` continuous on the closed disc `|z - c| ≤ R`, the circle integrals
-`r ↦ ∮ z in C(c, r), f z` over the concentric circles are continuous in the radius on `[-R, R]`
-(a negative radius `r` parametrizes the circle of radius `|r|`), including at the boundary
-circles. -/
+/-- For {lean}`f` continuous on the closed disc $`|z - c| \le R`, the circle integrals
+$`r \mapsto \oint_{C(c, r)} f(z)\,dz` over the concentric circles are continuous in the radius on
+$`[-R, R]` (a negative radius $`r` parametrizes the circle of radius $`|r|`), including at the
+boundary circles. -/
 theorem ContinuousOn.continuousOn_circleIntegral {f : ℂ → E} {c : ℂ} {R : ℝ}
     (hf : ContinuousOn f (closedBall c R)) :
     ContinuousOn (fun r ↦ ∮ z in C(c, r), f z) (Icc (-R) R) := by
@@ -135,10 +141,10 @@ theorem ContinuousOn.continuousOn_circleIntegral {f : ℂ → E} {c : ℂ} {R : 
   refine hcont.continuousOn.congr fun r hr ↦ ?_
   simp [hρ, hr.1, hr.2]
 
-/-- **Oscillation bound for the Cauchy integral over a circle.** For `R ≠ 0`, if `f` is
-circle-integrable on `|z - c| = |R|` and `‖f z - y‖ ≤ M` on `sphere c |R|`, then
-`∮ z in C(c, R), (z - c)⁻¹ • f z` differs from `(2 * π * I) • y` by at most `2 * π * M`. No
-differentiability of `f` is assumed. -/
+/-- *Oscillation bound for the Cauchy integral over a circle.* For $`R \ne 0`, if {lean}`f` is
+circle-integrable on $`|z - c| = |R|` and $`\|f z - y\| \le M` on {lean}`sphere c |R|`, then
+{lean}`∮ z in C(c, R), (z - c)⁻¹ • f z` differs from $`(2 \cdot \pi \cdot I) \cdot y` by at most
+$`2 \cdot \pi \cdot M`. No differentiability of {lean}`f` is assumed. -/
 theorem TauCeti.norm_circleIntegral_sub_inv_smul_sub_le [CompleteSpace E] {f : ℂ → E} {c : ℂ}
     {y : E} {R M : ℝ} (hR : R ≠ 0) (hf : CircleIntegrable f c R)
     (hM : ∀ z ∈ sphere c |R|, ‖f z - y‖ ≤ M) :
@@ -154,10 +160,10 @@ theorem TauCeti.norm_circleIntegral_sub_inv_smul_sub_le [CompleteSpace E] {f : �
     (Real.norm_circleAverage_le_circleAverage_norm.trans ?_) (by positivity)
   exact Real.circleAverage_mono_on_of_le_circle (hf.sub hconst).norm hM
 
-/-- **Supremum oscillation bound for the Cauchy integral over a circle.** For `R ≠ 0`, if `f` is
-circle-integrable on `|z - c| = |R|` and `z ↦ ‖f z - y‖` is bounded above on `sphere c |R|`, then
-`‖(∮ z in C(c, R), (z - c)⁻¹ • f z) - (2 * π * I) • y‖` is bounded by `2 * π` times the supremum
-of `‖f z - y‖` over `sphere c |R|`. -/
+/-- *Supremum oscillation bound for the Cauchy integral over a circle.* For $`R \ne 0`, if {lean}`f`
+is circle-integrable on $`|z - c| = |R|` and $`z \mapsto \|f z - y\|` is bounded above on
+{lean}`sphere c |R|`, then {lean}`‖(∮ z in C(c, R), (z - c)⁻¹ • f z) - (2 * π * I) • y‖` is bounded
+by $`2 \cdot \pi` times the supremum of $`\|f z - y\|` over {lean}`sphere c |R|`. -/
 theorem TauCeti.norm_circleIntegral_sub_inv_smul_sub_le_sSup [CompleteSpace E] {f : ℂ → E}
     {c : ℂ} {y : E} {R : ℝ} (hR : R ≠ 0) (hf : CircleIntegrable f c R)
     (hbdd : BddAbove ((fun z ↦ ‖f z - y‖) '' sphere c |R|)) :
@@ -166,10 +172,11 @@ theorem TauCeti.norm_circleIntegral_sub_inv_smul_sub_le_sSup [CompleteSpace E] {
   TauCeti.norm_circleIntegral_sub_inv_smul_sub_le hR hf
     fun _ hz ↦ le_csSup hbdd (mem_image_of_mem _ hz)
 
-/-- **Small-circle limit of the Cauchy integral from a punctured limit.** If `f z → y` along the
-punctured neighborhood `𝓝[≠] c` and `f` is circle-integrable on small positive circles centered at
-`c`, then `∮ z in C(c, R), (z - c)⁻¹ • f z → (2 * π * I) • y` as `R → 0` with `R ≠ 0` (a negative
-radius `R` parametrizes the circle of radius `|R|`). -/
+/-- *Small-circle limit of the Cauchy integral from a punctured limit.* If $`f z \to y` along the
+punctured neighborhood $`\mathcal{N}[\ne] c` and {lean}`f` is circle-integrable on small positive
+circles centered at {lean}`c`, then
+$`\oint_{C(c, R)} (z - c)^{-1} \cdot f(z)\,dz \to (2 \cdot \pi \cdot I) \cdot y` as $`R \to 0` with
+$`R \ne 0` (a negative radius $`R` parametrizes the circle of radius $`|R|`). -/
 theorem Filter.Tendsto.tendsto_circleIntegral_sub_inv_smul_nhdsNE [CompleteSpace E] {f : ℂ → E}
     {c : ℂ} {y : E} (hf : Tendsto f (𝓝[≠] c) (𝓝 y))
     (hint : ∀ᶠ R in 𝓝[>] 0, CircleIntegrable f c R) :
@@ -200,18 +207,20 @@ theorem Filter.Tendsto.tendsto_circleIntegral_sub_inv_smul_nhdsNE [CompleteSpace
           ring
     _ < ε := half_lt_self hε
 
-/-- **Small-circle limit of the Cauchy integral at a point of continuity.** If `f` is continuous
-at `c` and circle-integrable on small positive circles centered at `c`, then
-`∮ z in C(c, R), (z - c)⁻¹ • f z → (2 * π * I) • f c` as `R → 0` with `R ≠ 0`. -/
+/-- *Small-circle limit of the Cauchy integral at a point of continuity.* If {lean}`f` is continuous
+at {lean}`c` and circle-integrable on small positive circles centered at {lean}`c`, then
+$`\oint_{C(c, R)} (z - c)^{-1} \cdot f(z)\,dz \to (2 \cdot \pi \cdot I) \cdot f(c)` as $`R \to 0`
+with $`R \ne 0`. -/
 theorem ContinuousAt.tendsto_circleIntegral_sub_inv_smul_nhdsNE [CompleteSpace E] {f : ℂ → E}
     {c : ℂ} (hf : ContinuousAt f c) (hint : ∀ᶠ R in 𝓝[>] 0, CircleIntegrable f c R) :
     Tendsto (fun R ↦ ∮ z in C(c, R), (z - c)⁻¹ • f z) (𝓝[≠] 0)
       (𝓝 ((2 * π * I : ℂ) • f c)) :=
   (hf.tendsto.mono_left nhdsWithin_le_nhds).tendsto_circleIntegral_sub_inv_smul_nhdsNE hint
 
-/-- **Small-circle limit of the Cauchy integral for a map continuous near the center.** If `f` is
-continuous on a neighborhood of `c`, then `∮ z in C(c, R), (z - c)⁻¹ • f z → (2 * π * I) • f c`
-as `R → 0` with `R ≠ 0`. -/
+/-- *Small-circle limit of the Cauchy integral for a map continuous near the center.* If {lean}`f`
+is continuous on a neighborhood of {lean}`c`, then
+$`\oint_{C(c, R)} (z - c)^{-1} \cdot f(z)\,dz \to (2 \cdot \pi \cdot I) \cdot f(c)` as $`R \to 0`
+with $`R \ne 0`. -/
 theorem ContinuousOn.tendsto_circleIntegral_sub_inv_smul_nhdsNE [CompleteSpace E] {f : ℂ → E}
     {s : Set ℂ} {c : ℂ} (hf : ContinuousOn f s) (hs : s ∈ 𝓝 c) :
     Tendsto (fun R ↦ ∮ z in C(c, R), (z - c)⁻¹ • f z) (𝓝[≠] 0)

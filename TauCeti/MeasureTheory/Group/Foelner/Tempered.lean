@@ -9,19 +9,22 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Topology.Algebra.Group.Pointwise
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Tempered Følner sequences
 
-This definition adapts Mathlib's `IsFoelner` in
-`Mathlib.MeasureTheory.Group.FoelnerFilter`. It adds compact windows,
-compact thickenings and the tempering bound.
+This definition adapts Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Group.FoelnerFilter")}`MeasureTheory.IsFoelner` in
+{module -checked}`Mathlib.MeasureTheory.Group.FoelnerFilter`. It adds compact windows, compact
+thickenings and the tempering bound.
 
 The tempering bound compares the union of all earlier inverse products with the
 current window. The Følner condition tests left thickenings by compact sets that
 contain the identity. We use actual compact windows, since thickening can change
 the measure of a set when the set changes on a null set.
 
-See E. Lindenstrauss, *Pointwise theorems for amenable groups*, Definition 1.1.
+See E. Lindenstrauss, _Pointwise theorems for amenable groups_, Definition 1.1.
 -/
 
 @[expose] public section
@@ -35,8 +38,8 @@ namespace TauCeti.MeasureTheory
 
 variable {H : Type*} [TopologicalSpace H] [MeasurableSpace H] [Inv H]
 
-/-- Compact Følner windows with tempering constant `C`. For a locally compact group
-one takes `m` to be a left Haar measure. The stability results need no invariance. -/
+/-- Compact Følner windows with tempering constant {lean}`C`. For a locally compact group
+one takes {lean}`m` to be a left Haar measure. The stability results need no invariance. -/
 structure IsTemperedFoelner [Mul H] [One H] (m : Measure H) (F : ℕ → Set H)
     (C : ℝ≥0∞) : Prop where
   isCompact : ∀ j, IsCompact (F j)
@@ -102,8 +105,9 @@ theorem smul_measure_iff (hc : c ≠ 0) (ht : c ≠ ∞) :
 
 end
 
-/-- The whole space works on every compact group with a nonzero finite measure.
-This is the analogue of Mathlib's `IsFoelner.univ_of_isFiniteMeasure`.
+/-- The whole space works on every compact group with a nonzero finite measure. This is the analogue
+of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Group.FoelnerFilter")}`MeasureTheory.IsFoelner.univ_of_isFiniteMeasure`.
 In particular this applies to the counting measure of a finite group. -/
 theorem univ_of_isFiniteMeasure [Monoid H] [CompactSpace H] (m : Measure H) [NeZero m]
     [IsFiniteMeasure m] :

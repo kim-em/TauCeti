@@ -10,15 +10,16 @@ import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Group.Measure
 
+set_option doc.verso true
+
 /-!
 # Right translations that scale a measure
 
-Suppose right translations by a dense set of elements scale a nonzero
-locally finite measure. A test function with nonzero integral determines
-a continuous scale factor. The formula then holds for every translation.
-The character gives a right invariant measure by
-`MeasureTheory.Measure.isMulRightInvariant_withDensity_of_map` in
-`TauCeti.MeasureTheory.Measure.WithDensity`.
+Suppose right translations by a dense set of elements scale a nonzero locally finite measure. A test
+function with nonzero integral determines a continuous scale factor. The formula then holds for
+every translation. The character gives a right invariant measure by
+{name (scope := "TauCeti.MeasureTheory.Measure.WithDensity")}`MeasureTheory.Measure.isMulRightInvariant_withDensity_of_map`
+in {module -checked}`TauCeti.MeasureTheory.Measure.WithDensity`.
 
 ## References
 

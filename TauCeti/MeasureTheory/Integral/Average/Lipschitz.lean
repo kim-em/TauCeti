@@ -9,20 +9,25 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averages of Lipschitz functions
 
-Let `f` be a `c`-Lipschitz function from a pseudometric space to a real Banach space and `s` a set
-of finite positive measure inside the closed ball of radius `h` about a point `y`. Then the average
-of `f` over `s` differs from `f y` by at most `c * h` in norm. The point `y` need not lie in `s`,
-and no measurability of `s` is needed. This is the estimate for one cell of a Riemann sum whose
-sample point is `y`.
+Let $`f` be a $`c`-Lipschitz function from a pseudometric space to a real Banach space and $`s` a
+set of finite positive measure inside the closed ball of radius $`h` about a point $`y`. Then the
+average of $`f` over $`s` differs from $`f(y)` by at most $`c \cdot h` in norm. The point $`y` need
+not lie in $`s`, and no measurability of $`s` is needed. This is the estimate for one cell of a
+Riemann sum whose sample point is $`y`.
 
 ## Main results
 
-* `LipschitzWith.norm_sub_setAverage_le`: `‖f y - ⨍ x in s, f x ∂μ‖ ≤ c * h`.
-* `LipschitzWith.abs_sub_setAverage_le`: the same bound with `|·|` for a real function.
+* {forward}`LipschitzWith.norm_sub_setAverage_le`:
+  $`\left\| f(y) - ⨍_{x \in s} f(x) \, \partial\mu \right\| \le c \cdot h`.
+* {forward}`LipschitzWith.abs_sub_setAverage_le`: the same bound with $`|\cdot|` for a real
+  function.
 -/
 
 public section
@@ -35,9 +40,10 @@ namespace LipschitzWith
 variable {E F : Type*} [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The average of a Lipschitz function over a small set.** If `f` is `c`-Lipschitz and `s` is a
-set of finite positive measure in the closed ball of radius `h` about `y`, then the average of `f`
-over `s` differs from `f y` by at most `c * h` in norm. -/
+/-- *The average of a Lipschitz function over a small set.* If {lean}`f` is {lean}`c`-Lipschitz and
+{lean}`s` is a set of finite positive measure in the closed ball of radius {lean}`h` about
+{lean}`y`, then the average of {lean}`f` over {lean}`s` differs from {lean}`f y` by at most
+$`c \cdot h` in norm. -/
 theorem norm_sub_setAverage_le [SecondCountableTopologyEither E F] {c : ℝ≥0} {f : E → F}
     (hf : LipschitzWith c f) {μ : Measure E} {s : Set E} (hs0 : μ s ≠ 0) (hs : μ s ≠ ∞) {y : E}
     {h : ℝ} (hsh : s ⊆ closedBall y h) :
@@ -61,9 +67,10 @@ theorem norm_sub_setAverage_le [SecondCountableTopologyEither E F] {c : ℝ≥0}
   exact TauCeti.norm_setAverage_le_of_norm_le_const ((norm_nonneg _).trans (hbound x₀ (hsh hx₀)))
     fun x hx ↦ hbound x (hsh hx)
 
-/-- **The average of a real Lipschitz function over a small set.** If `f` is `c`-Lipschitz and `s`
-is a set of finite positive measure in the closed ball of radius `h` about `y`, then the average of
-`f` over `s` differs from `f y` by at most `c * h`. -/
+/-- *The average of a real Lipschitz function over a small set.* If {lean}`f` is {lean}`c`-Lipschitz
+and {lean}`s` is a set of finite positive measure in the closed ball of radius {lean}`h` about
+{lean}`y`, then the average of {lean}`f` over {lean}`s` differs from {lean}`f y` by at most
+$`c \cdot h`. -/
 theorem abs_sub_setAverage_le {c : ℝ≥0} {f : E → ℝ} (hf : LipschitzWith c f) {μ : Measure E}
     {s : Set E} (hs0 : μ s ≠ 0) (hs : μ s ≠ ∞) {y : E} {h : ℝ} (hsh : s ⊆ closedBall y h) :
     |f y - ⨍ x in s, f x ∂μ| ≤ c * h :=

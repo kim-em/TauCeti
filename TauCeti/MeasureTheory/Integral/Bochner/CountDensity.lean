@@ -9,11 +9,13 @@ public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.MeasurableSpace.Prod
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Disintegration of a weighted counting product
 
-A joint density on `X × T` for a product with counting measure gives one weighted measure on
-`X` for each `t : T`. Integrating over the joint law gives the unconditional sum of the
+A joint density on $`X \times T` for a product with counting measure gives one weighted measure on
+$`X` for each $`t : T`. Integrating over the joint law gives the unconditional sum of the
 integrals over these slices. Unlike separating the density into a real scalar multiplier,
 this formulation does not require the density to be finite.
 -/

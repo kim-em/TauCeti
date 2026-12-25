@@ -8,40 +8,44 @@ module
 public import TauCeti.MeasureTheory.Group.DirichletDomain.Basic
 public import TauCeti.MeasureTheory.Group.FundamentalDomain
 public import TauCeti.Topology.MetricSpace.ThickPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The thick part of a Dirichlet domain
 
-Let a group `G` act by isometries on a metric space `X`, and recall that the `ε`-thick part
-`TauCeti.thickPart G ε` is the set of points moved a distance at least `ε` by every nonidentity
-element of `G`. Suppose that `G` is countable and preserves a measure `μ` for which it has a
-fundamental domain of finite measure, and that the balls of radius `ε / 2` have measure bounded
-below by a positive constant. Then the `ε`-thick part of every Dirichlet domain is bounded
-(`TauCeti.isBounded_dirichletDomain_inter_thickPart`). Indeed, a point of a Dirichlet domain is a
-point of its orbit closest to the centre, so if thick points `x` and `y` of the domain have
-distances from the centre differing by at least `ε`, then `g • x` and `y` are at distance at least
-`ε` for every `g`. Infinitely many such points would give infinitely many balls of radius `ε / 2`
-whose translates are pairwise disjoint, and the measure of their union would be infinite yet at
-most the measure of a fundamental domain.
+Let a group $`G` act by isometries on a metric space $`X`, and recall that the $`\varepsilon`-thick
+part ({name}`TauCeti.thickPart`, applied to $`G` and $`\varepsilon`) is the set of points moved a
+distance at least $`\varepsilon` by every nonidentity element of $`G`. Suppose that $`G` is
+countable and preserves a measure $`\mu` for which it has a fundamental domain of finite measure,
+and that the balls of radius $`\varepsilon / 2` have measure bounded below by a positive constant.
+Then the $`\varepsilon`-thick part of every Dirichlet
+domain is bounded ({forward}`TauCeti.isBounded_dirichletDomain_inter_thickPart`). Indeed, a point of
+a Dirichlet domain is a point of its orbit closest to the centre, so if thick points $`x` and $`y`
+of the domain have distances from the centre differing by at least $`\varepsilon`, then $`g \cdot x`
+and $`y` are at distance at least $`\varepsilon` for every $`g`. Infinitely many such points would
+give infinitely many balls of radius $`\varepsilon / 2` whose translates are pairwise disjoint, and
+the measure of their union would be infinite yet at most the measure of a fundamental domain.
 
 For a properly discontinuous action on a proper space every orbit meets the Dirichlet domain, so
 the image of the thick part in the orbit space is then compact
-(`TauCeti.isCompact_image_thickPart`). For a Fuchsian group of finite covolume this is the
+({forward}`TauCeti.isCompact_image_thickPart`). For a Fuchsian group of finite covolume this is the
 compactness of the thick part of the quotient surface, the starting point of its thick-thin
 decomposition.
 
 ## Main declarations
 
-* `TauCeti.isBounded_dirichletDomain_inter_thickPart`: for a lattice, the thick part of a
+* {forward}`TauCeti.isBounded_dirichletDomain_inter_thickPart`: for a lattice, the thick part of a
   Dirichlet domain is bounded.
-* `TauCeti.isCompact_image_thickPart`: for a lattice acting properly discontinuously on a proper
-  space, the thick part of the orbit space is compact.
+* {forward}`TauCeti.isCompact_image_thickPart`: for a lattice acting properly discontinuously on a
+  proper space, the thick part of the orbit space is compact.
 
 ## References
 
-* Riccardo Benedetti and Carlo Petronio, *Lectures on Hyperbolic Geometry*, Universitext,
+* Riccardo Benedetti and Carlo Petronio, _Lectures on Hyperbolic Geometry_, Universitext,
   Springer, 1992, Chapter D (the thick part of a finite-volume hyperbolic manifold).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §§3.2 and 4.1 (Dirichlet regions of groups of finite covolume).
 -/
 
@@ -55,8 +59,8 @@ namespace TauCeti
 
 variable {G X : Type*} [Group G] [PseudoMetricSpace X] [MulAction G X] [IsIsometricSMul G X]
 
-/-- If `y` is at least `ε` closer to the centre than a point `x` of the Dirichlet domain, then
-every translate of `x` is at distance at least `ε` from `y`. -/
+/-- If {lean}`y` is at least {lean}`ε` closer to the centre than a point {lean}`x` of the Dirichlet
+domain, then every translate of {lean}`x` is at distance at least {lean}`ε` from {lean}`y`. -/
 private theorem le_dist_smul_of_mem_dirichletDomain {p x y : X} {ε : ℝ}
     (hx : x ∈ dirichletDomain G p) (hxy : dist y p + ε ≤ dist x p) (g : G) :
     ε ≤ dist (g • x) y := by
@@ -66,10 +70,10 @@ private theorem le_dist_smul_of_mem_dirichletDomain {p x y : X} {ε : ℝ}
 variable [MeasurableSpace X] [OpensMeasurableSpace X] [Countable G] [MeasurableConstSMul G X]
   {μ : Measure X} [SMulInvariantMeasure G X μ] {s : Set X}
 
-/-- **The thick part of a Dirichlet domain of a lattice is bounded.** Let `G` act isometrically
-on `X`, preserving a measure `μ` with a fundamental domain `s` of finite measure. If the balls of
-radius `ε / 2` have measure at least `c ≠ 0`, then the points of a Dirichlet domain moved at least
-`ε` by every nonidentity element form a bounded set. -/
+/-- *The thick part of a Dirichlet domain of a lattice is bounded.* Let {lean}`G` act isometrically
+on {lean}`X`, preserving a measure {lean}`μ` with a fundamental domain {lean}`s` of finite measure.
+If the balls of radius $`\varepsilon / 2` have measure at least $`c \ne 0`, then the points of a
+Dirichlet domain moved at least {lean}`ε` by every nonidentity element form a bounded set. -/
 theorem isBounded_dirichletDomain_inter_thickPart (hs : IsFundamentalDomain G s μ)
     (hμs : μ s ≠ ∞) {ε : ℝ} {c : ℝ≥0∞} (hc : c ≠ 0) (hball : ∀ x, c ≤ μ (ball x (ε / 2)))
     (p : X) : Bornology.IsBounded (dirichletDomain G p ∩ thickPart G ε) := by
@@ -121,11 +125,11 @@ theorem isBounded_dirichletDomain_inter_thickPart (hs : IsFundamentalDomain G s 
       _root_.tsum_le_tsum fun _ ↦ hball _
   exact hμs (top_unique (htop ▸ hle))
 
-/-- **The thick part of the orbit space of a lattice is compact.** Let `G` act isometrically and
-properly discontinuously on a proper metric space `X`, preserving a measure `μ` with a fundamental
-domain `s` of finite measure. If the balls of radius `ε / 2` have measure at least `c ≠ 0`, then
-the image in the orbit space of the points moved at least `ε` by every nonidentity element is
-compact. -/
+/-- *The thick part of the orbit space of a lattice is compact.* Let {lean}`G` act isometrically and
+properly discontinuously on a proper metric space {lean}`X`, preserving a measure {lean}`μ` with a
+fundamental domain {lean}`s` of finite measure. If the balls of radius $`\varepsilon / 2` have
+measure at least $`c \ne 0`, then the image in the orbit space of the points moved at least
+{lean}`ε` by every nonidentity element is compact. -/
 theorem isCompact_image_thickPart [ProperSpace X] [ProperlyDiscontinuousSMul G X]
     (hs : IsFundamentalDomain G s μ) (hμs : μ s ≠ ∞) {ε : ℝ} {c : ℝ≥0∞} (hc : c ≠ 0)
     (hball : ∀ x, c ≤ μ (ball x (ε / 2))) :

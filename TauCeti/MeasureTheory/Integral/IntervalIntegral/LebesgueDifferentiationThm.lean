@@ -8,29 +8,35 @@ module
 public import Mathlib.MeasureTheory.Covering.OneDim
 
 import TauCeti.Topology.Algebra.Order.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue differentiation on the line for extended nonnegative densities
 
-Mathlib's `IntervalIntegrable.ae_hasDerivAt_integral` differentiates the primitive of an
-interval-integrable Bochner integrand. This file records the companion statement for an extended
-nonnegative density and the lower Lebesgue integral: if `f : ℝ → ℝ≥0∞` is almost everywhere
-measurable on `Ι a b` with finite lower integral there, then at almost every point `t` of `[a, b]`
-the averages `(∫⁻ r in Ι t s, f r) / edist s t` tend to `f t` as `s → t` with `s ≠ t`, from either
-side.
+Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm")}`IntervalIntegrable.ae_hasDerivAt_integral`
+differentiates the primitive of an interval-integrable Bochner integrand. This file records the
+companion statement for an extended nonnegative density and the lower Lebesgue integral: if
+$`f : \mathbb{R} \to \mathbb{R}\ge0\infty` is almost everywhere measurable on
+$`\operatorname{uIoc}(a, b)` with finite lower integral there, then at almost every point $`t` of
+$`[a, b]` the averages
+$`\left(\int^{-}_{\operatorname{uIoc}(t, s)} f(r)\,dr\right) / \operatorname{edist}(s, t)` tend to
+$`f(t)` as $`s \to t` with $`s \ne t`, from either side.
 
-Stating it for `ℝ≥0∞`-valued densities avoids choosing a real representative of `f` and the
-`ENNReal.toReal` bookkeeping that comes with it, which is the convenient form when the density
-bounds a distance from above, as for the metric derivative of a curve.
+Stating it for $`\mathbb{R}\ge0\infty`-valued densities avoids choosing a real representative of
+$`f` and the {name}`ENNReal.toReal` bookkeeping that comes with it, which is the convenient form
+when the density bounds a distance from above, as for the metric derivative of a curve.
 
 ## Main results
 
-* `TauCeti.ae_tendsto_setLIntegral_uIoc_div`: the one-dimensional Lebesgue differentiation theorem
-  for an extended nonnegative density which is almost everywhere measurable with finite lower
-  integral on an interval.
-* `TauCeti.ae_tendsto_inv_mul_measureReal_Ioc_of_mutuallySingular`: a locally finite measure on
-  the line that is singular with respect to Lebesgue measure has right difference quotients
-  `ρ (t, t + δ] / δ` tending to zero at almost every `t`.
+* {forward}`TauCeti.ae_tendsto_setLIntegral_uIoc_div`: the one-dimensional Lebesgue differentiation
+  theorem for an extended nonnegative density which is almost everywhere measurable with finite
+  lower integral on an interval.
+* {forward}`TauCeti.ae_tendsto_inv_mul_measureReal_Ioc_of_mutuallySingular`: a locally finite
+  measure on the line that is singular with respect to Lebesgue measure has right difference
+  quotients $`\rho (t, t + \delta] / \delta` tending to zero at almost every $`t`.
 -/
 
 public section
@@ -40,10 +46,11 @@ open scoped ENNReal Interval
 
 namespace TauCeti
 
-/-- The *Lebesgue differentiation theorem* on the line for an extended nonnegative density: if
-`f : ℝ → ℝ≥0∞` is almost everywhere measurable on `Ι a b` with finite lower integral there, then
-for almost every `t ∈ [a, b]` the averages `(∫⁻ r in Ι t s, f r) / edist s t` over the intervals
-between `t` and `s` tend to `f t` as `s` tends to `t` from either side. -/
+/-- The _Lebesgue differentiation theorem_ on the line for an extended nonnegative density: if
+$`f : \mathbb{R} \to \mathbb{R}\ge0\infty` is almost everywhere measurable on {lean}`Ι a b` with
+finite lower integral there, then for almost every $`t \in [a, b]` the averages
+$`\left(\int^{-}_{\operatorname{uIoc}(t, s)} f(r)\,dr\right) / \operatorname{edist}(s, t)` over the
+intervals between $`t` and $`s` tend to $`f(t)` as $`s` tends to $`t` from either side. -/
 theorem ae_tendsto_setLIntegral_uIoc_div {f : ℝ → ℝ≥0∞} {a b : ℝ}
     (hf : AEMeasurable f (volume.restrict (Ι a b))) (hfin : ∫⁻ r in Ι a b, f r ≠ ∞) :
     ∀ᵐ t, t ∈ uIcc a b →
@@ -76,8 +83,8 @@ theorem ae_tendsto_setLIntegral_uIoc_div {f : ℝ → ℝ≥0∞} {a b : ℝ}
     rw [Function.comp_apply, hg_eq hmem.1.le hs.2.le, Real.volume_Icc, uIoc_of_le hs.1.le,
       edist_dist, Real.dist_eq, abs_of_pos (sub_pos.2 hs.1)]
 
-/-- A locally finite measure on `ℝ` that is singular with respect to Lebesgue measure has right
-difference quotients `ρ (t, t + δ] / δ` tending to zero at almost every `t`. -/
+/-- A locally finite measure on $`\mathbb{R}` that is singular with respect to Lebesgue measure has
+right difference quotients $`\rho (t, t + \delta] / \delta` tending to zero at almost every $`t`. -/
 theorem ae_tendsto_inv_mul_measureReal_Ioc_of_mutuallySingular {ρ : Measure ℝ}
     [IsLocallyFiniteMeasure ρ] (hρ : ρ ⟂ₘ volume) :
     ∀ᵐ t, Tendsto (fun δ : ℝ ↦ δ⁻¹ * ρ.real (Ioc t (t + δ))) (𝓝[>] 0) (𝓝 0) := by

@@ -16,46 +16,56 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.Probability.Moments.ComplexMGF
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace-type integrals with superlinear power decay
 
-For real `p > 1`, `q > -1` and `b > 0` and every complex `z`, the kernel
-`t ↦ t ^ q * exp (z t - b t ^ p)` is Bochner integrable on `(0, ∞)`: its norm is
-`t ^ q * exp (Re z * t - b t ^ p)`, and the power `t ^ p` dominates every linear growth.
-Differentiating under the integral sign, the integral `∫₀^∞ t ^ q exp (z t - b t ^ p) dt` is an
-entire function of `z` whose derivative is the moment of order `q + 1`. For every real `q` the
-kernel tends to zero at infinity, and at `z = 0` the integral is a Gamma value,
-`∫₀^∞ t ^ q exp (-b t ^ p) dt = b ^ (-(q + 1) / p) Γ((q + 1) / p) / p` (this holds for `p > 0`).
+For real $`p > 1`, $`q > -1` and $`b > 0` and every complex $`z`, the kernel
+$`t \mapsto t^q \exp(z t - b t^p)` is Bochner integrable on $`(0, \infty)`: its norm is
+$`t^q \cdot \exp(\operatorname{Re} z \cdot t - b(t)^p)`, and the power $`t^p` dominates every linear
+growth. Differentiating under the integral sign, the integral
+$`\int_0^\infty t^q \exp(z t - b t^p)\, dt` is an entire function of $`z` whose derivative is the
+moment of order $`q + 1`. For every real $`q` the kernel tends to zero at infinity, and at $`z = 0`
+the integral is a Gamma value,
+$`\int_0^\infty t^q \exp(-b t^p)\, dt = b^{-(q + 1)/p} \Gamma((q + 1)/p) / p` (this holds for
+$`p > 0`).
 
-With `p = 3`, integrals of this shape represent the Scorer function `Hi`, which is `π⁻¹` times
-the integral with `b = 1/3` and `q = 0`, and the sum of squares `Ai² + Bi²` of the Airy
-functions, which is `π^{-3/2}` times the integral with `b = 1/12` and `q = -1/2`.
+With $`p = 3`, integrals of this shape represent the Scorer function $`\operatorname{Hi}`, which is
+$`\pi^{-1}` times the integral with $`b = 1/3` and $`q = 0`, and the sum of squares
+$`\operatorname{Ai}^2 + \operatorname{Bi}^2` of the Airy functions, which is $`\pi^{-3/2}` times the
+integral with $`b = 1/12` and $`q = -1/2`.
 
 ## Main results
 
-* `TauCeti.norm_cpow_mul_cexp_mul_sub_mul_rpow`: the norm of the kernel.
-* `TauCeti.integrableOn_cpow_mul_cexp_mul_sub_mul_rpow`: integrability on `(0, ∞)`.
-* `TauCeti.hasDerivAt_integral_cpow_mul_cexp_mul_sub_mul_rpow`: the derivative in `z` of the
-  integral is the integral of the kernel with `q` replaced by `q + 1`.
-* `TauCeti.tendsto_cpow_mul_cexp_mul_sub_mul_rpow_atTop`: the kernel tends to zero at infinity.
-* `TauCeti.integral_cpow_mul_cexp_neg_mul_rpow`: the Gamma value of the integral at `z = 0`.
-* `Nat.pow_mul_cexp_neg_cube_div_three_add_mul_eq_cpow_mul_cexp`: for `n : ℕ`, the cubic moment
-  integrand `t ^ n * exp (-t ^ 3 / 3 + z t)` is the kernel with `p = 3`, `q = n` and `b = 1/3`.
-* `Nat.integrableOn_pow_mul_cexp_neg_cube_div_three_add_mul`,
-  `Complex.integrableOn_cexp_neg_cube_div_three_add_mul`,
-  `Real.integrableOn_exp_neg_cube_div_three_add_mul`: integrability of the cubic moment integrands
-  on `(0, ∞)`, with the complex and real cases of moment `0`.
-* `Complex.integrableOn_cexp_neg_cube_div_three_add_mul_mul_cos`: integrability of
-  `exp (-t ^ 3 / 3 + a t) * cos (b t + c)` on `(0, ∞)` for all complex `a`, `b`, `c`.
-* `Nat.hasDerivAt_integral_pow_mul_cexp_neg_cube_div_three_add_mul`: the derivative in `z` of a
-  cubic moment integral is the next moment integral.
+* {forward}`TauCeti.norm_cpow_mul_cexp_mul_sub_mul_rpow`: the norm of the kernel.
+* {forward}`TauCeti.integrableOn_cpow_mul_cexp_mul_sub_mul_rpow`: integrability on $`(0, \infty)`.
+* {forward}`TauCeti.hasDerivAt_integral_cpow_mul_cexp_mul_sub_mul_rpow`: the derivative in $`z` of
+  the integral is the integral of the kernel with $`q` replaced by $`q + 1`.
+* {forward}`TauCeti.tendsto_cpow_mul_cexp_mul_sub_mul_rpow_atTop`: the kernel tends to zero at
+  infinity.
+* {forward}`TauCeti.integral_cpow_mul_cexp_neg_mul_rpow`: the Gamma value of the integral at
+  $`z = 0`.
+* {forward}`Nat.pow_mul_cexp_neg_cube_div_three_add_mul_eq_cpow_mul_cexp`: for $`n : \mathbb{N}`,
+  the cubic moment integrand $`t^n \cdot \exp(-t^3 / 3 + z(t))` is the kernel with $`p = 3`,
+  $`q = n` and $`b = 1/3`.
+* {forward}`Nat.integrableOn_pow_mul_cexp_neg_cube_div_three_add_mul`,
+  {forward}`Complex.integrableOn_cexp_neg_cube_div_three_add_mul`,
+  {forward}`Real.integrableOn_exp_neg_cube_div_three_add_mul`: integrability of the cubic moment
+  integrands on $`(0, \infty)`, with the complex and real cases of moment $`0`.
+* {forward}`Complex.integrableOn_cexp_neg_cube_div_three_add_mul_mul_cos`: integrability of
+  $`\exp(-t^3 / 3 + a(t)) \cdot \cos(b(t) + c)` on $`(0, \infty)` for all complex $`a`, $`b`, $`c`.
+* {forward}`Nat.hasDerivAt_integral_pow_mul_cexp_neg_cube_div_three_add_mul`: the derivative in $`z`
+  of a cubic moment integral is the next moment integral.
 
-The norm, integrability and differentiation arguments are extracted and generalized from the
-proofs for the integral of `Ai² + Bi²` in `TauCeti.Analysis.SpecialFunctions.Airy.Product.Integral`.
-The derivative is Mathlib's `ProbabilityTheory.hasDerivAt_integral_pow_mul_exp` for the measure
-with density `t ^ q exp (-b t ^ p)` on `(0, ∞)`; the Gamma value is the complex form of Mathlib's
-`integral_rpow_mul_exp_neg_mul_rpow`.
+The norm, integrability and differentiation arguments are extracted and generalized from the proofs
+for the integral of $`\operatorname{Ai}^2 + \operatorname{Bi}^2` in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Airy.Product.Integral`. The derivative is
+Mathlib's {name}`ProbabilityTheory.hasDerivAt_integral_pow_mul_exp` for the measure with density
+$`t^q \exp(-b t^p)` on $`(0, \infty)`; the Gamma value is the complex form of Mathlib's
+{name}`integral_rpow_mul_exp_neg_mul_rpow`.
 -/
 
 public section
@@ -67,16 +77,16 @@ open scoped Topology NNReal ENNReal
 
 namespace TauCeti
 
-/-- For `0 < t`, the norm of `t ^ q * exp (z t - b t ^ p)` is
-`t ^ q * exp (Re z * t - b t ^ p)`. -/
+/-- For $`0 < t`, the norm of $`t^q \cdot \exp(z(t) - b(t)^p)` is
+$`t^q \cdot \exp(\operatorname{Re} z \cdot t - b(t)^p)`. -/
 theorem norm_cpow_mul_cexp_mul_sub_mul_rpow {t : ℝ} (ht : 0 < t) (q b p : ℝ) (z : ℂ) :
     ‖(t : ℂ) ^ (q : ℂ) * cexp (z * t - ((b * t ^ p : ℝ) : ℂ))‖ =
       t ^ q * Real.exp (z.re * t - b * t ^ p) := by
   rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht, ofReal_re, Complex.norm_exp, sub_re,
     ofReal_re, re_mul_ofReal]
 
-/-- For real `p > 1`, `q > -1` and `b > 0` and every complex `z`, the kernel
-`t ↦ t ^ q * exp (z t - b t ^ p)` is Bochner integrable on `(0, ∞)`. -/
+/-- For real $`p > 1`, $`q > -1` and $`b > 0` and every complex {lean}`z`, the kernel
+$`t \mapsto t^q \exp(z t - b t^p)` is Bochner integrable on $`(0, \infty)`. -/
 theorem integrableOn_cpow_mul_cexp_mul_sub_mul_rpow {p q b : ℝ} (hp : 1 < p) (hq : -1 < q)
     (hb : 0 < b) (z : ℂ) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ (q : ℂ) * cexp (z * t - ((b * t ^ p : ℝ) : ℂ)))
@@ -91,8 +101,10 @@ theorem integrableOn_cpow_mul_cexp_mul_sub_mul_rpow {p q b : ℝ} (hp : 1 < p) (
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with t (ht : 0 < t)
   rw [norm_cpow_mul_cexp_mul_sub_mul_rpow ht]
 
-/-- For real `p > 1`, `q > -1` and `b > 0`, the derivative of
-`w ↦ ∫₀^∞ t ^ q exp (w t - b t ^ p) dt` at `z` is `∫₀^∞ t ^ (q + 1) exp (z t - b t ^ p) dt`. -/
+/-- For real $`p > 1`, $`q > -1` and $`b > 0`, the derivative of
+$`w \mapsto \int_0^\infty t^q \exp(w t - b t^p)\, dt` at {lean}`z` is
+$`\int_0^\infty t^{q + 1} \exp(z t - b t^p)\, dt`.
+-/
 theorem hasDerivAt_integral_cpow_mul_cexp_mul_sub_mul_rpow {p q b : ℝ} (hp : 1 < p)
     (hq : -1 < q) (hb : 0 < b) (z : ℂ) :
     HasDerivAt
@@ -130,8 +142,8 @@ theorem hasDerivAt_integral_cpow_mul_cexp_mul_sub_mul_rpow {p q b : ℝ} (hp : 1
   rw [funext (hconv 0), hconv 1 z] at h
   simpa only [Nat.cast_zero, add_zero, Nat.cast_one] using h
 
-/-- For real `p > 1` and `b > 0`, every real `q` and every complex `z`, the kernel
-`t ↦ t ^ q * exp (z t - b t ^ p)` tends to zero at infinity. -/
+/-- For real $`p > 1` and $`b > 0`, every real {lean}`q` and every complex {lean}`z`, the kernel
+$`t \mapsto t^q \exp(z t - b t^p)` tends to zero at infinity. -/
 theorem tendsto_cpow_mul_cexp_mul_sub_mul_rpow_atTop {p q b : ℝ} (hp : 1 < p) (hb : 0 < b)
     (z : ℂ) :
     Tendsto (fun t : ℝ => (t : ℂ) ^ (q : ℂ) * cexp (z * t - ((b * t ^ p : ℝ) : ℂ))) atTop
@@ -159,8 +171,8 @@ theorem tendsto_cpow_mul_cexp_mul_sub_mul_rpow_atTop {p q b : ℝ} (hp : 1 < p) 
   rw [Function.comp_apply, norm_cpow_mul_cexp_mul_sub_mul_rpow ht, mul_assoc, ← Real.exp_add]
   ring_nf
 
-/-- For real `p > 0`, `q > -1` and `b > 0`, the kernel at `z = 0` integrates to a Gamma value:
-`∫₀^∞ t ^ q exp (-b t ^ p) dt = b ^ (-(q + 1) / p) (1 / p) Γ((q + 1) / p)`. -/
+/-- For real $`p > 0`, $`q > -1` and $`b > 0`, the kernel at $`z = 0` integrates to a Gamma value:
+$`\int_0^\infty t^q \exp(-b t^p)\, dt = b^{-(q + 1)/p} (1 / p) \Gamma((q + 1)/p)`. -/
 theorem integral_cpow_mul_cexp_neg_mul_rpow {p q b : ℝ} (hp : 0 < p) (hq : -1 < q) (hb : 0 < b) :
     ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (q : ℂ) * cexp (-((b * t ^ p : ℝ) : ℂ)) =
       ((b ^ (-(q + 1) / p) * (1 / p) * Real.Gamma ((q + 1) / p) : ℝ) : ℂ) := by
@@ -170,8 +182,8 @@ theorem integral_cpow_mul_cexp_neg_mul_rpow {p q b : ℝ} (hp : 0 < p) (hq : -1 
 
 /-! ### The cubic kernel -/
 
-/-- The cubic moment integrand `tⁿ exp(−t³/3 + z t)` is the power-decay kernel with `p = 3`,
-`q = n` and `b = 1/3`. -/
+/-- The cubic moment integrand $`t^n \exp(-t^3/3 + z t)` is the power-decay kernel with $`p = 3`,
+$`q = n` and $`b = 1/3`. -/
 theorem _root_.Nat.pow_mul_cexp_neg_cube_div_three_add_mul_eq_cpow_mul_cexp (n : ℕ) (z : ℂ)
     (t : ℝ) :
     (t : ℂ) ^ n * cexp (-(t : ℂ) ^ 3 / 3 + z * t) =
@@ -180,22 +192,24 @@ theorem _root_.Nat.pow_mul_cexp_neg_cube_div_three_add_mul_eq_cpow_mul_cexp (n :
   push_cast
   ring_nf
 
-/-- For every natural number `n` and complex `z`, the moment integrand
-`t ↦ tⁿ exp(−t³/3 + z t)` is Bochner integrable on `(0, ∞)`. -/
+/-- For every natural number {lean}`n` and complex {lean}`z`, the moment integrand
+$`t \mapsto t^n \exp(-t^3/3 + z t)` is Bochner integrable on $`(0, \infty)`. -/
 theorem _root_.Nat.integrableOn_pow_mul_cexp_neg_cube_div_three_add_mul (n : ℕ) (z : ℂ) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ n * cexp (-(t : ℂ) ^ 3 / 3 + z * t)) (Ioi 0) := by
   simpa only [Nat.pow_mul_cexp_neg_cube_div_three_add_mul_eq_cpow_mul_cexp] using
     integrableOn_cpow_mul_cexp_mul_sub_mul_rpow (p := 3) (q := n) (b := 1 / 3) (by norm_num)
       (by linarith [n.cast_nonneg (α := ℝ)]) (by norm_num) z
 
-/-- For every complex `z`, `t ↦ exp(−t³/3 + z t)` is Bochner integrable on `(0, ∞)`. -/
+/-- For every complex {lean}`z`, $`t \mapsto \exp(-t^3/3 + z t)` is Bochner integrable on
+$`(0, \infty)`. -/
 theorem _root_.Complex.integrableOn_cexp_neg_cube_div_three_add_mul (z : ℂ) :
     IntegrableOn (fun t : ℝ => cexp (-(t : ℂ) ^ 3 / 3 + z * t)) (Ioi 0) := by
   simpa only [pow_zero, one_mul] using
     Nat.integrableOn_pow_mul_cexp_neg_cube_div_three_add_mul 0 z
 
-/-- `t ↦ exp(−t³/3 + a t) cos(b t + c)` is integrable on `(0, ∞)` for all complex `a`, `b`, `c`:
-writing the cosine as a sum of two exponentials reduces it to the integrand without the cosine. -/
+/-- $`t \mapsto \exp(-t^3/3 + a t) \cos(b t + c)` is integrable on $`(0, \infty)` for all complex
+{lean}`a`, {lean}`b`, {lean}`c`: writing the cosine as a sum of two exponentials reduces it to the
+integrand without the cosine. -/
 theorem _root_.Complex.integrableOn_cexp_neg_cube_div_three_add_mul_mul_cos (a b c : ℂ) :
     IntegrableOn (fun t : ℝ => cexp (-(t : ℂ) ^ 3 / 3 + a * t) * cos (b * t + c)) (Ioi 0) := by
   refine IntegrableOn.congr_fun
@@ -216,7 +230,7 @@ theorem _root_.Complex.integrableOn_cexp_neg_cube_div_three_add_mul_mul_cos (a b
         simp only [exp_add]
         ring
 
-/-- `t ↦ exp(−t³/3 + a t)` is integrable on `(0, ∞)`. -/
+/-- $`t \mapsto \exp(-t^3/3 + a t)` is integrable on $`(0, \infty)`. -/
 theorem _root_.Real.integrableOn_exp_neg_cube_div_three_add_mul (a : ℝ) :
     IntegrableOn (fun t : ℝ => Real.exp (-t ^ 3 / 3 + a * t)) (Ioi 0) := by
   refine IntegrableOn.congr_fun (Complex.integrableOn_cexp_neg_cube_div_three_add_mul a).norm
@@ -225,8 +239,8 @@ theorem _root_.Real.integrableOn_exp_neg_cube_div_three_add_mul (a : ℝ) :
   congr 1
   simp [pow_succ]
 
-/-- The derivative of `w ↦ ∫₀^∞ tⁿ exp(−t³/3 + w t) dt` is obtained by multiplying the integrand
-by `t`. -/
+/-- The derivative of $`w \mapsto \int_0^\infty t^n \exp(-t^3/3 + w t)\, dt` is obtained by
+multiplying the integrand by $`t`. -/
 theorem _root_.Nat.hasDerivAt_integral_pow_mul_cexp_neg_cube_div_three_add_mul (n : ℕ) (z : ℂ) :
     HasDerivAt
       (fun w : ℂ => ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ n * cexp (-(t : ℂ) ^ 3 / 3 + w * t))

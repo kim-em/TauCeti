@@ -13,18 +13,22 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.Analysis.Calculus.FDeriv.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts along a circle
 
-Let `γ = circleMap c R` and let `φ` be holomorphic and `g : ℂ → E` of class `C¹` on an open set
-containing the circle `γ`. Integrating by parts on `[0, 2π]`, the boundary terms cancel because
-`γ` is closed, and the derivative of `φ ∘ γ` is `φ'(γ θ) γ'(θ)`, so
+Let {forward_lean}`γ = circleMap c R` and let $`\varphi` be holomorphic and $`g : \mathbb{C} \to E`
+of class $`C^1` on an open set containing the circle $`\gamma`. Integrating by parts on
+$`[0, 2\pi]`, the boundary terms cancel because $`\gamma` is closed, and the derivative of
+$`\varphi \circ \gamma` is $`\varphi'(\gamma \theta) \gamma'(\theta)`, so
 
-`∫₀^{2π} φ(γ θ) • (g ∘ γ)'(θ) dθ = -∮_γ φ'(z) • g(z) dz`
+$`\int_0^{2\pi} \varphi(\gamma(\theta)) \cdot (g \circ \gamma)'(\theta) \, d\theta = -\oint_\gamma \varphi'(z) \cdot g(z) \, dz`
 
-(`TauCeti.intervalIntegral_smul_deriv_comp_circleMap`). Only the derivative of `g` along the
-circle enters the left-hand side, so `g` need not be holomorphic.
+({forward}`TauCeti.intervalIntegral_smul_deriv_comp_circleMap`). Only the derivative of $`g` along
+the circle enters the left-hand side, so $`g` need not be holomorphic.
 -/
 
 public section
@@ -36,9 +40,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Integration by parts on the circle.** For `φ` holomorphic and `g : ℂ → E` of class `C¹` on
-an open set `s` containing the circle `γ = circleMap c R`,
-`∫₀^{2π} φ(γ θ) • (g ∘ γ)'(θ) dθ = -∮_γ φ'(z) • g(z) dz`. -/
+/-- *Integration by parts on the circle.* For {lean}`φ` holomorphic and $`g : \mathbb{C} \to E` of
+class $`C^1` on an open set {lean}`s` containing the circle {forward_lean}`γ = circleMap c R`,
+$`\int_0^{2\pi} \varphi(\gamma(\theta)) \cdot (g \circ \gamma)'(\theta) \, d\theta = -\oint_\gamma \varphi'(z) \cdot g(z) \, dz`.
+-/
 theorem intervalIntegral_smul_deriv_comp_circleMap {φ : ℂ → ℂ} {g : ℂ → E} {s : Set ℂ}
     {c : ℂ} {R : ℝ} (hs : IsOpen s) (hsub : sphere c |R| ⊆ s) (hg : ContDiffOn ℝ 1 g s)
     (hφ : DifferentiableOn ℂ φ s) :

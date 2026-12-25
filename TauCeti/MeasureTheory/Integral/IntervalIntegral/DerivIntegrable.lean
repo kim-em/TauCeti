@@ -10,26 +10,30 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrability and integral bounds for derivatives of `C¹` and monotone functions
+# Integrability and integral bounds for derivatives of $`C^1` and monotone functions
 
-The derivative of a function that is `C¹` on `[[a, b]]` is interval-integrable on `a..b`. The
-within-interval derivative is continuous on the compact interval, and it agrees with `deriv`
+The derivative of a function that is $`C^1` on $`[[a, b]]` is interval-integrable on $`a..b`. The
+within-interval derivative is continuous on the compact interval, and it agrees with {name}`deriv`
 on the interior, hence almost everywhere. The same argument makes every continuous function
-of the derivative integrable on `[a, b]`.
+of the derivative integrable on $`[a, b]`.
 
-For a function monotone on `[a, b]`, the integral of the norm of its derivative over `[a, b]` is
-at most its increment (`MonotoneOn.lintegral_enorm_deriv_le`; G. Leoni, *A First Course in
+For a function monotone on $`[a, b]`, the integral of the norm of its derivative over $`[a, b]` is
+at most its increment ({forward}`MonotoneOn.lintegral_enorm_deriv_le`; G. Leoni, *A First Course in
 Sobolev Spaces*, 2nd ed., AMS Graduate Studies in Mathematics 181 (2017), Corollary 2.31,
-p. 42). Consequently, for a family of functions monotone on `[a, b]` with arbitrarily small
+p. 42). Consequently, for a family of functions monotone on $`[a, b]` with arbitrarily small
 increments, every common lower bound of their derivatives is almost everywhere nonpositive on
-`(a, b)` (`TauCeti.ae_nonpos_of_forall_le_deriv`).
+$`(a, b)` ({forward}`TauCeti.ae_nonpos_of_forall_le_deriv`).
 
 ## Provenance
 
-Adapted from `ClosedPwC1Curve.deriv_intervalIntegrable_piece` in the AINTLIB
-`LeanModularForms` development's `PaperPwC1Immersion.lean`, restated for an arbitrary function.
+Adapted from the source's lemma on the derivative of a piece of a closed piecewise $`C^1` curve in
+the AINTLIB LeanModularForms development's PaperPwC1Immersion.lean, restated for an arbitrary
+function.
 -/
 
 public section
@@ -37,8 +41,8 @@ public section
 open MeasureTheory Set
 open scoped ContDiff ENNReal
 
-/-- A continuous function of the derivative of a `C¹` curve on `[a, b]` is integrable on
-`[a, b]`. The ordinary and within-interval derivatives agree away from the endpoints. -/
+/-- A continuous function of the derivative of a $`C^1` curve on $`[a, b]` is integrable on
+$`[a, b]`. The ordinary and within-interval derivatives agree away from the endpoints. -/
 theorem ContDiffOn.integrableOn_Icc_comp_deriv {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] {f : ℝ → E} {a b : ℝ} {n : ℕ∞ω}
     (hf : ContDiffOn ℝ n f (Icc a b)) (hn : 1 ≤ n) {g : E → F} (hg : Continuous g) :
@@ -51,7 +55,7 @@ theorem ContDiffOn.integrableOn_Icc_comp_deriv {E F : Type*} [NormedAddCommGroup
     simp only [Function.comp_apply, derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
   · simp [Ioo_eq_empty hab]
 
-/-- The derivative of a function that is `C¹` on `[[a, b]]` is interval-integrable on `a..b`. -/
+/-- The derivative of a function that is $`C^1` on $`[[a, b]]` is interval-integrable on $`a..b`. -/
 theorem ContDiffOn.intervalIntegrable_deriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : ℝ → E} {a b : ℝ} {n : ℕ∞ω} (hf : ContDiffOn ℝ n f (uIcc a b)) (hn : 1 ≤ n) :
     IntervalIntegrable (deriv f) volume a b := by
@@ -63,8 +67,9 @@ theorem ContDiffOn.intervalIntegrable_deriv {E : Type*} [NormedAddCommGroup E] [
     exact ((intervalIntegrable_iff_integrableOn_Icc_of_le hba).mpr
       (hf.integrableOn_Icc_comp_deriv hn continuous_id)).symm
 
-/-- The integral of the derivative of a function monotone on `[a, b]` is at most its increment:
-`∫⁻ x in Icc a b, ‖deriv f x‖ₑ ≤ f b - f a`. For `b < a` the integral is `0`. -/
+/-- The integral of the derivative of a function monotone on $`[a, b]` is at most its increment:
+{lean}`∫⁻ x in Icc a b, ‖deriv f x‖ₑ ≤ ENNReal.ofReal (f b - f a)`. For $`b < a` the integral is
+$`0`. -/
 theorem MonotoneOn.lintegral_enorm_deriv_le {f : ℝ → ℝ} {a b : ℝ} (hf : MonotoneOn f (Icc a b)) :
     ∫⁻ x in Icc a b, ‖deriv f x‖ₑ ≤ ENNReal.ofReal (f b - f a) := by
   rcases lt_or_ge b a with hba | hab
@@ -94,9 +99,9 @@ namespace TauCeti
 open Filter
 open scoped Topology
 
-/-- If a family of functions monotone on `[a, b]` has members of arbitrarily small increment
-`g j b - g j a`, then at almost every point of `(a, b)` every common lower bound of their
-derivatives is nonpositive. -/
+/-- If a family of functions monotone on $`[a, b]` has members of arbitrarily small increment
+{lean}`fun j => g j b - g j a`, then at almost every point of $`(a, b)` every common lower bound of
+their derivatives is nonpositive. -/
 theorem ae_nonpos_of_forall_le_deriv {a b : ℝ} {J : Type*} {g : J → ℝ → ℝ}
     (hg : ∀ j, MonotoneOn (g j) (Icc a b)) (hinc : ∀ ε > 0, ∃ j, g j b - g j a < ε) :
     ∀ᵐ x, x ∈ Ioo a b → ∀ d, (∀ j, d ≤ deriv (g j) x) → d ≤ 0 := by

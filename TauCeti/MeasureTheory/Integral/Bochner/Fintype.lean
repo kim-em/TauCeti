@@ -7,13 +7,16 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals on finite state spaces
 
-Under a finite measure `μ`, the integral of `F ∘ Y` for a random variable `Y` with values in a
-finite type is the finite sum `∑ b, μ (Y = b) • F b`. No integrability hypothesis is needed:
-every function on a finite type is integrable against a finite measure.
+Under a finite measure $`\mu`, the integral of $`F \circ Y` for a random variable $`Y` with values
+in a finite type is the finite sum $`\sum_b \mu(Y = b) \cdot F(b)`. No integrability hypothesis is
+needed: every function on a finite type is integrable against a finite measure.
 
 Singleton-mass domination also compares integrals of nonnegative functions on a finite
 space. This comparison permits arbitrary measures when the reference integral is integrable,
@@ -21,15 +24,16 @@ and the domination coefficient can be any real number.
 
 ## Main results
 
-* `MeasureTheory.integral_comp_eq_sum_measureReal_preimage_singleton`.
-* `MeasureTheory.integral_comp_smul_eq_sum_smul_setIntegral_preimage_singleton`: for any measure,
-  a factor `c (Y x)` comes out of the integral over each fibre of `Y` as the scalar `c b`.
-* `MeasureTheory.sum_norm_setIntegral_preimage_singleton_le`: the integrals of `g` over the
-  fibres of `Y` have total norm at most `∫ ‖g‖`.
-* `MeasureTheory.Measure.integral_le_mul_integral_of_measureReal_le`.
+* {forward}`MeasureTheory.integral_comp_eq_sum_measureReal_preimage_singleton`.
+* {forward}`MeasureTheory.integral_comp_smul_eq_sum_smul_setIntegral_preimage_singleton`: for any
+  measure, a factor $`c(Y(x))` comes out of the integral over each fibre of $`Y` as the scalar
+  $`c(b)`.
+* {forward}`MeasureTheory.sum_norm_setIntegral_preimage_singleton_le`: the integrals of $`g` over
+  the fibres of $`Y` have total norm at most $`\int \lVert g \rVert`.
+* {forward}`MeasureTheory.Measure.integral_le_mul_integral_of_measureReal_le`.
 
-The first statement is adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Bayes/Basic.lean`.
+The first statement is adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Bayes/Basic.lean.
 -/
 
 public section
@@ -55,9 +59,10 @@ section Fibres
 variable {α β 𝕜 E : Type*} [MeasurableSpace α] {μ : Measure α} [Fintype β]
   [NormedAddCommGroup E] [NormedSpace ℝ E] {Y : α → β} {g : α → E}
 
-/-- **Splitting an integral along the fibres of a finitely valued map.** If every fibre of
-`Y : α → β`, with `β` finite, is measurable and `g` is integrable, then
-`∫ c (Y x) • g x ∂μ = ∑ b, c b • ∫ x in Y ⁻¹' {b}, g x ∂μ` for every `c : β → 𝕜`. -/
+/-- *Splitting an integral along the fibres of a finitely valued map.* If every fibre of
+$`Y : \alpha \to \beta`, with {lean}`β` finite, is measurable and {lean}`g` is integrable, then
+{lean}`∫ x, c (Y x) • g x ∂μ = ∑ b, c b • ∫ x in Y ⁻¹' {b}, g x ∂μ` for every
+$`c : \beta \to \mathbb{k}`. -/
 theorem integral_comp_smul_eq_sum_smul_setIntegral_preimage_singleton [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E] (hY : ∀ b, MeasurableSet (Y ⁻¹' {b}))
     (hg : Integrable g μ) (c : β → 𝕜) :
@@ -73,8 +78,8 @@ theorem integral_comp_smul_eq_sum_smul_setIntegral_preimage_singleton [Nontrivia
   rw [← integral_smul]
   exact setIntegral_congr_fun (hY b) (hfibre b)
 
-/-- The integrals of an integrable `g` over the measurable fibres of a finitely valued map have
-total norm at most `∫ ‖g‖`. -/
+/-- The integrals of an integrable {lean}`g` over the measurable fibres of a finitely valued map
+have total norm at most $`\int \lVert g \rVert`. -/
 theorem sum_norm_setIntegral_preimage_singleton_le (hY : ∀ b, MeasurableSet (Y ⁻¹' {b}))
     (hg : Integrable g μ) :
     ∑ b, ‖∫ x in Y ⁻¹' {b}, g x ∂μ‖ ≤ ∫ x, ‖g x‖ ∂μ := by

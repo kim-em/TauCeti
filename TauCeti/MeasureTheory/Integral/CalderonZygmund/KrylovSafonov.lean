@@ -7,52 +7,61 @@ module
 
 public import TauCeti.MeasureTheory.Integral.CalderonZygmund.Decomposition
 import TauCeti.MeasureTheory.Measure.DisjointUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krylov–Safonov covering lemma
 
-Let `0 < δ < 1` and let `A, B ⊆ ℝⁿ`, `n ≥ 1`, with `A` of finite measure. Suppose that whenever a
-dyadic cube `Q` meets `A` in more than a `δ` fraction of its volume, `|A ∩ Q| > δ |Q|`, its
-parent, the dyadic cube of the next level containing `Q`, lies in `B`. Then
+Let $`0 < \delta < 1` and let $`A, B \subseteq \mathbb{R}^n`, $`n \ge 1`, with $`A` of finite
+measure. Suppose that whenever a dyadic cube $`Q` meets $`A` in more than a $`\delta` fraction of
+its volume, $`|A \cap Q| > \delta |Q|`, its parent, the dyadic cube of the next level containing
+$`Q`, lies in $`B`. Then
 
-`|A| ≤ δ |B|`
+$`|A| \le \delta |B|`
 
-(`TauCeti.volume_le_mul_volume_of_forall_dyadicCube`). This is the covering lemma of Krylov and
-Safonov, in the form of Caffarelli and Cabré: it turns a local statement about how a set spreads
+({forward}`TauCeti.volume_le_mul_volume_of_forall_dyadicCube`). This is the covering lemma of Krylov
+and Safonov, in the form of Caffarelli and Cabré: it turns a local statement about how a set spreads
 inside each cube into a global decay of its measure. In the Krylov–Safonov theory of
 non-divergence-form equations with measurable coefficients it is applied to the superlevel sets
-`A = {u > M^(j+1)}` and `B = {u > M^j}` of a supersolution, for which a measure estimate shows the
-hypothesis, and iterating gives the power decay `|{u > t}| ≤ C t^(-ε)` behind the weak Harnack
-inequality.
+$`A = \{u > M^{j+1}\}` and $`B = \{u > M^j\}` of a supersolution, for which a measure estimate shows
+the hypothesis, and iterating gives the power decay $`|\{u > t\}| \le C t^{-\varepsilon}` behind the
+weak Harnack inequality.
 
 The proof is the Calderón–Zygmund stopping-time argument. The Calderón–Zygmund cubes of the
-indicator of `A` at height `δ` (`TauCeti.calderonZygmundCubes`) are the maximal dyadic cubes `Q`
-with `|A ∩ Q| > δ |Q|`; they cover almost all of `A`, since `δ < 1`, and by maximality their
-parents `P` satisfy `|A ∩ P| ≤ δ |P|`, while `P ⊆ B` by hypothesis. Among these parents, those
-maximal for inclusion are pairwise disjoint and cover the same set, so
+indicator of $`A` at height $`\delta` ({name}`TauCeti.calderonZygmundCubes`) are the maximal dyadic
+cubes $`Q` with $`|A \cap Q| > \delta |Q|`; they cover almost all of $`A`, since $`\delta < 1`, and
+by maximality their parents $`P` satisfy $`|A \cap P| \le \delta |P|`, while $`P \subseteq B` by
+hypothesis. Among these parents, those maximal for inclusion are pairwise disjoint and cover the
+same set, so
 
-`|A| ≤ ∑ |A ∩ P| ≤ δ ∑ |P| ≤ δ |B|`.
+$`|A| \le \sum |A \cap P| \le \delta \sum |P| \le \delta |B|`.
 
-The local form on a dyadic cube `Q₀`
-(`TauCeti.volume_le_mul_volume_of_subset_dyadicCube`) assumes `A ⊆ Q₀` and `|A| ≤ δ |Q₀|`, and
-needs the hypothesis only for the dyadic subcubes of `Q₀` of lower level. Iterating it along a
-decreasing sequence of sets `A₀ ⊇ A₁ ⊇ ⋯` inside `Q₀`, each spreading into the previous one,
-gives `|Aⱼ| ≤ δ^(j+1) |Q₀|` (`TauCeti.volume_le_pow_mul_volume_dyadicCube`).
+The local form on a dyadic cube $`Q_0`
+({forward}`TauCeti.volume_le_mul_volume_of_subset_dyadicCube`) assumes $`A \subseteq Q_0` and
+$`|A| \le \delta |Q_0|`, and needs the hypothesis only for the dyadic subcubes of $`Q_0` of lower
+level. Iterating it along a decreasing sequence of sets $`A_0 \supseteq A_1 \supseteq \cdots` inside
+$`Q_0`, each spreading into the previous one, gives $`|A_j| \le \delta^{j+1} |Q_0|`
+({forward}`TauCeti.volume_le_pow_mul_volume_dyadicCube`).
 
 ## Main declarations
 
-* `TauCeti.volume_le_mul_volume_of_forall_dyadicCube`: the covering lemma on `ℝⁿ`.
-* `TauCeti.volume_le_mul_volume_of_subset_dyadicCube`: the covering lemma inside a dyadic cube.
-* `TauCeti.volume_le_pow_mul_volume_dyadicCube`: geometric decay along a decreasing sequence.
+* {forward}`TauCeti.volume_le_mul_volume_of_forall_dyadicCube`: the covering lemma on
+  $`\mathbb{R}^n`.
+* {forward}`TauCeti.volume_le_mul_volume_of_subset_dyadicCube`: the covering lemma inside a dyadic
+  cube.
+* {forward}`TauCeti.volume_le_pow_mul_volume_dyadicCube`: geometric decay along a decreasing
+  sequence.
 
 ## References
 
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
-* L. A. Caffarelli and X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium
-  Publications **43** (1995), Lemma 4.2 (the covering lemma) and the proof of Lemma 4.5 (its
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
+* L. A. Caffarelli and X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium
+  Publications *43* (1995), Lemma 4.2 (the covering lemma) and the proof of Lemma 4.5 (its
   iteration).
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.23.
 -/
 
@@ -65,13 +74,14 @@ open scoped ENNReal Topology
 
 variable {ι : Type*} [Fintype ι] {A B : Set (ι → ℝ)} {δ : ℝ≥0∞}
 
-/-- **The Krylov–Safonov covering lemma.** Let `0 < δ < 1`, and let `A ⊆ ℝⁿ`, `n ≥ 1`, be
-null-measurable with finite measure. If the parent of every dyadic cube `Q` with
-`δ |Q| < |A ∩ Q|` (the dyadic cube of the next level containing `Q`) lies in `B`, then
-`|A| ≤ δ |B|`.
+/-- *The Krylov–Safonov covering lemma.* Let $`0 < \delta < 1`, and let $`A \subseteq \mathbb{R}^n`,
+$`n \ge 1`, be null-measurable with finite measure. If the parent of every dyadic cube $`Q` with
+$`\delta |Q| < |A \cap Q|` (the dyadic cube of the next level containing $`Q`) lies in {lean}`B`,
+then $`|A| \le \delta |B|`.
 
-No measurability of `B` is needed. Both bounds on `δ` are necessary: for `δ ≥ 1` the hypothesis
-holds with `B = ∅`, and for `δ = 0` it holds for a cube `A` with `B = ℝⁿ`. -/
+No measurability of {lean}`B` is needed. Both bounds on {lean}`δ` are necessary: for $`\delta \ge 1`
+the hypothesis holds with $`B = \emptyset`, and for $`\delta = 0` it holds for a cube {lean}`A` with
+$`B = \mathbb{R}^n`. -/
 theorem volume_le_mul_volume_of_forall_dyadicCube [Nonempty ι] (hA : NullMeasurableSet A)
     (hA' : volume A ≠ ∞) (hδ0 : δ ≠ 0) (hδ1 : δ < 1)
     (hB : ∀ (k : ℤ) (m m' : ι → ℤ), dyadicCube k m ⊆ dyadicCube (k + 1) m' →
@@ -116,12 +126,13 @@ theorem volume_le_mul_volume_of_forall_dyadicCube [Nonempty ι] (hA : NullMeasur
     obtain ⟨q, hq, rfl, hsub⟩ := hT'T hp
     exact hB q.1 q.2 m' hsub (hS q hq)
 
-/-- **The Krylov–Safonov covering lemma in a dyadic cube.** Let `δ < 1`, let `Q₀` be a dyadic cube
-and let `A ⊆ Q₀` be null-measurable with `|A| ≤ δ |Q₀|`. If the parent of every dyadic subcube
-`Q ⊆ Q₀` of lower level with `δ |Q| < |A ∩ Q|` lies in `B`, then `|A| ≤ δ |B|`.
+/-- *The Krylov–Safonov covering lemma in a dyadic cube.* Let $`\delta < 1`, let $`Q_0` be a dyadic
+cube and let $`A \subseteq Q_0` be null-measurable with $`|A| \le \delta |Q_0|`. If the parent of
+every dyadic subcube $`Q \subseteq Q_0` of lower level with $`\delta |Q| < |A \cap Q|` lies in
+{lean}`B`, then $`|A| \le \delta |B|`.
 
-This is the form of Caffarelli and Cabré: the hypothesis `|A| ≤ δ |Q₀|` takes the place of the
-condition on `Q₀` itself, which has no parent inside `Q₀`. -/
+This is the form of Caffarelli and Cabré: the hypothesis $`|A| \le \delta |Q_0|` takes the place of
+the condition on $`Q_0` itself, which has no parent inside $`Q_0`. -/
 theorem volume_le_mul_volume_of_subset_dyadicCube {k₀ : ℤ} {m₀ : ι → ℤ}
     (hA : NullMeasurableSet A) (hδ1 : δ < 1) (hAQ : A ⊆ dyadicCube k₀ m₀)
     (hAδ : volume A ≤ δ * volume (dyadicCube k₀ m₀))
@@ -156,10 +167,11 @@ theorem volume_le_mul_volume_of_subset_dyadicCube {k₀ : ℤ} {m₀ : ι → �
   exact hB k m m' hk ((dyadicCube_subset_or_disjoint hk.le m m₀).resolve_right
     (not_disjoint_iff_nonempty_inter.2 hne)) hsub hlt
 
-/-- **Geometric decay from the Krylov–Safonov covering lemma.** Let `δ < 1`, let `Q₀` be a dyadic
-cube, and let `A₀ ⊇ A₁ ⊇ ⋯` be null-measurable subsets of `Q₀` with `|A₀| ≤ δ |Q₀|`. If, for
-every `j`, the parent of every dyadic subcube `Q ⊆ Q₀` of lower level with
-`δ |Q| < |A_(j+1) ∩ Q|` lies in `Aⱼ`, then `|Aⱼ| ≤ δ^(j+1) |Q₀|` for every `j`. -/
+/-- *Geometric decay from the Krylov–Safonov covering lemma.* Let $`\delta < 1`, let $`Q_0` be a
+dyadic cube, and let $`A_0 \supseteq A_1 \supseteq \cdots` be null-measurable subsets of $`Q_0` with
+$`|A_0| \le \delta |Q_0|`. If, for every {lean}`j`, the parent of every dyadic subcube
+$`Q \subseteq Q_0` of lower level with $`\delta |Q| < |A_{j+1} \cap Q|` lies in $`A_j`, then
+$`|A_j| \le \delta^{j+1} |Q_0|` for every {lean}`j`. -/
 theorem volume_le_pow_mul_volume_dyadicCube {k₀ : ℤ} {m₀ : ι → ℤ} {A : ℕ → Set (ι → ℝ)}
     (hA : ∀ j, NullMeasurableSet (A j)) (hanti : Antitone A) (hδ1 : δ < 1)
     (hAQ : A 0 ⊆ dyadicCube k₀ m₀) (hA0 : volume (A 0) ≤ δ * volume (dyadicCube k₀ m₀))

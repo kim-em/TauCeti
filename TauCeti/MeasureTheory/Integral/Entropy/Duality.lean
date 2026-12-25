@@ -8,44 +8,50 @@ module
 public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality and variational formulas for entropy
 
-For a function `g` such that `g` and `g log g` are integrable, this file studies the entropy
-`Ent_μ(g) = ∫ g log g dμ - (∫ g dμ) log (∫ g dμ)`:
+For a function $`g` such that $`g` and $`g \log g` are integrable, this file studies the entropy
+$`\operatorname{Ent}_\mu(g) = \int g \log g \, d\mu - \left(\int g \, d\mu\right) \log \left(\int g \, d\mu\right)`:
 
-* the **duality formula**: for an a.e. nonnegative `g` under a finite nonzero measure,
-  `Ent_μ(g)` is the least upper bound of
-  `∫ U g dμ` over the functions `U` with `exp U` and `U g` integrable and `∫ exp U dμ = 1`, and
-  more generally `∫ W g dμ ≤ Ent_μ(g) + (∫ g dμ) log ∫ exp W dμ` for every `W` with `exp W` and
-  `W g` integrable (this inequality only needs `μ ≠ 0`). The supremum is approached by
-  `U = log ((g + s) / (∫ g dμ + s μ(univ)))` as `s → 0⁺`, which comes within `s μ(univ)` of
-  `Ent_μ(g)`;
-* the **variational formula**: for a probability measure and a nonnegative mean `∫ g dμ`,
-  `Ent_μ(g) ≤ ∫ (g (log g - log u) - (g - u)) dμ` for every constant `u > 0`, which is sharp: at
-  `u = ∫ g dμ` the right side equals `Ent_μ(g)`. The integral is the entropy plus the same
-  scalar expression evaluated at the mean; this identity requires no sign assumptions.
+* the *duality formula*: for an a.e. nonnegative $`g` under a finite nonzero measure,
+  $`\operatorname{Ent}_\mu(g)` is the least upper bound of $`\int U g \, d\mu` over the functions
+  $`U` with $`\exp U` and $`U g` integrable and $`\int \exp U \, d\mu = 1`, and more generally
+  $`\int W g \, d\mu \le \operatorname{Ent}_\mu(g) + \left(\int g \, d\mu\right) \log \int \exp W \, d\mu`
+  for every $`W` with $`\exp W` and $`W g` integrable (this inequality only needs $`\mu \ne 0`). The
+  supremum is approached by
+  $`U = \log \left(\frac{g + s}{\int g \, d\mu + s \mu(\operatorname{univ})}\right)` as
+  $`s \to 0^+`, which comes within $`s \mu(\operatorname{univ})` of $`\operatorname{Ent}_\mu(g)`;
+* the *variational formula*: for a probability measure and a nonnegative mean $`\int g \, d\mu`,
+  $`\operatorname{Ent}_\mu(g) \le \int \left(g (\log g - \log u) - (g - u)\right) d\mu` for every
+  constant $`u > 0`, which is sharp: at $`u = \int g \, d\mu` the right side equals
+  $`\operatorname{Ent}_\mu(g)`. The integral is the entropy plus the same scalar expression
+  evaluated at the mean; this identity requires no sign assumptions.
 
 Both are the steps through which the entropy method turns bounds on entropies into bounds on
-moment generating functions: the duality formula decouples `∫ W g dμ` into an entropy and a
+moment generating functions: the duality formula decouples $`\int W g \, d\mu` into an entropy and a
 logarithmic moment generating function, and the variational formula bounds an entropy by the
-integral of a pointwise nonnegative quantity when `g` is a.e. nonnegative.
+integral of a pointwise nonnegative quantity when $`g` is a.e. nonnegative.
 
 ## Main statements
 
-* `MeasureTheory.Measure.integral_mul_le_entropy_add_mul_log_integral_exp`: the entropy
-  inequality `∫ W g dμ ≤ Ent_μ(g) + (∫ g dμ) log ∫ exp W dμ`.
-* `MeasureTheory.Measure.isLUB_entropy`: the duality formula, for a finite nonzero measure.
-* `MeasureTheory.Measure.integral_mul_log_sub_eq_entropy_add`: the entropy plus the scalar
+* {forward}`MeasureTheory.Measure.integral_mul_le_entropy_add_mul_log_integral_exp`: the entropy
+  inequality
+  $`\int W g \, d\mu \le \operatorname{Ent}_\mu(g) + \left(\int g \, d\mu\right) \log \int \exp W \, d\mu`.
+* {forward}`MeasureTheory.Measure.isLUB_entropy`: the duality formula, for a finite nonzero measure.
+* {forward}`MeasureTheory.Measure.integral_mul_log_sub_eq_entropy_add`: the entropy plus the scalar
   gap at the mean.
-* `MeasureTheory.Measure.entropy_le_integral_mul_log_sub`: the variational formula.
+* {forward}`MeasureTheory.Measure.entropy_le_integral_mul_log_sub`: the variational formula.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Theorem 4.13 (p. 97)
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Theorem 4.13 (p. 97)
   and Corollary 4.17 (p. 100).
-* R. van Handel, *Probability in High Dimension*, Lemma 3.15 (p. 57).
+* R. van Handel, _Probability in High Dimension_, Lemma 3.15 (p. 57).
 -/
 
 public section
@@ -56,9 +62,10 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **The entropy inequality.** For an a.e. nonnegative `g` with `g` and `g log g` integrable
-under a nonzero measure, and every `W` with `exp W` and `W g` integrable,
-`∫ W g dμ ≤ Ent_μ(g) + (∫ g dμ) log ∫ exp W dμ`. -/
+/-- *The entropy inequality.* For an a.e. nonnegative {lean}`g` with {lean}`g` and $`g \log g`
+integrable under a nonzero measure, and every {lean}`W` with $`\exp W` and $`W g` integrable,
+$`\int W g \, d\mu \le \operatorname{Ent}_\mu(g) + \left(\int g \, d\mu\right) \log \int \exp W \, d\mu`.
+-/
 theorem integral_mul_le_entropy_add_mul_log_integral_exp (μ : Measure α) [NeZero μ]
     {g W : α → ℝ} (hg : 0 ≤ᵐ[μ] g) (hgi : Integrable g μ)
     (hgl : Integrable (fun x ↦ g x * log (g x)) μ)
@@ -96,9 +103,10 @@ theorem integral_mul_le_entropy_add_mul_log_integral_exp (μ : Measure α) [NeZe
   field_simp
   ring
 
-/-- **The duality formula for entropy.** For a finite nonzero measure `μ` and an a.e. nonnegative
-`g` with `g` and `g log g` integrable, `Ent_μ(g)` is the least upper bound of `∫ U g dμ` over the
-functions `U` with `exp U` integrable, `∫ exp U dμ = 1` and `U g` integrable. -/
+/-- *The duality formula for entropy.* For a finite nonzero measure {lean}`μ` and an a.e.
+nonnegative {lean}`g` with {lean}`g` and $`g \log g` integrable, $`\operatorname{Ent}_\mu(g)` is the
+least upper bound of $`\int U g \, d\mu` over the functions $`U` with $`\exp U` integrable,
+$`\int \exp U \, d\mu = 1` and $`U g` integrable. -/
 theorem isLUB_entropy (μ : Measure α) [IsFiniteMeasure μ] [NeZero μ] {g : α → ℝ}
     (hg : 0 ≤ᵐ[μ] g) (hgi : Integrable g μ) (hgl : Integrable (fun x ↦ g x * log (g x)) μ) :
     IsLUB {r | ∃ U : α → ℝ, Integrable (fun x ↦ exp (U x)) μ ∧
@@ -151,10 +159,10 @@ theorem isLUB_entropy (μ : Measure α) [IsFiniteMeasure μ] [NeZero μ] {g : α
   rw [entropy_def, ← hm_def]
   linarith
 
-/-- The integral of the logarithmic tangent gap is the entropy plus the same gap at the
-mean. For a probability measure this identity holds for every real `u` and every `g` with
-`g` and `g log g` integrable, without sign assumptions. In particular, the integral equals
-the entropy when `u` is the mean, including when the mean is zero. -/
+/-- The integral of the logarithmic tangent gap is the entropy plus the same gap at the mean. For a
+probability measure this identity holds for every real {lean}`u` and every {lean}`g` with {lean}`g`
+and $`g \log g` integrable, without sign assumptions. In particular, the integral equals the entropy
+when {lean}`u` is the mean, including when the mean is zero. -/
 theorem integral_mul_log_sub_eq_entropy_add (μ : Measure α) [IsProbabilityMeasure μ]
     {g : α → ℝ} (hgi : Integrable g μ)
     (hgl : Integrable (fun x ↦ g x * log (g x)) μ) (u : ℝ) :
@@ -171,11 +179,11 @@ theorem integral_mul_log_sub_eq_entropy_add (μ : Measure α) [IsProbabilityMeas
     integral_const, probReal_univ, one_smul, entropy_def]
   ring
 
-/-- **The variational formula for entropy.** For `g` with nonnegative mean and with `g` and
-`g log g` integrable under a probability measure, and every constant `u > 0`,
-`Ent_μ(g) ≤ ∫ (g (log g - log u) - (g - u)) dμ`. For a.e. nonnegative `g`, the integrand is
-the Bregman divergence of `x log x` from `u` to `g`. At `u = ∫ g dμ > 0` the right side is
-`Ent_μ(g)`. -/
+/-- *The variational formula for entropy.* For {lean}`g` with nonnegative mean and with {lean}`g`
+and $`g \log g` integrable under a probability measure, and every constant $`u > 0`,
+$`\operatorname{Ent}_\mu(g) \le \int \left(g (\log g - \log u) - (g - u)\right) d\mu`. For a.e.
+nonnegative {lean}`g`, the integrand is the Bregman divergence of $`x \log x` from {lean}`u` to
+{lean}`g`. At $`u = \int g \, d\mu > 0` the right side is $`\operatorname{Ent}_\mu(g)`. -/
 theorem entropy_le_integral_mul_log_sub (μ : Measure α) [IsProbabilityMeasure μ] {g : α → ℝ}
     (hm : 0 ≤ ∫ x, g x ∂μ) (hgi : Integrable g μ)
     (hgl : Integrable (fun x ↦ g x * log (g x)) μ) {u : ℝ} (hu : 0 < u) :
